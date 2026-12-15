@@ -1,0 +1,258 @@
+# SoWSDK roadmap
+
+Status as of 2026-12-14: version 0.1.0 (commit `b9ee980`). Work from the top. Each item states its
+goal, its method, what it produces and the measurable checks that close it.
+
+## Where 0.1.0 stands
+
+| Part | State |
+| --- | --- |
+| Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
+| Virtual tables with slot counts | 431 of 433 concrete classes; floors for 3 of 10 abstract classes |
+| Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
+| Virtual functions named | 56, all with unproven signatures (calls warn, C4996) |
+| Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
+| Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
+| Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
+| Tests | 73 passing; 7 / 7 mutants killed |
+
+## Working protocol (every item)
+
+1. **Measure before building.** Read the engine code the rule is about, and write what was measured
+   (addresses, counts) into the item before writing the rule.
+2. **A rule ships with its failure.** Each new rule gets a test that fails without it and a mutant
+   in `tools/mutation_check.py`. A surviving mutant means the item is not done.
+3. **Two builds.** Steam and GOG are decoded independently and must agree. A disagreement is a
+   reader bug until shown otherwise.
+4. **Green before done.** `python -m sdkgen all`, `python -m pytest`, `python tools/mutation_check.py`.
+5. **Record it.** Update this file (status line and numbers), the README status table and
+   `CHANGELOG.md`.
+6. **Commit and push only when the user asks.**
+
+Status words for items: TODO, IN PROGRESS, DONE (date, commit), BLOCKED (reason). Evidence words
+for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
+
+---
+
+## Milestone 0: project hygiene (0.1.x)
+
+### 0.1 Continuous integration (TODO)
+
+- **Goal:** every push and pull request runs the checks that do not need the game.
+- **Method:** GitHub Actions on `windows-latest` (it has MSVC). Steps:
+  `pip install capstone pytest`; `python -m sdkgen headers` (from committed `data/`, no exe);
+  `git diff --exit-code include/` (the committed headers are what the generator makes);
+  `python -m pytest`; `python tools/mutation_check.py`.
+- **Checks:** green on `main`. A pull request with a hand-broken header turns it red: record that
+  run's link here. The exe-dependent tests SKIP (no `local.json`); list exactly which tests skip, and
+  fail the job if the skip count changes unexpectedly.
+- **Trap:** a skipped test reads as a pass. Count the skips.
+
+### 0.2 Releases (TODO)
+
+- `CHANGELOG.md` has the 0.1.0 entry. Tag `v0.1.0` and publish a GitHub release when the user asks.
+- From then on: Semantic Versioning. A minor version for each milestone item that changes headers,
+  a patch for fixes. Renaming or removing a member or virtual is a breaking change: say so in the
+  changelog.
+
+### 0.3 Contribution intake (TODO)
+
+- Issue templates: "Name a member" (class, offset, type, proof bindings) and "Generator bug"
+  (build, command, expected vs got).
+- A pull request template with the protocol checklist above.
+
+---
+
+## Milestone 1: signatures (0.2.0)
+
+**Goal:** every named virtual gets proven parameter and return types, or a recorded reason why
+not. `SOW_UNPROVEN_SIGNATURE` comes off a slot only when every parameter and the return are proven.
+
+**Starting points.** Read in handler listings on 2026-12-14. sdkgen does not decode these yet, so
+each is a LEAD until the SDK's own reader reproduces it:
+
+- The Lua stack top is at `[L+0x48]`. Each stack slot is 16 bytes: a u32 type tag at +0 and the
+  value at +8. CCharacter:GetHealth (handler `0x1B86A1C`) pushes tag 3 with a float32 (it converts
+  the int its implementation returns with `cvtdq2ps`).
+- Arguments are popped from the top, so the k-th fetch from the end is Lua argument k (`self`,
+  argument 1, is fetched last). This one is MEASURED by sdkgen's controls.
+- GameBase:SetVisible (handler `0x31EB7C`) fetches argument 2 with `0x501444`, which returns in `al`.
+  The value moves to `dil`, then to `dl` at the call through slot 0x18. So parameter 1 of slot 0x18
+  is a byte-sized value from that helper.
+
+### 1.1 Classify the Lua fetch helpers (TODO)
+
+- **Method:** for each helper a handler calls on the Lua state (`lua_fetches` in `bindings.json`),
+  read its body: the type tag it compares and the register it returns in (`al`, `eax`, `xmm0`,
+  `rax`). Do not assume Lua 5.1's tag table (nil 0, boolean 1, lightuserdata 2, number 3,
+  string 4, table 5, function 6, userdata 7, thread 8). HavokScript may differ, so read the
+  compares.
+- **Produces:** `data/<build>/lua_helpers.json`, mapping helper to {Lua type, C type, register}.
+  Every helper used by 5 or more handlers is classified; the rest are listed with their use counts.
+- **Checks:** pinned tests for `0x501444` and for the number fetcher; a mutant that swaps two
+  classifications; Steam / GOG agreement by handler, not by helper address.
+
+### 1.2 Argument flow (TODO)
+
+- **Method:** extend the handler walk to follow each fetched value from its helper's return register
+  to the register it occupies at the implementation call, or at the call through self's table.
+  Win64 places arguments in `rdx` / `r8` / `r9` or `xmm1`..`xmm3` by position, then on the stack.
+  Conversions on the way (`cvttss2si`, `movzx`, `test` + `setne`) change the C type: record them.
+- **Produces:** per binding, [(Lua argument k, helper, C type, call parameter index)].
+- **Checks:** SetVisible gives `(bool)` on slot 0x18; a control binding with a float argument; no
+  binding has more call parameters than `lua_args - 1`; a mutant that reverses the pop order.
+
+### 1.3 Return flow (TODO)
+
+- **Method:** after the call, which register the handler consumes (`al` bool, `eax` int, `xmm0`
+  float, `rax` pointer) and which tag it pushes. A handler with `lua_results == 0` returns `void`.
+- **Checks:** GetHealth's implementation returns int and pushes a number; every handler's push count
+  equals `lua_results` (already 0 / 943 off).
+
+### 1.4 Emit signatures (TODO)
+
+- **Method:** proven signatures in the headers, for example `virtual void SetVisible(bool bVisible);`.
+  Parameter names follow LithTech style: a type prefix, plus the method's subject when the method
+  has one parameter, otherwise `bArg1`, `fArg2`. A slot with any unproven part keeps
+  `SOW_UNPROVEN_SIGNATURE`.
+- **Checks:** an assembly test that a call passes each argument where the engine reads it (for
+  example, `SetVisible(true)` sets `dl = 1` before `call [vt+0xC0]`); Steam / GOG agree on every
+  signature; the C4996 test still fails for every slot that keeps the marker.
+
+**Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
+reason in `data/<build>/derived.md`, and the README status table says how many were proven.
+
+---
+
+## Milestone 2: address library (0.3.0)
+
+**Goal:** a mod calls an engine function by a stable name on any supported build.
+
+### 2.1 Stable IDs (TODO)
+
+- **Method:** IDs are names, never addresses: `CCharacter::GetHealth` for the implementation a
+  handler reaches, `ClassDef:CCharacter`, `Ctor:NPC`, `VTable:NPC`. Steam and GOG are paired by ID:
+  a pair exists only when both builds derive it from the same handler or record.
+- **Produces:** `data/<build>/addresses.json` (ID to RVA), plus a report of IDs one build lacks.
+  GOG's compiler inlines some functions that Steam keeps, so expect some.
+- **Checks:** both RVAs of every pair are function starts in their exe's function table (`.pdata`,
+  following chained entries); a mutant that pairs by address instead of by handler.
+
+### 2.2 Tables and lookup (TODO)
+
+- **Produces:** generated `include/sow/ids.hpp` (one constexpr per ID) and `include/sow/address.hpp`,
+  where `sow::Address(id)` returns module base + RVA for the running build.
+- **Rule:** always module base + RVA. GOG can move (ASLR), so a stored absolute address is wrong
+  there.
+
+### 2.3 Runtime build detection (TODO)
+
+- **Method:** read the running module's PE header (TimeDateStamp, SizeOfImage and a hash of the
+  header page) and match it against the known builds. On an unknown build every lookup returns null,
+  and one diagnostic says which build was seen.
+- **Checks:** a unit test with each known header; a test with an unknown header returns null.
+
+### 2.4 Typed calls (TODO)
+
+- `sow::Call<Id>(args...)` only for IDs whose signature milestone 1 proved; the rest are addresses
+  only.
+- **Status after milestone 2:** BUILT, NOT RUN until a mod using it runs in the game (milestone 4).
+
+---
+
+## Milestone 3: coverage (continuous; each item a minor release)
+
+### 3.1 Second tables (TODO)
+
+Objects with an embedded polymorphic part store a second table at `[this+off]` in their
+constructor. NPC and CPlayerObj load theirs right after the main table (`0x1FB3A90`, `0x1F96C68`).
+LEAD to re-derive: GameBase's constructor `0x4DD214` stores `0x1DB7120` at +0xF0. Read every
+constructor's stores of table addresses at nonzero offsets; declare each embedded part as a member
+(its table pointer first). Checks: Steam / GOG agree; offsets inside the owning class.
+
+### 3.2 The two classes without a table (TODO)
+
+CAnimatedExtra and GameModeChangeTrigger: read their constructors, find why the store was not seen,
+and fix the reader or record the reason.
+
+### 3.3 Abstract class floors (TODO)
+
+Only 3 of the 10 abstract classes have a floor from bindings. Look for other evidence: an abstract
+class's own constructor, inlined into its children, stores its table before theirs, so read the
+store sequence in each child's constructor chain.
+
+### 3.4 Pointee types (TODO)
+
+The class behind a member pointer (`m_pCombat`, `m_pInventory`). Find the code that stores into the
+member (an allocation of a known size, then a constructor that stores a table). If that table has
+RTTI (1,486 classes in the binary do; the ClassDef classes do not), its name is the pointee's class.
+Then name the pointee's members through the paths bindings already record: GetHealth reads
+`[[self+0x26A8]+0x42C]` as a float.
+
+### 3.5 RTTI classes (TODO)
+
+The 1,486 RTTI-named classes (components, managers, Havok) as a second family of headers. Sizes
+come from their allocation sites; tables from RTTI. Separate namespace or folder.
+
+### 3.6 More naming rules (TODO)
+
+Each with its own mutant: getters that convert on the way (`cvttss2si`); Get/Set pairs on paths;
+Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
+
+### 3.7 Reconcile 435 vs 443 (TODO)
+
+The engine's class-setup function fills a 435-entry list. Find it with the SDK's own reader (code
+that stores ClassDef record addresses into one contiguous array) and record which 8 records it
+leaves out and why.
+
+### 3.8 Microsoft Store build (TODO)
+
+Its exe cannot be read from disk. Accept a memory image the user provides, identified by content.
+sdkgen itself never attaches to a game.
+
+---
+
+## Milestone 4: using it (1.0.0)
+
+### 4.1 Loader story (TODO, needs the user's decision)
+
+The SDK does not load mods. Decide with the user which loader(s) to document, then write an
+integration guide: how a DLL gets in, which thread it starts on, and when the world exists.
+
+### 4.2 Example mod (TODO)
+
+A minimal DLL (CMake and a Visual Studio project) that reads a character's position and health
+through the SDK. Built in CI; run in the game by the user (IN-GAME CONFIRMED on Steam and GOG).
+
+### 4.3 Class reference site (TODO)
+
+GitHub Pages generated from `data/`: one page per class with members, slots and their evidence.
+No game bytes.
+
+### 4.4 Criteria for 1.0.0
+
+Signatures for the named slots; the address library on both builds; the example mod IN-GAME
+CONFIRMED on Steam and GOG; CI green; documentation complete.
+
+---
+
+## Traps already met (do not relearn)
+
+- **Whole-program optimization.** Code keeps using `rcx` after a call when the compiler knows the
+  callee leaves it alone. An ABI-correct reader lost 157 tables. Drop only `rax` at calls.
+- **Pop order.** Handlers pop Lua arguments from the top, so `self` is the LAST cast. Taking the
+  first put 142 field accesses outside their class.
+- **`r8d` / `r9d`** at the argument check are (arguments, results), not (minimum, maximum).
+- **Tables have no terminator.** A walk to the first non-code entry ran into the next table (NPC
+  read 156 slots, not 138). Stop at any address code loads with `lea`.
+- **Abstract classes** have null constructor and destructor, so a shape scan misses them. Follow
+  parent links.
+- **C++ overrides by name.** A repeated virtual name in a subclass overrides instead of adding a
+  slot, shifting every later slot. Names are unique per inheritance line.
+- **A cast is not the method.** Lists that record the cast helper as a method's implementation are
+  wrong (GameBase:SetVisible is one virtual call, not `0x403DE0`).
+- **Steam's code** partly lives in the protector's region. Take executability from the section
+  table, never from section names.
+- **Windows tooling.** PowerShell 5.1 writes a byte-order mark (`facts.load` accepts one). Git's
+  `core.autocrlf` is overridden by `.gitattributes` (LF). `vcvars64.bat` prints a harmless
+  "'vswhere.exe' is not recognized" line. Pass commit messages from a file, not a PowerShell string.

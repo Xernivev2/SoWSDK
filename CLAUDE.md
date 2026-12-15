@@ -3,6 +3,9 @@
 An open-source C++ SDK for Middle-earth: Shadow of War (MIT), and `sdkgen`, the generator that
 builds it from the game's exe. README.md says what it is; this file says how to work on it.
 
+**Start every session with ROADMAP.md:** work the first item not DONE, follow its working
+protocol, and update its status line when it lands.
+
 ## Red lines
 
 1. **Static only.** `sdkgen` reads exe files from disk. It never attaches to a running game, never

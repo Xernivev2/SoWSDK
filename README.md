@@ -110,6 +110,8 @@ tools/         mutation_check.py
 
 ## Known gaps
 
+The plan for each is in [ROADMAP.md](ROADMAP.md).
+
 - Signatures: no virtual function's parameters are proven yet. The order in which handlers fetch
   their Lua arguments is the planned route.
 - 2 concrete classes (CAnimatedExtra, GameModeChangeTrigger) have no table read yet.
