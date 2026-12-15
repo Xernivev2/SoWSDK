@@ -31,3 +31,4 @@ steam-1.21    tests/test_luahelpers.py::test_lua_remove_is_a_stack_move
 steam-1.21    tests/test_luahelpers.py::test_every_frequent_helper_is_accounted_for
 steam-1.21    tests/test_bindings.py::test_branch_prefixes_end_blocks
 steam-1.21    tests/test_vtables.py::test_linear_walk_stops_at_a_prefixed_return
+steam-1.21    tests/test_luahelpers.py::test_shared_method_bodies

@@ -42,8 +42,9 @@
   "cast": 35,
   "fetch": 4,
   "push": 1,
+  "shared": 2,
   "stack": 1,
-  "unclassified": 9
+  "unclassified": 7
  },
  "helpers": [
   {
@@ -118,14 +119,19 @@
   {
    "helper": "0x1c8112c",
    "users": 125,
-   "kind": "unclassified",
-   "reason": "does not change the stack top itself; passes the Lua state in rcx to 0x11985c8, 0x4344dc, 0x434750"
+   "kind": "shared",
+   "fetches": [
+    "0x434750"
+   ]
   },
   {
    "helper": "0x230338",
    "users": 124,
-   "kind": "unclassified",
-   "reason": "does not change the stack top itself; passes the Lua state in rcx to 0x2303d4, 0x230af4, 0x4344dc, 0x434750"
+   "kind": "shared",
+   "fetches": [
+    "0x2303d4",
+    "0x434750"
+   ]
   },
   {
    "helper": "0x1b91630",

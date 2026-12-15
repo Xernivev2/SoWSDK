@@ -36,6 +36,8 @@ Checks and tooling:
 - The binding and vtable readers read `bnd`-prefixed branches and returns (MSVC's
   `__security_check_cookie` and `__chkstk`) as branches and returns. A full scan of both builds
   changed no generated file. One new mutant: 22 in all.
+- Two more Lua helpers classified (43 of 50): shared method bodies, which fetch their own
+  arguments through the classified fetchers. One new mutant: 23 in all.
 
 ## 0.1.0 (2026-12-14)
 

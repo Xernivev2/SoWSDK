@@ -30,6 +30,9 @@ KINDS, for each helper at least MIN_USERS handlers call:
   check is seen on the way.
 - push: stores a tag at [top], a value at [top + 8], and top += 0x10.
 - stack: changes the top and calls nothing (lua_remove).
+- shared: does not change the top itself, but calls fetch helpers on the
+  Lua state: a method body several handlers share, fetching its own
+  arguments.
 - unclassified: anything else, with the reason.
 
 Helpers that fewer handlers call are listed with their use counts only.
@@ -125,6 +128,7 @@ class HelperReader:
         self._blocks: Dict[int, list] = {}
         self._returns: Dict[Tuple[int, int], Tuple[str, Optional[str]]] = {}
         self.type_errors: Set[int] = set()
+        self._kinds: Dict[int, Optional[str]] = {}
         self.name_tables: Set[Tuple[int, int]] = set()
 
     # -- one function ----------------------------------------------------------
@@ -524,6 +528,9 @@ class HelperReader:
             return self._push(w)
         if deltas and None not in deltas and not w.calls and not w.tags:
             return {"kind": "stack", "slots": sum(deltas) // SLOT, "moves_slots": w.reps > 0}
+        fetches = sorted({f"{t:#x}" for t, _args in on_l if t is not None and self.is_fetch(t)})
+        if fetches and not deltas and not w.tags:
+            return {"kind": "shared", "fetches": fetches}
         in_rcx = sorted({f"{t:#x}" for t, _args in on_l if t is not None})
         in_rdx = sorted({f"{t:#x}" for _a, t, _tail, args in w.calls
                          if t is not None and args.get("rdx") == L_STATE})
@@ -535,6 +542,13 @@ class HelperReader:
                 "reason": f"stores to the stack top at {len(deltas)} place(s) "
                           f"({', '.join('?' if d is None else f'{d:+d}' for d in deltas)}), with "
                           f"{len(w.calls)} call(s) and {len(w.tags)} tag store(s)" + passes}
+
+    def is_fetch(self, fn: int) -> bool:
+        """True when fn classifies as a fetch helper (memoized; a cycle counts as not)."""
+        if fn not in self._kinds:
+            self._kinds[fn] = None                    # recursion guard
+            self._kinds[fn] = self.classify(fn)["kind"]
+        return self._kinds[fn] == "fetch"
 
     def _fetch(self, w: Walk, on_l) -> Dict:
         checks, convs = [], []

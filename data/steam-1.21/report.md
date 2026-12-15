@@ -65,7 +65,7 @@ Every helper at least 5 handlers call is classified from its own code; 254 helpe
 | --- | --- |
 | Type names, by tag (read from the exe) | -1 no value, 0 nil, 1 boolean, 2 userdata, 3 number, 4 string, 5 table, 6 function, 7 userdata, 8 thread, 9 function, 10 function, 11 ui64, 12 struct |
 | Type-error function | 0x1d0ad68 |
-| Helpers by kind | cast 35, fetch 4, push 1, stack 1, unclassified 9 |
+| Helpers by kind | cast 35, fetch 4, push 1, shared 2, stack 1, unclassified 7 |
 
 | Helper | Handlers | Kind | Tag | Lua type | C type | Register |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -78,12 +78,12 @@ Every helper at least 5 handlers call is classified from its own code; 254 helpe
 
 Casts (35): the object in rax, or null. 0x4ff6ac GameBase (tag 7); 0x500904 CCharacter; 0x5000e4 NPC; 0x1b730c8 Quest; 0x4f987c QuestRelay; 0x5ec498 AISpawnerAmbientSet; 0x734c50 CPlayerObj; 0x7b0948 CCharacter (tag 7); 0x403de0 GameBase; 0x4a89d4 AINodeBattle; 0x762990 KeyFramer; 0x7619f0 NavMarker; 0x3593e8 AINodeAbstract; 0x7b45b8 ScriptTimer; 0x4f98fc NPC (tag 7); 0x697824 TriggerSpatialBase; 0x1b72b28 CClientCinematicModel; 0x1b72b54 CClientKeyframer; 0x7bb1c4 AISpawnVolume; 0x1b72de8 InventoryItemUI; 0x56c518 DynamicObjectGroupBrush; 0x74f1f8 SpecialFXSeq; 0x1b72b80 Camera; 0x1b72868 AINodeAttract; 0x1b72fa0 MobController; 0x501308 AISpawnerAmbientBase; 0x6d3acc Prop; 0x1b72c5c CombatProp; 0x4a58f8 Group; 0x7af430 AINodeSet; 0x7b7dd8 SeeingStone; 0x1b72afc AvianMarker; 0x1b72e14 LightBase; 0x1b72f1c LookAtTrigger; 0x1b73178 ScenarioOverrideVolume
 
-Unclassified (9):
+Shared method bodies (2), which fetch their own arguments: 0x1c6624c (with 0x407b80); 0x5013a8 (with 0x407b80, 0x501444)
+
+Unclassified (7):
 
 - 0x407bac (397 handlers): does not change the stack top itself; passes the Lua state in rdx to 0x407ff8
 - 0x4fdf5c (129 handlers): stores to the stack top at 2 place(s) (-16, -16), with 18 call(s) and 0 tag store(s); passes the Lua state in rcx to 0x115930c, 0x1159378, 0x1159380, 0x1159390, 0x1159638, 0x1159640, 0x406178, 0x406334, 0x40676c, 0x4fe0e0, 0x4fe1c8
-- 0x1c6624c (125 handlers): does not change the stack top itself; passes the Lua state in rcx to 0x115f8bc, 0x4079fc, 0x407b80
-- 0x5013a8 (124 handlers): does not change the stack top itself; passes the Lua state in rcx to 0x4079fc, 0x407b80, 0x501444, 0x501b64
 - 0x4ffc8c (60 handlers): does not change the stack top itself; passes the Lua state in rdx to 0x407c9c
 - 0x115d200 (20 handlers): does not change the stack top itself; passes the Lua state in rdx to 0x406aec
 - 0x79fc30 (9 handlers): stores to the stack top at 2 place(s) (-16, -16), with 18 call(s) and 0 tag store(s); passes the Lua state in rcx to 0x115930c, 0x1159378, 0x1159380, 0x1159390, 0x1159638, 0x1159640, 0x406178, 0x406334, 0x40676c, 0x4fe0e0, 0x4fe1c8

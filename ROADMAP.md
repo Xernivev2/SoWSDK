@@ -10,12 +10,12 @@ goal, its method, what it produces and the measurable checks that close it.
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
 | Virtual tables with slot counts | 431 of 433 concrete classes; floors for 3 of 10 abstract classes |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
-| Lua helpers classified | 41 of the 50 that 5 or more handlers call: 4 fetch, 35 cast, 1 push, 1 stack (item 1.2) |
+| Lua helpers classified | 43 of the 50 that 5 or more handlers call: 4 fetch, 35 cast, 1 push, 1 stack, 2 shared (item 1.2) |
 | Virtual functions named | 56, all with unproven signatures; a call to any slot, named or `Unk_`, warns (C4996) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 112 passing (27 read the Steam exe, so CI skips them); 22 / 22 mutants killed |
+| Tests | 113 passing (28 read the Steam exe, so CI skips them); 23 / 23 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Working protocol (every item)
@@ -159,7 +159,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   mutants killed and 3 not run (the three that need the Steam exe). The two new mutants need no
   exe.
 
-### 1.2 Classify the Lua fetch helpers (IN PROGRESS: 41 of 50 classified, 2026-12-14)
+### 1.2 Classify the Lua fetch helpers (IN PROGRESS: 43 of 50 classified, 2026-12-15)
 
 - **Method:** for each helper a handler calls on the Lua state (`lua_fetches` in `bindings.json`),
   read its body: the type tag it compares and the register it returns in (`al`, `eax`, `xmm0`,
@@ -187,11 +187,14 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   - Casts (35): each ends in `neg al; sbb rax, rax; and rax, <object>`, so the object or null in
     `rax`. 4 of them are seen to check tag 7 (userdata) first.
   - `0x1159618` pushes a boolean from `dl` (tag 1); `0x565800` removes a slot (lua_remove).
+  - Shared method bodies (2, added 2026-12-15): `0x5013A8` and `0x1C6624C` do not change the top
+    themselves but call the classified fetchers on the Lua state (`0x501444` and `0x407B80`;
+    `0x407B80`). Of the 9 then unclassified, exactly these 2 do, on each build.
 - **Built:** `sdkgen/luahelpers.py`, run by `scan`: a walk of each helper's own code that follows
   the Lua state, the stack top and the return registers, then the kinds above.
   `data/<build>/lua_helpers.json`; a section in each `report.md`; the build comparison pairs
-  helper calls by handler: 0 of 1,573 handlers (3,670 calls) differ. Five mutants, all killed.
-- **Left to close it:** 9 helpers whose stack work happens in their callees. The named slots'
+  helper calls by handler: 0 of 1,573 handlers (3,670 calls) differ. Six mutants, all killed.
+- **Left to close it:** 7 helpers whose stack work happens in their callees. The named slots'
   handlers use 3 of them (`0x407BAC`, `0x4FDF5C`, `0x79FC30`). Read by hand on Steam, each a LEAD
   until the reader derives it:
   - `0x407BAC` (397 handlers), struct fetch: `0x407FF8` fills a pair from the table at slot -1
@@ -202,8 +205,6 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     (`0x406178`, `0x406334`), then set up with `0x115930C`.
   - `0x4FFC8C` (60) and `0x115D200` (20): pushes through `0x407C9C` and `0x406AEC`, which take the
     Lua state in `rdx` and use the globals (-10002) and registry (-10000) indexes.
-  - `0x1C6624C` (125) and `0x5013A8` (124): shared method bodies that call fetch helpers themselves
-    (`0x407B80`, `0x501444`).
   - `0x1D0B7FC` (7): a varargs wrapper around `0x1D0B820`, the shape of `luaL_error`. `0x1D0ABA4`
     (7): reads the call stack (`0x1D0B070`) and formats a message, the shape of `luaL_argerror`.
   - **Method for part 2:** the net stack effect across callees (the Lua state followed into `rcx`

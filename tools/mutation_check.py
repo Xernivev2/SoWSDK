@@ -119,6 +119,9 @@ MUTANTS = [
     ("readers: a bnd-prefixed branch or return is not one", "sdkgen/vtables.py",
      'for p in ("bnd ", "notrack "):', "for p in ():",
      ["tests/test_bindings.py", "tests/test_vtables.py", "-k", "prefix"], False, STEAM),
+    ("Lua helpers: a helper that fetches its own arguments is not a shared body", "sdkgen/luahelpers.py",
+     "if fetches and not deltas and not w.tags:", "if False:",
+     ["tests/test_luahelpers.py", "-k", "shared"], False, STEAM),
 ]
 
 

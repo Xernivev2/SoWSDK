@@ -87,12 +87,18 @@ def test_lua_remove_is_a_stack_move(steam_helpers):
 
 def test_every_frequent_helper_is_accounted_for(steam_helpers):
     out, by, _hr = steam_helpers
-    assert out["counts"] == {"cast": 35, "fetch": 4, "push": 1, "stack": 1, "unclassified": 9}
+    assert out["counts"] == {"cast": 35, "fetch": 4, "push": 1, "shared": 2, "stack": 1, "unclassified": 7}
     assert len(out["listed"]) == 254 and all(x["users"] < 5 for x in out["listed"])
     assert all(h["users"] >= 5 for h in out["helpers"])
     assert sorted(h for h, x in by.items() if x["kind"] == "unclassified") == sorted([
-        "0x407bac", "0x4fdf5c", "0x1c6624c", "0x5013a8", "0x4ffc8c", "0x115d200", "0x79fc30",
-        "0x1d0aba4", "0x1d0b7fc"])
+        "0x407bac", "0x4fdf5c", "0x4ffc8c", "0x115d200", "0x79fc30", "0x1d0aba4", "0x1d0b7fc"])
+
+
+def test_shared_method_bodies(steam_helpers):
+    """Two helpers fetch their own arguments with the classified fetchers: shared method bodies."""
+    by = steam_helpers[1]
+    assert _pick(by["0x5013a8"], "kind", "fetches") == ("shared", ["0x407b80", "0x501444"])
+    assert _pick(by["0x1c6624c"], "kind", "fetches") == ("shared", ["0x407b80"])
 
 
 # -- the rules, without an exe ------------------------------------------------------

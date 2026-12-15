@@ -279,6 +279,10 @@ def _helpers_md(h: Optional[Dict]) -> List[str]:
     lines += ["", f"Casts ({len(casts)}): the object in rax, or null. "
               + "; ".join(f"{x['helper']} {x['class']}" + (f" (tag {x['tag']})" if x.get("tag") is not None else "")
                           for x in casts)]
+    shared = [x for x in h["helpers"] if x["kind"] == "shared"]
+    if shared:
+        lines += ["", f"Shared method bodies ({len(shared)}), which fetch their own arguments: "
+                  + "; ".join(f"{x['helper']} (with {', '.join(x['fetches'])})" for x in shared)]
     rest = [x for x in h["helpers"] if x["kind"] == "unclassified"]
     lines += ["", f"Unclassified ({len(rest)}):", ""]
     lines += [f"- {x['helper']} ({x['users']} handlers): {x['reason']}" for x in rest]
