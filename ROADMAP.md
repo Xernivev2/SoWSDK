@@ -83,9 +83,13 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
   https://github.com/Xernivev2/SoWSDK/actions/runs/49466223179. The pull request was closed
   unmerged by deleting its branch.
 
-### 0.2 Releases (TODO)
+### 0.2 Releases (DONE 2026-12-15, tag `v0.1.0` on `b9ee980`)
 
 - `CHANGELOG.md` has the 0.1.0 entry. Tag `v0.1.0` and publish a GitHub release when the user asks.
+- Done: the annotated tag `v0.1.0` is on `b9ee980`, the commit the 0.1.0 entry describes (its
+  message is that entry), and the release "SoWSDK 0.1.0" was published on 2026-12-15:
+  https://github.com/Xernivev2/SoWSDK/releases/tag/v0.1.0. Everything since is under
+  "Unreleased" in `CHANGELOG.md`.
 - From then on: Semantic Versioning. A minor version for each milestone item that changes headers,
   a patch for fixes. Renaming or removing a member or virtual is a breaking change: say so in the
   changelog.
