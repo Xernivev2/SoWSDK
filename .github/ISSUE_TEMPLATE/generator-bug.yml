@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: MIT
+name: Generator bug
+description: sdkgen, one of its checks, or a generated header does something it should not.
+title: "Generator bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A wrong name, size or offset in a header is a generator bug too: say which class and
+        member. Do not paste game code bytes or assets.
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build
+      description: >-
+        The exe the command read. sdkgen identifies each exe by its SHA-256 and refuses an unknown
+        file.
+      options:
+        - steam-1.21
+        - gog-1.21
+        - both
+        - none (committed data/ only, as in python -m sdkgen headers)
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: SoWSDK commit
+      description: The output of git rev-parse --short HEAD.
+      placeholder: 15029b7
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: python -m sdkgen all
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What should have happened, and how you know.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: Got
+      description: The output, or the part of a header that is wrong.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: >-
+        Python and capstone versions, and the Visual Studio version if the compile check is
+        involved.
+      placeholder: Python 3.14.8, capstone 5.0.7, Visual Studio 2022 17.14
+  - type: checkboxes
+    id: no-game-content
+    attributes:
+      label: No game content
+      options:
+        - label: This issue contains no game code bytes and no game assets.
+          required: true

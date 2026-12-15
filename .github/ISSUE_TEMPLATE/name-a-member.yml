@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: MIT
+name: Name a member
+description: Propose a name for an offset in a class, with the Lua bindings that prove it.
+title: "Name a member: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A name becomes C++ only with proof: Lua bindings whose `self` is the class or a subclass, and
+        that touch the member's bytes. The generator re-checks every proof against the exe
+        (CONTRIBUTING.md). If you can, open a pull request that adds the entry to
+        `facts/members.json` instead.
+
+        Do not paste game code bytes or assets. Names, offsets, addresses and what a method does
+        are fine.
+  - type: input
+    id: class
+    attributes:
+      label: Class
+      description: >-
+        The class that owns the bytes: from its parent's size up to its own size. The generator
+        refuses a member that lies in another class's bytes.
+      placeholder: CCharacter
+    validations:
+      required: true
+  - type: input
+    id: offset
+    attributes:
+      label: Offset
+      description: Hexadecimal, from the start of the object.
+      placeholder: "0x26A8"
+    validations:
+      required: true
+  - type: input
+    id: type
+    attributes:
+      label: Type
+      description: >-
+        One of int8, uint8, int16, uint16, int32, uint32, int64, uint64, float, double, bool, ptr,
+        ptr:<Class>, LTVector, LTRotation, or an array such as float[3].
+      placeholder: ptr
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: >-
+        LithTech style: m_ and a type prefix (p pointer, f float, n integer, b flag, v LTVector,
+        r LTRotation), then the name in PascalCase.
+      placeholder: m_pCombat
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof bindings
+      description: >-
+        One lua:Class.Member per line. Find them in data/steam-1.21/bindings.json, or in the comment
+        beside the padding in the class's header.
+      placeholder: |
+        lua:CCharacter.GetHealth
+        lua:CCharacter.IsDead
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: >-
+        What each binding does with the member (reads or writes it, as what type), and why that
+        gives this name. Cite addresses as Steam 1.21 RVAs.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: >-
+        MEASURED: read and proven by the bindings above. IN-GAME CONFIRMED: seen working in the
+        game. Only these two become C++ members; LEAD and GUESS are written as comments.
+      options:
+        - MEASURED
+        - IN-GAME CONFIRMED
+        - LEAD
+        - GUESS
+    validations:
+      required: true
+  - type: checkboxes
+    id: builds
+    attributes:
+      label: Builds checked
+      options:
+        - label: Steam 1.21
+        - label: GOG 1.21
+  - type: checkboxes
+    id: no-game-content
+    attributes:
+      label: No game content
+      options:
+        - label: This issue contains no game code bytes and no game assets.
+          required: true

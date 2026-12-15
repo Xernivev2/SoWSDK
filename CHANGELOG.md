@@ -16,6 +16,8 @@ No change to the headers.
   only for a mutant that names the exe it needs, where that exe is missing) and from a broken
   test run. Seven new mutants cover these checks: 14 in all.
 - `requirements.txt` pins capstone 5.0.7 and pytest 9.2.0.
+- Issue forms for naming a member and for reporting a generator bug, and a pull request
+  checklist that follows the roadmap's working protocol.
 
 ## 0.1.0 (2026-12-14)
 

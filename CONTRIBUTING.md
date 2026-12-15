@@ -11,6 +11,10 @@ are about evidence.
 3. Run `python -m sdkgen headers` and `python -m pytest`. The generator re-checks every proof
    against the exe and refuses a member outside its class's bytes, overlapping another, or
    misaligned.
+4. Commit the regenerated `include/` and `data/` with the entry: CI regenerates them and fails on
+   any difference.
+
+Not ready for a pull request? Open a "Name a member" issue: it asks for the same fields.
 
 Use LithTech naming: `m_` and a type prefix (`p` pointer, `f` float, `n` integer, `b` flag,
 `v` LTVector, `r` LTRotation), then the name in PascalCase.

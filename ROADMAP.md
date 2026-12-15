@@ -15,7 +15,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
 | Tests | 94 passing (16 read the Steam exe, so CI skips them); 14 / 14 mutants killed |
-| Continuous integration | Built and replayed locally; not yet run on GitHub (item 0.1) |
+| Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Working protocol (every item)
 
@@ -37,7 +37,7 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
 
 ## Milestone 0: project hygiene (0.1.x)
 
-### 0.1 Continuous integration (IN PROGRESS: built 2026-12-14, waiting for the first push)
+### 0.1 Continuous integration (IN PROGRESS: green on `main` 2026-12-14; the pull-request run is left)
 
 - **Goal:** every push and pull request runs the checks that do not need the game.
 - **Built:** `.github/workflows/ci.yml`, on `windows-latest` (it has MSVC) with Python 3.10 (the
@@ -67,8 +67,17 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
 - **Controls seen failing** on the replay: a hand-broken header (CCharacter's size), a stale
   header, a hand-edited `derived.md` (step 2); a new unlisted skip, an exe test taken off the
   list, a listed test renamed, a failing test (step 4); a `needs` mark removed (step 5).
-- **Left to close it** (each needs a push, which waits for the user): green on `main`, and a pull
-  request with a hand-broken header turning it red, with that run's link recorded here.
+- **Seen on GitHub (2026-12-14).** Green on `main` at `15029b7`, both jobs and every step
+  (Python 3.14 in 52 seconds, 3.10 in 1 minute 55 seconds):
+  https://github.com/Xernivev2/SoWSDK/actions/runs/49459361431. Red on the push of branch
+  `ci-control/broken-header` (`2c9e84e`, CCharacter's size assertion changed by hand): both jobs
+  fail at "Generated files are what the generator makes" with that step's error annotation, and
+  the later steps are skipped: https://github.com/Xernivev2/SoWSDK/actions/runs/49459936309.
+  Job logs need admin rights to read, so the counts above are known from the exit codes: on a
+  runner without `local.json`, `check_skips.py` passes only when exactly the 16 listed tests skip,
+  and the mutation check only with 11 killed and the 3 Steam-exe mutants not run.
+- **Left to close it:** the same red on a pull request from that branch. Open it, record its run
+  link here, then close it unmerged and delete the branch.
 
 ### 0.2 Releases (TODO)
 
@@ -77,11 +86,14 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
   a patch for fixes. Renaming or removing a member or virtual is a breaking change: say so in the
   changelog.
 
-### 0.3 Contribution intake (TODO)
+### 0.3 Contribution intake (DONE 2026-12-14)
 
-- Issue templates: "Name a member" (class, offset, type, proof bindings) and "Generator bug"
-  (build, command, expected vs got).
-- A pull request template with the protocol checklist above.
+- Issue forms in `.github/ISSUE_TEMPLATE/`: "Name a member" (class, offset, type, name, proof
+  bindings, evidence, status, builds checked) and "Generator bug" (build, commit, command,
+  expected, got, environment). Both ask the reporter to confirm the issue holds no game code or
+  assets. Validated against the SchemaStore issue-forms schema: 0 errors, and a copy with one
+  field's label removed is rejected.
+- `.github/pull_request_template.md`: the working protocol above as a checklist.
 
 ---
 
