@@ -64,3 +64,10 @@ def test_controls_catch_a_wrong_result_count(steam_table, steam_vtables, steam_b
     bad[0]["handler_returns"] = [0]
     ctl = _binding_controls(steam_table, steam_vtables, bad)
     assert ctl["results_mismatched"] == ["CCharacter:GetHealth declares 1, returns [0]"]
+
+
+def test_branch_prefixes_end_blocks(steam_table):
+    """MSVC's CRT writes `bnd jne` and `bnd ret`. The decoder reaches __security_check_cookie
+    (0x8C3D50) on both builds; a block must end at its first branch, not run on past its return."""
+    reader = BindingReader(steam_table)
+    assert [i.mnemonic for i in reader._block(0x8C3D50)] == ["cmp", "bnd jne"]

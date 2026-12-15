@@ -43,7 +43,7 @@ from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from .classdefs import ClassTable
-from .vtables import _norm
+from .vtables import _norm, mnemonic
 
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{1,63}$")
 MIN_HELPER_SITES = 25
@@ -127,7 +127,7 @@ class BindingReader:
                 progressed = True
                 out.append(insn)
                 pos = insn.address - self.pe.image_base + insn.size
-                m = insn.mnemonic
+                m = mnemonic(insn)
                 if m in ("ret", "int3", "ud2") or m.startswith("j"):
                     stop = True
                     break
@@ -156,7 +156,7 @@ class BindingReader:
         imm: Dict[str, int] = {}
         for insn in self.md.disasm(code, base + begin):
             a = insn.address - base
-            m, ops = insn.mnemonic, insn.operands
+            m, ops = mnemonic(insn), insn.operands
             if a == site:
                 break
             if m == "call":
@@ -279,14 +279,14 @@ class BindingReader:
                 n += 1
                 a = insn.address - base
                 ops = insn.operands
-                if insn.mnemonic == "lea" and len(ops) == 2 and ops[1].type == X86_OP_MEM \
+                m = mnemonic(insn)
+                if m == "lea" and len(ops) == 2 and ops[1].type == X86_OP_MEM \
                         and ops[1].mem.base == X86_REG_RIP:
                     rec = self.table.by_rva.get(a + insn.size + ops[1].mem.disp)
                     if rec is not None:
                         found.append(rec.name)
-                if insn.mnemonic == "call" and ops and ops[0].type == X86_OP_IMM:
+                if m == "call" and ops and ops[0].type == X86_OP_IMM:
                     callees.append(ops[0].imm - base)
-                m = insn.mnemonic
                 if m.startswith("j") and ops and ops[0].type == X86_OP_IMM:
                     t = ops[0].imm - base
                     if m == "jmp" and t in self.entries and t != fn:
@@ -330,7 +330,7 @@ class BindingReader:
                 n += 1
                 a = insn.address - base
                 nxt = a + insn.size
-                m, ops = insn.mnemonic, insn.operands
+                m, ops = mnemonic(insn), insn.operands
                 if m in ("ret", "int3", "ud2"):
                     break
                 if m == "call" or m == "jmp":
@@ -457,7 +457,7 @@ class BindingReader:
                 n += 1
                 a = insn.address - base
                 nxt = a + insn.size
-                m, ops = insn.mnemonic, insn.operands
+                m, ops = mnemonic(insn), insn.operands
                 if m in ("ret", "int3", "ud2"):
                     if m == "ret" and fetches is not None:
                         b.returns.add(st.get("_eax", -1))     # -1: not a constant

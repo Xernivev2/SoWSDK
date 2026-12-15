@@ -33,6 +33,9 @@ Checks and tooling:
   helpers that 5 or more handlers call are classified (4 fetch, 35 cast, 1 push, 1 stack), with
   the C type and register of each fetched value. Steam and GOG agree on every handler's calls.
   Five new mutants: 21 in all.
+- The binding and vtable readers read `bnd`-prefixed branches and returns (MSVC's
+  `__security_check_cookie` and `__chkstk`) as branches and returns. A full scan of both builds
+  changed no generated file. One new mutant: 22 in all.
 
 ## 0.1.0 (2026-12-14)
 

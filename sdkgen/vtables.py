@@ -63,6 +63,20 @@ def _norm(name: Optional[str]) -> Optional[str]:
     return _ALIAS.get(name, name) if name else None
 
 
+def mnemonic(insn) -> str:
+    """The mnemonic without a branch prefix, so `bnd jne` is a `jne` and `bnd ret` a `ret`.
+
+    MSVC's CRT writes them: __security_check_cookie and __chkstk, which the
+    binding reader reaches on both builds. A reader that tests the raw
+    mnemonic walks straight past their branches and returns.
+    """
+    m = insn.mnemonic
+    for p in ("bnd ", "notrack "):
+        if m.startswith(p):
+            m = m[len(p):]
+    return m
+
+
 @dataclass
 class VTable:
     rva: Optional[int] = None
@@ -96,7 +110,7 @@ class VTableReader:
                 progressed = True
                 out.append(insn)
                 pos = insn.address - pe.image_base + insn.size
-                if insn.mnemonic in ("ret", "int3", "ud2", "jmp") or len(out) >= MAX_INSNS:
+                if mnemonic(insn) in ("ret", "int3", "ud2", "jmp") or len(out) >= MAX_INSNS:
                     return out
             if not progressed:
                 break
@@ -109,7 +123,7 @@ class VTableReader:
         stores: List[int] = []
         calls: List[int] = []
         for insn in self._linear(fn_rva):
-            m, ops = insn.mnemonic, insn.operands
+            m, ops = mnemonic(insn), insn.operands
             if m == "lea" and len(ops) == 2 and ops[1].type == X86_OP_MEM \
                     and ops[1].mem.base == X86_REG_RIP and ops[1].mem.index == 0:
                 dst = _norm(insn.reg_name(ops[0].reg))

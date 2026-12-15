@@ -15,7 +15,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 110 passing (25 read the Steam exe, so CI skips them); 21 / 21 mutants killed |
+| Tests | 112 passing (27 read the Steam exe, so CI skips them); 22 / 22 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Working protocol (every item)
@@ -388,10 +388,12 @@ CONFIRMED on Steam and GOG; CI green; documentation complete.
 - **`git diff` misses files.** It ignores untracked files and cannot see a stale generated file
   the generator no longer writes. Delete the generated folder, regenerate, then read
   `git status --porcelain --untracked-files=all`.
-- **Branch prefixes.** MSVC's CRT writes `bnd jne` and `bnd ret` (`__security_check_cookie`). A
-  reader that tests `mnemonic == "ret"` or `startswith("j")` walks straight past them; the helper
-  reader strips the prefix. `BindingReader._block` still has this gap (LEAD: no binding is known
-  to be affected; fixing it must come with a check of what changes in `bindings.json`).
+- **Branch prefixes.** MSVC's CRT writes `bnd jne`, `bnd jae` and `bnd ret`
+  (`__security_check_cookie`, `__chkstk`). A reader that tests `mnemonic == "ret"` or
+  `startswith("j")` walks straight past them. Every reader now strips the prefix
+  (`vtables.mnemonic`). Measured 2026-12-15 before the fix: the binding reader decoded such
+  instructions in exactly those two functions on each build, the vtable reader in none; after it,
+  a full scan of both builds changed no byte of `data/` or `include/`.
 - **Windows tooling.** PowerShell 5.1 writes a byte-order mark (`facts.load` accepts one). Git's
   `core.autocrlf` is overridden by `.gitattributes` (LF). `vcvars64.bat` prints a harmless
   "'vswhere.exe' is not recognized" line. Pass commit messages from a file, not a PowerShell string.

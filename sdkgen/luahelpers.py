@@ -44,6 +44,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from .vtables import _norm
+from .vtables import mnemonic as _mn
 
 TOP = 0x48          # [L + TOP] is the stack top
 SLOT = 0x10         # one stack slot
@@ -56,15 +57,6 @@ _PARAMS = ("rcx", "rdx", "r8", "r9", "xmm0", "xmm1", "xmm2", "xmm3")
 _BYTE = {"rdx": "dl", "r8": "r8b", "r9": "r9b", "rcx": "cl"}
 _DWORD = {"rdx": "edx", "r8": "r8d", "r9": "r9d", "rcx": "ecx"}
 _ZERO_KINDS = ("zero",)
-
-
-def _mn(insn) -> str:
-    """The mnemonic without a branch prefix: MSVC's CRT uses `bnd jne` and `bnd ret`."""
-    m = insn.mnemonic
-    for p in ("bnd ", "notrack "):
-        if m.startswith(p):
-            m = m[len(p):]
-    return m
 
 
 def _fastfail(insn) -> bool:
@@ -139,8 +131,7 @@ class HelperReader:
     def _block(self, rva: int) -> list:
         """Instructions from `rva` to the first control transfer (inclusive).
 
-        BindingReader._block does not treat `bnd jne` or `bnd ret` as transfers,
-        so this reader keeps its own.
+        Unlike BindingReader._block it also stops at __fastfail (`int 0x29`).
         """
         got = self._blocks.get(rva)
         if got is not None:

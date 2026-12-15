@@ -116,6 +116,9 @@ MUTANTS = [
      "w.calls, w.tops, w.tags, w.values = first(w.calls), first(w.tops), first(w.tags), first(w.values)",
      "pass",
      ["tests/test_luahelpers.py", "-k", "lua_remove"], False, STEAM),
+    ("readers: a bnd-prefixed branch or return is not one", "sdkgen/vtables.py",
+     'for p in ("bnd ", "notrack "):', "for p in ():",
+     ["tests/test_bindings.py", "tests/test_vtables.py", "-k", "prefix"], False, STEAM),
 ]
 
 

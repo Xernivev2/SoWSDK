@@ -47,3 +47,10 @@ def test_child_tables_never_shorter(steam_table, steam_vtables):
             if av.slots:
                 assert len(v.slots) >= len(av.slots), (name, anc.name)
                 break
+
+
+def test_linear_walk_stops_at_a_prefixed_return(steam_table):
+    """__chkstk (0xB39470) returns with `bnd ret`; a walk must stop there, not run into the
+    next function's code."""
+    ins = VTableReader(steam_table.pe)._linear(0xB39470)
+    assert (ins[-1].mnemonic, ins[-1].address - steam_table.pe.image_base) == ("bnd ret", 0xB394BF)

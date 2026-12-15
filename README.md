@@ -102,12 +102,12 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 - **Two builds.** Steam and GOG are decoded independently and must agree on every class and method.
 - **The compiler.** A wrong size or offset fails the build, and a compiled call to each of the 56
   named virtuals must read the engine's table entry for its slot.
-- **Mutation check.** Twenty-one deliberate bugs, one per rule; the tests must catch all twenty-one.
+- **Mutation check.** Twenty-two deliberate bugs, one per rule; the tests must catch all twenty-two.
   A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe
   on Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the
   build comparison must be exactly what the generator writes from `data/`, the headers must
-  compile, the tests must pass, and the mutation check must hold. The 25 tests that read the Steam exe skip there; `tests/exe_tests.txt` names
+  compile, the tests must pass, and the mutation check must hold. The 27 tests that read the Steam exe skip there; `tests/exe_tests.txt` names
   them, and any other skip fails the run.
 
 ## Layout
