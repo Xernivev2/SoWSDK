@@ -56,3 +56,36 @@ CAnimatedExtra, GameModeChangeTrigger
 | CONTROL: fields outside their self class | 0 of 1915 |
 | CONTROL: slots outside their self table | 0 of 107 |
 | CONTROL: handlers returning other than their declared result count | 0 of 943 |
+
+## Lua helpers (lua_helpers.json)
+
+Every helper at least 5 handlers call is classified from its own code; 254 helpers called by fewer are listed with their use counts.
+
+| What | Value |
+| --- | --- |
+| Type names, by tag (read from the exe) | -1 no value, 0 nil, 1 boolean, 2 userdata, 3 number, 4 string, 5 table, 6 function, 7 userdata, 8 thread, 9 function, 10 function, 11 ui64, 12 struct |
+| Type-error function | 0x1d25748 |
+| Helpers by kind | cast 35, fetch 4, push 1, stack 1, unclassified 9 |
+
+| Helper | Handlers | Kind | Tag | Lua type | C type | Register |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0x5674b0 | 479 | stack | - | - | - | - |
+| 0x2303d4 | 206 | fetch | 1 | boolean | bool | al |
+| 0x11917b8 | 138 | push | 1 | boolean | bool | dl |
+| 0x22ecdc | 66 | fetch | 3 | number | int32 | eax |
+| 0x73dbb4 | 66 | fetch | 3 | number | float | xmm0 |
+| 0x434750 | 52 | fetch | 4 | string | const char* | rax |
+
+Casts (35): the object in rax, or null. 0x55406c GameBase (tag 7); 0x22ec30 CCharacter; 0x22f234 NPC; 0x1b91630 Quest; 0x554ef0 QuestRelay; 0x5c5284 AISpawnerAmbientSet; 0x784b24 CPlayerObj; 0x7ab2b0 CCharacter (tag 7); 0x2205e0 GameBase; 0x640050 AINodeBattle; 0x75e720 KeyFramer; 0x75dcd8 NavMarker; 0x4caf24 AINodeAbstract; 0x7af248 ScriptTimer; 0x4b7ee4 TriggerSpatialBase; 0x554f70 NPC (tag 7); 0x1b91090 CClientCinematicModel; 0x1b910bc CClientKeyframer; 0x7b7224 AISpawnVolume; 0x1b91350 InventoryItemUI; 0x73d9d4 DynamicObjectGroupBrush; 0x74bd78 SpecialFXSeq; 0x1b910e8 Camera; 0x1b90dd0 AINodeAttract; 0x1b91508 MobController; 0x23029c AISpawnerAmbientBase; 0x6d2a3c Prop; 0x1b911c4 CombatProp; 0x54af18 Group; 0x7a9f60 AINodeSet; 0x7b2c78 SeeingStone; 0x1b91064 AvianMarker; 0x1b9137c LightBase; 0x1b91484 LookAtTrigger; 0x1b916e0 ScenarioOverrideVolume
+
+Unclassified (9):
+
+- 0x434660 (397 handlers): does not change the stack top itself; passes the Lua state in rdx to 0x434b10
+- 0x553a88 (129 handlers): stores to the stack top at 2 place(s) (-16, -16), with 18 call(s) and 0 tag store(s); passes the Lua state in rcx to 0x11914a4, 0x1191518, 0x1191520, 0x1191530, 0x11917d8, 0x11917e0, 0x432c58, 0x432e14, 0x43324c, 0x553c0c, 0x553cf4
+- 0x1c8112c (125 handlers): does not change the stack top itself; passes the Lua state in rcx to 0x11985c8, 0x4344dc, 0x434750
+- 0x230338 (124 handlers): does not change the stack top itself; passes the Lua state in rcx to 0x2303d4, 0x230af4, 0x4344dc, 0x434750
+- 0x22fb30 (60 handlers): does not change the stack top itself; passes the Lua state in rdx to 0x4347b4
+- 0x11982c0 (20 handlers): does not change the stack top itself; passes the Lua state in rdx to 0x4335cc
+- 0x70b9b0 (9 handlers): stores to the stack top at 2 place(s) (-16, -16), with 18 call(s) and 0 tag store(s); passes the Lua state in rcx to 0x11914a4, 0x1191518, 0x1191520, 0x1191530, 0x11917d8, 0x11917e0, 0x432c58, 0x432e14, 0x43324c, 0x553c0c, 0x553cf4
+- 0x1d25584 (7 handlers): does not change the stack top itself; passes the Lua state in rcx to 0x1d25650, 0x1d258f0, 0x1d25a50
+- 0x1d261dc (7 handlers): does not change the stack top itself; passes the Lua state in rcx to 0x1d26200

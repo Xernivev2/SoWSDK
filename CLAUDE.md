@@ -52,5 +52,8 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   `rcx` after a call, so the reader drops only `rax` at calls.
 - Lua handlers: `r8d` = argument count (self included), `r9d` = result count, the handler returns
   the result count; arguments are popped from the top, so `self` is the LAST cast.
+- Lua stack: top at `[L+0x48]`, 16-byte slots (tag dword at +0, `and 0xF` is the type; value at
+  +8). The tag numbers come from the engine's type-name table (`luaL_checktype` reports
+  `names[t + 1]`), never from Lua 5.1. Numbers are float32.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.

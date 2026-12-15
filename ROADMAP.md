@@ -10,11 +10,12 @@ goal, its method, what it produces and the measurable checks that close it.
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
 | Virtual tables with slot counts | 431 of 433 concrete classes; floors for 3 of 10 abstract classes |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
+| Lua helpers classified | 41 of the 50 that 5 or more handlers call: 4 fetch, 35 cast, 1 push, 1 stack (item 1.2) |
 | Virtual functions named | 56, all with unproven signatures; a call to any slot, named or `Unk_`, warns (C4996) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 97 passing (16 read the Steam exe, so CI skips them); 16 / 16 mutants killed |
+| Tests | 110 passing (25 read the Steam exe, so CI skips them); 21 / 21 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Working protocol (every item)
@@ -151,7 +152,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   mutants killed and 3 not run (the three that need the Steam exe). The two new mutants need no
   exe.
 
-### 1.2 Classify the Lua fetch helpers (TODO)
+### 1.2 Classify the Lua fetch helpers (IN PROGRESS: 41 of 50 classified, 2026-12-14)
 
 - **Method:** for each helper a handler calls on the Lua state (`lua_fetches` in `bindings.json`),
   read its body: the type tag it compares and the register it returns in (`al`, `eax`, `xmm0`,
@@ -162,6 +163,32 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   Every helper used by 5 or more handlers is classified; the rest are listed with their use counts.
 - **Checks:** pinned tests for `0x501444` and for the number fetcher; a mutant that swaps two
   classifications; Steam / GOG agreement by handler, not by helper address.
+- **Measured (Steam; GOG the same at its own addresses).**
+  - The Lua stack: the top is `[L+0x48]`; a slot is 16 bytes, a tag dword at +0 (`and 0xF` gives
+    the type) and the value at +8; a pop is `top -= 0x10`.
+  - `luaL_checktype` (`0x564AF0`) compares the slot's type with its argument t and, on a mismatch,
+    passes `names[t + 1]` to the type-error function `0x1D0AD68`. The table `names` (`0x21DAE30`)
+    is the engine's own: -1 no value, 0 nil, 1 boolean, 2 userdata, 3 number, 4 string, 5 table,
+    6 function, 7 userdata, 8 thread, 9 and 10 function, 11 ui64, 12 struct, then a null. Tags 0 to
+    8 are Lua 5.1's; 9 to 12 are HavokScript's.
+  - Numbers are float32: the number core `0x1170D70` reads `movss [slot+8]` for tag 3 and parses
+    tag 4.
+  - Fetchers: `0x501444` boolean to bool in `al` (toboolean, then `setne al`); `0x56C0A8` number to
+    float in `xmm0`; `0x5009B0` number to int32 in `eax` (`cvttss2si`); `0x407B80` string to
+    `const char*` in `rax` (its check reports the name "string", which is `names[4 + 1]`, and
+    `lua_tolstring` returns the string object + 0x14).
+  - Casts (35): each ends in `neg al; sbb rax, rax; and rax, <object>`, so the object or null in
+    `rax`. 4 of them are seen to check tag 7 (userdata) first.
+  - `0x1159618` pushes a boolean from `dl` (tag 1); `0x565800` removes a slot (lua_remove).
+- **Built:** `sdkgen/luahelpers.py`, run by `scan`: a walk of each helper's own code that follows
+  the Lua state, the stack top and the return registers, then the kinds above.
+  `data/<build>/lua_helpers.json`; a section in each `report.md`; the build comparison pairs
+  helper calls by handler: 0 of 1,573 handlers (3,670 calls) differ. Five mutants, all killed.
+- **Left to close it:** 9 helpers whose stack work happens in their callees: the struct fetch
+  `0x407BAC` (397 handlers; reads table fields 1 and 2 as two int32 and looks the pair up through a
+  type descriptor passed in `rdx`), the object pushes `0x4FDF5C` and `0x79FC30`, `0x4FFC8C` and
+  `0x115D200`, the shared implementations `0x1C6624C` and `0x5013A8`, and `0x1D0ABA4`,
+  `0x1D0B7FC`. The named slots' handlers use 3 of them (`0x407BAC`, `0x4FDF5C`, `0x79FC30`).
 
 ### 1.3 Argument flow (TODO)
 
@@ -341,6 +368,10 @@ CONFIRMED on Steam and GOG; CI green; documentation complete.
 - **`git diff` misses files.** It ignores untracked files and cannot see a stale generated file
   the generator no longer writes. Delete the generated folder, regenerate, then read
   `git status --porcelain --untracked-files=all`.
+- **Branch prefixes.** MSVC's CRT writes `bnd jne` and `bnd ret` (`__security_check_cookie`). A
+  reader that tests `mnemonic == "ret"` or `startswith("j")` walks straight past them; the helper
+  reader strips the prefix. `BindingReader._block` still has this gap (LEAD: no binding is known
+  to be affected; fixing it must come with a check of what changes in `bindings.json`).
 - **Windows tooling.** PowerShell 5.1 writes a byte-order mark (`facts.load` accepts one). Git's
   `core.autocrlf` is overridden by `.gitattributes` (LF). `vcvars64.bat` prints a harmless
   "'vswhere.exe' is not recognized" line. Pass commit messages from a file, not a PowerShell string.

@@ -16,8 +16,7 @@ Checks and tooling:
 
 - A compiled call to each of the 56 named virtuals must read the engine's table entry for its slot
   (before: 4 slots probed, 1 of them named). A pinned test records how MSVC orders overloaded
-  virtuals, which is why a name may not repeat along an inheritance line. Two new mutants: 16 in
-  all.
+  virtuals, which is why a name may not repeat along an inheritance line. Two new mutants.
 - Continuous integration (GitHub Actions, Windows with MSVC, Python 3.10 and 3.14): every push and
   pull request regenerates the headers and reports from the committed data and fails if anything
   differs, then runs the compile check, the tests and the mutation check.
@@ -29,6 +28,11 @@ Checks and tooling:
 - `requirements.txt` pins capstone 5.0.7 and pytest 9.2.0.
 - Issue forms for naming a member and for reporting a generator bug, and a pull request
   checklist that follows the roadmap's working protocol.
+- `data/<build>/lua_helpers.json` (roadmap item 1.2, in progress): what the Lua helpers the handlers
+  call do, read from their code. The engine's own type-name table gives the tags; 41 of the 50
+  helpers that 5 or more handlers call are classified (4 fetch, 35 cast, 1 push, 1 stack), with
+  the C type and register of each fetched value. Steam and GOG agree on every handler's calls.
+  Five new mutants: 21 in all.
 
 ## 0.1.0 (2026-12-14)
 

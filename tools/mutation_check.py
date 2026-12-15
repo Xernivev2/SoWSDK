@@ -99,6 +99,23 @@ MUTANTS = [
     ("mutation check: an all-skipped run passes without a missing exe", "tools/mutation_check.py",
      'if outcome == "not run":\n        if missing:', 'if outcome == "not run":\n        if True:',
      ["tests/test_ci_tools.py", "-k", "mutation"], False, None),
+    ("Lua helpers: float and int32 conversions swapped", "sdkgen/luahelpers.py",
+     'if kind == "float":\n        return "float", "xmm0"', 'if kind == "float":\n        return "int32", "eax"',
+     ["tests/test_luahelpers.py", "-k", "c_type"], False, None),
+    ("Lua helpers: type names read without the +1 offset", "sdkgen/luahelpers.py",
+     "i = r8[1] + off", "i = r8[1]",
+     ["tests/test_luahelpers.py", "-k", "fetcher"], False, STEAM),
+    ("Lua helpers: Steam and GOG paired by helper address", "sdkgen/luahelpers.py",
+     'sb = [neutral(hb.get(t)) for t in kb[key]["lua_fetches"]]',
+     'sb = [neutral(hb.get(t)) for t in ka[key]["lua_fetches"]]',
+     ["tests/test_luahelpers.py", "-k", "compare"], False, None),
+    ("Lua helpers: the stack-cookie check clobbers the return value", "sdkgen/luahelpers.py",
+     "if self.cookie_check(fn):\n            return True", "if False:\n            return True",
+     ["tests/test_luahelpers.py", "-k", "string_fetcher"], False, STEAM),
+    ("Lua helpers: a store counted once per path, not once per instruction", "sdkgen/luahelpers.py",
+     "w.calls, w.tops, w.tags, w.values = first(w.calls), first(w.tops), first(w.tags), first(w.values)",
+     "pass",
+     ["tests/test_luahelpers.py", "-k", "lua_remove"], False, STEAM),
 ]
 
 

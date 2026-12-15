@@ -1,0 +1,1532 @@
+{
+ "generator": "sdkgen 0.1.0",
+ "build": {
+  "name": "steam-1.21",
+  "label": "Steam, version 1.21 (protected exe)",
+  "sha256": "ED0D95CABB033CD66AAA99D699374881846C3CB03EC345F1123D82D45E0BDAEF",
+  "file_size": 117732784,
+  "image_base": "0x140000000",
+  "pe_timestamp": "0x5b7f5782"
+ },
+ "min_users": 5,
+ "lua_state": {
+  "top": "0x48",
+  "slot_size": 16
+ },
+ "type_names": {
+  "tables": [
+   "0x21dae30"
+  ],
+  "index_offset": 1,
+  "by_tag": {
+   "-1": "no value",
+   "0": "nil",
+   "1": "boolean",
+   "2": "userdata",
+   "3": "number",
+   "4": "string",
+   "5": "table",
+   "6": "function",
+   "7": "userdata",
+   "8": "thread",
+   "9": "function",
+   "10": "function",
+   "11": "ui64",
+   "12": "struct"
+  }
+ },
+ "type_error": [
+  "0x1d0ad68"
+ ],
+ "counts": {
+  "cast": 35,
+  "fetch": 4,
+  "push": 1,
+  "stack": 1,
+  "unclassified": 9
+ },
+ "helpers": [
+  {
+   "helper": "0x565800",
+   "users": 479,
+   "kind": "stack",
+   "slots": -1,
+   "moves_slots": true
+  },
+  {
+   "helper": "0x407bac",
+   "users": 397,
+   "kind": "unclassified",
+   "reason": "does not change the stack top itself; passes the Lua state in rdx to 0x407ff8"
+  },
+  {
+   "helper": "0x501444",
+   "users": 206,
+   "kind": "fetch",
+   "tag": 1,
+   "lua_type": "boolean",
+   "c_type": "bool",
+   "register": "al",
+   "check": "0x564af0",
+   "convert": "0x564f70"
+  },
+  {
+   "helper": "0x4ff6ac",
+   "users": 187,
+   "kind": "cast",
+   "class": "GameBase",
+   "tag": 7,
+   "lua_type": "userdata",
+   "c_type": "GameBase*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x500904",
+   "users": 177,
+   "kind": "cast",
+   "class": "CCharacter",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "CCharacter*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1159618",
+   "users": 138,
+   "kind": "push",
+   "tag": 1,
+   "lua_type": "boolean",
+   "c_type": "bool",
+   "register": "dl"
+  },
+  {
+   "helper": "0x5000e4",
+   "users": 136,
+   "kind": "cast",
+   "class": "NPC",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "NPC*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x4fdf5c",
+   "users": 129,
+   "kind": "unclassified",
+   "reason": "stores to the stack top at 2 place(s) (-16, -16), with 18 call(s) and 0 tag store(s); passes the Lua state in rcx to 0x115930c, 0x1159378, 0x1159380, 0x1159390, 0x1159638, 0x1159640, 0x406178, 0x406334, 0x40676c, 0x4fe0e0, 0x4fe1c8"
+  },
+  {
+   "helper": "0x1c6624c",
+   "users": 125,
+   "kind": "unclassified",
+   "reason": "does not change the stack top itself; passes the Lua state in rcx to 0x115f8bc, 0x4079fc, 0x407b80"
+  },
+  {
+   "helper": "0x5013a8",
+   "users": 124,
+   "kind": "unclassified",
+   "reason": "does not change the stack top itself; passes the Lua state in rcx to 0x4079fc, 0x407b80, 0x501444, 0x501b64"
+  },
+  {
+   "helper": "0x1b730c8",
+   "users": 101,
+   "kind": "cast",
+   "class": "Quest",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "Quest*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x4f987c",
+   "users": 95,
+   "kind": "cast",
+   "class": "QuestRelay",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "QuestRelay*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x5009b0",
+   "users": 66,
+   "kind": "fetch",
+   "tag": 3,
+   "lua_type": "number",
+   "c_type": "int32",
+   "register": "eax",
+   "check": "0x564af0",
+   "convert": "0x5650f0"
+  },
+  {
+   "helper": "0x56c0a8",
+   "users": 66,
+   "kind": "fetch",
+   "tag": 3,
+   "lua_type": "number",
+   "c_type": "float",
+   "register": "xmm0",
+   "check": "0x564af0",
+   "convert": "0x7b6e78"
+  },
+  {
+   "helper": "0x4ffc8c",
+   "users": 60,
+   "kind": "unclassified",
+   "reason": "does not change the stack top itself; passes the Lua state in rdx to 0x407c9c"
+  },
+  {
+   "helper": "0x407b80",
+   "users": 52,
+   "kind": "fetch",
+   "tag": 4,
+   "lua_type": "string",
+   "c_type": "const char*",
+   "register": "rax",
+   "check": "0x5643e4",
+   "convert": "0x564708"
+  },
+  {
+   "helper": "0x5ec498",
+   "users": 41,
+   "kind": "cast",
+   "class": "AISpawnerAmbientSet",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "AISpawnerAmbientSet*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x734c50",
+   "users": 26,
+   "kind": "cast",
+   "class": "CPlayerObj",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "CPlayerObj*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x7b0948",
+   "users": 25,
+   "kind": "cast",
+   "class": "CCharacter",
+   "tag": 7,
+   "lua_type": "userdata",
+   "c_type": "CCharacter*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x115d200",
+   "users": 20,
+   "kind": "unclassified",
+   "reason": "does not change the stack top itself; passes the Lua state in rdx to 0x406aec"
+  },
+  {
+   "helper": "0x403de0",
+   "users": 18,
+   "kind": "cast",
+   "class": "GameBase",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "GameBase*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x4a89d4",
+   "users": 16,
+   "kind": "cast",
+   "class": "AINodeBattle",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "AINodeBattle*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x762990",
+   "users": 15,
+   "kind": "cast",
+   "class": "KeyFramer",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "KeyFramer*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x7619f0",
+   "users": 12,
+   "kind": "cast",
+   "class": "NavMarker",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "NavMarker*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x3593e8",
+   "users": 11,
+   "kind": "cast",
+   "class": "AINodeAbstract",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "AINodeAbstract*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x7b45b8",
+   "users": 11,
+   "kind": "cast",
+   "class": "ScriptTimer",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "ScriptTimer*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x4f98fc",
+   "users": 10,
+   "kind": "cast",
+   "class": "NPC",
+   "tag": 7,
+   "lua_type": "userdata",
+   "c_type": "NPC*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x697824",
+   "users": 10,
+   "kind": "cast",
+   "class": "TriggerSpatialBase",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "TriggerSpatialBase*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72b28",
+   "users": 10,
+   "kind": "cast",
+   "class": "CClientCinematicModel",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "CClientCinematicModel*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72b54",
+   "users": 10,
+   "kind": "cast",
+   "class": "CClientKeyframer",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "CClientKeyframer*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x79fc30",
+   "users": 9,
+   "kind": "unclassified",
+   "reason": "stores to the stack top at 2 place(s) (-16, -16), with 18 call(s) and 0 tag store(s); passes the Lua state in rcx to 0x115930c, 0x1159378, 0x1159380, 0x1159390, 0x1159638, 0x1159640, 0x406178, 0x406334, 0x40676c, 0x4fe0e0, 0x4fe1c8"
+  },
+  {
+   "helper": "0x7bb1c4",
+   "users": 9,
+   "kind": "cast",
+   "class": "AISpawnVolume",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "AISpawnVolume*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72de8",
+   "users": 9,
+   "kind": "cast",
+   "class": "InventoryItemUI",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "InventoryItemUI*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x56c518",
+   "users": 8,
+   "kind": "cast",
+   "class": "DynamicObjectGroupBrush",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "DynamicObjectGroupBrush*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x74f1f8",
+   "users": 8,
+   "kind": "cast",
+   "class": "SpecialFXSeq",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "SpecialFXSeq*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72b80",
+   "users": 8,
+   "kind": "cast",
+   "class": "Camera",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "Camera*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72868",
+   "users": 7,
+   "kind": "cast",
+   "class": "AINodeAttract",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "AINodeAttract*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72fa0",
+   "users": 7,
+   "kind": "cast",
+   "class": "MobController",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "MobController*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1d0aba4",
+   "users": 7,
+   "kind": "unclassified",
+   "reason": "does not change the stack top itself; passes the Lua state in rcx to 0x1d0ac70, 0x1d0af10, 0x1d0b070"
+  },
+  {
+   "helper": "0x1d0b7fc",
+   "users": 7,
+   "kind": "unclassified",
+   "reason": "does not change the stack top itself; passes the Lua state in rcx to 0x1d0b820"
+  },
+  {
+   "helper": "0x501308",
+   "users": 6,
+   "kind": "cast",
+   "class": "AISpawnerAmbientBase",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "AISpawnerAmbientBase*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x6d3acc",
+   "users": 6,
+   "kind": "cast",
+   "class": "Prop",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "Prop*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72c5c",
+   "users": 6,
+   "kind": "cast",
+   "class": "CombatProp",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "CombatProp*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x4a58f8",
+   "users": 5,
+   "kind": "cast",
+   "class": "Group",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "Group*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x7af430",
+   "users": 5,
+   "kind": "cast",
+   "class": "AINodeSet",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "AINodeSet*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x7b7dd8",
+   "users": 5,
+   "kind": "cast",
+   "class": "SeeingStone",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "SeeingStone*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72afc",
+   "users": 5,
+   "kind": "cast",
+   "class": "AvianMarker",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "AvianMarker*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72e14",
+   "users": 5,
+   "kind": "cast",
+   "class": "LightBase",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "LightBase*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b72f1c",
+   "users": 5,
+   "kind": "cast",
+   "class": "LookAtTrigger",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "LookAtTrigger*",
+   "register": "rax"
+  },
+  {
+   "helper": "0x1b73178",
+   "users": 5,
+   "kind": "cast",
+   "class": "ScenarioOverrideVolume",
+   "tag": null,
+   "lua_type": null,
+   "c_type": "ScenarioOverrideVolume*",
+   "register": "rax"
+  }
+ ],
+ "listed": [
+  {
+   "helper": "0x40945c",
+   "users": 4
+  },
+  {
+   "helper": "0x5acdc8",
+   "users": 4
+  },
+  {
+   "helper": "0x690244",
+   "users": 4
+  },
+  {
+   "helper": "0x696178",
+   "users": 4
+  },
+  {
+   "helper": "0x722504",
+   "users": 4
+  },
+  {
+   "helper": "0x7c52f8",
+   "users": 4
+  },
+  {
+   "helper": "0x1b70f90",
+   "users": 4
+  },
+  {
+   "helper": "0x1b72bd8",
+   "users": 4
+  },
+  {
+   "helper": "0x1b72ce0",
+   "users": 4
+  },
+  {
+   "helper": "0x1b72d90",
+   "users": 4
+  },
+  {
+   "helper": "0x1b7309c",
+   "users": 4
+  },
+  {
+   "helper": "0x1b731fc",
+   "users": 4
+  },
+  {
+   "helper": "0x1b732d8",
+   "users": 4
+  },
+  {
+   "helper": "0x1b73304",
+   "users": 4
+  },
+  {
+   "helper": "0x1b7335c",
+   "users": 4
+  },
+  {
+   "helper": "0x1b73388",
+   "users": 4
+  },
+  {
+   "helper": "0x4093ac",
+   "users": 3
+  },
+  {
+   "helper": "0x4fd368",
+   "users": 3
+  },
+  {
+   "helper": "0x4ff6d0",
+   "users": 3
+  },
+  {
+   "helper": "0x5647b4",
+   "users": 3
+  },
+  {
+   "helper": "0x74e5fc",
+   "users": 3
+  },
+  {
+   "helper": "0x1b7283c",
+   "users": 3
+  },
+  {
+   "helper": "0x1b72918",
+   "users": 3
+  },
+  {
+   "helper": "0x1b72aa4",
+   "users": 3
+  },
+  {
+   "helper": "0x1b72bac",
+   "users": 3
+  },
+  {
+   "helper": "0x1b72c04",
+   "users": 3
+  },
+  {
+   "helper": "0x1b72d38",
+   "users": 3
+  },
+  {
+   "helper": "0x1b72e40",
+   "users": 3
+  },
+  {
+   "helper": "0x1b73018",
+   "users": 3
+  },
+  {
+   "helper": "0x1b73120",
+   "users": 3
+  },
+  {
+   "helper": "0x30f414",
+   "users": 2
+  },
+  {
+   "helper": "0x408300",
+   "users": 2
+  },
+  {
+   "helper": "0x437a9c",
+   "users": 2
+  },
+  {
+   "helper": "0x4a6298",
+   "users": 2
+  },
+  {
+   "helper": "0x4fcdbc",
+   "users": 2
+  },
+  {
+   "helper": "0x626c98",
+   "users": 2
+  },
+  {
+   "helper": "0x744944",
+   "users": 2
+  },
+  {
+   "helper": "0x7cb000",
+   "users": 2
+  },
+  {
+   "helper": "0xf76950",
+   "users": 2
+  },
+  {
+   "helper": "0x188bfa4",
+   "users": 2
+  },
+  {
+   "helper": "0x1b6d8b0",
+   "users": 2
+  },
+  {
+   "helper": "0x1b6d91c",
+   "users": 2
+  },
+  {
+   "helper": "0x1b6d964",
+   "users": 2
+  },
+  {
+   "helper": "0x1b6d988",
+   "users": 2
+  },
+  {
+   "helper": "0x1b6da48",
+   "users": 2
+  },
+  {
+   "helper": "0x1b6de3c",
+   "users": 2
+  },
+  {
+   "helper": "0x1b6e674",
+   "users": 2
+  },
+  {
+   "helper": "0x1b6ed74",
+   "users": 2
+  },
+  {
+   "helper": "0x1b6f5ac",
+   "users": 2
+  },
+  {
+   "helper": "0x1b728ec",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72970",
+   "users": 2
+  },
+  {
+   "helper": "0x1b7299c",
+   "users": 2
+  },
+  {
+   "helper": "0x1b729c8",
+   "users": 2
+  },
+  {
+   "helper": "0x1b729f4",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72a4c",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72a78",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72ad0",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72c30",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72d0c",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72ec4",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72f48",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72f74",
+   "users": 2
+  },
+  {
+   "helper": "0x1b72fcc",
+   "users": 2
+  },
+  {
+   "helper": "0x1b73070",
+   "users": 2
+  },
+  {
+   "helper": "0x1b7314c",
+   "users": 2
+  },
+  {
+   "helper": "0x1b731a4",
+   "users": 2
+  },
+  {
+   "helper": "0x1b731d0",
+   "users": 2
+  },
+  {
+   "helper": "0x1b73330",
+   "users": 2
+  },
+  {
+   "helper": "0x1b733b4",
+   "users": 2
+  },
+  {
+   "helper": "0x1b733e0",
+   "users": 2
+  },
+  {
+   "helper": "0x164960",
+   "users": 1
+  },
+  {
+   "helper": "0x2ce274",
+   "users": 1
+  },
+  {
+   "helper": "0x2f9f90",
+   "users": 1
+  },
+  {
+   "helper": "0x360950",
+   "users": 1
+  },
+  {
+   "helper": "0x405ea4",
+   "users": 1
+  },
+  {
+   "helper": "0x4079fc",
+   "users": 1
+  },
+  {
+   "helper": "0x4081e4",
+   "users": 1
+  },
+  {
+   "helper": "0x40894c",
+   "users": 1
+  },
+  {
+   "helper": "0x501b64",
+   "users": 1
+  },
+  {
+   "helper": "0x503ef8",
+   "users": 1
+  },
+  {
+   "helper": "0x577718",
+   "users": 1
+  },
+  {
+   "helper": "0x6e8534",
+   "users": 1
+  },
+  {
+   "helper": "0x746cd8",
+   "users": 1
+  },
+  {
+   "helper": "0x7500dc",
+   "users": 1
+  },
+  {
+   "helper": "0x7a0324",
+   "users": 1
+  },
+  {
+   "helper": "0x7a6fc8",
+   "users": 1
+  },
+  {
+   "helper": "0x7e0f38",
+   "users": 1
+  },
+  {
+   "helper": "0xf76bc0",
+   "users": 1
+  },
+  {
+   "helper": "0x1040272",
+   "users": 1
+  },
+  {
+   "helper": "0x114a314",
+   "users": 1
+  },
+  {
+   "helper": "0x11551e4",
+   "users": 1
+  },
+  {
+   "helper": "0x115f99c",
+   "users": 1
+  },
+  {
+   "helper": "0x1770964",
+   "users": 1
+  },
+  {
+   "helper": "0x1787d08",
+   "users": 1
+  },
+  {
+   "helper": "0x188b120",
+   "users": 1
+  },
+  {
+   "helper": "0x1890924",
+   "users": 1
+  },
+  {
+   "helper": "0x19bb34c",
+   "users": 1
+  },
+  {
+   "helper": "0x19bb978",
+   "users": 1
+  },
+  {
+   "helper": "0x19c0014",
+   "users": 1
+  },
+  {
+   "helper": "0x19e1898",
+   "users": 1
+  },
+  {
+   "helper": "0x19e59f8",
+   "users": 1
+  },
+  {
+   "helper": "0x1a50e70",
+   "users": 1
+  },
+  {
+   "helper": "0x1a917c4",
+   "users": 1
+  },
+  {
+   "helper": "0x1a92d54",
+   "users": 1
+  },
+  {
+   "helper": "0x1a92fcc",
+   "users": 1
+  },
+  {
+   "helper": "0x1a93064",
+   "users": 1
+  },
+  {
+   "helper": "0x1a9f7f8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d7bc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d7e0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d804",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d828",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d84c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d870",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d8d4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d8f8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d940",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6d9ac",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6dbcc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6dc68",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6dd04",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6dda0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6dfc0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e05c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e0f8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e194",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e230",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e2cc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e368",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e404",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e4a0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e53c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e5d8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e7f8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e894",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e930",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6e9cc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6ea68",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6eb04",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6eba0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6ec3c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6ecd8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6eef8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6ef94",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f030",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f0cc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f168",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f204",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f2a0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f33c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f3d8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f474",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f510",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f730",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f7cc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f868",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f904",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6f9a0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6fa3c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6fad8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6fb74",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6fc10",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6fcac",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6fd48",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6fde4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6fe80",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6ff1c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b6ffb8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70054",
+   "users": 1
+  },
+  {
+   "helper": "0x1b700f0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b7018c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70228",
+   "users": 1
+  },
+  {
+   "helper": "0x1b702c4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70360",
+   "users": 1
+  },
+  {
+   "helper": "0x1b703fc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70498",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70534",
+   "users": 1
+  },
+  {
+   "helper": "0x1b705d0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b7066c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70708",
+   "users": 1
+  },
+  {
+   "helper": "0x1b707a4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70840",
+   "users": 1
+  },
+  {
+   "helper": "0x1b708dc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70978",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70a14",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70ab0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70b4c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70be8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70c84",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70d20",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70dbc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70e58",
+   "users": 1
+  },
+  {
+   "helper": "0x1b70ef4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71114",
+   "users": 1
+  },
+  {
+   "helper": "0x1b711b0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b7124c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b712e8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71384",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71420",
+   "users": 1
+  },
+  {
+   "helper": "0x1b714bc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71558",
+   "users": 1
+  },
+  {
+   "helper": "0x1b715f4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71690",
+   "users": 1
+  },
+  {
+   "helper": "0x1b7172c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b717c8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71864",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71900",
+   "users": 1
+  },
+  {
+   "helper": "0x1b7199c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71a38",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71ad4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71b70",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71c0c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71ca8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71d44",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71de0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71e7c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71f18",
+   "users": 1
+  },
+  {
+   "helper": "0x1b71fb4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72050",
+   "users": 1
+  },
+  {
+   "helper": "0x1b720ec",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72188",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72224",
+   "users": 1
+  },
+  {
+   "helper": "0x1b722c0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b7235c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b723f8",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72494",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72530",
+   "users": 1
+  },
+  {
+   "helper": "0x1b725cc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72668",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72704",
+   "users": 1
+  },
+  {
+   "helper": "0x1b727a0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72894",
+   "users": 1
+  },
+  {
+   "helper": "0x1b728c0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72944",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72a20",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72c88",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72cb4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72d64",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72dbc",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72e6c",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72e98",
+   "users": 1
+  },
+  {
+   "helper": "0x1b72ef0",
+   "users": 1
+  },
+  {
+   "helper": "0x1b73044",
+   "users": 1
+  },
+  {
+   "helper": "0x1b730f4",
+   "users": 1
+  },
+  {
+   "helper": "0x1b73228",
+   "users": 1
+  },
+  {
+   "helper": "0x1b73254",
+   "users": 1
+  },
+  {
+   "helper": "0x1b73280",
+   "users": 1
+  },
+  {
+   "helper": "0x1b732ac",
+   "users": 1
+  },
+  {
+   "helper": "0x1d78e94",
+   "users": 1
+  },
+  {
+   "helper": "0x1d86cb0",
+   "users": 1
+  },
+  {
+   "helper": "0x1d86d50",
+   "users": 1
+  },
+  {
+   "helper": "0x1d86df8",
+   "users": 1
+  },
+  {
+   "helper": "0x1d86e80",
+   "users": 1
+  },
+  {
+   "helper": "0x1d87390",
+   "users": 1
+  },
+  {
+   "helper": "0x1d873a4",
+   "users": 1
+  }
+ ]
+}

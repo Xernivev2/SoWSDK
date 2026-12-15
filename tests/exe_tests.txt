@@ -20,3 +20,12 @@ steam-1.21    tests/test_vtables.py::test_characters_stop_at_their_second_table
 steam-1.21    tests/test_vtables.py::test_coverage
 steam-1.21    tests/test_vtables.py::test_register_kept_across_call
 steam-1.21    tests/test_vtables.py::test_child_tables_never_shorter
+steam-1.21    tests/test_luahelpers.py::test_type_names_are_the_engines_own
+steam-1.21    tests/test_luahelpers.py::test_bool_fetcher
+steam-1.21    tests/test_luahelpers.py::test_number_fetchers
+steam-1.21    tests/test_luahelpers.py::test_string_fetcher
+steam-1.21    tests/test_luahelpers.py::test_cookie_check_keeps_the_return_value
+steam-1.21    tests/test_luahelpers.py::test_casts
+steam-1.21    tests/test_luahelpers.py::test_push_boolean
+steam-1.21    tests/test_luahelpers.py::test_lua_remove_is_a_stack_move
+steam-1.21    tests/test_luahelpers.py::test_every_frequent_helper_is_accounted_for

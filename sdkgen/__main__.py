@@ -44,6 +44,10 @@ def _catalogs() -> Dict[str, Dict]:
         if os.path.isfile(bp):
             with open(bp, encoding="utf-8") as f:
                 cat["bindings"] = json.load(f)["bindings"]
+        hp = os.path.join(os.path.dirname(p), "lua_helpers.json")
+        if os.path.isfile(hp):
+            with open(hp, encoding="utf-8") as f:
+                cat["lua_helpers"] = json.load(f)
         out[cat["build"]["name"]] = cat
     return out
 

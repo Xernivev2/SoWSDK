@@ -16,6 +16,7 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract), from the engine's own class table |
 | Virtual tables: address and slot count | 431 of 433 concrete classes; 3 abstract classes get a proven lower bound |
 | Lua script methods decoded | 1,573 handlers in 142 script classes |
+| Lua helpers classified | 41 of the 50 that 5 or more handlers call: what each fetches or pushes, with its Lua tag, C type and register |
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot |
 | Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs |
 | Steam and GOG agree | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
@@ -101,12 +102,12 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 - **Two builds.** Steam and GOG are decoded independently and must agree on every class and method.
 - **The compiler.** A wrong size or offset fails the build, and a compiled call to each of the 56
   named virtuals must read the engine's table entry for its slot.
-- **Mutation check.** Sixteen deliberate bugs, one per rule; the tests must catch all sixteen.
+- **Mutation check.** Twenty-one deliberate bugs, one per rule; the tests must catch all twenty-one.
   A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe
   on Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the
   build comparison must be exactly what the generator writes from `data/`, the headers must
-  compile, the tests must pass, and the mutation check must hold. The 16 tests that read the Steam exe skip there; `tests/exe_tests.txt` names
+  compile, the tests must pass, and the mutation check must hold. The 25 tests that read the Steam exe skip there; `tests/exe_tests.txt` names
   them, and any other skip fails the run.
 
 ## Layout
@@ -114,7 +115,7 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 ```
 sdkgen/        the generator: pe, classdefs, vtables, bindings, derive, facts, emit_cpp, catalog
 facts/         hand-named members with their proofs (the only hand-edited input)
-data/<build>/  classes.json, bindings.json, report.md, derived.md (every address is here)
+data/<build>/  classes.json, bindings.json, lua_helpers.json, report.md, derived.md (every address is here)
 include/sow/   generated headers: core.hpp, sow.hpp, classes/<Class>.hpp
 tests/         readers pinned to measured values, plus controls that must fail
 tools/         mutation_check.py, check_skips.py

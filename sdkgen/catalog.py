@@ -18,6 +18,7 @@ from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
 from .guard import checked_output
+from .luahelpers import classify_helpers, compare_by_handler
 from .pe import PEImage
 from .vtables import read_vtables
 
@@ -107,6 +108,7 @@ def scan_build(build: str, exe: str) -> Dict:
     bindings = sorted((BindingReader.to_json(b) for b in raw_bindings),
                       key=lambda b: (b["class"], b["member"]))
     controls = _binding_controls(table, vts, bindings)
+    helpers = classify_helpers(reader, bindings)
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
@@ -144,6 +146,7 @@ def scan_build(build: str, exe: str) -> Dict:
         },
         "classes": classes,
         "bindings": bindings,
+        "lua_helpers": helpers,
     }
 
 
@@ -170,7 +173,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k != "bindings"}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -179,6 +182,12 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
         json.dump({"generator": cat["generator"], "build": cat["build"],
                    "bindings": cat["bindings"]}, f, indent=1)
         f.write("\n")
+    if "lua_helpers" in cat:
+        hpath = checked_output(os.path.join(folder, "lua_helpers.json"))
+        with open(hpath, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"generator": cat["generator"], "build": cat["build"],
+                       **cat["lua_helpers"]}, f, indent=1)
+            f.write("\n")
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
         f.write(report_md(cat))
@@ -244,8 +253,36 @@ def report_md(cat: Dict) -> str:
             f"| CONTROL: handlers returning other than their declared result count | "
             f"{len(ctl['results_mismatched'])} of {ctl['results_checked']} |",
         ]
+    lines += _helpers_md(cat.get("lua_helpers"))
     lines.append("")
     return "\n".join(lines)
+
+
+def _helpers_md(h: Optional[Dict]) -> List[str]:
+    if not h:
+        return []
+    names = ", ".join(f"{k} {v}" for k, v in h["type_names"]["by_tag"].items())
+    lines = ["", "## Lua helpers (lua_helpers.json)", "",
+             f"Every helper at least {h['min_users']} handlers call is classified from its own code; "
+             f"{len(h['listed'])} helpers called by fewer are listed with their use counts.", "",
+             "| What | Value |", "| --- | --- |",
+             f"| Type names, by tag (read from the exe) | {names} |",
+             f"| Type-error function | {', '.join(h['type_error'])} |",
+             f"| Helpers by kind | {', '.join(f'{k} {v}' for k, v in h['counts'].items())} |",
+             "", "| Helper | Handlers | Kind | Tag | Lua type | C type | Register |",
+             "| --- | --- | --- | --- | --- | --- | --- |"]
+    for x in h["helpers"]:
+        if x["kind"] in ("fetch", "push", "stack"):
+            lines.append(f"| {x['helper']} | {x['users']} | {x['kind']} | {x.get('tag', '-')} | "
+                         f"{x.get('lua_type') or '-'} | {x.get('c_type') or '-'} | {x.get('register') or '-'} |")
+    casts = [x for x in h["helpers"] if x["kind"] == "cast"]
+    lines += ["", f"Casts ({len(casts)}): the object in rax, or null. "
+              + "; ".join(f"{x['helper']} {x['class']}" + (f" (tag {x['tag']})" if x.get("tag") is not None else "")
+                          for x in casts)]
+    rest = [x for x in h["helpers"] if x["kind"] == "unclassified"]
+    lines += ["", f"Unclassified ({len(rest)}):", ""]
+    lines += [f"- {x['helper']} ({x['users']} handlers): {x['reason']}" for x in rest]
+    return lines
 
 
 def _neutral(b: Dict) -> Tuple:
@@ -293,6 +330,10 @@ def compare(a: Dict, b: Dict) -> Dict:
         rb = compare_bindings(a, b)
         out["bindings"] = rb
         out["agree"] = out["agree"] and not (rb["differ"] or rb["only_a"] or rb["only_b"])
+        if "lua_helpers" in a and "lua_helpers" in b:
+            rh = compare_by_handler(a, b)
+            out["lua_helpers"] = rh
+            out["agree"] = out["agree"] and not rh["differ"]
     return out
 
 
@@ -314,5 +355,10 @@ def compare_md(r: Dict) -> str:
                   f"| Bindings only in {r['b']} | {len(rb['only_b'])} {', '.join(rb['only_b'][:8])} |",
                   f"| Bindings that decode differently (self, slots, fields, paths, argument counts) | "
                   f"{len(rb['differ'])} of {rb['both']} {', '.join(rb['differ'][:8])} |"]
+    rh = r.get("lua_helpers")
+    if rh:
+        lines += [f"| Lua helper calls classified differently, paired by handler | "
+                  f"{len(rh['differ'])} of {rh['handlers']} handlers ({rh['calls']} calls) "
+                  f"{', '.join(rh['differ'][:8])} |"]
     lines += ["", f"Overall: {'AGREE' if r['agree'] else 'DISAGREE'}", ""]
     return "\n".join(lines)
