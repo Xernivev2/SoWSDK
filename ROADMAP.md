@@ -184,11 +184,24 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   the Lua state, the stack top and the return registers, then the kinds above.
   `data/<build>/lua_helpers.json`; a section in each `report.md`; the build comparison pairs
   helper calls by handler: 0 of 1,573 handlers (3,670 calls) differ. Five mutants, all killed.
-- **Left to close it:** 9 helpers whose stack work happens in their callees: the struct fetch
-  `0x407BAC` (397 handlers; reads table fields 1 and 2 as two int32 and looks the pair up through a
-  type descriptor passed in `rdx`), the object pushes `0x4FDF5C` and `0x79FC30`, `0x4FFC8C` and
-  `0x115D200`, the shared implementations `0x1C6624C` and `0x5013A8`, and `0x1D0ABA4`,
-  `0x1D0B7FC`. The named slots' handlers use 3 of them (`0x407BAC`, `0x4FDF5C`, `0x79FC30`).
+- **Left to close it:** 9 helpers whose stack work happens in their callees. The named slots'
+  handlers use 3 of them (`0x407BAC`, `0x4FDF5C`, `0x79FC30`). Read by hand on Steam, each a LEAD
+  until the reader derives it:
+  - `0x407BAC` (397 handlers), struct fetch: `0x407FF8` fills a pair from the table at slot -1
+    (`0x4092D4` reads fields 1 and 2 as two int32), then `0x1159354` looks the pair up through the
+    type descriptor the handler passes in `rdx` (a global), returning an object pointer in `rax`.
+  - `0x4FDF5C` (129) and `0x79FC30` (9), object pushes: the engine object arrives in `r8`; its
+    ClassDef (`0x274A90`) selects the script class, found through global and registry lookups
+    (`0x406178`, `0x406334`), then set up with `0x115930C`.
+  - `0x4FFC8C` (60) and `0x115D200` (20): pushes through `0x407C9C` and `0x406AEC`, which take the
+    Lua state in `rdx` and use the globals (-10002) and registry (-10000) indexes.
+  - `0x1C6624C` (125) and `0x5013A8` (124): shared method bodies that call fetch helpers themselves
+    (`0x407B80`, `0x501444`).
+  - `0x1D0B7FC` (7): a varargs wrapper around `0x1D0B820`, the shape of `luaL_error`. `0x1D0ABA4`
+    (7): reads the call stack (`0x1D0B070`) and formats a message, the shape of `luaL_argerror`.
+  - **Method for part 2:** the net stack effect across callees (the Lua state followed into `rcx`
+    or `rdx`), the tag stored at the new top, and recognizers for the few Lua API functions on the
+    way (getfield, setfield, settop, the error functions), each with its own test and mutant.
 
 ### 1.3 Argument flow (TODO)
 
