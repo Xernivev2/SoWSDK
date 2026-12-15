@@ -216,7 +216,7 @@ public:
     // +0x2C2C r:i32: Lua NPC:AnimateClear
     uint8 _pad_2C1F[0x41];
 };
-static_assert(sizeof(CCharacter) == 0x2C60, "CCharacter size");
+static_assert(sizeof(CCharacter) == 0x2C68, "CCharacter size");
 static_assert(offsetof(CCharacter, m_nActiveQuest) == 0x20D8, "CCharacter::m_nActiveQuest");
 static_assert(offsetof(CCharacter, m_pInventory) == 0x2348, "CCharacter::m_pInventory");
 static_assert(offsetof(CCharacter, m_bTraitCatalystEnabled) == 0x24FD, "CCharacter::m_bTraitCatalystEnabled");
