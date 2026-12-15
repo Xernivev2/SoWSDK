@@ -71,17 +71,19 @@ Every helper at least 5 handlers call is classified from its own code; 254 helpe
 | Helper | Handlers | Kind | Tag | Lua type | C type | Register | Slots |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0x565800 | 479 | stack | - | - | - | - | -1 |
-| 0x407bac | 397 | fetch (through calls) | - | - | void* | rax | -1 |
+| 0x407bac | 397 | fetch (through calls) | 0, 5, 12 | nil, table or struct | void* | rax | -1 |
 | 0x501444 | 206 | fetch | 1 | boolean | bool | al | -1 |
 | 0x1159618 | 138 | push | 1 | boolean | bool | dl | +1 |
-| 0x4fdf5c | 129 | push (through calls) | - | - | - | - | +1 |
+| 0x4fdf5c | 129 | push (through calls) | 7 | userdata | BaseClass* | r8 | +1 |
 | 0x5009b0 | 66 | fetch | 3 | number | int32 | eax | -1 |
 | 0x56c0a8 | 66 | fetch | 3 | number | float | xmm0 | -1 |
-| 0x4ffc8c | 60 | push (through calls) | - | - | - | - | +1 |
+| 0x4ffc8c | 60 | push (through calls) | 5 | table | void* | rdx | +1 |
 | 0x407b80 | 52 | fetch | 4 | string | const char* | rax | -1 |
-| 0x115d200 | 20 | push (through calls) | - | - | - | - | +1 |
-| 0x79fc30 | 9 | push (through calls) | - | - | - | - | +1 |
-| 0x1d0b7fc | 7 | push (through calls) | - | - | - | - | +1 |
+| 0x115d200 | 20 | push (through calls) | 5, 12 | table or struct | void* | rdx | +1 |
+| 0x79fc30 | 9 | push (through calls) | 7 | userdata | BaseClass* | r8 | +1 |
+| 0x1d0b7fc | 7 | push (through calls) | 4 | string | const char* | rdx | +1 |
+
+Forms read through calls: 0x4fdf5c object (the object in r8, the script class name in rdx; a null object, or one not of that class, gets the class's "None"); 0x4ffc8c record (the record in rdx: fields 1 and 2 as light userdata, metatable WBRecordMT); 0x115d200 list (the container in rdx: a WBLinkedList of the object at element + 32 as GameBase, 40-byte elements); 0x79fc30 object (the object in r8, the script class name in rdx; a null object, or one not of that class, gets the class's "None"); 0x1d0b7fc format (the format in rdx, its values after it)
 
 Casts (35): the object in rax, or null. 0x4ff6ac GameBase (tag 7); 0x500904 CCharacter; 0x5000e4 NPC; 0x1b730c8 Quest; 0x4f987c QuestRelay; 0x5ec498 AISpawnerAmbientSet; 0x734c50 CPlayerObj; 0x7b0948 CCharacter (tag 7); 0x403de0 GameBase; 0x4a89d4 AINodeBattle; 0x762990 KeyFramer; 0x7619f0 NavMarker; 0x3593e8 AINodeAbstract; 0x7b45b8 ScriptTimer; 0x4f98fc NPC (tag 7); 0x697824 TriggerSpatialBase; 0x1b72b28 CClientCinematicModel; 0x1b72b54 CClientKeyframer; 0x7bb1c4 AISpawnVolume; 0x1b72de8 InventoryItemUI; 0x56c518 DynamicObjectGroupBrush; 0x74f1f8 SpecialFXSeq; 0x1b72b80 Camera; 0x1b72868 AINodeAttract; 0x1b72fa0 MobController; 0x501308 AISpawnerAmbientBase; 0x6d3acc Prop; 0x1b72c5c CombatProp; 0x4a58f8 Group; 0x7af430 AINodeSet; 0x7b7dd8 SeeingStone; 0x1b72afc AvianMarker; 0x1b72e14 LightBase; 0x1b72f1c LookAtTrigger; 0x1b73178 ScenarioOverrideVolume
 

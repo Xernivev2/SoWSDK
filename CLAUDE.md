@@ -63,5 +63,8 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   access (a frame buffer in `rcx`, the Lua state in `rdx`) is balanced, and so is the GC hook (GC
   state +0x128; the game's own state sets none). The handler control checks them (0 of 1,538
   off) without applying the handler's own guard; every other call is followed.
+- Lua values through calls (`sdkgen/luaforms.py`): type predicates (functions of (L, index)
+  returning 0 or 1) are run on `sdkgen/emulate.py` once per tag; a fetch accepts the tags of its
+  returning paths; the object, record, list and format pushes are read from their shapes.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.

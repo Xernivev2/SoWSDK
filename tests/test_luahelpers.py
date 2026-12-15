@@ -97,7 +97,7 @@ def test_every_frequent_helper_is_accounted_for(steam_helpers):
 
 
 def test_pushes_through_calls(steam_helpers):
-    """The object pushes push one slot inside a stack guard (0 args, 1 result)."""
+    """Five helpers push exactly one slot across their calls (tests/test_luaforms.py reads what)."""
     by = steam_helpers[1]
     for h in ("0x4fdf5c", "0x79fc30", "0x4ffc8c", "0x115d200", "0x1d0b7fc"):
         assert _pick(by[h], "kind", "slots", "through_calls") == ("push", [1], True), h

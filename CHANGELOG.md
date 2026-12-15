@@ -64,6 +64,17 @@ Checks and tooling:
   against the document's description. 14 new mutants: 47 in all.
 - Correction: `0x1D09138` is the panic report that `luaD_throw` jumps to after the panic function
   at global +0x588; the roadmap called it the panic function.
+- Roadmap item 1.2 is done: every frequent fetch and push has its Lua type and C value
+  (`sdkgen/luaforms.py`). Type predicates run on a small emulator (`sdkgen/emulate.py`); a type
+  gate gives the struct fetch's accepted types (nil, table or struct: a record reference); four
+  push forms read the object pushes (a full userdata of the named script class, or the class's
+  `None`), the record push (a `WBRecordMT` table), the list push (a `WBLinkedList`) and
+  `lua_pushfstring`. New fields in `lua_helpers.json`: `tags`, `form` and the form's details. The
+  build comparison now holds every field of every helper except its address, its counts and its
+  free-text reason. 12 new mutants: 59 in all.
+- Roadmap priorities from community feedback: virtual-function names and arguments first, then
+  member types. New item 1.6 (more virtual-function names); member types move ahead of the
+  address library.
 
 ## 0.1.0 (2026-12-14)
 

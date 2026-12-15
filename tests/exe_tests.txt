@@ -60,3 +60,7 @@ steam-1.21    tests/test_lua_internals.py::test_string_hash[steam-1.21]
 gog-1.21      tests/test_lua_internals.py::test_string_hash[gog-1.21]
 steam-1.21    tests/test_lua_internals.py::test_tolstring_hashes_the_same_way[steam-1.21]
 gog-1.21      tests/test_lua_internals.py::test_tolstring_hashes_the_same_way[gog-1.21]
+steam-1.21    tests/test_luaforms.py::test_engine_predicates
+steam-1.21    tests/test_luaforms.py::test_struct_fetch_accepts_a_record_reference_or_nil
+steam-1.21    tests/test_luaforms.py::test_slots_built_on_the_stack
+steam-1.21    tests/test_luaforms.py::test_push_forms

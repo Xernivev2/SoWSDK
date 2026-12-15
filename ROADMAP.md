@@ -10,15 +10,26 @@ goal, its method, what it produces and the measurable checks that close it.
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
 | Virtual tables with slot counts | 431 of 433 concrete classes; floors for 3 of 10 abstract classes |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
-| Lua helpers classified | all 50 that 5 or more handlers call: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
+| Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,538 handlers determined, 0 off their declared results minus arguments (item 1.2) |
 | Lua internals | `docs/lua-internals.md`: 38 functions on both builds, held to both exes by a test (item 1.2) |
 | Virtual functions named | 56, all with unproven signatures; a call to any slot, named or `Unk_`, warns (C4996) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 156 passing (45 read the Steam exe and 11 the GOG exe, so CI skips them); 47 / 47 mutants killed |
+| Tests | 166 passing (49 read the Steam exe and 11 the GOG exe, so CI skips them); 59 / 59 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
+
+## Priorities
+
+Feedback on the 0.1.0 release (2026-12-15) from Nightswitch, a Shadow of War mod author: work on
+the virtual functions first, their names and their arguments, and on member types after that. The
+roadmap's order follows it:
+
+1. Arguments and returns of the named virtual functions: items 1.3 to 1.5.
+2. More virtual functions named: item 1.6.
+3. Member types: items 3.4 (pointee types) and 3.6 (more naming rules), next after Milestone 1,
+   before the address library (Milestone 2).
 
 ## Working protocol (every item)
 
@@ -161,7 +172,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   mutants killed and 3 not run (the three that need the Steam exe). The two new mutants need no
   exe.
 
-### 1.2 Classify the Lua fetch helpers (IN PROGRESS: all 50 classified; 2 fields open, 2026-12-15)
+### 1.2 Classify the Lua fetch helpers (DONE 2026-12-15)
 
 - **Method:** for each helper a handler calls on the Lua state (`lua_fetches` in `bindings.json`),
   read its body: the type tag it compares and the register it returns in (`al`, `eax`, `xmm0`,
@@ -232,32 +243,54 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     object pushes `0x4FDF5C` and `0x79FC30` push one inside their own guards; `0x4FFC8C`,
     `0x115D200` and `0x1D0B7FC` (the shape of `lua_pushfstring`) push one across their calls. All
     five are kind push, through calls. `0x1D0ABA4` raises on every path.
-- **Built:** `sdkgen/luahelpers.py` and `sdkgen/luastack.py`, run by `scan`.
-  `data/<build>/lua_helpers.json`; a section in each `report.md`; the build comparison pairs
-  helper calls by handler, slot effects included: 0 of 1,573 handlers (3,670 calls) differ.
-  `docs/lua-internals.md`, held to both exes by `tests/test_lua_internals.py`. Thirty mutants
-  for this item, all killed.
-- **Left to close it:** two fields the rule does not read yet. Read by hand on Steam, each a LEAD
-  until the reader derives it:
-  - The struct fetch's Lua type (its effect and C type are derived). In `0x407BAC`, `0x407FF8`
-    fills a pair from the table at slot -1, then `0x1159354` looks the pair up through the type
-    descriptor the handler passes in `rdx` (a global), returning in `rax` a pointer to the matching
-    40-byte record (`0x278540`, a binary search), or null when the descriptor is null or no record
-    matches. The filler `0x4092D4` takes the Lua state in `rdx`. If slot -1 is a table or a struct
-    (`0x1159390`, which jumps to `0x564BE8`: true for tag 5 or 12), it pushes the number 1.0
-    inline (tag 3), calls `lua_gettable(L, -2)` (`0x40894C`), and reads the value with
-    `0x4093AC`, itself a primitive fetch (`checktype(L, -1, 2)`, light userdata, then pop) whose
-    low 32 bits go to `pair + 4`; then the same with 2.0 into `pair + 0`; then it pops the table.
-    If slot -1 is nil (`0x115F904`) the pair is zero and the nil is popped. Otherwise it reports
-    the type error with the slot's own type name (`0x115F8BC`, `0x1D0E190`). The rule does not
-    yet tie those type tests to the argument slot.
-  - What the five pushes through calls push: the value's register and type, which item 1.4
-    reads. `0x4FDF5C` (129 handlers) and `0x79FC30` (9), object pushes: the engine object arrives
-    in `r8`; its ClassDef (`0x274A90`) selects the script class, found through global and registry
-    lookups (`0x406178`, `0x406334`), then set up with `0x115930C`. `0x4FFC8C` (60) and
-    `0x115D200` (20) push through `0x407C9C` and `0x406AEC`, which take the Lua state in `rdx` and
-    use the globals (-10002) and registry (-10000) indexes. `0x1D0B7FC` (7) is a varargs wrapper
-    around `0x1D0B820`.
+  - Fetches and pushes through calls, read to the end (2026-12-15, `sdkgen/luaforms.py`), the
+    same on both builds:
+    - Type predicates: the engine tests a slot's type with functions of (L, index) that return 1
+      or 0: `0x564BE8` (reached through `0x1159390`) is 1 for a table or a struct (tags 5 and 12),
+      `0x5644D4` for nil, `0x564CA8` for a userdata (tags 2 and 7). sdkgen runs each candidate on
+      a small emulator (`sdkgen/emulate.py`) once per tag, and once with no slot at the index.
+      `lua_type` (`0x564B2C`), which returns the tag itself, is not one.
+    - The struct fetch `0x407BAC` (397 handlers) takes a record reference: its filler
+      `0x4092D4` (through `0x407FF8`) reads fields 1 and 2 of a table or a struct, zeroes the pair
+      for nil, and raises a type error for anything else. A type gate follows each path with the
+      tags the argument may still have and keeps those of the paths that return: 0, 5 and 12 (nil,
+      table or struct). It returns in `rax` the descriptor's matching 40-byte record (`0x278540`, a
+      binary search on the dword at +4) or null.
+    - The object pushes `0x4FDF5C` (129), `0x79FC30` (9) and `0x4079FC` (the list's element
+      push), three identical copies: the engine object in `r8`, the script class name in `rdx`.
+      Inside a guard for one result they read the object's ClassDef (`0x274A90`:
+      `[[obj + 0x78]]`) and pass it with the name to `0x4FE1C8` (LEAD: the class match). Then they
+      push the object's script userdata: the cached one (`0x4FE0E0`, a two-level table indexed by
+      the id at `[obj + 0x38]`) when it is a userdata whose wrapper returns this object, else a new
+      full userdata (tag 7: `0xF778A0` through `0x406178`; its payload at +0x20 is a C++ wrapper
+      built by `0x4061A0`), falling back to the class GameBase. A null object, or one the class
+      match refuses, gets the class's field `None` (`GameBase.None` as the fallback; a state that
+      cannot happen faults on a store to address 0).
+    - The record push `0x4FFC8C` (60): a database record in `rdx` (the getters pass
+      `[obj + 0x1C0]`). `0x4FFCB0` writes its pair (`[[rec + 0x18] + 0x50]`, and `[rec + 4]` when
+      bit 1 of `[rec + 1]` is set), then `0x407C9C` pushes the reference already made for that pair,
+      or a new table (lua_createtable, then keys 1.0 and 2.0 set to the pair's halves as light
+      userdata) with the metatable `WBRecordMT`, made on first use with `__tostring` and `__eq`. It
+      is the struct fetch's inverse.
+    - The list push `0x115D200` (20): a container in `rdx` (begin and end pointers, 40-byte
+      elements). `0x406AEC` calls the global `WBLinkedList.New`, requires a table or a struct back
+      (a store to address 0 otherwise), then calls its `Insert` for each element with the object
+      push of `[element + 0x20]` as GameBase.
+    - The format push `0x1D0B7FC` (7) is lua_pushfstring: the format in `rdx`, its values
+      after it. `0x1D0B820` formats into a stack buffer, hashes and interns the text as
+      lua_pushlstring does, and pushes a string (tag 4).
+    - Rules, each with its own test and mutant: a type gate for fetches through calls; tags stored
+      through a stack temporary (`mov dword [tmp], tag`, then a 16-byte copy to the top, as
+      lua_createtable and lua_pushfstring do) count as tag stores; four push forms (object,
+      record, list, format) read from the code's shape. The build comparison now holds every
+      field of every helper except its address, its counts and its free-text reason.
+- **Built:** `sdkgen/luahelpers.py`, `sdkgen/luastack.py`, `sdkgen/luaforms.py` and
+  `sdkgen/emulate.py`, run by `scan`. `data/<build>/lua_helpers.json`; a section in each
+  `report.md`; the build comparison pairs helper calls by handler, every field compared: 0 of
+  1,573 handlers (3,670 calls) differ. `docs/lua-internals.md`, held to both exes by
+  `tests/test_lua_internals.py`. Forty-two mutants for this item, all killed.
+- **Closed:** all 50 helpers that 5 or more handlers call are classified, with the Lua type and
+  the C value of every fetch and push. Nothing is left open in this item.
 
 ### 1.3 Argument flow (TODO)
 
@@ -286,6 +319,17 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   example, `SetVisible(true)` sets `dl = 1` before `call [vt+0xC0]`); Steam / GOG agree on every
   signature; the C4996 test still fails for every slot that keeps the marker; the 1.1 slot probe
   still passes for every named slot with its new parameter list.
+
+### 1.6 Name more virtual functions (TODO)
+
+- **Goal:** more of the 1,022 virtual functions the headers declare get names, each with evidence
+  (56 are named now, each by the one Lua method that calls exactly that slot).
+- **Method:** measure first which evidence reaches more slots: Lua methods that reach a slot
+  through a helper rather than calling it directly, and strings an implementation passes (debug or
+  log names). Each source becomes a rule only once it is measured on both builds.
+- **Checks:** each rule with its own test and mutant; Steam / GOG agree on every name; the 1.1
+  slot probe passes for every new name; the one-name-per-slot rule still holds along every
+  inheritance line.
 
 **Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
 reason in `data/<build>/derived.md`, and the README status table says how many were proven.

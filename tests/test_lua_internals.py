@@ -6,7 +6,7 @@ again, from the helpers the generator classified (data/<build>/lua_helpers.json)
 whole exe holds exactly once, and from the calls that lead on from those; each function is checked
 by what it does. The call routine and the protected runner are taken from the table and checked by
 what they do alone. Every offset in the document's tables is checked in the code that uses it, and
-the string hash runs twice: the exe's own instructions on a small emulator, and the document's
+the string hash runs twice: the exe's own instructions on sdkgen's emulator, and the document's
 description of it. They must agree.
 """
 
@@ -17,8 +17,10 @@ from typing import Dict, List, Optional
 
 import pytest
 from capstone import CS_ARCH_X86, CS_MODE_64, Cs
-from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
+from capstone.x86 import X86_REG_RIP
 
+from sdkgen.emulate import REGS as _REGS
+from sdkgen.emulate import Emu as CPU
 from sdkgen.luahelpers import L_STATE, HelperReader
 from sdkgen.luastack import DEPTH
 from sdkgen.vtables import mnemonic
@@ -667,131 +669,20 @@ def test_guard_frame(exe):
 # -- the string hash ----------------------------------------------------------------------------
 
 
-_REGS: Dict[str, tuple] = {}
-for _full, (_d, _w, _b) in {"rax": ("eax", "ax", "al"), "rbx": ("ebx", "bx", "bl"), "rcx": ("ecx", "cx", "cl"),
-                            "rdx": ("edx", "dx", "dl"), "rsi": ("esi", "si", "sil"), "rdi": ("edi", "di", "dil"),
-                            "rbp": ("ebp", "bp", "bpl"), "rsp": ("esp", "sp", "spl")}.items():
-    _REGS.update({_full: (_full, 8), _d: (_full, 4), _w: (_full, 2), _b: (_full, 1)})
-for _n in range(8, 16):
-    _REGS.update({f"r{_n}": (f"r{_n}", 8), f"r{_n}d": (f"r{_n}", 4), f"r{_n}w": (f"r{_n}", 2),
-                  f"r{_n}b": (f"r{_n}", 1)})
-_JCC = {"je": lambda z, c: z, "jne": lambda z, c: not z, "ja": lambda z, c: not z and not c,
-        "jbe": lambda z, c: z or c, "jae": lambda z, c: not c, "jb": lambda z, c: c}
-
-
-class Emu:
-    """Just enough x86-64 to run lua_pushlstring up to its first call: moves, integer arithmetic,
-    shifts, rotates, compares and branches, on registers and memory. An instruction it does not
-    know, memory it was not given, or a branch on flags it does not keep stops it with an error."""
-
-    L, G, STR, STACK = 0x10000, 0x20000, 0x30000, 0x80000
-
-    def __init__(self, x: Exe, fn: int, text: bytes):
-        self.x, self.pc = x, fn
-        self.reg = {full: 0 for full, size in _REGS.values() if size == 8}
-        self.reg.update(rcx=self.L, rdx=self.STR, r8=len(text), rsp=self.STACK)
-        self.mem: Dict[int, int] = {}
-        self.flags = None                            # (zero, carry) from the last instruction that sets them
-        self.store(self.L + 0x10, 8, self.G)
-        for i, ch in enumerate(text):
-            self.mem[self.STR + i] = ch
-        for a in range(self.STACK - 0x200, self.STACK + 0x80):
-            self.mem.setdefault(a, 0)
-
-    def load(self, a: int, n: int) -> int:
-        assert all(a + i in self.mem for i in range(n)), f"a read of memory not given: {a:#x}"
-        return int.from_bytes(bytes(self.mem[a + i] for i in range(n)), "little")
-
-    def store(self, a: int, n: int, v: int) -> None:
-        for i, ch in enumerate((v & ((1 << 8 * n) - 1)).to_bytes(n, "little")):
-            self.mem[a + i] = ch
-
-    def addr(self, insn, op) -> int:
-        m = op.mem
-        assert m.base != X86_REG_RIP, insn.op_str
-        a = self.reg[_REGS[insn.reg_name(m.base)][0]] if m.base else 0
-        if m.index:
-            a += self.reg[_REGS[insn.reg_name(m.index)][0]] * m.scale
-        return (a + m.disp) & ((1 << 64) - 1)
-
-    def get(self, insn, op) -> int:
-        if op.type == X86_OP_REG:
-            full, size = _REGS[insn.reg_name(op.reg)]
-            return self.reg[full] & ((1 << 8 * size) - 1)
-        if op.type == X86_OP_IMM:
-            return op.imm & ((1 << 8 * op.size) - 1)
-        assert op.type == X86_OP_MEM
-        return self.load(self.addr(insn, op), op.size)
-
-    def put(self, insn, op, v: int) -> None:
-        if op.type == X86_OP_MEM:
-            self.store(self.addr(insn, op), op.size, v)
-            return
-        full, size = _REGS[insn.reg_name(op.reg)]
-        if size >= 4:                                # a 32-bit write clears the upper half
-            self.reg[full] = v & ((1 << 8 * size) - 1)
-        else:
-            mask = (1 << 8 * size) - 1
-            self.reg[full] = (self.reg[full] & ~mask) | (v & mask)
-
-    def run(self) -> int:
-        """The hash lua_pushlstring passes to string interning (its fifth argument, [rsp + 0x20])."""
-        for _ in range(4000):
-            insn = next(self.x.mdd.disasm(self.x.pe.read(self.pc, 16), self.x.base + self.pc))
-            m = mnemonic(insn)
-            if m == "call":
-                return self.load(self.reg["rsp"] + 0x20, 4)
-            self.pc = self.step(insn, m)
-        raise AssertionError("no call")
-
-    def step(self, insn, m: str) -> int:
-        ops, nxt = insn.operands, self.pc + insn.size
-        size = ops[0].size if ops else 0
-        mask = (1 << 8 * size) - 1
-        if m in ("mov", "movzx", "movabs"):
-            self.put(insn, ops[0], self.get(insn, ops[1]))
-        elif m == "lea":
-            self.put(insn, ops[0], self.addr(insn, ops[1]))
-        elif m in ("add", "sub", "cmp", "xor", "and", "or", "test"):
-            a, b = self.get(insn, ops[0]), self.get(insn, ops[1]) & mask
-            v = {"add": a + b, "sub": a - b, "cmp": a - b, "xor": a ^ b, "and": a & b, "or": a | b,
-                 "test": a & b}[m]
-            carry = (v > mask) if m == "add" else (a < b) if m in ("sub", "cmp") else False
-            self.flags = ((v & mask) == 0, carry)
-            if m not in ("cmp", "test"):
-                self.put(insn, ops[0], v & mask)
-        elif m in ("inc", "dec"):
-            v = (self.get(insn, ops[0]) + (1 if m == "inc" else -1)) & mask
-            self.flags = (v == 0, self.flags[1] if self.flags else None)   # the carry is kept
-            self.put(insn, ops[0], v)
-        elif m in ("rol", "ror", "shl", "shr"):
-            a, bits = self.get(insn, ops[0]), 8 * size
-            n = self.get(insn, ops[1]) & (63 if bits == 64 else 31)
-            if m == "rol":
-                v = ((a << n) | (a >> (bits - n))) & mask if n % bits else a
-            elif m == "ror":
-                v = ((a >> n) | (a << (bits - n))) & mask if n % bits else a
-            else:
-                v = (a << n) & mask if m == "shl" else a >> n
-            self.flags = None
-            self.put(insn, ops[0], v)
-        elif m in ("cmovae", "cmovb", "cmova", "cmovbe", "cmove", "cmovne"):
-            assert self.flags is not None and self.flags[1] is not None, insn.op_str
-            take = _JCC["j" + m[4:]](*self.flags)
-            self.put(insn, ops[0], self.get(insn, ops[1 if take else 0]))
-        elif m == "push":
-            self.reg["rsp"] -= 8
-            self.store(self.reg["rsp"], 8, self.get(insn, ops[0]))
-        elif m == "jmp":
-            t = self.x.target(insn)
-            assert t is not None, insn.op_str
-            return t
-        elif m in _JCC:
-            assert self.flags is not None and self.flags[1] is not None, f"{m} on flags not kept"
-            return self.x.target(insn) if _JCC[m](*self.flags) else nxt
-        elif m != "nop":
-            raise AssertionError(f"the emulator does not run `{m} {insn.op_str}`")
-        return nxt
+def _pushlstring_hash(x: Exe, fn: int, text: bytes) -> int:
+    """Run lua_pushlstring up to its first call (string interning) on the emulator and read the
+    hash it passes there (its fifth argument, [rsp + 0x20])."""
+    cpu = CPU(x.pe, x.mdd)
+    state, glob, chars, stack = 0x10000, 0x20000, 0x30000, 0x80000
+    cpu.reg.update(rcx=state, rdx=chars, r8=len(text), rsp=stack)
+    cpu.give(state + 0x10, 8, glob)
+    for i, ch in enumerate(text):
+        cpu.give(chars + i, 1, ch)
+    for a in range(stack - 0x200, stack + 0x80, 8):
+        cpu.give(a, 8, 0)
+    at = cpu.run(fn, stop=lambda insn: mnemonic(insn) == "call")
+    assert at is not None, "no call"
+    return cpu.load(cpu.reg["rsp"] + 0x20, 4)
 
 
 def _rot(v: int, n: int) -> int:
@@ -855,7 +746,7 @@ def test_string_hash(exe):
     """The exe's own lua_pushlstring and the document's description give the same hash."""
     pls = _rows(exe)["`lua_pushlstring`"][0]
     for text in _texts():
-        assert Emu(exe, pls, text).run() == doc_hash(text), (len(text), text[:8])
+        assert _pushlstring_hash(exe, pls, text) == doc_hash(text), (len(text), text[:8])
 
 
 def test_tolstring_hashes_the_same_way(exe):

@@ -58,6 +58,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
+from . import luaforms
 from .luastack import StackEffects, handler_control
 from .vtables import _norm
 from .vtables import mnemonic as _mn
@@ -73,6 +74,7 @@ _PARAMS = ("rcx", "rdx", "r8", "r9", "xmm0", "xmm1", "xmm2", "xmm3")
 _BYTE = {"rdx": "dl", "r8": "r8b", "r9": "r9b", "rcx": "cl"}
 _DWORD = {"rdx": "edx", "r8": "r8d", "r9": "r9d", "rcx": "ecx"}
 _ZERO_KINDS = ("zero",)
+_WHOLE = ("movups", "movaps", "movdqu", "movdqa")    # 16-byte moves: a whole slot
 
 
 def _fastfail(insn) -> bool:
@@ -277,6 +279,30 @@ class HelperReader:
                 w.tags.append((insn.address - self.base, k, v[1]))
             elif d == 8:
                 w.values.append((insn.address - self.base, k, v))
+            return
+        # a slot built on the stack, then copied whole to the top (lua_createtable,
+        # lua_pushfstring): the tag stored into the temporary is the slot's tag
+        frame = (_norm(insn.reg_name(mop.mem.base)) if mop is not None and mop.mem.base
+                 and mop.mem.base != X86_REG_RIP and mop.mem.index == 0 else None)
+        if mop is not None and mem[0] == 0 and len(ops) == 2 and frame in ("rsp", "rbp"):
+            v = self._val(insn, ops[1], st)
+            key = f"_tmp:{frame}:{mop.mem.disp}"
+            if m == "mov" and mop.size == 4 and v and v[0] == "imm":
+                st[key] = v[1]
+            else:
+                st.pop(key, None)
+            self._clobber(insn, st, seq)
+            return
+        if m in _WHOLE and len(ops) == 2 and ops[0].type == X86_OP_REG and frame in ("rsp", "rbp") \
+                and mem == [1]:
+            tag = st.get(f"_tmp:{frame}:{mop.mem.disp}")
+            self._set(st, _norm(insn.reg_name(ops[0].reg)), None if tag is None else ("slot", tag), seq)
+            return
+        if (m in _WHOLE and len(ops) == 2 and mem == [0] and ops[1].type == X86_OP_REG
+                and isinstance(base, tuple) and base[0] == "top" and mop.mem.index == 0 and mop.mem.disp == 0):
+            v = st.get(_norm(insn.reg_name(ops[1].reg)))
+            if v and v[0] == "slot":
+                w.tags.append((insn.address - self.base, base[1], v[1]))
             return
         if m.startswith("rep") or (insn.prefix and insn.prefix[0] in (0xF2, 0xF3) and "movs" in m):
             w.reps += 1
@@ -556,11 +582,20 @@ class HelperReader:
             kind, _reg = self.returns(fn)
             ctype, reg = c_type(kind, None)
             if ctype is not None:
-                return {"kind": "fetch", "tag": None, "lua_type": None, "c_type": ctype,
-                        "register": reg, "through_calls": True}
+                out = {"kind": "fetch", "tag": None, "lua_type": None, "c_type": ctype,
+                       "register": reg, "through_calls": True}
+                tags = luaforms.accepts(self, fn)
+                if tags is not None:
+                    out["tags"] = sorted(tags)
+                    out["lua_type"] = luaforms.lua_type(self, tags)
+                    if len(tags) == 1:
+                        out["tag"] = min(tags)
+                return out
         if self.stack.effect(fn) == frozenset({1}):
-            return {"kind": "push", "tag": None, "lua_type": None, "c_type": None,
-                    "register": None, "through_calls": True}
+            out = {"kind": "push", "tag": None, "lua_type": None, "c_type": None,
+                   "register": None, "through_calls": True}
+            out.update(luaforms.push_form(self, fn) or {})
+            return out
         in_rcx = sorted({f"{t:#x}" for t, _args in on_l if t is not None})
         in_rdx = sorted({f"{t:#x}" for _a, t, _tail, args in w.calls
                          if t is not None and args.get("rdx") == L_STATE})
@@ -663,12 +698,24 @@ def classify_helpers(reader, bindings: List[Dict], min_users: int = MIN_USERS) -
     }
 
 
+# a helper entry's fields that hold addresses or counts of this build alone
+BUILD_SPECIFIC = ("helper", "users", "check", "convert", "fetches", "reason")
+
+
+def _frozen(v):
+    if isinstance(v, dict):
+        return tuple(sorted((k, _frozen(x)) for k, x in v.items()))
+    if isinstance(v, list):
+        return tuple(_frozen(x) for x in v)
+    return v
+
+
 def neutral(entry: Optional[Dict]) -> Tuple:
-    """The parts of a helper's classification that must not depend on the build."""
+    """Every part of a helper's classification that must not depend on the build: all its
+    fields but the BUILD_SPECIFIC ones, so a field added later is compared too."""
     if entry is None:
         return ("listed",)
-    return (entry["kind"], entry.get("tag"), entry.get("lua_type"), entry.get("c_type"),
-            entry.get("register"), entry.get("class"), tuple(entry.get("slots") or ()))
+    return tuple(sorted((k, _frozen(v)) for k, v in entry.items() if k not in BUILD_SPECIFIC))
 
 
 def compare_by_handler(a: Dict, b: Dict) -> Dict:

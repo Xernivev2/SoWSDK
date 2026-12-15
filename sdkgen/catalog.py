@@ -278,12 +278,17 @@ def _helpers_md(h: Optional[Dict]) -> List[str]:
     for x in h["helpers"]:
         if x["kind"] in ("fetch", "push", "stack"):
             tag = x.get("tag")
+            if tag is None and x.get("tags"):
+                tag = ", ".join(str(t) for t in x["tags"])
             slots = x.get("slots")
             lines.append(f"| {x['helper']} | {x['users']} | {x['kind']}"
                          f"{' (through calls)' if x.get('through_calls') else ''} | "
                          f"{'-' if tag is None else tag} | {x.get('lua_type') or '-'} | "
                          f"{x.get('c_type') or '-'} | {x.get('register') or '-'} | "
                          f"{'-' if not slots else ', '.join(f'{v:+d}' for v in slots)} |")
+    forms = [x for x in h["helpers"] if x.get("form")]
+    if forms:
+        lines += ["", "Forms read through calls: " + "; ".join(_form_md(x) for x in forms)]
     casts = [x for x in h["helpers"] if x["kind"] == "cast"]
     lines += ["", f"Casts ({len(casts)}): the object in rax, or null. "
               + "; ".join(f"{x['helper']} {x['class']}" + (f" (tag {x['tag']})" if x.get("tag") is not None else "")
@@ -302,6 +307,24 @@ def _helpers_md(h: Optional[Dict]) -> List[str]:
     lines += ["", f"Unclassified ({len(rest)}):", ""]
     lines += [f"- {x['helper']} ({x['users']} handlers): {x['reason']}" for x in rest]
     return lines
+
+
+def _form_md(x: Dict) -> str:
+    """One helper's form, in words."""
+    f, out = x["form"], f"{x['helper']} {x['form']}"
+    if f == "object":
+        return (f"{out} (the object in {x['register']}, the script class name in {x['class_name']}; "
+                f"a null object, or one not of that class, gets the class's \"{x['otherwise']}\")")
+    if f == "record":
+        mt = f", metatable {x['metatable']}" if x.get("metatable") else ""
+        return f"{out} (the record in {x['register']}: fields 1 and 2 as light userdata{mt})"
+    if f == "list":
+        e = x["element"]
+        return (f"{out} (the container in {x['register']}: a {x['list']} of the object at element + "
+                f"{e['offset']} as {e['class_name']}, {e['stride']}-byte elements)")
+    if f == "format":
+        return f"{out} (the format in {x['register']}, its values after it)"
+    return out
 
 
 def _neutral(b: Dict) -> Tuple:

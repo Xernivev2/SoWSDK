@@ -67,10 +67,15 @@
    "users": 397,
    "kind": "fetch",
    "tag": null,
-   "lua_type": null,
+   "lua_type": "nil, table or struct",
    "c_type": "void*",
    "register": "rax",
    "through_calls": true,
+   "tags": [
+    0,
+    5,
+    12
+   ],
    "slots": [
     -1
    ]
@@ -144,11 +149,14 @@
    "helper": "0x553a88",
    "users": 129,
    "kind": "push",
-   "tag": null,
-   "lua_type": null,
-   "c_type": null,
-   "register": null,
+   "tag": 7,
+   "lua_type": "userdata",
+   "c_type": "BaseClass*",
+   "register": "r8",
    "through_calls": true,
+   "form": "object",
+   "class_name": "rdx",
+   "otherwise": "None",
    "slots": [
     1
    ]
@@ -234,11 +242,13 @@
    "helper": "0x22fb30",
    "users": 60,
    "kind": "push",
-   "tag": null,
-   "lua_type": null,
-   "c_type": null,
-   "register": null,
+   "tag": 5,
+   "lua_type": "table",
+   "c_type": "void*",
+   "register": "rdx",
    "through_calls": true,
+   "form": "record",
+   "metatable": "WBRecordMT",
    "slots": [
     1
    ]
@@ -301,10 +311,21 @@
    "users": 20,
    "kind": "push",
    "tag": null,
-   "lua_type": null,
-   "c_type": null,
-   "register": null,
+   "lua_type": "table or struct",
+   "c_type": "void*",
+   "register": "rdx",
    "through_calls": true,
+   "tags": [
+    5,
+    12
+   ],
+   "form": "list",
+   "list": "WBLinkedList",
+   "element": {
+    "stride": 40,
+    "offset": 32,
+    "class_name": "GameBase"
+   },
    "slots": [
     1
    ]
@@ -443,11 +464,14 @@
    "helper": "0x70b9b0",
    "users": 9,
    "kind": "push",
-   "tag": null,
-   "lua_type": null,
-   "c_type": null,
-   "register": null,
+   "tag": 7,
+   "lua_type": "userdata",
+   "c_type": "BaseClass*",
+   "register": "r8",
    "through_calls": true,
+   "form": "object",
+   "class_name": "rdx",
+   "otherwise": "None",
    "slots": [
     1
    ]
@@ -553,11 +577,12 @@
    "helper": "0x1d261dc",
    "users": 7,
    "kind": "push",
-   "tag": null,
-   "lua_type": null,
-   "c_type": null,
-   "register": null,
+   "tag": 4,
+   "lua_type": "string",
+   "c_type": "const char*",
+   "register": "rdx",
    "through_calls": true,
+   "form": "format",
    "slots": [
     1
    ]

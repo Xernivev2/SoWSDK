@@ -137,6 +137,34 @@ checks what the handler's own code does.
   prints the error message through global +0x5A0 (LEAD: then a traceback) and ends in `int3`, with
   no path to its return. So no error path returns, and MSVC's `int3` after a call marks one.
 
+## What the frequent helpers make and read
+
+`sdkgen/luaforms.py` reads these from the code; `tests/test_luaforms.py` pins them, and
+`data/<build>/lua_helpers.json` gives each helper's address on each build.
+
+- **Type predicates**, functions of (L, index), return 1 or 0: one is 1 for a table or a struct
+  (tags 5 and 12), one for nil, one for a userdata (tags 2 and 7). sdkgen runs each candidate on
+  its emulator (`sdkgen/emulate.py`) once per tag, and once with no slot at the index; `lua_type`,
+  which returns the tag itself, is not one.
+- **A record reference** is a table, or a struct, whose fields 1 and 2 hold a database record's
+  pair as light userdata: `[[record + 0x18] + 0x50]` (0 when `[record + 0x18]` is null), and
+  `[record + 4]` when bit 1 of `[record + 1]` is set (else 0). A new one gets the metatable
+  `WBRecordMT`, made on first use with
+  `__tostring` and `__eq`; one already made for the same pair is pushed again. The struct fetch
+  reads one back: a table or a struct is read, nil gives a zero pair, and anything else raises a
+  type error. It returns the matching 40-byte record of the descriptor the handler passes (keyed by
+  the dword at +4), or null.
+- **A script object** is a full userdata (tag 7) whose payload, at +0x20 of the userdata object, is
+  a C++ wrapper holding the engine object's id (`[object + 0x38]`). A two-level table indexed by
+  that id caches it; a cached value is pushed again when it is a userdata whose wrapper still
+  returns the same engine object. A null engine object, or one the handler's named class does not
+  take (LEAD: the class match), is pushed as the field `None` of that class (or of `GameBase`).
+- **A script list** is what the global `WBLinkedList.New` returns, required to be a table or a
+  struct (anything else faults on a store to address 0); the list push calls its `Insert` with the
+  script object of each element's engine object.
+- **A formatted string** is pushed by `lua_pushfstring`, which formats into a buffer on its stack,
+  then hashes and interns the text as `lua_pushlstring` does.
+
 ## What a static walk cannot settle
 
 Two calls are taken on trust, and `sdkgen/luastack.py` names both as PREMISE:

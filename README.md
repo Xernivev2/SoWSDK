@@ -16,7 +16,7 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract), from the engine's own class table |
 | Virtual tables: address and slot count | 431 of 433 concrete classes; 3 abstract classes get a proven lower bound |
 | Lua script methods decoded | 1,573 handlers in 142 script classes |
-| Lua helpers classified | all 50 that 5 or more handlers call: what each fetches or pushes and how far it moves the Lua stack, with its Lua tag, C type and register where read |
+| Lua helpers classified | all 50 that 5 or more handlers call: what each fetches or pushes and how far it moves the Lua stack, with the Lua type and the C value (type and register) of every fetch and push |
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot |
 | Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs |
 | Steam and GOG agree | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
@@ -106,12 +106,12 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   function it lists again and checks every offset it states in the code that uses it.
 - **The compiler.** A wrong size or offset fails the build, and a compiled call to each of the 56
   named virtuals must read the engine's table entry for its slot.
-- **Mutation check.** Forty-seven deliberate bugs, one per rule; the tests must catch all
-  forty-seven. A mutant whose tests all skip counts as not run, never as caught.
+- **Mutation check.** Fifty-nine deliberate bugs, one per rule; the tests must catch all
+  fifty-nine. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check must hold. The 56 tests that read a game exe skip
+  tests must pass, and the mutation check must hold. The 60 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout
