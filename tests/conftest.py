@@ -8,15 +8,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from sdkgen.builds import identify, local_paths  # noqa: E402
+from sdkgen.builds import find_exe  # noqa: E402
 
 
 def _exe(build: str):
-    path = local_paths().get(build)
-    if not path or not os.path.isfile(path):
-        pytest.skip(f"{build} exe not available (local.json)")
-    if identify(path) != build:
-        pytest.skip(f"{path} is not {build}")
+    """The build's exe, or a skip. A test that can skip must be listed in tests/exe_tests.txt."""
+    path, why = find_exe(build)
+    if path is None:
+        pytest.skip(why)
     return path
 
 

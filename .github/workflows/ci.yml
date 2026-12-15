@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: MIT
+# The checks that need no game exe, on every push and pull request (ROADMAP.md, item 0.1).
+# The exe-dependent tests skip here; tools/check_skips.py fails the job unless the tests
+# that skip are exactly the ones tests/exe_tests.txt lists.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: checks (Python ${{ matrix.python }})
+    # Windows for MSVC: the headers' static_asserts and the slot-offset test need it.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest Python the README promises, and the newest.
+        python: ["3.10", "3.14"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install requirements
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      # Delete the headers first: a header the generator no longer writes must show up
+      # as deleted, not linger as a stale committed file.
+      - name: Generated files are what the generator makes
+        run: |
+          rm -rf include/sow
+          python -m sdkgen headers
+          python -m sdkgen compare
+          changed="$(git status --porcelain --untracked-files=all -- include data)"
+          if [ -n "$changed" ]; then
+            echo "::error::include/ or data/ differs from what python -m sdkgen headers / compare writes from the committed data. Generated files are never edited by hand: regenerate and commit."
+            echo "$changed"
+            git --no-pager diff --stat -- include data
+            git --no-pager diff -- include data | head -n 200 || true
+            exit 1
+          fi
+
+      - name: Headers compile (MSVC /Zs, every static_assert)
+        run: python -m sdkgen check
+
+      - name: Tests, with the skips held to tests/exe_tests.txt
+        run: python tools/check_skips.py
+
+      - name: Mutation check
+        run: python tools/mutation_check.py

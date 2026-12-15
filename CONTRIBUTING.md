@@ -26,6 +26,9 @@ Use LithTech naming: `m_` and a type prefix (`p` pointer, `f` float, `n` integer
 - Every rule needs a test that fails when the rule is broken. Add the rule to
   `tools/mutation_check.py` and confirm its mutant is killed.
 - Steam and GOG must still agree (`python -m sdkgen compare`).
+- CI has no game exe. A test that reads one skips there, so list it in `tests/exe_tests.txt`
+  (`python tools/check_skips.py` fails on any skip the list does not name). Commit the regenerated
+  `include/` and `data/` with the change: CI regenerates them and fails on any difference.
 - Never commit game files, game code bytes or game assets. Addresses, offsets and names are fine.
 
 ## Style

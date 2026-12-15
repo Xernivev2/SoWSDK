@@ -1,0 +1,4 @@
+# What sdkgen and its tests need. CI installs exactly these versions, so a new
+# release of either cannot change a result without a commit that says so.
+capstone==5.0.7
+pytest==9.2.0

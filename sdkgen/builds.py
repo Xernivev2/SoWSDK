@@ -12,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-from typing import Dict, Optional
+from typing import Dict, Optional, Tuple
 
 KNOWN: Dict[str, Dict[str, object]] = {
     "steam-1.21": {
@@ -59,3 +59,18 @@ def local_paths() -> Dict[str, str]:
     with open(p, encoding="utf-8") as f:
         data = json.load(f)
     return {k: v for k, v in data.get("exe", {}).items() if isinstance(v, str)}
+
+
+def find_exe(build: str) -> Tuple[Optional[str], str]:
+    """(path, "") if local.json names a file whose content is `build`, else (None, why not).
+
+    The one answer to "is this build's exe here?": the tests skip on it, and
+    tools/check_skips.py and tools/mutation_check.py decide from it which
+    skips to expect. Every reason names the build.
+    """
+    path = local_paths().get(build)
+    if not path or not os.path.isfile(path):
+        return None, f"{build} exe not available (local.json)"
+    if identify(path) != build:
+        return None, f"{path} is not {build}"
+    return path, ""

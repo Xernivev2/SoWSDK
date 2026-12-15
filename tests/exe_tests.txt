@@ -1,0 +1,22 @@
+# Tests that read a game exe, with the build each needs. Where that exe is missing
+# (no local.json, as in every CI run) they skip. tools/check_skips.py fails when the
+# tests that skip are not exactly these, so add a test here when it starts needing an
+# exe, and take it off when it stops.
+#
+# build       pytest node id
+steam-1.21    tests/test_bindings.py::test_handler_table
+steam-1.21    tests/test_bindings.py::test_get_health
+steam-1.21    tests/test_bindings.py::test_set_visible_is_one_virtual_call
+steam-1.21    tests/test_bindings.py::test_self_is_the_last_cast
+steam-1.21    tests/test_bindings.py::test_controls_hold
+steam-1.21    tests/test_bindings.py::test_controls_catch_a_lost_self
+steam-1.21    tests/test_bindings.py::test_controls_catch_a_wrong_result_count
+steam-1.21    tests/test_classdefs.py::test_character_chain
+steam-1.21    tests/test_classdefs.py::test_table_is_whole
+steam-1.21    tests/test_classdefs.py::test_abstract_classes_need_the_closure
+steam-1.21    tests/test_classdefs.py::test_unknown30_is_4_exactly_on_abstract_classes
+steam-1.21    tests/test_vtables.py::test_known_tables
+steam-1.21    tests/test_vtables.py::test_characters_stop_at_their_second_table
+steam-1.21    tests/test_vtables.py::test_coverage
+steam-1.21    tests/test_vtables.py::test_register_kept_across_call
+steam-1.21    tests/test_vtables.py::test_child_tables_never_shorter

@@ -2,51 +2,144 @@
 """Mutation check: break each rule once in a throwaway copy; its tests must fail.
 
 A test that passes on broken code guards nothing. Each mutant below disables
-or inverts one rule of the generator; the listed tests must fail against it.
-A surviving mutant means a rule has no test that would notice it breaking.
+or inverts one rule; the listed tests must fail against it. A mutant ends in
+one of four outcomes, read from pytest's exit code and its JUnit counts:
+
+- killed: tests failed (exit code 1). The rule is guarded.
+- SURVIVED: the tests ran and passed. Nothing guards the rule.
+- not run: every selected test skipped. Accepted only for a mutant whose
+  `needs` names the build its tests read, on a machine without that exe (CI).
+  Anywhere else it fails: a skip must never read as a kill or a pass.
+- ERROR: pytest did not run the tests (collection error, nothing selected),
+  or the headers could not be regenerated. A broken run proves nothing.
+
+A mutant that names `needs` but is killed without that exe fails as well: its
+tests no longer need the exe, and the stale mark would hide a later skip.
 
     python tools/mutation_check.py
 
 Run it after changing a rule. When a rule's code changes, update its anchor
-here (the script refuses an anchor that does not match exactly once).
+here (the script refuses an anchor that does not match exactly once). The
+anchors into this file itself span a line break, written \\n in MUTANTS, so
+the text of MUTANTS cannot match them a second time.
 """
+
+from __future__ import annotations
 
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
+from typing import Dict, Optional, Set, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
-# (label, file, exact text, replacement, test arguments, regenerate headers first)
+from sdkgen.builds import find_exe  # noqa: E402
+
+STEAM = "steam-1.21"
+
+# (label, file, exact text, replacement, test arguments, regenerate headers first,
+#  build whose exe the tests read or None)
 MUTANTS = [
     ("ABI register rule (forget rcx at calls)", "sdkgen/vtables.py",
      'this.discard("rax")\n                    lea.pop("rax", None)',
      'for r in ("rax", "rcx", "rdx", "r8", "r9", "r10", "r11"):\n'
      '                        this.discard(r)\n'
      '                        lea.pop(r, None)',
-     ["tests/test_vtables.py"], False),
+     ["tests/test_vtables.py"], False, STEAM),
     ("virtual names shifted by one", "sdkgen/emit_cpp.py",
      'virtual void Unk_{i:03X}();{tail}', 'virtual void Unk_{i + 1:03X}();{tail}',
-     ["tests/test_emit_compile.py", "-k", "slot"], True),
+     ["tests/test_emit_compile.py", "-k", "slot"], True, None),
     ("self = first cast instead of last", "sdkgen/bindings.py",
      "at, t = max(casts)", "at, t = min(casts)",
-     ["tests/test_bindings.py"], False),
+     ["tests/test_bindings.py"], False, STEAM),
     ("accessor rule ignores argument/result counts", "sdkgen/derive.py",
      'if (b["lua_args"], b["lua_results"]) != want:', 'if False:',
-     ["tests/test_derive.py"], False),
+     ["tests/test_derive.py"], False, None),
     ("proofs never checked", "sdkgen/facts.py",
      '    errs = []\n    for p in m.get("proof") or []:',
      '    errs = []\n    for p in []:',
-     ["tests/test_facts.py"], False),
+     ["tests/test_facts.py"], False, None),
     ("a name may repeat along an inheritance line", "sdkgen/derive.py",
      "if any(name in used[x] for x in line):", "if False:",
-     ["tests/test_derive.py"], False),
+     ["tests/test_derive.py"], False, None),
     ("returns not compared with the declared result count", "sdkgen/catalog.py",
      'if rets != {b["lua_results"]}:', "if False:",
-     ["tests/test_bindings.py"], False),
+     ["tests/test_bindings.py"], False, STEAM),
+    ("skip check: a skip the list does not name passes", "tools/check_skips.py",
+     'out.append(f"skipped, but not listed: {node}: {reason}")', "pass",
+     ["tests/test_ci_tools.py", "-k", "skips"], False, None),
+    ("skip check: a listed skip for another reason passes", "tools/check_skips.py",
+     "elif build not in reason:", "elif False:",
+     ["tests/test_ci_tools.py", "-k", "skips"], False, None),
+    ("skip check: a listed test may skip with its exe here", "tools/check_skips.py",
+     "elif build in available:", "elif False:",
+     ["tests/test_ci_tools.py", "-k", "skips"], False, None),
+    ("skip check: a listed test that runs without its exe passes", "tools/check_skips.py",
+     "elif build is not None and build not in available:", "elif False:",
+     ["tests/test_ci_tools.py", "-k", "skips"], False, None),
+    ("skip check: a listed test that never ran passes", "tools/check_skips.py",
+     "for node in sorted(set(listed) - set(outcomes)):", "for node in []:",
+     ["tests/test_ci_tools.py", "-k", "skips"], False, None),
+    ("mutation check: a pytest error counts as a kill", "tools/mutation_check.py",
+     'if rc == 1:\n        return "killed"', 'if rc != 0:\n        return "killed"',
+     ["tests/test_ci_tools.py", "-k", "mutation"], False, None),
+    ("mutation check: an all-skipped run passes without a missing exe", "tools/mutation_check.py",
+     'if outcome == "not run":\n        if missing:', 'if outcome == "not run":\n        if True:',
+     ["tests/test_ci_tools.py", "-k", "mutation"], False, None),
 ]
+
+
+def classify(rc: int, counts: Dict[str, int]) -> str:
+    """killed, survived, not run or error, from pytest's exit code and counts."""
+    if rc == 1:
+        return "killed"
+    if rc == 0 and counts.get("passed", 0) > 0:
+        return "survived"
+    if rc == 0 and counts.get("skipped", 0) > 0:
+        return "not run"
+    return "error"
+
+
+def judge(outcome: str, needs: Optional[str], available: Set[str]) -> Tuple[bool, str]:
+    """(acceptable, why) for one mutant's outcome."""
+    missing = needs is not None and needs not in available
+    if outcome == "killed":
+        if missing:
+            return False, f"killed without {needs}: its tests no longer need that exe, so drop the mark"
+        return True, ""
+    if outcome == "not run":
+        if missing:
+            return True, f"needs {needs}, which is not here"
+        return False, ("every test skipped although " + (f"{needs} is here" if needs else
+                                                          "the mutant needs no exe"))
+    if outcome == "survived":
+        why = "the tests ran and passed"
+        if missing:
+            why += f"; the ones that need {needs} skipped, so select only those"
+        return False, why
+    return False, "pytest did not run the tests"
+
+
+def junit_counts(path: str) -> Dict[str, int]:
+    """tests, failures, errors, skipped and passed from a JUnit XML file (zeros if absent).
+
+    The file is the one this script's own pytest run just wrote to its temporary
+    folder, never outside input.
+    """
+    keys = ("tests", "failures", "errors", "skipped")
+    try:
+        root = ET.parse(path).getroot()
+    except (OSError, ET.ParseError):
+        return {k: 0 for k in keys + ("passed",)}
+    suites = [root] if root.tag == "testsuite" else root.findall("testsuite")
+    c = {k: sum(int(s.get(k, 0)) for s in suites) for k in keys}
+    c["passed"] = max(0, c["tests"] - c["failures"] - c["errors"] - c["skipped"])
+    return c
 
 
 def _patch(path, old, new):
@@ -59,26 +152,48 @@ def _patch(path, old, new):
 
 
 def _run(cwd, *args):
-    p = subprocess.run([sys.executable, *args], cwd=cwd, capture_output=True, text=True, timeout=1800)
+    p = subprocess.run([sys.executable, *args], cwd=cwd, capture_output=True, text=True,
+                       errors="replace", timeout=1800)
     return p.returncode, p.stdout + p.stderr
 
 
+WORD = {"killed": "killed", "survived": "SURVIVED", "not run": "not run", "error": "ERROR"}
+
+
 def main() -> int:
-    survived = 0
+    needed = sorted({m[6] for m in MUTANTS if m[6]})
+    available = {b for b in needed if find_exe(b)[0] is not None}
+    print("exe here: " + (", ".join(sorted(available)) or "none")
+          + (f" (mutants need: {', '.join(needed)})" if needed else ""))
+    tally: Dict[str, int] = {}
+    failing = 0
     with tempfile.TemporaryDirectory(prefix="sowsdk_mut_") as tmp:
-        for i, (label, rel, old, new, tests, regen) in enumerate(MUTANTS):
+        for i, (label, rel, old, new, tests, regen, needs) in enumerate(MUTANTS):
             d = os.path.join(tmp, f"m{i}")
             shutil.copytree(ROOT, d, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", ".git"))
             _patch(os.path.join(d, rel), old, new)
+            outcome, detail = "error", ""
             if regen:
-                _run(d, "-m", "sdkgen", "headers")
-            rc, out = _run(d, "-m", "pytest", "-q", *tests)
-            tail = [ln for ln in out.strip().splitlines() if "passed" in ln or "failed" in ln][-1:]
-            killed = rc != 0
-            survived += not killed
-            print(f"{'killed  ' if killed else 'SURVIVED'} {label}: {tail[0] if tail else out[-200:]}")
-    print(f"survivors: {survived} of {len(MUTANTS)}")
-    return 1 if survived else 0
+                rc, out = _run(d, "-m", "sdkgen", "headers")
+                if rc != 0:
+                    detail = f"regenerating the headers failed ({rc}): {out.strip()[-300:]}"
+            if not detail:
+                xml = os.path.join(tmp, f"m{i}.xml")
+                rc, out = _run(d, "-m", "pytest", "-q", f"--junitxml={xml}", *tests)
+                c = junit_counts(xml)
+                outcome = classify(rc, c)
+                detail = (f"{c['failures'] + c['errors']} failed, {c['passed']} passed, "
+                          f"{c['skipped']} skipped")
+                if outcome == "error":
+                    detail += f" (pytest exit {rc}): {out.strip()[-300:]}"
+            ok, why = judge(outcome, needs, available)
+            tally[outcome] = tally.get(outcome, 0) + 1
+            failing += not ok
+            note = f" [{why}]" if ok and why else ("" if ok else f"  <- FAIL: {why}")
+            print(f"{WORD[outcome]:8} {label}: {detail}{note}")
+    print(f"{len(MUTANTS)} mutants: " + ", ".join(f"{tally.get(k, 0)} {k}" for k in WORD)
+          + f"; {failing} failing")
+    return 1 if failing else 0
 
 
 if __name__ == "__main__":

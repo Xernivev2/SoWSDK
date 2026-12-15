@@ -14,7 +14,8 @@ goal, its method, what it produces and the measurable checks that close it.
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 73 passing; 7 / 7 mutants killed |
+| Tests | 94 passing (16 read the Steam exe, so CI skips them); 14 / 14 mutants killed |
+| Continuous integration | Built and replayed locally; not yet run on GitHub (item 0.1) |
 
 ## Working protocol (every item)
 
@@ -36,17 +37,38 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
 
 ## Milestone 0: project hygiene (0.1.x)
 
-### 0.1 Continuous integration (TODO)
+### 0.1 Continuous integration (IN PROGRESS: built 2026-12-14, waiting for the first push)
 
 - **Goal:** every push and pull request runs the checks that do not need the game.
-- **Method:** GitHub Actions on `windows-latest` (it has MSVC). Steps:
-  `pip install capstone pytest`; `python -m sdkgen headers` (from committed `data/`, no exe);
-  `git diff --exit-code include/` (the committed headers are what the generator makes);
-  `python -m pytest`; `python tools/mutation_check.py`.
-- **Checks:** green on `main`. A pull request with a hand-broken header turns it red: record that
-  run's link here. The exe-dependent tests SKIP (no `local.json`); list exactly which tests skip, and
-  fail the job if the skip count changes unexpectedly.
-- **Trap:** a skipped test reads as a pass. Count the skips.
+- **Built:** `.github/workflows/ci.yml`, on `windows-latest` (it has MSVC) with Python 3.10 (the
+  README's minimum) and 3.14. Actions are pinned by commit (checkout v7.0.1, setup-python v7.1.0)
+  and the packages by version (`requirements.txt`). Steps:
+  1. `pip install -r requirements.txt`.
+  2. Generated files: delete `include/sow`, run `python -m sdkgen headers` and
+     `python -m sdkgen compare` from the committed `data/`, then fail on any line of
+     `git status --porcelain --untracked-files=all -- include data`. `git diff --exit-code include/`
+     would miss two cases: a new file the generator writes (untracked) and a stale header it no
+     longer writes (still committed). Deleting first turns the stale header into a deletion.
+  3. `python -m sdkgen check` (MSVC, every static_assert).
+  4. `python tools/check_skips.py`: the whole suite, then the skips held to `tests/exe_tests.txt`.
+  5. `python tools/mutation_check.py`.
+- **Skips, measured** on a replay of these steps (a copy of the tree without `local.json`, fresh
+  virtual environments holding only `requirements.txt`, Python 3.10.22 and 3.14.8): 78 passed,
+  16 skipped, all with "steam-1.21 exe not available". The 16 are exactly the list in
+  `tests/exe_tests.txt`: every test in `test_bindings.py` (7), `test_classdefs.py` (4) and
+  `test_vtables.py` (5). `check_skips.py` fails on a skip the list does not name, a listed skip
+  whose reason does not name its build, a listed test that runs without its exe or never runs,
+  and a listed test that skips while its exe is present. It compares names, not a count, so one
+  test starting to skip while another stops cannot cancel out.
+- **Mutants, measured:** in CI 11 are killed and 3 are "not run" (forget `rcx` at calls, self =
+  first cast, returns not compared): their tests all read the Steam exe. Each mutant names the exe
+  its tests need (`needs`); "not run" is accepted only for those, and only where that exe is
+  missing. With the exe (locally) all 14 are killed. The replay took 35 seconds.
+- **Controls seen failing** on the replay: a hand-broken header (CCharacter's size), a stale
+  header, a hand-edited `derived.md` (step 2); a new unlisted skip, an exe test taken off the
+  list, a listed test renamed, a failing test (step 4); a `needs` mark removed (step 5).
+- **Left to close it** (each needs a push, which waits for the user): green on `main`, and a pull
+  request with a hand-broken header turning it red, with that run's link recorded here.
 
 ### 0.2 Releases (TODO)
 
@@ -253,6 +275,13 @@ CONFIRMED on Steam and GOG; CI green; documentation complete.
   wrong (GameBase:SetVisible is one virtual call, not `0x403DE0`).
 - **Steam's code** partly lives in the protector's region. Take executability from the section
   table, never from section names.
+- **A skip is not a kill.** pytest exits 0 when every selected test skips. Without the exe, three
+  mutants' tests all skip, and the mutation check would have called them SURVIVED for the wrong
+  reason (and a check that took any nonzero exit for a kill would count a collection error as
+  one). Outcomes come from the exit code and the JUnit counts: killed only on exit 1.
+- **`git diff` misses files.** It ignores untracked files and cannot see a stale generated file
+  the generator no longer writes. Delete the generated folder, regenerate, then read
+  `git status --porcelain --untracked-files=all`.
 - **Windows tooling.** PowerShell 5.1 writes a byte-order mark (`facts.load` accepts one). Git's
   `core.autocrlf` is overridden by `.gitattributes` (LF). `vcvars64.bat` prints a harmless
   "'vswhere.exe' is not recognized" line. Pass commit messages from a file, not a PowerShell string.

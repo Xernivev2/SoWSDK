@@ -25,6 +25,8 @@ protocol, and update its status line when it lands.
 
 - A rule counts only once its test has been seen to fail: add each new rule to
   `tools/mutation_check.py`. Pin readers to measured values in `tests/`.
+- A test that reads an exe goes in `tests/exe_tests.txt`: CI has no exe, and any skip that list
+  does not name fails it. A mutant whose tests read an exe names it (`needs`).
 - Steam and GOG must agree (`python -m sdkgen compare`); a disagreement is a reader bug until
   shown otherwise.
 - LithTech style in C++: `uint8` .. `uint64`, `LTVector`, `LTRotation`, `m_` + type prefix.
@@ -38,6 +40,7 @@ protocol, and update its status line when it lands.
 python -m sdkgen all            # scan, compare, headers, compile check
 python -m sdkgen headers        # headers from data/ alone
 python -m pytest                # tests (pytest.ini turns off a broken global hydra plugin)
+python tools/check_skips.py     # tests, failing unless the skips are those in tests/exe_tests.txt
 python tools/mutation_check.py  # every rule's test must fail on its mutant
 ```
 

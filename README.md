@@ -1,5 +1,7 @@
 # SoWSDK
 
+[![CI](https://github.com/Xernivev2/SoWSDK/actions/workflows/ci.yml/badge.svg)](https://github.com/Xernivev2/SoWSDK/actions/workflows/ci.yml)
+
 A C++ SDK for Middle-earth: Shadow of War. Headers describe the game's object classes as the
 engine lays them out, so a mod writes `npc->m_pCombat` instead of `*(void**)(p + 0x26A8)`.
 `sdkgen`, the generator in this repository, builds the headers from the game's executable, and
@@ -72,7 +74,8 @@ exe: the method must take `self` of that class or a subclass and touch the membe
 
 ## Regenerating
 
-Requirements: Python 3.10+, `capstone` (`pip install capstone`), Visual Studio with the C++ tools.
+Requirements: Python 3.10+, the packages in `requirements.txt` (`pip install -r requirements.txt`),
+Visual Studio with the C++ tools.
 
 Create `local.json` (git-ignored) with your exe paths:
 
@@ -85,6 +88,7 @@ Create `local.json` (git-ignored) with your exe paths:
 python -m sdkgen all              # scan every build, compare them, write headers, compile-check
 python -m sdkgen headers          # headers from the committed data/ alone (no game needed)
 python -m pytest                  # the tests
+python tools/check_skips.py       # the tests, failing unless the skips are the listed ones
 python tools/mutation_check.py    # break each rule once; its tests must fail
 ```
 
@@ -95,7 +99,13 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   0 of 1,915 fields, 0 of 107 slots, 0 of 943 result counts out of line.
 - **Two builds.** Steam and GOG are decoded independently and must agree on every class and method.
 - **The compiler.** A wrong size or offset fails the build.
-- **Mutation check.** Seven deliberate bugs, one per rule; the tests must catch all seven.
+- **Mutation check.** Fourteen deliberate bugs, one per rule; the tests must catch all fourteen.
+  A mutant whose tests all skip counts as not run, never as caught.
+- **Continuous integration.** Every push and pull request runs the checks that need no game exe
+  on Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the
+  build comparison must be exactly what the generator writes from `data/`, the headers must
+  compile, the tests must pass, and the mutation check must hold. The 16 tests that read the Steam exe skip there; `tests/exe_tests.txt` names
+  them, and any other skip fails the run.
 
 ## Layout
 
@@ -105,7 +115,8 @@ facts/         hand-named members with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, report.md, derived.md (every address is here)
 include/sow/   generated headers: core.hpp, sow.hpp, classes/<Class>.hpp
 tests/         readers pinned to measured values, plus controls that must fail
-tools/         mutation_check.py
+tools/         mutation_check.py, check_skips.py
+.github/       the CI workflow
 ```
 
 ## Known gaps
