@@ -41,15 +41,14 @@
  "counts": {
   "cast": 35,
   "fetch": 5,
-  "push": 1,
+  "push": 6,
   "raises": 1,
   "shared": 2,
-  "stack": 1,
-  "unclassified": 5
+  "stack": 1
  },
  "handler_control": {
-  "checked": 896,
-  "unknown": 664,
+  "checked": 1538,
+  "unknown": 22,
   "mismatched": []
  },
  "helpers": [
@@ -99,7 +98,9 @@
    "lua_type": "userdata",
    "c_type": "GameBase*",
    "register": "rax",
-   "slots": null
+   "slots": [
+    -1
+   ]
   },
   {
    "helper": "0x500904",
@@ -142,9 +143,15 @@
   {
    "helper": "0x4fdf5c",
    "users": 129,
-   "kind": "unclassified",
-   "reason": "stores to the stack top at 2 place(s) (-16, -16), with 18 call(s) and 0 tag store(s); passes the Lua state in rcx to 0x115930c, 0x1159378, 0x1159380, 0x1159390, 0x1159638, 0x1159640, 0x406178, 0x406334, 0x40676c, 0x4fe0e0, 0x4fe1c8",
-   "slots": null
+   "kind": "push",
+   "tag": null,
+   "lua_type": null,
+   "c_type": null,
+   "register": null,
+   "through_calls": true,
+   "slots": [
+    1
+   ]
   },
   {
    "helper": "0x1c6624c",
@@ -153,7 +160,9 @@
    "fetches": [
     "0x407b80"
    ],
-   "slots": null
+   "slots": [
+    0
+   ]
   },
   {
    "helper": "0x5013a8",
@@ -163,7 +172,9 @@
     "0x407b80",
     "0x501444"
    ],
-   "slots": null
+   "slots": [
+    -3
+   ]
   },
   {
    "helper": "0x1b730c8",
@@ -222,9 +233,15 @@
   {
    "helper": "0x4ffc8c",
    "users": 60,
-   "kind": "unclassified",
-   "reason": "does not change the stack top itself; passes the Lua state in rdx to 0x407c9c",
-   "slots": null
+   "kind": "push",
+   "tag": null,
+   "lua_type": null,
+   "c_type": null,
+   "register": null,
+   "through_calls": true,
+   "slots": [
+    1
+   ]
   },
   {
    "helper": "0x407b80",
@@ -236,7 +253,9 @@
    "register": "rax",
    "check": "0x5643e4",
    "convert": "0x564708",
-   "slots": null
+   "slots": [
+    -1
+   ]
   },
   {
    "helper": "0x5ec498",
@@ -273,14 +292,22 @@
    "lua_type": "userdata",
    "c_type": "CCharacter*",
    "register": "rax",
-   "slots": null
+   "slots": [
+    -1
+   ]
   },
   {
    "helper": "0x115d200",
    "users": 20,
-   "kind": "unclassified",
-   "reason": "does not change the stack top itself; passes the Lua state in rdx to 0x406aec",
-   "slots": null
+   "kind": "push",
+   "tag": null,
+   "lua_type": null,
+   "c_type": null,
+   "register": null,
+   "through_calls": true,
+   "slots": [
+    1
+   ]
   },
   {
    "helper": "0x403de0",
@@ -369,7 +396,9 @@
    "lua_type": "userdata",
    "c_type": "NPC*",
    "register": "rax",
-   "slots": null
+   "slots": [
+    -1
+   ]
   },
   {
    "helper": "0x697824",
@@ -413,9 +442,15 @@
   {
    "helper": "0x79fc30",
    "users": 9,
-   "kind": "unclassified",
-   "reason": "stores to the stack top at 2 place(s) (-16, -16), with 18 call(s) and 0 tag store(s); passes the Lua state in rcx to 0x115930c, 0x1159378, 0x1159380, 0x1159390, 0x1159638, 0x1159640, 0x406178, 0x406334, 0x40676c, 0x4fe0e0, 0x4fe1c8",
-   "slots": null
+   "kind": "push",
+   "tag": null,
+   "lua_type": null,
+   "c_type": null,
+   "register": null,
+   "through_calls": true,
+   "slots": [
+    1
+   ]
   },
   {
    "helper": "0x7bb1c4",
@@ -517,9 +552,15 @@
   {
    "helper": "0x1d0b7fc",
    "users": 7,
-   "kind": "unclassified",
-   "reason": "does not change the stack top itself; passes the Lua state in rcx to 0x1d0b820",
-   "slots": null
+   "kind": "push",
+   "tag": null,
+   "lua_type": null,
+   "c_type": null,
+   "register": null,
+   "through_calls": true,
+   "slots": [
+    1
+   ]
   },
   {
    "helper": "0x501308",

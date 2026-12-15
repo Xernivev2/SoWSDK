@@ -1,0 +1,196 @@
+# The engine's Lua, taken apart
+
+The exe's own strings call its Lua HavokScript. This page takes it apart far enough to say what
+every script method does to the Lua stack and how a string becomes a Lua value. Each fact was read
+in the Steam 1.21 and GOG 1.21 exes on 2026-12-14 and 2026-12-15, and is MEASURED unless marked
+LEAD or PREMISE. `tests/test_lua_internals.py` holds this page to each exe that is present: it
+finds every function in the table at the end again, checks every offset in the tables in the code
+that uses it, and runs the exe's own string hash against the description of it below.
+
+Addresses are RVAs. The exe carries no symbols: a name such as `lua_gettable` is the Lua C API
+name for the role the function plays (its arguments and what it does to the stack), not a name
+read from the exe. `sdkgen/luastack.py` and `sdkgen/luahelpers.py` rely on these facts.
+
+## The Lua state
+
+| Offset | Field | How it was read |
+| --- | --- | --- |
+| +0x10 | the global state | `lua_pushlstring` and the object allocator read it |
+| +0x48 | stack top | every push and pop moves it, 16 bytes a slot |
+| +0x50 | base of the running function | the guard counts `(top - base) / 16` |
+| +0x58 | end of the stack | the call routine grows the stack when `top + 16 * n` would pass it |
+| +0x60 | the stack's first slot | the call routine keeps the function it calls as an index from it, and recomputes its address from it after a call |
+| +0x90 | protected calls under way | the protected runner counts itself in it; `luaD_throw` throws while it is non-zero |
+| +0x94 | C call depth | the call routine counts each call in it and raises an error past 0x80 |
+| +0xBC | status | `luaD_throw` writes 0xFFFFFE0C (-500): the only `mov` of that value to +0xBC in the exe |
+
+A stack slot is 16 bytes: a tag dword at +0, whose low four bits are the type, and the value at +8.
+The tags come from the engine's own type-name table (`luaL_checktype` reports `names[t + 1]`):
+-1 no value, 0 nil, 1 boolean, 2 userdata, 3 number, 4 string, 5 table, 6 function, 7 userdata,
+8 thread, 9 and 10 function, 11 ui64, 12 struct. Numbers are float32. The call routine runs a
+tag 9 function in an interpreter loop and calls a tag 10 function as C code.
+
+## The global state
+
+| Offset | Field | How it was read |
+| --- | --- | --- |
+| +0x00 | the allocator, `frealloc(ud, block, old size, new size)` | the string table's growth frees its old array with a tail call through it, `rcx = [G + 8]` and new size 0 |
+| +0x08 | the allocator's userdata | as above |
+| +0x10 | a dword the object allocator ORs into each new header | LEAD: the collector's current white |
+| +0x58 | the GC state (below) | the object allocator passes `G + 0x58` to the GC trigger |
+| +0x1B0 | the string table (below) | `lua_pushlstring` passes `G + 0x1B0` to string interning |
+| +0x1C8 | which interpreter loop runs Lua functions: 0, 1 or 2 | the call routine picks one of three on it |
+| +0x588 | a panic function, `f(L)`, or null | `luaD_throw` calls it when no protected call is under way |
+| +0x5A0 | the panic report's output function | the panic report calls it with format strings |
+
+The state constructor builds the global state from a settings block: it copies the allocator and
+its userdata, the panic function, the output function, the interpreter loop and the GC hook (below)
+from it. The game's state creator fills the block with the settings defaults first, then changes a
+few fields, none of them the interpreter loop or the GC hook, so the state it creates runs loop 0.
+Once the state exists, the creator installs its own panic function at +0x588.
+
+The GC state, at global +0x58:
+
+| GC state offset | Field | How it was read |
+| --- | --- | --- |
+| +0x50 | the hook's userdata | the GC initialiser stores its second argument there: the main Lua state, as the state constructor calls it |
+| +0x120 | a byte: while it is non-zero, the trigger never collects | the GC initialiser sets it to 1 (LEAD: what clears it was not read) |
+| +0x128 | the GC hook, `int hook(ud)`, or null | the trigger and the GC run call it, when it is set, before collecting, and collect only when it returns 0 |
+
+The GC initialiser installs a hook whose whole body is `mov eax, 1; ret` (skip every collection),
+but the state constructor then overwrites the field with the settings' hook. The settings default
+is null and the game's state creator keeps it: in the game's own Lua state the trigger and the GC
+run collect without calling a hook. LEAD: no code that installs a hook later was found, but the
+search was narrow (stores to +0x180 through a pointer just read from +0x10), not a proof.
+
+## Objects and strings
+
+The object allocator, `allocator(L, size, kind)`, runs the GC trigger, allocates, and writes a
+header qword at +0: `((size << 8 OR kind) << 2) OR [G + 0x10]`. When an allocation fails it runs
+the GC run and tries again. A string is kind 0x1C:
+
+| String offset | Field |
+| --- | --- |
+| +0x00 | the header |
+| +0x08 | the length, in the low 62 bits (a lookup masks the qword with 0x3FFFFFFFFFFFFFFF) |
+| +0x10 | the hash, a dword |
+| +0x14 | the characters, then a terminating zero; `lua_tolstring` returns this address |
+
+The string table, at global +0x1B0:
+
+| String table offset | Field |
+| --- | --- |
+| +0x00 | the array of string pointers |
+| +0x08 | how many strings it holds (a dword) |
+| +0x0C | the mask: the array's size minus one (a dword) |
+
+It is open addressing with linear probing: a lookup starts at `hash AND mask` and steps by one,
+comparing the hash, then the length, then the characters, until it finds the string or an empty
+entry. When one more string would make the count pass half the array's size, interning first
+starts the GC run, and if the count still would, the table doubles: the growth reinserts every
+string by the same probing and frees the old array through the allocator.
+
+### The string hash
+
+`lua_pushlstring` hashes the characters inline before interning, and `lua_tolstring`'s number path
+hashes its text the same way. For a string of n bytes, in 32-bit arithmetic:
+
+- seed: a = b = c = n + 0x6B6F7265;
+- only the first 31 bytes are hashed; the seed still counts all n;
+- while more than 12 bytes are left, add the next three little-endian dwords to a, b and c, then
+  apply Bob Jenkins' lookup3 `mix`;
+- with 1 to 12 bytes left, add each whole dword little-endian; add the 1 to 3 bytes of a partial
+  dword from the top byte down (the first byte at bits 24-31, the next at 16-23, the third at 8-15);
+  then apply lookup3's `final`. The hash is c;
+- with no bytes at all (n = 0), the hash is the seed, without `final`.
+
+## The stack guard
+
+Every handler and many helpers build a guard frame on their own stack:
+
+| Frame offset | Value |
+| --- | --- |
+| +0 | n = (top - base) / 16 when the guard is built |
+| +4 | n - args + results: the count expected at the end |
+| +8 | the Lua state |
+
+The argument check builds the guard inline and requires `n == args`. The guard constructor builds
+it from `(frame, L, args, results)`. The destructor pops slots, or pushes nils, until the count is
+`[frame+4]`, unless the status is the error status (an error is unwinding). So from a guard's
+construction to its destruction, the top moves by exactly `results - args`. `sdkgen` applies this
+to the helpers. The handler control does not apply it to the handler's own guard, so that it still
+checks what the handler's own code does.
+
+## Calls and errors
+
+- **The call routine**, `call(L, nargs, n)`: the function sits below its `nargs` arguments, at
+  `top - 16 * (nargs + 1)`. The routine first makes sure `n` more slots fit below the stack's end,
+  growing the stack if not. It then calls a C function as `[closure + 0x10](L)`, or runs a Lua
+  function in one of the three interpreter loops, the one global +0x1C8 picks. Either way it
+  counts the call in +0x94 and raises an error past 0x80 nested calls.
+- **The protected runner**, `run(L, f, a, b)`, calls `f(L, a, b, 0)` with +0x90 counted up around
+  the call, and returns 0 when `f` returns. LEAD: it catches the exception `luaD_throw` throws; its
+  handler was not read.
+- **`luaD_throw`** sets the status to 0xFFFFFE0C. While a protected call is under way (+0x90 is
+  non-zero) it throws a C++ exception (`_CxxThrowException`, then `int3`). Otherwise it calls the
+  panic function at global +0x588, if one is set, then jumps to the panic report. The report
+  prints the error message through global +0x5A0 (LEAD: then a traceback) and ends in `int3`, with
+  no path to its return. So no error path returns, and MSVC's `int3` after a call marks one.
+
+## What a static walk cannot settle
+
+Two calls are taken on trust, and `sdkgen/luastack.py` names both as PREMISE:
+
+- The VM's table access: the one call in `lua_gettable`, and the one in `lua_getfield`, that is
+  given a stack-frame result buffer and the Lua state. Each calls its own VM function, and both
+  reach the call routine within three calls (LEAD: to run a metamethod), so they can run any code.
+  Inside a Lua C API entry, that call shape is counted as leaving the top where it found it. The
+  handler control tests it on every handler whose effect is determined.
+- The GC hook gets the main Lua state as its userdata, so a hook could reach the stack. Its call is
+  counted as leaving the top alone. In the game's own state there is no hook (above), so the call
+  is never made.
+
+## Functions
+
+| Role | Steam | GOG |
+| --- | --- | --- |
+| `luaL_checktype` | 0x564AF0 | 0x5667A0 |
+| `lua_type` | 0x564B2C | 0x5667DC |
+| type-error function (never returns) | 0x1D0AD68 | 0x1D25748 |
+| `lua_toboolean` | 0x564F70 | 0x566C20 |
+| `lua_tointeger` (int32 in eax) | 0x5650F0 | 0x566DA0 |
+| `lua_tonumber` (float in xmm0) | 0x7B6E78 | 0x7B1B68 |
+| number core (slot to float) | 0x1170D70 | 0x11A8658 |
+| string check (reports "string") | 0x5643E4 | 0x566094 |
+| `lua_tolstring` (entry) | 0x564708 | 0x5663B8 |
+| `lua_tolstring` core | 0x5647B4 | 0x566464 |
+| `lua_gettable` | 0x40894C | 0x43547C |
+| `lua_getfield` | 0x4081E4 | 0x434D14 |
+| `lua_pushstring` | 0x4082D8 | 0x434E08 |
+| `lua_pushlstring` | 0x408300 | 0x434E30 |
+| string interning (wrapper) | 0x4085FC | 0x43512C |
+| string interning | 0x408620 | 0x435150 |
+| string creator | 0x406098 | 0x432B78 |
+| string table growth | 0x1D0900C | 0x1D239EC |
+| object allocator | 0x567284 | 0x568F34 |
+| GC trigger | 0x567318 | 0x568FC8 |
+| GC run (consults the hook) | 0x1D1CFA4 | 0x1D37764 |
+| GC step | 0x565B98 | 0x567848 |
+| GC initialiser | 0x1D0C79C | 0x1D270D0 |
+| the GC initialiser's hook (returns 1) | 0x7FB1B0 | 0x7F6F30 |
+| state constructor | 0x1D0A294 | 0x1D24C74 |
+| state constructor (thunk) | 0x1D098C0 | 0x1D242A0 |
+| settings defaults | 0x1D0173C | 0x1D1C148 |
+| the game's state creator | 0x1CFE890 | 0x1D1929C |
+| call routine | 0x406C94 | 0x433774 |
+| interpreter loops 0, 1 and 2 | 0x1D88000, 0x1D8B378, 0x1D8E188 | 0x1DA1000, 0x1DA4378, 0x1DA7188 |
+| protected runner | 0x4064EC | 0x432FCC |
+| `luaD_throw` | 0x1D0A230 | 0x1D24C10 |
+| panic report (ends in `int3`) | 0x1D09138 | 0x1D23B18 |
+| argument check (builds the handler's guard) | 0x500930 | 0x22EC5C |
+| guard constructor | 0x407FC0 | 0x434AD8 |
+| guard destructor | 0x407F68 | 0x434A80 |
+| struct pair filler (struct fetch) | 0x407FF8 | 0x434B10 |
+| record lookup (binary search, 40-byte records) | 0x278540 | 0x2B5AE0 |
+
+The helpers the handlers call (fetches, casts, pushes) are in `data/<build>/lua_helpers.json`.

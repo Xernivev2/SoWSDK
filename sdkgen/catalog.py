@@ -297,6 +297,8 @@ def _helpers_md(h: Optional[Dict]) -> List[str]:
         lines += ["", f"Raise a Lua error on every path ({len(raisers)}): "
                   + "; ".join(f"{x['helper']} ({x['users']} handlers)" for x in raisers)]
     rest = [x for x in h["helpers"] if x["kind"] == "unclassified"]
+    if not rest:
+        return lines + ["", "Unclassified: none."]
     lines += ["", f"Unclassified ({len(rest)}):", ""]
     lines += [f"- {x['helper']} ({x['users']} handlers): {x['reason']}" for x in rest]
     return lines

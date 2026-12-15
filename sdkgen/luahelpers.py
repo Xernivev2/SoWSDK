@@ -38,10 +38,14 @@ KINDS, for each helper at least MIN_USERS handlers call:
 - fetch through calls: none of the above, but its effect across calls
   (luastack.StackEffects) is exactly one slot popped and it returns a
   pointer in rax. Its Lua type is not read yet (tag and lua_type are null).
+- push through calls: none of the above, but its effect across calls is
+  exactly one slot pushed (the object pushes make it inside a stack guard).
+  What it pushes is not read yet: tag, lua_type, c_type and register are
+  null (roadmap item 1.4).
+- unclassified: anything else, with the reason.
 
 Every helper also gets `slots`, its effect across calls in slots (null when
 not determined), and lua_helpers.json carries the handler control.
-- unclassified: anything else, with the reason.
 
 Helpers that fewer handlers call are listed with their use counts only.
 """
@@ -554,6 +558,9 @@ class HelperReader:
             if ctype is not None:
                 return {"kind": "fetch", "tag": None, "lua_type": None, "c_type": ctype,
                         "register": reg, "through_calls": True}
+        if self.stack.effect(fn) == frozenset({1}):
+            return {"kind": "push", "tag": None, "lua_type": None, "c_type": None,
+                    "register": None, "through_calls": True}
         in_rcx = sorted({f"{t:#x}" for t, _args in on_l if t is not None})
         in_rdx = sorted({f"{t:#x}" for _a, t, _tail, args in w.calls
                          if t is not None and args.get("rdx") == L_STATE})

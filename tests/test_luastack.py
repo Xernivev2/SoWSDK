@@ -43,6 +43,34 @@ def jmp(at, target):
 PUSH, CALLER, RAISER, NORET, MAYBE, API, VIA_API, THUNK, VIA_THUNK, RESTORE = (
     0x1000, 0x1100, 0x1200, 0x1300, 0x1400, 0x1500, 0x1600, 0x1700, 0x1800, 0x1900)
 PUSH_RDX, TABLE_API, VIA_TABLE_API, TABLE_NOT_API = 0x1A00, 0x1B00, 0x1C00, 0x1D00
+G_CTOR, G_DTOR, GUARDED, GUARDED_WRONG, TAILFREE, SWITCHY, COOKIE, VIA_COOKIE, HOOKCALL = (
+    0x1E00, 0x1F00, 0x2000, 0x2100, 0x2200, 0x2300, 0x2400, 0x2500, 0x2600)
+R3, R2, R1, RF = 0x2700, 0x2780, 0x2800, 0x2880
+
+
+def asm(at, *parts):
+    """Bytes for a function at `at`: raw bytes, or ("call" | "jmp", target) with the offset filled in."""
+    out = b""
+    for p in parts:
+        if isinstance(p, tuple):
+            out += (call if p[0] == "call" else jmp)(at + len(out), p[1])
+        else:
+            out += p
+    return out
+
+
+H = bytes.fromhex
+# the stack guard, as measured: [frame+8] = L; [frame+4] = ((top - base) >> 4) - r8d + r9d
+GUARD_CTOR_BODY = H("48895108" "488b4248" "482b4250" "48c1f804" "8901" "4429c0" "4401c8" "894104") + RET
+# its destructor: L from [frame+8]; skip if the status at +0xBC is the error status; move the top
+GUARD_DTOR_BODY = H("4c8b4108" "4181b8bc0000000cfeffff" "7404" "49014048") + RET
+
+
+def guarded(at, results, inner):
+    """push rbx; sub rsp, 0x30; build a guard (0, results) at [rsp+0x20]; inner; destroy it."""
+    return asm(at, H("53" "4883ec30" "4889cb" "4889ca" "488d4c2420" "4531c0" "41b9") + results.to_bytes(4, "little"),
+               ("call", G_CTOR), H("4889d9"), *inner, H("488d4c2420"), ("call", G_DTOR),
+               H("4883c430" "5b"), RET)
 
 
 def _functions():
@@ -61,6 +89,26 @@ def _functions():
         VIA_TABLE_API: call(VIA_TABLE_API, TABLE_API) + RET,
         TABLE_NOT_API: TO_TABLE_ACCESS + call(TABLE_NOT_API + 8, PUSH_RDX) + RET,
         THUNK: jmp(THUNK, TABLE_API),
+        G_CTOR: GUARD_CTOR_BODY,
+        G_DTOR: GUARD_DTOR_BODY,
+        # a guard (0 args, 1 result) around a call this module cannot follow: call [rbx + 0x10]
+        GUARDED: guarded(GUARDED, 1, [H("ff5310")]),
+        # a guard (0, 0) around a push: the handler control must see the push
+        GUARDED_WRONG: guarded(GUARDED_WRONG, 0, [("call", PUSH)]),
+        # the allocator's tail call: G = [L+0x10]; rcx = [G+8]; jmp [G] (no Lua state passed)
+        TAILFREE: H("488b4110" "488b4808" "ff20"),
+        # an indexed jump with no Lua state in the argument registers: may be a switch
+        SWITCHY: H("488b4110" "31c9" "ff24c2"),
+        # __security_check_cookie's shape; its failure path would push through rdx
+        COOKIE: asm(COOKIE, H("483b0d00000000" "7501"), RET, ("jmp", PUSH_RDX)),
+        VIA_COOKIE: asm(VIA_COOKIE, H("4889ca" "31c9"), ("call", COOKIE), RET),
+        # the GC hook: rax = [gc + 0x128]; rcx = [gc + 0x50]; call rax (the Lua state in rdx)
+        HOOKCALL: H("488b8128010000" "488b4950" "ffd0") + RET,
+        # a raiser three calls down: R3 traps; R2 and R1 return only if their callee does
+        R3: INT3,
+        R2: asm(R2, ("call", R3), RET),
+        R1: asm(R1, ("call", R2), RET),
+        RF: asm(RF, ("call", R1), ("call", PUSH), RET),
         VIA_THUNK: call(VIA_THUNK, THUNK) + RET,
         RESTORE: SAVE_TOP + call(RESTORE + 4, PUSH) + RESTORE_TOP + RET,  # re-stores the old top
     }
@@ -71,7 +119,7 @@ class _PE:
     image_base = BASE
 
     def __init__(self, funcs):
-        self.code = bytearray(b"\xcc" * 0x1000)
+        self.code = bytearray(b"\xcc" * 0x2000)
         for at, body in funcs.items():
             self.code[at - 0x1000:at - 0x1000 + len(body)] = body
 
@@ -98,6 +146,29 @@ def synthetic():
          f"call {BASE + PUSH_RDX:#x}", "ret"]
     assert [f"{i.mnemonic} {i.op_str}".strip() for i in md.disasm(funcs[PUSH_RDX], BASE + PUSH_RDX)] == \
         ["mov rax, qword ptr [rdx + 0x48]", "add rax, 0x10", "mov qword ptr [rdx + 0x48], rax", "ret"]
+
+    def text(at):
+        return [f"{i.mnemonic} {i.op_str}".strip() for i in md.disasm(funcs[at], BASE + at)]
+    assert text(G_CTOR) == ["mov qword ptr [rcx + 8], rdx", "mov rax, qword ptr [rdx + 0x48]",
+                            "sub rax, qword ptr [rdx + 0x50]", "sar rax, 4", "mov dword ptr [rcx], eax",
+                            "sub eax, r8d", "add eax, r9d", "mov dword ptr [rcx + 4], eax", "ret"]
+    assert text(G_DTOR) == ["mov r8, qword ptr [rcx + 8]", "cmp dword ptr [r8 + 0xbc], 0xfffffe0c",
+                            f"je {BASE + G_DTOR + 21:#x}", "add qword ptr [r8 + 0x48], rax", "ret"]
+    assert text(GUARDED) == ["push rbx", "sub rsp, 0x30", "mov rbx, rcx", "mov rdx, rcx", "lea rcx, [rsp + 0x20]",
+                             "xor r8d, r8d", "mov r9d, 1", f"call {BASE + G_CTOR:#x}", "mov rcx, rbx",
+                             "call qword ptr [rbx + 0x10]", "lea rcx, [rsp + 0x20]", f"call {BASE + G_DTOR:#x}",
+                             "add rsp, 0x30", "pop rbx", "ret"]
+    assert text(GUARDED_WRONG)[6:10] == ["mov r9d, 0", f"call {BASE + G_CTOR:#x}", "mov rcx, rbx",
+                                         f"call {BASE + PUSH:#x}"]
+    assert text(TAILFREE) == ["mov rax, qword ptr [rcx + 0x10]", "mov rcx, qword ptr [rax + 8]",
+                              "jmp qword ptr [rax]"]
+    assert text(SWITCHY) == ["mov rax, qword ptr [rcx + 0x10]", "xor ecx, ecx", "jmp qword ptr [rdx + rax*8]"]
+    assert text(RF) == [f"call {BASE + R1:#x}", f"call {BASE + PUSH:#x}", "ret"]
+    assert text(COOKIE) == ["cmp rcx, qword ptr [rip]", f"jne {BASE + COOKIE + 10:#x}", "ret",
+                            f"jmp {BASE + PUSH_RDX:#x}"]
+    assert text(VIA_COOKIE) == ["mov rdx, rcx", "xor ecx, ecx", f"call {BASE + COOKIE:#x}", "ret"]
+    assert text(HOOKCALL) == ["mov rax, qword ptr [rcx + 0x128]", "mov rcx, qword ptr [rcx + 0x50]",
+                              "call rax", "ret"]
     reader = types.SimpleNamespace(pe=pe, md=md, entries=set(funcs))
     return HelperReader(reader).stack
 
@@ -162,7 +233,14 @@ def test_effects_measured(steam_stack):
     se = HelperReader(steam_stack).stack
     assert se.is_api(0x40894C) and se.thunk(0x1159650) == 0x40894C     # lua_gettable
     assert se.effect(0x40894C, "rcx", DEPTH, True) == frozenset({0})   # its table access: the premise
-    assert se.effect(0x4081E4, "rcx", DEPTH, True) is None              # lua_getfield: not wrongly 0
+    assert se.effect(0x4081E4, "rcx", DEPTH, True) == frozenset({1})   # lua_getfield: its key push counts
+    assert se.effect(0x408300) == frozenset({1})                        # lua_pushlstring, string interning
+    assert se.effect(0x564708, "rcx", DEPTH, True) == frozenset({0})   # lua_tolstring: converts in place
+    assert se.effect(0x407B80) == frozenset({-1})                       # the string fetch
+    assert se.effect(0x4FDF5C) == frozenset({1})                        # an object push: its guard (0, 1)
+    assert se.effect(0x1D0B7FC) == frozenset({1})                       # lua_pushfstring's shape
+    assert se.is_guard_ctor(0x407FC0) and se.is_guard_ctor(0x500930)    # the guard, and the argument check
+    assert se.is_guard_dtor(0x407F68) and not se.is_guard_ctor(0x4081E4)
     assert se.effect(0x501444) == frozenset({-1})                       # the bool fetch
     assert se.effect(0x1159618) == frozenset({1})                       # pushboolean
     assert se.effect(0x4092D4, "rdx") == frozenset({-1})                # the table reader
@@ -184,7 +262,47 @@ def test_effects_do_not_depend_on_query_order(steam_stack):
     second = {h: b.effect(h) for h in reversed(helpers)}
     assert first == second and ctl_a == ctl_b
     assert first[0x407BAC] == frozenset({-1})
-    assert (ctl_a["checked"], ctl_a["mismatched"]) == (896, [])
+    assert (ctl_a["checked"], ctl_a["unknown"], ctl_a["mismatched"]) == (1538, 22, [])
+
+
+def test_guard_recognizers(synthetic):
+    assert synthetic.is_guard_ctor(G_CTOR) and not synthetic.is_guard_ctor(PUSH)
+    assert synthetic.is_guard_dtor(G_DTOR) and not synthetic.is_guard_dtor(G_CTOR)
+
+
+def test_guard_sets_the_top_whatever_happens_inside(synthetic):
+    """The destructor leaves results - args, even after a call this module cannot follow."""
+    assert synthetic.effect(GUARDED) == frozenset({1})
+    assert synthetic.effect(GUARDED_WRONG) == frozenset({0})
+    # without its own guard, the unknown call leaves the effect unknown
+    assert synthetic.effect(GUARDED, own_guards=False) is None
+
+
+def test_control_ignores_the_handlers_own_guard(synthetic):
+    """A handler whose code pushes one more than it declares is caught, though its guard would fix it."""
+    binds = [{"class": "X", "member": "Wrong", "handler": hex(GUARDED_WRONG), "lua_args": 0, "lua_results": 0}]
+    assert handler_control(synthetic, binds)["mismatched"] == ["X:Wrong moves [1], declares 0"]
+
+
+def test_pointer_jump_is_a_tail_call_and_a_switch_is_not(synthetic):
+    assert synthetic.effect(TAILFREE) == frozenset({0})      # the allocator: no Lua state passed
+    assert synthetic.effect(SWITCHY) is None
+
+
+def test_raise_is_known_with_little_depth_left(synthetic):
+    """Whether a callee returns is a property of the callee: asked with a full budget, even when
+    the caller has one level of depth left. R1 raises only three calls down."""
+    assert synthetic.raises(R1)
+    assert synthetic.effect(RF, "rcx", 1) == frozenset()
+
+
+def test_cookie_check_never_touches_the_state(synthetic):
+    """A stale copy of the Lua state in rdx does not make __security_check_cookie a push."""
+    assert synthetic.effect(VIA_COOKIE) == frozenset({0})
+
+
+def test_gc_hook_is_balanced(synthetic):
+    assert synthetic.effect(HOOKCALL, "rdx") == frozenset({0})
 
 
 def test_control_catches_a_wrong_effect(synthetic):

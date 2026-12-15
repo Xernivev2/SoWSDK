@@ -50,6 +50,20 @@ Checks and tooling:
   helper's kind changed. The string fetcher's `slots`, which rested on the broad premise, is now
   null (not determined), and the handler control checks 896 handlers, 0 off. Three mutants replace
   one: 33 in all.
+- Stack effects across the Lua internals: the stack guard (a guard frame fixes the count at
+  `results - args` between its constructor and destructor), tail calls through stored function
+  pointers, and a search 14 calls deep. A second premise, named as such: the GC hook leaves the
+  stack alone (the game's own state sets none). With them all 50 frequent helpers are
+  classified: the two object pushes, two other pushes and `lua_pushfstring`'s shape push one slot
+  (kind push, through calls). The handler control checks 1,538 handlers (0 off) and does not
+  apply the handler's own guard.
+- `docs/lua-internals.md`: the engine's Lua taken apart (the state, the collector, strings and
+  their hash, the guard, calls and errors), with both builds' addresses.
+  `tests/test_lua_internals.py` holds it to both exes: it derives every function again, checks
+  every offset in the code that uses it, and runs the exe's own string hash on an emulator
+  against the document's description. 14 new mutants: 47 in all.
+- Correction: `0x1D09138` is the panic report that `luaD_throw` jumps to after the panic function
+  at global +0x588; the roadmap called it the panic function.
 
 ## 0.1.0 (2026-12-14)
 

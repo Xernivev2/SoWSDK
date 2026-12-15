@@ -55,9 +55,13 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
 - Lua stack: top at `[L+0x48]`, 16-byte slots (tag dword at +0, `and 0xF` is the type; value at
   +8). The tag numbers come from the engine's type-name table (`luaL_checktype` reports
   `names[t + 1]`), never from Lua 5.1. Numbers are float32.
-- Stack effects across calls: MSVC writes `int3` after a call that does not return (the Lua error
-  chain ends in one); Lua C API entries compare `edx` with -10000 in their first block. Inside an
-  entry, only the VM's table access (a frame buffer in `rcx`, the Lua state in `rdx`) is counted as
-  balanced, a premise the handler control checks (0 of 896 off); every other call is followed.
+- Stack effects across calls (`docs/lua-internals.md`, held to both exes by
+  `tests/test_lua_internals.py`): MSVC writes `int3` after a call that does not return; Lua C API
+  entries compare `edx` with -10000 in their first block; a guard frame fixes the count at
+  `results - args` between its constructor and destructor; `__security_check_cookie` does not move
+  the top. Two PREMISES, both named in `sdkgen/luastack.py`: inside an API entry, the VM's table
+  access (a frame buffer in `rcx`, the Lua state in `rdx`) is balanced, and so is the GC hook (GC
+  state +0x128; the game's own state sets none). The handler control checks them (0 of 1,538
+  off) without applying the handler's own guard; every other call is followed.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.
