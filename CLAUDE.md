@@ -1,0 +1,50 @@
+# SoWSDK
+
+An open-source C++ SDK for Middle-earth: Shadow of War (MIT), and `sdkgen`, the generator that
+builds it from the game's exe. README.md says what it is; this file says how to work on it.
+
+## Red lines
+
+1. **Static only.** `sdkgen` reads exe files from disk. It never attaches to a running game, never
+   writes inside a game install (every output path goes through `sdkgen/guard.py`) and never
+   writes game memory.
+2. **Separate from SoW:CE.** Never import from the SoW:CE workspace (`AIRE`, the framework,
+   `tools/re`) and never copy its data, kb or notes in. SoW:CE's knowledge may point at where to
+   look; every fact here is re-derived by `sdkgen` from the exe and carries its own evidence.
+3. **No game code or assets in the repository.** Names, offsets and addresses only.
+4. **Evidence on every name.** Only MEASURED and IN-GAME CONFIRMED become C++. Hand-named
+   members cite `lua:Class.Member` proofs, which the generator re-checks. Status words: MEASURED,
+   IN-GAME CONFIRMED, LEAD, GUESS.
+5. **Commit or push only when the user asks.** Commits use the user's GitHub no-reply identity,
+   never a personal address (the repository will be public).
+
+## Working rules
+
+- A rule counts only once its test has been seen to fail: add each new rule to
+  `tools/mutation_check.py`. Pin readers to measured values in `tests/`.
+- Steam and GOG must agree (`python -m sdkgen compare`); a disagreement is a reader bug until
+  shown otherwise.
+- LithTech style in C++: `uint8` .. `uint64`, `LTVector`, `LTRotation`, `m_` + type prefix.
+- American spelling. No emojis anywhere. Files under 1,500 lines.
+- Generated files (`include/`, `data/`) are never edited by hand: change the generator or
+  `facts/members.json` and regenerate.
+
+## Commands
+
+```
+python -m sdkgen all            # scan, compare, headers, compile check
+python -m sdkgen headers        # headers from data/ alone
+python -m pytest                # tests (pytest.ini turns off a broken global hydra plugin)
+python tools/mutation_check.py  # every rule's test must fail on its mutant
+```
+
+## Engine facts the generator relies on (measured 2026-12-14)
+
+- `ClassDef` (0x38 bytes): name, parent, flags, constructor, destructor, nProps, size, +0x30 (4 on
+  abstract records, 8 on concrete, 16 on one). Abstract records are found through parent links.
+- Constructors store their table at `[this+0]`; whole-program optimization lets code keep using
+  `rcx` after a call, so the reader drops only `rax` at calls.
+- Lua handlers: `r8d` = argument count (self included), `r9d` = result count, the handler returns
+  the result count; arguments are popped from the top, so `self` is the LAST cast.
+- Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
+  against one record: that record is `self`'s class.

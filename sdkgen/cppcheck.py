@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: MIT
+"""Compile check of the generated headers with MSVC (front end only, /Zs).
+
+/Zs runs the full front end, so every static_assert is evaluated: a header
+whose layout disagrees with the exe fails here. The compiler environment
+comes from the newest Visual Studio install (vswhere), through a temporary
+batch file so no path is ever quoted on a command line.
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import tempfile
+from typing import Optional, Tuple
+
+FLAGS = ["/nologo", "/std:c++20", "/permissive-", "/W4", "/WX", "/Zs", "/EHsc"]
+
+
+def find_vcvars() -> Optional[str]:
+    vswhere = os.path.join(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"),
+                           "Microsoft Visual Studio", "Installer", "vswhere.exe")
+    if not os.path.isfile(vswhere):
+        return None
+    try:
+        out = subprocess.run([vswhere, "-latest", "-products", "*",
+                              "-requires", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+                              "-property", "installationPath"],
+                             capture_output=True, text=True, timeout=60).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if not out:
+        return None
+    bat = os.path.join(out.splitlines()[0], "VC", "Auxiliary", "Build", "vcvars64.bat")
+    return bat if os.path.isfile(bat) else None
+
+
+def compile_check(include_dir: str, source: str) -> Tuple[bool, str]:
+    """Compile `source` (C++ text) with include_dir on the include path."""
+    vcvars = find_vcvars()
+    if vcvars is None:
+        return False, "no MSVC install found (vswhere / vcvars64.bat)"
+    with tempfile.TemporaryDirectory(prefix="sdkgen_") as tmp:
+        src = os.path.join(tmp, "check.cpp")
+        with open(src, "w", encoding="utf-8") as f:
+            f.write(source)
+        bat = os.path.join(tmp, "run.bat")
+        with open(bat, "w", encoding="utf-8") as f:
+            f.write("@echo off\r\n")
+            f.write(f'call "{vcvars}" >nul\r\n')
+            f.write("cl " + " ".join(FLAGS) + f' /I "{os.path.abspath(include_dir)}" "{src}"\r\n')
+        proc = subprocess.run(["cmd", "/c", bat], capture_output=True, text=True, timeout=900)
+        output = (proc.stdout + proc.stderr).strip()
+        return proc.returncode == 0, output
+
+
+def compile_asm(include_dir: str, source: str) -> Tuple[bool, str]:
+    """Compile `source` for real (/O2) and return the assembly listing.
+
+    Used to prove a declared virtual reads the table entry the engine uses:
+    the listing shows the byte offset of every call through the table.
+    """
+    vcvars = find_vcvars()
+    if vcvars is None:
+        return False, "no MSVC install found (vswhere / vcvars64.bat)"
+    with tempfile.TemporaryDirectory(prefix="sdkgen_") as tmp:
+        src = os.path.join(tmp, "probe.cpp")
+        asm = os.path.join(tmp, "probe.asm")
+        obj = os.path.join(tmp, "probe.obj")
+        with open(src, "w", encoding="utf-8") as f:
+            f.write(source)
+        bat = os.path.join(tmp, "run.bat")
+        flags = ["/nologo", "/std:c++20", "/permissive-", "/O2", "/c", "/EHsc"]
+        with open(bat, "w", encoding="utf-8") as f:
+            f.write("@echo off\r\n")
+            f.write(f'call "{vcvars}" >nul\r\n')
+            f.write("cl " + " ".join(flags) + f' /I "{os.path.abspath(include_dir)}" '
+                    f'/FA "/Fa{asm}" "/Fo{obj}" "{src}"\r\n')
+        proc = subprocess.run(["cmd", "/c", bat], capture_output=True, text=True, timeout=900)
+        if proc.returncode != 0 or not os.path.isfile(asm):
+            return False, (proc.stdout + proc.stderr).strip()
+        with open(asm, encoding="utf-8", errors="replace") as f:
+            return True, f.read()
+
+
+def check_umbrella(include_dir: str) -> Tuple[bool, str]:
+    return compile_check(include_dir, '#include "sow/sow.hpp"\nint main() { return 0; }\n')

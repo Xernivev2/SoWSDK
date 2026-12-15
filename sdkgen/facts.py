@@ -1,0 +1,233 @@
+# SPDX-License-Identifier: MIT
+"""Curated members: the hand-proven part of the SDK, checked against the exe.
+
+`facts/members.json` holds members people have proven. Each one names its
+class, offset, type, status and evidence. The checks below are what keep a
+wrong fact out of the headers:
+
+- OWNERSHIP. A class owns the bytes from its parent's size to its own size.
+  A member below that belongs to an ancestor, one past it to a subclass. This
+  is the rule an offset-only list cannot enforce: CCharacter ends at 0x2C60,
+  so +0x2CE8 is an NPC member and means something else on the player.
+- ALIGNMENT, OVERLAP, KNOWN TYPES, UNIQUE NAMES.
+- STATUS. Only MEASURED and IN-GAME CONFIRMED become C++ members. LEAD and
+  GUESS are written as comments, so nobody compiles against a hunch.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Tuple
+
+PUBLISHED = ("MEASURED", "IN-GAME CONFIRMED")
+COMMENT_ONLY = ("LEAD", "GUESS")
+
+# name -> (size, alignment, C++ spelling). The LithTech names (uint8 ...
+# LTVector, LTRotation) are the ones the engine's own SDK lineage uses.
+_SCALARS: Dict[str, Tuple[int, int, str]] = {
+    "int8": (1, 1, "int8"), "uint8": (1, 1, "uint8"),
+    "int16": (2, 2, "int16"), "uint16": (2, 2, "uint16"),
+    "int32": (4, 4, "int32"), "uint32": (4, 4, "uint32"),
+    "int64": (8, 8, "int64"), "uint64": (8, 8, "uint64"),
+    "float": (4, 4, "float"), "double": (8, 8, "double"), "bool": (1, 1, "bool"),
+    "ptr": (8, 8, "void*"),
+    "LTVector": (12, 4, "LTVector"), "LTRotation": (16, 4, "LTRotation"),
+}
+_TYPE = re.compile(r"^(?P<base>[A-Za-z0-9]+)(?::(?P<target>[A-Za-z_][A-Za-z0-9_]*))?(?:\[(?P<n>[0-9]+)\])?$")
+_PROOF = re.compile(r"^lua:(?P<cls>[A-Za-z_][A-Za-z0-9_]*)\.(?P<member>[A-Za-z_][A-Za-z0-9_]*)$")
+_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+VPTR_SIZE = 8
+
+
+@dataclass
+class Member:
+    cls: str
+    offset: int
+    name: str
+    type: str
+    cpp_type: str            # element type in C++
+    count: Optional[int]     # array length, None for a scalar
+    size: int
+    align: int
+    status: str
+    evidence: str
+    note: str = ""
+    points_to: Optional[str] = None
+    proof: Tuple[str, ...] = ()
+    derived: bool = False
+
+    @property
+    def end(self) -> int:
+        return self.offset + self.size
+
+    @property
+    def published(self) -> bool:
+        return self.status in PUBLISHED
+
+
+def parse_type(text: str, class_names) -> Tuple[str, Optional[int], int, int, Optional[str]]:
+    """'float[3]' -> ('float', 3, 12, 4, None); 'ptr:NPC' -> ('NPC*', None, 8, 8, 'NPC')."""
+    m = _TYPE.match(text or "")
+    if not m or m.group("base") not in _SCALARS:
+        raise ValueError(f"unknown type {text!r} (known: {', '.join(_SCALARS)}, ptr:<Class>, T[N])")
+    elem, align, cpp = _SCALARS[m.group("base")]
+    target = m.group("target")
+    if target is not None:
+        if m.group("base") != "ptr":
+            raise ValueError(f"only ptr takes a target: {text!r}")
+        if target not in class_names:
+            raise ValueError(f"ptr target {target!r} is not a known class")
+        cpp = f"{target}*"
+    n = int(m.group("n")) if m.group("n") else None
+    if n is not None and n < 1:
+        raise ValueError(f"array length must be >= 1: {text!r}")
+    return cpp, n, elem * (n or 1), align, target
+
+
+class Layout:
+    """What each class owns: (start, end) of its own bytes."""
+
+    def __init__(self, classes: Dict[str, Dict], polymorphic: Dict[str, bool]):
+        # classes: name -> {"parent": str|None, "size": int}
+        self.classes = classes
+        self.polymorphic = polymorphic
+
+    def own_range(self, name: str) -> Tuple[int, int]:
+        c = self.classes[name]
+        if c["parent"] is None:
+            start = VPTR_SIZE if self.polymorphic.get(name) else 0
+        else:
+            start = self.classes[c["parent"]]["size"]
+        return start, c["size"]
+
+    def chain(self, name: str) -> List[str]:
+        out, cur = [name], name
+        while self.classes[cur]["parent"] is not None:
+            cur = self.classes[cur]["parent"]
+            out.append(cur)
+        return out
+
+    def owner_of(self, name: str, offset: int) -> Optional[str]:
+        """Which class in `name`'s ancestry owns `offset`."""
+        for c in self.chain(name):
+            lo, hi = self.own_range(c)
+            if lo <= offset < hi:
+                return c
+        return None
+
+
+def load(path: str) -> Dict:
+    # utf-8-sig: Windows editors (and PowerShell 5.1) write a byte-order mark
+    with open(path, encoding="utf-8-sig") as f:
+        return json.load(f)
+
+
+def binding_index(bindings: List[Dict]) -> Dict[str, Dict]:
+    """'Class.Member' -> {self_class, offsets touched on self} from bindings.json."""
+    out = {}
+    for b in bindings:
+        out[f"{b['class']}.{b['member']}"] = {
+            "self_class": b.get("self_class"),
+            "offsets": {int(k, 16) for k in b.get("fields", {})},
+        }
+    return out
+
+
+def _check_proofs(m: Dict, cls: str, off: int, size: int, layout: Layout,
+                  bindings: Optional[Dict[str, Dict]]) -> List[str]:
+    """Each `lua:Class.Member` proof must be a binding whose self is `cls` (or a
+    subclass) and which touches a byte of the member. Checked, never trusted."""
+    errs = []
+    for p in m.get("proof") or []:
+        pm = _PROOF.match(str(p))
+        if not pm:
+            errs.append(f"proof {p!r} is not lua:Class.Member")
+            continue
+        if bindings is None:
+            errs.append(f"proof {p!r} cannot be checked: no bindings loaded")
+            continue
+        b = bindings.get(f"{pm.group('cls')}.{pm.group('member')}")
+        if b is None:
+            errs.append(f"proof {p!r}: no such Lua binding")
+            continue
+        s = b["self_class"]
+        if not s or s not in layout.classes or cls not in layout.chain(s):
+            errs.append(f"proof {p!r}: its self is {s or 'not an object'}, not {cls} or a subclass")
+            continue
+        if not any(off <= o < off + size for o in b["offsets"]):
+            errs.append(f"proof {p!r}: the binding never touches [{off:#x}, {off + size:#x}) on self")
+    return errs
+
+
+def check(raw: Dict, layout: Layout, bindings: Optional[Dict[str, Dict]] = None,
+          derived: bool = False) -> Tuple[Dict[str, List[Member]], List[str]]:
+    """Members per class (published and comment-only alike), and every error.
+
+    `bindings` (from binding_index) lets `proof` entries be verified against
+    the exe's own Lua handlers; a member that cites one is checked, not trusted.
+    """
+    errors: List[str] = []
+    out: Dict[str, List[Member]] = {}
+    names = set(layout.classes)
+    for cls, body in sorted((raw.get("classes") or {}).items()):
+        if cls not in layout.classes:
+            errors.append(f"{cls}: no such class")
+            continue
+        lo, hi = layout.own_range(cls)
+        seen_names = set()
+        members: List[Member] = []
+        for i, m in enumerate(body.get("members") or []):
+            where = f"{cls}.members[{i}]"
+            try:
+                off = int(str(m["offset"]), 0)
+                name, status = m["name"], m["status"]
+                cpp, n, size, align, target = parse_type(m["type"], names)
+            except (KeyError, ValueError, TypeError) as e:
+                errors.append(f"{where}: {e}")
+                continue
+            if not _NAME.match(name):
+                errors.append(f"{where}: bad member name {name!r}")
+                continue
+            if name in seen_names:
+                errors.append(f"{where}: duplicate member name {name!r}")
+                continue
+            seen_names.add(name)
+            if status not in PUBLISHED + COMMENT_ONLY:
+                errors.append(f"{where}: status {status!r} is not one of {PUBLISHED + COMMENT_ONLY}")
+                continue
+            if not str(m.get("evidence", "")).strip():
+                errors.append(f"{where}: {name} has no evidence")
+                continue
+            if off < lo:
+                owner = layout.owner_of(cls, off)
+                errors.append(f"{where}: {name} at {off:#x} is below {cls}'s own bytes "
+                              f"[{lo:#x}, {hi:#x}); it belongs to {owner or 'the vtable pointer'}")
+                continue
+            if off >= hi:
+                errors.append(f"{where}: {name} at {off:#x} is past {cls}'s end {hi:#x}; "
+                              f"it belongs to a subclass")
+                continue
+            if off + size > hi:
+                errors.append(f"{where}: {name} [{off:#x}, {off + size:#x}) runs past {cls}'s end {hi:#x}")
+                continue
+            if off % align:
+                errors.append(f"{where}: {name} at {off:#x} is not {align}-byte aligned")
+                continue
+            perr = _check_proofs(m, cls, off, size, layout, bindings)
+            if perr:
+                errors.extend(f"{where}: {name}: {e}" for e in perr)
+                continue
+            members.append(Member(cls=cls, offset=off, name=name, type=m["type"], cpp_type=cpp,
+                                  count=n, size=size, align=align, status=status,
+                                  evidence=str(m["evidence"]).strip(),
+                                  note=str(m.get("note", "")).strip(), points_to=target,
+                                  proof=tuple(m.get("proof") or ()), derived=derived))
+        members.sort(key=lambda x: x.offset)
+        for a, b in zip(members, members[1:]):
+            if a.end > b.offset:
+                errors.append(f"{cls}: {a.name} [{a.offset:#x}, {a.end:#x}) overlaps "
+                              f"{b.name} at {b.offset:#x}")
+        out[cls] = members
+    return out, errors

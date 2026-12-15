@@ -1,0 +1,233 @@
+# SPDX-License-Identifier: MIT
+"""sdkgen command line.
+
+    python -m sdkgen scan [--exe PATH [--build NAME] [--allow-unknown]]
+    python -m sdkgen compare
+    python -m sdkgen headers [--primary steam-1.21]
+    python -m sdkgen check
+    python -m sdkgen all
+
+`scan` without --exe reads every build listed in local.json. Each exe is
+identified by its SHA-256 first; an unknown file is refused unless
+--allow-unknown and --build are both given.
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import itertools
+import json
+import os
+import sys
+from typing import Dict, List, Optional, Tuple
+
+from . import __version__, derive
+from .builds import REPO_ROOT, identify, local_paths
+from .catalog import compare, compare_md, scan_build, write_catalog
+from .cppcheck import check_umbrella
+from .emit_cpp import emit, plan_slots
+from .facts import Layout, binding_index, check as check_facts, load as load_facts
+from .guard import checked_output
+
+DATA = os.path.join(REPO_ROOT, "data")
+INCLUDE = os.path.join(REPO_ROOT, "include")
+FACTS = os.path.join(REPO_ROOT, "facts", "members.json")
+
+
+def _catalogs() -> Dict[str, Dict]:
+    out = {}
+    for p in sorted(glob.glob(os.path.join(DATA, "*", "classes.json"))):
+        with open(p, encoding="utf-8") as f:
+            cat = json.load(f)
+        bp = os.path.join(os.path.dirname(p), "bindings.json")
+        if os.path.isfile(bp):
+            with open(bp, encoding="utf-8") as f:
+                cat["bindings"] = json.load(f)["bindings"]
+        out[cat["build"]["name"]] = cat
+    return out
+
+
+def cmd_scan(args) -> int:
+    jobs: List[tuple] = []
+    if args.exe:
+        found = identify(args.exe)
+        if found is None:
+            if not (args.allow_unknown and args.build):
+                print(f"refused: {args.exe} is not a known build (pass --allow-unknown --build NAME)")
+                return 2
+            found = args.build
+        elif args.build and args.build != found:
+            print(f"refused: {args.exe} is {found}, not {args.build}")
+            return 2
+        jobs.append((found, args.exe))
+    else:
+        paths = local_paths()
+        if not paths:
+            print("no exe given and no local.json; see README.md")
+            return 2
+        for build, exe in paths.items():
+            if not os.path.isfile(exe):
+                print(f"skip {build}: {exe} not found")
+                continue
+            got = identify(exe)
+            if got != build:
+                print(f"refused: local.json says {exe} is {build}, its content says {got}")
+                return 2
+            jobs.append((build, exe))
+    for build, exe in jobs:
+        cat = scan_build(build, exe)
+        j, r = write_catalog(DATA, cat)
+        s = cat["stats"]
+        print(f"{build}: {s['classes']} classes ({s['abstract']} abstract), vtables {s['vtables']} -> {j}")
+    return 0
+
+
+def cmd_compare(_args) -> int:
+    cats = _catalogs()
+    ok = True
+    for a, b in itertools.combinations(sorted(cats), 2):
+        r = compare(cats[a], cats[b])
+        path = checked_output(os.path.join(DATA, f"compare_{a}_vs_{b}.md"))
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(compare_md(r))
+        n_bad = sum(len(v) for v in r["mismatches"].values())
+        print(f"{a} vs {b}: {'AGREE' if r['agree'] else 'DISAGREE'} "
+              f"({r['both']} classes, {r['slot_pairs']} slot counts, {n_bad} mismatches) -> {path}")
+        ok &= r["agree"]
+    return 0 if ok else 1
+
+
+def _slot_totals(primary: Dict, others: List[Dict]) -> Dict[str, Optional[int]]:
+    """Slot count per class: the primary's, else one every other build agrees on."""
+    out: Dict[str, Optional[int]] = {}
+    other_maps = [{c["name"]: c["vtable"]["slot_count"] for c in o["classes"]} for o in others]
+    for c in primary["classes"]:
+        n = c["vtable"]["slot_count"]
+        if n is None:
+            vals = {m.get(c["name"]) for m in other_maps} - {None}
+            n = vals.pop() if len(vals) == 1 else None
+        out[c["name"]] = n
+    return out
+
+
+def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str, List], List[str]]:
+    """Curated members win; a derived member that overlaps or renames one is dropped."""
+    out: Dict[str, List] = {k: list(v) for k, v in curated.items()}
+    dropped: List[str] = []
+    for cls, ms in derived.items():
+        have = out.setdefault(cls, [])
+        for m in sorted(ms, key=lambda x: x.offset):
+            clash = next((h for h in have if h.offset < m.end and m.offset < h.end), None)
+            same = next((h for h in have if h.name == m.name), None)
+            if clash or same:
+                dropped.append(f"{cls}.{m.name} +0x{m.offset:X}: "
+                               f"{'overlaps ' + clash.name if clash else 'name used by a curated member'}")
+                continue
+            have.append(m)
+        have.sort(key=lambda x: x.offset)
+    return out, dropped
+
+
+def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors) -> str:
+    lines = [f"# Derived from the Lua bindings ({build})", "",
+             "Everything here is recomputed by `python -m sdkgen headers` from data/ alone.", "",
+             f"## Virtual slots named ({len(slot_names)})", "",
+             "| Class | Slot | Name | Lua binding |", "| --- | --- | --- | --- |"]
+    for (c, s), v in sorted(slot_names.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        lines.append(f"| {c} | 0x{s:X} | {v['name']} | {', '.join(v['evidence'])} |")
+    lines += ["", f"Not named, with reasons ({len(conflicts)}):", ""] + [f"- {x}" for x in conflicts]
+    lines += ["", f"## Abstract classes' table floors ({len(floors)})", ""]
+    lines += [f"- {k}: at least {v} slots" for k, v in sorted(floors.items())]
+    der = [m for ms in members.values() for m in ms if m.derived]
+    lines += ["", f"## Members named by accessor bindings ({len(der)})", "",
+              "| Class | Offset | Member | Type | Proof |", "| --- | --- | --- | --- | --- |"]
+    for m in sorted(der, key=lambda x: (x.cls, x.offset)):
+        lines.append(f"| {m.cls} | 0x{m.offset:X} | {m.name} | {m.type} | {', '.join(m.proof)} |")
+    lines += ["", f"Refused ({len(refused) + len(dropped)}):", ""]
+    lines += [f"- {x}" for x in refused + dropped]
+    return "\n".join(lines) + "\n"
+
+
+def cmd_headers(args) -> int:
+    cats = _catalogs()
+    if args.primary not in cats:
+        print(f"no catalog for {args.primary}; run `python -m sdkgen scan` first")
+        return 2
+    primary = cats[args.primary]
+    binds = primary.get("bindings", [])
+    classes = {c["name"]: c for c in primary["classes"]}
+    topo = [c["name"] for c in primary["classes"]]
+    totals = _slot_totals(primary, [v for k, v in cats.items() if k != args.primary])
+    floors = derive.abstract_floors(classes, binds)
+    for k, v in floors.items():
+        if totals.get(k) is None:
+            totals[k] = v
+    plan = plan_slots(classes, topo, totals)
+    poly = {n: len(plan[n]) > 0 for n in classes if classes[n]["parent"] is None}
+    layout = Layout({n: {"parent": c["parent"], "size": c["size"]} for n, c in classes.items()}, poly)
+    index = binding_index(binds)
+    curated, errors = check_facts(load_facts(FACTS), layout, index)
+    if errors:
+        print(f"{len(errors)} error(s) in {FACTS}; no headers written:")
+        for e in errors:
+            print("  " + e)
+        return 1
+    acc_doc, refused = derive.accessor_members(classes, binds, poly)
+    derived, derr = check_facts(acc_doc, layout, index, derived=True)
+    refused += [f"check: {e}" for e in derr]
+    members, dropped = _merge(curated, derived)
+    slot_names, conflicts = derive.slot_names(classes, plan, binds)
+    slot_users = derive.slot_users(classes, plan, binds)
+    field_ev = derive.field_evidence(classes, binds, poly)
+    stats = emit(INCLUDE, classes, topo, totals, members, slot_names, slot_users, field_ev)
+    path = checked_output(os.path.join(DATA, args.primary, "derived.md"))
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors))
+    print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
+    print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
+          f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")
+    return 0
+
+
+def cmd_check(_args) -> int:
+    ok, out = check_umbrella(INCLUDE)
+    print(("PASS" if ok else "FAIL") + ": include/sow/sow.hpp compiled with MSVC /Zs")
+    if not ok:
+        print(out[-4000:])
+    return 0 if ok else 1
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="sdkgen", description=f"sdkgen {__version__}")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("scan")
+    s.add_argument("--exe")
+    s.add_argument("--build")
+    s.add_argument("--allow-unknown", action="store_true")
+    sub.add_parser("compare")
+    h = sub.add_parser("headers")
+    h.add_argument("--primary", default="steam-1.21")
+    sub.add_parser("check")
+    a = sub.add_parser("all")
+    a.add_argument("--primary", default="steam-1.21")
+    args = ap.parse_args(argv)
+    if args.cmd == "scan":
+        return cmd_scan(args)
+    if args.cmd == "compare":
+        return cmd_compare(args)
+    if args.cmd == "headers":
+        return cmd_headers(args)
+    if args.cmd == "check":
+        return cmd_check(args)
+    args.exe = args.build = None
+    args.allow_unknown = False
+    for step in (cmd_scan, cmd_compare, cmd_headers, cmd_check):
+        rc = step(args)
+        if rc:
+            return rc
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

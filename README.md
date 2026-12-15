@@ -1,0 +1,129 @@
+# SoWSDK
+
+A C++ SDK for Middle-earth: Shadow of War. Headers describe the game's object classes as the
+engine lays them out, so a mod writes `npc->m_pCombat` instead of `*(void**)(p + 0x26A8)`.
+`sdkgen`, the generator in this repository, builds the headers from the game's executable, and
+every named member and virtual function carries the evidence that proves it.
+
+Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by its SHA-256.
+
+## Status (version 0.1, 2026-12-14)
+
+| Part | State |
+| --- | --- |
+| Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract), from the engine's own class table |
+| Virtual tables: address and slot count | 431 of 433 concrete classes; 3 abstract classes get a proven lower bound |
+| Lua script methods decoded | 1,573 handlers in 142 script classes |
+| Virtual functions named | 56, each by the Lua method that calls exactly that slot |
+| Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs |
+| Steam and GOG agree | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
+
+Everything else is padding, with every offset that a script method touches listed beside it as a
+lead for the next name.
+
+## How it works
+
+`sdkgen` reads the exe from disk. It never attaches to the running game and never writes inside a
+game install.
+
+1. **Class table.** The engine keeps a LithTech `ClassDef` record per object class: name, parent,
+   constructor, destructor and exact instance size. Abstract classes (CCharacter, the base of the
+   player and every NPC, among them) have no constructor and are found through their children.
+2. **Virtual tables.** Each constructor stores its class's table at `[this+0]`; the table's length
+   is read up to the next table the code refers to.
+3. **Lua bindings.** Every script method is a small handler that checks its argument count, fetches
+   `self` through a per-class cast and calls the engine. The cast's type test names a `ClassDef`
+   record, which proves `self`'s class. What the method then does to `self` (fields read or
+   written, slots called) is evidence about that class.
+4. **Naming.** A method whose only effect on `self` is one virtual call names that slot
+   (GameBase:SetVisible calls slot 0x18). A Get/Set/Is method whose only effect is one field names
+   that field (GetRevengeCameraEnabled reads only CCharacter+0x24FE). Ambiguity names nothing.
+5. **Headers.** One header per class, `static_assert` on every size and member offset, compiled
+   with MSVC on every generation.
+
+## Using the headers
+
+Add `include/` to the include path:
+
+```cpp
+#include "sow/sow.hpp"
+
+float PositionXIfInCombat(void* engineObject) {
+    auto* npc = static_cast<sow::NPC*>(engineObject);
+    void* combat = npc->m_pCombat;           // CCharacter +0x26A8: health, death, buffs
+    return combat ? npc->m_vPos.x : 0.0f;    // BaseClass +0xAC, world position
+}
+```
+
+- Classes cannot be constructed or copied: they mirror engine objects.
+- `Unk_0A3()` is virtual slot 0xA3 with unknown name and signature.
+- A named virtual such as `SetVisible()` sits in the right slot, but its parameters are not proven
+  yet, so calling one produces warning C4996. Do not silence it without checking the signature.
+- Base types use LithTech's names: `uint8` ... `uint64`, `LTVector`, `LTRotation`. Members use its
+  prefixes: `m_p` pointer, `m_f` float, `m_n` integer, `m_b` flag, `m_v` vector. A `uint64` that
+  no method dereferences may be a pointer or a handle; the SDK does not guess.
+
+## Evidence and status
+
+Only **MEASURED** and **IN-GAME CONFIRMED** facts become C++. **LEAD** and **GUESS** are written
+as comments. A hand-named member in `facts/members.json` cites the Lua methods that prove it
+(`"proof": ["lua:CCharacter.GetHealth"]`). Every generation re-checks each citation against the
+exe: the method must take `self` of that class or a subclass and touch the member's bytes.
+
+## Regenerating
+
+Requirements: Python 3.10+, `capstone` (`pip install capstone`), Visual Studio with the C++ tools.
+
+Create `local.json` (git-ignored) with your exe paths:
+
+```json
+{ "exe": { "steam-1.21": "C:/.../ShadowOfWar/x64/ShadowOfWar.exe",
+           "gog-1.21":   "D:/.../Shadow of War/x64/ShadowOfWar.exe" } }
+```
+
+```
+python -m sdkgen all              # scan every build, compare them, write headers, compile-check
+python -m sdkgen headers          # headers from the committed data/ alone (no game needed)
+python -m pytest                  # the tests
+python tools/mutation_check.py    # break each rule once; its tests must fail
+```
+
+## Quality gates
+
+- **Controls on the decoder.** Every field a method touches must lie inside its `self` class, every
+  slot inside its table, and every handler must return the result count it declares. On Steam:
+  0 of 1,915 fields, 0 of 107 slots, 0 of 943 result counts out of line.
+- **Two builds.** Steam and GOG are decoded independently and must agree on every class and method.
+- **The compiler.** A wrong size or offset fails the build.
+- **Mutation check.** Seven deliberate bugs, one per rule; the tests must catch all seven.
+
+## Layout
+
+```
+sdkgen/        the generator: pe, classdefs, vtables, bindings, derive, facts, emit_cpp, catalog
+facts/         hand-named members with their proofs (the only hand-edited input)
+data/<build>/  classes.json, bindings.json, report.md, derived.md (every address is here)
+include/sow/   generated headers: core.hpp, sow.hpp, classes/<Class>.hpp
+tests/         readers pinned to measured values, plus controls that must fail
+tools/         mutation_check.py
+```
+
+## Known gaps
+
+- Signatures: no virtual function's parameters are proven yet. The order in which handlers fetch
+  their Lua arguments is the planned route.
+- 2 concrete classes (CAnimatedExtra, GameModeChangeTrigger) have no table read yet.
+- Second tables (embedded polymorphic parts, such as GameBase's at +0xF0) are inside padding.
+- The Microsoft Store build is not supported: its exe cannot be read from disk.
+- The engine's class-setup function fills a 435-entry list; the class table here has 443 records.
+
+## Legal
+
+Not affiliated with or endorsed by Warner Bros. Games or Monolith Productions. Middle-earth:
+Shadow of War is a trademark of its owners. This repository contains no game code or assets: it
+describes data layouts and addresses, for interoperability. You need your own copy of the game to
+run a mod.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

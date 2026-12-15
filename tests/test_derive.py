@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: MIT
+"""Naming rules derived from bindings, on a small made-up hierarchy (no exe needed).
+
+Root (0x20, polymorphic) <- Mid (0x40) <- Leaf (0x60); Mid is abstract.
+"""
+
+from sdkgen import derive
+from sdkgen.emit_cpp import plan_slots
+
+CLASSES = {
+    "Root": {"name": "Root", "parent": None, "children": ["Mid"], "size": 0x20, "abstract": False},
+    "Mid": {"name": "Mid", "parent": "Root", "children": ["Leaf"], "size": 0x40, "abstract": True},
+    "Leaf": {"name": "Leaf", "parent": "Mid", "children": [], "size": 0x60, "abstract": False},
+}
+POLY = {"Root": True}
+
+
+def b(cls, member, self_class=None, fields=None, vslots=(), calls=(), paths=(), args=1, results=1):
+    return {"class": cls, "member": member, "self_class": self_class or cls,
+            "fields": fields or {}, "vslots": list(vslots), "calls": list(calls),
+            "paths": list(paths), "lua_args": args, "lua_results": results}
+
+
+def test_getter_and_setter_name_one_field():
+    doc, refused = derive.accessor_members(CLASSES, [
+        b("Leaf", "GetSpeed", fields={"0x48": ["r:f32"]}),
+        b("Leaf", "SetSpeed", fields={"0x48": ["w:f32"]}, args=2, results=0)], POLY)
+    (m,) = doc["classes"]["Leaf"]["members"]
+    assert (m["name"], m["offset"], m["type"]) == ("m_fSpeed", "0x48", "float")
+    assert m["proof"] == ["lua:Leaf.GetSpeed", "lua:Leaf.SetSpeed"] and refused == []
+
+
+def test_field_goes_to_the_class_that_owns_it():
+    doc, _ = derive.accessor_members(CLASSES, [b("Leaf", "GetFlags", fields={"0x28": ["r:i32"]})], POLY)
+    assert list(doc["classes"]) == ["Mid"]          # 0x28 lies in Mid's bytes [0x20, 0x40)
+
+
+def test_getter_with_an_argument_is_not_an_accessor():
+    doc, refused = derive.accessor_members(CLASSES, [
+        b("Leaf", "GetThing", fields={"0x48": ["r:i64"]}, args=2)], POLY)
+    assert doc["classes"] == {} and "a getter has 1 and 1" in refused[0]
+
+
+def test_a_getter_that_writes_is_refused():
+    doc, refused = derive.accessor_members(CLASSES, [b("Leaf", "GetX", fields={"0x48": ["w:i32"]})], POLY)
+    assert doc["classes"] == {} and "not a getter's access" in refused[0]
+
+
+def test_two_names_for_one_field_name_neither():
+    doc, refused = derive.accessor_members(CLASSES, [
+        b("Leaf", "GetCount", fields={"0x48": ["r:i32"]}),
+        b("Leaf", "GetSpawnCount", fields={"0x48": ["r:i32"]})], POLY)
+    assert doc["classes"] == {} and "disagree" in refused[0]
+
+
+def test_one_name_for_two_fields_names_neither():
+    doc, refused = derive.accessor_members(CLASSES, [
+        b("Leaf", "GetValue", fields={"0x48": ["r:i32"]}),
+        b("Leaf", "SetValue", fields={"0x4C": ["w:i32"]}, args=2, results=0)], POLY)
+    assert doc["classes"] == {} and "names 2 offsets" in refused[0]
+
+
+def test_script_only_class_is_not_an_object():
+    doc, _ = derive.accessor_members(CLASSES, [
+        b("Engine", "IsObjectOfType", self_class="Leaf", fields={"0x48": ["r:i64"]})], POLY)
+    assert doc["classes"] == {}
+
+
+def test_more_than_the_field_is_not_an_accessor():
+    for extra in ({"vslots": [3]}, {"calls": ["0x1000"]}, {"paths": [["0x48", "0x10"]]}):
+        doc, _ = derive.accessor_members(CLASSES, [b("Leaf", "GetX", fields={"0x48": ["r:i64"]}, **extra)], POLY)
+        assert doc["classes"] == {}, extra
+
+
+def test_flag_bytes_keep_b_prefix_but_stay_uint8():
+    doc, _ = derive.accessor_members(CLASSES, [b("Leaf", "GetIsReady", fields={"0x48": ["r:i8"]})], POLY)
+    (m,) = doc["classes"]["Leaf"]["members"]
+    assert (m["name"], m["type"]) == ("m_bIsReady", "uint8")
+
+
+def _plan(totals):
+    return plan_slots(CLASSES, ["Root", "Mid", "Leaf"], totals)
+
+
+def test_abstract_floor_moves_slots_onto_the_abstract_class():
+    binds = [b("Mid", "Poke", vslots=[6])]
+    floors = derive.abstract_floors(CLASSES, binds)
+    assert floors == {"Mid": 7}
+    plan = _plan({"Root": 4, "Mid": 7, "Leaf": 9})
+    assert (plan["Root"], plan["Mid"], plan["Leaf"]) == (range(0, 4), range(4, 7), range(7, 9))
+
+
+def test_thin_virtual_names_its_slot():
+    plan = _plan({"Root": 4, "Mid": None, "Leaf": 9})
+    named, conflicts = derive.slot_names(CLASSES, plan, [b("Leaf", "Jump", vslots=[5], args=1, results=0)])
+    assert named == {("Leaf", 5): {"name": "Jump", "evidence": ["Leaf:Jump"]}} and conflicts == []
+
+
+def test_a_name_is_used_once_per_inheritance_line():
+    """A second Jump() in a subclass would OVERRIDE the first, not add a slot."""
+    plan = _plan({"Root": 4, "Mid": None, "Leaf": 9})
+    named, conflicts = derive.slot_names(CLASSES, plan, [
+        b("Root", "Jump", vslots=[2]), b("Leaf", "Jump", vslots=[6])])
+    assert list(named) == [("Root", 2)]
+    assert "already names another slot" in conflicts[0]
+
+
+def test_two_names_for_one_slot_name_neither():
+    plan = _plan({"Root": 4, "Mid": None, "Leaf": 9})
+    named, conflicts = derive.slot_names(CLASSES, plan, [
+        b("Leaf", "Jump", vslots=[5]), b("Leaf", "Hop", vslots=[5])])
+    assert named == {} and "Hop, Jump" in conflicts[0]
+
+
+def test_a_slot_call_with_field_work_names_nothing():
+    plan = _plan({"Root": 4, "Mid": None, "Leaf": 9})
+    named, _ = derive.slot_names(CLASSES, plan, [b("Leaf", "Jump", vslots=[5], fields={"0x48": ["r:i8"]})])
+    assert named == {}

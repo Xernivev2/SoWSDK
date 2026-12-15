@@ -1,0 +1,318 @@
+# SPDX-License-Identifier: MIT
+"""One build's catalog (data/<build>/classes.json), its report, and cross-build checks.
+
+The catalog is the generator's product from the exe. Headers are built from
+catalogs, never from the exe directly, so anyone can regenerate the headers
+from the committed data without owning a copy of the game.
+"""
+
+from __future__ import annotations
+
+import collections
+import json
+import os
+from typing import Dict, List, Optional, Tuple
+
+from . import __version__
+from .bindings import BindingReader
+from .builds import KNOWN, sha256_of
+from .classdefs import ClassTable
+from .guard import checked_output
+from .pe import PEImage
+from .vtables import read_vtables
+
+
+def _binding_controls(table: ClassTable, vts, bindings: List[Dict]) -> Dict:
+    """Every field a method touches must fit its self class, every slot its table.
+
+    A tracker that lost `self` reads other objects' offsets: with the wrong
+    rule for which fetch is self (the first cast instead of the last), Steam
+    showed 142 fields and 6 slots outside their class; with the right one, 0.
+    """
+    def slot_bound(name: str) -> Optional[int]:
+        v = vts[name]
+        if v.slots:
+            return len(v.slots)
+        counts = [len(vts[r.name].slots) for r in table.subtree(name) if vts[r.name].slots]
+        return min(counts) if counts else None
+
+    fields = slots = 0
+    bad_fields: List[str] = []
+    bad_slots: List[str] = []
+    for b in bindings:
+        s = b["self_class"]
+        if not s:
+            continue
+        size = table[s].size
+        for off_hex in b["fields"]:
+            fields += 1
+            if not 0 < int(off_hex, 16) < size:
+                bad_fields.append(f"{b['class']}:{b['member']} {s}+{off_hex}")
+        bound = slot_bound(s)
+        for slot in b["vslots"]:
+            slots += 1
+            if bound is None or slot >= bound:
+                bad_slots.append(f"{b['class']}:{b['member']} {s} slot {slot} (table {bound})")
+    # r9d at the argument check is the result count: the handler must return it
+    res_checked = 0
+    res_bad: List[str] = []
+    for b in bindings:
+        rets = set(b["handler_returns"]) - {-1}
+        if b["lua_results"] is None or not rets:
+            continue
+        res_checked += 1
+        if rets != {b["lua_results"]}:
+            res_bad.append(f"{b['class']}:{b['member']} declares {b['lua_results']}, returns {sorted(rets)}")
+    return {"fields_checked": fields, "fields_outside_class": bad_fields,
+            "slots_checked": slots, "slots_outside_table": bad_slots,
+            "results_checked": res_checked, "results_mismatched": res_bad}
+
+
+def _hex(v: Optional[int]) -> Optional[str]:
+    return None if v is None else f"{v:#x}"
+
+
+def scan_build(build: str, exe: str) -> Dict:
+    pe = PEImage(exe)
+    table = ClassTable(pe).scan()
+    vts = read_vtables(table)
+    classes = []
+    for rec in table.topo():
+        v = vts[rec.name]
+        classes.append({
+            "name": rec.name,
+            "parent": rec.parent,
+            "children": rec.children,
+            "size": rec.size,
+            "flags": rec.flags,
+            "abstract": rec.abstract,
+            "n_props": rec.n_props,
+            "unknown30": rec.unknown30,
+            "found_by": rec.found_by,
+            "record_rva": _hex(rec.record_rva),
+            "ctor_rva": _hex(rec.ctor_rva),
+            "dtor_rva": _hex(rec.dtor_rva),
+            "vtable": {
+                "status": v.status,
+                "rva": _hex(v.rva),
+                "slot_count": len(v.slots) if v.slots else None,
+                "end_reason": v.end_reason or None,
+                "ctor_path": [_hex(p) for p in v.ctor_path],
+                "slots": [_hex(s) for s in v.slots],
+            },
+        })
+    st = collections.Counter(c["vtable"]["status"] for c in classes)
+    reader = BindingReader(table)
+    raw_bindings, bmeta = reader.read()
+    bindings = sorted((BindingReader.to_json(b) for b in raw_bindings),
+                      key=lambda b: (b["class"], b["member"]))
+    controls = _binding_controls(table, vts, bindings)
+    bstats = {
+        "handlers": len(bindings),
+        "classes": len({b["class"] for b in bindings}),
+        "with_self": sum(1 for b in bindings if b["self_class"]),
+        "touching_fields": sum(1 for b in bindings if b["fields"]),
+        "calling_virtuals": sum(1 for b in bindings if b["vslots"]),
+        **bmeta,
+        "controls": controls,
+    }
+    return {
+        "generator": f"sdkgen {__version__}",
+        "build": {
+            "name": build,
+            "label": KNOWN.get(build, {}).get("label", "unknown build"),
+            "sha256": sha256_of(exe),
+            "file_size": os.path.getsize(exe),
+            "image_base": _hex(pe.image_base),
+            "pe_timestamp": _hex(pe.timestamp),
+        },
+        "stats": {
+            "classes": len(classes),
+            "found_by_shape": sum(1 for c in classes if c["found_by"] == "shape"),
+            "found_by_parent_closure": sum(1 for c in classes if c["found_by"] == "parent-closure"),
+            "abstract": sum(1 for c in classes if c["abstract"]),
+            "roots": [r.name for r in table.roots()],
+            "duplicates": table.duplicates,
+            "unresolved_parents": table.unresolved_parents,
+            "size_violations": table.size_violations,
+            "vtables": dict(st),
+            "vtable_end_reasons": dict(collections.Counter(
+                c["vtable"]["end_reason"] for c in classes if c["vtable"]["slot_count"])),
+            "vtables_unresolved": sorted(c["name"] for c in classes
+                                         if c["vtable"]["status"] == "none"),
+            "bindings": bstats,
+        },
+        "classes": classes,
+        "bindings": bindings,
+    }
+
+
+def slot_violations(cat: Dict) -> List[str]:
+    """A class whose table is shorter than its nearest ancestor's with a table."""
+    by = {c["name"]: c for c in cat["classes"]}
+    out = []
+    for c in cat["classes"]:
+        n = c["vtable"]["slot_count"]
+        if not n:
+            continue
+        p = c["parent"]
+        while p is not None:
+            pn = by[p]["vtable"]["slot_count"]
+            if pn:
+                if n < pn:
+                    out.append(f"{c['name']} {n} < {p} {pn}")
+                break
+            p = by[p]["parent"]
+    return out
+
+
+def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
+    folder = os.path.join(data_dir, cat["build"]["name"])
+    jpath = checked_output(os.path.join(folder, "classes.json"))
+    os.makedirs(folder, exist_ok=True)
+    body = {k: v for k, v in cat.items() if k != "bindings"}
+    with open(jpath, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(body, f, indent=1)
+        f.write("\n")
+    bpath = checked_output(os.path.join(folder, "bindings.json"))
+    with open(bpath, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"generator": cat["generator"], "build": cat["build"],
+                   "bindings": cat["bindings"]}, f, indent=1)
+        f.write("\n")
+    rpath = checked_output(os.path.join(folder, "report.md"))
+    with open(rpath, "w", encoding="utf-8", newline="\n") as f:
+        f.write(report_md(cat))
+    return jpath, rpath
+
+
+def report_md(cat: Dict) -> str:
+    b, s = cat["build"], cat["stats"]
+    viol = slot_violations(cat)
+    top = sorted(cat["classes"], key=lambda c: -c["size"])[:15]
+    lines = [
+        f"# Class catalog: {b['name']}",
+        "",
+        f"Generated by {cat['generator']} from {b['label']} "
+        f"(SHA-256 `{b['sha256']}`, {b['file_size']:,} bytes, image base `{b['image_base']}`).",
+        "",
+        "## Counts",
+        "",
+        "| What | Count |",
+        "| --- | --- |",
+        f"| Classes | {s['classes']} |",
+        f"| Found by record shape | {s['found_by_shape']} |",
+        f"| Found only as a parent (abstract chains) | {s['found_by_parent_closure']} |",
+        f"| Abstract (no constructor) | {s['abstract']} |",
+        f"| Roots | {len(s['roots'])}: {', '.join(s['roots'])} |",
+        f"| Duplicate names | {len(s['duplicates'])} |",
+        f"| Parents not found | {len(s['unresolved_parents'])} |",
+        f"| Child smaller than parent | {len(s['size_violations'])} |",
+        f"| Vtables by status | {', '.join(f'{k} {v}' for k, v in sorted(s['vtables'].items()))} |",
+        f"| Table ends | {', '.join(f'{k} {v}' for k, v in sorted(s['vtable_end_reasons'].items()))} |",
+        f"| Child table shorter than its parent's | {len(viol)} |",
+        "",
+        "## Concrete classes with no table read",
+        "",
+        ", ".join(s["vtables_unresolved"]) or "none",
+        "",
+        "## Largest classes",
+        "",
+        "| Class | Size | Parent | Slots |",
+        "| --- | --- | --- | --- |",
+    ]
+    for c in top:
+        lines.append(f"| {c['name']} | {c['size']:#x} ({c['size']:,}) | {c['parent'] or '-'} | "
+                     f"{c['vtable']['slot_count'] if c['vtable']['slot_count'] else '-'} |")
+    bs = s.get("bindings")
+    if bs:
+        ctl = bs["controls"]
+        lines += [
+            "",
+            "## Lua bindings",
+            "",
+            "| What | Count |",
+            "| --- | --- |",
+            f"| Handlers (one per class method) | {bs['handlers']} |",
+            f"| Script classes | {bs['classes']} |",
+            f"| Argument-check helper(s) | {', '.join(bs['arg_check_helpers'])} |",
+            f"| Methods with a proven `self` (cast to a ClassDef class) | {bs['with_self']} |",
+            f"| ... touching `self` fields | {bs['touching_fields']} |",
+            f"| ... calling `self` virtual slots | {bs['calling_virtuals']} |",
+            f"| Casts unrelated to the method's class, treated as arguments | {bs['self_dropped_unrelated']} |",
+            f"| CONTROL: fields outside their self class | {len(ctl['fields_outside_class'])} of {ctl['fields_checked']} |",
+            f"| CONTROL: slots outside their self table | {len(ctl['slots_outside_table'])} of {ctl['slots_checked']} |",
+            f"| CONTROL: handlers returning other than their declared result count | "
+            f"{len(ctl['results_mismatched'])} of {ctl['results_checked']} |",
+        ]
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _neutral(b: Dict) -> Tuple:
+    """The parts of a binding that must not depend on the build."""
+    return (b["self_class"], tuple(b["vslots"]),
+            tuple(sorted((k, tuple(v)) for k, v in b["fields"].items())),
+            tuple(tuple(p) for p in b["paths"]), b["lua_args"], b["lua_results"],
+            tuple(b["handler_returns"]))
+
+
+def compare_bindings(a: Dict, b: Dict) -> Dict:
+    ka = {(x["class"], x["member"]): x for x in a.get("bindings", [])}
+    kb = {(x["class"], x["member"]): x for x in b.get("bindings", [])}
+    both = sorted(set(ka) & set(kb))
+    diff = [f"{c}:{m}" for c, m in both if _neutral(ka[(c, m)]) != _neutral(kb[(c, m)])]
+    return {"both": len(both), "only_a": sorted(f"{c}:{m}" for c, m in set(ka) - set(kb)),
+            "only_b": sorted(f"{c}:{m}" for c, m in set(kb) - set(ka)), "differ": diff}
+
+
+def compare(a: Dict, b: Dict) -> Dict:
+    """Do two builds agree on everything that should not depend on the build?"""
+    ca = {c["name"]: c for c in a["classes"]}
+    cb = {c["name"]: c for c in b["classes"]}
+    both = sorted(set(ca) & set(cb))
+    fields = ("parent", "size", "flags", "abstract", "n_props", "unknown30")
+    mism: Dict[str, List[str]] = {f: [] for f in fields + ("slot_count",)}
+    slot_pairs = 0
+    for n in both:
+        for f in fields:
+            if ca[n][f] != cb[n][f]:
+                mism[f].append(n)
+        sa, sb = ca[n]["vtable"]["slot_count"], cb[n]["vtable"]["slot_count"]
+        if sa and sb:
+            slot_pairs += 1
+            if sa != sb:
+                mism["slot_count"].append(n)
+    out = {
+        "a": a["build"]["name"], "b": b["build"]["name"],
+        "only_a": sorted(set(ca) - set(cb)), "only_b": sorted(set(cb) - set(ca)),
+        "both": len(both), "slot_pairs": slot_pairs,
+        "mismatches": {k: v for k, v in mism.items()},
+        "agree": not any(mism.values()) and not (set(ca) ^ set(cb)),
+    }
+    if "bindings" in a and "bindings" in b:
+        rb = compare_bindings(a, b)
+        out["bindings"] = rb
+        out["agree"] = out["agree"] and not (rb["differ"] or rb["only_a"] or rb["only_b"])
+    return out
+
+
+def compare_md(r: Dict) -> str:
+    lines = [f"# Cross-build check: {r['a']} vs {r['b']}", "",
+             "Layouts come from the same source code, so every field below must agree. A "
+             "disagreement is a reader bug until shown otherwise.", "",
+             "| Check | Result |", "| --- | --- |",
+             f"| Classes in both | {r['both']} |",
+             f"| Only in {r['a']} | {len(r['only_a'])} {', '.join(r['only_a'][:10])} |",
+             f"| Only in {r['b']} | {len(r['only_b'])} {', '.join(r['only_b'][:10])} |"]
+    for k, v in r["mismatches"].items():
+        denom = r["slot_pairs"] if k == "slot_count" else r["both"]
+        lines.append(f"| {k} differs | {len(v)} of {denom} {', '.join(v[:10])} |")
+    rb = r.get("bindings")
+    if rb:
+        lines += [f"| Lua bindings in both | {rb['both']} |",
+                  f"| Bindings only in {r['a']} | {len(rb['only_a'])} {', '.join(rb['only_a'][:8])} |",
+                  f"| Bindings only in {r['b']} | {len(rb['only_b'])} {', '.join(rb['only_b'][:8])} |",
+                  f"| Bindings that decode differently (self, slots, fields, paths, argument counts) | "
+                  f"{len(rb['differ'])} of {rb['both']} {', '.join(rb['differ'][:8])} |"]
+    lines += ["", f"Overall: {'AGREE' if r['agree'] else 'DISAGREE'}", ""]
+    return "\n".join(lines)

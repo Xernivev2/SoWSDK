@@ -1,0 +1,53 @@
+﻿{
+  "_about": [
+    "Hand-named members. Every entry is checked against the exe on each generation:",
+    "it must sit inside the bytes its class owns (parent size .. class size), be aligned and not overlap,",
+    "and every proof (lua:Class.Member) must be a Lua binding whose self is this class or a subclass",
+    "and which touches the member's bytes. A proof that stops holding fails the build.",
+    "Only MEASURED and IN-GAME CONFIRMED become C++ members; LEAD and GUESS are written as comments.",
+    "Members named automatically by accessor bindings are not listed here (data/<build>/derived.md);",
+    "an entry here wins over a derived one. Addresses in evidence are Steam 1.21 RVAs.",
+    "Types: int8..uint64, float, double, bool, ptr, ptr:<Class>, LTVector, LTRotation, and T[N] arrays."
+  ],
+  "classes": {
+    "BaseClass": {
+      "members": [
+        {
+          "offset": "0x78", "name": "m_pClassInfo", "type": "ptr", "status": "MEASURED",
+          "note": "first qword: the object's ClassDef",
+          "proof": ["lua:AINodeAbstract.Cast", "lua:AINodeBattle.Cast"],
+          "evidence": "All 133 Lua Cast methods read it. The type test behind CCharacter's cast (0x274A58) takes [[obj+0x78]] as the object's ClassDef and walks m_ParentClass up to CCharacter's record."
+        },
+        {
+          "offset": "0xAC", "name": "m_vPos", "type": "LTVector", "status": "MEASURED",
+          "note": "world position",
+          "proof": ["lua:GameBase.GetDistanceToObject", "lua:GameBase.CopyXForm", "lua:Camera.MoveTo"],
+          "evidence": "Three floats read by GameBase:GetDistanceToObject, GameBase:CopyXForm and Camera:MoveTo."
+        },
+        {
+          "offset": "0xC8", "name": "m_fScale", "type": "float", "status": "LEAD",
+          "proof": ["lua:Prop.UpdateAnimDims", "lua:NPC.TeleportToNode"],
+          "evidence": "A float read and written by Prop:UpdateAnimDims and the character-model overrides; that it is the object's scale is not yet proven by a binding."
+        }
+      ]
+    },
+    "CCharacter": {
+      "members": [
+        {
+          "offset": "0x2348", "name": "m_pInventory", "type": "ptr", "status": "MEASURED",
+          "note": "items, worn pieces and weapons",
+          "proof": ["lua:CCharacter.AddInventoryItem", "lua:CCharacter.HasInventoryItem",
+                    "lua:CCharacter.RemoveInventoryItem", "lua:CCharacter.SheathWeapons"],
+          "evidence": "The inventory methods (Add/Has/RemoveInventoryItem), SheathWeapons, AddScar and the brand methods all go through it."
+        },
+        {
+          "offset": "0x26A8", "name": "m_pCombat", "type": "ptr", "status": "MEASURED",
+          "note": "combat state: health, death, buffs",
+          "proof": ["lua:CCharacter.GetHealth", "lua:CCharacter.IsAlive",
+                    "lua:CCharacter.ApplyBuff", "lua:CCharacter.ApplyCombatState"],
+          "evidence": "166 Lua methods go through it. GetHealth returns the float at [m_pCombat+0x42C]; IsAlive tests the byte at [m_pCombat+0x4A0]."
+        }
+      ]
+    }
+  }
+}

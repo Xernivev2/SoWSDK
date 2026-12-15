@@ -1,0 +1,261 @@
+# SPDX-License-Identifier: MIT
+"""SDK facts derived from the Lua bindings, recomputed on every generation.
+
+Three products, each from data/<build>/bindings.json and classes.json alone:
+
+1. VIRTUAL NAMES. A binding whose only effect on `self` is one call through
+   self's table, made in the handler itself, names that slot: GameBase:
+   SetVisible calls slot 0x18 and nothing else, so slot 0x18 is SetVisible.
+   A slot two bindings name differently is left unnamed and reported. A name
+   is used once per inheritance line: C++ would read a second `SetEnabled()`
+   in a subclass as an OVERRIDE, not a new slot, and every later slot would
+   shift by one.
+2. ABSTRACT TABLE FLOORS. An abstract class has no table of its own, but a
+   binding that calls slot n on a `self` of that class proves the class's
+   interface has at least n + 1 slots. Its slots are then declared on it,
+   not on each concrete child.
+3. FIELD EVIDENCE. Every offset a binding reads or writes on `self`, filed
+   under the class that owns those bytes, for the header comments and for
+   checking the curated members' proofs.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from typing import Dict, List, Optional, Set, Tuple
+
+
+def _ancestors(classes: Dict[str, Dict], name: str) -> List[str]:
+    out, cur = [], classes[name]["parent"]
+    while cur is not None:
+        out.append(cur)
+        cur = classes[cur]["parent"]
+    return out
+
+
+def _descendants(classes: Dict[str, Dict], name: str) -> List[str]:
+    out, stack = [], list(classes[name]["children"])
+    while stack:
+        n = stack.pop()
+        out.append(n)
+        stack.extend(classes[n]["children"])
+    return out
+
+
+def owner_of_field(classes: Dict[str, Dict], cls: str, off: int, has_vptr: Dict[str, bool]) -> Optional[str]:
+    """The class in `cls`'s ancestry that owns byte `off`."""
+    for c in [cls] + _ancestors(classes, cls):
+        p = classes[c]["parent"]
+        lo = classes[p]["size"] if p else (8 if has_vptr.get(c) else 0)
+        if lo <= off < classes[c]["size"]:
+            return c
+    return None
+
+
+def abstract_floors(classes: Dict[str, Dict], bindings: List[Dict]) -> Dict[str, int]:
+    floors: Dict[str, int] = {}
+    for b in bindings:
+        s = b.get("self_class")
+        if s and classes.get(s, {}).get("abstract") and b["vslots"]:
+            floors[s] = max(floors.get(s, 0), max(b["vslots"]) + 1)
+    return floors
+
+
+def thin_virtuals(bindings: List[Dict]) -> List[Dict]:
+    """Bindings whose only effect on self is one direct call through its table."""
+    return [b for b in bindings
+            if b.get("self_class") and len(b["vslots"]) == 1 and not b["fields"]
+            and not b["paths"] and not b["calls"]]
+
+
+def slot_names(classes: Dict[str, Dict], plan: Dict[str, range],
+               bindings: List[Dict]) -> Tuple[Dict[Tuple[str, int], Dict], List[str]]:
+    """(declaring class, slot) -> {name, evidence}; and the conflicts found."""
+
+    def declaring(cls: str, slot: int) -> Optional[str]:
+        for c in [cls] + _ancestors(classes, cls):
+            if slot in plan.get(c, range(0)):
+                return c
+        return None
+
+    proposals: Dict[Tuple[str, int], Dict[str, List[str]]] = defaultdict(lambda: defaultdict(list))
+    for b in thin_virtuals(bindings):
+        s = b["self_class"]
+        slot = b["vslots"][0]
+        targets = []
+        d = declaring(s, slot)
+        if d is not None:
+            targets = [d]
+        else:
+            # the slot is declared below an abstract self: every subclass line that has it
+            targets = sorted({declaring(x, slot) for x in _descendants(classes, s)} - {None})
+        for t in targets:
+            proposals[(t, slot)][b["member"]].append(f"{b['class']}:{b['member']}")
+
+    conflicts: List[str] = []
+    named: Dict[Tuple[str, int], Dict] = {}
+    used: Dict[str, Set[str]] = defaultdict(set)        # class -> names declared there
+    order = {n: i for i, n in enumerate(classes)}
+    for (c, slot) in sorted(proposals, key=lambda k: (order.get(k[0], 0), k[1])):
+        names = proposals[(c, slot)]
+        if len(names) != 1:
+            conflicts.append(f"{c} slot 0x{slot:X}: " + ", ".join(sorted(names)))
+            continue
+        (name, evidence), = names.items()
+        line = [c] + _ancestors(classes, c) + _descendants(classes, c)
+        if any(name in used[x] for x in line):
+            conflicts.append(f"{c} slot 0x{slot:X}: {name} already names another slot on this line")
+            continue
+        if name in line:
+            # a method named like a class on its own line would read as a constructor
+            conflicts.append(f"{c} slot 0x{slot:X}: {name} is a class name on this line")
+            continue
+        used[c].add(name)
+        named[(c, slot)] = {"name": name, "evidence": sorted(set(evidence))}
+    return named, conflicts
+
+
+def slot_users(classes: Dict[str, Dict], plan: Dict[str, range],
+               bindings: List[Dict]) -> Dict[Tuple[str, int], List[str]]:
+    """(declaring class, slot) -> every binding that calls it on self."""
+    out: Dict[Tuple[str, int], List[str]] = defaultdict(list)
+    for b in bindings:
+        s = b.get("self_class")
+        if not s:
+            continue
+        for slot in b["vslots"]:
+            for c in [s] + _ancestors(classes, s) + _descendants(classes, s):
+                if slot in plan.get(c, range(0)):
+                    out[(c, slot)].append(f"{b['class']}:{b['member']}")
+    return {k: sorted(set(v)) for k, v in out.items()}
+
+
+_ACCESSOR = (("GetIs", "Is", "get"), ("SetIs", "Is", "set"), ("Get", "", "get"),
+             ("Set", "", "set"), ("Is", "Is", "get"))
+_FLAG_START = ("Is", "Can", "Has", "Allow", "Should", "Use", "Enable", "Disable")
+_FLAG_END = ("Enabled", "Disabled", "Visible", "Invisible", "Allowed", "Active", "Hidden", "able")
+
+
+def _accessor(member: str) -> Optional[Tuple[str, str]]:
+    """('RevengeCameraEnabled', 'get' | 'set') for an accessor-shaped name."""
+    for prefix, keep, kind in _ACCESSOR:
+        if member.startswith(prefix) and len(member) > len(prefix) and member[len(prefix)].isupper():
+            return keep + member[len(prefix):], kind
+    return None
+
+
+def _member_type(base: str, kinds: Set[str]) -> Optional[Tuple[str, str]]:
+    """(facts type, LithTech Hungarian prefix) from the access kinds, or None.
+
+    Integers stay integers: a uint64 the method never dereferences may be a
+    pointer or a handle, and nothing here has proven which. A byte whose
+    accessor reads like a flag (SetTargetable, GetIsPlayerFollower) keeps the
+    `b` prefix but stays uint8: the engine may store values other than 0/1.
+    """
+    widths = {k.split(":", 1)[1] for k in kinds if ":" in k}
+    if "ptr" in kinds:
+        return ("ptr", "p") if widths <= {"i64"} else None
+    if len(widths) != 1:
+        return None
+    w = widths.pop()
+    if w == "f32":
+        return "float", "f"
+    if w == "f64":
+        return "double", "d"
+    if w == "i8":
+        flag = base.startswith(_FLAG_START) or base.endswith(_FLAG_END)
+        return "uint8", ("b" if flag else "n")
+    return {"i16": ("uint16", "n"), "i32": ("int32", "n"), "i64": ("uint64", "n")}.get(w)
+
+
+def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
+                     has_vptr: Dict[str, bool]) -> Tuple[Dict, List[str]]:
+    """Members named by accessor bindings, as a facts document; and what was refused.
+
+    The rule: a Get/Set/Is method OF AN OBJECT CLASS whose ENTIRE effect on
+    self is one field (no virtual call, no call with self, nothing reached
+    through the field) names that field. A getter takes only self, returns one
+    Lua value and only reads; a setter takes self and one value, returns
+    nothing and writes. GetRevengeCameraEnabled
+    reads only +0x24FE and SetRevengeCameraEnabled writes only it:
+    m_bRevengeCameraEnabled. Two names for one offset, or one name for two
+    offsets, names neither. (Engine:IsObjectOfType(obj, type) reads one field
+    of its argument and is no accessor: Engine is not an object class.)
+    """
+    proposals: Dict[Tuple[str, int], Dict] = {}
+    refused: List[str] = []
+    for b in bindings:
+        s = b.get("self_class")
+        if not s or b["class"] not in classes:
+            continue
+        if b["vslots"] or b["calls"] or b["paths"] or len(b["fields"]) != 1:
+            continue
+        acc = _accessor(b["member"])
+        if not acc:
+            continue
+        base, kind = acc
+        (off_hex, kinds), = b["fields"].items()
+        off = int(off_hex, 16)
+        rws = {k.split(":", 1)[0] for k in kinds if ":" in k}
+        want = (1, 1) if kind == "get" else (2, 0)          # (Lua arguments, Lua results)
+        want_rw = {"r"} if kind == "get" else {"w"}
+        if (b["lua_args"], b["lua_results"]) != want:
+            refused.append(f"{b['class']}:{b['member']}: {b['lua_args']} argument(s) and "
+                           f"{b['lua_results']} result(s); a {kind}ter has {want[0]} and {want[1]}")
+            continue
+        if not (rws & want_rw) or (kind == "get" and "w" in rws):
+            refused.append(f"{b['class']}:{b['member']} +{off_hex}: {sorted(rws)} is not a {kind}ter's access")
+            continue
+        typ = _member_type(base, set(kinds))
+        owner = owner_of_field(classes, s, off, has_vptr)
+        if typ is None or owner is None:
+            refused.append(f"{b['class']}:{b['member']} +{off_hex}: access kinds {sorted(kinds)} name no single type")
+            continue
+        name = f"m_{typ[1]}{base}"
+        key = (owner, off)
+        p = proposals.setdefault(key, {"names": set(), "types": set(), "proof": set()})
+        p["names"].add(name)
+        p["types"].add(typ[0])
+        p["proof"].add(f"lua:{b['class']}.{b['member']}")
+
+    by_name: Dict[Tuple[str, str], List[int]] = defaultdict(list)
+    for (owner, off), p in proposals.items():
+        if len(p["names"]) == 1:
+            by_name[(owner, next(iter(p["names"])))].append(off)
+
+    doc: Dict[str, Dict] = {"classes": {}}
+    for (owner, off), p in sorted(proposals.items()):
+        if len(p["names"]) != 1 or len(p["types"]) != 1:
+            refused.append(f"{owner}+0x{off:X}: {sorted(p['names'])} / {sorted(p['types'])} disagree")
+            continue
+        name = next(iter(p["names"]))
+        if len(by_name[(owner, name)]) != 1:
+            refused.append(f"{owner}.{name}: names {len(by_name[(owner, name)])} offsets")
+            continue
+        proof = sorted(p["proof"])
+        doc["classes"].setdefault(owner, {"members": []})["members"].append({
+            "offset": f"0x{off:X}", "name": name, "type": next(iter(p["types"])),
+            "status": "MEASURED", "proof": proof,
+            "evidence": f"Lua {', '.join(x[4:].replace('.', ':') for x in proof)}: this field is the "
+                        f"method's only effect on self.",
+        })
+    return doc, refused
+
+
+def field_evidence(classes: Dict[str, Dict], bindings: List[Dict],
+                   has_vptr: Dict[str, bool]) -> Dict[str, Dict[int, Dict]]:
+    """owner class -> offset -> {kinds, bindings}."""
+    out: Dict[str, Dict[int, Dict]] = defaultdict(dict)
+    for b in bindings:
+        s = b.get("self_class")
+        if not s:
+            continue
+        for off_hex, kinds in b["fields"].items():
+            off = int(off_hex, 16)
+            owner = owner_of_field(classes, s, off, has_vptr)
+            if owner is None:
+                continue
+            e = out[owner].setdefault(off, {"kinds": set(), "bindings": set()})
+            e["kinds"] |= set(kinds)
+            e["bindings"].add(f"{b['class']}:{b['member']}")
+    return out

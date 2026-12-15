@@ -1,0 +1,22 @@
+# Cross-build check: gog-1.21 vs steam-1.21
+
+Layouts come from the same source code, so every field below must agree. A disagreement is a reader bug until shown otherwise.
+
+| Check | Result |
+| --- | --- |
+| Classes in both | 443 |
+| Only in gog-1.21 | 0  |
+| Only in steam-1.21 | 0  |
+| parent differs | 0 of 443  |
+| size differs | 0 of 443  |
+| flags differs | 0 of 443  |
+| abstract differs | 0 of 443  |
+| n_props differs | 0 of 443  |
+| unknown30 differs | 0 of 443  |
+| slot_count differs | 0 of 431  |
+| Lua bindings in both | 1573 |
+| Bindings only in gog-1.21 | 0  |
+| Bindings only in steam-1.21 | 0  |
+| Bindings that decode differently (self, slots, fields, paths, argument counts) | 0 of 1573  |
+
+Overall: AGREE
