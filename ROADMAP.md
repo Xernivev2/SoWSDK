@@ -38,7 +38,7 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
 
 ## Milestone 0: project hygiene (0.1.x)
 
-### 0.1 Continuous integration (IN PROGRESS: green on `main` 2026-12-14; the pull-request run is left)
+### 0.1 Continuous integration (DONE 2026-12-14, `15029b7`)
 
 - **Goal:** every push and pull request runs the checks that do not need the game.
 - **Built:** `.github/workflows/ci.yml`, on `windows-latest` (it has MSVC) with Python 3.10 (the
@@ -77,8 +77,11 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
   Job logs need admin rights to read, so the counts above are known from the exit codes: on a
   runner without `local.json`, `check_skips.py` passes only when exactly the 16 listed tests skip,
   and the mutation check only with 11 killed and the 3 Steam-exe mutants not run.
-- **Left to close it:** the same red on a pull request from that branch. Open it, record its run
-  link here, then close it unmerged and delete the branch.
+- **Red on a pull request.** Pull request #1 from that branch: both jobs fail at "Generated files
+  are what the generator makes" with the step's own annotation ("include/ or data/ differs from
+  what python -m sdkgen headers / compare writes"), and the later steps are skipped:
+  https://github.com/Xernivev2/SoWSDK/actions/runs/49466223179. The pull request was closed
+  unmerged by deleting its branch.
 
 ### 0.2 Releases (TODO)
 
@@ -87,7 +90,7 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
   a patch for fixes. Renaming or removing a member or virtual is a breaking change: say so in the
   changelog.
 
-### 0.3 Contribution intake (DONE 2026-12-14)
+### 0.3 Contribution intake (DONE 2026-12-14, `382888f`)
 
 - Issue forms in `.github/ISSUE_TEMPLATE/`: "Name a member" (class, offset, type, name, proof
   bindings, evidence, status, builds checked) and "Generator bug" (build, commit, command,
@@ -115,7 +118,7 @@ each is a LEAD until the SDK's own reader reproduces it:
   The value moves to `dil`, then to `dl` at the call through slot 0x18. So parameter 1 of slot 0x18
   is a byte-sized value from that helper.
 
-### 1.1 Slot guards (DONE 2026-12-14)
+### 1.1 Slot guards (DONE 2026-12-14, `5ef635a`)
 
 Both parts had to land before 1.5 writes parameter lists into the headers.
 
