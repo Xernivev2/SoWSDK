@@ -197,9 +197,20 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
 - **Left to close it:** 7 helpers whose stack work happens in their callees. The named slots'
   handlers use 3 of them (`0x407BAC`, `0x4FDF5C`, `0x79FC30`). Read by hand on Steam, each a LEAD
   until the reader derives it:
-  - `0x407BAC` (397 handlers), struct fetch: `0x407FF8` fills a pair from the table at slot -1
-    (`0x4092D4` reads fields 1 and 2 as two int32), then `0x1159354` looks the pair up through the
-    type descriptor the handler passes in `rdx` (a global), returning an object pointer in `rax`.
+  - `0x407BAC` (397 handlers), struct fetch: `0x407FF8` fills a pair from the table at slot -1,
+    then `0x1159354` looks the pair up through the type descriptor the handler passes in `rdx` (a
+    global), returning an object pointer in `rax` (null when the descriptor is null). Read
+    2026-12-15: the filler `0x4092D4` takes the Lua state in `rdx`. If slot -1 is a table
+    (`0x1159390`, which jumps to `0x564BE8`), it pushes the number 1.0 inline (tag 3), calls
+    `lua_gettable(L, -2)` (`0x40894C`), and reads the value with `0x4093AC`, itself a primitive
+    fetch (`checktype(L, -1, 2)`, light userdata, then pop) whose low 32 bits go to `pair + 4`;
+    then the same with 2.0 into `pair + 0`; then it pops the table. If slot -1 is nil (`0x115F904`)
+    the pair is zero and the nil is popped. Otherwise it reports the type error with the slot's
+    own type name (`0x115F8BC`, `0x1D0E190`). Net: one slot popped.
+  - `lua_gettable` (`0x40894C`) does not store the top in its own body: it passes the key at
+    `top - 1` to the VM's lookup `0x11594F8` (Lua state in `rdx`) and copies the result into
+    `[top - 1]`. A walk that follows every callee goes into the VM, whose metamethod calls move the
+    top and come back unknown; part 2 has to recognize such API functions at their boundary.
   - `0x4FDF5C` (129) and `0x79FC30` (9), object pushes: the engine object arrives in `r8`; its
     ClassDef (`0x274A90`) selects the script class, found through global and registry lookups
     (`0x406178`, `0x406334`), then set up with `0x115930C`.
