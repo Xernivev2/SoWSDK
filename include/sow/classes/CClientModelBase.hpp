@@ -13,7 +13,7 @@ namespace sow {
 class CClientModelBase : public BaseClass {
 public:
     // slots 0x20..0x20: first declared on this class
-    virtual void Unk_020();
+    SOW_UNKNOWN_SLOT virtual void Unk_020();
 
     uint8 _pad_00E8[0x260];
 };

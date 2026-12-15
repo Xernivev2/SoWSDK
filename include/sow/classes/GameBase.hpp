@@ -15,7 +15,7 @@ public:
     // slots 0x20..0x22: first declared on this class
     SOW_UNPROVEN_SIGNATURE virtual void SetHidden();  // slot 0x20, Lua GameBase:SetHidden
     SOW_UNPROVEN_SIGNATURE virtual void GetHidden();  // slot 0x21, Lua GameBase:GetHidden
-    virtual void Unk_022();
+    SOW_UNKNOWN_SLOT virtual void Unk_022();
 
     // +0xE8 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn
     // +0xE9 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn

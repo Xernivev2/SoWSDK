@@ -10,7 +10,8 @@ Per class:
 - one virtual per slot the class adds. A slot a Lua binding proves gets the
   binding's name, marked SOW_UNPROVEN_SIGNATURE (the name is proven, the
   parameters are not yet, so the compiler warns on a call); every other slot
-  is `Unk_0A3` for slot 0xA3;
+  is `Unk_0A3` for slot 0xA3, marked SOW_UNKNOWN_SLOT (it holds the later
+  slots in place; nothing about calling it is known, so a call warns too);
 - members (curated from facts/members.json, or derived from accessor
   bindings) at their offsets, padding elsewhere, and every offset a binding
   touches listed as a comment beside the padding that holds it;
@@ -82,6 +83,11 @@ static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 // slot) but whose parameters and return type are not proven yet. Calling one
 // compiles with a warning on purpose.
 #define SOW_UNPROVEN_SIGNATURE [[deprecated("sow: slot and name proven by a Lua binding; signature not yet proven")]]
+
+// A virtual with unknown name and signature (Unk_0A3 is slot 0xA3). It is
+// declared so that every later slot sits where the engine's table has it, not
+// to be called: calling one compiles with a warning on purpose.
+#define SOW_UNKNOWN_SLOT [[deprecated("sow: slot position from the engine's table; name and signature unknown")]]
 
 // The engine's per-class descriptor (LithTech's ClassDef): one static record
 // per game-object class. data/<build>/classes.json lists every record.
@@ -162,7 +168,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                              f"  // slot {_hx(i)}, Lua {_users(v['evidence'])}")
             else:
                 tail = f"  // called by Lua {_users(users)}" if users else ""
-                lines.append(f"    virtual void Unk_{i:03X}();{tail}")
+                lines.append(f"    SOW_UNKNOWN_SLOT virtual void Unk_{i:03X}();{tail}")
         lines.append("")
 
     # a root that declares a virtual has the table pointer at +0

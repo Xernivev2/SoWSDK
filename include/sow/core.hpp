@@ -34,6 +34,11 @@ static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 // compiles with a warning on purpose.
 #define SOW_UNPROVEN_SIGNATURE [[deprecated("sow: slot and name proven by a Lua binding; signature not yet proven")]]
 
+// A virtual with unknown name and signature (Unk_0A3 is slot 0xA3). It is
+// declared so that every later slot sits where the engine's table has it, not
+// to be called: calling one compiles with a warning on purpose.
+#define SOW_UNKNOWN_SLOT [[deprecated("sow: slot position from the engine's table; name and signature unknown")]]
+
 // The engine's per-class descriptor (LithTech's ClassDef): one static record
 // per game-object class. data/<build>/classes.json lists every record.
 struct ClassDef {

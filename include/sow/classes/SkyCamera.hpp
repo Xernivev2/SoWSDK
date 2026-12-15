@@ -13,9 +13,9 @@ namespace sow {
 class SkyCamera : public BaseClass {
 public:
     // slots 0x20..0x22: first declared on this class
-    virtual void Unk_020();
-    virtual void Unk_021();
-    virtual void Unk_022();
+    SOW_UNKNOWN_SLOT virtual void Unk_020();
+    SOW_UNKNOWN_SLOT virtual void Unk_021();
+    SOW_UNKNOWN_SLOT virtual void Unk_022();
 
     uint8 _pad_00E8[0x38];
 };

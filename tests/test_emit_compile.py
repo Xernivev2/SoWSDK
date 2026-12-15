@@ -94,6 +94,89 @@ def test_unproven_signature_warns_on_use(have_headers):
     assert not ok and "C4996" in out and "signature not yet proven" in out
 
 
+def test_unknown_slot_warns_on_use(have_headers):
+    """An Unk_ slot holds the later slots in place; calling one must not pass silently either."""
+    src = ('#include "sow/sow.hpp"\n'
+           "void f(sow::NPC* p) { p->Unk_03E(); }\n"
+           "int main() { return 0; }\n")
+    ok, out = compile_check(INCLUDE, src)
+    assert not ok and "C4996" in out and "name and signature unknown" in out
+
+
+# The named slots in the README status table, measured 2026-12-14. A new name
+# changes this number on purpose: the README's must change with it.
+NAMED_SLOTS = 56
+
+_TABLE_CALL = re.compile(r"^\s*(?:call|jmp|rex_jmp)\s+QWORD PTR \[\w+(?:\+(\d+))?\]", re.M)
+
+
+def _table_reads(asm):
+    """Function name -> byte offset of every call through a table in it, from a /FA listing."""
+    return {name: [int(d or 0) for d in _TABLE_CALL.findall(body)]
+            for name, body in re.findall(r"^(\w+)\s+PROC\b.*?\n(.*?)^\1\s+ENDP", asm, re.M | re.S)}
+
+
+def _named_slots():
+    """(declaring class, slot, name) for every named slot, from the committed data/ (no exe)."""
+    from sdkgen import derive
+    from sdkgen.__main__ import _catalogs, slot_plan
+    classes, _, _, _, plan, binds = slot_plan(_catalogs(), "steam-1.21")
+    named, _ = derive.slot_names(classes, plan, binds)
+    return sorted((c, s, v["name"]) for (c, s), v in named.items())
+
+
+def test_every_named_slot_lands_where_the_table_says(have_headers):
+    """Each named virtual, called through the class that declares it, reads its own slot.
+
+    The slot is the engine's index, from the binding that names it; the offset
+    is what MSVC compiles from the header. One probe function per slot, checked
+    per function: with 56 probes in one listing, one probe's offset could
+    otherwise stand in for another's missing one.
+    """
+    slots = _named_slots()
+    assert len(slots) == NAMED_SLOTS
+    src = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"]
+    src += [f'extern "C" void probe_{c}_{s:03X}(sow::{c}* p) {{ p->{name}(); }}'
+            for c, s, name in slots]
+    ok, asm = compile_asm(INCLUDE, "\n".join(src) + "\n")
+    assert ok, asm[-3000:]
+    reads = _table_reads(asm)
+    wrong = {}
+    for c, s, name in slots:
+        got = reads.get(f"probe_{c}_{s:03X}")
+        if got != [s * 8]:
+            wrong[f"{c}::{name} (slot 0x{s:X}, byte {s * 8})"] = got
+    assert not wrong, wrong
+
+
+def test_msvc_groups_overloaded_virtuals():
+    """Measured 2026-12-14 on MSVC 19.52: overloads do not keep declaration order.
+
+    MSVC pulls every overload of a name up to the name's first declaration, in
+    reverse declaration order. Declared a, f(int), b, f(float), c, the table is
+    a, f(float), f(int), b, c. This is why a name may not repeat along an
+    inheritance line (derive.slot_names): once slots carry parameter lists, a
+    repeated name would be an overload and would move slots.
+    """
+    src = ("struct Probe {\n"
+           "    virtual void a();\n"
+           "    virtual void f(int);\n"
+           "    virtual void b();\n"
+           "    virtual void f(float);\n"
+           "    virtual void c();\n"
+           "};\n"
+           'extern "C" void call_a(Probe* p) { p->a(); }\n'
+           'extern "C" void call_f_int(Probe* p) { p->f(1); }\n'
+           'extern "C" void call_b(Probe* p) { p->b(); }\n'
+           'extern "C" void call_f_float(Probe* p) { p->f(1.0f); }\n'
+           'extern "C" void call_c(Probe* p) { p->c(); }\n')
+    ok, asm = compile_asm(INCLUDE, src)
+    assert ok, asm[-3000:]
+    reads = _table_reads(asm)
+    assert {k: reads.get(k) for k in ("call_a", "call_f_float", "call_f_int", "call_b", "call_c")} \
+        == {"call_a": [0], "call_f_float": [8], "call_f_int": [16], "call_b": [24], "call_c": [32]}
+
+
 def _synthetic(tmp_path):
     classes = {
         "Root": {"name": "Root", "parent": None, "children": ["Leaf"], "size": 0x20,

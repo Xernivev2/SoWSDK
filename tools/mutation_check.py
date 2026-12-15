@@ -54,6 +54,14 @@ MUTANTS = [
     ("virtual names shifted by one", "sdkgen/emit_cpp.py",
      'virtual void Unk_{i:03X}();{tail}', 'virtual void Unk_{i + 1:03X}();{tail}',
      ["tests/test_emit_compile.py", "-k", "slot"], True, None),
+    ("unknown slots carry no marker", "sdkgen/emit_cpp.py",
+     'f"    SOW_UNKNOWN_SLOT virtual void Unk_', 'f"    virtual void Unk_',
+     ["tests/test_emit_compile.py", "-k", "unknown_slot"], True, None),
+    # CCharacter's 0x61 / 0x62 (TutorialGameplayShow / Hide): the four fixed
+    # probes of test_virtual_slot_lands_where_the_table_says never look there.
+    ("two named slots swapped", "sdkgen/emit_cpp.py",
+     "v = vnames.get(i)", "v = vnames.get({0x61: 0x62, 0x62: 0x61}.get(i, i))",
+     ["tests/test_emit_compile.py", "-k", "every_named_slot"], True, None),
     ("self = first cast instead of last", "sdkgen/bindings.py",
      "at, t = max(casts)", "at, t = min(casts)",
      ["tests/test_bindings.py"], False, STEAM),

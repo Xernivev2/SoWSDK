@@ -13,7 +13,7 @@ namespace sow {
 class AtmosphereController : public GameBase {
 public:
     // slots 0x23..0x23: first declared on this class
-    virtual void Unk_023();  // called by Lua AtmosphereController:SetEnabled
+    SOW_UNKNOWN_SLOT virtual void Unk_023();  // called by Lua AtmosphereController:SetEnabled
 
     uint8 m_bEnabled;                            // +0x120  derived
     //     Lua AtmosphereController:GetEnabled: this field is the method's only effect on self.

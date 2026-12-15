@@ -13,20 +13,20 @@ namespace sow {
 class AISpawnerAmbientBase : public GameBase {
 public:
     // slots 0x23..0x30: first declared on this class
-    virtual void Unk_023();
-    virtual void Unk_024();
-    virtual void Unk_025();
-    virtual void Unk_026();
-    virtual void Unk_027();
-    virtual void Unk_028();
-    virtual void Unk_029();
-    virtual void Unk_02A();
-    virtual void Unk_02B();
-    virtual void Unk_02C();  // called by Lua AISpawnerAmbientBase:GetDesiredGangSize, AISpawnerAmbientBase:HasGangLeaderTrait
-    virtual void Unk_02D();
-    virtual void Unk_02E();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_025();
+    SOW_UNKNOWN_SLOT virtual void Unk_026();
+    SOW_UNKNOWN_SLOT virtual void Unk_027();
+    SOW_UNKNOWN_SLOT virtual void Unk_028();
+    SOW_UNKNOWN_SLOT virtual void Unk_029();
+    SOW_UNKNOWN_SLOT virtual void Unk_02A();
+    SOW_UNKNOWN_SLOT virtual void Unk_02B();
+    SOW_UNKNOWN_SLOT virtual void Unk_02C();  // called by Lua AISpawnerAmbientBase:GetDesiredGangSize, AISpawnerAmbientBase:HasGangLeaderTrait
+    SOW_UNKNOWN_SLOT virtual void Unk_02D();
+    SOW_UNKNOWN_SLOT virtual void Unk_02E();
     SOW_UNPROVEN_SIGNATURE virtual void SetEnabled();  // slot 0x2F, Lua AISpawnerAmbientBase:SetEnabled
-    virtual void Unk_030();
+    SOW_UNKNOWN_SLOT virtual void Unk_030();
 
     // +0x168 w:i64: Lua AISpawnerAmbientBase:ResetPredicate, AISpawnerAmbientBase:SetPredicate
     uint8 _pad_0120[0x50];

@@ -13,19 +13,19 @@ namespace sow {
 class AINodeConfinement : public AINodeAbstract {
 public:
     // slots 0x36..0x42: first declared on this class
-    virtual void Unk_036();
-    virtual void Unk_037();
-    virtual void Unk_038();
-    virtual void Unk_039();
-    virtual void Unk_03A();
-    virtual void Unk_03B();
-    virtual void Unk_03C();
-    virtual void Unk_03D();
-    virtual void Unk_03E();
-    virtual void Unk_03F();
-    virtual void Unk_040();
-    virtual void Unk_041();
-    virtual void Unk_042();
+    SOW_UNKNOWN_SLOT virtual void Unk_036();
+    SOW_UNKNOWN_SLOT virtual void Unk_037();
+    SOW_UNKNOWN_SLOT virtual void Unk_038();
+    SOW_UNKNOWN_SLOT virtual void Unk_039();
+    SOW_UNKNOWN_SLOT virtual void Unk_03A();
+    SOW_UNKNOWN_SLOT virtual void Unk_03B();
+    SOW_UNKNOWN_SLOT virtual void Unk_03C();
+    SOW_UNKNOWN_SLOT virtual void Unk_03D();
+    SOW_UNKNOWN_SLOT virtual void Unk_03E();
+    SOW_UNKNOWN_SLOT virtual void Unk_03F();
+    SOW_UNKNOWN_SLOT virtual void Unk_040();
+    SOW_UNKNOWN_SLOT virtual void Unk_041();
+    SOW_UNKNOWN_SLOT virtual void Unk_042();
 
     uint8 _pad_0178[0x38];
 };

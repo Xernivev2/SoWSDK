@@ -13,8 +13,8 @@ namespace sow {
 class CClientCinematicLightBase : public CClientCinematicVisibleBase {
 public:
     // slots 0x27..0x28: first declared on this class
-    virtual void Unk_027();
-    virtual void Unk_028();
+    SOW_UNKNOWN_SLOT virtual void Unk_027();
+    SOW_UNKNOWN_SLOT virtual void Unk_028();
 
 };
 static_assert(sizeof(CClientCinematicLightBase) == 0x140, "CClientCinematicLightBase size");

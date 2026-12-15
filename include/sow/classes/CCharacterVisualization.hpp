@@ -13,13 +13,13 @@ namespace sow {
 class CCharacterVisualization : public GameBase {
 public:
     // slots 0x23..0x29: first declared on this class
-    virtual void Unk_023();
-    virtual void Unk_024();
-    virtual void Unk_025();
-    virtual void Unk_026();
-    virtual void Unk_027();
-    virtual void Unk_028();
-    virtual void Unk_029();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_025();
+    SOW_UNKNOWN_SLOT virtual void Unk_026();
+    SOW_UNKNOWN_SLOT virtual void Unk_027();
+    SOW_UNKNOWN_SLOT virtual void Unk_028();
+    SOW_UNKNOWN_SLOT virtual void Unk_029();
 
     uint8 _pad_0120[0x458];
 };

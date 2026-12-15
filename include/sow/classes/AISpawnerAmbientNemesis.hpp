@@ -13,7 +13,7 @@ namespace sow {
 class AISpawnerAmbientNemesis : public AISpawnerAmbientBase {
 public:
     // slots 0x31..0x31: first declared on this class
-    virtual void Unk_031();
+    SOW_UNKNOWN_SLOT virtual void Unk_031();
 
     uint8 _pad_01C0[0x28];
 };

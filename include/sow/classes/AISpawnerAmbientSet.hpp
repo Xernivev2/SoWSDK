@@ -13,8 +13,8 @@ namespace sow {
 class AISpawnerAmbientSet : public GameBase {
 public:
     // slots 0x23..0x24: first declared on this class
-    virtual void Unk_023();
-    virtual void Unk_024();  // called by Lua AISpawnerAmbientSet:ForceScenarioShutdown
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_024();  // called by Lua AISpawnerAmbientSet:ForceScenarioShutdown
 
     // +0x130 ptr/r:i64: Lua AISpawnerAmbientSet:GetAIToSpawn, AISpawnerAmbientSet:GetEnableReplenish, AISpawnerAmbientSet:GetEnableRestock, AISpawnerAmbientSet:GetRestockThreshold (+11 more)
     // +0x138 r:i64: Lua AISpawnerAmbientSet:GetAIToSpawn, AISpawnerAmbientSet:GetEnableReplenish, AISpawnerAmbientSet:GetEnableRestock, AISpawnerAmbientSet:GetRestockThreshold (+11 more)

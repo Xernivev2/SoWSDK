@@ -5,8 +5,19 @@ virtual function is a breaking change.
 
 ## Unreleased
 
-No change to the headers.
+Headers:
 
+- Every `Unk_` virtual is marked `SOW_UNKNOWN_SLOT`, so calling one warns (C4996), as calling a
+  named virtual with an unproven signature already did. No slot or member moves. Code that calls
+  an `Unk_` slot with warnings as errors stops compiling until it checks the call and suppresses
+  C4996 there.
+
+Checks and tooling:
+
+- A compiled call to each of the 56 named virtuals must read the engine's table entry for its slot
+  (before: 4 slots probed, 1 of them named). A pinned test records how MSVC orders overloaded
+  virtuals, which is why a name may not repeat along an inheritance line. Two new mutants: 16 in
+  all.
 - Continuous integration (GitHub Actions, Windows with MSVC, Python 3.10 and 3.14): every push and
   pull request regenerates the headers and reports from the committed data and fails if anything
   differs, then runs the compile check, the tests and the mutation check.

@@ -17,38 +17,38 @@ public:
     BaseClass& operator=(const BaseClass&) = delete;
 
     // slots 0x0..0x1F: first declared on this class
-    virtual void Unk_000();
-    virtual void Unk_001();
-    virtual void Unk_002();
-    virtual void Unk_003();  // called by Lua CPlayerObj:SetSpectatorInvisible, DynamicObjectGroupBrush:SetPhysicallySimulated, GameBase:SetCastsShadow, GameBase:SetPinRigidBody (+3 more)
-    virtual void Unk_004();  // called by Lua CCharacter:AttachCinemaWeapon
-    virtual void Unk_005();
-    virtual void Unk_006();
-    virtual void Unk_007();
-    virtual void Unk_008();
-    virtual void Unk_009();  // called by Lua Camera:MoveTo, GameBase:CopyXForm, Prop:UpdateAnimDims
-    virtual void Unk_00A();
-    virtual void Unk_00B();  // called by Lua Camera:MoveTo, GameBase:CopyXForm, Prop:UpdateAnimDims
-    virtual void Unk_00C();
-    virtual void Unk_00D();
-    virtual void Unk_00E();
-    virtual void Unk_00F();
-    virtual void Unk_010();
-    virtual void Unk_011();
-    virtual void Unk_012();  // called by Lua ScriptRelay:Trigger
-    virtual void Unk_013();
-    virtual void Unk_014();
-    virtual void Unk_015();
-    virtual void Unk_016();
-    virtual void Unk_017();
+    SOW_UNKNOWN_SLOT virtual void Unk_000();
+    SOW_UNKNOWN_SLOT virtual void Unk_001();
+    SOW_UNKNOWN_SLOT virtual void Unk_002();
+    SOW_UNKNOWN_SLOT virtual void Unk_003();  // called by Lua CPlayerObj:SetSpectatorInvisible, DynamicObjectGroupBrush:SetPhysicallySimulated, GameBase:SetCastsShadow, GameBase:SetPinRigidBody (+3 more)
+    SOW_UNKNOWN_SLOT virtual void Unk_004();  // called by Lua CCharacter:AttachCinemaWeapon
+    SOW_UNKNOWN_SLOT virtual void Unk_005();
+    SOW_UNKNOWN_SLOT virtual void Unk_006();
+    SOW_UNKNOWN_SLOT virtual void Unk_007();
+    SOW_UNKNOWN_SLOT virtual void Unk_008();
+    SOW_UNKNOWN_SLOT virtual void Unk_009();  // called by Lua Camera:MoveTo, GameBase:CopyXForm, Prop:UpdateAnimDims
+    SOW_UNKNOWN_SLOT virtual void Unk_00A();
+    SOW_UNKNOWN_SLOT virtual void Unk_00B();  // called by Lua Camera:MoveTo, GameBase:CopyXForm, Prop:UpdateAnimDims
+    SOW_UNKNOWN_SLOT virtual void Unk_00C();
+    SOW_UNKNOWN_SLOT virtual void Unk_00D();
+    SOW_UNKNOWN_SLOT virtual void Unk_00E();
+    SOW_UNKNOWN_SLOT virtual void Unk_00F();
+    SOW_UNKNOWN_SLOT virtual void Unk_010();
+    SOW_UNKNOWN_SLOT virtual void Unk_011();
+    SOW_UNKNOWN_SLOT virtual void Unk_012();  // called by Lua ScriptRelay:Trigger
+    SOW_UNKNOWN_SLOT virtual void Unk_013();
+    SOW_UNKNOWN_SLOT virtual void Unk_014();
+    SOW_UNKNOWN_SLOT virtual void Unk_015();
+    SOW_UNKNOWN_SLOT virtual void Unk_016();
+    SOW_UNKNOWN_SLOT virtual void Unk_017();
     SOW_UNPROVEN_SIGNATURE virtual void SetVisible();  // slot 0x18, Lua GameBase:SetVisible
     SOW_UNPROVEN_SIGNATURE virtual void GetVisible();  // slot 0x19, Lua GameBase:GetVisible
     SOW_UNPROVEN_SIGNATURE virtual void Remove();  // slot 0x1A, Lua CCharacter:Remove, GameStartPoint:Remove
     SOW_UNPROVEN_SIGNATURE virtual void RemoveFromWorld();  // slot 0x1B, Lua GameBase:RemoveFromWorld
-    virtual void Unk_01C();
-    virtual void Unk_01D();
-    virtual void Unk_01E();
-    virtual void Unk_01F();
+    SOW_UNKNOWN_SLOT virtual void Unk_01C();
+    SOW_UNKNOWN_SLOT virtual void Unk_01D();
+    SOW_UNKNOWN_SLOT virtual void Unk_01E();
+    SOW_UNKNOWN_SLOT virtual void Unk_01F();
 
     // +0x40 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured (+43 more)
     // +0x50 r:i64: Lua AINodeAbstract:GetNodeSet, AISpawnerAmbientBase:ResetPredicate, AISpawnerAmbientSet:GetMaxDistance, AIStimulusEmitterEvent:Activate (+22 more)

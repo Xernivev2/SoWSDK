@@ -13,68 +13,68 @@ namespace sow {
 class CCharacter : public GameBase {
 public:
     // slots 0x23..0x84: first declared on this class
-    virtual void Unk_023();
-    virtual void Unk_024();
-    virtual void Unk_025();
-    virtual void Unk_026();
-    virtual void Unk_027();
-    virtual void Unk_028();
-    virtual void Unk_029();
-    virtual void Unk_02A();
-    virtual void Unk_02B();
-    virtual void Unk_02C();
-    virtual void Unk_02D();
-    virtual void Unk_02E();
-    virtual void Unk_02F();
-    virtual void Unk_030();
-    virtual void Unk_031();
-    virtual void Unk_032();
-    virtual void Unk_033();
-    virtual void Unk_034();
-    virtual void Unk_035();
-    virtual void Unk_036();
-    virtual void Unk_037();
-    virtual void Unk_038();
-    virtual void Unk_039();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_025();
+    SOW_UNKNOWN_SLOT virtual void Unk_026();
+    SOW_UNKNOWN_SLOT virtual void Unk_027();
+    SOW_UNKNOWN_SLOT virtual void Unk_028();
+    SOW_UNKNOWN_SLOT virtual void Unk_029();
+    SOW_UNKNOWN_SLOT virtual void Unk_02A();
+    SOW_UNKNOWN_SLOT virtual void Unk_02B();
+    SOW_UNKNOWN_SLOT virtual void Unk_02C();
+    SOW_UNKNOWN_SLOT virtual void Unk_02D();
+    SOW_UNKNOWN_SLOT virtual void Unk_02E();
+    SOW_UNKNOWN_SLOT virtual void Unk_02F();
+    SOW_UNKNOWN_SLOT virtual void Unk_030();
+    SOW_UNKNOWN_SLOT virtual void Unk_031();
+    SOW_UNKNOWN_SLOT virtual void Unk_032();
+    SOW_UNKNOWN_SLOT virtual void Unk_033();
+    SOW_UNKNOWN_SLOT virtual void Unk_034();
+    SOW_UNKNOWN_SLOT virtual void Unk_035();
+    SOW_UNKNOWN_SLOT virtual void Unk_036();
+    SOW_UNKNOWN_SLOT virtual void Unk_037();
+    SOW_UNKNOWN_SLOT virtual void Unk_038();
+    SOW_UNKNOWN_SLOT virtual void Unk_039();
     SOW_UNPROVEN_SIGNATURE virtual void IsAI();  // slot 0x3A, Lua CCharacter:IsAI
     SOW_UNPROVEN_SIGNATURE virtual void HasTag();  // slot 0x3B, Lua CCharacter:HasTag
-    virtual void Unk_03C();
-    virtual void Unk_03D();
-    virtual void Unk_03E();  // called by Lua NPC:AnimateClear
+    SOW_UNKNOWN_SLOT virtual void Unk_03C();
+    SOW_UNKNOWN_SLOT virtual void Unk_03D();
+    SOW_UNKNOWN_SLOT virtual void Unk_03E();  // called by Lua NPC:AnimateClear
     SOW_UNPROVEN_SIGNATURE virtual void SetMotionBlur();  // slot 0x3F, Lua CCharacter:SetMotionBlur
     SOW_UNPROVEN_SIGNATURE virtual void SetMotionBlurToDefaults();  // slot 0x40, Lua CCharacter:SetMotionBlurToDefaults
     SOW_UNPROVEN_SIGNATURE virtual void SetDepthOfField();  // slot 0x41, Lua CCharacter:SetDepthOfField
     SOW_UNPROVEN_SIGNATURE virtual void SetDepthOfFieldToDefaults();  // slot 0x42, Lua CCharacter:SetDepthOfFieldToDefaults
-    virtual void Unk_043();
-    virtual void Unk_044();
-    virtual void Unk_045();
-    virtual void Unk_046();
-    virtual void Unk_047();
-    virtual void Unk_048();
-    virtual void Unk_049();
-    virtual void Unk_04A();
-    virtual void Unk_04B();
-    virtual void Unk_04C();
-    virtual void Unk_04D();
-    virtual void Unk_04E();
+    SOW_UNKNOWN_SLOT virtual void Unk_043();
+    SOW_UNKNOWN_SLOT virtual void Unk_044();
+    SOW_UNKNOWN_SLOT virtual void Unk_045();
+    SOW_UNKNOWN_SLOT virtual void Unk_046();
+    SOW_UNKNOWN_SLOT virtual void Unk_047();
+    SOW_UNKNOWN_SLOT virtual void Unk_048();
+    SOW_UNKNOWN_SLOT virtual void Unk_049();
+    SOW_UNKNOWN_SLOT virtual void Unk_04A();
+    SOW_UNKNOWN_SLOT virtual void Unk_04B();
+    SOW_UNKNOWN_SLOT virtual void Unk_04C();
+    SOW_UNKNOWN_SLOT virtual void Unk_04D();
+    SOW_UNKNOWN_SLOT virtual void Unk_04E();
     SOW_UNPROVEN_SIGNATURE virtual void ClearMount();  // slot 0x4F, Lua CCharacter:ClearMount
-    virtual void Unk_050();
+    SOW_UNKNOWN_SLOT virtual void Unk_050();
     SOW_UNPROVEN_SIGNATURE virtual void AddBrand();  // slot 0x51, Lua CCharacter:AddBrand
     SOW_UNPROVEN_SIGNATURE virtual void RemoveBrand();  // slot 0x52, Lua CCharacter:RemoveBrand
-    virtual void Unk_053();
-    virtual void Unk_054();
-    virtual void Unk_055();
-    virtual void Unk_056();
-    virtual void Unk_057();
+    SOW_UNKNOWN_SLOT virtual void Unk_053();
+    SOW_UNKNOWN_SLOT virtual void Unk_054();
+    SOW_UNKNOWN_SLOT virtual void Unk_055();
+    SOW_UNKNOWN_SLOT virtual void Unk_056();
+    SOW_UNKNOWN_SLOT virtual void Unk_057();
     SOW_UNPROVEN_SIGNATURE virtual void ApplyCommandSet();  // slot 0x58, Lua CCharacter:ApplyCommandSet
     SOW_UNPROVEN_SIGNATURE virtual void ReleaseCommandSet();  // slot 0x59, Lua CCharacter:ReleaseCommandSet
     SOW_UNPROVEN_SIGNATURE virtual void ShowHUD();  // slot 0x5A, Lua CCharacter:ShowHUD
     SOW_UNPROVEN_SIGNATURE virtual void CinematicHUD();  // slot 0x5B, Lua CCharacter:CinematicHUD
-    virtual void Unk_05C();
-    virtual void Unk_05D();
-    virtual void Unk_05E();
-    virtual void Unk_05F();
-    virtual void Unk_060();
+    SOW_UNKNOWN_SLOT virtual void Unk_05C();
+    SOW_UNKNOWN_SLOT virtual void Unk_05D();
+    SOW_UNKNOWN_SLOT virtual void Unk_05E();
+    SOW_UNKNOWN_SLOT virtual void Unk_05F();
+    SOW_UNKNOWN_SLOT virtual void Unk_060();
     SOW_UNPROVEN_SIGNATURE virtual void TutorialGameplayShow();  // slot 0x61, Lua CCharacter:TutorialGameplayShow
     SOW_UNPROVEN_SIGNATURE virtual void TutorialGameplayHide();  // slot 0x62, Lua CCharacter:TutorialGameplayHide
     SOW_UNPROVEN_SIGNATURE virtual void TutorialPausingShow();  // slot 0x63, Lua CCharacter:TutorialPausingShow
@@ -86,30 +86,30 @@ public:
     SOW_UNPROVEN_SIGNATURE virtual void ResetCombatHints();  // slot 0x69, Lua CCharacter:ResetCombatHints
     SOW_UNPROVEN_SIGNATURE virtual void SetSpawnArea();  // slot 0x6A, Lua CCharacter:SetSpawnArea
     SOW_UNPROVEN_SIGNATURE virtual void SetSpawnAlarmArea();  // slot 0x6B, Lua CCharacter:SetSpawnAlarmArea
-    virtual void Unk_06C();
+    SOW_UNKNOWN_SLOT virtual void Unk_06C();
     SOW_UNPROVEN_SIGNATURE virtual void TeleportToObject();  // slot 0x6D, Lua CCharacter:TeleportToObject
     SOW_UNPROVEN_SIGNATURE virtual void TeleportToPoint();  // slot 0x6E, Lua CCharacter:TeleportToPoint
-    virtual void Unk_06F();
-    virtual void Unk_070();
-    virtual void Unk_071();
-    virtual void Unk_072();
-    virtual void Unk_073();
-    virtual void Unk_074();
-    virtual void Unk_075();
-    virtual void Unk_076();
-    virtual void Unk_077();
-    virtual void Unk_078();
-    virtual void Unk_079();
-    virtual void Unk_07A();
-    virtual void Unk_07B();
-    virtual void Unk_07C();
-    virtual void Unk_07D();
-    virtual void Unk_07E();  // called by Lua CPlayerObj:SetAISpectatorInvisible
-    virtual void Unk_07F();
-    virtual void Unk_080();
-    virtual void Unk_081();
-    virtual void Unk_082();  // called by Lua NPC:AnimateClear
-    virtual void Unk_083();
+    SOW_UNKNOWN_SLOT virtual void Unk_06F();
+    SOW_UNKNOWN_SLOT virtual void Unk_070();
+    SOW_UNKNOWN_SLOT virtual void Unk_071();
+    SOW_UNKNOWN_SLOT virtual void Unk_072();
+    SOW_UNKNOWN_SLOT virtual void Unk_073();
+    SOW_UNKNOWN_SLOT virtual void Unk_074();
+    SOW_UNKNOWN_SLOT virtual void Unk_075();
+    SOW_UNKNOWN_SLOT virtual void Unk_076();
+    SOW_UNKNOWN_SLOT virtual void Unk_077();
+    SOW_UNKNOWN_SLOT virtual void Unk_078();
+    SOW_UNKNOWN_SLOT virtual void Unk_079();
+    SOW_UNKNOWN_SLOT virtual void Unk_07A();
+    SOW_UNKNOWN_SLOT virtual void Unk_07B();
+    SOW_UNKNOWN_SLOT virtual void Unk_07C();
+    SOW_UNKNOWN_SLOT virtual void Unk_07D();
+    SOW_UNKNOWN_SLOT virtual void Unk_07E();  // called by Lua CPlayerObj:SetAISpectatorInvisible
+    SOW_UNKNOWN_SLOT virtual void Unk_07F();
+    SOW_UNKNOWN_SLOT virtual void Unk_080();
+    SOW_UNKNOWN_SLOT virtual void Unk_081();
+    SOW_UNKNOWN_SLOT virtual void Unk_082();  // called by Lua NPC:AnimateClear
+    SOW_UNKNOWN_SLOT virtual void Unk_083();
     SOW_UNPROVEN_SIGNATURE virtual void SetCheckpointRespawnObject();  // slot 0x84, Lua CCharacter:SetCheckpointRespawnObject
 
     // +0x1980 r:i64: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC

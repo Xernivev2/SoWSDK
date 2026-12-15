@@ -13,15 +13,15 @@ namespace sow {
 class AtmosphereLinear : public AtmosphereController {
 public:
     // slots 0x24..0x2C: first declared on this class
-    virtual void Unk_024();
-    virtual void Unk_025();
-    virtual void Unk_026();
-    virtual void Unk_027();
-    virtual void Unk_028();
-    virtual void Unk_029();
-    virtual void Unk_02A();
-    virtual void Unk_02B();
-    virtual void Unk_02C();
+    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_025();
+    SOW_UNKNOWN_SLOT virtual void Unk_026();
+    SOW_UNKNOWN_SLOT virtual void Unk_027();
+    SOW_UNKNOWN_SLOT virtual void Unk_028();
+    SOW_UNKNOWN_SLOT virtual void Unk_029();
+    SOW_UNKNOWN_SLOT virtual void Unk_02A();
+    SOW_UNKNOWN_SLOT virtual void Unk_02B();
+    SOW_UNKNOWN_SLOT virtual void Unk_02C();
 
     uint8 _pad_0130[0x68];
 };

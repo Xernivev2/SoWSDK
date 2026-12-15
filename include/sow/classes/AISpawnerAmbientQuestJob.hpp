@@ -13,7 +13,7 @@ namespace sow {
 class AISpawnerAmbientQuestJob : public AISpawnerAmbientBase {
 public:
     // slots 0x31..0x31: first declared on this class
-    virtual void Unk_031();
+    SOW_UNKNOWN_SLOT virtual void Unk_031();
 
     uint64 m_nJob;                               // +0x1C0  derived
     //     Lua AISpawnerAmbientQuestJob:GetJob, AISpawnerAmbientQuestJob:SetJob: this field is the method's only effect on self.

@@ -13,10 +13,10 @@ namespace sow {
 class CinematicFireStream : public CinematicObject {
 public:
     // slots 0x23..0x26: first declared on this class
-    virtual void Unk_023();
-    virtual void Unk_024();
-    virtual void Unk_025();
-    virtual void Unk_026();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_025();
+    SOW_UNKNOWN_SLOT virtual void Unk_026();
 
     uint8 _pad_0120[0x40];
 };

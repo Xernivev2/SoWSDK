@@ -149,21 +149,31 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
     return "\n".join(lines) + "\n"
 
 
+def slot_plan(cats: Dict[str, Dict], primary_name: str):
+    """One build's classes, slot counts and the slot range each class declares.
+
+    Returns (classes, topo, totals, floors, plan, bindings). The headers are
+    written from this, and the slot probe in tests/ checks the compiled headers
+    against the names derived from it, so both read one plan.
+    """
+    primary = cats[primary_name]
+    binds = primary.get("bindings", [])
+    classes = {c["name"]: c for c in primary["classes"]}
+    topo = [c["name"] for c in primary["classes"]]
+    totals = _slot_totals(primary, [v for k, v in cats.items() if k != primary_name])
+    floors = derive.abstract_floors(classes, binds)
+    for k, v in floors.items():
+        if totals.get(k) is None:
+            totals[k] = v
+    return classes, topo, totals, floors, plan_slots(classes, topo, totals), binds
+
+
 def cmd_headers(args) -> int:
     cats = _catalogs()
     if args.primary not in cats:
         print(f"no catalog for {args.primary}; run `python -m sdkgen scan` first")
         return 2
-    primary = cats[args.primary]
-    binds = primary.get("bindings", [])
-    classes = {c["name"]: c for c in primary["classes"]}
-    topo = [c["name"] for c in primary["classes"]]
-    totals = _slot_totals(primary, [v for k, v in cats.items() if k != args.primary])
-    floors = derive.abstract_floors(classes, binds)
-    for k, v in floors.items():
-        if totals.get(k) is None:
-            totals[k] = v
-    plan = plan_slots(classes, topo, totals)
+    classes, topo, totals, floors, plan, binds = slot_plan(cats, args.primary)
     poly = {n: len(plan[n]) > 0 for n in classes if classes[n]["parent"] is None}
     layout = Layout({n: {"parent": c["parent"], "size": c["size"]} for n, c in classes.items()}, poly)
     index = binding_index(binds)

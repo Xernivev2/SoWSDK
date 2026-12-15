@@ -13,10 +13,10 @@ namespace sow {
 class CClientCinematicMovementBase : public CClientCinematicGameBase {
 public:
     // slots 0x23..0x26: first declared on this class
-    virtual void Unk_023();
-    virtual void Unk_024();
-    virtual void Unk_025();
-    virtual void Unk_026();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_025();
+    SOW_UNKNOWN_SLOT virtual void Unk_026();
 
 };
 static_assert(sizeof(CClientCinematicMovementBase) == 0x140, "CClientCinematicMovementBase size");

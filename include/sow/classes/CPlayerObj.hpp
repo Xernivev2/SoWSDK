@@ -13,11 +13,11 @@ namespace sow {
 class CPlayerObj : public CCharacter {
 public:
     // slots 0x85..0x89: first declared on this class
-    virtual void Unk_085();
-    virtual void Unk_086();
-    virtual void Unk_087();
-    virtual void Unk_088();  // called by Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
-    virtual void Unk_089();
+    SOW_UNKNOWN_SLOT virtual void Unk_085();
+    SOW_UNKNOWN_SLOT virtual void Unk_086();
+    SOW_UNKNOWN_SLOT virtual void Unk_087();
+    SOW_UNKNOWN_SLOT virtual void Unk_088();  // called by Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
+    SOW_UNKNOWN_SLOT virtual void Unk_089();
 
     // +0x2D68 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation
     // +0x2D90 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation

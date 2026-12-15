@@ -13,25 +13,25 @@ namespace sow {
 class AINodeAbstract : public GameBase {
 public:
     // slots 0x23..0x35: first declared on this class
-    virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNPROVEN_SIGNATURE virtual void SetEnabled();  // slot 0x24, Lua AINodeAbstract:SetEnabled
     SOW_UNPROVEN_SIGNATURE virtual void SetSmartObject();  // slot 0x25, Lua AINodeAbstract:SetSmartObject
     SOW_UNPROVEN_SIGNATURE virtual void SetSmartObjectPicker();  // slot 0x26, Lua AINodeAbstract:SetSmartObjectPicker
-    virtual void Unk_027();  // called by Lua AINodeAbstract:IsUsable
+    SOW_UNKNOWN_SLOT virtual void Unk_027();  // called by Lua AINodeAbstract:IsUsable
     SOW_UNPROVEN_SIGNATURE virtual void ClearReactivationTimer();  // slot 0x28, Lua AINodeAbstract:ClearReactivationTimer
     SOW_UNPROVEN_SIGNATURE virtual void SetSelectionPriority();  // slot 0x29, Lua AINodeAbstract:SetSelectionPriority
     SOW_UNPROVEN_SIGNATURE virtual void ClearSelectionPriority();  // slot 0x2A, Lua AINodeAbstract:ClearSelectionPriority
-    virtual void Unk_02B();
-    virtual void Unk_02C();
-    virtual void Unk_02D();
-    virtual void Unk_02E();
+    SOW_UNKNOWN_SLOT virtual void Unk_02B();
+    SOW_UNKNOWN_SLOT virtual void Unk_02C();
+    SOW_UNKNOWN_SLOT virtual void Unk_02D();
+    SOW_UNKNOWN_SLOT virtual void Unk_02E();
     SOW_UNPROVEN_SIGNATURE virtual void IsAvailable();  // slot 0x2F, Lua AINodeAbstract:IsAvailable
-    virtual void Unk_030();
-    virtual void Unk_031();
-    virtual void Unk_032();
-    virtual void Unk_033();
-    virtual void Unk_034();
-    virtual void Unk_035();  // called by Lua AINodeAbstract:GetActivator
+    SOW_UNKNOWN_SLOT virtual void Unk_030();
+    SOW_UNKNOWN_SLOT virtual void Unk_031();
+    SOW_UNKNOWN_SLOT virtual void Unk_032();
+    SOW_UNKNOWN_SLOT virtual void Unk_033();
+    SOW_UNKNOWN_SLOT virtual void Unk_034();
+    SOW_UNKNOWN_SLOT virtual void Unk_035();  // called by Lua AINodeAbstract:GetActivator
 
     // +0x16C r:i8: Lua AINodeAbstract:GetEnabled, AINodeBattle:SetPaused
     // +0x16F r:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured

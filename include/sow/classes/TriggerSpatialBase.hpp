@@ -20,11 +20,11 @@ public:
     SOW_UNPROVEN_SIGNATURE virtual void DebugEnter();  // slot 0x27, Lua TriggerSpatialBase:DebugEnter
     SOW_UNPROVEN_SIGNATURE virtual void DebugExit();  // slot 0x28, Lua TriggerSpatialBase:DebugExit
     SOW_UNPROVEN_SIGNATURE virtual void DebugDumpState();  // slot 0x29, Lua TriggerSpatialBase:DebugDumpState
-    virtual void Unk_02A();
-    virtual void Unk_02B();
-    virtual void Unk_02C();
-    virtual void Unk_02D();
-    virtual void Unk_02E();
+    SOW_UNKNOWN_SLOT virtual void Unk_02A();
+    SOW_UNKNOWN_SLOT virtual void Unk_02B();
+    SOW_UNKNOWN_SLOT virtual void Unk_02C();
+    SOW_UNKNOWN_SLOT virtual void Unk_02D();
+    SOW_UNKNOWN_SLOT virtual void Unk_02E();
 
     uint8 _pad_0120[0x80];
     float m_fTriggeringObjectX;                  // +0x1A0  derived

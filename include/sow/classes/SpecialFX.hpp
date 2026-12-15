@@ -13,7 +13,7 @@ namespace sow {
 class SpecialFX : public GameBase {
 public:
     // slots 0x23..0x23: first declared on this class
-    virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
 
     // +0x160 r:i64: Lua SpecialFX:SetEnabled
     // +0x168 r:i16: Lua SpecialFX:SetEnabled

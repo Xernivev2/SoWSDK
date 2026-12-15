@@ -15,11 +15,11 @@ public:
     // slots 0x23..0x29: first declared on this class
     SOW_UNPROVEN_SIGNATURE virtual void SetEnabled();  // slot 0x23, Lua PhysicsTestRay:SetEnabled
     SOW_UNPROVEN_SIGNATURE virtual void GetEnabled();  // slot 0x24, Lua PhysicsTestRay:GetEnabled
-    virtual void Unk_025();
-    virtual void Unk_026();
+    SOW_UNKNOWN_SLOT virtual void Unk_025();
+    SOW_UNKNOWN_SLOT virtual void Unk_026();
     SOW_UNPROVEN_SIGNATURE virtual void GetTriggeringObject();  // slot 0x27, Lua PhysicsTestRay:GetTriggeringObject
     SOW_UNPROVEN_SIGNATURE virtual void GetTriggeringCharacter();  // slot 0x28, Lua PhysicsTestRay:GetTriggeringCharacter
-    virtual void Unk_029();
+    SOW_UNKNOWN_SLOT virtual void Unk_029();
 
     uint8 _pad_0120[0xA8];
 };

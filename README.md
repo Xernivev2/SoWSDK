@@ -58,7 +58,8 @@ float PositionXIfInCombat(void* engineObject) {
 ```
 
 - Classes cannot be constructed or copied: they mirror engine objects.
-- `Unk_0A3()` is virtual slot 0xA3 with unknown name and signature.
+- `Unk_0A3()` is virtual slot 0xA3 with unknown name and signature. It is there so that every later
+  slot sits where the engine's table has it, not to be called: calling one produces warning C4996.
 - A named virtual such as `SetVisible()` sits in the right slot, but its parameters are not proven
   yet, so calling one produces warning C4996. Do not silence it without checking the signature.
 - Base types use LithTech's names: `uint8` ... `uint64`, `LTVector`, `LTRotation`. Members use its
@@ -98,8 +99,9 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   slot inside its table, and every handler must return the result count it declares. On Steam:
   0 of 1,915 fields, 0 of 107 slots, 0 of 943 result counts out of line.
 - **Two builds.** Steam and GOG are decoded independently and must agree on every class and method.
-- **The compiler.** A wrong size or offset fails the build.
-- **Mutation check.** Fourteen deliberate bugs, one per rule; the tests must catch all fourteen.
+- **The compiler.** A wrong size or offset fails the build, and a compiled call to each of the 56
+  named virtuals must read the engine's table entry for its slot.
+- **Mutation check.** Sixteen deliberate bugs, one per rule; the tests must catch all sixteen.
   A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe
   on Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the

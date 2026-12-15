@@ -13,8 +13,8 @@ namespace sow {
 class CBehaviorVisualization : public GameBase {
 public:
     // slots 0x23..0x24: first declared on this class
-    virtual void Unk_023();
-    virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_024();
 
     uint8 _pad_0120[0xF6B0];
 };

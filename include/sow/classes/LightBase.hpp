@@ -13,14 +13,14 @@ namespace sow {
 class LightBase : public GameBase {
 public:
     // slots 0x23..0x2A: first declared on this class
-    virtual void Unk_023();
-    virtual void Unk_024();
-    virtual void Unk_025();
-    virtual void Unk_026();
-    virtual void Unk_027();
-    virtual void Unk_028();  // called by Lua LightBase:SetIntensity
-    virtual void Unk_029();
-    virtual void Unk_02A();  // called by Lua LightBase:SetAlpha, LightBase:SetColor, LightBase:SetRadius
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_025();
+    SOW_UNKNOWN_SLOT virtual void Unk_026();
+    SOW_UNKNOWN_SLOT virtual void Unk_027();
+    SOW_UNKNOWN_SLOT virtual void Unk_028();  // called by Lua LightBase:SetIntensity
+    SOW_UNKNOWN_SLOT virtual void Unk_029();
+    SOW_UNKNOWN_SLOT virtual void Unk_02A();  // called by Lua LightBase:SetAlpha, LightBase:SetColor, LightBase:SetRadius
 
     // +0x138 r:i32/w:i32: Lua LightBase:SetAlpha, LightBase:SetColor
     // +0x13B w:i8: Lua LightBase:SetAlpha

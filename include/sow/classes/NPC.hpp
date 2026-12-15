@@ -13,11 +13,11 @@ namespace sow {
 class NPC : public CCharacter {
 public:
     // slots 0x85..0x89: first declared on this class
-    virtual void Unk_085();
-    virtual void Unk_086();
-    virtual void Unk_087();
-    virtual void Unk_088();
-    virtual void Unk_089();
+    SOW_UNKNOWN_SLOT virtual void Unk_085();
+    SOW_UNKNOWN_SLOT virtual void Unk_086();
+    SOW_UNKNOWN_SLOT virtual void Unk_087();
+    SOW_UNKNOWN_SLOT virtual void Unk_088();
+    SOW_UNKNOWN_SLOT virtual void Unk_089();
 
     // +0x2C78 r:i64: Lua NPC:TeleportToNode
     // +0x2CE0 ptr/r:i64: Lua NPC:ClearCombatScriptedTarget, NPC:ClearRoute, NPC:MonitorCharacter, NPC:MonitorCharacterClear (+6 more)

@@ -10,11 +10,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
 | Virtual tables with slot counts | 431 of 433 concrete classes; floors for 3 of 10 abstract classes |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
-| Virtual functions named | 56, all with unproven signatures (calls warn, C4996) |
+| Virtual functions named | 56, all with unproven signatures; a call to any slot, named or `Unk_`, warns (C4996) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 94 passing (16 read the Steam exe, so CI skips them); 14 / 14 mutants killed |
+| Tests | 97 passing (16 read the Steam exe, so CI skips them); 16 / 16 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Working protocol (every item)
@@ -114,36 +114,42 @@ each is a LEAD until the SDK's own reader reproduces it:
   The value moves to `dil`, then to `dl` at the call through slot 0x18. So parameter 1 of slot 0x18
   is a byte-sized value from that helper.
 
-### 1.1 Slot guards (TODO)
+### 1.1 Slot guards (DONE 2026-12-14)
 
-Both parts land before 1.5 writes parameter lists into the headers.
+Both parts had to land before 1.5 writes parameter lists into the headers.
 
-- **Unknown slots warn on use.** Measured 2026-12-14 in the generated headers: named slots carry
-  `SOW_UNPROVEN_SIGNATURE`, so calling one fails a `/W4 /WX` build with C4996
-  (`test_unproven_signature_warns_on_use`). `Unk_` slots carry no marker, so `npc->Unk_03E()`
-  compiles silently, although its signature is just as unknown.
-  - **Method:** a second marker in `core.hpp`, `SOW_UNKNOWN_SLOT`, `[[deprecated]]` with its own
-    message, on every `Unk_` declaration. An attribute moves no slot and no member. The slot probe
-    (`compile_asm`) builds without `/WX`, so the warning does not stop it. The README line on
-    `Unk_0A3()` changes to say that calling one warns.
-  - **Checks:** a test that calling an `Unk_` slot fails `/W4 /WX` with C4996 and the new message;
-    a mutant that emits `Unk_` slots without the marker.
+- **Unknown slots warn on use.** Measured 2026-12-14 in the generated headers: named slots carried
+  `SOW_UNPROVEN_SIGNATURE`, so calling one failed a `/W4 /WX` build with C4996
+  (`test_unproven_signature_warns_on_use`). `Unk_` slots carried no marker, so `npc->Unk_03E()`
+  compiled silently, although its signature is just as unknown.
+  - **Built:** `SOW_UNKNOWN_SLOT` in `core.hpp`, `[[deprecated]]` with its own message ("name and
+    signature unknown"), on all 966 `Unk_` declarations in 65 headers. Regenerating changed only
+    those lines and `core.hpp`; `data/` came out byte-identical. The slot probes (`compile_asm`)
+    build without `/WX`, so the warning does not stop them.
+  - **Checks:** `test_unknown_slot_warns_on_use` (calling `Unk_03E` fails `/W4 /WX` with C4996 and
+    the new message); the mutant "unknown slots carry no marker" is killed.
 - **Every named slot probed.** Measured 2026-12-14: `test_virtual_slot_lands_where_the_table_says`
-  probes 4 slots, and only one of them (0x18, SetVisible) is named. `plan_slots` places the other
-  55 named slots, but no compiled call checks them.
-  - **Method:** one probe function per named slot, generated from the committed data
-    (`derive.slot_names`, so CI needs no exe), each calling its slot through the class that
-    declares it. Compile with `compile_asm`, split the listing at `PROC` / `ENDP`, and require each
-    probe's own call (or tail `jmp`) to read byte slot x 8 of the table. Check per function, not
-    anywhere in the listing: with 56 probes, one probe's offset could stand in for another's.
-  - **Why before 1.5:** MSVC places overloaded virtuals (one name, several parameter lists) together
-    in the table instead of in declaration order (LEAD: widely reported, not measured here; measure
-    it with a two-overload probe class and record the result in this item). The one-name-per-slot
-    rule keeps overloads out today. Once slots get parameter lists, this test is what catches a
-    break in that rule.
-  - **Checks:** a mutant that swaps two adjacent named slots in a class today's probes do not reach
-    (CCharacter's 0x61 TutorialGameplayShow and 0x62 TutorialGameplayHide). It compiles and passes
-    today's test; the new test must kill it.
+  probed 4 slots, and only one of them (0x18, SetVisible) was named. `plan_slots` placed the other
+  55 named slots, but no compiled call checked them.
+  - **Built:** `test_every_named_slot_lands_where_the_table_says`, one probe function per named
+    slot from the committed data (`slot_plan` in `sdkgen/__main__.py`, now shared with `headers`,
+    then `derive.slot_names`; CI needs no exe), each calling its slot through the class that
+    declares it. The `/FA` listing is split at `PROC` / `ENDP`, and each probe's own call (a tail
+    `rex_jmp` at `/O2`) must read byte slot x 8 of the table. All 56 do.
+  - **Overloads, MEASURED** on MSVC 19.52.37029 (x64): MSVC pulls every overload of a name up to
+    the name's first declaration, in reverse declaration order. Declared `a, f(int), b, f(float),
+    c`, the table is `a, f(float), f(int), b, c`; three overloads of `g` also came out reversed. So
+    the one-name-per-slot rule is required, not just tidy: once slots get parameter lists, a
+    repeated name would be an overload and would move slots. `test_msvc_groups_overloaded_virtuals`
+    pins it.
+  - **Checks:** the mutant "two named slots swapped" (CCharacter's 0x61 TutorialGameplayShow and
+    0x62 TutorialGameplayHide). Seen on a copy: the headers still compile, nothing in them looks
+    wrong, and the old 4-probe test passes; the new test fails, naming exactly those two slots
+    (bytes 776 and 784). The mutation check kills it.
+- **Green:** `python -m sdkgen all` (Steam / GOG agree), 97 tests passing, 16 / 16 mutants killed.
+  CI replay (a copy without `local.json`): 81 passed and the 16 listed exe tests skipped; 13
+  mutants killed and 3 not run (the three that need the Steam exe). The two new mutants need no
+  exe.
 
 ### 1.2 Classify the Lua fetch helpers (TODO)
 

@@ -13,9 +13,9 @@ namespace sow {
 class ConstraintBase : public GameBase {
 public:
     // slots 0x23..0x25: first declared on this class
-    virtual void Unk_023();  // called by Lua ConstraintBase:Reset
-    virtual void Unk_024();  // called by Lua ConstraintBase:Reset
-    virtual void Unk_025();  // called by Lua ConstraintBase:Reset
+    SOW_UNKNOWN_SLOT virtual void Unk_023();  // called by Lua ConstraintBase:Reset
+    SOW_UNKNOWN_SLOT virtual void Unk_024();  // called by Lua ConstraintBase:Reset
+    SOW_UNKNOWN_SLOT virtual void Unk_025();  // called by Lua ConstraintBase:Reset
 
     // +0x128 r:i64: Lua ConstraintBase:Reset
     // +0x150 ptr/r:i64: Lua ConstraintBase:Reset

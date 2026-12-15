@@ -13,9 +13,9 @@ namespace sow {
 class CClientCinematicEffect : public CClientCinematicEffectBase {
 public:
     // slots 0x27..0x29: first declared on this class
-    virtual void Unk_027();
-    virtual void Unk_028();
-    virtual void Unk_029();
+    SOW_UNKNOWN_SLOT virtual void Unk_027();
+    SOW_UNKNOWN_SLOT virtual void Unk_028();
+    SOW_UNKNOWN_SLOT virtual void Unk_029();
 
     uint8 _pad_0140[0x8];
 };

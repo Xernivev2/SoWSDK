@@ -13,7 +13,7 @@ namespace sow {
 class ScriptRelay : public GameBase {
 public:
     // slots 0x23..0x23: first declared on this class
-    virtual void Unk_023();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();
 
     // +0x150 w:f64: Lua ScriptRelay:Trigger
     // +0x158 r:f64/w:f64: Lua ScriptRelay:Trigger
