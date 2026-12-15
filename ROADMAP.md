@@ -172,7 +172,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   mutants killed and 3 not run (the three that need the Steam exe). The two new mutants need no
   exe.
 
-### 1.2 Classify the Lua fetch helpers (DONE 2026-12-15)
+### 1.2 Classify the Lua fetch helpers (DONE 2026-12-15, `05072e2`)
 
 - **Method:** for each helper a handler calls on the Lua state (`lua_fetches` in `bindings.json`),
   read its body: the type tag it compares and the register it returns in (`al`, `eax`, `xmm0`,
