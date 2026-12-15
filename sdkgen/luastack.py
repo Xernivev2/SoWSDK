@@ -27,11 +27,14 @@ RULES
 - A call that is not given the Lua state in rcx, rdx, r8 or r9 does not
   move the top. One that is given it moves the top by the callee's effect.
 - A thunk (`jmp target` as the first instruction) has its target's effect.
-- PREMISE: inside a Lua C API entry point, the calls it makes (into the VM)
-  leave the top where they found it; the entry point's effect is its own
-  body's. The handler control in `handler_control` tests this premise
-  against every handler: a handler's effect must equal its declared
-  results minus its arguments.
+- PREMISE: inside a Lua C API entry point, a call given a stack-frame
+  result buffer in rcx and the Lua state in rdx (the VM's table access, as
+  in lua_gettable) leaves the top where it found it. Every other call is
+  followed. The premise was first written for every call inside an entry;
+  lua_getfield (0x4081E4) disproves that: its own call 0x4082D8 pushes the
+  key. The handler control in `handler_control` tests the premise against
+  every handler: a handler's effect must equal its declared results minus
+  its arguments.
 
 Anything else that is not determined (a store to the top that is not
 relative to it, an indirect call given the Lua state, a loop that moves the
@@ -172,8 +175,11 @@ class StackEffects:
         lreg = next((r for r in _ARGS if args.get(r) == L), None)
         if t is not None and self.raises(t):    # a property of t alone: always a full budget
             return frozenset()
-        if lreg is None or api_body:
+        if lreg is None:
             return frozenset({0})
+        rcx = args.get("rcx")
+        if api_body and lreg == "rdx" and rcx is not None and rcx[0] == "frame":
+            return frozenset({0})                         # PREMISE: the VM's table access
         if t is None:
             return None                                   # an indirect call given the Lua state
         sub = self.effect(t, lreg, depth - 1, api_body=self.is_api(t))
@@ -258,6 +264,10 @@ class StackEffects:
         if not ops or ops[0].type != X86_OP_REG:
             return d
         dst = _norm(insn.reg_name(ops[0].reg))
+        if (m == "lea" and mop is not None and mop.mem.base and mop.mem.index == 0
+                and _norm(insn.reg_name(mop.mem.base)) in ("rsp", "rbp")):
+            st[dst] = ("frame", mop.mem.disp)                 # an address in the caller's frame
+            return d
         src = ops[1] if len(ops) > 1 else None
         val: Optional[tuple] = None
         if m == "mov" and src is not None and ops[0].size == 8:

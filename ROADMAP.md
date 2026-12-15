@@ -11,12 +11,12 @@ goal, its method, what it produces and the measurable checks that close it.
 | Virtual tables with slot counts | 431 of 433 concrete classes; floors for 3 of 10 abstract classes |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
 | Lua helpers classified | 45 of the 50 that 5 or more handlers call: 5 fetch, 35 cast, 1 push, 1 stack, 2 shared, 1 raises (item 1.2) |
-| Stack effects across calls | 931 handlers determined, 0 off their declared results minus arguments (item 1.2) |
+| Stack effects across calls | 896 handlers determined, 0 off their declared results minus arguments (item 1.2) |
 | Virtual functions named | 56, all with unproven signatures; a call to any slot, named or `Unk_`, warns (C4996) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 125 passing (33 read the Steam exe, so CI skips them); 31 / 31 mutants killed |
+| Tests | 126 passing (33 read the Steam exe, so CI skips them); 33 / 33 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Working protocol (every item)
@@ -197,33 +197,42 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     error chain ends in one (luaD_throw `0x1D0A230` throws, `call; int3`, or calls the panic
     function `0x1D09138`, which ends in `int3` with no path to its return). Lua C API entry points
     are recognized by `mov eax, 0xFFFFD8F0` then `cmp edx, eax` (the -10000 registry index) in
-    their first block. PREMISE: the VM calls inside an API entry leave the top where they found it,
-    so an entry's effect is its own body's. The handler control tests it: on each build, 931
-    handlers have a determined effect and all 931 move the top by exactly their declared results
-    minus their arguments (629 are not determined). Both caches are keyed by the remaining depth,
-    so every answer is a function of its key and none depends on the order of queries.
-  - With it: the four primitive fetchers pop one slot across their callees too; the struct fetch
+    their first block. PREMISE (corrected 2026-12-15): inside an API entry, a call given a
+    stack-frame result buffer in `rcx` and the Lua state in `rdx` (the VM's table access, as in
+    `lua_gettable`) leaves the top where it found it; every other call is followed. It was first
+    written for every call inside an entry, which `lua_getfield` (`0x4081E4`) disproves: its own
+    call `0x4082D8` pushes the key (`0x408300` stores `top + 0x10` at `0x40841E`), so the entry is
+    +1, not 0. No helper's kind changed; the one published value that rested on the broad premise,
+    the string fetcher's `slots`, is now not determined. The handler control tests the premise: on
+    each build, 896 handlers have a determined effect and all 896 move the top by exactly their
+    declared results minus their arguments (664 are not determined). Both caches are keyed by the
+    remaining depth, so every answer is a function of its key and none depends on the order of
+    queries.
+  - With it: the bool, int32 and float fetchers pop one slot across their callees too (the string
+    fetcher's effect is not determined: its `lua_tolstring` core `0x5647B4` is not followed to the
+    end, and the narrowed premise no longer covers it); the struct fetch
     `0x407BAC` pops one (a fetch through calls, `void*` in `rax`: `0x278540` returns a pointer
     into the descriptor's 40-byte records, or null); `0x1D0ABA4` raises on every path (kind
     "raises").
 - **Built:** `sdkgen/luahelpers.py`, run by `scan`: a walk of each helper's own code that follows
   the Lua state, the stack top and the return registers, then the kinds above.
   `data/<build>/lua_helpers.json`; a section in each `report.md`; the build comparison pairs
-  helper calls by handler, slot effects included: 0 of 1,573 handlers (3,670 calls) differ. Fourteen
+  helper calls by handler, slot effects included: 0 of 1,573 handlers (3,670 calls) differ. Sixteen
   mutants for this item, all killed.
 - **Left to close it:** 5 helpers. The named slots' handlers use 2 of them (`0x4FDF5C`, `0x79FC30`).
   Read by hand on Steam, each a LEAD until the reader derives it:
   - The struct fetch's Lua type (its effect and C type are now derived). In `0x407BAC`, `0x407FF8`
-    fills a pair from the table at slot -1,
-    then `0x1159354` looks the pair up through the type descriptor the handler passes in `rdx` (a
-    global), returning an object pointer in `rax` (null when the descriptor is null). Read
-    2026-12-15: the filler `0x4092D4` takes the Lua state in `rdx`. If slot -1 is a table or a
-    struct (`0x1159390`, which jumps to `0x564BE8`: true for tag 5 or 12), it pushes the number 1.0 inline (tag 3), calls
-    `lua_gettable(L, -2)` (`0x40894C`), and reads the value with `0x4093AC`, itself a primitive
-    fetch (`checktype(L, -1, 2)`, light userdata, then pop) whose low 32 bits go to `pair + 4`;
-    then the same with 2.0 into `pair + 0`; then it pops the table. If slot -1 is nil (`0x115F904`)
-    the pair is zero and the nil is popped. Otherwise it reports the type error with the slot's
-    own type name (`0x115F8BC`, `0x1D0E190`). Net: one slot popped.
+    fills a pair from the table at slot -1, then `0x1159354` looks the pair up through the type
+    descriptor the handler passes in `rdx` (a global), returning in `rax` a pointer to the matching
+    40-byte record (`0x278540`, a binary search), or null when the descriptor is null or no record
+    matches. Read 2026-12-15: the filler `0x4092D4` takes the Lua state in
+    `rdx`. If slot -1 is a table or a struct (`0x1159390`, which jumps to `0x564BE8`: true for tag 5
+    or 12), it pushes the number 1.0 inline (tag 3), calls `lua_gettable(L, -2)` (`0x40894C`), and
+    reads the value with `0x4093AC`, itself a primitive fetch (`checktype(L, -1, 2)`, light
+    userdata, then pop) whose low 32 bits go to `pair + 4`; then the same with 2.0 into `pair + 0`;
+    then it pops the table. If slot -1 is nil (`0x115F904`) the pair is zero and the nil is popped.
+    Otherwise it reports the type error with the slot's own type name (`0x115F8BC`, `0x1D0E190`).
+    Net: one slot popped.
   - `lua_gettable` (`0x40894C`) does not store the top in its own body: it passes the key at
     `top - 1` to the VM's lookup `0x11594F8` (Lua state in `rdx`) and copies the result into
     `[top - 1]`. A walk that follows every callee goes into the VM, whose metamethod calls move the

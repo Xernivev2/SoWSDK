@@ -100,17 +100,17 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   slot inside its table, and every handler must return the result count it declares. On Steam:
   0 of 1,915 fields, 0 of 107 slots, 0 of 943 result counts out of line. Every handler whose
   stack effect across calls is determined must move the top by its declared results minus its
-  arguments: 0 of 931 off.
+  arguments: 0 of 896 off.
 - **Two builds.** Steam and GOG are decoded independently and must agree on every class and method.
 - **The compiler.** A wrong size or offset fails the build, and a compiled call to each of the 56
   named virtuals must read the engine's table entry for its slot.
-- **Mutation check.** Thirty-one deliberate bugs, one per rule; the tests must catch all thirty-one.
-  A mutant whose tests all skip counts as not run, never as caught.
-- **Continuous integration.** Every push and pull request runs the checks that need no game exe
-  on Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the
-  build comparison must be exactly what the generator writes from `data/`, the headers must
-  compile, the tests must pass, and the mutation check must hold. The 33 tests that read the Steam exe skip there; `tests/exe_tests.txt` names
-  them, and any other skip fails the run.
+- **Mutation check.** Thirty-three deliberate bugs, one per rule; the tests must catch all
+  thirty-three. A mutant whose tests all skip counts as not run, never as caught.
+- **Continuous integration.** Every push and pull request runs the checks that need no game exe on
+  Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the build
+  comparison must be exactly what the generator writes from `data/`, the headers must compile, the
+  tests must pass, and the mutation check must hold. The 33 tests that read the Steam exe skip
+  there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout
 

@@ -14,7 +14,7 @@ import pytest
 from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.luahelpers import HelperReader
-from sdkgen.luastack import handler_control
+from sdkgen.luastack import DEPTH, handler_control
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 0x140000000
@@ -27,6 +27,8 @@ POP_TOP = bytes.fromhex("48834148f0")        # add qword ptr [rcx + 0x48], -0x10
 SAVE_TOP = bytes.fromhex("488b5948")         # mov rbx, qword ptr [rcx + 0x48]  (kept across a call)
 RESTORE_TOP = bytes.fromhex("48895948")      # mov qword ptr [rcx + 0x48], rbx
 RET, INT3 = b"\xc3", b"\xcc"
+PUSH_VIA_RDX = bytes.fromhex("488b42484883c01048894248")   # the same push, the Lua state in rdx
+TO_TABLE_ACCESS = bytes.fromhex("4889ca488d4c2420")        # mov rdx, rcx ; lea rcx, [rsp + 0x20]
 API_PROLOGUE = bytes.fromhex("b8f0d8ffff39c2")   # mov eax, 0xffffd8f0 ; cmp edx, eax
 
 
@@ -40,6 +42,7 @@ def jmp(at, target):
 
 PUSH, CALLER, RAISER, NORET, MAYBE, API, VIA_API, THUNK, VIA_THUNK, RESTORE = (
     0x1000, 0x1100, 0x1200, 0x1300, 0x1400, 0x1500, 0x1600, 0x1700, 0x1800, 0x1900)
+PUSH_RDX, TABLE_API, VIA_TABLE_API, TABLE_NOT_API = 0x1A00, 0x1B00, 0x1C00, 0x1D00
 
 
 def _functions():
@@ -52,7 +55,12 @@ def _functions():
         MAYBE: bytes.fromhex("85d27405") + call(MAYBE + 4, RAISER) + RET,
         API: API_PROLOGUE + call(API + 7, PUSH) + RET,                    # an API entry calling a push
         VIA_API: call(VIA_API, API) + RET,
-        THUNK: jmp(THUNK, API),
+        PUSH_RDX: PUSH_VIA_RDX + RET,
+        # an API entry calling in the VM's table-access shape: a frame buffer in rcx, L in rdx
+        TABLE_API: API_PROLOGUE + TO_TABLE_ACCESS + call(TABLE_API + 15, PUSH_RDX) + RET,
+        VIA_TABLE_API: call(VIA_TABLE_API, TABLE_API) + RET,
+        TABLE_NOT_API: TO_TABLE_ACCESS + call(TABLE_NOT_API + 8, PUSH_RDX) + RET,
+        THUNK: jmp(THUNK, TABLE_API),
         VIA_THUNK: call(VIA_THUNK, THUNK) + RET,
         RESTORE: SAVE_TOP + call(RESTORE + 4, PUSH) + RESTORE_TOP + RET,  # re-stores the old top
     }
@@ -85,6 +93,11 @@ def synthetic():
     assert [i.mnemonic for i in md.disasm(funcs[MAYBE], BASE + MAYBE)] == ["test", "je", "call", "ret"]
     assert [f"{i.mnemonic} {i.op_str}" for i in md.disasm(funcs[RESTORE], BASE + RESTORE)][0::2] == \
         ["mov rbx, qword ptr [rcx + 0x48]", "mov qword ptr [rcx + 0x48], rbx"]
+    assert [f"{i.mnemonic} {i.op_str}".strip() for i in md.disasm(funcs[TABLE_API], BASE + TABLE_API)] == \
+        ["mov eax, 0xffffd8f0", "cmp edx, eax", "mov rdx, rcx", "lea rcx, [rsp + 0x20]",
+         f"call {BASE + PUSH_RDX:#x}", "ret"]
+    assert [f"{i.mnemonic} {i.op_str}".strip() for i in md.disasm(funcs[PUSH_RDX], BASE + PUSH_RDX)] == \
+        ["mov rax, qword ptr [rdx + 0x48]", "add rax, 0x10", "mov qword ptr [rdx + 0x48], rax", "ret"]
     reader = types.SimpleNamespace(pe=pe, md=md, entries=set(funcs))
     return HelperReader(reader).stack
 
@@ -108,13 +121,21 @@ def test_a_store_of_an_earlier_top_is_absolute(synthetic):
     assert synthetic.effect(RESTORE) == frozenset({0})
 
 
-def test_api_entry_points_count_their_own_body(synthetic):
+def test_api_entry_follows_its_own_pushes(synthetic):
+    """A push an API entry makes through its own call counts (lua_getfield pushes its key so)."""
     assert synthetic.is_api(API) and not synthetic.is_api(PUSH)
-    assert synthetic.effect(VIA_API) == frozenset({0})
+    assert synthetic.effect(VIA_API) == frozenset({1})
+
+
+def test_api_entry_table_access_is_balanced(synthetic):
+    """PREMISE: in an API entry, a call with a frame buffer in rcx and L in rdx is balanced..."""
+    assert synthetic.effect(VIA_TABLE_API) == frozenset({0})
+    # ...and only in an API entry: the same call elsewhere is followed
+    assert synthetic.effect(TABLE_NOT_API) == frozenset({1})
 
 
 def test_a_thunk_to_an_api_entry_is_one(synthetic):
-    assert synthetic.thunk(THUNK) == API
+    assert synthetic.thunk(THUNK) == TABLE_API
     assert synthetic.effect(VIA_THUNK) == frozenset({0})
 
 
@@ -140,6 +161,8 @@ def test_raise_measured(steam_stack):
 def test_effects_measured(steam_stack):
     se = HelperReader(steam_stack).stack
     assert se.is_api(0x40894C) and se.thunk(0x1159650) == 0x40894C     # lua_gettable
+    assert se.effect(0x40894C, "rcx", DEPTH, True) == frozenset({0})   # its table access: the premise
+    assert se.effect(0x4081E4, "rcx", DEPTH, True) is None              # lua_getfield: not wrongly 0
     assert se.effect(0x501444) == frozenset({-1})                       # the bool fetch
     assert se.effect(0x1159618) == frozenset({1})                       # pushboolean
     assert se.effect(0x4092D4, "rdx") == frozenset({-1})                # the table reader
@@ -161,7 +184,7 @@ def test_effects_do_not_depend_on_query_order(steam_stack):
     second = {h: b.effect(h) for h in reversed(helpers)}
     assert first == second and ctl_a == ctl_b
     assert first[0x407BAC] == frozenset({-1})
-    assert (ctl_a["checked"], ctl_a["mismatched"]) == (931, [])
+    assert (ctl_a["checked"], ctl_a["mismatched"]) == (896, [])
 
 
 def test_control_catches_a_wrong_effect(synthetic):

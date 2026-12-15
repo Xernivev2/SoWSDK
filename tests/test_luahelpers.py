@@ -95,7 +95,7 @@ def test_every_frequent_helper_is_accounted_for(steam_helpers):
     assert sorted(h for h, x in by.items() if x["kind"] == "unclassified") == sorted([
         "0x4fdf5c", "0x4ffc8c", "0x115d200", "0x79fc30", "0x1d0b7fc"])
     hc = out["handler_control"]
-    assert (hc["checked"], hc["unknown"], hc["mismatched"]) == (931, 629, [])
+    assert (hc["checked"], hc["unknown"], hc["mismatched"]) == (896, 664, [])
 
 
 def test_struct_fetch_through_calls(steam_helpers):

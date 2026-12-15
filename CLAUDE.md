@@ -56,7 +56,8 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   +8). The tag numbers come from the engine's type-name table (`luaL_checktype` reports
   `names[t + 1]`), never from Lua 5.1. Numbers are float32.
 - Stack effects across calls: MSVC writes `int3` after a call that does not return (the Lua error
-  chain ends in one); Lua C API entries compare `edx` with -10000 in their first block, and the VM
-  calls inside them are counted as balanced, a premise the handler control checks (0 of 931 off).
+  chain ends in one); Lua C API entries compare `edx` with -10000 in their first block. Inside an
+  entry, only the VM's table access (a frame buffer in `rcx`, the Lua state in `rdx`) is counted as
+  balanced, a premise the handler control checks (0 of 896 off); every other call is followed.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.

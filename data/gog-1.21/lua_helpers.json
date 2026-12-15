@@ -48,8 +48,8 @@
   "unclassified": 5
  },
  "handler_control": {
-  "checked": 931,
-  "unknown": 629,
+  "checked": 896,
+  "unknown": 664,
   "mismatched": []
  },
  "helpers": [
@@ -236,9 +236,7 @@
    "register": "rax",
    "check": "0x566094",
    "convert": "0x5663b8",
-   "slots": [
-    -1
-   ]
+   "slots": null
   },
   {
    "helper": "0x5c5284",

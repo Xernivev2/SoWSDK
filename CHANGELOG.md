@@ -44,6 +44,12 @@ Checks and tooling:
   arguments (0 off). With it, the struct fetch and one raiser are classified: 45 of 50. Lua helper
   entries gain `slots` (the effect across calls); the stack kind's own count is now `own_slots`.
   Eight new mutants: 31 in all.
+- Correction to the stack-effect premise. It said the VM calls inside a Lua C API entry are
+  balanced; `lua_getfield` disproves that (its own call pushes the key). It now covers only the VM's
+  table access (a frame buffer in rcx, the Lua state in rdx); every other call is followed. No
+  helper's kind changed. The string fetcher's `slots`, which rested on the broad premise, is now
+  null (not determined), and the handler control checks 896 handlers, 0 off. Three mutants replace
+  one: 33 in all.
 
 ## 0.1.0 (2026-12-14)
 
