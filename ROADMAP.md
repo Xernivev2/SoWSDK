@@ -10,12 +10,13 @@ goal, its method, what it produces and the measurable checks that close it.
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
 | Virtual tables with slot counts | 431 of 433 concrete classes; floors for 3 of 10 abstract classes |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
-| Lua helpers classified | 43 of the 50 that 5 or more handlers call: 4 fetch, 35 cast, 1 push, 1 stack, 2 shared (item 1.2) |
+| Lua helpers classified | 45 of the 50 that 5 or more handlers call: 5 fetch, 35 cast, 1 push, 1 stack, 2 shared, 1 raises (item 1.2) |
+| Stack effects across calls | 931 handlers determined, 0 off their declared results minus arguments (item 1.2) |
 | Virtual functions named | 56, all with unproven signatures; a call to any slot, named or `Unk_`, warns (C4996) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 113 passing (28 read the Steam exe, so CI skips them); 23 / 23 mutants killed |
+| Tests | 125 passing (33 read the Steam exe, so CI skips them); 31 / 31 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Working protocol (every item)
@@ -159,7 +160,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   mutants killed and 3 not run (the three that need the Steam exe). The two new mutants need no
   exe.
 
-### 1.2 Classify the Lua fetch helpers (IN PROGRESS: 43 of 50 classified, 2026-12-15)
+### 1.2 Classify the Lua fetch helpers (IN PROGRESS: 45 of 50 classified, 2026-12-15)
 
 - **Method:** for each helper a handler calls on the Lua state (`lua_fetches` in `bindings.json`),
   read its body: the type tag it compares and the register it returns in (`al`, `eax`, `xmm0`,
@@ -190,18 +191,34 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   - Shared method bodies (2, added 2026-12-15): `0x5013A8` and `0x1C6624C` do not change the top
     themselves but call the classified fetchers on the Lua state (`0x501444` and `0x407B80`;
     `0x407B80`). Of the 9 then unclassified, exactly these 2 do, on each build.
+  - Stack effects across calls (2026-12-15, `sdkgen/luastack.py`): the net move of the stack top
+    over each function's returning paths, following the Lua state into whichever register carries
+    it. Raisers are measured: MSVC writes `int3` after a call it knows does not return, and the
+    error chain ends in one (luaD_throw `0x1D0A230` throws, `call; int3`, or calls the panic
+    function `0x1D09138`, which ends in `int3` with no path to its return). Lua C API entry points
+    are recognized by `mov eax, 0xFFFFD8F0` then `cmp edx, eax` (the -10000 registry index) in
+    their first block. PREMISE: the VM calls inside an API entry leave the top where they found it,
+    so an entry's effect is its own body's. The handler control tests it: on each build, 931
+    handlers have a determined effect and all 931 move the top by exactly their declared results
+    minus their arguments (629 are not determined). Both caches are keyed by the remaining depth,
+    so every answer is a function of its key and none depends on the order of queries.
+  - With it: the four primitive fetchers pop one slot across their callees too; the struct fetch
+    `0x407BAC` pops one (a fetch through calls, `void*` in `rax`: `0x278540` returns a pointer
+    into the descriptor's 40-byte records, or null); `0x1D0ABA4` raises on every path (kind
+    "raises").
 - **Built:** `sdkgen/luahelpers.py`, run by `scan`: a walk of each helper's own code that follows
   the Lua state, the stack top and the return registers, then the kinds above.
   `data/<build>/lua_helpers.json`; a section in each `report.md`; the build comparison pairs
-  helper calls by handler: 0 of 1,573 handlers (3,670 calls) differ. Six mutants, all killed.
-- **Left to close it:** 7 helpers whose stack work happens in their callees. The named slots'
-  handlers use 3 of them (`0x407BAC`, `0x4FDF5C`, `0x79FC30`). Read by hand on Steam, each a LEAD
-  until the reader derives it:
-  - `0x407BAC` (397 handlers), struct fetch: `0x407FF8` fills a pair from the table at slot -1,
+  helper calls by handler, slot effects included: 0 of 1,573 handlers (3,670 calls) differ. Fourteen
+  mutants for this item, all killed.
+- **Left to close it:** 5 helpers. The named slots' handlers use 2 of them (`0x4FDF5C`, `0x79FC30`).
+  Read by hand on Steam, each a LEAD until the reader derives it:
+  - The struct fetch's Lua type (its effect and C type are now derived). In `0x407BAC`, `0x407FF8`
+    fills a pair from the table at slot -1,
     then `0x1159354` looks the pair up through the type descriptor the handler passes in `rdx` (a
     global), returning an object pointer in `rax` (null when the descriptor is null). Read
-    2026-12-15: the filler `0x4092D4` takes the Lua state in `rdx`. If slot -1 is a table
-    (`0x1159390`, which jumps to `0x564BE8`), it pushes the number 1.0 inline (tag 3), calls
+    2026-12-15: the filler `0x4092D4` takes the Lua state in `rdx`. If slot -1 is a table or a
+    struct (`0x1159390`, which jumps to `0x564BE8`: true for tag 5 or 12), it pushes the number 1.0 inline (tag 3), calls
     `lua_gettable(L, -2)` (`0x40894C`), and reads the value with `0x4093AC`, itself a primitive
     fetch (`checktype(L, -1, 2)`, light userdata, then pop) whose low 32 bits go to `pair + 4`;
     then the same with 2.0 into `pair + 0`; then it pops the table. If slot -1 is nil (`0x115F904`)
@@ -216,8 +233,9 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     (`0x406178`, `0x406334`), then set up with `0x115930C`.
   - `0x4FFC8C` (60) and `0x115D200` (20): pushes through `0x407C9C` and `0x406AEC`, which take the
     Lua state in `rdx` and use the globals (-10002) and registry (-10000) indexes.
-  - `0x1D0B7FC` (7): a varargs wrapper around `0x1D0B820`, the shape of `luaL_error`. `0x1D0ABA4`
-    (7): reads the call stack (`0x1D0B070`) and formats a message, the shape of `luaL_argerror`.
+  - `0x1D0B7FC` (7): a varargs wrapper around `0x1D0B820`, which stores the top once; it returns
+    (the raiser rule says so), so it is not `luaL_error` as first written here: the shape of
+    `lua_pushfstring`. Its effect is not determined yet (the formatting calls).
   - **Method for part 2:** the net stack effect across callees (the Lua state followed into `rcx`
     or `rdx`), the tag stored at the new top, and recognizers for the few Lua API functions on the
     way (getfield, setfield, settop, the error functions), each with its own test and mutant.

@@ -268,13 +268,22 @@ def _helpers_md(h: Optional[Dict]) -> List[str]:
              "| What | Value |", "| --- | --- |",
              f"| Type names, by tag (read from the exe) | {names} |",
              f"| Type-error function | {', '.join(h['type_error'])} |",
-             f"| Helpers by kind | {', '.join(f'{k} {v}' for k, v in h['counts'].items())} |",
-             "", "| Helper | Handlers | Kind | Tag | Lua type | C type | Register |",
-             "| --- | --- | --- | --- | --- | --- | --- |"]
+             f"| Helpers by kind | {', '.join(f'{k} {v}' for k, v in h['counts'].items())} |"]
+    hc = h.get("handler_control")
+    if hc:
+        lines.append(f"| CONTROL: handlers whose effect across calls is not results - arguments | "
+                     f"{len(hc['mismatched'])} of {hc['checked']} ({hc['unknown']} not determined) |")
+    lines += ["", "| Helper | Handlers | Kind | Tag | Lua type | C type | Register | Slots |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for x in h["helpers"]:
         if x["kind"] in ("fetch", "push", "stack"):
-            lines.append(f"| {x['helper']} | {x['users']} | {x['kind']} | {x.get('tag', '-')} | "
-                         f"{x.get('lua_type') or '-'} | {x.get('c_type') or '-'} | {x.get('register') or '-'} |")
+            tag = x.get("tag")
+            slots = x.get("slots")
+            lines.append(f"| {x['helper']} | {x['users']} | {x['kind']}"
+                         f"{' (through calls)' if x.get('through_calls') else ''} | "
+                         f"{'-' if tag is None else tag} | {x.get('lua_type') or '-'} | "
+                         f"{x.get('c_type') or '-'} | {x.get('register') or '-'} | "
+                         f"{'-' if not slots else ', '.join(f'{v:+d}' for v in slots)} |")
     casts = [x for x in h["helpers"] if x["kind"] == "cast"]
     lines += ["", f"Casts ({len(casts)}): the object in rax, or null. "
               + "; ".join(f"{x['helper']} {x['class']}" + (f" (tag {x['tag']})" if x.get("tag") is not None else "")
@@ -283,6 +292,10 @@ def _helpers_md(h: Optional[Dict]) -> List[str]:
     if shared:
         lines += ["", f"Shared method bodies ({len(shared)}), which fetch their own arguments: "
                   + "; ".join(f"{x['helper']} (with {', '.join(x['fetches'])})" for x in shared)]
+    raisers = [x for x in h["helpers"] if x["kind"] == "raises"]
+    if raisers:
+        lines += ["", f"Raise a Lua error on every path ({len(raisers)}): "
+                  + "; ".join(f"{x['helper']} ({x['users']} handlers)" for x in raisers)]
     rest = [x for x in h["helpers"] if x["kind"] == "unclassified"]
     lines += ["", f"Unclassified ({len(rest)}):", ""]
     lines += [f"- {x['helper']} ({x['users']} handlers): {x['reason']}" for x in rest]

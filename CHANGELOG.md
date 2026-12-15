@@ -38,6 +38,12 @@ Checks and tooling:
   changed no generated file. One new mutant: 22 in all.
 - Two more Lua helpers classified (43 of 50): shared method bodies, which fetch their own
   arguments through the classified fetchers. One new mutant: 23 in all.
+- Stack effects across calls (`sdkgen/luastack.py`): raisers read from the code, Lua C API entry
+  points recognized, and the net top move of a function over its calls. A new control: each of the
+  931 handlers whose effect is determined moves the top by its declared results minus its
+  arguments (0 off). With it, the struct fetch and one raiser are classified: 45 of 50. Lua helper
+  entries gain `slots` (the effect across calls); the stack kind's own count is now `own_slots`.
+  Eight new mutants: 31 in all.
 
 ## 0.1.0 (2026-12-14)
 

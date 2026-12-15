@@ -32,3 +32,8 @@ steam-1.21    tests/test_luahelpers.py::test_every_frequent_helper_is_accounted_
 steam-1.21    tests/test_bindings.py::test_branch_prefixes_end_blocks
 steam-1.21    tests/test_vtables.py::test_linear_walk_stops_at_a_prefixed_return
 steam-1.21    tests/test_luahelpers.py::test_shared_method_bodies
+steam-1.21    tests/test_luastack.py::test_raise_measured
+steam-1.21    tests/test_luastack.py::test_effects_measured
+steam-1.21    tests/test_luastack.py::test_effects_do_not_depend_on_query_order
+steam-1.21    tests/test_luahelpers.py::test_struct_fetch_through_calls
+steam-1.21    tests/test_luahelpers.py::test_argerror_raises

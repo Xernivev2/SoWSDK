@@ -82,16 +82,30 @@ def test_push_boolean(steam_helpers):
 
 def test_lua_remove_is_a_stack_move(steam_helpers):
     """Its last block is reached by two paths; the pop must be counted once."""
-    assert _pick(steam_helpers[1]["0x565800"], "kind", "slots", "moves_slots") == ("stack", -1, True)
+    assert _pick(steam_helpers[1]["0x565800"], "kind", "own_slots", "slots", "moves_slots") == \
+        ("stack", -1, [-1], True)
 
 
 def test_every_frequent_helper_is_accounted_for(steam_helpers):
     out, by, _hr = steam_helpers
-    assert out["counts"] == {"cast": 35, "fetch": 4, "push": 1, "shared": 2, "stack": 1, "unclassified": 7}
+    assert out["counts"] == {"cast": 35, "fetch": 5, "push": 1, "raises": 1, "shared": 2, "stack": 1,
+                             "unclassified": 5}
     assert len(out["listed"]) == 254 and all(x["users"] < 5 for x in out["listed"])
     assert all(h["users"] >= 5 for h in out["helpers"])
     assert sorted(h for h, x in by.items() if x["kind"] == "unclassified") == sorted([
-        "0x407bac", "0x4fdf5c", "0x4ffc8c", "0x115d200", "0x79fc30", "0x1d0aba4", "0x1d0b7fc"])
+        "0x4fdf5c", "0x4ffc8c", "0x115d200", "0x79fc30", "0x1d0b7fc"])
+    hc = out["handler_control"]
+    assert (hc["checked"], hc["unknown"], hc["mismatched"]) == (931, 629, [])
+
+
+def test_struct_fetch_through_calls(steam_helpers):
+    """0x407BAC pops its argument two calls down (a table read with lua_gettable)."""
+    assert _pick(steam_helpers[1]["0x407bac"], "kind", "c_type", "register", "slots", "through_calls") == \
+        ("fetch", "void*", "rax", [-1], True)
+
+
+def test_argerror_raises(steam_helpers):
+    assert steam_helpers[1]["0x1d0aba4"]["kind"] == "raises"
 
 
 def test_shared_method_bodies(steam_helpers):

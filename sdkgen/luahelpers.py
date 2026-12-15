@@ -33,6 +33,14 @@ KINDS, for each helper at least MIN_USERS handlers call:
 - shared: does not change the top itself, but calls fetch helpers on the
   Lua state: a method body several handlers share, fetching its own
   arguments.
+- raises: no path returns; every one ends in a Lua error or a trap
+  (luastack.StackEffects.raises), as in luaL_argerror.
+- fetch through calls: none of the above, but its effect across calls
+  (luastack.StackEffects) is exactly one slot popped and it returns a
+  pointer in rax. Its Lua type is not read yet (tag and lua_type are null).
+
+Every helper also gets `slots`, its effect across calls in slots (null when
+not determined), and lua_helpers.json carries the handler control.
 - unclassified: anything else, with the reason.
 
 Helpers that fewer handlers call are listed with their use counts only.
@@ -46,6 +54,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
+from .luastack import StackEffects, handler_control
 from .vtables import _norm
 from .vtables import mnemonic as _mn
 
@@ -55,7 +64,7 @@ MIN_USERS = 5
 MAX_INSNS = 800
 DEPTH = 3           # how deep a return value or a preserved register is followed
 
-L_STATE = ("in", "rcx")
+L_STATE = ("L",)        # the Lua state, in whichever register a walk starts it
 _PARAMS = ("rcx", "rdx", "r8", "r9", "xmm0", "xmm1", "xmm2", "xmm3")
 _BYTE = {"rdx": "dl", "r8": "r8b", "r9": "r9b", "rcx": "cl"}
 _DWORD = {"rdx": "edx", "r8": "r8d", "r9": "r9d", "rcx": "ecx"}
@@ -124,11 +133,12 @@ class HelperReader:
         self.r = reader
         self.pe = reader.pe
         self.base = reader.pe.image_base
-        self._walks: Dict[Tuple[int, int], Walk] = {}
+        self._walks: Dict[Tuple[int, int, str], Walk] = {}
         self._blocks: Dict[int, list] = {}
         self._returns: Dict[Tuple[int, int], Tuple[str, Optional[str]]] = {}
         self.type_errors: Set[int] = set()
         self._kinds: Dict[int, Optional[str]] = {}
+        self.stack = StackEffects(self)
         self.name_tables: Set[Tuple[int, int]] = set()
 
     # -- one function ----------------------------------------------------------
@@ -159,13 +169,15 @@ class HelperReader:
         self._blocks[rva] = out
         return out
 
-    def walk(self, fn: int, depth: int = DEPTH) -> Walk:
-        key = (fn, depth)
+    def walk(self, fn: int, depth: int = DEPTH, lreg: str = "rcx") -> Walk:
+        """Walk fn with the Lua state arriving in `lreg` (rcx for every handler helper)."""
+        key = (fn, depth, lreg)
         if key in self._walks:
             return self._walks[key]
         w = Walk()
         self._walks[key] = w                     # recursion guard
         entry: Dict[str, object] = {r: ("in", r) for r in _PARAMS}
+        entry[lreg] = L_STATE
         entry["_rax"] = entry["_xmm0"] = 0
         work = [(fn, entry)]
         seen: Set[int] = set()
@@ -295,7 +307,7 @@ class HelperReader:
                 and src.reg == ops[0].reg:
             val = ("flt", "zero")
         elif m == "lea" and src is not None:
-            val = self._lea(insn, src, base)
+            val = self._lea(insn, src, base, st, ops[0].size)
         elif m == "add" and src is not None and src.type == X86_OP_IMM:
             cur = st.get(dst)
             if cur and cur[0] == "top":
@@ -323,11 +335,14 @@ class HelperReader:
             return ("global", insn.address - self.base + insn.size + src.mem.disp)
         return ("load", base, src.mem.disp)
 
-    def _lea(self, insn, src, base) -> Optional[tuple]:
+    def _lea(self, insn, src, base, st, size: int) -> Optional[tuple]:
         if src.mem.base == X86_REG_RIP:
             return ("addr", insn.address - self.base + insn.size + src.mem.disp)
         if src.mem.index:
-            return None
+            # a 64-bit address from an incoming or loaded pointer plus an index is a pointer
+            iv = st.get(_norm(insn.reg_name(src.mem.index)))
+            ptrs = [v for v in (base, iv) if isinstance(v, tuple) and v[0] in ("in", "load", "off", "L")]
+            return ("off", ptrs[0], src.mem.disp) if size == 8 and len(ptrs) == 1 else None
         name = _norm(insn.reg_name(src.mem.base)) if src.mem.base else None
         if name in ("rsp", "rbp"):
             return ("frame", src.mem.disp)
@@ -517,6 +532,8 @@ class HelperReader:
             tag, name = tags.pop() if len(tags) == 1 else (None, None)
             return {"kind": "cast", "class": cls, "tag": tag, "lua_type": name,
                     "c_type": f"{cls}*", "register": "rax"}
+        if self.stack.raises(fn):
+            return {"kind": "raises"}
         w = self.walk(fn)
         if w.truncated:
             return {"kind": "unclassified", "reason": f"longer than {MAX_INSNS} instructions"}
@@ -527,10 +544,16 @@ class HelperReader:
         if deltas == [SLOT] and len(w.tags) == 1 and w.tags[0][1] == 0:
             return self._push(w)
         if deltas and None not in deltas and not w.calls and not w.tags:
-            return {"kind": "stack", "slots": sum(deltas) // SLOT, "moves_slots": w.reps > 0}
+            return {"kind": "stack", "own_slots": sum(deltas) // SLOT, "moves_slots": w.reps > 0}
         fetches = sorted({f"{t:#x}" for t, _args in on_l if t is not None and self.is_fetch(t)})
         if fetches and not deltas and not w.tags:
             return {"kind": "shared", "fetches": fetches}
+        if self.stack.effect(fn) == frozenset({-1}):
+            kind, _reg = self.returns(fn)
+            ctype, reg = c_type(kind, None)
+            if ctype is not None:
+                return {"kind": "fetch", "tag": None, "lua_type": None, "c_type": ctype,
+                        "register": reg, "through_calls": True}
         in_rcx = sorted({f"{t:#x}" for t, _args in on_l if t is not None})
         in_rdx = sorted({f"{t:#x}" for _a, t, _tail, args in w.calls
                          if t is not None and args.get("rdx") == L_STATE})
@@ -611,7 +634,9 @@ def classify_helpers(reader, bindings: List[Dict], min_users: int = MIN_USERS) -
         if n < min_users:
             listed.append({"helper": t, "users": n})
             continue
-        helpers.append({"helper": t, "users": n, **hr.classify(int(t, 16))})
+        moves = hr.stack.effect(int(t, 16))
+        helpers.append({"helper": t, "users": n, **hr.classify(int(t, 16)),
+                        "slots": sorted(moves) if moves else None})
     tables = sorted(hr.name_tables)
     names = {}
     if len(tables) == 1:
@@ -625,6 +650,7 @@ def classify_helpers(reader, bindings: List[Dict], min_users: int = MIN_USERS) -
                        "by_tag": names},
         "type_error": [f"{e:#x}" for e in sorted(hr.type_errors)],
         "counts": dict(sorted(Counter(h["kind"] for h in helpers).items())),
+        "handler_control": handler_control(hr.stack, bindings),
         "helpers": helpers,
         "listed": listed,
     }
@@ -635,7 +661,7 @@ def neutral(entry: Optional[Dict]) -> Tuple:
     if entry is None:
         return ("listed",)
     return (entry["kind"], entry.get("tag"), entry.get("lua_type"), entry.get("c_type"),
-            entry.get("register"), entry.get("class"))
+            entry.get("register"), entry.get("class"), tuple(entry.get("slots") or ()))
 
 
 def compare_by_handler(a: Dict, b: Dict) -> Dict:
