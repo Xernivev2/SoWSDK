@@ -102,7 +102,38 @@ each is a LEAD until the SDK's own reader reproduces it:
   The value moves to `dil`, then to `dl` at the call through slot 0x18. So parameter 1 of slot 0x18
   is a byte-sized value from that helper.
 
-### 1.1 Classify the Lua fetch helpers (TODO)
+### 1.1 Slot guards (TODO)
+
+Both parts land before 1.5 writes parameter lists into the headers.
+
+- **Unknown slots warn on use.** Measured 2026-12-14 in the generated headers: named slots carry
+  `SOW_UNPROVEN_SIGNATURE`, so calling one fails a `/W4 /WX` build with C4996
+  (`test_unproven_signature_warns_on_use`). `Unk_` slots carry no marker, so `npc->Unk_03E()`
+  compiles silently, although its signature is just as unknown.
+  - **Method:** a second marker in `core.hpp`, `SOW_UNKNOWN_SLOT`, `[[deprecated]]` with its own
+    message, on every `Unk_` declaration. An attribute moves no slot and no member. The slot probe
+    (`compile_asm`) builds without `/WX`, so the warning does not stop it. The README line on
+    `Unk_0A3()` changes to say that calling one warns.
+  - **Checks:** a test that calling an `Unk_` slot fails `/W4 /WX` with C4996 and the new message;
+    a mutant that emits `Unk_` slots without the marker.
+- **Every named slot probed.** Measured 2026-12-14: `test_virtual_slot_lands_where_the_table_says`
+  probes 4 slots, and only one of them (0x18, SetVisible) is named. `plan_slots` places the other
+  55 named slots, but no compiled call checks them.
+  - **Method:** one probe function per named slot, generated from the committed data
+    (`derive.slot_names`, so CI needs no exe), each calling its slot through the class that
+    declares it. Compile with `compile_asm`, split the listing at `PROC` / `ENDP`, and require each
+    probe's own call (or tail `jmp`) to read byte slot x 8 of the table. Check per function, not
+    anywhere in the listing: with 56 probes, one probe's offset could stand in for another's.
+  - **Why before 1.5:** MSVC places overloaded virtuals (one name, several parameter lists) together
+    in the table instead of in declaration order (LEAD: widely reported, not measured here; measure
+    it with a two-overload probe class and record the result in this item). The one-name-per-slot
+    rule keeps overloads out today. Once slots get parameter lists, this test is what catches a
+    break in that rule.
+  - **Checks:** a mutant that swaps two adjacent named slots in a class today's probes do not reach
+    (CCharacter's 0x61 TutorialGameplayShow and 0x62 TutorialGameplayHide). It compiles and passes
+    today's test; the new test must kill it.
+
+### 1.2 Classify the Lua fetch helpers (TODO)
 
 - **Method:** for each helper a handler calls on the Lua state (`lua_fetches` in `bindings.json`),
   read its body: the type tag it compares and the register it returns in (`al`, `eax`, `xmm0`,
@@ -114,7 +145,7 @@ each is a LEAD until the SDK's own reader reproduces it:
 - **Checks:** pinned tests for `0x501444` and for the number fetcher; a mutant that swaps two
   classifications; Steam / GOG agreement by handler, not by helper address.
 
-### 1.2 Argument flow (TODO)
+### 1.3 Argument flow (TODO)
 
 - **Method:** extend the handler walk to follow each fetched value from its helper's return register
   to the register it occupies at the implementation call, or at the call through self's table.
@@ -124,14 +155,14 @@ each is a LEAD until the SDK's own reader reproduces it:
 - **Checks:** SetVisible gives `(bool)` on slot 0x18; a control binding with a float argument; no
   binding has more call parameters than `lua_args - 1`; a mutant that reverses the pop order.
 
-### 1.3 Return flow (TODO)
+### 1.4 Return flow (TODO)
 
 - **Method:** after the call, which register the handler consumes (`al` bool, `eax` int, `xmm0`
   float, `rax` pointer) and which tag it pushes. A handler with `lua_results == 0` returns `void`.
 - **Checks:** GetHealth's implementation returns int and pushes a number; every handler's push count
   equals `lua_results` (already 0 / 943 off).
 
-### 1.4 Emit signatures (TODO)
+### 1.5 Emit signatures (TODO)
 
 - **Method:** proven signatures in the headers, for example `virtual void SetVisible(bool bVisible);`.
   Parameter names follow LithTech style: a type prefix, plus the method's subject when the method
@@ -139,7 +170,8 @@ each is a LEAD until the SDK's own reader reproduces it:
   `SOW_UNPROVEN_SIGNATURE`.
 - **Checks:** an assembly test that a call passes each argument where the engine reads it (for
   example, `SetVisible(true)` sets `dl = 1` before `call [vt+0xC0]`); Steam / GOG agree on every
-  signature; the C4996 test still fails for every slot that keeps the marker.
+  signature; the C4996 test still fails for every slot that keeps the marker; the 1.1 slot probe
+  still passes for every named slot with its new parameter list.
 
 **Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
 reason in `data/<build>/derived.md`, and the README status table says how many were proven.
@@ -166,6 +198,15 @@ reason in `data/<build>/derived.md`, and the README status table says how many w
   where `sow::Address(id)` returns module base + RVA for the running build.
 - **Rule:** always module base + RVA. GOG can move (ASLR), so a stored absolute address is wrong
   there.
+- **Rule:** resolve once. A start-up call (`sow::Init()`, run once by the mod before it calls into
+  the engine) detects the build (2.3) and fills one table of absolute addresses, which IDs index.
+  `sow::Address(id)` is then a single indexed read. Before `Init`, or on an unknown build, the
+  table holds nulls. The table is written once, before other threads read it, so a lookup needs no
+  lock. A lookup that hashes, searches or reads the PE header on every call would make calling the
+  engine's own functions slow, which is the usual argument for rewriting them instead.
+- **Checks:** an assembly test that `sow::Address(id)` with a constant ID compiles to one memory
+  read (no call, no loop); a test that a lookup before `Init` returns null; a mutant that detects
+  the build inside every lookup.
 
 ### 2.3 Runtime build detection (TODO)
 
