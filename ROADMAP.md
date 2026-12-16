@@ -413,7 +413,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     state where a callee had written it. Flows by target: call 1,488, table 143, the others as
     above; 1,688 calls checked, none over; no argument's status changed.
 
-### 1.4 Return flow (DONE 2026-12-15)
+### 1.4 Return flow (DONE 2026-12-15, `f0d3f23`)
 
 - **Method:** after the call, which register the handler consumes (`al` bool, `eax` int, `xmm0`
   float, `rax` pointer) and which tag it pushes. A handler with `lua_results == 0` returns `void`.
