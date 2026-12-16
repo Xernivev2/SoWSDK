@@ -20,7 +20,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Steam / GOG agreement | 443 / 443 classes, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 252 / 252 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
 | Tests | 295 passing (87 read the Steam exe and 12 the GOG exe, so CI skips them); 246 / 246 mutants killed |
-| Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
+| Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
 
@@ -66,7 +66,8 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
 
 - **Goal:** every push and pull request runs the checks that do not need the game.
 - **Built:** `.github/workflows/ci.yml`, on `windows-latest` (it has MSVC) with Python 3.10 (the
-  README's minimum) and 3.14. Actions are pinned by commit (checkout v7.0.1, setup-python v7.1.0)
+  README's minimum then) and 3.14; since 2026-12-16 the README requires Python 3.14 or newer and
+  CI runs on 3.14 alone. Actions are pinned by commit (checkout v7.0.1, setup-python v7.1.0)
   and the packages by version (`requirements.txt`). Steps:
   1. `pip install -r requirements.txt`.
   2. Generated files: delete `include/sow`, run `python -m sdkgen headers` and

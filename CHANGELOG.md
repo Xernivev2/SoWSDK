@@ -33,6 +33,9 @@ Headers:
 
 Checks and tooling:
 
+- Running the generator needs Python 3.14 or newer (it was 3.10), with the packages at the
+  versions `requirements.txt` pins: the generated files must come out byte for byte the same on
+  every machine. CI runs on Python 3.14 alone. Using the headers needs no Python.
 - A compiled call to each of the 56 named virtuals must read the engine's table entry for its slot
   (before: 4 slots probed, 1 of them named). A pinned test records how MSVC orders overloaded
   virtuals, which is why a name may not repeat along an inheritance line. Two new mutants.

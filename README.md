@@ -90,8 +90,9 @@ exe: the method must take `self` of that class or a subclass and touch the membe
 
 ## Regenerating
 
-Requirements: Python 3.10+, the packages in `requirements.txt` (`pip install -r requirements.txt`),
-Visual Studio with the C++ tools.
+Requirements: Python 3.14 or newer, the packages in `requirements.txt` at the versions it pins
+(`pip install -r requirements.txt`), Visual Studio with the C++ tools. Using the headers needs
+none of this, only a C++ compiler; regenerating them reads your own copy of the game.
 
 Create `local.json` (git-ignored) with your exe paths:
 
@@ -127,7 +128,7 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 - **Mutation check.** Two hundred and forty-six deliberate bugs, one per rule; the tests must catch
   all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
-  Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the build
+  Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
   tests must pass, and the mutation check must hold. The 98 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
