@@ -17,7 +17,7 @@ protected:
     ~PerspectivePuzzleMgr() override;
 
 public:
-    // overrides: PerspectivePuzzleMgr's table holds its own function in these slots, against GameBase's
+    // overrides: PerspectivePuzzleMgr's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
     uint8 _pad_0120[0xB8];

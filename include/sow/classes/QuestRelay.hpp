@@ -17,7 +17,7 @@ protected:
     ~QuestRelay() override;
 
 public:
-    // overrides: QuestRelay's table holds its own function in these slots, against GameBase's
+    // overrides: QuestRelay's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // +0x140 ptr/r:i64: Lua QuestRelay:Activate, QuestRelay:ActivateBypassTrigger, QuestRelay:AddQuestItem, QuestRelay:AddStateTag (+87 more)

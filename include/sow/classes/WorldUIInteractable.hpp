@@ -17,7 +17,7 @@ protected:
     ~WorldUIInteractable() override;
 
 public:
-    // overrides: WorldUIInteractable's table holds its own function in these slots, against WorldMapNavMarker's
+    // overrides: WorldUIInteractable's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on WorldMapNavMarker

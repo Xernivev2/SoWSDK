@@ -17,11 +17,11 @@ protected:
     ~AtmosphereSpatialBlend() override;
 
 public:
-    // overrides: AtmosphereSpatialBlend's table holds its own function in these slots, against GameBase's; AtmosphereController's table is not read, so some may be its
-    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    // overrides: AtmosphereSpatialBlend's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+
+    // not decided whether AtmosphereSpatialBlend overrides: slots 0x10, 0x15, 0x23
+    //   (no constructor or destructor stores a table for AtmosphereController, and the tables below do not tell its functions from its children's)
 
     // slots 0x24..0x2C: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_024();

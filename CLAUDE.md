@@ -84,7 +84,15 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   type only when nothing transforms the value before its first conversion.
 - Slot 0 of every table is MSVC's scalar deleting destructor (flags in edx, bit 0 tested, frees the
   class's exact size): the headers declare it, protected. Overrides are the table entries that
-  differ from the nearest ancestor's table; each class declares them again with `override`.
+  differ from what the parent holds; each class declares them again with `override`.
+- Abstract classes' tables (`sdkgen/abstract.py`, measured 2026-12-16): constructors and
+  destructors store every table of the chain into `[this+0]` unless the compiler drops the store;
+  a table no class owns is the abstract class's whose descendants with a table are exactly the
+  classes storing it, and its slot 0 frees exactly that class's size (3 of 10; two more stored
+  tables are no ClassDef class's: BaseClass's own C++ base, and one of 0x140 bytes stored under
+  the CClientCinematic classes). For the other 7, what an
+  abstract class holds is what its nearest tables, two or more, all hold, or its parent's when one
+  of them still holds that; anything else is undecided (`sdkgen/inheritance.py`).
 - Signatures (`sdkgen/signatures.py`): a call through a table follows the standard ABI, so only a
   location the call site wrote since the last call that changes it can carry a parameter; the
   Lua arguments are the parameters unless another such location is read by an implementation.

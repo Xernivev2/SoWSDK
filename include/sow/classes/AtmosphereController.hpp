@@ -9,7 +9,7 @@ namespace sow {
 
 // AtmosphereController
 //   size 0x130 (304 bytes), abstract (no constructor), ClassDef flags 0x2
-//   parent: GameBase; 36 virtual slots (at least: lower bound from Lua bindings)
+//   parent: GameBase; 36 virtual slots (at least: Lua bindings, and the slots its descendants share)
 class AtmosphereController : public GameBase {
 protected:
     // slot 0x0: its destructor (its own table does not prove it).
@@ -17,6 +17,9 @@ protected:
     ~AtmosphereController() override;
 
 public:
+    // overrides: every class below AtmosphereController holds one function in these slots, other than its parent's (no constructor or destructor stores a table of its own)
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();  // called by Lua AtmosphereController:SetEnabled
 

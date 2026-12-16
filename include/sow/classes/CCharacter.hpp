@@ -11,7 +11,7 @@ class GameBase;
 
 // CCharacter
 //   size 0x2C60 (11360 bytes), abstract (no constructor), ClassDef flags 0x1
-//   parent: GameBase; 133 virtual slots (at least: lower bound from Lua bindings)
+//   parent: GameBase; 133 virtual slots (at least: Lua bindings, and the slots its descendants share)
 class CCharacter : public GameBase {
 protected:
     // slot 0x0: its destructor (its own table does not prove it).
@@ -19,6 +19,13 @@ protected:
     ~CCharacter() override;
 
 public:
+    // overrides: every class below CCharacter holds one function in these slots, other than its parent's (no constructor or destructor stores a table of its own)
+    SOW_UNKNOWN_SLOT void Unk_009() override;  // slot 0x9, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00A() override;  // slot 0xA, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_014() override;  // slot 0x14, declared on BaseClass
+    bool GetVisible() override;  // slot 0x19, declared on BaseClass
+
     // slots 0x23..0x84: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();

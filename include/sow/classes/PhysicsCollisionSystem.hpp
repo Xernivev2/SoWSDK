@@ -17,7 +17,7 @@ protected:
     ~PhysicsCollisionSystem() override;
 
 public:
-    // overrides: PhysicsCollisionSystem's table holds its own function in these slots, against GameBase's
+    // overrides: PhysicsCollisionSystem's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
 };

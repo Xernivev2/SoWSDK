@@ -17,18 +17,8 @@ protected:
     ~CClientCinematicMovementBase() override;
 
 public:
-    // overrides: CClientCinematicMovementBase's table holds its own function in these slots, against GameBase's; CClientCinematicGameBase's table is not read, so some may be its
-    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
-
-    // slots 0x23..0x26: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
+    // not decided whether CClientCinematicMovementBase overrides: slots 0x16..0x17
+    //   (no constructor or destructor stores a table for CClientCinematicGameBase, CClientCinematicEditorBase, CClientCinematicNonAnimPropEdit, and the tables below do not tell its functions from its children's)
 
 };
 static_assert(sizeof(CClientCinematicMovementBase) == 0x140, "CClientCinematicMovementBase size");

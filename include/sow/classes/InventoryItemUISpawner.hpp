@@ -17,7 +17,7 @@ protected:
     ~InventoryItemUISpawner() override;
 
 public:
-    // overrides: InventoryItemUISpawner's table holds its own function in these slots, against GameBase's
+    // overrides: InventoryItemUISpawner's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass

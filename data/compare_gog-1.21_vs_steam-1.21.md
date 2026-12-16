@@ -13,9 +13,9 @@ Layouts come from the same source code, so every field below must agree. A disag
 | abstract differs | 0 of 443  |
 | n_props differs | 0 of 443  |
 | unknown30 differs | 0 of 443  |
-| slot_count differs | 0 of 431  |
-| destructor differs | 0 of 431  |
-| overrides differs | 0 of 431  |
+| slot_count differs | 0 of 434  |
+| destructor differs | 0 of 434  |
+| overrides differs | 0 of 434  |
 | Lua bindings in both | 1573 |
 | Bindings only in gog-1.21 | 0  |
 | Bindings only in steam-1.21 | 0  |
@@ -23,6 +23,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Lua helper calls classified differently, paired by handler | 0 of 1573 handlers (3670 calls)  |
 | Bindings whose arguments go elsewhere (status, fetch, targets, parameters) | 0 of 1573  |
 | Globals called through, resolved alike (status, slots, size, stores) | yes |
+| Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 252  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 56  |
 
 Overall: AGREE

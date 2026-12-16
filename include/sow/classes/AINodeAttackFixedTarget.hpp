@@ -17,43 +17,16 @@ protected:
     ~AINodeAttackFixedTarget() override;
 
 public:
-    // overrides: AINodeAttackFixedTarget's table holds its own function in these slots, against GameBase's; AINodeSmartObject's table is not read, so some may be its
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    // overrides: AINodeAttackFixedTarget's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-
-    // slots 0x36..0x53: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_036();
-    SOW_UNKNOWN_SLOT virtual void Unk_037();
-    SOW_UNKNOWN_SLOT virtual void Unk_038();
-    SOW_UNKNOWN_SLOT virtual void Unk_039();
-    SOW_UNKNOWN_SLOT virtual void Unk_03A();
-    SOW_UNKNOWN_SLOT virtual void Unk_03B();
-    SOW_UNKNOWN_SLOT virtual void Unk_03C();
-    SOW_UNKNOWN_SLOT virtual void Unk_03D();
-    SOW_UNKNOWN_SLOT virtual void Unk_03E();
-    SOW_UNKNOWN_SLOT virtual void Unk_03F();
-    SOW_UNKNOWN_SLOT virtual void Unk_040();
-    SOW_UNKNOWN_SLOT virtual void Unk_041();
-    SOW_UNKNOWN_SLOT virtual void Unk_042();
-    SOW_UNKNOWN_SLOT virtual void Unk_043();
-    SOW_UNKNOWN_SLOT virtual void Unk_044();
-    SOW_UNKNOWN_SLOT virtual void Unk_045();
-    SOW_UNKNOWN_SLOT virtual void Unk_046();
-    SOW_UNKNOWN_SLOT virtual void Unk_047();
-    SOW_UNKNOWN_SLOT virtual void Unk_048();
-    SOW_UNKNOWN_SLOT virtual void Unk_049();
-    SOW_UNKNOWN_SLOT virtual void Unk_04A();
-    SOW_UNKNOWN_SLOT virtual void Unk_04B();
-    SOW_UNKNOWN_SLOT virtual void Unk_04C();
-    SOW_UNKNOWN_SLOT virtual void Unk_04D();
-    SOW_UNKNOWN_SLOT virtual void Unk_04E();
-    SOW_UNKNOWN_SLOT virtual void Unk_04F();
-    SOW_UNKNOWN_SLOT virtual void Unk_050();
-    SOW_UNKNOWN_SLOT virtual void Unk_051();
-    SOW_UNKNOWN_SLOT virtual void Unk_052();
-    SOW_UNKNOWN_SLOT virtual void Unk_053();
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_03D() override;  // slot 0x3D, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_043() override;  // slot 0x43, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_044() override;  // slot 0x44, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     uint8 _pad_02B0[0x58];
 };

@@ -17,13 +17,15 @@ from . import __version__
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
+from .abstract import has_table, recover
 from .destructor import DestructorReader
+from .flowgraph import FlowGraph
 from .guard import checked_output
 from .arguments import compare_arguments, read_arguments, report_lines as arguments_md
 from .luahelpers import classify_helpers, compare_by_handler
 from .pe import PEImage
-from .signatures import overrides
-from .vtables import read_vtables
+from .inheritance import direct
+from .vtables import VTableReader, read_vtables
 
 
 def _binding_controls(table: ClassTable, vts, bindings: List[Dict]) -> Dict:
@@ -109,8 +111,11 @@ def scan_build(build: str, exe: str) -> Dict:
                 "destructor": {"frees": _hex(dtor["frees"]), "delete": _hex(dtor["delete"])} if dtor else None,
             },
         })
-    st = collections.Counter(c["vtable"]["status"] for c in classes)
     reader = BindingReader(table)
+    vt_reader = VTableReader(pe)
+    # the abstract classes' tables, from their descendants' constructors and destructors (3.3)
+    abstract = recover(classes, reader, FlowGraph(reader), vt_reader, dr, vt_reader.lea_targets())
+    st = collections.Counter(c["vtable"]["status"] for c in classes)
     raw_bindings, bmeta = reader.read()
     bindings = sorted((BindingReader.to_json(b) for b in raw_bindings),
                       key=lambda b: (b["class"], b["member"]))
@@ -146,6 +151,9 @@ def scan_build(build: str, exe: str) -> Dict:
             "unresolved_parents": table.unresolved_parents,
             "size_violations": table.size_violations,
             "vtables": dict(st),
+            "abstract_tables": {"recovered": abstract["recovered"], "refused": abstract["refused"],
+                                "none": abstract["none"],
+                                "unowned": {t: len(u) for t, u in abstract["unowned"].items()}},
             "vtable_end_reasons": dict(collections.Counter(
                 c["vtable"]["end_reason"] for c in classes if c["vtable"]["slot_count"])),
             "vtables_unresolved": sorted(c["name"] for c in classes
@@ -236,10 +244,13 @@ def report_md(cat: Dict) -> str:
         f"| Child table shorter than its parent's | {len(viol)} |",
         f"| Slot 0 a deleting destructor that frees its class's size | "
         f"{sum(1 for c in cat['classes'] if c['vtable'].get('destructor'))} of "
-        f"{sum(1 for c in cat['classes'] if c['vtable']['status'] == 'resolved')} tables |",
-        f"| Overrides (a slot holding another function than the nearest ancestor's table) | "
-        f"{sum(len(v) for v in overrides({c['name']: c for c in cat['classes']}).values())} in "
-        f"{len(overrides({c['name']: c for c in cat['classes']}))} classes |",
+        f"{sum(1 for c in cat['classes'] if has_table(c))} tables (recovered ones included) |",
+        f"| Table entries other than the nearest ancestor's table's (overrides, before inference) | "
+        f"{sum(len(v) for v in direct({c['name']: c for c in cat['classes']}).values())} in "
+        f"{len(direct({c['name']: c for c in cat['classes']}))} classes |",
+        f"| Abstract classes' tables recovered from their descendants' constructors and destructors | "
+        f"{', '.join(s.get('abstract_tables', {}).get('recovered', [])) or 'none'} "
+        f"({len(s.get('abstract_tables', {}).get('recovered', []))} of {s['abstract']}) |",
         "",
         "## Concrete classes with no table read",
         "",
@@ -377,7 +388,7 @@ def compare(a: Dict, b: Dict) -> Dict:
     fields = ("parent", "size", "flags", "abstract", "n_props", "unknown30")
     mism: Dict[str, List[str]] = {f: [] for f in fields + ("slot_count", "destructor", "overrides")}
     slot_pairs = 0
-    oa, ob = overrides(ca), overrides(cb)
+    oa, ob = direct(ca), direct(cb)
     for n in both:
         for f in fields:
             if ca[n][f] != cb[n][f]:
@@ -442,6 +453,10 @@ def compare_md(r: Dict) -> str:
                   f"{len(ra['differ'])} of {ra['bindings']} {', '.join(ra['differ'][:8])} |",
                   f"| Globals called through, resolved alike (status, slots, size, stores) | "
                   f"{'yes' if ra['globals_agree'] else 'no'} |"]
+    ri = r.get("inheritance")
+    if ri:
+        lines += [f"| Classes whose overrides or undecided slots, or abstract floors, differ | "
+                  f"{len(ri['differ'])} of {ri['compared']} {', '.join(ri['differ'][:8])} |"]
     rs = r.get("signatures")
     if rs:
         lines += [f"| Named slots whose signature differs (return type, parameters, status) | "

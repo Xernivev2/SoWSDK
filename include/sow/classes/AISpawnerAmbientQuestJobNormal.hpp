@@ -17,7 +17,7 @@ protected:
     ~AISpawnerAmbientQuestJobNormal() override;
 
 public:
-    // overrides: AISpawnerAmbientQuestJobNormal's table holds its own function in these slots, against AISpawnerAmbientBase's
+    // overrides: AISpawnerAmbientQuestJobNormal's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase

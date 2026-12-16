@@ -17,7 +17,7 @@ protected:
     ~AISpawnerAmbientHijack() override;
 
 public:
-    // overrides: AISpawnerAmbientHijack's table holds its own function in these slots, against AISpawnerAmbientBase's
+    // overrides: AISpawnerAmbientHijack's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase

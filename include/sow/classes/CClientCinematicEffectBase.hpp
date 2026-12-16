@@ -17,6 +17,10 @@ protected:
     ~CClientCinematicEffectBase() override;
 
 public:
+    // overrides: every class below CClientCinematicEffectBase holds one function in these slots, other than its parent's (no constructor or destructor stores a table of its own)
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
+
 };
 static_assert(sizeof(CClientCinematicEffectBase) == 0x140, "CClientCinematicEffectBase size");
 

@@ -17,7 +17,7 @@ protected:
     ~TriggerSpatialDims() override;
 
 public:
-    // overrides: TriggerSpatialDims's table holds its own function in these slots, against TriggerSpatialBase's
+    // overrides: TriggerSpatialDims's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on TriggerSpatialBase
     SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on TriggerSpatialBase
 

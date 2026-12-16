@@ -102,3 +102,4 @@ steam-1.21    tests/test_returns.py::test_every_result_is_read
 steam-1.21    tests/test_signatures.py::test_slot_0_of_every_table
 steam-1.21    tests/test_signatures.py::test_what_the_naming_calls_also_pass
 steam-1.21    tests/test_signatures.py::test_what_each_slot_function_reads
+steam-1.21    tests/test_inheritance.py::test_the_abstract_tables_of_the_steam_exe

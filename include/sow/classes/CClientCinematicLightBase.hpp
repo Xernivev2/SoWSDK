@@ -17,13 +17,13 @@ protected:
     ~CClientCinematicLightBase() override;
 
 public:
-    // overrides: CClientCinematicLightBase's table holds its own function in these slots, against CClientCinematicVisibleBase's
+    // overrides: CClientCinematicLightBase's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicMovementBase
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
 
     // slots 0x27..0x28: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_027();

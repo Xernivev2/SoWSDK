@@ -17,7 +17,7 @@ protected:
     ~SkyCamera() override;
 
 public:
-    // overrides: SkyCamera's table holds its own function in these slots, against BaseClass's
+    // overrides: SkyCamera's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_002() override;  // slot 0x2, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_003() override;  // slot 0x3, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_004() override;  // slot 0x4, declared on BaseClass

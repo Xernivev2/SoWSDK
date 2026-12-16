@@ -17,7 +17,7 @@ protected:
     ~WorldModelSkyShadow() override;
 
 public:
-    // overrides: WorldModelSkyShadow's table holds its own function in these slots, against GameBase's
+    // overrides: WorldModelSkyShadow's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
 };

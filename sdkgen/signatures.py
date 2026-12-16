@@ -1,10 +1,7 @@
 # SPDX-License-Identifier: MIT
-"""Overrides and signatures of the virtual functions (roadmap 1.5), from data/<build>/ alone.
+"""Signatures of the virtual functions (roadmap 1.5), from data/<build>/ alone.
 
-OVERRIDES. A class overrides slot i when its table holds a different function there from the
-table of its nearest ancestor that has one (MSVC fills a table with the base's function in every
-slot a class does not override). The slots an abstract class introduces are not compared: its
-table is not read.
+Overrides: inheritance.py.
 
 SIGNATURES, for each slot a Lua binding names (derive.slot_names). The parameters are the Lua
 arguments the binding passes, at their positions, with the C types their helpers give (item 1.3).
@@ -35,29 +32,6 @@ INTS = ("int8", "int16", "int32", "int64", "uint8", "uint16", "uint32", "uint64"
 # the widths a call may pass each type at (a register holding a float or a double is 16 bytes)
 WIDTHS = {"bool": (1, 4), "int32": (4,), "float": (4, 16), "double": (8, 16)}
 UNSIGNED = {1: "uint8", 2: "uint16", 4: "uint32", 8: "uint64"}
-
-
-def nearest_table(classes: Dict[str, Dict], name: str) -> Optional[str]:
-    """The nearest ancestor of `name` whose table is read."""
-    p = classes[name]["parent"]
-    while p is not None and (classes[p].get("vtable") or {}).get("status") != "resolved":
-        p = classes[p]["parent"]
-    return p
-
-
-def overrides(classes: Dict[str, Dict]) -> Dict[str, List[int]]:
-    """class -> the slots its table overrides, for every class with a table and an ancestor with one."""
-    out: Dict[str, List[int]] = {}
-    for n, c in classes.items():
-        mine = c.get("vtable") or {}
-        if mine.get("status") != "resolved":
-            continue
-        a = nearest_table(classes, n)
-        if a is None:
-            continue
-        theirs = classes[a]["vtable"]["slots"]
-        out[n] = [i for i in range(min(len(theirs), len(mine["slots"]))) if mine["slots"][i] != theirs[i]]
-    return out
 
 
 def words(name: str) -> List[str]:

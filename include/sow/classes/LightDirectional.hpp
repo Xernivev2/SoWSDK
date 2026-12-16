@@ -17,7 +17,7 @@ protected:
     ~LightDirectional() override;
 
 public:
-    // overrides: LightDirectional's table holds its own function in these slots, against LightBase's
+    // overrides: LightDirectional's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass

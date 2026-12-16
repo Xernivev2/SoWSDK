@@ -9,14 +9,30 @@ namespace sow {
 
 // AINodeSmartObject
 //   size 0x2B0 (688 bytes), abstract (no constructor), ClassDef flags 0x1
-//   parent: AINodeUsableAbstract; virtual slot count unknown (no table of its own was read)
+//   parent: AINodeUsableAbstract; 84 virtual slots (its table, recovered from its descendants' constructors and destructors)
 class AINodeSmartObject : public AINodeUsableAbstract {
 protected:
-    // slot 0x0: its destructor (its own table does not prove it).
+    // slot 0x0: its own destructor (it frees 0x2B0 bytes).
     // The engine makes and destroys its objects, so `delete` on one does not compile.
     ~AINodeSmartObject() override;
 
 public:
+    // overrides: AINodeSmartObject's table holds its own function in these slots
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
+    SOW_UNPROVEN_RESULT void ClearReactivationTimer() override;  // slot 0x28, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AINodeAbstract
+    bool IsAvailable() override;  // slot 0x2F, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_036() override;  // slot 0x36, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_037() override;  // slot 0x37, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_039() override;  // slot 0x39, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_03D() override;  // slot 0x3D, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_048() override;  // slot 0x48, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_04B() override;  // slot 0x4B, declared on AINodeUsableAbstract
+
     uint8 _pad_0240[0x70];
 };
 static_assert(sizeof(AINodeSmartObject) == 0x2B0, "AINodeSmartObject size");

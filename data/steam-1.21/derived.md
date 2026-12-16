@@ -127,11 +127,20 @@ Not named, with reasons (0):
 | WorldModel | 0x23 | `bool AttachObject(GameBase* pObject)` | proven | - |
 | WorldModel | 0x24 | `void DetachObject(GameBase* pObject)` | result | no binding uses the result |
 
-## Abstract classes' table floors (3)
+## Abstract classes' table floors (6)
 
-- AINodeAbstract: at least 54 slots
+- AINodeAbstract: at least 66 slots
 - AtmosphereController: at least 36 slots
 - CCharacter: at least 133 slots
+- CClientCinematicEditorBase: at least 39 slots
+- CClientCinematicGameBase: at least 39 slots
+- CClientCinematicNonAnimPropEdit: at least 39 slots
+
+## Abstract classes' tables, recovered from their descendants (3)
+
+- AINodeSmartObject: 84 slots
+- AINodeUsableAbstract: 84 slots
+- CinematicEffectBase: 35 slots
 
 ## Members named by accessor bindings (71)
 

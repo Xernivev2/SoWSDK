@@ -17,7 +17,7 @@ protected:
     ~CWorldUIProductDisplay() override;
 
 public:
-    // overrides: CWorldUIProductDisplay's table holds its own function in these slots, against WorldUIInteractable's
+    // overrides: CWorldUIProductDisplay's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass

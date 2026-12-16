@@ -17,7 +17,7 @@ protected:
     ~WorldMapNavMarker() override;
 
 public:
-    // overrides: WorldMapNavMarker's table holds its own function in these slots, against GameBase's
+    // overrides: WorldMapNavMarker's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
     // slots 0x23..0x24: first declared on this class

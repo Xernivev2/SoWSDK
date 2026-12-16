@@ -17,7 +17,7 @@ protected:
     ~OutdoorLightComponent() override;
 
 public:
-    // overrides: OutdoorLightComponent's table holds its own function in these slots, against AtmosphereComponent's
+    // overrides: OutdoorLightComponent's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
 };

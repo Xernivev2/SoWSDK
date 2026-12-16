@@ -17,7 +17,7 @@ protected:
     ~ObjectRemover() override;
 
 public:
-    // overrides: ObjectRemover's table holds its own function in these slots, against GameBase's
+    // overrides: ObjectRemover's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 

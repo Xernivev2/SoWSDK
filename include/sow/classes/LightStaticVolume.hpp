@@ -17,7 +17,7 @@ protected:
     ~LightStaticVolume() override;
 
 public:
-    // overrides: LightStaticVolume's table holds its own function in these slots, against LightBase's
+    // overrides: LightStaticVolume's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass

@@ -9,20 +9,20 @@ every named member and virtual function carries the evidence that proves it.
 
 Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by its SHA-256.
 
-## Status (version 0.1, 2026-12-14)
+## Status (`main`, 2026-12-16; last release 0.1.0, 2026-12-14)
 
 | Part | State |
 | --- | --- |
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract), from the engine's own class table |
-| Virtual tables: address and slot count | 431 of 433 concrete classes; 3 abstract classes get a proven lower bound |
+| Virtual tables: address and slot count | 431 of 433 concrete classes; 3 of the 10 abstract classes, their tables recovered from their descendants' constructors and destructors; a proven lower bound for 6 of the other 7 |
 | Lua script methods decoded | 1,573 handlers in 142 script classes |
 | Lua helpers classified | all 50 that 5 or more handlers call: what each fetches or pushes and how far it moves the Lua stack, with the Lua type and the C value (type and register) of every fetch and push |
 | Lua arguments traced | all 3,254 arguments of the 1,573 handlers, to the call parameter, slot, field or result each reaches; none lost |
 | Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type and the value each pushes; the C type of each call result and member a handler uses, where its uses prove one (507 of 855 calls, 25 of 39 members) |
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot; each receives every argument of its method |
-| Virtual signatures | the 56 named slots: 13 proven whole, 41 with proven parameters (return type unproven), 2 unproven; every slot each class's table overrides declared with `override` (1,001), and slot 0 as the destructor of every class (proven on all 431 tables) |
+| Virtual signatures | the 56 named slots: 13 proven whole, 41 with proven parameters (return type unproven), 2 unproven; every slot a class is proven to override declared with `override` (1,071; the 286 slots no table decides, under abstract classes whose table no constructor or destructor stores, listed in each header), and slot 0 as the destructor of every class (proven on all 434 tables read) |
 | Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs |
-| Steam and GOG agree | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods, 431 / 431 tables' overrides and destructors, 56 / 56 signatures |
+| Steam and GOG agree | 443 / 443 classes, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 252 / 252 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 
 Everything else is padding, with every offset that a script method touches listed beside it as a
 lead for the next name.
@@ -36,7 +36,10 @@ game install.
    constructor, destructor and exact instance size. Abstract classes (CCharacter, the base of the
    player and every NPC, among them) have no constructor and are found through their children.
 2. **Virtual tables.** Each constructor stores its class's table at `[this+0]`; the table's length
-   is read up to the next table the code refers to.
+   is read up to the next table the code refers to. An abstract class's table, where the compiler
+   kept it, is the one table that all of its descendants' constructors and destructors store and
+   no other class's do, and its slot 0 frees exactly that class's size. Where none of them stores
+   a table for an abstract class, its descendants' tables decide what it holds wherever they agree.
 3. **Lua bindings.** Every script method is a small handler that checks its argument count, fetches
    `self` through a per-class cast and calls the engine. The cast's type test names a `ClassDef`
    record, which proves `self`'s class. What the method then does to `self` (fields read or
@@ -57,7 +60,7 @@ Add `include/` to the include path:
 float PositionXIfVisibleInCombat(void* engineObject) {
     auto* npc = static_cast<sow::NPC*>(engineObject);
     void* combat = npc->m_pCombat;           // CCharacter +0x26A8: health, death, buffs
-    bool visible = npc->GetVisible();        // slot 0x19, NPC's own: signature proven, no warning
+    bool visible = npc->GetVisible();        // slot 0x19, CCharacter's: signature proven, no warning
     return combat && visible ? npc->m_vPos.x : 0.0f;   // BaseClass +0xAC, world position
 }
 ```
@@ -70,9 +73,10 @@ float PositionXIfVisibleInCombat(void* engineObject) {
   result, so it is declared `void` and marked `SOW_UNPROVEN_RESULT`: a call warns (C4996), and is
   safe when the result is not needed. A signature with an unproven parameter keeps
   `SOW_UNPROVEN_SIGNATURE`; `data/<build>/derived.md` gives each one's reason.
-- Each class declares again the slots its own table overrides (with `override`, so a declaration
-  can never add a slot), and slot 0 is the destructor. It is protected: the engine makes and
-  destroys its objects, so `delete` on one does not compile.
+- Each class declares again the slots it is proven to override (with `override`, so a declaration
+  can never add a slot), and lists in a comment the slots no table decides. Slot 0 is the
+  destructor. It is protected: the engine makes and destroys its objects, so `delete` on one does
+  not compile.
 - Base types use LithTech's names: `uint8` ... `uint64`, `LTVector`, `LTRotation`. Members use its
   prefixes: `m_p` pointer, `m_f` float, `m_n` integer, `m_b` flag, `m_v` vector. A `uint64` that
   no method dereferences may be a pointer or a handle; the SDK does not guess.
@@ -117,10 +121,10 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 - **The internals document.** `docs/lua-internals.md` is held to both exes: a test derives every
   function it lists again and checks every offset it states in the code that uses it.
 - **The compiler.** A wrong size or offset fails the build. A compiled call to each of the 56 named
-  virtuals, and to each of the 1,001 overrides through its class, must read the engine's table
+  virtuals, and to each of the 1,071 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** Two hundred and twenty-five deliberate bugs, one per rule; the tests must catch
+- **Mutation check.** Two hundred and forty-six deliberate bugs, one per rule; the tests must catch
   all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the build
@@ -150,7 +154,13 @@ The plan for each is in [ROADMAP.md](ROADMAP.md).
 
 - Signatures: only the 56 named slots have them; 41 of them lack a proven return type (no binding
   uses the result) and 2 a proven parameter type (roadmap 1.5's limits).
-- Overrides of the slots an abstract class introduces are not known (its table is not read).
+- No constructor or destructor stores a table for 7 abstract classes (inlined into a child's, a
+  store that nothing reads before the next one is dropped by the compiler). Below them, 286 slots
+  in 12 classes are undecided: no table tells whether the abstract class or its child overrides
+  them. Each header lists them.
+- The constructors of 8 classes build a C++ base outside their ClassDef line (SkyCamera's builds a
+  GameBase, though its ClassDef parent is BaseClass); their headers still follow the ClassDef line
+  (roadmap 3.9, next).
 - 2 concrete classes (CAnimatedExtra, GameModeChangeTrigger) have no table read yet.
 - Second tables (embedded polymorphic parts, such as GameBase's at +0xF0) are inside padding.
 - The Microsoft Store build is not supported: its exe cannot be read from disk.

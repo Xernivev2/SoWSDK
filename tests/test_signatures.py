@@ -101,12 +101,12 @@ def _classes():
             "Leaf": c("Leaf", "Abs", [], ["0x30", "0x31", "0x12", "0x33", "0x34"])}
 
 
-def test_overrides_against_the_nearest_table():
+def test_the_implementations_of_a_slot():
+    """The functions in the slot in the class's own table and in every table below it (inheritance:
+    tests/test_inheritance.py)."""
     cl = _classes()
-    assert signatures.nearest_table(cl, "Leaf") == "Root" and signatures.nearest_table(cl, "Root") is None
-    # Mid replaces slots 0 and 2; Leaf, under an abstract class, slots 0 and 1 of Root's three
-    assert signatures.overrides(cl) == {"Mid": [0, 2], "Leaf": [0, 1]}
     assert signatures.implementations(cl, "Root", 1) == ["0x11", "0x31"]
+    assert signatures.implementations(cl, "Mid", 3) == ["0x23"]
 
 
 # -- signatures ----------------------------------------------------------------------------------
@@ -310,8 +310,9 @@ def test_the_data_records_destructors_and_overrides():
             classes = {c["name"]: c for c in json.load(f)["classes"]}
         tables = [c for c in classes.values() if c["vtable"]["status"] == "resolved"]
         assert sum(1 for c in tables if c["vtable"]["destructor"]) == len(tables) == 431
-        ovr = signatures.overrides(classes)
-        assert (len(ovr), sum(len(v) for v in ovr.values())) == (427, 1428)
+        from sdkgen import inheritance
+        ovr = inheritance.direct(classes)                # the recovered abstract tables included
+        assert (len(ovr), sum(len(v) for v in ovr.values())) == (430, 1560)
         assert ovr["GameBase"] == [0, 2, 3, 4, 0xD, 0xE, 0xF, 0x10, 0x13, 0x18, 0x19]   # Nightswitch's list
 
 

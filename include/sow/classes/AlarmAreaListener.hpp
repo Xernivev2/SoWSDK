@@ -17,7 +17,7 @@ protected:
     ~AlarmAreaListener() override;
 
 public:
-    // overrides: AlarmAreaListener's table holds its own function in these slots, against GameBase's
+    // overrides: AlarmAreaListener's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     uint8 _pad_0120[0x10];

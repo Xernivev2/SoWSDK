@@ -17,7 +17,7 @@ protected:
     ~WorldUIFort() override;
 
 public:
-    // overrides: WorldUIFort's table holds its own function in these slots, against GameBase's
+    // overrides: WorldUIFort's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass

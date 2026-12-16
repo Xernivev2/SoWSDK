@@ -17,10 +17,10 @@ protected:
     ~CClientCinematicVisibleBase() override;
 
 public:
-    // overrides: CClientCinematicVisibleBase's table holds its own function in these slots, against CClientCinematicMovementBase's
+    // overrides: CClientCinematicVisibleBase's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicMovementBase
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
 
 };
 static_assert(sizeof(CClientCinematicVisibleBase) == 0x140, "CClientCinematicVisibleBase size");

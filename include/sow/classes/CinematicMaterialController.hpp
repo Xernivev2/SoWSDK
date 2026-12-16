@@ -17,7 +17,7 @@ protected:
     ~CinematicMaterialController() override;
 
 public:
-    // overrides: CinematicMaterialController's table holds its own function in these slots, against CinematicEditorBase's
+    // overrides: CinematicMaterialController's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass

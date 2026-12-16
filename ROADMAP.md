@@ -3,23 +3,23 @@
 Status as of 2026-12-14: version 0.1.0 (commit `b9ee980`). Work from the top. Each item states its
 goal, its method, what it produces and the measurable checks that close it.
 
-## Where 0.1.0 stands
+## Where `main` stands (2026-12-16; last release 0.1.0)
 
 | Part | State |
 | --- | --- |
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
-| Virtual tables with slot counts | 431 of 433 concrete classes; floors for 3 of 10 abstract classes |
+| Virtual tables with slot counts | 431 of 433 concrete classes; 3 of the 10 abstract classes' tables, recovered from their descendants; a floor for 6 of the other 7; 514 slots declared, each on the class that introduces it (item 3.3) |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,547 handlers determined, 0 off their declared results minus arguments; 1 never returns (item 1.2) |
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
 | Lua results | all 730 results of the 730 handlers that return one, with their Lua type (614; the other 116 read from a Lua table) and value (611); the C type of 507 of the 855 call results and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object) (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 38 functions on both builds, held to both exes by a test (item 1.2) |
-| Virtual functions named | 56: 13 signatures proven whole, 41 with proven parameters, 2 unproven; every override declared (1,001) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (item 1.5) |
+| Virtual functions named | 56: 13 signatures proven whole, 41 with proven parameters, 2 unproven; every proven override declared (1,071; the 286 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
-| Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods, 431 / 431 tables' overrides and destructors, 56 / 56 signatures |
+| Steam / GOG agreement | 443 / 443 classes, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 252 / 252 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 284 passing (86 read the Steam exe and 12 the GOG exe, so CI skips them); 225 / 225 mutants killed |
+| Tests | 295 passing (87 read the Steam exe and 12 the GOG exe, so CI skips them); 246 / 246 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Priorities
@@ -28,7 +28,8 @@ Feedback on the 0.1.0 release (2026-12-15) from Nightswitch, a Shadow of War mod
 the virtual functions first, their names and their arguments, and on member types after that. The
 roadmap's order follows it:
 
-1. Arguments and returns of the named virtual functions: items 1.3 to 1.5.
+1. Arguments and returns of the named virtual functions: items 1.3 to 1.5, with every limit they
+   recorded closed, and item 3.9 (C++ bases, found while closing them).
 2. More virtual functions named: item 1.6.
 3. Member types: items 3.4 (pointee types) and 3.6 (more naming rules), next after Milestone 1,
    before the address library (Milestone 2).
@@ -586,21 +587,26 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     would type it.
   - Overrides of the slots an abstract class introduces (CCharacter's, for NPC and CPlayerObj)
     are not known, and an override under an abstract parent may be that parent's (each header
-    says so). Method: item 3.3.
+    says so). Method: item 3.3. CLOSED 2026-12-16 by item 3.3: three abstract tables are read,
+    and for the seven whose table no constructor or destructor stores, every slot their
+    descendants' tables decide is decided (1,071 overrides declared); the other 286, in 12
+    classes, are listed in each header as undecided, with why: no table holds the abstract
+    class's function there.
   - Parameter names are positional (`fArg1`) unless the method is verb + subject.
 - **Built:** `sdkgen/destructor.py` (slot 0's shape; `classes.json` gains `destructor` per table),
-  `sdkgen/signatures.py` (overrides and the signature rules, from `data/` alone), the walk's
-  record of what each parameter register and stack slot holds since the last call that changes
-  it (`live` on each call through self's table) and `slot_reads` in `arguments.json`, the third
-  marker `SOW_UNPROVEN_RESULT`, and the build comparison of destructors, overrides and signatures.
-  The walk's budget is 16,000 instructions: paths that write other parameter registers are walked
-  apart, and ParticleSurface:Create's walk now needs more than 8,000. ParticleSurface:Serialize
-  gains a third premise site, `0xF7C384`, on such a path; nothing else in `arguments.json` changed. 49 mutants for this item and two 1.1 mutants re-pointed at
-  the new declarations: 225 in all, all killed.
+  `sdkgen/signatures.py` (overrides and the signature rules, from `data/` alone; item 3.3 moved
+  the overrides to `sdkgen/inheritance.py`), the walk's record of what each parameter register and
+  stack slot holds since the last call that changes it (`live` on each call through self's table)
+  and `slot_reads` in `arguments.json`, the third marker `SOW_UNPROVEN_RESULT`, and the build
+  comparison of destructors, overrides and signatures. The walk's budget is 16,000 instructions:
+  paths that write other parameter registers are walked apart, and ParticleSurface:Create's walk
+  now needs more than 8,000. ParticleSurface:Serialize gains a third premise site, `0xF7C384`, on
+  such a path; nothing else in `arguments.json` changed. 49 mutants for this item and two 1.1
+  mutants re-pointed at the new declarations: 225 in all, all killed.
 
 ### 1.6 Name more virtual functions (TODO)
 
-- **Goal:** more of the 1,022 virtual functions the headers declare get names, each with evidence
+- **Goal:** more of the 514 virtual slots the headers declare get names, each with evidence
   (56 are named now, each by the one Lua method that calls exactly that slot).
 - **Method:** measure first which evidence reaches more slots: Lua methods that reach a slot
   through a helper rather than calling it directly, and strings an implementation passes (debug or
@@ -675,11 +681,55 @@ constructor's stores of table addresses at nonzero offsets; declare each embedde
 CAnimatedExtra and GameModeChangeTrigger: read their constructors, find why the store was not seen,
 and fix the reader or record the reason.
 
-### 3.3 Abstract class floors (TODO)
+### 3.3 Abstract class floors (DONE 2026-12-16)
 
 Only 3 of the 10 abstract classes have a floor from bindings. Look for other evidence: an abstract
 class's own constructor, inlined into its children, stores its table before theirs, so read the
 store sequence in each child's constructor chain.
+
+- **Measured first (Steam; GOG the same).** The constructor chains alone do not do it: the
+  compiler removed most abstract classes' table stores, since the child's own store overwrites
+  them at once (NPC's and CPlayerObj's chains store BaseClass's, GameBase's and their own table,
+  never CCharacter's), and where one survives its position among two abstract parents is
+  ambiguous. Destructors store tables too, child first, and a linear decoder stops short of them
+  in long destructors. A table's shape proves nothing either: GameBase-derived tables of 35 slots
+  agree with GameBase's everywhere but slot 0, so they match every abstract class under it.
+- **Method (`sdkgen/abstract.py`).** For each class with a table: the set of tables stored into
+  `[this]` by its constructor and its destructor (slot 0), following control flow on every path
+  and every call or jump made with `this` in rcx, six calls down. A table no class owns belongs to
+  the abstract class whose descendants with tables are exactly the classes that store it, when
+  exactly one abstract class has those descendants, and when its slot 0 is a destructor that
+  frees exactly that class's size (a second, independent proof).
+- **Measured.** Three tables, the same on both builds, each slot 0 freeing its class's size:
+  AINodeUsableAbstract (84 slots, stored by its 18 descendants, `0x240` bytes), AINodeSmartObject
+  (84, 15, `0x2B0`) and CinematicEffectBase (35, 2, `0x120`). For the other seven abstract
+  classes no chain stores a table of theirs. Two stored tables belong to no ClassDef class. One is
+  stored before BaseClass's by 416 classes: BaseClass's own C++ base (LithTech's ILTBaseClass by
+  its place). The other (`0x1824CBD` on Steam) is stored by the 14 classes below
+  CClientCinematicGameBase, by CinematicFireStream and by CinematicMaterialController; its slot 0
+  frees `0x140` bytes, the size of both CClientCinematicEditorBase and CClientCinematicGameBase,
+  which have the same descendants, so it is not told which one's it is, if either's.
+- **Found: a ClassDef parent is not always the C++ base.** The chains of 8 classes store the table
+  of a class that is not their ClassDef ancestor, on both builds: item 3.9.
+- **What the tables decide (`sdkgen/inheritance.py`).** An abstract class without a table holds a
+  function at a slot when its nearest descendants with a table, two or more, all hold it; it
+  keeps its parent's when one of them still holds the parent's; otherwise what it holds is not
+  known. A class overrides a slot when what it holds differs from what its parent holds, both
+  known. Declared: 1,071 overrides in 245 classes (CCharacter's own: slots 0x9, 0xA, 0xB, 0x14
+  and 0x19, which both of its tables share; NPC's 0x1A and 0x1B, decided because CPlayerObj still
+  holds GameBase's function there). Undecided: 286 slots in 12 classes (NPC and CPlayerObj 98
+  each), listed in each header with why.
+- **Floors.** An abstract class without a table has at least the slots its descendants' tables
+  share, contiguous from its ancestor's: AINodeAbstract 66 (its bindings said 54), CCharacter
+  0x82 (its bindings say 133, which stands), CClientCinematicNonAnimPropEdit,
+  CClientCinematicEditorBase and CClientCinematicGameBase 39 (none before), AtmosphereController
+  36 (its bindings). The 30 slots AINodeUsableAbstract introduces were each declared on all 17 of
+  its descendants; they are now declared once, on it: the headers declare 514 slots (1,022 with
+  those copies), every table position unchanged.
+- **Checks.** Steam and GOG agree on the recovered tables, every class's overrides and undecided
+  slots and every floor (0 of 252 classes differ, `sdkgen compare`); the 1,071 overrides and
+  every named slot compile to their table entries; a synthetic chain, owner rule and each
+  inference case have their tests; 20 mutants, all killed.
 
 ### 3.4 Pointee types (TODO)
 
@@ -709,6 +759,29 @@ leaves out and why.
 
 Its exe cannot be read from disk. Accept a memory image the user provides, identified by content.
 sdkgen itself never attaches to a game.
+
+### 3.9 C++ bases that are not the ClassDef parent (TODO, next: before item 1.6)
+
+Found by item 3.3's chains (2026-12-16; Steam and GOG the same). A constructor stores its C++
+bases' tables into `[this]` before its own, so a table its chain stores is a C++ base's. The
+chains of 8 classes store the table of a class that is not their ClassDef ancestor: SkyCamera
+(ClassDef parent BaseClass) builds a GameBase; WorldModelDetail (a ClassDef root) and
+WorldModelDetailNoSave build a BaseClass; WorldUIMapPointOfInterest, WorldUIMapZoneInfoNode and
+WorldUIRegionPoint (ClassDef parent GameBase) build a WorldMapNavMarker, and WorldUIFort a
+WorldUIInteractable; CinematicFireStream (ClassDef parent CinematicObject) builds a
+CClientCinematicMovementBase. CinematicMaterialController (ClassDef parent CinematicEditorBase)
+builds the `0x140`-byte table no ClassDef class owns (item 3.3). Each one's table is as long as
+the C++ base's or longer, and its size as large or larger. The headers follow the ClassDef line,
+so these miss their C++ bases' members and slot names, and count their overrides as their own.
+
+- **Goal:** each header derives from the class's C++ base where the binary proves one other than
+  the ClassDef parent, and names the ClassDef parent in its comment; the engine's class checks
+  (the Lua casts) keep using the ClassDef parent.
+- **Method:** the tables each class's chains store, attributed to their classes; where one is no
+  ClassDef ancestor's, the most derived of them (by the bases already found) is the C++ base, and
+  a table no class owns between them leaves the class's overrides undecided.
+- **Checks:** the 8 classes and their bases pinned on both builds; Steam / GOG agree; each rule
+  with its test and mutant.
 
 ---
 

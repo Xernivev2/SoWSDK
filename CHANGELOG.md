@@ -7,6 +7,18 @@ virtual function is a breaking change.
 
 Headers:
 
+- Overrides under abstract classes are decided where the binary allows (roadmap 3.3, closing item
+  1.5's limit on them). Three abstract classes have their table, recovered from their descendants'
+  constructors and destructors: AINodeUsableAbstract, AINodeSmartObject and CinematicEffectBase. For
+  the seven whose table no constructor or destructor stores, a slot is decided where the tables
+  below them decide it. A class declares an override only where what it holds is proven to differ
+  from what its parent holds: 1,071 (it was 1,001). CCharacter now declares its own five (slots 0x9,
+  0xA, 0xB, 0x14 and GetVisible at 0x19); NPC keeps Remove and RemoveFromWorld (0x1A, 0x1B), and its
+  other former overrides (SetVisible, SetHidden among them) may be CCharacter's, so they are no
+  longer declared on NPC. Each header lists the slots no table decides (286 in 12 classes) and why.
+  The 30 slots AINodeUsableAbstract introduces are declared once, on it, instead of on each of its
+  17 descendants: 514 slots declared (it was 1,022). No slot or member moves, and every call that
+  compiled still does.
 - Each class declares again every slot its own table overrides (1,001), with `override`, so a
   declaration cannot add a slot; slot 0 is each class's destructor, protected. Breaking: `Unk_000`
   is gone, and `delete` on an engine object no longer compiles.
@@ -122,6 +134,19 @@ Checks and tooling:
   by an implementation (`live` and `slot_reads` in `arguments.json`, `sdkgen/signatures.py`).
   `data/<build>/derived.md` lists every signature with its reasons. The build comparison holds
   destructors, overrides and signatures (0 differ). 49 new mutants: 225 in all.
+- Roadmap item 3.3 is done: `sdkgen/abstract.py` reads every class's constructor and destructor
+  chain for the tables stored into the object, and gives a table no class owns to the one
+  abstract class whose descendants with a table are exactly the classes that store it, when its
+  slot 0 frees exactly that class's size. `sdkgen/inheritance.py` decides what each class holds
+  at each slot against its parent (overrides, undecided slots, and floors from the slots an
+  abstract class's descendants share). `classes.json` gains the `recovered` table status and
+  `abstract_tables` in its stats; each `report.md` lists the recovered tables, counts the table
+  entries that differ from the nearest ancestor's (1,560 in 430 classes, before inference) and
+  finds slot 0 a destructor on all 434 tables read; `derived.md` lists the recovered tables. The
+  build comparison holds every class's overrides, undecided slots and floors (0 of 252 differ).
+  Found on the way: the chains of 8 classes store the table of a class that is not their
+  ClassDef ancestor, so their C++ line is not their ClassDef line (roadmap 3.9). 21 new mutants:
+  246 in all.
 
 ## 0.1.0 (2026-12-14)
 

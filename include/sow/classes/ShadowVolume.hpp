@@ -17,7 +17,7 @@ protected:
     ~ShadowVolume() override;
 
 public:
-    // overrides: ShadowVolume's table holds its own function in these slots, against GameBase's
+    // overrides: ShadowVolume's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // +0x128 r:i64: Lua ShadowVolume:SetEnabled

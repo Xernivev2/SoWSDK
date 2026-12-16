@@ -22,7 +22,8 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, derive, signatures
+from . import __version__, derive, inheritance, signatures
+from .abstract import has_table
 from .builds import REPO_ROOT, identify, local_paths
 from .catalog import compare, compare_md, scan_build, write_catalog
 from .cppcheck import check_umbrella
@@ -96,6 +97,8 @@ def cmd_compare(_args) -> int:
     ok = True
     for a, b in itertools.combinations(sorted(cats), 2):
         r = compare(cats[a], cats[b])
+        r["inheritance"] = inheritance_differ(cats, a, b)
+        r["agree"] = r["agree"] and not r["inheritance"]["differ"]
         if cats[a].get("arguments") and cats[b].get("arguments"):
             r["signatures"] = signatures_differ(cats, a, b)
             r["agree"] = r["agree"] and not r["signatures"]["differ"]
@@ -140,8 +143,10 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
     return out, dropped
 
 
-def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None) -> str:
+def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
+                recovered=None) -> str:
     sigs = sigs or {}
+    recovered = recovered or {}
     lines = [f"# Derived from the Lua bindings ({build})", "",
              "Everything here is recomputed by `python -m sdkgen headers` from data/ alone.", "",
              f"## Virtual slots named ({len(slot_names)})", "",
@@ -161,6 +166,9 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
                          f"{'; '.join(g['reasons']) or '-'} |")
     lines += ["", f"## Abstract classes' table floors ({len(floors)})", ""]
     lines += [f"- {k}: at least {v} slots" for k, v in sorted(floors.items())]
+    if recovered:
+        lines += ["", f"## Abstract classes' tables, recovered from their descendants ({len(recovered)})", ""]
+        lines += [f"- {k}: {v} slots" for k, v in sorted(recovered.items())]
     der = [m for ms in members.values() for m in ms if m.derived]
     lines += ["", f"## Members named by accessor bindings ({len(der)})", "",
               "| Class | Offset | Member | Type | Proof |", "| --- | --- | --- | --- | --- |"]
@@ -184,10 +192,28 @@ def slot_plan(cats: Dict[str, Dict], primary_name: str):
     topo = [c["name"] for c in primary["classes"]]
     totals = _slot_totals(primary, [v for k, v in cats.items() if k != primary_name])
     floors = derive.abstract_floors(classes, binds)
+    for k, v in inheritance.floors(classes).items():     # the slots its descendants' tables share
+        floors[k] = max(floors.get(k, 0), v)
     for k, v in floors.items():
         if totals.get(k) is None:
             totals[k] = v
+    floors = {k: v for k, v in floors.items() if not has_table(classes[k])}   # a table counts its own
     return classes, topo, totals, floors, plan_slots(classes, topo, totals), binds
+
+
+def inheritance_differ(cats: Dict[str, Dict], a: str, b: str) -> Dict:
+    """The classes whose overrides or undecided slots each build's own data decides differently
+    (inheritance.analyse on each build's plan), and the abstract floors each sets."""
+    got = {}
+    for build in (a, b):
+        classes, _, _, floors, plan, _ = slot_plan(cats, build)
+        got[build] = (inheritance.analyse(classes, plan), floors)
+    (ia, fa), (ib, fb) = got[a], got[b]
+    names = set(ia["overrides"]) | set(ib["overrides"]) | set(ia["undecided"]) | set(ib["undecided"])
+    differ = sorted(n for n in names if (ia["overrides"].get(n), ia["undecided"].get(n)) !=
+                    (ib["overrides"].get(n), ib["undecided"].get(n)))
+    differ += sorted(f"{n} floor" for n in set(fa) | set(fb) if fa.get(n) != fb.get(n))
+    return {"compared": len(names), "differ": differ}
 
 
 def signatures_differ(cats: Dict[str, Dict], a: str, b: str) -> Dict:
@@ -233,7 +259,9 @@ def cmd_headers(args) -> int:
     stats = emit(INCLUDE, classes, topo, totals, members, slot_names, slot_users, field_ev, sigs)
     path = checked_output(os.path.join(DATA, args.primary, "derived.md"))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs))
+        f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs,
+                            {n: c["vtable"]["slot_count"] for n, c in classes.items()
+                             if c["vtable"].get("status") == "recovered"}))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

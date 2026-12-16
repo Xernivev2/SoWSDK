@@ -17,7 +17,7 @@ protected:
     ~WorldUIInteractionPoint() override;
 
 public:
-    // overrides: WorldUIInteractionPoint's table holds its own function in these slots, against WorldUIInteractable's
+    // overrides: WorldUIInteractionPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
     uint8 _pad_01D0[0x40];

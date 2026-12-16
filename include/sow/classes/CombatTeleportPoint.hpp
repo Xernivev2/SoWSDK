@@ -17,7 +17,7 @@ protected:
     ~CombatTeleportPoint() override;
 
 public:
-    // overrides: CombatTeleportPoint's table holds its own function in these slots, against GameBase's
+    // overrides: CombatTeleportPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass

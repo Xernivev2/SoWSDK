@@ -82,3 +82,14 @@ def test_compare_catches_a_signature():
     row["returns"][0]["c_type"] = "int32"
     assert signatures_differ(dict(cats, **{"gog-1.21": gog}), "gog-1.21", "steam-1.21")["differ"] == \
         ["BaseClass slot 0x19"]
+
+
+def test_compare_catches_what_the_tables_decide():
+    """Each build's own tables decide the overrides and undecided slots; a change on one shows."""
+    from sdkgen.__main__ import _catalogs, inheritance_differ
+    cats = _catalogs()
+    assert inheritance_differ(cats, "gog-1.21", "steam-1.21") == {"compared": 252, "differ": []}
+    gog = copy.deepcopy(cats["gog-1.21"])
+    by = {c["name"]: c for c in gog["classes"]}
+    by["NPC"]["vtable"]["slots"][0x1A] = by["CPlayerObj"]["vtable"]["slots"][0x1A]   # NPC keeps slot 0x1A
+    assert inheritance_differ(dict(cats, **{"gog-1.21": gog}), "gog-1.21", "steam-1.21")["differ"] == ["NPC"]

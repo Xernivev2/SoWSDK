@@ -17,7 +17,7 @@ protected:
     ~WorldModelBlockerTemplate() override;
 
 public:
-    // overrides: WorldModelBlockerTemplate's table holds its own function in these slots, against WorldModelBlocker's
+    // overrides: WorldModelBlockerTemplate's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
 
 };

@@ -9,14 +9,37 @@ namespace sow {
 
 // AINodeUsableAbstract
 //   size 0x240 (576 bytes), abstract (no constructor), ClassDef flags 0x1
-//   parent: AINodeAbstract; virtual slot count unknown (no table of its own was read)
+//   parent: AINodeAbstract; 84 virtual slots (its table, recovered from its descendants' constructors and destructors)
 class AINodeUsableAbstract : public AINodeAbstract {
 protected:
-    // slot 0x0: its destructor (its own table does not prove it).
+    // slot 0x0: its own destructor (it frees 0x240 bytes).
     // The engine makes and destroys its objects, so `delete` on one does not compile.
     ~AINodeUsableAbstract() override;
 
 public:
+    // not decided whether AINodeUsableAbstract overrides: slots 0xB, 0x11, 0x15, 0x23, 0x27, 0x29..0x2A, 0x2D..0x35, 0x38..0x3D, 0x3F
+    //   (no constructor or destructor stores a table for AINodeAbstract, and the tables below do not tell its functions from its children's)
+
+    // slots 0x42..0x53: first declared on this class
+    SOW_UNKNOWN_SLOT virtual void Unk_042();
+    SOW_UNKNOWN_SLOT virtual void Unk_043();
+    SOW_UNKNOWN_SLOT virtual void Unk_044();
+    SOW_UNKNOWN_SLOT virtual void Unk_045();
+    SOW_UNKNOWN_SLOT virtual void Unk_046();
+    SOW_UNKNOWN_SLOT virtual void Unk_047();
+    SOW_UNKNOWN_SLOT virtual void Unk_048();
+    SOW_UNKNOWN_SLOT virtual void Unk_049();
+    SOW_UNKNOWN_SLOT virtual void Unk_04A();
+    SOW_UNKNOWN_SLOT virtual void Unk_04B();
+    SOW_UNKNOWN_SLOT virtual void Unk_04C();
+    SOW_UNKNOWN_SLOT virtual void Unk_04D();
+    SOW_UNKNOWN_SLOT virtual void Unk_04E();
+    SOW_UNKNOWN_SLOT virtual void Unk_04F();
+    SOW_UNKNOWN_SLOT virtual void Unk_050();
+    SOW_UNKNOWN_SLOT virtual void Unk_051();
+    SOW_UNKNOWN_SLOT virtual void Unk_052();
+    SOW_UNKNOWN_SLOT virtual void Unk_053();
+
     uint8 _pad_0178[0xC8];
 };
 static_assert(sizeof(AINodeUsableAbstract) == 0x240, "AINodeUsableAbstract size");

@@ -17,7 +17,7 @@ protected:
     ~CShaderTreeEditGeometry() override;
 
 public:
-    // overrides: CShaderTreeEditGeometry's table holds its own function in these slots, against GameBase's
+    // overrides: CShaderTreeEditGeometry's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 

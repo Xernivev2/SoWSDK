@@ -97,8 +97,8 @@ def test_unproven_signature_warns_on_use(have_headers):
 
 
 def test_unproven_result_warns_on_use(have_headers):
-    """Parameters proven, return type not: a call warns, through the declaring class and through
-    an override alike."""
+    """Parameters proven, return type not: a call warns, through GameBase's override of the slot
+    and through NPC, which inherits a declaration of it."""
     for cls in ("GameBase", "NPC"):
         src = ('#include "sow/sow.hpp"\n'
                f"void f(sow::{cls}* p) {{ p->SetVisible(true); }}\n"
@@ -261,13 +261,11 @@ def test_each_argument_goes_where_the_engine_puts_it(have_headers):
 
 def _overrides():
     """(class, slot, call) for every override the headers declare, as emit_cpp lists them."""
-    from sdkgen import signatures
+    from sdkgen import inheritance
     classes, plan, named, sigs, _a = _plan()
     out = []
-    for n, slots in signatures.overrides(classes).items():
+    for n, slots in inheritance.analyse(classes, plan)["overrides"].items():
         for i in slots:
-            if i == 0:
-                continue                                # the destructor
             d = n
             while i not in plan[d]:
                 d = classes[d]["parent"]
@@ -281,7 +279,7 @@ def test_every_override_lands_where_the_table_says(have_headers):
     """Each override, called through the class that declares it again, reads the same slot: the
     `override` specifier lets no declaration add one."""
     ovr = _overrides()
-    assert len(ovr) == 1001
+    assert len(ovr) == 1071
     src = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"]
     src += [f'extern "C" void ov_{c}_{s:03X}(sow::{c}* p) {{ p->{call}; }}' for c, s, call in ovr]
     ok, asm = compile_asm(INCLUDE, "\n".join(src) + "\n")
@@ -292,11 +290,27 @@ def test_every_override_lands_where_the_table_says(have_headers):
     assert not wrong, wrong
 
 
+def test_the_headers_say_what_no_table_decides(have_headers):
+    """NPC and CPlayerObj list the slots whose override nothing decides, CCharacter's own overrides
+    are its (both of its tables share them), and its slot count says where it comes from."""
+    def read(name):
+        with open(os.path.join(INCLUDE, "sow", "classes", f"{name}.hpp"), encoding="utf-8") as f:
+            return f.read()
+    npc, character = read("NPC"), read("CCharacter")
+    assert "// not decided whether NPC overrides: slots 0xC, 0x10..0x13, 0x15, 0x18, 0x20, 0x22..0x3A" in npc
+    assert "no constructor or destructor stores a table for CCharacter" in npc
+    assert "bool GetVisible() override;" not in npc
+    assert "    bool GetVisible() override;  // slot 0x19, declared on BaseClass" in character
+    assert "133 virtual slots (at least: Lua bindings, and the slots its descendants share)" in character
+    assert "84 virtual slots (its table, recovered from its descendants' constructors and destructors)" \
+        in read("AINodeUsableAbstract")
+
+
 def test_control_an_override_with_other_parameters_fails(have_headers, tmp_path):
     """An override whose parameters differ would be a new slot: `override` refuses it (C3668)."""
     inc = str(tmp_path / "include")
     shutil.copytree(INCLUDE, inc)
-    _edit(os.path.join(inc, "sow", "classes", "NPC.hpp"), r"bool GetVisible\(\) override;",
+    _edit(os.path.join(inc, "sow", "classes", "CCharacter.hpp"), r"bool GetVisible\(\) override;",
           "bool GetVisible(int nArg1) override;")
     ok, out = check_umbrella(inc)
     assert not ok and "C3668" in out

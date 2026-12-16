@@ -17,21 +17,8 @@ protected:
     ~CPlayerObj() override;
 
 public:
-    // overrides: CPlayerObj's table holds its own function in these slots, against GameBase's; CCharacter's table is not read, so some may be its
-    SOW_UNKNOWN_SLOT void Unk_009() override;  // slot 0x9, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00A() override;  // slot 0xA, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_014() override;  // slot 0x14, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
-    bool GetVisible() override;  // slot 0x19, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
-    SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
+    // not decided whether CPlayerObj overrides: slots 0xC, 0x10..0x13, 0x15, 0x18, 0x20, 0x22..0x3A, 0x3C..0x41, 0x43..0x5B, 0x61..0x77, 0x79..0x80, 0x82..0x84
+    //   (no constructor or destructor stores a table for CCharacter, and the tables below do not tell its functions from its children's)
 
     // slots 0x85..0x89: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_085();

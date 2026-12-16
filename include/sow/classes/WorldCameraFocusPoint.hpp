@@ -17,7 +17,7 @@ protected:
     ~WorldCameraFocusPoint() override;
 
 public:
-    // overrides: WorldCameraFocusPoint's table holds its own function in these slots, against GameBase's
+    // overrides: WorldCameraFocusPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
     uint8 _pad_0120[0x8];

@@ -17,7 +17,7 @@ protected:
     ~AISpawnerAmbientNemesis() override;
 
 public:
-    // overrides: AISpawnerAmbientNemesis's table holds its own function in these slots, against AISpawnerAmbientBase's
+    // overrides: AISpawnerAmbientNemesis's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase

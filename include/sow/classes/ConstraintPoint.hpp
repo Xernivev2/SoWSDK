@@ -17,7 +17,7 @@ protected:
     ~ConstraintPoint() override;
 
 public:
-    // overrides: ConstraintPoint's table holds its own function in these slots, against ConstraintBase's
+    // overrides: ConstraintPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on ConstraintBase
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on ConstraintBase
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on ConstraintBase

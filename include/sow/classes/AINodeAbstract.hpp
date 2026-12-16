@@ -9,7 +9,7 @@ namespace sow {
 
 // AINodeAbstract
 //   size 0x178 (376 bytes), abstract (no constructor), ClassDef flags 0x1
-//   parent: GameBase; 54 virtual slots (at least: lower bound from Lua bindings)
+//   parent: GameBase; 66 virtual slots (at least: Lua bindings, and the slots its descendants share)
 class AINodeAbstract : public GameBase {
 protected:
     // slot 0x0: its destructor (its own table does not prove it).
@@ -17,7 +17,10 @@ protected:
     ~AINodeAbstract() override;
 
 public:
-    // slots 0x23..0x35: first declared on this class
+    // overrides: every class below AINodeAbstract holds one function in these slots, other than its parent's (no constructor or destructor stores a table of its own)
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+
+    // slots 0x23..0x41: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x24, Lua AINodeAbstract:SetEnabled
     SOW_UNPROVEN_RESULT virtual void SetSmartObject(void* pSmartObject);  // slot 0x25, Lua AINodeAbstract:SetSmartObject
@@ -37,6 +40,18 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_033();
     SOW_UNKNOWN_SLOT virtual void Unk_034();
     SOW_UNKNOWN_SLOT virtual void Unk_035();  // called by Lua AINodeAbstract:GetActivator
+    SOW_UNKNOWN_SLOT virtual void Unk_036();
+    SOW_UNKNOWN_SLOT virtual void Unk_037();
+    SOW_UNKNOWN_SLOT virtual void Unk_038();
+    SOW_UNKNOWN_SLOT virtual void Unk_039();
+    SOW_UNKNOWN_SLOT virtual void Unk_03A();
+    SOW_UNKNOWN_SLOT virtual void Unk_03B();
+    SOW_UNKNOWN_SLOT virtual void Unk_03C();  // called by Lua AINodeFixedArcher:SetSetupRecord
+    SOW_UNKNOWN_SLOT virtual void Unk_03D();  // called by Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
+    SOW_UNKNOWN_SLOT virtual void Unk_03E();
+    SOW_UNKNOWN_SLOT virtual void Unk_03F();
+    SOW_UNKNOWN_SLOT virtual void Unk_040();
+    SOW_UNKNOWN_SLOT virtual void Unk_041();
 
     // +0x16C r:i8: Lua AINodeAbstract:GetEnabled, AINodeBattle:SetPaused
     // +0x16F r:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured

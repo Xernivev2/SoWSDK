@@ -17,43 +17,23 @@ protected:
     ~AINodeBattle() override;
 
 public:
-    // overrides: AINodeBattle's table holds its own function in these slots, against GameBase's; AINodeUsableAbstract's table is not read, so some may be its
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    // overrides: AINodeBattle's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-
-    // slots 0x36..0x53: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_036();
-    SOW_UNKNOWN_SLOT virtual void Unk_037();
-    SOW_UNKNOWN_SLOT virtual void Unk_038();
-    SOW_UNKNOWN_SLOT virtual void Unk_039();
-    SOW_UNKNOWN_SLOT virtual void Unk_03A();
-    SOW_UNKNOWN_SLOT virtual void Unk_03B();
-    SOW_UNKNOWN_SLOT virtual void Unk_03C();
-    SOW_UNKNOWN_SLOT virtual void Unk_03D();  // called by Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
-    SOW_UNKNOWN_SLOT virtual void Unk_03E();
-    SOW_UNKNOWN_SLOT virtual void Unk_03F();
-    SOW_UNKNOWN_SLOT virtual void Unk_040();
-    SOW_UNKNOWN_SLOT virtual void Unk_041();
-    SOW_UNKNOWN_SLOT virtual void Unk_042();
-    SOW_UNKNOWN_SLOT virtual void Unk_043();
-    SOW_UNKNOWN_SLOT virtual void Unk_044();
-    SOW_UNKNOWN_SLOT virtual void Unk_045();
-    SOW_UNKNOWN_SLOT virtual void Unk_046();
-    SOW_UNKNOWN_SLOT virtual void Unk_047();
-    SOW_UNKNOWN_SLOT virtual void Unk_048();
-    SOW_UNKNOWN_SLOT virtual void Unk_049();
-    SOW_UNKNOWN_SLOT virtual void Unk_04A();
-    SOW_UNKNOWN_SLOT virtual void Unk_04B();
-    SOW_UNKNOWN_SLOT virtual void Unk_04C();
-    SOW_UNKNOWN_SLOT virtual void Unk_04D();
-    SOW_UNKNOWN_SLOT virtual void Unk_04E();
-    SOW_UNKNOWN_SLOT virtual void Unk_04F();
-    SOW_UNKNOWN_SLOT virtual void Unk_050();
-    SOW_UNKNOWN_SLOT virtual void Unk_051();
-    SOW_UNKNOWN_SLOT virtual void Unk_052();
-    SOW_UNKNOWN_SLOT virtual void Unk_053();
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_032() override;  // slot 0x32, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_033() override;  // slot 0x33, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_03D() override;  // slot 0x3D, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_03E() override;  // slot 0x3E, declared on AINodeAbstract
+    SOW_UNKNOWN_SLOT void Unk_042() override;  // slot 0x42, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_04B() override;  // slot 0x4B, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_04D() override;  // slot 0x4D, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_04E() override;  // slot 0x4E, declared on AINodeUsableAbstract
+    SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     // +0x2D8 ptr/r:i64: Lua AINodeBattle:SetPaused
     // +0x2E0 r:i64: Lua AINodeBattle:SetPaused

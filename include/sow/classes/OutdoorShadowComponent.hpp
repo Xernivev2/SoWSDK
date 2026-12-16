@@ -17,7 +17,7 @@ protected:
     ~OutdoorShadowComponent() override;
 
 public:
-    // overrides: OutdoorShadowComponent's table holds its own function in these slots, against AtmosphereComponent's
+    // overrides: OutdoorShadowComponent's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
     // slots 0x23..0x24: first declared on this class

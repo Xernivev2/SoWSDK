@@ -17,7 +17,7 @@ protected:
     ~CharacterSeverModel() override;
 
 public:
-    // overrides: CharacterSeverModel's table holds its own function in these slots, against GameBase's
+    // overrides: CharacterSeverModel's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
 

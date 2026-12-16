@@ -17,7 +17,7 @@ protected:
     ~WorldUIRegionPoint() override;
 
 public:
-    // overrides: WorldUIRegionPoint's table holds its own function in these slots, against GameBase's
+    // overrides: WorldUIRegionPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 

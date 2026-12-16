@@ -9,7 +9,7 @@ namespace sow {
 
 // CClientCinematicGameBase
 //   size 0x140 (320 bytes), abstract (no constructor), ClassDef flags 0x0
-//   parent: CClientCinematicEditorBase; virtual slot count unknown (no table of its own was read)
+//   parent: CClientCinematicEditorBase; 39 virtual slots (at least: Lua bindings, and the slots its descendants share)
 class CClientCinematicGameBase : public CClientCinematicEditorBase {
 protected:
     // slot 0x0: its destructor (its own table does not prove it).

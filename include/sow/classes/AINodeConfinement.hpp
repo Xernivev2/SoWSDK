@@ -17,25 +17,10 @@ protected:
     ~AINodeConfinement() override;
 
 public:
-    // overrides: AINodeConfinement's table holds its own function in these slots, against GameBase's; AINodeAbstract's table is not read, so some may be its
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    // not decided whether AINodeConfinement overrides: slots 0xB, 0x11, 0x15, 0x23, 0x27, 0x29..0x2A, 0x2D..0x35, 0x38..0x3D, 0x3F
+    //   (no constructor or destructor stores a table for AINodeAbstract, and the tables below do not tell its functions from its children's)
 
-    // slots 0x36..0x42: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_036();
-    SOW_UNKNOWN_SLOT virtual void Unk_037();
-    SOW_UNKNOWN_SLOT virtual void Unk_038();
-    SOW_UNKNOWN_SLOT virtual void Unk_039();
-    SOW_UNKNOWN_SLOT virtual void Unk_03A();
-    SOW_UNKNOWN_SLOT virtual void Unk_03B();
-    SOW_UNKNOWN_SLOT virtual void Unk_03C();
-    SOW_UNKNOWN_SLOT virtual void Unk_03D();
-    SOW_UNKNOWN_SLOT virtual void Unk_03E();
-    SOW_UNKNOWN_SLOT virtual void Unk_03F();
-    SOW_UNKNOWN_SLOT virtual void Unk_040();
-    SOW_UNKNOWN_SLOT virtual void Unk_041();
+    // slots 0x42..0x42: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_042();
 
     uint8 _pad_0178[0x38];
