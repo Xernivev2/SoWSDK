@@ -48,7 +48,8 @@ ones (GameBase's slot 0x18, `uint8 Unknown24()` there, is `SetVisible(bool)` by 
 1. **Measure before building.** Read the engine code the rule is about, and write what was measured
    (addresses, counts) into the item before writing the rule.
 2. **A rule ships with its failure.** Each new rule gets a test that fails without it and a mutant
-   in `tools/mutation_check.py`. A surviving mutant means the item is not done.
+   in `tools/mutants/`, which `tools/mutation_check.py` runs. A surviving mutant means the item is
+   not done.
 3. **Two builds.** Steam and GOG are decoded independently and must agree. A disagreement is a
    reader bug until shown otherwise.
 4. **Green before done.** `python -m sdkgen all`, `python -m pytest`, `python tools/mutation_check.py`.

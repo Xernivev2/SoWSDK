@@ -203,6 +203,9 @@ Checks and tooling:
   the handler too, and `lea` is no read. `arguments.json` gains `slot_returns`. Both new readers
   keep bounded block caches of their own: a Steam scan holds about 9 GB at its peak. 66 new
   mutants: 363 in all.
+- The mutation check's 363 mutants moved to `tools/mutants/`, one module per part of the roadmap,
+  in the same order (the runner was near the 1,500-line limit; it is 150 lines now). A new rule's
+  mutant goes into its part's module.
 
 ## 0.1.0 (2026-12-14)
 

@@ -23,8 +23,9 @@ protocol, and update its status line when it lands.
 
 ## Working rules
 
-- A rule counts only once its test has been seen to fail: add each new rule to
-  `tools/mutation_check.py`. Pin readers to measured values in `tests/`.
+- A rule counts only once its test has been seen to fail: give each new rule a mutant in
+  `tools/mutants/` (the module for its part of the roadmap), which `tools/mutation_check.py`
+  runs. Pin readers to measured values in `tests/`.
 - A test that reads an exe goes in `tests/exe_tests.txt`: CI has no exe, and any skip that list
   does not name fails it. A mutant whose tests read an exe names it (`needs`).
 - Steam and GOG must agree (`python -m sdkgen compare`); a disagreement is a reader bug until

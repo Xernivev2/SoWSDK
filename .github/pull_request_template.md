@@ -7,8 +7,8 @@ does not apply, say why.
 
 - [ ] Measured before building: the engine code the rule is about was read, and its addresses and
       counts are written into the roadmap item.
-- [ ] Each new rule has a test that fails without it, and a mutant in `tools/mutation_check.py`
-      that is killed.
+- [ ] Each new rule has a test that fails without it, and a mutant in `tools/mutants/` that
+      `tools/mutation_check.py` kills.
 - [ ] Steam and GOG agree (`python -m sdkgen compare`).
 - [ ] Green: `python -m sdkgen all` (needs the exe), `python tools/check_skips.py`,
       `python tools/mutation_check.py`. CI runs all of these except the scan.

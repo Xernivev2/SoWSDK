@@ -146,15 +146,16 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 ## Layout
 
 ```
-sdkgen/        the generator: pe, classdefs, vtables, bindings, luahelpers, luastack, luaforms,
-               emulate, argflow, argvalues, argcallees, returns, arguments, globalobj, flowgraph,
-               derive, destructor, signatures, facts, emit_cpp, catalog
+sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, hierarchy,
+               inheritance, bindings, luahelpers, luastack, luaforms, emulate, argflow, argvalues,
+               argcallees, globalobj, flowgraph, returns, implreturns, callsites, arguments,
+               derive, destructor, signatures, facts, emit_cpp, cppcheck, catalog
 facts/         hand-named members with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, report.md, derived.md
                (every address is here)
 include/sow/   generated headers: core.hpp, sow.hpp, classes/<Class>.hpp
 tests/         readers pinned to measured values, plus controls that must fail
-tools/         mutation_check.py, check_skips.py
+tools/         mutation_check.py (its mutants in mutants/, one module per roadmap part), check_skips.py
 docs/          lua-internals.md: the engine's Lua taken apart, with both builds' addresses
 .github/       the CI workflow
 ```

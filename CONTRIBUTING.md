@@ -27,8 +27,9 @@ Use LithTech naming: `m_` and a type prefix (`p` pointer, `f` float, `n` integer
 
 ## Changing the generator
 
-- Every rule needs a test that fails when the rule is broken. Add the rule to
-  `tools/mutation_check.py` and confirm its mutant is killed.
+- Every rule needs a test that fails when the rule is broken. Add the rule's mutant to
+  `tools/mutants/` (the module for its part of the roadmap) and confirm
+  `python tools/mutation_check.py` kills it.
 - Steam and GOG must still agree (`python -m sdkgen compare`).
 - CI has no game exe. A test that reads one skips there, so list it in `tests/exe_tests.txt`
   (`python tools/check_skips.py` fails on any skip the list does not name). Commit the regenerated

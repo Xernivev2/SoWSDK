@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+"""The mutants tools/mutation_check.py runs, one module per part of the roadmap,
+in roadmap order. Each is (label, file, exact text, replacement, test arguments,
+regenerate headers first, build whose exe the tests read or None).
+
+A new rule's mutant goes into its part's module (or a new module, listed here).
+"""
+
+from .core import MUTANTS as _core
+from .lua import MUTANTS as _lua
+from .arguments import MUTANTS as _arguments
+from .returns import MUTANTS as _returns
+from .signatures import MUTANTS as _signatures
+from .tables import MUTANTS as _tables
+from .limits14 import MUTANTS as _limits14
+from .bases import MUTANTS as _bases
+from .both_sides import MUTANTS as _both_sides
+
+MUTANTS = _core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
