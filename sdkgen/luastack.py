@@ -76,6 +76,7 @@ from typing import Dict, FrozenSet, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
+from .flowgraph import null_store
 from .vtables import _norm
 from .vtables import mnemonic as _mn
 
@@ -95,8 +96,10 @@ REGISTRY_INDEX = 0xFFFFD8F0  # -10000
 
 
 def _ends_path(insn) -> bool:
+    """No path goes on: a trap, __fastfail (int 0x29), or a store to the null page (a crash the
+    engine's fatal-error report makes on purpose)."""
     m = _mn(insn)
-    return m in ("int3", "ud2", "hlt") or (insn.mnemonic == "int" and insn.op_str == "0x29")
+    return m in ("int3", "ud2", "hlt") or (insn.mnemonic == "int" and insn.op_str == "0x29") or null_store(insn)
 
 
 class StackEffects:
@@ -540,16 +543,19 @@ def handler_control(se: StackEffects, bindings: List[Dict]) -> Dict:
     The handler's own guard is not applied (it would make the check true by
     construction); the guards of the helpers it calls are.
     """
-    checked, unknown, bad = 0, 0, []
+    checked, unknown, never, bad = 0, 0, [], []
     for b in bindings:
         if b["lua_args"] is None or b["lua_results"] is None:
             continue
         e = se.effect(int(b["handler"], 16), own_guards=False)
-        if e is None or not e:
+        if e is None:
             unknown += 1
+            continue
+        if not e:                                # no path returns: it raises or crashes on every one
+            never.append(f"{b['class']}:{b['member']}")
             continue
         checked += 1
         want = b["lua_results"] - b["lua_args"]
         if e != frozenset({want}):
             bad.append(f"{b['class']}:{b['member']} moves {sorted(e)}, declares {want}")
-    return {"checked": checked, "unknown": unknown, "mismatched": bad}
+    return {"checked": checked, "unknown": unknown, "never_return": never, "mismatched": bad}

@@ -11,13 +11,14 @@ goal, its method, what it produces and the measurable checks that close it.
 | Virtual tables with slot counts | 431 of 433 concrete classes; floors for 3 of 10 abstract classes |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
-| Stack effects across calls | 1,538 handlers determined, 0 off their declared results minus arguments (item 1.2) |
+| Stack effects across calls | 1,547 handlers determined, 0 off their declared results minus arguments; 1 never returns (item 1.2) |
+| Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
 | Lua internals | `docs/lua-internals.md`: 38 functions on both builds, held to both exes by a test (item 1.2) |
 | Virtual functions named | 56, all with unproven signatures; a call to any slot, named or `Unk_`, warns (C4996) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 166 passing (49 read the Steam exe and 11 the GOG exe, so CI skips them); 59 / 59 mutants killed |
+| Tests | 208 passing (72 read the Steam exe and 12 the GOG exe, so CI skips them); 107 / 107 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Priorities
@@ -237,7 +238,10 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     - The handler control tests all of it without applying the handler's own guard: on each build,
       1,538 handlers have a determined effect and all 1,538 move the top by exactly their
       declared results minus their arguments (22 are not determined). No result depends on
-      the order of queries (both caches are keyed by the remaining depth).
+      the order of queries (both caches are keyed by the remaining depth). (Updated 2026-12-15 by
+      item 1.3: 13 more handlers have argument counts, and a store to the null page ends a path;
+      1,547 are determined, all on their declared results minus arguments, 25 are not, and
+      System:ForceAISpawnWithName never returns.)
   - With it, all 50 are classified (5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises):
     every fetcher, the string and struct fetches included, and every cast pops one slot. The
     object pushes `0x4FDF5C` and `0x79FC30` push one inside their own guards; `0x4FFC8C`,
@@ -292,7 +296,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
 - **Closed:** all 50 helpers that 5 or more handlers call are classified, with the Lua type and
   the C value of every fetch and push. Nothing is left open in this item.
 
-### 1.3 Argument flow (TODO)
+### 1.3 Argument flow (DONE 2026-12-15)
 
 - **Method:** extend the handler walk to follow each fetched value from its helper's return register
   to the register it occupies at the implementation call, or at the call through self's table.
@@ -301,6 +305,87 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
 - **Produces:** per binding, [(Lua argument k, helper, C type, call parameter index)].
 - **Checks:** SetVisible gives `(bool)` on slot 0x18; a control binding with a float argument; no
   binding has more call parameters than `lua_args - 1`; a mutant that reverses the pop order.
+- **Measured (Steam; GOG the same at its own addresses, `data/<build>/arguments.json`).**
+  - All 3,254 Lua arguments of the 1,573 bindings have a status, and the walk loses none: self
+    1,085, flows 1,447, receiver 493, discarded 220, condition 5, computed 2, read inline 2.
+    Flows, merged per call site and target: call 1,487, table 144, slot 57, field 55, result 37,
+    global 8, path 6.
+  - Each of the 57 bindings that name the 56 slots passes every argument to that slot's call.
+    SetVisible: argument 2 (`bool`) in `rdx` of slot 0x18, which reads it. TeleportToPoint:
+    arguments 2 to 4 (`float`) in `xmm1` to `xmm3`. SetDepthOfField: eight parameters, 5 to 9 on
+    the stack at `[rsp+0x20]` to `[rsp+0x40]`.
+  - Controls, both in each `report.md`: no call receives more Lua arguments than its handler has
+    besides self (0 of 1,688 calls); every return leaves the modelled stack results - arguments
+    slots from where it came in (0 of 1,564 handlers off, 8 not determined, 1 never returns).
+    The second is luastack's handler control measured another way: where both decide a handler
+    they agree, and the walk decides 17 of the 25 handlers luastack does not.
+  - What the walk follows, each rule found on the code and held by its own test and mutant:
+    - Pops in order from the top; `lua_remove(L, i)` by its index, also inlined (a `rep movs` onto
+      base + 16 (i - 1), then the top lowered); bodies that take arguments, walked with the stack.
+    - Parameters are read by register: a callee that reads `rcx` does not take a float left in
+      `xmm0`, its position twin. Read by position, stale registers passed for parameters: `r9` at
+      the object push in 124 of the 125 Create handlers, a float in `xmm0` at the guard's
+      destructor in 24 handlers.
+    - Calls through a table name whose table: self's (a slot), a global's object or one along its
+      path, an object in a field of self, an argument's object or one in a field of it. Ten
+      bindings fetch an object inline: they take the userdata's payload at +0x20 and call slot 1
+      of its table, which returns the game object; that object is argument 1, `this` of the
+      implementation (AttachCombatProp: `0xE7C5C0(arg1, CombatProp*, arg3)`).
+    - Singletons (`sdkgen/globalobj.py`): 128 bindings call through the object the global
+      `0x26FF058` holds (127 its slot 13, which receives their string argument in `rdx`; what it
+      returns is pushed as an object, or cast).
+      Every reference to the global is found and decoded (264: 263 `mov`, one `cmp`); its two
+      stores are a teardown that empties it and `0x117CFF3`, which stores what constructor
+      `0x1198158` builds on 0x18 fresh bytes; that constructor's table `0x22C0B28` has 17 slots,
+      so slot 13's implementation `0x2F9FB4` is read like any callee (it reads `rdx`).
+    - Inlined searches (7 bindings, seven global tables, their elements at `[*g + 0x38]`): an
+      argument compared for equality with the elements hands on the entry found
+      (MarkQuestComplete: `0x103EF50(entry)`).
+    - What a branch chose (4 bindings): where two paths meet holding different constants, and
+      the branches between them test one argument, the register holds that argument (an inlined
+      `lua_toboolean`; HasTag's search result). A zero test of it knows each constant again, so
+      TriggerBehaviorStateDispatchEvents' type-check flag is not taken for an argument.
+    - Arithmetic with itself or a constant keeps an argument, recorded (SetOptionalDistance
+      stores argument 2 squared at self + 0x150); a `setcc` after a test of it gives a bool (10
+      results).
+    - Results: 37 handlers push a value computed from an argument inline (a store into the new
+      top slot).
+    - Control flow (`sdkgen/flowgraph.py`): a jump into cold code the compiler split off and
+      `.pdata` chains to the same function is a jump (4 such jumps); a path that falls into a
+      place jumps reach meets the paths that jump there; a block the reader cut for length goes
+      on (no real block is: `vtables.BLOCK_CAP` is 4,096, the longest block any walk meets is
+      1,083 instructions). The engine's fatal-error report `0x819104` (3,226 call sites) stores to
+      address 0 on purpose: a store to the null page now ends a path (luastack), so
+      System:ForceAISpawnWithName, which always calls it, never returns.
+  - Statuses that are not flows, each read on the code: the 4 bool conditions choose between
+    two engine functions (`selects`: EnableCombatWidget calls `0x437A9C` when true, `0x188BFA4`
+    when false); DEBUG_AnimateRecoil's search is used by nothing. Math:Modulus computes `a % b`
+    itself. ParticleSurface:Create reads its argument 1 (the class table) by index, and
+    type-checks its argument 3 inline and drops it.
+  - Limits, each with its method:
+    - 8 handlers' returns are not determined: each reaches a call, passed the Lua state, through
+      the table of an object other than self whose class the walk does not know. The
+      method is that object's class, which item 3.4 (pointee types) reads; its slot's
+      implementations then give the move, as they already do through self's table.
+    - The one call in a loop over an array of objects (AdvanceDemoSequence: slot 4 of each
+      element) names the owners its first two passes read, marked `in_loop`.
+    - A global's object is read through its constructor only when every store into the global
+      is understood; one is called through with arguments, and it is. Of the other 12 globals the
+      bindings store into or search through (Steam), 9 cache a database record found by name
+      (`0x45A0E0(db, hash(name))`, not a constructed object): the method is to read that name,
+      which names the table each inlined search goes through. 3 have a reference in code no
+      decoding reaches yet (behind a switch table, a short jump, or a pointer with no padding
+      before its function): the method is to follow MSVC's switch tables, short jumps, and the
+      code pointers stored in data. Each refusal rule (an unconfirmed reference, an address taken
+      or stored as data, a store that does not say what it stores, no or two constructors, a
+      constructor with no table, a value the walk cannot name) has a synthetic test and a
+      mutant.
+- **Built:** `sdkgen/argflow.py` (the walk), `sdkgen/arguments.py` (`arguments.json`, the controls,
+  the build comparison), `sdkgen/flowgraph.py`, `sdkgen/globalobj.py`; `scan` writes
+  `data/<build>/arguments.json` and a section in each `report.md`; the build comparison holds
+  every binding's statuses, fetches, targets and parameters, and the resolved globals: 0 of
+  1,573 differ. `BindingReader` reads an argument count reaching `r8d` through another register
+  (13 more handlers, System:IsDayTime among them). 48 mutants for this item, all killed.
 
 ### 1.4 Return flow (TODO)
 
@@ -308,6 +393,11 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   float, `rax` pointer) and which tag it pushes. A handler with `lua_results == 0` returns `void`.
 - **Checks:** GetHealth's implementation returns int and pushes a number; every handler's push count
   equals `lua_results` (already 0 / 943 off).
+- **From item 1.3:** the argument walk already sees 37 handlers push a value computed from an
+  argument inline (a store into the new top slot, target `result`), and models the stack at every
+  return (0 of 1,564 off). 630 handlers return a count the binding reader does not read as a
+  constant (`handler_returns` holds -1): the guard fixes their stack, so the walk's stack at each
+  `ret` gives the count to check against.
 
 ### 1.5 Emit signatures (TODO)
 
@@ -487,6 +577,19 @@ CONFIRMED on Steam and GOG; CI green; documentation complete.
   (`vtables.mnemonic`). Measured 2026-12-15 before the fix: the binding reader decoded such
   instructions in exactly those two functions on each build, the vtable reader in none; after it,
   a full scan of both builds changed no byte of `data/` or `include/`.
+- **Junk after a jump.** Steam's protected code pads after unconditional jumps with bytes that
+  decode as nonsense (`0x6F5FA7A` onward): a linear sweep from a function's start loses
+  alignment. Decode by following control flow from an entry (globalobj, flowgraph).
+- **Cold parts.** The compiler moves rarely run code into `.pdata` rows chained to its function,
+  some with no row at all; a `jmp` there is a jump inside the function, not a tail call.
+- **A crash with no `int3`.** The engine's fatal-error report `0x819104` ends with a store to
+  address 0 and a `ret`, and MSVC writes no `int3` after its calls: walks that trusted the `ret`
+  kept going past it (a type check's failure flag then looked like an argument). A store to the
+  null page ends a path.
+- **Parameters by position.** `rcx` and `xmm0` are both parameter 1. A callee that reads `rcx` does
+  not read a float left in `xmm0`; counting reads by position passed stale registers for
+  parameters (`r9` at the object push in 124 handlers, `xmm0` at the guard's destructor in 24).
+  Read them by register.
 - **Windows tooling.** PowerShell 5.1 writes a byte-order mark (`facts.load` accepts one). Git's
   `core.autocrlf` is overridden by `.gitattributes` (LF). `vcvars64.bat` prints a harmless
   "'vswhere.exe' is not recognized" line. Pass commit messages from a file, not a PowerShell string.

@@ -93,7 +93,10 @@ def test_every_frequent_helper_is_accounted_for(steam_helpers):
     assert all(h["users"] >= 5 for h in out["helpers"])
     assert not any(x["kind"] == "unclassified" for x in by.values())
     hc = out["handler_control"]
-    assert (hc["checked"], hc["unknown"], hc["mismatched"]) == (1538, 22, [])
+    # 13 handlers count their arguments through another register (System:IsDayTime); 10 of them are
+    # decided; System:ForceAISpawnWithName crashes on purpose on its one path (0x819104)
+    assert (hc["checked"], hc["unknown"], hc["never_return"], hc["mismatched"]) == \
+        (1547, 25, ["System:ForceAISpawnWithName"], [])
 
 
 def test_pushes_through_calls(steam_helpers):

@@ -1,0 +1,217 @@
+# SPDX-License-Identifier: MIT
+"""data/<build>/arguments.json: every binding's Lua arguments and where they go (roadmap 1.3).
+
+argflow walks each handler; this module writes what it finds, merges each call site's paths into
+what any of them passes, and says what both builds must agree on (no addresses, no sites).
+
+Per binding: `lua_args`, `lua_results`, `self_arg`, `args` (each argument's status, its fetch,
+and for a condition the calls it `selects`), `flows` (site, target, `rcx`, and the parameters
+arguments reach), `moved` (how far each return leaves the top from where it came in, in slots: []
+when no path returns, null when not determined, with the reason in `moved_unknown`), `premise`
+and `lost`. Per build: status and target counts, the two controls, and every global a call that
+passes arguments went through (resolved: its constructor, table, slots and stores; or the reason
+it is not).
+"""
+
+from __future__ import annotations
+
+import collections
+from typing import Dict, List, Tuple
+
+from . import luahelpers as lh
+from .argflow import ArgFlow
+
+
+def _hex(x) -> str:
+    return f"{x:#x}" if isinstance(x, int) else str(x)
+
+
+def _owner(o) -> Dict:
+    if o[0] == "global":                          # the object at [[*g + p1] + p2] ...
+        return {"of": "global", "global": f"{o[1]:#x}", "path": [_hex(x) for x in o[2]]}
+    if o[0] == "self":
+        return {"of": "self", "offset": f"{o[1]:#x}"}
+    if len(o) > 2:
+        return {"of": "arg", "arg": o[1], "offset": f"{o[2]:#x}"}
+    return {"of": "arg", "arg": o[1]}
+
+
+def _target(t) -> Dict:
+    kind = t[0]
+    if kind == "call":
+        return {"kind": "call", "function": t[1]}
+    if kind == "slot":
+        return {"kind": "slot", "slot": t[1]}
+    if kind == "table":
+        return {"kind": "table", "owner": _owner(t[1]), "slot": t[2],
+                "function": f"{t[3]:#x}" if t[3] is not None else None, "in_loop": t[4]}
+    if kind == "indirect":
+        return {"kind": "indirect", "operand": t[1]}
+    if kind == "field":
+        return {"kind": "field", "owner": t[1], "offset": f"{t[2]:#x}"}
+    if kind == "path":
+        return {"kind": "path", "owner": t[1], "member": f"{t[2]:#x}", "offset": f"{t[3]:#x}"}
+    if kind == "result":
+        return {"kind": "result"}
+    return {"kind": "global", "global": t[1], "offsets": [_hex(x) for x in t[2:]]}
+
+
+def _param(key, p) -> Dict:
+    out = {"position": p.get("param", key), "arg": p["arg"], "via": p["via"],
+           "c_type": p.get("c_type"), "width": p.get("width"), "conv": list(p.get("conv", [])),
+           "through": list(p.get("through", []))}
+    if isinstance(key, str) and "@" in key:      # a field of a frame area passed by address
+        out["offset"] = key.split("@")[1]
+    if p.get("by_reference"):
+        out["by_reference"] = True
+    for k in ("set", "read"):
+        if k in p:
+            out[k] = p[k]
+    return out
+
+
+def to_json(b, got: Dict) -> Dict:
+    """One binding's arguments and flows: at each call site and target, what any path passes."""
+    merged: Dict[str, Dict] = {}
+    for f in got.get("flows", []):
+        row = {"site": f["site"], "target": _target(f["target"]), "rcx": f.get("rcx"), "params": []}
+        key = repr((row["site"], row["target"], row["rcx"]))
+        have = merged.setdefault(key, row)["params"]
+        for k, p in f["params"].items():
+            q = _param(k, p)
+            if q not in have:
+                have.append(q)
+    flows = list(merged.values())
+    for row in flows:
+        row["params"].sort(key=lambda p: (p["position"], p.get("offset") or "", p["arg"], repr(p)))
+    flows.sort(key=lambda r: (int(r["site"], 16), repr(r["target"])))
+    args = {}
+    for k, v in sorted(got.get("args", {}).items()):
+        row = {"status": v["status"]}
+        if v.get("at"):
+            row["at"] = v["at"]
+        if v.get("selects"):
+            row["selects"] = v["selects"]
+        if v.get("fetch"):
+            h, kind, ct = v["fetch"]
+            row["fetch"] = {"by": h, "kind": kind, "c_type": ct}
+        args[str(k)] = row
+    return {"class": b.cls, "member": b.member, "lua_args": got.get("lua_args"), "lua_results": b.results,
+            "self_arg": got.get("self_arg"), "args": args, "flows": flows, "moved": got.get("moved"),
+            "moved_unknown": got.get("moved_unknown", []),
+            "premise": got.get("premise", []), "lost": got.get("lost", [])}
+
+
+def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
+    """data/<build>/arguments.json: every binding's arguments and where they go."""
+    af = ArgFlow(reader, lh.rank_helpers(b.l_fetches for b in raw_bindings), classes)
+    rows = [to_json(b, af.binding(b)) for b in sorted(raw_bindings, key=lambda b: (b.cls, b.member))]
+    counts = collections.Counter(a["status"] for r in rows for a in r["args"].values())
+    targets = collections.Counter(f["target"]["kind"] for r in rows for f in r["flows"])
+    return {"counts": dict(sorted(counts.items())),
+            "targets": dict(sorted(targets.items())),
+            "bindings_with_premise": sum(1 for r in rows if r["premise"]),
+            "bindings_lost": sum(1 for r in rows if r["lost"]),
+            "control": control(rows),
+            "globals": [_global(g) for _a, g in sorted(af.go._got.items())],
+            "bindings": rows}
+
+
+def control(rows: List[Dict]) -> Dict:
+    """Two checks of the walk. No call receives more Lua arguments than its handler has besides self
+    (a parameter invented from a stale register would break it). Every return leaves the modelled
+    stack results - arguments slots from where it came in (luastack's handler control, measured a
+    second way: the walk models each slot, inlined lua_remove and top arithmetic included)."""
+    checked, over = 0, []
+    moved = {"checked": 0, "unknown": [], "never_return": [], "mismatched": []}
+    for r in rows:
+        if r["lua_args"] is None:
+            continue
+        name = f"{r['class']}:{r['member']}"
+        limit = r["lua_args"] - (1 if r["self_arg"] else 0)
+        for f in r["flows"]:
+            if f["target"]["kind"] in ("call", "slot", "table"):
+                checked += 1
+                if len({p["arg"] for p in f["params"]} - {r["self_arg"]}) > limit:
+                    over.append(f"{name} {f['site']}")
+        if r["lua_results"] is None:
+            continue
+        if r["moved"] is None:
+            moved["unknown"].append(f"{name} ({'; '.join(r['moved_unknown'])})")
+        elif not r["moved"]:
+            moved["never_return"].append(name)
+        else:
+            moved["checked"] += 1
+            if r["moved"] != [r["lua_results"] - r["lua_args"]]:
+                moved["mismatched"].append(f"{name} moves {r['moved']}, declares {r['lua_results'] - r['lua_args']}")
+    return {"calls_checked": checked, "calls_over_bound": over, "returns": moved}
+
+
+def report_lines(a: Dict) -> List[str]:
+    """The report's section on arguments.json."""
+    g = [x for x in a["globals"] if x["status"] == "resolved"]
+    m = a["control"]["returns"]
+    return ["", "## Lua arguments (arguments.json)", "",
+            "Where every Lua argument of every binding goes: the walk, its rules and statuses are "
+            "described in sdkgen/argflow.py.", "",
+            "| What | Count |", "| --- | --- |",
+            f"| Arguments by status | {', '.join(f'{k} {v}' for k, v in a['counts'].items())} |",
+            f"| Flows by target | {', '.join(f'{k} {v}' for k, v in a['targets'].items())} |",
+            f"| Bindings relying on the table-access premise | {a['bindings_with_premise']} |",
+            f"| Bindings with an argument the walk lost | {a['bindings_lost']} |",
+            f"| Globals called through, resolved to a constructor and table | {len(g)} of {len(a['globals'])}"
+            + "".join(f"; {x['global']} (constructor {x['constructor']}, {x['slot_count']} slots)" for x in g) + " |",
+            f"| CONTROL: calls receiving more Lua arguments than the handler has besides self | "
+            f"{len(a['control']['calls_over_bound'])} of {a['control']['calls_checked']} |",
+            f"| CONTROL: handlers whose modelled stack at a return is not results - arguments | "
+            f"{len(m['mismatched'])} of {m['checked']} ({len(m['unknown'])} not determined"
+            f"{': ' + ', '.join(m['unknown']) if m['unknown'] else ''}; "
+            f"never returning: {', '.join(m['never_return']) if m['never_return'] else 'none'}) |"]
+
+
+def _global(g: Dict) -> Dict:
+    """A global pointer a call went through, and what it holds."""
+    out = {"global": f"{g['global']:#x}", "status": g["status"]}
+    if g["status"] != "resolved":
+        out["reason"] = g["reason"]
+        return out
+    out.update({"constructor": f"{g['constructor']:#x}", "size": g["size"], "table": f"{g['table']:#x}",
+                "slot_count": len(g["slots"]), "slots": [f"{x:#x}" for x in g["slots"]],
+                "stores": [{"at": f"{a:#x}", "what": w} for a, w in g["stores"]]})
+    return out
+
+
+def neutral(row: Dict) -> Tuple:
+    """A binding's arguments as both builds must read them: no addresses or sites."""
+    args = tuple((k, v["status"], (v.get("fetch") or {}).get("kind"), (v.get("fetch") or {}).get("c_type"),
+                  tuple(len(v["selects"][s]) for s in ("taken", "not_taken")) if v.get("selects") else None)
+                 for k, v in sorted(row["args"].items()))
+    flows = []
+    for f in row["flows"]:
+        t = f["target"]
+        o = t.get("owner")
+        owner = (o["of"], o.get("offset"), o.get("arg"), tuple(o.get("path", ()))) if isinstance(o, dict) else o
+        tk = (t["kind"], t.get("slot"), owner, t.get("member"), t.get("offset"),
+              tuple(t.get("offsets", ())), t.get("operand"), t.get("function") is not None
+              if t["kind"] == "table" else None, t.get("in_loop"))
+        for p in f["params"]:
+            flows.append((tk, p["position"], p.get("offset"), p["arg"], p.get("c_type"), p.get("width"),
+                          tuple(p["conv"]), p.get("set"), p.get("read"), p.get("by_reference", False),
+                          len(p["through"])))
+    return (row["lua_args"], row["self_arg"], args, tuple(sorted(flows, key=repr)), len(row["premise"]),
+            tuple(row["lost"]))
+
+
+def compare_arguments(a: Dict, b: Dict) -> Dict:
+    """Steam and GOG read every binding's arguments the same way."""
+    ka = {(r["class"], r["member"]): r for r in a["arguments"]["bindings"]}
+    kb = {(r["class"], r["member"]): r for r in b["arguments"]["bindings"]}
+    both = sorted(set(ka) & set(kb))
+    differ = [f"{c}:{m}" for c, m in both if neutral(ka[(c, m)]) != neutral(kb[(c, m)])]
+
+    def globals_of(x: Dict) -> List[Tuple]:
+        return sorted((g["status"], g.get("slot_count"), g.get("size"), len(g.get("stores", [])))
+                      for g in x["arguments"]["globals"])
+
+    return {"bindings": len(both), "differ": differ,
+            "globals_agree": globals_of(a) == globals_of(b)}

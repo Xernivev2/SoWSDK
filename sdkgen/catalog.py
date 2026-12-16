@@ -18,6 +18,7 @@ from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
 from .guard import checked_output
+from .arguments import compare_arguments, read_arguments, report_lines as arguments_md
 from .luahelpers import classify_helpers, compare_by_handler
 from .pe import PEImage
 from .vtables import read_vtables
@@ -109,6 +110,7 @@ def scan_build(build: str, exe: str) -> Dict:
                       key=lambda b: (b["class"], b["member"]))
     controls = _binding_controls(table, vts, bindings)
     helpers = classify_helpers(reader, bindings)
+    arguments = read_arguments(reader, raw_bindings, classes)
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
@@ -147,6 +149,7 @@ def scan_build(build: str, exe: str) -> Dict:
         "classes": classes,
         "bindings": bindings,
         "lua_helpers": helpers,
+        "arguments": arguments,
     }
 
 
@@ -173,7 +176,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers")}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -187,6 +190,12 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
         with open(hpath, "w", encoding="utf-8", newline="\n") as f:
             json.dump({"generator": cat["generator"], "build": cat["build"],
                        **cat["lua_helpers"]}, f, indent=1)
+            f.write("\n")
+    if "arguments" in cat:
+        apath = checked_output(os.path.join(folder, "arguments.json"))
+        with open(apath, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"generator": cat["generator"], "build": cat["build"],
+                       **cat["arguments"]}, f, indent=1)
             f.write("\n")
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
@@ -254,6 +263,8 @@ def report_md(cat: Dict) -> str:
             f"{len(ctl['results_mismatched'])} of {ctl['results_checked']} |",
         ]
     lines += _helpers_md(cat.get("lua_helpers"))
+    if cat.get("arguments"):
+        lines += arguments_md(cat["arguments"])
     lines.append("")
     return "\n".join(lines)
 
@@ -271,8 +282,10 @@ def _helpers_md(h: Optional[Dict]) -> List[str]:
              f"| Helpers by kind | {', '.join(f'{k} {v}' for k, v in h['counts'].items())} |"]
     hc = h.get("handler_control")
     if hc:
+        never = hc.get("never_return", [])
         lines.append(f"| CONTROL: handlers whose effect across calls is not results - arguments | "
-                     f"{len(hc['mismatched'])} of {hc['checked']} ({hc['unknown']} not determined) |")
+                     f"{len(hc['mismatched'])} of {hc['checked']} ({hc['unknown']} not determined; "
+                     f"never returning: {', '.join(never) if never else 'none'}) |")
     lines += ["", "| Helper | Handlers | Kind | Tag | Lua type | C type | Register | Slots |",
               "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for x in h["helpers"]:
@@ -376,6 +389,10 @@ def compare(a: Dict, b: Dict) -> Dict:
             rh = compare_by_handler(a, b)
             out["lua_helpers"] = rh
             out["agree"] = out["agree"] and not rh["differ"]
+        if "arguments" in a and "arguments" in b:
+            ra = compare_arguments(a, b)
+            out["arguments"] = ra
+            out["agree"] = out["agree"] and not ra["differ"] and ra["globals_agree"]
     return out
 
 
@@ -402,5 +419,11 @@ def compare_md(r: Dict) -> str:
         lines += [f"| Lua helper calls classified differently, paired by handler | "
                   f"{len(rh['differ'])} of {rh['handlers']} handlers ({rh['calls']} calls) "
                   f"{', '.join(rh['differ'][:8])} |"]
+    ra = r.get("arguments")
+    if ra:
+        lines += [f"| Bindings whose arguments go elsewhere (status, fetch, targets, parameters) | "
+                  f"{len(ra['differ'])} of {ra['bindings']} {', '.join(ra['differ'][:8])} |",
+                  f"| Globals called through, resolved alike (status, slots, size, stores) | "
+                  f"{'yes' if ra['globals_agree'] else 'no'} |"]
     lines += ["", f"Overall: {'AGREE' if r['agree'] else 'DISAGREE'}", ""]
     return "\n".join(lines)

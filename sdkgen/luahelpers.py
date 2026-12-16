@@ -54,13 +54,13 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from . import luaforms
 from .luastack import StackEffects, handler_control
-from .vtables import _norm
+from .vtables import BLOCK_CAP, _norm
 from .vtables import mnemonic as _mn
 
 TOP = 0x48          # [L + TOP] is the stack top
@@ -157,7 +157,7 @@ class HelperReader:
         if got is not None:
             return got
         out, pos = [], rva
-        while len(out) < 200:
+        while len(out) < BLOCK_CAP:
             code = self.pe.read(pos, 160)
             if not code:
                 break
@@ -660,25 +660,38 @@ class HelperReader:
         return out
 
 
+def rank_helpers(fetches: Iterable[Iterable[int]]) -> List[Tuple[int, int]]:
+    """(helper, handlers calling it) for every helper the handlers call on the Lua state,
+    most used first, then by address."""
+    users = Counter(t for f in fetches for t in set(f))
+    return sorted(users.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
+def warm_up(hr: HelperReader, helpers: Iterable[int]) -> None:
+    """The type checks first: the type-error function and the names table come from them."""
+    for fn in helpers:
+        for _site, callee, _tail, args in hr.walk(fn).calls:
+            if callee is not None and args.get("rcx") == L_STATE:
+                hr.type_check(callee, args.get("r8"))
+
+
+def helper_entry(hr: HelperReader, fn: int) -> Dict:
+    """One helper's classification and the slots it moves the top by."""
+    moves = hr.stack.effect(fn)
+    return {**hr.classify(fn), "slots": sorted(moves) if moves else None}
+
+
 def classify_helpers(reader, bindings: List[Dict], min_users: int = MIN_USERS) -> Dict:
     """data/<build>/lua_helpers.json: every helper the handlers call, by use count."""
-    users = Counter(t for b in bindings for t in set(b["lua_fetches"]))
+    ranked = rank_helpers([int(t, 16) for t in b["lua_fetches"]] for b in bindings)
     hr = HelperReader(reader)
-    ranked = sorted(users.items(), key=lambda kv: (-kv[1], int(kv[0], 16)))
-    # the type checks first: the type-error function and the names table come from them
-    for t, n in ranked:
-        if n >= min_users:
-            for _site, callee, _tail, args in hr.walk(int(t, 16)).calls:
-                if callee is not None and args.get("rcx") == L_STATE:
-                    hr.type_check(callee, args.get("r8"))
+    warm_up(hr, [t for t, n in ranked if n >= min_users])
     helpers, listed = [], []
     for t, n in ranked:
         if n < min_users:
-            listed.append({"helper": t, "users": n})
+            listed.append({"helper": f"{t:#x}", "users": n})
             continue
-        moves = hr.stack.effect(int(t, 16))
-        helpers.append({"helper": t, "users": n, **hr.classify(int(t, 16)),
-                        "slots": sorted(moves) if moves else None})
+        helpers.append({"helper": f"{t:#x}", "users": n, **helper_entry(hr, t)})
     tables = sorted(hr.name_tables)
     names = {}
     if len(tables) == 1:

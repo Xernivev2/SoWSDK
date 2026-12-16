@@ -27,6 +27,14 @@ def test_get_health(steam_bindings):
     assert set(b.fields) == {0x26A8} and b.paths == {(0x26A8, 0x42C)}
 
 
+def test_counts_reach_r8d_through_another_register(steam_bindings):
+    """System:IsDayTime sets edi = 1 and later `mov r8d, edi`: the count is read wherever it goes."""
+    by = steam_bindings[0]
+    assert (by[("System", "IsDayTime")].args, by[("System", "IsDayTime")].results) == (1, 1)
+    assert (by[("ParticleSurface", "Create")].args, by[("ParticleSurface", "Create")].results) == (4, 1)
+    assert not [k for k, b in by.items() if b.args is None]
+
+
 def test_set_visible_is_one_virtual_call(steam_bindings):
     b = steam_bindings[0][("GameBase", "SetVisible")]
     assert (b.self_class, b.vslots, b.fields, b.calls) == ("GameBase", [0x18], {}, [])

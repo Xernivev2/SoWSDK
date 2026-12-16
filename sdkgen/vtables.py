@@ -41,6 +41,11 @@ from .classdefs import ClassTable
 from .pe import PEImage
 
 MAX_DEPTH = 3
+# A basic block's readers (BindingReader._block, HelperReader._block) stop at its first control
+# transfer, or after this many instructions as a guard against decoding junk forever. The longest
+# block any walk meets is 1,083 instructions on both builds (Steam 0x505627, GOG 0x2345b7), so no
+# real block is cut; tests/test_argflow.py pins that block.
+BLOCK_CAP = 4096
 MAX_INSNS = 400
 MAX_SLOTS = 4096
 

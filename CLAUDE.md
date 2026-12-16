@@ -61,10 +61,17 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   `results - args` between its constructor and destructor; `__security_check_cookie` does not move
   the top. Two PREMISES, both named in `sdkgen/luastack.py`: inside an API entry, the VM's table
   access (a frame buffer in `rcx`, the Lua state in `rdx`) is balanced, and so is the GC hook (GC
-  state +0x128; the game's own state sets none). The handler control checks them (0 of 1,538
-  off) without applying the handler's own guard; every other call is followed.
+  state +0x128; the game's own state sets none). The handler control checks them (0 of 1,547
+  off) without applying the handler's own guard; every other call is followed. A store to the
+  null page ends a path (the fatal-error report `0x819104` crashes on purpose, with no `int3`
+  after its calls).
 - Lua values through calls (`sdkgen/luaforms.py`): type predicates (functions of (L, index)
   returning 0 or 1) are run on `sdkgen/emulate.py` once per tag; a fetch accepts the tags of its
   returning paths; the object, record, list and format pushes are read from their shapes.
+- Argument flow (`sdkgen/argflow.py`, writing `data/<build>/arguments.json`): every path of each
+  handler, with the Lua stack slot by slot; parameters are read by register (`rcx` and `xmm0`
+  are both position 1); a call through a table names its owner, and a global's object is read
+  through the constructor every store into it uses (`sdkgen/globalobj.py`); control flow, cold
+  parts and junk after jumps included, comes from `sdkgen/flowgraph.py`.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.

@@ -66,7 +66,7 @@ Every helper at least 5 handlers call is classified from its own code; 254 helpe
 | Type names, by tag (read from the exe) | -1 no value, 0 nil, 1 boolean, 2 userdata, 3 number, 4 string, 5 table, 6 function, 7 userdata, 8 thread, 9 function, 10 function, 11 ui64, 12 struct |
 | Type-error function | 0x1d25748 |
 | Helpers by kind | cast 35, fetch 5, push 6, raises 1, shared 2, stack 1 |
-| CONTROL: handlers whose effect across calls is not results - arguments | 0 of 1538 (22 not determined) |
+| CONTROL: handlers whose effect across calls is not results - arguments | 0 of 1547 (25 not determined; never returning: System:ForceAISpawnWithName) |
 
 | Helper | Handlers | Kind | Tag | Lua type | C type | Register | Slots |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -92,3 +92,17 @@ Shared method bodies (2), which fetch their own arguments: 0x1c8112c (with 0x434
 Raise a Lua error on every path (1): 0x1d25584 (7 handlers)
 
 Unclassified: none.
+
+## Lua arguments (arguments.json)
+
+Where every Lua argument of every binding goes: the walk, its rules and statuses are described in sdkgen/argflow.py.
+
+| What | Count |
+| --- | --- |
+| Arguments by status | computed 2, condition 5, discarded 220, flows 1447, read inline 2, receiver 493, self 1085 |
+| Flows by target | call 1487, field 55, global 8, path 6, result 37, slot 57, table 144 |
+| Bindings relying on the table-access premise | 2 |
+| Bindings with an argument the walk lost | 0 |
+| Globals called through, resolved to a constructor and table | 1 of 1; 0x26fe768 (constructor 0x11deffc, 17 slots) |
+| CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1688 |
+| CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1564 (8 not determined: AISpawnerAmbientBase:GetDesiredGangSize (a call at 0x1ba2f7d moves the stack by an unknown amount), AISpawnerAmbientBase:HasGangLeaderTrait (a call at 0x1ba942d moves the stack by an unknown amount), ConstraintBase:Reset (a call at 0x1bc1a01 moves the stack by an unknown amount), NPC:ClearTask (a call at 0x1b9b129 moves the stack by an unknown amount), NPC:TalkClear (a call at 0x1bcfb4d moves the stack by an unknown amount), PhysicsImpulseRadial:Activate (a call at 0x1b91a9d moves the stack by an unknown amount), SpecialFXSeq:QuickShutdown (a call at 0x1baea49 moves the stack by an unknown amount), WorldFocusPuzzle:Reset (a call at 0x1bc1a5d moves the stack by an unknown amount); never returning: System:ForceAISpawnWithName) |

@@ -75,6 +75,20 @@ Checks and tooling:
 - Roadmap priorities from community feedback: virtual-function names and arguments first, then
   member types. New item 1.6 (more virtual-function names); member types move ahead of the
   address library.
+- Roadmap item 1.3 is done: `data/<build>/arguments.json` says where every Lua argument of every
+  binding goes. All 3,254 arguments of the 1,573 handlers have a status and none is lost. A flow
+  names the call parameter it fills (by register, on the stack, or in a frame area passed by
+  address), a slot of self's table, the table of another object (an argument's, one in a field,
+  or a global's, read through its constructor when every store into the global is understood), a
+  field, or the handler's own result. Each of the 56 named slots receives every argument of its
+  method. New modules `argflow`, `arguments`, `globalobj` and `flowgraph`; a section in each
+  `report.md`; the build comparison holds every binding's arguments (0 of 1,573 differ).
+- A store to the null page ends a path: the engine's fatal-error report crashes on purpose, so
+  System:ForceAISpawnWithName never returns. The binding reader reads an argument count that
+  reaches `r8d` through another register (13 more handlers). The handler control now checks
+  1,547 handlers, 0 off (25 not determined, 1 never returns; it was 1,538 and 22). Blocks are read
+  whole up to 4,096 instructions (it was 200; the longest is 1,083; no other generated value
+  changed). 48 new mutants: 107 in all.
 
 ## 0.1.0 (2026-12-14)
 

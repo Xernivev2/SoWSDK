@@ -6,6 +6,7 @@
 # build       pytest node id
 steam-1.21    tests/test_bindings.py::test_handler_table
 steam-1.21    tests/test_bindings.py::test_get_health
+steam-1.21    tests/test_bindings.py::test_counts_reach_r8d_through_another_register
 steam-1.21    tests/test_bindings.py::test_set_visible_is_one_virtual_call
 steam-1.21    tests/test_bindings.py::test_self_is_the_last_cast
 steam-1.21    tests/test_bindings.py::test_controls_hold
@@ -64,3 +65,26 @@ steam-1.21    tests/test_luaforms.py::test_engine_predicates
 steam-1.21    tests/test_luaforms.py::test_struct_fetch_accepts_a_record_reference_or_nil
 steam-1.21    tests/test_luaforms.py::test_slots_built_on_the_stack
 steam-1.21    tests/test_luaforms.py::test_push_forms
+steam-1.21    tests/test_argflow.py::test_set_visible_passes_its_bool_to_slot_0x18
+steam-1.21    tests/test_argflow.py::test_floats_go_by_position
+steam-1.21    tests/test_argflow.py::test_xmm0_survives_lua_remove
+steam-1.21    tests/test_argflow.py::test_arguments_passed_by_reference
+steam-1.21    tests/test_argflow.py::test_an_inlined_fetch_hands_on_its_object
+steam-1.21    tests/test_argflow.py::test_a_singleton_is_read_through_its_constructor
+steam-1.21    tests/test_argflow.py::test_a_function_reached_through_a_pointer
+steam-1.21    tests/test_argflow.py::test_an_array_of_objects
+steam-1.21    tests/test_argflow.py::test_a_search_hands_on_what_it_found
+steam-1.21    tests/test_argflow.py::test_what_a_branch_chose
+steam-1.21    tests/test_argflow.py::test_a_type_check_flag_is_no_argument
+steam-1.21    tests/test_argflow.py::test_arithmetic_keeps_the_argument
+steam-1.21    tests/test_argflow.py::test_a_set_after_a_test_carries_the_argument
+steam-1.21    tests/test_argflow.py::test_a_condition_selects_calls
+steam-1.21    tests/test_argflow.py::test_a_deliberate_crash_never_returns
+steam-1.21    tests/test_argflow.py::test_registers_are_read_by_name
+steam-1.21    tests/test_argflow.py::test_a_compare_is_no_store
+steam-1.21    tests/test_argflow.py::test_premise_sites
+steam-1.21    tests/test_argflow.py::test_a_jump_into_a_part_of_the_same_function
+steam-1.21    tests/test_argflow.py::test_the_longest_block_is_read_whole
+steam-1.21    tests/test_argflow.py::test_every_slot_a_binding_names_receives_every_argument
+steam-1.21    tests/test_argflow.py::test_every_argument_is_accounted_for
+gog-1.21      tests/test_argflow.py::test_steam_and_gog_agree

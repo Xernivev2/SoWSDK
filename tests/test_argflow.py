@@ -1,0 +1,507 @@
+# SPDX-License-Identifier: MIT
+"""Where every Lua argument goes (sdkgen/argflow.py, arguments.py, flowgraph.py, globalobj.py).
+
+Without an exe: the rules that need no image (what a branch chose, stack moves, the controls, the
+merge of a call site's paths) and, on hand-assembled code checked against capstone first, control
+flow and the constant propagation behind a global's stores. Against the Steam exe: one binding
+per method, values measured 2026-12-15; GOG must read every binding the same way.
+"""
+
+import types
+
+import pytest
+from capstone import CS_ARCH_X86, CS_MODE_64, Cs
+
+from sdkgen import luahelpers as lh
+from sdkgen import luastack
+from sdkgen.argflow import TMP, ArgFlow
+from sdkgen.arguments import compare_arguments, control, read_arguments, to_json
+from sdkgen.bindings import BindingReader
+from sdkgen.derive import thin_virtuals
+from sdkgen.flowgraph import FlowGraph, null_store
+from sdkgen.globalobj import GlobalObjects
+from sdkgen.vtables import BLOCK_CAP
+
+BASE = 0x140000000
+H = bytes.fromhex
+
+
+def rel(op, at, target, n=4):
+    return op + (target - (at + len(op) + n)).to_bytes(n, "little", signed=True)
+
+
+# -- without an exe: hand-assembled code --------------------------------------------------------
+G = 0x5000                                     # a global pointer, past the code
+TEARDOWN, LOOPED, SETTER, ALLOC, CTOR, JUMPS, PART, MEET, LONG = (0x1000, 0x1100, 0x1200, 0x1300, 0x1310, 0x1400,
+                                                                  0x1500, 0x1600, 0x2000)
+CTOR2 = 0x1320
+# one global per way globalobj refuses to name what a global holds
+UNCONF, LEA, INC, ZERO, TWO_A, TWO_B, ONE, PTRFN = 0x1700, 0x1720, 0x1730, 0x1740, 0x1760, 0x1780, 0x17A0, 0x17C0
+G_UNC, G_LEA, G_INC, G_ZERO, G_TWO, G_ONE, G_DATA, G_PTR = (0x5100, 0x5108, 0x5110, 0x5118, 0x5120, 0x5128,
+                                                            0x5130, 0x5138)
+
+
+def _setter(at, ctor, g):
+    """mov ecx, 0x18; call ALLOC; mov rcx, rax; call ctor; mov [rip + g], rax; ret"""
+    return (H("b918000000") + rel(H("e8"), at + 5, ALLOC) + H("4889c1") + rel(H("e8"), at + 0xD, ctor)
+            + rel(H("488905"), at + 0x12, g) + H("c3"))
+
+
+def _functions():
+    return {
+        # r15 is zeroed first and written again only after the store: the store stores zero
+        TEARDOWN: H("4531ff" "85c9" "7407") + rel(H("4c893d"), TEARDOWN + 7, G) + H("4c8dbf70030000") + H("c3"),
+        # the same store, but a back edge brings it another r15: nothing is known
+        LOOPED: H("4531ff") + rel(H("4c893d"), LOOPED + 3, G) + H("4c8dbf70030000" "85c9" "75ee") + H("c3"),
+        # an object made on fresh memory, then stored
+        SETTER: H("b918000000") + rel(H("e8"), SETTER + 5, ALLOC) + H("4889c1") + rel(H("e8"), SETTER + 0xD, CTOR)
+        + rel(H("488905"), SETTER + 0x12, G) + H("c3"),
+        ALLOC: H("c3"), CTOR: H("c3"),
+        # a branch; a jump inside the function; a jump to a part of the same function
+        JUMPS: H("85c9" "7402" "eb0a") + rel(H("e9"), JUMPS + 6, PART) + H("cc" * 5) + rel(H("e9"), JUMPS + 0x10, CTOR),
+        PART: H("c3"),
+        # two paths reach the store, one with r15 zero, one with r15 unknown (walked first)
+        MEET: H("85c9" "7405" "4531ff" "eb03" "4c8bf8") + rel(H("4c893d"), MEET + 0xC, G) + H("c3"),
+        LONG: H("90" * (2 * BLOCK_CAP)) + H("c3"),
+        CTOR2: H("c3"),
+        # a place no decoding reaches: the jmp skips the bytes that read like [rip + disp32]
+        UNCONF: H("eb05" "05") + (G_UNC - (UNCONF + 7)).to_bytes(4, "little", signed=True) + H("c3"),
+        LEA: rel(H("488d05"), LEA, G_LEA) + H("c3"),
+        INC: rel(H("48ff05"), INC, G_INC) + H("c3"),
+        ZERO: H("31c0") + rel(H("488905"), ZERO + 2, G_ZERO) + H("c3"),
+        TWO_A: _setter(TWO_A, CTOR, G_TWO), TWO_B: _setter(TWO_B, CTOR2, G_TWO),
+        ONE: _setter(ONE, CTOR, G_ONE),
+        # reached only through a pointer: no call or jump names it; int3 padding comes before it
+        PTRFN: rel(H("488b05"), PTRFN, G_PTR) + H("c3"),
+    }
+
+
+class _PE:
+    image_base = BASE
+    # (begin, end, primary): PART is cold code chained to JUMPS
+    ROWS = [(TEARDOWN, 0x1016, TEARDOWN), (LOOPED, 0x1116, LOOPED), (SETTER, 0x121A, SETTER),
+            (ALLOC, 0x1301, ALLOC), (CTOR, 0x1311, CTOR), (JUMPS, 0x1420, JUMPS), (PART, 0x1501, JUMPS),
+            (MEET, 0x1614, MEET), (CTOR2, 0x1321, CTOR2), (UNCONF, 0x1709, UNCONF), (LEA, 0x1728, LEA),
+            (INC, 0x1738, INC), (ZERO, 0x174A, ZERO), (TWO_A, 0x177A, TWO_A), (TWO_B, 0x179A, TWO_B),
+            (ONE, 0x17BA, ONE),
+            (LONG, LONG + 2 * BLOCK_CAP + 1, LONG)]
+
+    def __init__(self, funcs):
+        self.code = bytearray(b"\xcc" * (LONG - 0x1000 + 2 * BLOCK_CAP + 0x10))
+        for at, body in funcs.items():
+            self.code[at - 0x1000:at - 0x1000 + len(body)] = body
+        self.sections = [types.SimpleNamespace(rva=0x1000, vsize=len(self.code), raw_size=len(self.code),
+                                               executable=True)]
+        # the file: the code, then data that holds G_DATA's address
+        self.data = bytes(self.code) + (BASE + G_DATA).to_bytes(8, "little")
+
+    def section_raw(self, _section):
+        return bytes(self.code)
+
+    def is_exec(self, rva):
+        return 0x1000 <= rva < 0x1000 + len(self.code)
+
+    def section_of(self, rva):
+        return self.sections[0] if self.is_exec(rva) else None
+
+    def read(self, rva, n):
+        lo = rva - 0x1000
+        return bytes(self.code[lo:lo + n]) if 0 <= lo < len(self.code) else b""
+
+    def function_of(self, rva):
+        for begin, end, primary in self.ROWS:
+            if begin <= rva < end:
+                return primary, end
+        return None
+
+    def function_entries(self):
+        return [r[0] for r in self.ROWS]
+
+
+@pytest.fixture(scope="module")
+def synthetic():
+    funcs = _functions()
+    pe = _PE(funcs)
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md.detail = True
+
+    def text(at, n):
+        return [f"{i.address - BASE:#x} {i.mnemonic} {i.op_str}".strip() for i in md.disasm(pe.read(at, n), BASE + at)]
+    assert text(TEARDOWN, 0x16) == ["0x1000 xor r15d, r15d", "0x1003 test ecx, ecx", f"0x1005 je {BASE + 0x100E:#x}",
+                                    "0x1007 mov qword ptr [rip + 0x3ff2], r15", "0x100e lea r15, [rdi + 0x370]",
+                                    "0x1015 ret"]
+    assert text(LOOPED, 0x16) == ["0x1100 xor r15d, r15d", "0x1103 mov qword ptr [rip + 0x3ef6], r15",
+                                  "0x110a lea r15, [rdi + 0x370]", "0x1111 test ecx, ecx",
+                                  f"0x1113 jne {BASE + 0x1103:#x}", "0x1115 ret"]
+    assert text(SETTER, 0x1A) == ["0x1200 mov ecx, 0x18", f"0x1205 call {BASE + ALLOC:#x}", "0x120a mov rcx, rax",
+                                  f"0x120d call {BASE + CTOR:#x}", "0x1212 mov qword ptr [rip + 0x3de7], rax",
+                                  "0x1219 ret"]
+    assert text(JUMPS, 0xB) == ["0x1400 test ecx, ecx", f"0x1402 je {BASE + 0x1406:#x}", f"0x1404 jmp {BASE + 0x1410:#x}",
+                                f"0x1406 jmp {BASE + PART:#x}"]
+    assert text(JUMPS + 0x10, 5) == [f"0x1410 jmp {BASE + CTOR:#x}"]
+    assert text(MEET, 0x14) == ["0x1600 test ecx, ecx", f"0x1602 je {BASE + 0x1609:#x}", "0x1604 xor r15d, r15d",
+                                f"0x1607 jmp {BASE + 0x160C:#x}", "0x1609 mov r15, rax",
+                                "0x160c mov qword ptr [rip + 0x39ed], r15", "0x1613 ret"]
+    # decoded from 0x1702, the bytes read `add eax, imm32`: the disp32 the scan sees is in no instruction
+    assert text(UNCONF, 2) == [f"0x1700 jmp {BASE + 0x1707:#x}"] and text(UNCONF + 2, 5) == ["0x1702 add eax, 0x39f9"]
+    assert [x.split(" ", 1)[1] for x in text(LEA, 7) + text(INC, 7) + text(ZERO, 9) + text(PTRFN, 7)] == \
+        ["lea rax, [rip + 0x39e1]", "inc qword ptr [rip + 0x39d9]", "xor eax, eax",
+         "mov qword ptr [rip + 0x39cf], rax", "mov rax, qword ptr [rip + 0x3971]"]
+    assert text(TWO_B, 0x1A)[3] == f"0x178d call {BASE + CTOR2:#x}"
+    ns = types.SimpleNamespace(pe=pe, md=md, _blocks={}, entries=set(funcs) - {PTRFN})
+    ns._block = types.MethodType(BindingReader._block, ns)
+    return ns
+
+
+def test_successors_follow_the_function(synthetic):
+    fg = FlowGraph(synthetic)
+    blk = synthetic._block
+    assert fg.successors(blk(JUMPS), JUMPS) == [0x1404, 0x1406]        # a branch: both sides
+    assert fg.successors(blk(0x1404), JUMPS) == [0x1410]                # a jump inside the function
+    assert fg.successors(blk(0x1410), JUMPS) == []                      # a jump to another function's entry
+    assert fg.successors(blk(0x1410), JUMPS, follow_tail=True) == [CTOR]
+    assert fg.successors(blk(0x1406), JUMPS) == [PART]                  # PART is chained to JUMPS: a jump
+    assert fg.successors(blk(0x1406), None) == []                       # seen from no function: a tail call
+    assert fg.targets(JUMPS) == frozenset({0x1406, 0x1410, PART})      # the tail call's target is none
+
+
+def test_a_block_cut_for_length_goes_on(synthetic):
+    """No real block is longer than BLOCK_CAP; one that is is cut (the reader checks the cap per
+    chunk it decodes, so a little past it), and must not end its path there."""
+    blk = synthetic._block(LONG)
+    assert BLOCK_CAP <= len(blk) < 2 * BLOCK_CAP and blk[-1].mnemonic == "nop"
+    assert FlowGraph(synthetic).successors(blk, LONG) == [LONG + len(blk)]
+
+
+def test_a_store_to_the_null_page_ends_a_path(synthetic):
+    md = synthetic.md
+    crash, field, far = (next(md.disasm(H(h), BASE)) for h in
+                         ("c70425000000000000000000", "c70000000000", "c704250000020000000000"))
+    assert null_store(crash) and not null_store(field) and not null_store(far)
+    assert luastack._ends_path(crash) and not luastack._ends_path(field)
+
+
+@pytest.mark.parametrize("g, reason", [
+    (G_UNC, "a reference at 0x1702 no decoded instruction confirms"),
+    (G_LEA, "its address is taken at 0x1720"),
+    (G_DATA, "its address is stored as data"),
+    (G_INC, "a store at 0x1730 (inc) does not say what it stores"),
+    (G_ZERO, "0 constructors store into it"),
+    (G_TWO, "2 constructors store into it"),
+    (G_ONE, "its constructor 0x1310 stores no table"),
+    (G, "the store at 0x1103 stores a value the walk cannot name"),
+    (G_PTR, "0 constructors store into it"),               # its one reference, a load, is confirmed
+])
+def test_what_a_global_cannot_be_said_to_hold(synthetic, g, reason):
+    got = GlobalObjects(synthetic).resolve(g)
+    assert (got["status"], got["reason"]) == ("unresolved", reason)
+
+
+def test_what_a_store_stores(synthetic):
+    go = GlobalObjects(synthetic)
+    assert go.values_before(TEARDOWN, [0x1007])[0x1007]["r15"] == ("imm", 0)
+    # the store is in two decoded blocks (the entry's and the back edge's): their meet knows nothing
+    assert "r15" not in go.values_before(LOOPED, [0x1103])[0x1103]
+    assert go.values_before(SETTER, [0x1212])[0x1212]["rax"] == ("ret", CTOR, ("ret", ALLOC, ("imm", 0x18)))
+    # one path stores an unknown r15: the store stores no known value, whichever path is walked first
+    assert "r15" not in go.values_before(MEET, [0x160C])[0x160C]
+
+
+# -- without an exe: the rules on states -------------------------------------------------------
+def _af():
+    return ArgFlow.__new__(ArgFlow)          # join, moved, place and describe read no image
+
+
+def test_a_branch_chooses_the_argument_it_tests():
+    """An inlined lua_toboolean: rsi is 1 on one side of a test of argument 4's tag, 0 on the other."""
+    af, work = _af(), []
+    one = {"rsi": ("imm", 1), "_gen": 3, "_hist": ((0x10, 0, None), (0x20, 0, 4))}
+    zero = {"rsi": ("imm", 0), "_gen": 3, "_hist": ((0x10, 0, None), (0x20, 1, 4), (0x30, 1, 4))}
+    assert af.join(one, zero, 0x40, work)
+    (at, st), = work
+    assert at == 0x40 and st["rsi"] == ("arg", 4, "bool", ("chosen by a test",), None, (), (1, 0))
+    # the same constants after tests of two arguments, or of none: nothing is chosen
+    work.clear()
+    two = dict(zero, _hist=((0x10, 1, 3), (0x20, 1, 4)))
+    assert not af.join(one, two, 0x40, work) and not work
+    plain = dict(zero, _hist=((0x10, 1, None),))
+    assert not af.join(dict(one, _hist=((0x10, 0, None),)), plain, 0x40, work) and not work
+
+
+def test_stack_moves_never_take_an_argument_unseen():
+    assert ArgFlow.moved((1, 2), 1) == (1, 2, TMP)
+    assert ArgFlow.moved((1, TMP), -1) == (1,)
+    assert ArgFlow.moved((1, 2), -1) is None                  # it would take argument 2
+    assert ArgFlow.moved((TMP,), -2) is None and ArgFlow.moved(None, 0) is None
+
+
+def test_names_of_places():
+    assert ArgFlow.place(("gp", 0x26FF058, (0x38,), 0)) == "[*0x26ff058 + 0x38]"
+    assert ArgFlow.place(("gp", 0x26FFA98, (0xA60, 0, 0), 0)) == "[[[*0x26ffa98 + 0xa60] + 0x0] + 0x0]"
+    assert ArgFlow.describe(("table", ("global", 0x10, ()), 13, 0x2F9FB4, False)) == \
+        "a global's object slot 0xd (0x2f9fb4)"
+    assert ArgFlow.describe(("slot", 0x18)) == "self slot 0x18" and ArgFlow.describe(("call", "0x10")) == "0x10"
+
+
+def _row(name, lua_args, results, self_arg, flows, moved):
+    cls, member = name.split(":")
+    return {"class": cls, "member": member, "lua_args": lua_args, "lua_results": results, "self_arg": self_arg,
+            "args": {}, "flows": flows, "moved": moved, "moved_unknown": [] if moved is not None else ["why"],
+            "premise": [], "lost": []}
+
+
+def _call(site, *args):
+    return {"site": site, "target": {"kind": "call", "function": "0x10"}, "rcx": None,
+            "params": [{"position": i + 1, "arg": a} for i, a in enumerate(args)]}
+
+
+def test_the_controls():
+    rows = [_row("A:Ok", 3, 1, 1, [_call("0x1", 2, 3)], [-2]),
+            _row("A:Over", 2, 0, 1, [_call("0x2", 2, 2), _call("0x3", 2, 1)], [-2]),
+            _row("A:NoSelf", 2, 0, None, [_call("0x4", 1, 2)], [-2]),
+            _row("A:Moves", 2, 1, None, [], [-2]),
+            _row("A:Crash", 2, 0, None, [], []),
+            _row("A:Unknown", 2, 0, None, [], None)]
+    got = control(rows)
+    assert got["calls_checked"] == 4 and got["calls_over_bound"] == []   # self is not counted
+    rows.append(_row("A:Three", 2, 0, None, [_call("0x5", 1, 2, 3)], [-2]))
+    got = control(rows)
+    assert got["calls_over_bound"] == ["A:Three 0x5"]
+    m = got["returns"]
+    assert (m["checked"], m["mismatched"], m["never_return"], m["unknown"]) == \
+        (5, ["A:Moves moves [-2], declares -1"], ["A:Crash"], ["A:Unknown (why)"])
+
+
+def test_a_call_site_passes_what_any_path_passes():
+    b = types.SimpleNamespace(cls="A", member="B", results=0)
+    p2 = {"via": "rdx", "reg": "rdx", "param": 2, "arg": 2, "c_type": None, "conv": [], "width": 8, "through": [],
+          "set": True, "read": True}
+    p3 = dict(p2, via="r8", reg="r8", param=3, arg=3)
+    flows = [{"site": "0x10", "target": ("call", "0x20"), "rcx": None, "params": {"rdx": p2}},
+             {"site": "0x10", "target": ("call", "0x20"), "rcx": None, "params": {"rdx": p2, "r8": p3}}]
+    row = to_json(b, {"lua_args": 3, "self_arg": None, "args": {}, "flows": flows, "moved": [-3]})
+    assert len(row["flows"]) == 1 and [p["arg"] for p in row["flows"][0]["params"]] == [2, 3]
+
+
+# -- against the Steam exe ------------------------------------------------------------------------
+def _classes(table, vts):
+    """The classes list as scan_build writes it: what argflow reads of it."""
+    return [{"name": rec.name, "children": rec.children,
+             "vtable": {"status": vts[rec.name].status, "slots": [f"{s:#x}" for s in vts[rec.name].slots]}}
+            for rec in table.topo()]
+
+
+@pytest.fixture(scope="module")
+def steam_flow(steam_table, steam_vtables):
+    reader = BindingReader(steam_table)
+    raw, _ = reader.read()
+    af = ArgFlow(reader, lh.rank_helpers(b.l_fetches for b in raw), _classes(steam_table, steam_vtables))
+    by = {f"{b.cls}:{b.member}": b for b in raw}
+    rows = {}
+
+    def flow(name):
+        if name not in rows:
+            rows[name] = to_json(by[name], af.binding(by[name]))
+        return rows[name]
+    return types.SimpleNamespace(af=af, raw=raw, by=by, flow=flow, reader=reader)
+
+
+def _params(row, site):
+    f, = [f for f in row["flows"] if f["site"] == site]
+    return [(p["position"], p["arg"], p["via"], p["c_type"], p["conv"]) for p in f["params"]]
+
+
+def _status(row):
+    return {k: v["status"] for k, v in row["args"].items()}
+
+
+def test_set_visible_passes_its_bool_to_slot_0x18(steam_flow):
+    row = steam_flow.flow("GameBase:SetVisible")
+    f, = row["flows"]
+    assert (f["target"], f["rcx"]) == ({"kind": "slot", "slot": 0x18}, "self")
+    assert [(p["position"], p["arg"], p["via"], p["c_type"], p["read"]) for p in f["params"]] == \
+        [(2, 2, "rdx", "bool", True)]
+
+
+def test_floats_go_by_position(steam_flow):
+    """The j-th pop takes the top: arguments 2, 3, 4 land in xmm1, xmm2, xmm3 (a control with floats)."""
+    assert _params(steam_flow.flow("CCharacter:TeleportToPoint"), "0x1bb1996") == \
+        [(2, 2, "xmm1", "float", []), (3, 3, "xmm2", "float", []), (4, 4, "xmm3", "float", [])]
+    got = _params(steam_flow.flow("CCharacter:SetDepthOfField"), "0x1ba9b4b")
+    assert got[:3] == [(2, 2, "xmm1", "float", []), (3, 3, "r8", "bool", []), (4, 4, "xmm3", "float", [])]
+    assert [(p, a, v) for p, a, v, _c, _k in got[3:]] == [(n, n, f"[rsp+{0x20 + 8 * (n - 5):#x}]") for n in range(5, 10)]
+
+
+def test_xmm0_survives_lua_remove(steam_flow):
+    """lua_remove(L, 1) runs between the fetch and the call, and leaves xmm0 alone."""
+    row = steam_flow.flow("Math:GetRandomFloat")
+    assert _params(row, "0x56bf68") == [(1, 2, "xmm0", "float", []), (2, 3, "xmm1", "float", [])]
+
+
+def test_arguments_passed_by_reference(steam_flow):
+    f, = steam_flow.flow("System:EnableAlarm")["flows"]
+    assert [(p["position"], p["arg"], p["offset"], p["by_reference"]) for p in f["params"]] == [(2, 2, "0x8", True)]
+    flows = steam_flow.flow("ScriptAudioManager:KillConversation")["flows"]
+    assert [(p["position"], p["offset"]) for f in flows for p in f["params"]] == [(2, "0x80"), (1, "0x80")]
+
+
+def test_an_inlined_fetch_hands_on_its_object(steam_flow):
+    """The userdata's object (slot 1 of its table) is argument 1: it is `this` of the implementation."""
+    row = steam_flow.flow("CCharacter:AttachCombatProp")
+    assert row["flows"][0]["target"] == {"kind": "table", "owner": {"of": "arg", "arg": 1}, "slot": 1,
+                                         "function": None, "in_loop": False}
+    assert _params(row, "0xf7867e") == [(1, 1, "rcx", None, []), (2, 2, "rdx", "CombatProp*", []),
+                                        (3, 3, "r8", "void*", [])]
+
+
+def test_a_singleton_is_read_through_its_constructor(steam_flow):
+    got = steam_flow.af.go.resolve(0x26FF058)
+    assert (got["status"], got["constructor"], got["table"], len(got["slots"]), got["size"]) == \
+        ("resolved", 0x1198158, 0x22C0B28, 17, 0x18)
+    assert got["stores"] == [(0x117C62F, "empties it"), (0x117CFF3, "an object 0x1198158 builds")]
+    row = steam_flow.flow("AINodeAbstract:Serialize")
+    t = [f["target"] for f in row["flows"] if f["target"]["kind"] == "table"]
+    assert t == [{"kind": "table", "owner": {"of": "global", "global": "0x26ff058", "path": []}, "slot": 13,
+                  "function": "0x2f9fb4", "in_loop": False}]
+    # slot 13's implementation is read: it takes the name in rdx
+    f, = [f for f in row["flows"] if f["target"]["kind"] == "table"]
+    assert [(p["position"], p["arg"], p["via"], p["read"]) for p in f["params"]] == [(2, 2, "rdx", True)]
+    # what slot 13 returns for the name is pushed as an object
+    assert _params(row, "0x1c66285") == [(3, 2, "r8", None, [])]
+
+
+def test_a_function_reached_through_a_pointer(steam_flow):
+    """0x5D53D8 reads 0x26FFA98; no call or jump names its function, int3 padding comes before it."""
+    insn = steam_flow.af.go._decoded_at(0x5D53DB)
+    assert (insn.address - BASE, insn.mnemonic, insn.op_str) == (0x5D53D8, "mov", "rcx, qword ptr [rip + 0x212a6b9]")
+
+
+def test_an_array_of_objects(steam_flow):
+    row = steam_flow.flow("System:AdvanceDemoSequence")
+    owners = [f["target"]["owner"]["path"] for f in row["flows"]]
+    assert owners == [["0xa60", "0x0", "0x0", "0x0"], ["0xa60", "0x0", "0x0", "0x8"]]
+    assert all(f["target"]["in_loop"] and f["target"]["slot"] == 4 for f in row["flows"])
+
+
+def test_a_search_hands_on_what_it_found(steam_flow):
+    assert _params(steam_flow.flow("AISpawnManager:AddScenarioOverrideRecordPersistent"), "0xf77882") == \
+        [(2, 2, "rdx", None, ["lookup"])]
+    assert _params(steam_flow.flow("QuestSystem:MarkQuestComplete"), "0xf79d2f") == [(1, 2, "rcx", None, ["lookup"])]
+
+
+def test_what_a_branch_chose(steam_flow):
+    row = steam_flow.flow("WorldActiveTagMgr:HasTag")
+    assert row["flows"] == [{"site": "0x1b8b250", "target": {"kind": "result"}, "rcx": None,
+                             "params": [{"position": 0, "arg": 2, "via": "mov", "c_type": "bool",
+                                         "width": 4, "conv": ["chosen by a test"], "through": []}]}]
+    assert _params(steam_flow.flow("ParticleSurface:Create"), "0xf79379") == \
+        [(2, 2, "rdx", "void*", []), (6, 4, "[rsp+0x28]", "bool", ["chosen by a test"])]
+
+
+def test_a_type_check_flag_is_no_argument(steam_flow):
+    """r8d is 1 when argument 1's tag is 7 or 2; the test after it knows 1 again on the side that goes on."""
+    row = steam_flow.flow("CCharacter:TriggerBehaviorStateDispatchEvents")
+    assert _params(row, "0xf7c710") == [(1, 1, "rcx", None, ["slot value", "add 0x20"])]
+    assert row["flows"][1]["target"] == {"kind": "path", "owner": "arg1", "member": "0x26a8", "offset": "0x694"}
+
+
+def test_arithmetic_keeps_the_argument(steam_flow):
+    row = steam_flow.flow("AISpawnerAmbientSet:SetOptionalDistance")
+    assert [(f["target"]["offset"], f["params"][0]["arg"], f["params"][0]["conv"]) for f in row["flows"]] == \
+        [("0x150", 2, ["mulss itself"]), ("0x154", 3, ["mulss itself"])]
+
+
+def test_a_set_after_a_test_carries_the_argument(steam_flow):
+    """HasFortUpgrade asks 0x7d67bc about argument 2, tests the answer and pushes setne's byte."""
+    row = steam_flow.flow("Faction:HasFortUpgrade")
+    assert [(f["site"], f["target"]["kind"]) for f in row["flows"]] == [("0x7d67bc", "call"), ("0x7d67cc", "result")]
+    assert _params(row, "0x7d67cc") == [(0, 2, "mov", "bool", ["setne"])]
+
+
+def test_a_condition_selects_calls(steam_flow):
+    a = steam_flow.flow("System:EnableCombatWidget")["args"]["2"]
+    assert (a["status"], a["selects"]) == ("condition", {"jump": "0x1b8216b je", "taken": ["0x188bfa4"],
+                                                         "not_taken": ["0x437a9c"]})
+    # a search whose result nothing uses decides nothing
+    a = steam_flow.flow("NPC:DEBUG_AnimateRecoil")["args"]["2"]
+    assert (a["status"], a["selects"]["taken"], a["selects"]["not_taken"]) == ("condition", [], [])
+
+
+def test_a_deliberate_crash_never_returns(steam_flow):
+    assert steam_flow.af.se.raises(0x819104)
+    row = steam_flow.flow("System:ForceAISpawnWithName")
+    assert row["moved"] == [] and _status(row) == {"1": "receiver", "2": "discarded"}
+
+
+def test_registers_are_read_by_name(steam_flow):
+    """The guard's destructor reads rcx, not xmm0: a float left in xmm0 is not its parameter 1."""
+    row = steam_flow.flow("Faction:GetOutpostCount_PlayerFollowerOrEmpty")
+    assert [f["target"] for f in row["flows"]] == [{"kind": "call", "function": "0xf647f0"}, {"kind": "result"}]
+    assert _status(steam_flow.flow("Faction:DEBUG_AddZonePower"))["2"] == "discarded"
+    # the object push takes no r9: argument 1 left there is not passed
+    assert [f["site"] for f in steam_flow.flow("AINavMeshObstacle:Create")["flows"]] == ["0x501407", "0x501429"]
+
+
+def test_a_compare_is_no_store(steam_flow):
+    flows = steam_flow.flow("System:SetAICount")["flows"]
+    assert [(f["target"]["kind"], f["params"][0]["via"]) for f in flows] == [("call", "rcx"), ("global", "mov")]
+
+
+def test_premise_sites(steam_flow):
+    assert steam_flow.flow("ParticleSurface:Serialize")["premise"] == ["0xf7bd7e", "0xf7c0fe"]
+
+
+def test_a_jump_into_a_part_of_the_same_function(steam_flow):
+    """NPC:QueuePresentation jumps to cold code .pdata chains to its handler: a jump, not a tail call."""
+    fg = steam_flow.af.fg
+    assert 0xF7A4D3 in fg.entries and fg.local(0xF7A4D3, fg.primary(0xF7A313))
+    assert not fg.local(0x407F68, fg.primary(0xF7A313))
+
+
+def test_the_longest_block_is_read_whole(steam_flow):
+    blk = steam_flow.reader._block(0x505627)
+    assert len(blk) == 1083 and blk[-1].mnemonic in ("ret", "jmp")
+
+
+def test_every_slot_a_binding_names_receives_every_argument(steam_flow):
+    thin = thin_virtuals([BindingReader.to_json(b) for b in steam_flow.raw])
+    assert len(thin) == 57
+    for t in thin:
+        row = steam_flow.flow(f"{t['class']}:{t['member']}")
+        need = {int(k) for k, v in row["args"].items() if v["status"] not in ("self", "receiver")}
+        got = {p["arg"] for f in row["flows"] if f["target"] == {"kind": "slot", "slot": t["vslots"][0]}
+               for p in f["params"]}
+        assert need <= got, (t["member"], need - got)
+
+
+@pytest.fixture(scope="module")
+def steam_rows(steam_flow):
+    return [steam_flow.flow(f"{b.cls}:{b.member}") for b in steam_flow.raw]
+
+
+def test_every_argument_is_accounted_for(steam_rows):
+    import collections
+    assert sum(1 for r in steam_rows if r["lost"]) == 0
+    counts = collections.Counter(a["status"] for r in steam_rows for a in r["args"].values())
+    assert dict(counts) == {"self": 1085, "flows": 1447, "receiver": 493, "discarded": 220, "condition": 5,
+                            "computed": 2, "read inline": 2}
+    c = control(steam_rows)
+    assert c["calls_over_bound"] == [] and c["calls_checked"] == 1688
+    m = c["returns"]
+    assert (m["checked"], m["mismatched"], m["never_return"], len(m["unknown"])) == \
+        (1564, [], ["System:ForceAISpawnWithName"], 8)
+
+
+def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows):
+    """Every binding's arguments go the same places on GOG, at its own addresses, and the global
+    both call through resolves alike."""
+    from sdkgen.arguments import _global
+    from sdkgen.vtables import read_vtables
+    reader = BindingReader(gog_table)
+    raw, _ = reader.read()
+    gog = read_arguments(reader, raw, _classes(gog_table, read_vtables(gog_table)))
+    steam = {"bindings": steam_rows, "globals": [_global(g) for _a, g in sorted(steam_flow.af.go._got.items())]}
+    got = compare_arguments({"arguments": steam}, {"arguments": gog})
+    assert (got["bindings"], got["differ"], got["globals_agree"]) == (1573, [], True)
+    g, = gog["globals"]
+    assert (g["status"], g["slot_count"], g["size"], len(g["stores"])) == ("resolved", 17, 0x18, 2)

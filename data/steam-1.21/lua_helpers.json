@@ -47,8 +47,11 @@
   "stack": 1
  },
  "handler_control": {
-  "checked": 1538,
-  "unknown": 22,
+  "checked": 1547,
+  "unknown": 25,
+  "never_return": [
+   "System:ForceAISpawnWithName"
+  ],
   "mismatched": []
  },
  "helpers": [

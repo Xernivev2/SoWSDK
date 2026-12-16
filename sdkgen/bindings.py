@@ -43,7 +43,7 @@ from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from .classdefs import ClassTable
-from .vtables import _norm, mnemonic
+from .vtables import BLOCK_CAP, _norm, mnemonic
 
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{1,63}$")
 MIN_HELPER_SITES = 25
@@ -117,7 +117,7 @@ class BindingReader:
         if got is not None:
             return got
         out, pos = [], rva
-        while len(out) < 200:
+        while len(out) < BLOCK_CAP:
             code = self.pe.read(pos, 160)
             if not code:
                 break
@@ -177,7 +177,7 @@ class BindingReader:
             if m == "lea" and len(ops) == 2 and ops[1].type == X86_OP_MEM and ops[0].type == X86_OP_REG:
                 dst = _norm(insn.reg_name(ops[0].reg))
                 b = _norm(insn.reg_name(ops[1].mem.base)) if ops[1].mem.base else None
-                if dst in ("r8", "r9") and b in imm and ops[1].mem.index == 0:
+                if b in imm and ops[1].mem.index == 0:
                     imm[dst] = imm[b] + ops[1].mem.disp
                 else:
                     imm.pop(dst, None)
@@ -199,9 +199,10 @@ class BindingReader:
                     continue
                 if x.type == X86_OP_REG:
                     dst = _norm(insn.reg_name(x.reg))
-                    if y.type == X86_OP_IMM and dst in ("r8", "r9"):
+                    # every register: a count may reach r8d through another (mov edi, 1 ... mov r8d, edi)
+                    if y.type == X86_OP_IMM:
                         imm[dst] = y.imm
-                    elif y.type == X86_OP_REG and dst in ("r8", "r9"):
+                    elif y.type == X86_OP_REG:
                         src = _norm(insn.reg_name(y.reg))
                         if src in imm:
                             imm[dst] = imm[src]

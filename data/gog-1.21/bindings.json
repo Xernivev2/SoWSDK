@@ -9849,7 +9849,7 @@
    "class": "CCharacter",
    "member": "PreventFactionMemberDeath",
    "handler": "0xf9c400",
-   "lua_args": null,
+   "lua_args": 1,
    "lua_results": 0,
    "handler_returns": [
     0
@@ -16357,7 +16357,7 @@
    "class": "CombatTrapPlacement",
    "member": "RemoveTrapInstance",
    "handler": "0xf9d4f0",
-   "lua_args": null,
+   "lua_args": 1,
    "lua_results": 0,
    "handler_returns": [
     0
@@ -20017,8 +20017,8 @@
    "class": "FortAssaultMgr",
    "member": "GetEnabled",
    "handler": "0x79fdc4",
-   "lua_args": null,
-   "lua_results": null,
+   "lua_args": 1,
+   "lua_results": 1,
    "handler_returns": [
     -1
    ],
@@ -31006,8 +31006,8 @@
    "class": "ParticleSurface",
    "member": "Cast",
    "handler": "0xf9aa90",
-   "lua_args": null,
-   "lua_results": null,
+   "lua_args": 2,
+   "lua_results": 1,
    "handler_returns": [
     -1
    ],
@@ -31030,8 +31030,8 @@
    "class": "ParticleSurface",
    "member": "Create",
    "handler": "0xf9acc0",
-   "lua_args": null,
-   "lua_results": null,
+   "lua_args": 4,
+   "lua_results": 1,
    "handler_returns": [
     -1
    ],
@@ -31080,8 +31080,8 @@
    "class": "ParticleSurface",
    "member": "Serialize",
    "handler": "0xf9dca0",
-   "lua_args": null,
-   "lua_results": null,
+   "lua_args": 2,
+   "lua_results": 1,
    "handler_returns": [
     -1
    ],
@@ -38133,8 +38133,8 @@
    "class": "QuestSystem",
    "member": "IsAnyCheckpointSet",
    "handler": "0x1baa2b8",
-   "lua_args": null,
-   "lua_results": null,
+   "lua_args": 1,
+   "lua_results": 1,
    "handler_returns": [
     -1
    ],
@@ -41983,7 +41983,7 @@
    "class": "System",
    "member": "DestroyBadAI",
    "handler": "0x1b9fb98",
-   "lua_args": null,
+   "lua_args": 1,
    "lua_results": 0,
    "handler_returns": [
     0
@@ -42465,8 +42465,8 @@
    "class": "System",
    "member": "HasRandomIntelToGive",
    "handler": "0x1ba94e0",
-   "lua_args": null,
-   "lua_results": null,
+   "lua_args": 1,
+   "lua_results": 1,
    "handler_returns": [
     -1
    ],
@@ -42551,8 +42551,8 @@
    "class": "System",
    "member": "IsAnyFullScreenVideoPlaying",
    "handler": "0x1baa344",
-   "lua_args": null,
-   "lua_results": null,
+   "lua_args": 1,
+   "lua_results": 1,
    "handler_returns": [
     -1
    ],
@@ -42570,8 +42570,8 @@
    "class": "System",
    "member": "IsDayTime",
    "handler": "0x7d0600",
-   "lua_args": null,
-   "lua_results": null,
+   "lua_args": 1,
+   "lua_results": 1,
    "handler_returns": [
     -1
    ],
@@ -42609,8 +42609,8 @@
    "class": "System",
    "member": "IsRetreatingEnabled",
    "handler": "0x1bab758",
-   "lua_args": null,
-   "lua_results": null,
+   "lua_args": 1,
+   "lua_results": 1,
    "handler_returns": [
     -1
    ],
@@ -42882,7 +42882,7 @@
    "class": "System",
    "member": "RemoveBadAI",
    "handler": "0x1bc1134",
-   "lua_args": null,
+   "lua_args": 1,
    "lua_results": 0,
    "handler_returns": [
     0

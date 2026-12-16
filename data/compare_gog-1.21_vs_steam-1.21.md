@@ -19,5 +19,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Bindings only in steam-1.21 | 0  |
 | Bindings that decode differently (self, slots, fields, paths, argument counts) | 0 of 1573  |
 | Lua helper calls classified differently, paired by handler | 0 of 1573 handlers (3670 calls)  |
+| Bindings whose arguments go elsewhere (status, fetch, targets, parameters) | 0 of 1573  |
+| Globals called through, resolved alike (status, slots, size, stores) | yes |
 
 Overall: AGREE
