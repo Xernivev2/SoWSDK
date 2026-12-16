@@ -19,7 +19,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 362 passing (96 read the Steam exe and 12 the GOG exe, so CI skips them); 363 / 363 mutants killed |
+| Tests | 367 passing (96 read the Steam exe and 12 the GOG exe, so CI skips them); 370 / 370 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -383,7 +383,13 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
       found the cause elsewhere and decided all 8: see the correction below.)
     - The one call in a loop over an array of objects (AdvanceDemoSequence: slot 4 of each
       element) names the owners its first two passes read, marked `in_loop` (the first pass's
-      only, since item 1.4: see the correction below).
+      only, since item 1.4: see the correction below). CLOSED 2026-12-16: where a place is
+      reached again over a backward jump with one register holding the same global path moved by
+      a constant (the loop's cursor, `add rbx, 8`), the walk takes the loop once more with it at
+      every element ("8i"), and the flow through every element covers the first pass's at the
+      same site: AdvanceDemoSequence calls slot 4 of `[[[[*0x26FFA98 + 0xA60] + 0] + 0] + 8i]`,
+      each element of the array the container at `+0xA60` holds. What class the elements are is
+      item 3.4's (pointee types).
     - A global's object is read through its constructor only when every store into the global
       is understood; one is called through with arguments, and it is. Of the other 12 globals the
       bindings store into or search through (Steam), 9 cache a database record found by name
@@ -628,6 +634,11 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     besides the arguments; the trigger getters leave `r8 = 0` (for the null path's push) and no
     implementation reads it; the spawn areas pass their constant. The implementations' reads are
     kept for every slot a binding may name (42 slots, 462 functions, 3 that cannot be read).
+    CLOSED 2026-12-16: the three (SetVisible's NPC, CPlayerObj and CWorldUI implementations) were
+    cut off at 3,000 instructions, the walk taking each set of written registers apart. It now
+    takes each block with what every path into it has written (the same reads, each block at
+    most ten times), and reads all 462; three handlers' calls of them now read a parameter they
+    marked not known.
   - Steam and GOG were compiled differently in places (GOG's `0x1AD41A8` calls a helper its Steam
     twin `0x1AB32AC` inlines), so the conservative read sets of the functions in 29 table entries
     differ between the builds. They are compared by what they decide: the signatures agree.

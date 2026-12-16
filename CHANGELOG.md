@@ -206,6 +206,18 @@ Checks and tooling:
 - The mutation check's 363 mutants moved to `tools/mutants/`, one module per part of the roadmap,
   in the same order (the runner was near the 1,500-line limit; it is 150 lines now). A new rule's
   mutant goes into its part's module.
+- Every implementation of a named slot is read whole (462 of 462; three SetVisible
+  implementations were cut off): the parameter-reads walk takes each block with what every path
+  into it has written, not one walk per set of written registers. Three handlers' calls of them
+  now read a parameter they marked not known (CCharacter:RegenResource, CombatProp:ApplyCombatState
+  and SetHiddenIgnoreWorldModel). 1 new mutant: 364 in all.
+- A call in a loop over an array names every element (roadmap 1.3's limit): where the loop's
+  cursor comes back over a backward jump moved by a constant, the walk takes the loop once more
+  with it at every element, "8i" in the owner's path, and that flow covers the first pass's.
+  System:AdvanceDemoSequence calls slot 4 of `[[[[*0x26FFA98 + 0xA60] + 0] + 0] + 8i]`. 6 new
+  mutants: 370 in all.
+- A test holds every mutant's text to occurring exactly once in its file (and its label to being
+  its own): a rule's code that moved fails the tests at once, not an hour into the mutation run.
 
 ## 0.1.0 (2026-12-14)
 

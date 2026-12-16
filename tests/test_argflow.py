@@ -36,6 +36,16 @@ TEARDOWN, LOOPED, SETTER, ALLOC, CTOR, JUMPS, PART, MEET, LONG = (0x1000, 0x1100
                                                                   0x1500, 0x1600, 0x2000)
 CTOR2 = 0x1320
 FWD, HANDS = 0x1800, 0x1810                     # a callee that hands its parameters to a pointer
+DIAMONDS = 0x1900                               # eight branches in a row, then a read: 256 combinations
+
+
+def _diamonds():
+    """test r10d, r10d; je over one write: eight times, each writing another parameter register (edx,
+    r8d, r9d, ecx, xmm0-3); then eighty nops, mov eax, edx; ret. rdx is read unwritten on the paths
+    that jumped over its write."""
+    writes = ["ba01000000", "41b801000000", "41b901000000", "b901000000", "0f57c0", "0f57c9", "0f57d2", "0f57db"]
+    code = b"".join(H("4585d2") + bytes([0x74, len(H(w))]) + H(w) for w in writes)
+    return code + H("90" * 80 + "89d0" + "c3")
 # one global per way globalobj refuses to name what a global holds
 UNCONF, LEA, INC, ZERO, TWO_A, TWO_B, ONE, PTRFN = 0x1700, 0x1720, 0x1730, 0x1740, 0x1760, 0x1780, 0x17A0, 0x17C0
 G_UNC, G_LEA, G_INC, G_ZERO, G_TWO, G_ONE, G_DATA, G_PTR = (0x5100, 0x5108, 0x5110, 0x5118, 0x5120, 0x5128,
@@ -78,6 +88,7 @@ def _functions():
         FWD: H("488b01" "ff5008" "c3"),
         # writes edx, then jumps to FWD: hands on what FWD does, but rdx is its own
         HANDS: H("ba01000000") + rel(H("e9"), HANDS + 5, FWD),
+        DIAMONDS: _diamonds(),
     }
 
 
@@ -89,6 +100,7 @@ class _PE:
             (MEET, 0x1614, MEET), (CTOR2, 0x1321, CTOR2), (UNCONF, 0x1709, UNCONF), (LEA, 0x1728, LEA),
             (INC, 0x1738, INC), (ZERO, 0x174A, ZERO), (TWO_A, 0x177A, TWO_A), (TWO_B, 0x179A, TWO_B),
             (ONE, 0x17BA, ONE), (FWD, 0x1807, FWD), (HANDS, 0x181A, HANDS),
+            (DIAMONDS, DIAMONDS + len(_diamonds()), DIAMONDS),
             (LONG, LONG + 2 * BLOCK_CAP + 1, LONG)]
 
     def __init__(self, funcs):
@@ -155,6 +167,9 @@ def synthetic():
     assert text(TWO_B, 0x1A)[3] == f"0x178d call {BASE + CTOR2:#x}"
     assert text(FWD, 7) == ["0x1800 mov rax, qword ptr [rcx]", "0x1803 call qword ptr [rax + 8]", "0x1806 ret"]
     assert text(HANDS, 10) == ["0x1810 mov edx, 1", f"0x1815 jmp {BASE + FWD:#x}"]
+    assert text(DIAMONDS, 0x10) == ["0x1900 test r10d, r10d", f"0x1903 je {BASE + 0x190A:#x}", "0x1905 mov edx, 1",
+                                    "0x190a test r10d, r10d", f"0x190d je {BASE + 0x1915:#x}"]
+    assert text(DIAMONDS + len(_diamonds()) - 3, 3) == ["0x199a mov eax, edx", "0x199c ret"]
     ns = types.SimpleNamespace(pe=pe, md=md, _blocks={}, entries=set(funcs) - {PTRFN})
     ns._block = types.MethodType(BindingReader._block, ns)
     return ns
@@ -214,6 +229,18 @@ def test_what_a_store_stores(synthetic):
     assert "r15" not in go.values_before(MEET, [0x160C])[0x160C]
 
 
+def test_branches_in_a_row_are_read_once(synthetic):
+    """Eight branches in a row, each writing another parameter register or not, make 256 sets of
+    registers written by the end: param_reads walks each block with what every path into it has
+    written, so it reads the function whole (rdx is read unwritten on some path) in under 1,000
+    instructions. One walk per set would read 256 times the 82-instruction tail, past the
+    20,000-instruction budget (the walk gave up at 3,000 before, on three SetVisible's)."""
+    af = ArgFlow.__new__(ArgFlow)
+    af.r, af.base, af.fg, af._reads, af._fwd = synthetic, BASE, FlowGraph(synthetic), {}, {}
+    assert af.param_reads(DIAMONDS) == frozenset({"rdx"})
+    assert af.forwarded(DIAMONDS) == frozenset()
+
+
 def test_what_a_callee_only_hands_on(synthetic):
     """A call through a pointer may read any register its caller has not written, so param_reads
     counts them; forwarded() keeps apart those the function never reads itself."""
@@ -229,6 +256,48 @@ def test_what_a_callee_only_hands_on(synthetic):
 # -- without an exe: the rules on states -------------------------------------------------------
 def _af():
     return ArgFlow.__new__(ArgFlow)          # join, moved, place and describe read no image
+
+
+def test_a_loops_cursor_is_every_element():
+    """A loop's cursor (roadmap 1.3's limit): the one register holding the same global path at a
+    place's first arrival and at a later one that came back over a backward jump, moved by a
+    constant, stands for every element: "8i" (from displacement 0, 8 bytes a pass), "0x10+8i"
+    from 0x10. Two branches meeting (no backward jump), two such registers, a register that holds
+    another path, or one that holds no path decide nothing."""
+    at = ("gp", 0x26FFA98, (0xA60, 0, 0), 0)
+    first, again = {"rbx": at, "rsi": ("arg", 2)}, {"rbx": at[:3] + (8,), "rsi": ("arg", 2)}
+    assert ArgFlow.stride(first, again, True) == {"rbx": at[:3] + ("8i",), "rsi": ("arg", 2)}
+    assert ArgFlow.stride(first, again, False) is None                                # an if and an else meeting
+    assert ArgFlow.stride({"rbx": at[:3] + (0x10,)}, {"rbx": at[:3] + (0x18,)}, True)["rbx"][3] == "0x10+8i"
+    assert ArgFlow.stride({"rbx": at[:3] + (0x18,)}, {"rbx": at[:3] + (0x10,)}, True)["rbx"][3] == "0x18-8i"
+    assert ArgFlow.stride(dict(first, rdi=at), dict(again, rdi=at[:3] + (4,)), True) is None   # two cursors
+    assert ArgFlow.stride(first, {"rbx": ("gp", 0x26FFA98, (0xA60, 8), 0)}, True) is None    # another path
+    assert ArgFlow.stride(first, {"rbx": ("imm", 8)}, True) is None and ArgFlow.stride(first, first, True) is None
+
+
+def test_every_element_covers_the_first():
+    """The flow through every element of a loop's array (an element index in its owner's path)
+    covers the flow its first pass reads at the same site, whose parameters join it; another
+    site's, a call outside a loop and another slot are kept."""
+    from sdkgen.arguments import every_element
+
+    def flow(site, path, slot=4, in_loop=True, params=()):
+        return {"site": site, "params": list(params), "rcx": None,
+                "target": {"kind": "table", "owner": {"of": "global", "global": "0x26ffa98", "path": path},
+                           "slot": slot, "function": None, "in_loop": in_loop}}
+    p1, p2 = {"position": 2, "arg": 1}, {"position": 3, "arg": 2}
+    general = flow("0x10", ["0xa60", "0x0", "0x0", "8i"], params=[p1])
+    first = flow("0x10", ["0xa60", "0x0", "0x0", "0x0"], params=[p1, p2])
+    got = every_element([first, general])
+    assert got == [general] and general["params"] == [p1, p2]
+    for other in (flow("0x20", ["0xa60", "0x0", "0x0", "0x0"]), flow("0x10", ["0xa60", "0x0", "0x0", "0x8"]),
+                  flow("0x10", ["0xa60", "0x0", "0x0", "0x0"], slot=5),
+                  flow("0x10", ["0xa60", "0x0", "0x0", "0x0"], in_loop=False)):
+        assert other in every_element([other, flow("0x10", ["0xa60", "0x0", "0x0", "8i"])]), other
+    for base, index in (("0x10", "0x10+8i"), ("0x18", "0x18-8i"), ("0x0", "-8i")):
+        assert every_element([flow("0x10", ["0xa60", base]), flow("0x10", ["0xa60", index])]) == \
+            [flow("0x10", ["0xa60", index])], index
+    assert len(every_element([flow("0x10", ["0xa60", "0x8"]), flow("0x10", ["0xa60", "0x10+8i"])])) == 2
 
 
 def test_a_call_given_the_lua_state():
@@ -496,11 +565,12 @@ def test_a_function_reached_through_a_pointer(steam_flow):
 
 
 def test_an_array_of_objects(steam_flow):
-    """Slot 4 of each element: the loop is walked once, since nothing it holds differs on the way
-    back (the call through the element's table leaves no volatile register to tell them apart)."""
+    """Slot 4 of each element (roadmap 1.3's limit): the loop's cursor (rbx, [[[*0x26FFA98 + 0xA60]
+    + 0] + 0], the array's first element) comes back 8 bytes on, so the walk takes the loop once
+    more with it at every element: [cursor + 8i], which covers the first pass's [cursor + 0]."""
     row = steam_flow.flow("System:AdvanceDemoSequence")
     owners = [f["target"]["owner"]["path"] for f in row["flows"]]
-    assert owners == [["0xa60", "0x0", "0x0", "0x0"]]
+    assert owners == [["0xa60", "0x0", "0x0", "8i"]]
     assert all(f["target"]["in_loop"] and f["target"]["slot"] == 4 for f in row["flows"])
 
 

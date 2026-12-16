@@ -208,7 +208,15 @@
     "xmm2",
     "xmm3"
    ],
-   "0x10af28": null,
+   "0x10af28": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
    "0x10c5d0": [
     "rcx",
     "rdx",
@@ -597,7 +605,15 @@
     "xmm2",
     "xmm3"
    ],
-   "0x629200": null,
+   "0x629200": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
    "0x6293e8": [
     "rcx",
     "rdx"
@@ -1135,7 +1151,16 @@
     "rcx",
     "xmm1"
    ],
-   "0x19bffac": null,
+   "0x19bffac": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
    "0x19bfffc": [
     "rdx"
    ],
@@ -40961,7 +40986,7 @@
        "conv": [],
        "through": [],
        "set": true,
-       "read": null
+       "read": true
       }
      ]
     }
@@ -54443,7 +54468,7 @@
        "conv": [],
        "through": [],
        "set": true,
-       "read": null
+       "read": true
       }
      ]
     }
@@ -55082,7 +55107,7 @@
        "conv": [],
        "through": [],
        "set": true,
-       "read": null
+       "read": true
       }
      ]
     }
@@ -126475,7 +126500,7 @@
         "0xa60",
         "0x0",
         "0x0",
-        "0x0"
+        "8i"
        ]
       },
       "slot": 4,

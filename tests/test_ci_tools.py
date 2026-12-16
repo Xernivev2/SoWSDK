@@ -130,6 +130,18 @@ def test_mutation_junit_counts(tmp_path):
     assert mutation.junit_counts(str(tmp_path / "missing.xml"))["passed"] == 0
 
 
+def test_mutation_every_anchor_matches_once():
+    """Every mutant's text occurs exactly once in its file, and its replacement changes it: a rule's
+    code that moved breaks here at once, not an hour into the mutation run (which stops at it)."""
+    labels = [m[0] for m in mutation.MUTANTS]
+    assert len(labels) == len(set(labels)), "two mutants share a label"
+    for label, rel, old, new, *_rest in mutation.MUTANTS:
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+            text = f.read()
+        assert text.count(old) == 1, f"{label}: its text occurs {text.count(old)} times in {rel}"
+        assert old != new, f"{label}: the replacement changes nothing"
+
+
 def test_mutation_every_needs_names_a_known_build():
     from sdkgen.builds import KNOWN
     assert all(m[6] is None or m[6] in KNOWN for m in mutation.MUTANTS)

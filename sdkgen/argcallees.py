@@ -5,7 +5,7 @@ slot may hold."""
 
 from __future__ import annotations
 
-from typing import Dict, Optional
+from typing import Dict, Optional, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
@@ -14,6 +14,12 @@ from .argvalues import INT, MOVES, PARAM_REGS, VOLATILE, ZEROING, reg_size
 from .bindings import L_STATE
 from .luastack import DEPTH
 from .vtables import _norm, mnemonic
+
+# instructions param_reads reads in one function at most. Its walk takes a block again only when
+# fewer of the registers it tracks (the eight parameter registers, and rax after a call) are
+# written on every path into it: at most ten times, so a function of up to 2,000 instructions is
+# read whole.
+READS_BUDGET = 20000
 
 
 class Callees:
@@ -24,7 +30,12 @@ class Callees:
         """What fn reads before writing it: the parameter registers (rcx, rdx, r8, r9, xmm0-3) by
         name, the stack parameters by position (5, 6, ...); a call or tail jump passes on its
         callee's. None when fn cannot be read. The registers it only hands to a call through a
-        pointer (unwritten there) are among them, and also kept apart: forwarded()."""
+        pointer (unwritten there) are among them, and also kept apart: forwarded().
+
+        A register is read before it is written on some path exactly when it is read where not
+        every path into that point has written it: each block is walked with the registers every
+        path into it has written (their intersection), again only when that shrinks, so branches
+        one after another cost one pass each, not one per combination."""
         key = (fn, depth)
         if key in self._reads:
             return self._reads[key]
@@ -32,12 +43,16 @@ class Callees:
         base = self.base
         reads, fwd = set(), set()
         work = [(fn, frozenset(), 0)]
-        seen, n = set(), 0
-        while work and n < 3000:
+        every: Dict[Tuple[int, int], frozenset] = {}   # (block, rsp) -> written on every path into it
+        n = 0
+        while work and n < READS_BUDGET:
             pos, written, rsp = work.pop()
-            if (pos, written, rsp) in seen:
-                continue
-            seen.add((pos, written, rsp))
+            have = every.get((pos, rsp))
+            if have is not None:
+                if have <= written:
+                    continue                            # no path brings a register unwritten that others wrote
+                written = have & written
+            every[(pos, rsp)] = written
             blk = self.r._block(pos)
             if not blk:
                 self._reads[key] = None

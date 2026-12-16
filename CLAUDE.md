@@ -73,7 +73,9 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   handler, with the Lua stack slot by slot; parameters are read by register (`rcx` and `xmm0`
   are both position 1); a call through a table names its owner, and a global's object is read
   through the constructor every store into it uses (`sdkgen/globalobj.py`); control flow, cold
-  parts and junk after jumps included, comes from `sdkgen/flowgraph.py`.
+  parts and junk after jumps included, comes from `sdkgen/flowgraph.py`. A loop's cursor that comes
+  back over a backward jump, moved by a constant, stands for every element ("8i" in a global's
+  path).
 - Registers across calls (`clobbers` in `sdkgen/argcallees.py`): MSVC keeps a volatile register
   across a call only when the callee leaves it, and whole-program optimization lets a caller rely
   on that (`mov rcx, r11` after two calls). The walk drops a register only where the callee is

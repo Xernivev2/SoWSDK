@@ -15,5 +15,7 @@ from .tables import MUTANTS as _tables
 from .limits14 import MUTANTS as _limits14
 from .bases import MUTANTS as _bases
 from .both_sides import MUTANTS as _both_sides
+from .limits import MUTANTS as _limits
 
-MUTANTS = _core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
+MUTANTS = (_core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
+           + _limits)

@@ -62,7 +62,10 @@ WHERE AN ARGUMENT GOES (a "flow"):
   through every implementation in the class's and its subclasses' tables), a global's object or
   one along its path (read through its constructor's table when globalobj resolves the global),
   an object in a field of self, an argument's object or one in a field of it. `in_loop` marks a
-  call that runs again: its owner is the one the first pass reads.
+  call that runs again. Where the loop's cursor comes back over a backward jump, moved by a
+  constant (`add rbx, 8`), the walk takes the loop once more with the cursor at every element
+  ("8i" in the owner's path), which covers the first pass's owner; otherwise the owner is the one
+  the first pass reads.
 - a field: [self + off], [[self + a] + b], a global's path, [argument + off], [[argument + a] + b].
 - the result: a store into a new Lua slot (an inlined push).
 
@@ -88,7 +91,7 @@ touches the Lua state (the engine's Lua is linked into the exe).
 from __future__ import annotations
 
 import collections
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
@@ -703,16 +706,33 @@ class ArgFlow(Values, Callees):
         work = [(fn, dict(st0))]
         seen: Dict[Tuple, List[Dict]] = {}
         walked: Dict[Tuple, set] = {}
+        firsts: Dict[Tuple, Dict] = {}                 # (place, Lua stack) -> its first arrival
+        strided: Set[Tuple] = set()                    # those a loop's cursor was walked again at
         finals, n = set(), 0
         joins = self.fg.targets(fn)
         primary = self.fg.primary(fn)
         while work and n < MAX_INSNS:
             start, st = work.pop()
+            back = st.pop("_back", False)              # came here over a backward jump: a loop's edge
+            # a loop's cursor: compared with the place's first arrival on the same Lua stack (what
+            # else holds an argument may differ: a call in the loop leaves one in rax), the loop is
+            # walked once more at every element
+            place = (start, st.get("_stk"))
+            every = None if place in strided or place not in firsts else self.stride(firsts[place], st, back)
+            firsts.setdefault(place, dict(st))
+            if every is not None:
+                strided.add(place)
+                st = every
             key = (start, st.get("_stk"),
                    tuple(sorted((str(k2), v[1]) for k2, v in st.items() if is_arg(v))))
             held = tuple(sorted((r, st[r]) for r in REGISTERS if is_ret(st.get(r)) and st[r][1][0] not in FIELDS)) + \
-                tuple(sorted(str(k[1]) for k in st if isinstance(k, tuple) and k[0] == "live"))   # what is written
-            if key in seen:
+                tuple(sorted(str(k[1]) for k in st if isinstance(k, tuple) and k[0] == "live")) + \
+                tuple(sorted(r for r in REGISTERS if st.get(r) and st[r][0] == "gp" and isinstance(st[r][3], str)))
+            # (what is written, and a loop's cursor at every element: that pass goes on through the loop)
+            if every is not None:
+                seen.setdefault(key, [dict(st)])
+                walked.setdefault(key, set()).add(held)
+            elif key in seen:
                 if any(self.join(old, st, start, work) for old in seen[key]):
                     continue
                 if len(seen[key]) < MAX_ARRIVALS:
@@ -747,7 +767,7 @@ class ArgFlow(Values, Callees):
                 if m in ("call", "jmp"):
                     t = ops[0].imm - base if ops and ops[0].type == X86_OP_IMM else None
                     if m == "jmp" and t is not None and self.fg.local(t, primary):
-                        work.append((t, dict(st)))
+                        work.append((t, dict(st, _back=True) if t <= a else dict(st)))
                         break
                     if t is not None and self.ends(t):
                         break                           # it never returns: the path ends here
@@ -770,6 +790,8 @@ class ArgFlow(Values, Callees):
                         if taken is None:
                             s2["_hist"] = hist + ((a, side, k),)   # where this path split from the other
                         s2.pop("_found", None)
+                        if side == 1 and to <= a:
+                            s2["_back"] = True                     # a backward branch: a loop's edge
                         if key and (m, side) in (("je", 1), ("jne", 0)):
                             s2["_found"] = key                     # the search found its key
                         if phi and m in ("je", "jne"):

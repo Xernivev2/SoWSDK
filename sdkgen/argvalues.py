@@ -266,6 +266,29 @@ class Values:
         return pend + d if isinstance(pend, int) else (f"{pend}+{d:#x}" if d else pend)
 
     @staticmethod
+    def stride(first, again, back: bool):
+        """A loop's cursor (roadmap 1.3's limit): the one register that holds the same global path
+        at a place's first arrival and at a later one that came back over a backward jump (`back`:
+        a loop's edge; two branches meeting with two displacements are no loop), moved there by a
+        constant. The later arrival with that register at every element: "8i" when it started at
+        the path's own displacement 0 and moves 8 bytes a pass ("0x10+8i" from 0x10, "0x18-8i"
+        moving back). None when no register, or more than one, moved so."""
+        if not back:
+            return None
+        moved = []
+        for r in REGISTERS:
+            a, b = first.get(r), again.get(r)
+            if a and b and a[0] == b[0] == "gp" and a[1:3] == b[1:3] and isinstance(a[3], int) \
+                    and isinstance(b[3], int) and a[3] != b[3]:
+                moved.append((r, a[3], b[3] - a[3]))
+        if len(moved) != 1:
+            return None
+        r, p0, d = moved[0]
+        out = dict(again)
+        out[r] = ("gp", again[r][1], again[r][2], f"{d}i" if p0 == 0 else f"{p0:#x}{d:+d}i")
+        return out
+
+    @staticmethod
     def moved(stk, k):
         """The stack after a top move of k slots (None: unknown, or arguments it would take)."""
         if stk is None or k is None:

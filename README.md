@@ -135,7 +135,7 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,058 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** Three hundred and sixty-three deliberate bugs, one per rule; the tests must catch
+- **Mutation check.** Three hundred and seventy deliberate bugs, one per rule; the tests must catch
   all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
@@ -164,8 +164,9 @@ docs/          lua-internals.md: the engine's Lua taken apart, with both builds'
 
 The plan for each is in [ROADMAP.md](ROADMAP.md).
 
-- Signatures: only the 56 named slots have them; 41 of them lack a proven return type (no binding
-  uses the result) and 2 a proven parameter type (roadmap 1.5's limits).
+- Signatures: only the 56 named slots have them; 40 of them lack a proven return type: no binding
+  uses the result, and their implementations' own code does not settle it (roadmap item 3.4 reads
+  the objects their calls go through).
 - No constructor or destructor stores a table for 7 abstract classes (inlined into a child's, a
   store that nothing reads before the next one is dropped by the compiler), and one class,
   CinematicMaterialController, is built on a C++ base no ClassDef record names. Below them, 294

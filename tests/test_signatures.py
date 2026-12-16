@@ -116,6 +116,14 @@ def test_the_implementations_of_a_slot():
     assert signatures.implementations(tree, "Abs", 1) == ["0x31"]
 
 
+def test_a_function_that_cannot_be_read():
+    """The reads of a slot's functions (arguments.reads_of): a function param_reads cannot read keeps
+    null, which a signature takes as maybe reading anything; it is not reading nothing."""
+    from sdkgen.arguments import reads_of
+    af = types.SimpleNamespace(param_reads=lambda f: None if f == 0x31 else frozenset({"rcx", "rdx", 5}))
+    assert reads_of(af, list(_classes().values()), [1]) == {"0x11": [5, "rcx", "rdx"], "0x31": None}
+
+
 def test_what_a_call_through_this_reaches():
     """Inside a function, `this` is an object whose table holds it, or one of a C++ class below
     such a class (an override calling it by name): a call through this's table reaches that slot of
@@ -484,6 +492,11 @@ def test_what_each_slot_function_reads(steam_flow):
     classes = argflow_classes(steam_flow.reader.table, read_vtables(steam_flow.reader.table))
     got = slot_reads(steam_flow.af, steam_flow.raw, classes)
     fn = got["functions"]
-    assert (len(got["slots"]), len(fn), sum(1 for v in fn.values() if v is None)) == (42, 462, 3)
+    assert (len(got["slots"]), len(fn), sum(1 for v in fn.values() if v is None)) == (42, 462, 0)
+    # the three SetVisible implementations the walk once gave up on (3,000 instructions, one walk
+    # per set of written registers), read whole: they hand most registers to calls through pointers
+    assert fn["0x10af28"] == ["r9", "rcx", "rdx", "xmm0", "xmm1", "xmm2", "xmm3"]          # NPC's
+    assert fn["0x19bffac"] == ["r8", "r9", "rcx", "rdx", "xmm0", "xmm1", "xmm2", "xmm3"]   # CPlayerObj's
+    assert fn["0x629200"] == ["r8", "r9", "rcx", "rdx", "xmm1", "xmm2", "xmm3"]           # the CWorldUI classes'
     npc = {c["name"]: c for c in classes}["NPC"]["vtable"]["slots"]
     assert fn[npc[0x6A]] == ["r8", "rcx", "rdx"]        # NPC's SetSpawnArea tests r8b

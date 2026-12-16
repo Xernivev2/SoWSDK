@@ -16,6 +16,7 @@ it is not).
 from __future__ import annotations
 
 import collections
+import re
 from typing import Dict, List, Optional, Tuple
 
 from . import luahelpers as lh
@@ -65,7 +66,7 @@ def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None, extra=None) ->
                      "value": returns.value_json(x["value"])}
                 if q not in live:
                     live.append(q)
-    flows = list(merged.values())
+    flows = every_element(list(merged.values()))
     for row in flows:
         row["params"].sort(key=lambda p: (p["position"], p.get("offset") or "", p["arg"], repr(p)))
     flows.sort(key=lambda r: (int(r["site"], 16), repr(r["target"])))
@@ -90,6 +91,39 @@ def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None, extra=None) ->
             "returns": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, extra=extra),
             "fields": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, fields=True),
             "premise": got.get("premise", []), "lost": got.get("lost", [])}
+
+
+def _element_of(general: Dict, first: Dict) -> bool:
+    """`general` is the same call through a table at every element of an array (an element index in
+    its owner's path, "8i" or "0x10+8i") and `first` the one its first pass reads (that index's
+    base displacement there)."""
+    a, b = general["target"], first["target"]
+    if a.get("kind") != "table" or b.get("kind") != "table" or not b.get("in_loop") \
+            or {k: v for k, v in a.items() if k != "owner"} != {k: v for k, v in b.items() if k != "owner"}:
+        return False
+    oa, ob = a["owner"], b["owner"]
+    if oa.get("of") != "global" or ob.get("of") != "global" or oa["global"] != ob["global"] \
+            or len(oa["path"]) != len(ob["path"]):
+        return False
+    diff = [(x, y) for x, y in zip(oa["path"], ob["path"]) if x != y]
+    index = re.fullmatch(r"(0x[0-9a-f]+)?[+-]?\d+i", diff[0][0]) if len(diff) == 1 else None
+    return index is not None and diff[0][1] == (index.group(1) or "0x0")
+
+
+def every_element(flows: List[Dict]) -> List[Dict]:
+    """A call in a loop over an array is walked at the first element, then at every element (the
+    walk's stride, roadmap 1.3's limit): the flow through every element covers the first's, whose
+    parameters join it."""
+    out = []
+    for f in flows:
+        cover = next((g for g in flows if g is not f and g["site"] == f["site"] and _element_of(g, f)), None)
+        if cover is None:
+            out.append(f)
+            continue
+        for q in f["params"]:
+            if q not in cover["params"]:
+                cover["params"].append(q)
+    return out
 
 
 def type_names(af: ArgFlow) -> Dict[int, str]:
@@ -162,6 +196,13 @@ def slot_reads(af: ArgFlow, raw_bindings, classes: List[Dict]) -> Dict:
     every register it has not written (null: the function cannot be read). For every table and
     every slot a binding calls and nothing else (derive.thin_virtuals)."""
     slots = sorted({b["vslots"][0] for b in thin_virtuals([BindingReader.to_json(x) for x in raw_bindings])})
+    return {"slots": slots, "functions": reads_of(af, classes, slots)}
+
+
+def reads_of(af: ArgFlow, classes: List[Dict], slots: List[int]) -> Dict[str, Optional[List]]:
+    """What each function in those slots of the classes' tables may read (af.param_reads), sorted;
+    null when the function cannot be read: what it reads is then not known, which is not reading
+    nothing."""
     funcs: Dict[int, Optional[List]] = {}
     for c in classes:
         vt = c.get("vtable") or {}
@@ -173,7 +214,7 @@ def slot_reads(af: ArgFlow, raw_bindings, classes: List[Dict]) -> Dict:
                 if f not in funcs:
                     got = af.param_reads(f)
                     funcs[f] = None if got is None else sorted(got, key=str)
-    return {"slots": slots, "functions": {f"{f:#x}": funcs[f] for f in sorted(funcs)}}
+    return {f"{f:#x}": funcs[f] for f in sorted(funcs)}
 
 
 SLOT_PARAMS = ("rdx", "r8", "r9", "xmm1", "xmm2", "xmm3")      # positions 2 to 4 (rcx is this)
