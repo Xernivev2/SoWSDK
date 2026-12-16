@@ -423,6 +423,79 @@ def derive(x: Exe) -> Dict[str, List[int]]:
     runner = rows["protected runner"][0]
     x.find(runner, r"inc dword ptr \[rcx \+ 0x90\]", r"call (r\w+)", r"dec dword ptr \[\w+ \+ 0x90\]", gap=6)
     d["protected runner"] = [runner]
+    d.update(_metatables(x, getfield, pushstring, alloc))
+    return d
+
+
+def _key_targets(x: Exe, text: str) -> Dict[int, List[int]]:
+    """call target (through thunks) -> the functions that call it right after `lea r8, [rip + text]`."""
+    want = text.encode() + b"\0"
+    keys = set()
+    for s in x.pe.sections:
+        data = x.pe.read(s.rva, s.vsize) or b""
+        i = data.find(b"\0" + want)
+        while i >= 0:
+            keys.add(s.rva + i + 1)
+            i = data.find(b"\0" + want, i + 1)
+    out: Dict[int, List[int]] = {}
+    for rva, raw in _code(x):
+        for m in re.finditer(rb"\x4c\x8d\x05", raw):
+            at = rva + m.start()
+            if at + 7 + int.from_bytes(raw[m.start() + 3:m.start() + 7], "little", signed=True) not in keys:
+                continue
+            for i in x.md.disasm(x.pe.read(at, 40), x.base + at):
+                if mnemonic(i) == "call" and x.target(i) is not None:
+                    out.setdefault(x.chase(x.target(i)), []).append(x.pe.function_of(at)[0])
+                    break
+    return out
+
+
+def _appends(x: Exe, t: int) -> bool:
+    """`mov r8d, size; jmp f`, where f appends with the C runtime's strncat_s (an import)."""
+    lines = x.lines(t)
+    if len(lines) < 2 or not re.fullmatch(r"mov r8d, 0x\w+", lines[0]) or not lines[1].startswith("jmp "):
+        return False
+    for i in x.body(x.target(x.one(t + x.one(t).size))):
+        if mnemonic(i) == "call" and re.fullmatch(r"qword ptr \[rip \+ " + HEX + r"\]", i.op_str):
+            slot = i.address - x.base + i.size + int(i.op_str.split("+ ")[1].rstrip("]"), 16)
+            return x.pe.cstr(x.pe.u64(slot) + 2) == "strncat_s"
+    return False
+
+
+def _metatables(x: Exe, getfield: int, pushstring: int, alloc: int) -> Dict[str, List[int]]:
+    """The classes' metatables (sdkgen/registry.py): followed from the code that names "None"."""
+    d: Dict[str, List[int]] = {}
+    targets = _key_targets(x, "None")
+    assert len(targets[getfield]) >= 100                          # the casts' and pushes' reads
+    setfield = _one([t for t in targets if t != getfield and pushstring in x.callees(t) and x.tails(t)
+                     and x.se.is_api(x.tails(t)[0])], "lua_setfield")
+    assert x.se.effect(setfield) == frozenset({-1})
+    d["`lua_setfield`"] = [setfield]
+    settable = x.tails(setfield)[0]
+    assert x.se.effect(settable) == frozenset({-2})
+    d["`lua_settable`"] = [settable]
+    d["the VM's table store"] = [_one(x.callees(settable), "the VM's table store")]
+    realloc = _one([t for t in x.callees(setfield) if x.se.keeps_slots(t)], "the stack's reallocation")
+    d["the stack's reallocation"] = [realloc]
+    insert = _one([t for t in x.callees(setfield) if t not in (realloc, pushstring, settable)], "lua_insert")
+    assert x.se.effect(insert) == frozenset({0})
+    d["`lua_insert`"] = [insert]
+    stores = set(targets[setfield])
+    helper = _one([f for f in stores if len(_jumps_to(x, f)) >= 100], "None store helper")
+    newmeta, pushvalue, again = x.callees(helper)
+    assert again == setfield and x.se.is_api(pushvalue)
+    assert x.se.effect(newmeta) == x.se.effect(pushvalue) == frozenset({1}) and x.se.effect(helper) == frozenset({-1})
+    d["`luaL_newmetatable`"], d["`lua_pushvalue`"], d["None store helper"] = [newmeta], [pushvalue], [helper]
+    records = _one([f for f in stores if len(x.sites.get(f, [])) >= 100], "record class registration")
+    d["record class registration"] = [records]
+    regs = [x.pe.function_of(j)[0] for j in _jumps_to(x, helper)]
+    common = set.intersection(*(set(x.callees(r)) for r in regs))
+    classreg = _one([t for t in common if t != helper and newmeta in x.callees(t)], "class registration")
+    assert x.se.effect(classreg) == frozenset({0})                  # its guard, built inline
+    d["class registration"] = [classreg]
+    wrapper = _one([t for t in common if x.callees(t) and alloc in x.callees(x.callees(t)[0])], "userdata maker")
+    d["userdata maker (wrapper)"], d["userdata maker"] = [wrapper], [x.callees(wrapper)[0]]
+    d["string append (strncat_s)"] = [_one([t for t in x.callees(records) if _appends(x, t)], "string append")]
     return d
 
 
@@ -501,6 +574,10 @@ def test_lua_state(exe):
     seen.add(0x94)
     assert [x.pe.function_of(a)[0] for a in _status_stores(x)] == [throw]
     seen.add(0xBC)
+    # +0x70: the globals table's slot, which index2adr gives for LUA_GLOBALSINDEX (-10002)
+    for api in (r["`lua_getfield`"][0], r["`lua_settable`"][0], r["`lua_pushvalue`"][0]):
+        x.find(api, r"cmp edx, 0xffffd8ee", r"jne " + HEX, r"lea \w+, \[rcx \+ 0x70\]")
+    seen.add(0x70)
     assert seen == _offsets("The Lua state", "Offset")
 
 
@@ -532,6 +609,12 @@ def test_global_state(exe):
     seen.add(0x58)
     x.find(r["`lua_pushlstring`"][0], r"add rcx, 0x1b0")
     seen.add(0x1B0)
+    # the registry: the slot index2adr gives for LUA_REGISTRYINDEX (-10000), in each entry that takes
+    # an index: compare with -10000, then on equal [L + 0x10] + 0x1d0
+    for api in (r["`lua_getfield`"][0], r["`lua_settable`"][0], r["`lua_pushvalue`"][0]):
+        x.find(api, r"mov eax, 0xffffd8f0", r"cmp edx, eax", gap=4)
+        x.find(api, r"mov (\w+), qword ptr \[rcx \+ 0x10\]", r"add <1>, 0x1d0")
+    seen.add(0x1D0)
     x.find(r["call routine"][0], r"mov \w+, dword ptr \[\w+ \+ 0x1c8\]")
     seen.add(0x1C8)
     x.find(r["`luaD_throw`"][0], r"mov (\w+), qword ptr \[\w+ \+ 0x588\]", r"test <1>, <1>",

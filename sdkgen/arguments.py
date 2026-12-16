@@ -21,6 +21,7 @@ from typing import Dict, List, Optional, Tuple
 
 from . import luahelpers as lh
 from .argflow import ArgFlow
+from .registry import Registry, type_reads
 from . import returns
 from .argvalues import target_json, through_json
 from .bindings import BindingReader
@@ -175,6 +176,8 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
     names = type_names(af)
     extra = CallerAndCallee.of(reader, af.fg)
     rows = [to_json(b, af.binding(b), names, extra) for b in sorted(raw_bindings, key=lambda b: (b.cls, b.member))]
+    reg = Registry(af).read()                       # the classes' None, as registrations store it
+    reg["reads"] = type_reads(rows, reg, names)
     counts = collections.Counter(a["status"] for r in rows for a in r["args"].values())
     targets = collections.Counter(f["target"]["kind"] for r in rows for f in r["flows"])
     return {"counts": dict(sorted(counts.items())),
@@ -184,6 +187,7 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "control": control(rows),
             "results_control": returns.control(rows),
             "globals": [_global(g) for _a, g in sorted(af.go._got.items())],
+            "registry": reg,
             "slot_reads": slot_reads(af, raw_bindings, classes),
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
             "bindings": rows}
@@ -331,7 +335,20 @@ def report_lines(a: Dict) -> List[str]:
             f"{len(m['mismatched'])} of {m['checked']} ({len(m['unknown'])} not determined"
             f"{': ' + ', '.join(m['unknown']) if m['unknown'] else ''}; "
             f"never returning: {', '.join(m['never_return']) if m['never_return'] else 'none'}) |"] \
-        + returns.report_lines(a["results_control"], a["bindings"])
+        + registry_lines(a["registry"]) + returns.report_lines(a["results_control"], a["bindings"])
+
+
+def registry_lines(r: Dict) -> List[str]:
+    """The report's lines on the script classes' None (registry.py)."""
+    kinds = collections.Counter(tuple(m["tags"]) for m in r["metatables"].values())
+    return [f"| References to the text \"{r['key']}\", by where it goes | "
+            f"{', '.join(f'{k} {v}' for k, v in r['references'].items())} |",
+            f"| Metatables whose None a registration stores, by the Lua tags stored | "
+            f"{', '.join(f'{list(k)} {v}' for k, v in sorted(kinds.items(), key=repr))} |",
+            f"| CONTROL: None stores no name resolves; Lua uses of the text no walk read; walks cut | "
+            f"{len(r['unresolved'])}; {len(r['unread'])}; {len(r['cut'])} |",
+            f"| Reads of a class's None typed by its registrations | {r['reads']['typed']} "
+            f"({len(r['reads']['left'])} left) |"]
 
 
 def _global(g: Dict) -> Dict:
@@ -383,5 +400,17 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
         return sorted((g["status"], g.get("slot_count"), g.get("size"), len(g.get("stores", [])))
                       for g in x["arguments"]["globals"])
 
+    def registry_of(x: Dict) -> Tuple:
+        """The registry with no addresses: the references that become Lua strings (C++ code may name
+        the text more on one build: GOG's 0xF25620 logs it as a default name twice more), each
+        metatable's types and number of stores, what is unresolved, unread or cut, the reads typed."""
+        r = x["arguments"].get("registry")
+        if r is None:
+            return None                              # a catalog read before the registry (or none)
+        return (r["references"].get("lua"), {n: (m["tag"], tuple(map(str, m["tags"])), len(m["stores"]))
+                                  for n, m in r["metatables"].items()},
+                len(r["unresolved"]), len(r["unread"]), len(r["cut"]), r["reads"]["typed"], r["reads"]["left"])
+
     return {"bindings": len(both), "differ": differ,
-            "globals_agree": globals_of(a) == globals_of(b)}
+            "globals_agree": globals_of(a) == globals_of(b),
+            "registry_agree": registry_of(a) == registry_of(b)}

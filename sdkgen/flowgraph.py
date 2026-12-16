@@ -7,8 +7,8 @@ other entry (a .pdata begin or a direct call's target) is a tail call. A block t
 length goes on at its end (vtables.BLOCK_CAP; no real block is that long).
 
 On that one rule: where control goes after a block, every block a descent from a place reaches,
-the places jumps land in a function, whether an instruction runs again (a loop), and the calls a
-place reaches. `null_store` names an instruction that always faults: a store to the null page,
+the places jumps land in a function, whether an instruction runs again (a loop) and whether a jump
+closes one, and the calls a place reaches. `null_store` names an instruction that always faults: a store to the null page,
 which the engine's fatal-error report (0x819104 on Steam) executes on purpose; luastack ends a
 path there as it does at int3.
 """
@@ -42,6 +42,7 @@ class FlowGraph:
         self.base = reader.pe.image_base
         self._primary: Dict[int, Optional[int]] = {}
         self._targets: Dict[int, frozenset] = {}
+        self._loops: Dict[Tuple[int, int], bool] = {}
 
     @property
     def entries(self) -> Set[int]:
@@ -118,6 +119,18 @@ class FlowGraph:
         nxt = site + blk[0].size
         primary = self.primary(site)
         return any(any(i.address - self.base == site for i in b) for _p, b in self.reach(nxt, primary))
+
+    def closes_loop(self, site: int, t: int) -> bool:
+        """The jump at `site` to `t` closes a loop: control comes back to `site` from `t`. Every
+        loop has a jump back to a lower address, but not every such jump is a loop's: MSVC lays a
+        branch's tail out after the function's ret and jumps back from it into the main line."""
+        key = (site, t)
+        got = self._loops.get(key)
+        if got is None:
+            primary = self.primary(site)
+            got = self._loops[key] = any(any(i.address - self.base == site for i in b)
+                                         for _p, b in self.reach(t, primary))
+        return got
 
     def calls_from(self, start: int, ends: Callable[[int], bool]) -> Set[str]:
         """Every call reachable from `start` (direct ones by address, others by operand; a tail call

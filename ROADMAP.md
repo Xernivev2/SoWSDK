@@ -11,15 +11,15 @@ goal, its method, what it produces and the measurable checks that close it.
 | Virtual tables with slot counts | 431 of 433 concrete classes; 3 of the 10 abstract classes' tables, recovered from their descendants; a floor for 6 of the other 7; 429 slots declared, each on the class that introduces it, every class on its C++ base (items 3.3, 3.9) |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
-| Stack effects across calls | 1,547 handlers determined, 0 off their declared results minus arguments; 1 never returns (item 1.2) |
+| Stack effects across calls | 1,549 handlers determined, 0 off their declared results minus arguments; 1 never returns (items 1.2, 1.4) |
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
-| Lua results | all 730 results of the 730 handlers that return one, with their Lua type (614; the other 116 read from a Lua table) and value (614); the C type of 984 of the 1,161 call results (by their uses, the function's other call sites in the exe, and what the function returns) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
-| Lua internals | `docs/lua-internals.md`: 38 functions on both builds, held to both exes by a test (item 1.2) |
+| Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 983 of the 1,160 call results (by their uses, the function's other call sites in the exe, and what the function returns) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
+| Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
 | Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,058; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 367 passing (96 read the Steam exe and 12 the GOG exe, so CI skips them); 370 / 370 mutants killed |
+| Tests | 408 passing (100 read the Steam exe and 12 the GOG exe, so CI skips them); 426 / 426 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -254,7 +254,10 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
       the order of queries (both caches are keyed by the remaining depth). (Updated 2026-12-15 by
       item 1.3: 13 more handlers have argument counts, and a store to the null page ends a path;
       1,547 are determined, all on their declared results minus arguments, 25 are not, and
-      System:ForceAISpawnWithName never returns.)
+      System:ForceAISpawnWithName never returns. Updated 2026-12-16 by item 1.4's limit E:
+      luastack follows the VM's table internals, which call each other (each with its least
+      effect), and guards built inline: 1,549 are determined, Math:Ceiling and
+      ParticleSurface:Cast among them, and 23 are not.)
   - With it, all 50 are classified (5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises):
     every fetcher, the string and struct fetches included, and every cast pops one slot. The
     object pushes `0x4FDF5C` and `0x79FC30` push one inside their own guards; `0x4FFC8C`,
@@ -444,7 +447,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   - Every one of the 730 results of the 730 handlers that declare one is read on every path (none
     lost; the walk's stack at every return holds the declared results, 0 of 1,572 off). Its Lua
     type is known on every path for 614; the other 116 are read from a Lua table at run time (a
-    cast's `None`, through the VM's table access). Its value is known on every path for 611: a
+    cast's `None`, through the VM's table access; typed since, by limit E below: all 730). Its value is known on every path for 611: a
     call's result, a member, an argument, a constant, or a value computed from them.
   - Pushes by Lua type: userdata 429, boolean 324, argument (left in place) 126, table read 117,
     number 113, table 89, table or struct 24, string 3, nil 2.
@@ -526,7 +529,23 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     (`argvalues.compare_use`): CPlayerObj:OnNPCReleasedFromCage's byte at argument 1 + 0x3880,
     compared with 0xFF and with another byte, is a `uint8`, not the bool it was.
   - 116 results are read from a Lua table at run time: their type is the table's entry (a script
-    class's `None`). Method: the script class's registration, which stores those entries.
+    class's `None`). Method: the script class's registration, which stores those entries. CLOSED
+    2026-12-16 by that method (`sdkgen/registry.py`, `sdkgen/argslots.py`). A table read now names
+    the table it reads: the walk follows whole 16-byte Lua slots (copies, stores over a slot, the
+    registry's slot `[[L + 0x10] + 0x1D0]`), so a cast's fallback is `registry[class].None`, or
+    GameBase's. Every reference to the text "None" is followed to where it goes: 130 become Lua
+    strings (the casts' and the object pushes' reads, the registrations' stores) and the rest are
+    C++ data (163 on Steam; 165 on GOG, whose `0xF25620` logs it as a default name twice more).
+    Each function that makes it a Lua string is walked, and a store helper's callers with it: each
+    of the 125 object classes' registrations stores a userdata (tag 7) at its metatable's `None`
+    (124 through the store helper `0x1CFF73C`, ParticleSurface inline), each of the 200 record
+    classes' (whose names reach `luaL_newmetatable` through a buffer filled by `strncat_s`) a
+    table or the global `WBNullRecord`; no store is left unnamed, no Lua use unread. All 116
+    results are a userdata on every path (`metatables` names whose), so all 730 have their Lua
+    type. PREMISES, each named: nothing replaces a class's `None` (the class table is also a
+    global, so a script could), an inlined copy of the VM's table read reads what the VM's read
+    does (ParticleSurface's lookups, accepted where the VM's own access stores at the same place),
+    the VM's table store and a collection step leave the top alone, and `strncat_s` appends.
   - Faction:DEBUG_GetFactionBundleCountX and Y push a field of a frame area a callee fills.
     CLOSED 2026-12-16: a frame area a call is given the address of holds what the call left
     there, from that address to the next frame address the code takes (at most 0x400 bytes),
@@ -539,7 +558,10 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     makes from the caller's `rdx` and `r8`), so its `rdx` is the value. GetName pushes
     `0x1152388`'s name (`const char*`, its first proven string) or a constant; Serialize and
     Cast push the constant "ParticleSurface", Cast through a callee walked for its stack, which
-    now gets the caller's registers too.
+    now gets the caller's registers too. Corrected 2026-12-16 (limit E): they never push it. The
+    string is the key of an inlined registry lookup, which leaves the class's metatable in its
+    slot; the walk kept the string there because it did not follow a store over a slot. They push
+    the metatable's `None`.
   - A value a call computes from one argument was carried in `rax` only. CLOSED 2026-12-16: a
     direct call's float result carries it in `xmm0` as well, and a use of such a value is a use
     of the call's result too: Math:Ceiling, AISpawnerAmbientSet:GetRestockWaitTime and
@@ -564,6 +586,44 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     `xmm0` and forwarded), result 40 (three more); no argument's status changed; the controls
     check 1,691 calls, none over. `lua_helpers.json` is unchanged. Steam and GOG agree on every
     binding and on the three globals. 31 new mutants: 277 in all.
+- **Corrected 2026-12-16** (closing limit E, each with a test that fails without it):
+  - A store over a slot below the top replaced nothing in the walk's model of the stack: an
+    inlined lookup's value, or `lua_insert`'s and `lua_remove`'s moves, kept the slot's old
+    record (ParticleSurface's string above). A whole copy now moves the slot's entry; anything
+    else is a new record.
+  - A compare of two constants was taken without its width: inside `lua_getfield`, `cmp edx,
+    eax` with -1 and -10000 took the pseudo-index branch. It is now computed as the processor does
+    it (zero, sign, carry, overflow at the operand's size); `movsxd` sign-extends a 32-bit
+    constant; a frame address, like an image address, is not null.
+  - Paths meeting at a place merged even when a constant in a register the place's first compare
+    reads differed between them, so a path was cut where it differed: ParticleSurface's GameBase
+    fallback was never walked, and in 7 handlers' inlined binary search of a record cache the
+    signed compare of the count at +0x28, less one, with the search's low end (`cmp esi, edi;
+    jle`) was never seen. They are walked apart now.
+  - Values measured from the top were not rebased when a callee's pushes moved it; a callee that
+    leaves the stack in a few shapes lost it (it is gone on from in each now, up to four); a
+    callee's guard was not applied; a thunk was a call level of its own.
+  - A loop that compares its counter with a constant bound could end the walk inside it: the
+    compare decided every pass the walk took (a count stepped by `add` was followed, and one
+    stepped by `inc` or `dec` now is too), and a pass that came back holding nothing else new was
+    not walked again. A register that comes back over a loop's edge holding a constant other than
+    one the place held before is now the loop's counter, unknown from there, and the loop is
+    walked once more (`argvalues.counters`), so its exit is reached; no test is said to choose a
+    counter (System:ClearCustomGPSPath's index is not its count). A loop's edge is a jump back to
+    a place that leads to the jump again (`flowgraph.closes_loop`); every jump back was taken for
+    one, but MSVC also jumps back into the main line from a branch's tail laid out after the `ret`
+    (Faction:DoJobsOverlap's flag), which closes no loop.
+  - A tag the walk knows decides a type check of it: ParticleSurface:Create's generic-key lookup
+    (`0x563B58`, for a key that is no string) is never reached with its constant key "PrefabName",
+    and its `returns` entry is gone.
+  - luastack treated a jump into a chained part of the same function as a tail call, losing the
+    guard built before it, and read an API entry's own body as an API body only when a caller
+    asked.
+  - Data: the 116 reads typed (`results_control`: 730 typed, 0 read at run time); 1,160 call
+    results in `returns` (983 with a C type: ParticleSurface:Create's unreachable `0x563B58` above
+    is gone); 124 Create handlers' object push gains the path where it names its class; `premise` lists the inlined
+    reads' stores (ParticleSurface:Cast and Serialize, 3 bindings rely on a premise). Steam and
+    GOG agree on every binding and on the registry (the C++ uses of "None" aside).
 - **Built:** `sdkgen/returns.py` (results, returns and members, the C type rules, the results
   control, the build comparison); `sdkgen/argvalues.py` and `sdkgen/argcallees.py` (argflow's
   value and callee rules, split out to keep each file under 1,500 lines); `arguments.json` gains

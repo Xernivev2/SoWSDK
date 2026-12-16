@@ -2,7 +2,7 @@
 
 The exe's own strings call its Lua HavokScript. This page takes it apart far enough to say what
 every script method does to the Lua stack and how a string becomes a Lua value. Each fact was read
-in the Steam 1.21 and GOG 1.21 exes on 2026-12-14 and 2026-12-15, and is MEASURED unless marked
+in the Steam 1.21 and GOG 1.21 exes from 2026-12-14 to 2026-12-16, and is MEASURED unless marked
 LEAD or PREMISE. `tests/test_lua_internals.py` holds this page to each exe that is present: it
 finds every function in the table at the end again, checks every offset in the tables in the code
 that uses it, and runs the exe's own string hash against the description of it below.
@@ -20,6 +20,7 @@ read from the exe. `sdkgen/luastack.py` and `sdkgen/luahelpers.py` rely on these
 | +0x50 | base of the running function | the guard counts `(top - base) / 16` |
 | +0x58 | end of the stack | the call routine grows the stack when `top + 16 * n` would pass it |
 | +0x60 | the stack's first slot | the call routine keeps the function it calls as an index from it, and recomputes its address from it after a call |
+| +0x70 | the globals table's slot | index2adr, inlined in each entry that takes an index, gives it for LUA_GLOBALSINDEX (-10002) |
 | +0x90 | protected calls under way | the protected runner counts itself in it; `luaD_throw` throws while it is non-zero |
 | +0x94 | C call depth | the call routine counts each call in it and raises an error past 0x80 |
 | +0xBC | status | `luaD_throw` writes 0xFFFFFE0C (-500): the only `mov` of that value to +0xBC in the exe |
@@ -39,6 +40,7 @@ tag 9 function in an interpreter loop and calls a tag 10 function as C code.
 | +0x10 | a dword the object allocator ORs into each new header | LEAD: the collector's current white |
 | +0x58 | the GC state (below) | the object allocator passes `G + 0x58` to the GC trigger |
 | +0x1B0 | the string table (below) | `lua_pushlstring` passes `G + 0x1B0` to string interning |
+| +0x1D0 | the registry's slot | index2adr gives it for LUA_REGISTRYINDEX (-10000) |
 | +0x1C8 | which interpreter loop runs Lua functions: 0, 1 or 2 | the call routine picks one of three on it |
 | +0x588 | a panic function, `f(L)`, or null | `luaD_throw` calls it when no protected call is under way |
 | +0x5A0 | the panic report's output function | the panic report calls it with format strings |
@@ -165,6 +167,37 @@ checks what the handler's own code does.
 - **A formatted string** is pushed by `lua_pushfstring`, which formats into a buffer on its stack,
   then hashes and interns the text as `lua_pushlstring` does.
 
+## The script classes' metatables
+
+Each script class has a table in the registry under its name, its metatable, which its registration
+makes and fills (read by `sdkgen/registry.py`, which walks every registration):
+
+- **The class registration**, `register(L, name, base, alias, methods)`, builds a guard inline (the
+  count at the frame's +0 and the same count at +4: it leaves the stack as it found it). It makes the
+  table with `luaL_newmetatable(name)` (which pushes the registry's entry, or a new table it first
+  stores there; when the entry already exists the registration pops it and stops), registers the
+  methods, sets the table's `__index` to itself and `__classtype` to the name, and sets the table as
+  the global of the class's name (and of the alias). LEAD: the method registration was not read in
+  detail; its effect on the stack is the guard's.
+- **None**: each object class's registration then makes a script object with no engine object (the
+  userdata maker: a full userdata of 0x78 bytes, tag 7, given the class's metatable) and jumps to the
+  None store helper, `store(L, name)`: `luaL_newmetatable(name)`, `lua_pushvalue(-2)`,
+  `lua_setfield(-2, "None")`, then two slots popped. So the class table's `None` is that userdata.
+  ParticleSurface's registration does the same inline. Each record class's registration copies its
+  name into a buffer (the string append, through the C runtime's `strncat_s`), makes the metatable
+  under that name, and stores the global `WBNullRecord` (a record reference, made on first use) at
+  its `None`.
+- **Reading None**: a cast that refuses its object calls a None reader, `none(L, name)`:
+  `luaL_getmetatable(name)` (`lua_getfield` of the registry), GameBase's when that is not a table,
+  `lua_getfield(-1, "None")`, then `lua_remove(-2)`. The object pushes read it the same way.
+  ParticleSurface's reader inlines its registry lookup: the VM's table read, whose fast path (the
+  table's hash nodes, then its metatable's `__index`) is copied into the function, falling back to
+  the VM's own access function.
+- **Writing a slot**: `lua_setfield(L, i, k)` grows the stack when it must (the stack's
+  reallocation, which moves every slot to a new stack and keeps the top at its index), pushes the
+  key, moves it below the value (`lua_insert(L, -2)`), and jumps to `lua_settable(L, i')`, which
+  hands the table's slot, the key's and the value's to the VM's table store, then pops both.
+
 ## What a static walk cannot settle
 
 Two calls are taken on trust, and `sdkgen/luastack.py` names both as PREMISE:
@@ -177,6 +210,20 @@ Two calls are taken on trust, and `sdkgen/luastack.py` names both as PREMISE:
 - The GC hook gets the main Lua state as its userdata, so a hook could reach the stack. Its call is
   counted as leaving the top alone. In the game's own state there is no hook (above), so the call
   is never made.
+- The VM's table store: the one call in `lua_settable`, given the Lua state and the addresses of the
+  two slots below the top (the key, then the value). Through `__newindex` it can run any code; inside
+  a Lua C API entry it is counted as leaving the top where it found it, and storing the value at
+  the key in the table whose slot it is given.
+- A collection step, a call given the GC state (`[L + 0x10] + 0x58`) and the Lua state: the
+  collector can run finalizers through the call routine; it is counted as leaving the top alone.
+- An inlined copy of the VM's table read reads what the VM's read reads: where a value read through
+  a table's own memory is stored over a key on one path and the VM's table access stores its value
+  there on another, both are that table's field (ParticleSurface's registry lookups).
+- The C runtime's `strncat_s` appends as it is documented to (an import: its name is all the exe
+  holds of it).
+- A class's `None` holds what its registration stores: the class table is also the global of the
+  class's name, so a script can replace it, and a name stored into memory as C++ data is not
+  followed (`sdkgen/registry.py` lists every reference to the text "None" by where it goes).
 
 ## Functions
 
@@ -220,5 +267,18 @@ Two calls are taken on trust, and `sdkgen/luastack.py` names both as PREMISE:
 | guard destructor | 0x407F68 | 0x434A80 |
 | struct pair filler (struct fetch) | 0x407FF8 | 0x434B10 |
 | record lookup (binary search, 40-byte records) | 0x278540 | 0x2B5AE0 |
+| `lua_setfield` | 0x5632E4 | 0x564FA4 |
+| `lua_settable` | 0x563364 | 0x565024 |
+| the VM's table store | 0x564E30 | 0x566AE0 |
+| the stack's reallocation | 0x55C8A4 | 0x55E664 |
+| `lua_insert` | 0x563288 | 0x564F48 |
+| `luaL_newmetatable` | 0x4FF3FC | 0x551278 |
+| `lua_pushvalue` | 0x40878C | 0x4352BC |
+| None store helper | 0x1CFF73C | 0x1D1A148 |
+| record class registration | 0x1CFF2E4 | 0x1D19CF0 |
+| class registration | 0x1CFF130 | 0x1D19B3C |
+| userdata maker (wrapper) | 0x406178 | 0x432C58 |
+| userdata maker | 0xF778A0 | 0xF99CA0 |
+| string append (strncat_s) | 0x1203974 | 0x1230328 |
 
 The helpers the handlers call (fetches, casts, pushes) are in `data/<build>/lua_helpers.json`.

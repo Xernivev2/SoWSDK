@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import struct
 from fractions import Fraction
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
@@ -268,9 +268,8 @@ class Values:
     @staticmethod
     def stride(first, again, back: bool):
         """A loop's cursor (roadmap 1.3's limit): the one register that holds the same global path
-        at a place's first arrival and at a later one that came back over a backward jump (`back`:
-        a loop's edge; two branches meeting with two displacements are no loop), moved there by a
-        constant. The later arrival with that register at every element: "8i" when it started at
+        at a place's first arrival and at a later one that came back over a loop's edge (`back`;
+        two branches meeting with two displacements are no loop), moved there by a constant. The later arrival with that register at every element: "8i" when it started at
         the path's own displacement 0 and moves 8 bytes a pass ("0x10+8i" from 0x10, "0x18-8i"
         moving back). None when no register, or more than one, moved so."""
         if not back:
@@ -287,6 +286,16 @@ class Values:
         out = dict(again)
         out[r] = ("gp", again[r][1], again[r][2], f"{d}i" if p0 == 0 else f"{p0:#x}{d:+d}i")
         return out
+
+    @staticmethod
+    def counters(again, before) -> List[str]:
+        """A loop's counters (roadmap 1.4, limit E): the registers that, coming back over a loop's
+        edge, hold a constant other than one the place held when it was reached `before` (a count
+        one up, a flag the loop set). At the place they hold one or the other on some pass, so the
+        walk holds neither: a compare of a counter with its bound decides nothing (the loop's exit
+        is walked), and no test chose its value."""
+        return [r for r in REGISTERS if (v := again.get(r)) and v[0] == "imm"
+                and any((w := old.get(r)) and w[0] == "imm" and w[1] != v[1] for old in before)]
 
     @staticmethod
     def moved(stk, k):
@@ -359,15 +368,30 @@ class Values:
         return None
 
     def flags(self, insn, m, ops, st):
-        """Exact flags when the operands are known: (zero, sign, carry)."""
+        """Exact flags when the operands are known: (zero, sign, carry, overflow).
+
+        Two constants are computed as the processor does, at the operand's width (a 32-bit compare
+        of -1 with -10000 is not below it). A value with the top or the base in it is an address or
+        a small count, which does not wrap. An address in the image or in the frame is not zero, nor
+        negative, wherever the loader puts the image and the stack (a 64-bit test of it, or a 64-bit
+        compare with zero)."""
         st.pop("_flags", None)
         if m == "neg" and len(ops) == 1 and ops[0].type == X86_OP_REG:
-            v = self.const(self.lin(st.get(_norm(insn.reg_name(ops[0].reg)))), st)
-            if v is not None:
-                st["_flags"] = (-v == 0, -v < 0, v != 0)
+            x = self.lin(st.get(_norm(insn.reg_name(ops[0].reg))))
+            v = self.const(x, st)
+            if v is not None and v.denominator == 1:
+                st["_flags"] = self.exact(0, int(v), "sub", ops[0].size) if x[0] == x[1] == 0 \
+                    else (-v == 0, -v < 0, v != 0, False)
             return
         if m not in ("cmp", "test", "sub", "add") or len(ops) != 2:
             return
+        if ops[0].type == X86_OP_REG and ops[0].size == 8 and (
+                (m == "test" and ops[1].type == X86_OP_REG and ops[1].reg == ops[0].reg)
+                or (m == "cmp" and ops[1].type == X86_OP_IMM and ops[1].imm == 0)):
+            v = st.get(_norm(insn.reg_name(ops[0].reg)))
+            if v and v[0] in ("rip", "addr", "fp", "cstr"):
+                st["_flags"] = (False, False, False, False)
+                return
         def val(op):
             if op.type == X86_OP_REG:
                 return self.lin(st.get(_norm(insn.reg_name(op.reg))))
@@ -381,36 +405,60 @@ class Values:
         x, y = val(ops[0]), val(ops[1])
         if x is None or y is None:
             return
+        plain = x[0] == x[1] == 0 and y[0] == y[1] == 0     # two constants
         if m == "test":
             if ops[0].type == X86_OP_REG and ops[1].type == X86_OP_REG and ops[0].reg == ops[1].reg:
                 v = self.const(x, st)
-                if v is not None:
-                    st["_flags"] = (v == 0, v < 0, False)
+                if v is not None and v.denominator == 1:
+                    st["_flags"] = self.exact(int(v), int(v), "and", ops[0].size) if plain \
+                        else (v == 0, v < 0, False, False)
+            return
+        if plain:
+            if x[2].denominator == 1 and y[2].denominator == 1:
+                st["_flags"] = self.exact(int(x[2]), int(y[2]), "sub" if m in ("cmp", "sub") else "add",
+                                          ops[0].size)
             return
         d = self.const(tuple(p - q for p, q in zip(x, y)) if m in ("cmp", "sub")
                        else tuple(p + q for p, q in zip(x, y)), st)
         if d is not None and m in ("cmp", "sub"):
-            st["_flags"] = (d == 0, d < 0, d < 0)        # pointers and small counts: no wrap
+            st["_flags"] = (d == 0, d < 0, d < 0, False)    # addresses and small counts: no wrap
         elif d is not None:
-            st["_flags"] = (d == 0, d < 0, False)
+            st["_flags"] = (d == 0, d < 0, False, False)
+
+    @staticmethod
+    def exact(a: int, b: int, op: str, size: int):
+        """The flags `op` (sub, add, and) of two constants sets at `size` bytes, as (ZF, SF, CF, OF)."""
+        bits = 8 * size
+        mask = (1 << bits) - 1
+        ua, ub = a & mask, b & mask
+        sa = ua - (1 << bits) if ua >> (bits - 1) else ua
+        sb = ub - (1 << bits) if ub >> (bits - 1) else ub
+        if op == "sub":
+            r, c, s = (ua - ub) & mask, ua < ub, sa - sb
+        elif op == "add":
+            r, c, s = (ua + ub) & mask, ua + ub > mask, sa + sb
+        else:
+            r, c, s = ua & ub, False, 0
+        return (r == 0, bool(r >> (bits - 1)), c, not -(1 << (bits - 1)) <= s < (1 << (bits - 1)))
 
     def decide(self, m, st):
         """Whether a conditional jump is taken, when its flags are known."""
         f = st.get("_flags")
         if f is None:
             return None
-        z, sgn, c = f
-        return {"je": z, "jne": not z, "js": sgn, "jns": not sgn, "jb": c, "jae": not c,
-                "jbe": c or z, "ja": not c and not z, "jl": sgn, "jge": not sgn,
-                "jle": z or sgn, "jg": not z and not sgn}.get(m)
+        z, s, c, o = f
+        return {"je": z, "jne": not z, "js": s, "jns": not s, "jb": c, "jae": not c,
+                "jbe": c or z, "ja": not c and not z, "jl": s != o, "jge": s == o,
+                "jle": z or s != o, "jg": not z and s == o}.get(m)
 
     def arith(self, insn, m, ops, st):
         """Linear arithmetic over the stack top and base (an inlined lua_remove computes its slot so)."""
-        if len(ops) == 1 and ops[0].type == X86_OP_REG and m == "neg":
+        if len(ops) == 1 and ops[0].type == X86_OP_REG and m in ("neg", "inc", "dec"):
             d = _norm(insn.reg_name(ops[0].reg))
             x = self.lin(st.get(d))
             if x is not None:
-                st[d] = self.mk(*(-y for y in x))
+                st[d] = self.mk(*(-y for y in x)) if m == "neg" else \
+                    self.mk(x[0], x[1], x[2] + (1 if m == "inc" else -1))   # a count one up or down
                 return True
             return False
         if len(ops) != 2 or ops[0].type != X86_OP_REG:
@@ -432,11 +480,20 @@ class Values:
             return False
         if y is None:
             return False
+        if m == "movsxd" and y[0] == y[1] == 0 and y[2].denominator == 1:
+            st[d] = ("imm", signed32(int(y[2]) & 0xFFFFFFFF))   # a 32-bit constant, sign-extended
+            return True
         if m in ("movsxd",) or (m == "mov" and src.type == X86_OP_REG):
             st[d] = self.mk(*y)
             return True
         if x is None:
             return False
+        if m in ("and", "or", "xor") and x[0] == x[1] == y[0] == y[1] == 0 \
+                and x[2].denominator == 1 and y[2].denominator == 1:
+            a, b, mask = int(x[2]), int(y[2]), (1 << (8 * ops[0].size)) - 1
+            got = (a & b) if m == "and" else (a | b) if m == "or" else (a ^ b)
+            st[d] = ("imm", got & mask)                 # two constants: the constant they make
+            return True
         if m == "add":
             st[d] = self.mk(*(p + q for p, q in zip(x, y)))
         elif m == "sub":

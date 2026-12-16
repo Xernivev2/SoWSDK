@@ -218,6 +218,35 @@ Checks and tooling:
   mutants: 370 in all.
 - A test holds every mutant's text to occurring exactly once in its file (and its label to being
   its own): a rule's code that moved fails the tests at once, not an hour into the mutation run.
+- Roadmap 1.4's last limit on results is closed: the 116 results a cast reads from its class's
+  `None` are the userdata the class's registration stores there, on every path (all 730 results
+  now have their Lua type). `sdkgen/registry.py` reads the registrations: every reference to the
+  text "None" is followed to where it goes (130 become Lua strings; the rest are C++ data, 163 on
+  Steam and 165 on GOG, whose `0xF25620` logs it twice more), and each function that makes it a Lua
+  string is walked, with a store helper's callers: 125 object classes store a userdata (tag 7) at
+  their metatable's `None`, 200 record classes a table or the global `WBNullRecord`; none is left
+  unnamed. `arguments.json` gains `registry`, each table read's `table` (which table it read) and
+  each typed read's `metatables`; each report counts them. To read this the argument walk follows
+  whole Lua slots (`sdkgen/argslots.py`): 16-byte copies, stores over a slot, the registry's and
+  the globals table's slots, the table a read or a store reaches, a callee's stack guard (called
+  or built inline), a tag it knows, and C strings built in a frame buffer; ParticleSurface's
+  inlined registry lookups are read as the VM's table read they copy (a premise, accepted where
+  the VM's own access stores at the same place). `sdkgen/luastack.py` gives a function that calls
+  itself its least effect (the VM's table internals), follows guards built inline and jumps into a
+  part of the same function, takes the VM's table store and a collection step as balanced
+  (premises), and lets a call it cannot follow make the top unknown on that path alone: 1,549
+  handlers determined (Math:Ceiling and ParticleSurface:Cast join), 0 off. Corrected on the way:
+  a store over a slot replaced nothing in the walk's stack (ParticleSurface's Cast and Serialize
+  never push the string "ParticleSurface": the registry lookup replaces it); a compare of two
+  constants ignored its width (inside `lua_getfield`, -1 against -10000 took the wrong branch);
+  paths whose next compare reads a constant that differs between them merged; the top was not
+  rebased after a callee's pushes; a loop that compares its counter with a constant bound could
+  end the walk inside it (a register that comes back over the loop's edge with another constant
+  is now the loop's counter, unknown from there, and the loop is walked once more; a loop's edge is
+  a jump back that closes a loop, not one from a branch's tail laid out after the `ret`). A tag the walk knows decides a type check: ParticleSurface:Create
+  never reaches its generic-key lookup with the constant key "PrefabName", so `returns` lists 1,160
+  call results (983 with a C type). `docs/lua-internals.md` describes the metatables and the new
+  premises, with 13 more functions on both builds. 56 new mutants: 426 in all.
 
 ## 0.1.0 (2026-12-14)
 

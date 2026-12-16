@@ -93,6 +93,8 @@ class Emu:
     def _addr(self, insn, op) -> int:
         m = op.mem
         if m.base == X86_REG_RIP:
+            if mnemonic(insn) == "lea":                # an address in the image, reaching no memory
+                return insn.address + insn.size + m.disp
             raise EmuError("rip-relative address")
         a = self.reg[REGS[insn.reg_name(m.base)][0]] if m.base else 0
         if m.index:

@@ -46,6 +46,9 @@ PUSH_RDX, TABLE_API, VIA_TABLE_API, TABLE_NOT_API = 0x1A00, 0x1B00, 0x1C00, 0x1D
 G_CTOR, G_DTOR, GUARDED, GUARDED_WRONG, TAILFREE, SWITCHY, COOKIE, VIA_COOKIE, HOOKCALL = (
     0x1E00, 0x1F00, 0x2000, 0x2100, 0x2200, 0x2300, 0x2400, 0x2500, 0x2600)
 R3, R2, R1, RF = 0x2700, 0x2780, 0x2800, 0x2880
+REC, REC_PUSH, MUT_A, MUT_B, INLINE_G, STORE_API, COLLECT, REALLOC, VIA_REALLOC, UNKNOWN_RAISE = (
+    0x2900, 0x2940, 0x2980, 0x29C0, 0x2A00, 0x2A80, 0x2B00, 0x2B40, 0x2B80, 0x2BC0)
+PRIMARY, PART, GUARD2 = 0x2C00, 0x2C80, 0x2D00
 
 
 def asm(at, *parts):
@@ -111,6 +114,34 @@ def _functions():
         RF: asm(RF, ("call", R1), ("call", PUSH), RET),
         VIA_THUNK: call(VIA_THUNK, THUNK) + RET,
         RESTORE: SAVE_TOP + call(RESTORE + 4, PUSH) + RESTORE_TOP + RET,  # re-stores the old top
+        # calls itself when edx is not zero, moving nothing else: balanced
+        REC: asm(REC, H("85d27405"), ("call", REC), RET),
+        # pushes, then calls itself: one more slot each time, no effect a walk can bound
+        REC_PUSH: asm(REC_PUSH, H("85d2740a"), ("call", PUSH), ("call", REC_PUSH), RET),
+        # A calls B calls A
+        MUT_A: asm(MUT_A, H("85d27405"), ("call", MUT_B), RET),
+        MUT_B: asm(MUT_B, ("call", MUT_A), RET),
+        # a guard built inline, (top - base) / 16 at [rsp+0x20], one more at +4, around an unknown call
+        INLINE_G: asm(INLINE_G, H("53" "4883ec30" "488b4148" "482b4150" "48c1f804" "89442420" "ffc0" "89442424"
+                                  "4889cb" "ff5310" "488d4c2420"), ("call", G_DTOR), H("4883c430" "5b"), RET),
+        # an API entry handing its two top slots to a call (lua_settable's VM store), then popping them
+        STORE_API: asm(STORE_API, API_PROLOGUE, H("4c8b4148" "4d8d48f0" "4983c0e0"), ("call", PUSH),
+                       H("48834148e0"), RET),
+        # a collection step: rcx = [L + 0x10] + 0x58, the Lua state in rdx
+        COLLECT: asm(COLLECT, H("488b4110" "4889ca" "488d4858"), ("call", PUSH_RDX), RET),
+        # the stack's reallocation: the new stack (rdx) stored as the first slot, the top kept at its index
+        REALLOC: H("488b4148" "482b4160" "48c1f804" "48c1e004" "48895160" "4801d0" "48894148") + RET,
+        VIA_REALLOC: asm(VIA_REALLOC, ("call", REALLOC), RET),
+        # a call this module cannot follow, then a raise: that path does not return
+        UNKNOWN_RAISE: asm(UNKNOWN_RAISE, H("85d27408" "ff5110"), ("call", RAISER), RET),
+        # an inline guard, then a jump into another part of the same function (a chained .pdata row)
+        PRIMARY: asm(PRIMARY, H("53" "4883ec30" "488b4148" "482b4150" "48c1f804" "89442420" "ffc0" "89442424"
+                                "4889cb"), ("jmp", PART)),
+        PART: asm(PART, H("ff5310" "488d4c2420"), ("call", G_DTOR), H("4883c430" "5b"), RET),
+        # an inline guard whose count is one more on one path, two more on the other
+        GUARD2: asm(GUARD2, H("53" "4883ec30" "488b4148" "482b4150" "48c1f804" "89442420" "85d2" "7404"
+                              "ffc0" "eb05" "83c002" "eb00" "89442424" "4889cb" "ff5310" "488d4c2420"),
+                    ("call", G_DTOR), H("4883c430" "5b"), RET),
     }
     return f
 
@@ -118,8 +149,10 @@ def _functions():
 class _PE:
     image_base = BASE
 
-    def __init__(self, funcs):
+    def __init__(self, funcs, chained=None):
         self.code = bytearray(b"\xcc" * 0x2000)
+        self.spans = sorted((at, at + len(body)) for at, body in funcs.items())
+        self.chained = chained or {}                    # a part -> the function it belongs to
         for at, body in funcs.items():
             self.code[at - 0x1000:at - 0x1000 + len(body)] = body
 
@@ -127,13 +160,19 @@ class _PE:
         lo = rva - 0x1000
         return bytes(self.code[lo:lo + n]) if 0 <= lo < len(self.code) else b""
 
+    def function_of(self, rva):
+        """Each synthetic function is one span, as .pdata gives it; a chained part's primary entry
+        is its function's, as function_of follows chained unwind info."""
+        span = next((s for s in self.spans if s[0] <= rva < s[1]), None)
+        return (self.chained.get(span[0], span[0]), span[1]) if span else None
+
 
 @pytest.fixture(scope="module")
 def synthetic():
     funcs = _functions()
     md = Cs(CS_ARCH_X86, CS_MODE_64)
     md.detail = True
-    pe = _PE(funcs)
+    pe = _PE(funcs, chained={PART: PRIMARY})
     # the encodings say what the tests think they say
     assert [i.mnemonic for i in md.disasm(funcs[PUSH], BASE + PUSH)] == ["mov", "add", "mov", "ret"]
     assert [f"{i.mnemonic} {i.op_str}" for i in md.disasm(API_PROLOGUE, 0)] == \
@@ -169,6 +208,28 @@ def synthetic():
     assert text(VIA_COOKIE) == ["mov rdx, rcx", "xor ecx, ecx", f"call {BASE + COOKIE:#x}", "ret"]
     assert text(HOOKCALL) == ["mov rax, qword ptr [rcx + 0x128]", "mov rcx, qword ptr [rcx + 0x50]",
                               "call rax", "ret"]
+    assert text(REC) == ["test edx, edx", f"je {BASE + REC + 9:#x}", f"call {BASE + REC:#x}", "ret"]
+    assert text(REC_PUSH) == ["test edx, edx", f"je {BASE + REC_PUSH + 14:#x}", f"call {BASE + PUSH:#x}",
+                              f"call {BASE + REC_PUSH:#x}", "ret"]
+    assert text(INLINE_G) == ["push rbx", "sub rsp, 0x30", "mov rax, qword ptr [rcx + 0x48]",
+                              "sub rax, qword ptr [rcx + 0x50]", "sar rax, 4", "mov dword ptr [rsp + 0x20], eax",
+                              "inc eax", "mov dword ptr [rsp + 0x24], eax", "mov rbx, rcx",
+                              "call qword ptr [rbx + 0x10]", "lea rcx, [rsp + 0x20]", f"call {BASE + G_DTOR:#x}",
+                              "add rsp, 0x30", "pop rbx", "ret"]
+    assert text(STORE_API) == ["mov eax, 0xffffd8f0", "cmp edx, eax", "mov r8, qword ptr [rcx + 0x48]",
+                               "lea r9, [r8 - 0x10]", "add r8, -0x20", f"call {BASE + PUSH:#x}",
+                               "add qword ptr [rcx + 0x48], -0x20", "ret"]
+    assert text(COLLECT) == ["mov rax, qword ptr [rcx + 0x10]", "mov rdx, rcx", "lea rcx, [rax + 0x58]",
+                             f"call {BASE + PUSH_RDX:#x}", "ret"]
+    assert text(REALLOC) == ["mov rax, qword ptr [rcx + 0x48]", "sub rax, qword ptr [rcx + 0x60]", "sar rax, 4",
+                             "shl rax, 4", "mov qword ptr [rcx + 0x60], rdx", "add rax, rdx",
+                             "mov qword ptr [rcx + 0x48], rax", "ret"]
+    assert text(UNKNOWN_RAISE) == ["test edx, edx", f"je {BASE + UNKNOWN_RAISE + 12:#x}",
+                                   "call qword ptr [rcx + 0x10]", f"call {BASE + RAISER:#x}", "ret"]
+    assert text(PRIMARY)[-1] == f"jmp {BASE + PART:#x}" and text(PART)[0] == "call qword ptr [rbx + 0x10]"
+    assert text(GUARD2)[6:13] == ["test edx, edx", f"je {BASE + GUARD2 + 0x1D:#x}", "inc eax",
+                                  f"jmp {BASE + GUARD2 + 0x22:#x}", "add eax, 2", f"jmp {BASE + GUARD2 + 0x22:#x}",
+                                  "mov dword ptr [rsp + 0x24], eax"]
     reader = types.SimpleNamespace(pe=pe, md=md, entries=set(funcs))
     return HelperReader(reader).stack
 
@@ -245,6 +306,15 @@ def test_effects_measured(steam_stack):
     assert se.effect(0x1159618) == frozenset({1})                       # pushboolean
     assert se.effect(0x4092D4, "rdx") == frozenset({-1})                # the table reader
     assert se.effect(0x407BAC) == frozenset({-1})                       # the struct fetch
+    # the classes' metatables (2026-12-16): the VM's table internals call each other, and have their
+    # least effect; lua_settable is an API body when asked about directly; the guards built inline
+    assert se.effect(0x56365C) == frozenset({0}) and se.keeps_slots(0x55C8A4)
+    assert se.effect(0x563364) == frozenset({-2})                       # lua_settable: its VM store, a premise
+    assert se.effect(0x5632E4) == frozenset({-1})                       # lua_setfield
+    assert se.effect(0x4FF3FC) == frozenset({1})                        # luaL_newmetatable
+    assert se.effect(0x1CFF73C) == frozenset({-1})                      # the None store helper
+    assert se.effect(0x1CFF130) == frozenset({0})                       # the class registration
+    assert se.effect(0xF76BC0) == frozenset({1})                        # ParticleSurface's None, across a part
 
 
 def test_effects_do_not_depend_on_query_order(steam_stack):
@@ -263,7 +333,7 @@ def test_effects_do_not_depend_on_query_order(steam_stack):
     assert first == second and ctl_a == ctl_b
     assert first[0x407BAC] == frozenset({-1})
     assert (ctl_a["checked"], ctl_a["unknown"], ctl_a["never_return"], ctl_a["mismatched"]) == \
-        (1547, 25, ["System:ForceAISpawnWithName"], [])
+        (1549, 23, ["System:ForceAISpawnWithName"], [])
 
 
 def test_guard_recognizers(synthetic):
@@ -304,6 +374,57 @@ def test_cookie_check_never_touches_the_state(synthetic):
 
 def test_gc_hook_is_balanced(synthetic):
     assert synthetic.effect(HOOKCALL, "rdx") == frozenset({0})
+
+
+def test_a_function_that_calls_itself_has_its_least_effect(synthetic):
+    """A call back into a function being walked moves the top by what the function is so far known
+    to do: a balanced recursion is balanced, directly or through another function; one that pushes
+    each time has no effect the rounds can bound."""
+    assert synthetic.effect(REC) == frozenset({0})
+    assert synthetic.effect(MUT_A) == frozenset({0}) and synthetic.effect(MUT_B) == frozenset({0})
+    assert synthetic.effect(REC_PUSH) is None
+
+
+def test_an_inline_guard_sets_the_top(synthetic):
+    """A guard built inline (the count at the frame's +0, the count it leaves at +4) restores the top
+    after a call this module cannot follow, as a called constructor's does."""
+    assert synthetic.effect(INLINE_G) == frozenset({1})
+    assert synthetic.effect(INLINE_G, own_guards=False) is None
+
+
+def test_inline_guards_with_different_counts_are_walked_apart(synthetic):
+    """Two paths that jump to one place with the same top but different counts in hand leave the
+    top at different places: both count."""
+    assert synthetic.effect(GUARD2) == frozenset({1, 2})
+
+
+def test_a_jump_into_a_part_of_the_function_is_no_tail_call(synthetic):
+    """A chained part keeps the walk's state: the guard built before the jump still sets the top."""
+    assert synthetic.local(PART, PRIMARY) and not synthetic.local(PUSH, PRIMARY)
+    assert synthetic.effect(PRIMARY) == frozenset({1})
+
+
+def test_api_entry_table_store_is_balanced(synthetic):
+    """PREMISE: in an API entry, a call given L and its two top slots in r8 and r9 is the VM's table
+    store: the callee's push does not count, the entry's own pop does. An entry is one in its own
+    right, asked about first or through a call."""
+    assert synthetic.effect(STORE_API) == frozenset({-2})
+    assert synthetic.effect(TABLE_API) == frozenset({0})
+
+
+def test_a_collection_step_is_balanced(synthetic):
+    """PREMISE: a call given [L + 0x10] + 0x58 in rcx and the Lua state in rdx."""
+    assert synthetic.effect(COLLECT) == frozenset({0})
+
+
+def test_the_stacks_reallocation_keeps_every_slot(synthetic):
+    assert synthetic.keeps_slots(REALLOC) and not synthetic.keeps_slots(PUSH)
+    assert synthetic.effect(VIA_REALLOC) == frozenset({0})
+
+
+def test_an_unknown_call_on_a_path_that_raises_does_not_count(synthetic):
+    """The call this module cannot follow makes the top unknown on its own path only, which raises."""
+    assert synthetic.effect(UNKNOWN_RAISE) == frozenset({0})
 
 
 def test_control_catches_a_wrong_effect(synthetic):

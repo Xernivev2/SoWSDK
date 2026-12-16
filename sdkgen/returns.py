@@ -93,8 +93,12 @@ def push_json(rec: Dict, names: Dict[int, str]) -> Dict:
     for k in ("tags", "c_type", "form", "class", "width", "names"):
         if rec.get(k) is not None:
             out[k] = rec[k]
+    if rec.get("table") is not None:                # a field read: the table it read (argslots)
+        out["table"] = [push_json(t, names) for t in rec["table"]]
     if rec.get("key") is not None:                  # a field read: the key it was read with
         out["key"] = [push_json(k, names) for k in rec["key"]]
+    if rec.get("inlined") is not None:              # read by the VM's code inlined there (a premise)
+        out["inlined"] = rec["inlined"]
     return out
 
 

@@ -60,12 +60,17 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   `tests/test_lua_internals.py`): MSVC writes `int3` after a call that does not return; Lua C API
   entries compare `edx` with -10000 in their first block; a guard frame fixes the count at
   `results - args` between its constructor and destructor; `__security_check_cookie` does not move
-  the top. Two PREMISES, both named in `sdkgen/luastack.py`: inside an API entry, the VM's table
-  access (a frame buffer in `rcx`, the Lua state in `rdx`) is balanced, and so is the GC hook (GC
-  state +0x128; the game's own state sets none). The handler control checks them (0 of 1,547
-  off) without applying the handler's own guard; every other call is followed. A store to the
-  null page ends a path (the fatal-error report `0x819104` crashes on purpose, with no `int3`
-  after its calls).
+  the top. PREMISES, each named in `sdkgen/luastack.py`: inside an API entry, the VM's table
+  access (a frame buffer in `rcx`, the Lua state in `rdx`) and its table store (the Lua state in
+  `rcx`, the two top slots' addresses in `r8` and `r9`) are balanced, and so are the GC hook (GC
+  state +0x128; the game's own state sets none) and a collection step (`rcx` = `[L + 0x10] +
+  0x58`, `rdx` = L). The handler control checks them (0 of 1,549 off) without
+  applying the handler's own guard; every other call is followed, and one it cannot follow makes
+  the top unknown on its own path only. A function that calls itself has the least effect that
+  holds of every call back into it (the VM's table internals); a guard built inline (the count
+  `(top - base) / 16` plus a constant as a dword at the frame's +4) sets the top as a called one
+  does; a jmp into a chained part of the same function is a jump. A store to the null page ends a
+  path (the fatal-error report `0x819104` crashes on purpose, with no `int3` after its calls).
 - Lua values through calls (`sdkgen/luaforms.py`): type predicates (functions of (L, index)
   returning 0 or 1) are run on `sdkgen/emulate.py` once per tag; a fetch accepts the tags of its
   returning paths; the object, record, list and format pushes are read from their shapes.
@@ -75,7 +80,24 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   through the constructor every store into it uses (`sdkgen/globalobj.py`); control flow, cold
   parts and junk after jumps included, comes from `sdkgen/flowgraph.py`. A loop's cursor that comes
   back over a backward jump, moved by a constant, stands for every element ("8i" in a global's
-  path).
+  path); a register that comes back holding a constant other than one the place held before is
+  the loop's counter, unknown from there (`argvalues.counters`), and the loop is walked once more,
+  so a constant bound decides no exit away and no test is said to choose a counter. A loop's edge
+  is a jump back to a place that leads to the jump again (`flowgraph.closes_loop`): MSVC also
+  jumps back into the main line from a branch's tail laid out after the `ret`.
+- Whole Lua slots (`sdkgen/argslots.py`, measured 2026-12-16): a 16-byte copy of a slot keeps its
+  entry, a store over a slot replaces it (an inlined lookup leaves its value where its key was);
+  the registry is `[[L + 0x10] + 0x1D0]`, the globals table `L + 0x70`; a table read or store
+  names its table (the VM's access gets a copy of it through `r8`); a callee's guard, called or
+  inlined, is applied; a tag the walk knows decides a type check of it. A C string built in a frame
+  buffer through `strncat_s` (an import) is followed into calls (a record class's name).
+- Script classes' metatables (`sdkgen/registry.py`, `registry` in `arguments.json`): every
+  reference to the text "None" is followed to where it goes (Lua strings, or C++ data that may
+  differ between builds); each function that makes it a Lua string is walked, and a store helper's
+  callers too. Each object class's registration stores a userdata (tag 7) at its metatable's
+  `None`, each record class's a table or the global `WBNullRecord`; a cast's read of `None` takes
+  that type. PREMISE: nothing replaces a class's `None` (the class table is also a global, so a
+  script could); an inlined copy of the VM's table read reads what the VM's read does.
 - Registers across calls (`clobbers` in `sdkgen/argcallees.py`): MSVC keeps a volatile register
   across a call only when the callee leaves it, and whole-program optimization lets a caller rely
   on that (`mov rcx, r11` after two calls). The walk drops a register only where the callee is

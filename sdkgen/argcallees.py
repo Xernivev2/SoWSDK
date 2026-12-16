@@ -260,6 +260,8 @@ class Callees:
     def effect(self, t, lreg="rcx"):
         h = self.helper(t)
         s = h.get("slots") if (h and lreg == "rcx") else None
+        if s is None and self.se.keeps_slots(t):
+            return [0]                                  # the stack's reallocation (luastack)
         if s is None:
             e = self.se.effect(t, lreg, DEPTH, self.se.is_api(t))
             s = sorted(e) if e is not None else None

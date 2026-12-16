@@ -71,6 +71,17 @@ def steam_flow(steam_table, steam_vtables):
 
 
 @pytest.fixture(scope="session")
-def steam_rows(steam_flow):
-    """Every Steam binding's row, as arguments.json writes it."""
-    return [steam_flow.flow(f"{b.cls}:{b.member}") for b in steam_flow.raw]
+def steam_registry(steam_flow):
+    """The script classes' metatables as the Steam exe's registrations fill them (registry.py)."""
+    from sdkgen.registry import Registry
+    return Registry(steam_flow.af).read()
+
+
+@pytest.fixture(scope="session")
+def steam_rows(steam_flow, steam_registry):
+    """Every Steam binding's row, as arguments.json writes it: the reads of a class's None typed
+    by the registry, as read_arguments types them."""
+    from sdkgen.registry import type_reads
+    rows = [steam_flow.flow(f"{b.cls}:{b.member}") for b in steam_flow.raw]
+    steam_registry["reads"] = type_reads(rows, steam_registry, steam_flow.names)
+    return rows

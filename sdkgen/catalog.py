@@ -461,7 +461,7 @@ def compare(a: Dict, b: Dict) -> Dict:
         if "arguments" in a and "arguments" in b:
             ra = compare_arguments(a, b)
             out["arguments"] = ra
-            out["agree"] = out["agree"] and not ra["differ"] and ra["globals_agree"]
+            out["agree"] = out["agree"] and not ra["differ"] and ra["globals_agree"] and ra["registry_agree"]
     return out
 
 
@@ -493,7 +493,9 @@ def compare_md(r: Dict) -> str:
         lines += [f"| Bindings whose arguments go elsewhere (status, fetch, targets, parameters) | "
                   f"{len(ra['differ'])} of {ra['bindings']} {', '.join(ra['differ'][:8])} |",
                   f"| Globals called through, resolved alike (status, slots, size, stores) | "
-                  f"{'yes' if ra['globals_agree'] else 'no'} |"]
+                  f"{'yes' if ra['globals_agree'] else 'no'} |",
+                  f"| Script classes' None, read alike (references, each metatable's types, reads typed) | "
+                  f"{'yes' if ra['registry_agree'] else 'no'} |"]
     ri = r.get("inheritance")
     if ri:
         lines += [f"| Classes whose overrides or undecided slots, or abstract floors, differ | "

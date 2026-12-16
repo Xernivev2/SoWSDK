@@ -71,7 +71,7 @@ Every helper at least 5 handlers call is classified from its own code; 254 helpe
 | Type names, by tag (read from the exe) | -1 no value, 0 nil, 1 boolean, 2 userdata, 3 number, 4 string, 5 table, 6 function, 7 userdata, 8 thread, 9 function, 10 function, 11 ui64, 12 struct |
 | Type-error function | 0x1d25748 |
 | Helpers by kind | cast 35, fetch 5, push 6, raises 1, shared 2, stack 1 |
-| CONTROL: handlers whose effect across calls is not results - arguments | 0 of 1547 (25 not determined; never returning: System:ForceAISpawnWithName) |
+| CONTROL: handlers whose effect across calls is not results - arguments | 0 of 1549 (23 not determined; never returning: System:ForceAISpawnWithName) |
 
 | Helper | Handlers | Kind | Tag | Lua type | C type | Register | Slots |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -106,16 +106,20 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | --- | --- |
 | Arguments by status | computed 2, condition 5, discarded 220, flows 1447, read inline 2, receiver 493, self 1085 |
 | Flows by target | call 1491, field 55, global 8, path 6, result 40, slot 57, table 143 |
-| Bindings relying on the table-access premise | 2 |
+| Bindings relying on the table-access premise | 3 |
 | Bindings with an argument the walk lost | 0 |
 | Globals called through, resolved to a constructor and table | 1 of 3; 0x26fe768 (constructor 0x11deffc, 17 slots) |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1691 |
 | CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1572 (0 not determined; never returning: System:ForceAISpawnWithName) |
+| References to the text "None", by where it goes | escapes 165, lua 130 |
+| Metatables whose None a registration stores, by the Lua tags stored | [5, None] 200, [7] 125 |
+| CONTROL: None stores no name resolves; Lua uses of the text no walk read; walks cut | 0; 0; 0 |
+| Reads of a class's None typed by its registrations | 234 (0 left) |
 | Handlers with results; results | 730; 730 |
-| Results whose Lua type is known on every path | 614 of 730 |
-| Results read from a Lua table at run time (their type is the table's) | 116 |
+| Results whose Lua type is known on every path | 730 of 730 |
+| Results read from a Lua table at run time (their type is the table's) | 0 |
 | Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 614 of 730 |
 | Handlers whose results the walk cannot read (a stack lost) | 0 |
-| Pushes by Lua type | argument 126, boolean 324, nil 2, number 113, string 4, table or struct 24, table read 117, table 89, userdata 429 |
-| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 149, bool 400, const char* 1, float 9, int32 326, not proven 177, uint32 4, void* 95 |
+| Pushes by Lua type | argument 126, boolean 324, nil 1, number 113, string 2, table or struct 24, table 89, userdata 787 |
+| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 149, bool 400, const char* 1, float 9, int32 326, not proven 177, uint32 4, void* 94 |
 | Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, double 1, float 9, int32 3, not proven 14, uint16 2, uint8 1, void* 2 |

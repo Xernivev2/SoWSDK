@@ -248,7 +248,7 @@ MUTANTS = [
     ("return flow: an address read through is a computation", "sdkgen/argflow.py",
      "use = address_use(insn, m, ops, held) or how",
      "use = how",
-     [RT, "-k", "compare_and_an_address"], False, STEAM),
+     [RT, "-k", "read_through_is_an_address"], False, None),
     ("derived: what proves a signature is not listed", "sdkgen/__main__.py",
      "proofs = ([f\"result: {g['ret_proof']}\"] if g.get(\"ret_proof\") else []) + g.get(\"proofs\", [])",
      "proofs = []",

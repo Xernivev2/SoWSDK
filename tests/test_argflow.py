@@ -258,6 +258,17 @@ def _af():
     return ArgFlow.__new__(ArgFlow)          # join, moved, place and describe read no image
 
 
+def test_a_thunk_is_walked_as_its_target():
+    """A body walked for its stack effect or its stores is walked from where its thunks (`jmp f`
+    first) lead: a jump is no call level of its own, so a chain of thunks costs no depth."""
+    af = ArgFlow.__new__(ArgFlow)
+    chain = {0x10: 0x20, 0x20: 0x30}
+    af.se = types.SimpleNamespace(thunk=lambda t: chain.get(t))
+    assert af.through_thunks(0x10) == 0x30 and af.through_thunks(0x30) == 0x30
+    af.se = types.SimpleNamespace(thunk=lambda t: t)                    # a jump to itself ends it
+    assert af.through_thunks(0x40) == 0x40
+
+
 def test_a_loops_cursor_is_every_element():
     """A loop's cursor (roadmap 1.3's limit): the one register holding the same global path at a
     place's first arrival and at a later one that came back over a backward jump, moved by a
@@ -640,8 +651,9 @@ def test_a_compare_is_no_store(steam_flow):
 
 def test_premise_sites(steam_flow):
     """The VM's table access (0x40A524: a frame buffer in rcx, the Lua state in rdx) at each site. The
-    third is on a path walked since paths that write other parameter registers are walked apart."""
-    assert steam_flow.flow("ParticleSurface:Serialize")["premise"] == ["0xf7bd7e", "0xf7c0fe", "0xf7c384"]
+    third is on a path walked since paths that write other parameter registers are walked apart. The
+    fourth is the store where the inlined copy of that access leaves the value it read (argslots)."""
+    assert steam_flow.flow("ParticleSurface:Serialize")["premise"] == ["0xf7bd7e", "0xf7c0fe", "0xf7c384", "0xf7c3b0"]
 
 
 def test_a_jump_into_a_part_of_the_same_function(steam_flow):
@@ -680,18 +692,19 @@ def test_every_argument_is_accounted_for(steam_rows):
         (1572, [], ["System:ForceAISpawnWithName"], [])
 
 
-def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows):
-    """Every binding's arguments go the same places on GOG, at its own addresses, and the global
-    both call through resolves alike."""
+def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
+    """Every binding's arguments go the same places on GOG, at its own addresses, the global both
+    call through resolves alike, and the script classes' None reads the same (registry.py)."""
     from conftest import argflow_classes
     from sdkgen.arguments import _global
     from sdkgen.vtables import read_vtables
     reader = BindingReader(gog_table)
     raw, _ = reader.read()
     gog = read_arguments(reader, raw, argflow_classes(gog_table, read_vtables(gog_table)))
-    steam = {"bindings": steam_rows, "globals": [_global(g) for _a, g in sorted(steam_flow.af.go._got.items())]}
+    steam = {"bindings": steam_rows, "globals": [_global(g) for _a, g in sorted(steam_flow.af.go._got.items())],
+             "registry": steam_registry}
     got = compare_arguments({"arguments": steam}, {"arguments": gog})
-    assert (got["bindings"], got["differ"], got["globals_agree"]) == (1573, [], True)
+    assert (got["bindings"], got["differ"], got["globals_agree"], got["registry_agree"]) == (1573, [], True, True)
     assert sorted(g["status"] for g in gog["globals"]) == ["resolved", "unresolved", "unresolved"]
     g, = [g for g in gog["globals"] if g["status"] == "resolved"]
     assert (g["slot_count"], g["size"], len(g["stores"])) == (17, 0x18, 2)

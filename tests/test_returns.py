@@ -154,6 +154,220 @@ def test_an_inlined_push_is_recorded():
     assert (st["_slot"]["value"], st["_slot"]["width"]) == (("imm", 0), 4)    # the value 0 (false)
 
 
+def _walker(code, st0=None, setup=None):
+    """A walk over `code`, one function at 0x1000, with its real control flow (flowgraph): blocks
+    end at a jump or a ret, and calls go through self's table (`st0`: self in rcx, by default;
+    `setup` may stand in for what a direct call asks). The walk's stacks at its returns are kept
+    in the result's `finals`."""
+    from sdkgen.flowgraph import FlowGraph
+    ins = list(MD.disasm(code, BASE + 0x1000))
+    end = 0x1000 + len(code)
+
+    def block(start):
+        out = []
+        for i in ins:
+            if i.address - BASE >= start:
+                out.append(i)
+                if i.mnemonic == "ret" or i.mnemonic.startswith("j"):
+                    break
+        return out
+    reader = types.SimpleNamespace(_block=block, entries={0x1000}, pe=types.SimpleNamespace(
+        image_base=BASE, function_of=lambda rva: (0x1000, end) if 0x1000 <= rva < end else None))
+    a = ArgFlow.__new__(ArgFlow)
+    a.base, a.pushes, a.H, a._clobbers, a._wrapped = BASE, [], {}, {}, {}
+    a.r = reader
+    a.fg = FlowGraph(reader)
+    a.se = types.SimpleNamespace(raises=lambda t: False, thunk=lambda t: None)
+    a.classes = {}
+    a.import_call = lambda site: False
+    a.param_reads = lambda f, depth=2: frozenset()
+    a.clobbers = lambda t, depth=3: frozenset()
+    a.keeps_xmm0 = lambda t: True
+    if setup is not None:
+        setup(a)
+    res = Res()
+    res.finals = a.walk(types.SimpleNamespace(handler=0x1000, site=0, self_class=None), 0x1000,
+                        dict(st0 or {"rcx": SELF, "_stk": ()}), None, 0, res)
+    return ins, res
+
+
+# mov rdi, rcx; xor esi, esi; mov rax, [rdi]; call [rax + 8]; mov ebx, eax; test ebx, ebx; je end;
+# loop: mov edx, esi; mov rcx, rdi; mov rax, [rdi]; call [rax + 0x10]; inc esi; cmp esi, ebx; jb loop;
+# end: ret (System:ClearCustomGPSPath's loop: a count, then each element by its index)
+COUNTED = "488bf9" "31f6" "488b07" "ff5008" "8bd8" "85db" "7411" \
+          "8bd6" "488bcf" "488b07" "ff5010" "ffc6" "3bf3" "72ef" "c3"
+# mov rdi, rcx; mov r12d, 3; xor esi, esi; loop: inc esi; cmp esi, 4; jb loop; mov edx, r12d;
+# mov r8d, esi; mov rcx, rdi; mov rax, [rdi]; call [rax + 0x18]; ret
+BOUNDED = "488bf9" "41bc03000000" "31f6" "ffc6" "83fe04" "72f9" \
+          "418bd4" "448bc6" "488bcf" "488b07" "ff5018" "c3"
+# mov rdi, rcx; mov rax, [rdi]; call [rax + 8]; test eax, eax; jne b; mov r12d, 1; jmp loop;
+# b: mov r12d, 2; mov rax, [rdi]; call [rax + 0x20]; mov r13, rax; test eax, eax; je end;
+# loop: mov edx, r12d; mov rcx, rdi; mov rax, [rdi]; call [rax + 0x10]; mov r12d, 1; test eax, eax;
+# jne loop; end: ret
+RESET = "488bf9" "488b07" "ff5008" "85c0" "7508" "41bc01000000" "eb13" \
+        "41bc02000000" "488b07" "ff5020" "4c8be8" "85c0" "7416" \
+        "418bd4" "488bcf" "488b07" "ff5010" "41bc01000000" "85c0" "75ea" "c3"
+
+
+# mov rdi, rcx; mov rax, [rdi]; call [rax + 8]; xor ebx, ebx; test eax, eax; jne tail;
+# push: movzx edx, bl; mov rcx, rdi; mov rax, [rdi]; call [rax + 0x10]; ret;
+# tail: mov bl, 1; jmp push (Faction:DoJobsOverlap's flag: the tail laid out after the ret)
+TAIL = "488bf9" "488b07" "ff5008" "31db" "85c0" "750d" \
+       "0fb6d3" "488bcf" "488b07" "ff5010" "c3" "b301" "ebef"
+# the same, its tail branching back: tail: mov bl, 1; cmp bl, 1; je push; ret
+TAIL_BRANCH = TAIL[:-8] + "b301" "80fb01" "74ec" "c3"
+
+
+# rcx: L, rdi: self, arguments 1 and 2 on the stack. mov rax, [rcx + 0x48]; add rax, -0x10;
+# mov eax, [rax]; and eax, 0xf; cmp eax, 1; jne zero; mov edx, 1; jmp go; zero: xor edx, edx;
+# go: mov rcx, rdi; mov rax, [rdi]; call [rax + 8]; ret (an inlined test of argument 2's type)
+TAG_TEST = "488b4148" "4883c0f0" "8b00" "83e00f" "83f801" "7507" "ba01000000" "eb02" "31d2" \
+           "488bcf" "488b07" "ff5008" "c3"
+
+
+# mov rdi, rcx; mov rax, [rdi]; call [rax + 8]; mov ecx, [rax + 0x10]; ret
+READ_THROUGH = "488bf9" "488b07" "ff5008" "8b4810" "c3"
+# mov rdi, rcx; mov rax, [rdi]; call [rax + 8]; test eax, eax; jne q; xor esi, esi; xor eax, eax;
+# xorps xmm0, xmm0; jmp m; q: mov rax, [rdi]; call [rax + 0x10]; test eax, eax; je end; mov esi, 1;
+# xor eax, eax; xorps xmm0, xmm0; m: test esi, esi; je end; mov rcx, rdi; mov rax, [rdi];
+# call [rax + 0x18]; end: ret (no call's result is left in rax or xmm0 where the paths meet)
+APART = "488bf9" "488b07" "ff5008" "85c0" "7509" "31f6" "31c0" "0f57c0" "eb14" \
+        "488b07" "ff5010" "85c0" "7417" "be01000000" "31c0" "0f57c0" \
+        "85f6" "7409" "488bcf" "488b07" "ff5018" "c3"
+
+
+# rcx: L, argument 1 on the stack. mov rbx, rcx; call 0x2000; ret
+SHAPES = "488bd9" "e8" + (0x2000 - 0x1008).to_bytes(4, "little", signed=True).hex() + "c3"
+
+
+def _passed(res, slot, via="rdx"):
+    """What the calls through slot `slot` were passed in `via`, on any pass."""
+    return sorted({repr(x["value"]) for f in res.flows if f["target"] == ("slot", slot)
+                   for x in f.get("live", []) if x["via"] == via})
+
+
+def test_a_loops_counter_is_no_result_a_test_chose():
+    """The counter comes back over the loop's backward jump one up, past a compare with the count
+    (a call's result): a constant other than the one the loop's head held before, so the loop's
+    counter, at every count from there (argvalues.counters). No test chose it: the count is
+    compared and tested, and the call in the loop is passed the counter (0, then every count),
+    never the count."""
+    ins, res = _walker(H(COUNTED))
+    assert [f"{i.mnemonic} {i.op_str}".strip() for i in ins][6:] == [
+        f"je {BASE + 0x1022:#x}", "mov edx, esi", "mov rcx, rdi", "mov rax, qword ptr [rdi]",
+        "call qword ptr [rax + 0x10]", "inc esi", "cmp esi, ebx", f"jb {BASE + 0x1011:#x}", "ret"]
+    uses = {u for (u, _w, _c) in res.ret_uses[(("slot", 1), "rax")]}
+    assert uses == {"condition", "compared unsigned"}, uses
+    assert _passed(res, 2) == ["('imm', 0)", "None"]
+
+
+def test_a_loop_with_a_constant_bound_ends():
+    """for (i = 0; i < 4; i++) with no call in the loop: the compare of the counter with 4 decides
+    every pass the counter is a constant in, and nothing else differs when it comes back, so only
+    the loop walked once more with its counter at every count reaches the call after it. There the
+    counter is every count (not 1, nor any other single one); r12, the same constant on every pass,
+    stays one."""
+    ins, res = _walker(H(BOUNDED))
+    assert [f"{i.mnemonic} {i.op_str}".strip() for i in ins][3:] == [
+        "inc esi", "cmp esi, 4", f"jb {BASE + 0x100B:#x}", "mov edx, r12d", "mov r8d, esi", "mov rcx, rdi",
+        "mov rax, qword ptr [rdi]", "call qword ptr [rax + 0x18]", "ret"]
+    assert [f["site"] for f in res.flows if f["target"] == ("slot", 3)] == ["0x101e"]
+    assert _passed(res, 3) == ["('imm', 3)"] and _passed(res, 3, "r8") == ["None"]
+
+
+def test_a_jump_back_that_closes_no_loop():
+    """The tail that sets the flag lies after the ret and jumps back into the main line: no loop
+    (flowgraph.closes_loop), so the paths meet going forward and the flag is what the test of the
+    call's result chose, handed to slot 2; it is no loop's counter."""
+    for code, back in ((TAIL, [f"jmp {BASE + 0x100F:#x}"]), (TAIL_BRANCH, ["cmp bl, 1", f"je {BASE + 0x100F:#x}", "ret"])):
+        ins, res = _walker(H(code))
+        assert [f"{i.mnemonic} {i.op_str}".strip() for i in ins][11:] == ["mov bl, 1"] + back
+        assert _passed(res, 2) == ["('imm', 0)", "('ret', ('slot', 1), 'rax', ('chosen by a test', 'zext'), 1)"]
+
+
+def test_a_tag_test_of_an_argument_chooses_it():
+    """The dword at argument 2's slot is its tag ("tagof"): masked and compared with 1 (boolean), it
+    tests argument 2, so the 1 and the 0 the two sides leave in edx are what that test chose, and
+    slot 1 is passed argument 2 as a bool. Read as nothing, the paths could not be joined, and the
+    second would be cut where they meet."""
+    ins, res = _walker(H(TAG_TEST), {"rcx": L_STATE, "rdi": SELF, "_stk": (1, 2)})
+    assert [f"{i.mnemonic} {i.op_str}" for i in ins][1:5] == [
+        "add rax, -0x10", "mov eax, dword ptr [rax]", "and eax, 0xf", "cmp eax, 1"]
+    got = [(p["reg"], p["arg"], p["c_type"], p["conv"]) for f in res.flows if f["target"] == ("slot", 1)
+           for p in f["params"].values()]
+    assert got == [("rdx", 2, "bool", ["chosen by a test"])], got
+    assert res.uses[2][0] == "read inline"
+
+
+def test_a_result_read_through_is_an_address():
+    """A call's result whose register is the base of a memory read is read through: an address
+    (argvalues.address_use), 8 bytes wide whatever the read's width."""
+    ins, res = _walker(H(READ_THROUGH))
+    assert f"{ins[3].mnemonic} {ins[3].op_str}" == "mov ecx, dword ptr [rax + 0x10]"
+    assert res.ret_uses[(("slot", 1), "rax")] == {("dereferenced", 8, ())}
+
+
+def test_a_constant_the_next_compare_reads_keeps_paths_apart():
+    """esi is 0 on one path and 1 on another, which tests of two calls' results separate (no one
+    test chose it), and nothing else they hold differs. Where they meet, the first compare reads
+    esi: the path with 1 goes where the other does not, so it is walked too, and slot 3 is called."""
+    ins, res = _walker(H(APART))
+    assert [f"{i.mnemonic} {i.op_str}" for i in ins][-6:-1] == [
+        "test esi, esi", f"je {BASE + 0x1037:#x}", "mov rcx, rdi", "mov rax, qword ptr [rdi]",
+        "call qword ptr [rax + 0x18]"]
+    assert [f["site"] for f in res.flows if f["target"] == ("slot", 3)] == ["0x1034"]
+
+
+def test_a_callees_stack_shapes_are_each_gone_on_from():
+    """A callee given the Lua state that luastack cannot measure is walked (argflow.descend_all),
+    and may leave the stack in a few shapes (the userdata maker pushes its object, or nothing where
+    the allocation fails): the walk goes on from each, so the returns see both."""
+    def setup(a):
+        a.se.is_api = lambda t: False
+        a.uses_l = lambda t, lr: True
+        a.kind = lambda t: None
+        a.effect = lambda t, lr: None                   # luastack cannot say
+        a.descend_all = lambda b, t, st, stk, depth: [stk + (("t", 0),), stk]
+        a.start_walk()
+    ins, res = _walker(H(SHAPES), {"rcx": L_STATE, "_stk": (1,)}, setup)
+    assert f"{ins[1].mnemonic} {ins[1].op_str}" == f"call {BASE + 0x2000:#x}"
+    assert res.finals == {(1,), (1, ("t", 0))} and not res.lost
+
+
+def test_the_stack_shapes_a_callee_leaves():
+    """The stacks a walked callee returns with, one per shape (its length and the arguments in it),
+    in a fixed order; none to go on from where there are more than MAX_FORKS shapes, or where one
+    has lost an argument the caller holds (the callee took it: no shape of the caller's stack)."""
+    from sdkgen.argslots import MAX_FORKS
+    a = ArgFlow.__new__(ArgFlow)
+    a.max_depth, a.pushes = 3, []
+    a.se = types.SimpleNamespace(thunk=lambda t: None)
+    b = types.SimpleNamespace()
+
+    def leaves(*finals):
+        a.walk = lambda *args: set(finals)
+        return a.descend_all(b, 0x10, {}, (1, 2), 0)
+    assert leaves((1, 2), (1, 2, ("t", 0))) == [(1, 2), (1, 2, ("t", 0))]
+    assert leaves(*[(1, 2) + tuple(("t", j) for j in range(i)) for i in range(MAX_FORKS)]) is not None
+    assert leaves(*[(1, 2) + tuple(("t", j) for j in range(i)) for i in range(MAX_FORKS + 1)]) is None
+    assert leaves((1, 2), (1,)) is None                                # argument 2 is gone on one
+    assert a.descend_all(b, 0x10, {}, (1, 2), 3) is None               # past the depth
+
+
+def test_a_value_the_loop_sets_again_is_no_choice():
+    """r12 reaches the loop as 1 on one path and 2 on another (separated by tests of two results:
+    no choice of one), and the loop sets it to 1 again before its test of the call's result. Coming
+    back from the pass that brought 2, r12 holds 1: the first arrival's constant, but not every
+    one the place held, so the loop's value, not what the loop's test chose; the call is passed
+    1, 2 and every value, never the result."""
+    ins, res = _walker(H(RESET))
+    assert [f"{i.mnemonic} {i.op_str}".strip() for i in ins][13:] == [
+        "mov edx, r12d", "mov rcx, rdi", "mov rax, qword ptr [rdi]", "call qword ptr [rax + 0x10]",
+        "mov r12d, 1", "test eax, eax", f"jne {BASE + 0x1028:#x}", "ret"]
+    assert {u for (u, _w, _c) in res.ret_uses[(("slot", 2), "rax")]} == {"condition"}
+    assert _passed(res, 2) == ["('imm', 1)", "('imm', 2)", "None"]
+
+
 def test_a_result_a_test_of_a_call_chose():
     """1 on one side of `test al, al`, 0 on the other: the register holds that bool."""
     a, work = af(), []
@@ -501,13 +715,19 @@ def test_a_tested_result(steam_flow):
 
 def test_the_singletons_object_slots(steam_flow):
     """Slot 13 of 0x26FF058 returns the object a name names (or null after the cast); the Create
-    body makes its object with slot 14."""
+    body makes its object with slot 14. A null object is pushed as AINavMeshObstacle's where the
+    body is given the class's name (0x5013FD, with the caller's constants), and with no class where
+    a callee is given the name slot 14's call left in a frame area (0x501BEC in 0x501B64)."""
     got = _returns(steam_flow.flow("System:DEBUG_GetNPC"))
     assert [(c["slot"], c["function"], conv, ct) for c, _r, _w, conv, ct in got] == \
         [(13, "0x2f9fb4", ["or null"], "BaseClass*")]
-    pushes = _pushes(steam_flow.flow("AINavMeshObstacle:Create"))
+    row = steam_flow.flow("AINavMeshObstacle:Create")
+    pushes = _pushes(row)
     assert [(by, lt, f, src["slot"] if isinstance(src, dict) else src) for by, lt, f, src, _w, _c in pushes] == \
-        [("0x4079fc", "userdata", "call", 14), ("0x4079fc", "userdata", "constant", 0)]
+        [("0x4079fc", "userdata", "call", 14), ("0x4079fc", "userdata", "constant", 0),
+         ("0x4079fc", "userdata", "constant", 0)]
+    assert sorted((p["value"]["from"], p.get("class") or "") for p in row["results"][0]["pushes"]) == \
+        [("call", ""), ("constant", ""), ("constant", "AINavMeshObstacle")]
     # the function in slot 14 is named on every path, though the call passes no Lua argument
     assert [src["function"] for _by, _lt, f, src, _w, _c in pushes if f == "call"] == ["0x502034"]
     # 0x188C80 computes from argument 2 (a call's result that carries it) and its byte is tested
@@ -516,13 +736,18 @@ def test_the_singletons_object_slots(steam_flow):
 
 
 def test_a_cast_pushes_self_or_the_class_none(steam_flow):
+    """A cast pushes self as the class's object, or the None of the metatable the registry holds
+    under the class's name, or GameBase's where the reader falls back to it (registry.py types
+    them: tests/test_registry.py)."""
     row = steam_flow.flow("AINavMeshObstacle:Cast")
     pushes = row["results"][0]["pushes"]
-    assert sorted(p["by"] for p in pushes) == ["0x4fdf5c", "table read"]
+    assert sorted(p["by"] for p in pushes) == ["0x4fdf5c", "table read", "table read"]
     obj = next(p for p in pushes if p["by"] == "0x4fdf5c")
     assert (obj["class"], obj["value"]) == ("AINavMeshObstacle", {"from": "self"})
-    read = next(p for p in pushes if p["by"] == "table read")
-    assert [k.get("names") for k in read["key"]] == [["None"]]
+    reads = [p for p in pushes if p["by"] == "table read"]
+    assert [[k.get("names") for k in r["key"]] for r in reads] == [[["None"]], [["None"]]]
+    assert sorted((t["table"][0]["by"], t["key"][0]["names"][0]) for r in reads for t in r["table"]) == \
+        [("registry", "AINavMeshObstacle"), ("registry", "GameBase")]
 
 
 def test_what_a_compare_and_an_address_prove(steam_flow):
@@ -559,19 +784,21 @@ def test_the_other_side_in_the_exe(steam_flow):
 
 def test_strings_lists_and_members(steam_flow):
     """GameBase:GetName pushes 0x1152388's name, or a constant string for no self, through
-    lua_pushstring (nil for a null pointer) into lua_pushlstring: the text in rdx is the value."""
+    lua_pushstring (nil for a null pointer) into lua_pushlstring: the text in rdx is the value. A
+    string handed to a registry lookup is the key, not a result."""
     row = steam_flow.flow("GameBase:GetName")
     assert [(by, lt, f, src) for by, lt, f, src, _w, _c in _pushes(row)] == \
         [("0x408300", "string", "call", {"kind": "call", "function": "0x1152388"}),
          ("0x408300", "string", "image", None), ("inline", "nil", None, None)]
     assert _returns(row) == [({"kind": "call", "function": "0x1152388"}, "rax", 8, [], "const char*")]
-    serialize = steam_flow.flow("ParticleSurface:Serialize")["results"][0]["pushes"]
-    assert [(p["value"], p["names"]) for p in serialize if p["by"] == "0x408300"] == \
-        [({"from": "image", "at": "0x1fa9608"}, ["ParticleSurface"])]
-    # Cast's callee 0xF76BC0 (walked for its stack) pushes the string the handler gives it in rdx
-    cast = steam_flow.flow("ParticleSurface:Cast")["results"][0]["pushes"]
-    assert [(p["value"], p["names"]) for p in cast if p["by"] == "0x408300"] == \
-        [({"from": "image", "at": "0x1fa9608"}, ["ParticleSurface"])]
+    # ParticleSurface's Cast (through 0xF76BC0) and Serialize hand the string "ParticleSurface" to an
+    # inlined registry lookup, which leaves the class's metatable where the string was (argslots):
+    # what they push is that metatable's None, never the string
+    for member in ("Serialize", "Cast"):
+        pushes = steam_flow.flow(f"ParticleSurface:{member}")["results"][0]["pushes"]
+        assert not [p for p in pushes if p["by"] == "0x408300"]
+        reads = [p for p in pushes if p["by"] == "table read"]
+        assert reads and {n for p in reads for k in p["key"] for n in k["names"]} == {"None"}
     assert [(by, lt) for by, lt, *_ in _pushes(steam_flow.flow("FortAssaultMgr:GetJobGroupGangMembers"))] == \
         [("0x406aec", "table or struct")]
     assert _returns(steam_flow.flow("AINodeBattle:GetCaptureAmount"), "fields") == \
@@ -679,5 +906,6 @@ def test_every_named_slots_result(steam_flow):
 
 def test_every_result_is_read(steam_rows):
     c = returns.control(steam_rows)
-    assert (c["handlers"], c["results"], c["typed"], c["dynamic"], c["valued"]) == (730, 730, 614, 116, 614)
+    # the 116 results read from a class's None are typed by its registrations (registry.py)
+    assert (c["handlers"], c["results"], c["typed"], c["dynamic"], c["valued"]) == (730, 730, 730, 0, 614)
     assert c["unknown"] == []

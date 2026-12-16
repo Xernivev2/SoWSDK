@@ -25,7 +25,7 @@ MUTANTS = [
      'if len(made) == 1 and ("in", "rdx")',
      [LH, "-k", "string_push_takes"], False, None),
     ("argflow: the string's text in the image is not named", "sdkgen/argflow.py",
-     '            out["names"] = [self.r.pe.cstr(v[1], 64)]     # the text itself, where the image holds it',
+     '            out["names"] = [self.text_of(v)]               # the text itself, where the image holds it',
      '            pass',
      [RT, "-k", "strings_lists_and_members"], False, STEAM),
     ("argflow: a float a call computes from an argument is only the call's", "sdkgen/argflow.py",
@@ -122,10 +122,20 @@ MUTANTS = [
      [RT, "-k", "compare_results_without_addresses"], False, None),
     ("argflow: a callee walked for its stack gets only the Lua state and self", "sdkgen/argflow.py",
      '        st0 = {r: st[r] for r in INT + FLT if r in st}\n        st0["_stk"] = stk\n'
-     '        got = self.walk(b, t, st0, None, depth + 1, scratch)',
+     '        got = self.walk(b, self.through_thunks(t), st0, None, depth + 1, scratch)\n'
+     '        out = self.one_stack(got) if not scratch.lost else None',
      '        st0 = {r: v for r, v in st.items() if r in INT and v in (L_STATE, SELF)}\n        st0["_stk"] = stk\n'
-     '        got = self.walk(b, t, st0, None, depth + 1, scratch)',
-     [RT, "-k", "strings_lists_and_members"], False, STEAM),
+     '        got = self.walk(b, self.through_thunks(t), st0, None, depth + 1, scratch)\n'
+     '        out = self.one_stack(got) if not scratch.lost else None',
+     ["tests/test_registry.py", "-k", "registry_of_the_steam"], False, STEAM),
+    ("argflow: a callee walked for its pushes gets only the Lua state and self", "sdkgen/argflow.py",
+     '        st0 = {r: st[r] for r in INT + FLT if r in st}\n        st0["_stk"] = stk\n'
+     '        got = self.walk(b, self.through_thunks(t), st0, None, depth + 1, scratch)\n'
+     '        one = self.one_stack(got) if not scratch.lost else None',
+     '        st0 = {r: v for r, v in st.items() if r in INT and v in (L_STATE, SELF)}\n        st0["_stk"] = stk\n'
+     '        got = self.walk(b, self.through_thunks(t), st0, None, depth + 1, scratch)\n'
+     '        one = self.one_stack(got) if not scratch.lost else None',
+     ["tests/test_registry.py", "-k", "steam_casts_reads"], False, STEAM),
     ("compare: an output is compared by its kind alone", "sdkgen/returns.py",
      '        return ("output", _call_neutral(c["call"]), c["via"], c["offset"])',
      '        return ("output",)',

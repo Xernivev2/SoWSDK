@@ -77,12 +77,17 @@ class _PE:
 
     def __init__(self, funcs):
         self.code = bytearray(b"\xcc" * 0x1000)
+        self.spans = sorted((at, at + len(body)) for at, body in funcs.items())
         for at, body in funcs.items():
             self.code[at - 0x1000:at - 0x1000 + len(body)] = body
 
     def read(self, rva, n):
         lo = rva - 0x1000
         return bytes(self.code[lo:lo + n]) if 0 <= lo < len(self.code) else b""
+
+    def function_of(self, rva):
+        """Each synthetic function is one span, as .pdata gives it."""
+        return next((s for s in self.spans if s[0] <= rva < s[1]), None)
 
 
 @pytest.fixture(scope="module")

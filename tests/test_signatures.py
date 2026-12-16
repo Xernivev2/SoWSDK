@@ -298,7 +298,8 @@ def test_a_walk_joins_what_each_path_writes():
     a.base, a.pushes, a.H, a._clobbers = BASE, [], {}, {}
     a.r = types.SimpleNamespace(_block=block)
     a.fg = types.SimpleNamespace(targets=lambda fn: {0x1005, 0x100C}, primary=lambda fn: fn,
-                                 local=lambda t, p: True, in_loop=lambda x: False)
+                                 local=lambda t, p: True, in_loop=lambda x: False,
+                                 closes_loop=lambda site, t: False)   # W's jmp back reaches a ret
     a.se = types.SimpleNamespace(raises=lambda t: False)
     a.classes = {}
     a.import_call = lambda site: False

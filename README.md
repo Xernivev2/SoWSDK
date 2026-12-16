@@ -18,7 +18,7 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Lua script methods decoded | 1,573 handlers in 142 script classes |
 | Lua helpers classified | all 50 that 5 or more handlers call: what each fetches or pushes and how far it moves the Lua stack, with the Lua type and the C value (type and register) of every fetch and push |
 | Lua arguments traced | all 3,254 arguments of the 1,573 handlers, to the call parameter, slot, field or result each reaches; none lost |
-| Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type and the value each pushes (known on every path for 614: a call's result, what a call left in a frame area it was given, a member, an argument, a constant); the C type of each call result and member a handler uses, where its uses, the function's other call sites in the exe or what the function itself returns prove one (984 of 1,161 calls, 25 of 39 members) |
+| Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type on every path (where a cast refuses its object, the class's `None`: the userdata its registration stores) and the value each pushes (known on every path for 614: a call's result, what a call left in a frame area it was given, a member, an argument, a constant); the C type of each call result and member a handler uses, where its uses, the function's other call sites in the exe or what the function itself returns prove one (983 of 1,160 calls, 25 of 39 members) |
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot; each receives every argument of its method |
 | Virtual signatures | the 56 named slots: 16 proven whole, 40 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,058; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 434 tables read) |
 | Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs |
@@ -125,7 +125,7 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   slot inside its table, and every handler must return the result count it declares. On Steam:
   0 of 1,915 fields, 0 of 107 slots, 0 of 943 result counts out of line. Every handler whose
   stack effect across calls is determined must move the top by its declared results minus its
-  arguments: 0 of 1,547 off. The argument walk measures it again from its own model of the stack:
+  arguments: 0 of 1,549 off. The argument walk measures it again from its own model of the stack:
   0 of 1,572 off (every handler that returns decided), and no call receives more Lua arguments
   than its handler has besides `self`.
 - **Two builds.** Steam and GOG are decoded independently and must agree on every class and method.
@@ -135,12 +135,12 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,058 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** Three hundred and seventy deliberate bugs, one per rule; the tests must catch
-  all of them. A mutant whose tests all skip counts as not run, never as caught.
+- **Mutation check.** Four hundred and twenty-six deliberate bugs, one per rule; the tests must
+  catch all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check must hold. The 108 tests that read a game exe skip
+  tests must pass, and the mutation check must hold. The 112 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout
@@ -148,8 +148,9 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 ```
 sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, hierarchy,
                inheritance, bindings, luahelpers, luastack, luaforms, emulate, argflow, argvalues,
-               argcallees, globalobj, flowgraph, returns, implreturns, callsites, arguments,
-               derive, destructor, signatures, facts, emit_cpp, cppcheck, catalog
+               argcallees, argslots, registry, globalobj, flowgraph, returns, implreturns,
+               callsites, arguments, derive, destructor, signatures, facts, emit_cpp, cppcheck,
+               catalog
 facts/         hand-named members with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, report.md, derived.md
                (every address is here)

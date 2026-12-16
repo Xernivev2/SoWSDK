@@ -112,3 +112,7 @@ steam-1.21    tests/test_signatures.py::test_what_the_slot_functions_return
 steam-1.21    tests/test_signatures.py::test_the_slot_returns_of_the_steam_exe
 steam-1.21    tests/test_inheritance.py::test_the_abstract_tables_of_the_steam_exe
 steam-1.21    tests/test_hierarchy.py::test_the_bases_of_the_steam_exe
+steam-1.21    tests/test_argslots.py::test_the_record_registrations_name_copy_measured
+steam-1.21    tests/test_argslots.py::test_dereferenced_through_the_vms_result_measured
+steam-1.21    tests/test_registry.py::test_the_registry_of_the_steam_exe
+steam-1.21    tests/test_registry.py::test_the_steam_casts_reads_of_none_are_typed

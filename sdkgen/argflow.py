@@ -35,17 +35,31 @@ THE WALK. Every path of the handler, with:
   compare of slot pointers, or the count an inlined lua_remove computes, is a number; a jump on
   such exact flags takes only the branch it takes. `rsp` is followed from entry, so `[rsp + d]`,
   `[rbp + d]` and copies of rsp name the same slots.
+- whole Lua slots (argslots.py): a 16-byte copy of a slot, a store over a slot, the registry's and
+  the globals table's slots, the table each table read or store reaches, and the stack guard of a
+  callee (a constructor called, or built inline); a callee that leaves the stack in a few shapes is
+  gone on from in each (MAX_FORKS); a thunk is walked as its target.
 - control flow (flowgraph): a path that falls into a place a jump reaches meets the paths that
   jump there; a jmp into a part of the same function is a jump; a call that raises a Lua error or
   crashes on purpose (a store to the null page: the engine's fatal-error report) ends the path.
 
 PATHS MEET. Paths that reach one place with the same stack and the same arguments held are walked
-once, unless they hold different call results (what they push may differ: up to MAX_ARRIVALS).
+once, unless they hold different call results (what they push may differ: up to MAX_ARRIVALS),
+different whole slots, or different constants in a register the place's first compare reads (it
+decides where they go: ParticleSurface's reader takes GameBase's metatable on one of them).
 Where they hold different constants in one register, and the branches that separate them test one
 argument (and no other), the register holds what that test chose: the argument (an inlined
 lua_toboolean leaves 0 or 1; a search sets a flag where it finds the argument). A later zero test
 of that register knows each constant again on its own side; where they test one call's result
 instead, the register holds that result's choice ("chosen by a test").
+
+LOOPS. A loop's edge is a jump back to a place that leads to the jump again (flowgraph.closes_loop:
+MSVC also jumps back from a branch's tail laid out after the ret, which closes none). A register
+that comes back over a loop's edge holding a constant other than one the place held before is the
+loop's counter, or a value the loop sets: it holds one or the other on some pass, so the walk
+holds neither from there (argvalues.counters), and takes the loop once more (a compare of the
+counter with a constant bound no longer decides, so the loop's exit is walked; and no test chose
+the counter: System:ClearCustomGPSPath's index is not its count).
 
 SEARCHES. An argument compared for equality with an element of a table at a known place (an
 inlined binary or linear search): on the path where it is found, the element's address (a lea of
@@ -62,7 +76,7 @@ WHERE AN ARGUMENT GOES (a "flow"):
   through every implementation in the class's and its subclasses' tables), a global's object or
   one along its path (read through its constructor's table when globalobj resolves the global),
   an object in a field of self, an argument's object or one in a field of it. `in_loop` marks a
-  call that runs again. Where the loop's cursor comes back over a backward jump, moved by a
+  call that runs again. Where the loop's cursor comes back over the loop's edge, moved by a
   constant (`add rbx, 8`), the walk takes the loop once more with the cursor at every element
   ("8i" in the owner's path), which covers the first pass's owner; otherwise the owner is the one
   the first pass reads.
@@ -84,8 +98,9 @@ with the reason).
 
 PREMISE (named in luastack too): the VM's table access, a call given a stack-frame result buffer
 in rcx and the Lua state in rdx, leaves the top where it found it; a binding that relies on it
-here (an inlined lua_gettable) lists the call in `premise`. A call through an import slot never
-touches the Lua state (the engine's Lua is linked into the exe).
+here (an inlined lua_gettable) lists the call in `premise`. So does the VM's table store (argslots)
+and the inlined copy of a table read argslots accepts. A call through an import slot never touches
+the Lua state (the engine's Lua is linked into the exe).
 """
 
 from __future__ import annotations
@@ -97,6 +112,7 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from . import luahelpers as lh
 from .argcallees import Callees
+from .argslots import MAX_FORKS, SLOTTY, Slots
 from .argvalues import (COMPARE, CONV, CONV_READS, FIELDS, FLT, INT, KEEP_ONE, KEEP_OPS, MOVES, REGISTERS, SELF,
                         TOP, VOLATILE, VT, ZEROING, Values, address_use, carried, compare_use, converted, is_arg,
                         is_ret, narrow, reg_size, sets_flags, signed32, widened)
@@ -133,8 +149,11 @@ class Res:
         self.ret_uses = collections.defaultdict(set)   # (call, register) -> how the handler uses it
 
 
-class ArgFlow(Values, Callees):
+class ArgFlow(Values, Callees, Slots):
     """Reads, for every binding, where each Lua argument goes (roadmap 1.3)."""
+
+    max_depth = MAX_DEPTH                               # bodies walked below a binding's handler
+    observe: frozenset = frozenset()                    # callees walked for their stores (registry.py)
 
     def __init__(self, reader, ranked: List[Tuple[int, int]], classes: List[Dict]):
         self.r = reader
@@ -153,6 +172,16 @@ class ArgFlow(Values, Callees):
         self.classes = {c["name"]: c for c in classes}
         self.go = GlobalObjects(reader)                 # the objects global pointers hold
         self.fg = FlowGraph(reader)                     # where control goes
+        self.start_walk()
+
+    def through_thunks(self, t: int) -> int:
+        """A thunk (`jmp f` first) is walked as f: the jump is no call level."""
+        for _ in range(4):
+            j = self.se.thunk(t)
+            if j is None or j == t:
+                break
+            t = j
+        return t
 
     def descend(self, b, t, st, stk, depth):
         """The stack a callee given the Lua state leaves when luastack cannot say: walked here with
@@ -160,16 +189,35 @@ class ArgFlow(Values, Callees):
         for the stack alone (what it finds stays out). None unless every return leaves one stack and
         no argument is taken. The caller's other registers go in too: what the callee pushes from
         them is the caller's value (ParticleSurface:Cast's callee pushes the string it is given)."""
-        if depth >= MAX_DEPTH:
+        if depth >= self.max_depth:
             return None
         scratch = Res()
         st0 = {r: st[r] for r in INT + FLT if r in st}
         st0["_stk"] = stk
-        got = self.walk(b, t, st0, None, depth + 1, scratch)
+        got = self.walk(b, self.through_thunks(t), st0, None, depth + 1, scratch)
         out = self.one_stack(got) if not scratch.lost else None
         if out is None or any(isinstance(x, int) and x not in out for x in stk):
             return None
         return out
+
+    def descend_all(self, b, t, st, stk, depth) -> Optional[List[tuple]]:
+        """The stacks a callee given the Lua state leaves when luastack cannot say: one (descend),
+        or each of a few shapes its returns leave (MAX_FORKS), which the walk goes on with."""
+        if depth >= self.max_depth:
+            return None
+        scratch = Res()
+        st0 = {r: st[r] for r in INT + FLT if r in st}
+        st0["_stk"] = stk
+        got = self.walk(b, self.through_thunks(t), st0, None, depth + 1, scratch)
+        if scratch.lost or not got or None in got:
+            return None
+        shapes: Dict[tuple, list] = collections.defaultdict(list)
+        for f in got:                                   # one stack per shape (its length, its arguments)
+            shapes[tuple(isinstance(e, int) and e for e in f)].append(f)
+        outs = [self.one_stack(shapes[k]) for k in sorted(shapes, key=repr)]
+        if len(outs) > MAX_FORKS or any(isinstance(x, int) and x not in f for f in outs for x in stk):
+            return None
+        return outs
 
     def table_effect(self, b, insn, st, lr, depth) -> Optional[int]:
         """The top move, in slots, of a call through self's table given the Lua state: the one every
@@ -713,22 +761,33 @@ class ArgFlow(Values, Callees):
         primary = self.fg.primary(fn)
         while work and n < MAX_INSNS:
             start, st = work.pop()
-            back = st.pop("_back", False)              # came here over a backward jump: a loop's edge
+            back = st.pop("_back", False)              # came here over a loop's edge
+            place = (start, st.get("_stk"))
+            key = (start, st.get("_stk"),
+                   tuple(sorted((str(k2), v[1]) for k2, v in st.items() if is_arg(v))))
+            # a loop's counters: a constant that comes back other than one the place held before
+            count = self.counters(st, seen.get(key, []) + ([firsts[place]] if place in firsts else [])) \
+                if back else []
+            for r in count:
+                st.pop(r)
             # a loop's cursor: compared with the place's first arrival on the same Lua stack (what
             # else holds an argument may differ: a call in the loop leaves one in rax), the loop is
-            # walked once more at every element
-            place = (start, st.get("_stk"))
+            # walked once more at every element, and at every count
             every = None if place in strided or place not in firsts else self.stride(firsts[place], st, back)
+            if every is None and count and place not in strided:
+                every = st
             firsts.setdefault(place, dict(st))
             if every is not None:
                 strided.add(place)
                 st = every
-            key = (start, st.get("_stk"),
-                   tuple(sorted((str(k2), v[1]) for k2, v in st.items() if is_arg(v))))
             held = tuple(sorted((r, st[r]) for r in REGISTERS if is_ret(st.get(r)) and st[r][1][0] not in FIELDS)) + \
                 tuple(sorted(str(k[1]) for k in st if isinstance(k, tuple) and k[0] == "live")) + \
-                tuple(sorted(r for r in REGISTERS if st.get(r) and st[r][0] == "gp" and isinstance(st[r][3], str)))
-            # (what is written, and a loop's cursor at every element: that pass goes on through the loop)
+                tuple(sorted(r for r in REGISTERS if st.get(r) and st[r][0] == "gp" and isinstance(st[r][3], str))) + \
+                tuple(sorted(str((r, st[r])) for r in REGISTERS if st.get(r) and st[r][0] in SLOTTY)) + \
+                tuple((r, st[r][1]) for r in self.tested(start) if st.get(r) and st[r][0] == "imm")
+            # (what is written, a loop's cursor at every element and its counters at every count: that
+            # pass goes on through the loop, and a constant the place's first compare reads: it
+            # decides where the path goes)
             if every is not None:
                 seen.setdefault(key, [dict(st)])
                 walked.setdefault(key, set()).add(held)
@@ -767,14 +826,21 @@ class ArgFlow(Values, Callees):
                 if m in ("call", "jmp"):
                     t = ops[0].imm - base if ops and ops[0].type == X86_OP_IMM else None
                     if m == "jmp" and t is not None and self.fg.local(t, primary):
-                        work.append((t, dict(st, _back=True) if t <= a else dict(st)))
+                        loop = t <= a and self.fg.closes_loop(a, t)     # a loop's edge
+                        work.append((t, dict(st, _back=True) if loop else dict(st)))
                         break
                     if t is not None and self.ends(t):
                         break                           # it never returns: the path ends here
                     self.call(b, fn, insn, a, t, m == "jmp", st, stk, me, depth, res)
+                    forks = st.pop("_forks", ())
                     if m == "jmp":
                         finals.add(st.get("_stk"))
+                        finals.update(forks)
                         break
+                    for other in forks:                 # the other stacks the callee may leave
+                        s2 = dict(st, _stk=other)
+                        self.rebase(s2, (len(other) - len(st["_stk"])) * 0x10)
+                        work.append((a + insn.size, s2))
                     continue
                 if m.startswith("j"):
                     taken = self.decide(m, st)
@@ -790,8 +856,8 @@ class ArgFlow(Values, Callees):
                         if taken is None:
                             s2["_hist"] = hist + ((a, side, k),)   # where this path split from the other
                         s2.pop("_found", None)
-                        if side == 1 and to <= a:
-                            s2["_back"] = True                     # a backward branch: a loop's edge
+                        if side == 1 and to <= a and self.fg.closes_loop(a, to):
+                            s2["_back"] = True                     # a backward branch closing a loop
                         if key and (m, side) in (("je", 1), ("jne", 0)):
                             s2["_found"] = key                     # the search found its key
                         if phi and m in ("je", "jne"):
@@ -804,16 +870,42 @@ class ArgFlow(Values, Callees):
                                 s2[reg] = ("imm", other[0])
                         work.append((to, s2))
                     break
+                if self.slots_step(insn, m, ops, st, res, a):
+                    continue
                 self.slot_store(insn, m, ops, st)
                 if self.field_store(insn, m, ops, st, a, res):
+                    st.pop("_via", None)
                     continue
                 self.step(insn, m, ops, st, res)
+                self.via_after(st)
             else:
                 if blk:                                 # a block cut for length goes on at its end
                     work.append((blk[-1].address - base + blk[-1].size, st))
         if work:
             res.lost.add(f"longer than {MAX_INSNS} instructions in {fn:#x}")
         return finals
+
+    def tested(self, start: int) -> Tuple[str, ...]:
+        """The registers the first compare of the block at `start` reads before the block writes them."""
+        cache = self.__dict__.setdefault("_tested", {})
+        got = cache.get(start)
+        if got is None:
+            written: Set[str] = set()
+            got = ()
+            for insn in self.r._block(start):
+                m = mnemonic(insn)
+                try:
+                    rd, wr = insn.regs_access()
+                except Exception:  # noqa: BLE001
+                    break
+                if m in COMPARE:
+                    got = tuple(sorted({_norm(insn.reg_name(r)) for r in rd} - written - {"rsp", "rip"}))
+                    break
+                if m in ("call", "ret") or m.startswith("j"):
+                    break
+                written |= {_norm(insn.reg_name(r)) for r in wr}
+            cache[start] = got
+        return got
 
     def join(self, first, other, start, work):
         """Two paths meet with the same stack and the same arguments held. A register holding a
@@ -867,7 +959,9 @@ class ArgFlow(Values, Callees):
             return
         if delta is not None and delta % 0x10 == 0:
             k = delta // 0x10
-            if k >= 0:                                  # an inline push: the slot's tag and value
+            if k == 1 and slot and "copy" in slot:     # a whole value stored there (argslots)
+                st["_stk"] = stk + (self.copy_entry(slot["copy"]),)
+            elif k >= 0:                                # an inline push: the slot's tag and value
                 st["_stk"] = stk + tuple(self.pushed(dict({"by": "inline"}, **(slot or {})) if j == k - 1
                                                      else {"by": "inline"}) for j in range(k))
             elif -k <= len(stk):
@@ -914,12 +1008,23 @@ class ArgFlow(Values, Callees):
         return True
 
     def call(self, b, fn, insn, a, t, tail, st, stk, me, depth, res):
+        given = []
+        if t is not None:
+            self.guard_call(b, fn, t, st, res, a)      # argslots: a guard's count, or its destructor
+            stk = st.get("_stk")
+            given = self.string_call(t, st)            # argslots: the text of a buffer it is given
+        before, vm = stk, None
         lr = next((x for x in INT if st.get(x) == L_STATE), None)
         live = lr is not None and (fn != b.handler or a > b.site) and t is not None and self.uses_l(t, lr)
         if lr is not None and t is None and not self.import_call(a):
             live = True
         result = None
         handled = False
+        if t is not None and self.observe and self.through_thunks(t) in self.observe:
+            # a store helper (registry.py): its stores, wherever it is called, its rcx the Lua state
+            # it takes (a caller may hold that state in a call's result: a manager's getter)
+            self.descend(b, t, dict(st, rcx=L_STATE), stk if live and stk is not None else self.callers_slots(),
+                         depth)
         if live and t is not None:
             kd, eff = self.kind(t), self.effect(t, lr)
             if kd == "stack" and lr == "rcx":
@@ -937,6 +1042,8 @@ class ArgFlow(Values, Callees):
                     st["_stk"] = None
                 handled = True
             elif eff == [-1] and kd in POPPERS and lr == "rcx":
+                if kd == "unlisted" and stk and depth < self.max_depth:
+                    self.descend(b, t, st, stk, depth)  # what it stores (argslots), its pop as below
                 if not stk:
                     res.lost.add(st.get("_why") or f"a pop at {a:#x} with the stack empty")
                     st["_stk"] = None
@@ -957,8 +1064,13 @@ class ArgFlow(Values, Callees):
                             res.fetch.setdefault(x, (f"{t:#x}", kd, ct))
                 handled = True
             elif kd == "shared" or (eff is not None and len(eff) == 1 and eff[0] < 0 and kd not in ("push", "raises")):
-                if depth < MAX_DEPTH:
-                    got = self.walk(b, t, {lr: L_STATE, "_stk": stk}, None, depth + 1, res)
+                if depth < self.max_depth:
+                    # with the caller's constants (an index, a key's text), not its arguments: what
+                    # the body does with those is the call's, recorded at the call
+                    st0 = {r: st[r] for r in INT + FLT if st.get(r) is not None and not is_arg(st[r])
+                           and not is_ret(st[r])}
+                    st0.update({lr: L_STATE, "_stk": stk})
+                    got = self.walk(b, self.through_thunks(t), st0, None, depth + 1, res)
                     one = self.one_stack(got)
                     if one is not None:
                         st["_stk"] = one
@@ -974,7 +1086,7 @@ class ArgFlow(Values, Callees):
                             if reg != lr and v and v[0] == "addr" and len(gone) == 1:
                                 st[("buf", v[1])] = ("arg", gone[0], None, (), None, (f"{t:#x}",))
                 else:
-                    res.lost.add(f"a body {MAX_DEPTH} calls down at {a:#x}")
+                    res.lost.add(f"a body {self.max_depth} calls down at {a:#x}")
                     st["_stk"] = None
                 handled = True
             elif eff is not None and len(eff) == 1:
@@ -1003,14 +1115,24 @@ class ArgFlow(Values, Callees):
                         if isinstance(x, int):
                             res.fetch.setdefault(x, (f"{t:#x}", "read by index", None))
                             result = ("rax", ("arg", x, None, (), 8, (f"{t:#x}",)))
+                if eff[0] == 0 and idx and idx[0] == "imm" and stk is not None and lr == "rcx" \
+                        and kd not in ("fetch", "cast", "push", "raises", "stack"):
+                    # a call given an index that leaves the top: it may move slots (lua_insert)
+                    got = self.descend(b, t, st, stk, depth)
+                    if got is not None and len(got) == len(stk):
+                        st["_stk"] = got
             elif eff is None and lr == "rdx" and st.get("rcx") and st["rcx"][0] == "addr":
                 res.premise.add(f"{a:#x}")             # PREMISE: the VM's table access, inlined here
-                if stk and not isinstance(stk[-1], int):   # it replaces the key on top with the field's value
-                    st["_stk"] = stk[:-1] + (self.pushed({"by": "table read", "key": self.records(stk[-1])}),)
+                if stk and not isinstance(stk[-1], int):   # the key on top: the value's address comes
+                    vm = self.vm_read(a, self.table_entry(st), stk[-1])   # back in rax (argslots)
+            elif eff is None and stk is not None and self.store_premise(st, a, res):
+                pass                                    # PREMISE: the VM's table store (argslots)
             elif eff is None and stk is not None and not self.ends(t):
-                got = self.descend(b, t, st, stk, depth)
-                st["_stk"] = got
-                if got is None:
+                got = self.descend_all(b, t, st, stk, depth)
+                st["_stk"] = got[0] if got else None
+                if got and len(got) > 1:
+                    st["_forks"] = tuple(got[1:])       # the walk goes on with each
+                if not got:
                     st["_why"] = f"a call at {a:#x} moves the stack by an unknown amount"
         elif live and t is None and stk is not None and not self.import_call(a):
             got = self.moved(stk, self.table_effect(b, insn, st, lr, depth))
@@ -1118,6 +1240,13 @@ class ArgFlow(Values, Callees):
                 self.put(st, result[0], result[1])
             else:
                 st[result[0]] = result[1]
+        after = st.get("_stk")
+        if before is not None and after is not None and len(after) != len(before):
+            self.rebase(st, (len(after) - len(before)) * 0x10)   # the top moved under what is kept
+        st.pop("_vmres", None)
+        if vm is not None:
+            st["_vmres"] = (st.get("rax"), vm)          # argslots: rax is the value's address
+        self.forget(st, given)                          # the callee may have written those buffers
 
     def one_stack(self, finals):
         """The stack a body leaves when all its returns leave the same shape (the same arguments
@@ -1136,8 +1265,17 @@ class ArgFlow(Values, Callees):
                     for r in self.records(e):
                         if r not in alts:
                             alts.append(r)
-                out.append(self.pushed({"by": "paths", "alternatives": alts}))
+                out.append(self.pushed({"by": "paths", "alternatives": alts, "entries": sorted(set(entries), key=repr)}))
         return tuple(out)
+
+    def entries_of(self, e) -> List:
+        """The stack entries a slot stands for: its own, or each one a merge of paths took."""
+        if isinstance(e, tuple) and e[0] == "t" and self.pushes[e[1]].get("by") == "paths":
+            out = []
+            for x in self.pushes[e[1]]["entries"]:
+                out.extend(y for y in self.entries_of(x) if y not in out)
+            return out
+        return [e]
 
     def records(self, e) -> List[Dict]:
         """The push records a stack entry stands for (an entry merged from paths, several)."""
@@ -1157,12 +1295,13 @@ class ArgFlow(Values, Callees):
         """The stack a callee that pushes `count` slots (not a push helper) leaves, read by walking it
         with the caller's registers, so its pushes are recorded with the caller's values (the Create
         body pushes the object it makes). None when the walk cannot say, or takes a slot."""
-        if depth >= MAX_DEPTH:
+        if depth >= self.max_depth:
             return None
         scratch = Res()
         st0 = {r: st[r] for r in INT + FLT if r in st}
         st0["_stk"] = stk
-        one = self.one_stack(self.walk(b, t, st0, None, depth + 1, scratch)) if not scratch.lost else None
+        got = self.walk(b, self.through_thunks(t), st0, None, depth + 1, scratch)
+        one = self.one_stack(got) if not scratch.lost else None
         if one is None or len(one) != len(stk) + count or one[:len(stk)] != stk:
             return None
         return one
@@ -1175,7 +1314,7 @@ class ArgFlow(Values, Callees):
         if h.get("kind") != "push" or not h.get("register"):
             # another callee's push: the strings it is given name what it reads (a global, a field);
             # a push helper whose value is made inside (lua_pushlstring interns it) gives its type
-            names = [self.r.pe.cstr(v[1], 64) for v in (st.get(r) for r in INT[1:]) if v and v[0] == "rip"]
+            names = [self.text_of(v) for v in (st.get(r) for r in INT[1:]) if v and v[0] in ("rip", "cstr")]
             out = {"by": f"{t:#x}"}
             if h.get("kind") == "push":
                 out.update({k: h[k] for k in ("tag", "tags", "lua_type", "c_type") if h.get(k) is not None})
@@ -1191,8 +1330,8 @@ class ArgFlow(Values, Callees):
         name = st.get(_norm(h["class_name"])) if h.get("class_name") else None
         if name and name[0] == "rip":
             out["class"] = self.r.pe.cstr(name[1], 64)
-        if h.get("c_type") == "const char*" and v and v[0] == "rip" and self.r.pe.cstr(v[1], 64):
-            out["names"] = [self.r.pe.cstr(v[1], 64)]     # the text itself, where the image holds it
+        if h.get("c_type") == "const char*" and self.text_of(v):
+            out["names"] = [self.text_of(v)]               # the text itself, where the image holds it
         return out
 
     def slot_store(self, insn, m, ops, st):
@@ -1251,12 +1390,13 @@ class ArgFlow(Values, Callees):
 
     def binding(self, b):
         res = Res()
-        self.pushes: List[Dict] = []
+        self.start_walk()
         nargs = b.args
         if nargs is None:
             return {"lua_args": None, "args": {}, "lost": ["the argument count is unknown"]}
         finals = self.walk(b, b.handler, entry_state(nargs),
                            self.self_site(b), 0, res)
+        self.finish_walk(res)
         # how far each return leaves the top from where it came in (None: a stack the walk lost)
         moved = None if None in finals else sorted({len(f) - nargs for f in finals})
         reached = collections.defaultdict(list)
