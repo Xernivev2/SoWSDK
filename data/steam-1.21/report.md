@@ -100,9 +100,17 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | What | Count |
 | --- | --- |
 | Arguments by status | computed 2, condition 5, discarded 220, flows 1447, read inline 2, receiver 493, self 1085 |
-| Flows by target | call 1487, field 55, global 8, path 6, result 37, slot 57, table 144 |
+| Flows by target | call 1488, field 55, global 8, path 6, result 37, slot 57, table 143 |
 | Bindings relying on the table-access premise | 2 |
 | Bindings with an argument the walk lost | 0 |
 | Globals called through, resolved to a constructor and table | 1 of 1; 0x26ff058 (constructor 0x1198158, 17 slots) |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1688 |
-| CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1564 (8 not determined: AISpawnerAmbientBase:GetDesiredGangSize (a call at 0x1b84a15 moves the stack by an unknown amount), AISpawnerAmbientBase:HasGangLeaderTrait (a call at 0x1b8aec5 moves the stack by an unknown amount), ConstraintBase:Reset (a call at 0x1ba3499 moves the stack by an unknown amount), NPC:ClearTask (a call at 0x1b7cbc1 moves the stack by an unknown amount), NPC:TalkClear (a call at 0x1bb15e5 moves the stack by an unknown amount), PhysicsImpulseRadial:Activate (a call at 0x1b73535 moves the stack by an unknown amount), SpecialFXSeq:QuickShutdown (a call at 0x1b904e1 moves the stack by an unknown amount), WorldFocusPuzzle:Reset (a call at 0x1ba34f5 moves the stack by an unknown amount); never returning: System:ForceAISpawnWithName) |
+| CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1572 (0 not determined; never returning: System:ForceAISpawnWithName) |
+| Handlers with results; results | 730; 730 |
+| Results whose Lua type is known on every path | 614 of 730 |
+| Results read from a Lua table at run time (their type is the table's) | 116 |
+| Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 611 of 730 |
+| Handlers whose results the walk cannot read (a stack lost) | 0 |
+| Pushes by Lua type | argument 126, boolean 324, nil 2, number 113, string 3, table or struct 24, table read 117, table 89, userdata 429 |
+| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 149, bool 276, float 9, int32 43, not proven 348, void* 30 |
+| Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 7, double 1, float 9, int32 3, not proven 14, uint16 2, void* 2 |

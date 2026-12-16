@@ -12,9 +12,9 @@ import types
 import pytest
 from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
-from sdkgen import luahelpers as lh
 from sdkgen import luastack
-from sdkgen.argflow import TMP, ArgFlow
+from sdkgen.argflow import ArgFlow
+from sdkgen.argvalues import TMP
 from sdkgen.arguments import compare_arguments, control, read_arguments, to_json
 from sdkgen.bindings import BindingReader
 from sdkgen.derive import thin_virtuals
@@ -212,6 +212,37 @@ def _af():
     return ArgFlow.__new__(ArgFlow)          # join, moved, place and describe read no image
 
 
+def test_a_call_given_the_lua_state():
+    """Neither build passes the Lua state to a call through self's table, nor to an import from a
+    callee: every such call 1.3 met was a register a callee had written (see 1.4's correction).
+    The rules stand for code that does: a call through self's table moves the stack as every
+    implementation in the class's tables does; an import never touches the Lua stack."""
+    from sdkgen.argflow import Res
+    from sdkgen.argvalues import SELF, VT
+    from sdkgen.bindings import L_STATE
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md.detail = True
+    insn = next(md.disasm(H("ff5020"), BASE + 0x1000))
+    assert f"{insn.mnemonic} {insn.op_str}" == "call qword ptr [rax + 0x20]"
+    a = _af()
+    a.base, a.pushes, a.H, a._clobbers = BASE, [], {}, {}
+    a.classes = {"C": {"vtable": {"status": "resolved", "slots": ["0x5000"] * 8}, "children": []}}
+    a.import_call = lambda site: False
+    a.effect = lambda f, lr="rcx": [1] if f == 0x5000 else None          # the implementation pushes one
+    a.param_reads = lambda f, depth=2: frozenset({"rcx", "rdx"})
+    b = types.SimpleNamespace(self_class="C", handler=0x100, site=0)
+    st = {"rax": VT, "rcx": SELF, "rdx": L_STATE, "_stk": (1,)}
+    a.call(b, 0x100, insn, 0x1000, None, False, st, st["_stk"], None, 0, Res())
+    assert st["_stk"] == (1, TMP)
+    # inside a callee walk: the Lua state handed to an import moves nothing; to a pointer, it may
+    calls = {0x6000: [(0x2000, None, False, {"rdx": L_STATE})], 0x7000: [(0x3000, None, False, {"rdx": L_STATE})]}
+    a._uses_l = {}
+    a.hr = types.SimpleNamespace(walk=lambda t, d, lreg: types.SimpleNamespace(tops=[], truncated=False,
+                                                                                calls=calls[t]))
+    a.import_call = lambda site: site == 0x2000
+    assert a.uses_l(0x6000, "rdx") is False and a.uses_l(0x7000, "rdx") is True
+
+
 def test_a_branch_chooses_the_argument_it_tests():
     """An inlined lua_toboolean: rsi is 1 on one side of a test of argument 4's tag, 0 on the other."""
     af, work = _af(), []
@@ -284,28 +315,6 @@ def test_a_call_site_passes_what_any_path_passes():
 
 
 # -- against the Steam exe ------------------------------------------------------------------------
-def _classes(table, vts):
-    """The classes list as scan_build writes it: what argflow reads of it."""
-    return [{"name": rec.name, "children": rec.children,
-             "vtable": {"status": vts[rec.name].status, "slots": [f"{s:#x}" for s in vts[rec.name].slots]}}
-            for rec in table.topo()]
-
-
-@pytest.fixture(scope="module")
-def steam_flow(steam_table, steam_vtables):
-    reader = BindingReader(steam_table)
-    raw, _ = reader.read()
-    af = ArgFlow(reader, lh.rank_helpers(b.l_fetches for b in raw), _classes(steam_table, steam_vtables))
-    by = {f"{b.cls}:{b.member}": b for b in raw}
-    rows = {}
-
-    def flow(name):
-        if name not in rows:
-            rows[name] = to_json(by[name], af.binding(by[name]))
-        return rows[name]
-    return types.SimpleNamespace(af=af, raw=raw, by=by, flow=flow, reader=reader)
-
-
 def _params(row, site):
     f, = [f for f in row["flows"] if f["site"] == site]
     return [(p["position"], p["arg"], p["via"], p["c_type"], p["conv"]) for p in f["params"]]
@@ -377,9 +386,11 @@ def test_a_function_reached_through_a_pointer(steam_flow):
 
 
 def test_an_array_of_objects(steam_flow):
+    """Slot 4 of each element: the loop is walked once, since nothing it holds differs on the way
+    back (the call through the element's table leaves no volatile register to tell them apart)."""
     row = steam_flow.flow("System:AdvanceDemoSequence")
     owners = [f["target"]["owner"]["path"] for f in row["flows"]]
-    assert owners == [["0xa60", "0x0", "0x0", "0x0"], ["0xa60", "0x0", "0x0", "0x8"]]
+    assert owners == [["0xa60", "0x0", "0x0", "0x0"]]
     assert all(f["target"]["in_loop"] and f["target"]["slot"] == 4 for f in row["flows"])
 
 
@@ -474,11 +485,6 @@ def test_every_slot_a_binding_names_receives_every_argument(steam_flow):
         assert need <= got, (t["member"], need - got)
 
 
-@pytest.fixture(scope="module")
-def steam_rows(steam_flow):
-    return [steam_flow.flow(f"{b.cls}:{b.member}") for b in steam_flow.raw]
-
-
 def test_every_argument_is_accounted_for(steam_rows):
     import collections
     assert sum(1 for r in steam_rows if r["lost"]) == 0
@@ -488,18 +494,19 @@ def test_every_argument_is_accounted_for(steam_rows):
     c = control(steam_rows)
     assert c["calls_over_bound"] == [] and c["calls_checked"] == 1688
     m = c["returns"]
-    assert (m["checked"], m["mismatched"], m["never_return"], len(m["unknown"])) == \
-        (1564, [], ["System:ForceAISpawnWithName"], 8)
+    assert (m["checked"], m["mismatched"], m["never_return"], m["unknown"]) == \
+        (1572, [], ["System:ForceAISpawnWithName"], [])
 
 
 def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows):
     """Every binding's arguments go the same places on GOG, at its own addresses, and the global
     both call through resolves alike."""
+    from conftest import argflow_classes
     from sdkgen.arguments import _global
     from sdkgen.vtables import read_vtables
     reader = BindingReader(gog_table)
     raw, _ = reader.read()
-    gog = read_arguments(reader, raw, _classes(gog_table, read_vtables(gog_table)))
+    gog = read_arguments(reader, raw, argflow_classes(gog_table, read_vtables(gog_table)))
     steam = {"bindings": steam_rows, "globals": [_global(g) for _a, g in sorted(steam_flow.af.go._got.items())]}
     got = compare_arguments({"arguments": steam}, {"arguments": gog})
     assert (got["bindings"], got["differ"], got["globals_agree"]) == (1573, [], True)

@@ -16,50 +16,18 @@ it is not).
 from __future__ import annotations
 
 import collections
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from . import luahelpers as lh
 from .argflow import ArgFlow
-
-
-def _hex(x) -> str:
-    return f"{x:#x}" if isinstance(x, int) else str(x)
-
-
-def _owner(o) -> Dict:
-    if o[0] == "global":                          # the object at [[*g + p1] + p2] ...
-        return {"of": "global", "global": f"{o[1]:#x}", "path": [_hex(x) for x in o[2]]}
-    if o[0] == "self":
-        return {"of": "self", "offset": f"{o[1]:#x}"}
-    if len(o) > 2:
-        return {"of": "arg", "arg": o[1], "offset": f"{o[2]:#x}"}
-    return {"of": "arg", "arg": o[1]}
-
-
-def _target(t) -> Dict:
-    kind = t[0]
-    if kind == "call":
-        return {"kind": "call", "function": t[1]}
-    if kind == "slot":
-        return {"kind": "slot", "slot": t[1]}
-    if kind == "table":
-        return {"kind": "table", "owner": _owner(t[1]), "slot": t[2],
-                "function": f"{t[3]:#x}" if t[3] is not None else None, "in_loop": t[4]}
-    if kind == "indirect":
-        return {"kind": "indirect", "operand": t[1]}
-    if kind == "field":
-        return {"kind": "field", "owner": t[1], "offset": f"{t[2]:#x}"}
-    if kind == "path":
-        return {"kind": "path", "owner": t[1], "member": f"{t[2]:#x}", "offset": f"{t[3]:#x}"}
-    if kind == "result":
-        return {"kind": "result"}
-    return {"kind": "global", "global": t[1], "offsets": [_hex(x) for x in t[2:]]}
+from . import returns
+from .argvalues import target_json, through_json
 
 
 def _param(key, p) -> Dict:
     out = {"position": p.get("param", key), "arg": p["arg"], "via": p["via"],
            "c_type": p.get("c_type"), "width": p.get("width"), "conv": list(p.get("conv", [])),
-           "through": list(p.get("through", []))}
+           "through": through_json(p.get("through", []))}
     if isinstance(key, str) and "@" in key:      # a field of a frame area passed by address
         out["offset"] = key.split("@")[1]
     if p.get("by_reference"):
@@ -70,11 +38,13 @@ def _param(key, p) -> Dict:
     return out
 
 
-def to_json(b, got: Dict) -> Dict:
-    """One binding's arguments and flows: at each call site and target, what any path passes."""
+def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None) -> Dict:
+    """One binding's arguments and flows (at each call site and target, what any path passes), its
+    results and the calls whose results it uses. `names`: the engine's type names by tag."""
+    names = names or {}
     merged: Dict[str, Dict] = {}
     for f in got.get("flows", []):
-        row = {"site": f["site"], "target": _target(f["target"]), "rcx": f.get("rcx"), "params": []}
+        row = {"site": f["site"], "target": target_json(f["target"]), "rcx": f.get("rcx"), "params": []}
         key = repr((row["site"], row["target"], row["rcx"]))
         have = merged.setdefault(key, row)["params"]
         for k, p in f["params"].items():
@@ -99,13 +69,27 @@ def to_json(b, got: Dict) -> Dict:
     return {"class": b.cls, "member": b.member, "lua_args": got.get("lua_args"), "lua_results": b.results,
             "self_arg": got.get("self_arg"), "args": args, "flows": flows, "moved": got.get("moved"),
             "moved_unknown": got.get("moved_unknown", []),
+            "results": returns.results_json(got.get("results"), names),
+            "returns": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names),
+            "fields": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, fields=True),
             "premise": got.get("premise", []), "lost": got.get("lost", [])}
+
+
+def type_names(af: ArgFlow) -> Dict[int, str]:
+    """The engine's type names by tag, from the table its type checks report (lua_helpers reads the
+    same one); empty when there is not exactly one."""
+    tables = sorted(af.hr.name_tables)
+    if len(tables) != 1:
+        return {}
+    table, off = tables[0]
+    return {i - off: v for i, v in enumerate(af.hr.type_names(table))}
 
 
 def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
     """data/<build>/arguments.json: every binding's arguments and where they go."""
     af = ArgFlow(reader, lh.rank_helpers(b.l_fetches for b in raw_bindings), classes)
-    rows = [to_json(b, af.binding(b)) for b in sorted(raw_bindings, key=lambda b: (b.cls, b.member))]
+    names = type_names(af)
+    rows = [to_json(b, af.binding(b), names) for b in sorted(raw_bindings, key=lambda b: (b.cls, b.member))]
     counts = collections.Counter(a["status"] for r in rows for a in r["args"].values())
     targets = collections.Counter(f["target"]["kind"] for r in rows for f in r["flows"])
     return {"counts": dict(sorted(counts.items())),
@@ -113,6 +97,7 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "bindings_with_premise": sum(1 for r in rows if r["premise"]),
             "bindings_lost": sum(1 for r in rows if r["lost"]),
             "control": control(rows),
+            "results_control": returns.control(rows),
             "globals": [_global(g) for _a, g in sorted(af.go._got.items())],
             "bindings": rows}
 
@@ -166,7 +151,8 @@ def report_lines(a: Dict) -> List[str]:
             f"| CONTROL: handlers whose modelled stack at a return is not results - arguments | "
             f"{len(m['mismatched'])} of {m['checked']} ({len(m['unknown'])} not determined"
             f"{': ' + ', '.join(m['unknown']) if m['unknown'] else ''}; "
-            f"never returning: {', '.join(m['never_return']) if m['never_return'] else 'none'}) |"]
+            f"never returning: {', '.join(m['never_return']) if m['never_return'] else 'none'}) |"] \
+        + returns.report_lines(a["results_control"], a["bindings"])
 
 
 def _global(g: Dict) -> Dict:
@@ -199,7 +185,7 @@ def neutral(row: Dict) -> Tuple:
                           tuple(p["conv"]), p.get("set"), p.get("read"), p.get("by_reference", False),
                           len(p["through"])))
     return (row["lua_args"], row["self_arg"], args, tuple(sorted(flows, key=repr)), len(row["premise"]),
-            tuple(row["lost"]))
+            tuple(row["lost"]), returns.neutral(row))
 
 
 def compare_arguments(a: Dict, b: Dict) -> Dict:

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
-"""Argument flow: where every Lua argument of every binding goes (roadmap item 1.3).
+"""Argument flow: where every Lua argument of every binding goes (roadmap item 1.3), and what every
+handler's results are and what each call's result becomes (item 1.4, see sdkgen/returns.py).
 
 A handler pops its Lua arguments from the top of the stack (luahelpers' fetches and casts), then
 hands them to the engine: the implementation call, a call through a table, a store into memory,
@@ -17,7 +18,16 @@ THE WALK. Every path of the handler, with:
   returns, the conversions on the way (cvttss2si, cvtss2sd ...), the width of the last move and
   the calls it went through. It is kept through pointer arithmetic, through arithmetic with
   itself or a constant (`mulss xmm7, xmm7`; the operation is recorded), through a setcc after a
-  test of it, and through what a call computes from it alone.
+  test of it, and through what a call computes from it alone (in rax).
+- a call's result: rax, and xmm0 unless the callee leaves it as it came in, hold what the call
+  returned ("ret"); a member read is a value the same way. Each is followed like an argument (the
+  narrowest width read, the conversions, `movzx` / `movsx`, setcc after a test of it, MSVC's
+  null select), and each use is kept: pushed, tested, computed with, stored, or passed on.
+- registers across a call: MSVC keeps a volatile register (rcx, rdx, r8-r11, xmm1-5) across a
+  call only when the callee leaves it, so one the callee is seen to write on a path that returns,
+  or any after a call through a pointer, is dropped. Whole-program optimization lets a caller rely
+  on a register a callee never touches (`mov rcx, r11` after two calls), so what the walk cannot
+  read proves nothing and keeps the register.
 - places: a global's object and every field along its path ([[*g + a] + b], pointer arithmetic
   included), self's fields and the objects in them, an argument's object and its fields.
 - top and base as linear values (top - base is 16 times the modelled stack's length), so a
@@ -29,10 +39,12 @@ THE WALK. Every path of the handler, with:
   crashes on purpose (a store to the null page: the engine's fatal-error report) ends the path.
 
 PATHS MEET. Paths that reach one place with the same stack and the same arguments held are walked
-once. Where they hold different constants in one register, and the branches that separate them
-test one argument (and no other), the register holds what that test chose: the argument (an
-inlined lua_toboolean leaves 0 or 1; a search sets a flag where it finds the argument). A later
-zero test of that register knows each constant again on its own side.
+once, unless they hold different call results (what they push may differ: up to MAX_ARRIVALS).
+Where they hold different constants in one register, and the branches that separate them test one
+argument (and no other), the register holds what that test chose: the argument (an inlined
+lua_toboolean leaves 0 or 1; a search sets a flag where it finds the argument). A later zero test
+of that register knows each constant again on its own side; where they test one call's result
+instead, the register holds that result's choice ("chosen by a test").
 
 SEARCHES. An argument compared for equality with an element of a table at a known place (an
 inlined binary or linear search): on the path where it is found, the element's address (a lea of
@@ -53,6 +65,11 @@ WHERE AN ARGUMENT GOES (a "flow"):
 - a field: [self + off], [[self + a] + b], a global's path, [argument + off], [[argument + a] + b].
 - the result: a store into a new Lua slot (an inlined push).
 
+RESULTS (item 1.4). Each push is numbered with its record: a push helper's (its value register, Lua
+type and C type), an inlined push (the tag stored at the new top slot's +0, the value at +8, then
+the top raised), another callee's (walked with the caller's registers), or a table read the VM's
+table access leaves in place of its key. The stack at each `ret` holds the handler's results.
+
 STATUSES, one per argument: self (the self cast), flows (it reaches a call, a field or the
 result), condition (tested or compared; `selects` lists the calls only one side of the jump that
 follows reaches), computed (combined with another value), stored (written to memory the walk
@@ -70,47 +87,26 @@ touches the Lua state (the engine's Lua is linked into the exe).
 from __future__ import annotations
 
 import collections
-import struct
-from fractions import Fraction
 from typing import Dict, List, Optional, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from . import luahelpers as lh
+from .argcallees import Callees
+from .argvalues import (COMPARE, CONV, CONV_READS, FIELDS, FLT, INT, KEEP_ONE, KEEP_OPS, MOVES, REGISTERS, SELF,
+                        TOP, VOLATILE, VT, ZEROING, Values, converted, is_arg, is_ret, narrow, reg_size, sets_flags,
+                        signed32, widened)
 from .bindings import L_STATE
 from .flowgraph import FlowGraph
 from .globalobj import GlobalObjects
-from .luastack import DEPTH
 from .vtables import _norm, mnemonic
 
-SELF, VT, TMP = ("self",), ("vt",), "t"
-INT = ["rcx", "rdx", "r8", "r9"]
-FLT = ["xmm0", "xmm1", "xmm2", "xmm3"]
-CONV = {"cvttss2si": "f2i", "cvtss2si": "f2i", "cvtss2sd": "f2d", "cvtsd2ss": "d2f", "cvtsi2ss": "i2f",
-        "cvtdq2ps": "i2f", "cvttsd2si": "d2i"}
-MOVES = ("mov", "movaps", "movups", "movss", "movsd", "movzx", "movsx", "movsxd", "movd", "movq", "movdqa")
-COMPARE = ("cmp", "test", "comiss", "ucomiss", "comisd", "ucomisd", "bt")
-TOP = 0x48
 POPPERS = ("fetch", "cast", "unlisted", "unclassified")
 MAX_INSNS = 8000
 MAX_DEPTH = 3
 MAX_ARRIVALS = 8         # paths kept per place and stack, to find what a branch chose
 MAX_PATH = 6             # loads a global's path follows
-BUF_SPAN = 0x40          # bytes of a frame buffer a converting callee fills
 AREA_SPAN = 0x400        # at most this far does a frame area passed by address reach
-
-
-def _sets_flags_any(m):
-    return m in ("and", "or", "xor", "inc", "dec", "shl", "shr", "sar", "rol", "ror", "bt", "imul", "mul",
-                 "sbb", "adc", "comiss", "ucomiss", "comisd", "ucomisd", "bsf", "bsr")
-
-
-def is_arg(v):
-    return isinstance(v, tuple) and len(v) > 0 and v[0] == "arg"
-
-
-def signed32(v):
-    return v - (1 << 32) if v >= 0x80000000 else v
 
 
 class Res:
@@ -121,21 +117,10 @@ class Res:
         self.taken, self.lost, self.self_arg = {}, set(), None
         self.premise = set()
         self.unknown = set()             # why a return's stack is not known
+        self.ret_uses = collections.defaultdict(set)   # (call, register) -> how the handler uses it
 
 
-PARAM_REGS = frozenset(INT + FLT)
-ZEROING = ("xor", "sub", "pxor", "xorps", "xorpd")
-# arithmetic that keeps an argument when its other operand is itself or a constant
-KEEP_OPS = ("add", "sub", "imul", "and", "or", "xor", "shl", "shr", "sar", "rol", "ror",
-            "addss", "subss", "mulss", "divss", "minss", "maxss", "sqrtss",
-            "addsd", "subsd", "mulsd", "divsd", "minsd", "maxsd", "sqrtsd",
-            "andps", "andnps", "orps", "xorps", "andpd", "andnpd", "orpd", "xorpd")
-KEEP_ONE = ("neg", "not", "inc", "dec")
-REGISTERS = tuple(INT + FLT) + ("rax", "rbx", "rsi", "rdi", "rbp", "r10", "r11", "r12", "r13", "r14", "r15",
-                                "xmm4", "xmm5", "xmm6", "xmm7", "xmm8", "xmm9", "xmm10", "xmm11")
-
-
-class ArgFlow:
+class ArgFlow(Values, Callees):
     """Reads, for every binding, where each Lua argument goes (roadmap 1.3)."""
 
     def __init__(self, reader, ranked: List[Tuple[int, int]], classes: List[Dict]):
@@ -150,202 +135,10 @@ class ArgFlow:
         self._uses_l = {}
         self._xmm0 = {}
         self._reads = {}
+        self._clobbers = {}
         self.classes = {c["name"]: c for c in classes}
         self.go = GlobalObjects(reader)                 # the objects global pointers hold
         self.fg = FlowGraph(reader)                     # where control goes
-
-    # -- what a callee takes ------------------------------------------------------------------------
-    def param_reads(self, fn, depth=2):
-        """What fn reads before writing it: the parameter registers (rcx, rdx, r8, r9, xmm0-3) by
-        name, the stack parameters by position (5, 6, ...); a call or tail jump passes on its
-        callee's. None when fn cannot be read."""
-        key = (fn, depth)
-        if key in self._reads:
-            return self._reads[key]
-        self._reads[key] = None                        # recursion guard: unknown
-        base = self.base
-        reads = set()
-        work = [(fn, frozenset(), 0)]
-        seen, n = set(), 0
-        while work and n < 3000:
-            pos, written, rsp = work.pop()
-            if (pos, written, rsp) in seen:
-                continue
-            seen.add((pos, written, rsp))
-            blk = self.r._block(pos)
-            if not blk:
-                self._reads[key] = None
-                return None
-            for insn in blk:
-                n += 1
-                m, ops = mnemonic(insn), insn.operands
-                a = insn.address - base
-                # stack parameters: [rsp + d] at entry + 0x28 and up (rsp moves tracked)
-                for op in ops:
-                    if op.type == X86_OP_MEM and op.mem.base and _norm(insn.reg_name(op.mem.base)) == "rsp" \
-                            and not op.mem.index:                # a lea of it passes it on by address
-                        e = op.mem.disp + rsp
-                        if e >= 0x28 and (e - 0x28) % 8 == 0 and not (op is ops[0] and m in MOVES):
-                            reads.add(5 + (e - 0x28) // 8)
-                if m in ("call", "jmp"):
-                    t = ops[0].imm - base if ops and ops[0].type == X86_OP_IMM else None
-                    if m == "jmp" and t is not None and self.fg.local(t, self.fg.primary(fn)):
-                        work.append((t, written, rsp))
-                        break
-                    if t is not None and depth > 0:
-                        sub = self.param_reads(t, depth - 1)
-                        if sub is None:
-                            self._reads[key] = None
-                            return None
-                        reads |= {r for r in sub if isinstance(r, str) and r not in written}
-                        if m == "jmp" and rsp == 0:          # a tail jump: the same frame, the same stack parameters
-                            reads |= {i for i in sub if isinstance(i, int)}
-                    elif t is None:
-                        # an indirect call reads what the target takes: unknown, so every unwritten register
-                        reads |= {r for r in PARAM_REGS if r not in written}
-                    if m == "jmp":
-                        break
-                    written = written | {"rax", "xmm0"}
-                    continue
-                if m == "ret" or m in ("int3", "ud2"):
-                    break
-                if m.startswith("j"):
-                    if ops and ops[0].type == X86_OP_IMM:
-                        work.append((ops[0].imm - base, written, rsp))
-                    work.append((a + insn.size, written, rsp))
-                    break
-                if m in ("push", "pop"):
-                    if m == "push" and ops and ops[0].type == X86_OP_REG:
-                        r_ = _norm(insn.reg_name(ops[0].reg))
-                        if r_ in PARAM_REGS and r_ not in written:
-                            reads.add(r_)
-                    rsp += -8 if m == "push" else 8
-                    continue
-                if m in ("sub", "add") and len(ops) == 2 and ops[0].type == X86_OP_REG \
-                        and _norm(insn.reg_name(ops[0].reg)) == "rsp" and ops[1].type == X86_OP_IMM:
-                    rsp += -ops[1].imm if m == "sub" else ops[1].imm
-                    continue
-                try:
-                    rd, wr = insn.regs_access()
-                except Exception:
-                    rd, wr = (), ()
-                rd = {_norm(insn.reg_name(x)) for x in rd}
-                wr = {_norm(insn.reg_name(x)) for x in wr}
-                if m in ZEROING and len(ops) == 2 and ops[0].type == X86_OP_REG and ops[1].type == X86_OP_REG \
-                        and ops[0].reg == ops[1].reg:
-                    rd = set()
-                reads |= {x for x in rd if x in PARAM_REGS and x not in written}
-                written = written | {x for x in wr if x in PARAM_REGS}
-        if work:
-            self._reads[key] = None
-            return None
-        self._reads[key] = frozenset(reads)
-        return self._reads[key]
-
-    def slot_impls(self, cls, slot):
-        """The functions in slot `slot` of cls's table and of every subclass's table."""
-        out, todo = set(), [cls]
-        while todo:
-            c = self.classes.get(todo.pop())
-            if not c:
-                continue
-            vt = c.get("vtable") or {}
-            if vt.get("status") == "resolved" and slot < len(vt.get("slots", [])):
-                out.add(int(vt["slots"][slot], 16))
-            todo.extend(c.get("children", []))
-        return out
-
-    def table_impl(self, owner, slot) -> Optional[int]:
-        """The function in slot `slot` of the table of a global's object, when the global resolves."""
-        if owner[0] != "global" or owner[2] != ():
-            return None
-        got = self.go.resolve(owner[1])
-        slots = got.get("slots") or []
-        return slots[slot] if got["status"] == "resolved" and 0 <= slot < len(slots) else None
-
-    # -- what a callee is -------------------------------------------------------------------------
-    def kind(self, t):
-        h = self.H.get(t)
-        return h.get("kind") if h else "unlisted"
-
-    def effect(self, t, lreg="rcx"):
-        h = self.H.get(t)
-        s = h.get("slots") if (h and lreg == "rcx") else None
-        if s is None:
-            e = self.se.effect(t, lreg, DEPTH, self.se.is_api(t))
-            s = sorted(e) if e is not None else None
-        return s
-
-    def uses_l(self, t, lreg, depth=4):
-        """The callee does something with the Lua state: writes the top, or gives it to a call that
-        does (followed `depth` calls down; an indirect call given it, or a walk cut short, counts)."""
-        key = (t, lreg, depth)
-        if key in self._uses_l:
-            return self._uses_l[key]
-        self._uses_l[key] = True                       # recursion guard: assume it does
-        w = self.hr.walk(t, 0, lreg)
-        got = bool(w.tops) or w.truncated
-        for site, c, _tl, a in w.calls:
-            if got:
-                break
-            on = [x for x in INT if a.get(x) == L_STATE]
-            if on and c is None and self.import_call(site):
-                continue                               # outside the exe: it cannot move the Lua stack
-            if on:
-                got = c is None or depth <= 0 or any(self.uses_l(c, x, depth - 1) for x in on)
-        self._uses_l[key] = got
-        return got
-
-    def import_call(self, site):
-        """A call through an import slot: its slot holds a hint/name entry, as the loader leaves it."""
-        insn = next(self.r.md.disasm(self.r.pe.read(site, 16), self.base + site), None)
-        if insn is None or not insn.operands or insn.operands[0].type != X86_OP_MEM \
-                or insn.operands[0].mem.base != X86_REG_RIP:
-            return False
-        v = self.r.pe.u64(site + insn.size + insn.operands[0].mem.disp)
-        name = self.r.pe.cstr(v + 2, 64) if v and v < 0x80000000 else None
-        return bool(name) and name.replace("_", "a").replace("?", "a").replace("@", "a").replace("$", "a").isalnum()
-
-    def selects(self, at: int) -> Optional[Dict]:
-        """An argument tested at `at` chooses between the calls one side of the jump that follows
-        reaches and the other does not (EnableCombatWidget(b): one function if b, another if not)."""
-        jcc = next((i for i in self.r._block(at) if mnemonic(i).startswith("j")), None)
-        if jcc is None or mnemonic(jcc) == "jmp" or not jcc.operands or jcc.operands[0].type != X86_OP_IMM:
-            return None
-        a = jcc.address - self.base
-        taken = self.fg.calls_from(jcc.operands[0].imm - self.base, self.ends)
-        other = self.fg.calls_from(a + jcc.size, self.ends)
-        return {"jump": f"{a:#x} {mnemonic(jcc)}", "taken": sorted(taken - other), "not_taken": sorted(other - taken)}
-
-    @staticmethod
-    def place(v) -> str:
-        """Where a value comes from, for a `through` list: a global's path, or a field of self."""
-        if v and v[0] == "gp":
-            out = f"*{v[1]:#x}"                         # [[*g + a] + b] ...
-            for x in v[2]:
-                out = f"[{out} + {x:#x}]" if isinstance(x, int) else f"[{out} + {x}]"
-            return out
-        if v and v[0] == "f":
-            return f"self + {v[1]:#x}"
-        return "a table"
-
-    @staticmethod
-    def describe(target) -> str:
-        """A call target in a value's `through` list."""
-        if target[0] == "call":
-            return target[1]
-        if target[0] == "slot":
-            return f"self slot {target[1]:#x}"
-        if target[0] == "table":
-            o = target[1]
-            who = {"global": "a global's object", "self": "an object of self", "arg": "an argument's object"}[o[0]]
-            return f"{who} slot {target[2]:#x}" + (f" ({target[3]:#x})" if target[3] is not None else "")
-        return target[1]
-
-    @staticmethod
-    def add(pend, d):
-        """A displacement along a path: a number, or an element index ("8i") a loop moves."""
-        return pend + d if isinstance(pend, int) else (f"{pend}+{d:#x}" if d else pend)
 
     def descend(self, b, t, st, stk, depth):
         """The stack a callee given the Lua state leaves when luastack cannot say: walked here with
@@ -358,7 +151,7 @@ class ArgFlow:
         st0 = {r: v for r, v in st.items() if r in INT and v in (L_STATE, SELF)}
         st0["_stk"] = stk
         got = self.walk(b, t, st0, None, depth + 1, scratch)
-        out = got.pop() if len(got) == 1 and not scratch.lost else None
+        out = self.one_stack(got) if not scratch.lost else None
         if out is None or any(isinstance(x, int) and x not in out for x in stk):
             return None
         return out
@@ -384,85 +177,6 @@ class ArgFlow:
         one = moves.pop()
         return one[0] if len(one) == 1 else None
 
-    @staticmethod
-    def moved(stk, k):
-        """The stack after a top move of k slots (None: unknown, or arguments it would take)."""
-        if stk is None or k is None:
-            return None
-        if k >= 0:
-            return stk + (TMP,) * k
-        if -k > len(stk) or any(isinstance(x, int) for x in stk[len(stk) + k:]):
-            return None
-        return stk[:len(stk) + k]
-
-    def ends(self, t) -> bool:
-        """A call of t does not return (luastack: a Lua error, a trap, a deliberate crash)."""
-        return self.se.raises(t)
-
-    def keeps_xmm0(self, t):
-        """Every return of t leaves xmm0 as it came in."""
-        if t not in self._xmm0:
-            w = self.hr.walk(t, 1)
-            self._xmm0[t] = bool(w.rets) and not w.truncated and all(sx == 0 for _r, _sr, _x, sx in w.rets)
-        return self._xmm0[t]
-
-    def value_of(self, t):
-        h = self.H.get(t, {})
-        if h.get("kind") == "cast":
-            return h.get("c_type"), "rax"
-        if h.get("c_type"):
-            return h["c_type"], ("xmm0" if h.get("register") == "xmm0" else "rax")
-        cls = self.r.cast_class(t)
-        if cls:
-            return f"{cls}*", "rax"
-        k, _reg = self.hr.returns(t)
-        c, rg = lh.c_type(k, None)
-        return c, ("xmm0" if rg == "xmm0" else "rax")
-
-    def self_site(self, b):
-        if not b.self_class:                    # the reader's rule: an unrelated cast is an argument
-            return None
-        fetches = []
-        self.r._handler_walk(b, None, fetches)
-        sites = [a for a, t in fetches if t == b.cast]
-        return max(sites) if sites else None
-
-    # -- values ----------------------------------------------------------------------------------
-    def frame_key(self, insn, op, st):
-        """("stk", offset from rsp at entry) for a frame address, or None."""
-        if op.type != X86_OP_MEM or not op.mem.base or op.mem.index:
-            return None
-        b = _norm(insn.reg_name(op.mem.base))
-        if b == "rsp":
-            return ("stk", st.get("_rsp", 0) + op.mem.disp)
-        v = st.get(b)
-        if v and v[0] == "fp":
-            return ("stk", v[1] + op.mem.disp)
-        return None
-
-    @staticmethod
-    def object_of(v):
-        """Whose table a load of [v + 0] reads: an object in a field of self, an argument's object,
-        or an object in a field of an argument's object (a global's path names its own)."""
-        if v and v[0] == "f":
-            return ("self", v[1])
-        if is_arg(v):
-            return ("arg", v[1])
-        if v and v[0] == "af":
-            return ("arg", v[1], v[2])
-        return None
-
-    @staticmethod
-    def slot_arg(v, st):
-        """The argument whose Lua slot a top-relative pointer points at, or None."""
-        stk = st.get("_stk")
-        if not (v and v[0] == "topv" and stk is not None):
-            return None
-        off = v[1]
-        if off < 0 and off % 0x10 == 0 and -off // 0x10 <= len(stk) and isinstance(stk[len(stk) + off // 0x10], int):
-            return stk[len(stk) + off // 0x10]
-        return None
-
     def operand_value(self, insn, op, st):
         """What an operand holds, for a compare: an argument, an argument's slot ("tagof"), or an
         element of a table at a known place ("ld")."""
@@ -486,7 +200,7 @@ class ArgFlow:
     def flag_source(self, insn, m, ops, st):
         """What the flags now depend on: one argument (`_cond`: its value, its slot, or what it
         computes), and a search key (`_key`): an argument compared with an element of a table."""
-        for f in ("_cond", "_key", "_found", "_phi"):
+        for f in ("_cond", "_key", "_found", "_phi", "_cret"):
             st.pop(f, None)
         if m == "test" and len(ops) == 2 and ops[0].type == X86_OP_REG and ops[1].type == X86_OP_REG \
                 and ops[0].reg == ops[1].reg:
@@ -506,6 +220,19 @@ class ArgFlow:
             elif v and v[0] == "ld":
                 tables.append(v[1])
         ks = {k for k, _v in found}
+        if not ks:
+            # no argument: a test of one call's result (`test al, al`), at the width it reads, or a
+            # member compared with zero where it lies (`cmp byte ptr [rcx + 0x48], dl` with dl 0)
+            rets = [(v, op.size) for op in ops for v in (self.operand_value(insn, op, st),) if is_ret(v)]
+            zero = len(ops) == 2 and (ops[1].type == X86_OP_IMM and ops[1].imm == 0
+                                      or self.operand_value(insn, ops[1], st) == ("imm", 0))
+            if not rets and m == "cmp" and len(ops) == 2 and ops[0].type == X86_OP_MEM and zero:
+                field = self.field_read(insn, ops[0], st)
+                if field is not None:
+                    rets = [(("ret", field, "mem", (), ops[0].size), ops[0].size)]
+            if rets and len({r for r, _s in rets}) == 1:
+                st["_cret"] = (rets[0][0], min(sz for _r, sz in rets))
+            return
         if len(ks) != 1:
             return
         k = ks.pop()
@@ -523,15 +250,44 @@ class ArgFlow:
                 return ("arg", argv[1], argv[2], argv[3] + ("lookup",), 8, argv[5] + (f"search of {self.place(table)}",))
         return None
 
-    def constant(self, insn, op, m) -> str:
-        """The image constant a rip-relative operand reads, as a build-neutral string."""
-        at = insn.address - self.base + insn.size + op.mem.disp
-        if m.endswith("ss"):
-            return f"{struct.unpack('<f', self.r.pe.read(at, 4))[0]:.9g}"
-        if m.endswith("sd"):
-            return f"{struct.unpack('<d', self.r.pe.read(at, 8))[0]:.17g}"
-        n = min(op.size, 8) or 8
-        return f"{int.from_bytes(self.r.pe.read(at, n), 'little'):#x}"
+    def field_read(self, insn, src, st):
+        """The member a load reads, as a place: a field of self ("field", "self", off), along a
+        path from self ("path", "self", a, b), of an argument's object, or along a global's path."""
+        if not src.mem.base or src.mem.index or src.mem.base == X86_REG_RIP:
+            return None
+        bv, d = st.get(_norm(insn.reg_name(src.mem.base))), src.mem.disp
+        if bv == SELF:
+            return ("field", "self", d)
+        if bv and bv[0] == "f":
+            return ("path", "self", bv[1], d)
+        if is_arg(bv):
+            return ("field", f"arg{bv[1]}", d)
+        if bv and bv[0] == "af":
+            return ("path", f"arg{bv[1]}", bv[2], d)
+        if bv and bv[0] == "gp":
+            return ("global", f"{bv[1]:#x}") + bv[2] + (self.add(bv[3], d),)
+        return None
+
+    def select(self, insn, m, ops, st) -> bool:
+        """MSVC's branchless null select, as every cast ends: `neg al; sbb r8, r8; and r8, r9` leaves
+        r9's value or null; the value goes on, recorded "or null"."""
+        if len(ops) != 2 or ops[0].type != X86_OP_REG or ops[1].type != X86_OP_REG:
+            return False
+        d, s2 = _norm(insn.reg_name(ops[0].reg)), _norm(insn.reg_name(ops[1].reg))
+        if m == "sbb" and d == s2:
+            st[d] = ("mask",)
+            return True
+        if m != "and":
+            return False
+        v, w = st.get(d), st.get(s2)
+        x = w if v == ("mask",) else v if w == ("mask",) else None
+        if is_arg(x):
+            self.put(st, d, ("arg", x[1], x[2], x[3] + ("or null",), x[4], x[5]))
+        elif is_ret(x):
+            st[d] = converted(x, "or null")
+        else:
+            return False
+        return True
 
     def keep_through(self, insn, m, ops, st, res, a) -> bool:
         """Arithmetic on an argument with itself or a constant keeps it (the operation is recorded);
@@ -540,6 +296,9 @@ class ArgFlow:
             d = _norm(insn.reg_name(ops[0].reg))
             v = st.get(d)
             if v and v[0] == "tagof":
+                return True
+            if is_ret(v):
+                st[d] = converted(narrow(v, ops[0].size), m)
                 return True
             if is_arg(v):
                 self.note_use(res, v, a, m, insn, "computed")
@@ -552,7 +311,7 @@ class ArgFlow:
         v, src = st.get(d), ops[1]
         if v and v[0] == "tagof":
             return True
-        if not is_arg(v):
+        if not (is_arg(v) or is_ret(v)):
             return False
         if src.type == X86_OP_REG and src.reg == ops[0].reg and m not in ZEROING:
             what = f"{m} itself"
@@ -562,16 +321,12 @@ class ArgFlow:
             what = f"{m} {self.constant(insn, src, m)}"
         else:
             return False
+        if is_ret(v):
+            st[d] = converted(narrow(v, ops[0].size), what)
+            return True
         self.note_use(res, v, a, m, insn, "computed")
         self.put(st, d, ("arg", v[1], v[2], v[3] + (what,), ops[0].size, v[5]))
         return True
-
-    def buffer_value(self, key, st):
-        """A load from inside a frame buffer an argument was converted into."""
-        for k2, v in st.items():
-            if isinstance(k2, tuple) and k2[0] == "buf" and k2[1] <= key[1] < k2[1] + BUF_SPAN and is_arg(v):
-                return v
-        return None
 
     def params(self, st):
         out = {}
@@ -611,143 +366,16 @@ class ArgFlow:
                               "set": st.get(("gen", key)) == gen}
         return out
 
-    @staticmethod
-    def put(st, loc, value):
-        st[loc] = value
-        st[("gen", loc)] = st.get("_gen", 0)
-
     def note_use(self, res, v, a, m, insn, how):
         res.uses.setdefault(v[1], (how, f"{a:#x} {m} {insn.op_str}"))
-
-    @staticmethod
-    def mk(t, b, c):
-        """The simplest form: a top offset, a constant, or a mix of top and base."""
-        if t == 1 and b == 0 and c.denominator == 1:
-            return ("topv", int(c))
-        if t == 0 and b == 0 and c.denominator == 1:
-            return ("imm", int(c))
-        return ("lin", t, b, c)
-
-    @staticmethod
-    def lin(v):
-        if v and v[0] == "topv":
-            return (Fraction(1), Fraction(0), Fraction(v[1]))
-        if v and v[0] == "lin":
-            return v[1:]
-        if v and v[0] == "imm":
-            return (Fraction(0), Fraction(0), Fraction(v[1]))
-        return None
-
-    def const(self, x, st):
-        """A linear value as a number: top - base is 16 times the modelled stack's length."""
-        stk = st.get("_stk")
-        if x is None:
-            return None
-        t, b, c = x
-        if t == 0 and b == 0:
-            return c
-        if t + b == 0 and stk is not None:
-            return t * 0x10 * len(stk) + c
-        return None
-
-    def flags(self, insn, m, ops, st):
-        """Exact flags when the operands are known: (zero, sign, carry)."""
-        st.pop("_flags", None)
-        if m == "neg" and len(ops) == 1 and ops[0].type == X86_OP_REG:
-            v = self.const(self.lin(st.get(_norm(insn.reg_name(ops[0].reg)))), st)
-            if v is not None:
-                st["_flags"] = (-v == 0, -v < 0, v != 0)
-            return
-        if m not in ("cmp", "test", "sub", "add") or len(ops) != 2:
-            return
-        def val(op):
-            if op.type == X86_OP_REG:
-                return self.lin(st.get(_norm(insn.reg_name(op.reg))))
-            if op.type == X86_OP_IMM:
-                return (Fraction(0), Fraction(0), Fraction(op.imm))
-            if op.type == X86_OP_MEM and op.mem.base and not op.mem.index \
-                    and st.get(_norm(insn.reg_name(op.mem.base))) == L_STATE and op.mem.disp in (TOP, TOP + 8):
-                return (Fraction(1), Fraction(0), Fraction(0)) if op.mem.disp == TOP else \
-                    (Fraction(0), Fraction(1), Fraction(0))
-            return None
-        x, y = val(ops[0]), val(ops[1])
-        if x is None or y is None:
-            return
-        if m == "test":
-            if ops[0].type == X86_OP_REG and ops[1].type == X86_OP_REG and ops[0].reg == ops[1].reg:
-                v = self.const(x, st)
-                if v is not None:
-                    st["_flags"] = (v == 0, v < 0, False)
-            return
-        d = self.const(tuple(p - q for p, q in zip(x, y)) if m in ("cmp", "sub")
-                       else tuple(p + q for p, q in zip(x, y)), st)
-        if d is not None and m in ("cmp", "sub"):
-            st["_flags"] = (d == 0, d < 0, d < 0)        # pointers and small counts: no wrap
-        elif d is not None:
-            st["_flags"] = (d == 0, d < 0, False)
-
-    def decide(self, m, st):
-        """Whether a conditional jump is taken, when its flags are known."""
-        f = st.get("_flags")
-        if f is None:
-            return None
-        z, sgn, c = f
-        return {"je": z, "jne": not z, "js": sgn, "jns": not sgn, "jb": c, "jae": not c,
-                "jbe": c or z, "ja": not c and not z, "jl": sgn, "jge": not sgn,
-                "jle": z or sgn, "jg": not z and not sgn}.get(m)
-
-    def arith(self, insn, m, ops, st):
-        """Linear arithmetic over the stack top and base (an inlined lua_remove computes its slot so)."""
-        if len(ops) == 1 and ops[0].type == X86_OP_REG and m == "neg":
-            d = _norm(insn.reg_name(ops[0].reg))
-            x = self.lin(st.get(d))
-            if x is not None:
-                st[d] = self.mk(*(-y for y in x))
-                return True
-            return False
-        if len(ops) != 2 or ops[0].type != X86_OP_REG:
-            return False
-        d = _norm(insn.reg_name(ops[0].reg))
-        x = self.lin(st.get(d))
-        src = ops[1]
-        if src.type == X86_OP_MEM and src.mem.base and not src.mem.index \
-                and st.get(_norm(insn.reg_name(src.mem.base))) == L_STATE and src.mem.disp in (TOP, TOP + 8):
-            y = (Fraction(1), Fraction(0), Fraction(0)) if src.mem.disp == TOP else (Fraction(0), Fraction(1), Fraction(0))
-            if m == "mov" and src.size == 8:
-                st[d] = self.mk(*y)
-                return True
-        elif src.type == X86_OP_REG:
-            y = self.lin(st.get(_norm(insn.reg_name(src.reg))))
-        elif src.type == X86_OP_IMM:
-            y = (Fraction(0), Fraction(0), Fraction(src.imm))
-        else:
-            return False
-        if y is None:
-            return False
-        if m in ("movsxd",) or (m == "mov" and src.type == X86_OP_REG):
-            st[d] = self.mk(*y)
-            return True
-        if x is None:
-            return False
-        if m == "add":
-            st[d] = self.mk(*(p + q for p, q in zip(x, y)))
-        elif m == "sub":
-            st[d] = self.mk(*(p - q for p, q in zip(x, y)))
-        elif m == "sar" and src.type == X86_OP_IMM:
-            st[d] = self.mk(*(p / (1 << src.imm) for p in x))
-        elif m == "shl" and src.type == X86_OP_IMM:
-            st[d] = self.mk(*(p * (1 << src.imm) for p in x))
-        else:
-            return False
-        return True
 
     def step(self, insn, m, ops, st, res):
         a = insn.address - self.base
         if m in ("cmp", "test", "sub", "add", "neg"):
             self.flags(insn, m, ops, st)
-        elif _sets_flags_any(m):
+        elif sets_flags(m):
             st.pop("_flags", None)
-        if m in COMPARE or m in ("sub", "add", "neg") or _sets_flags_any(m):
+        if m in COMPARE or m in ("sub", "add", "neg") or sets_flags(m):
             self.flag_source(insn, m, ops, st)
         if m in ("rep movsq", "movsq") or (m.startswith("rep") and "movs" in m):
             x = self.lin(st.get("rdi"))                 # the slots move down onto rdi
@@ -778,6 +406,8 @@ class ArgFlow:
                 v = st.get(_norm(insn.reg_name(src.reg))) if src.type == X86_OP_REG else None
                 if is_arg(v):
                     self.put(st, k, ("arg", v[1], v[2], v[3], dst.size, v[5]))
+                elif is_ret(v):
+                    st[k] = narrow(v, dst.size)
                 else:
                     st.pop(k, None)
                 return
@@ -799,8 +429,13 @@ class ArgFlow:
                     v = st.get(ks) or self.buffer_value(ks, st)
                     if is_arg(v):
                         self.put(st, d, ("arg", v[1], v[2], v[3], dst.size, v[5]))
+                    elif is_ret(v):
+                        st[d] = widened(v, m, src.size, dst.size)   # movzx ecx, byte [rsp + 0x20] reads one
                     else:
                         st.pop(d, None)
+                    return
+                if m == "lea" and src.type == X86_OP_MEM and src.mem.base == X86_REG_RIP and not src.mem.index:
+                    st[d] = ("rip", a + insn.size + src.mem.disp)   # an address in the image
                     return
                 if m in MOVES and src.type == X86_OP_REG and _norm(insn.reg_name(src.reg)) == "rsp":
                     st[d] = ("fp", st.get("_rsp", 0))
@@ -809,6 +444,8 @@ class ArgFlow:
                     v = st.get(_norm(insn.reg_name(src.reg)))
                     if is_arg(v):
                         self.put(st, d, ("arg", v[1], v[2], v[3], dst.size, v[5]))
+                    elif is_ret(v):
+                        st[d] = widened(v, m, src.size, dst.size)   # mov cl, al reads one byte of it
                     elif v is not None:
                         st[d] = v
                     else:
@@ -820,8 +457,16 @@ class ArgFlow:
                         return                          # null only off the path that goes on
                 if m in CONV and src.type == X86_OP_REG:
                     v = st.get(_norm(insn.reg_name(src.reg)))
+                    reads = CONV_READS.get(m, src.size)
                     if is_arg(v):
-                        self.put(st, d, ("arg", v[1], v[2], v[3] + (CONV[m],), dst.size, v[5]))
+                        # what a call computed from an argument is that call's result: an integer
+                        # converted is read as wide as the conversion reads it
+                        derived = CONV[m] == "i2f" and v[5] and isinstance(v[5][-1], tuple)
+                        self.put(st, d, ("arg", v[1], v[2], v[3] + (CONV[m],), reads if derived else dst.size, v[5]))
+                    elif is_ret(v):
+                        st[d] = converted(narrow(v, reads), CONV[m])
+                    elif v and v[0] in ("imm", "computed"):
+                        st[d] = v                               # 0 converted is 0.0: the constant stays
                     else:
                         st.pop(d, None)
                     return
@@ -869,6 +514,13 @@ class ArgFlow:
                     if bv and bv[0] == "ld":
                         st[d] = bv                           # a field of a table's element
                         return
+                field = self.field_read(insn, src, st) if m in MOVES and src.type == X86_OP_MEM else None
+                if field is not None:
+                    # read into an xmm register: a float or a double (the width says which)
+                    st[d] = widened(("ret", field, "xmm" if d.startswith("xmm") else "mem", (), src.size), m,
+                                    src.size, dst.size)
+                    res.ret_uses[(field, st[d][2])].add(("read", src.size, ()))     # the member's width
+                    return
                 if m in ("mov", "movzx", "movsx", "movsxd") and src.type == X86_OP_MEM and src.mem.base \
                         and src.mem.index and src.mem.base != X86_REG_RIP:
                     bv = st.get(_norm(insn.reg_name(src.mem.base)))
@@ -883,8 +535,8 @@ class ArgFlow:
                 if m == "mov" and src.type == X86_OP_IMM:
                     st[d] = ("imm", src.imm)
                     return
-                if m == "xor" and src.type == X86_OP_REG and src.reg == dst.reg:
-                    st[d] = ("imm", 0)
+                if m in ZEROING and src.type == X86_OP_REG and src.reg == dst.reg:
+                    st[d] = ("imm", 0)                  # xor eax, eax; xorps xmm0, xmm0: zero
                     return
                 if m == "or" and src.type == X86_OP_IMM and src.imm in (-1, 0xFFFFFFFF):
                     st[d] = ("imm", -1)
@@ -920,8 +572,19 @@ class ArgFlow:
             if c is not None:                           # setne dl after a test of an argument
                 k, v = c
                 self.put(st, d, ("arg", k, "bool", (v[3] if v else ()) + (m,), 1, v[5] if v else ()))
+            elif st.get("_cret") is not None:           # setne cl after test al, al: a bool of the result
+                v, w = st["_cret"]
+                st[d] = converted(narrow(v, w), m)
             else:
-                st.pop(d, None)
+                # flags a test of a constant decides: 0 or 1, where the rest of the register is clear
+                # (xor ebx, ebx; ...; test al, al; setne bl, with al 0 on this path)
+                taken, prev = self.decide("j" + m[3:], st), st.get(d)
+                if taken is not None and prev and prev[0] == "imm" and not prev[1] & ~0xFF:
+                    st[d] = ("imm", int(taken))
+                else:
+                    st.pop(d, None)
+            return
+        if self.select(insn, m, ops, st):
             return
         if self.keep_through(insn, m, ops, st, res, a):
             return
@@ -935,6 +598,8 @@ class ArgFlow:
             v = st.get(_norm(insn.reg_name(x)))
             if is_arg(v):
                 self.note_use(res, v, a, m, insn, how)
+            elif is_ret(v):
+                res.ret_uses[(v[1], v[2])].add((how, narrow(v, reg_size(insn.reg_name(x)))[4], v[3]))
         for x in ops:
             # the handler reading an argument's slot itself (its tag at +0, its value at +8)
             if x.type == X86_OP_MEM and x.mem.base and not x.mem.index and x.mem.disp in (0, 8):
@@ -949,15 +614,35 @@ class ArgFlow:
                 v = (st.get(kk) or self.buffer_value(kk, st)) if kk is not None else None
                 if is_arg(v) and not (x is ops[0] and m in MOVES):
                     self.note_use(res, v, a, m, insn, how)
+        # what it writes is computed from what it read, when that is known (a result's value)
+        sources = frozenset(s for x in rd for s in self.sources(st.get(_norm(insn.reg_name(x)))))
         for w in written:
-            st.pop(_norm(insn.reg_name(w)), None)
+            name = _norm(insn.reg_name(w))
+            if sources and name in REGISTERS:
+                st[name] = ("computed", sources)
+            else:
+                st.pop(name, None)
 
-    # -- the walk ------------------------------------------------------------------------------------
+    @staticmethod
+    def sources(v) -> Tuple:
+        """What a value is made from, for a value computed from it: a call's result or a member
+        (its place), an argument (its number), or the sources of a value already computed."""
+        if v is None:
+            return ()
+        if v[0] == "computed":
+            return tuple(v[1])
+        if is_ret(v):
+            return (v[1],)
+        if is_arg(v):
+            return (("arg", v[1]),)
+        return ()
+
     def walk(self, b, fn, st0, me, depth, res):
         """Walk fn; returns the Lua stacks at its returns."""
         base = self.base
         work = [(fn, dict(st0))]
         seen: Dict[Tuple, List[Dict]] = {}
+        walked: Dict[Tuple, set] = {}
         finals, n = set(), 0
         joins = self.fg.targets(fn)
         primary = self.fg.primary(fn)
@@ -965,11 +650,19 @@ class ArgFlow:
             start, st = work.pop()
             key = (start, st.get("_stk"),
                    tuple(sorted((str(k2), v[1]) for k2, v in st.items() if is_arg(v))))
+            held = tuple(sorted((r, st[r]) for r in REGISTERS if is_ret(st.get(r)) and st[r][1][0] not in FIELDS))
             if key in seen:
-                if not any(self.join(old, st, start, work) for old in seen[key]) and len(seen[key]) < MAX_ARRIVALS:
+                if any(self.join(old, st, start, work) for old in seen[key]):
+                    continue
+                if len(seen[key]) < MAX_ARRIVALS:
                     seen[key].append(dict(st))
-                continue
-            seen[key] = [dict(st)]
+                # a path that holds other call results goes on (what it pushes may differ)
+                if held in walked[key] or len(walked[key]) >= MAX_ARRIVALS:
+                    continue
+                walked[key].add(held)
+            else:
+                seen[key] = [dict(st)]
+                walked[key] = {held}
             blk = self.r._block(start)
             for insn in blk:
                 a = insn.address - base
@@ -1006,7 +699,7 @@ class ArgFlow:
                     taken = self.decide(m, st)
                     c, key, phi = st.get("_cond"), st.get("_key"), st.get("_phi")
                     hist = st.get("_hist", ())
-                    k = c[0] if c else None
+                    k = c[0] if c else (st["_cret"][0] if st.get("_cret") else None)
                     for side, to, go in ((1, ops[0].imm - base if ops and ops[0].type == X86_OP_IMM else None,
                                           taken is not False),
                                          (0, a + insn.size, taken is not True)):
@@ -1028,6 +721,7 @@ class ArgFlow:
                                 s2[reg] = ("imm", other[0])
                         work.append((to, s2))
                     break
+                self.slot_store(insn, m, ops, st)
                 if self.field_store(insn, m, ops, st, a, res):
                     continue
                 self.step(insn, m, ops, st, res)
@@ -1044,15 +738,19 @@ class ArgFlow:
         one argument (and no other), holds what that test chose: the argument (an inlined
         lua_toboolean leaves 0 or 1 so; a search leaves 1 where it found the argument)."""
         h1, h2 = set(first.get("_hist", ())), set(other.get("_hist", ()))
-        tested = {k for _site, _side, k in h1 ^ h2 if k is not None}
-        if len(tested) != 1:
+        tested = {k for _site, _side, k in h1 ^ h2 if isinstance(k, int)}
+        results = {k for _site, _side, k in h1 ^ h2 if is_ret(k)}
+        if len(tested) != 1 and (tested or len(results) != 1):
             return False
-        k = tested.pop()
+        k = tested.pop() if tested else results.pop()
         merged = None
         for reg in REGISTERS:
             v1, v2 = first.get(reg), other.get(reg)
             if v1 and v2 and v1[0] == "imm" and v2[0] == "imm" and v1[1] != v2[1]:
                 merged = merged if merged is not None else dict(first)
+                if is_ret(k):                           # a constant chosen by a test of a call's result
+                    merged[reg] = converted(k, "chosen by a test")
+                    continue
                 ct = "bool" if {v1[1], v2[1]} == {0, 1} else None
                 # the constants ride along: a later zero test of it knows them again
                 self.put(merged, reg, ("arg", k, ct, ("chosen by a test",), None, (), (v1[1], v2[1])))
@@ -1061,18 +759,11 @@ class ArgFlow:
         work.append((start, merged))
         return True
 
-    def rebase(self, st, delta):
-        """The top moved by delta bytes: values measured from it now sit delta further down."""
-        for k, v in list(st.items()):
-            if isinstance(v, tuple) and v and v[0] == "topv":
-                st[k] = ("topv", v[1] - delta)
-            elif isinstance(v, tuple) and v and v[0] == "lin" and v[1] != 0:
-                st[k] = self.mk(v[1], v[2], v[3] - v[1] * delta)
-
     def top_move(self, insn, m, ops, st, stk, a, res):
         if m in ("add", "sub"):
-            for f in ("_flags", "_cond", "_key", "_found", "_phi"):
+            for f in ("_flags", "_cond", "_key", "_found", "_phi", "_cret"):
                 st.pop(f, None)                         # the flags now come from the top
+        slot = st.pop("_slot", None)
         delta = None
         if m == "add" and ops[1].type == X86_OP_IMM:
             delta = ops[1].imm
@@ -1093,8 +784,9 @@ class ArgFlow:
             return
         if delta is not None and delta % 0x10 == 0:
             k = delta // 0x10
-            if k >= 0:
-                st["_stk"] = stk + (TMP,) * k
+            if k >= 0:                                  # an inline push: the slot's tag and value
+                st["_stk"] = stk + tuple(self.pushed(dict({"by": "inline"}, **(slot or {})) if j == k - 1
+                                                     else {"by": "inline"}) for j in range(k))
             elif -k <= len(stk):
                 for x in stk[len(stk) + k:]:
                     if isinstance(x, int):
@@ -1181,8 +873,9 @@ class ArgFlow:
             elif kd == "shared" or (eff is not None and len(eff) == 1 and eff[0] < 0 and kd not in ("push", "raises")):
                 if depth < MAX_DEPTH:
                     got = self.walk(b, t, {lr: L_STATE, "_stk": stk}, None, depth + 1, res)
-                    if len(got) == 1:
-                        st["_stk"] = got.pop()
+                    one = self.one_stack(got)
+                    if one is not None:
+                        st["_stk"] = one
                     elif stk is not None and eff is not None and len(eff) == 1 and eff[0] <= 0 and len(stk) >= -eff[0]:
                         st["_stk"] = stk[:len(stk) + eff[0]]
                     else:
@@ -1208,7 +901,14 @@ class ArgFlow:
                         res.fetch.setdefault(x, (f"{t:#x}", "read through a slot pointer", ct))
                         result = ("rax", ("arg", x, ct, (), 8, (f"{t:#x}",)))
                 if eff[0] > 0 and stk is not None:
-                    st["_stk"] = stk + (TMP,) * eff[0]
+                    # a push helper with no value register nor type (the Create body makes what it
+                    # pushes; lua_pushstring calls lua_pushlstring): read inside
+                    h = self.helper(t) or {}
+                    inside = self.pushes_inside(b, t, st, stk, depth, eff[0]) if kd != "push" or not (
+                        h.get("register") or h.get("tag") is not None or h.get("tags")) else None
+                    st["_stk"] = inside if inside is not None else \
+                        stk + tuple(self.pushed(self.push_record(t, st) if j == eff[0] - 1
+                                                else {"by": f"{t:#x}"}) for j in range(eff[0]))
                 idx = st.get("rdx")
                 if eff[0] == 0 and idx and idx[0] == "imm" and stk is not None and lr == "rcx" and self.se.is_api(t):
                     i = signed32(idx[1])
@@ -1219,6 +919,8 @@ class ArgFlow:
                             result = ("rax", ("arg", x, None, (), 8, (f"{t:#x}",)))
             elif eff is None and lr == "rdx" and st.get("rcx") and st["rcx"][0] == "addr":
                 res.premise.add(f"{a:#x}")             # PREMISE: the VM's table access, inlined here
+                if stk and not isinstance(stk[-1], int):   # it replaces the key on top with the field's value
+                    st["_stk"] = stk[:-1] + (self.pushed({"by": "table read", "key": self.records(stk[-1])}),)
             elif eff is None and stk is not None and not self.ends(t):
                 got = self.descend(b, t, st, stk, depth)
                 st["_stk"] = got
@@ -1259,6 +961,7 @@ class ArgFlow:
             elif target and target[0] == "table" and target[3] is not None:
                 got = [self.param_reads(target[3])]
             known = [g for g in got if g is not None]
+            self.passed_results(st, target, got, known, res)
             for i, v in list(p.items()):
                 n = v["reg"] or v["param"]                # a register by name, a stack parameter by position
                 if any(n in g for g in known):
@@ -1282,12 +985,25 @@ class ArgFlow:
             derived = sorted({v["arg"] for v in p.values()})
             if result is None and len(derived) == 1 and target is not None \
                     and not (t is not None and self.kind(t) == "push"):
-                result = ("rax", ("arg", derived[0], None, (), 8, (self.describe(target),)))
-        for f in ("_cond", "_key", "_found", "_phi"):
+                result = ("rax", ("arg", derived[0], None, (), 8, (target,)))      # the call itself: a return
+            returned = target if not (t is not None and self.kind(t) == "push") else None
+        else:
+            returned = None
+        for f in ("_cond", "_key", "_found", "_phi", "_cret", "_slot"):
             st.pop(f, None)                             # a call leaves the flags its own
         st.pop("rax", None)
-        if t is None or not self.keeps_xmm0(t):
+        for reg in VOLATILE if t is None else self.clobbers(t):
+            st.pop(reg, None)                           # what the callee may change is not kept
+        writes_xmm0 = t is None or not self.keeps_xmm0(t)
+        if writes_xmm0:
             st.pop("xmm0", None)
+        if returned is not None:                        # what the call returns (roadmap 1.4)
+            if result is None:
+                st["rax"] = ("ret", returned, "rax", (), 8)
+            if writes_xmm0 and (result is None or (t is not None and result[0] != "xmm0")):
+                # also beside what a direct call computes from one argument (in rax): a float it
+                # returns (ceilf); a call through a table does so only for the inline fetch's object
+                st["xmm0"] = ("ret", returned, "xmm0", (), 16)
         st["_gen"] = st.get("_gen", 0) + 1                # a call: later writes are for later calls
         st.pop("_flags", None)
         if result is not None:
@@ -1296,9 +1012,135 @@ class ArgFlow:
             else:
                 st[result[0]] = result[1]
 
-    # -- one binding ---------------------------------------------------------------------------------
+    def one_stack(self, finals):
+        """The stack a body leaves when all its returns leave the same shape (the same arguments
+        at the same places): a slot pushed differently on different paths is one slot, pushed by
+        any of them. None for two shapes, or a stack lost."""
+        if not finals or None in finals or len({tuple(isinstance(e, int) and e for e in f) for f in finals}) != 1:
+            return None
+        rows = sorted(finals, key=repr)
+        out = []
+        for entries in zip(*rows):
+            if len(set(entries)) == 1:
+                out.append(entries[0])
+            else:                                       # one slot, pushed differently on each path
+                alts = []
+                for e in entries:
+                    for r in self.records(e):
+                        if r not in alts:
+                            alts.append(r)
+                out.append(self.pushed({"by": "paths", "alternatives": alts}))
+        return tuple(out)
+
+    def records(self, e) -> List[Dict]:
+        """The push records a stack entry stands for (an entry merged from paths, several)."""
+        if isinstance(e, int):
+            return [{"by": "argument", "value": ("arg", e, None, (), 8, ())}]
+        if isinstance(e, tuple) and e[0] == "t":
+            rec = self.pushes[e[1]]
+            return rec["alternatives"] if rec.get("by") == "paths" else [rec]
+        return [{"by": None}]
+
+    def pushed(self, record: Dict):
+        """A slot pushed: its record, and the entry the modelled stack holds for it."""
+        self.pushes.append(record)
+        return ("t", len(self.pushes) - 1)
+
+    def pushes_inside(self, b, t, st, stk, depth, count):
+        """The stack a callee that pushes `count` slots (not a push helper) leaves, read by walking it
+        with the caller's registers, so its pushes are recorded with the caller's values (the Create
+        body pushes the object it makes). None when the walk cannot say, or takes a slot."""
+        if depth >= MAX_DEPTH:
+            return None
+        scratch = Res()
+        st0 = {r: st[r] for r in INT + FLT if r in st}
+        st0["_stk"] = stk
+        one = self.one_stack(self.walk(b, t, st0, None, depth + 1, scratch)) if not scratch.lost else None
+        if one is None or len(one) != len(stk) + count or one[:len(stk)] != stk:
+            return None
+        return one
+
+    def push_record(self, t, st) -> Dict:
+        """What a call that pushes one slot pushes: a push helper's value register, Lua type and C
+        type (and, for an object push, the script class named in its string); another callee's
+        push is only its own."""
+        h = self.helper(t) or {}
+        if h.get("kind") != "push" or not h.get("register"):
+            # another callee's push: the strings it is given name what it reads (a global, a field);
+            # a push helper whose value is made inside (lua_pushlstring interns it) gives its type
+            names = [self.r.pe.cstr(v[1], 64) for v in (st.get(r) for r in INT[1:]) if v and v[0] == "rip"]
+            out = {"by": f"{t:#x}"}
+            if h.get("kind") == "push":
+                out.update({k: h[k] for k in ("tag", "tags", "lua_type", "c_type") if h.get(k) is not None})
+            if any(names):
+                out["names"] = sorted({n for n in names if n})
+            return out
+        reg = h["register"]
+        v = st.get(_norm(reg))
+        out = {"by": f"{t:#x}", "lua_type": h.get("lua_type"), "tag": h.get("tag"), "tags": h.get("tags"),
+               "c_type": h.get("c_type"), "form": h.get("form"),
+               "value": narrow(v, h.get("register_width") or reg_size(reg)) if is_ret(v) else v,
+               "width": h.get("register_width") or reg_size(reg)}
+        name = st.get(_norm(h["class_name"])) if h.get("class_name") else None
+        if name and name[0] == "rip":
+            out["class"] = self.r.pe.cstr(name[1], 64)
+        return out
+
+    def slot_store(self, insn, m, ops, st):
+        """A store into the slot at the top, kept until the top rises over it: its tag (a dword at
+        +0) or its value (+8), as an inlined push writes them."""
+        if (m not in MOVES and m != "and") or len(ops) != 2 or ops[0].type != X86_OP_MEM or not ops[0].mem.base \
+                or ops[0].mem.index:
+            return
+        bv = st.get(_norm(insn.reg_name(ops[0].mem.base)))
+        if not (bv and bv[0] == "topv") or bv[1] + ops[0].mem.disp not in (0, 8):
+            return
+        slot = dict(st.get("_slot") or {})
+        src = ops[1]
+        if m == "and":                                  # and dword [top], 0: the tag is nil's
+            if bv[1] + ops[0].mem.disp == 0 and src.type == X86_OP_IMM and src.imm == 0 and ops[0].size == 4:
+                slot["tag"] = 0
+                st["_slot"] = slot
+            elif src.type == X86_OP_IMM and src.imm == 0:  # and dword [top + 8], 0: the value is 0
+                slot["value"], slot["width"] = ("imm", 0), ops[0].size
+                st["_slot"] = slot
+            return
+        if bv[1] + ops[0].mem.disp == 0:
+            if ops[0].size != 4:
+                return
+            if src.type == X86_OP_IMM:
+                c = src.imm
+            else:                                       # mov dword [top], edi with edi = 1
+                v = st.get(_norm(insn.reg_name(src.reg))) if src.type == X86_OP_REG else None
+                c = v[1] if v and v[0] == "imm" else None
+            if c is None:
+                return
+            slot["tag"] = c & 0xF
+        else:
+            v = st.get(_norm(insn.reg_name(src.reg))) if src.type == X86_OP_REG else \
+                ("imm", src.imm) if src.type == X86_OP_IMM else None
+            slot["value"] = narrow(v, ops[0].size) if is_ret(v) else v
+            slot["width"] = ops[0].size
+        st["_slot"] = slot
+
+    def passed_results(self, st, target, got, known, res):
+        """A call's result handed to another call: recorded as a use when the callee reads it, or
+        could (no callee to read, and set for this call)."""
+        if target is None:
+            return
+        gen = st.get("_gen", 0)
+        for i, reg in enumerate(INT + FLT):
+            v = st.get(reg)
+            if not is_ret(v):
+                continue
+            reads = any(reg in g for g in known) or ((not got or len(known) < len(got))
+                                                     and st.get(("gen", reg)) == gen)
+            if reads:
+                res.ret_uses[(v[1], v[2])].add((("passed", target, i % 4 + 1), v[4], v[3]))
+
     def binding(self, b):
         res = Res()
+        self.pushes: List[Dict] = []
         nargs = b.args
         if nargs is None:
             return {"lua_args": None, "args": {}, "lost": ["the argument count is unknown"]}
@@ -1335,4 +1177,20 @@ class ArgFlow:
             args[k] = s
         return {"lua_args": nargs, "self_arg": res.self_arg, "args": args, "flows": res.flows,
                 "lost": sorted(res.lost), "premise": sorted(res.premise), "moved": moved,
-                "moved_unknown": sorted(res.unknown) if moved is None else []}
+                "moved_unknown": sorted(res.unknown) if moved is None else [],
+                "results": self.results(finals, b.results), "ret_uses": dict(res.ret_uses)}
+
+    def results(self, finals, count):
+        """What each of the handler's results is: the slots left on top at its returns, each the
+        record of the push that made it (an argument left there is itself). None: a stack lost."""
+        if count is None or not finals or None in finals:
+            return None
+        out: List[List[Dict]] = [[] for _ in range(count)]
+        for f in finals:
+            if len(f) < count:
+                return None
+            for i, e in enumerate(f[len(f) - count:]):
+                for rec in self.records(e):
+                    if rec not in out[i]:
+                        out[i].append(rec)
+        return out

@@ -1,0 +1,383 @@
+# SPDX-License-Identifier: MIT
+"""The values the argument walk (sdkgen/argflow.py) carries, and how it names places and calls.
+
+Forms in a walk's state (a register, a frame slot `("stk", d)`, or a frame buffer):
+
+- ("arg", k, c_type, conv, width, through): Lua argument k as its helper returned it, with the
+  conversions, the width of the last move and the calls it went through since.
+- ("topv", d): the stack top plus d bytes; ("lin", t, b, c): t x top + b x base + c, the top and
+  base being the Lua state's; ("imm", c): a constant. A compare of two of them is exact when
+  top - base is known (16 bytes per slot of the modelled stack).
+- ("gp", g, path, pending): what the global at g holds, followed along a path of loads, with a
+  pointer moved by `pending` bytes since the last load.
+- SELF, VT (self's table), ("f", off) (a field of self), ("vtof", owner) (another object's table),
+  ("af", k, off) (a field of argument k's object), ("ld", base) (an element of a table at base),
+  ("tagof", k) (read from argument k's slot), ("fp", d) and ("addr", d) (frame addresses).
+- ("ret", target, register, conv, width): what a call returned in rax or xmm0 (roadmap 1.4), with
+  the conversions since and the narrowest width it has been read at; ("rip", rva): an address in
+  the image (a string's, for an object push's class name).
+"""
+
+from __future__ import annotations
+
+import struct
+from fractions import Fraction
+from typing import Dict
+
+from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
+
+from .bindings import L_STATE
+from .vtables import _norm
+
+SELF, VT, TMP = ("self",), ("vt",), "t"
+INT = ["rcx", "rdx", "r8", "r9"]
+FLT = ["xmm0", "xmm1", "xmm2", "xmm3"]
+CONV = {"cvttss2si": "f2i", "cvtss2si": "f2i", "cvtss2sd": "f2d", "cvtsd2ss": "d2f", "cvtsi2ss": "i2f",
+        "cvtdq2ps": "i2f", "cvttsd2si": "d2i"}
+# what a conversion reads of its source: cvtdq2ps converts packed dwords; cvtsi2ss reads its
+# source register's size (not listed)
+CONV_READS = {"cvtdq2ps": 4, "cvttss2si": 4, "cvtss2si": 4, "cvtss2sd": 4, "cvtsd2ss": 8, "cvttsd2si": 8}
+MOVES = ("mov", "movaps", "movups", "movss", "movsd", "movzx", "movsx", "movsxd", "movd", "movq", "movdqa")
+COMPARE = ("cmp", "test", "comiss", "ucomiss", "comisd", "ucomisd", "bt")
+TOP = 0x48
+FIELDS = ("field", "path", "global")    # a member read (a value source that is not a call)
+BUF_SPAN = 0x40          # bytes of a frame buffer a converting callee fills
+PARAM_REGS = frozenset(INT + FLT)
+ZEROING = ("xor", "sub", "pxor", "xorps", "xorpd")
+# arithmetic that keeps an argument when its other operand is itself or a constant
+KEEP_OPS = ("add", "sub", "imul", "and", "or", "xor", "shl", "shr", "sar", "rol", "ror",
+            "addss", "subss", "mulss", "divss", "minss", "maxss", "sqrtss",
+            "addsd", "subsd", "mulsd", "divsd", "minsd", "maxsd", "sqrtsd",
+            "andps", "andnps", "orps", "xorps", "andpd", "andnpd", "orpd", "xorpd")
+KEEP_ONE = ("neg", "not", "inc", "dec")
+# the registers a call may change besides its result's (rax, xmm0): MSVC keeps one across a call only
+# when the callee leaves it as it came in
+VOLATILE = frozenset(INT + FLT[1:] + ["r10", "r11", "xmm4", "xmm5"])
+REGISTERS = tuple(INT + FLT) + ("rax", "rbx", "rsi", "rdi", "rbp", "r10", "r11", "r12", "r13", "r14", "r15",
+                                "xmm4", "xmm5", "xmm6", "xmm7", "xmm8", "xmm9", "xmm10", "xmm11")
+
+
+def sets_flags(m):
+    return m in ("and", "or", "xor", "inc", "dec", "shl", "shr", "sar", "rol", "ror", "bt", "imul", "mul",
+                 "sbb", "adc", "comiss", "ucomiss", "comisd", "ucomisd", "bsf", "bsr")
+
+
+def is_arg(v):
+    return isinstance(v, tuple) and len(v) > 0 and v[0] == "arg"
+
+
+def signed32(v):
+    return v - (1 << 32) if v >= 0x80000000 else v
+
+
+def is_ret(v):
+    return isinstance(v, tuple) and len(v) > 0 and v[0] == "ret"
+
+
+def narrow(v, size):
+    """A call's result read at `size` bytes (`mov cl, al` reads one). After a conversion or a setcc
+    the register holds a new value: its width is no longer the result's (`test rax, rax; setne dl`
+    reads all eight bytes of a pointer), so it stays as it was."""
+    if not size or any(c in CONV.values() or c.startswith("set") for c in v[3]):
+        return v
+    return ("ret", v[1], v[2], v[3], min(v[4], size))
+
+
+def converted(v, conv):
+    """A call's result after a conversion or a test (`cvtdq2ps`, `setne`)."""
+    return ("ret", v[1], v[2], v[3] + (conv,), v[4])
+
+
+def widened(v, m, src_size, dst_size):
+    """A call's result (or a member) read `src_size` bytes wide into a register `dst_size` wide:
+    `movzx` widens it unsigned, `movsx` / `movsxd` signed (the sign of a narrow integer)."""
+    v = narrow(v, src_size)
+    ext = {"movzx": "zext", "movsx": "sext", "movsxd": "sext"}.get(m) if src_size < dst_size else None
+    return converted(v, ext) if ext and v[3][-1:] != (ext,) else v
+
+
+def reg_size(name: str) -> int:
+    """The width in bytes a register's name reads (al 1, ax 2, eax 4, rax 8, r8d 4; xmm 16)."""
+    if name.startswith(("xmm", "ymm")):
+        return 16
+    if name.startswith("r") and name[1:2].isdigit():
+        return {"b": 1, "w": 2, "d": 4}.get(name[-1], 8)
+    if len(name) == 3 and name.startswith("r"):
+        return 8
+    if len(name) == 3 and name.startswith("e"):
+        return 4
+    return 1 if name.endswith(("l", "h")) else 2
+
+
+def hex_or_text(x) -> str:
+    return f"{x:#x}" if isinstance(x, int) else str(x)
+
+
+def owner_json(o) -> Dict:
+    if o[0] == "global":                          # the object at [[*g + p1] + p2] ...
+        return {"of": "global", "global": f"{o[1]:#x}", "path": [hex_or_text(x) for x in o[2]]}
+    if o[0] == "self":
+        return {"of": "self", "offset": f"{o[1]:#x}"}
+    if len(o) > 2:
+        return {"of": "arg", "arg": o[1], "offset": f"{o[2]:#x}"}
+    return {"of": "arg", "arg": o[1]}
+
+
+def target_json(t) -> Dict:
+    kind = t[0]
+    if kind == "call":
+        return {"kind": "call", "function": t[1]}
+    if kind == "slot":
+        return {"kind": "slot", "slot": t[1]}
+    if kind == "table":
+        return {"kind": "table", "owner": owner_json(t[1]), "slot": t[2],
+                "function": f"{t[3]:#x}" if t[3] is not None else None, "in_loop": t[4]}
+    if kind == "indirect":
+        return {"kind": "indirect", "operand": t[1]}
+    if kind == "field":
+        return {"kind": "field", "owner": t[1], "offset": f"{t[2]:#x}"}
+    if kind == "path":
+        return {"kind": "path", "owner": t[1], "member": f"{t[2]:#x}", "offset": f"{t[3]:#x}"}
+    if kind == "result":
+        return {"kind": "result"}
+    return {"kind": "global", "global": t[1], "offsets": [hex_or_text(x) for x in t[2:]]}
+
+
+
+def through_json(through) -> list:
+    """The calls a value went through, by name: a call itself (kept so a result is known as that
+    call's return) is printed as Values.describe prints it."""
+    return [x if isinstance(x, str) else Values.describe(x) for x in through]
+
+
+class Values:
+    """Value forms, linear arithmetic over the top and base, exact flags, and names (a mixin of
+    ArgFlow: `self.r` is its reader, `self.base` the image base)."""
+
+    @staticmethod
+    def place(v) -> str:
+        """Where a value comes from, for a `through` list: a global's path, or a field of self."""
+        if v and v[0] == "gp":
+            out = f"*{v[1]:#x}"                         # [[*g + a] + b] ...
+            for x in v[2]:
+                out = f"[{out} + {x:#x}]" if isinstance(x, int) else f"[{out} + {x}]"
+            return out
+        if v and v[0] == "f":
+            return f"self + {v[1]:#x}"
+        return "a table"
+
+    @staticmethod
+    def describe(target) -> str:
+        """A call target in a value's `through` list."""
+        if target[0] == "call":
+            return target[1]
+        if target[0] == "slot":
+            return f"self slot {target[1]:#x}"
+        if target[0] == "table":
+            o = target[1]
+            who = {"global": "a global's object", "self": "an object of self", "arg": "an argument's object"}[o[0]]
+            return f"{who} slot {target[2]:#x}" + (f" ({target[3]:#x})" if target[3] is not None else "")
+        return target[1]
+
+    @staticmethod
+    def add(pend, d):
+        """A displacement along a path: a number, or an element index ("8i") a loop moves."""
+        return pend + d if isinstance(pend, int) else (f"{pend}+{d:#x}" if d else pend)
+
+    @staticmethod
+    def moved(stk, k):
+        """The stack after a top move of k slots (None: unknown, or arguments it would take)."""
+        if stk is None or k is None:
+            return None
+        if k >= 0:
+            return stk + (TMP,) * k
+        if -k > len(stk) or any(isinstance(x, int) for x in stk[len(stk) + k:]):
+            return None
+        return stk[:len(stk) + k]
+
+    @staticmethod
+    def object_of(v):
+        """Whose table a load of [v + 0] reads: an object in a field of self, an argument's object,
+        or an object in a field of an argument's object (a global's path names its own)."""
+        if v and v[0] == "f":
+            return ("self", v[1])
+        if is_arg(v):
+            return ("arg", v[1])
+        if v and v[0] == "af":
+            return ("arg", v[1], v[2])
+        return None
+
+    @staticmethod
+    def slot_arg(v, st):
+        """The argument whose Lua slot a top-relative pointer points at, or None."""
+        stk = st.get("_stk")
+        if not (v and v[0] == "topv" and stk is not None):
+            return None
+        off = v[1]
+        if off < 0 and off % 0x10 == 0 and -off // 0x10 <= len(stk) and isinstance(stk[len(stk) + off // 0x10], int):
+            return stk[len(stk) + off // 0x10]
+        return None
+
+    @staticmethod
+    def put(st, loc, value):
+        st[loc] = value
+        st[("gen", loc)] = st.get("_gen", 0)
+
+    @staticmethod
+    def mk(t, b, c):
+        """The simplest form: a top offset, a constant, or a mix of top and base."""
+        if t == 1 and b == 0 and c.denominator == 1:
+            return ("topv", int(c))
+        if t == 0 and b == 0 and c.denominator == 1:
+            return ("imm", int(c))
+        return ("lin", t, b, c)
+
+    @staticmethod
+    def lin(v):
+        if v and v[0] == "topv":
+            return (Fraction(1), Fraction(0), Fraction(v[1]))
+        if v and v[0] == "lin":
+            return v[1:]
+        if v and v[0] == "imm":
+            return (Fraction(0), Fraction(0), Fraction(v[1]))
+        return None
+
+    def const(self, x, st):
+        """A linear value as a number: top - base is 16 times the modelled stack's length."""
+        stk = st.get("_stk")
+        if x is None:
+            return None
+        t, b, c = x
+        if t == 0 and b == 0:
+            return c
+        if t + b == 0 and stk is not None:
+            return t * 0x10 * len(stk) + c
+        return None
+
+    def flags(self, insn, m, ops, st):
+        """Exact flags when the operands are known: (zero, sign, carry)."""
+        st.pop("_flags", None)
+        if m == "neg" and len(ops) == 1 and ops[0].type == X86_OP_REG:
+            v = self.const(self.lin(st.get(_norm(insn.reg_name(ops[0].reg)))), st)
+            if v is not None:
+                st["_flags"] = (-v == 0, -v < 0, v != 0)
+            return
+        if m not in ("cmp", "test", "sub", "add") or len(ops) != 2:
+            return
+        def val(op):
+            if op.type == X86_OP_REG:
+                return self.lin(st.get(_norm(insn.reg_name(op.reg))))
+            if op.type == X86_OP_IMM:
+                return (Fraction(0), Fraction(0), Fraction(op.imm))
+            if op.type == X86_OP_MEM and op.mem.base and not op.mem.index \
+                    and st.get(_norm(insn.reg_name(op.mem.base))) == L_STATE and op.mem.disp in (TOP, TOP + 8):
+                return (Fraction(1), Fraction(0), Fraction(0)) if op.mem.disp == TOP else \
+                    (Fraction(0), Fraction(1), Fraction(0))
+            return None
+        x, y = val(ops[0]), val(ops[1])
+        if x is None or y is None:
+            return
+        if m == "test":
+            if ops[0].type == X86_OP_REG and ops[1].type == X86_OP_REG and ops[0].reg == ops[1].reg:
+                v = self.const(x, st)
+                if v is not None:
+                    st["_flags"] = (v == 0, v < 0, False)
+            return
+        d = self.const(tuple(p - q for p, q in zip(x, y)) if m in ("cmp", "sub")
+                       else tuple(p + q for p, q in zip(x, y)), st)
+        if d is not None and m in ("cmp", "sub"):
+            st["_flags"] = (d == 0, d < 0, d < 0)        # pointers and small counts: no wrap
+        elif d is not None:
+            st["_flags"] = (d == 0, d < 0, False)
+
+    def decide(self, m, st):
+        """Whether a conditional jump is taken, when its flags are known."""
+        f = st.get("_flags")
+        if f is None:
+            return None
+        z, sgn, c = f
+        return {"je": z, "jne": not z, "js": sgn, "jns": not sgn, "jb": c, "jae": not c,
+                "jbe": c or z, "ja": not c and not z, "jl": sgn, "jge": not sgn,
+                "jle": z or sgn, "jg": not z and not sgn}.get(m)
+
+    def arith(self, insn, m, ops, st):
+        """Linear arithmetic over the stack top and base (an inlined lua_remove computes its slot so)."""
+        if len(ops) == 1 and ops[0].type == X86_OP_REG and m == "neg":
+            d = _norm(insn.reg_name(ops[0].reg))
+            x = self.lin(st.get(d))
+            if x is not None:
+                st[d] = self.mk(*(-y for y in x))
+                return True
+            return False
+        if len(ops) != 2 or ops[0].type != X86_OP_REG:
+            return False
+        d = _norm(insn.reg_name(ops[0].reg))
+        x = self.lin(st.get(d))
+        src = ops[1]
+        if src.type == X86_OP_MEM and src.mem.base and not src.mem.index \
+                and st.get(_norm(insn.reg_name(src.mem.base))) == L_STATE and src.mem.disp in (TOP, TOP + 8):
+            y = (Fraction(1), Fraction(0), Fraction(0)) if src.mem.disp == TOP else (Fraction(0), Fraction(1), Fraction(0))
+            if m == "mov" and src.size == 8:
+                st[d] = self.mk(*y)
+                return True
+        elif src.type == X86_OP_REG:
+            y = self.lin(st.get(_norm(insn.reg_name(src.reg))))
+        elif src.type == X86_OP_IMM:
+            y = (Fraction(0), Fraction(0), Fraction(src.imm))
+        else:
+            return False
+        if y is None:
+            return False
+        if m in ("movsxd",) or (m == "mov" and src.type == X86_OP_REG):
+            st[d] = self.mk(*y)
+            return True
+        if x is None:
+            return False
+        if m == "add":
+            st[d] = self.mk(*(p + q for p, q in zip(x, y)))
+        elif m == "sub":
+            st[d] = self.mk(*(p - q for p, q in zip(x, y)))
+        elif m == "sar" and src.type == X86_OP_IMM:
+            st[d] = self.mk(*(p / (1 << src.imm) for p in x))
+        elif m == "shl" and src.type == X86_OP_IMM:
+            st[d] = self.mk(*(p * (1 << src.imm) for p in x))
+        else:
+            return False
+        return True
+
+    def rebase(self, st, delta):
+        """The top moved by delta bytes: values measured from it now sit delta further down."""
+        for k, v in list(st.items()):
+            if isinstance(v, tuple) and v and v[0] == "topv":
+                st[k] = ("topv", v[1] - delta)
+            elif isinstance(v, tuple) and v and v[0] == "lin" and v[1] != 0:
+                st[k] = self.mk(v[1], v[2], v[3] - v[1] * delta)
+
+    def constant(self, insn, op, m) -> str:
+        """The image constant a rip-relative operand reads, as a build-neutral string."""
+        at = insn.address - self.base + insn.size + op.mem.disp
+        if m.endswith("ss"):
+            return f"{struct.unpack('<f', self.r.pe.read(at, 4))[0]:.9g}"
+        if m.endswith("sd"):
+            return f"{struct.unpack('<d', self.r.pe.read(at, 8))[0]:.17g}"
+        n = min(op.size, 8) or 8
+        return f"{int.from_bytes(self.r.pe.read(at, n), 'little'):#x}"
+
+    def frame_key(self, insn, op, st):
+        """("stk", offset from rsp at entry) for a frame address, or None."""
+        if op.type != X86_OP_MEM or not op.mem.base or op.mem.index:
+            return None
+        b = _norm(insn.reg_name(op.mem.base))
+        if b == "rsp":
+            return ("stk", st.get("_rsp", 0) + op.mem.disp)
+        v = st.get(b)
+        if v and v[0] == "fp":
+            return ("stk", v[1] + op.mem.disp)
+        return None
+
+    def buffer_value(self, key, st):
+        """A load from inside a frame buffer an argument was converted into."""
+        for k2, v in st.items():
+            if isinstance(k2, tuple) and k2[0] == "buf" and k2[1] <= key[1] < k2[1] + BUF_SPAN and is_arg(v):
+                return v
+        return None

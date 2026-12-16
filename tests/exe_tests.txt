@@ -88,3 +88,14 @@ steam-1.21    tests/test_argflow.py::test_the_longest_block_is_read_whole
 steam-1.21    tests/test_argflow.py::test_every_slot_a_binding_names_receives_every_argument
 steam-1.21    tests/test_argflow.py::test_every_argument_is_accounted_for
 gog-1.21      tests/test_argflow.py::test_steam_and_gog_agree
+steam-1.21    tests/test_returns.py::test_get_health_returns_an_int_pushed_as_a_number
+steam-1.21    tests/test_returns.py::test_a_slot_returns_a_bool
+steam-1.21    tests/test_returns.py::test_a_tested_result
+steam-1.21    tests/test_returns.py::test_the_singletons_object_slots
+steam-1.21    tests/test_returns.py::test_a_cast_pushes_self_or_the_class_none
+steam-1.21    tests/test_returns.py::test_strings_lists_and_members
+steam-1.21    tests/test_returns.py::test_constants_tags_and_computed_results
+steam-1.21    tests/test_returns.py::test_what_a_float_function_and_a_compare_give
+steam-1.21    tests/test_returns.py::test_a_register_a_call_changes_is_not_kept
+steam-1.21    tests/test_returns.py::test_every_named_slots_result
+steam-1.21    tests/test_returns.py::test_every_result_is_read

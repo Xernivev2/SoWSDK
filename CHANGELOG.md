@@ -89,6 +89,25 @@ Checks and tooling:
   1,547 handlers, 0 off (25 not determined, 1 never returns; it was 1,538 and 22). Blocks are read
   whole up to 4,096 instructions (it was 200; the longest is 1,083; no other generated value
   changed). 48 new mutants: 107 in all.
+- Roadmap item 1.4 is done: `arguments.json` gains, for every binding, its Lua results
+  (`results`: each push with its Lua type and the value it pushes), the calls whose result the
+  handler uses (`returns`) and the members it reads and uses (`fields`), each with its width,
+  conversions, uses and the C type those uses prove. All 730 results of the 730 handlers that
+  return one are read, none lost: the Lua type of 614 on every path (the other 116 are read from a
+  Lua table at run time), the value of 611. GetHealth's implementation returns an `int32`, pushed
+  as a number. Every named slot whose result a handler uses has a C type (9 bool, 4 object). New
+  module `returns`; argflow's value and callee rules move to `argvalues` and `argcallees`; each
+  `report.md` gains the results rows; the build comparison holds results, returns and members
+  (0 of 1,573 differ).
+- Correction to item 1.3: the argument walk kept a volatile register across calls that write it.
+  It now drops one where the callee is seen to write it on a path that returns (every one after a
+  call through a pointer) and keeps the rest, as whole-program optimization lets callers rely on
+  them. The 8 handlers whose stack it could not determine are decided (all 1,572, 0 off); three
+  stale flows are gone (a call on self in SetCinematicReference, a parameter in ForceAISpawnerSet,
+  a second pass through AdvanceDemoSequence's loop) and MSVC's null select adds three. No
+  argument's status changed. The two rules for a call given the Lua state (through self's
+  table, to an import inside a callee) met only that stale register; a synthetic test holds them
+  now. 69 new mutants: 176 in all.
 
 ## 0.1.0 (2026-12-14)
 

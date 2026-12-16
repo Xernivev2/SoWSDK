@@ -13,12 +13,13 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,547 handlers determined, 0 off their declared results minus arguments; 1 never returns (item 1.2) |
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
+| Lua results | all 730 results of the 730 handlers that return one, with their Lua type (614; the other 116 read from a Lua table) and value (611); the C type of 507 of the 855 call results and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object) (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 38 functions on both builds, held to both exes by a test (item 1.2) |
 | Virtual functions named | 56, all with unproven signatures; a call to any slot, named or `Unk_`, warns (C4996) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 208 passing (72 read the Steam exe and 12 the GOG exe, so CI skips them); 107 / 107 mutants killed |
+| Tests | 256 passing (83 read the Steam exe and 12 the GOG exe, so CI skips them); 176 / 176 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Priorities
@@ -366,9 +367,11 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     - 8 handlers' returns are not determined: each reaches a call, passed the Lua state, through
       the table of an object other than self whose class the walk does not know. The
       method is that object's class, which item 3.4 (pointee types) reads; its slot's
-      implementations then give the move, as they already do through self's table.
+      implementations then give the move, as they already do through self's table. (Item 1.4
+      found the cause elsewhere and decided all 8: see the correction below.)
     - The one call in a loop over an array of objects (AdvanceDemoSequence: slot 4 of each
-      element) names the owners its first two passes read, marked `in_loop`.
+      element) names the owners its first two passes read, marked `in_loop` (the first pass's
+      only, since item 1.4: see the correction below).
     - A global's object is read through its constructor only when every store into the global
       is understood; one is called through with arguments, and it is. Of the other 12 globals the
       bindings store into or search through (Steam), 9 cache a database record found by name
@@ -386,18 +389,119 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   every binding's statuses, fetches, targets and parameters, and the resolved globals: 0 of
   1,573 differ. `BindingReader` reads an argument count reaching `r8d` through another register
   (13 more handlers, System:IsDayTime among them). 48 mutants for this item, all killed.
+- **Corrected 2026-12-15, by item 1.4** (the counts above are as 1.3 measured them):
+  - The 8 undetermined handlers were the walk's error, not the engine's: it kept a register
+    across calls that write it. GetDesiredGangSize sets `rdx` to the Lua state, then calls
+    `0x500930` and `0x501308`, which both write `rdx`; the walk still held the Lua state there, so
+    `0x1AC7B98`, a game function that never reads `rdx`, looked as if given it. MSVC keeps a
+    volatile register across a call only when the callee leaves it: the walk now drops one a
+    callee is seen to write on a path that returns, and every one after a call through a
+    pointer. What it cannot read proves nothing and keeps the register, since whole-program
+    optimization lets a caller rely on what a callee leaves (FortDefenseEliminateFactionMember
+    reads self from `r11` after calls to `0x565800` and `0x1E6474`). All 1,572 handlers that
+    return are now decided, 0 off. The two rules for a call given the Lua state, through self's
+    table and to an import inside a callee, met only that stale register on both builds (12 and
+    6 calls in 1.3, none now); they stand for code that does pass it, held by a synthetic test.
+  - Three flows were stale registers and are gone: SetCinematicReference's call of `0x2F7CE8` on
+    self (`0x274A58` writes `rcx` first), argument 3 in `r9` at ForceAISpawnerSet's `0x1A917C4`
+    (`0x565800` writes `r9` first), and AdvanceDemoSequence's second pass through its loop
+    (walked again only because a stale value told the passes apart). Three are new, from MSVC's
+    null select (`neg al; sbb r, r; and r, obj`: the object or null): ForceAISpawnerSet's
+    argument 3 in `r8`; DEBUG_GetNPC's object, found by argument 2 through slot 13, in `r8` of
+    `0x1B70F90`; SetCustomHuntLoopObjects' arguments 2 and 3 in `rdx` and `r8` of `0x17E7974`.
+    At call sites in 15 bindings, `rcx` no longer reads as the Lua
+    state where a callee had written it. Flows by target: call 1,488, table 143, the others as
+    above; 1,688 calls checked, none over; no argument's status changed.
 
-### 1.4 Return flow (TODO)
+### 1.4 Return flow (DONE 2026-12-15)
 
 - **Method:** after the call, which register the handler consumes (`al` bool, `eax` int, `xmm0`
   float, `rax` pointer) and which tag it pushes. A handler with `lua_results == 0` returns `void`.
 - **Checks:** GetHealth's implementation returns int and pushes a number; every handler's push count
   equals `lua_results` (already 0 / 943 off).
-- **From item 1.3:** the argument walk already sees 37 handlers push a value computed from an
-  argument inline (a store into the new top slot, target `result`), and models the stack at every
-  return (0 of 1,564 off). 630 handlers return a count the binding reader does not read as a
-  constant (`handler_returns` holds -1): the guard fixes their stack, so the walk's stack at each
-  `ret` gives the count to check against.
+- **Measured (Steam; GOG the same at its own addresses: the build comparison holds every binding's
+  results, returns and members, 0 of 1,573 differ).**
+  - GetHealth: `0x17DC5E8` returns `eax`, which the handler converts as a signed integer
+    (`cvtdq2ps`) and pushes as a number: `int32`. With no self it pushes 0.
+  - Every one of the 730 results of the 730 handlers that declare one is read on every path (none
+    lost; the walk's stack at every return holds the declared results, 0 of 1,572 off). Its Lua
+    type is known on every path for 614; the other 116 are read from a Lua table at run time (a
+    cast's `None`, through the VM's table access). Its value is known on every path for 611: a
+    call's result, a member, an argument, a constant, or a value computed from them.
+  - Pushes by Lua type: userdata 429, boolean 324, argument (left in place) 126, table read 117,
+    number 113, table 89, table or struct 24, string 3, nil 2.
+  - The 855 calls whose result a handler uses, by the C type the uses prove: bool 276,
+    `BaseClass*` 149, `int32` 43, `void*` 30, float 9, not proven 348. The 39 members a handler
+    reads and uses: float 9, bool 7, `int32` 3, `uint16` 2, `void*` 2, `BaseClass*` 1, double 1,
+    not proven 14.
+  - The 57 bindings that name the 56 slots: 13 use the slot's result, each with its C type (9
+    bool: GetVisible's slot 0x19, HasTag's slot 0x3B, which also receives the tag; 4
+    `BaseClass*`); the other 44 handlers return no result and do not use the slot's.
+  - Each rule was found on the code and is held by its own test and mutant (`tests/test_returns.py`
+    pins one handler per rule):
+    - A call's result: `rax`, and `xmm0` unless the callee leaves it as it came in (a float
+      function's result also beside what 1.3 carries from one argument in `rax`:
+      GetRestockWaitTime's `0x1ABE5B0`). A member read is a value the same way (GetCaptureAmount:
+      the float at self + 0x594).
+    - Widths: the narrowest read before any conversion or setcc (after one, the register holds a
+      new value: HasFactionMemberAtPosition tests `0x16E128`'s pointer with `test rax, rax`, so
+      it is no bool); a conversion reads what it converts (`cvtdq2ps` dwords, `cvtsi2ss eax` four
+      bytes); a member's width is the one it is read from memory at; `movzx` and `movsx` record
+      the sign of a narrow integer (GetCount: `uint16` at self + 0x244).
+    - Through frame slots, `setcc` after a test of a result, a constant a test of one result
+      chose, and MSVC's null select (`neg al; sbb r, r; and r, obj`: DEBUG_GetNPC pushes slot
+      13's object or null). A setcc on flags a test of a constant decides is that constant
+      (IsObjectOfType's false path); a member compared with zero where it lies is tested
+      (GetEnabled); `and dword ptr [top + 8], 0` stores false (GetHierarchyTutorialViewed).
+    - Pushes: a push helper's value register, Lua type and C type (and an object push's class,
+      named in its string); a thunk or a wrapper of one inherits it (`0x1159380` is `jmp
+      lua_remove`; the list push `0x115D200` swaps `rcx` and `rdx` into `0x406AEC`); an inlined
+      push's tag at the new slot's +0 (an immediate, a register holding one, or nil by `and`) and
+      value at +8; another callee's pushes, walked with the caller's registers (the Create body
+      pushes the object slot 14 of `0x26FF058` makes); the VM's table access leaves a table read
+      in place of its key. Paths that push one slot differently leave one slot with each way;
+      paths that hold different call results are walked apart.
+    - C types: each use proves what its own conversions show, in order: a transform before the
+      conversion (a bit taken out of a word: GetFactionPlayerOwned's bit 27) proves nothing,
+      one after it changes only the converted value (ScriptTimer:GetTickLength: the `int32` at
+      self + 0x140, scaled to seconds). `int32` / `int64` from a signed conversion of 4 / 8
+      bytes, `uint8` / `uint16` (`int8` / `int16`) from a narrow `movzx` (`movsx`) then one;
+      bool for one byte used as a truth value (tested at one byte, or pushed as a Lua boolean;
+      IsDayTime tests `0x43CE3C`'s `eax`, so it is no bool); float / double from `xmm0` read
+      four / eight bytes wide or converted; an object push's C type; `void*` for a record or list
+      push; `const char*` for a string.
+- **Limits, each with its method:**
+  - 348 calls' results are used without proving a C type. 275 are only tested at four bytes, and
+    253 of those are Lua's own: `lua_type` (through its thunk `0x115F8BC`, 127 handlers) and the
+    table-or-struct predicate `0x564C90` (126), both `int` by `docs/lua-internals.md`. Method:
+    the same rules at the function's other call sites in the exe (any caller that pushes,
+    converts or stores the result proves its type), and the callee's own returns as a lead (a
+    void function that ends in a call leaves that call's `rax`, so they prove nothing alone).
+  - A bool is a byte used as a truth value: MSVC returns and tests a bool so, and a `uint8` used
+    only so would read the same. Method to tell them apart: every implementation's returns
+    (`setcc`, or the constants 0 and 1 in `al`).
+  - 116 results are read from a Lua table at run time: their type is the table's entry (a script
+    class's `None`). Method: the script class's registration, which stores those entries.
+  - Faction:DEBUG_GetFactionBundleCountX and Y push a field of a frame area a callee fills
+    (`0x4B3B24` given `rsp + 0x40`). Method: a frame area passed by address is that call's
+    output; the walk already follows such areas for arguments (by reference).
+  - The strings GameBase:GetName, ParticleSurface:Cast and Serialize push go through
+    `lua_pushstring` (`0x4082D8`) and `lua_pushlstring` (`0x408300`), which make the Lua string
+    from the bytes at `rdx`: the walk records the push's type, not the value it was made from.
+    Method: name `lua_pushlstring` in sdkgen as `tests/test_lua_internals.py` derives it; its
+    `rdx` is then the value.
+  - A value a call computes from one argument is carried in `rax` (1.3's rule); in `xmm0` the walk
+    holds the call's own result, so a float function's argument flows to the call, not on to
+    the handler's result (Math:Ceiling pushes `ceilf`'s float). Method: carry the register the
+    value is in.
+  - A use "passed" to a callee is one the callee may read: it reads the register before writing
+    it, or calls through a pointer with it unwritten (1.3's rule for parameters).
+- **Built:** `sdkgen/returns.py` (results, returns and members, the C type rules, the results
+  control, the build comparison); `sdkgen/argvalues.py` and `sdkgen/argcallees.py` (argflow's
+  value and callee rules, split out to keep each file under 1,500 lines); `arguments.json` gains
+  `results`, `returns` and `fields` for every binding, and each `report.md` the rows above. The
+  walk keeps a volatile register across a call only where the callee leaves it (see 1.3's
+  correction). 69 mutants for this item, all killed.
 
 ### 1.5 Emit signatures (TODO)
 

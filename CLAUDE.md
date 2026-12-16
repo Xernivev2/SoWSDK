@@ -73,5 +73,14 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   are both position 1); a call through a table names its owner, and a global's object is read
   through the constructor every store into it uses (`sdkgen/globalobj.py`); control flow, cold
   parts and junk after jumps included, comes from `sdkgen/flowgraph.py`.
+- Registers across calls (`clobbers` in `sdkgen/argcallees.py`): MSVC keeps a volatile register
+  across a call only when the callee leaves it, and whole-program optimization lets a caller rely
+  on that (`mov rcx, r11` after two calls). The walk drops a register only where the callee is
+  seen to write it on a path that returns, or after a call through a pointer; what it cannot
+  read proves nothing.
+- Return flow (`sdkgen/returns.py`; `results`, `returns` and `fields` in `arguments.json`): a
+  call's result (rax, and xmm0 unless the callee leaves it) and a member read are values; every
+  push is numbered; a width is the one read before any conversion or setcc; a use proves a C
+  type only when nothing transforms the value before its first conversion.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.
