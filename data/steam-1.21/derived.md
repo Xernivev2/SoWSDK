@@ -142,6 +142,18 @@ Not named, with reasons (0):
 - AINodeUsableAbstract: 84 slots
 - CinematicEffectBase: 35 slots
 
+## C++ bases other than the ClassDef parent (7)
+
+Each class's constructor and destructor store its C++ base's table; the header derives from that base.
+
+- CinematicFireStream: CClientCinematicMovementBase (ClassDef parent: CinematicObject)
+- SkyCamera: GameBase (ClassDef parent: BaseClass)
+- WorldModelDetail: BaseClass (ClassDef parent: none, a ClassDef root)
+- WorldUIFort: WorldUIInteractable (ClassDef parent: GameBase)
+- WorldUIMapPointOfInterest: WorldMapNavMarker (ClassDef parent: GameBase)
+- WorldUIMapZoneInfoNode: WorldMapNavMarker (ClassDef parent: GameBase)
+- WorldUIRegionPoint: WorldMapNavMarker (ClassDef parent: GameBase)
+
 ## Members named by accessor bindings (71)
 
 | Class | Offset | Member | Type | Proof |

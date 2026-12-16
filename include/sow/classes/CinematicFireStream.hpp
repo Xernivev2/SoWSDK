@@ -3,14 +3,15 @@
 // or the generator, then regenerate (python -m sdkgen all).
 #pragma once
 
-#include "sow/classes/CinematicObject.hpp"
+#include "sow/classes/CClientCinematicMovementBase.hpp"
 
 namespace sow {
 
 // CinematicFireStream
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x2000
-//   parent: CinematicObject; 39 virtual slots
-class CinematicFireStream : public CinematicObject {
+//   parent: CClientCinematicMovementBase; 39 virtual slots
+//   ClassDef parent: CinematicObject (the line the engine checks a class by); its constructor and destructor build CClientCinematicMovementBase (they store its table)
+class CinematicFireStream : public CClientCinematicMovementBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x160 bytes).
     // The engine makes and destroys its objects, so `delete` on one does not compile.
@@ -18,20 +19,11 @@ protected:
 
 public:
     // overrides: CinematicFireStream's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
-    // slots 0x23..0x26: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
-
-    uint8 _pad_0120[0x40];
+    uint8 _pad_0140[0x20];
 };
 static_assert(sizeof(CinematicFireStream) == 0x160, "CinematicFireStream size");
 

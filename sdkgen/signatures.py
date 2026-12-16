@@ -60,13 +60,20 @@ def param_names(method: str, types: List[str]) -> List[str]:
 
 
 def implementations(classes: Dict[str, Dict], decl: str, slot: int) -> List[str]:
-    """The functions in slot `slot` of the tables of `decl` and of every class below it."""
-    out, todo = [], [decl]
+    """The functions in slot `slot` of the tables of `decl` and of every class below it, in C++
+    (what the header's declaration covers) and in the ClassDef table (the objects a Lua call can
+    reach, its casts walking that line): hierarchy.view keeps both."""
+    out, todo, seen = [], [decl], set()
     while todo:
-        c = classes[todo.pop()]
+        n = todo.pop()
+        if n in seen:
+            continue
+        seen.add(n)
+        c = classes[n]
         vt = c.get("vtable") or {}
         if vt.get("status") == "resolved" and slot < len(vt["slots"]):
             out.append(vt["slots"][slot])
+        todo.extend(c.get("classdef_children", []))
         todo.extend(c["children"])
     return sorted(set(out))
 

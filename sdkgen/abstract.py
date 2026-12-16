@@ -172,26 +172,36 @@ def owners(classes: Dict[str, Dict], tables: Dict[str, int], chains: Dict[str, F
     return {"owned": owned, "unowned": unowned}
 
 
-def recover(classes: List[Dict], reader, fg, vt_reader, dtors, stops: Set[int]) -> Dict:
-    """Read the abstract classes' tables into `classes` (status "recovered"); return what was found.
-    `vt_reader` walks a table (vtables.VTableReader), `dtors` proves slot 0 (destructor.py)."""
-    by = {c["name"]: c for c in classes}
-    tables = {c["name"]: int(c["vtable"]["rva"], 16) for c in classes
-              if c["vtable"]["status"] == "resolved" and c["vtable"]["rva"]}
+def read_chains(classes: List[Dict], reader, fg) -> Dict[str, FrozenSet[int]]:
+    """Each class with a table of its own -> the tables its constructor's and its destructor's
+    (slot 0's) chains store (ChainReader)."""
     chain = ChainReader(reader, fg)
-    chains: Dict[str, FrozenSet[int]] = {}
-    for name in tables:
-        c = by[name]
+    out: Dict[str, FrozenSet[int]] = {}
+    for c in classes:
+        if c["vtable"]["status"] != "resolved" or not c["vtable"]["rva"]:
+            continue
         fns = [int(c["ctor_rva"], 16)] if c.get("ctor_rva") else []
         if c["vtable"]["slots"]:
             fns.append(int(c["vtable"]["slots"][0], 16))
-        chains[name] = frozenset().union(*(chain.stores(f) for f in fns)) if fns else frozenset()
-    found = owners(by, tables, chains)
+        out[c["name"]] = frozenset().union(*(chain.stores(f) for f in fns)) if fns else frozenset()
+    return out
+
+
+def recover(classes: List[Dict], chains: Dict[str, FrozenSet[int]], vt_reader, dtors, stops: Set[int],
+            tree: Optional[Dict[str, Dict]] = None) -> Dict:
+    """Read the abstract classes' tables into `classes` (status "recovered"); return what was found.
+    `chains`: read_chains(); `vt_reader` walks a table (vtables.VTableReader), `dtors` proves slot
+    0 (destructor.py); `tree`: the classes as C++ lays them out (hierarchy.view), whose descendants
+    a table's users must be (the ClassDef line when not given)."""
+    by = {c["name"]: c for c in classes}
+    tree = tree if tree is not None else by
+    tables = {n: int(by[n]["vtable"]["rva"], 16) for n in chains}
+    found = owners(tree, tables, chains)
     all_stops = set(stops) | set(tables.values()) | set(found["owned"].values())
     refused: Dict[str, str] = {}
     for name, rva in sorted(found["owned"].items()):
         slots, why = vt_reader.walk(rva, all_stops)
-        kids = [len(by[k]["vtable"]["slots"]) for k in _descendants_with_tables(by, name, tables)]
+        kids = [len(by[k]["vtable"]["slots"]) for k in _descendants_with_tables(tree, name, tables)]
         if not slots or (kids and len(slots) > min(kids)):
             refused[name] = f"its table at {rva:#x} reads {len(slots)} slots, more than a descendant's"
             continue
@@ -203,7 +213,7 @@ def recover(classes: List[Dict], reader, fg, vt_reader, dtors, stops: Set[int]) 
             "status": "recovered", "rva": f"{rva:#x}", "slot_count": len(slots), "end_reason": why,
             "ctor_path": [], "slots": [f"{s:#x}" for s in slots],
             "destructor": {"frees": f"{dtor['frees']:#x}", "delete": f"{dtor['delete']:#x}"},
-            "stored_by": len(_descendants_with_tables(by, name, tables)),
+            "stored_by": len(_descendants_with_tables(tree, name, tables)),
         }
     return {"recovered": sorted(n for n in found["owned"] if n not in refused), "refused": refused,
             "unowned": {f"{t:#x}": u for t, u in sorted(found["unowned"].items())},

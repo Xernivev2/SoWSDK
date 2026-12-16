@@ -24,6 +24,7 @@ from typing import Dict, List, Optional, Tuple
 
 from . import __version__, derive, inheritance, signatures
 from .abstract import has_table
+from .hierarchy import view
 from .builds import REPO_ROOT, identify, local_paths
 from .catalog import compare, compare_md, scan_build, write_catalog
 from .cppcheck import check_umbrella
@@ -144,9 +145,10 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
 
 
 def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
-                recovered=None) -> str:
+                recovered=None, bases=None) -> str:
     sigs = sigs or {}
     recovered = recovered or {}
+    bases = bases or {}
     lines = [f"# Derived from the Lua bindings ({build})", "",
              "Everything here is recomputed by `python -m sdkgen headers` from data/ alone.", "",
              f"## Virtual slots named ({len(slot_names)})", "",
@@ -169,6 +171,12 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
     if recovered:
         lines += ["", f"## Abstract classes' tables, recovered from their descendants ({len(recovered)})", ""]
         lines += [f"- {k}: {v} slots" for k, v in sorted(recovered.items())]
+    if bases:
+        lines += ["", f"## C++ bases other than the ClassDef parent ({len(bases)})", "",
+                  "Each class's constructor and destructor store its C++ base's table; the header derives "
+                  "from that base.", ""]
+        lines += [f"- {k}: {b} (ClassDef parent: {p or 'none, a ClassDef root'})"
+                  for k, (p, b) in sorted(bases.items())]
     der = [m for ms in members.values() for m in ms if m.derived]
     lines += ["", f"## Members named by accessor bindings ({len(der)})", "",
               "| Class | Offset | Member | Type | Proof |", "| --- | --- | --- | --- | --- |"]
@@ -188,8 +196,8 @@ def slot_plan(cats: Dict[str, Dict], primary_name: str):
     """
     primary = cats[primary_name]
     binds = primary.get("bindings", [])
-    classes = {c["name"]: c for c in primary["classes"]}
-    topo = [c["name"] for c in primary["classes"]]
+    classes = view({c["name"]: c for c in primary["classes"]})   # as C++ lays them out (3.9)
+    topo = list(classes)
     totals = _slot_totals(primary, [v for k, v in cats.items() if k != primary_name])
     floors = derive.abstract_floors(classes, binds)
     for k, v in inheritance.floors(classes).items():     # the slots its descendants' tables share
@@ -261,7 +269,9 @@ def cmd_headers(args) -> int:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs,
                             {n: c["vtable"]["slot_count"] for n, c in classes.items()
-                             if c["vtable"].get("status") == "recovered"}))
+                             if c["vtable"].get("status") == "recovered"},
+                            {n: (c["classdef_parent"], c["parent"]) for n, c in classes.items()
+                             if c.get("cpp_base")}))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

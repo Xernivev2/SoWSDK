@@ -12,7 +12,10 @@ known.
 
 A class overrides a slot declared above it when what it holds differs from what its parent holds,
 both known. Where either is not known the slot is undecided: no constructor or destructor stores
-a table for the abstract class between, and no table below tells its function from its children's. Slot 0, the
+a table for the abstract class between, and no table below tells its function from its children's.
+A class whose chains store a table of a C++ base no ClassDef record names, which may lie between
+it and its parent (hierarchy.unlisted), has none of its overrides decided: they may be that base's.
+The parent is the C++ base (hierarchy.view). Slot 0, the
 destructor, is the destructor rule's (destructor.py).
 
 The functions two classes share may also be two identical overrides the linker folded into one
@@ -138,4 +141,9 @@ def analyse(classes: Dict[str, Dict], plan: Dict[str, range]) -> Dict[str, Dict[
                 undecided[n].append(i)
             elif mine != above:
                 over[n].append(i)
+    # a C++ base no ClassDef record names may lie between a class and its base (hierarchy.unlisted):
+    # what the class's table holds against its base's may be that base's functions
+    for n, c in classes.items():
+        if c.get("unlisted_bases") and n in over:
+            undecided[n] = sorted(set(undecided.get(n, [])) | set(over.pop(n)))
     return {"overrides": dict(over), "undecided": dict(undecided)}

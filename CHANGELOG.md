@@ -7,6 +7,17 @@ virtual function is a breaking change.
 
 Headers:
 
+- Each class derives from its C++ base: the class its constructor builds (roadmap 3.9). Seven
+  classes are built on another than their ClassDef parent and now derive from it: SkyCamera from
+  GameBase (was BaseClass), WorldModelDetail from BaseClass (was a root), WorldUIFort from
+  WorldUIInteractable, WorldUIMapPointOfInterest, WorldUIMapZoneInfoNode and WorldUIRegionPoint from
+  WorldMapNavMarker (were GameBase), CinematicFireStream from CClientCinematicMovementBase (was
+  CinematicObject); each header names its ClassDef parent. They inherit their bases' members and
+  slot names and no longer declare their bases' slots or overrides again: 429 slots declared (was
+  514), 1,058 overrides (was 1,071). CinematicMaterialController is built on a C++ base no ClassDef
+  record names, so none of its overrides is decided (its header lists them, with why): 294 slots
+  undecided in 13 classes. Breaking: a CinematicFireStream is no longer a CinematicObject in C++
+  (it never was one in the engine's memory).
 - Overrides under abstract classes are decided where the binary allows (roadmap 3.3, closing item
   1.5's limit on them). Three abstract classes have their table, recovered from their descendants'
   constructors and destructors: AINodeUsableAbstract, AINodeSmartObject and CinematicEffectBase. For
@@ -162,6 +173,13 @@ Checks and tooling:
   (306 more calls in `returns`: 1,161, 635 with a C type); a call through a global's table names
   its function on every path; the first conversion a use makes says what the value was. 31 new
   mutants: 277 in all.
+- Roadmap item 3.9 is done: `sdkgen/hierarchy.py` reads each class's C++ base from the tables its
+  constructor's and destructor's chains store (the chains are now read once for both 3.3 and 3.9),
+  and `classes.json` records `cpp_base` where it differs from the ClassDef parent and
+  `unlisted_bases` where a table no class owns may lie under a class's base. The slot plan, the
+  inference of item 3.3, the abstract tables' owner rule and the floors follow the C++ line; a
+  slot's implementations are its C++ and ClassDef descendants'. Each report and `derived.md` list
+  the bases; the build comparison holds them (0 of 443 differ). 20 new mutants: 297 in all.
 
 ## 0.1.0 (2026-12-14)
 

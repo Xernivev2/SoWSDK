@@ -164,13 +164,27 @@ def _ranges(slots: List[int]) -> str:
     return ", ".join(out)
 
 
+def _undecided_why(between: List[str], unlisted: List[str], parent: Optional[Dict]) -> List[str]:
+    """Why a class's overrides are not decided: abstract classes without a table between it and
+    its nearest table, or a C++ base no ClassDef record names (its table among the class's)."""
+    out = []
+    if between:
+        out.append(f"no constructor or destructor stores a table for {', '.join(between)}, and the tables "
+                   "below do not tell its functions from its children's")
+    if unlisted:
+        out.append(f"its constructor also stores {', '.join(unlisted)}, the table of a C++ base no ClassDef "
+                   f"record names, which may lie between it and {parent['name'] if parent else 'its root'}: "
+                   "these may be that base's functions")
+    return out
+
+
 def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                  total_slots: Optional[int], members: List[Member],
                  vnames: Dict[int, Dict], vusers: Dict[int, List[str]],
                  fev: Dict[int, Dict], sigs: Optional[Dict[int, Dict]] = None,
                  overridden: Optional[List[Tuple[int, str, Optional[Dict], Optional[Dict]]]] = None,
                  destructor: Optional[str] = None, undecided: Optional[List[int]] = None,
-                 between: Optional[List[str]] = None) -> str:
+                 between: Optional[List[str]] = None, unlisted: Optional[List[str]] = None) -> str:
     """`overridden`: (slot, declaring class, its name, its signature) of each slot the class's table
     overrides (inheritance.py); `destructor`: "root", "own" or "unproven" when slot 0 is the line's
     destructor, None otherwise; `undecided`: the slots above it no table decides, for the abstract
@@ -179,6 +193,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     overridden = overridden or []
     undecided = undecided or []
     between = between or []
+    unlisted = unlisted or []
     name, size = c["name"], c["size"]
     lines: List[str] = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", ""]
     lines.append(f'#include "sow/classes/{parent["name"]}.hpp"' if parent else '#include "sow/core.hpp"')
@@ -201,11 +216,14 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
             " (at least: Lua bindings, and the slots its descendants share)" if c["abstract"] else "")
     else:
         slots = "virtual slot count unknown (no table of its own was read)"
+    cp = c.get("classdef_parent", parent["name"] if parent else None)
     lines += _comment_block([
         f"{name}",
         f"  size {_hx(size)} ({size} bytes), {kind}, ClassDef flags {_hx(c['flags'])}",
         f"  parent: {parent['name'] if parent else 'none (root)'}; {slots}",
-    ], indent="")
+    ] + ([f"  ClassDef parent: {cp + ' (the line the engine checks a class by)' if cp else 'none (a ClassDef root)'}; "
+          f"its constructor and destructor build {parent['name']} (they store its table)"]
+         if parent and cp != parent["name"] else []), indent="")
     lines.append(f"class {name}" + (f" : public {parent['name']}" if parent else "") + " {")
     if parent is None or destructor is None:
         lines.append("public:")
@@ -239,9 +257,8 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
             lines.append(f"    {slot_decl(i, v, sg, override=True)}  // slot {_hx(i)}, declared on {decl}")
         lines.append("")
     if undecided:
-        lines += _comment_block([f"not decided whether {name} overrides: slots {_ranges(undecided)}",
-                                 f"  (no constructor or destructor stores a table for {', '.join(between)}, and "
-                                 "the tables below do not tell its functions from its children's)"])
+        lines += _comment_block([f"not decided whether {name} overrides: slots {_ranges(undecided)}"]
+                                + [f"  ({w})" for w in _undecided_why(between, unlisted, parent)])
         lines.append("")
 
     if len(declared):
@@ -385,7 +402,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
         _w(os.path.join(sow_dir, "classes", f"{n}.hpp"),
            class_header(c, parent, plan[n], totals.get(n), members.get(n, []),
                         vnames, vusers, field_ev.get(n, {}), mine, listed, dtor, undecided,
-                        between if undecided else []))
+                        between if undecided else [], c.get("unlisted_bases") or []))
     umbrella = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
                 '#include "sow/core.hpp"']
     umbrella += [f'#include "sow/classes/{n}.hpp"' for n in sorted(classes)]

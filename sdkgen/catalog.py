@@ -17,13 +17,14 @@ from . import __version__
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
-from .abstract import has_table, recover
+from .abstract import has_table, read_chains, recover
 from .destructor import DestructorReader
 from .flowgraph import FlowGraph
 from .guard import checked_output
 from .arguments import compare_arguments, read_arguments, report_lines as arguments_md
 from .luahelpers import classify_helpers, compare_by_handler
 from .pe import PEImage
+from .hierarchy import find_bases, unlisted, view
 from .inheritance import direct
 from .vtables import VTableReader, read_vtables
 
@@ -78,6 +79,21 @@ def _hex(v: Optional[int]) -> Optional[str]:
     return None if v is None else f"{v:#x}"
 
 
+def tables_and_bases(classes: List[Dict], chains, vt_reader, dtors, stops) -> Tuple[Dict, Dict, Dict]:
+    """From the tables each class's chains store: the C++ bases they prove (3.9), recorded as
+    `cpp_base`; the abstract classes' tables, owned by their descendants in C++ (3.3); the tables
+    no class owns that may lie under a class's base, recorded as `unlisted_bases`."""
+    by = {c["name"]: c for c in classes}
+    bases = find_bases(by, chains)
+    for n, b in bases["bases"].items():
+        by[n]["cpp_base"] = b
+    abstract = recover(classes, chains, vt_reader, dtors, stops, view(by))
+    unl = unlisted(view(by), chains)                    # with the recovered tables read
+    for n, ts in unl.items():
+        by[n]["unlisted_bases"] = ts
+    return abstract, bases, unl
+
+
 def scan_build(build: str, exe: str) -> Dict:
     pe = PEImage(exe)
     table = ClassTable(pe).scan()
@@ -113,8 +129,10 @@ def scan_build(build: str, exe: str) -> Dict:
         })
     reader = BindingReader(table)
     vt_reader = VTableReader(pe)
-    # the abstract classes' tables, from their descendants' constructors and destructors (3.3)
-    abstract = recover(classes, reader, FlowGraph(reader), vt_reader, dr, vt_reader.lea_targets())
+    # the tables each class's constructor and destructor store: its C++ bases (3.9), and the
+    # abstract classes' tables, owned by their descendants in C++ (3.3)
+    chains = read_chains(classes, reader, FlowGraph(reader))
+    abstract, bases, unl = tables_and_bases(classes, chains, vt_reader, dr, vt_reader.lea_targets())
     st = collections.Counter(c["vtable"]["status"] for c in classes)
     raw_bindings, bmeta = reader.read()
     bindings = sorted((BindingReader.to_json(b) for b in raw_bindings),
@@ -154,6 +172,8 @@ def scan_build(build: str, exe: str) -> Dict:
             "abstract_tables": {"recovered": abstract["recovered"], "refused": abstract["refused"],
                                 "none": abstract["none"],
                                 "unowned": {t: len(u) for t, u in abstract["unowned"].items()}},
+            "cpp_bases": {"other_than_classdef": {n: b["name"] for n, b in sorted(bases["bases"].items())},
+                          "refused": bases["refused"], "unlisted": unl},
             "vtable_end_reasons": dict(collections.Counter(
                 c["vtable"]["end_reason"] for c in classes if c["vtable"]["slot_count"])),
             "vtables_unresolved": sorted(c["name"] for c in classes
@@ -168,10 +188,10 @@ def scan_build(build: str, exe: str) -> Dict:
 
 
 def slot_violations(cat: Dict) -> List[str]:
-    """A class whose table is shorter than its nearest ancestor's with a table."""
-    by = {c["name"]: c for c in cat["classes"]}
+    """A class whose table is shorter than its nearest C++ ancestor's with a table."""
+    by = view({c["name"]: c for c in cat["classes"]})
     out = []
-    for c in cat["classes"]:
+    for c in by.values():
         n = c["vtable"]["slot_count"]
         if not n:
             continue
@@ -184,6 +204,19 @@ def slot_violations(cat: Dict) -> List[str]:
                 break
             p = by[p]["parent"]
     return out
+
+
+def _bases_md(s: Dict) -> str:
+    cb = s.get("cpp_bases") or {}
+    got = cb.get("other_than_classdef") or {}
+    text = f"{len(got)}: " + ", ".join(f"{n} ({b})" for n, b in got.items()) if got else "none"
+    refused = cb.get("refused") or {}
+    return text + (f"; refused: {', '.join(sorted(refused))}" if refused else "")
+
+
+def _unlisted_md(s: Dict) -> str:
+    got = (s.get("cpp_bases") or {}).get("unlisted") or {}
+    return ", ".join(f"{n} ({', '.join(ts)})" for n, ts in sorted(got.items())) or "none"
 
 
 def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
@@ -246,11 +279,15 @@ def report_md(cat: Dict) -> str:
         f"{sum(1 for c in cat['classes'] if c['vtable'].get('destructor'))} of "
         f"{sum(1 for c in cat['classes'] if has_table(c))} tables (recovered ones included) |",
         f"| Table entries other than the nearest ancestor's table's (overrides, before inference) | "
-        f"{sum(len(v) for v in direct({c['name']: c for c in cat['classes']}).values())} in "
-        f"{len(direct({c['name']: c for c in cat['classes']}))} classes |",
+        f"{sum(len(v) for v in direct(view({c['name']: c for c in cat['classes']})).values())} in "
+        f"{len(direct(view({c['name']: c for c in cat['classes']})))} classes |",
         f"| Abstract classes' tables recovered from their descendants' constructors and destructors | "
         f"{', '.join(s.get('abstract_tables', {}).get('recovered', [])) or 'none'} "
         f"({len(s.get('abstract_tables', {}).get('recovered', []))} of {s['abstract']}) |",
+        f"| C++ bases other than the ClassDef parent (the class's constructor and destructor store "
+        f"their tables) | {_bases_md(s)} |",
+        f"| Tables no class owns that may lie between a class and its C++ base (its overrides "
+        f"undecided) | {_unlisted_md(s)} |",
         "",
         "## Concrete classes with no table read",
         "",
@@ -386,13 +423,17 @@ def compare(a: Dict, b: Dict) -> Dict:
     cb = {c["name"]: c for c in b["classes"]}
     both = sorted(set(ca) & set(cb))
     fields = ("parent", "size", "flags", "abstract", "n_props", "unknown30")
-    mism: Dict[str, List[str]] = {f: [] for f in fields + ("slot_count", "destructor", "overrides")}
+    mism: Dict[str, List[str]] = {f: [] for f in fields + ("cpp_base", "slot_count", "destructor", "overrides")}
     slot_pairs = 0
-    oa, ob = direct(ca), direct(cb)
+    oa, ob = direct(view(ca)), direct(view(cb))
     for n in both:
         for f in fields:
             if ca[n][f] != cb[n][f]:
                 mism[f].append(n)
+        # the C++ base the chains prove, and how many unowned tables lie under it
+        if ((ca[n].get("cpp_base") or {}).get("name"), len(ca[n].get("unlisted_bases", []))) != \
+                ((cb[n].get("cpp_base") or {}).get("name"), len(cb[n].get("unlisted_bases", []))):
+            mism["cpp_base"].append(n)
         sa, sb = ca[n]["vtable"]["slot_count"], cb[n]["vtable"]["slot_count"]
         if sa and sb:
             slot_pairs += 1

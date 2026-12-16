@@ -3,14 +3,15 @@
 // or the generator, then regenerate (python -m sdkgen all).
 #pragma once
 
-#include "sow/classes/GameBase.hpp"
+#include "sow/classes/WorldMapNavMarker.hpp"
 
 namespace sow {
 
 // WorldUIMapZoneInfoNode
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x20
-//   parent: GameBase; 37 virtual slots
-class WorldUIMapZoneInfoNode : public GameBase {
+//   parent: WorldMapNavMarker; 37 virtual slots
+//   ClassDef parent: GameBase (the line the engine checks a class by); its constructor and destructor build WorldMapNavMarker (they store its table)
+class WorldUIMapZoneInfoNode : public WorldMapNavMarker {
 protected:
     // slot 0x0: its own destructor (it frees 0x1B0 bytes).
     // The engine makes and destroys its objects, so `delete` on one does not compile.
@@ -20,12 +21,10 @@ public:
     // overrides: WorldUIMapZoneInfoNode's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on WorldMapNavMarker
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on WorldMapNavMarker
 
-    // slots 0x23..0x24: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-
-    uint8 _pad_0120[0x90];
+    uint8 _pad_0150[0x60];
 };
 static_assert(sizeof(WorldUIMapZoneInfoNode) == 0x1B0, "WorldUIMapZoneInfoNode size");
 

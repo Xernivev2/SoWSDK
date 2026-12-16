@@ -3,14 +3,15 @@
 // or the generator, then regenerate (python -m sdkgen all).
 #pragma once
 
-#include "sow/classes/GameBase.hpp"
+#include "sow/classes/WorldUIInteractable.hpp"
 
 namespace sow {
 
 // WorldUIFort
 //   size 0x278 (632 bytes), concrete, ClassDef flags 0x20020
-//   parent: GameBase; 75 virtual slots
-class WorldUIFort : public GameBase {
+//   parent: WorldUIInteractable; 75 virtual slots
+//   ClassDef parent: GameBase (the line the engine checks a class by); its constructor and destructor build WorldUIInteractable (they store its table)
+class WorldUIFort : public WorldUIInteractable {
 protected:
     // slot 0x0: its own destructor (it frees 0x278 bytes).
     // The engine makes and destroys its objects, so `delete` on one does not compile.
@@ -20,51 +21,9 @@ public:
     // overrides: WorldUIFort's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_033() override;  // slot 0x33, declared on WorldUIInteractable
 
-    // slots 0x23..0x4A: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
-    SOW_UNKNOWN_SLOT virtual void Unk_027();
-    SOW_UNKNOWN_SLOT virtual void Unk_028();
-    SOW_UNKNOWN_SLOT virtual void Unk_029();
-    SOW_UNKNOWN_SLOT virtual void Unk_02A();
-    SOW_UNKNOWN_SLOT virtual void Unk_02B();
-    SOW_UNKNOWN_SLOT virtual void Unk_02C();
-    SOW_UNKNOWN_SLOT virtual void Unk_02D();
-    SOW_UNKNOWN_SLOT virtual void Unk_02E();
-    SOW_UNKNOWN_SLOT virtual void Unk_02F();
-    SOW_UNKNOWN_SLOT virtual void Unk_030();
-    SOW_UNKNOWN_SLOT virtual void Unk_031();
-    SOW_UNKNOWN_SLOT virtual void Unk_032();
-    SOW_UNKNOWN_SLOT virtual void Unk_033();
-    SOW_UNKNOWN_SLOT virtual void Unk_034();
-    SOW_UNKNOWN_SLOT virtual void Unk_035();
-    SOW_UNKNOWN_SLOT virtual void Unk_036();
-    SOW_UNKNOWN_SLOT virtual void Unk_037();
-    SOW_UNKNOWN_SLOT virtual void Unk_038();
-    SOW_UNKNOWN_SLOT virtual void Unk_039();
-    SOW_UNKNOWN_SLOT virtual void Unk_03A();
-    SOW_UNKNOWN_SLOT virtual void Unk_03B();
-    SOW_UNKNOWN_SLOT virtual void Unk_03C();
-    SOW_UNKNOWN_SLOT virtual void Unk_03D();
-    SOW_UNKNOWN_SLOT virtual void Unk_03E();
-    SOW_UNKNOWN_SLOT virtual void Unk_03F();
-    SOW_UNKNOWN_SLOT virtual void Unk_040();
-    SOW_UNKNOWN_SLOT virtual void Unk_041();
-    SOW_UNKNOWN_SLOT virtual void Unk_042();
-    SOW_UNKNOWN_SLOT virtual void Unk_043();
-    SOW_UNKNOWN_SLOT virtual void Unk_044();
-    SOW_UNKNOWN_SLOT virtual void Unk_045();
-    SOW_UNKNOWN_SLOT virtual void Unk_046();
-    SOW_UNKNOWN_SLOT virtual void Unk_047();
-    SOW_UNKNOWN_SLOT virtual void Unk_048();
-    SOW_UNKNOWN_SLOT virtual void Unk_049();
-    SOW_UNKNOWN_SLOT virtual void Unk_04A();
-
-    uint8 _pad_0120[0x158];
+    uint8 _pad_01D0[0xA8];
 };
 static_assert(sizeof(WorldUIFort) == 0x278, "WorldUIFort size");
 

@@ -107,6 +107,13 @@ def test_the_implementations_of_a_slot():
     cl = _classes()
     assert signatures.implementations(cl, "Root", 1) == ["0x11", "0x31"]
     assert signatures.implementations(cl, "Mid", 3) == ["0x23"]
+    # Leaf is built on Mid in C++ but is Abs's in the ClassDef table (hierarchy.view keeps both):
+    # a declaration on Mid covers it, and a Lua call on an Abs object reaches it
+    from sdkgen import hierarchy
+    cl["Leaf"]["cpp_base"] = {"name": "Mid", "tables": []}
+    tree = hierarchy.view(cl)
+    assert signatures.implementations(tree, "Mid", 3) == ["0x23", "0x33"]
+    assert signatures.implementations(tree, "Abs", 1) == ["0x31"]
 
 
 # -- signatures ----------------------------------------------------------------------------------
@@ -310,9 +317,9 @@ def test_the_data_records_destructors_and_overrides():
             classes = {c["name"]: c for c in json.load(f)["classes"]}
         tables = [c for c in classes.values() if c["vtable"]["status"] == "resolved"]
         assert sum(1 for c in tables if c["vtable"]["destructor"]) == len(tables) == 431
-        from sdkgen import inheritance
-        ovr = inheritance.direct(classes)                # the recovered abstract tables included
-        assert (len(ovr), sum(len(v) for v in ovr.values())) == (430, 1560)
+        from sdkgen import hierarchy, inheritance
+        ovr = inheritance.direct(hierarchy.view(classes))   # the recovered tables included, on the C++ line
+        assert (len(ovr), sum(len(v) for v in ovr.values())) == (431, 1556)
         assert ovr["GameBase"] == [0, 2, 3, 4, 0xD, 0xE, 0xF, 0x10, 0x13, 0x18, 0x19]   # Nightswitch's list
 
 

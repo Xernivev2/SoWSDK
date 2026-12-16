@@ -3,14 +3,15 @@
 // or the generator, then regenerate (python -m sdkgen all).
 #pragma once
 
-#include "sow/classes/GameBase.hpp"
+#include "sow/classes/WorldMapNavMarker.hpp"
 
 namespace sow {
 
 // WorldUIRegionPoint
 //   size 0x528 (1320 bytes), concrete, ClassDef flags 0x20020
-//   parent: GameBase; 37 virtual slots
-class WorldUIRegionPoint : public GameBase {
+//   parent: WorldMapNavMarker; 37 virtual slots
+//   ClassDef parent: GameBase (the line the engine checks a class by); its constructor and destructor build WorldMapNavMarker (they store its table)
+class WorldUIRegionPoint : public WorldMapNavMarker {
 protected:
     // slot 0x0: its own destructor (it frees 0x528 bytes).
     // The engine makes and destroys its objects, so `delete` on one does not compile.
@@ -20,12 +21,9 @@ public:
     // overrides: WorldUIRegionPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on WorldMapNavMarker
 
-    // slots 0x23..0x24: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-
-    uint8 _pad_0120[0x408];
+    uint8 _pad_0150[0x3D8];
 };
 static_assert(sizeof(WorldUIRegionPoint) == 0x528, "WorldUIRegionPoint size");
 

@@ -3,59 +3,27 @@
 // or the generator, then regenerate (python -m sdkgen all).
 #pragma once
 
-#include "sow/core.hpp"
+#include "sow/classes/BaseClass.hpp"
 
 namespace sow {
 
 // WorldModelDetail
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x54
-//   parent: none (root); 32 virtual slots
-class WorldModelDetail {
-public:
-    WorldModelDetail() = delete;
-    WorldModelDetail(const WorldModelDetail&) = delete;
-    WorldModelDetail& operator=(const WorldModelDetail&) = delete;
-
+//   parent: BaseClass; 32 virtual slots
+//   ClassDef parent: none (a ClassDef root); its constructor and destructor build BaseClass (they store its table)
+class WorldModelDetail : public BaseClass {
 protected:
-    // slot 0x0: the destructor (MSVC's scalar deleting destructor; it frees 0xE8 bytes).
+    // slot 0x0: its own destructor (it frees 0xE8 bytes).
     // The engine makes and destroys its objects, so `delete` on one does not compile.
-    virtual ~WorldModelDetail();
+    ~WorldModelDetail() override;
 
 public:
-    // slots 0x1..0x1F: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_001();
-    SOW_UNKNOWN_SLOT virtual void Unk_002();
-    SOW_UNKNOWN_SLOT virtual void Unk_003();
-    SOW_UNKNOWN_SLOT virtual void Unk_004();
-    SOW_UNKNOWN_SLOT virtual void Unk_005();
-    SOW_UNKNOWN_SLOT virtual void Unk_006();
-    SOW_UNKNOWN_SLOT virtual void Unk_007();
-    SOW_UNKNOWN_SLOT virtual void Unk_008();
-    SOW_UNKNOWN_SLOT virtual void Unk_009();
-    SOW_UNKNOWN_SLOT virtual void Unk_00A();
-    SOW_UNKNOWN_SLOT virtual void Unk_00B();
-    SOW_UNKNOWN_SLOT virtual void Unk_00C();
-    SOW_UNKNOWN_SLOT virtual void Unk_00D();
-    SOW_UNKNOWN_SLOT virtual void Unk_00E();
-    SOW_UNKNOWN_SLOT virtual void Unk_00F();
-    SOW_UNKNOWN_SLOT virtual void Unk_010();
-    SOW_UNKNOWN_SLOT virtual void Unk_011();
-    SOW_UNKNOWN_SLOT virtual void Unk_012();
-    SOW_UNKNOWN_SLOT virtual void Unk_013();
-    SOW_UNKNOWN_SLOT virtual void Unk_014();
-    SOW_UNKNOWN_SLOT virtual void Unk_015();
-    SOW_UNKNOWN_SLOT virtual void Unk_016();
-    SOW_UNKNOWN_SLOT virtual void Unk_017();
-    SOW_UNKNOWN_SLOT virtual void Unk_018();
-    SOW_UNKNOWN_SLOT virtual void Unk_019();
-    SOW_UNKNOWN_SLOT virtual void Unk_01A();
-    SOW_UNKNOWN_SLOT virtual void Unk_01B();
-    SOW_UNKNOWN_SLOT virtual void Unk_01C();
-    SOW_UNKNOWN_SLOT virtual void Unk_01D();
-    SOW_UNKNOWN_SLOT virtual void Unk_01E();
-    SOW_UNKNOWN_SLOT virtual void Unk_01F();
+    // overrides: WorldModelDetail's table holds its own function in these slots
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00D() override;  // slot 0xD, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00E() override;  // slot 0xE, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_0008[0xE0];
 };
 static_assert(sizeof(WorldModelDetail) == 0xE8, "WorldModelDetail size");
 

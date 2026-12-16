@@ -8,18 +8,18 @@ goal, its method, what it produces and the measurable checks that close it.
 | Part | State |
 | --- | --- |
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
-| Virtual tables with slot counts | 431 of 433 concrete classes; 3 of the 10 abstract classes' tables, recovered from their descendants; a floor for 6 of the other 7; 514 slots declared, each on the class that introduces it (item 3.3) |
+| Virtual tables with slot counts | 431 of 433 concrete classes; 3 of the 10 abstract classes' tables, recovered from their descendants; a floor for 6 of the other 7; 429 slots declared, each on the class that introduces it, every class on its C++ base (items 3.3, 3.9) |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,547 handlers determined, 0 off their declared results minus arguments; 1 never returns (item 1.2) |
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
 | Lua results | all 730 results of the 730 handlers that return one, with their Lua type (614; the other 116 read from a Lua table) and value (614); the C type of 635 of the 1,161 call results and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object) (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 38 functions on both builds, held to both exes by a test (item 1.2) |
-| Virtual functions named | 56: 13 signatures proven whole, 41 with proven parameters, 2 unproven; every proven override declared (1,071; the 286 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
+| Virtual functions named | 56: 13 signatures proven whole, 41 with proven parameters, 2 unproven; every proven override declared (1,058; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
-| Steam / GOG agreement | 443 / 443 classes, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 252 / 252 classes' overrides, undecided slots and floors, 56 / 56 signatures |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 308 passing (91 read the Steam exe and 12 the GOG exe, so CI skips them); 277 / 277 mutants killed |
+| Tests | 319 passing (92 read the Steam exe and 12 the GOG exe, so CI skips them); 297 / 297 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -631,7 +631,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
 
 ### 1.6 Name more virtual functions (TODO)
 
-- **Goal:** more of the 514 virtual slots the headers declare get names, each with evidence
+- **Goal:** more of the 429 virtual slots the headers declare get names, each with evidence
   (56 are named now, each by the one Lua method that calls exactly that slot).
 - **Method:** measure first which evidence reaches more slots: Lua methods that reach a slot
   through a helper rather than calling it directly, and strings an implementation passes (debug or
@@ -749,7 +749,7 @@ store sequence in each child's constructor chain.
   0x82 (its bindings say 133, which stands), CClientCinematicNonAnimPropEdit,
   CClientCinematicEditorBase and CClientCinematicGameBase 39 (none before), AtmosphereController
   36 (its bindings). The 30 slots AINodeUsableAbstract introduces were each declared on all 17 of
-  its descendants; they are now declared once, on it: the headers declare 514 slots (1,022 with
+  its descendants; they are now declared once, on it: the headers declared 514 slots (1,022 with
   those copies), every table position unchanged.
 - **Checks.** Steam and GOG agree on the recovered tables, every class's overrides and undecided
   slots and every floor (0 of 252 classes differ, `sdkgen compare`); the 1,071 overrides and
@@ -785,7 +785,7 @@ leaves out and why.
 Its exe cannot be read from disk. Accept a memory image the user provides, identified by content.
 sdkgen itself never attaches to a game.
 
-### 3.9 C++ bases that are not the ClassDef parent (TODO, next: before item 1.6)
+### 3.9 C++ bases that are not the ClassDef parent (DONE 2026-12-16)
 
 Found by item 3.3's chains (2026-12-16; Steam and GOG the same). A constructor stores its C++
 bases' tables into `[this]` before its own, so a table its chain stores is a C++ base's. The
@@ -807,6 +807,27 @@ so these miss their C++ bases' members and slot names, and count their overrides
   a table no class owns between them leaves the class's overrides undecided.
 - **Checks:** the 8 classes and their bases pinned on both builds; Steam / GOG agree; each rule
   with its test and mutant.
+- **Measured (Steam; GOG the same).** `sdkgen/hierarchy.py` reads each class's C++ base from the
+  tables its constructor's and destructor's chains store (`sdkgen/abstract.py` reads the chains
+  once for both items): where one belongs to a class that is neither the ClassDef parent nor one
+  of its C++ bases, the most derived of the classes stored is the C++ base, if exactly one has
+  all the others among its own C++ bases and it is no larger than the class (in bytes and in
+  slots); none is refused. Seven classes: SkyCamera (GameBase), WorldModelDetail (BaseClass),
+  WorldUIMapPointOfInterest, WorldUIMapZoneInfoNode and WorldUIRegionPoint (WorldMapNavMarker),
+  WorldUIFort (WorldUIInteractable), CinematicFireStream (CClientCinematicMovementBase).
+  WorldModelDetailNoSave keeps its ClassDef parent, WorldModelDetail, now built on BaseClass.
+  `classes.json` records `cpp_base` (the name and the tables that prove it) where it differs.
+- **A table no class owns** stored by a class may be a C++ base's that no ClassDef record names,
+  lying between the class and its base: it is shown above the base when one of the class's C++
+  ancestors stores it too, or when every class with a table at or below the base does. Only
+  CinematicMaterialController stores one that nothing shows so (`0x1F79A88`, item 3.3's): its
+  `unlisted_bases`, and none of its overrides is decided (each listed, with why).
+- **Built:** the headers derive each class from its C++ base and name the ClassDef parent where
+  it differs; the slot plan, the inference (item 3.3), the abstract tables' owner rule and the
+  floors read the C++ line; a slot's implementations are its C++ and ClassDef descendants' (what
+  a declaration covers and what a Lua call reaches); each report lists the bases and the unowned
+  tables under them; the build comparison holds both (0 of 443 differ); `derived.md` lists the
+  bases. The Lua casts keep the ClassDef line, as the engine's checks walk it.
 
 ---
 

@@ -98,6 +98,12 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   the CClientCinematic classes). For the other 7, what an
   abstract class holds is what its nearest tables, two or more, all hold, or its parent's when one
   of them still holds that; anything else is undecided (`sdkgen/inheritance.py`).
+- C++ bases (`sdkgen/hierarchy.py`, measured 2026-12-16): a table a class's chains store is its
+  own or a C++ base's; where one belongs to a class outside the ClassDef line, the most derived
+  stored class is the C++ base (7 classes). The headers, the slot plan, the inference and the
+  owner rule follow the C++ line (`hierarchy.view`); the Lua casts keep the ClassDef line, which
+  the engine's checks walk. A table no class owns that nothing shows above a class's base leaves
+  its overrides undecided (CinematicMaterialController).
 - Signatures (`sdkgen/signatures.py`): a call through a table follows the standard ABI, so only a
   location the call site wrote since the last call that changes it can carry a parameter; the
   Lua arguments are the parameters unless another such location is read by an implementation.

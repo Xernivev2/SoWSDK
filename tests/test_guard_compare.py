@@ -72,6 +72,17 @@ def test_compare_catches_destructors_and_overrides():
     assert not r["agree"] and r["mismatches"]["destructor"] == ["B"]
 
 
+def test_compare_catches_a_cpp_base():
+    """The C++ base a class's chains prove, and the unowned tables under it, must agree."""
+    b = copy.deepcopy(_cat("y"))
+    b["classes"][1]["cpp_base"] = {"name": "A", "tables": ["0x10"]}
+    r = compare(_cat("x"), b)
+    assert not r["agree"] and r["mismatches"]["cpp_base"] == ["B"]
+    b = copy.deepcopy(_cat("y"))
+    b["classes"][1]["unlisted_bases"] = ["0x1"]
+    assert compare(_cat("x"), b)["mismatches"]["cpp_base"] == ["B"]
+
+
 def test_compare_catches_a_signature():
     """Each build's own data proves the named slots' signatures; a change on one shows."""
     from sdkgen.__main__ import _catalogs, signatures_differ
@@ -88,7 +99,7 @@ def test_compare_catches_what_the_tables_decide():
     """Each build's own tables decide the overrides and undecided slots; a change on one shows."""
     from sdkgen.__main__ import _catalogs, inheritance_differ
     cats = _catalogs()
-    assert inheritance_differ(cats, "gog-1.21", "steam-1.21") == {"compared": 252, "differ": []}
+    assert inheritance_differ(cats, "gog-1.21", "steam-1.21") == {"compared": 253, "differ": []}
     gog = copy.deepcopy(cats["gog-1.21"])
     by = {c["name"]: c for c in gog["classes"]}
     by["NPC"]["vtable"]["slots"][0x1A] = by["CPlayerObj"]["vtable"]["slots"][0x1A]   # NPC keeps slot 0x1A

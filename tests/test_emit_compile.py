@@ -279,7 +279,7 @@ def test_every_override_lands_where_the_table_says(have_headers):
     """Each override, called through the class that declares it again, reads the same slot: the
     `override` specifier lets no declaration add one."""
     ovr = _overrides()
-    assert len(ovr) == 1071
+    assert len(ovr) == 1058
     src = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"]
     src += [f'extern "C" void ov_{c}_{s:03X}(sow::{c}* p) {{ p->{call}; }}' for c, s, call in ovr]
     ok, asm = compile_asm(INCLUDE, "\n".join(src) + "\n")
@@ -304,6 +304,26 @@ def test_the_headers_say_what_no_table_decides(have_headers):
     assert "133 virtual slots (at least: Lua bindings, and the slots its descendants share)" in character
     assert "84 virtual slots (its table, recovered from its descendants' constructors and destructors)" \
         in read("AINodeUsableAbstract")
+
+
+def test_the_headers_derive_from_the_cpp_base(have_headers):
+    """A class whose constructor and destructor build another base than its ClassDef parent derives
+    from that base and names the ClassDef parent; one under a C++ base no ClassDef record names
+    declares none of its overrides as its own, and says why."""
+    def read(name):
+        with open(os.path.join(INCLUDE, "sow", "classes", f"{name}.hpp"), encoding="utf-8") as f:
+            return f.read()
+    sky = read("SkyCamera")
+    assert "class SkyCamera : public GameBase {" in sky and '#include "sow/classes/GameBase.hpp"' in sky
+    assert "ClassDef parent: BaseClass (the line the engine checks a class by); its constructor and " \
+           "destructor build GameBase (they store its table)" in sky
+    detail = read("WorldModelDetail")
+    assert "class WorldModelDetail : public BaseClass {" in detail and "none (a ClassDef root)" in detail
+    assert "class CinematicFireStream : public CClientCinematicMovementBase {" in read("CinematicFireStream")
+    cmc = read("CinematicMaterialController")
+    assert "// overrides:" not in cmc and "not decided whether CinematicMaterialController overrides" in cmc
+    assert "its constructor also stores 0x1f79a88, the table of a C++ base no ClassDef record names, " \
+           "which may lie between it and CinematicEditorBase" in cmc
 
 
 def test_control_an_override_with_other_parameters_fails(have_headers, tmp_path):

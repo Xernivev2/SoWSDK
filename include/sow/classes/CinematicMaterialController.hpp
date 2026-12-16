@@ -17,15 +17,8 @@ protected:
     ~CinematicMaterialController() override;
 
 public:
-    // overrides: CinematicMaterialController's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    // not decided whether CinematicMaterialController overrides: slots 0x6, 0x10..0x12, 0x15..0x18
+    //   (its constructor also stores 0x1f79a88, the table of a C++ base no ClassDef record names, which may lie between it and CinematicEditorBase: these may be that base's functions)
 
     // slots 0x23..0x26: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();

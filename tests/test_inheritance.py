@@ -14,7 +14,7 @@ import types
 from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen import inheritance
-from sdkgen.abstract import ChainReader, owners, recover
+from sdkgen.abstract import ChainReader, owners, read_chains, recover
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 0x140000000
@@ -100,20 +100,14 @@ def test_what_is_recovered():
                 "vtable": {"status": "resolved", "rva": "0x9100", "slots": ["0x1200", "0x1", "0x2"]}},
                {"name": "B", "parent": "X", "children": [], "abstract": False, "size": 0x60, "ctor_rva": "0x3000",
                 "vtable": {"status": "resolved", "rva": "0x9200", "slots": ["0x1300", "0x1", "0x2"]}}]
-    chains = types.SimpleNamespace(stores=lambda fn, depth=6: {0x9500} if fn in (0x2000, 0x3000) else set())
+    chains = {"Root": frozenset(), "A": frozenset({0x9500}), "B": frozenset({0x9500})}
 
     def run(walked, frees):
         cl = json.loads(json.dumps(classes))
         vt = types.SimpleNamespace(walk=lambda rva, stops: (walked, "next_table"))
         dtors = types.SimpleNamespace(destructor_of=lambda fn, size: {"frees": size, "delete": 7}
                                       if size == frees else None)
-        import sdkgen.abstract as ab
-        keep = ab.ChainReader
-        ab.ChainReader = lambda r, fg: chains
-        try:
-            got = recover(cl, None, None, vt, dtors, set())
-        finally:
-            ab.ChainReader = keep
+        got = recover(cl, chains, vt, dtors, set())
         return got, {c["name"]: c for c in cl}["X"]["vtable"]
     got, x = run([0x1400, 0x1, 0x2], 0x40)
     assert got["recovered"] == ["X"] and (x["status"], x["rva"], x["slot_count"], x["stored_by"]) == \
@@ -168,6 +162,16 @@ def test_one_child_proves_no_override():
     assert got == {"overrides": {}, "undecided": {"A": [2]}}
 
 
+def test_an_unlisted_base_decides_nothing():
+    """A holds its own function in slot 1; once a C++ base no ClassDef record names may lie
+    between it and Root (hierarchy.unlisted), that function may be the base's: undecided."""
+    classes = _cl({"Root": (None, [0x10, 0x11, 0x12]), "A": ("Root", [0xA0, 0x21, 0x12])})
+    plan = _plan(classes, {"Root": 3, "A": 3})
+    assert inheritance.analyse(classes, plan) == {"overrides": {"A": [1]}, "undecided": {}}
+    classes["A"]["unlisted_bases"] = ["0xf00"]
+    assert inheritance.analyse(classes, plan) == {"overrides": {}, "undecided": {"A": [1]}}
+
+
 def test_a_recovered_table_is_no_floor():
     """A Lua binding that calls slot 2 on a `self` of abstract A proves A has at least 3 slots. Once
     A's table is recovered, the table counts A's slots and no floor is listed for it."""
@@ -206,11 +210,12 @@ def test_the_recovered_tables_and_the_inference():
             "AINodeAbstract", "AtmosphereController", "CCharacter", "CClientCinematicNonAnimPropEdit",
             "CClientCinematicEditorBase", "CClientCinematicGameBase", "CClientCinematicEffectBase"}
         d = inheritance.direct(classes)
-        assert (len(d), sum(len(v) for v in d.values())) == (430, 1560)
+        assert (len(d), sum(len(v) for v in d.values())) == (431, 1556)        # on the C++ line
         assert d["GameBase"] == [0, 2, 3, 4, 0xD, 0xE, 0xF, 0x10, 0x13, 0x18, 0x19]   # Nightswitch's list
         got = inheritance.analyse(classes, plan)
         o, u = got["overrides"], got["undecided"]
-        assert (sum(map(len, o.values())), len(o), sum(map(len, u.values())), len(u)) == (1071, 245, 286, 12)
+        assert (sum(map(len, o.values())), len(o), sum(map(len, u.values())), len(u)) == (1058, 245, 294, 13)
+        assert len(u["CinematicMaterialController"]) == 8                  # under an unlisted C++ base
         assert o["CCharacter"] == [0x9, 0xA, 0xB, 0x14, 0x19] and o["NPC"][:2] == [0x1A, 0x1B]
         assert floors == {"AINodeAbstract": 66, "AtmosphereController": 36, "CCharacter": 133,
                           "CClientCinematicNonAnimPropEdit": 39, "CClientCinematicEditorBase": 39,
@@ -246,7 +251,8 @@ def test_the_abstract_tables_of_the_steam_exe(steam_table, steam_vtables):
         c["vtable"]["rva"] = f"{steam_vtables[rec.name].rva:#x}" if steam_vtables[rec.name].rva else None
     reader = BindingReader(steam_table)
     vt = VTableReader(steam_table.pe)
-    got = recover(classes, reader, FlowGraph(reader), vt, DestructorReader(steam_table.pe), vt.lea_targets())
+    chains = read_chains(classes, reader, FlowGraph(reader))
+    got = recover(classes, chains, vt, DestructorReader(steam_table.pe), vt.lea_targets())
     assert got["recovered"] == ["AINodeSmartObject", "AINodeUsableAbstract", "CinematicEffectBase"]
     assert {t: len(u) for t, u in got["unowned"].items()} == {"0x1db7358": 416, "0x1f79a88": 16}
     by = {c["name"]: c["vtable"] for c in classes}

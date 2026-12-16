@@ -49,6 +49,23 @@
     "0x1f79a88": 16
    }
   },
+  "cpp_bases": {
+   "other_than_classdef": {
+    "CinematicFireStream": "CClientCinematicMovementBase",
+    "SkyCamera": "GameBase",
+    "WorldModelDetail": "BaseClass",
+    "WorldUIFort": "WorldUIInteractable",
+    "WorldUIMapPointOfInterest": "WorldMapNavMarker",
+    "WorldUIMapZoneInfoNode": "WorldMapNavMarker",
+    "WorldUIRegionPoint": "WorldMapNavMarker"
+   },
+   "refused": {},
+   "unlisted": {
+    "CinematicMaterialController": [
+     "0x1f79a88"
+    ]
+   }
+  },
   "vtable_end_reasons": {
    "next_table": 383,
    "non_code": 51
@@ -9768,7 +9785,10 @@
      "frees": "0x1b0",
      "delete": "0x8c4370"
     }
-   }
+   },
+   "unlisted_bases": [
+    "0x1f79a88"
+   ]
   },
   {
    "name": "CinematicObject",
@@ -10233,6 +10253,12 @@
      "frees": "0x160",
      "delete": "0x8c4370"
     }
+   },
+   "cpp_base": {
+    "name": "CClientCinematicMovementBase",
+    "tables": [
+     "0x1f74100"
+    ]
    }
   },
   {
@@ -22639,6 +22665,13 @@
      "frees": "0x278",
      "delete": "0x8c4370"
     }
+   },
+   "cpp_base": {
+    "name": "WorldUIInteractable",
+    "tables": [
+     "0x1dc0210",
+     "0x1dc05e0"
+    ]
    }
   },
   {
@@ -22770,6 +22803,12 @@
      "frees": "0x1b0",
      "delete": "0x8c4370"
     }
+   },
+   "cpp_base": {
+    "name": "WorldMapNavMarker",
+    "tables": [
+     "0x1dc05e0"
+    ]
    }
   },
   {
@@ -22836,6 +22875,12 @@
      "frees": "0x1b0",
      "delete": "0x8c4370"
     }
+   },
+   "cpp_base": {
+    "name": "WorldMapNavMarker",
+    "tables": [
+     "0x1dc05e0"
+    ]
    }
   },
   {
@@ -22968,6 +23013,12 @@
      "frees": "0x528",
      "delete": "0x8c4370"
     }
+   },
+   "cpp_base": {
+    "name": "WorldMapNavMarker",
+    "tables": [
+     "0x1dc05e0"
+    ]
    }
   },
   {
@@ -24695,6 +24746,12 @@
      "frees": "0x120",
      "delete": "0x8c4370"
     }
+   },
+   "cpp_base": {
+    "name": "GameBase",
+    "tables": [
+     "0x1db7140"
+    ]
    }
   },
   {
@@ -30517,6 +30574,12 @@
      "frees": "0xe8",
      "delete": "0x8c4370"
     }
+   },
+   "cpp_base": {
+    "name": "BaseClass",
+    "tables": [
+     "0x1db7258"
+    ]
    }
   },
   {
