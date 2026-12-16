@@ -296,7 +296,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
 - **Closed:** all 50 helpers that 5 or more handlers call are classified, with the Lua type and
   the C value of every fetch and push. Nothing is left open in this item.
 
-### 1.3 Argument flow (DONE 2026-12-15)
+### 1.3 Argument flow (DONE 2026-12-15, `07e9dc0`)
 
 - **Method:** extend the handler walk to follow each fetched value from its helper's return register
   to the register it occupies at the implementation call, or at the call through self's table.
