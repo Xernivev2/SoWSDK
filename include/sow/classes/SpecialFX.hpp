@@ -11,7 +11,25 @@ namespace sow {
 //   size 0x178 (376 bytes), concrete, ClassDef flags 0x2000
 //   parent: GameBase; 36 virtual slots
 class SpecialFX : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x178 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~SpecialFX() override;
+
 public:
+    // overrides: SpecialFX's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_01C() override;  // slot 0x1C, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_01E() override;  // slot 0x1E, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
 

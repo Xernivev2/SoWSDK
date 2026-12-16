@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x2F8 (760 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
 class CClientKeyframer : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x2F8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CClientKeyframer() override;
+
 public:
+    // overrides: CClientKeyframer's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x238 r:i64: Lua CClientKeyframer:SetEnabled
     // +0x240 r:i64: Lua CClientKeyframer:SetEnabled
     // +0x26C w:f32: Lua CClientKeyframer:SetTargetOffset

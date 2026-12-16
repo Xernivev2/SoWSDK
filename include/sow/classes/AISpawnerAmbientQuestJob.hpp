@@ -11,7 +11,23 @@ namespace sow {
 //   size 0x1D8 (472 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 50 virtual slots
 class AISpawnerAmbientQuestJob : public AISpawnerAmbientBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1D8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AISpawnerAmbientQuestJob() override;
+
 public:
+    // overrides: AISpawnerAmbientQuestJob's table holds its own function in these slots, against AISpawnerAmbientBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
+
     // slots 0x31..0x31: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_031();
 

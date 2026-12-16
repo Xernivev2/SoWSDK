@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x170 (368 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 36 virtual slots
 class ScriptRelay : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x170 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~ScriptRelay() override;
+
 public:
+    // overrides: ScriptRelay's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
 

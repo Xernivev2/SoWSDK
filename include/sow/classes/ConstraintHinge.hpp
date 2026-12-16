@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x1B8 (440 bytes), concrete, ClassDef flags 0x0
 //   parent: ConstraintBase; 38 virtual slots
 class ConstraintHinge : public ConstraintBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1B8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~ConstraintHinge() override;
+
 public:
+    // overrides: ConstraintHinge's table holds its own function in these slots, against ConstraintBase's
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on ConstraintBase
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on ConstraintBase
+    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on ConstraintBase
+
     uint8 _pad_0188[0x30];
 };
 static_assert(sizeof(ConstraintHinge) == 0x1B8, "ConstraintHinge size");

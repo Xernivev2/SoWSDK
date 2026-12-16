@@ -11,21 +11,26 @@ namespace sow {
 //   size 0x178 (376 bytes), abstract (no constructor), ClassDef flags 0x1
 //   parent: GameBase; 54 virtual slots (at least: lower bound from Lua bindings)
 class AINodeAbstract : public GameBase {
+protected:
+    // slot 0x0: its destructor (its own table does not prove it).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AINodeAbstract() override;
+
 public:
     // slots 0x23..0x35: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNPROVEN_SIGNATURE virtual void SetEnabled();  // slot 0x24, Lua AINodeAbstract:SetEnabled
-    SOW_UNPROVEN_SIGNATURE virtual void SetSmartObject();  // slot 0x25, Lua AINodeAbstract:SetSmartObject
-    SOW_UNPROVEN_SIGNATURE virtual void SetSmartObjectPicker();  // slot 0x26, Lua AINodeAbstract:SetSmartObjectPicker
+    SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x24, Lua AINodeAbstract:SetEnabled
+    SOW_UNPROVEN_RESULT virtual void SetSmartObject(void* pSmartObject);  // slot 0x25, Lua AINodeAbstract:SetSmartObject
+    SOW_UNPROVEN_RESULT virtual void SetSmartObjectPicker(void* pSmartObjectPicker);  // slot 0x26, Lua AINodeAbstract:SetSmartObjectPicker
     SOW_UNKNOWN_SLOT virtual void Unk_027();  // called by Lua AINodeAbstract:IsUsable
-    SOW_UNPROVEN_SIGNATURE virtual void ClearReactivationTimer();  // slot 0x28, Lua AINodeAbstract:ClearReactivationTimer
-    SOW_UNPROVEN_SIGNATURE virtual void SetSelectionPriority();  // slot 0x29, Lua AINodeAbstract:SetSelectionPriority
-    SOW_UNPROVEN_SIGNATURE virtual void ClearSelectionPriority();  // slot 0x2A, Lua AINodeAbstract:ClearSelectionPriority
+    SOW_UNPROVEN_RESULT virtual void ClearReactivationTimer();  // slot 0x28, Lua AINodeAbstract:ClearReactivationTimer
+    SOW_UNPROVEN_RESULT virtual void SetSelectionPriority(int32 nSelectionPriority);  // slot 0x29, Lua AINodeAbstract:SetSelectionPriority
+    SOW_UNPROVEN_RESULT virtual void ClearSelectionPriority();  // slot 0x2A, Lua AINodeAbstract:ClearSelectionPriority
     SOW_UNKNOWN_SLOT virtual void Unk_02B();
     SOW_UNKNOWN_SLOT virtual void Unk_02C();
     SOW_UNKNOWN_SLOT virtual void Unk_02D();
     SOW_UNKNOWN_SLOT virtual void Unk_02E();
-    SOW_UNPROVEN_SIGNATURE virtual void IsAvailable();  // slot 0x2F, Lua AINodeAbstract:IsAvailable
+    virtual bool IsAvailable();  // slot 0x2F, Lua AINodeAbstract:IsAvailable
     SOW_UNKNOWN_SLOT virtual void Unk_030();
     SOW_UNKNOWN_SLOT virtual void Unk_031();
     SOW_UNKNOWN_SLOT virtual void Unk_032();

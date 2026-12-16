@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x408 (1032 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class WorldPerspectivePuzzle : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x408 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldPerspectivePuzzle() override;
+
 public:
+    // overrides: WorldPerspectivePuzzle's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
+
     // +0x138 w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
     // +0x140 r:i64/w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
     // +0x3D0 r:i64: Lua WorldPerspectivePuzzle:StartPuzzle

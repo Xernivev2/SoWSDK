@@ -11,7 +11,15 @@ namespace sow {
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x0
 //   parent: BaseClass; 32 virtual slots
 class WorldUIZoneMapFortPoint : public BaseClass {
+protected:
+    // slot 0x0: its own destructor (it frees 0xE8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldUIZoneMapFortPoint() override;
+
 public:
+    // overrides: WorldUIZoneMapFortPoint's table holds its own function in these slots, against BaseClass's
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
 };
 static_assert(sizeof(WorldUIZoneMapFortPoint) == 0xE8, "WorldUIZoneMapFortPoint size");
 

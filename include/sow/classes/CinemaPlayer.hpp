@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x4040
 //   parent: GameBase; 35 virtual slots
 class CinemaPlayer : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1B0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CinemaPlayer() override;
+
 public:
+    // overrides: CinemaPlayer's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x140 ptr/r:i64: Lua CinemaPlayer:GetCinematicModel
     // +0x148 r:i64: Lua CinemaPlayer:GetCinematicModel
     // +0x158 ptr/r:i64: Lua CinemaPlayer:GetCinematicModel

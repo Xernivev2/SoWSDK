@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x120 (288 bytes), abstract (no constructor), ClassDef flags 0xA003
 //   parent: CinematicObject; virtual slot count unknown (no table of its own was read)
 class CinematicEffectBase : public CinematicObject {
+protected:
+    // slot 0x0: its destructor (its own table does not prove it).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CinematicEffectBase() override;
+
 public:
 };
 static_assert(sizeof(CinematicEffectBase) == 0x120, "CinematicEffectBase size");

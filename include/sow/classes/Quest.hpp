@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x498 (1176 bytes), concrete, ClassDef flags 0x60
 //   parent: GameBase; 35 virtual slots
 class Quest : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x498 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~Quest() override;
+
 public:
+    // overrides: Quest's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x128 r:i32: Lua Quest:Activate, Quest:DecrementObjective, Quest:EndChallenge, Quest:FailQuestSilent (+6 more)
     // +0x12C r:i32: Lua Quest:Activate, Quest:DecrementObjective, Quest:EndChallenge, Quest:FailQuestSilent (+6 more)
     // +0x180 r:i64: Lua Quest:ScriptLaunchQuest

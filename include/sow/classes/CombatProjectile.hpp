@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x3D8 (984 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
 class CombatProjectile : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x3D8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CombatProjectile() override;
+
 public:
+    // overrides: CombatProjectile's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
     uint8 _pad_0120[0x2B8];
 };
 static_assert(sizeof(CombatProjectile) == 0x3D8, "CombatProjectile size");

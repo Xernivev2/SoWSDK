@@ -11,7 +11,20 @@ namespace sow {
 //   size 0x140 (320 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicGameBase; 39 virtual slots
 class CClientCinematicDirector : public CClientCinematicGameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x140 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CClientCinematicDirector() override;
+
 public:
+    // overrides: CClientCinematicDirector's table holds its own function in these slots, against GameBase's; CClientCinematicGameBase's table is not read, so some may be its
+    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+
     // slots 0x23..0x26: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();

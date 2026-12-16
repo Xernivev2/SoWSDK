@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x1D0 (464 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldMapNavMarker; 75 virtual slots
 class WorldUIInteractable : public WorldMapNavMarker {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1D0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldUIInteractable() override;
+
 public:
+    // overrides: WorldUIInteractable's table holds its own function in these slots, against WorldMapNavMarker's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on WorldMapNavMarker
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on WorldMapNavMarker
+
     // slots 0x25..0x4A: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_025();
     SOW_UNKNOWN_SLOT virtual void Unk_026();

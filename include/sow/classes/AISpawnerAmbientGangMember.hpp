@@ -11,7 +11,23 @@ namespace sow {
 //   size 0x208 (520 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 49 virtual slots
 class AISpawnerAmbientGangMember : public AISpawnerAmbientBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x208 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AISpawnerAmbientGangMember() override;
+
 public:
+    // overrides: AISpawnerAmbientGangMember's table holds its own function in these slots, against AISpawnerAmbientBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
+
     // +0x1E0 ptr/r:i64: Lua AISpawnerAmbientGangMember:GetGangSize
     // +0x1E8 w:i64: Lua AISpawnerAmbientGangMember:SetGangLeader
     // +0x1F0 r:i32/w:i32: Lua AISpawnerAmbientGangMember:GetGangSize, AISpawnerAmbientGangMember:SetGangLeader

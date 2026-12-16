@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x240 (576 bytes), concrete, ClassDef flags 0x70
 //   parent: ParticleSurface; 35 virtual slots
 class FireProp : public ParticleSurface {
+protected:
+    // slot 0x0: its own destructor (it frees 0x240 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~FireProp() override;
+
 public:
+    // overrides: FireProp's table holds its own function in these slots, against ParticleSurface's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x130 r:i64: Lua FireProp:ActivateFakeFire
     // +0x158 r:i64: Lua FireProp:DeactivateFakeFire
     // +0x1B8 ptr/r:i64: Lua FireProp:ActivateFakeFire, FireProp:ClearRenderIDSetup, FireProp:DeactivateFakeFire, FireProp:SetRenderIDSetup

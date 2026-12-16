@@ -11,7 +11,19 @@ namespace sow {
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x0
 //   parent: LightBase; 43 virtual slots
 class LightDirectionalShadow : public LightBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x160 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~LightDirectionalShadow() override;
+
 public:
+    // overrides: LightDirectionalShadow's table holds its own function in these slots, against LightBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
+
     uint8 _pad_0158[0x8];
 };
 static_assert(sizeof(LightDirectionalShadow) == 0x160, "LightDirectionalShadow size");

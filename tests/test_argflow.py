@@ -459,7 +459,9 @@ def test_a_compare_is_no_store(steam_flow):
 
 
 def test_premise_sites(steam_flow):
-    assert steam_flow.flow("ParticleSurface:Serialize")["premise"] == ["0xf7bd7e", "0xf7c0fe"]
+    """The VM's table access (0x40A524: a frame buffer in rcx, the Lua state in rdx) at each site. The
+    third is on a path walked since paths that write other parameter registers are walked apart."""
+    assert steam_flow.flow("ParticleSurface:Serialize")["premise"] == ["0xf7bd7e", "0xf7c0fe", "0xf7c384"]
 
 
 def test_a_jump_into_a_part_of_the_same_function(steam_flow):

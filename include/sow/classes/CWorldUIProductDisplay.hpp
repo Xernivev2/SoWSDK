@@ -11,7 +11,19 @@ namespace sow {
 //   size 0x250 (592 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldUIInteractable; 75 virtual slots
 class CWorldUIProductDisplay : public WorldUIInteractable {
+protected:
+    // slot 0x0: its own destructor (it frees 0x250 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CWorldUIProductDisplay() override;
+
 public:
+    // overrides: CWorldUIProductDisplay's table holds its own function in these slots, against WorldUIInteractable's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+
     uint8 _pad_01D0[0x80];
 };
 static_assert(sizeof(CWorldUIProductDisplay) == 0x250, "CWorldUIProductDisplay size");

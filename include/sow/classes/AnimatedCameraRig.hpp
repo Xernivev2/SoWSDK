@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x3B8 (952 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientModelBase; 33 virtual slots
 class AnimatedCameraRig : public CClientModelBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x3B8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AnimatedCameraRig() override;
+
 public:
+    // overrides: AnimatedCameraRig's table holds its own function in these slots, against CClientModelBase's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_020() override;  // slot 0x20, declared on CClientModelBase
+
     uint8 _pad_0348[0x70];
 };
 static_assert(sizeof(AnimatedCameraRig) == 0x3B8, "AnimatedCameraRig size");

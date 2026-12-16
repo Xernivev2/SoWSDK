@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x278 (632 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 75 virtual slots
 class WorldUIFort : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x278 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldUIFort() override;
+
 public:
+    // overrides: WorldUIFort's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+
     // slots 0x23..0x4A: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();

@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x338 (824 bytes), concrete, ClassDef flags 0x20
 //   parent: AISpawnerAmbientSet; 37 virtual slots
 class AISpawnerVignetteSet : public AISpawnerAmbientSet {
+protected:
+    // slot 0x0: its own destructor (it frees 0x338 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AISpawnerVignetteSet() override;
+
 public:
+    // overrides: AISpawnerVignetteSet's table holds its own function in these slots, against AISpawnerAmbientSet's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AISpawnerAmbientSet
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientSet
+
     uint8 _pad_0300[0x10];
     uint64 m_nGatherParams;                      // +0x310  derived
     //     Lua AISpawnerVignetteSet:SetGatherParams: this field is the method's only effect on self.

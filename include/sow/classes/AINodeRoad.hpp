@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x2E0 (736 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodePatrol; 84 virtual slots
 class AINodeRoad : public AINodePatrol {
+protected:
+    // slot 0x0: its own destructor (it frees 0x2E0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AINodeRoad() override;
+
 public:
 };
 static_assert(sizeof(AINodeRoad) == 0x2E0, "AINodeRoad size");

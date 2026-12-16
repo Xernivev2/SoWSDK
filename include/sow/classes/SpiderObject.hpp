@@ -11,7 +11,19 @@ namespace sow {
 //   size 0x970 (2416 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
 class SpiderObject : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x970 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~SpiderObject() override;
+
 public:
+    // overrides: SpiderObject's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
+
     uint8 _pad_0120[0x850];
 };
 static_assert(sizeof(SpiderObject) == 0x970, "SpiderObject size");

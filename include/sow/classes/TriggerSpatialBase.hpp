@@ -7,19 +7,36 @@
 
 namespace sow {
 
+class BaseClass;
+class GameBase;
+
 // TriggerSpatialBase
 //   size 0x1D8 (472 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 47 virtual slots
 class TriggerSpatialBase : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1D8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~TriggerSpatialBase() override;
+
 public:
+    // overrides: TriggerSpatialBase's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_001() override;  // slot 0x1, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_014() override;  // slot 0x14, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // slots 0x23..0x2E: first declared on this class
-    SOW_UNPROVEN_SIGNATURE virtual void GetTriggeringObject();  // slot 0x23, Lua TriggerSpatialBase:GetTriggeringObject
-    SOW_UNPROVEN_SIGNATURE virtual void GetTriggeringCharacter();  // slot 0x24, Lua TriggerSpatialBase:GetTriggeringCharacter
-    SOW_UNPROVEN_SIGNATURE virtual void SetEnabled();  // slot 0x25, Lua TriggerSpatialBase:SetEnabled
-    SOW_UNPROVEN_SIGNATURE virtual void GetEnabled();  // slot 0x26, Lua TriggerSpatialBase:GetEnabled
-    SOW_UNPROVEN_SIGNATURE virtual void DebugEnter();  // slot 0x27, Lua TriggerSpatialBase:DebugEnter
-    SOW_UNPROVEN_SIGNATURE virtual void DebugExit();  // slot 0x28, Lua TriggerSpatialBase:DebugExit
-    SOW_UNPROVEN_SIGNATURE virtual void DebugDumpState();  // slot 0x29, Lua TriggerSpatialBase:DebugDumpState
+    virtual BaseClass* GetTriggeringObject();  // slot 0x23, Lua TriggerSpatialBase:GetTriggeringObject
+    virtual BaseClass* GetTriggeringCharacter();  // slot 0x24, Lua TriggerSpatialBase:GetTriggeringCharacter
+    SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x25, Lua TriggerSpatialBase:SetEnabled
+    virtual bool GetEnabled();  // slot 0x26, Lua TriggerSpatialBase:GetEnabled
+    SOW_UNPROVEN_RESULT virtual void DebugEnter(GameBase* pArg1);  // slot 0x27, Lua TriggerSpatialBase:DebugEnter
+    SOW_UNPROVEN_RESULT virtual void DebugExit(GameBase* pArg1);  // slot 0x28, Lua TriggerSpatialBase:DebugExit
+    SOW_UNPROVEN_RESULT virtual void DebugDumpState();  // slot 0x29, Lua TriggerSpatialBase:DebugDumpState
     SOW_UNKNOWN_SLOT virtual void Unk_02A();
     SOW_UNKNOWN_SLOT virtual void Unk_02B();
     SOW_UNKNOWN_SLOT virtual void Unk_02C();

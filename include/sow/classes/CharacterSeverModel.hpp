@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x210 (528 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
 class CharacterSeverModel : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x210 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CharacterSeverModel() override;
+
 public:
+    // overrides: CharacterSeverModel's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
+
     uint8 _pad_0120[0xF0];
 };
 static_assert(sizeof(CharacterSeverModel) == 0x210, "CharacterSeverModel size");

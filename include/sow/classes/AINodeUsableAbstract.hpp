@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x240 (576 bytes), abstract (no constructor), ClassDef flags 0x1
 //   parent: AINodeAbstract; virtual slot count unknown (no table of its own was read)
 class AINodeUsableAbstract : public AINodeAbstract {
+protected:
+    // slot 0x0: its destructor (its own table does not prove it).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AINodeUsableAbstract() override;
+
 public:
     uint8 _pad_0178[0xC8];
 };

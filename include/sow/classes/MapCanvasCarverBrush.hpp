@@ -11,6 +11,11 @@ namespace sow {
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x202
 //   parent: BrushBase; 32 virtual slots
 class MapCanvasCarverBrush : public BrushBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0xE8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~MapCanvasCarverBrush() override;
+
 public:
 };
 static_assert(sizeof(MapCanvasCarverBrush) == 0xE8, "MapCanvasCarverBrush size");

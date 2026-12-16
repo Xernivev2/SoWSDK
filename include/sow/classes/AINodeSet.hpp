@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x178 (376 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class AINodeSet : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x178 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AINodeSet() override;
+
 public:
+    // overrides: AINodeSet's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+
     // +0x120 ptr/r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
     // +0x128 r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
     // +0x138 r:i8/w:i8: Lua AINodeSet:GetEnabled, AINodeSet:SetEnabled

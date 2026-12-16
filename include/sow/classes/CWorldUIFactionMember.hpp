@@ -11,6 +11,11 @@ namespace sow {
 //   size 0xB58 (2904 bytes), concrete, ClassDef flags 0x1
 //   parent: CWorldUICharacter; 75 virtual slots
 class CWorldUIFactionMember : public CWorldUICharacter {
+protected:
+    // slot 0x0: its own destructor (it frees 0xB58 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CWorldUIFactionMember() override;
+
 public:
     uint8 _pad_0B50[0x8];
 };

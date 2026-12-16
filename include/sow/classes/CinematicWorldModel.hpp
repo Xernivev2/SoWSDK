@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0xA032
 //   parent: CinematicObject; 35 virtual slots
 class CinematicWorldModel : public CinematicObject {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CinematicWorldModel() override;
+
 public:
 };
 static_assert(sizeof(CinematicWorldModel) == 0x120, "CinematicWorldModel size");

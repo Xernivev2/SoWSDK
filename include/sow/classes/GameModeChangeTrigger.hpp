@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x170 (368 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; virtual slot count unknown (no table of its own was read)
 class GameModeChangeTrigger : public GameBase {
+protected:
+    // slot 0x0: its destructor (its own table does not prove it).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~GameModeChangeTrigger() override;
+
 public:
     uint8 _pad_0120[0x50];
 };

@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x260 (608 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldUIInteractable; 75 virtual slots
 class WorldUIStore : public WorldUIInteractable {
+protected:
+    // slot 0x0: its own destructor (it frees 0x260 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldUIStore() override;
+
 public:
+    // overrides: WorldUIStore's table holds its own function in these slots, against WorldUIInteractable's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on WorldMapNavMarker
+
     uint8 _pad_01D0[0x90];
 };
 static_assert(sizeof(WorldUIStore) == 0x260, "WorldUIStore size");

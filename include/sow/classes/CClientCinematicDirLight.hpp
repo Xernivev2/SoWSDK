@@ -11,7 +11,20 @@ namespace sow {
 //   size 0x148 (328 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicLightBase; 41 virtual slots
 class CClientCinematicDirLight : public CClientCinematicLightBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x148 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CClientCinematicDirLight() override;
+
 public:
+    // overrides: CClientCinematicDirLight's table holds its own function in these slots, against CClientCinematicLightBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicMovementBase
+    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on CClientCinematicLightBase
+    SOW_UNKNOWN_SLOT void Unk_028() override;  // slot 0x28, declared on CClientCinematicLightBase
+
     uint8 _pad_0140[0x8];
 };
 static_assert(sizeof(CClientCinematicDirLight) == 0x148, "CClientCinematicDirLight size");

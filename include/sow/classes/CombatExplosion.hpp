@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x178 (376 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class CombatExplosion : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x178 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CombatExplosion() override;
+
 public:
+    // overrides: CombatExplosion's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x140 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
     // +0x168 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
     // +0x170 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom

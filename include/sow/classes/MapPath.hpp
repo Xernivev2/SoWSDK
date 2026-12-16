@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x138 (312 bytes), concrete, ClassDef flags 0x20
 //   parent: GameBase; 35 virtual slots
 class MapPath : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x138 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~MapPath() override;
+
 public:
+    // overrides: MapPath's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     uint8 m_bEnabled;                            // +0x120  derived
     //     Lua MapPath:GetEnabled: this field is the method's only effect on self.
     // +0x130 r:i32: Lua MapPath:SetEnabled

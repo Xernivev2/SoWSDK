@@ -11,7 +11,15 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class PhysicsCollisionSystem : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~PhysicsCollisionSystem() override;
+
 public:
+    // overrides: PhysicsCollisionSystem's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
 };
 static_assert(sizeof(PhysicsCollisionSystem) == 0x120, "PhysicsCollisionSystem size");
 

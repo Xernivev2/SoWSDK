@@ -11,7 +11,19 @@ namespace sow {
 //   size 0x260 (608 bytes), concrete, ClassDef flags 0x2008
 //   parent: GameBase; 35 virtual slots
 class WorldNote : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x260 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldNote() override;
+
 public:
+    // overrides: WorldNote's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x140 ptr/r:i64: Lua WorldNote:SetTargetObject
     // +0x148 w:f32/w:i32/w:i64: Lua WorldNote:ClearTargetObject, WorldNote:SetTargetObject
     // +0x14C w:f32/w:i32: Lua WorldNote:SetTargetObject

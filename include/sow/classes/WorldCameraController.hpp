@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x140 (320 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
 class WorldCameraController : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x140 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldCameraController() override;
+
 public:
+    // overrides: WorldCameraController's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+
     // +0x120 ptr/r:i64: Lua WorldCameraController:SetAllowHints, WorldCameraController:SetEnabled
     // +0x138 r:i8/w:i8: Lua WorldCameraController:IsEnabled, WorldCameraController:SetEnabled
     // +0x139 r:i8/w:i8: Lua WorldCameraController:AreHintsAllowed, WorldCameraController:SetAllowHints

@@ -11,7 +11,15 @@ namespace sow {
 //   size 0x210 (528 bytes), concrete, ClassDef flags 0x0
 //   parent: WorldUIInteractable; 75 virtual slots
 class WorldUIInteractionPoint : public WorldUIInteractable {
+protected:
+    // slot 0x0: its own destructor (it frees 0x210 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldUIInteractionPoint() override;
+
 public:
+    // overrides: WorldUIInteractionPoint's table holds its own function in these slots, against WorldUIInteractable's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
     uint8 _pad_01D0[0x40];
 };
 static_assert(sizeof(WorldUIInteractionPoint) == 0x210, "WorldUIInteractionPoint size");

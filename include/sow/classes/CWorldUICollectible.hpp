@@ -11,7 +11,33 @@ namespace sow {
 //   size 0x498 (1176 bytes), concrete, ClassDef flags 0x0
 //   parent: WorldUIInteractable; 75 virtual slots
 class CWorldUICollectible : public WorldUIInteractable {
+protected:
+    // slot 0x0: its own destructor (it frees 0x498 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CWorldUICollectible() override;
+
 public:
+    // overrides: CWorldUICollectible's table holds its own function in these slots, against WorldUIInteractable's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_028() override;  // slot 0x28, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02F() override;  // slot 0x2F, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_041() override;  // slot 0x41, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_042() override;  // slot 0x42, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_043() override;  // slot 0x43, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_044() override;  // slot 0x44, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_045() override;  // slot 0x45, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
+
     uint8 _pad_01D0[0x2C8];
 };
 static_assert(sizeof(CWorldUICollectible) == 0x498, "CWorldUICollectible size");

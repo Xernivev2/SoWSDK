@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x1D8 (472 bytes), concrete, ClassDef flags 0x0
 //   parent: TriggerSpatialBase; 47 virtual slots
 class TriggerSpatialDims : public TriggerSpatialBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1D8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~TriggerSpatialDims() override;
+
 public:
+    // overrides: TriggerSpatialDims's table holds its own function in these slots, against TriggerSpatialBase's
+    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on TriggerSpatialBase
+    SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on TriggerSpatialBase
+
 };
 static_assert(sizeof(TriggerSpatialDims) == 0x1D8, "TriggerSpatialDims size");
 

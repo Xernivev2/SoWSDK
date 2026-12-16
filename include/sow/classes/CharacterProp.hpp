@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x508 (1288 bytes), concrete, ClassDef flags 0x0
 //   parent: Prop; 35 virtual slots
 class CharacterProp : public Prop {
+protected:
+    // slot 0x0: its own destructor (it frees 0x508 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CharacterProp() override;
+
 public:
+    // overrides: CharacterProp's table holds its own function in these slots, against Prop's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     uint8 _pad_03D8[0x130];
 };
 static_assert(sizeof(CharacterProp) == 0x508, "CharacterProp size");

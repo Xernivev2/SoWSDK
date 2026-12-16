@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class MobController : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x160 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~MobController() override;
+
 public:
+    // overrides: MobController's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     // +0x120 r:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
     // +0x128 ptr/r:i64/w:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
     // +0x150 r:i8/w:i8: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:DeactivateMob

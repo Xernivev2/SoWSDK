@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x1D0 (464 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class CShaderTreeEditGeometry : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1D0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CShaderTreeEditGeometry() override;
+
 public:
+    // overrides: CShaderTreeEditGeometry's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+
     uint8 _pad_0120[0xB0];
 };
 static_assert(sizeof(CShaderTreeEditGeometry) == 0x1D0, "CShaderTreeEditGeometry size");

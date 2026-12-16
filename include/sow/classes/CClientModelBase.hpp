@@ -11,7 +11,20 @@ namespace sow {
 //   size 0x348 (840 bytes), concrete, ClassDef flags 0x1
 //   parent: BaseClass; 33 virtual slots
 class CClientModelBase : public BaseClass {
+protected:
+    // slot 0x0: its own destructor (it frees 0x348 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CClientModelBase() override;
+
 public:
+    // overrides: CClientModelBase's table holds its own function in these slots, against BaseClass's
+    SOW_UNKNOWN_SLOT void Unk_002() override;  // slot 0x2, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_003() override;  // slot 0x3, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_004() override;  // slot 0x4, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_005() override;  // slot 0x5, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
     // slots 0x20..0x20: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_020();
 

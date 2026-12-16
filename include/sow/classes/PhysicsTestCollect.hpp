@@ -11,10 +11,21 @@ namespace sow {
 //   size 0x138 (312 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 37 virtual slots
 class PhysicsTestCollect : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x138 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~PhysicsTestCollect() override;
+
 public:
+    // overrides: PhysicsTestCollect's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // slots 0x23..0x24: first declared on this class
-    SOW_UNPROVEN_SIGNATURE virtual void SetEnabled();  // slot 0x23, Lua PhysicsTestCollect:SetEnabled
-    SOW_UNPROVEN_SIGNATURE virtual void GetEnabled();  // slot 0x24, Lua PhysicsTestCollect:GetEnabled
+    SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x23, Lua PhysicsTestCollect:SetEnabled
+    virtual bool GetEnabled();  // slot 0x24, Lua PhysicsTestCollect:GetEnabled
 
     uint8 _pad_0120[0x18];
 };

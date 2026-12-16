@@ -11,7 +11,20 @@ namespace sow {
 //   size 0x348 (840 bytes), concrete, ClassDef flags 0x20
 //   parent: GameBase; 35 virtual slots
 class MapCanvas : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x348 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~MapCanvas() override;
+
 public:
+    // overrides: MapCanvas's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+
     uint8 _pad_0120[0x218];
     uint64 m_nCanvasSettingsOverride;            // +0x338  derived
     //     Lua MapCanvas:SetCanvasSettingsOverride: this field is the method's only effect on self.

@@ -11,7 +11,15 @@ namespace sow {
 //   size 0x138 (312 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class PhysicsImpulseDirectional : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x138 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~PhysicsImpulseDirectional() override;
+
 public:
+    // overrides: PhysicsImpulseDirectional's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
     // +0x120 r:i64: Lua PhysicsImpulseDirectional:Activate
     // +0x128 r:i64: Lua PhysicsImpulseDirectional:Activate, PhysicsImpulseDirectional:RemoveObject
     uint8 _pad_0120[0x18];

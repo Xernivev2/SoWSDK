@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x178 (376 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class SnowVolume : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x178 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~SnowVolume() override;
+
 public:
+    // overrides: SnowVolume's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x120 r:i8/w:i8: Lua SnowVolume:GetEnabled, SnowVolume:SetEnabled
     // +0x158 ptr/r:i64: Lua SnowVolume:SetEnabled
     uint8 _pad_0120[0x58];

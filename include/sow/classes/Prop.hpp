@@ -11,7 +11,25 @@ namespace sow {
 //   size 0x3D8 (984 bytes), concrete, ClassDef flags 0x2000
 //   parent: GameBase; 35 virtual slots
 class Prop : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x3D8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~Prop() override;
+
 public:
+    // overrides: Prop's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+
     // +0x131 r:i8: Lua Prop:Animate, Prop:AnimateLoop
     // +0x3C8 w:i64: Lua Prop:Animate, Prop:AnimateLoop
     // +0x3D0 w:i8: Lua Prop:Animate, Prop:AnimateLoop

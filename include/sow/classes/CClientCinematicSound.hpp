@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x180 (384 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicMovementBase; 39 virtual slots
 class CClientCinematicSound : public CClientCinematicMovementBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x180 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CClientCinematicSound() override;
+
 public:
+    // overrides: CClientCinematicSound's table holds its own function in these slots, against CClientCinematicMovementBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+
     uint8 _pad_0140[0x40];
 };
 static_assert(sizeof(CClientCinematicSound) == 0x180, "CClientCinematicSound size");

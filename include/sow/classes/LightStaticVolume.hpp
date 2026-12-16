@@ -11,7 +11,22 @@ namespace sow {
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x40
 //   parent: LightBase; 43 virtual slots
 class LightStaticVolume : public LightBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x160 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~LightStaticVolume() override;
+
 public:
+    // overrides: LightStaticVolume's table holds its own function in these slots, against LightBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_028() override;  // slot 0x28, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
+
     // +0x158 ptr/r:i64: Lua LightStaticVolume:SetSpecularDetailEnvMap
     uint8 _pad_0158[0x8];
 };

@@ -11,7 +11,20 @@ namespace sow {
 //   size 0x168 (360 bytes), concrete, ClassDef flags 0x2000
 //   parent: LightBase; 43 virtual slots
 class LightSpot : public LightBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x168 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~LightSpot() override;
+
 public:
+    // overrides: LightSpot's table holds its own function in these slots, against LightBase's
+    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
+
     // +0x160 ptr/r:i64: Lua LightSpot:SetSpotFOV, LightSpot:SetSpotProjectionTexture
     uint8 _pad_0158[0x10];
 };

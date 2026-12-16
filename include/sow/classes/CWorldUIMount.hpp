@@ -11,6 +11,11 @@ namespace sow {
 //   size 0xB50 (2896 bytes), concrete, ClassDef flags 0x1
 //   parent: CWorldUICharacter; 75 virtual slots
 class CWorldUIMount : public CWorldUICharacter {
+protected:
+    // slot 0x0: its own destructor (it frees 0xB50 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CWorldUIMount() override;
+
 public:
 };
 static_assert(sizeof(CWorldUIMount) == 0xB50, "CWorldUIMount size");

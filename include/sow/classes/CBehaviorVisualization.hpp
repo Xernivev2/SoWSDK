@@ -11,7 +11,17 @@ namespace sow {
 //   size 0xF7D0 (63440 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 37 virtual slots
 class CBehaviorVisualization : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0xF7D0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CBehaviorVisualization() override;
+
 public:
+    // overrides: CBehaviorVisualization's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     // slots 0x23..0x24: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();

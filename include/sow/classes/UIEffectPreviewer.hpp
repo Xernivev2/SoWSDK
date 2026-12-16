@@ -11,7 +11,19 @@ namespace sow {
 //   size 0x158 (344 bytes), concrete, ClassDef flags 0x8000
 //   parent: EffectPreviewer; 37 virtual slots
 class UIEffectPreviewer : public EffectPreviewer {
+protected:
+    // slot 0x0: its own destructor (it frees 0x158 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~UIEffectPreviewer() override;
+
 public:
+    // overrides: UIEffectPreviewer's table holds its own function in these slots, against EffectPreviewer's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on EffectPreviewer
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on EffectPreviewer
+
     uint8 _pad_0128[0x30];
 };
 static_assert(sizeof(UIEffectPreviewer) == 0x158, "UIEffectPreviewer size");

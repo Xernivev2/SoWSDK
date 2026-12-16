@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x198 (408 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class DynamicOffMeshLink : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x198 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~DynamicOffMeshLink() override;
+
 public:
+    // overrides: DynamicOffMeshLink's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x180 r:i32: Lua DynamicOffMeshLink:SetEnabled
     // +0x190 r:i8: Lua DynamicOffMeshLink:GetEnabled
     uint8 _pad_0120[0x78];

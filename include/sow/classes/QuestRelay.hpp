@@ -11,7 +11,15 @@ namespace sow {
 //   size 0x148 (328 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class QuestRelay : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x148 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~QuestRelay() override;
+
 public:
+    // overrides: QuestRelay's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x140 ptr/r:i64: Lua QuestRelay:Activate, QuestRelay:ActivateBypassTrigger, QuestRelay:AddQuestItem, QuestRelay:AddStateTag (+87 more)
     uint8 _pad_0120[0x28];
 };

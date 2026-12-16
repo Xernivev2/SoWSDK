@@ -11,7 +11,15 @@ namespace sow {
 //   size 0x188 (392 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
 class CParameterVisualization : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x188 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CParameterVisualization() override;
+
 public:
+    // overrides: CParameterVisualization's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
     uint8 _pad_0120[0x68];
 };
 static_assert(sizeof(CParameterVisualization) == 0x188, "CParameterVisualization size");

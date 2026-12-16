@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x128 (296 bytes), concrete, ClassDef flags 0x30
 //   parent: GameBase; 35 virtual slots
 class AINavMeshObstacle : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x128 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AINavMeshObstacle() override;
+
 public:
+    // overrides: AINavMeshObstacle's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+
     uint8 _pad_0120[0x8];
 };
 static_assert(sizeof(AINavMeshObstacle) == 0x128, "AINavMeshObstacle size");

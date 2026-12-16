@@ -11,7 +11,24 @@ namespace sow {
 //   size 0x360 (864 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicVisibleBase; 39 virtual slots
 class CClientCinematicModel : public CClientCinematicVisibleBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x360 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CClientCinematicModel() override;
+
 public:
+    // overrides: CClientCinematicModel's table holds its own function in these slots, against CClientCinematicVisibleBase's
+    SOW_UNKNOWN_SLOT void Unk_002() override;  // slot 0x2, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_003() override;  // slot 0x3, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+
     // +0x2E0 ptr/r:i64: Lua CClientCinematicModel:AttachCinemaArmor, CClientCinematicModel:AttachCinemaWeapon
     // +0x328 r:i64: Lua CClientCinematicModel:DetachCinemaWeapons
     // +0x350 r:i64: Lua CClientCinematicModel:ApplySeverAction

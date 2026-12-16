@@ -11,7 +11,23 @@ namespace sow {
 //   size 0x528 (1320 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class CombatProp : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x528 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CombatProp() override;
+
 public:
+    // overrides: CombatProp's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+    bool GetHidden() override;  // slot 0x21, declared on GameBase
+    SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
+
     // +0x3E8 ptr/r:i64: Lua CombatProp:ApplyCombatState, CombatProp:ClearRenderIDSetup, CombatProp:PlayAttack, CombatProp:SetHiddenIgnoreWorldModel (+1 more)
     // +0x3F8 r:i64: Lua CombatProp:SetHiddenIgnoreWorldModel
     // +0x4E0 r:i64: Lua CombatProp:SetHiddenIgnoreWorldModel

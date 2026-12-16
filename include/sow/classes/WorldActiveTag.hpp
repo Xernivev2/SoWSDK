@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x128 (296 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class WorldActiveTag : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x128 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldActiveTag() override;
+
 public:
+    // overrides: WorldActiveTag's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+
     uint64 m_nTagRecord;                         // +0x120  derived
     //     Lua WorldActiveTag:GetTagRecord: this field is the method's only effect on self.
 };

@@ -11,7 +11,30 @@ namespace sow {
 //   size 0x3180 (12672 bytes), concrete, ClassDef flags 0x81
 //   parent: CCharacter; 138 virtual slots
 class NPC : public CCharacter {
+protected:
+    // slot 0x0: its own destructor (it frees 0x3180 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~NPC() override;
+
 public:
+    // overrides: NPC's table holds its own function in these slots, against GameBase's; CCharacter's table is not read, so some may be its
+    SOW_UNKNOWN_SLOT void Unk_009() override;  // slot 0x9, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00A() override;  // slot 0xA, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_014() override;  // slot 0x14, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    bool GetVisible() override;  // slot 0x19, declared on BaseClass
+    SOW_UNPROVEN_RESULT void Remove() override;  // slot 0x1A, declared on BaseClass
+    SOW_UNPROVEN_RESULT void RemoveFromWorld() override;  // slot 0x1B, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+    SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
+
     // slots 0x85..0x89: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_085();
     SOW_UNKNOWN_SLOT virtual void Unk_086();

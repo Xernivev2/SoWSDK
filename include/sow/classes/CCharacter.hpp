@@ -7,10 +7,17 @@
 
 namespace sow {
 
+class GameBase;
+
 // CCharacter
 //   size 0x2C60 (11360 bytes), abstract (no constructor), ClassDef flags 0x1
 //   parent: GameBase; 133 virtual slots (at least: lower bound from Lua bindings)
 class CCharacter : public GameBase {
+protected:
+    // slot 0x0: its destructor (its own table does not prove it).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CCharacter() override;
+
 public:
     // slots 0x23..0x84: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
@@ -36,15 +43,15 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_037();
     SOW_UNKNOWN_SLOT virtual void Unk_038();
     SOW_UNKNOWN_SLOT virtual void Unk_039();
-    SOW_UNPROVEN_SIGNATURE virtual void IsAI();  // slot 0x3A, Lua CCharacter:IsAI
-    SOW_UNPROVEN_SIGNATURE virtual void HasTag();  // slot 0x3B, Lua CCharacter:HasTag
+    virtual bool IsAI();  // slot 0x3A, Lua CCharacter:IsAI
+    virtual bool HasTag(const char* pszTag);  // slot 0x3B, Lua CCharacter:HasTag
     SOW_UNKNOWN_SLOT virtual void Unk_03C();
     SOW_UNKNOWN_SLOT virtual void Unk_03D();
     SOW_UNKNOWN_SLOT virtual void Unk_03E();  // called by Lua NPC:AnimateClear
-    SOW_UNPROVEN_SIGNATURE virtual void SetMotionBlur();  // slot 0x3F, Lua CCharacter:SetMotionBlur
-    SOW_UNPROVEN_SIGNATURE virtual void SetMotionBlurToDefaults();  // slot 0x40, Lua CCharacter:SetMotionBlurToDefaults
-    SOW_UNPROVEN_SIGNATURE virtual void SetDepthOfField();  // slot 0x41, Lua CCharacter:SetDepthOfField
-    SOW_UNPROVEN_SIGNATURE virtual void SetDepthOfFieldToDefaults();  // slot 0x42, Lua CCharacter:SetDepthOfFieldToDefaults
+    SOW_UNPROVEN_RESULT virtual void SetMotionBlur(float fArg1, bool bArg2, int32 nArg3, float fArg4, float fArg5, float fArg6);  // slot 0x3F, Lua CCharacter:SetMotionBlur
+    SOW_UNPROVEN_RESULT virtual void SetMotionBlurToDefaults(float fArg1);  // slot 0x40, Lua CCharacter:SetMotionBlurToDefaults
+    SOW_UNPROVEN_RESULT virtual void SetDepthOfField(float fArg1, bool bArg2, float fArg3, float fArg4, float fArg5, float fArg6, float fArg7, float fArg8);  // slot 0x41, Lua CCharacter:SetDepthOfField
+    SOW_UNPROVEN_RESULT virtual void SetDepthOfFieldToDefaults(float fArg1);  // slot 0x42, Lua CCharacter:SetDepthOfFieldToDefaults
     SOW_UNKNOWN_SLOT virtual void Unk_043();
     SOW_UNKNOWN_SLOT virtual void Unk_044();
     SOW_UNKNOWN_SLOT virtual void Unk_045();
@@ -57,38 +64,38 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_04C();
     SOW_UNKNOWN_SLOT virtual void Unk_04D();
     SOW_UNKNOWN_SLOT virtual void Unk_04E();
-    SOW_UNPROVEN_SIGNATURE virtual void ClearMount();  // slot 0x4F, Lua CCharacter:ClearMount
+    SOW_UNPROVEN_RESULT virtual void ClearMount(void* pMount);  // slot 0x4F, Lua CCharacter:ClearMount
     SOW_UNKNOWN_SLOT virtual void Unk_050();
-    SOW_UNPROVEN_SIGNATURE virtual void AddBrand();  // slot 0x51, Lua CCharacter:AddBrand
-    SOW_UNPROVEN_SIGNATURE virtual void RemoveBrand();  // slot 0x52, Lua CCharacter:RemoveBrand
+    SOW_UNPROVEN_RESULT virtual void AddBrand();  // slot 0x51, Lua CCharacter:AddBrand
+    SOW_UNPROVEN_RESULT virtual void RemoveBrand();  // slot 0x52, Lua CCharacter:RemoveBrand
     SOW_UNKNOWN_SLOT virtual void Unk_053();
     SOW_UNKNOWN_SLOT virtual void Unk_054();
     SOW_UNKNOWN_SLOT virtual void Unk_055();
     SOW_UNKNOWN_SLOT virtual void Unk_056();
     SOW_UNKNOWN_SLOT virtual void Unk_057();
-    SOW_UNPROVEN_SIGNATURE virtual void ApplyCommandSet();  // slot 0x58, Lua CCharacter:ApplyCommandSet
-    SOW_UNPROVEN_SIGNATURE virtual void ReleaseCommandSet();  // slot 0x59, Lua CCharacter:ReleaseCommandSet
-    SOW_UNPROVEN_SIGNATURE virtual void ShowHUD();  // slot 0x5A, Lua CCharacter:ShowHUD
-    SOW_UNPROVEN_SIGNATURE virtual void CinematicHUD();  // slot 0x5B, Lua CCharacter:CinematicHUD
+    SOW_UNPROVEN_RESULT virtual void ApplyCommandSet(const char* pszCommandSet);  // slot 0x58, Lua CCharacter:ApplyCommandSet
+    SOW_UNPROVEN_RESULT virtual void ReleaseCommandSet(const char* pszCommandSet);  // slot 0x59, Lua CCharacter:ReleaseCommandSet
+    SOW_UNPROVEN_RESULT virtual void ShowHUD(bool bHUD);  // slot 0x5A, Lua CCharacter:ShowHUD
+    SOW_UNPROVEN_RESULT virtual void CinematicHUD(bool bArg1);  // slot 0x5B, Lua CCharacter:CinematicHUD
     SOW_UNKNOWN_SLOT virtual void Unk_05C();
     SOW_UNKNOWN_SLOT virtual void Unk_05D();
     SOW_UNKNOWN_SLOT virtual void Unk_05E();
     SOW_UNKNOWN_SLOT virtual void Unk_05F();
     SOW_UNKNOWN_SLOT virtual void Unk_060();
-    SOW_UNPROVEN_SIGNATURE virtual void TutorialGameplayShow();  // slot 0x61, Lua CCharacter:TutorialGameplayShow
-    SOW_UNPROVEN_SIGNATURE virtual void TutorialGameplayHide();  // slot 0x62, Lua CCharacter:TutorialGameplayHide
-    SOW_UNPROVEN_SIGNATURE virtual void TutorialPausingShow();  // slot 0x63, Lua CCharacter:TutorialPausingShow
-    SOW_UNPROVEN_SIGNATURE virtual void TutorialPausingHide();  // slot 0x64, Lua CCharacter:TutorialPausingHide
-    SOW_UNPROVEN_SIGNATURE virtual void AllowInterrogationTarget();  // slot 0x65, Lua CCharacter:AllowInterrogationTarget
-    SOW_UNPROVEN_SIGNATURE virtual void IncrementDynamicChallenge();  // slot 0x66, Lua CCharacter:IncrementDynamicChallenge
-    SOW_UNPROVEN_SIGNATURE virtual void SetCombatHintEnabled();  // slot 0x67, Lua CCharacter:SetCombatHintEnabled
-    SOW_UNPROVEN_SIGNATURE virtual void ResetCombatHint();  // slot 0x68, Lua CCharacter:ResetCombatHint
-    SOW_UNPROVEN_SIGNATURE virtual void ResetCombatHints();  // slot 0x69, Lua CCharacter:ResetCombatHints
-    SOW_UNPROVEN_SIGNATURE virtual void SetSpawnArea();  // slot 0x6A, Lua CCharacter:SetSpawnArea
-    SOW_UNPROVEN_SIGNATURE virtual void SetSpawnAlarmArea();  // slot 0x6B, Lua CCharacter:SetSpawnAlarmArea
+    SOW_UNPROVEN_RESULT virtual void TutorialGameplayShow(void* pArg1);  // slot 0x61, Lua CCharacter:TutorialGameplayShow
+    SOW_UNPROVEN_RESULT virtual void TutorialGameplayHide();  // slot 0x62, Lua CCharacter:TutorialGameplayHide
+    SOW_UNPROVEN_RESULT virtual void TutorialPausingShow(void* pArg1);  // slot 0x63, Lua CCharacter:TutorialPausingShow
+    SOW_UNPROVEN_RESULT virtual void TutorialPausingHide();  // slot 0x64, Lua CCharacter:TutorialPausingHide
+    SOW_UNPROVEN_RESULT virtual void AllowInterrogationTarget(bool bInterrogationTarget);  // slot 0x65, Lua CCharacter:AllowInterrogationTarget
+    SOW_UNPROVEN_RESULT virtual void IncrementDynamicChallenge(void* pArg1, void* pArg2, int32 nArg3);  // slot 0x66, Lua CCharacter:IncrementDynamicChallenge
+    SOW_UNPROVEN_RESULT virtual void SetCombatHintEnabled(void* pArg1, bool bArg2);  // slot 0x67, Lua CCharacter:SetCombatHintEnabled
+    SOW_UNPROVEN_RESULT virtual void ResetCombatHint(void* pCombatHint);  // slot 0x68, Lua CCharacter:ResetCombatHint
+    SOW_UNPROVEN_RESULT virtual void ResetCombatHints(bool bArg1, bool bArg2);  // slot 0x69, Lua CCharacter:ResetCombatHints
+    SOW_UNPROVEN_SIGNATURE virtual void SetSpawnArea(void* pArg1, uint8 nArg2);  // slot 0x6A, Lua CCharacter:SetSpawnArea
+    SOW_UNPROVEN_SIGNATURE virtual void SetSpawnAlarmArea(void* pArg1, uint8 nArg2);  // slot 0x6B, Lua CCharacter:SetSpawnAlarmArea
     SOW_UNKNOWN_SLOT virtual void Unk_06C();
-    SOW_UNPROVEN_SIGNATURE virtual void TeleportToObject();  // slot 0x6D, Lua CCharacter:TeleportToObject
-    SOW_UNPROVEN_SIGNATURE virtual void TeleportToPoint();  // slot 0x6E, Lua CCharacter:TeleportToPoint
+    SOW_UNPROVEN_RESULT virtual void TeleportToObject(GameBase* pArg1);  // slot 0x6D, Lua CCharacter:TeleportToObject
+    SOW_UNPROVEN_RESULT virtual void TeleportToPoint(float fArg1, float fArg2, float fArg3);  // slot 0x6E, Lua CCharacter:TeleportToPoint
     SOW_UNKNOWN_SLOT virtual void Unk_06F();
     SOW_UNKNOWN_SLOT virtual void Unk_070();
     SOW_UNKNOWN_SLOT virtual void Unk_071();
@@ -110,7 +117,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_081();
     SOW_UNKNOWN_SLOT virtual void Unk_082();  // called by Lua NPC:AnimateClear
     SOW_UNKNOWN_SLOT virtual void Unk_083();
-    SOW_UNPROVEN_SIGNATURE virtual void SetCheckpointRespawnObject();  // slot 0x84, Lua CCharacter:SetCheckpointRespawnObject
+    SOW_UNPROVEN_RESULT virtual void SetCheckpointRespawnObject(GameBase* pCheckpointRespawnObject);  // slot 0x84, Lua CCharacter:SetCheckpointRespawnObject
 
     // +0x1980 r:i64: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
     // +0x20B0 r:i64: Lua CCharacter:HasAmbientQuest, CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower (+3 more)

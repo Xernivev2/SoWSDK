@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x1C0 (448 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 49 virtual slots
 class AISpawnerAmbientBase : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1C0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AISpawnerAmbientBase() override;
+
 public:
+    // overrides: AISpawnerAmbientBase's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // slots 0x23..0x30: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();
@@ -25,7 +35,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_02C();  // called by Lua AISpawnerAmbientBase:GetDesiredGangSize, AISpawnerAmbientBase:HasGangLeaderTrait
     SOW_UNKNOWN_SLOT virtual void Unk_02D();
     SOW_UNKNOWN_SLOT virtual void Unk_02E();
-    SOW_UNPROVEN_SIGNATURE virtual void SetEnabled();  // slot 0x2F, Lua AISpawnerAmbientBase:SetEnabled
+    SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x2F, Lua AISpawnerAmbientBase:SetEnabled
     SOW_UNKNOWN_SLOT virtual void Unk_030();
 
     // +0x168 w:i64: Lua AISpawnerAmbientBase:ResetPredicate, AISpawnerAmbientBase:SetPredicate

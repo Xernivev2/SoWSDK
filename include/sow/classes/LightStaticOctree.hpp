@@ -11,7 +11,25 @@ namespace sow {
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x40
 //   parent: LightBase; 43 virtual slots
 class LightStaticOctree : public LightBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x160 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~LightStaticOctree() override;
+
 public:
+    // overrides: LightStaticOctree's table holds its own function in these slots, against LightBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_028() override;  // slot 0x28, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
+    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
+
     uint8 _pad_0158[0x8];
 };
 static_assert(sizeof(LightStaticOctree) == 0x160, "LightStaticOctree size");

@@ -11,7 +11,15 @@ namespace sow {
 //   size 0x138 (312 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class WorldUICameraPoint : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x138 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldUICameraPoint() override;
+
 public:
+    // overrides: WorldUICameraPoint's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
     uint8 _pad_0120[0x18];
 };
 static_assert(sizeof(WorldUICameraPoint) == 0x138, "WorldUICameraPoint size");

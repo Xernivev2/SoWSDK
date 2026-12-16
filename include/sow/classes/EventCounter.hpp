@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x1A0 (416 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class EventCounter : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1A0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~EventCounter() override;
+
 public:
+    // overrides: EventCounter's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
     // +0x198 r:i32/w:i32: Lua EventCounter:EventDecrement, EventCounter:EventIncrement
     uint8 _pad_0120[0x7C];
     uint8 m_nLock;                               // +0x19C  derived

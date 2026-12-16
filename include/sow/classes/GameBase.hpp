@@ -11,10 +11,27 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0x1
 //   parent: BaseClass; 35 virtual slots
 class GameBase : public BaseClass {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~GameBase() override;
+
 public:
+    // overrides: GameBase's table holds its own function in these slots, against BaseClass's
+    SOW_UNKNOWN_SLOT void Unk_002() override;  // slot 0x2, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_003() override;  // slot 0x3, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_004() override;  // slot 0x4, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00D() override;  // slot 0xD, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00E() override;  // slot 0xE, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00F() override;  // slot 0xF, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    bool GetVisible() override;  // slot 0x19, declared on BaseClass
+
     // slots 0x20..0x22: first declared on this class
-    SOW_UNPROVEN_SIGNATURE virtual void SetHidden();  // slot 0x20, Lua GameBase:SetHidden
-    SOW_UNPROVEN_SIGNATURE virtual void GetHidden();  // slot 0x21, Lua GameBase:GetHidden
+    SOW_UNPROVEN_RESULT virtual void SetHidden(bool bHidden);  // slot 0x20, Lua GameBase:SetHidden
+    virtual bool GetHidden();  // slot 0x21, Lua GameBase:GetHidden
     SOW_UNKNOWN_SLOT virtual void Unk_022();
 
     // +0xE8 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn

@@ -16,8 +16,13 @@ public:
     BaseClass(const BaseClass&) = delete;
     BaseClass& operator=(const BaseClass&) = delete;
 
-    // slots 0x0..0x1F: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_000();
+protected:
+    // slot 0x0: the destructor (MSVC's scalar deleting destructor; it frees 0xE8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    virtual ~BaseClass();
+
+public:
+    // slots 0x1..0x1F: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_001();
     SOW_UNKNOWN_SLOT virtual void Unk_002();
     SOW_UNKNOWN_SLOT virtual void Unk_003();  // called by Lua CPlayerObj:SetSpectatorInvisible, DynamicObjectGroupBrush:SetPhysicallySimulated, GameBase:SetCastsShadow, GameBase:SetPinRigidBody (+3 more)
@@ -41,10 +46,10 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_015();
     SOW_UNKNOWN_SLOT virtual void Unk_016();
     SOW_UNKNOWN_SLOT virtual void Unk_017();
-    SOW_UNPROVEN_SIGNATURE virtual void SetVisible();  // slot 0x18, Lua GameBase:SetVisible
-    SOW_UNPROVEN_SIGNATURE virtual void GetVisible();  // slot 0x19, Lua GameBase:GetVisible
-    SOW_UNPROVEN_SIGNATURE virtual void Remove();  // slot 0x1A, Lua CCharacter:Remove, GameStartPoint:Remove
-    SOW_UNPROVEN_SIGNATURE virtual void RemoveFromWorld();  // slot 0x1B, Lua GameBase:RemoveFromWorld
+    SOW_UNPROVEN_RESULT virtual void SetVisible(bool bVisible);  // slot 0x18, Lua GameBase:SetVisible
+    virtual bool GetVisible();  // slot 0x19, Lua GameBase:GetVisible
+    SOW_UNPROVEN_RESULT virtual void Remove();  // slot 0x1A, Lua CCharacter:Remove, GameStartPoint:Remove
+    SOW_UNPROVEN_RESULT virtual void RemoveFromWorld();  // slot 0x1B, Lua GameBase:RemoveFromWorld
     SOW_UNKNOWN_SLOT virtual void Unk_01C();
     SOW_UNKNOWN_SLOT virtual void Unk_01D();
     SOW_UNKNOWN_SLOT virtual void Unk_01E();

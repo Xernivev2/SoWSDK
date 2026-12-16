@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x1D8 (472 bytes), concrete, ClassDef flags 0x10
 //   parent: GameBase; 35 virtual slots
 class LookAtTrigger : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1D8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~LookAtTrigger() override;
+
 public:
+    // overrides: LookAtTrigger's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     // +0x1CC w:i8: Lua LookAtTrigger:LockLookAt
     // +0x1CD w:i8: Lua LookAtTrigger:LockLookAway
     // +0x1CE r:i8/w:i8: Lua LookAtTrigger:GetEnabled, LookAtTrigger:SetEnabled

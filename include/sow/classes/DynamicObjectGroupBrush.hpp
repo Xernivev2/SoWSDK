@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x1E8 (488 bytes), concrete, ClassDef flags 0x50
 //   parent: GameBase; 35 virtual slots
 class DynamicObjectGroupBrush : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1E8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~DynamicObjectGroupBrush() override;
+
 public:
+    // overrides: DynamicObjectGroupBrush's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+
     // +0x170 ptr/r:i64: Lua DynamicObjectGroupBrush:ClearRenderIDSetup, DynamicObjectGroupBrush:SetRenderIDSetup
     // +0x1A8 r:i64: Lua DynamicObjectGroupBrush:ResetAlignment
     uint8 _pad_0120[0xA8];

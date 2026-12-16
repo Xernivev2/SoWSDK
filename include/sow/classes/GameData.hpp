@@ -11,7 +11,15 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0x81
 //   parent: GameBase; 35 virtual slots
 class GameData : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~GameData() override;
+
 public:
+    // overrides: GameData's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
 };
 static_assert(sizeof(GameData) == 0x120, "GameData size");
 

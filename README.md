@@ -20,8 +20,9 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Lua arguments traced | all 3,254 arguments of the 1,573 handlers, to the call parameter, slot, field or result each reaches; none lost |
 | Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type and the value each pushes; the C type of each call result and member a handler uses, where its uses prove one (507 of 855 calls, 25 of 39 members) |
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot; each receives every argument of its method |
+| Virtual signatures | the 56 named slots: 13 proven whole, 41 with proven parameters (return type unproven), 2 unproven; every slot each class's table overrides declared with `override` (1,001), and slot 0 as the destructor of every class (proven on all 431 tables) |
 | Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs |
-| Steam and GOG agree | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
+| Steam and GOG agree | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods, 431 / 431 tables' overrides and destructors, 56 / 56 signatures |
 
 Everything else is padding, with every offset that a script method touches listed beside it as a
 lead for the next name.
@@ -53,18 +54,25 @@ Add `include/` to the include path:
 ```cpp
 #include "sow/sow.hpp"
 
-float PositionXIfInCombat(void* engineObject) {
+float PositionXIfVisibleInCombat(void* engineObject) {
     auto* npc = static_cast<sow::NPC*>(engineObject);
     void* combat = npc->m_pCombat;           // CCharacter +0x26A8: health, death, buffs
-    return combat ? npc->m_vPos.x : 0.0f;    // BaseClass +0xAC, world position
+    bool visible = npc->GetVisible();        // slot 0x19, NPC's own: signature proven, no warning
+    return combat && visible ? npc->m_vPos.x : 0.0f;   // BaseClass +0xAC, world position
 }
 ```
 
 - Classes cannot be constructed or copied: they mirror engine objects.
 - `Unk_0A3()` is virtual slot 0xA3 with unknown name and signature. It is there so that every later
   slot sits where the engine's table has it, not to be called: calling one produces warning C4996.
-- A named virtual such as `SetVisible()` sits in the right slot, but its parameters are not proven
-  yet, so calling one produces warning C4996. Do not silence it without checking the signature.
+- A named virtual carries the signature its Lua binding proves. `bool GetVisible()` is proven whole
+  and calls cleanly. `SetVisible(bool bVisible)` has proven parameters, but no binding uses its
+  result, so it is declared `void` and marked `SOW_UNPROVEN_RESULT`: a call warns (C4996), and is
+  safe when the result is not needed. A signature with an unproven parameter keeps
+  `SOW_UNPROVEN_SIGNATURE`; `data/<build>/derived.md` gives each one's reason.
+- Each class declares again the slots its own table overrides (with `override`, so a declaration
+  can never add a slot), and slot 0 is the destructor. It is protected: the engine makes and
+  destroys its objects, so `delete` on one does not compile.
 - Base types use LithTech's names: `uint8` ... `uint64`, `LTVector`, `LTRotation`. Members use its
   prefixes: `m_p` pointer, `m_f` float, `m_n` integer, `m_b` flag, `m_v` vector. A `uint64` that
   no method dereferences may be a pointer or a handle; the SDK does not guess.
@@ -108,14 +116,16 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 - **Two builds.** Steam and GOG are decoded independently and must agree on every class and method.
 - **The internals document.** `docs/lua-internals.md` is held to both exes: a test derives every
   function it lists again and checks every offset it states in the code that uses it.
-- **The compiler.** A wrong size or offset fails the build, and a compiled call to each of the 56
-  named virtuals must read the engine's table entry for its slot.
-- **Mutation check.** A hundred and seventy-six deliberate bugs, one per rule; the tests must catch
+- **The compiler.** A wrong size or offset fails the build. A compiled call to each of the 56 named
+  virtuals, and to each of the 1,001 overrides through its class, must read the engine's table
+  entry for its slot, and must pass each argument where the engine's own call passes it
+  (`SetVisible(true)` sets `dl` to 1).
+- **Mutation check.** Two hundred and twenty-five deliberate bugs, one per rule; the tests must catch
   all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.10 and 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check must hold. The 95 tests that read a game exe skip
+  tests must pass, and the mutation check must hold. The 98 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout
@@ -123,7 +133,7 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 ```
 sdkgen/        the generator: pe, classdefs, vtables, bindings, luahelpers, luastack, luaforms,
                emulate, argflow, argvalues, argcallees, returns, arguments, globalobj, flowgraph,
-               derive, facts, emit_cpp, catalog
+               derive, destructor, signatures, facts, emit_cpp, catalog
 facts/         hand-named members with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, report.md, derived.md
                (every address is here)
@@ -138,9 +148,9 @@ docs/          lua-internals.md: the engine's Lua taken apart, with both builds'
 
 The plan for each is in [ROADMAP.md](ROADMAP.md).
 
-- Signatures: every Lua argument is traced to the parameter it fills and every result to the
-  value it pushes (`data/<build>/arguments.json`), but the headers carry no parameter lists or
-  return types yet (roadmap 1.5).
+- Signatures: only the 56 named slots have them; 41 of them lack a proven return type (no binding
+  uses the result) and 2 a proven parameter type (roadmap 1.5's limits).
+- Overrides of the slots an abstract class introduces are not known (its table is not read).
 - 2 concrete classes (CAnimatedExtra, GameModeChangeTrigger) have no table read yet.
 - Second tables (embedded polymorphic parts, such as GameBase's at +0xF0) are inside padding.
 - The Microsoft Store build is not supported: its exe cannot be read from disk.

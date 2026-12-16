@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x1A0 (416 bytes), concrete, ClassDef flags 0x0
 //   parent: ConstraintBase; 38 virtual slots
 class ConstraintPoint : public ConstraintBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1A0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~ConstraintPoint() override;
+
 public:
+    // overrides: ConstraintPoint's table holds its own function in these slots, against ConstraintBase's
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on ConstraintBase
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on ConstraintBase
+    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on ConstraintBase
+
     uint8 _pad_0188[0x18];
 };
 static_assert(sizeof(ConstraintPoint) == 0x1A0, "ConstraintPoint size");

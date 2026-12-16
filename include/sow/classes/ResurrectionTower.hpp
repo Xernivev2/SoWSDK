@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x500 (1280 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
 class ResurrectionTower : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x500 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~ResurrectionTower() override;
+
 public:
+    // overrides: ResurrectionTower's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x130 r:i8/w:i8: Lua ResurrectionTower:IsActive, ResurrectionTower:SetActive
     // +0x170 r:i64: Lua ResurrectionTower:SetActive
     // +0x178 r:i64: Lua ResurrectionTower:OverrideCombatMaterialTransform

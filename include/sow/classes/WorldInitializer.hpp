@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x100 (256 bytes), concrete, ClassDef flags 0x1
 //   parent: BaseClass; 32 virtual slots
 class WorldInitializer : public BaseClass {
+protected:
+    // slot 0x0: its own destructor (it frees 0x100 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldInitializer() override;
+
 public:
+    // overrides: WorldInitializer's table holds its own function in these slots, against BaseClass's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     uint8 _pad_00E8[0x18];
 };
 static_assert(sizeof(WorldInitializer) == 0x100, "WorldInitializer size");

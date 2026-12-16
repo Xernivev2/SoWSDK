@@ -11,7 +11,60 @@ namespace sow {
 //   size 0xB50 (2896 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldUIInteractable; 75 virtual slots
 class CWorldUICharacter : public WorldUIInteractable {
+protected:
+    // slot 0x0: its own destructor (it frees 0xB50 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CWorldUICharacter() override;
+
 public:
+    // overrides: CWorldUICharacter's table holds its own function in these slots, against WorldUIInteractable's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on WorldMapNavMarker
+    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_028() override;  // slot 0x28, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_02F() override;  // slot 0x2F, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_031() override;  // slot 0x31, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_032() override;  // slot 0x32, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_033() override;  // slot 0x33, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_034() override;  // slot 0x34, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_035() override;  // slot 0x35, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_036() override;  // slot 0x36, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_037() override;  // slot 0x37, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_038() override;  // slot 0x38, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_039() override;  // slot 0x39, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_03A() override;  // slot 0x3A, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_03B() override;  // slot 0x3B, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_03C() override;  // slot 0x3C, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_03D() override;  // slot 0x3D, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_03E() override;  // slot 0x3E, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_03F() override;  // slot 0x3F, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_040() override;  // slot 0x40, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_041() override;  // slot 0x41, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_042() override;  // slot 0x42, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_043() override;  // slot 0x43, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_044() override;  // slot 0x44, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_045() override;  // slot 0x45, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_047() override;  // slot 0x47, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_048() override;  // slot 0x48, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on WorldUIInteractable
+
     uint8 _pad_01D0[0x980];
 };
 static_assert(sizeof(CWorldUICharacter) == 0xB50, "CWorldUICharacter size");

@@ -7,18 +7,31 @@
 
 namespace sow {
 
+class BaseClass;
+
 // PhysicsTestRay
 //   size 0x1C8 (456 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 42 virtual slots
 class PhysicsTestRay : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1C8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~PhysicsTestRay() override;
+
 public:
+    // overrides: PhysicsTestRay's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // slots 0x23..0x29: first declared on this class
-    SOW_UNPROVEN_SIGNATURE virtual void SetEnabled();  // slot 0x23, Lua PhysicsTestRay:SetEnabled
-    SOW_UNPROVEN_SIGNATURE virtual void GetEnabled();  // slot 0x24, Lua PhysicsTestRay:GetEnabled
+    SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x23, Lua PhysicsTestRay:SetEnabled
+    virtual bool GetEnabled();  // slot 0x24, Lua PhysicsTestRay:GetEnabled
     SOW_UNKNOWN_SLOT virtual void Unk_025();
     SOW_UNKNOWN_SLOT virtual void Unk_026();
-    SOW_UNPROVEN_SIGNATURE virtual void GetTriggeringObject();  // slot 0x27, Lua PhysicsTestRay:GetTriggeringObject
-    SOW_UNPROVEN_SIGNATURE virtual void GetTriggeringCharacter();  // slot 0x28, Lua PhysicsTestRay:GetTriggeringCharacter
+    virtual BaseClass* GetTriggeringObject();  // slot 0x27, Lua PhysicsTestRay:GetTriggeringObject
+    virtual BaseClass* GetTriggeringCharacter();  // slot 0x28, Lua PhysicsTestRay:GetTriggeringCharacter
     SOW_UNKNOWN_SLOT virtual void Unk_029();
 
     uint8 _pad_0120[0xA8];

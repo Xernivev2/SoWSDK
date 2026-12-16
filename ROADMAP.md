@@ -15,11 +15,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
 | Lua results | all 730 results of the 730 handlers that return one, with their Lua type (614; the other 116 read from a Lua table) and value (611); the C type of 507 of the 855 call results and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object) (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 38 functions on both builds, held to both exes by a test (item 1.2) |
-| Virtual functions named | 56, all with unproven signatures; a call to any slot, named or `Unk_`, warns (C4996) |
+| Virtual functions named | 56: 13 signatures proven whole, 41 with proven parameters, 2 unproven; every override declared (1,001) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (item 1.5) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
-| Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods |
+| Steam / GOG agreement | 443 / 443 classes, 431 / 431 slot counts, 1,573 / 1,573 methods, 431 / 431 tables' overrides and destructors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 256 passing (83 read the Steam exe and 12 the GOG exe, so CI skips them); 176 / 176 mutants killed |
+| Tests | 284 passing (86 read the Steam exe and 12 the GOG exe, so CI skips them); 225 / 225 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.10 and 3.14 (item 0.1) |
 
 ## Priorities
@@ -32,6 +32,14 @@ roadmap's order follows it:
 2. More virtual functions named: item 1.6.
 3. Member types: items 3.4 (pointee types) and 3.6 (more naming rules), next after Milestone 1,
    before the address library (Milestone 2).
+
+Second feedback (2026-12-15, Nightswitch): the headers miss the virtual overrides. A class's table
+holds its own function in each slot it overrides, so each class should declare those slots again,
+with the destructor in slot 0. Measured before deciding, the route holds on both builds: the
+overrides are the table entries that differ from the nearest ancestor's (1,257; GameBase's are
+exactly the ones Nightswitch listed), and slot 0 of all 431 tables is a destructor. Item 1.5 adopts
+both. The parameter and return types in the feedback were read by eye; the headers keep to proven
+ones (GameBase's slot 0x18, `uint8 Unknown24()` there, is `SetVisible(bool)` by its binding).
 
 ## Working protocol (every item)
 
@@ -503,16 +511,92 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   walk keeps a volatile register across a call only where the callee leaves it (see 1.3's
   correction). 69 mutants for this item, all killed.
 
-### 1.5 Emit signatures (TODO)
+### 1.5 Emit signatures and overrides (DONE 2026-12-15)
 
-- **Method:** proven signatures in the headers, for example `virtual void SetVisible(bool bVisible);`.
-  Parameter names follow LithTech style: a type prefix, plus the method's subject when the method
-  has one parameter, otherwise `bArg1`, `fArg2`. A slot with any unproven part keeps
-  `SOW_UNPROVEN_SIGNATURE`.
+- **Method:**
+  - Overrides: a class overrides slot i when its table holds a different function there from its
+    nearest ancestor that has a table. Each override is declared on the class with the slot's
+    name, marker and signature, and with C++'s `override`, so the compiler refuses one that
+    would add a slot instead. The slots an abstract class introduces have no known overrides (its
+    table is not read): item 3.3's method, the store sequence in each child's constructor chain,
+    gives them.
+  - The destructor: slot 0 is MSVC's scalar deleting destructor when it takes its flags in `edx`,
+    tests bit 0 and, when set, frees exactly the class's size. It is declared `virtual ~Class()`,
+    protected (the engine makes and destroys its objects, so `delete` on one does not compile), and
+    again with `override` on every class whose slot 0 is its own.
+  - Signatures: the parameters are the Lua arguments the naming binding passes, at their positions
+    and with their C types (item 1.3), plus a constant it passes that an implementation may read.
+    Completeness is read at the call site: a call through a table follows the standard ABI, so a
+    parameter register carries a parameter only if the call site wrote it since the last call
+    that changes it (item 1.4's rule); any other register the call site leaves written must be read
+    by no implementation in the declaring class's subtree. The return type is the one the
+    binding's use of the result proves (item 1.4). Parameter names follow LithTech style (`b`,
+    `f`, `n`, `p`, `psz`): the subject of a one-parameter method named verb + subject (Set, Has,
+    Is, Attach, Detach, Clear, Apply, Release, Show, Allow, Reset, Add, Remove, Enable, Disable),
+    otherwise `bArg1`, `fArg2`.
+  - Markers: none on a proven signature; `SOW_UNPROVEN_RESULT` when the parameters are proven and
+    no binding uses the result (declared `void`, which is safe for a result in `rax` or `xmm0`);
+    `SOW_UNPROVEN_SIGNATURE` otherwise, with the reason in `data/<build>/derived.md`.
+- **Measured before building (Steam; GOG the same):**
+  - 397 classes have a table and a parent with one: 1,257 overrides on each build. 30 classes have
+    an abstract parent; their slots up to the nearest ancestor's table compare with that table.
+  - Slot 0 of all 431 tables passes the destructor test on both builds. GameBase's ClassDef
+    destructor (`0x7D4AC8`) is `mov rax, [rcx]; xor edx, edx; jmp [rax]`: the engine destroys an
+    object through slot 0 with flags 0.
+  - At each of the 56 named slots' calls, the parameter registers written since the last call that
+    changes them are the Lua arguments, except: GetTriggeringObject and GetTriggeringCharacter
+    (TriggerSpatialBase, PhysicsTestRay) leave `r8 = 0` written, for the null path's push, and no
+    implementation reads it; SetSpawnArea and SetSpawnAlarmArea pass the constant 1 in `r8b`,
+    which NPC's implementation tests (`test r8b, r8b`).
 - **Checks:** an assembly test that a call passes each argument where the engine reads it (for
   example, `SetVisible(true)` sets `dl = 1` before `call [vt+0xC0]`); Steam / GOG agree on every
-  signature; the C4996 test still fails for every slot that keeps the marker; the 1.1 slot probe
-  still passes for every named slot with its new parameter list.
+  signature, override and destructor; the C4996 test still fails for every slot that keeps a
+  marker, called through the declaring class and through an override; the 1.1 slot probe still
+  passes for every named slot with its new parameter list, and for every override through its
+  class; a control where an override's parameters differ fails to compile; an explicit
+  destructor call reads slot 0, and `delete` on an engine object does not compile.
+- **Measured (Steam; GOG the same: 0 of 431 tables' overrides or destructors and 0 of 56 signatures
+  differ).**
+  - Every class declares its destructor (443; proven from the class's own table for all 431 that
+    have one), and 1,001 overrides besides it: 1,428 table entries in 427 classes differ from the
+    nearest ancestor's table, 427 of them slot 0.
+  - The 56 named slots: 13 signatures proven whole (GetVisible and GetHidden `bool`, the three
+    GetEnabled, IsAvailable and IsAI `bool`, HasTag `bool (const char* pszTag)`, AttachObject
+    `bool (GameBase* pObject)`, and the four trigger getters `BaseClass* ()`), 41 with proven
+    parameters and an unproven return type (`SetVisible(bool bVisible)`, `SetMotionBlur(float,
+    bool, int32, float, float, float)`, `TeleportToPoint(float, float, float)` ...), 2 unproven
+    (SetSpawnArea and SetSpawnAlarmArea: their calls pass the constant 1 in `r8b`, which NPC's
+    implementation tests, so a second parameter whose type is not proven).
+  - A compiled call through the headers passes each of the 36 named slots' parameters in the
+    place the engine's own call passes it, and reads the slot's table entry, as do the 1,001
+    overrides through their classes.
+  - Call sites: of the 57 calls the naming bindings make, 51 leave no parameter register written
+    besides the arguments; the trigger getters leave `r8 = 0` (for the null path's push) and no
+    implementation reads it; the spawn areas pass their constant. The implementations' reads are
+    kept for every slot a binding may name (42 slots, 462 functions, 3 that cannot be read).
+  - Steam and GOG were compiled differently in places (GOG's `0x1AD41A8` calls a helper its Steam
+    twin `0x1AB32AC` inlines), so the conservative read sets of the functions in 29 table entries
+    differ between the builds. They are compared by what they decide: the signatures agree.
+- **Limits, each with its method:**
+  - 41 return types are not proven: no binding uses the result. Method: the same rules at the
+    other calls through the slot in the exe (a call that reads the table of an object of the
+    slot's class line), and each implementation's returns as a lead.
+  - The spawn areas' second parameter is a byte used as a truth value by NPC's implementation:
+    reading the implementations' uses of a parameter (1.4's rules, applied inside the callee)
+    would type it.
+  - Overrides of the slots an abstract class introduces (CCharacter's, for NPC and CPlayerObj)
+    are not known, and an override under an abstract parent may be that parent's (each header
+    says so). Method: item 3.3.
+  - Parameter names are positional (`fArg1`) unless the method is verb + subject.
+- **Built:** `sdkgen/destructor.py` (slot 0's shape; `classes.json` gains `destructor` per table),
+  `sdkgen/signatures.py` (overrides and the signature rules, from `data/` alone), the walk's
+  record of what each parameter register and stack slot holds since the last call that changes
+  it (`live` on each call through self's table) and `slot_reads` in `arguments.json`, the third
+  marker `SOW_UNPROVEN_RESULT`, and the build comparison of destructors, overrides and signatures.
+  The walk's budget is 16,000 instructions: paths that write other parameter registers are walked
+  apart, and ParticleSurface:Create's walk now needs more than 8,000. ParticleSurface:Serialize
+  gains a third premise site, `0xF7C384`, on such a path; nothing else in `arguments.json` changed. 49 mutants for this item and two 1.1 mutants re-pointed at
+  the new declarations: 225 in all, all killed.
 
 ### 1.6 Name more virtual functions (TODO)
 
@@ -526,7 +610,8 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   inheritance line.
 
 **Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
-reason in `data/<build>/derived.md`, and the README status table says how many were proven.
+reason in `data/<build>/derived.md`, and the README status table says how many were proven. Both
+hold since item 1.5; item 1.6 remains.
 
 ---
 

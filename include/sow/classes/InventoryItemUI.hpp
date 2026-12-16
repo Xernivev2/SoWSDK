@@ -11,7 +11,21 @@ namespace sow {
 //   size 0x9C0 (2496 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class InventoryItemUI : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x9C0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~InventoryItemUI() override;
+
 public:
+    // overrides: InventoryItemUI's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+
     // +0x8E0 r:i64: Lua InventoryItemUI:Collect, InventoryItemUI:IsCollected, InventoryItemUI:Respawn, InventoryItemUI:SetLocationRevealed (+1 more)
     // +0x918 ptr/r:i64: Lua InventoryItemUI:Collect, InventoryItemUI:Respawn
     // +0x958 r:i64: Lua InventoryItemUI:Respawn

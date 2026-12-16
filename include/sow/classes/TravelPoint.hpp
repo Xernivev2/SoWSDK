@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x598 (1432 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
 class TravelPoint : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x598 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~TravelPoint() override;
+
 public:
+    // overrides: TravelPoint's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     uint8 _pad_0120[0x478];
 };
 static_assert(sizeof(TravelPoint) == 0x598, "TravelPoint size");

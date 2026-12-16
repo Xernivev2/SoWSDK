@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x970 (2416 bytes), concrete, ClassDef flags 0x40
 //   parent: GameBase; 43 virtual slots
 class WorldUIZoneMap : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x970 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldUIZoneMap() override;
+
 public:
+    // overrides: WorldUIZoneMap's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     // slots 0x23..0x2A: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();

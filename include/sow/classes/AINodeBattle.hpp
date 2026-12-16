@@ -11,7 +11,18 @@ namespace sow {
 //   size 0x5C0 (1472 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeUsableAbstract; 84 virtual slots
 class AINodeBattle : public AINodeUsableAbstract {
+protected:
+    // slot 0x0: its own destructor (it frees 0x5C0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AINodeBattle() override;
+
 public:
+    // overrides: AINodeBattle's table holds its own function in these slots, against GameBase's; AINodeUsableAbstract's table is not read, so some may be its
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // slots 0x36..0x53: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_036();
     SOW_UNKNOWN_SLOT virtual void Unk_037();

@@ -82,5 +82,11 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   call's result (rax, and xmm0 unless the callee leaves it) and a member read are values; every
   push is numbered; a width is the one read before any conversion or setcc; a use proves a C
   type only when nothing transforms the value before its first conversion.
+- Slot 0 of every table is MSVC's scalar deleting destructor (flags in edx, bit 0 tested, frees the
+  class's exact size): the headers declare it, protected. Overrides are the table entries that
+  differ from the nearest ancestor's table; each class declares them again with `override`.
+- Signatures (`sdkgen/signatures.py`): a call through a table follows the standard ABI, so only a
+  location the call site wrote since the last call that changes it can carry a parameter; the
+  Lua arguments are the parameters unless another such location is read by an implementation.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.

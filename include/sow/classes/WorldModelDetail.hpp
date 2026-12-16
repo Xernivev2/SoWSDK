@@ -16,8 +16,13 @@ public:
     WorldModelDetail(const WorldModelDetail&) = delete;
     WorldModelDetail& operator=(const WorldModelDetail&) = delete;
 
-    // slots 0x0..0x1F: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_000();
+protected:
+    // slot 0x0: the destructor (MSVC's scalar deleting destructor; it frees 0xE8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    virtual ~WorldModelDetail();
+
+public:
+    // slots 0x1..0x1F: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_001();
     SOW_UNKNOWN_SLOT virtual void Unk_002();
     SOW_UNKNOWN_SLOT virtual void Unk_003();

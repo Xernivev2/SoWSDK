@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class CameraPoint : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CameraPoint() override;
+
 public:
 };
 static_assert(sizeof(CameraPoint) == 0x120, "CameraPoint size");

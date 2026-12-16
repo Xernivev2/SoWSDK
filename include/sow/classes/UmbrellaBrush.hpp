@@ -11,6 +11,11 @@ namespace sow {
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x602
 //   parent: BrushBase; 32 virtual slots
 class UmbrellaBrush : public BrushBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0xE8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~UmbrellaBrush() override;
+
 public:
 };
 static_assert(sizeof(UmbrellaBrush) == 0xE8, "UmbrellaBrush size");

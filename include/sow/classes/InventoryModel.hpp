@@ -11,7 +11,20 @@ namespace sow {
 //   size 0x1F0 (496 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
 class InventoryModel : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1F0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~InventoryModel() override;
+
 public:
+    // overrides: InventoryModel's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_004() override;  // slot 0x4, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_01C() override;  // slot 0x1C, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_01D() override;  // slot 0x1D, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_01E() override;  // slot 0x1E, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_01F() override;  // slot 0x1F, declared on BaseClass
+
     uint8 _pad_0120[0xD0];
 };
 static_assert(sizeof(InventoryModel) == 0x1F0, "InventoryModel size");

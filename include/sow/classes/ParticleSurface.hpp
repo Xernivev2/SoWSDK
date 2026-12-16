@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x70
 //   parent: WorldModelBase; 35 virtual slots
 class ParticleSurface : public WorldModelBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x130 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~ParticleSurface() override;
+
 public:
+    // overrides: ParticleSurface's table holds its own function in these slots, against WorldModelBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     uint8 _pad_0128[0x8];
 };
 static_assert(sizeof(ParticleSurface) == 0x130, "ParticleSurface size");

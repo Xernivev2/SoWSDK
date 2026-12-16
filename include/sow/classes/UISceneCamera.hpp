@@ -11,7 +11,15 @@ namespace sow {
 //   size 0x1E8 (488 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class UISceneCamera : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1E8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~UISceneCamera() override;
+
 public:
+    // overrides: UISceneCamera's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     uint8 _pad_0120[0xC8];
 };
 static_assert(sizeof(UISceneCamera) == 0x1E8, "UISceneCamera size");

@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x218 (536 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class SeeingStone : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x218 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~SeeingStone() override;
+
 public:
+    // overrides: SeeingStone's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled
     // +0x1D8 r:i64: Lua SeeingStone:SetEnabled
     // +0x211 r:i8: Lua SeeingStone:IsPlayerOwned

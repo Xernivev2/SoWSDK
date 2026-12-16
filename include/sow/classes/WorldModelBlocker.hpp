@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x128 (296 bytes), concrete, ClassDef flags 0x50
 //   parent: WorldModelBase; 35 virtual slots
 class WorldModelBlocker : public WorldModelBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x128 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldModelBlocker() override;
+
 public:
+    // overrides: WorldModelBlocker's table holds its own function in these slots, against WorldModelBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
 };
 static_assert(sizeof(WorldModelBlocker) == 0x128, "WorldModelBlocker size");
 

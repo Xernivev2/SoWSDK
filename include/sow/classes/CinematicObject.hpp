@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0xA002
 //   parent: CinematicEditorBase; 35 virtual slots
 class CinematicObject : public CinematicEditorBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CinematicObject() override;
+
 public:
 };
 static_assert(sizeof(CinematicObject) == 0x120, "CinematicObject size");

@@ -34,6 +34,12 @@ static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 // compiles with a warning on purpose.
 #define SOW_UNPROVEN_SIGNATURE [[deprecated("sow: slot and name proven by a Lua binding; signature not yet proven")]]
 
+// A virtual whose name and parameters a Lua binding proves, but whose return
+// type it does not (no binding uses the result): declared void, which a caller
+// may use safely for a result returned in rax or xmm0. Calling one compiles
+// with a warning on purpose.
+#define SOW_UNPROVEN_RESULT [[deprecated("sow: name and parameters proven by a Lua binding; return type not proven (declared void)")]]
+
 // A virtual with unknown name and signature (Unk_0A3 is slot 0xA3). It is
 // declared so that every later slot sits where the engine's table has it, not
 // to be called: calling one compiles with a warning on purpose.

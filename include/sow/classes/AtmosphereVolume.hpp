@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x22060
 //   parent: AtmosphereController; 45 virtual slots
 class AtmosphereVolume : public AtmosphereController {
+protected:
+    // slot 0x0: its own destructor (it frees 0x160 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AtmosphereVolume() override;
+
 public:
+    // overrides: AtmosphereVolume's table holds its own function in these slots, against GameBase's; AtmosphereController's table is not read, so some may be its
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+
     // slots 0x24..0x2C: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_024();
     SOW_UNKNOWN_SLOT virtual void Unk_025();

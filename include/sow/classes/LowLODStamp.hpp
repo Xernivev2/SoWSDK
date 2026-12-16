@@ -11,6 +11,11 @@ namespace sow {
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x862
 //   parent: BaseClass; 32 virtual slots
 class LowLODStamp : public BaseClass {
+protected:
+    // slot 0x0: its own destructor (it frees 0xE8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~LowLODStamp() override;
+
 public:
 };
 static_assert(sizeof(LowLODStamp) == 0xE8, "LowLODStamp size");

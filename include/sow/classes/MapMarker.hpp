@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x158 (344 bytes), concrete, ClassDef flags 0x20
 //   parent: GameBase; 35 virtual slots
 class MapMarker : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x158 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~MapMarker() override;
+
 public:
+    // overrides: MapMarker's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x120 ptr/r:i64/w:i64: Lua MapMarker:SetNavMarkerObject
     // +0x148 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
     // +0x150 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject

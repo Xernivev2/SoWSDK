@@ -11,7 +11,18 @@ namespace sow {
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x1
 //   parent: BaseClass; 32 virtual slots
 class WorldCollision : public BaseClass {
+protected:
+    // slot 0x0: its own destructor (it frees 0xE8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldCollision() override;
+
 public:
+    // overrides: WorldCollision's table holds its own function in these slots, against BaseClass's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00D() override;  // slot 0xD, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00E() override;  // slot 0xE, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+
 };
 static_assert(sizeof(WorldCollision) == 0xE8, "WorldCollision size");
 

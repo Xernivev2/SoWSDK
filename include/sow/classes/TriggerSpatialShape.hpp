@@ -11,7 +11,20 @@ namespace sow {
 //   size 0x1E0 (480 bytes), concrete, ClassDef flags 0x50
 //   parent: TriggerSpatialBase; 47 virtual slots
 class TriggerSpatialShape : public TriggerSpatialBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x1E0 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~TriggerSpatialShape() override;
+
 public:
+    // overrides: TriggerSpatialShape's table holds its own function in these slots, against TriggerSpatialBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) override;  // slot 0x25, declared on TriggerSpatialBase
+    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on TriggerSpatialBase
+    SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on TriggerSpatialBase
+    SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on TriggerSpatialBase
+
     // +0x1D8 w:i8: Lua TriggerSpatialShape:SetDebugDraw
     uint8 _pad_01D8[0x8];
 };

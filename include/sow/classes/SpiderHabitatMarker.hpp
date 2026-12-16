@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x218 (536 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class SpiderHabitatMarker : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x218 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~SpiderHabitatMarker() override;
+
 public:
+    // overrides: SpiderHabitatMarker's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     uint8 _pad_0120[0x90];
     uint64 m_nSpiderRenderIDSetup;               // +0x1B0  derived
     //     Lua SpiderHabitatMarker:SetSpiderRenderIDSetup: this field is the method's only effect on self.

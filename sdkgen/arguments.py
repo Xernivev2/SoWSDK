@@ -22,6 +22,8 @@ from . import luahelpers as lh
 from .argflow import ArgFlow
 from . import returns
 from .argvalues import target_json, through_json
+from .bindings import BindingReader
+from .derive import thin_virtuals
 
 
 def _param(key, p) -> Dict:
@@ -51,10 +53,20 @@ def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None) -> Dict:
             q = _param(k, p)
             if q not in have:
                 have.append(q)
+        if "live" in f:                                 # a call through self's table (roadmap 1.5)
+            live = merged[key].setdefault("live", [])
+            for x in f["live"]:
+                q = {"via": x["via"], "position": x["position"], "width": x["width"],
+                     "value": returns.value_json(x["value"])}
+                if q not in live:
+                    live.append(q)
     flows = list(merged.values())
     for row in flows:
         row["params"].sort(key=lambda p: (p["position"], p.get("offset") or "", p["arg"], repr(p)))
     flows.sort(key=lambda r: (int(r["site"], 16), repr(r["target"])))
+    for row in flows:
+        if "live" in row:
+            row["live"].sort(key=repr)
     args = {}
     for k, v in sorted(got.get("args", {}).items()):
         row = {"status": v["status"]}
@@ -99,7 +111,29 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "control": control(rows),
             "results_control": returns.control(rows),
             "globals": [_global(g) for _a, g in sorted(af.go._got.items())],
+            "slot_reads": slot_reads(af, raw_bindings, classes),
             "bindings": rows}
+
+
+def slot_reads(af: ArgFlow, raw_bindings, classes: List[Dict]) -> Dict:
+    """What each function in a slot a binding may name can read of its parameters (roadmap 1.5):
+    the registers (rcx, rdx, r8, r9, xmm0-3) and stack positions (5, 6, ...) it may read before
+    writing them, a call it makes passing on its callee's, and a call through a pointer counting
+    every register it has not written (null: the function cannot be read). For every table and
+    every slot a binding calls and nothing else (derive.thin_virtuals)."""
+    slots = sorted({b["vslots"][0] for b in thin_virtuals([BindingReader.to_json(x) for x in raw_bindings])})
+    funcs: Dict[int, Optional[List]] = {}
+    for c in classes:
+        vt = c.get("vtable") or {}
+        if vt.get("status") != "resolved":
+            continue
+        for i in slots:
+            if i < len(vt["slots"]):
+                f = int(vt["slots"][i], 16)
+                if f not in funcs:
+                    got = af.param_reads(f)
+                    funcs[f] = None if got is None else sorted(got, key=str)
+    return {"slots": slots, "functions": {f"{f:#x}": funcs[f] for f in sorted(funcs)}}
 
 
 def control(rows: List[Dict]) -> Dict:
@@ -184,6 +218,10 @@ def neutral(row: Dict) -> Tuple:
             flows.append((tk, p["position"], p.get("offset"), p["arg"], p.get("c_type"), p.get("width"),
                           tuple(p["conv"]), p.get("set"), p.get("read"), p.get("by_reference", False),
                           len(p["through"])))
+        for x in f.get("live", []):                     # what else the call may pass: no addresses
+            v = x["value"]
+            flows.append((tk, "live", x["position"], x["width"], v["from"], v.get("value") if v["from"] == "constant"
+                          else v.get("arg")))
     return (row["lua_args"], row["self_arg"], args, tuple(sorted(flows, key=repr)), len(row["premise"]),
             tuple(row["lost"]), returns.neutral(row))
 

@@ -22,7 +22,7 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, derive
+from . import __version__, derive, signatures
 from .builds import REPO_ROOT, identify, local_paths
 from .catalog import compare, compare_md, scan_build, write_catalog
 from .cppcheck import check_umbrella
@@ -96,6 +96,9 @@ def cmd_compare(_args) -> int:
     ok = True
     for a, b in itertools.combinations(sorted(cats), 2):
         r = compare(cats[a], cats[b])
+        if cats[a].get("arguments") and cats[b].get("arguments"):
+            r["signatures"] = signatures_differ(cats, a, b)
+            r["agree"] = r["agree"] and not r["signatures"]["differ"]
         path = checked_output(os.path.join(DATA, f"compare_{a}_vs_{b}.md"))
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(compare_md(r))
@@ -137,7 +140,8 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
     return out, dropped
 
 
-def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors) -> str:
+def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None) -> str:
+    sigs = sigs or {}
     lines = [f"# Derived from the Lua bindings ({build})", "",
              "Everything here is recomputed by `python -m sdkgen headers` from data/ alone.", "",
              f"## Virtual slots named ({len(slot_names)})", "",
@@ -145,6 +149,16 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
     for (c, s), v in sorted(slot_names.items(), key=lambda kv: (kv[0][0], kv[0][1])):
         lines.append(f"| {c} | 0x{s:X} | {v['name']} | {', '.join(v['evidence'])} |")
     lines += ["", f"Not named, with reasons ({len(conflicts)}):", ""] + [f"- {x}" for x in conflicts]
+    if sigs:
+        count = {k: sum(1 for g in sigs.values() if g["status"] == k) for k in ("proven", "result", "unproven")}
+        lines += ["", f"## Signatures of the named slots ({len(sigs)}: {count['proven']} proven, "
+                      f"{count['result']} with proven parameters and an unproven return type, "
+                      f"{count['unproven']} unproven)", "",
+                  "| Class | Slot | Signature | Status | Reasons |", "| --- | --- | --- | --- | --- |"]
+        for (c, s), g in sorted(sigs.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+            params = ", ".join(f"{t} {n}" for t, n in g["params"])
+            lines.append(f"| {c} | 0x{s:X} | `{g['ret'] or 'void'} {g['name']}({params})` | {g['status']} | "
+                         f"{'; '.join(g['reasons']) or '-'} |")
     lines += ["", f"## Abstract classes' table floors ({len(floors)})", ""]
     lines += [f"- {k}: at least {v} slots" for k, v in sorted(floors.items())]
     der = [m for ms in members.values() for m in ms if m.derived]
@@ -176,6 +190,23 @@ def slot_plan(cats: Dict[str, Dict], primary_name: str):
     return classes, topo, totals, floors, plan_slots(classes, topo, totals), binds
 
 
+def signatures_differ(cats: Dict[str, Dict], a: str, b: str) -> Dict:
+    """The named slots whose signature each build's own data proves differently. Their reads are
+    over code the two compilers emitted differently, so builds are compared by what they decide."""
+    sa, sb = _signatures(cats, a), _signatures(cats, b)
+    keys = set(sa) | set(sb)
+    return {"compared": len(keys),
+            "differ": sorted(f"{c} slot 0x{s:X}" for (c, s) in keys if sa.get((c, s)) != sb.get((c, s)))}
+
+
+def _signatures(cats: Dict[str, Dict], build: str) -> Dict:
+    """(declaring class, slot) -> (return type, parameter types, status) on one build's data."""
+    classes, _, _, _, plan, binds = slot_plan(cats, build)
+    named, _ = derive.slot_names(classes, plan, binds)
+    sigs = signatures.signatures(classes, named, cats[build].get("arguments"))
+    return {k: (g["name"], g["ret"], tuple(t for t, _n in g["params"]), g["status"]) for k, g in sigs.items()}
+
+
 def cmd_headers(args) -> int:
     cats = _catalogs()
     if args.primary not in cats:
@@ -198,10 +229,11 @@ def cmd_headers(args) -> int:
     slot_names, conflicts = derive.slot_names(classes, plan, binds)
     slot_users = derive.slot_users(classes, plan, binds)
     field_ev = derive.field_evidence(classes, binds, poly)
-    stats = emit(INCLUDE, classes, topo, totals, members, slot_names, slot_users, field_ev)
+    sigs = signatures.signatures(classes, slot_names, cats[args.primary].get("arguments"))
+    stats = emit(INCLUDE, classes, topo, totals, members, slot_names, slot_users, field_ev, sigs)
     path = checked_output(os.path.join(DATA, args.primary, "derived.md"))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors))
+        f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

@@ -7,6 +7,13 @@ virtual function is a breaking change.
 
 Headers:
 
+- Each class declares again every slot its own table overrides (1,001), with `override`, so a
+  declaration cannot add a slot; slot 0 is each class's destructor, protected. Breaking: `Unk_000`
+  is gone, and `delete` on an engine object no longer compiles.
+- The 56 named virtuals carry the signatures their Lua bindings prove: 13 whole (unmarked), 41
+  with proven parameters and a return type no binding uses (declared `void`, marked by the new
+  `SOW_UNPROVEN_RESULT`), 2 with an unproven parameter (still `SOW_UNPROVEN_SIGNATURE`). Breaking:
+  a call must now pass the parameters (`SetVisible(true)`).
 - Every `Unk_` virtual is marked `SOW_UNKNOWN_SLOT`, so calling one warns (C4996), as calling a
   named virtual with an unproven signature already did. No slot or member moves. Code that calls
   an `Unk_` slot with warnings as errors stops compiling until it checks the call and suppresses
@@ -108,6 +115,13 @@ Checks and tooling:
   argument's status changed. The two rules for a call given the Lua state (through self's
   table, to an import inside a callee) met only that stale register; a synthetic test holds them
   now. 69 new mutants: 176 in all.
+- Roadmap item 1.5 is done, after Nightswitch's second feedback (the missing overrides). Slot 0's
+  shape proves it a destructor on all 431 tables (`sdkgen/destructor.py`; `destructor` in
+  `classes.json`). A signature's parameters are the Lua arguments its binding passes; the list is
+  complete when nothing else the call site wrote since the last call that changes it can be read
+  by an implementation (`live` and `slot_reads` in `arguments.json`, `sdkgen/signatures.py`).
+  `data/<build>/derived.md` lists every signature with its reasons. The build comparison holds
+  destructors, overrides and signatures (0 differ). 49 new mutants: 225 in all.
 
 ## 0.1.0 (2026-12-14)
 

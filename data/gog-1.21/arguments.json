@@ -87,6 +87,2727 @@
    ]
   }
  ],
+ "slot_reads": {
+  "slots": [
+   24,
+   25,
+   26,
+   27,
+   32,
+   33,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   47,
+   58,
+   59,
+   63,
+   64,
+   65,
+   66,
+   79,
+   81,
+   82,
+   88,
+   89,
+   90,
+   91,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   109,
+   110,
+   132
+  ],
+  "functions": {
+   "0x133d44": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x13cf94": [
+    "rcx"
+   ],
+   "0x17d880": [
+    "rcx"
+   ],
+   "0x17d8a0": [
+    "rcx"
+   ],
+   "0x18d3f0": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x196c88": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x196cd0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1975f0": [],
+   "0x1981e0": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1981e8": [
+    "rcx",
+    "rdx"
+   ],
+   "0x19da50": null,
+   "0x19deb0": [
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a2c9c": [
+    "rcx"
+   ],
+   "0x1e1c78": [
+    "r8",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x21f6b0": [
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x280660": [
+    "rcx"
+   ],
+   "0x287048": [
+    "rcx"
+   ],
+   "0x2c7f0c": [
+    "rcx",
+    "rdx"
+   ],
+   "0x2cc934": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm3"
+   ],
+   "0x2cca38": [
+    "rcx",
+    "xmm1",
+    "xmm3"
+   ],
+   "0x2ccb40": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x2eef4c": [
+    "rcx"
+   ],
+   "0x329a80": [],
+   "0x333280": [],
+   "0x338cfc": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x41439c": [
+    "rcx"
+   ],
+   "0x4143c0": [
+    "rcx"
+   ],
+   "0x416874": [
+    "r8",
+    "rcx",
+    "rdx"
+   ],
+   "0x4168b4": [
+    "r8",
+    "rcx",
+    "rdx"
+   ],
+   "0x4181ac": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x4182fc": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x418c08": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x420208": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x421918": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x421a70": [],
+   "0x42636c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x429a28": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x43a828": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x43a8dc": [
+    "rcx",
+    "rdx"
+   ],
+   "0x43a8e8": [
+    "rcx",
+    "rdx"
+   ],
+   "0x45ae78": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x45b338": [
+    "rcx",
+    "rdx"
+   ],
+   "0x45b5c0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x45b954": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x45b9e4": [
+    "rcx",
+    "rdx"
+   ],
+   "0x45ba08": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x491c98": [
+    5,
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x49242c": [
+    "rcx",
+    "rdx"
+   ],
+   "0x4a7cf8": [
+    "rcx",
+    "rdx"
+   ],
+   "0x4acd48": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x4b7bd4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x4b7c04": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x4cc094": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x4f4210": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x4f4328": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x4f4578": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x4f53a4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5236c8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x532ac4": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x53cef8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x53d020": [
+    "rcx"
+   ],
+   "0x545218": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x54a75c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x54cf90": [],
+   "0x54f110": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x551084": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x58cb48": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x58cb80": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5a5228": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm3"
+   ],
+   "0x5a52fc": [
+    "rcx",
+    "rdx"
+   ],
+   "0x5a5bb8": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5a5c28": [
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5a6300": [],
+   "0x5b1dd0": [
+    "r8",
+    "rcx",
+    "rdx"
+   ],
+   "0x5b22d4": [
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5b2d4c": null,
+   "0x5b2f34": [
+    "rcx",
+    "rdx"
+   ],
+   "0x5c0bd8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5c49ec": [
+    "r9",
+    "rcx",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5c4e7c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5c7b6c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5e1608": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5e161c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x5e1c18": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x68d948": [
+    "rcx",
+    "rdx"
+   ],
+   "0x6c21b4": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x6c2228": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x6c8884": [
+    "rcx"
+   ],
+   "0x6e8154": [
+    "rcx",
+    "rdx"
+   ],
+   "0x6ebea0": [],
+   "0x6ebea4": [
+    "rcx"
+   ],
+   "0x6ebeb0": [],
+   "0x73368c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x752ce4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x75c934": [
+    "rcx"
+   ],
+   "0x764ea0": [],
+   "0x7700a4": [
+    "rcx"
+   ],
+   "0x773c10": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x778608": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x77ba50": [
+    "rcx"
+   ],
+   "0x77ba60": [
+    "rcx"
+   ],
+   "0x7a788c": [
+    "rcx"
+   ],
+   "0x7aa944": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x7ad004": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x7ae468": [
+    "rcx"
+   ],
+   "0x7bc65c": [
+    "rcx"
+   ],
+   "0x7bd6e8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x7c2834": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x7c90a0": [],
+   "0x7d9790": [],
+   "0x7d97a0": [],
+   "0x7db0b0": [],
+   "0x7db434": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x7db8a0": [],
+   "0x7dc3f8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x7dc734": [
+    "rcx"
+   ],
+   "0x7dd080": [],
+   "0x7dd1a0": [
+    "rcx"
+   ],
+   "0x7ddce0": [],
+   "0x7ddd00": [],
+   "0x7ddd10": [],
+   "0x7ddd20": [],
+   "0x7ddd30": [],
+   "0x7edf80": [],
+   "0x7ee000": [],
+   "0x7ee940": [
+    "rcx"
+   ],
+   "0x7ef290": [],
+   "0x7ef450": [],
+   "0x7ef520": [
+    "rcx"
+   ],
+   "0x7ef530": [
+    "rcx"
+   ],
+   "0x7ef790": [],
+   "0x7ef9a0": [
+    "rcx"
+   ],
+   "0x7ef9b0": [
+    "rcx"
+   ],
+   "0x7ef9d0": [
+    "rcx"
+   ],
+   "0x7efa70": [],
+   "0x7efab0": [],
+   "0x7efac0": [],
+   "0x7efad0": [],
+   "0x7efd10": [
+    "rcx"
+   ],
+   "0x7efd90": [],
+   "0x7efda0": [
+    "rcx"
+   ],
+   "0x7efdb0": [],
+   "0x7efde0": [],
+   "0x7efdf0": [
+    "rcx"
+   ],
+   "0x7eff00": [],
+   "0x7f0e30": [],
+   "0x7f0e70": [
+    "rcx",
+    "xmm1"
+   ],
+   "0x7f0ea0": [
+    "rdx"
+   ],
+   "0x7f1000": [],
+   "0x7f1010": [],
+   "0x7f1040": [],
+   "0x7f1050": [],
+   "0x7f14c0": [],
+   "0x7f14e0": [],
+   "0x7f1500": [],
+   "0x7f1530": [],
+   "0x7f1650": [
+    "rcx"
+   ],
+   "0x7f1ad0": [],
+   "0x7f1ae0": [],
+   "0x7f1b00": [],
+   "0x7f1b10": [
+    "rcx",
+    "rdx"
+   ],
+   "0x7f1be0": [],
+   "0x7f1bf0": [],
+   "0x7f1c00": [],
+   "0x7f1c10": [],
+   "0x7f1ce0": [],
+   "0x7f1d20": [],
+   "0x7f1d30": [],
+   "0x7f1d40": [],
+   "0x7f1de0": [],
+   "0x7f1e10": [],
+   "0x7f1e20": [],
+   "0x7f1e30": [],
+   "0x7f1e60": [],
+   "0x7f1e70": [],
+   "0x7f1e90": [],
+   "0x7f1ea0": [],
+   "0x7f1eb0": [],
+   "0x7f1ec0": [],
+   "0x7f1ed0": [],
+   "0x7f1ee0": [],
+   "0x7f1ef0": [],
+   "0x7f1f10": [],
+   "0x7f1f20": [],
+   "0x7f1f30": [],
+   "0x7f1f40": [],
+   "0x7f1f50": [],
+   "0x7f2240": [],
+   "0x7f2250": [],
+   "0x7f2270": [],
+   "0x7f2280": [],
+   "0x7f2410": [],
+   "0x7f2420": [],
+   "0x7f2430": [],
+   "0x7f2490": [],
+   "0x7f24a0": [],
+   "0x7f24b0": [],
+   "0x7f24d0": [],
+   "0x7f26a0": [],
+   "0x7f26b0": [],
+   "0x7f2840": [],
+   "0x7f2850": [],
+   "0x7f2860": [],
+   "0x7f4160": [
+    "rcx"
+   ],
+   "0x7f47c0": [],
+   "0x7f47f0": [],
+   "0x7f4800": [],
+   "0x7f4810": [],
+   "0x7f4840": [],
+   "0x7f4850": [],
+   "0x7f5260": [],
+   "0xeb8a70": [
+    "rcx"
+   ],
+   "0x1181574": [
+    "rcx"
+   ],
+   "0x1193f18": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1801f2c": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1827d64": [
+    "rcx",
+    "rdx"
+   ],
+   "0x182ac68": [
+    "rdx",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x184af18": [
+    "rcx"
+   ],
+   "0x184b21c": [
+    "rcx"
+   ],
+   "0x184b97c": [
+    "rcx"
+   ],
+   "0x184dd18": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x188945c": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1890c74": [
+    "r9",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x189e9c0": [
+    "rcx"
+   ],
+   "0x189eb50": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x189ecec": [
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x18a5160": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x18a5c70": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x18ad630": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x19da400": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x19df05c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx"
+   ],
+   "0x19df0e0": [
+    "rdx"
+   ],
+   "0x19e10d4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x19e1320": [
+    "rcx"
+   ],
+   "0x19e1380": [
+    "rcx"
+   ],
+   "0x19e15c4": [
+    "r8",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x19e2928": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx"
+   ],
+   "0x19e2a00": [
+    5,
+    "r8",
+    "r9",
+    "rdx"
+   ],
+   "0x19e2c9c": [
+    "rcx"
+   ],
+   "0x19e2ce8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx"
+   ],
+   "0x19e2d70": [
+    "rcx",
+    "rdx"
+   ],
+   "0x19e2d9c": [
+    "r8",
+    "rcx",
+    "rdx"
+   ],
+   "0x19e352c": [
+    "rcx",
+    "rdx"
+   ],
+   "0x19e3538": [
+    "r8",
+    "rcx",
+    "rdx"
+   ],
+   "0x19e3560": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    "r8",
+    "rcx",
+    "xmm1",
+    "xmm3"
+   ],
+   "0x19e36ac": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x19e3780": [
+    5,
+    6,
+    7,
+    "r8",
+    "r9",
+    "rcx",
+    "xmm1"
+   ],
+   "0x19e378c": [
+    "rcx",
+    "xmm1"
+   ],
+   "0x19e3d3c": null,
+   "0x19e3d8c": [
+    "rdx"
+   ],
+   "0x19e4738": [
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x19e4744": [
+    "rcx",
+    "rdx"
+   ],
+   "0x19e4750": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x19e475c": [
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a2a3f4": [
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a2a584": [
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a4c8a4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a4cab0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a4fd74": [
+    "rcx"
+   ],
+   "0x1a6d7d4": [
+    "rcx"
+   ],
+   "0x1a6ed68": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1a6eda4": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1a745f0": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1a74660": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a746a8": [
+    "rcx"
+   ],
+   "0x1a746b4": [
+    "rcx"
+   ],
+   "0x1a74820": [
+    "rcx"
+   ],
+   "0x1a74bf0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a74e28": [
+    "rcx"
+   ],
+   "0x1a74eb8": [
+    "rcx"
+   ],
+   "0x1a75354": [
+    "rcx"
+   ],
+   "0x1a75360": [
+    "rcx"
+   ],
+   "0x1a75988": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a8018c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a8029c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a805d8": [
+    "r8",
+    "rcx",
+    "rdx"
+   ],
+   "0x1a80764": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a807d0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a80a5c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a80d9c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a80f14": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a813c0": [
+    "r8",
+    "rcx",
+    "rdx"
+   ],
+   "0x1a81584": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a81680": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a81944": [
+    "r8",
+    "rcx",
+    "rdx"
+   ],
+   "0x1a81b08": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a81b68": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a81c20": [
+    "r8",
+    "rcx",
+    "rdx"
+   ],
+   "0x1a81ce4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a81df0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a820cc": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a823f0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a82470": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a82548": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a828f0": [
+    "rdx"
+   ],
+   "0x1a829e0": [
+    "rdx"
+   ],
+   "0x1a84730": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a84b4c": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a84c68": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a858ec": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a85a98": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a85d48": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a85e64": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a85f14": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1a864f0": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1a86538": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1aac114": [
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aaec60": [
+    5,
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aaef4c": [
+    "rcx"
+   ],
+   "0x1ad83b0": [
+    "rcx"
+   ],
+   "0x1ad898c": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1ad8ac0": [
+    "rcx"
+   ],
+   "0x1ad9070": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ad95cc": [
+    "rcx",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ad9a04": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae22a8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae245c": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae24bc": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae2638": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae2778": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1ae2780": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae27c0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae2890": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae2aec": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae2b4c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae2c28": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae2dfc": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae2e54": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae2fa8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae3044": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae30d0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae33ac": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae3484": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae35b4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae3964": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae3c7c": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae3ce0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae3f8c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae42e4": [
+    "r9",
+    "rcx",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae4368": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae448c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae4720": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae47a0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae4870": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae4b7c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae4d88": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae4de8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae5064": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae51b8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae5560": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae572c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae5b38": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae5e28": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae5e80": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae6038": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae63b0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae66bc": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae6714": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae7b98": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae8774": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1ae881c": [
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae97f0": [
+    "rcx"
+   ],
+   "0x1ae9840": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae99a8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ae9bc0": [
+    "rcx"
+   ],
+   "0x1aea0dc": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aea154": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aea4bc": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1aea80c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aeae10": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aeae30": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aeb110": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aeb130": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aeb4ac": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aec254": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aec470": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aec5c4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aec7a8": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aec7b4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aee448": [
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aee494": [
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aeebcc": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1aefa68": [
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1af03f8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1af0424": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1b3ec3c": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1b3ec6c": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1b3f57c": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1b3f5a0": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1b3f5c0": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1c0943c": [],
+   "0x1c09464": [
+    "r8",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm3"
+   ],
+   "0x1c09668": [
+    "r8",
+    "r9",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c09b84": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c09cb0": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c0a79c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c48928": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c4898c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c49500": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c49a9c": [
+    "rcx"
+   ],
+   "0x1c4a170": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c4a6a4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c4a9e8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c4aa28": [
+    "rcx"
+   ],
+   "0x1c4adfc": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c51210": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c51298": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c52498": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c52520": [
+    "r8",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c52620": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c53098": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c530d0": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c531a0": [
+    "r8",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm3"
+   ],
+   "0x1c532ec": [
+    "r8",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm3"
+   ],
+   "0x1c53f68": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c550e8": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c55164": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c55474": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c55a48": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c55ad0": [
+    "r8",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c9bfc0": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c9c4a8": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c9c5a4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c9c750": [
+    "rcx"
+   ],
+   "0x1c9c7a8": [
+    5,
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1c9c95c": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ca1328": [
+    "rcx",
+    "rdx"
+   ],
+   "0x1ca13b0": [
+    "r9",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ca15e0": [
+    "r8",
+    "r9",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ca1eac": [
+    "rcx"
+   ],
+   "0x1ca1ed4": [
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ca1f08": [
+    "rcx"
+   ],
+   "0x1ca1f30": [
+    "rcx"
+   ],
+   "0x1ca1f4c": [
+    "rcx"
+   ],
+   "0x1ca2168": [
+    "rcx"
+   ],
+   "0x1ca2394": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ca2b04": [
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1ca2c30": [
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d82030": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d82a68": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d82aa0": [],
+   "0x1d82aac": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d82ae4": [
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d8315c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d83194": [
+    "r8",
+    "r9",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d831c4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d831fc": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d842c4": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d8443c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d84798": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d84978": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d85838": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d85f5c": [
+    "rcx"
+   ],
+   "0x1d85f6c": [
+    "rcx"
+   ],
+   "0x1d85f9c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d86530": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d86568": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d8679c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d86a4c": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d86a68": [
+    "r8",
+    "r9",
+    "rcx",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d882e8": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ],
+   "0x1d8f33c": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx",
+    "xmm0",
+    "xmm1",
+    "xmm2",
+    "xmm3"
+   ]
+  }
+ },
  "bindings": [
   {
    "class": "AINavMeshObstacle",
@@ -577,7 +3298,8 @@
       "slot": 40
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -609,7 +3331,8 @@
       "slot": 42
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -1110,7 +3833,8 @@
       "slot": 47
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -1457,7 +4181,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -1509,7 +4234,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -1561,7 +4287,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -1613,7 +4340,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -13008,7 +15736,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -24799,7 +27528,8 @@
       "slot": 81
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -25086,7 +27816,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -25294,7 +28025,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -26200,7 +28932,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -26380,7 +29113,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -30384,7 +33118,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1ba96ce",
@@ -30909,7 +33644,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -30941,7 +33677,8 @@
       "slot": 58
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -32095,7 +34832,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -32127,7 +34865,8 @@
       "slot": 26
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -32159,7 +34898,8 @@
       "slot": 82
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -32334,7 +35074,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -32405,7 +35146,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -33046,7 +35788,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -33117,7 +35860,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -33302,7 +36046,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -33354,7 +36099,8 @@
        "set": true,
        "read": false
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -34099,7 +36845,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -34151,7 +36898,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -34680,6 +37428,17 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 1,
+       "value": {
+        "from": "constant",
+        "value": 1
+       }
+      }
      ]
     }
    ],
@@ -34731,6 +37490,17 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 1,
+       "value": {
+        "from": "constant",
+        "value": 1
+       }
       }
      ]
     }
@@ -35224,7 +37994,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -36304,7 +39075,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -36394,7 +39166,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -36577,7 +39350,8 @@
       "slot": 98
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -36629,7 +39403,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -36661,7 +39436,8 @@
       "slot": 100
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -36713,7 +39489,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -59705,7 +62482,8 @@
       "slot": 33
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -60081,7 +62859,8 @@
       "slot": 25
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -60326,7 +63105,8 @@
       "slot": 27
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -60648,7 +63428,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -60804,7 +63585,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -61112,7 +63894,8 @@
       "slot": 26
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -82246,7 +85029,8 @@
    "fields": [],
    "premise": [
     "0xf9e17e",
-    "0xf9e4fe"
+    "0xf9e4fe",
+    "0xf9e784"
    ],
    "lost": []
   },
@@ -83493,7 +86277,8 @@
       "slot": 36
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -83716,7 +86501,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -84024,7 +86810,8 @@
       "slot": 36
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -84113,7 +86900,18 @@
       "slot": 40
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      }
+     ]
     }
    ],
    "moved": [
@@ -84207,7 +87005,18 @@
       "slot": 39
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      }
+     ]
     }
    ],
    "moved": [
@@ -84435,7 +87244,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -119871,7 +122681,8 @@
       "slot": 41
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -119923,7 +122734,8 @@
        "set": true,
        "read": false
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -119975,7 +122787,8 @@
        "set": true,
        "read": false
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -120007,7 +122820,8 @@
       "slot": 38
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": []
     }
    ],
    "moved": [
@@ -120096,7 +122910,18 @@
       "slot": 36
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      }
+     ]
     }
    ],
    "moved": [
@@ -120190,7 +123015,18 @@
       "slot": 35
      },
      "rcx": "self",
-     "params": []
+     "params": [],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      }
+     ]
     }
    ],
    "moved": [
@@ -120604,7 +123440,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -124641,7 +127478,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b9422e",
@@ -125041,7 +127879,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [

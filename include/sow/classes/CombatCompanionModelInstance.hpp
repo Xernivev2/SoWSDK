@@ -11,7 +11,23 @@ namespace sow {
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
 class CombatCompanionModelInstance : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x160 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CombatCompanionModelInstance() override;
+
 public:
+    // overrides: CombatCompanionModelInstance's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_002() override;  // slot 0x2, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_003() override;  // slot 0x3, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_004() override;  // slot 0x4, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_005() override;  // slot 0x5, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_01D() override;  // slot 0x1D, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_01F() override;  // slot 0x1F, declared on BaseClass
+
     uint8 _pad_0120[0x40];
 };
 static_assert(sizeof(CombatCompanionModelInstance) == 0x160, "CombatCompanionModelInstance size");

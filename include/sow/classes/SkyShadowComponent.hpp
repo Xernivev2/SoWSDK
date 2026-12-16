@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0x2000
 //   parent: AtmosphereComponent; 35 virtual slots
 class SkyShadowComponent : public AtmosphereComponent {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~SkyShadowComponent() override;
+
 public:
 };
 static_assert(sizeof(SkyShadowComponent) == 0x120, "SkyShadowComponent size");

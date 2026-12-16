@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x3A8 (936 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class WorldFocusPuzzle : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x3A8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldFocusPuzzle() override;
+
 public:
+    // overrides: WorldFocusPuzzle's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     // +0x140 w:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     // +0x148 r:i64/w:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     // +0x150 r:i32/w:i32: Lua WorldFocusPuzzle:GetEnabled, WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled

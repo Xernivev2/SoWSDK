@@ -11,7 +11,21 @@ namespace sow {
 //   size 0x200 (512 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 49 virtual slots
 class AISpawnerAmbientBodyGuard : public AISpawnerAmbientBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x200 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~AISpawnerAmbientBodyGuard() override;
+
 public:
+    // overrides: AISpawnerAmbientBodyGuard's table holds its own function in these slots, against AISpawnerAmbientBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
+    SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
+
     // +0x1E8 w:i64: Lua AISpawnerAmbientBodyGuard:SetBoss
     // +0x1F0 w:i32: Lua AISpawnerAmbientBodyGuard:SetBoss
     uint8 _pad_01C0[0x40];

@@ -7,14 +7,29 @@
 
 namespace sow {
 
+class GameBase;
+
 // WorldModel
 //   size 0x150 (336 bytes), concrete, ClassDef flags 0x2050
 //   parent: WorldModelBase; 37 virtual slots
 class WorldModel : public WorldModelBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x150 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~WorldModel() override;
+
 public:
+    // overrides: WorldModel's table holds its own function in these slots, against WorldModelBase's
+    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_009() override;  // slot 0x9, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00A() override;  // slot 0xA, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+
     // slots 0x23..0x24: first declared on this class
-    SOW_UNPROVEN_SIGNATURE virtual void AttachObject();  // slot 0x23, Lua WorldModel:AttachObject
-    SOW_UNPROVEN_SIGNATURE virtual void DetachObject();  // slot 0x24, Lua WorldModel:DetachObject
+    virtual bool AttachObject(GameBase* pObject);  // slot 0x23, Lua WorldModel:AttachObject
+    SOW_UNPROVEN_RESULT virtual void DetachObject(GameBase* pObject);  // slot 0x24, Lua WorldModel:DetachObject
 
     uint8 _pad_0128[0x28];
 };

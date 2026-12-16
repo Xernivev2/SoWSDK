@@ -8,6 +8,7 @@ proves nothing. Each control breaks one header in a copy and must fail.
 import os
 import re
 import shutil
+import struct
 
 import pytest
 
@@ -74,10 +75,10 @@ def test_virtual_slot_lands_where_the_table_says(have_headers):
     CPlayerObj's last slot (0x89) byte 1096. An off-by-N anywhere in the
     inherited count shows here.
     """
-    src = ('#include "sow/sow.hpp"\n'
+    src = ('#include "sow/sow.hpp"\n#pragma warning(disable: 4996)\n'
            'extern "C" void call_23(sow::NPC* p) { p->Unk_023(); }\n'
            'extern "C" void call_22(sow::NPC* p) { p->Unk_022(); }\n'
-           'extern "C" void call_18(sow::GameBase* p) { p->SetVisible(); }\n'
+           'extern "C" void call_18(sow::GameBase* p) { p->SetVisible(true); }\n'
            'extern "C" void call_89(sow::CPlayerObj* p) { p->Unk_089(); }\n')
     ok, asm = compile_asm(INCLUDE, src)
     assert ok, asm[-3000:]
@@ -86,21 +87,46 @@ def test_virtual_slot_lands_where_the_table_says(have_headers):
 
 
 def test_unproven_signature_warns_on_use(have_headers):
-    """A named slot whose signature is unproven must not be called silently."""
+    """A named slot whose signature is unproven must not be called silently: SetSpawnArea's call
+    also passes a byte in r8 whose type nothing proves."""
     src = ('#include "sow/sow.hpp"\n'
-           "void f(sow::GameBase* p) { p->SetVisible(); }\n"
+           "void f(sow::CCharacter* p) { p->SetSpawnArea(nullptr, 1); }\n"
            "int main() { return 0; }\n")
     ok, out = compile_check(INCLUDE, src)
     assert not ok and "C4996" in out and "signature not yet proven" in out
 
 
-def test_unknown_slot_warns_on_use(have_headers):
-    """An Unk_ slot holds the later slots in place; calling one must not pass silently either."""
+def test_unproven_result_warns_on_use(have_headers):
+    """Parameters proven, return type not: a call warns, through the declaring class and through
+    an override alike."""
+    for cls in ("GameBase", "NPC"):
+        src = ('#include "sow/sow.hpp"\n'
+               f"void f(sow::{cls}* p) {{ p->SetVisible(true); }}\n"
+               "int main() { return 0; }\n")
+        ok, out = compile_check(INCLUDE, src)
+        assert not ok and "C4996" in out and "return type not proven" in out, cls
+
+
+def test_a_proven_signature_compiles_clean(have_headers):
+    """GetVisible is proven whole: a call needs no suppression, warnings as errors."""
     src = ('#include "sow/sow.hpp"\n'
-           "void f(sow::NPC* p) { p->Unk_03E(); }\n"
+           "bool f(sow::GameBase* p) { return p->GetVisible(); }\n"
+           "bool g(sow::NPC* p) { return p->GetVisible(); }\n"
+           "bool h(sow::CCharacter* p) { return p->HasTag(\"x\"); }\n"
            "int main() { return 0; }\n")
     ok, out = compile_check(INCLUDE, src)
-    assert not ok and "C4996" in out and "name and signature unknown" in out
+    assert ok, out[-3000:]
+
+
+def test_unknown_slot_warns_on_use(have_headers):
+    """An Unk_ slot holds the later slots in place; calling one must not pass silently either,
+    declared on the class (CCharacter's 0x3E) or overridden there (NPC's 0x9)."""
+    for call in ("p->Unk_03E();", "p->Unk_009();"):
+        src = ('#include "sow/sow.hpp"\n'
+               f"void f(sow::NPC* p) {{ {call} }}\n"
+               "int main() { return 0; }\n")
+        ok, out = compile_check(INCLUDE, src)
+        assert not ok and "C4996" in out and "name and signature unknown" in out, call
 
 
 # The named slots in the README status table, measured 2026-12-14. A new name
@@ -116,13 +142,63 @@ def _table_reads(asm):
             for name, body in re.findall(r"^(\w+)\s+PROC\b.*?\n(.*?)^\1\s+ENDP", asm, re.M | re.S)}
 
 
-def _named_slots():
-    """(declaring class, slot, name) for every named slot, from the committed data/ (no exe)."""
-    from sdkgen import derive
+def _plan():
+    """Steam's classes, slot plan, named slots, their signatures and arguments.json (no exe)."""
+    from sdkgen import derive, signatures
     from sdkgen.__main__ import _catalogs, slot_plan
-    classes, _, _, _, plan, binds = slot_plan(_catalogs(), "steam-1.21")
+    cats = _catalogs()
+    classes, _, _, _, plan, binds = slot_plan(cats, "steam-1.21")
     named, _ = derive.slot_names(classes, plan, binds)
-    return sorted((c, s, v["name"]) for (c, s), v in named.items())
+    args = cats["steam-1.21"]["arguments"]
+    return classes, plan, named, signatures.signatures(classes, named, args), args
+
+
+def _arg(t, j):
+    """(C++ text, the value a compiled call puts in its place) of argument j of type t."""
+    if t == "bool":
+        return "true", 1
+    if t.endswith("*"):
+        base = t[:-1].replace("const ", "")
+        cpp = t if base in ("void", "char") else f"sow::{t}"
+        return f"reinterpret_cast<{cpp}>({0x1234 + j})", 0x1234 + j
+    if t == "float":
+        return f"{2.0 + j}f", struct.unpack("<I", struct.pack("<f", 2.0 + j))[0]
+    return f"(sow::{t}){7 + j}", 7 + j
+
+
+def _call(name, sig):
+    if sig is None:
+        return f"{name}()", []
+    args = [_arg(t, j) for j, (t, _n) in enumerate(sig["params"])]
+    return f"{name}({', '.join(a for a, _v in args)})", [v for _a, v in args]
+
+
+def _named_slots():
+    """(declaring class, slot, name, call, values passed) for every named slot."""
+    _cl, _plan_, named, sigs, _a = _plan()
+    return sorted((c, s, v["name"]) + tuple(_call(v["name"], sigs.get((c, s)))) for (c, s), v in named.items())
+
+
+_SUB = {"dl": "rdx", "dx": "rdx", "edx": "rdx", "rdx": "rdx"}
+_SUB.update({f"r{n}{x}": f"r{n}" for n in (8, 9) for x in ("", "b", "w", "d")})
+
+
+def _passed(body):
+    """What each parameter place holds at the first call through a table in a /FA listing:
+    rdx, r8, r9, xmm1-3 and [rsp+N] (N in decimal), from the constants moved there."""
+    regs = {}
+    for line in body.splitlines():
+        m = re.match(r"\s*(mov\w*)\s+(?:\w+ PTR )?([^,\s]+),\s*(?:\w+ PTR )?([^\s;]+)", line)
+        if re.match(r"\s*(call|jmp|rex_jmp)\s+QWORD PTR \[\w+", line):
+            return {k: v for k, v in regs.items()
+                    if k in ("rdx", "r8", "r9", "xmm1", "xmm2", "xmm3") or k.startswith("[rsp+")}
+        if not m:
+            continue
+        _op, dst, src = m.groups()
+        val = int(src[len("__real@"):], 16) if src.startswith("__real@") else \
+            regs.get(_SUB.get(src, src)) if not re.fullmatch(r"-?\d+", src) else int(src)
+        regs[dst if dst.startswith("[rsp") or dst.startswith("xmm") else _SUB.get(dst, dst)] = val
+    return {}
 
 
 def test_every_named_slot_lands_where_the_table_says(have_headers):
@@ -136,17 +212,110 @@ def test_every_named_slot_lands_where_the_table_says(have_headers):
     slots = _named_slots()
     assert len(slots) == NAMED_SLOTS
     src = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"]
-    src += [f'extern "C" void probe_{c}_{s:03X}(sow::{c}* p) {{ p->{name}(); }}'
-            for c, s, name in slots]
+    src += [f'extern "C" void probe_{c}_{s:03X}(sow::{c}* p) {{ p->{call}; }}'
+            for c, s, _name, call, _v in slots]
     ok, asm = compile_asm(INCLUDE, "\n".join(src) + "\n")
     assert ok, asm[-3000:]
     reads = _table_reads(asm)
     wrong = {}
-    for c, s, name in slots:
+    for c, s, name, _call_, _v in slots:
         got = reads.get(f"probe_{c}_{s:03X}")
         if got != [s * 8]:
             wrong[f"{c}::{name} (slot 0x{s:X}, byte {s * 8})"] = got
     assert not wrong, wrong
+
+
+def test_each_argument_goes_where_the_engine_puts_it(have_headers):
+    """A compiled call through the header passes each parameter in the place the engine's own call
+    passes it (the binding's flow: rdx, r8, r9, xmm1-3, [rsp+0x20] ...): SetVisible(true) sets dl to
+    1 before its jump through [vt+0xC0]; SetSpawnArea's second, a byte, goes in r8 as the engine's
+    constant does."""
+    _cl, _plan_, named, sigs, args = _plan()
+    rows = {f"{r['class']}:{r['member']}": r for r in args["bindings"]}
+    probes, want = [], {}
+    for (c, s), v in sorted(named.items()):
+        sig = sigs[(c, s)]
+        if not sig["params"]:
+            continue
+        call, values = _call(v["name"], sig)
+        f, = [f for f in rows[v["evidence"][0]]["flows"] if f["target"] == {"kind": "slot", "slot": s}]
+        where = {p["position"]: p["via"] for p in f["params"]}
+        where.update({x["position"]: x["via"] for x in f.get("live", [])})
+        places = [where[k] for k in range(2, len(values) + 2)]
+        places = [str(int(w[5:-1], 16)) if w.startswith("[rsp+") else w for w in places]
+        want[f"pass_{c}_{s:03X}"] = dict(zip(places, values))
+        probes.append(f'extern "C" void pass_{c}_{s:03X}(sow::{c}* p) {{ p->{call}; }}')
+    assert len(probes) == 36                         # the named slots that take parameters
+    ok, asm = compile_asm(INCLUDE, "\n".join(['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"] + probes) + "\n")
+    assert ok, asm[-3000:]
+    bodies = dict(re.findall(r"^(\w+)\s+PROC\b.*?\n(.*?)^\1\s+ENDP", asm, re.M | re.S))
+    wrong = {}
+    for fn, places in want.items():
+        got = _passed(bodies[fn])
+        got = {(k[5:-1] if k.startswith("[rsp+") else k): v for k, v in got.items()}
+        if {k: got.get(k) for k in places} != places:
+            wrong[fn] = (places, got)
+    assert not wrong, wrong
+    assert _passed(bodies["pass_BaseClass_018"]) == {"rdx": 1}
+
+
+def _overrides():
+    """(class, slot, call) for every override the headers declare, as emit_cpp lists them."""
+    from sdkgen import signatures
+    classes, plan, named, sigs, _a = _plan()
+    out = []
+    for n, slots in signatures.overrides(classes).items():
+        for i in slots:
+            if i == 0:
+                continue                                # the destructor
+            d = n
+            while i not in plan[d]:
+                d = classes[d]["parent"]
+            v = named.get((d, i))
+            call, _v = _call(v["name"], sigs.get((d, i))) if v else (f"Unk_{i:03X}()", [])
+            out.append((n, i, call))
+    return sorted(out)
+
+
+def test_every_override_lands_where_the_table_says(have_headers):
+    """Each override, called through the class that declares it again, reads the same slot: the
+    `override` specifier lets no declaration add one."""
+    ovr = _overrides()
+    assert len(ovr) == 1001
+    src = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"]
+    src += [f'extern "C" void ov_{c}_{s:03X}(sow::{c}* p) {{ p->{call}; }}' for c, s, call in ovr]
+    ok, asm = compile_asm(INCLUDE, "\n".join(src) + "\n")
+    assert ok, asm[-3000:]
+    reads = _table_reads(asm)
+    wrong = {f"{c} slot 0x{s:X}": reads.get(f"ov_{c}_{s:03X}") for c, s, _call_ in ovr
+             if reads.get(f"ov_{c}_{s:03X}") != [s * 8]}
+    assert not wrong, wrong
+
+
+def test_control_an_override_with_other_parameters_fails(have_headers, tmp_path):
+    """An override whose parameters differ would be a new slot: `override` refuses it (C3668)."""
+    inc = str(tmp_path / "include")
+    shutil.copytree(INCLUDE, inc)
+    _edit(os.path.join(inc, "sow", "classes", "NPC.hpp"), r"bool GetVisible\(\) override;",
+          "bool GetVisible(int nArg1) override;")
+    ok, out = check_umbrella(inc)
+    assert not ok and "C3668" in out
+
+
+def test_the_destructor_is_slot_0(have_headers):
+    """Slot 0 is the destructor: an explicit destructor call reads byte 0 of the table, with flags
+    0 in edx, as the engine's ClassDef destructor does; `delete` on an engine object does not
+    compile (the destructor is protected)."""
+    src = ('#include "sow/sow.hpp"\n'
+           "struct Probe : sow::GameBase { void kill() { this->~Probe(); } };\n"
+           'extern "C" void kill_probe(Probe* p) { p->kill(); }\n')
+    ok, asm = compile_asm(INCLUDE, src)
+    assert ok, asm[-3000:]
+    body = dict(re.findall(r"^(\w+)\s+PROC\b.*?\n(.*?)^\1\s+ENDP", asm, re.M | re.S))["kill_probe"]
+    assert _table_reads(asm)["kill_probe"] == [0] and re.search(r"xor\s+edx, edx", body)
+    ok, out = compile_check(INCLUDE, '#include "sow/sow.hpp"\nvoid f(sow::GameBase* p) { delete p; }\n'
+                                     "int main() { return 0; }\n")
+    assert not ok and "C2248" in out
 
 
 def test_msvc_groups_overloaded_virtuals():
@@ -216,3 +385,36 @@ def test_synthetic_control_shifted_member_fails(tmp_path):
     _edit(os.path.join(inc, "sow", "classes", "Leaf.hpp"), r"_pad_0020\[0x4\]", "_pad_0020[0x8]")
     ok, out = compile_check(inc, '#include "sow/sow.hpp"\nint main() { return 0; }\n')
     assert not ok and "Leaf::m_vPos" in out
+
+
+def test_synthetic_destructor_and_overrides(tmp_path):
+    """A root whose table proves its destructor declares it at slot 0; a leaf whose table holds
+    other functions in slots 0 and 2 declares its destructor and slot 2 again, with the slot's
+    proven signature; the compiled calls read slots 2 and 3, and the destructor slot 0."""
+    def cls(name, parent, children, size, slots):
+        return {"name": name, "parent": parent, "children": children, "size": size, "flags": 1, "abstract": False,
+                "unknown30": 8, "vtable": {"status": "resolved", "slots": slots,
+                                           "destructor": {"frees": hex(size), "delete": "0x99"}}}
+    classes = {"Root": cls("Root", None, ["Leaf"], 0x20, ["0x10", "0x11", "0x12"]),
+               "Leaf": cls("Leaf", "Root", [], 0x40, ["0x20", "0x11", "0x22", "0x23"])}
+    jump = {"name": "Jump", "ret": "bool", "params": [("float", "fArg1")], "status": "proven", "reasons": []}
+    inc = str(tmp_path / "include")
+    stats = emit(inc, classes, ["Root", "Leaf"], {"Root": 3, "Leaf": 4}, {},
+                 slot_names={("Root", 2): {"name": "Jump", "evidence": ["Root:Jump"]}}, sigs={("Root", 2): jump})
+    assert (stats["destructors"], stats["overrides"], stats["signatures"]) == (2, 1, {"proven": 1, "result": 0,
+                                                                                      "unproven": 0})
+    with open(os.path.join(inc, "sow", "classes", "Leaf.hpp"), encoding="utf-8") as f:
+        leaf = f.read()
+    assert "    ~Leaf() override;" in leaf and "    bool Jump(float fArg1) override;  // slot 0x2, declared on Root" \
+        in leaf and "SOW_UNKNOWN_SLOT virtual void Unk_003();" in leaf
+    with open(os.path.join(inc, "sow", "classes", "Root.hpp"), encoding="utf-8") as f:
+        assert "    virtual ~Root();" in f.read()
+    src = ('#include "sow/sow.hpp"\n#pragma warning(disable: 4996)\n'
+           'extern "C" bool jump(sow::Leaf* p) { return p->Jump(2.0f); }\n'
+           'extern "C" void three(sow::Leaf* p) { p->Unk_003(); }\n'
+           "struct Probe : sow::Leaf { void kill() { this->~Probe(); } };\n"
+           'extern "C" void kill_probe(Probe* p) { p->kill(); }\n')
+    ok, asm = compile_asm(inc, src)
+    assert ok, asm[-3000:]
+    reads = _table_reads(asm)
+    assert (reads["jump"], reads["three"], reads["kill_probe"]) == ([16], [24], [0])

@@ -55,3 +55,30 @@ def test_compare_catches_slot_counts_and_missing_classes():
     del b["classes"][1]
     r = compare(_cat("x"), b)
     assert not r["agree"] and r["only_a"] == ["B"]
+
+
+def test_compare_catches_destructors_and_overrides():
+    def cat(name, leaf_slot0="0x20", dtor=True):
+        c = _cat(name)
+        c["classes"][0]["vtable"] = {"slot_count": 2, "status": "resolved", "slots": ["0x10", "0x11"],
+                                     "destructor": {"frees": "0x20"}}
+        c["classes"][1]["vtable"] = {"slot_count": 3, "status": "resolved", "slots": [leaf_slot0, "0x11", "0x22"],
+                                     "destructor": {"frees": "0x40"} if dtor else None}
+        return c
+    assert compare(cat("x"), cat("y"))["agree"]
+    r = compare(cat("x"), cat("y", leaf_slot0="0x10"))           # B keeps A's slot 0 on one build
+    assert not r["agree"] and r["mismatches"]["overrides"] == ["B"]
+    r = compare(cat("x"), cat("y", dtor=False))
+    assert not r["agree"] and r["mismatches"]["destructor"] == ["B"]
+
+
+def test_compare_catches_a_signature():
+    """Each build's own data proves the named slots' signatures; a change on one shows."""
+    from sdkgen.__main__ import _catalogs, signatures_differ
+    cats = _catalogs()
+    assert signatures_differ(cats, "gog-1.21", "steam-1.21") == {"compared": 56, "differ": []}
+    gog = copy.deepcopy(cats["gog-1.21"])
+    row, = [r for r in gog["arguments"]["bindings"] if (r["class"], r["member"]) == ("GameBase", "GetVisible")]
+    row["returns"][0]["c_type"] = "int32"
+    assert signatures_differ(dict(cats, **{"gog-1.21": gog}), "gog-1.21", "steam-1.21")["differ"] == \
+        ["BaseClass slot 0x19"]

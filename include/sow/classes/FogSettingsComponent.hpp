@@ -11,7 +11,15 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0x2000
 //   parent: AtmosphereComponent; 35 virtual slots
 class FogSettingsComponent : public AtmosphereComponent {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~FogSettingsComponent() override;
+
 public:
+    // overrides: FogSettingsComponent's table holds its own function in these slots, against AtmosphereComponent's
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+
 };
 static_assert(sizeof(FogSettingsComponent) == 0x120, "FogSettingsComponent size");
 

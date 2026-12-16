@@ -17,10 +17,12 @@ from . import __version__
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
+from .destructor import DestructorReader
 from .guard import checked_output
 from .arguments import compare_arguments, read_arguments, report_lines as arguments_md
 from .luahelpers import classify_helpers, compare_by_handler
 from .pe import PEImage
+from .signatures import overrides
 from .vtables import read_vtables
 
 
@@ -78,9 +80,11 @@ def scan_build(build: str, exe: str) -> Dict:
     pe = PEImage(exe)
     table = ClassTable(pe).scan()
     vts = read_vtables(table)
+    dr = DestructorReader(pe)
     classes = []
     for rec in table.topo():
         v = vts[rec.name]
+        dtor = dr.destructor_of(v.slots[0], rec.size) if v.status == "resolved" and v.slots else None
         classes.append({
             "name": rec.name,
             "parent": rec.parent,
@@ -101,6 +105,8 @@ def scan_build(build: str, exe: str) -> Dict:
                 "end_reason": v.end_reason or None,
                 "ctor_path": [_hex(p) for p in v.ctor_path],
                 "slots": [_hex(s) for s in v.slots],
+                # slot 0: the scalar deleting destructor, freeing exactly this class's size
+                "destructor": {"frees": _hex(dtor["frees"]), "delete": _hex(dtor["delete"])} if dtor else None,
             },
         })
     st = collections.Counter(c["vtable"]["status"] for c in classes)
@@ -228,6 +234,12 @@ def report_md(cat: Dict) -> str:
         f"| Vtables by status | {', '.join(f'{k} {v}' for k, v in sorted(s['vtables'].items()))} |",
         f"| Table ends | {', '.join(f'{k} {v}' for k, v in sorted(s['vtable_end_reasons'].items()))} |",
         f"| Child table shorter than its parent's | {len(viol)} |",
+        f"| Slot 0 a deleting destructor that frees its class's size | "
+        f"{sum(1 for c in cat['classes'] if c['vtable'].get('destructor'))} of "
+        f"{sum(1 for c in cat['classes'] if c['vtable']['status'] == 'resolved')} tables |",
+        f"| Overrides (a slot holding another function than the nearest ancestor's table) | "
+        f"{sum(len(v) for v in overrides({c['name']: c for c in cat['classes']}).values())} in "
+        f"{len(overrides({c['name']: c for c in cat['classes']}))} classes |",
         "",
         "## Concrete classes with no table read",
         "",
@@ -363,8 +375,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     cb = {c["name"]: c for c in b["classes"]}
     both = sorted(set(ca) & set(cb))
     fields = ("parent", "size", "flags", "abstract", "n_props", "unknown30")
-    mism: Dict[str, List[str]] = {f: [] for f in fields + ("slot_count",)}
+    mism: Dict[str, List[str]] = {f: [] for f in fields + ("slot_count", "destructor", "overrides")}
     slot_pairs = 0
+    oa, ob = overrides(ca), overrides(cb)
     for n in both:
         for f in fields:
             if ca[n][f] != cb[n][f]:
@@ -374,6 +387,10 @@ def compare(a: Dict, b: Dict) -> Dict:
             slot_pairs += 1
             if sa != sb:
                 mism["slot_count"].append(n)
+            if bool(ca[n]["vtable"].get("destructor")) != bool(cb[n]["vtable"].get("destructor")):
+                mism["destructor"].append(n)
+            if oa.get(n) != ob.get(n):
+                mism["overrides"].append(n)
     out = {
         "a": a["build"]["name"], "b": b["build"]["name"],
         "only_a": sorted(set(ca) - set(cb)), "only_b": sorted(set(cb) - set(ca)),
@@ -405,7 +422,7 @@ def compare_md(r: Dict) -> str:
              f"| Only in {r['a']} | {len(r['only_a'])} {', '.join(r['only_a'][:10])} |",
              f"| Only in {r['b']} | {len(r['only_b'])} {', '.join(r['only_b'][:10])} |"]
     for k, v in r["mismatches"].items():
-        denom = r["slot_pairs"] if k == "slot_count" else r["both"]
+        denom = r["slot_pairs"] if k in ("slot_count", "destructor", "overrides") else r["both"]
         lines.append(f"| {k} differs | {len(v)} of {denom} {', '.join(v[:10])} |")
     rb = r.get("bindings")
     if rb:
@@ -425,5 +442,9 @@ def compare_md(r: Dict) -> str:
                   f"{len(ra['differ'])} of {ra['bindings']} {', '.join(ra['differ'][:8])} |",
                   f"| Globals called through, resolved alike (status, slots, size, stores) | "
                   f"{'yes' if ra['globals_agree'] else 'no'} |"]
+    rs = r.get("signatures")
+    if rs:
+        lines += [f"| Named slots whose signature differs (return type, parameters, status) | "
+                  f"{len(rs['differ'])} of {rs['compared']} {', '.join(rs['differ'][:8])} |"]
     lines += ["", f"Overall: {'AGREE' if r['agree'] else 'DISAGREE'}", ""]
     return "\n".join(lines)

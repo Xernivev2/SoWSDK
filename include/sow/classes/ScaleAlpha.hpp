@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class ScaleAlpha : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x160 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~ScaleAlpha() override;
+
 public:
+    // overrides: ScaleAlpha's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x148 r:i32/w:i32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     // +0x14C r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     // +0x150 r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine

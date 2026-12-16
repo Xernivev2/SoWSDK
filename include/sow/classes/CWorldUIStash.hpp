@@ -11,7 +11,25 @@ namespace sow {
 //   size 0x218 (536 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldUIInteractable; 75 virtual slots
 class CWorldUIStash : public WorldUIInteractable {
+protected:
+    // slot 0x0: its own destructor (it frees 0x218 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CWorldUIStash() override;
+
 public:
+    // overrides: CWorldUIStash's table holds its own function in these slots, against WorldUIInteractable's
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_028() override;  // slot 0x28, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_043() override;  // slot 0x43, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_044() override;  // slot 0x44, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_045() override;  // slot 0x45, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
+    SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
+
     uint8 _pad_01D0[0x48];
 };
 static_assert(sizeof(CWorldUIStash) == 0x218, "CWorldUIStash size");

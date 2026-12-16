@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x140 (320 bytes), concrete, ClassDef flags 0x2060
 //   parent: GameBase; 35 virtual slots
 class Group : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x140 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~Group() override;
+
 public:
+    // overrides: Group's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // +0x120 ptr/r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)
     // +0x128 r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)
     uint8 _pad_0120[0x20];

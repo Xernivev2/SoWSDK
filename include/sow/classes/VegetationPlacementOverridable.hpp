@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x0
 //   parent: VegetationPlacement; 35 virtual slots
 class VegetationPlacementOverridable : public VegetationPlacement {
+protected:
+    // slot 0x0: its own destructor (it frees 0x130 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~VegetationPlacementOverridable() override;
+
 public:
     uint8 _pad_0120[0x10];
 };

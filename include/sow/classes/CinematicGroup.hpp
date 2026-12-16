@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0xA042
 //   parent: CinematicObject; 35 virtual slots
 class CinematicGroup : public CinematicObject {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CinematicGroup() override;
+
 public:
 };
 static_assert(sizeof(CinematicGroup) == 0x120, "CinematicGroup size");

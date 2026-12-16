@@ -11,7 +11,20 @@ namespace sow {
 //   size 0x250 (592 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicEffectBase; 42 virtual slots
 class CClientCinematicEffectSeq : public CClientCinematicEffectBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x250 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CClientCinematicEffectSeq() override;
+
 public:
+    // overrides: CClientCinematicEffectSeq's table holds its own function in these slots, against CClientCinematicMovementBase's; CClientCinematicEffectBase's table is not read, so some may be its
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicMovementBase
+
     // slots 0x27..0x29: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_027();
     SOW_UNKNOWN_SLOT virtual void Unk_028();

@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x188 (392 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 38 virtual slots
 class ConstraintBase : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x188 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~ConstraintBase() override;
+
 public:
+    // overrides: ConstraintBase's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
+
     // slots 0x23..0x25: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();  // called by Lua ConstraintBase:Reset
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // called by Lua ConstraintBase:Reset

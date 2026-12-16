@@ -11,7 +11,16 @@ namespace sow {
 //   size 0x340 (832 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
 class CComplexAnimVisualization : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x340 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CComplexAnimVisualization() override;
+
 public:
+    // overrides: CComplexAnimVisualization's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     uint8 _pad_0120[0x220];
 };
 static_assert(sizeof(CComplexAnimVisualization) == 0x340, "CComplexAnimVisualization size");

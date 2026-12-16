@@ -11,6 +11,11 @@ namespace sow {
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0xE3
 //   parent: BaseLayerClass; 32 virtual slots
 class Layer : public BaseLayerClass {
+protected:
+    // slot 0x0: its own destructor (it frees 0xE8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~Layer() override;
+
 public:
 };
 static_assert(sizeof(Layer) == 0xE8, "Layer size");

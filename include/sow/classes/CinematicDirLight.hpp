@@ -11,6 +11,11 @@ namespace sow {
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0xA002
 //   parent: CinematicLightBase; 35 virtual slots
 class CinematicDirLight : public CinematicLightBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x120 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~CinematicDirLight() override;
+
 public:
 };
 static_assert(sizeof(CinematicDirLight) == 0x120, "CinematicDirLight size");

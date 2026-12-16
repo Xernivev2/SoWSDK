@@ -101,12 +101,21 @@ from .flowgraph import FlowGraph
 from .globalobj import GlobalObjects
 from .vtables import _norm, mnemonic
 
+PARAMETERS = ("rdx", "r8", "r9", "xmm1", "xmm2", "xmm3")   # positions 2 to 4 after `this`
 POPPERS = ("fetch", "cast", "unlisted", "unclassified")
-MAX_INSNS = 8000
+MAX_INSNS = 16000        # a walk budget: paths that write other parameter registers are walked apart
 MAX_DEPTH = 3
 MAX_ARRIVALS = 8         # paths kept per place and stack, to find what a branch chose
 MAX_PATH = 6             # loads a global's path follows
 AREA_SPAN = 0x400        # at most this far does a frame area passed by address reach
+
+
+def entry_state(nargs: int) -> Dict:
+    """A handler's state at entry: the Lua state in rcx, its arguments on the stack, and every
+    parameter register written (the caller may have left anything in it, as far as is known)."""
+    st: Dict = {("live", r): 8 if r in INT else 16 for r in PARAMETERS}
+    st.update({"rcx": L_STATE, "_stk": tuple(range(1, nargs + 1))})
+    return st
 
 
 class Res:
@@ -366,11 +375,48 @@ class ArgFlow(Values, Callees):
                               "set": st.get(("gen", key)) == gen}
         return out
 
+    def mark_written(self, insn, st):
+        """A parameter register, or a frame slot, written here holds what the code put there until a
+        call changes it (roadmap 1.5): the bytes written are kept, for the width a call passes."""
+        ops = insn.operands
+        if ops and ops[0].type == X86_OP_MEM and mnemonic(insn) not in COMPARE + ("push", "pop"):
+            k = self.frame_key(insn, ops[0], st)
+            if k is not None:
+                st[("live", k)] = ops[0].size
+        try:
+            _rd, wr = insn.regs_access()
+        except Exception:  # noqa: BLE001
+            return
+        for w in wr:
+            name = insn.reg_name(w)
+            n = _norm(name)
+            if n in PARAMETERS:
+                st[("live", n)] = reg_size(name)
+
+    def live_at(self, insn, st, p) -> List[Dict]:
+        """At a call through a table: the parameter registers written since the last call that
+        changes them, other than the arguments it is passed and the register the call goes
+        through. Only they can carry a parameter besides the arguments."""
+        ops = insn.operands
+        through = _norm(insn.reg_name(ops[0].mem.base)) if ops and ops[0].type == X86_OP_MEM and ops[0].mem.base \
+            else None
+        passed = {v.get("reg") for v in p.values()}
+        out = [{"via": r, "position": PARAMETERS.index(r) % 3 + 2, "width": st[("live", r)], "value": st.get(r)}
+               for r in PARAMETERS if ("live", r) in st and r != through and r not in passed]
+        rsp = st.get("_rsp", 0)
+        for key in sorted(k[1] for k in st if isinstance(k, tuple) and k[0] == "live" and isinstance(k[1], tuple)):
+            d = key[1] - rsp                            # a stack parameter: [rsp + 0x20 + 8 (n - 5)]
+            if d >= 0x20 and (d - 0x20) % 8 == 0 and (d - 0x20) // 8 + 5 not in p:
+                out.append({"via": f"[rsp+{d:#x}]", "position": (d - 0x20) // 8 + 5,
+                            "width": st[("live", key)], "value": st.get(key)})
+        return out
+
     def note_use(self, res, v, a, m, insn, how):
         res.uses.setdefault(v[1], (how, f"{a:#x} {m} {insn.op_str}"))
 
     def step(self, insn, m, ops, st, res):
         a = insn.address - self.base
+        self.mark_written(insn, st)
         if m in ("cmp", "test", "sub", "add", "neg"):
             self.flags(insn, m, ops, st)
         elif sets_flags(m):
@@ -650,7 +696,8 @@ class ArgFlow(Values, Callees):
             start, st = work.pop()
             key = (start, st.get("_stk"),
                    tuple(sorted((str(k2), v[1]) for k2, v in st.items() if is_arg(v))))
-            held = tuple(sorted((r, st[r]) for r in REGISTERS if is_ret(st.get(r)) and st[r][1][0] not in FIELDS))
+            held = tuple(sorted((r, st[r]) for r in REGISTERS if is_ret(st.get(r)) and st[r][1][0] not in FIELDS)) + \
+                tuple(sorted(str(k[1]) for k in st if isinstance(k, tuple) and k[0] == "live"))   # what is written
             if key in seen:
                 if any(self.join(old, st, start, work) for old in seen[key]):
                     continue
@@ -980,6 +1027,8 @@ class ArgFlow(Values, Callees):
                 res.flows.append({"site": f"{a:#x}", "target": target,
                                   "rcx": "self" if st.get("rcx") == SELF else "L" if st.get("rcx") == L_STATE else None,
                                   "params": p})
+                if target[0] == "slot":                 # what else the call may pass (roadmap 1.5)
+                    res.flows[-1]["live"] = self.live_at(insn, st, p)
             # what a call computes from one argument carries it: a direct call's result, and one
             # through a table (an inlined fetch asks the userdata's object for the game object)
             derived = sorted({v["arg"] for v in p.values()})
@@ -994,6 +1043,9 @@ class ArgFlow(Values, Callees):
         st.pop("rax", None)
         for reg in VOLATILE if t is None else self.clobbers(t):
             st.pop(reg, None)                           # what the callee may change is not kept
+            st.pop(("live", reg), None)
+        for k in [k for k in st if isinstance(k, tuple) and k[0] == "live" and isinstance(k[1], tuple)]:
+            del st[k]                                   # a callee owns its stack parameters
         writes_xmm0 = t is None or not self.keeps_xmm0(t)
         if writes_xmm0:
             st.pop("xmm0", None)
@@ -1144,7 +1196,7 @@ class ArgFlow(Values, Callees):
         nargs = b.args
         if nargs is None:
             return {"lua_args": None, "args": {}, "lost": ["the argument count is unknown"]}
-        finals = self.walk(b, b.handler, {"rcx": L_STATE, "_stk": tuple(range(1, nargs + 1))},
+        finals = self.walk(b, b.handler, entry_state(nargs),
                            self.self_site(b), 0, res)
         # how far each return leaves the top from where it came in (None: a stack the walk lost)
         moved = None if None in finals else sorted({len(f) - nargs for f in finals})

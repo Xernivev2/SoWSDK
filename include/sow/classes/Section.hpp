@@ -11,6 +11,11 @@ namespace sow {
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x10E2
 //   parent: Layer; 32 virtual slots
 class Section : public Layer {
+protected:
+    // slot 0x0: its own destructor (it frees 0xE8 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~Section() override;
+
 public:
 };
 static_assert(sizeof(Section) == 0xE8, "Section size");

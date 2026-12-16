@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x258 (600 bytes), concrete, ClassDef flags 0x1
 //   parent: EffectPreviewer; 37 virtual slots
 class HostEffectPreviewer : public EffectPreviewer {
+protected:
+    // slot 0x0: its own destructor (it frees 0x258 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~HostEffectPreviewer() override;
+
 public:
+    // overrides: HostEffectPreviewer's table holds its own function in these slots, against EffectPreviewer's
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+
     uint8 _pad_0128[0x130];
 };
 static_assert(sizeof(HostEffectPreviewer) == 0x258, "HostEffectPreviewer size");

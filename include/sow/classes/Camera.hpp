@@ -11,7 +11,17 @@ namespace sow {
 //   size 0x280 (640 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
 class Camera : public GameBase {
+protected:
+    // slot 0x0: its own destructor (it frees 0x280 bytes).
+    // The engine makes and destroys its objects, so `delete` on one does not compile.
+    ~Camera() override;
+
 public:
+    // overrides: Camera's table holds its own function in these slots, against GameBase's
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
     // +0x130 r:i32/w:f32: Lua Camera:EaseToFOV, Camera:SnapToFOV
     // +0x134 w:f32/w:i32: Lua Camera:EaseToFOV, Camera:SnapToFOV
     uint8 _pad_0120[0x18];
