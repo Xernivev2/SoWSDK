@@ -511,7 +511,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   walk keeps a volatile register across a call only where the callee leaves it (see 1.3's
   correction). 69 mutants for this item, all killed.
 
-### 1.5 Emit signatures and overrides (DONE 2026-12-15)
+### 1.5 Emit signatures and overrides (DONE 2026-12-15, `f69fc86`)
 
 - **Method:**
   - Overrides: a class overrides slot i when its table holds a different function there from its
