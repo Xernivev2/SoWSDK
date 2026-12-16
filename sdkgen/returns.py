@@ -29,7 +29,9 @@ value. A member's width is the one it is read from memory at.
 - bool: otherwise, one byte used as a truth value: tested at one byte (`test al, al`), or pushed
   as a Lua boolean. MSVC returns and tests a bool so; a uint8 used only as a truth value would
   read the same, so the type says what the uses are, which is what a caller relies on;
-- float / double: read from xmm0 four / eight bytes wide (`movss` / `movsd`), or converted from it;
+- float / double: read from xmm0 four / eight bytes wide (`movss` / `movsd`), or converted from it
+  (the first conversion each use makes says which); an integer moved into an xmm register (`movd`)
+  and converted as one (`cvtdq2ps`) is an int32;
 - BaseClass* (or the push helper's C type): pushed by an object push. The script class the push
   names is only a use: the push checks the class itself and pushes the class's None on a mismatch;
 - const char*: pushed as a string; void*: pushed as a record or a list.
@@ -40,7 +42,7 @@ from __future__ import annotations
 import collections
 from typing import Dict, List, Optional, Tuple
 
-from .argvalues import CONV, FIELDS, is_ret, target_json, through_json
+from .argvalues import CONV, FIELDS, carried, is_ret, target_json, through_json
 
 WIDE = 16                                           # an xmm register read whole: no width proven
 
@@ -97,7 +99,10 @@ def results_json(results: Optional[List[List[Dict]]], names: Dict[int, str]) -> 
 
 def _use(how) -> object:
     if isinstance(how, tuple) and how[0] == "passed":
-        return {"passed": target_json(how[1]), "position": how[2]}
+        out = {"passed": target_json(how[1]), "position": how[2]}
+        if len(how) > 3 and how[3]:
+            out["forwarded"] = True                 # the callee only hands it to a call through a pointer
+        return out
     return how
 
 
@@ -110,8 +115,7 @@ def returns_json(results: Optional[List[List[Dict]]], ret_uses: Dict, names: Dic
     for recs in results or []:
         for rec in recs:
             v = rec.get("value")
-            if v and v[0] == "arg" and v[5] and isinstance(v[5][-1], tuple):
-                v = ("ret", v[5][-1], "rax", v[3], v[4])   # a call's result that carries one argument
+            v = carried(v) or v                         # a call's result that carries one argument
             if not is_ret(v):
                 continue
             pj = push_json(rec, names)
@@ -168,12 +172,16 @@ def c_type(reg: str, evidence: List[Tuple], read: Optional[int] = None) -> Optio
     widths = [w for _u, w, _c, _p in proving if w is not None and w < WIDE]
     width = read if read is not None else min(widths) if widths else None
     conv = {c for _u, _w, cv, _p in proving for c in cv}
+    # what each use converts first says what the value was (cvttss2si after cvtss2sd reads a double)
+    firsts = {next((c for c in cv if c in TYPED), None) for _u, _w, cv, _p in proving} - {None}
     uses = [u for u, *_ in proving]
     pushes = [p for *_, p in proving if p]
     if reg in ("xmm0", "xmm"):
-        if {"d2f", "d2i"} & conv or width == 8:
+        if "i2f" in firsts:                         # an integer moved in (movd), then converted
+            return f"int{width * 8}" if firsts == {"i2f"} and width in (4, 8) else None
+        if {"d2f", "d2i"} & firsts or width == 8:
             return "double"
-        if {"f2d", "f2i"} & conv or width == 4:
+        if {"f2d", "f2i"} & firsts or width == 4:
             return "float"
         return None
     if "i2f" in conv:
@@ -222,6 +230,8 @@ def control(rows: List[Dict]) -> Dict:
 
 
 def _call_neutral(c: Dict) -> Tuple:
+    if c["kind"] == "output":                       # the call, the register given the area, the offset
+        return ("output", _call_neutral(c["call"]), c["via"], c["offset"])
     o = c.get("owner")
     owner = (o["of"], o.get("offset"), o.get("arg"), tuple(o.get("path", ()))) if isinstance(o, dict) else o
     return (c["kind"], c.get("slot"), owner, c.get("function") is not None if c["kind"] == "table" else None)
@@ -261,7 +271,7 @@ def _field_neutral(f: Dict) -> Tuple:
 
 def _use_neutral(u) -> object:
     if isinstance(u, dict) and "passed" in u:
-        return ("passed", _call_neutral(u["passed"]), u["position"])
+        return ("passed", _call_neutral(u["passed"]), u["position"], u.get("forwarded", False))
     return u
 
 

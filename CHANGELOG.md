@@ -150,6 +150,18 @@ Checks and tooling:
   Found on the way: the chains of 8 classes store the table of a class that is not their
   ClassDef ancestor, so their C++ line is not their ClassDef line (roadmap 3.9). 21 new mutants:
   246 in all.
+- Roadmap 1.4's limits on strings, floats, frame areas and passed values are closed.
+  `lua_pushlstring` is recognized by its shape, so a string's text is its value (GameBase:GetName
+  pushes `0x1152388`'s name, its first proven `const char*`; ParticleSurface:Cast and Serialize
+  push "ParticleSurface"). A direct call's float result computed from one argument carries it in
+  `xmm0`, as `rax` already did (Math:Ceiling). A frame area a call is given the address of holds
+  what the call left there until the handler stores there itself: `{"kind": "output"}` in
+  `arguments.json` (Faction:DEBUG_GetFactionBundleCountX pushes `0x4B3B24`'s `int32`). A
+  parameter or result a callee only hands to a call through a pointer is marked `forwarded`.
+  Corrections on the way: a call's result that carries an argument counts as a use of that result
+  (306 more calls in `returns`: 1,161, 635 with a C type); a call through a global's table names
+  its function on every path; the first conversion a use makes says what the value was. 31 new
+  mutants: 277 in all.
 
 ## 0.1.0 (2026-12-14)
 

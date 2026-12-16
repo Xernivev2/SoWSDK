@@ -18,7 +18,7 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Lua script methods decoded | 1,573 handlers in 142 script classes |
 | Lua helpers classified | all 50 that 5 or more handlers call: what each fetches or pushes and how far it moves the Lua stack, with the Lua type and the C value (type and register) of every fetch and push |
 | Lua arguments traced | all 3,254 arguments of the 1,573 handlers, to the call parameter, slot, field or result each reaches; none lost |
-| Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type and the value each pushes; the C type of each call result and member a handler uses, where its uses prove one (507 of 855 calls, 25 of 39 members) |
+| Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type and the value each pushes (known on every path for 614: a call's result, what a call left in a frame area it was given, a member, an argument, a constant); the C type of each call result and member a handler uses, where its uses prove one (635 of 1,161 calls, 25 of 39 members) |
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot; each receives every argument of its method |
 | Virtual signatures | the 56 named slots: 13 proven whole, 41 with proven parameters (return type unproven), 2 unproven; every slot a class is proven to override declared with `override` (1,071; the 286 slots no table decides, under abstract classes whose table no constructor or destructor stores, listed in each header), and slot 0 as the destructor of every class (proven on all 434 tables read) |
 | Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs |

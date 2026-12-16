@@ -18,7 +18,8 @@ THE WALK. Every path of the handler, with:
   returns, the conversions on the way (cvttss2si, cvtss2sd ...), the width of the last move and
   the calls it went through. It is kept through pointer arithmetic, through arithmetic with
   itself or a constant (`mulss xmm7, xmm7`; the operation is recorded), through a setcc after a
-  test of it, and through what a call computes from it alone (in rax).
+  test of it, and through what a call computes from it alone (in rax; a direct call's also in
+  xmm0, when it writes xmm0: ceilf's float is the argument rounded).
 - a call's result: rax, and xmm0 unless the callee leaves it as it came in, hold what the call
   returned ("ret"); a member read is a value the same way. Each is followed like an argument (the
   narrowest width read, the conversions, `movzx` / `movsx`, setcc after a test of it, MSVC's
@@ -94,8 +95,8 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 from . import luahelpers as lh
 from .argcallees import Callees
 from .argvalues import (COMPARE, CONV, CONV_READS, FIELDS, FLT, INT, KEEP_ONE, KEEP_OPS, MOVES, REGISTERS, SELF,
-                        TOP, VOLATILE, VT, ZEROING, Values, converted, is_arg, is_ret, narrow, reg_size, sets_flags,
-                        signed32, widened)
+                        TOP, VOLATILE, VT, ZEROING, Values, carried, converted, is_arg, is_ret, narrow, reg_size,
+                        sets_flags, signed32, widened)
 from .bindings import L_STATE
 from .flowgraph import FlowGraph
 from .globalobj import GlobalObjects
@@ -144,6 +145,7 @@ class ArgFlow(Values, Callees):
         self._uses_l = {}
         self._xmm0 = {}
         self._reads = {}
+        self._fwd = {}
         self._clobbers = {}
         self.classes = {c["name"]: c for c in classes}
         self.go = GlobalObjects(reader)                 # the objects global pointers hold
@@ -153,11 +155,12 @@ class ArgFlow(Values, Callees):
         """The stack a callee given the Lua state leaves when luastack cannot say: walked here with
         the caller's Lua state and self (so a call through self's table reads its implementations),
         for the stack alone (what it finds stays out). None unless every return leaves one stack and
-        no argument is taken."""
+        no argument is taken. The caller's other registers go in too: what the callee pushes from
+        them is the caller's value (ParticleSurface:Cast's callee pushes the string it is given)."""
         if depth >= MAX_DEPTH:
             return None
         scratch = Res()
-        st0 = {r: v for r, v in st.items() if r in INT and v in (L_STATE, SELF)}
+        st0 = {r: st[r] for r in INT + FLT if r in st}
         st0["_stk"] = stk
         got = self.walk(b, t, st0, None, depth + 1, scratch)
         out = self.one_stack(got) if not scratch.lost else None
@@ -449,6 +452,7 @@ class ArgFlow(Values, Callees):
             dst, src = ops
             k = self.frame_key(insn, dst, st)
             if k is not None and m in MOVES:
+                st[("wrote", k[1])] = st.get("_gen", 0)  # the frame there holds what is stored now
                 v = st.get(_norm(insn.reg_name(src.reg))) if src.type == X86_OP_REG else None
                 if is_arg(v):
                     self.put(st, k, ("arg", v[1], v[2], v[3], dst.size, v[5]))
@@ -473,6 +477,9 @@ class ArgFlow(Values, Callees):
                     return
                 if ks is not None and m in MOVES:
                     v = st.get(ks) or self.buffer_value(ks, st)
+                    out = self.output_of(ks, st) if v is None else None
+                    if out is not None:                 # what a call left there (roadmap 1.4)
+                        v = ("ret", out, "xmm" if d.startswith("xmm") else "mem", (), src.size)
                     if is_arg(v):
                         self.put(st, d, ("arg", v[1], v[2], v[3], dst.size, v[5]))
                     elif is_ret(v):
@@ -644,7 +651,8 @@ class ArgFlow(Values, Callees):
             v = st.get(_norm(insn.reg_name(x)))
             if is_arg(v):
                 self.note_use(res, v, a, m, insn, how)
-            elif is_ret(v):
+                v = carried(v)                          # and a use of the call's result it carries
+            if is_ret(v):
                 res.ret_uses[(v[1], v[2])].add((how, narrow(v, reg_size(insn.reg_name(x)))[4], v[3]))
         for x in ops:
             # the handler reading an argument's slot itself (its tag at +0, its value at +8)
@@ -872,6 +880,9 @@ class ArgFlow(Values, Callees):
         res.flows.append({"site": f"{a:#x}", "target": target, "rcx": None,
                           "params": {0: {"via": m, "arg": v[1], "c_type": v[2], "conv": list(v[3]),
                                          "width": ops[0].size, "through": list(v[5])}}})
+        r = carried(v)                                  # a call's result carrying it is stored too
+        if r is not None:
+            res.ret_uses[(r[1], r[2])].add(("stored", narrow(r, ops[0].size)[4], r[3]))
         return True
 
     def call(self, b, fn, insn, a, t, tail, st, stk, me, depth, res):
@@ -998,21 +1009,25 @@ class ArgFlow(Values, Callees):
             elif ops:
                 target = ("indirect", insn.op_str)
             p = self.params(st)
-            if target and target[0] == "table" and p:   # a global is read only for a call that passes arguments
+            if target and target[0] == "table":         # the function there, when the owner resolves:
+                # on every path alike (a call site's target does not hang on what a path left in a
+                # parameter register)
                 target = target[:3] + (self.table_impl(target[1], target[2]),) + target[4:]
-            got = []
-            if t is not None:
-                got = [self.param_reads(t)]
-            elif target and target[0] == "slot" and b.self_class:
-                got = [self.param_reads(f) for f in self.slot_impls(b.self_class, target[1])]
-            elif target and target[0] == "table" and target[3] is not None:
-                got = [self.param_reads(target[3])]
+            fns = [t] if t is not None else \
+                sorted(self.slot_impls(b.self_class, target[1])) if target and target[0] == "slot" and b.self_class else \
+                [target[3]] if target and target[0] == "table" and target[3] is not None else []
+            got = [self.param_reads(f) for f in fns]
             known = [g for g in got if g is not None]
-            self.passed_results(st, target, got, known, res)
+            # read only by handing it to a call through a pointer, in every callee that reads it
+            fwd = {n for n in set().union(*known)
+                   if all(n in self.forwarded(f) for f, g in zip(fns, got) if g is not None and n in g)}
+            self.passed_results(st, target, got, known, res, fwd)
             for i, v in list(p.items()):
                 n = v["reg"] or v["param"]                # a register by name, a stack parameter by position
                 if any(n in g for g in known):
                     v["read"] = True
+                    if n in fwd:
+                        v["forwarded"] = True           # only a call through a pointer could take it
                 elif got and len(known) == len(got):
                     v["read"] = False
                 else:
@@ -1038,6 +1053,15 @@ class ArgFlow(Values, Callees):
             returned = target if not (t is not None and self.kind(t) == "push") else None
         else:
             returned = None
+        if returned is not None:
+            # a frame area the call is given the address of holds its output from here on (1.4),
+            # to the next frame address the code has taken, at most AREA_SPAN bytes
+            for reg in INT:
+                v = st.get(reg)
+                if v and v[0] == "addr":
+                    end = min([o for (tag, o) in (k3 for k3 in st if isinstance(k3, tuple) and len(k3) == 2
+                                                  and k3[0] == "lea") if o > v[1]] + [v[1] + AREA_SPAN])
+                    st[("out", v[1])] = (returned, reg, end, st.get("_gen", 0) + 1)
         for f in ("_cond", "_key", "_found", "_phi", "_cret", "_slot"):
             st.pop(f, None)                             # a call leaves the flags its own
         st.pop("rax", None)
@@ -1054,8 +1078,11 @@ class ArgFlow(Values, Callees):
                 st["rax"] = ("ret", returned, "rax", (), 8)
             if writes_xmm0 and (result is None or (t is not None and result[0] != "xmm0")):
                 # also beside what a direct call computes from one argument (in rax): a float it
-                # returns (ceilf); a call through a table does so only for the inline fetch's object
-                st["xmm0"] = ("ret", returned, "xmm0", (), 16)
+                # returns (ceilf), which carries the argument as rax does, in the register it is in;
+                # a call through a table does so only for the inline fetch's object
+                k = result[1] if result is not None and is_arg(result[1]) and result[1][5] == (returned,) else None
+                st["xmm0"] = ("arg", k[1], None, (), 16, (("xmm0", returned),)) if k else \
+                    ("ret", returned, "xmm0", (), 16)
         st["_gen"] = st.get("_gen", 0) + 1                # a call: later writes are for later calls
         st.pop("_flags", None)
         if result is not None:
@@ -1136,6 +1163,8 @@ class ArgFlow(Values, Callees):
         name = st.get(_norm(h["class_name"])) if h.get("class_name") else None
         if name and name[0] == "rip":
             out["class"] = self.r.pe.cstr(name[1], 64)
+        if h.get("c_type") == "const char*" and v and v[0] == "rip" and self.r.pe.cstr(v[1], 64):
+            out["names"] = [self.r.pe.cstr(v[1], 64)]     # the text itself, where the image holds it
         return out
 
     def slot_store(self, insn, m, ops, st):
@@ -1175,20 +1204,22 @@ class ArgFlow(Values, Callees):
             slot["width"] = ops[0].size
         st["_slot"] = slot
 
-    def passed_results(self, st, target, got, known, res):
+    def passed_results(self, st, target, got, known, res, fwd=frozenset()):
         """A call's result handed to another call: recorded as a use when the callee reads it, or
-        could (no callee to read, and set for this call)."""
+        could (no callee to read, and set for this call); `fwd`: the registers the callees read only
+        by handing them to a call through a pointer (the use says so)."""
         if target is None:
             return
         gen = st.get("_gen", 0)
         for i, reg in enumerate(INT + FLT):
             v = st.get(reg)
+            v = carried(v) if is_arg(v) else v          # an argument carried by a call's result is one
             if not is_ret(v):
                 continue
             reads = any(reg in g for g in known) or ((not got or len(known) < len(got))
                                                      and st.get(("gen", reg)) == gen)
             if reads:
-                res.ret_uses[(v[1], v[2])].add((("passed", target, i % 4 + 1), v[4], v[3]))
+                res.ret_uses[(v[1], v[2])].add((("passed", target, i % 4 + 1, reg in fwd), v[4], v[3]))
 
     def binding(self, b):
         res = Res()

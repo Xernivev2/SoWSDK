@@ -112,6 +112,17 @@ def test_struct_fetch_through_calls(steam_helpers):
         ("fetch", "void*", "rax", [-1], True)
 
 
+def test_a_string_made_from_the_text_in_rdx(steam_helpers):
+    """lua_pushlstring (0x408300; GameBase:GetName pushes through it) builds its slot on the stack:
+    the tag, 4, at +0 and, at +8, what its one call makes from the caller's rdx (the text) and r8
+    (its length). The text is the value; lua_pushstring (0x4082D8) tests it for null first."""
+    out, _by, hr = steam_helpers
+    lh.warm_up(hr, [int(h["helper"], 16) for h in out["helpers"]])
+    assert _pick(hr.classify(0x408300), "kind", "tag", "lua_type", "c_type", "register") == \
+        ("push", 4, "string", "const char*", "rdx")
+    assert _pick(hr.classify(0x4082D8), "kind", "c_type", "register") == ("push", None, None)
+
+
 def test_argerror_raises(steam_helpers):
     assert steam_helpers[1]["0x1d0aba4"]["kind"] == "raises"
 
@@ -132,6 +143,28 @@ def test_combine_return_paths():
     assert lh.combine({("float", "xmm0"), ("int32", "rax")}) == ("mixed", None)
     assert lh.combine({("zero", "rax")}) == ("zero", "rax")
     assert lh.combine({("none", None)}) == ("none", None)
+
+
+def test_a_string_push_takes_its_text_from_rdx():
+    """A push of one string (tag 4) whose value is what its one call makes from the caller's rdx
+    and r8 pushes the text in rdx; a call given only one of them, a second call, or another tag
+    proves nothing of the value."""
+    hr = lh.HelperReader.__new__(lh.HelperReader)
+    hr.name_tables = set()
+
+    def push(tag, calls, value=("ret", 0x10)):
+        w = lh.Walk()
+        w.tags, w.values = [(0x20, 0, tag)], [(0x28, 0, value)]
+        w.calls = [(0x18, t, False, args) for t, args in calls]
+        out = hr._push(w)
+        return out["c_type"], out["register"]
+    text = {"rcx": ("off", None, 0x1B0), "rdx": ("L",), "r8": ("in", "rdx"), "r9": ("in", "r8")}
+    assert push(4, [(0x10, text)]) == ("const char*", "rdx")
+    assert push(4, [(0x10, {**text, "r9": ("imm", 3)})]) == (None, None)        # the length is not its own
+    assert push(4, [(0x10, {**text, "r8": ("imm", 0)})]) == (None, None)        # nor the text
+    assert push(4, [(0x10, text), (0x30, {})]) == (None, None)                  # two calls
+    assert push(4, [(0x10, text)], ("ret", 0x30)) == (None, None)               # another call's value
+    assert push(5, [(0x10, text)]) == (None, None)                              # a table, not a string
 
 
 def test_c_type_of_each_kind():

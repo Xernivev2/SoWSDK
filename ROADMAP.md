@@ -13,13 +13,13 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,547 handlers determined, 0 off their declared results minus arguments; 1 never returns (item 1.2) |
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
-| Lua results | all 730 results of the 730 handlers that return one, with their Lua type (614; the other 116 read from a Lua table) and value (611); the C type of 507 of the 855 call results and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object) (item 1.4) |
+| Lua results | all 730 results of the 730 handlers that return one, with their Lua type (614; the other 116 read from a Lua table) and value (614); the C type of 635 of the 1,161 call results and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object) (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 38 functions on both builds, held to both exes by a test (item 1.2) |
 | Virtual functions named | 56: 13 signatures proven whole, 41 with proven parameters, 2 unproven; every proven override declared (1,071; the 286 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 252 / 252 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 295 passing (87 read the Steam exe and 12 the GOG exe, so CI skips them); 246 / 246 mutants killed |
+| Tests | 308 passing (91 read the Steam exe and 12 the GOG exe, so CI skips them); 277 / 277 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -481,31 +481,55 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
       four / eight bytes wide or converted; an object push's C type; `void*` for a record or list
       push; `const char*` for a string.
 - **Limits, each with its method:**
-  - 348 calls' results are used without proving a C type. 275 are only tested at four bytes, and
-    253 of those are Lua's own: `lua_type` (through its thunk `0x115F8BC`, 127 handlers) and the
-    table-or-struct predicate `0x564C90` (126), both `int` by `docs/lua-internals.md`. Method:
-    the same rules at the function's other call sites in the exe (any caller that pushes,
-    converts or stores the result proves its type), and the callee's own returns as a lead (a
-    void function that ends in a call leaves that call's `rax`, so they prove nothing alone).
+  - Calls' results used without a proven C type: 348 of 855 when the item was done; 526 of 1,161
+    since the correction below lists every call whose result a handler uses. 275 are only tested
+    at four bytes, and 253 of those are Lua's own: `lua_type` (through its thunk `0x115F8BC`, 127
+    handlers) and the table-or-struct predicate `0x564C90` (126), both `int` by
+    `docs/lua-internals.md`. Method: the same rules at the function's other call sites in the
+    exe (any caller that pushes, converts or stores the result proves its type), and the
+    callee's own returns (each returning path's `rax`, read as 1.4 reads a handler's values).
   - A bool is a byte used as a truth value: MSVC returns and tests a bool so, and a `uint8` used
     only so would read the same. Method to tell them apart: every implementation's returns
     (`setcc`, or the constants 0 and 1 in `al`).
   - 116 results are read from a Lua table at run time: their type is the table's entry (a script
     class's `None`). Method: the script class's registration, which stores those entries.
-  - Faction:DEBUG_GetFactionBundleCountX and Y push a field of a frame area a callee fills
-    (`0x4B3B24` given `rsp + 0x40`). Method: a frame area passed by address is that call's
-    output; the walk already follows such areas for arguments (by reference).
+  - Faction:DEBUG_GetFactionBundleCountX and Y push a field of a frame area a callee fills.
+    CLOSED 2026-12-16: a frame area a call is given the address of holds what the call left
+    there, from that address to the next frame address the code takes (at most 0x400 bytes),
+    until the handler stores there itself (`{"kind": "output", "call", "via", "offset"}` in
+    `arguments.json`). X pushes `0x4B3B24`'s dword at +0x2C, converted as a signed integer
+    (`int32`), Y `0x4B3A24`'s; 11 such outputs in 10 handlers.
   - The strings GameBase:GetName, ParticleSurface:Cast and Serialize push go through
-    `lua_pushstring` (`0x4082D8`) and `lua_pushlstring` (`0x408300`), which make the Lua string
-    from the bytes at `rdx`: the walk records the push's type, not the value it was made from.
-    Method: name `lua_pushlstring` in sdkgen as `tests/test_lua_internals.py` derives it; its
-    `rdx` is then the value.
-  - A value a call computes from one argument is carried in `rax` (1.3's rule); in `xmm0` the walk
-    holds the call's own result, so a float function's argument flows to the call, not on to
-    the handler's result (Math:Ceiling pushes `ceilf`'s float). Method: carry the register the
-    value is in.
-  - A use "passed" to a callee is one the callee may read: it reads the register before writing
-    it, or calls through a pointer with it unwritten (1.3's rule for parameters).
+    `lua_pushstring` and `lua_pushlstring` (`0x408300`). CLOSED 2026-12-16: `lua_pushlstring` is
+    recognized by its shape (it builds its slot on the stack: tag 4, and the string its one call
+    makes from the caller's `rdx` and `r8`), so its `rdx` is the value. GetName pushes
+    `0x1152388`'s name (`const char*`, its first proven string) or a constant; Serialize and
+    Cast push the constant "ParticleSurface", Cast through a callee walked for its stack, which
+    now gets the caller's registers too.
+  - A value a call computes from one argument was carried in `rax` only. CLOSED 2026-12-16: a
+    direct call's float result carries it in `xmm0` as well, and a use of such a value is a use
+    of the call's result too: Math:Ceiling, AISpawnerAmbientSet:GetRestockWaitTime and
+    GameBase:GetDistanceToObject push their argument through the call, and their calls keep the
+    `float` their uses prove.
+  - A use "passed" to a callee was one the callee may read: it reads the register before writing
+    it, or calls through a pointer with it unwritten. CLOSED 2026-12-16: one the callee only
+    hands to a call through a pointer (an import thunk among them: `ceilf`, `floorf`) is marked
+    `forwarded` (10 parameters, 12 uses of a call's result).
+- **Corrected 2026-12-16** (closing the limits above):
+  - A call's result that carries an argument (1.3's rule) is a use of that call's result as well:
+    `returns` lists 306 more calls (bool 125, `int32` 2, not proven 179): 1,161 calls, 635 with a
+    proven C type. Every result's value is now known on every path for 614 of the 730 (611
+    before: GetName, DEBUG_GetFactionBundleCountX and Y).
+  - A call through a global's table names the function there on every path (it did only on a
+    path that passed a Lua argument, so one call site read two ways): 125 bindings' targets gain
+    it, and the walk reads two more globals (`0x26FEFD0`, `0x26FEFE8`; neither resolves).
+  - C types: the first conversion each use makes says what the value was (`cvttss2si` after
+    `cvtss2sd` reads a double), and an integer moved into an xmm register (`movd`) and converted
+    (`cvtdq2ps`) is an `int32`.
+  - Flows by target: call 1,491 (three more: an argument a float result carries, handed on in
+    `xmm0` and forwarded), result 40 (three more); no argument's status changed; the controls
+    check 1,691 calls, none over. `lua_helpers.json` is unchanged. Steam and GOG agree on every
+    binding and on the three globals. 31 new mutants: 277 in all.
 - **Built:** `sdkgen/returns.py` (results, returns and members, the C type rules, the results
   control, the build comparison); `sdkgen/argvalues.py` and `sdkgen/argcallees.py` (argflow's
   value and callee rules, split out to keep each file under 1,500 lines); `arguments.json` gains

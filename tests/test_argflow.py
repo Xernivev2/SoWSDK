@@ -35,6 +35,7 @@ G = 0x5000                                     # a global pointer, past the code
 TEARDOWN, LOOPED, SETTER, ALLOC, CTOR, JUMPS, PART, MEET, LONG = (0x1000, 0x1100, 0x1200, 0x1300, 0x1310, 0x1400,
                                                                   0x1500, 0x1600, 0x2000)
 CTOR2 = 0x1320
+FWD, HANDS = 0x1800, 0x1810                     # a callee that hands its parameters to a pointer
 # one global per way globalobj refuses to name what a global holds
 UNCONF, LEA, INC, ZERO, TWO_A, TWO_B, ONE, PTRFN = 0x1700, 0x1720, 0x1730, 0x1740, 0x1760, 0x1780, 0x17A0, 0x17C0
 G_UNC, G_LEA, G_INC, G_ZERO, G_TWO, G_ONE, G_DATA, G_PTR = (0x5100, 0x5108, 0x5110, 0x5118, 0x5120, 0x5128,
@@ -73,6 +74,10 @@ def _functions():
         ONE: _setter(ONE, CTOR, G_ONE),
         # reached only through a pointer: no call or jump names it; int3 padding comes before it
         PTRFN: rel(H("488b05"), PTRFN, G_PTR) + H("c3"),
+        # reads [rcx], then calls through the table it found: every other register is handed on
+        FWD: H("488b01" "ff5008" "c3"),
+        # writes edx, then jumps to FWD: hands on what FWD does, but rdx is its own
+        HANDS: H("ba01000000") + rel(H("e9"), HANDS + 5, FWD),
     }
 
 
@@ -83,7 +88,7 @@ class _PE:
             (ALLOC, 0x1301, ALLOC), (CTOR, 0x1311, CTOR), (JUMPS, 0x1420, JUMPS), (PART, 0x1501, JUMPS),
             (MEET, 0x1614, MEET), (CTOR2, 0x1321, CTOR2), (UNCONF, 0x1709, UNCONF), (LEA, 0x1728, LEA),
             (INC, 0x1738, INC), (ZERO, 0x174A, ZERO), (TWO_A, 0x177A, TWO_A), (TWO_B, 0x179A, TWO_B),
-            (ONE, 0x17BA, ONE),
+            (ONE, 0x17BA, ONE), (FWD, 0x1807, FWD), (HANDS, 0x181A, HANDS),
             (LONG, LONG + 2 * BLOCK_CAP + 1, LONG)]
 
     def __init__(self, funcs):
@@ -148,6 +153,8 @@ def synthetic():
         ["lea rax, [rip + 0x39e1]", "inc qword ptr [rip + 0x39d9]", "xor eax, eax",
          "mov qword ptr [rip + 0x39cf], rax", "mov rax, qword ptr [rip + 0x3971]"]
     assert text(TWO_B, 0x1A)[3] == f"0x178d call {BASE + CTOR2:#x}"
+    assert text(FWD, 7) == ["0x1800 mov rax, qword ptr [rcx]", "0x1803 call qword ptr [rax + 8]", "0x1806 ret"]
+    assert text(HANDS, 10) == ["0x1810 mov edx, 1", f"0x1815 jmp {BASE + FWD:#x}"]
     ns = types.SimpleNamespace(pe=pe, md=md, _blocks={}, entries=set(funcs) - {PTRFN})
     ns._block = types.MethodType(BindingReader._block, ns)
     return ns
@@ -207,6 +214,18 @@ def test_what_a_store_stores(synthetic):
     assert "r15" not in go.values_before(MEET, [0x160C])[0x160C]
 
 
+def test_what_a_callee_only_hands_on(synthetic):
+    """A call through a pointer may read any register its caller has not written, so param_reads
+    counts them; forwarded() keeps apart those the function never reads itself."""
+    af = ArgFlow.__new__(ArgFlow)
+    af.r, af.base, af.fg, af._reads, af._fwd = synthetic, BASE, FlowGraph(synthetic), {}, {}
+    every = {"rcx", "rdx", "r8", "r9", "xmm0", "xmm1", "xmm2", "xmm3"}
+    assert af.param_reads(FWD) == frozenset(every)
+    assert af.forwarded(FWD) == frozenset(every - {"rcx"})              # rcx: read by the load
+    assert af.param_reads(HANDS) == frozenset(every - {"rdx"})          # rdx: written first
+    assert af.forwarded(HANDS) == frozenset(every - {"rcx", "rdx"})
+
+
 # -- without an exe: the rules on states -------------------------------------------------------
 def _af():
     return ArgFlow.__new__(ArgFlow)          # join, moved, place and describe read no image
@@ -230,6 +249,7 @@ def test_a_call_given_the_lua_state():
     a.import_call = lambda site: False
     a.effect = lambda f, lr="rcx": [1] if f == 0x5000 else None          # the implementation pushes one
     a.param_reads = lambda f, depth=2: frozenset({"rcx", "rdx"})
+    a._fwd = {}                                                         # it hands nothing on
     b = types.SimpleNamespace(self_class="C", handler=0x100, site=0)
     st = {"rax": VT, "rcx": SELF, "rdx": L_STATE, "_stk": (1,)}
     a.call(b, 0x100, insn, 0x1000, None, False, st, st["_stk"], None, 0, Res())
@@ -241,6 +261,70 @@ def test_a_call_given_the_lua_state():
                                                                                 calls=calls[t]))
     a.import_call = lambda site: site == 0x2000
     assert a.uses_l(0x6000, "rdx") is False and a.uses_l(0x7000, "rdx") is True
+
+
+def test_what_a_call_left_in_a_frame_area():
+    """A call given rsp + 0x40 owns what lies from there to the next frame address taken (here
+    0x60), until the handler stores there itself; where two calls' areas meet, the later one."""
+    af = _af()
+    call_a, call_b = ("call", "0xa"), ("call", "0xb")
+    st = {("out", 0x40): (call_a, "rcx", 0x60, 3), ("wrote", 0x48): 2, ("wrote", 0x50): 3}
+    assert af.output_of(("stk", 0x44), st) == ("output", call_a, "rcx", 4)
+    assert af.output_of(("stk", 0x48), st) == ("output", call_a, "rcx", 8)      # stored before the call
+    assert af.output_of(("stk", 0x50), st) is None                               # stored after it
+    assert af.output_of(("stk", 0x60), st) is None and af.output_of(("stk", 0x3c), st) is None
+    st[("out", 0x44)] = (call_b, "rdx", 0x60, 5)
+    assert af.output_of(("stk", 0x48), st) == ("output", call_b, "rdx", 4)
+
+
+def test_a_store_ends_what_a_call_left():
+    """Read from a frame area a call was given, a dword is what the call left there, until the
+    handler stores something of its own there."""
+    from sdkgen.argflow import Res
+    from sdkgen.vtables import mnemonic
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md.detail = True
+    read = next(md.disasm(H("8b442450"), BASE + 0x1000))
+    store = next(md.disasm(H("894c2450"), BASE + 0x1004))
+    assert (f"{read.mnemonic} {read.op_str}", f"{store.mnemonic} {store.op_str}") == \
+        ("mov eax, dword ptr [rsp + 0x50]", "mov dword ptr [rsp + 0x50], ecx")
+    af = _af()
+    af.base = BASE
+    st = {("out", 0x40): (("call", "0xa"), "rcx", 0x80, 1), "_gen": 1}
+    af.step(read, mnemonic(read), read.operands, st, Res())
+    assert st["rax"] == ("ret", ("output", ("call", "0xa"), "rcx", 0x10), "mem", (), 4)
+    af.step(store, mnemonic(store), store.operands, st, Res())
+    af.step(read, mnemonic(read), read.operands, st, Res())
+    assert st.get("rax") is None                        # what the handler stored is not known
+
+
+def test_a_push_helper_with_a_tag_is_its_own_push():
+    """A push helper whose tag is known but that pushes no value register (nil, say) is one push of
+    its own: its record is its tag, and it is not walked inside. (GameBase:GetName's
+    lua_pushlstring was one until its value register was read.)"""
+    from sdkgen.argflow import Res
+    from sdkgen.bindings import L_STATE
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md.detail = True
+    insn = next(md.disasm(rel(H("e8"), 0x1000, 0x5000), BASE + 0x1000))
+    assert f"{insn.mnemonic} {insn.op_str}" == f"call {BASE + 0x5000:#x}"
+    a = _af()
+    a.base, a.pushes, a._clobbers, a._fwd, a.classes = BASE, [], {}, {}, {}
+    a.H = {0x5000: {"kind": "push", "tag": 0, "lua_type": "nil", "register": None}}
+    a.se = types.SimpleNamespace(thunk=lambda t: None, is_api=lambda t: False)
+    a.effect = lambda f, lr="rcx": [1] if f == 0x5000 else None
+    a.uses_l = lambda t, lr: True
+    a.import_call = lambda site: False
+    a.param_reads = lambda f, depth=2: frozenset({"rcx"})
+    a.keeps_xmm0 = lambda f: True
+    a.clobbers = lambda f: frozenset({"rax", "rcx", "rdx", "r8", "r9", "r10", "r11"})
+    walked = []
+    a.pushes_inside = lambda *args: walked.append(args)
+    b = types.SimpleNamespace(self_class=None, handler=0x100, site=0)
+    st = {"rcx": L_STATE, "_stk": (1,)}
+    a.call(b, 0x100, insn, 0x1000, 0x5000, False, st, st["_stk"], None, 0, Res())
+    assert walked == [] and st["_stk"] == (1, ("t", 0))
+    assert (a.pushes[0]["by"], a.pushes[0]["tag"], a.pushes[0]["lua_type"]) == ("0x5000", 0, "nil")
 
 
 def test_a_branch_chooses_the_argument_it_tests():
@@ -303,6 +387,21 @@ def test_the_controls():
         (5, ["A:Moves moves [-2], declares -1"], ["A:Crash"], ["A:Unknown (why)"])
 
 
+def test_the_builds_compare_what_a_parameter_is():
+    """Whether a callee reads a parameter or only hands it on is compared between builds."""
+    def cat(**extra):
+        param = {"position": 2, "arg": 2, "via": "rdx", "c_type": "bool", "width": 1, "conv": [],
+                 "through": [], "set": True, "read": True, **extra}
+        row = {"class": "C", "member": "M", "lua_args": 2, "self_arg": 1, "premise": [], "lost": [],
+               "args": {"2": {"status": "call parameter", "fetch": {"kind": "fetch", "c_type": "bool"}}},
+               "results": [], "returns": [], "fields": [],
+               "flows": [{"site": "0x1", "rcx": "self", "params": [param],
+                          "target": {"kind": "call", "function": "0x10"}}]}
+        return {"arguments": {"bindings": [row], "globals": []}}
+    assert compare_arguments(cat(), cat())["differ"] == []
+    assert compare_arguments(cat(), cat(forwarded=True))["differ"] == ["C:M"]
+
+
 def test_a_call_site_passes_what_any_path_passes():
     b = types.SimpleNamespace(cls="A", member="B", results=0)
     p2 = {"via": "rdx", "reg": "rdx", "param": 2, "arg": 2, "c_type": None, "conv": [], "width": 8, "through": [],
@@ -341,6 +440,16 @@ def test_floats_go_by_position(steam_flow):
     assert [(p, a, v) for p, a, v, _c, _k in got[3:]] == [(n, n, f"[rsp+{0x20 + 8 * (n - 5):#x}]") for n in range(5, 10)]
 
 
+def test_a_parameter_handed_on(steam_flow):
+    """CCharacter:Hide's bool goes in dl to 0x19B65A0, which only hands rdx to a call through a
+    pointer: read (the call may take it), and forwarded. ceilf is an import thunk (a jump through
+    a pointer): Math:Ceiling's argument is forwarded to it the same way."""
+    f, = [f for f in steam_flow.flow("CCharacter:Hide")["flows"] if f["site"] == "0x1b8b3ce"]
+    assert [(p["via"], p["read"], p.get("forwarded")) for p in f["params"]] == [("rdx", True, True)]
+    f, = [f for f in steam_flow.flow("Math:Ceiling")["flows"] if f["target"].get("function") == "0x1040272"]
+    assert [(p["via"], p["read"], p.get("forwarded")) for p in f["params"]] == [("xmm0", True, True)]
+
+
 def test_xmm0_survives_lua_remove(steam_flow):
     """lua_remove(L, 1) runs between the fetch and the call, and leaves xmm0 alone."""
     row = steam_flow.flow("Math:GetRandomFloat")
@@ -351,7 +460,8 @@ def test_arguments_passed_by_reference(steam_flow):
     f, = steam_flow.flow("System:EnableAlarm")["flows"]
     assert [(p["position"], p["arg"], p["offset"], p["by_reference"]) for p in f["params"]] == [(2, 2, "0x8", True)]
     flows = steam_flow.flow("ScriptAudioManager:KillConversation")["flows"]
-    assert [(p["position"], p["offset"]) for f in flows for p in f["params"]] == [(2, "0x80"), (1, "0x80")]
+    assert [(p["position"], p["offset"]) for f in flows for p in f["params"] if p.get("by_reference")] == \
+        [(2, "0x80"), (1, "0x80")]
 
 
 def test_an_inlined_fetch_hands_on_its_object(steam_flow):
@@ -494,7 +604,7 @@ def test_every_argument_is_accounted_for(steam_rows):
     assert dict(counts) == {"self": 1085, "flows": 1447, "receiver": 493, "discarded": 220, "condition": 5,
                             "computed": 2, "read inline": 2}
     c = control(steam_rows)
-    assert c["calls_over_bound"] == [] and c["calls_checked"] == 1688
+    assert c["calls_over_bound"] == [] and c["calls_checked"] == 1691       # 1,688 before xmm0 carried
     m = c["returns"]
     assert (m["checked"], m["mismatched"], m["never_return"], m["unknown"]) == \
         (1572, [], ["System:ForceAISpawnWithName"], [])
@@ -512,5 +622,6 @@ def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows):
     steam = {"bindings": steam_rows, "globals": [_global(g) for _a, g in sorted(steam_flow.af.go._got.items())]}
     got = compare_arguments({"arguments": steam}, {"arguments": gog})
     assert (got["bindings"], got["differ"], got["globals_agree"]) == (1573, [], True)
-    g, = gog["globals"]
-    assert (g["status"], g["slot_count"], g["size"], len(g["stores"])) == ("resolved", 17, 0x18, 2)
+    assert sorted(g["status"] for g in gog["globals"]) == ["resolved", "unresolved", "unresolved"]
+    g, = [g for g in gog["globals"] if g["status"] == "resolved"]
+    assert (g["slot_count"], g["size"], len(g["stores"])) == (17, 0x18, 2)

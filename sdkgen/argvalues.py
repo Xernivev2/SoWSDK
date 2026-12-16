@@ -74,6 +74,17 @@ def is_ret(v):
     return isinstance(v, tuple) and len(v) > 0 and v[0] == "ret"
 
 
+def carried(v):
+    """The call's result an argument value carries (the walk keeps what a call computes from one
+    argument as that argument, the call last in its `through`: ("xmm0", call) for the float it
+    returns), as the ("ret", call, register, conv, width) it also is; None for any other value."""
+    if not (is_arg(v) and len(v) > 5 and v[5] and isinstance(v[5][-1], tuple)):
+        return None
+    t = v[5][-1]
+    target, reg = (t[1], "xmm0") if t[0] == "xmm0" else (t, "rax")
+    return ("ret", target, reg, v[3], v[4] if v[4] is not None else (16 if reg == "xmm0" else 8))
+
+
 def narrow(v, size):
     """A call's result read at `size` bytes (`mov cl, al` reads one). After a conversion or a setcc
     the register holds a new value: its width is no longer the result's (`test rax, rax; setne dl`
@@ -140,6 +151,8 @@ def target_json(t) -> Dict:
         return {"kind": "path", "owner": t[1], "member": f"{t[2]:#x}", "offset": f"{t[3]:#x}"}
     if kind == "result":
         return {"kind": "result"}
+    if kind == "output":                            # what a call left in a frame area it was given
+        return {"kind": "output", "call": target_json(t[1]), "via": t[2], "offset": f"{t[3]:#x}"}
     return {"kind": "global", "global": t[1], "offsets": [hex_or_text(x) for x in t[2:]]}
 
 
@@ -168,7 +181,11 @@ class Values:
 
     @staticmethod
     def describe(target) -> str:
-        """A call target in a value's `through` list."""
+        """A call target in a value's `through` list (("xmm0", target): its float result)."""
+        if target[0] == "xmm0":
+            return f"{Values.describe(target[1])} (xmm0)"
+        if target[0] == "output":
+            return f"{Values.describe(target[1])} output [{target[2]}]+{target[3]:#x}"
         if target[0] == "call":
             return target[1]
         if target[0] == "slot":
@@ -374,6 +391,21 @@ class Values:
         if v and v[0] == "fp":
             return ("stk", v[1] + op.mem.disp)
         return None
+
+    def output_of(self, key, st):
+        """A frame address inside an area a call was given the address of (roadmap 1.4), that
+        nothing has stored into since: ("output", the call, the register that held the area's
+        address, the offset into it), what the call left there. The most recent such call, where
+        areas meet; None for any other address."""
+        best = None
+        for k2, v in st.items():
+            if isinstance(k2, tuple) and k2[0] == "out" and k2[1] <= key[1] < v[2] \
+                    and st.get(("wrote", key[1]), -1) < v[3] and (best is None or v[3] > best[1][3]):
+                best = (k2, v)
+        if best is None:
+            return None
+        (_o, off), (target, reg, _end, _since) = best
+        return ("output", target, reg, key[1] - off)
 
     def buffer_value(self, key, st):
         """A load from inside a frame buffer an argument was converted into."""

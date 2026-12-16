@@ -281,28 +281,36 @@ class HelperReader:
                 w.values.append((insn.address - self.base, k, v))
             return
         # a slot built on the stack, then copied whole to the top (lua_createtable,
-        # lua_pushfstring): the tag stored into the temporary is the slot's tag
+        # lua_pushfstring, lua_pushlstring): the tag stored into the temporary is the slot's tag,
+        # and the eight bytes stored 8 above it its value
         frame = (_norm(insn.reg_name(mop.mem.base)) if mop is not None and mop.mem.base
                  and mop.mem.base != X86_REG_RIP and mop.mem.index == 0 else None)
         if mop is not None and mem[0] == 0 and len(ops) == 2 and frame in ("rsp", "rbp"):
             v = self._val(insn, ops[1], st)
-            key = f"_tmp:{frame}:{mop.mem.disp}"
+            key, vkey = f"_tmp:{frame}:{mop.mem.disp}", f"_tmpv:{frame}:{mop.mem.disp}"
             if m == "mov" and mop.size == 4 and v and v[0] == "imm":
                 st[key] = v[1]
             else:
                 st.pop(key, None)
+            if m == "mov" and mop.size == 8 and v is not None:
+                st[vkey] = v
+            else:
+                st.pop(vkey, None)
             self._clobber(insn, st, seq)
             return
         if m in _WHOLE and len(ops) == 2 and ops[0].type == X86_OP_REG and frame in ("rsp", "rbp") \
                 and mem == [1]:
             tag = st.get(f"_tmp:{frame}:{mop.mem.disp}")
-            self._set(st, _norm(insn.reg_name(ops[0].reg)), None if tag is None else ("slot", tag), seq)
+            val = st.get(f"_tmpv:{frame}:{mop.mem.disp + 8}")
+            self._set(st, _norm(insn.reg_name(ops[0].reg)), None if tag is None else ("slot", tag, val), seq)
             return
         if (m in _WHOLE and len(ops) == 2 and mem == [0] and ops[1].type == X86_OP_REG
                 and isinstance(base, tuple) and base[0] == "top" and mop.mem.index == 0 and mop.mem.disp == 0):
             v = st.get(_norm(insn.reg_name(ops[1].reg)))
             if v and v[0] == "slot":
                 w.tags.append((insn.address - self.base, base[1], v[1]))
+                if v[2] is not None:
+                    w.values.append((insn.address - self.base, base[1], v[2]))
             return
         if m.startswith("rep") or (insn.prefix and insn.prefix[0] in (0xF2, 0xF3) and "movs" in m):
             w.reps += 1
@@ -657,6 +665,13 @@ class HelperReader:
                 out["c_type"], out["register"] = "bool", _BYTE.get(v[1][1], v[1][1])
             elif v[0] == "in":
                 out["c_type"], out["register"] = "int32", _DWORD.get(v[1], v[1])
+            elif v[0] == "ret" and tag == 4:
+                # a string its one call makes from the text in the caller's rdx and the length in
+                # its r8 (lua_pushlstring interns it): the text is the value
+                made = [a for _s, t, _tail, a in w.calls if t == v[1]]
+                if len(w.calls) == 1 and len(made) == 1 and ("in", "rdx") in made[0].values() \
+                        and ("in", "r8") in made[0].values():
+                    out["c_type"], out["register"] = "const char*", "rdx"
         return out
 
 

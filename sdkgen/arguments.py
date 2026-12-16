@@ -34,7 +34,7 @@ def _param(key, p) -> Dict:
         out["offset"] = key.split("@")[1]
     if p.get("by_reference"):
         out["by_reference"] = True
-    for k in ("set", "read"):
+    for k in ("set", "read", "forwarded"):
         if k in p:
             out[k] = p[k]
     return out
@@ -216,7 +216,8 @@ def neutral(row: Dict) -> Tuple:
               if t["kind"] == "table" else None, t.get("in_loop"))
         for p in f["params"]:
             flows.append((tk, p["position"], p.get("offset"), p["arg"], p.get("c_type"), p.get("width"),
-                          tuple(p["conv"]), p.get("set"), p.get("read"), p.get("by_reference", False),
+                          tuple(p["conv"]), p.get("set"), p.get("read"), p.get("forwarded", False),
+                          p.get("by_reference", False),
                           len(p["through"])))
         for x in f.get("live", []):                     # what else the call may pass: no addresses
             v = x["value"]

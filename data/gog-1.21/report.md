@@ -103,17 +103,17 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | What | Count |
 | --- | --- |
 | Arguments by status | computed 2, condition 5, discarded 220, flows 1447, read inline 2, receiver 493, self 1085 |
-| Flows by target | call 1488, field 55, global 8, path 6, result 37, slot 57, table 143 |
+| Flows by target | call 1491, field 55, global 8, path 6, result 40, slot 57, table 143 |
 | Bindings relying on the table-access premise | 2 |
 | Bindings with an argument the walk lost | 0 |
-| Globals called through, resolved to a constructor and table | 1 of 1; 0x26fe768 (constructor 0x11deffc, 17 slots) |
-| CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1688 |
+| Globals called through, resolved to a constructor and table | 1 of 3; 0x26fe768 (constructor 0x11deffc, 17 slots) |
+| CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1691 |
 | CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1572 (0 not determined; never returning: System:ForceAISpawnWithName) |
 | Handlers with results; results | 730; 730 |
 | Results whose Lua type is known on every path | 614 of 730 |
 | Results read from a Lua table at run time (their type is the table's) | 116 |
-| Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 611 of 730 |
+| Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 614 of 730 |
 | Handlers whose results the walk cannot read (a stack lost) | 0 |
-| Pushes by Lua type | argument 126, boolean 324, nil 2, number 113, string 3, table or struct 24, table read 117, table 89, userdata 429 |
-| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 149, bool 276, float 9, int32 43, not proven 348, void* 30 |
+| Pushes by Lua type | argument 126, boolean 324, nil 2, number 113, string 4, table or struct 24, table read 117, table 89, userdata 429 |
+| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 149, bool 401, const char* 1, float 9, int32 45, not proven 526, void* 30 |
 | Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 7, double 1, float 9, int32 3, not proven 14, uint16 2, void* 2 |

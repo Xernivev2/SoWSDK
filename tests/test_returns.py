@@ -243,6 +243,9 @@ def test_a_thunk_and_a_wrapper_inherit_a_helper():
     ("xmm0", 4, [], [], [], "float"),
     ("xmm", 8, [], [], [], "double"),
     ("xmm0", None, ["d2f"], [], [], "double"),
+    ("xmm", 4, ["i2f"], [], [], "int32"),                         # movd, then cvtdq2ps: an integer
+    ("xmm0", 4, ["f2i", "i2f"], [], [], "float"),                 # rounded through an int (Math:Ceiling)
+    ("xmm0", None, ["f2d", "d2f"], [], [], "float"),              # widened first: it was a float
     ("rax", 8, [], [], [{"form": "object", "c_type": "BaseClass*", "class": "NPC"}], "BaseClass*"),
     ("rax", 8, [], [], [{"form": "record"}], "void*"),
     ("rax", 8, [], [], [{"lua_type": "string"}], "const char*"),
@@ -309,6 +312,15 @@ def test_the_builds_compare_results_without_addresses():
     ret = {"call": {"kind": "call", "function": "0x10"}, "register": "rax", "width": 1, "conv": [], "uses": [],
            "c_type": "bool"}
     assert returns.neutral(dict(row(), returns=[ret])) != returns.neutral(dict(row(), returns=[dict(ret, c_type=None)]))
+    # a use the callee only hands on, and where in a frame area a call left a value, are compared
+    passed = {"passed": {"kind": "call", "function": "0x20"}, "position": 1}
+    assert returns.neutral(dict(row(), returns=[dict(ret, uses=[passed])])) != \
+        returns.neutral(dict(row(), returns=[dict(ret, uses=[dict(passed, forwarded=True)])]))
+    out = {"kind": "output", "call": {"kind": "call", "function": "0x30"}, "via": "rcx", "offset": "0x2c"}
+    assert returns.neutral(dict(row(), returns=[dict(ret, call=out)])) == \
+        returns.neutral(dict(row(), returns=[dict(ret, call=dict(out, call={"kind": "call", "function": "0x31"}))]))
+    assert returns.neutral(dict(row(), returns=[dict(ret, call=out)])) != \
+        returns.neutral(dict(row(), returns=[dict(ret, call=dict(out, offset="0x28"))]))
 
 
 def test_the_results_control():
@@ -365,10 +377,14 @@ def test_a_tested_result(steam_flow):
     row = steam_flow.flow("CCharacter:AttachCombatProp")
     got = [r for r in _returns(row) if r[0]["kind"] == "call"]
     assert got == [({"kind": "call", "function": "0xe7c5c0"}, "rax", 1, ["setne"], "bool")]
-    # tested and stored; the inline fetch's object (slot 1 of the userdata's table) is its `this`
+    # tested and stored; the inline fetch's object (slot 1 of the userdata's table) is its `this`,
+    # read through argument 1's table on the path that names it (a result carrying the argument)
     assert [e["uses"] for e in row["returns"]] == [
         ["condition", "stored", {"pushed": "boolean"}],
-        ["computed", "condition", {"passed": {"kind": "call", "function": "0xe7c5c0"}, "position": 1}]]
+        ["computed", "condition", {"passed": {"kind": "call", "function": "0xe7c5c0"}, "position": 1}],
+        ["condition", {"passed": {"kind": "call", "function": "0xe7c5c0"}, "position": 1}]]
+    assert row["returns"][2]["call"] == {"kind": "table", "owner": {"of": "arg", "arg": 1}, "slot": 1,
+                                         "function": None, "in_loop": False}
 
 
 def test_the_singletons_object_slots(steam_flow):
@@ -380,6 +396,11 @@ def test_the_singletons_object_slots(steam_flow):
     pushes = _pushes(steam_flow.flow("AINavMeshObstacle:Create"))
     assert [(by, lt, f, src["slot"] if isinstance(src, dict) else src) for by, lt, f, src, _w, _c in pushes] == \
         [("0x4079fc", "userdata", "call", 14), ("0x4079fc", "userdata", "constant", 0)]
+    # the function in slot 14 is named on every path, though the call passes no Lua argument
+    assert [src["function"] for _by, _lt, f, src, _w, _c in pushes if f == "call"] == ["0x502034"]
+    # 0x188C80 computes from argument 2 (a call's result that carries it) and its byte is tested
+    assert ({"kind": "call", "function": "0x188c80"}, "rax", 1, [], "bool") in \
+        _returns(steam_flow.flow("AINavMeshObstacle:Create"))
 
 
 def test_a_cast_pushes_self_or_the_class_none(steam_flow):
@@ -393,8 +414,20 @@ def test_a_cast_pushes_self_or_the_class_none(steam_flow):
 
 
 def test_strings_lists_and_members(steam_flow):
-    assert [(by, lt) for by, lt, *_ in _pushes(steam_flow.flow("GameBase:GetName"))] == \
-        [("0x408300", "string"), ("inline", "nil")]
+    """GameBase:GetName pushes 0x1152388's name, or a constant string for no self, through
+    lua_pushstring (nil for a null pointer) into lua_pushlstring: the text in rdx is the value."""
+    row = steam_flow.flow("GameBase:GetName")
+    assert [(by, lt, f, src) for by, lt, f, src, _w, _c in _pushes(row)] == \
+        [("0x408300", "string", "call", {"kind": "call", "function": "0x1152388"}),
+         ("0x408300", "string", "image", None), ("inline", "nil", None, None)]
+    assert _returns(row) == [({"kind": "call", "function": "0x1152388"}, "rax", 8, [], "const char*")]
+    serialize = steam_flow.flow("ParticleSurface:Serialize")["results"][0]["pushes"]
+    assert [(p["value"], p["names"]) for p in serialize if p["by"] == "0x408300"] == \
+        [({"from": "image", "at": "0x1fa9608"}, ["ParticleSurface"])]
+    # Cast's callee 0xF76BC0 (walked for its stack) pushes the string the handler gives it in rdx
+    cast = steam_flow.flow("ParticleSurface:Cast")["results"][0]["pushes"]
+    assert [(p["value"], p["names"]) for p in cast if p["by"] == "0x408300"] == \
+        [({"from": "image", "at": "0x1fa9608"}, ["ParticleSurface"])]
     assert [(by, lt) for by, lt, *_ in _pushes(steam_flow.flow("FortAssaultMgr:GetJobGroupGangMembers"))] == \
         [("0x406aec", "table or struct")]
     assert _returns(steam_flow.flow("AINodeBattle:GetCaptureAmount"), "fields") == \
@@ -424,12 +457,19 @@ def test_constants_tags_and_computed_results(steam_flow):
 
 
 def test_what_a_float_function_and_a_compare_give(steam_flow):
-    """0x1ABE5B0 computes a float from argument 2 (xmm0, beside the argument it carries in rax);
-    IsDayTime pushes whether 0x43CE3C's int is 0 (`test eax, eax; sete`): no bool; GetEnabled
-    compares a global's byte with zero where it lies; GetHierarchyTutorialViewed always pushes
-    false (`and dword ptr [top + 8], 0`)."""
-    assert _returns(steam_flow.flow("AISpawnerAmbientSet:GetRestockWaitTime")) == \
-        [({"kind": "call", "function": "0x1abe5b0"}, "xmm0", 4, [], "float")]
+    """0x1ABE5B0 computes a float from argument 2: xmm0 carries the argument on to the result, as
+    rax does, and is the call's float result too (stored four bytes wide); IsDayTime pushes whether
+    0x43CE3C's int is 0 (`test eax, eax; sete`): no bool; GetEnabled compares a global's byte with
+    zero where it lies; GetHierarchyTutorialViewed always pushes false (`and dword ptr [top + 8],
+    0`)."""
+    row = steam_flow.flow("AISpawnerAmbientSet:GetRestockWaitTime")
+    assert _returns(row) == [({"kind": "call", "function": "0x1abe5b0"}, "xmm0", 4, [], "float")]
+    assert _pushes(row) == [("inline", "number", "argument", 2, None, ()), ("inline", "number", "constant", 0, None, ())]
+    assert row["results"][0]["pushes"][0]["value"]["through"] == ["0x1abe5b0 (xmm0)"]
+    # Math:Ceiling pushes ceilf's float, the argument rounded (through an int and back)
+    row = steam_flow.flow("Math:Ceiling")
+    assert _pushes(row) == [("inline", "number", "argument", 2, None, ("f2i", "i2f"))]
+    assert _returns(row) == [({"kind": "call", "function": "0x1040272"}, "xmm0", 4, ["f2i", "i2f"], "float")]
     # 0x1ACE228's int, computed from argument 2, converted (cvtdq2ps reads dwords) and pushed
     assert _returns(steam_flow.flow("AINodeBattle:GetReachedCount")) == \
         [({"kind": "call", "function": "0x1ace228"}, "rax", 4, ["i2f"], "int32")]
@@ -459,6 +499,29 @@ def test_a_register_a_call_changes_is_not_kept(steam_flow, steam_rows):
     assert [(p["arg"], p["via"], p["conv"]) for p in f["params"]] == [(2, "rdx", []), (3, "r8", ["or null"])]
 
 
+def test_what_a_call_leaves_in_a_frame_area(steam_flow):
+    """DEBUG_GetFactionBundleCountX gives 0x4B3B24 a frame area at rsp + 0x40 and pushes the dword
+    it then finds at +0x2C (movd, cvtdq2ps): what the call left there, an int32. Y reads it into a
+    general register (mov, cvtsi2ss), the same type."""
+    out = {"kind": "output", "call": {"kind": "call", "function": "0x4b3b24"}, "via": "rcx", "offset": "0x2c"}
+    row = steam_flow.flow("Faction:DEBUG_GetFactionBundleCountX")
+    assert _pushes(row) == [("inline", "number", "call", out, 4, ("i2f",))]
+    assert _returns(row) == [(out, "xmm", 4, ["i2f"], "int32")]
+    got = _returns(steam_flow.flow("Faction:DEBUG_GetFactionBundleCountY"))
+    assert ({**out, "call": {"kind": "call", "function": "0x4b3a24"}}, "mem", 4, ["i2f"], "int32") in got
+
+
+def test_a_result_handed_on(steam_flow):
+    """A call's result that carries an argument is a use of that result wherever it goes (passed to
+    0x4FAE70); 0x115035C only hands xmm0, 0x2CEEF0's, to a call through a pointer: forwarded."""
+    got = steam_flow.flow("FortAssaultMgr:ActivateJobGroup")["returns"]
+    assert {"passed": {"kind": "call", "function": "0x4fae70"}, "position": 1} in \
+        next(e["uses"] for e in got if e["call"] == {"kind": "call", "function": "0x167f0c"})
+    got = steam_flow.flow("ScriptAudioManager:KillConversation")["returns"]
+    assert {"passed": {"kind": "call", "function": "0x115035c"}, "position": 1, "forwarded": True} in \
+        next(e["uses"] for e in got if e["call"] == {"kind": "call", "function": "0x2ceef0"})
+
+
 def test_every_named_slots_result(steam_flow):
     """Each slot a binding names: its result is used with a proven C type, or not used at all."""
     got = collections.Counter()
@@ -472,5 +535,5 @@ def test_every_named_slots_result(steam_flow):
 
 def test_every_result_is_read(steam_rows):
     c = returns.control(steam_rows)
-    assert (c["handlers"], c["results"], c["typed"], c["dynamic"], c["valued"]) == (730, 730, 614, 116, 611)
+    assert (c["handlers"], c["results"], c["typed"], c["dynamic"], c["valued"]) == (730, 730, 614, 116, 614)
     assert c["unknown"] == []

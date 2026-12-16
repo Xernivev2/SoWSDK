@@ -23,13 +23,14 @@ class Callees:
     def param_reads(self, fn, depth=2):
         """What fn reads before writing it: the parameter registers (rcx, rdx, r8, r9, xmm0-3) by
         name, the stack parameters by position (5, 6, ...); a call or tail jump passes on its
-        callee's. None when fn cannot be read."""
+        callee's. None when fn cannot be read. The registers it only hands to a call through a
+        pointer (unwritten there) are among them, and also kept apart: forwarded()."""
         key = (fn, depth)
         if key in self._reads:
             return self._reads[key]
         self._reads[key] = None                        # recursion guard: unknown
         base = self.base
-        reads = set()
+        reads, fwd = set(), set()
         work = [(fn, frozenset(), 0)]
         seen, n = set(), 0
         while work and n < 3000:
@@ -62,12 +63,14 @@ class Callees:
                         if sub is None:
                             self._reads[key] = None
                             return None
-                        reads |= {r for r in sub if isinstance(r, str) and r not in written}
+                        passed_on = self._fwd.get((t, depth - 1), frozenset())
+                        reads |= {r for r in sub if isinstance(r, str) and r not in written and r not in passed_on}
+                        fwd |= {r for r in passed_on if r not in written}
                         if m == "jmp" and rsp == 0:          # a tail jump: the same frame, the same stack parameters
                             reads |= {i for i in sub if isinstance(i, int)}
                     elif t is None:
                         # an indirect call reads what the target takes: unknown, so every unwritten register
-                        reads |= {r for r in PARAM_REGS if r not in written}
+                        fwd |= {r for r in PARAM_REGS if r not in written}
                     if m == "jmp":
                         break
                     written = written | {"rax", "xmm0"}
@@ -104,8 +107,16 @@ class Callees:
         if work:
             self._reads[key] = None
             return None
-        self._reads[key] = frozenset(reads)
+        self._reads[key] = frozenset(reads | fwd)
+        self._fwd[key] = frozenset(fwd - reads)
         return self._reads[key]
+
+    def forwarded(self, fn, depth=2) -> frozenset:
+        """The parameter registers fn may read only by handing them, unwritten, to a call through a
+        pointer (itself or a callee down): what such a call takes is not known, so param_reads
+        counts them, but fn itself never reads them (roadmap 1.4: passed on, not read)."""
+        self.param_reads(fn, depth)
+        return self._fwd.get((fn, depth), frozenset())
 
     def clobbers(self, fn, depth=3) -> frozenset:
         """The volatile registers (besides rax and xmm0) a call of fn is seen to change: those it

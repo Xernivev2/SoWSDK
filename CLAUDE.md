@@ -79,9 +79,14 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   seen to write it on a path that returns, or after a call through a pointer; what it cannot
   read proves nothing.
 - Return flow (`sdkgen/returns.py`; `results`, `returns` and `fields` in `arguments.json`): a
-  call's result (rax, and xmm0 unless the callee leaves it) and a member read are values; every
-  push is numbered; a width is the one read before any conversion or setcc; a use proves a C
-  type only when nothing transforms the value before its first conversion.
+  call's result (rax, and xmm0 unless the callee leaves it), a member read, and what a call left
+  in a frame area it was given the address of (until the handler stores there) are values; a
+  value a call computes from one argument is that argument and that call's result at once (in
+  rax, and a direct call's in xmm0 too); every push is numbered; a width is the one read before
+  any conversion or setcc; a use proves a C type only when nothing transforms the value before
+  its first conversion, which says what the value was. `lua_pushlstring` is known by its shape:
+  its rdx is the string's text. A register a callee only hands to a call through a pointer is
+  `forwarded`, not read.
 - Slot 0 of every table is MSVC's scalar deleting destructor (flags in edx, bit 0 tested, frees the
   class's exact size): the headers declare it, protected. Overrides are the table entries that
   differ from what the parent holds; each class declares them again with `override`.
