@@ -14,10 +14,12 @@ RETURNS. A call's result is followed from rax or xmm0 through moves, conversions
 reads a signed int), frame slots, `setcc` after a test of it, and MSVC's branchless null select
 (`neg al; sbb r, r; and r, obj`: the object or null). Its width is the narrowest read before any
 conversion or setcc (after one, the register holds a new value: `test rax, rax; setne dl` reads a
-pointer's eight bytes). Each use is kept: pushed as a result, tested (a condition), computed with,
-stored, or passed to another call. `returns` lists every call whose result the handler uses, and
-`fields` every member it reads and uses, with the C type those uses prove (`c_type`, null when
-they prove none):
+pointer's eight bytes). Each use is kept: pushed as a result, tested or compared (as
+argvalues.compare_use reads a compare: "condition", is it zero; "compared", with another value, a
+constant other than 0 or under a mask; either one "signed" or "unsigned" by the branch after it;
+"dereferenced", an address read through), computed with, stored, or passed to another call.
+`returns` lists every call whose result the handler uses, and `fields` every member it reads and
+uses, with the C type those uses prove (`c_type`, null when they prove none):
 
 Each use proves what it can from its own conversions, in the order they are made: a use that
 transforms the value before converting it (a bit taken out of a word, arithmetic) proves nothing;
@@ -27,14 +29,20 @@ value. A member's width is the one it is read from memory at.
 - int32 / int64: converted to a float as a signed integer from 4 / 8 bytes; uint8 / uint16 (int8 /
   int16): read 1 / 2 bytes wide with `movzx` (`movsx`), then converted;
 - bool: otherwise, one byte used as a truth value: tested at one byte (`test al, al`), or pushed
-  as a Lua boolean. MSVC returns and tests a bool so; a uint8 used only as a truth value would
-  read the same, so the type says what the uses are, which is what a caller relies on;
+  as a Lua boolean, and never compared with a value or branched on as a number (`cmp r8b, 0xff`
+  reads a uint8; `test al, al; js` an int8). MSVC returns and tests a bool so; a uint8 used only
+  as a truth value would read the same, so the type says what the uses are, which is what a caller
+  relies on (implreturns.py's reading of the callee tells them apart where it returns only 0 or 1);
 - float / double: read from xmm0 four / eight bytes wide (`movss` / `movsd`), or converted from it
   (the first conversion each use makes says which); an integer moved into an xmm register (`movd`)
   and converted as one (`cvtdq2ps`) is an int32;
 - BaseClass* (or the push helper's C type): pushed by an object push. The script class the push
   names is only a use: the push checks the class itself and pushes the class's None on a mismatch;
-- const char*: pushed as a string; void*: pushed as a record or a list.
+- const char*: pushed as a string; void*: pushed as a record or a list, or read through (8 bytes
+  used as an address);
+- int8 .. int64 (uint8 .. uint64): tested or compared at 1 .. 8 bytes and branched on as signed
+  (`jl`, `js` ...) or unsigned (`jb`, `ja` ...), or widened with `movsx` (`movzx`) and then
+  compared as a number (the branch then reads the promoted int), every such use agreeing.
 """
 
 from __future__ import annotations
@@ -106,11 +114,62 @@ def _use(how) -> object:
     return how
 
 
+def callee_type(reg: str, width: Optional[int], values: List[Tuple]) -> Optional[str]:
+    """What a callee's own returns prove beside its callers' width (implreturns.py): only 0 and 1
+    in the bytes its callers read (a setcc, or those constants, each written at least that wide)
+    is a truth value, a bool read one byte wide, an int32 read four."""
+    if reg != "rax" or width not in (1, 4) or not values or any(r != "rax" for r, _k, _w in values):
+        return None
+    mask = (1 << (8 * width)) - 1
+    for _r, k, w in values:
+        if w < width or not (k == "truth" or k.startswith("const:") and int(k.split(":")[1]) & mask in (0, 1)):
+            return None
+    return "bool" if width == 1 else "int32"
+
+
+def other_side(entry: Dict, target, reg: str, evidence: List[Tuple], read: Optional[int], extra) -> None:
+    """The other side of a direct call's result (roadmap 1.4's limits), into its entry: where the
+    handler's uses leave the type open, the uses at the callee's other call sites in the exe
+    (`extra.sites(target, reg)`: their evidence, how many sites, and the widest width a site reads
+    it at), read as wide as the widest reading site (a type the callers share holds what each
+    reads); then what the callee returns (`extra.callee(target)`: every value it returns, or none
+    when not known on every path). A bool is a byte used as a truth value: another call site
+    reading more of it proves it none, the callee returning only 0 and 1 proves it one, and
+    returning another constant in that byte proves it none."""
+    if entry["c_type"] not in (None, "bool"):
+        return
+    more, sites, widest = extra.sites(target, reg)
+    width = max((w for w in (entry["width"], widest) if w is not None), default=None)
+    if entry["c_type"] is None:
+        entry["c_type"] = c_type(reg, evidence + more, width)
+        if entry["c_type"] is not None:
+            entry["proof"] = f"its uses here and at its {sites} call sites in the exe"
+    elif widest is not None and widest > 1:
+        entry["c_type"] = None
+        entry["not_bool"] = f"its other call sites read {widest} bytes of it"
+    values = extra.callee(target) if entry["c_type"] in (None, "bool") else []
+    if entry["c_type"] == "bool" and values:
+        others = sorted({k for r, k, _w in values if r == reg and k.startswith("const:")
+                         and int(k.split(":")[1]) & 0xFF not in (0, 1)})
+        if others:
+            entry["c_type"] = None
+            entry.pop("proof", None)
+            entry["not_bool"] = f"the callee returns {', '.join(o.split(':')[1] for o in others)} in that byte"
+        elif callee_type(reg, 1, values) == "bool":
+            entry["proof"] = (entry.get("proof", "its uses") + ", and the callee returns only 0 and 1")
+    elif entry["c_type"] is None and "not_bool" not in entry:
+        entry["c_type"] = callee_type(reg, width, values)
+        if entry["c_type"] is not None:
+            entry["proof"] = "its uses here, and the callee returns only 0 and 1"
+
+
 def returns_json(results: Optional[List[List[Dict]]], ret_uses: Dict, names: Dict[int, str],
-                 fields: bool = False) -> List[Dict]:
+                 fields: bool = False, extra=None) -> List[Dict]:
     """Every call whose result the handler uses (or, with `fields`, every member it reads and
     uses): the register, the narrowest width read, the conversions, the uses, and the C type they
-    prove."""
+    prove. With `extra` (arguments.CallerAndCallee), a direct call's other side as well
+    (other_side): the type it proves beside the handler's uses, and where it comes from
+    (`proof`)."""
     seen: Dict[Tuple, Dict] = collections.defaultdict(lambda: {"evidence": [], "read": set()})
     for recs in results or []:
         for rec in recs:
@@ -140,10 +199,13 @@ def returns_json(results: Optional[List[List[Dict]]], ret_uses: Dict, names: Dic
         for u, *_ in e["evidence"]:
             if u not in uses:
                 uses.append(u)
-        out.append({("field" if fields else "call"): target_json(target), "register": reg,
-                    "width": read if read is not None else min(widths) if widths else None,
-                    "conv": sorted({c for _u, _w, cv, _p in e["evidence"] for c in cv}),
-                    "uses": sorted(uses, key=repr), "c_type": c_type(reg, e["evidence"], read)})
+        width = read if read is not None else min(widths) if widths else None
+        entry = {("field" if fields else "call"): target_json(target), "register": reg, "width": width,
+                 "conv": sorted({c for _u, _w, cv, _p in e["evidence"] for c in cv}),
+                 "uses": sorted(uses, key=repr), "c_type": c_type(reg, e["evidence"], read)}
+        if not fields and extra is not None and target[0] == "call":
+            other_side(entry, target, reg, e["evidence"], read, extra)
+        out.append(entry)
     return sorted(out, key=lambda r: (repr(r.get("call") or r.get("field")), r["register"]))
 
 
@@ -191,8 +253,21 @@ def c_type(reg: str, evidence: List[Tuple], read: Optional[int] = None) -> Optio
         if width in (1, 2) and len(ext) == 1:
             return ("uint" if ext == {"zext"} else "int") + str(width * 8)
         return None
+    # what each compare asked (argvalues.compare_use): zero or not, or the value, signed or not; a
+    # value widened first (movzx / movsx) and compared as a number has its extension's sign (the
+    # branch then reads the promoted int: `movzx eax, byte; cmp eax, ecx; jl` compares a uint8)
+    signs = set()
+    for u, _w, cv, _p in proving:
+        if not (isinstance(u, str) and u.startswith(("condition ", "compared"))):
+            continue
+        ext = [c for c in cv if c in ("zext", "sext")]
+        if ext and u.startswith("compared"):
+            signs.add("unsigned" if ext[-1] == "zext" else "signed")
+        elif u.endswith((" signed", " unsigned")):
+            signs.add(u.rsplit(" ", 1)[1])
+    valued = bool(signs) or "compared" in uses
     tested = "condition" in uses or any(c.startswith("set") for c in conv)
-    if width == 1 and (tested or any(p.get("lua_type") == "boolean" for p in pushes)):
+    if width == 1 and not valued and (tested or any(p.get("lua_type") == "boolean" for p in pushes)):
         return "bool"
     forms = {p.get("form") for p in pushes}
     if "object" in forms:
@@ -201,6 +276,10 @@ def c_type(reg: str, evidence: List[Tuple], read: Optional[int] = None) -> Optio
         return "void*"
     if "format" in forms or any(p.get("lua_type") == "string" for p in pushes):
         return "const char*"
+    if width in (1, 2, 4, 8) and len(signs) == 1:   # compared, then branched on as signed or not
+        return ("int" if signs == {"signed"} else "uint") + str(width * 8)
+    if width == 8 and "dereferenced" in uses:       # read through: an address
+        return "void*"
     return None
 
 

@@ -22,12 +22,12 @@ from __future__ import annotations
 
 import struct
 from fractions import Fraction
-from typing import Dict
+from typing import Dict, Optional
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
 from .bindings import L_STATE
-from .vtables import _norm
+from .vtables import _norm, mnemonic
 
 SELF, VT, TMP = ("self",), ("vt",), "t"
 INT = ["rcx", "rdx", "r8", "r9"]
@@ -60,6 +60,70 @@ REGISTERS = tuple(INT + FLT) + ("rax", "rbx", "rsi", "rdi", "rbp", "r10", "r11",
 def sets_flags(m):
     return m in ("and", "or", "xor", "inc", "dec", "shl", "shr", "sar", "rol", "ror", "bt", "imul", "mul",
                  "sbb", "adc", "comiss", "ucomiss", "comisd", "ucomisd", "bsf", "bsr")
+
+
+# the branches, setcc and cmov that read a compare's flags as signed or as unsigned numbers
+SIGNED = frozenset({"jl", "jle", "jg", "jge", "js", "jns", "setl", "setle", "setg", "setge", "sets", "setns",
+                    "cmovl", "cmovle", "cmovg", "cmovge", "cmovs", "cmovns"})
+UNSIGNED = frozenset({"jb", "jbe", "ja", "jae", "setb", "setbe", "seta", "setae",
+                      "cmovb", "cmovbe", "cmova", "cmovae"})
+SIGN_LOOK = 3                       # instructions looked at after a compare for what reads its flags
+
+
+def address_use(insn, m: str, ops, held) -> Optional[str]:
+    """How an instruction uses a value held in the registers `held` only inside an address it reads
+    or writes memory at: "dereferenced" as the base (the value is an address: `mov ecx, [rax +
+    0x10]`), "computed" as an index only (an integer); None when the value is an operand itself
+    too, or the instruction reaches no memory (`lea` computes an address, `nop` reads nothing)."""
+    if m in ("lea", "nop") or any(o.type == X86_OP_REG and _norm(insn.reg_name(o.reg)) in held for o in ops):
+        return None
+    mem = [o for o in ops if o.type == X86_OP_MEM]
+    if any(o.mem.base and _norm(insn.reg_name(o.mem.base)) in held for o in mem):
+        return "dereferenced"
+    if any(o.mem.index and _norm(insn.reg_name(o.mem.index)) in held for o in mem):
+        return "computed"
+    return None
+
+
+def compare_use(insn, m: str, ops, held, after) -> str:
+    """How a compare or a test (COMPARE) reads a value held in the registers `held` (returns.py's
+    rules take it):
+    - "dereferenced" or "computed": the value is only inside the address the compare reads memory
+      at (address_use);
+    - "condition": it asks only whether the value is zero (`test r, r`, `cmp r, 0`, `test r` with
+      every bit of r's width);
+    - "compared": with another value, another constant, or under a mask (`cmp r8b, 0xff`,
+      `test al, 4`): what the value is, not whether it is zero;
+    the last two followed by " signed" or " unsigned" when the first branch, setcc or cmov after
+    it (`after`: the instructions that follow) reads the flags as signed or unsigned numbers, with
+    no instruction between that sets the flags again."""
+    regs = [o for o in ops if o.type == X86_OP_REG and _norm(insn.reg_name(o.reg)) in held]
+    if not regs:
+        return address_use(insn, m, ops, held) or "computed"
+    full = (1 << (8 * regs[0].size)) - 1
+    other = ops[1] if len(ops) == 2 else None
+    if m == "test" and other is not None and (len(regs) == 2 or other.type == X86_OP_IMM and other.imm & full == full):
+        how = "condition"
+    elif m == "cmp" and other is not None and ops[0].type == X86_OP_REG and other.type == X86_OP_IMM \
+            and other.imm == 0:
+        how = "condition"
+    else:
+        how = "compared"
+    for nxt in list(after)[:SIGN_LOOK]:
+        n = mnemonic(nxt)
+        if n in SIGNED:
+            return how + " signed"
+        if n in UNSIGNED:
+            return how + " unsigned"
+        if n.startswith(("j", "set", "cmov")) or n in ("call", "ret"):
+            break
+        try:
+            _rd, wr = nxt.regs_access()
+        except Exception:  # noqa: BLE001
+            break
+        if any(nxt.reg_name(r) in ("rflags", "eflags", "flags") for r in wr):
+            break
+    return how
 
 
 def is_arg(v):

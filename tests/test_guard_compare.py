@@ -93,6 +93,15 @@ def test_compare_catches_a_signature():
     row["returns"][0]["c_type"] = "int32"
     assert signatures_differ(dict(cats, **{"gog-1.21": gog}), "gog-1.21", "steam-1.21")["differ"] == \
         ["BaseClass slot 0x19"]
+    # what proves a return type is compared too: one of GetVisible's implementations returning 2
+    from sdkgen import hierarchy, signatures
+    gog = copy.deepcopy(cats["gog-1.21"])
+    own = gog["arguments"]["slot_returns"]
+    tree = hierarchy.view({c["name"]: c for c in gog["classes"]})
+    f, = [f for f in signatures.implementations(tree, "BaseClass", 0x19) if own[f]["values"] == [["rax", "const:0", 1]]]
+    own[f]["values"] = [["rax", "const:2", 1]]
+    assert signatures_differ(dict(cats, **{"gog-1.21": gog}), "gog-1.21", "steam-1.21")["differ"] == \
+        ["BaseClass slot 0x19"]
 
 
 def test_compare_catches_what_the_tables_decide():

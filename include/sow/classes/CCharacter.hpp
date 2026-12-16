@@ -58,7 +58,7 @@ public:
     SOW_UNPROVEN_RESULT virtual void SetMotionBlur(float fArg1, bool bArg2, int32 nArg3, float fArg4, float fArg5, float fArg6);  // slot 0x3F, Lua CCharacter:SetMotionBlur
     SOW_UNPROVEN_RESULT virtual void SetMotionBlurToDefaults(float fArg1);  // slot 0x40, Lua CCharacter:SetMotionBlurToDefaults
     SOW_UNPROVEN_RESULT virtual void SetDepthOfField(float fArg1, bool bArg2, float fArg3, float fArg4, float fArg5, float fArg6, float fArg7, float fArg8);  // slot 0x41, Lua CCharacter:SetDepthOfField
-    SOW_UNPROVEN_RESULT virtual void SetDepthOfFieldToDefaults(float fArg1);  // slot 0x42, Lua CCharacter:SetDepthOfFieldToDefaults
+    virtual void SetDepthOfFieldToDefaults(float fArg1);  // slot 0x42, Lua CCharacter:SetDepthOfFieldToDefaults
     SOW_UNKNOWN_SLOT virtual void Unk_043();
     SOW_UNKNOWN_SLOT virtual void Unk_044();
     SOW_UNKNOWN_SLOT virtual void Unk_045();
@@ -98,8 +98,8 @@ public:
     SOW_UNPROVEN_RESULT virtual void SetCombatHintEnabled(void* pArg1, bool bArg2);  // slot 0x67, Lua CCharacter:SetCombatHintEnabled
     SOW_UNPROVEN_RESULT virtual void ResetCombatHint(void* pCombatHint);  // slot 0x68, Lua CCharacter:ResetCombatHint
     SOW_UNPROVEN_RESULT virtual void ResetCombatHints(bool bArg1, bool bArg2);  // slot 0x69, Lua CCharacter:ResetCombatHints
-    SOW_UNPROVEN_SIGNATURE virtual void SetSpawnArea(void* pArg1, uint8 nArg2);  // slot 0x6A, Lua CCharacter:SetSpawnArea
-    SOW_UNPROVEN_SIGNATURE virtual void SetSpawnAlarmArea(void* pArg1, uint8 nArg2);  // slot 0x6B, Lua CCharacter:SetSpawnAlarmArea
+    SOW_UNPROVEN_RESULT virtual void SetSpawnArea(void* pArg1, bool bArg2);  // slot 0x6A, Lua CCharacter:SetSpawnArea
+    SOW_UNPROVEN_RESULT virtual void SetSpawnAlarmArea(void* pArg1, bool bArg2);  // slot 0x6B, Lua CCharacter:SetSpawnAlarmArea
     SOW_UNKNOWN_SLOT virtual void Unk_06C();
     SOW_UNPROVEN_RESULT virtual void TeleportToObject(GameBase* pArg1);  // slot 0x6D, Lua CCharacter:TeleportToObject
     SOW_UNPROVEN_RESULT virtual void TeleportToPoint(float fArg1, float fArg2, float fArg3);  // slot 0x6E, Lua CCharacter:TeleportToPoint

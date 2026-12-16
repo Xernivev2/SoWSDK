@@ -41,31 +41,33 @@ def steam_vtables(steam_table):
 
 def argflow_classes(table, vts):
     """The classes list as scan_build writes it: what argflow reads of it."""
-    return [{"name": rec.name, "children": rec.children,
+    return [{"name": rec.name, "parent": rec.parent, "children": rec.children,
              "vtable": {"status": vts[rec.name].status, "slots": [f"{s:#x}" for s in vts[rec.name].slots]}}
             for rec in table.topo()]
 
 
 @pytest.fixture(scope="session")
 def steam_flow(steam_table, steam_vtables):
-    """The argument walk over the Steam exe, one binding at a time (`flow(name)`, cached)."""
+    """The argument walk over the Steam exe, one binding at a time (`flow(name)`, cached), each row
+    as arguments.json writes it: with the other side of its direct calls (`side`)."""
     import types
     from sdkgen import luahelpers as lh
     from sdkgen.argflow import ArgFlow
-    from sdkgen.arguments import to_json, type_names
+    from sdkgen.arguments import CallerAndCallee, to_json, type_names
     from sdkgen.bindings import BindingReader
     reader = BindingReader(steam_table)
     raw, _ = reader.read()
     af = ArgFlow(reader, lh.rank_helpers(b.l_fetches for b in raw), argflow_classes(steam_table, steam_vtables))
     names = type_names(af)
+    side = CallerAndCallee.of(reader, af.fg)
     by = {f"{b.cls}:{b.member}": b for b in raw}
     rows = {}
 
     def flow(name):
         if name not in rows:
-            rows[name] = to_json(by[name], af.binding(by[name]), names)
+            rows[name] = to_json(by[name], af.binding(by[name]), names, side)
         return rows[name]
-    return types.SimpleNamespace(af=af, raw=raw, by=by, flow=flow, reader=reader, names=names)
+    return types.SimpleNamespace(af=af, raw=raw, by=by, flow=flow, reader=reader, names=names, side=side)
 
 
 @pytest.fixture(scope="session")

@@ -7,6 +7,14 @@ virtual function is a breaking change.
 
 Headers:
 
+- Signatures read their implementations' own code (closing roadmap 1.5's limits on them).
+  SetDepthOfFieldToDefaults, DebugEnter and DebugExit return `void`, proven: every implementation
+  writes no return register. 16 signatures are proven whole (was 13). SetSpawnArea and
+  SetSpawnAlarmArea take `(void* pArg1, bool bArg2)`: NPC's implementation tests the second as a
+  truth value and the calls pass 1. No signature keeps `SOW_UNPROVEN_SIGNATURE` now. Breaking: the
+  spawn areas' second parameter is `bool` (was `uint8 nArg2`). `derived.md` says what proves each
+  return type and each such parameter, and that 7 of the 9 bool slots' implementations all return
+  only 0 or 1.
 - Each class derives from its C++ base: the class its constructor builds (roadmap 3.9). Seven
   classes are built on another than their ClassDef parent and now derive from it: SkyCamera from
   GameBase (was BaseClass), WorldModelDetail from BaseClass (was a root), WorldUIFort from
@@ -180,6 +188,21 @@ Checks and tooling:
   inference of item 3.3, the abstract tables' owner rule and the floors follow the C++ line; a
   slot's implementations are its C++ and ClassDef descendants'. Each report and `derived.md` list
   the bases; the build comparison holds them (0 of 443 differ). 20 new mutants: 297 in all.
+- Roadmap 1.4's limits on call results' types and on bools are closed by their methods, and 1.5's
+  on return types in part and on the spawn areas' parameter whole. `sdkgen/implreturns.py` reads
+  what a function returns from its own code; `sdkgen/callsites.py` reads what every caller in the
+  exe does with a function's result, and what a function does with its parameters. A direct
+  call's result whose type the handler's uses leave open takes the uses at the function's other
+  call sites, then what the function returns: 984 of the 1,161 call results have a C type (was
+  635). Each bool result's callee is read: 308 of 400 return only 0 or 1 (`proof` in
+  `arguments.json`), and none returns another value; Faction:IsPlayerFollower's byte of a result
+  every other caller reads as an 8-byte pointer is no bool. Corrected on the way: a compare asks
+  whether a value is zero only as `test r, r` or `cmp r, 0`, and a branch after it reads it
+  signed or unsigned (`argvalues.compare_use`), so a byte CPlayerObj:OnNPCReleasedFromCage
+  compares with 0xFF is a `uint8`, no bool; a value read through as an address is a `void*` in
+  the handler too, and `lea` is no read. `arguments.json` gains `slot_returns`. Both new readers
+  keep bounded block caches of their own: a Steam scan holds about 9 GB at its peak. 66 new
+  mutants: 363 in all.
 
 ## 0.1.0 (2026-12-14)
 

@@ -29,6 +29,7 @@ inside their children's tables.
 
 from __future__ import annotations
 
+import collections
 import re
 import struct
 from dataclasses import dataclass, field
@@ -46,6 +47,12 @@ MAX_DEPTH = 3
 # block any walk meets is 1,083 instructions on both builds (Steam 0x505627, GOG 0x2345b7), so no
 # real block is cut; tests/test_argflow.py pins that block.
 BLOCK_CAP = 4096
+# A decoded instruction holds about 5 KB. The argument walk keeps every block it reads (some
+# 100,000, 7 GB, read again and again); a pass over other functions' code (callsites.py,
+# implreturns.py: some 470,000 more blocks, each read once or twice) keeps at most this many of its
+# own, the least recently used dropped first. Decoding is deterministic, so a dropped block is
+# decoded again when next asked for.
+BLOCK_CACHE = 20000
 MAX_INSNS = 400
 MAX_SLOTS = 4096
 
@@ -62,6 +69,36 @@ for _full, _subs in {
 for _n in range(8, 16):
     for _suffix in ("", "d", "w", "b"):
         _ALIAS[f"r{_n}{_suffix}"] = f"r{_n}"
+
+
+class BlockCache(collections.OrderedDict):
+    """Decoded blocks by address, at most `size` of them: the least recently used is dropped."""
+
+    def __init__(self, size: int = BLOCK_CACHE):
+        super().__init__()
+        self.size = size
+
+    def get(self, key, default=None):
+        if key not in self:
+            return default
+        self.move_to_end(key)
+        return self[key]
+
+    def __setitem__(self, key, value):
+        super().__setitem__(key, value)
+        self.move_to_end(key)
+        if len(self) > self.size:
+            self.popitem(last=False)
+
+
+def own_blocks(reader, size: int = BLOCK_CACHE):
+    """A block decoder over the reader's image (BindingReader._block) with a cache of its own, so a
+    pass over other functions' code neither displaces the blocks the walk reads again nor keeps
+    every block it reads."""
+    from .bindings import BindingReader
+    import types
+    own = types.SimpleNamespace(pe=reader.pe, md=reader.md, _blocks=BlockCache(size))
+    return types.MethodType(BindingReader._block, own)
 
 
 def _norm(name: Optional[str]) -> Optional[str]:

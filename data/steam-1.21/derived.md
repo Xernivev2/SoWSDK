@@ -66,66 +66,66 @@ Everything here is recomputed by `python -m sdkgen headers` from data/ alone.
 Not named, with reasons (0):
 
 
-## Signatures of the named slots (56: 13 proven, 41 with proven parameters and an unproven return type, 2 unproven)
+## Signatures of the named slots (56: 16 proven, 40 with proven parameters and an unproven return type, 0 unproven)
 
-| Class | Slot | Signature | Status | Reasons |
-| --- | --- | --- | --- | --- |
-| AINodeAbstract | 0x24 | `void SetEnabled(bool bEnabled)` | result | no binding uses the result |
-| AINodeAbstract | 0x25 | `void SetSmartObject(void* pSmartObject)` | result | no binding uses the result |
-| AINodeAbstract | 0x26 | `void SetSmartObjectPicker(void* pSmartObjectPicker)` | result | no binding uses the result |
-| AINodeAbstract | 0x28 | `void ClearReactivationTimer()` | result | no binding uses the result |
-| AINodeAbstract | 0x29 | `void SetSelectionPriority(int32 nSelectionPriority)` | result | no binding uses the result |
-| AINodeAbstract | 0x2A | `void ClearSelectionPriority()` | result | no binding uses the result |
-| AINodeAbstract | 0x2F | `bool IsAvailable()` | proven | - |
-| AISpawnerAmbientBase | 0x2F | `void SetEnabled(bool bEnabled)` | result | no binding uses the result |
-| BaseClass | 0x18 | `void SetVisible(bool bVisible)` | result | no binding uses the result |
-| BaseClass | 0x19 | `bool GetVisible()` | proven | - |
-| BaseClass | 0x1A | `void Remove()` | result | no binding uses the result |
-| BaseClass | 0x1B | `void RemoveFromWorld()` | result | no binding uses the result |
-| CCharacter | 0x3A | `bool IsAI()` | proven | - |
-| CCharacter | 0x3B | `bool HasTag(const char* pszTag)` | proven | - |
-| CCharacter | 0x3F | `void SetMotionBlur(float fArg1, bool bArg2, int32 nArg3, float fArg4, float fArg5, float fArg6)` | result | no binding uses the result |
-| CCharacter | 0x40 | `void SetMotionBlurToDefaults(float fArg1)` | result | no binding uses the result |
-| CCharacter | 0x41 | `void SetDepthOfField(float fArg1, bool bArg2, float fArg3, float fArg4, float fArg5, float fArg6, float fArg7, float fArg8)` | result | no binding uses the result |
-| CCharacter | 0x42 | `void SetDepthOfFieldToDefaults(float fArg1)` | result | no binding uses the result |
-| CCharacter | 0x4F | `void ClearMount(void* pMount)` | result | no binding uses the result |
-| CCharacter | 0x51 | `void AddBrand()` | result | no binding uses the result |
-| CCharacter | 0x52 | `void RemoveBrand()` | result | no binding uses the result |
-| CCharacter | 0x58 | `void ApplyCommandSet(const char* pszCommandSet)` | result | no binding uses the result |
-| CCharacter | 0x59 | `void ReleaseCommandSet(const char* pszCommandSet)` | result | no binding uses the result |
-| CCharacter | 0x5A | `void ShowHUD(bool bHUD)` | result | no binding uses the result |
-| CCharacter | 0x5B | `void CinematicHUD(bool bArg1)` | result | no binding uses the result |
-| CCharacter | 0x61 | `void TutorialGameplayShow(void* pArg1)` | result | no binding uses the result |
-| CCharacter | 0x62 | `void TutorialGameplayHide()` | result | no binding uses the result |
-| CCharacter | 0x63 | `void TutorialPausingShow(void* pArg1)` | result | no binding uses the result |
-| CCharacter | 0x64 | `void TutorialPausingHide()` | result | no binding uses the result |
-| CCharacter | 0x65 | `void AllowInterrogationTarget(bool bInterrogationTarget)` | result | no binding uses the result |
-| CCharacter | 0x66 | `void IncrementDynamicChallenge(void* pArg1, void* pArg2, int32 nArg3)` | result | no binding uses the result |
-| CCharacter | 0x67 | `void SetCombatHintEnabled(void* pArg1, bool bArg2)` | result | no binding uses the result |
-| CCharacter | 0x68 | `void ResetCombatHint(void* pCombatHint)` | result | no binding uses the result |
-| CCharacter | 0x69 | `void ResetCombatHints(bool bArg1, bool bArg2)` | result | no binding uses the result |
-| CCharacter | 0x6A | `void SetSpawnArea(void* pArg1, uint8 nArg2)` | unproven | CCharacter:SetSpawnArea: the call also passes the constant 1 in r8, which an implementation reads |
-| CCharacter | 0x6B | `void SetSpawnAlarmArea(void* pArg1, uint8 nArg2)` | unproven | CCharacter:SetSpawnAlarmArea: the call also passes the constant 1 in r8, which an implementation reads |
-| CCharacter | 0x6D | `void TeleportToObject(GameBase* pArg1)` | result | no binding uses the result |
-| CCharacter | 0x6E | `void TeleportToPoint(float fArg1, float fArg2, float fArg3)` | result | no binding uses the result |
-| CCharacter | 0x84 | `void SetCheckpointRespawnObject(GameBase* pCheckpointRespawnObject)` | result | no binding uses the result |
-| GameBase | 0x20 | `void SetHidden(bool bHidden)` | result | no binding uses the result |
-| GameBase | 0x21 | `bool GetHidden()` | proven | - |
-| PhysicsTestCollect | 0x23 | `void SetEnabled(bool bEnabled)` | result | no binding uses the result |
-| PhysicsTestCollect | 0x24 | `bool GetEnabled()` | proven | - |
-| PhysicsTestRay | 0x23 | `void SetEnabled(bool bEnabled)` | result | no binding uses the result |
-| PhysicsTestRay | 0x24 | `bool GetEnabled()` | proven | - |
-| PhysicsTestRay | 0x27 | `BaseClass* GetTriggeringObject()` | proven | - |
-| PhysicsTestRay | 0x28 | `BaseClass* GetTriggeringCharacter()` | proven | - |
-| TriggerSpatialBase | 0x23 | `BaseClass* GetTriggeringObject()` | proven | - |
-| TriggerSpatialBase | 0x24 | `BaseClass* GetTriggeringCharacter()` | proven | - |
-| TriggerSpatialBase | 0x25 | `void SetEnabled(bool bEnabled)` | result | no binding uses the result |
-| TriggerSpatialBase | 0x26 | `bool GetEnabled()` | proven | - |
-| TriggerSpatialBase | 0x27 | `void DebugEnter(GameBase* pArg1)` | result | no binding uses the result |
-| TriggerSpatialBase | 0x28 | `void DebugExit(GameBase* pArg1)` | result | no binding uses the result |
-| TriggerSpatialBase | 0x29 | `void DebugDumpState()` | result | no binding uses the result |
-| WorldModel | 0x23 | `bool AttachObject(GameBase* pObject)` | proven | - |
-| WorldModel | 0x24 | `void DetachObject(GameBase* pObject)` | result | no binding uses the result |
+| Class | Slot | Signature | Status | Proven by | Reasons |
+| --- | --- | --- | --- | --- | --- |
+| AINodeAbstract | 0x24 | `void SetEnabled(bool bEnabled)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
+| AINodeAbstract | 0x25 | `void SetSmartObject(void* pSmartObject)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| AINodeAbstract | 0x26 | `void SetSmartObjectPicker(void* pSmartObjectPicker)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| AINodeAbstract | 0x28 | `void ClearReactivationTimer()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| AINodeAbstract | 0x29 | `void SetSelectionPriority(int32 nSelectionPriority)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| AINodeAbstract | 0x2A | `void ClearSelectionPriority()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| AINodeAbstract | 0x2F | `bool IsAvailable()` | proven | result: its uses, and every implementation (3) returns 0 or 1 | - |
+| AISpawnerAmbientBase | 0x2F | `void SetEnabled(bool bEnabled)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
+| BaseClass | 0x18 | `void SetVisible(bool bVisible)` | result | - | no binding uses the result; 2 of 22 implementations return nothing |
+| BaseClass | 0x19 | `bool GetVisible()` | proven | result: its uses, and every implementation (4) returns 0 or 1 | - |
+| BaseClass | 0x1A | `void Remove()` | result | - | no binding uses the result; 1 of 3 implementations return nothing |
+| BaseClass | 0x1B | `void RemoveFromWorld()` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
+| CCharacter | 0x3A | `bool IsAI()` | proven | result: its uses, and every implementation (2) returns 0 or 1 | - |
+| CCharacter | 0x3B | `bool HasTag(const char* pszTag)` | proven | result: its uses | - |
+| CCharacter | 0x3F | `void SetMotionBlur(float fArg1, bool bArg2, int32 nArg3, float fArg4, float fArg5, float fArg6)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x40 | `void SetMotionBlurToDefaults(float fArg1)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x41 | `void SetDepthOfField(float fArg1, bool bArg2, float fArg3, float fArg4, float fArg5, float fArg6, float fArg7, float fArg8)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x42 | `void SetDepthOfFieldToDefaults(float fArg1)` | proven | result: every implementation (1) returns nothing | - |
+| CCharacter | 0x4F | `void ClearMount(void* pMount)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
+| CCharacter | 0x51 | `void AddBrand()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x52 | `void RemoveBrand()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x58 | `void ApplyCommandSet(const char* pszCommandSet)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x59 | `void ReleaseCommandSet(const char* pszCommandSet)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x5A | `void ShowHUD(bool bHUD)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x5B | `void CinematicHUD(bool bArg1)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x61 | `void TutorialGameplayShow(void* pArg1)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x62 | `void TutorialGameplayHide()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x63 | `void TutorialPausingShow(void* pArg1)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x64 | `void TutorialPausingHide()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x65 | `void AllowInterrogationTarget(bool bInterrogationTarget)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x66 | `void IncrementDynamicChallenge(void* pArg1, void* pArg2, int32 nArg3)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x67 | `void SetCombatHintEnabled(void* pArg1, bool bArg2)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x68 | `void ResetCombatHint(void* pCombatHint)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x69 | `void ResetCombatHints(bool bArg1, bool bArg2)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x6A | `void SetSpawnArea(void* pArg1, bool bArg2)` | result | parameter 2 (r8, the constant 1 at CCharacter:SetSpawnArea): every implementation that reads it (1) uses it as bool | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x6B | `void SetSpawnAlarmArea(void* pArg1, bool bArg2)` | result | parameter 2 (r8, the constant 1 at CCharacter:SetSpawnAlarmArea): every implementation that reads it (1) uses it as bool | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x6D | `void TeleportToObject(GameBase* pArg1)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
+| CCharacter | 0x6E | `void TeleportToPoint(float fArg1, float fArg2, float fArg3)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
+| CCharacter | 0x84 | `void SetCheckpointRespawnObject(GameBase* pCheckpointRespawnObject)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| GameBase | 0x20 | `void SetHidden(bool bHidden)` | result | - | no binding uses the result; 1 of 16 implementations return nothing |
+| GameBase | 0x21 | `bool GetHidden()` | proven | result: its uses, and every implementation (3) returns 0 or 1 | - |
+| PhysicsTestCollect | 0x23 | `void SetEnabled(bool bEnabled)` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
+| PhysicsTestCollect | 0x24 | `bool GetEnabled()` | proven | result: its uses, and every implementation (1) returns 0 or 1 | - |
+| PhysicsTestRay | 0x23 | `void SetEnabled(bool bEnabled)` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
+| PhysicsTestRay | 0x24 | `bool GetEnabled()` | proven | result: its uses, and every implementation (1) returns 0 or 1 | - |
+| PhysicsTestRay | 0x27 | `BaseClass* GetTriggeringObject()` | proven | result: its uses | - |
+| PhysicsTestRay | 0x28 | `BaseClass* GetTriggeringCharacter()` | proven | result: its uses | - |
+| TriggerSpatialBase | 0x23 | `BaseClass* GetTriggeringObject()` | proven | result: its uses | - |
+| TriggerSpatialBase | 0x24 | `BaseClass* GetTriggeringCharacter()` | proven | result: its uses | - |
+| TriggerSpatialBase | 0x25 | `void SetEnabled(bool bEnabled)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
+| TriggerSpatialBase | 0x26 | `bool GetEnabled()` | proven | result: its uses, and every implementation (1) returns 0 or 1 | - |
+| TriggerSpatialBase | 0x27 | `void DebugEnter(GameBase* pArg1)` | proven | result: every implementation (1) returns nothing | - |
+| TriggerSpatialBase | 0x28 | `void DebugExit(GameBase* pArg1)` | proven | result: every implementation (1) returns nothing | - |
+| TriggerSpatialBase | 0x29 | `void DebugDumpState()` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
+| WorldModel | 0x23 | `bool AttachObject(GameBase* pObject)` | proven | result: its uses | - |
+| WorldModel | 0x24 | `void DetachObject(GameBase* pObject)` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
 
 ## Abstract classes' table floors (6)
 

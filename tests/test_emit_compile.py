@@ -87,10 +87,17 @@ def test_virtual_slot_lands_where_the_table_says(have_headers):
 
 
 def test_unproven_signature_warns_on_use(have_headers):
-    """A named slot whose signature is unproven must not be called silently: SetSpawnArea's call
-    also passes a byte in r8 whose type nothing proves."""
+    """A named slot whose signature is unproven must not be called silently. No named slot has one
+    since roadmap 1.5's limits closed (SetSpawnArea's r8 is a bool), so the marker is held where
+    the generator writes it (slot_decl) and on a declaration of its own."""
+    from sdkgen.emit_cpp import slot_decl
+    sig = {"status": "unproven", "ret": None, "params": [("void*", "pArg1"), ("uint8", "nArg2")]}
+    assert slot_decl(0x6A, {"name": "SetSpawnArea"}, sig) == \
+        "SOW_UNPROVEN_SIGNATURE virtual void SetSpawnArea(void* pArg1, uint8 nArg2);"
+    assert slot_decl(0x6A, {"name": "SetSpawnArea"}, None) == "SOW_UNPROVEN_SIGNATURE virtual void SetSpawnArea();"
     src = ('#include "sow/sow.hpp"\n'
-           "void f(sow::CCharacter* p) { p->SetSpawnArea(nullptr, 1); }\n"
+           "struct T { SOW_UNPROVEN_SIGNATURE void f(); };\n"
+           "void g(T* p) { p->f(); }\n"
            "int main() { return 0; }\n")
     ok, out = compile_check(INCLUDE, src)
     assert not ok and "C4996" in out and "signature not yet proven" in out

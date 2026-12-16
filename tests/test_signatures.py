@@ -116,6 +116,25 @@ def test_the_implementations_of_a_slot():
     assert signatures.implementations(tree, "Abs", 1) == ["0x31"]
 
 
+def test_what_a_call_through_this_reaches():
+    """Inside a function, `this` is an object whose table holds it, or one of a C++ class below
+    such a class (an override calling it by name): a call through this's table reaches that slot of
+    those tables (arguments.this_impls). A class below only on the ClassDef line, built on another
+    C++ base, never runs it as its own."""
+    from sdkgen.arguments import this_impls
+    cl = _classes()
+    impls = this_impls(list(cl.values()))
+    assert impls(0x11, 2) == {0x12, 0x22}          # held by Root and Mid: Root, Mid and Leaf below
+    assert impls(0x31, 4) == {0x34} and impls(0x10, 3) == {0x23, 0x33}   # Root has no slot 3
+    assert impls(0x99, 1) is None and impls(0x31, 9) is None
+    cl["Leaf"]["cpp_base"] = {"name": "Other", "tables": []}               # Leaf: Abs's in ClassDef only
+    cl["Other"] = {"name": "Other", "parent": None, "children": [], "size": 0x20, "abstract": False,
+                   "vtable": {"status": "resolved", "slots": ["0x40", "0x41", "0x42", "0x43"]}}
+    impls = this_impls(list(cl.values()))
+    assert impls(0x10, 3) == {0x23} and impls(0x40, 3) == {0x43, 0x33}
+    assert impls(0x31, 1) == {0x31}                # Leaf's own function: Leaf's table
+
+
 # -- signatures ----------------------------------------------------------------------------------
 def test_parameter_names():
     assert signatures.words("ShowHUD") == ["Show", "HUD"]
@@ -137,10 +156,10 @@ def _row(params=(), live=(), ret=None, slot=1):
     return {"flows": [flow], "returns": rets}
 
 
-def _sig(row, reads=None, name="SetVisible"):
+def _sig(row, reads=None, name="SetVisible", own=None):
     cl = _classes()
     reads = {"0x11": ["rcx", "rdx"], "0x31": ["rcx", "rdx"]} if reads is None else reads
-    return signatures.signature(cl, "Root", 1, name, ["Root:" + name], {"Root:" + name: row}, reads)
+    return signatures.signature(cl, "Root", 1, name, ["Root:" + name], {"Root:" + name: row}, reads, own)
 
 
 def test_a_signature_from_its_binding():
@@ -178,6 +197,68 @@ def test_what_proves_no_parameter():
     rows = {"Root:A": _row([{}]), "Root:B": _row([{"c_type": "int32", "width": 4}])}   # two names' evidence
     g = signatures.signature(_classes(), "Root", 1, "A", ["Root:A", "Root:B"], rows, {"0x11": [], "0x31": []})
     assert g["status"] == "unproven" and "the bindings pass different parameters" in g["reasons"]
+
+
+def _own(kind="void", values=(), complete=True, params=None):
+    """One function's slot_returns entry (arguments.json): what it returns and how it uses its
+    parameter registers."""
+    return {"kind": kind, "values": [list(v) for v in values], "complete": complete, "why": "",
+            "params": params or {}}
+
+
+def test_what_the_implementations_return():
+    """No binding uses the result and every implementation returns nothing: void, proven (roadmap
+    1.5's limit). A bool its uses prove is also proven by every implementation returning 0 or 1 in
+    al on every path (1.4's limit): a uint8 used only as a truth value reads the same."""
+    void = _own()
+    truth = _own("value", [("rax", "truth", 1), ("rax", "const:0", 4)])
+    g = _sig(_row([{}]), own={"0x11": void, "0x31": void})
+    assert (g["status"], g["ret"], g["ret_proof"], g["reasons"]) == \
+        ("proven", "void", "every implementation (2) returns nothing", [])
+    g = _sig(_row([{}]), own={"0x11": void, "0x31": truth})
+    assert (g["status"], g["ret"], g["ret_proof"]) == ("result", None, None)
+    assert g["reasons"] == ["no binding uses the result", "1 of 2 implementations return nothing"]
+    g = _sig(_row([{}]), own={"0x11": void})                            # one not read: nothing proven
+    assert g["ret"] is None and g["reasons"][1] == "1 of 2 implementations return nothing"
+    used = _row([{}]) | {"returns": [{"call": {"kind": "slot", "slot": 1}, "c_type": None}]}
+    assert _sig(used, own={"0x11": void, "0x31": void})["ret"] is None   # a binding uses it: its uses decide
+    g = _sig(_row([], ret="bool"), name="GetVisible", own={"0x11": truth, "0x31": truth})
+    assert (g["status"], g["ret"], g["ret_proof"]) == \
+        ("proven", "bool", "its uses, and every implementation (2) returns 0 or 1")
+    for other in (_own("value", [("rax", "load", 1)]), _own("unknown", [("rax", "truth", 1)], complete=False),
+                  _own("value", [("rax", "const:2", 4)]), void):
+        g = _sig(_row([], ret="bool"), name="GetVisible", own={"0x11": truth, "0x31": other})
+        assert (g["ret"], g["ret_proof"]) == ("bool", "its uses"), other
+    assert _sig(_row([], ret="bool"), name="GetVisible")["ret_proof"] == "its uses"
+
+
+def test_a_parameter_its_readers_type():
+    """A register the call site leaves written, which implementations read: a parameter of the C
+    type every implementation that reads it uses it as (its own uses: test r8b, r8b is a bool), when
+    the call passes it at a width the type takes, and a constant a bool can hold (roadmap 1.5's
+    limit, NPC's SetSpawnArea)."""
+    const = {"via": "r8", "position": 3, "width": 1, "value": {"from": "constant", "value": 1}}
+    reads = {"0x11": ["rcx", "rdx", "r8"], "0x31": ["rcx", "rdx"]}
+    tested, other = _own("unknown", complete=False, params={"r8": "bool"}), _own()
+    g = _sig(_row([{}], live=[const]), reads=reads, own={"0x11": tested, "0x31": other})
+    assert (g["status"], g["params"]) == ("result", [("bool", "bArg1"), ("bool", "bArg2")])
+    assert g["proofs"] == ["parameter 2 (r8, the constant 1 at Root:SetVisible): every implementation that "
+                           "reads it (1) uses it as bool"]
+    for live, own in (
+            (dict(const, value={"from": "constant", "value": 2}), {"0x11": tested, "0x31": other}),  # no bool
+            (dict(const, width=8), {"0x11": tested, "0x31": other}),            # not a width a bool is passed at
+            (const, {"0x11": _own(params={"r8": None}), "0x31": other}),         # its uses prove nothing
+            (const, {"0x31": other})):                                         # the reader's side not read
+        g = _sig(_row([{}], live=[live]), reads=reads, own=own)
+        assert g["status"] == "unproven" and g["proofs"] == [], (live, own)
+    both = {"0x11": ["rcx", "rdx", "r8"], "0x31": ["rcx", "rdx", "r8"]}
+    for live in (const, dict(const, width=4)):                         # 4 bytes: a bool and an int32 both fit
+        g = _sig(_row([{}], live=[live]), reads=both, own={"0x11": tested, "0x31": _own(params={"r8": "int32"})})
+        assert g["status"] == "unproven" and g["proofs"] == []          # two readers, two types
+    assert _sig(_row([{}], live=[const]), reads=both, own={"0x11": tested, "0x31": tested})["status"] == "result"
+    assert _sig(_row([{}], live=[const]), reads=both, own={"0x31": tested})["status"] == "unproven"   # one unread
+    g = _sig(_row([{}], live=[const]), reads={"0x11": None, "0x31": ["rcx", "rdx"]}, own={"0x11": tested})
+    assert g["status"] == "unproven" and "cannot be read" in g["reasons"][0]   # its reads not known
 
 
 def test_a_used_result_without_a_type():
@@ -290,7 +371,7 @@ def _data_signatures(build):
 def test_the_named_slots_signatures():
     sigs = _data_signatures("steam-1.21")
     by = {(c, g["name"]): g for (c, _s), g in sigs.items()}
-    assert collections.Counter(g["status"] for g in sigs.values()) == {"proven": 13, "result": 41, "unproven": 2}
+    assert collections.Counter(g["status"] for g in sigs.values()) == {"proven": 16, "result": 40}
     show = {k: (g["status"], g["ret"], g["params"]) for k, g in by.items()}
     assert show[("BaseClass", "SetVisible")] == ("result", None, [("bool", "bVisible")])
     assert show[("BaseClass", "GetVisible")] == ("proven", "bool", [])
@@ -299,10 +380,25 @@ def test_the_named_slots_signatures():
     assert show[("TriggerSpatialBase", "GetTriggeringObject")] == ("proven", "BaseClass*", [])   # r8 = 0: read by none
     assert show[("CCharacter", "SetMotionBlur")][2] == [("float", "fArg1"), ("bool", "bArg2"), ("int32", "nArg3"),
                                                        ("float", "fArg4"), ("float", "fArg5"), ("float", "fArg6")]
+    # roadmap 1.5's limits, closed by the implementations' own code: the spawn areas' r8 is a bool
+    # (NPC's implementation tests r8b); three slots return nothing; seven bools return only 0 or 1
     g = by[("CCharacter", "SetSpawnArea")]
-    assert (g["status"], g["params"]) == ("unproven", [("void*", "pArg1"), ("uint8", "nArg2")])
-    assert g["reasons"] == ["CCharacter:SetSpawnArea: the call also passes the constant 1 in r8, "
-                            "which an implementation reads"]
+    assert (g["status"], g["params"]) == ("result", [("void*", "pArg1"), ("bool", "bArg2")])
+    assert g["proofs"] == ["parameter 2 (r8, the constant 1 at CCharacter:SetSpawnArea): every implementation "
+                           "that reads it (1) uses it as bool"]
+    assert g["reasons"] == ["no binding uses the result", "1 of 2 implementations return nothing"]
+    void = sorted(k[1] for k, g in by.items() if g["ret_proof"] and "returns nothing" in g["ret_proof"])
+    assert void == ["DebugEnter", "DebugExit", "SetDepthOfFieldToDefaults"]
+    assert show[("TriggerSpatialBase", "DebugEnter")] == ("proven", "void", [("GameBase*", "pArg1")])
+    bools = {k: g["ret_proof"] for k, g in by.items() if g["ret"] == "bool"}
+    assert sum(1 for p in bools.values() if p.endswith("returns 0 or 1")) == 7
+    assert sorted(k[1] for k, p in bools.items() if p == "its uses") == ["AttachObject", "HasTag"]
+    with open(os.path.join(ROOT, "data", "steam-1.21", "derived.md"), encoding="utf-8") as f:
+        rows = f.read().splitlines()
+    assert "| BaseClass | 0x19 | `bool GetVisible()` | proven | result: its uses, and every implementation (4) " \
+           "returns 0 or 1 | - |" in rows
+    assert "| TriggerSpatialBase | 0x27 | `void DebugEnter(GameBase* pArg1)` | proven | result: every " \
+           "implementation (1) returns nothing | - |" in rows
 
 
 def test_both_builds_prove_the_same_signatures():
@@ -344,6 +440,41 @@ def test_what_the_naming_calls_also_pass(steam_flow):
                                                  "value": {"from": "constant", "value": 1}}]]
     assert live("TriggerSpatialBase:GetTriggeringObject") == [[{"via": "r8", "position": 3, "width": 4,
                                                                "value": {"from": "constant", "value": 0}}]]
+
+
+def test_what_the_slot_functions_return(steam_flow):
+    """Each slot function's own code (implreturns.py, callsites.py): SetDepthOfFieldToDefaults',
+    DebugEnter's and DebugExit's only implementations write neither rax nor xmm0; GetVisible's
+    four return 0 or 1 (sete al over xor eax, eax, or the constant 0 in al); NPC's SetSpawnArea
+    tests r8b, which its callers pass as the constant 1 (roadmap 1.5's limits)."""
+    from sdkgen.arguments import this_impls
+    from sdkgen.callsites import CallSites
+    from sdkgen.implreturns import Returns
+    with open(os.path.join(ROOT, "data", "steam-1.21", "classes.json"), encoding="utf-8") as f:
+        classes = json.load(f)["classes"]
+    r = Returns(steam_flow.reader, steam_flow.af.fg, this_impls(classes))
+    assert [r.of(f)["kind"] for f in (0x7F5290, 0x7F5D50, 0x7F5D60)] == ["void"] * 3
+    assert [(r.of(f)["values"], r.of(f)["complete"]) for f in (0x1154B8C, 0x1A5AE8, 0x4DF13C, 0x7F21C0)] == \
+        [([("rax", "truth", 4)], True)] * 3 + [([("rax", "const:0", 1)], True)]
+    uses = CallSites(steam_flow.reader, steam_flow.af.fg).param_uses(0x35DC78, "r8")
+    assert {(u, w) for u, w, _c, _p in uses} == {("condition", 1), ("passed", 8)}   # and still in r8 at a call
+
+
+def test_the_slot_returns_of_the_steam_exe(steam_flow):
+    """arguments.json's slot_returns is what the Steam exe gives: each slot function's own returns
+    and the C types its own uses prove of its parameter registers. 0x1AC9B14's return is decided
+    through this's table: it jumps to slot 0x2F of this, whose functions return only 0 or 1."""
+    from sdkgen.arguments import slot_returns
+    with open(os.path.join(ROOT, "data", "steam-1.21", "classes.json"), encoding="utf-8") as f:
+        classes = json.load(f)["classes"]
+    with open(os.path.join(ROOT, "data", "steam-1.21", "arguments.json"), encoding="utf-8") as f:
+        data = json.load(f)["slot_returns"]
+    got = slot_returns(steam_flow.af, steam_flow.raw, classes, steam_flow.side)
+    assert got == data
+    assert collections.Counter(v["kind"] for v in got.values()) == {"unknown": 318, "value": 84, "void": 60}
+    assert (got["0x1ac9b14"]["values"], got["0x1ac9b14"]["complete"]) == \
+        ([["rax", "const:0", 4], ["rax", "const:1", 4]], True)
+    assert got["0x35dc78"]["params"] == {"rdx": None, "r8": "bool"}
 
 
 def test_what_each_slot_function_reads(steam_flow):

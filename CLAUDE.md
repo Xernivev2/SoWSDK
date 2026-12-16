@@ -106,6 +106,22 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   its overrides undecided (CinematicMaterialController).
 - Signatures (`sdkgen/signatures.py`): a call through a table follows the standard ABI, so only a
   location the call site wrote since the last call that changes it can carry a parameter; the
-  Lua arguments are the parameters unless another such location is read by an implementation.
+  Lua arguments are the parameters unless another such location is read by an implementation,
+  which then types it by its own uses. A slot no binding uses the result of is void when every
+  implementation writes no return register.
+- What a function returns (`sdkgen/implreturns.py`, measured 2026-12-16): MSVC leaves no register
+  write that nothing reads, so rax or xmm0 written and not read before `ret` is the value
+  returned, and a function whose paths write neither returns nothing; a byte written into al over
+  `xor eax, eax` is as wide as the zero; each call is read where the walk meets it (a callee that
+  returns nothing leaves both registers, one that returns in rax leaves xmm0). A direct call's
+  result is also typed at the function's other call sites in the exe (`sdkgen/callsites.py`),
+  read as wide as the widest site reads it. Both read other functions' code through block caches
+  of their own (`vtables.own_blocks`, at most `BLOCK_CACHE` blocks): a decoded instruction holds
+  about 5 KB, and the walk's own cache already holds 7 GB on Steam.
+- Compares (`argvalues.compare_use`): `test r, r` and `cmp r, 0` ask whether a value is zero, any
+  other compare reads the value (no bool); the first branch after it, with nothing between that
+  sets the flags, reads it signed or unsigned, but a value widened with movzx or movsx and then
+  compared has its extension's sign. A register only inside an address is read through (the
+  base: an address) or an integer (an index); `lea` reaches no memory.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.

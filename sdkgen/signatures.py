@@ -13,6 +13,15 @@ and its subclasses' tables, `slot_reads` in arguments.json). An implementation t
 read only matters then. The return type is the C type the binding's use of the result proves
 (item 1.4).
 
+THE IMPLEMENTATIONS' SIDE (arguments.json's slot_returns: implreturns.py and callsites.py read
+each function's own code). A slot no binding uses the result of returns void when every
+implementation returns nothing (no path writes rax or xmm0). A bool result is also proven so when
+every implementation returns 0 or 1 on every path (a setcc, or those constants): a byte the
+callers only test could otherwise be a uint8. A location the call site leaves written that
+implementations read is a parameter of the C type every one of them that reads it uses it as (its
+own uses of the register, 1.4's rules), when the call passes it at a width that type takes, and,
+for a bool, when a constant passed is 0 or 1. `ret_proof` and `proofs` say which proved what.
+
 A signature is `proven` (no marker); `result` when its parameters are and no binding's use of the
 result proves its type (declared void: safe for a result in rax or xmm0, which a caller may
 ignore); `unproven` otherwise, with the reasons. Parameter names follow LithTech style: a type
@@ -24,6 +33,8 @@ from __future__ import annotations
 
 import re
 from typing import Dict, List, Optional, Tuple
+
+from .returns import callee_type
 
 # a method named verb + subject: its one parameter is the subject
 VERBS = ("Set", "Has", "Is", "Attach", "Detach", "Clear", "Apply", "Release", "Show", "Allow", "Reset",
@@ -93,11 +104,42 @@ def _param_type(p: Dict) -> Tuple[Optional[str], Optional[str]]:
     return t, None
 
 
+def only_truth(own: Optional[Dict]) -> bool:
+    """A function that returns 0 or 1 in al on every path (a setcc, or those constants):
+    implreturns.py's reading, as arguments.json's slot_returns holds it, by returns.callee_type's
+    rule for a bool."""
+    return bool(own and own.get("complete") and callee_type("rax", 1, [tuple(v) for v in own["values"]]) == "bool")
+
+
+def read_as(own: Dict, readers: List[str], x: Dict) -> Optional[str]:
+    """The C type every implementation that reads a register the call site leaves written uses it
+    as (each one's own uses of the register, slot_returns' params), when the call passes it at a
+    width that type takes; for a bool, a constant passed must be 0 or 1."""
+    if not readers or any(fn not in own for fn in readers):
+        return None
+    typed = {(own[fn].get("params") or {}).get(x["via"]) for fn in readers}
+    if len(typed) != 1 or None in typed:
+        return None
+    t = typed.pop()
+    want = (8,) if t.endswith("*") else WIDTHS.get(t)
+    if want is None or x["width"] not in want:
+        return None
+    v = x["value"]
+    if t == "bool" and v["from"] == "constant" and v["value"] not in (0, 1):
+        return None
+    return t
+
+
 def signature(classes: Dict[str, Dict], decl: str, slot: int, name: str, evidence: List[str],
-              rows: Dict[str, Dict], reads: Dict) -> Dict:
-    """The signature of slot `slot` declared on `decl`, named `name` by the bindings `evidence`."""
+              rows: Dict[str, Dict], reads: Dict, own: Optional[Dict] = None) -> Dict:
+    """The signature of slot `slot` declared on `decl`, named `name` by the bindings `evidence`.
+    `own`: what each function returns and how it uses its parameter registers, read from its own
+    code (arguments.json's slot_returns): the implementations' side of the call."""
+    own = own or {}
     reasons: List[str] = []
+    proofs: List[str] = []
     lists, rets = [], []
+    impls = implementations(classes, decl, slot)
     for ev in evidence:
         row = rows.get(ev)
         flows = [f for f in (row or {}).get("flows", []) if f["target"] == {"kind": "slot", "slot": slot}]
@@ -113,7 +155,6 @@ def signature(classes: Dict[str, Dict], decl: str, slot: int, name: str, evidenc
             if why:
                 reasons.append(f"{ev}: {why}")
             params.append((p["position"], t, p.get("width")))
-        impls = implementations(classes, decl, slot)
         for x in f.get("live", []):                     # written by the call site, not an argument
             where = x["position"] if x["via"].startswith("[") else x["via"]   # a stack slot by its number
             readers = [fn for fn in impls if fn not in reads or reads[fn] is None or where in reads[fn]]
@@ -122,6 +163,12 @@ def signature(classes: Dict[str, Dict], decl: str, slot: int, name: str, evidenc
             v = x["value"]
             what = f"the constant {v['value']}" if v["from"] == "constant" else f"a value ({v['from']})"
             unread = sum(1 for fn in readers if fn not in reads or reads[fn] is None)
+            t = None if unread else read_as(own, readers, x)
+            if t is not None:                           # a parameter its readers type (1.5's limit)
+                extra.append((x["position"], t, x["width"]))
+                proofs.append(f"parameter {x['position'] - 1} ({x['via']}, {what} at {ev}): every implementation "
+                              f"that reads it ({len(readers)}) uses it as {t}")
+                continue
             reasons.append(f"{ev}: the call also passes {what} in {x['via']}, which "
                            + (f"{unread} implementation(s) that cannot be read may read"
                               if unread == len(readers) else "an implementation reads"))
@@ -138,15 +185,25 @@ def signature(classes: Dict[str, Dict], decl: str, slot: int, name: str, evidenc
     used = [r for r in rets if r != "unused"]
     kinds = set(used)
     ret = next(iter(kinds)) if len(kinds) == 1 and None not in kinds else None
+    ret_proof = "its uses" if ret else None
+    mine = [own.get(fn) for fn in impls]
+    void = sum(1 for o in mine if o and o["kind"] == "void")
+    if not used and own and impls and void == len(impls):
+        ret, ret_proof = "void", f"every implementation ({len(impls)}) returns nothing"
+    elif ret == "bool" and own and impls and all(only_truth(o) for o in mine):
+        ret_proof = f"its uses, and every implementation ({len(impls)}) returns 0 or 1"
     if reasons or not lists:
         status = "unproven"                             # the parameters are not proven
     elif ret is None:
         status = "result"
         reasons.append("the result is used, but no use proves its type" if used else "no binding uses the result")
+        if not used and own and impls:
+            reasons.append(f"{void} of {len(impls)} implementations return nothing")
     else:
         status = "proven"
     return {"name": name, "ret": ret, "params": list(zip(types, param_names(name, types))),
-            "status": status, "reasons": reasons, "evidence": evidence}
+            "status": status, "reasons": reasons, "evidence": evidence, "ret_proof": ret_proof,
+            "proofs": proofs}
 
 
 def signatures(classes: Dict[str, Dict], named: Dict[Tuple[str, int], Dict], arguments: Optional[Dict]) -> Dict:
@@ -155,4 +212,6 @@ def signatures(classes: Dict[str, Dict], named: Dict[Tuple[str, int], Dict], arg
         return {}
     rows = {f"{r['class']}:{r['member']}": r for r in arguments["bindings"]}
     reads = (arguments.get("slot_reads") or {}).get("functions", {})
-    return {k: signature(classes, k[0], k[1], v["name"], v["evidence"], rows, reads) for k, v in named.items()}
+    own = arguments.get("slot_returns") or {}
+    return {k: signature(classes, k[0], k[1], v["name"], v["evidence"], rows, reads, own)
+            for k, v in named.items()}

@@ -23,7 +23,11 @@ from .argflow import ArgFlow
 from . import returns
 from .argvalues import target_json, through_json
 from .bindings import BindingReader
+from .callsites import HANDED_ON, CallSites
 from .derive import thin_virtuals
+from .hierarchy import view
+from .vtables import own_blocks
+from .implreturns import Returns
 
 
 def _param(key, p) -> Dict:
@@ -40,9 +44,10 @@ def _param(key, p) -> Dict:
     return out
 
 
-def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None) -> Dict:
+def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None, extra=None) -> Dict:
     """One binding's arguments and flows (at each call site and target, what any path passes), its
-    results and the calls whose results it uses. `names`: the engine's type names by tag."""
+    results and the calls whose results it uses. `names`: the engine's type names by tag; `extra`:
+    the other side of a call's result (returns.returns_json)."""
     names = names or {}
     merged: Dict[str, Dict] = {}
     for f in got.get("flows", []):
@@ -82,7 +87,7 @@ def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None) -> Dict:
             "self_arg": got.get("self_arg"), "args": args, "flows": flows, "moved": got.get("moved"),
             "moved_unknown": got.get("moved_unknown", []),
             "results": returns.results_json(got.get("results"), names),
-            "returns": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names),
+            "returns": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, extra=extra),
             "fields": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, fields=True),
             "premise": got.get("premise", []), "lost": got.get("lost", [])}
 
@@ -97,11 +102,45 @@ def type_names(af: ArgFlow) -> Dict[int, str]:
     return {i - off: v for i, v in enumerate(af.hr.type_names(table))}
 
 
+class CallerAndCallee:
+    """The other side of a direct call's result (roadmap 1.4; returns.other_side): what its other
+    call sites in the exe do with it (callsites.py) and what the callee returns (implreturns.py),
+    each read once per callee."""
+
+    def __init__(self, calls: CallSites, rets: Returns):
+        self.calls, self.rets = calls, rets
+        self._sites: Dict = {}
+        self._values: Dict = {}
+
+    @classmethod
+    def of(cls, reader, fg) -> "CallerAndCallee":
+        """Over the reader's image, each side with a block decoder of its own (vtables.own_blocks):
+        their passes over other functions' code stay out of the walk's blocks."""
+        return cls(CallSites(reader, fg, own_blocks(reader)), Returns(reader, fg, block=own_blocks(reader)))
+
+    def sites(self, target, reg: str):
+        """(every confirmed call site's uses of the result in `reg`, how many sites were read, the
+        widest width a site reads it at): callsites.CallSites.evidence."""
+        f = int(target[1], 16)
+        if (f, reg) not in self._sites:
+            self._sites[(f, reg)] = self.calls.evidence(f, reg)
+        return self._sites[(f, reg)]
+
+    def callee(self, target):
+        """Every value the callee returns, or none when not known on every path."""
+        f = int(target[1], 16)
+        if f not in self._values:
+            got = self.rets.of(f)
+            self._values[f] = got["values"] if got["complete"] else []
+        return self._values[f]
+
+
 def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
     """data/<build>/arguments.json: every binding's arguments and where they go."""
     af = ArgFlow(reader, lh.rank_helpers(b.l_fetches for b in raw_bindings), classes)
     names = type_names(af)
-    rows = [to_json(b, af.binding(b), names) for b in sorted(raw_bindings, key=lambda b: (b.cls, b.member))]
+    extra = CallerAndCallee.of(reader, af.fg)
+    rows = [to_json(b, af.binding(b), names, extra) for b in sorted(raw_bindings, key=lambda b: (b.cls, b.member))]
     counts = collections.Counter(a["status"] for r in rows for a in r["args"].values())
     targets = collections.Counter(f["target"]["kind"] for r in rows for f in r["flows"])
     return {"counts": dict(sorted(counts.items())),
@@ -112,6 +151,7 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "results_control": returns.control(rows),
             "globals": [_global(g) for _a, g in sorted(af.go._got.items())],
             "slot_reads": slot_reads(af, raw_bindings, classes),
+            "slot_returns": slot_returns(af, raw_bindings, classes, extra),
             "bindings": rows}
 
 
@@ -134,6 +174,70 @@ def slot_reads(af: ArgFlow, raw_bindings, classes: List[Dict]) -> Dict:
                     got = af.param_reads(f)
                     funcs[f] = None if got is None else sorted(got, key=str)
     return {"slots": slots, "functions": {f"{f:#x}": funcs[f] for f in sorted(funcs)}}
+
+
+SLOT_PARAMS = ("rdx", "r8", "r9", "xmm1", "xmm2", "xmm3")      # positions 2 to 4 (rcx is this)
+
+
+def this_impls(classes: List[Dict]):
+    """(function, slot) -> the functions in that slot of the tables of the classes whose table holds
+    the function, and of their C++ descendants (hierarchy.view): what a call through `this`'s own
+    table reaches from inside the function. `this` there is an object whose table holds it, or one
+    of a C++ class below such a class (an override calling it by name); a class below only on the
+    ClassDef line is built on another C++ base and never runs it as its own. None when no table
+    holds the function, or none has the slot."""
+    tree = view({c["name"]: c for c in classes})
+    holders: Dict[int, set] = collections.defaultdict(set)
+    for n, c in tree.items():
+        if (c.get("vtable") or {}).get("status") == "resolved":
+            for f in c["vtable"]["slots"]:
+                holders[int(f, 16)].add(n)
+    below: Dict[str, set] = {}
+
+    def under(n: str) -> set:
+        if n not in below:
+            out, todo = set(), [n]
+            while todo:
+                x = todo.pop()
+                if x not in out:
+                    out.add(x)
+                    todo += tree[x]["children"]                   # the C++ line
+            below[n] = out
+        return below[n]
+
+    def impls(fn: int, slot: int):
+        cls = set().union(*(under(h) for h in holders.get(fn, ())))
+        return {int(tree[c]["vtable"]["slots"][slot], 16) for c in cls
+                if (tree[c].get("vtable") or {}).get("status") == "resolved"
+                and slot < len(tree[c]["vtable"]["slots"])} or None
+    return impls
+
+
+def slot_returns(af: ArgFlow, raw_bindings, classes: List[Dict], extra: "CallerAndCallee") -> Dict:
+    """What each function slot_reads reads returns, from its own code (roadmap 1.5's limits;
+    implreturns.py, a call through this's table reaching this_impls), and the C type its own uses
+    of each parameter register it reads prove (callsites.py, returns.c_type; one it only hands on
+    whole is not listed):
+    {function: {kind, values, complete, why, params}}."""
+    slots = sorted({b["vslots"][0] for b in thin_virtuals([BindingReader.to_json(x) for x in raw_bindings])})
+    r = Returns(af.r, af.fg, this_impls(classes), block=extra.rets._block)
+    out: Dict[str, Dict] = {}
+    for c in classes:
+        vt = c.get("vtable") or {}
+        if vt.get("status") != "resolved":
+            continue
+        for i in slots:
+            if i < len(vt["slots"]) and vt["slots"][i] not in out:
+                f = int(vt["slots"][i], 16)
+                got = r.of(f)
+                params = {}
+                for reg in SLOT_PARAMS:
+                    ev = extra.calls.param_uses(f, reg)
+                    if any(u[0] not in HANDED_ON for u in ev):     # a register the function reads
+                        params[reg] = returns.c_type("xmm" if reg.startswith("xmm") else "mem", ev)
+                out[vt["slots"][i]] = {"kind": got["kind"], "values": [list(v) for v in got["values"]],
+                                       "complete": got["complete"], "why": got["why"], "params": params}
+    return {k: out[k] for k in sorted(out, key=lambda x: int(x, 16))}
 
 
 def control(rows: List[Dict]) -> Dict:

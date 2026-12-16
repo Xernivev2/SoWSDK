@@ -117,5 +117,5 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 614 of 730 |
 | Handlers whose results the walk cannot read (a stack lost) | 0 |
 | Pushes by Lua type | argument 126, boolean 324, nil 2, number 113, string 4, table or struct 24, table read 117, table 89, userdata 429 |
-| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 149, bool 401, const char* 1, float 9, int32 45, not proven 526, void* 30 |
-| Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 7, double 1, float 9, int32 3, not proven 14, uint16 2, void* 2 |
+| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 149, bool 400, const char* 1, float 9, int32 326, not proven 177, uint32 4, void* 95 |
+| Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, double 1, float 9, int32 3, not proven 14, uint16 2, uint8 1, void* 2 |

@@ -161,11 +161,13 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
         lines += ["", f"## Signatures of the named slots ({len(sigs)}: {count['proven']} proven, "
                       f"{count['result']} with proven parameters and an unproven return type, "
                       f"{count['unproven']} unproven)", "",
-                  "| Class | Slot | Signature | Status | Reasons |", "| --- | --- | --- | --- | --- |"]
+                  "| Class | Slot | Signature | Status | Proven by | Reasons |",
+                  "| --- | --- | --- | --- | --- | --- |"]
         for (c, s), g in sorted(sigs.items(), key=lambda kv: (kv[0][0], kv[0][1])):
             params = ", ".join(f"{t} {n}" for t, n in g["params"])
+            proofs = ([f"result: {g['ret_proof']}"] if g.get("ret_proof") else []) + g.get("proofs", [])
             lines.append(f"| {c} | 0x{s:X} | `{g['ret'] or 'void'} {g['name']}({params})` | {g['status']} | "
-                         f"{'; '.join(g['reasons']) or '-'} |")
+                         f"{'; '.join(proofs) or '-'} | {'; '.join(g['reasons']) or '-'} |")
     lines += ["", f"## Abstract classes' table floors ({len(floors)})", ""]
     lines += [f"- {k}: at least {v} slots" for k, v in sorted(floors.items())]
     if recovered:
@@ -234,11 +236,13 @@ def signatures_differ(cats: Dict[str, Dict], a: str, b: str) -> Dict:
 
 
 def _signatures(cats: Dict[str, Dict], build: str) -> Dict:
-    """(declaring class, slot) -> (return type, parameter types, status) on one build's data."""
+    """(declaring class, slot) -> (name, return type, parameter types, status, what proved the
+    return type) on one build's data."""
     classes, _, _, _, plan, binds = slot_plan(cats, build)
     named, _ = derive.slot_names(classes, plan, binds)
     sigs = signatures.signatures(classes, named, cats[build].get("arguments"))
-    return {k: (g["name"], g["ret"], tuple(t for t, _n in g["params"]), g["status"]) for k, g in sigs.items()}
+    return {k: (g["name"], g["ret"], tuple(t for t, _n in g["params"]), g["status"], g.get("ret_proof"))
+            for k, g in sigs.items()}
 
 
 def cmd_headers(args) -> int:

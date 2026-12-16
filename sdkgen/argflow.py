@@ -95,8 +95,8 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 from . import luahelpers as lh
 from .argcallees import Callees
 from .argvalues import (COMPARE, CONV, CONV_READS, FIELDS, FLT, INT, KEEP_ONE, KEEP_OPS, MOVES, REGISTERS, SELF,
-                        TOP, VOLATILE, VT, ZEROING, Values, carried, converted, is_arg, is_ret, narrow, reg_size,
-                        sets_flags, signed32, widened)
+                        TOP, VOLATILE, VT, ZEROING, Values, address_use, carried, compare_use, converted, is_arg,
+                        is_ret, narrow, reg_size, sets_flags, signed32, widened)
 from .bindings import L_STATE
 from .flowgraph import FlowGraph
 from .globalobj import GlobalObjects
@@ -653,7 +653,13 @@ class ArgFlow(Values, Callees):
                 self.note_use(res, v, a, m, insn, how)
                 v = carried(v)                          # and a use of the call's result it carries
             if is_ret(v):
-                res.ret_uses[(v[1], v[2])].add((how, narrow(v, reg_size(insn.reg_name(x)))[4], v[3]))
+                use, w, held = how, narrow(v, reg_size(insn.reg_name(x)))[4], {_norm(insn.reg_name(x))}
+                if m in COMPARE:                        # what the compare asks of it (argvalues.compare_use)
+                    use = compare_use(insn, m, ops, held, self.r._block(a + insn.size))
+                else:                                   # or an address it reads or writes through
+                    use = address_use(insn, m, ops, held) or how
+                w = 8 if use == "dereferenced" else w
+                res.ret_uses[(v[1], v[2])].add((use, w, v[3]))
         for x in ops:
             # the handler reading an argument's slot itself (its tag at +0, its value at +8)
             if x.type == X86_OP_MEM and x.mem.base and not x.mem.index and x.mem.disp in (0, 8):

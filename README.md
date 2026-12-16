@@ -18,9 +18,9 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Lua script methods decoded | 1,573 handlers in 142 script classes |
 | Lua helpers classified | all 50 that 5 or more handlers call: what each fetches or pushes and how far it moves the Lua stack, with the Lua type and the C value (type and register) of every fetch and push |
 | Lua arguments traced | all 3,254 arguments of the 1,573 handlers, to the call parameter, slot, field or result each reaches; none lost |
-| Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type and the value each pushes (known on every path for 614: a call's result, what a call left in a frame area it was given, a member, an argument, a constant); the C type of each call result and member a handler uses, where its uses prove one (635 of 1,161 calls, 25 of 39 members) |
+| Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type and the value each pushes (known on every path for 614: a call's result, what a call left in a frame area it was given, a member, an argument, a constant); the C type of each call result and member a handler uses, where its uses, the function's other call sites in the exe or what the function itself returns prove one (984 of 1,161 calls, 25 of 39 members) |
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot; each receives every argument of its method |
-| Virtual signatures | the 56 named slots: 13 proven whole, 41 with proven parameters (return type unproven), 2 unproven; every slot a class is proven to override declared with `override` (1,058; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 434 tables read) |
+| Virtual signatures | the 56 named slots: 16 proven whole, 40 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,058; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 434 tables read) |
 | Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs |
 | Steam and GOG agree | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 
@@ -50,7 +50,13 @@ game install.
 4. **Naming.** A method whose only effect on `self` is one virtual call names that slot
    (GameBase:SetVisible calls slot 0x18). A Get/Set/Is method whose only effect is one field names
    that field (GetRevengeCameraEnabled reads only CCharacter+0x24FE). Ambiguity names nothing.
-5. **Headers.** One header per class, `static_assert` on every size and member offset, compiled
+5. **Types.** A value's C type is what its uses prove: converted as a signed integer, tested as a
+   truth value one byte wide, read through as an address. They are read where the handler calls,
+   at the function's other call sites in the exe, and in the function's own code: GetVisible is a
+   `bool` because its callers test one byte and each of its four implementations returns only 0
+   or 1; SetDepthOfFieldToDefaults returns `void` because its implementation writes no return
+   register.
+6. **Headers.** One header per class, `static_assert` on every size and member offset, compiled
    with MSVC on every generation.
 
 ## Using the headers
@@ -74,8 +80,9 @@ float PositionXIfVisibleInCombat(void* engineObject) {
 - A named virtual carries the signature its Lua binding proves. `bool GetVisible()` is proven whole
   and calls cleanly. `SetVisible(bool bVisible)` has proven parameters, but no binding uses its
   result, so it is declared `void` and marked `SOW_UNPROVEN_RESULT`: a call warns (C4996), and is
-  safe when the result is not needed. A signature with an unproven parameter keeps
-  `SOW_UNPROVEN_SIGNATURE`; `data/<build>/derived.md` gives each one's reason.
+  safe when the result is not needed. A signature with an unproven parameter would keep
+  `SOW_UNPROVEN_SIGNATURE` (none does now); `data/<build>/derived.md` gives what proves each
+  signature, and why a return type is not proven.
 - Each class declares again the slots it is proven to override (with `override`, so a declaration
   can never add a slot), and lists in a comment the slots no table decides. Slot 0 is the
   destructor. It is protected: the engine makes and destroys its objects, so `delete` on one does
@@ -128,12 +135,12 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,058 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** Two hundred and ninety-seven deliberate bugs, one per rule; the tests must catch
+- **Mutation check.** Three hundred and sixty-three deliberate bugs, one per rule; the tests must catch
   all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check must hold. The 104 tests that read a game exe skip
+  tests must pass, and the mutation check must hold. The 108 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout

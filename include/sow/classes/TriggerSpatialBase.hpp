@@ -34,8 +34,8 @@ public:
     virtual BaseClass* GetTriggeringCharacter();  // slot 0x24, Lua TriggerSpatialBase:GetTriggeringCharacter
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x25, Lua TriggerSpatialBase:SetEnabled
     virtual bool GetEnabled();  // slot 0x26, Lua TriggerSpatialBase:GetEnabled
-    SOW_UNPROVEN_RESULT virtual void DebugEnter(GameBase* pArg1);  // slot 0x27, Lua TriggerSpatialBase:DebugEnter
-    SOW_UNPROVEN_RESULT virtual void DebugExit(GameBase* pArg1);  // slot 0x28, Lua TriggerSpatialBase:DebugExit
+    virtual void DebugEnter(GameBase* pArg1);  // slot 0x27, Lua TriggerSpatialBase:DebugEnter
+    virtual void DebugExit(GameBase* pArg1);  // slot 0x28, Lua TriggerSpatialBase:DebugExit
     SOW_UNPROVEN_RESULT virtual void DebugDumpState();  // slot 0x29, Lua TriggerSpatialBase:DebugDumpState
     SOW_UNKNOWN_SLOT virtual void Unk_02A();
     SOW_UNKNOWN_SLOT virtual void Unk_02B();

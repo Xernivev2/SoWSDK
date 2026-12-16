@@ -13,13 +13,13 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,547 handlers determined, 0 off their declared results minus arguments; 1 never returns (item 1.2) |
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
-| Lua results | all 730 results of the 730 handlers that return one, with their Lua type (614; the other 116 read from a Lua table) and value (614); the C type of 635 of the 1,161 call results and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object) (item 1.4) |
+| Lua results | all 730 results of the 730 handlers that return one, with their Lua type (614; the other 116 read from a Lua table) and value (614); the C type of 984 of the 1,161 call results (by their uses, the function's other call sites in the exe, and what the function returns) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 38 functions on both builds, held to both exes by a test (item 1.2) |
-| Virtual functions named | 56: 13 signatures proven whole, 41 with proven parameters, 2 unproven; every proven override declared (1,058; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
+| Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,058; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 319 passing (92 read the Steam exe and 12 the GOG exe, so CI skips them); 297 / 297 mutants killed |
+| Tests | 362 passing (96 read the Steam exe and 12 the GOG exe, so CI skips them); 363 / 363 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -29,7 +29,8 @@ the virtual functions first, their names and their arguments, and on member type
 roadmap's order follows it:
 
 1. Arguments and returns of the named virtual functions: items 1.3 to 1.5, with every limit they
-   recorded closed, and item 3.9 (C++ bases, found while closing them).
+   recorded closed, and item 3.9 (C++ bases, found while closing them). What their methods leave
+   needs the types of the objects calls go through: item 3.4 comes first for it.
 2. More virtual functions named: item 1.6.
 3. Member types: items 3.4 (pointee types) and 3.6 (more naming rules), next after Milestone 1,
    before the address library (Milestone 2).
@@ -488,9 +489,35 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     `docs/lua-internals.md`. Method: the same rules at the function's other call sites in the
     exe (any caller that pushes, converts or stores the result proves its type), and the
     callee's own returns (each returning path's `rax`, read as 1.4 reads a handler's values).
+    CLOSED 2026-12-16 by that method (`sdkgen/callsites.py`, `sdkgen/implreturns.py`): a direct
+    call's result whose type the handler's uses leave open takes the uses at every confirmed call
+    site of the function in the exe, read as wide as the widest site reads it (a type every caller
+    shares holds what each reads; a site that returns the value or hands it to a call reads none
+    of it), then what the function returns. 349 more are typed: 281 `int32` (133 by the compares
+    at `lua_type`'s 7 other call sites, 146 because the callee returns only 0 or 1 in eax, the
+    table-or-struct predicate among them, 2 by the sign of the branch after their test), 65
+    `void*` (41 by other call sites, 24 read through as addresses in the handler), 4 `uint32`
+    compared and branched on unsigned; one bool is withdrawn (below). 177 of 1,161 remain: 137
+    calls through a table (125 the object slot 13 of `0x26FF058` makes, handed to the object push
+    `0x4079FC`, which only tests it for null), 33 direct calls, 2 indirect calls and 5 frame
+    outputs, whose uses hand the value on or test it at 8 bytes. Their type is that of what the
+    call returns (the object a constructor or a factory builds, a member of known type): item
+    3.4, next.
   - A bool is a byte used as a truth value: MSVC returns and tests a bool so, and a `uint8` used
     only so would read the same. Method to tell them apart: every implementation's returns
-    (`setcc`, or the constants 0 and 1 in `al`).
+    (`setcc`, or the constants 0 and 1 in `al`). CLOSED 2026-12-16 by that method: each bool
+    call result's callee is read (`implreturns.py`): 308 of the 400 return only 0 or 1 in al on
+    every path (their `proof` in `arguments.json` says so), and none returns another value in
+    that byte (none is a `uint8`); every implementation of 7 of the 9 bool slots does too (each
+    signature's `ret_proof`). A bool's other call sites are read too: Faction:IsPlayerFollower
+    tests one byte of `0x16E128`'s result, which its 26 other call sites read all 8 bytes of (a
+    pointer, as HasFactionMemberAtPosition tests it), so it is no bool (`not_bool`). The other 92
+    results' callees, and HasTag's and AttachObject's implementations, return a byte read from
+    memory or call through a pointer: the member's type and the pointer's callee decide them,
+    item 3.4. The rule itself was corrected on the way: a byte compared with a value other than
+    0, tested under a mask, or branched on as a number is no truth value
+    (`argvalues.compare_use`): CPlayerObj:OnNPCReleasedFromCage's byte at argument 1 + 0x3880,
+    compared with 0xFF and with another byte, is a `uint8`, not the bool it was.
   - 116 results are read from a Lua table at run time: their type is the table's entry (a script
     class's `None`). Method: the script class's registration, which stores those entries.
   - Faction:DEBUG_GetFactionBundleCountX and Y push a field of a frame area a callee fills.
@@ -606,10 +633,25 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
 - **Limits, each with its method:**
   - 41 return types are not proven: no binding uses the result. Method: the same rules at the
     other calls through the slot in the exe (a call that reads the table of an object of the
-    slot's class line), and each implementation's returns as a lead.
+    slot's class line), and each implementation's returns as a lead. CLOSED in part 2026-12-16:
+    each implementation's own code is read (`implreturns.py`; `slot_returns` in
+    `arguments.json`), and a slot whose every implementation writes neither rax nor xmm0 returns
+    `void`, proven: SetDepthOfFieldToDefaults, DebugEnter and DebugExit. The other 37 slots have
+    81 implementations not read as void: 35 call through a pointer (a member object's table), 30
+    use rax as scratch before returning (a void function and one that returns that value read
+    the same), 11 end in a tail call to a function not known, 5 call functions not read whole.
+    Method: item 3.4: the member objects' tables name the pointer calls' callees, and the type of
+    the object each call through the slot elsewhere in the exe goes through finds those calls,
+    whose uses of the result decide the rest.
   - The spawn areas' second parameter is a byte used as a truth value by NPC's implementation:
     reading the implementations' uses of a parameter (1.4's rules, applied inside the callee)
-    would type it.
+    would type it. CLOSED 2026-12-16 by that method: a register the call site leaves written,
+    which implementations read, is a parameter of the type every implementation that reads it
+    uses it as (their uses from the function's entry, `callsites.py`), when the call passes it at
+    a width that type takes and, for a bool, a constant 0 or 1: NPC's implementation tests `r8b`
+    and the calls pass 1, so `SetSpawnArea(void* pArg1, bool bArg2)` and
+    `SetSpawnAlarmArea(void* pArg1, bool bArg2)` have proven parameters. No signature is
+    unproven now.
   - Overrides of the slots an abstract class introduces (CCharacter's, for NPC and CPlayerObj)
     are not known, and an override under an abstract parent may be that parent's (each header
     says so). Method: item 3.3. CLOSED 2026-12-16 by item 3.3: three abstract tables are read,
@@ -618,6 +660,16 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     classes, are listed in each header as undecided, with why: no table holds the abstract
     class's function there.
   - Parameter names are positional (`fArg1`) unless the method is verb + subject.
+- **Built 2026-12-16 (closing these limits and item 1.4's on call results' types and on bools):**
+  `sdkgen/implreturns.py` (what a function returns, read from its own code),
+  `sdkgen/callsites.py` (what the callers in the exe do with a function's result, and a function
+  with its parameters), `argvalues.compare_use` and `address_use` (what a compare asks of a
+  value, and a value read through as an address, on both sides alike); `arguments.json` gains
+  each result's `proof` and `slot_returns`, and each signature its `ret_proof` and `proofs`,
+  listed in `derived.md`'s Proven by column and held by the build comparison. Both read other
+  functions' code through block caches of their own, bounded (`vtables.own_blocks`): a Steam
+  scan holds 9 GB at its peak, 2 GB more than the walk alone (unbounded, they held 7.5 GB more).
+  66 mutants for these, all killed: 363 in all.
 - **Built:** `sdkgen/destructor.py` (slot 0's shape; `classes.json` gains `destructor` per table),
   `sdkgen/signatures.py` (overrides and the signature rules, from `data/` alone; item 3.3 moved
   the overrides to `sdkgen/inheritance.py`), the walk's record of what each parameter register and
@@ -763,6 +815,16 @@ member (an allocation of a known size, then a constructor that stores a table). 
 RTTI (1,486 classes in the binary do; the ClassDef classes do not), its name is the pointee's class.
 Then name the pointee's members through the paths bindings already record: GetHealth reads
 `[[self+0x26A8]+0x42C]` as a float.
+
+Comes before item 1.6 (2026-12-16): the limits of items 1.4 and 1.5 leave what needs these types.
+177 call results whose uses hand the value on (125 of them the object slot 13 of `0x26FF058`
+makes); 92 bool results whose callee returns a byte read from memory, and HasTag's and
+AttachObject's implementations; the return types of 37 named slots, whose 81 implementations not
+read as void call through member objects' tables (35), use rax as scratch (30) or end in calls not
+read whole (16). The method: the class of each object a member holds (every store into the
+member, as `sdkgen/globalobj.py` reads a global's), the objects calls return (a constructor or a
+factory builds them), and from them the functions those calls reach and the calls through each
+slot elsewhere in the exe, whose uses of the result decide the rest.
 
 ### 3.5 RTTI classes (TODO)
 

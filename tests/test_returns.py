@@ -37,6 +37,7 @@ def insn(hexbytes, text):
 def af():
     a = ArgFlow.__new__(ArgFlow)                       # the value rules read no image
     a.base, a.pushes = BASE, []
+    a.r = types.SimpleNamespace(_block=lambda rva: [])  # nothing after a compare: no branch to read
     return a
 
 
@@ -260,6 +261,25 @@ def test_a_thunk_and_a_wrapper_inherit_a_helper():
     ("rax", 1, ["zext", "i2f"], ["condition"], [], "uint8"),      # pushed as a number: not a bool
     ("rax", 2, ["i2f"], [], [], None),                            # a word without its sign
     ("rax", 1, ["zext"], [], [{"lua_type": "boolean"}], "bool"),
+    ("rax", 4, [], ["compared signed"], [], "int32"),            # cmp eax, 5; jl
+    ("rax", 4, [], ["condition signed"], [], "int32"),           # test eax, eax; js
+    ("rax", 8, [], ["compared unsigned"], [], "uint64"),         # cmp rax, rdx; jb
+    ("rax", 4, [], ["compared signed", "compared unsigned"], [], None),     # read both ways: no sign
+    ("rax", 1, [], ["condition signed"], [], "int8"),            # test al, al; js: the sign of a byte
+    ("rax", 1, [], ["compared unsigned"], [], "uint8"),          # cmp al, 5; jb
+    ("rax", 2, [], ["compared signed"], [], "int16"),
+    ("rax", 1, [], ["compared"], [], None),                      # cmp r8b, 0xff; je: a value, no bool
+    ("rax", 1, [], ["condition", "compared"], [], None),         # tested, but compared as well
+    ("rax", 1, ["sete"], ["compared"], [], None),                # cmp al, 3; sete cl: no truth value
+    ("rax", 1, [], ["compared"], [{"lua_type": "boolean"}], None),
+    ("rax", 1, [], ["condition"], [], "bool"),                   # test al, al; je
+    ("rax", 4, [], ["compared"], [], None),                      # cmp eax, 5; je: no sign
+    ("rax", 1, ["zext"], ["compared signed"], [], "uint8"),      # movzx eax, al; cmp eax, ecx; jl: promoted
+    ("rax", 1, ["zext"], ["compared"], [], "uint8"),             # movzx eax, al; cmp eax, 0xff; je
+    ("rax", 2, ["sext"], ["compared unsigned"], [], "int16"),    # movsx eax, ax; cmp eax, ecx; jb
+    ("rax", 1, ["zext"], ["condition"], [], "bool"),             # movzx eax, al; test eax, eax: a truth value
+    ("rax", 8, [], ["dereferenced"], [], "void*"),               # mov ecx, [rax + 0x10]
+    ("rax", 4, [], ["dereferenced"], [], None),
 ])
 def test_c_types(reg, width, conv, uses, pushes, want):
     evidence = [(u, width, tuple(conv), None) for u in uses] + \
@@ -323,6 +343,97 @@ def test_the_builds_compare_results_without_addresses():
         returns.neutral(dict(row(), returns=[dict(ret, call=dict(out, offset="0x28"))]))
 
 
+class Side:
+    """A stand-in for arguments.CallerAndCallee: other sites' evidence and the callee's values."""
+
+    def __init__(self, sites=(), n=0, values=(), widest=None):
+        self.ev, self.n, self.values, self.widest, self.asked = list(sites), n, list(values), widest, []
+
+    def sites(self, target, reg):
+        self.asked.append(("sites", target, reg))
+        return self.ev, self.n, self.widest
+
+    def callee(self, target):
+        self.asked.append(("callee", target))
+        return self.values
+
+
+def test_the_other_side_of_a_call():
+    """A direct call whose type the handler's own uses leave open takes its other call sites' uses
+    (a compare branched on signed: an int32), then what the callee returns (only 0 and 1)."""
+    ret_uses = {(("call", "0x10"), "rax"): {("condition", 4, ())}}
+    side = Side([("compared signed", 4, (), None)], 3, widest=4)
+    got, = returns.returns_json([], ret_uses, {}, extra=side)
+    assert (got["c_type"], got["proof"]) == ("int32", "its uses here and at its 3 call sites in the exe")
+    assert side.asked == [("sites", ("call", "0x10"), "rax")]         # an int32 asks nothing of the callee
+    # read as wide as the widest reading site: other sites test one byte, the handler four (as
+    # IsDayTime tests 0x43CE3C's eax), so no bool
+    got, = returns.returns_json([], ret_uses, {}, extra=Side([("condition", 1, (), None)], 2, widest=1))
+    assert got["c_type"] is None and "proof" not in got
+    side = Side([("condition", 4, (), None)], 2, [("rax", "const:0", 4), ("rax", "const:1", 4)])
+    got, = returns.returns_json([], ret_uses, {}, extra=side)
+    assert (got["c_type"], got["proof"]) == ("int32", "its uses here, and the callee returns only 0 and 1")
+    got, = returns.returns_json([], ret_uses, {})
+    assert got["c_type"] is None and "proof" not in got
+    slot = {(("slot", 3), "rax"): {("condition", 4, ())}}          # through a table: no other side
+    side = Side([("compared signed", 4, (), None)], 3)
+    got, = returns.returns_json([], slot, {}, extra=side)
+    assert got["c_type"] is None and side.asked == []
+
+
+def test_each_callee_is_read_once():
+    """arguments.CallerAndCallee: a callee's other call sites and its returns, each read once; the
+    values only when known on every path (all the callee returns)."""
+    import types
+    from sdkgen.arguments import CallerAndCallee
+    asked = []
+    calls = types.SimpleNamespace(evidence=lambda f, reg: asked.append(("sites", f, reg))
+                                  or ([("stored", 4, (), None)], 2, 4))
+    rets = types.SimpleNamespace(of=lambda f: asked.append(("returns", f)) or
+                                 {"values": [("rax", "truth", 1)], "complete": f != 0x20})
+    side = CallerAndCallee(calls, rets)
+    for _ in range(2):
+        assert side.sites(("call", "0x10"), "rax") == ([("stored", 4, (), None)], 2, 4)
+        assert side.callee(("call", "0x10")) == [("rax", "truth", 1)]
+        assert side.callee(("call", "0x20")) == []                  # not known on every path
+    assert asked == [("sites", 0x10, "rax"), ("returns", 0x10), ("returns", 0x20)]
+
+
+def test_a_bool_by_its_callee():
+    """A byte the handler tests is a bool by its uses; the callee returning only 0 and 1 proves it
+    one, and returning another constant in that byte proves it none (roadmap 1.4's limit)."""
+    ret_uses = {(("call", "0x10"), "rax"): {("condition", 1, ())}}
+    got, = returns.returns_json([], ret_uses, {}, extra=Side(values=[("rax", "truth", 1), ("rax", "const:0", 4)]))
+    assert (got["c_type"], got["proof"]) == ("bool", "its uses, and the callee returns only 0 and 1")
+    got, = returns.returns_json([], ret_uses, {}, extra=Side(values=[("rax", "const:0", 4), ("rax", "const:2", 4)]))
+    assert got["c_type"] is None and got["not_bool"] == "the callee returns 2 in that byte" and "proof" not in got
+    got, = returns.returns_json([], ret_uses, {}, extra=Side(values=[("rax", "const:256", 4), ("rax", "truth", 1)]))
+    assert (got["c_type"], got["proof"]) == ("bool", "its uses, and the callee returns only 0 and 1")   # al is 0
+    got, = returns.returns_json([], ret_uses, {}, extra=Side(values=[("rax", "const:-1", 4)]))
+    assert got["c_type"] is None and got["not_bool"] == "the callee returns -1 in that byte"
+    got, = returns.returns_json([], ret_uses, {}, extra=Side(values=[("rax", "load", 1)]))   # a member byte
+    assert got["c_type"] == "bool" and "proof" not in got and "not_bool" not in got
+    got, = returns.returns_json([], ret_uses, {}, extra=Side())    # not known on every path
+    assert got["c_type"] == "bool" and "proof" not in got
+    # another call site reads four bytes of it: no bool, whatever the callee returns
+    got, = returns.returns_json([], ret_uses, {}, extra=Side(widest=4, values=[("rax", "truth", 4)]))
+    assert got["c_type"] is None and got["not_bool"] == "its other call sites read 4 bytes of it"
+
+
+def test_what_a_callee_returns_proves():
+    """Only 0 and 1 in the bytes the callers read, each value written at least that wide."""
+    truth = [("rax", "truth", 1), ("rax", "const:0", 4)]
+    assert returns.callee_type("rax", 1, truth) == "bool"
+    assert returns.callee_type("rax", 4, truth) is None                     # setne al: eax's other bytes
+    assert returns.callee_type("rax", 4, [("rax", "truth", 4), ("rax", "const:1", 4)]) == "int32"   # over a zero
+    assert returns.callee_type("rax", 1, [("rax", "const:256", 4)]) == "bool"                       # al is 0
+    assert returns.callee_type("rax", 4, [("rax", "const:256", 4)]) is None
+    assert returns.callee_type("rax", 8, truth) is None
+    assert returns.callee_type("rax", 4, truth + [("rax", "load", 4)]) is None     # a value read from memory
+    assert returns.callee_type("rax", 4, [("rax", "const:2", 4)]) is None
+    assert returns.callee_type("xmm0", 4, truth) is None and returns.callee_type("rax", 4, []) is None
+
+
 def test_the_results_control():
     rows = [{"class": "A", "member": "Typed", "lua_results": 1,
              "results": [{"pushes": [{"by": "0x1", "lua_type": "boolean", "value": {"from": "constant"}}]}]},
@@ -378,10 +489,11 @@ def test_a_tested_result(steam_flow):
     got = [r for r in _returns(row) if r[0]["kind"] == "call"]
     assert got == [({"kind": "call", "function": "0xe7c5c0"}, "rax", 1, ["setne"], "bool")]
     # tested and stored; the inline fetch's object (slot 1 of the userdata's table) is its `this`,
-    # read through argument 1's table on the path that names it (a result carrying the argument)
+    # read through argument 1's table on the path that names it (a result carrying the argument),
+    # and read through as an address (argvalues.address_use)
     assert [e["uses"] for e in row["returns"]] == [
         ["condition", "stored", {"pushed": "boolean"}],
-        ["computed", "condition", {"passed": {"kind": "call", "function": "0xe7c5c0"}, "position": 1}],
+        ["condition", "dereferenced", {"passed": {"kind": "call", "function": "0xe7c5c0"}, "position": 1}],
         ["condition", {"passed": {"kind": "call", "function": "0xe7c5c0"}, "position": 1}]]
     assert row["returns"][2]["call"] == {"kind": "table", "owner": {"of": "arg", "arg": 1}, "slot": 1,
                                          "function": None, "in_loop": False}
@@ -411,6 +523,38 @@ def test_a_cast_pushes_self_or_the_class_none(steam_flow):
     assert (obj["class"], obj["value"]) == ("AINavMeshObstacle", {"from": "self"})
     read = next(p for p in pushes if p["by"] == "table read")
     assert [k.get("names") for k in read["key"]] == [["None"]]
+
+
+def test_what_a_compare_and_an_address_prove(steam_flow):
+    """On the handler's side, what each compare asks (argvalues.compare_use) and an address read
+    through: lua_type's result tested and branched on its sign is an int32 (WBEventSystem:Add); a
+    result compared and branched on unsigned a uint32 (System:ClearCustomGPSPath); a result read
+    through an address a void* (ParticleSurface:Create's 0x1034540); a byte widened with movzx and
+    compared with other values a uint8, no bool (CPlayerObj:OnNPCReleasedFromCage)."""
+    def call(name, fn):
+        e, = [e for e in steam_flow.flow(name)["returns"] if e["call"] == {"kind": "call", "function": fn}]
+        return e["uses"], e["width"], e["c_type"]
+    assert call("WBEventSystem:Add", "0x115f8bc") == (["condition signed"], 4, "int32")
+    assert call("System:ClearCustomGPSPath", "0x182e80c") == (["compared unsigned", "condition"], 4, "uint32")
+    assert call("ParticleSurface:Create", "0x1034540") == (["dereferenced"], 8, "void*")
+    assert _returns(steam_flow.flow("CPlayerObj:OnNPCReleasedFromCage"), "fields") == \
+        [({"kind": "field", "owner": "arg1", "offset": "0x3880"}, "mem", 1, ["zext"], "uint8")]
+    assert steam_flow.flow("CPlayerObj:OnNPCReleasedFromCage")["fields"][0]["uses"] == ["compared signed", "compared"]
+
+
+def test_the_other_side_in_the_exe(steam_flow):
+    """A direct call's other side on the Steam exe (arguments.CallerAndCallee): Lua's type test
+    (lua_type through its thunk 0x115F8BC) is an int32 by the compares at its 7 call sites; the
+    table-or-struct predicate 0x564C90 returns only 0 and 1 in eax, an int32 its callers test at
+    four bytes; CCharacter:IsDead's 0x190F1C returns only 0 and 1 in al, a bool by its uses that the
+    callee proves one."""
+    def got(name, fn):
+        e, = [e for e in steam_flow.flow(name)["returns"] if e["call"] == {"kind": "call", "function": fn}]
+        return e["c_type"], e.get("proof")
+    assert got("AINavMeshObstacle:Serialize", "0x115f8bc") == ("int32", "its uses here and at its 7 call sites in the exe")
+    assert got("AINavMeshObstacle:Create", "0x564c90") == ("int32", "its uses here, and the callee returns only 0 and 1")
+    assert got("CCharacter:IsDead", "0x190f1c") == ("bool", "its uses, and the callee returns only 0 and 1")
+    assert {v[1] for v in steam_flow.side.callee(("call", "0x564c90"))} <= {"truth", "const:0", "const:1"}
 
 
 def test_strings_lists_and_members(steam_flow):
