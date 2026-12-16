@@ -681,7 +681,7 @@ constructor's stores of table addresses at nonzero offsets; declare each embedde
 CAnimatedExtra and GameModeChangeTrigger: read their constructors, find why the store was not seen,
 and fix the reader or record the reason.
 
-### 3.3 Abstract class floors (DONE 2026-12-16)
+### 3.3 Abstract class floors (DONE 2026-12-16, `c401419`)
 
 Only 3 of the 10 abstract classes have a floor from bindings. Look for other evidence: an abstract
 class's own constructor, inlined into its children, stores its table before theirs, so read the
