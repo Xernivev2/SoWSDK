@@ -785,7 +785,7 @@ leaves out and why.
 Its exe cannot be read from disk. Accept a memory image the user provides, identified by content.
 sdkgen itself never attaches to a game.
 
-### 3.9 C++ bases that are not the ClassDef parent (DONE 2026-12-16)
+### 3.9 C++ bases that are not the ClassDef parent (DONE 2026-12-16, `6c174e6`)
 
 Found by item 3.3's chains (2026-12-16; Steam and GOG the same). A constructor stores its C++
 bases' tables into `[this]` before its own, so a table its chain stores is a C++ base's. The
