@@ -17,10 +17,10 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
 | Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,058; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
-| Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 434 ClassDef tables on both); 36,648 functions owned on Steam, 35,837 on GOG; 51 member pointers and 153 inner objects of ClassDef classes with one candidate class, LEADs, alike on both builds (item 3.4) |
+| Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 434 ClassDef tables on both); 36,648 functions owned on Steam, 35,837 on GOG; 213 objects built in place inside ClassDef classes' objects (MEASURED); 51 member pointers and 153 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 435 passing (101 read the Steam exe and 13 the GOG exe, so CI skips them); 477 / 477 mutants killed |
+| Tests | 438 passing (102 read the Steam exe and 13 the GOG exe, so CI skips them); 485 / 485 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -929,8 +929,8 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
   - The members the bindings reach are filled at run time. CCharacter's `+0x26A8` (GetHealth reads
     `[[self + 0x26A8] + 0x42C]`) has two direct stores, both clearing it: a constructor at
     `0x1B51224` zeroes it, a reset at `0x1B52918` releases the object there through slot 0 first.
-    `0x17DC5E8`, which GetHealth calls with that member as `this`, is in no RTTI table, and neither
-    are its two callers.
+    `0x17DC5E8`, which GetHealth calls with its `self` (corrected 2026-12-17: the member is read one
+    call down, in `0x72DD30`), is in no RTTI table, and neither are its two callers.
   - So the method is refined: a member's class and type come from the owner class's methods (the
     functions in its table, and those called with its `this`), each access `[this + off]` read as
     item 1.4 reads a value, and from the table the pointee's methods call through and the
@@ -981,7 +981,29 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
      to `0x1B0444`, of 3,465 classes).
   3. Members: the class each member pointer holds, from the stores into it in its owner's (and
      sub-objects') methods of an object a constructor builds, and the methods called with it as
-     `this`.
+     `this`. DONE 2026-12-17 for what the code shows directly (`members` in `arguments.json`):
+     - Measured first (Steam): the 3,418 methods of ClassDef classes store into 5,249 members.
+       4,202 get only constants (constructors clearing them), 292 the object itself, 333 a call's
+       result, and 213 a class table: 2 hold an object a constructor builds on fresh memory. So a
+       member pointer's class comes from what is called on it (step 2) and what the calls stored
+       there return (step 4), not from constructors.
+     - A table a method stores at `this + off` builds an object of that class in place there
+       (`built_in_place`, MEASURED): 213 places inside ClassDef classes' objects on each build, 11
+       with one table, 202 with two (a constructor that inlines the object's base constructor; which
+       is the object's class the order of stores does not say, a destructor storing them the other
+       way round). 94 more stores put a table no census holds (a class's second table, multiple
+       inheritance: item 3.1) and 8 plain data. Method for the 202: the base among two tables is the
+       one every function that builds the other also stores (abstract.py's rule); it decides 20 of
+       them on Steam, the rest need the constructors of the object's own class read.
+     - Handlers make no direct call on a member of their self (0 of 1,573 on Steam): the members
+       bindings dereference are reached inside the methods they call, which step 2 reads
+       (GetHealth calls `0x17DC5E8` with its self; `0x72DD30`, one call down, reads `+0x26A8`).
+       They do call methods of what globals hold (`globals`, LEADs): 129 calls in 104 handlers, on
+       the object a global holds, one along its members (`[[0x26FFAA8] + 0x6C68]`, Faction's), or
+       one inside either (a constructor called there names it). 6 such objects are handed to owned functions, 1 to one
+       class's: the global `0x26FFA98`'s object, whose class the calls name as the table its
+       constructor stores (`0x1F65D70`, 40 slots), read independently by `globalobj`. The globals
+       the bindings read now include those: 25 on each build (19 before).
   4. Use: a call through a member of known class reaches that slot's functions (implreturns,
      argflow), and calls through `this`'s table in a class's methods give each slot evidence from
      its callers.
@@ -1133,6 +1155,18 @@ CONFIRMED on Steam and GOG; CI green; documentation complete.
   not read a float left in `xmm0`; counting reads by position passed stale registers for
   parameters (`r9` at the object push in 124 handlers, `xmm0` at the guard's destructor in 24).
   Read them by register.
+- **The nearest entry is no function's start.** The entries a reader knows include every place a
+  byte E8 reads as a call to, so the entry before an address in leaf code (no .pdata row) can be
+  false: one three bytes into GOG's leaf constructor `0x1BACE8` decodes back into step at its
+  table store and took the constructor's credit. Read leaf code from a real call's target along
+  its own flow (`methods.build_of`).
+- **The first evidence read decides nothing.** Where several functions bear on one answer, pool
+  them, then weigh: the methods of a class are read in an order that follows addresses, which
+  differ between builds, and the first one read decided whether an inner object was built.
+- **A test's classes are the catalog's.** `conftest.argflow_classes` gives what argflow reads of
+  a class (no table address, no recovered table); anything keyed by table reads the classes as
+  `data/<build>/classes.json` has them, recovered tables included. Built from the former, GOG's
+  members came out empty.
 - **Windows tooling.** PowerShell 5.1 writes a byte-order mark (`facts.load` accepts one). Git's
   `core.autocrlf` is overridden by `.gitattributes` (LF). `vcvars64.bat` prints a harmless
   "'vswhere.exe' is not recognized" line. Pass commit messages from a file, not a PowerShell string.

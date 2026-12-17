@@ -147,6 +147,7 @@ class Res:
         self.premise = set()
         self.unknown = set()             # why a return's stack is not known
         self.ret_uses = collections.defaultdict(set)   # (call, register) -> how the handler uses it
+        self.handed = set()              # (site, callee, global, path, inner): a call handed what a global holds
 
 
 class ArgFlow(Values, Callees, Slots):
@@ -1158,6 +1159,11 @@ class ArgFlow(Values, Callees, Slots):
                     target = ("indirect", insn.op_str)
             elif ops:
                 target = ("indirect", insn.op_str)
+            rcx = st.get("rcx")
+            if t is not None and isinstance(rcx, tuple) and len(rcx) == 4 and rcx[0] == "gp" \
+                    and isinstance(rcx[3], int) and rcx[3] >= 0:
+                # the object along a global's path, or one inside it, is the callee's this (3.4)
+                res.handed.add((a, t, rcx[1], rcx[2], rcx[3]))
             p = self.params(st)
             if target and target[0] == "table":         # the function there, when the owner resolves:
                 # on every path alike (a call site's target does not hang on what a path left in a
@@ -1430,7 +1436,8 @@ class ArgFlow(Values, Callees, Slots):
                 "lost": sorted(res.lost), "premise": sorted(res.premise), "moved": moved,
                 "moved_unknown": sorted(res.unknown) if moved is None else [],
                 "results": self.results(finals, b.results), "ret_uses": dict(res.ret_uses),
-                "pushed": list(self.pushes)}          # every push the walk saw, kept or dropped later
+                "pushed": list(self.pushes),          # every push the walk saw, kept or dropped later
+                "handed": sorted(res.handed, key=lambda h: (h[0], h[1], h[2], tuple(str(x) for x in h[3]), h[4]))}
 
     def results(self, finals, count):
         """What each of the handler's results is: the slots left on top at its returns, each the

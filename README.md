@@ -22,7 +22,8 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot; each receives every argument of its method |
 | Virtual signatures | the 56 named slots: 16 proven whole, 40 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,058; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 434 tables read) |
 | Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs |
-| Steam and GOG agree | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
+| Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 434 engine classes' among them; which classes each of about 36,000 functions is a method of; 213 objects built in place inside engine classes' objects (the table their methods store there); as leads, 51 member pointers and 153 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
+| Steam and GOG agree | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures, every member's and object's candidate classes |
 
 Everything else is padding, with every offset that a script method touches listed beside it as a
 lead for the next name.
@@ -135,12 +136,12 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,058 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** Four hundred and seventy-seven deliberate bugs, one per rule; the tests must
+- **Mutation check.** Four hundred and eighty-five deliberate bugs, one per rule; the tests must
   catch all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check must hold. The 114 tests that read a game exe skip
+  tests must pass, and the mutation check must hold. The 115 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout

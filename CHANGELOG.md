@@ -288,6 +288,21 @@ Checks and tooling:
   reading is unchanged. `docs/lua-internals.md`: the class registration sets the alias's global to
   the class's name (a string), not to its table, and the paragraph now lists the base's metatable
   and the four metamethods it sets. 19 new mutants: 477 in all.
+- Item 3.4, step 3: what the code shows of members directly. A table a method stores at `this +
+  off` builds an object of that class in place there (`built_in_place` in `arguments.json`,
+  MEASURED): 213 places inside ClassDef classes' objects on each build, 11 with one table, 202
+  with two (an inlined base constructor; the order of stores does not say which is the object's
+  class). Handlers make no direct call on a member of their self; they call methods of what
+  globals hold, which the walk now records (`handed` in each binding's row: the global, the path
+  of members, how far inside): 129 calls in 104 handlers on Steam, pooled by object into
+  `globals` (LEADs; the global 0x26FFA98's object is named as the table its constructor stores,
+  read independently). The globals the bindings read now include those six more: 25 on each
+  build. Measured for the rest of the item: the methods of ClassDef classes store into 5,249
+  members, 2 of them an object a constructor builds on fresh memory, so member pointers' classes
+  come from the calls made on them and from what the calls stored there return. A wrong reading
+  in the roadmap is corrected (GetHealth calls `0x17DC5E8` with its self, not with `+0x26A8`).
+  `CLAUDE.md` records the census and ownership facts, and the roadmap three traps met on the way.
+  8 new mutants: 485 in all.
 
 ## 0.1.0 (2026-12-14)
 

@@ -22,10 +22,10 @@ from typing import Dict, List, Optional, Set, Tuple
 from . import luahelpers as lh
 from .argflow import ArgFlow
 from .census import Census
-from .methods import Methods, candidates_json
+from .methods import Methods, candidates_json, globals_json, tables_json
 from .registry import Registry, type_reads
 from . import returns
-from .argvalues import target_json, through_json
+from .argvalues import hex_or_text, target_json, through_json
 from .bindings import BindingReader
 from .callsites import HANDED_ON, CallSites
 from .derive import thin_virtuals
@@ -95,7 +95,12 @@ def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None, extra=None) ->
                                             pushed=got.get("pushed")),
             "fields": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, fields=True,
                                            pushed=got.get("pushed")),
-            "premise": got.get("premise", []), "lost": got.get("lost", [])}
+            "premise": got.get("premise", []), "lost": got.get("lost", []),
+            # direct calls handed the object a global holds, one along its members, or one inside
+            # either (at `inner`), as their this (roadmap 3.4): an object of the callee's classes
+            "handed": [{"site": f"{a:#x}", "function": f"{t:#x}", "global": f"{g:#x}",
+                        "path": [hex_or_text(x) for x in path], "inner": f"{inner:#x}"}
+                       for a, t, g, path, inner in got.get("handed", [])]}
 
 
 def _element_of(general: Dict, first: Dict) -> bool:
@@ -199,7 +204,7 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "results_control": returns.control(rows),
             "globals": read_globals(af, rows),
             "registry": reg,
-            "members": read_members(af, classes),
+            "members": read_members(af, classes, handed_of(rows)),
             "slot_reads": slot_reads(af, raw_bindings, classes),
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
             "bindings": rows}
@@ -347,6 +352,16 @@ def member_lines(m: Optional[Dict]) -> List[str]:
                    f"ClassDef class {kinds['classdef']}, RTTI {kinds['rtti']}, unnamed {kinds['unnamed']}"
                    + (f" ({built} named by a constructor)" if how == "inner" else "")
                    + f"; {len(rows) - len(one)} more handed to several classes' |")
+    rows = m.get("globals", [])
+    one = [r for r in rows if "holds" in r]
+    kinds = collections.Counter(r["holds"]["kind"] for r in one)
+    out.append(f"| Objects along globals' paths the handlers hand to one class's methods (LEAD) | "
+               f"{len(one)}: a ClassDef class {kinds['classdef']}, RTTI {kinds['rtti']}, unnamed "
+               f"{kinds['unnamed']}; {len(rows) - len(one)} more handed to several classes' |")
+    rows = m.get("built_in_place", [])
+    n = collections.Counter(len(r["tables"]) for r in rows)
+    out.append(f"| Objects built in place inside ClassDef classes' objects (a table their methods store at "
+               f"this + offset) | {len(rows)}: one table {n[1]}, two or more {len(rows) - n[1]} |")
     return out
 
 
@@ -400,10 +415,19 @@ def classdef_tables(classes: List[Dict]) -> Dict[int, str]:
     return {int(c["vtable"]["rva"], 16): c["name"] for c in classes if (c.get("vtable") or {}).get("rva")}
 
 
-def read_members(af: ArgFlow, classes: List[Dict]) -> Optional[Dict]:
+def handed_of(rows: List[Dict]) -> List[Tuple[str, str, Tuple[str, ...], str, int]]:
+    """(handler, global, path, inner, callee) for each direct call a handler makes on the object a
+    global holds, one along its members, or one inside either (each row's `handed`)."""
+    return [(f"{r['class']}:{r['member']}", h["global"], tuple(h["path"]), h["inner"], int(h["function"], 16))
+            for r in rows for h in r.get("handed", [])]
+
+
+def read_members(af: ArgFlow, classes: List[Dict], handed=()) -> Optional[Dict]:
     """The members of ClassDef classes the methods of their classes hand on as `this`, and the
-    classes owning the functions they are handed to (roadmap 3.4, step 2: methods.py), as LEADs.
-    None without the classes' table addresses (a catalog read before them)."""
+    classes owning the functions they are handed to (roadmap 3.4, step 2: methods.py), as LEADs;
+    the objects along globals' paths the handlers hand on so (`handed`, handed_of), and the
+    objects the classes' methods build in place (roadmap 3.4, step 3). None without the classes'
+    table addresses (a catalog read before them)."""
     cd = classdef_tables(classes)
     if not cd:
         return None
@@ -412,7 +436,9 @@ def read_members(af: ArgFlow, classes: List[Dict]) -> Optional[Dict]:
     owners = meth.owners()
     rows = candidates_json(meth.members(cd), tables, cd)
     return {"tables": Census.counts_of(tables), "functions_owned": sum(1 for v in owners.values() if v),
-            "read": meth.read, "read_all": meth.read_all, "rows": rows}
+            "read": meth.read, "read_all": meth.read_all, "rows": rows,
+            "globals": globals_json(owners, meth.build_of, tables, cd, handed),
+            "built_in_place": tables_json(meth.table_stores(cd), tables, cd)}
 
 
 def globals_named(x) -> Set[int]:
@@ -516,7 +542,13 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
             return None
         def one(h: Optional[Dict]):
             return (h["kind"], h.get("class") or h.get("rtti")) if h else "several"
-        return sorted((r["class"], r["offset"], r["how"], r["built"], one(r.get("holds"))) for r in m["rows"])
+        def kinds(hs: List[Dict]):
+            return tuple(sorted((h["kind"], h.get("class") or h.get("rtti") or "") for h in hs))
+        return sorted([(r["class"], r["offset"], r["how"], r["built"], one(r.get("holds"))) for r in m["rows"]]
+                      + [(" ".join(r["handlers"]), "/".join(r["path"]) + "+" + r["inner"], "global", r["built"],
+                          one(r.get("holds"))) for r in m.get("globals", [])]
+                      + [(r["class"], r["offset"], "built in place", True, kinds(r["tables"]))
+                         for r in m.get("built_in_place", [])], key=repr)
 
     return {"bindings": len(both), "differ": differ,
             "globals_agree": globals_of(a) == globals_of(b),

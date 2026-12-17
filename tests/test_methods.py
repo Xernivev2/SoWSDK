@@ -79,9 +79,9 @@ def test_a_member_is_what_its_callees_are_methods_of():
     is read first. The one at +0x50 is handed to H alone, which builds nothing: TQ owns it."""
     m, tables = _methods()
     found = m.members([T1, T2])
-    assert {k: (v["candidates"], v["one"], v["callees"], v["built"]) for k, v in found.items()} == {
-        (T1, "member", 0x20): ({TQ}, TQ, {H}, False), (T2, "member", 0x30): ({TQ, T2}, None, {H2}, False),
-        (T1, "inner", 0x40): ({TC}, TC, {C1}, True), (T1, "inner", 0x50): ({TQ}, TQ, {H}, False)}
+    assert {k: (v["candidates"], v["callees"], v["built"]) for k, v in found.items()} == {
+        (T1, "member", 0x20): ({TQ}, {H}, False), (T2, "member", 0x30): ({TQ, T2}, {H2}, False),
+        (T1, "inner", 0x40): ({TC}, {C1}, True), (T1, "inner", 0x50): ({TQ}, {H}, False)}
     rows = candidates_json(found, tables, {T1: "Owner", T2: "Other"})
     assert rows[0] == {"class": "Other", "offset": "0x30", "how": "member", "status": "LEAD", "built": False,
                        "candidates": {"classdef": 1, "rtti": 0, "unnamed": 1}, "callees": ["0x70"]}
@@ -95,8 +95,9 @@ def test_a_member_is_what_its_callees_are_methods_of():
 # -- hand-assembled code ---------------------------------------------------------------------------
 BASE = 0x140000000
 HX = bytes.fromhex
-M, CT, FAB, P, S, X, ALLOC, LF = 0x1000, 0x1100, 0x1140, 0x1180, 0x11C0, 0x1200, 0x1240, 0x1280
+M, CT, FAB, P, S, X, ALLOC, LF, N = 0x1000, 0x1100, 0x1140, 0x1180, 0x11C0, 0x1200, 0x1240, 0x1280, 0x12C0
 TABLE = 0x3000                                      # TC's table, in data
+DATA = 0x3400                                       # an address in data that is no table
 
 
 def rel(op, at, target):
@@ -121,13 +122,18 @@ def _code():
         # leaf code that stores the table into fresh memory: call ALLOC; lea rcx, [rip + TABLE];
         # mov [rax], rcx; ret
         LF: rel(HX("e8"), LF, ALLOC) + rel(HX("488d0d"), LF + 5, TABLE) + HX("488908" "c3"),
+        # a method of T1 that builds a TC in place at this + 0x60: lea rax, [rip + TC];
+        # mov [rcx + 0x60], rax; lea rax, [rip + DATA]; mov [rcx + 0x68], rax; lea rax, [rip + TC];
+        # mov [rdx + 0x70], rax; ret
+        N: rel(HX("488d05"), N, TC) + HX("48894160") + rel(HX("488d05"), N + 0xB, DATA) + HX("48894168")
+        + rel(HX("488d05"), N + 0x16, TC) + HX("48894270" "c3"),
     }
 
 
 class _PE:
     image_base = BASE
     ROWS = [(M, M + 0x28, M), (FAB, FAB + 0x1D, FAB), (P, P + 1, P), (S, S + 1, S), (X, X + 8, X),
-            (ALLOC, ALLOC + 1, ALLOC)]                # CT and LF have no row: leaf code
+            (ALLOC, ALLOC + 1, ALLOC), (N, N + 0x22, N)]   # CT and LF have no row: leaf code
 
     def __init__(self):
         self.code = bytearray(b"\xcc" * 0x300)
@@ -161,7 +167,7 @@ class _PE:
 def code():
     reader = BindingReader(types.SimpleNamespace(pe=_PE()))
     go = GlobalObjects(reader)
-    tables = {T1: {"slots": [M], "stores": [], "kind": "classdef", "rtti": None},
+    tables = {T1: {"slots": [M, N], "stores": [], "kind": "classdef", "rtti": None},
               T2: {"slots": [P], "stores": [], "kind": "classdef", "rtti": None},
               TC: {"slots": [X], "stores": [CT, FAB + 0xE, LF + 5], "kind": "unnamed", "rtti": None}}
     text = [f"{i.address - BASE:#x} {i.mnemonic} {i.op_str}".strip() for i in reader.md.disasm(_PE().read(M, 0x28), BASE + M)]
@@ -189,10 +195,57 @@ def test_a_function_storing_a_table_at_its_this_builds_it(code):
     assert m.store_after(CT) == (CT + 0xB, "rcx")
     assert m.stores() == ({FAB: [(FAB + 0x15, "rax", TC)]}, {CT + 0xB: ("rcx", TC), LF + 0xC: ("rax", TC)})
     assert m.builds() == {} and (m.build_of(CT), m.build_of(LF), m.build_of(FAB)) == ({TC}, set(), set())
-    assert {f: v for f, v in m.owners().items() if v} == {M: {T1}, S: {T1}, P: {T2}, X: {TC}, CT: {TC}}
+    assert {f: v for f, v in m.owners().items() if v} == {M: {T1}, S: {T1}, P: {T2}, X: {TC}, CT: {TC}, N: {T1}}
     found = m.members([T1])
     assert {k: (v["candidates"], v["built"]) for k, v in found.items()} == {
         (T1, "inner", 0x40): ({TC}, True), (T1, "member", 0x20): ({T2}, False)}
+
+
+def test_a_table_stored_inside_this_builds_an_object_there(code):
+    """N, a method of T1, stores TC's table at this + 0x60: a TC is built in place there. An
+    address that is no table (+0x68) and a table stored into another object (rdx) say nothing."""
+    from sdkgen.methods import tables_json
+    m, _go = code
+    found = m.table_stores([T1])
+    assert found == {(T1, 0x60): {TC}}
+    assert tables_json(found, m.tables, {T1: "Owner"}) == [
+        {"class": "Owner", "offset": "0x60", "status": "MEASURED",
+         "tables": [{"table": "0x3300", "kind": "unnamed", "slots": 1}]}]
+
+
+def test_what_the_handlers_hand_on():
+    """Each object along a global's path that handlers hand to a function as its this is an object
+    of the classes that function is a method of, pooled over every handler; a callee no class owns
+    says nothing, and an object handed only to such callees has no row. An object inside one (an
+    address `inner` bytes in) is named by a callee that builds a class."""
+    from sdkgen.arguments import handed_of
+    from sdkgen.methods import globals_json
+    def row(cls, member, *handed):
+        return {"class": cls, "member": member,
+                "handed": [{"site": "0x1", "function": f"{f:#x}", "global": g, "path": list(p), "inner": i}
+                           for g, p, i, f in handed]}
+    rows = [row("Mgr", "A", ("0x5000", ["0x20"], "0x0", H)),
+            row("Mgr", "B", ("0x5000", ["0x20"], "0x0", Z), ("0x5000", ["0x20", "0x8"], "0x0", H2)),
+            row("Mgr", "C", ("0x5000", ["0x20", "0x8"], "0x0", H), ("0x5000", ["0x20"], "0x98", C1),
+                ("0x5000", ["0x20"], "0x98", H)),
+            row("Other", "D", ("0x5100", [], "0x0", Z))]
+    handed = handed_of(rows)
+    assert handed == [("Mgr:A", "0x5000", ("0x20",), "0x0", H), ("Mgr:B", "0x5000", ("0x20",), "0x0", Z),
+                      ("Mgr:B", "0x5000", ("0x20", "0x8"), "0x0", H2), ("Mgr:C", "0x5000", ("0x20", "0x8"), "0x0", H),
+                      ("Mgr:C", "0x5000", ("0x20",), "0x98", C1), ("Mgr:C", "0x5000", ("0x20",), "0x98", H),
+                      ("Other:D", "0x5100", (), "0x0", Z)]
+    owners = collections.defaultdict(set, {H: {TQ}, H2: {TQ, T2}, C1: {TC, T2}})
+    _m, tables = _methods()
+    got = globals_json(owners, lambda f: {TC} if f == C1 else set(), tables, {T1: "Owner", T2: "Other"}, handed)
+    unnamed = {"table": "0x3200", "kind": "unnamed", "slots": 1}
+    assert got == [
+        {"global": "0x5000", "path": ["0x20"], "inner": "0x0", "status": "LEAD", "built": False, "holds": unnamed,
+         "callees": ["0x60"], "handlers": ["Mgr:A", "Mgr:B"]},
+        {"global": "0x5000", "path": ["0x20"], "inner": "0x98", "status": "LEAD", "built": True,
+         "holds": {"table": "0x3300", "kind": "rtti", "slots": 0, "rtti": ".?AVInner@@"},
+         "callees": ["0x90"], "handlers": ["Mgr:C"]},
+        {"global": "0x5000", "path": ["0x20", "0x8"], "inner": "0x0", "status": "LEAD", "built": False,
+         "candidates": {"classdef": 1, "rtti": 0, "unnamed": 1}, "callees": ["0x60", "0x70"], "handlers": ["Mgr:B", "Mgr:C"]}]
 
 
 def test_every_classdef_table_names_its_class():
@@ -208,7 +261,8 @@ def test_every_classdef_table_names_its_class():
 def test_the_members_in_the_data():
     """Measured 2026-12-17 (data/<build>/arguments.json, which `python -m sdkgen all` writes from
     each exe; tests/test_argflow.py holds GOG's to its exe): ownership spreads to its fixpoint on
-    both builds, each function read once, and the members and inner objects read alike."""
+    both builds, each function read once, and the members and inner objects read alike; so do the
+    objects built in place and the objects along globals' paths handlers call methods on."""
     import json
     import os
     from sdkgen.arguments import compare_arguments
@@ -230,4 +284,9 @@ def test_the_members_in_the_data():
                                       ("MapMarker", "0x148"), ("NPC", "0x20b0")]} == {
             ("WorldCameraFocusPoint", "0x120"): "WorldCamera", ("CombatProjectile", "0x298"): "NPC",
             ("MapMarker", "0x148"): "NavMarker", ("NPC", "0x20b0"): "Quest"}
+    for b, d in data.items():                       # step 3: what the code shows directly
+        m = d["members"]
+        assert (len(m["built_in_place"]), sum(1 for r in m["built_in_place"] if len(r["tables"]) == 1)) == (213, 11)
+        assert (len(m["globals"]), sum(1 for r in m["globals"] if "holds" in r)) == (6, 1)
+        assert (sum(len(r["handed"]) for r in d["bindings"]), sum(1 for r in d["bindings"] if r["handed"])) == (129, 104)
     assert compare_arguments({"arguments": data["steam-1.21"]}, {"arguments": data["gog-1.21"]})["members_agree"]

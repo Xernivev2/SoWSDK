@@ -24,12 +24,18 @@ class each member of a class's objects holds, as far as the calls its methods ma
 Both are LEADs, not proofs: a function owned by one class may also be a method of a class above,
 called on other objects too. A store into the member of an object that class's constructor builds
 proves it (step 3).
+
+- TABLE (step 3): a method of a class that stores a census table at `this + off` (a `lea` of the
+  table, then `mov qword ptr [this + off], r`) builds an object of that table's class in place
+  there: MEASURED. A constructor that inlines its member's base constructor stores two tables at
+  one place (202 members on Steam); which is the object's class the order of stores alone does
+  not say (a destructor stores them the other way round), so all are kept.
 """
 
 from __future__ import annotations
 
 import collections
-from typing import Dict, Iterable, List, Optional, Set, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
@@ -57,15 +63,20 @@ class Methods:
         self.read_all = False                                      # owners spread to a fixpoint
 
     # -- what the code says ----------------------------------------------------------------------
-    def calls(self, f: int) -> List[Tuple[int, tuple]]:
-        """(callee, rcx's value) for every direct call in f (rcx as values_before gives it, inner
-        objects included)."""
+    def insns(self, f: int) -> Dict[int, object]:
+        """{address: instruction} of f, as its flow reaches them (at most about MAX_INSNS)."""
         insns = {}
         for _p, blk in self.fg.reach(f, self.fg.primary(f)):
             for i in blk:
                 insns[i.address - self.base] = i
             if len(insns) > MAX_INSNS:
                 break
+        return insns
+
+    def calls(self, f: int) -> List[Tuple[int, tuple]]:
+        """(callee, rcx's value) for every direct call in f (rcx as values_before gives it, inner
+        objects included)."""
+        insns = self.insns(f)
         sites = [a for a, i in insns.items()
                  if mnemonic(i) == "call" and i.operands and i.operands[0].type == X86_OP_IMM]
         if not sites:
@@ -135,6 +146,34 @@ class Methods:
                                    if (vals.get(a) or {}).get(leaf[a][0]) == ("this", g)}
         return self._leaf_built[g]
 
+    def table_stores(self, of: Iterable[int]) -> Dict[Tuple[int, int], Set[int]]:
+        """{(class table, offset): the census tables the methods of that class store at this +
+        offset} for the classes whose tables are `of` (TABLE)."""
+        owners = self.owners()
+        wanted = set(of)
+        out: Dict[Tuple[int, int], Set[int]] = {}
+        for f, ts in owners.items():
+            mine = ts & wanted
+            if not mine:
+                continue
+            sites = {}
+            for a, i in self.insns(f).items():
+                ops = i.operands
+                if (mnemonic(i) == "mov" and len(ops) == 2 and ops[0].type == X86_OP_MEM and ops[0].size == 8
+                        and ops[0].mem.base and not ops[0].mem.index and ops[0].mem.disp > 0
+                        and ops[1].type == X86_OP_REG):
+                    sites[a] = (_norm(i.reg_name(ops[0].mem.base)), ops[0].mem.disp, _norm(i.reg_name(ops[1].reg)))
+            if not sites:
+                continue
+            vals = self.go.values_before(f, list(sites))
+            for a, (b, off, src) in sites.items():
+                st = vals.get(a) or {}
+                v = st.get(src)
+                if st.get(b) == ("this", f) and v and v[0] == "rip" and v[1] in self.tables:
+                    for t in mine:
+                        out.setdefault((t, off), set()).add(v[1])
+        return out
+
     # -- owners and members ----------------------------------------------------------------------
     def owners(self) -> Dict[int, Set[int]]:
         """{function: the tables of the classes it is a method of} (SLOT, BUILD, then THIS)."""
@@ -175,9 +214,9 @@ class Methods:
 
     def members(self, of: Iterable[int]) -> Dict[Tuple[int, str, int], Dict]:
         """{(table, how, offset): {"candidates": the tables of the classes the callees are methods
-        of (for an inner object, the ones they build when any builds one), "callees", "one": the
-        table when one class alone is a candidate}} for the members ("member": a pointer) and inner
-        objects ("inner") of the classes whose tables are `of`."""
+        of (for an inner object, the ones they build when any builds one), "callees", "built"}} for
+        the members ("member": a pointer) and inner objects ("inner") of the classes whose tables
+        are `of`."""
         owners = self.owners()
         wanted = set(of)
         handed: Dict[Tuple[int, str, int], Set[int]] = {}   # every method's callees, pooled first:
@@ -193,36 +232,83 @@ class Methods:
             cands: Set[int] = set()
             for g in owned:
                 cands |= self.build_of(g) if built else owners[g]
-            found[key] = {"candidates": cands, "callees": set(owned), "built": bool(built),
-                          "one": next(iter(cands)) if len(cands) == 1 else None}
+            found[key] = {"candidates": cands, "callees": set(owned), "built": bool(built)}
         return found
+
+
+def holder_json(t: int, tables: Dict[int, Dict], names: Dict[int, str]) -> Dict:
+    """A class as data: a ClassDef class by name, an RTTI class by its type name, an unnamed one by
+    its table and slot count."""
+    v = tables[t]
+    out = {"table": f"{t:#x}", "kind": v["kind"], "slots": len(v["slots"])}
+    if t in names:
+        out["class"] = names[t]
+    elif v["rtti"]:
+        out["rtti"] = v["rtti"]
+    return out
+
+
+def classes_json(cands: Set[int], tables: Dict[int, Dict], names: Dict[int, str]) -> Dict:
+    """The class a value holds where one alone is a candidate ("holds"); where several are, how
+    many of each kind ("candidates": a function every class's methods call with their this has
+    thousands)."""
+    if len(cands) == 1:
+        return {"holds": holder_json(next(iter(cands)), tables, names)}
+    kinds = collections.Counter(tables[x]["kind"] for x in cands)
+    return {"candidates": {k: kinds[k] for k in ("classdef", "rtti", "unnamed")}}
 
 
 def candidates_json(found: Dict[Tuple[int, str, int], Dict], tables: Dict[int, Dict],
                     names: Dict[int, str]) -> List[Dict]:
     """The members as data: the owning class (by its ClassDef name), the offset, whether it is a
-    pointer ("member") or an object inside ("inner"), whether a constructor names it, and the class
-    it holds where one class alone is a candidate (a ClassDef class by name, an RTTI class by its
-    type name, an unnamed one by its table and slot count); where several are, how many of each
-    kind (a function every class's methods call with their this has thousands)."""
-    def holder(t: int) -> Dict:
-        v = tables[t]
-        out = {"table": f"{t:#x}", "kind": v["kind"], "slots": len(v["slots"])}
-        if t in names:
-            out["class"] = names[t]
-        elif v["rtti"]:
-            out["rtti"] = v["rtti"]
-        return out
+    pointer ("member") or an object inside ("inner"), whether a constructor names it, and the
+    classes it may hold (classes_json)."""
     rows = []
     for (t, how, off), e in found.items():
         if t not in names:
             continue
         row = {"class": names[t], "offset": f"{off:#x}", "how": how, "status": "LEAD", "built": e["built"]}
-        if e["one"] is not None:
-            row["holds"] = holder(e["one"])
-        else:
-            kinds = collections.Counter(tables[x]["kind"] for x in e["candidates"])
-            row["candidates"] = {k: kinds[k] for k in ("classdef", "rtti", "unnamed")}
+        row.update(classes_json(e["candidates"], tables, names))
         row["callees"] = [f"{g:#x}" for g in sorted(e["callees"])]
         rows.append(row)
     return sorted(rows, key=lambda r: (r["class"], int(r["offset"], 16), r["how"]))
+
+
+def globals_json(owners: Dict[int, Set[int]], build_of: Callable[[int], Set[int]], tables: Dict[int, Dict],
+                 names: Dict[int, str], handed: Iterable[Tuple[str, str, Tuple[str, ...], str, int]]) -> List[Dict]:
+    """The objects along globals' paths that the handlers hand to a function as its this
+    ((handler, global, path, inner, callee): a call given `[g]`, `[[g] + p1]`, ... in rcx, or an
+    address `inner` bytes into one, as argflow reads it): each is an object of the classes those
+    functions are methods of, pooled over every handler (LEADs, as MEMBER's); one inside is named by
+    a callee that builds a class (BUILD), as INNER's. Handlers make no such call on a member of
+    their self: the members their bindings dereference are reached in the methods they call, which
+    MEMBER reads."""
+    pooled: Dict[Tuple[str, Tuple[str, ...], str], Set[int]] = {}
+    by: Dict[Tuple[str, Tuple[str, ...], str], Set[str]] = collections.defaultdict(set)
+    for handler, g, path, inner, callee in handed:
+        pooled.setdefault((g, path, inner), set()).add(callee)
+        by[(g, path, inner)].add(handler)
+    rows = []
+    for (g, path, inner), callees in sorted(pooled.items()):
+        built = sorted(x for x in callees if build_of(x)) if inner != "0x0" else []
+        owned = built or sorted(x for x in callees if owners.get(x))
+        if not owned:
+            continue
+        cands: Set[int] = set()
+        for x in owned:
+            cands |= build_of(x) if built else owners[x]
+        row = {"global": g, "path": list(path), "inner": inner, "status": "LEAD", "built": bool(built)}
+        row.update(classes_json(cands, tables, names))
+        row.update({"callees": [f"{x:#x}" for x in owned], "handlers": sorted(by[(g, path, inner)])})
+        rows.append(row)
+    return rows
+
+
+def tables_json(found: Dict[Tuple[int, int], Set[int]], tables: Dict[int, Dict],
+                names: Dict[int, str]) -> List[Dict]:
+    """The objects built in place inside ClassDef classes' objects (TABLE) as data: the owning
+    class, the offset, and the tables stored there (holder_json each)."""
+    rows = [{"class": names[t], "offset": f"{off:#x}", "status": "MEASURED",
+             "tables": [holder_json(x, tables, names) for x in sorted(xs)]}
+            for (t, off), xs in found.items() if t in names]
+    return sorted(rows, key=lambda r: (r["class"], int(r["offset"], 16)))

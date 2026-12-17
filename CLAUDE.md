@@ -162,3 +162,12 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   base: an address) or an integer (an index); `lea` reaches no memory.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.
+- Class identity (`sdkgen/census.py`, measured 2026-12-16): a table some code stores at `[x + 0]`
+  right after a `lea` of it (within 8 instructions of straight code) is a class's; RTTI names few
+  (none of the ClassDef classes). Method ownership (`sdkgen/methods.py`, measured 2026-12-17): a
+  function is a method of the classes whose tables hold it, whose table it stores at its own
+  `this`, or whose method calls it with that `this`; leaf code is read from a real call's target
+  (any byte E8 reads as a call, so the entry before an address can be false), and evidence from
+  several functions is pooled before it is weighed (their order follows addresses). A table a
+  method stores at `this + off` is an object built in place there; a member handed to a function
+  as its `this` is an object of that function's classes (LEAD).

@@ -770,7 +770,8 @@ def test_the_globals_the_bindings_read(steam_flow, steam_rows):
     name, the objects a constructor builds (with a table, read as a class's, or with none: CAvianMgr's
     0x2A86878, which reports a second instance), 0x26FFA98's among them (a singleton that stores the
     this it saved in its home slot; its one place in the DRM wrapper's .bss only reads it), and the
-    three that hold a member of another object or what a call left in a frame area: item 3.4's."""
+    four that hold a member of another object or what a call left in a frame area: item 3.4's. Six
+    are named only by the objects handlers call methods on (roadmap 3.4, step 3: `handed`)."""
     from sdkgen.arguments import read_globals
     got = {g["global"]: g for g in read_globals(steam_flow.af, steam_rows)}
     assert {g: x["name"] for g, x in got.items() if x["status"] == "record"} == {
@@ -782,6 +783,7 @@ def test_the_globals_the_bindings_read(steam_flow, steam_rows):
         "0x26ffab0": ("0x178608c", 30, None), "0x26ffc18": ("0x1aa0bec", 2, None),
         "0x2702590": ("0x176e878", 1, 0x10)}
     assert {g: x["constructor"] for g, x in got.items() if x["status"] == "object"} == {
+        "0x26ffb70": "0x19dcd68", "0x26ffbe8": "0x1a902c8",
         "0x26ffc08": "0x1a9e680", "0x26ffc98": "0x1ad4c50", "0x2a86878": "0x19c7d8c"}
     assert {g: x["reason"] for g, x in got.items() if x["status"] == "unresolved"} == {
         "0x26fefd0": "the store at 0x1178e5f stores what the call 0x1178778 left in a frame area it was given "
@@ -789,7 +791,11 @@ def test_the_globals_the_bindings_read(steam_flow, steam_rows):
         "0x26fefe8": "the store at 0x117faa9 stores the member at +0x60 of the object 0x117f8b0 is called on "
                      "(its type is item 3.4's)",
         "0x26ffaa8": "the store at 0x1783afa stores the member at +0x40 of the object 0x1783a88 is called on "
-                     "(its type is item 3.4's)"}
+                     "(its type is item 3.4's)",
+        "0x26ffb08": "the store at 0x18899e3 stores a value the walk cannot name",
+        "0x26ffbf0": "the store at 0x1a93c3c stores the member at +0x20 of the object 0x1a93ae4 is called on "
+                     "(its type is item 3.4's)",
+        "0x2728ed0": "its address is taken at 0xf1188", "0x2a34c68": "its address is taken at 0x6d19c6"}
 
 
 def test_a_function_reached_through_a_pointer(steam_flow):
@@ -915,6 +921,24 @@ def test_every_argument_is_accounted_for(steam_rows):
         (1572, [], ["System:ForceAISpawnWithName"], [])
 
 
+def test_a_handler_hands_an_object_along_a_global_on(steam_flow):
+    """Faction's handlers call methods of what the global 0x26FFAA8 holds (roadmap 3.4): the walk
+    records the object each call is handed, along the global's path, and how far inside it the
+    address points (DEBUG_ClearBundlePredicates hands on objects 0x98 and 0x20 bytes in). An address
+    before the object (FortDefenseEliminateFactionMember's -0x2640: a containing object), a call on
+    self (GetHealth's 0x17DC5E8) and the Lua state's are no global's."""
+    names = ("Faction:CanSpawnLocation", "Faction:GetMonumentIsAlive", "Faction:DEBUG_ClearBundlePredicates",
+             "System:FortDefenseEliminateFactionMember", "CCharacter:GetHealth")
+    got = {name: [(h["function"], h["global"], h["path"], h["inner"]) for h in steam_flow.flow(name)["handed"]]
+           for name in names}
+    assert got == {"Faction:CanSpawnLocation": [("0x1b5c340", "0x26ffaa8", ["0x6c68"], "0x0")],
+                   "Faction:GetMonumentIsAlive": [("0x78f7c8", "0x26ffaa8", ["0x6c68", "0x48"], "0x0")],
+                   "Faction:DEBUG_ClearBundlePredicates": [("0x18de04", "0x26ffaa8", ["0x6c68"], "0x98"),
+                                                           ("0x191830", "0x26ffaa8", ["0x6c68", "0x0"], "0x20"),
+                                                           ("0x4b1410", "0x26ffaa8", ["0x6c68", "0x0"], "0x0")],
+                   "System:FortDefenseEliminateFactionMember": [], "CCharacter:GetHealth": []}
+
+
 def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
     """Every binding's arguments go the same places on GOG, at its own addresses, the global both
     call through resolves alike, and the script classes' None reads the same (registry.py). GOG's
@@ -933,17 +957,17 @@ def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
     got = compare_arguments({"arguments": steam}, {"arguments": gog})
     assert (got["bindings"], got["differ"], got["globals_agree"], got["registry_agree"]) == (1573, [], True, True)
     assert collections.Counter(g["status"] for g in gog["globals"]) == \
-        {"record": 8, "resolved": 5, "object": 3, "unresolved": 3}
+        {"record": 8, "resolved": 5, "object": 5, "unresolved": 7}
     assert sorted((g["slot_count"], g["size"]) for g in gog["globals"] if g["status"] == "resolved") == \
         [(1, 0x10), (2, None), (17, 0x18), (30, None), (40, None)]
     from sdkgen import luahelpers as lh
-    from sdkgen.arguments import read_members
+    from sdkgen.arguments import handed_of, read_members
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     data = {b: json.load(open(os.path.join(root, "data", b, "arguments.json"), encoding="utf-8"))
             for b in ("steam-1.21", "gog-1.21")}
     classes = json.load(open(os.path.join(root, "data", "gog-1.21", "classes.json"), encoding="utf-8"))["classes"]
     walk = types.SimpleNamespace(r=reader, fg=FlowGraph(reader),
                                  go=GlobalObjects(reader, lh.HelperReader(reader).stack.raises))
-    members = read_members(walk, classes)
+    members = read_members(walk, classes, handed_of(gog["bindings"]))
     assert members == data["gog-1.21"]["members"]
     assert compare_arguments({"arguments": data["steam-1.21"]}, {"arguments": {**gog, "members": members}})["members_agree"]
