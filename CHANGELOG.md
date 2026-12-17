@@ -268,6 +268,12 @@ Checks and tooling:
   member with an object; the members bindings reach are filled at run time, so their types come
   from their owner classes' methods (the method the roadmap now records). 4 new mutants: 453 in
   all.
+- Item 3.4, step 1: the class census (`sdkgen/census.py`), our own class identity where the exe has
+  no RTTI. Every table some code stores at `[x + 0]` right after loading its address is a class's:
+  Steam has 5,513 (all 434 ClassDef tables, 1,186 with RTTI, 3,893 unnamed), GOG 5,271 (434, 1,105,
+  3,732); the builds differ where their code does (Steam's online layer and the functions its DRM
+  wrapper moved, GOG's crash and assert managers). Not yet used by the generator's output. 5 new
+  mutants: 458 in all.
 
 ## 0.1.0 (2026-12-14)
 

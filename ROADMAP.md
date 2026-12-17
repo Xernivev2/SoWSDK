@@ -19,7 +19,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 426 passing (101 read the Steam exe and 12 the GOG exe, so CI skips them); 453 / 453 mutants killed |
+| Tests | 428 passing (101 read the Steam exe and 13 the GOG exe, so CI skips them); 458 / 458 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -935,6 +935,44 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
     item 1.4 reads a value, and from the table the pointee's methods call through and the
     constructor of the objects stored there where a store is reached; RTTI names the pointee where
     its table has a locator.
+  - Our own class identity, since RTTI names so few: a table some code stores at `[x + 0]` (a
+    `lea` of it, then `mov [x], r` with the register unchanged in between) is a class's. Steam
+    has 5,513 such tables, GOG 5,271: all 434 ClassDef tables on both, 1,186 / 1,105 with RTTI,
+    3,893 / 3,732 with no name (2,711 / 2,592 of them under ten slots). The builds differ, not the
+    reader: Steam's main code holds 114 RTTI classes GOG lacks (WB's `hydra` online layer), GOG 91
+    Steam lacks (`CAssertWin32Mgr`, `CrashParams`, some `std` exceptions), and Steam's DRM wrapper
+    stores 106 tables more.
+  - A member is not always stored by its offset: CCharacter's `+0x26A8` is the last of five pointers
+    (`+0x2688` to `+0x26A8`) its constructor `0x1B51224` zeroes together and its reset releases
+    through slot 0, and no instruction stores into `[x + 0x26A8]` but those two (`+0x2640` before
+    them is a 64-byte name, which `0x2FDCFC` copies in). `0x17DC5E8` is a CCharacter method (its
+    other caller is handed a character): it calls `0x72DD30`, which reads `[this + 0x26A8]` and
+    returns the float at `+0x42C` of the object there.
+  - The 40 named slots with an unproven return type are mostly setters whose implementations end
+    in a call through a member object (a reference-counted pointer's release, `0x341B9C`, calls
+    slot 5), which a void function and one that returns that call's value read alike; and the
+    object an argument's userdata gives through slot 1 of its payload's table is built by the
+    userdata maker's callers, not the maker.
+- **Method, in four steps (each measured, tested and committed):**
+  1. The class census: every table the code stores, its slots, kind, RTTI name and the
+     functions storing it (constructors and destructors), in any code section that holds
+     functions. DONE 2026-12-16 (`sdkgen/census.py`): the counts above, every ClassDef table
+     among them on both builds.
+  2. Method ownership: a function's classes, from the tables holding it and the calls made with a
+     method's own `this` (or a copy of it); a call with `this + off` to a function that stores a
+     table at `[this]` builds a sub-object of that class at `off`.
+     Measured (Steam, a prototype reading 40,000 functions from the census's slots): 31,898
+     functions get an owner class. 76 members of ClassDef classes are handed as `this` to owned
+     functions, 38 of them to functions only one class owns: 11 a ClassDef class (`NPC + 0x20B0`
+     and `AISpawnerAmbientSimEvent + 0x1E0` a Quest, `WorldCameraInfluencePoint + 0x128` a
+     WorldCamera), 27 an unnamed one. Only one member is handed to a function a table holds: a
+     member object's own methods are called directly.
+  3. Members: the class each member pointer holds, from the stores into it in its owner's (and
+     sub-objects') methods of an object a constructor builds, and the methods called with it as
+     `this`.
+  4. Use: a call through a member of known class reaches that slot's functions (implreturns,
+     argflow), and calls through `this`'s table in a class's methods give each slot evidence from
+     its callers.
 - **Done so far (2026-12-16), each rule with a test and a mutant:**
   - A push is a use of what it pushes whether the handler returns that slot or a later pop or
     guard drops it: the 125 Serialize handlers push the object slot 13 of `0x26FF058` finds by

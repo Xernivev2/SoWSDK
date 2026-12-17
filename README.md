@@ -135,12 +135,12 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,058 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** Four hundred and fifty-three deliberate bugs, one per rule; the tests must
+- **Mutation check.** Four hundred and fifty-eight deliberate bugs, one per rule; the tests must
   catch all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check must hold. The 113 tests that read a game exe skip
+  tests must pass, and the mutation check must hold. The 114 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout

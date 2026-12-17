@@ -91,6 +91,7 @@ steam-1.21    tests/test_argflow.py::test_the_longest_block_is_read_whole
 steam-1.21    tests/test_argflow.py::test_every_slot_a_binding_names_receives_every_argument
 steam-1.21    tests/test_argflow.py::test_every_argument_is_accounted_for
 gog-1.21      tests/test_argflow.py::test_steam_and_gog_agree
+gog-1.21      tests/test_census.py::test_the_census_of_both_exes
 steam-1.21    tests/test_returns.py::test_get_health_returns_an_int_pushed_as_a_number
 steam-1.21    tests/test_returns.py::test_a_slot_returns_a_bool
 steam-1.21    tests/test_returns.py::test_a_tested_result
