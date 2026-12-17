@@ -28,9 +28,24 @@ public:
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
     bool GetHidden() override;  // slot 0x21, declared on GameBase
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of FactionMemberProp store 0x1fabbb0 (second, 43 slots) here.
+    uint8 _pad_0128[0x258];
+    void* m_pTable0380;                          // +0x380  derived  the table of an object built in place here
+    //     The methods of FactionMemberProp store 0x1daaa20 (unnamed, 1 slot), 0x1dab1d0 (unnamed, 2 slots) here.
     // +0x3A8 r:i64: Lua FactionMemberProp:SetRenderID
-    uint8 _pad_0120[0x310];
+    uint8 _pad_0388[0x28];
+    void* m_pTable03B0;                          // +0x3B0  derived  the table of an object built in place here
+    //     The methods of FactionMemberProp store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    uint8 _pad_03B8[0x30];
+    void* m_pTable03E8;                          // +0x3E8  derived  the table of an object built in place here
+    //     The methods of FactionMemberProp store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here.
+    uint8 _pad_03F0[0x40];
 };
 static_assert(sizeof(FactionMemberProp) == 0x430, "FactionMemberProp size");
+static_assert(offsetof(FactionMemberProp, m_pTable0120) == 0x120, "FactionMemberProp::m_pTable0120");
+static_assert(offsetof(FactionMemberProp, m_pTable0380) == 0x380, "FactionMemberProp::m_pTable0380");
+static_assert(offsetof(FactionMemberProp, m_pTable03B0) == 0x3B0, "FactionMemberProp::m_pTable03B0");
+static_assert(offsetof(FactionMemberProp, m_pTable03E8) == 0x3E8, "FactionMemberProp::m_pTable03E8");
 
 }  // namespace sow

@@ -25,8 +25,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
     SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
 
-    uint8 _pad_0158[0x10];
+    void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)
+    //     The methods of LightPoint store 0x1fe0b28 (second, 7 slots) here.
+    uint8 _pad_0160[0x8];
 };
 static_assert(sizeof(LightPoint) == 0x168, "LightPoint size");
+static_assert(offsetof(LightPoint, m_pTable0158) == 0x158, "LightPoint::m_pTable0158");
 
 }  // namespace sow

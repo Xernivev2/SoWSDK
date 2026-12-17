@@ -24,8 +24,26 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
 
-    uint8 _pad_0120[0x850];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of SpiderObject store 0x1fa4718 (second, 43 slots) here.
+    void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
+    //     The methods of SpiderObject store 0x1fa4870 (unnamed, 38 slots) here.
+    uint8 _pad_0130[0x680];
+    void* m_pTable07B0;                          // +0x7B0  derived  the table of an object built in place here
+    //     The methods of SpiderObject store 0x1dbbe48 (unnamed, 6 slots) here.
+    uint8 _pad_07B8[0x108];
+    void* m_pTable08C0;                          // +0x8C0  derived  the table of an object built in place here
+    //     The methods of SpiderObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    uint8 _pad_08C8[0x48];
+    void* m_pTable0910;                          // +0x910  derived  the table of an object built in place here
+    //     The methods of SpiderObject store 0x1daaa20 (unnamed, 1 slot), 0x1db1080 (unnamed, 2 slots), 0x1db1090 (unnamed, 2 slots) here.
+    uint8 _pad_0918[0x58];
 };
 static_assert(sizeof(SpiderObject) == 0x970, "SpiderObject size");
+static_assert(offsetof(SpiderObject, m_pTable0120) == 0x120, "SpiderObject::m_pTable0120");
+static_assert(offsetof(SpiderObject, m_pTable0128) == 0x128, "SpiderObject::m_pTable0128");
+static_assert(offsetof(SpiderObject, m_pTable07B0) == 0x7B0, "SpiderObject::m_pTable07B0");
+static_assert(offsetof(SpiderObject, m_pTable08C0) == 0x8C0, "SpiderObject::m_pTable08C0");
+static_assert(offsetof(SpiderObject, m_pTable0910) == 0x910, "SpiderObject::m_pTable0910");
 
 }  // namespace sow

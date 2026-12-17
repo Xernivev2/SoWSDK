@@ -28,11 +28,34 @@ public:
     bool GetHidden() override;  // slot 0x21, declared on GameBase
     SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CombatProp store 0x1dbd6f8 (second, 43 slots) here.
+    uint8 _pad_0128[0x280];
+    void* m_pTable03A8;                          // +0x3A8  derived  the table of an object built in place here
+    //     The methods of CombatProp store 0x1dbd6c8 (unnamed, 6 slots) here.
+    uint8 _pad_03B0[0x18];
+    void* m_pTable03C8;                          // +0x3C8  derived  the table of an object built in place here
+    //     The methods of CombatProp store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x3E8 ptr/r:i64: Lua CombatProp:ApplyCombatState, CombatProp:ClearRenderIDSetup, CombatProp:PlayAttack, CombatProp:SetHiddenIgnoreWorldModel (+1 more)
     // +0x3F8 r:i64: Lua CombatProp:SetHiddenIgnoreWorldModel
+    uint8 _pad_03D0[0x30];
+    void* m_pTable0400;                          // +0x400  derived  the table of an object built in place here
+    //     The methods of CombatProp store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here.
+    uint8 _pad_0408[0x20];
+    void* m_pTable0428;                          // +0x428  derived  the table of an object built in place here
+    //     The methods of CombatProp store 0x1daaa20 (unnamed, 1 slot), 0x1db4f58 (unnamed, 2 slots), 0x1db4f68 (unnamed, 2 slots) here.
+    uint8 _pad_0430[0x38];
+    void* m_pTable0468;                          // +0x468  derived  the table of an object built in place here
+    //     The methods of CombatProp store 0x1daaa20 (unnamed, 1 slot), 0x1dbd6a8 (unnamed, 2 slots), 0x1dbd6b8 (unnamed, 2 slots) here.
+    uint8 _pad_0470[0x20];
+    void* m_pTable0490;                          // +0x490  derived  the table of an object built in place here
+    //     The methods of CombatProp store 0x1daaa20 (unnamed, 1 slot), 0x1dbd688 (unnamed, 2 slots), 0x1dbd698 (unnamed, 2 slots) here.
+    uint8 _pad_0498[0x20];
+    void* m_pTable04B8;                          // +0x4B8  derived  the table of an object built in place here
+    //     The methods of CombatProp store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
     // +0x4E0 r:i64: Lua CombatProp:SetHiddenIgnoreWorldModel
     // +0x4F0 r:i32: Lua CombatProp:ApplyCombatState
-    uint8 _pad_0120[0x3D8];
+    uint8 _pad_04C0[0x38];
     uint64 m_nDefaultState;                      // +0x4F8  derived
     //     Lua CombatProp:SetDefaultState: this field is the method's only effect on self.
     // +0x508 r:i64: Lua CombatProp:SetHiddenIgnoreWorldModel
@@ -41,6 +64,14 @@ public:
     uint8 _pad_0500[0x28];
 };
 static_assert(sizeof(CombatProp) == 0x528, "CombatProp size");
+static_assert(offsetof(CombatProp, m_pTable0120) == 0x120, "CombatProp::m_pTable0120");
+static_assert(offsetof(CombatProp, m_pTable03A8) == 0x3A8, "CombatProp::m_pTable03A8");
+static_assert(offsetof(CombatProp, m_pTable03C8) == 0x3C8, "CombatProp::m_pTable03C8");
+static_assert(offsetof(CombatProp, m_pTable0400) == 0x400, "CombatProp::m_pTable0400");
+static_assert(offsetof(CombatProp, m_pTable0428) == 0x428, "CombatProp::m_pTable0428");
+static_assert(offsetof(CombatProp, m_pTable0468) == 0x468, "CombatProp::m_pTable0468");
+static_assert(offsetof(CombatProp, m_pTable0490) == 0x490, "CombatProp::m_pTable0490");
+static_assert(offsetof(CombatProp, m_pTable04B8) == 0x4B8, "CombatProp::m_pTable04B8");
 static_assert(offsetof(CombatProp, m_nDefaultState) == 0x4F8, "CombatProp::m_nDefaultState");
 
 }  // namespace sow

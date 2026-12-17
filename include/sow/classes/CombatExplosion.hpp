@@ -21,11 +21,18 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of CombatExplosion store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x140 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
+    uint8 _pad_0128[0x20];
+    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
+    //     The methods of CombatExplosion store 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
     // +0x168 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
     // +0x170 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
-    uint8 _pad_0120[0x58];
+    uint8 _pad_0150[0x28];
 };
 static_assert(sizeof(CombatExplosion) == 0x178, "CombatExplosion size");
+static_assert(offsetof(CombatExplosion, m_pTable0120) == 0x120, "CombatExplosion::m_pTable0120");
+static_assert(offsetof(CombatExplosion, m_pTable0148) == 0x148, "CombatExplosion::m_pTable0148");
 
 }  // namespace sow

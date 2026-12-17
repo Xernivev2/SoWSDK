@@ -22,13 +22,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of ScaleAlpha store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     // +0x148 r:i32/w:i32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     // +0x14C r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     // +0x150 r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     // +0x154 r:f32/w:i32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     // +0x158 r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
-    uint8 _pad_0120[0x40];
+    uint8 _pad_0128[0x38];
 };
 static_assert(sizeof(ScaleAlpha) == 0x160, "ScaleAlpha size");
+static_assert(offsetof(ScaleAlpha, m_pTable0120) == 0x120, "ScaleAlpha::m_pTable0120");
 
 }  // namespace sow

@@ -250,8 +250,9 @@ class GlobalObjects:
     def values_before(self, fn: int, sites: List[int], inner: bool = False) -> Dict[int, Dict]:
         """Register values just before each site, by constant propagation over fn's blocks, from
         fn's entry with the object it is called on in rcx ("this"); a path ends at a call that
-        never returns. With `inner`, `lea r, [this + off]` (off > 0) gives ("inner", fn, off): an
-        object inside fn's own (methods.py asks for it; the globals' reading does not)."""
+        never returns. With `inner`, `lea r, [this + off]` or `add r, off` on this (off > 0) gives
+        ("inner", fn, off): an object inside fn's own, and the same from such an address adds up
+        (methods.py asks for it; the globals' reading does not)."""
         primary = self.fg.primary(fn)
         entry: Dict[int, Dict] = {fn: {"rcx": ("this", fn), "_sp": 0}}
         work, done = [fn], 0
@@ -377,6 +378,11 @@ class GlobalObjects:
             if m == "mov" and src.type == X86_OP_IMM:
                 st[d] = ("imm", src.imm)
                 return
+            if inner and m == "add" and src.type == X86_OP_IMM and ops[0].size == 8 and src.imm > 0:
+                v = st.get(d)
+                if v and v[0] in ("this", "inner"):
+                    st[d] = ("inner", v[1], (v[2] if v[0] == "inner" else 0) + src.imm)   # add rcx, 0x1C0
+                    return
             if m == "lea" and src.type == X86_OP_MEM and src.mem.base == X86_REG_RIP and not src.mem.index:
                 st[d] = ("rip", insn.address - self.base + insn.size + src.mem.disp)   # an image address
                 return
@@ -387,6 +393,8 @@ class GlobalObjects:
                     st[d] = ("imm", v[1] + src.mem.disp)         # lea ecx, [r12 + 0x18] with r12 = 0
                 elif inner and v and v[0] == "this" and src.mem.disp > 0 and ops[0].size == 8:
                     st[d] = ("inner", v[1], src.mem.disp)       # an object inside the one fn is called on
+                elif inner and v and v[0] == "inner" and src.mem.disp >= 0 and ops[0].size == 8:
+                    st[d] = ("inner", v[1], v[2] + src.mem.disp)   # further inside it
                 else:
                     st.pop(d, None)
                 return

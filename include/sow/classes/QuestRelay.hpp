@@ -20,9 +20,12 @@ public:
     // overrides: QuestRelay's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of QuestRelay store 0x1daaa20 (unnamed, 1 slot), 0x1db5870 (unnamed, 2 slots) here.
     // +0x140 ptr/r:i64: Lua QuestRelay:Activate, QuestRelay:ActivateBypassTrigger, QuestRelay:AddQuestItem, QuestRelay:AddStateTag (+87 more)
-    uint8 _pad_0120[0x28];
+    uint8 _pad_0128[0x20];
 };
 static_assert(sizeof(QuestRelay) == 0x148, "QuestRelay size");
+static_assert(offsetof(QuestRelay, m_pTable0120) == 0x120, "QuestRelay::m_pTable0120");
 
 }  // namespace sow

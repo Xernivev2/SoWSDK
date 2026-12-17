@@ -26,8 +26,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0x68];
+    uint8 _pad_02B0[0x10];
+    void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
+    //     The methods of AINodeElevateTransientAlarm store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_02C8[0x28];
+    void* m_pTable02F0;                          // +0x2F0  derived  the table of an object built in place here
+    //     The methods of AINodeElevateTransientAlarm store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_02F8[0x20];
 };
 static_assert(sizeof(AINodeElevateTransientAlarm) == 0x318, "AINodeElevateTransientAlarm size");
+static_assert(offsetof(AINodeElevateTransientAlarm, m_pTable02C0) == 0x2C0, "AINodeElevateTransientAlarm::m_pTable02C0");
+static_assert(offsetof(AINodeElevateTransientAlarm, m_pTable02F0) == 0x2F0, "AINodeElevateTransientAlarm::m_pTable02F0");
 
 }  // namespace sow

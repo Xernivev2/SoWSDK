@@ -26,8 +26,27 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();
 
-    uint8 _pad_0120[0xF6B0];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CBehaviorVisualization store 0x1ffbd98 (second, 3 slots) here.
+    uint8 _pad_0128[0x438];
+    void* m_pTable0560;                          // +0x560  derived  the table of an object built in place here
+    //     The methods of CBehaviorVisualization store 0x1ffbd80 (unnamed, 3 slots) here.
+    uint8 _pad_0568[0x8];
+    void* m_pTable0570;                          // +0x570  derived  the table of an object built in place here
+    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb4d8 (unnamed, 2 slots) here.
+    uint8 _pad_0578[0xB0];
+    void* m_pTable0628;                          // +0x628  derived  the table of an object built in place here
+    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db5890 (unnamed, 2 slots) here.
+    uint8 _pad_0630[0xE2E8];
+    void* m_pTableE918;                          // +0xE918  derived  the table of an object built in place here
+    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1d00 (unnamed, 2 slots) here.
+    uint8 _pad_E920[0xEB0];
 };
 static_assert(sizeof(CBehaviorVisualization) == 0xF7D0, "CBehaviorVisualization size");
+static_assert(offsetof(CBehaviorVisualization, m_pTable0120) == 0x120, "CBehaviorVisualization::m_pTable0120");
+static_assert(offsetof(CBehaviorVisualization, m_pTable0560) == 0x560, "CBehaviorVisualization::m_pTable0560");
+static_assert(offsetof(CBehaviorVisualization, m_pTable0570) == 0x570, "CBehaviorVisualization::m_pTable0570");
+static_assert(offsetof(CBehaviorVisualization, m_pTable0628) == 0x628, "CBehaviorVisualization::m_pTable0628");
+static_assert(offsetof(CBehaviorVisualization, m_pTableE918) == 0xE918, "CBehaviorVisualization::m_pTableE918");
 
 }  // namespace sow

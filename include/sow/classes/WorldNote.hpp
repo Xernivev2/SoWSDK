@@ -24,13 +24,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of WorldNote store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     // +0x140 ptr/r:i64: Lua WorldNote:SetTargetObject
     // +0x148 w:f32/w:i32/w:i64: Lua WorldNote:ClearTargetObject, WorldNote:SetTargetObject
     // +0x14C w:f32/w:i32: Lua WorldNote:SetTargetObject
     // +0x150 w:f32/w:i32: Lua WorldNote:ClearTargetObject, WorldNote:SetTargetObject
     // +0x158 w:i8: Lua WorldNote:SetEnabled
-    uint8 _pad_0120[0x140];
+    uint8 _pad_0128[0x138];
 };
 static_assert(sizeof(WorldNote) == 0x260, "WorldNote size");
+static_assert(offsetof(WorldNote, m_pTable0120) == 0x120, "WorldNote::m_pTable0120");
 
 }  // namespace sow

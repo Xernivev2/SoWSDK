@@ -29,7 +29,9 @@ proves it (step 3).
   table, then `mov qword ptr [this + off], r`) builds an object of that table's class in place
   there: MEASURED. A constructor that inlines its member's base constructor stores two tables at
   one place (202 members on Steam); which is the object's class the order of stores alone does
-  not say (a destructor stores them the other way round), so all are kept.
+  not say (a destructor stores them the other way round), so all are kept. A table no code
+  stores at [x + 0] (census.slot_count: it holds code addresses) is the class's own second table,
+  stored at the offset of a second base's part (multiple inheritance, roadmap 3.1): "second".
 """
 
 from __future__ import annotations
@@ -50,10 +52,11 @@ class Methods:
     """Owners and members over one image (reader: a BindingReader; fg: a FlowGraph; go: a
     GlobalObjects, whose propagation follows `this`; tables: census.Census.tables)."""
 
-    def __init__(self, reader, fg, go, tables: Dict[int, Dict]):
+    def __init__(self, reader, fg, go, tables: Dict[int, Dict], slot_count: Optional[Callable[[int], int]] = None):
         self.r, self.fg, self.go = reader, fg, go
         self.base = reader.pe.image_base
         self.tables = tables
+        self.slot_count = slot_count or (lambda a: 0)  # a table no census holds (census.slot_count)
         self._owners: Optional[Dict[int, Set[int]]] = None
         self._builds: Optional[Dict[int, Set[int]]] = None         # functions with a .pdata row
         self._leaf_built: Dict[int, Set[int]] = {}                 # leaf code, as calls reach it
@@ -147,8 +150,8 @@ class Methods:
         return self._leaf_built[g]
 
     def table_stores(self, of: Iterable[int]) -> Dict[Tuple[int, int], Set[int]]:
-        """{(class table, offset): the census tables the methods of that class store at this +
-        offset} for the classes whose tables are `of` (TABLE)."""
+        """{(class table, offset): the tables the methods of that class store at this + offset,
+        census tables and second ones} for the classes whose tables are `of` (TABLE)."""
         owners = self.owners()
         wanted = set(of)
         out: Dict[Tuple[int, int], Set[int]] = {}
@@ -160,16 +163,19 @@ class Methods:
             for a, i in self.insns(f).items():
                 ops = i.operands
                 if (mnemonic(i) == "mov" and len(ops) == 2 and ops[0].type == X86_OP_MEM and ops[0].size == 8
-                        and ops[0].mem.base and not ops[0].mem.index and ops[0].mem.disp > 0
+                        and ops[0].mem.base and not ops[0].mem.index and ops[0].mem.disp >= 0
                         and ops[1].type == X86_OP_REG):
                     sites[a] = (_norm(i.reg_name(ops[0].mem.base)), ops[0].mem.disp, _norm(i.reg_name(ops[1].reg)))
             if not sites:
                 continue
-            vals = self.go.values_before(f, list(sites))
-            for a, (b, off, src) in sites.items():
+            vals = self.go.values_before(f, list(sites), inner=True)
+            for a, (b, disp, src) in sites.items():
                 st = vals.get(a) or {}
-                v = st.get(src)
-                if st.get(b) == ("this", f) and v and v[0] == "rip" and v[1] in self.tables:
+                v, at = st.get(src), st.get(b)
+                # [this + off], or [r + d] with r the address of an object inside this (an inlined
+                # constructor writes its object's table through the object's own address)
+                off = disp if at == ("this", f) else at[2] + disp if at and at[0] == "inner" and at[1] == f else 0
+                if off > 0 and v and v[0] == "rip" and (v[1] in self.tables or self.slot_count(v[1]) > 0):
                     for t in mine:
                         out.setdefault((t, off), set()).add(v[1])
         return out
@@ -304,11 +310,16 @@ def globals_json(owners: Dict[int, Set[int]], build_of: Callable[[int], Set[int]
     return rows
 
 
-def tables_json(found: Dict[Tuple[int, int], Set[int]], tables: Dict[int, Dict],
-                names: Dict[int, str]) -> List[Dict]:
+def tables_json(found: Dict[Tuple[int, int], Set[int]], tables: Dict[int, Dict], names: Dict[int, str],
+                slot_count: Callable[[int], int] = lambda a: 0) -> List[Dict]:
     """The objects built in place inside ClassDef classes' objects (TABLE) as data: the owning
-    class, the offset, and the tables stored there (holder_json each)."""
+    class, the offset, and the tables stored there (holder_json each; a table no census holds as
+    {"kind": "second"} with its slot count)."""
+    def table(x: int) -> Dict:
+        if x in tables:
+            return holder_json(x, tables, names)
+        return {"table": f"{x:#x}", "kind": "second", "slots": slot_count(x)}
     rows = [{"class": names[t], "offset": f"{off:#x}", "status": "MEASURED",
-             "tables": [holder_json(x, tables, names) for x in sorted(xs)]}
+             "tables": [table(x) for x in sorted(xs)]}
             for (t, off), xs in found.items() if t in names]
     return sorted(rows, key=lambda r: (r["class"], int(r["offset"], 16)))

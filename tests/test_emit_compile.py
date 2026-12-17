@@ -286,7 +286,7 @@ def test_every_override_lands_where_the_table_says(have_headers):
     """Each override, called through the class that declares it again, reads the same slot: the
     `override` specifier lets no declaration add one."""
     ovr = _overrides()
-    assert len(ovr) == 1058
+    assert len(ovr) == 1068
     src = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"]
     src += [f'extern "C" void ov_{c}_{s:03X}(sow::{c}* p) {{ p->{call}; }}' for c, s, call in ovr]
     ok, asm = compile_asm(INCLUDE, "\n".join(src) + "\n")

@@ -25,9 +25,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
     SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
 
+    void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)
+    //     The methods of LightSpot store 0x1fe0af0 (second, 7 slots) here.
     // +0x160 ptr/r:i64: Lua LightSpot:SetSpotFOV, LightSpot:SetSpotProjectionTexture
-    uint8 _pad_0158[0x10];
+    uint8 _pad_0160[0x8];
 };
 static_assert(sizeof(LightSpot) == 0x168, "LightSpot size");
+static_assert(offsetof(LightSpot, m_pTable0158) == 0x158, "LightSpot::m_pTable0158");
 
 }  // namespace sow

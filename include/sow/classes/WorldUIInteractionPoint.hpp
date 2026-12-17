@@ -20,8 +20,11 @@ public:
     // overrides: WorldUIInteractionPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_01D0[0x40];
+    void* m_pTable01D0;                          // +0x1D0  derived  the table of an object built in place here
+    //     The methods of WorldUIInteractionPoint store 0x1daa9a0 (unnamed, 2 slots), 0x1daa9b0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
+    uint8 _pad_01D8[0x38];
 };
 static_assert(sizeof(WorldUIInteractionPoint) == 0x210, "WorldUIInteractionPoint size");
+static_assert(offsetof(WorldUIInteractionPoint, m_pTable01D0) == 0x1D0, "WorldUIInteractionPoint::m_pTable01D0");
 
 }  // namespace sow

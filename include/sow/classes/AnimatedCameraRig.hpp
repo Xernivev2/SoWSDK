@@ -22,8 +22,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_020() override;  // slot 0x20, declared on CClientModelBase
 
-    uint8 _pad_0348[0x70];
+    uint8 _pad_0348[0x8];
+    void* m_pTable0350;                          // +0x350  derived  the table of an object built in place here
+    //     The methods of AnimatedCameraRig store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    uint8 _pad_0358[0x60];
 };
 static_assert(sizeof(AnimatedCameraRig) == 0x3B8, "AnimatedCameraRig size");
+static_assert(offsetof(AnimatedCameraRig, m_pTable0350) == 0x350, "AnimatedCameraRig::m_pTable0350");
 
 }  // namespace sow

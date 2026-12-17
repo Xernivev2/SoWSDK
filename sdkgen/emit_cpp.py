@@ -417,5 +417,6 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "signatures": {k: sum(1 for g in sigs.values() if g["status"] == k)
                            for k in ("proven", "result", "unproven")},
             "members_curated": sum(1 for m in pub if not m.derived),
-            "members_derived": sum(1 for m in pub if m.derived),
+            "members_derived": sum(1 for m in pub if m.derived and m.source != "tables"),
+            "members_tables": sum(1 for m in pub if m.source == "tables"),
             "members_comment_only": sum(1 for ms in members.values() for m in ms if not m.published)}

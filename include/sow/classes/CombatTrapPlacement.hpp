@@ -20,9 +20,13 @@ public:
     // overrides: CombatTrapPlacement's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
+    uint8 _pad_0120[0x10];
+    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
+    //     The methods of CombatTrapPlacement store 0x1daaa20 (unnamed, 1 slot), 0x1dbd698 (unnamed, 2 slots) here.
     // +0x150 r:i64: Lua CombatTrapPlacement:CreateTrapInstance
-    uint8 _pad_0120[0x38];
+    uint8 _pad_0138[0x20];
 };
 static_assert(sizeof(CombatTrapPlacement) == 0x158, "CombatTrapPlacement size");
+static_assert(offsetof(CombatTrapPlacement, m_pTable0130) == 0x130, "CombatTrapPlacement::m_pTable0130");
 
 }  // namespace sow

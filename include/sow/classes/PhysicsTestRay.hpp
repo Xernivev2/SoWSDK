@@ -34,8 +34,11 @@ public:
     virtual BaseClass* GetTriggeringCharacter();  // slot 0x28, Lua PhysicsTestRay:GetTriggeringCharacter
     SOW_UNKNOWN_SLOT virtual void Unk_029();
 
-    uint8 _pad_0120[0xA8];
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of PhysicsTestRay store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
+    uint8 _pad_0128[0xA0];
 };
 static_assert(sizeof(PhysicsTestRay) == 0x1C8, "PhysicsTestRay size");
+static_assert(offsetof(PhysicsTestRay, m_pTable0120) == 0x120, "PhysicsTestRay::m_pTable0120");
 
 }  // namespace sow

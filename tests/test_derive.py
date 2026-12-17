@@ -116,3 +116,25 @@ def test_a_slot_call_with_field_work_names_nothing():
     plan = _plan({"Root": 4, "Mid": None, "Leaf": 9})
     named, _ = derive.slot_names(CLASSES, plan, [b("Leaf", "Jump", vslots=[5], fields={"0x48": ["r:i8"]})])
     assert named == {}
+
+
+def test_a_table_stored_inside_this_is_a_table_pointer_member():
+    """Roadmap 3.1: each place a class's methods store a table at is a table pointer, declared on
+    the class that owns those bytes (a base's part is stored by its descendants' methods too),
+    the tables pooled; a second table (one no code stores at [x + 0]) says so; an offset no class
+    on the line owns is refused."""
+    def row(cls, off, *tables):
+        return {"class": cls, "offset": off, "status": "MEASURED", "tables": list(tables)}
+    obj = {"table": "0x3300", "kind": "unnamed", "slots": 1}
+    base = {"table": "0x3310", "kind": "unnamed", "slots": 2}
+    second = {"table": "0x3400", "kind": "second", "slots": 3}
+    doc, refused = derive.table_members(CLASSES, [
+        row("Leaf", "0x28", obj), row("Mid", "0x28", base), row("Leaf", "0x48", second),
+        row("Leaf", "0x60", obj)], POLY)
+    got = {c: [(m["offset"], m["name"], m["type"], m["status"], m["note"]) for m in v["members"]]
+           for c, v in doc["classes"].items()}
+    assert got == {"Mid": [("0x28", "m_pTable0028", "ptr", "MEASURED", "the table of an object built in place here")],
+                   "Leaf": [("0x48", "m_pTable0048", "ptr", "MEASURED", "the class's second table (a second base's part)")]}
+    assert doc["classes"]["Mid"]["members"][0]["evidence"] == \
+        "The methods of Leaf, Mid store 0x3300 (unnamed, 1 slot), 0x3310 (unnamed, 2 slots) here."
+    assert refused == ["Leaf+0x60: no class on its line owns the offset"]

@@ -21,6 +21,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of CinemaPlayer store 0x1f97f20 (second, 4 slots), 0x1f98058 (unnamed, 4 slots) here.
     // +0x140 ptr/r:i64: Lua CinemaPlayer:GetCinematicModel
     // +0x148 r:i64: Lua CinemaPlayer:GetCinematicModel
     // +0x158 ptr/r:i64: Lua CinemaPlayer:GetCinematicModel
@@ -30,8 +32,9 @@ public:
     // +0x1A8 r:i8/w:i8: Lua CinemaPlayer:Play, CinemaPlayer:PreRenderPrepComplete, CinemaPlayer:Stop
     // +0x1A9 r:i8/w:i8: Lua CinemaPlayer:Play, CinemaPlayer:Stop
     // +0x1AA w:i8: Lua CinemaPlayer:Play, CinemaPlayer:Stop
-    uint8 _pad_0120[0x90];
+    uint8 _pad_0128[0x88];
 };
 static_assert(sizeof(CinemaPlayer) == 0x1B0, "CinemaPlayer size");
+static_assert(offsetof(CinemaPlayer, m_pTable0120) == 0x120, "CinemaPlayer::m_pTable0120");
 
 }  // namespace sow

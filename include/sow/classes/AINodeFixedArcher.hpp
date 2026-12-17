@@ -41,9 +41,21 @@ public:
     SOW_UNKNOWN_SLOT void Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
+    uint8 _pad_02B0[0x10];
+    void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
+    //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_02C8[0x28];
+    void* m_pTable02F0;                          // +0x2F0  derived  the table of an object built in place here
+    //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_02F8[0x28];
+    void* m_pTable0320;                          // +0x320  derived  the table of an object built in place here
+    //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
     // +0x388 r:i64/w:i64: Lua AINodeFixedArcher:SetSetupRecord
-    uint8 _pad_02B0[0xE8];
+    uint8 _pad_0328[0x70];
 };
 static_assert(sizeof(AINodeFixedArcher) == 0x398, "AINodeFixedArcher size");
+static_assert(offsetof(AINodeFixedArcher, m_pTable02C0) == 0x2C0, "AINodeFixedArcher::m_pTable02C0");
+static_assert(offsetof(AINodeFixedArcher, m_pTable02F0) == 0x2F0, "AINodeFixedArcher::m_pTable02F0");
+static_assert(offsetof(AINodeFixedArcher, m_pTable0320) == 0x320, "AINodeFixedArcher::m_pTable0320");
 
 }  // namespace sow

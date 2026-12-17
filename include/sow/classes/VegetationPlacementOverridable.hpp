@@ -17,8 +17,11 @@ protected:
     ~VegetationPlacementOverridable() override;
 
 public:
-    uint8 _pad_0120[0x10];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of VegetationPlacementOverridable store 0x1dc8bf8 (second, 1 slot) here.
+    uint8 _pad_0128[0x8];
 };
 static_assert(sizeof(VegetationPlacementOverridable) == 0x130, "VegetationPlacementOverridable size");
+static_assert(offsetof(VegetationPlacementOverridable, m_pTable0120) == 0x120, "VegetationPlacementOverridable::m_pTable0120");
 
 }  // namespace sow

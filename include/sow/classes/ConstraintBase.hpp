@@ -28,12 +28,20 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_025();  // called by Lua ConstraintBase:Reset
 
     // +0x128 r:i64: Lua ConstraintBase:Reset
+    uint8 _pad_0120[0x10];
+    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
+    //     The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     // +0x150 ptr/r:i64: Lua ConstraintBase:Reset
+    uint8 _pad_0138[0x20];
+    void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
+    //     The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     // +0x178 ptr/r:i64: Lua ConstraintBase:Reset
     // +0x180 r:i8: Lua ConstraintBase:Reset
     // +0x181 w:i8: Lua ConstraintBase:Reset
-    uint8 _pad_0120[0x68];
+    uint8 _pad_0160[0x28];
 };
 static_assert(sizeof(ConstraintBase) == 0x188, "ConstraintBase size");
+static_assert(offsetof(ConstraintBase, m_pTable0130) == 0x130, "ConstraintBase::m_pTable0130");
+static_assert(offsetof(ConstraintBase, m_pTable0158) == 0x158, "ConstraintBase::m_pTable0158");
 
 }  // namespace sow

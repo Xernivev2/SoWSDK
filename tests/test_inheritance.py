@@ -210,11 +210,11 @@ def test_the_recovered_tables_and_the_inference():
             "AINodeAbstract", "AtmosphereController", "CCharacter", "CClientCinematicNonAnimPropEdit",
             "CClientCinematicEditorBase", "CClientCinematicGameBase", "CClientCinematicEffectBase"}
         d = inheritance.direct(classes)
-        assert (len(d), sum(len(v) for v in d.values())) == (431, 1556)        # on the C++ line
+        assert (len(d), sum(len(v) for v in d.values())) == (433, 1568)        # on the C++ line
         assert d["GameBase"] == [0, 2, 3, 4, 0xD, 0xE, 0xF, 0x10, 0x13, 0x18, 0x19]   # Nightswitch's list
         got = inheritance.analyse(classes, plan)
         o, u = got["overrides"], got["undecided"]
-        assert (sum(map(len, o.values())), len(o), sum(map(len, u.values())), len(u)) == (1058, 245, 294, 13)
+        assert (sum(map(len, o.values())), len(o), sum(map(len, u.values())), len(u)) == (1068, 247, 294, 13)
         assert len(u["CinematicMaterialController"]) == 8                  # under an unlisted C++ base
         assert o["CCharacter"] == [0x9, 0xA, 0xB, 0x14, 0x19] and o["NPC"][:2] == [0x1A, 0x1B]
         assert floors == {"AINodeAbstract": 66, "AtmosphereController": 36, "CCharacter": 133,
@@ -234,7 +234,7 @@ def test_the_report_counts_every_table_read():
             cat = json.load(f)
         rows = [r for r in report_md(cat).splitlines() if r.startswith("| Slot 0 ")]
         assert rows == ["| Slot 0 a deleting destructor that frees its class's size | "
-                        "434 of 434 tables (recovered ones included) |"], build
+                        "436 of 436 tables (recovered ones included) |"], build
 
 
 # -- against the Steam exe -----------------------------------------------------------------------
@@ -254,6 +254,6 @@ def test_the_abstract_tables_of_the_steam_exe(steam_table, steam_vtables):
     chains = read_chains(classes, reader, FlowGraph(reader))
     got = recover(classes, chains, vt, DestructorReader(steam_table.pe), vt.lea_targets())
     assert got["recovered"] == ["AINodeSmartObject", "AINodeUsableAbstract", "CinematicEffectBase"]
-    assert {t: len(u) for t, u in got["unowned"].items()} == {"0x1db7358": 416, "0x1f79a88": 16}
+    assert {t: len(u) for t, u in got["unowned"].items()} == {"0x1db7358": 418, "0x1f79a88": 16}   # 416 before 3.2
     by = {c["name"]: c["vtable"] for c in classes}
     assert (by["AINodeUsableAbstract"]["rva"], by["AINodeUsableAbstract"]["destructor"]["frees"]) == ("0x1db09f8", "0x240")

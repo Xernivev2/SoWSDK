@@ -23,10 +23,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // +0x120 ptr/r:i64/w:i64: Lua MapMarker:SetNavMarkerObject
+    uint8 _pad_0120[0x8];
+    void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
+    //     The methods of MapMarker store 0x1daaa20 (unnamed, 1 slot), 0x1db0728 (unnamed, 2 slots) here.
     // +0x148 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
     // +0x150 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
-    uint8 _pad_0120[0x38];
+    uint8 _pad_0130[0x28];
 };
 static_assert(sizeof(MapMarker) == 0x158, "MapMarker size");
+static_assert(offsetof(MapMarker, m_pTable0128) == 0x128, "MapMarker::m_pTable0128");
 
 }  // namespace sow

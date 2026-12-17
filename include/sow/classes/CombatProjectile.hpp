@@ -22,8 +22,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_0120[0x2B8];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CombatProjectile store 0x1fac538 (second, 43 slots) here.
+    uint8 _pad_0128[0x2B0];
 };
 static_assert(sizeof(CombatProjectile) == 0x3D8, "CombatProjectile size");
+static_assert(offsetof(CombatProjectile, m_pTable0120) == 0x120, "CombatProjectile::m_pTable0120");
 
 }  // namespace sow

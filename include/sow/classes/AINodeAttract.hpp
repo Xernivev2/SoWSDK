@@ -35,7 +35,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     // +0x2B0 w:i32: Lua AINodeAttract:SetMovementSpeed
-    uint8 _pad_02B0[0x40];
+    uint8 _pad_02B0[0x10];
+    void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
+    //     The methods of AINodeAttract store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_02C8[0x28];
     uint8 m_nAttractionPaused;                   // +0x2F0  derived
     //     Lua AINodeAttract:SetAttractionPaused: this field is the method's only effect on self.
     // +0x2F8 r:i64: Lua AINodeAttract:GetUserCount
@@ -45,6 +48,7 @@ public:
     uint8 _pad_02F1[0x37];
 };
 static_assert(sizeof(AINodeAttract) == 0x328, "AINodeAttract size");
+static_assert(offsetof(AINodeAttract, m_pTable02C0) == 0x2C0, "AINodeAttract::m_pTable02C0");
 static_assert(offsetof(AINodeAttract, m_nAttractionPaused) == 0x2F0, "AINodeAttract::m_nAttractionPaused");
 
 }  // namespace sow

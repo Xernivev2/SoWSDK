@@ -21,8 +21,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
 
-    uint8 _pad_0120[0xF0];
+    uint8 _pad_0120[0x28];
+    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
+    //     The methods of CharacterSeverModel store 0x1daaa20 (unnamed, 1 slot), 0x1db6bf0 (unnamed, 2 slots) here.
+    uint8 _pad_0150[0x20];
+    void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
+    //     The methods of CharacterSeverModel store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here.
+    uint8 _pad_0178[0x98];
 };
 static_assert(sizeof(CharacterSeverModel) == 0x210, "CharacterSeverModel size");
+static_assert(offsetof(CharacterSeverModel, m_pTable0148) == 0x148, "CharacterSeverModel::m_pTable0148");
+static_assert(offsetof(CharacterSeverModel, m_pTable0170) == 0x170, "CharacterSeverModel::m_pTable0170");
 
 }  // namespace sow

@@ -26,8 +26,11 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_025();
     SOW_UNKNOWN_SLOT virtual void Unk_026();
 
-    uint8 _pad_0120[0x90];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CinematicMaterialController store 0x200d420 (second, 7 slots) here.
+    uint8 _pad_0128[0x88];
 };
 static_assert(sizeof(CinematicMaterialController) == 0x1B0, "CinematicMaterialController size");
+static_assert(offsetof(CinematicMaterialController, m_pTable0120) == 0x120, "CinematicMaterialController::m_pTable0120");
 
 }  // namespace sow

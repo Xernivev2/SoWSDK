@@ -28,8 +28,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0x58];
+    uint8 _pad_02B0[0x18];
+    void* m_pTable02C8;                          // +0x2C8  derived  the table of an object built in place here
+    //     The methods of AINodeAttackFixedTarget store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_02D0[0x38];
 };
 static_assert(sizeof(AINodeAttackFixedTarget) == 0x308, "AINodeAttackFixedTarget size");
+static_assert(offsetof(AINodeAttackFixedTarget, m_pTable02C8) == 0x2C8, "AINodeAttackFixedTarget::m_pTable02C8");
 
 }  // namespace sow

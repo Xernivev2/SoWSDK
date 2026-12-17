@@ -4739,12 +4739,12 @@
  },
  "members": {
   "tables": {
-   "classdef": 434,
+   "classdef": 436,
    "rtti": 1186,
-   "unnamed": 3893
+   "unnamed": 3891
   },
-  "functions_owned": 36648,
-  "read": 36648,
+  "functions_owned": 35889,
+  "read": 35889,
   "read_all": true,
   "rows": [
    {
@@ -5062,6 +5062,21 @@
     ]
    },
    {
+    "class": "AINodeUsableAbstract",
+    "offset": "0x208",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1db09d8",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x722d70"
+    ]
+   },
+   {
     "class": "AISpawnCloset",
     "offset": "0x148",
     "how": "inner",
@@ -5092,6 +5107,36 @@
     ]
    },
    {
+    "class": "AISpawnerAmbientBodyGuard",
+    "offset": "0x1c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x167ac4"
+    ]
+   },
+   {
+    "class": "AISpawnerAmbientGangMember",
+    "offset": "0x1c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x167ac4"
+    ]
+   },
+   {
     "class": "AISpawnerAmbientSet",
     "offset": "0x1d0",
     "how": "inner",
@@ -5104,6 +5149,21 @@
     },
     "callees": [
      "0x1aaa2dc"
+    ]
+   },
+   {
+    "class": "AISpawnerAmbientSimEvent",
+    "offset": "0x1c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x46028c"
     ]
    },
    {
@@ -5138,6 +5198,21 @@
     ]
    },
    {
+    "class": "AnimatedCameraAnchor",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f6f950",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x4dcafc"
+    ]
+   },
+   {
     "class": "AnimatedCameraRig",
     "offset": "0xe8",
     "how": "inner",
@@ -5149,6 +5224,7 @@
      "slots": 7
     },
     "callees": [
+     "0x4dcafc",
      "0x4dccec"
     ]
    },
@@ -5229,6 +5305,36 @@
     ]
    },
    {
+    "class": "BaseClass",
+    "offset": "0xe8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f6f950",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x4dcafc"
+    ]
+   },
+   {
+    "class": "CAnimatedExtra",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f6f950",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x4dcafc"
+    ]
+   },
+   {
     "class": "CBehaviorVisualization",
     "offset": "0x560",
     "how": "inner",
@@ -5250,9 +5356,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 74,
+     "classdef": 75,
      "rtti": 0,
-     "unnamed": 1
+     "unnamed": 0
     },
     "callees": [
      "0x180458",
@@ -5400,12 +5506,13 @@
     "how": "inner",
     "status": "LEAD",
     "built": true,
-    "holds": {
-     "table": "0x1db7540",
-     "kind": "unnamed",
-     "slots": 15
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
     },
     "callees": [
+     "0x4edd9c",
      "0x4edf7c"
     ]
    },
@@ -5470,6 +5577,21 @@
     ]
    },
    {
+    "class": "CClientCinematicSound",
+    "offset": "0x140",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dbbe48",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x575eb0"
+    ]
+   },
+   {
     "class": "CClientKeyframer",
     "offset": "0x120",
     "how": "inner",
@@ -5526,6 +5648,7 @@
      "slots": 7
     },
     "callees": [
+     "0x4dcafc",
      "0x4dccec"
     ]
    },
@@ -5616,7 +5739,7 @@
     "holds": {
      "table": "0x1ffb740",
      "kind": "unnamed",
-     "slots": 11
+     "slots": 3
     },
     "callees": [
      "0x1c852c0"
@@ -6486,9 +6609,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14",
@@ -6647,9 +6770,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 434,
-     "rtti": 125,
-     "unnamed": 2906
+     "classdef": 436,
+     "rtti": 25,
+     "unnamed": 2841
     },
     "callees": [
      "0x8c4370",
@@ -6757,9 +6880,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14",
@@ -7026,9 +7149,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14",
@@ -7250,9 +7373,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14",
@@ -7549,9 +7672,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14",
@@ -7694,12 +7817,13 @@
     "how": "inner",
     "status": "LEAD",
     "built": true,
-    "holds": {
-     "table": "0x1db7540",
-     "kind": "unnamed",
-     "slots": 15
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
     },
     "callees": [
+     "0x4edd9c",
      "0x4edf7c"
     ]
    },
@@ -7745,6 +7869,7 @@
      "slots": 7
     },
     "callees": [
+     "0x4dcafc",
      "0x4dccec"
     ]
    },
@@ -7841,6 +7966,21 @@
     ]
    },
    {
+    "class": "CombatListener",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 7
+    },
+    "callees": [
+     "0x1c7ae0"
+    ]
+   },
+   {
     "class": "CombatProjectile",
     "offset": "0x128",
     "how": "inner",
@@ -7879,9 +8019,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 433,
+     "classdef": 435,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x190f3c",
@@ -8098,9 +8238,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14"
@@ -8113,9 +8253,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 434,
-     "rtti": 125,
-     "unnamed": 2906
+     "classdef": 436,
+     "rtti": 25,
+     "unnamed": 2841
     },
     "callees": [
      "0x8c4370"
@@ -8456,6 +8596,21 @@
     ]
    },
    {
+    "class": "DynamicOffMeshLink",
+    "offset": "0x148",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x49c820"
+    ]
+   },
+   {
     "class": "FactionMemberProp",
     "offset": "0x128",
     "how": "inner",
@@ -8737,9 +8892,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 434,
-     "rtti": 125,
-     "unnamed": 2906
+     "classdef": 436,
+     "rtti": 25,
+     "unnamed": 2841
     },
     "callees": [
      "0x8c4370"
@@ -8894,6 +9049,21 @@
     },
     "callees": [
      "0x1a5cdfc"
+    ]
+   },
+   {
+    "class": "LightController",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 7
+    },
+    "callees": [
+     "0x1c7ae0"
     ]
    },
    {
@@ -9414,6 +9584,21 @@
    },
    {
     "class": "NavMarker",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc0708",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x60ce88"
+    ]
+   },
+   {
+    "class": "NavMarker",
     "offset": "0x188",
     "how": "inner",
     "status": "LEAD",
@@ -9449,13 +9634,14 @@
     "how": "inner",
     "status": "LEAD",
     "built": true,
-    "holds": {
-     "table": "0x1f785d8",
-     "kind": "unnamed",
-     "slots": 2
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
     },
     "callees": [
-     "0x185f2e4"
+     "0x185f2e4",
+     "0x185f4d8"
     ]
    },
    {
@@ -9570,14 +9756,14 @@
     "offset": "0x170",
     "how": "inner",
     "status": "LEAD",
-    "built": false,
+    "built": true,
     "holds": {
      "table": "0x1f6f950",
      "kind": "unnamed",
      "slots": 7
     },
     "callees": [
-     "0x1bf3ac"
+     "0x4dcafc"
     ]
    },
    {
@@ -9617,9 +9803,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 434,
-     "rtti": 125,
-     "unnamed": 2906
+     "classdef": 436,
+     "rtti": 25,
+     "unnamed": 2841
     },
     "callees": [
      "0x8c4370"
@@ -9766,6 +9952,21 @@
     },
     "callees": [
      "0x18d888"
+    ]
+   },
+   {
+    "class": "ScriptRelay",
+    "offset": "0x138",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1daa870",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x17529c"
     ]
    },
    {
@@ -10030,13 +10231,14 @@
     "how": "inner",
     "status": "LEAD",
     "built": false,
-    "holds": {
-     "table": "0x1dabe28",
-     "kind": "unnamed",
-     "slots": 2
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
     },
     "callees": [
-     "0x18d888"
+     "0x18d888",
+     "0x18d8f8"
     ]
    },
    {
@@ -10157,9 +10359,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 83,
+     "classdef": 84,
      "rtti": 0,
-     "unnamed": 1
+     "unnamed": 0
     },
     "callees": [
      "0x1454ec",
@@ -10190,9 +10392,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 433,
+     "classdef": 435,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x190f3c",
@@ -10256,9 +10458,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 9,
+     "classdef": 10,
      "rtti": 0,
-     "unnamed": 1
+     "unnamed": 0
     },
     "callees": [
      "0x250c1c"
@@ -10369,6 +10571,7 @@
      "slots": 7
     },
     "callees": [
+     "0x4dcafc",
      "0x4dccec"
     ]
    },
@@ -10472,9 +10675,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14"
@@ -10503,9 +10706,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14"
@@ -10534,9 +10737,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14"
@@ -10673,9 +10876,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 433,
+     "classdef": 435,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x250c1c",
@@ -10816,9 +11019,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14"
@@ -10847,9 +11050,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14"
@@ -10878,9 +11081,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 432,
+     "classdef": 434,
      "rtti": 0,
-     "unnamed": 4
+     "unnamed": 2
     },
     "callees": [
      "0x4dcf14"
@@ -10915,9 +11118,9 @@
     "status": "LEAD",
     "built": false,
     "candidates": {
-     "classdef": 434,
-     "rtti": 125,
-     "unnamed": 2906
+     "classdef": 436,
+     "rtti": 25,
+     "unnamed": 2841
     },
     "callees": [
      "0x8c4370"
@@ -11015,6 +11218,630 @@
   ],
   "built_in_place": [
    {
+    "class": "AINodeAnimate",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAnimate",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAnimatedAttack",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAnimatedAttack",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAnimatedAttack",
+    "offset": "0x2c8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAnimatedAttack",
+    "offset": "0x2f8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAnimatedAttack",
+    "offset": "0x328",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAttackFixedTarget",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAttackFixedTarget",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAttackFixedTarget",
+    "offset": "0x2c8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAttract",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAttract",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeAttract",
+    "offset": "0x2c0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeDetour",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeDetour",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeDetour",
+    "offset": "0x2c0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeDetour",
+    "offset": "0x2f0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeElevateTransientAlarm",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeElevateTransientAlarm",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeElevateTransientAlarm",
+    "offset": "0x2c0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeElevateTransientAlarm",
+    "offset": "0x2f0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeFixedArcher",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeFixedArcher",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeFixedArcher",
+    "offset": "0x2c0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeFixedArcher",
+    "offset": "0x2f0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeFixedArcher",
+    "offset": "0x320",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeFlee",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeFlee",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeFlee",
+    "offset": "0x2c0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeGather",
+    "offset": "0x250",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeGather",
+    "offset": "0x280",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeGoto",
+    "offset": "0x248",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeMenacePlace",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeMenacePlace",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeMenacePlace",
+    "offset": "0x2c0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodePatrol",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodePatrol",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeRangedAttack",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeRangedAttack",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeRangedAttack",
+    "offset": "0x2c8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeRangedAttack",
+    "offset": "0x2f8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeRangedAttack",
+    "offset": "0x328",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9e0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeRetreat",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeRetreat",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeRoad",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeRoad",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeSearch",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeSearch",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeSmartObject",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeSmartObject",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeSpawnCloset",
+    "offset": "0x258",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa00",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "AINodeSpawnCloset",
+    "offset": "0x288",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
     "class": "AISpawnCloset",
     "offset": "0x120",
     "status": "MEASURED",
@@ -11022,6 +11849,11 @@
      {
       "table": "0x1db7508",
       "kind": "unnamed",
+      "slots": 5
+     },
+     {
+      "table": "0x1fb4f30",
+      "kind": "second",
       "slots": 5
      }
     ]
@@ -11048,6 +11880,11 @@
     "offset": "0x350",
     "status": "MEASURED",
     "tables": [
+     {
+      "table": "0x1daa9d0",
+      "kind": "unnamed",
+      "slots": 2
+     },
      {
       "table": "0x1daaa20",
       "kind": "unnamed",
@@ -11108,6 +11945,11 @@
       "table": "0x1f67378",
       "kind": "unnamed",
       "slots": 2
+     },
+     {
+      "table": "0x1f673b8",
+      "kind": "unnamed",
+      "slots": 2
      }
     ]
    },
@@ -11123,6 +11965,11 @@
      },
      {
       "table": "0x1f67378",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
+      "table": "0x1f673b8",
       "kind": "unnamed",
       "slots": 2
      }
@@ -11142,6 +11989,11 @@
       "table": "0x1f67378",
       "kind": "unnamed",
       "slots": 2
+     },
+     {
+      "table": "0x1f673b8",
+      "kind": "unnamed",
+      "slots": 2
      }
     ]
    },
@@ -11157,6 +12009,11 @@
      },
      {
       "table": "0x1f67378",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
+      "table": "0x1f673b8",
       "kind": "unnamed",
       "slots": 2
      }
@@ -11181,6 +12038,18 @@
    },
    {
     "class": "AvianObject",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dbbbd8",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "AvianObject",
     "offset": "0x3b0",
     "status": "MEASURED",
     "tables": [
@@ -11196,6 +12065,11 @@
     "offset": "0x4b0",
     "status": "MEASURED",
     "tables": [
+     {
+      "table": "0x1daa9c0",
+      "kind": "unnamed",
+      "slots": 2
+     },
      {
       "table": "0x1daaa20",
       "kind": "unnamed",
@@ -11213,6 +12087,11 @@
     "offset": "0x4d8",
     "status": "MEASURED",
     "tables": [
+     {
+      "table": "0x1daa9c0",
+      "kind": "unnamed",
+      "slots": 2
+     },
      {
       "table": "0x1daaa20",
       "kind": "unnamed",
@@ -11239,6 +12118,64 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CAnimatedExtra",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa20",
+      "kind": "unnamed",
+      "slots": 1
+     },
+     {
+      "table": "0x1daaa28",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CAnimatedExtra",
+    "offset": "0x148",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa20",
+      "kind": "unnamed",
+      "slots": 1
+     },
+     {
+      "table": "0x1f77148",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CBehaviorVisualization",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1ffbd98",
+      "kind": "second",
+      "slots": 3
+     }
+    ]
+   },
+   {
+    "class": "CBehaviorVisualization",
+    "offset": "0x560",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1ffbd80",
+      "kind": "unnamed",
+      "slots": 3
      }
     ]
    },
@@ -11295,6 +12232,47 @@
    },
    {
     "class": "CCharacterVisualization",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1ffba60",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "CCharacterVisualization",
+    "offset": "0x128",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1ffbd08",
+      "kind": "unnamed",
+      "slots": 3
+     }
+    ]
+   },
+   {
+    "class": "CCharacterVisualization",
+    "offset": "0x3c0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa20",
+      "kind": "unnamed",
+      "slots": 1
+     },
+     {
+      "table": "0x1db4f10",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CCharacterVisualization",
     "offset": "0x3e8",
     "status": "MEASURED",
     "tables": [
@@ -11328,6 +12306,30 @@
     ]
    },
    {
+    "class": "CCinematicDefinition",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fde950",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
+    "class": "CClientCinematicCamera",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f743a8",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
     "class": "CClientCinematicCrowd",
     "offset": "0xf0",
     "status": "MEASURED",
@@ -11341,6 +12343,18 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CClientCinematicCrowd",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200b748",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -11362,6 +12376,18 @@
     ]
    },
    {
+    "class": "CClientCinematicDirLight",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200c408",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
     "class": "CClientCinematicDirector",
     "offset": "0xf0",
     "status": "MEASURED",
@@ -11375,6 +12401,18 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CClientCinematicDirector",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200cad8",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -11396,6 +12434,18 @@
     ]
    },
    {
+    "class": "CClientCinematicEffect",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200c618",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
     "class": "CClientCinematicEffectSeq",
     "offset": "0xf0",
     "status": "MEASURED",
@@ -11409,6 +12459,18 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CClientCinematicEffectSeq",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200c7a0",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -11431,6 +12493,18 @@
    },
    {
     "class": "CClientCinematicModel",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200bab8",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
+    "class": "CClientCinematicModel",
     "offset": "0x2f8",
     "status": "MEASURED",
     "tables": [
@@ -11438,6 +12512,11 @@
       "table": "0x1daaa20",
       "kind": "unnamed",
       "slots": 1
+     },
+     {
+      "table": "0x1db4f00",
+      "kind": "unnamed",
+      "slots": 2
      },
      {
       "table": "0x1db4f10",
@@ -11481,6 +12560,18 @@
     ]
    },
    {
+    "class": "CClientCinematicPointLight",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200c588",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
     "class": "CClientCinematicSound",
     "offset": "0xf0",
     "status": "MEASURED",
@@ -11494,6 +12585,18 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CClientCinematicSound",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200bdd0",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -11523,6 +12626,18 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CClientCinematicSpotLight",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200c108",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -11561,6 +12676,18 @@
     ]
    },
    {
+    "class": "CClientCinematicWorldModel",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200bc48",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
     "class": "CClientKeyframer",
     "offset": "0xf0",
     "status": "MEASURED",
@@ -11574,6 +12701,30 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CClientKeyframer",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200cc28",
+      "kind": "second",
+      "slots": 3
+     }
+    ]
+   },
+   {
+    "class": "CClientKeyframer",
+    "offset": "0x148",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200cc70",
+      "kind": "second",
+      "slots": 3
      }
     ]
    },
@@ -11617,6 +12768,11 @@
       "slots": 1
      },
      {
+      "table": "0x1db5840",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
       "table": "0x1db5850",
       "kind": "unnamed",
       "slots": 2
@@ -11658,6 +12814,196 @@
     ]
    },
    {
+    "class": "CPlayerObj",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f96c68",
+      "kind": "second",
+      "slots": 11
+     }
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x560",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f967e8",
+      "kind": "second",
+      "slots": 3
+     }
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x570",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f96800",
+      "kind": "second",
+      "slots": 3
+     }
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x1d0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f737e8",
+      "kind": "unnamed",
+      "slots": 38
+     }
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x5d8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f73918",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "CWorldUICollectible",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUICollectible",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x1d0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f73618",
+      "kind": "second",
+      "slots": 38
+     },
+     {
+      "table": "0x1f737e8",
+      "kind": "unnamed",
+      "slots": 38
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x5d8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f73268",
+      "kind": "second",
+      "slots": 43
+     },
+     {
+      "table": "0x1f73918",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIGarrison",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIGarrison",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
     "class": "CWorldUIGarrison",
     "offset": "0x208",
     "status": "MEASURED",
@@ -11669,6 +13015,170 @@
      },
      {
       "table": "0x1f79ee0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x1d0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dbce10",
+      "kind": "second",
+      "slots": 38
+     },
+     {
+      "table": "0x1f737e8",
+      "kind": "unnamed",
+      "slots": 38
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x5d8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dbccb8",
+      "kind": "second",
+      "slots": 43
+     },
+     {
+      "table": "0x1f73918",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x1d0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f728a8",
+      "kind": "second",
+      "slots": 38
+     },
+     {
+      "table": "0x1f737e8",
+      "kind": "unnamed",
+      "slots": 38
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x5d8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f729d8",
+      "kind": "second",
+      "slots": 43
+     },
+     {
+      "table": "0x1f73918",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIProductDisplay",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIProductDisplay",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIStash",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIStash",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
       "kind": "unnamed",
       "slots": 2
      }
@@ -11688,6 +13198,64 @@
       "table": "0x1f79ee0",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x1d0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f73138",
+      "kind": "second",
+      "slots": 38
+     },
+     {
+      "table": "0x1f737e8",
+      "kind": "unnamed",
+      "slots": 38
+     }
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x5d8",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f72b30",
+      "kind": "second",
+      "slots": 43
+     },
+     {
+      "table": "0x1f73918",
+      "kind": "second",
+      "slots": 43
      }
     ]
    },
@@ -11722,6 +13290,23 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CharacterProp",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fab960",
+      "kind": "second",
+      "slots": 7
+     },
+     {
+      "table": "0x1fadf88",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -11777,10 +13362,32 @@
     ]
    },
    {
+    "class": "CharacterSeverModel",
+    "offset": "0x170",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daaa20",
+      "kind": "unnamed",
+      "slots": 1
+     },
+     {
+      "table": "0x1db4f10",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
     "class": "CinemaPlayer",
     "offset": "0x120",
     "status": "MEASURED",
     "tables": [
+     {
+      "table": "0x1f97f20",
+      "kind": "second",
+      "slots": 4
+     },
      {
       "table": "0x1f98058",
       "kind": "unnamed",
@@ -11976,6 +13583,18 @@
     ]
    },
    {
+    "class": "CinematicFireStream",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200d5a8",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
     "class": "CinematicGroup",
     "offset": "0xf0",
     "status": "MEASURED",
@@ -12023,6 +13642,18 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CinematicMaterialController",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200d420",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -12125,6 +13756,18 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CinematicVertexAnim",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200d838",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -12265,10 +13908,51 @@
     ]
    },
    {
+    "class": "CombatProjectile",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fac538",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "CombatProjectileEmitter",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fac298",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "CombatProjectileEmitter",
+    "offset": "0x128",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9c0",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
     "class": "CombatProjectileEmitter",
     "offset": "0x160",
     "status": "MEASURED",
     "tables": [
+     {
+      "table": "0x1daa9d0",
+      "kind": "unnamed",
+      "slots": 2
+     },
      {
       "table": "0x1daaa20",
       "kind": "unnamed",
@@ -12278,6 +13962,18 @@
       "table": "0x1daaa28",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "CombatProp",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dbd6f8",
+      "kind": "second",
+      "slots": 43
      }
     ]
    },
@@ -12298,6 +13994,11 @@
     "offset": "0x3c8",
     "status": "MEASURED",
     "tables": [
+     {
+      "table": "0x1daa9c0",
+      "kind": "unnamed",
+      "slots": 2
+     },
      {
       "table": "0x1daaa20",
       "kind": "unnamed",
@@ -12321,6 +14022,11 @@
       "slots": 1
      },
      {
+      "table": "0x1db4f00",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
       "table": "0x1db4f10",
       "kind": "unnamed",
       "slots": 2
@@ -12336,6 +14042,11 @@
       "table": "0x1daaa20",
       "kind": "unnamed",
       "slots": 1
+     },
+     {
+      "table": "0x1db4f58",
+      "kind": "unnamed",
+      "slots": 2
      },
      {
       "table": "0x1db4f68",
@@ -12355,6 +14066,11 @@
       "slots": 1
      },
      {
+      "table": "0x1dbd6a8",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
       "table": "0x1dbd6b8",
       "kind": "unnamed",
       "slots": 2
@@ -12372,6 +14088,11 @@
       "slots": 1
      },
      {
+      "table": "0x1dbd688",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
       "table": "0x1dbd698",
       "kind": "unnamed",
       "slots": 2
@@ -12387,6 +14108,11 @@
       "table": "0x1daaa20",
       "kind": "unnamed",
       "slots": 1
+     },
+     {
+      "table": "0x1dbd2e0",
+      "kind": "unnamed",
+      "slots": 2
      },
      {
       "table": "0x1dbd2f0",
@@ -12420,6 +14146,11 @@
      {
       "table": "0x1db7508",
       "kind": "unnamed",
+      "slots": 5
+     },
+     {
+      "table": "0x1dcc110",
+      "kind": "second",
       "slots": 5
      }
     ]
@@ -12731,6 +14462,18 @@
     ]
    },
    {
+    "class": "DecalLightDirectional",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fe0cd0",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
     "class": "DynamicObjectGroup",
     "offset": "0x168",
     "status": "MEASURED",
@@ -12778,6 +14521,18 @@
       "table": "0x1dbd2f0",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "DynamicObjectGroupBrush",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dbd418",
+      "kind": "second",
+      "slots": 43
      }
     ]
    },
@@ -12902,6 +14657,18 @@
    },
    {
     "class": "FactionMemberProp",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fabbb0",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "FactionMemberProp",
     "offset": "0x380",
     "status": "MEASURED",
     "tables": [
@@ -12963,6 +14730,42 @@
      },
      {
       "table": "0x1db5870",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "FireProp",
+    "offset": "0x138",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dca868",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "FireProp",
+    "offset": "0x170",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dca858",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "FireProp",
+    "offset": "0x198",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9d0",
       "kind": "unnamed",
       "slots": 2
      }
@@ -13050,6 +14853,18 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "GameModeChangeTrigger",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fac8e8",
+      "kind": "unnamed",
+      "slots": 3
      }
     ]
    },
@@ -13174,6 +14989,18 @@
    },
    {
     "class": "InventoryItemUI",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc00b8",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "InventoryItemUI",
     "offset": "0x8f8",
     "status": "MEASURED",
     "tables": [
@@ -13208,6 +15035,30 @@
    },
    {
     "class": "KeyFramer",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1faeb58",
+      "kind": "second",
+      "slots": 3
+     }
+    ]
+   },
+   {
+    "class": "KeyFramer",
+    "offset": "0x148",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1faeb40",
+      "kind": "second",
+      "slots": 3
+     }
+    ]
+   },
+   {
+    "class": "KeyFramer",
     "offset": "0x170",
     "status": "MEASURED",
     "tables": [
@@ -13227,6 +15078,54 @@
       "table": "0x1faecd0",
       "kind": "unnamed",
       "slots": 3
+     }
+    ]
+   },
+   {
+    "class": "LightCube",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fe12a0",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
+    "class": "LightDirectional",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fe0d08",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
+    "class": "LightPoint",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fe0b28",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
+    "class": "LightSpot",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fe0af0",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -13363,6 +15262,42 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fb3aa8",
+      "kind": "second",
+      "slots": 11
+     }
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x560",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fb3a90",
+      "kind": "second",
+      "slots": 3
+     }
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x570",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fb3628",
+      "kind": "second",
+      "slots": 3
      }
     ]
    },
@@ -13589,6 +15524,18 @@
    },
    {
     "class": "Prop",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fadf88",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
+    "class": "Prop",
     "offset": "0x148",
     "status": "MEASURED",
     "tables": [
@@ -13601,6 +15548,23 @@
       "table": "0x1db4f10",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "Quest",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1db7508",
+      "kind": "unnamed",
+      "slots": 5
+     },
+     {
+      "table": "0x1f9dfb8",
+      "kind": "unnamed",
+      "slots": 5
      }
     ]
    },
@@ -13720,6 +15684,11 @@
       "table": "0x1dc80a0",
       "kind": "unnamed",
       "slots": 2
+     },
+     {
+      "table": "0x1fa08b0",
+      "kind": "unnamed",
+      "slots": 2
      }
     ]
    },
@@ -13737,6 +15706,11 @@
       "table": "0x1dc80a0",
       "kind": "unnamed",
       "slots": 2
+     },
+     {
+      "table": "0x1fa08b0",
+      "kind": "unnamed",
+      "slots": 2
      }
     ]
    },
@@ -13752,6 +15726,11 @@
      },
      {
       "table": "0x1fa08a0",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
+      "table": "0x1fa09d8",
       "kind": "unnamed",
       "slots": 2
      }
@@ -13878,6 +15857,18 @@
    },
    {
     "class": "SpecialFX",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc13a0",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
+    "class": "SpecialFX",
     "offset": "0x140",
     "status": "MEASURED",
     "tables": [
@@ -13890,6 +15881,18 @@
       "table": "0x1daaa28",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "SpecialFXSeq",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc14f8",
+      "kind": "second",
+      "slots": 7
      }
     ]
    },
@@ -13929,6 +15932,30 @@
    },
    {
     "class": "SpiderObject",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fa4718",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "SpiderObject",
+    "offset": "0x128",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fa4870",
+      "kind": "unnamed",
+      "slots": 38
+     }
+    ]
+   },
+   {
+    "class": "SpiderObject",
     "offset": "0x7b0",
     "status": "MEASURED",
     "tables": [
@@ -13941,6 +15968,28 @@
    },
    {
     "class": "SpiderObject",
+    "offset": "0x8c0",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1daa9c0",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
+      "table": "0x1daaa20",
+      "kind": "unnamed",
+      "slots": 1
+     },
+     {
+      "table": "0x1daaa48",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "SpiderObject",
     "offset": "0x910",
     "status": "MEASURED",
     "tables": [
@@ -13948,6 +15997,11 @@
       "table": "0x1daaa20",
       "kind": "unnamed",
       "slots": 1
+     },
+     {
+      "table": "0x1db1080",
+      "kind": "unnamed",
+      "slots": 2
      },
      {
       "table": "0x1db1090",
@@ -13985,6 +16039,11 @@
      },
      {
       "table": "0x1fa9cf0",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
+      "table": "0x1fa9d40",
       "kind": "unnamed",
       "slots": 2
      }
@@ -14047,6 +16106,11 @@
     "status": "MEASURED",
     "tables": [
      {
+      "table": "0x1daa9d0",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
       "table": "0x1daaa20",
       "kind": "unnamed",
       "slots": 1
@@ -14054,6 +16118,18 @@
      {
       "table": "0x1daaa28",
       "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "TriggerSpatialBase",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fad998",
+      "kind": "second",
       "slots": 2
      }
     ]
@@ -14076,10 +16152,49 @@
     ]
    },
    {
+    "class": "TriggerSpatialDims",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc1650",
+      "kind": "second",
+      "slots": 2
+     },
+     {
+      "table": "0x1fad998",
+      "kind": "second",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "TriggerSpatialShape",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc1218",
+      "kind": "second",
+      "slots": 2
+     },
+     {
+      "table": "0x1fad998",
+      "kind": "second",
+      "slots": 2
+     }
+    ]
+   },
+   {
     "class": "UIEffectPreviewer",
     "offset": "0x130",
     "status": "MEASURED",
     "tables": [
+     {
+      "table": "0x1daa9d0",
+      "kind": "unnamed",
+      "slots": 2
+     },
      {
       "table": "0x1daaa20",
       "kind": "unnamed",
@@ -14157,6 +16272,18 @@
       "table": "0x1db7130",
       "kind": "unnamed",
       "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "VegetationPlacementOverridable",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc8bf8",
+      "kind": "second",
+      "slots": 1
      }
     ]
    },
@@ -14297,6 +16424,18 @@
     ]
    },
    {
+    "class": "WindDamper",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1fb0170",
+      "kind": "second",
+      "slots": 2
+     }
+    ]
+   },
+   {
     "class": "WindSettingsComponent",
     "offset": "0xf0",
     "status": "MEASURED",
@@ -14400,6 +16539,18 @@
    },
    {
     "class": "WorldFocusPuzzle",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x200d158",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
+    "class": "WorldFocusPuzzle",
     "offset": "0x170",
     "status": "MEASURED",
     "tables": [
@@ -14450,6 +16601,18 @@
     ]
    },
    {
+    "class": "WorldModel",
+    "offset": "0x128",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc7330",
+      "kind": "second",
+      "slots": 7
+     }
+    ]
+   },
+   {
     "class": "WorldNote",
     "offset": "0xf0",
     "status": "MEASURED",
@@ -14496,6 +16659,18 @@
     ]
    },
    {
+    "class": "WorldPuzzleDoor",
+    "offset": "0x120",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1f78a88",
+      "kind": "second",
+      "slots": 43
+     }
+    ]
+   },
+   {
     "class": "WorldUICameraPoint",
     "offset": "0xf0",
     "status": "MEASURED",
@@ -14530,10 +16705,87 @@
     ]
    },
    {
+    "class": "WorldUIFort",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "WorldUIFort",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "WorldUIInteractable",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "WorldUIInteractable",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "WorldUIInteractionPoint",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "WorldUIInteractionPoint",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
     "class": "WorldUIInteractionPoint",
     "offset": "0x1d0",
     "status": "MEASURED",
     "tables": [
+     {
+      "table": "0x1daa9a0",
+      "kind": "unnamed",
+      "slots": 2
+     },
      {
       "table": "0x1daa9b0",
       "kind": "unnamed",
@@ -14574,7 +16826,36 @@
       "slots": 1
      },
      {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     },
+     {
       "table": "0x1dc0718",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "WorldUIStore",
+    "offset": "0x158",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0488",
+      "kind": "unnamed",
+      "slots": 2
+     }
+    ]
+   },
+   {
+    "class": "WorldUIStore",
+    "offset": "0x180",
+    "status": "MEASURED",
+    "tables": [
+     {
+      "table": "0x1dc0478",
       "kind": "unnamed",
       "slots": 2
      }
@@ -15333,17 +17614,11 @@
    "0x7e0f20": [
     "rcx"
    ],
-   "0x7e14a0": [],
-   "0x7e14c0": [],
-   "0x7e14d0": [],
-   "0x7e14e0": [],
-   "0x7e14f0": [],
    "0x7f21c0": [],
    "0x7f2240": [],
    "0x7f2b80": [
     "rcx"
    ],
-   "0x7f34d0": [],
    "0x7f3690": [],
    "0x7f3760": [
     "rcx"
@@ -15451,7 +17726,6 @@
    "0x7f8a90": [],
    "0x7f8ac0": [],
    "0x7f8ad0": [],
-   "0x7f94e0": [],
    "0xeade60": [
     "rcx"
    ],
@@ -15467,15 +17741,6 @@
     "rcx",
     "rdx",
     "xmm1",
-    "xmm2",
-    "xmm3"
-   ],
-   "0x17ff458": [
-    "rcx",
-    "rdx"
-   ],
-   "0x180235c": [
-    "rdx",
     "xmm2",
     "xmm3"
    ],
@@ -16830,22 +19095,6 @@
     "xmm2",
     "xmm3"
    ],
-   "0x1c86718": [
-    "r9",
-    "rdx",
-    "xmm1",
-    "xmm2",
-    "xmm3"
-   ],
-   "0x1c86948": [
-    "r8",
-    "r9",
-    "rdx",
-    "xmm0",
-    "xmm1",
-    "xmm2",
-    "xmm3"
-   ],
    "0x1c87214": [
     "rcx"
    ],
@@ -17276,10 +19525,6 @@
     "xmm1",
     "xmm2",
     "xmm3"
-   ],
-   "0x7035830": [
-    "rcx",
-    "rdx"
    ],
    "0x7037710": [
     "rcx"
@@ -18403,41 +20648,6 @@
    "why": "",
    "params": {}
   },
-  "0x7e14a0": {
-   "kind": "void",
-   "values": [],
-   "complete": true,
-   "why": "no path writes rax or xmm0",
-   "params": {}
-  },
-  "0x7e14c0": {
-   "kind": "void",
-   "values": [],
-   "complete": true,
-   "why": "no path writes rax or xmm0",
-   "params": {}
-  },
-  "0x7e14d0": {
-   "kind": "void",
-   "values": [],
-   "complete": true,
-   "why": "no path writes rax or xmm0",
-   "params": {}
-  },
-  "0x7e14e0": {
-   "kind": "void",
-   "values": [],
-   "complete": true,
-   "why": "no path writes rax or xmm0",
-   "params": {}
-  },
-  "0x7e14f0": {
-   "kind": "void",
-   "values": [],
-   "complete": true,
-   "why": "no path writes rax or xmm0",
-   "params": {}
-  },
   "0x7f21c0": {
    "kind": "value",
    "values": [
@@ -18465,19 +20675,6 @@
      "rax",
      "addr",
      8
-    ]
-   ],
-   "complete": true,
-   "why": "",
-   "params": {}
-  },
-  "0x7f34d0": {
-   "kind": "value",
-   "values": [
-    [
-     "rax",
-     "const:8",
-     4
     ]
    ],
    "complete": true,
@@ -19254,19 +21451,6 @@
    "why": "",
    "params": {}
   },
-  "0x7f94e0": {
-   "kind": "value",
-   "values": [
-    [
-     "rax",
-     "const:17",
-     4
-    ]
-   ],
-   "complete": true,
-   "why": "",
-   "params": {}
-  },
   "0xeade60": {
    "kind": "value",
    "values": [
@@ -19308,24 +21492,6 @@
    "params": {
     "rdx": "void*",
     "r9": null
-   }
-  },
-  "0x17ff458": {
-   "kind": "unknown",
-   "values": [],
-   "complete": false,
-   "why": "its call 0x8c4370: its tail call 0x1b0444: its call 0x1b04ac: its call 0x1b08c4: its tail call 0x819104: 0x819104 is not read",
-   "params": {
-    "rdx": null
-   }
-  },
-  "0x180235c": {
-   "kind": "unknown",
-   "values": [],
-   "complete": false,
-   "why": "a call through a pointer writes it",
-   "params": {
-    "rdx": "void*"
    }
   },
   "0x1822708": {
@@ -20994,24 +23160,6 @@
    "why": "its tail call 0x1cd41c: its tail call 0x4ee184: its call 0x1a9cf8: its call 0x1bb0a4: its call 0x6b5e78: 0x6b5e78 is not read",
    "params": {}
   },
-  "0x1c86718": {
-   "kind": "unknown",
-   "values": [],
-   "complete": false,
-   "why": "a call through a pointer writes it",
-   "params": {
-    "rdx": "void*"
-   }
-  },
-  "0x1c86948": {
-   "kind": "unknown",
-   "values": [],
-   "complete": false,
-   "why": "a call through a pointer writes it",
-   "params": {
-    "rdx": "void*"
-   }
-  },
   "0x1c87214": {
    "kind": "unknown",
    "values": [],
@@ -21514,15 +23662,6 @@
    "complete": false,
    "why": "its call 0x1cd41c: its tail call 0x4ee184: its call 0x1a9cf8: its call 0x1bb0a4: its call 0x6b5e78: 0x6b5e78 is not read",
    "params": {}
-  },
-  "0x7035830": {
-   "kind": "unknown",
-   "values": [],
-   "complete": false,
-   "why": "its call 0x8c4370: its tail call 0x1b0444: its call 0x1b04ac: its call 0x1b08c4: its tail call 0x819104: 0x819104 is not read",
-   "params": {
-    "rdx": null
-   }
   },
   "0x7037710": {
    "kind": "unknown",

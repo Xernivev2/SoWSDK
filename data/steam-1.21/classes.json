@@ -23,10 +23,9 @@
   "unresolved_parents": [],
   "size_violations": [],
   "vtables": {
-   "resolved": 431,
+   "resolved": 433,
    "abstract": 7,
-   "recovered": 3,
-   "none": 2
+   "recovered": 3
   },
   "abstract_tables": {
    "recovered": [
@@ -45,7 +44,7 @@
     "CClientCinematicNonAnimPropEdit"
    ],
    "unowned": {
-    "0x1db7358": 416,
+    "0x1db7358": 418,
     "0x1f79a88": 16
    }
   },
@@ -68,12 +67,10 @@
   },
   "vtable_end_reasons": {
    "next_table": 383,
-   "non_code": 51
+   "non_code": 50,
+   "next_destructor": 3
   },
-  "vtables_unresolved": [
-   "CAnimatedExtra",
-   "GameModeChangeTrigger"
-  ],
+  "vtables_unresolved": [],
   "bindings": {
    "handlers": 1573,
    "classes": 142,
@@ -7009,13 +7006,55 @@
    "ctor_rva": "0xd43d40",
    "dtor_rva": "0xd43d50",
    "vtable": {
-    "status": "none",
-    "rva": null,
-    "slot_count": null,
-    "end_reason": null,
-    "ctor_path": [],
-    "slots": [],
-    "destructor": null
+    "status": "resolved",
+    "rva": "0x1f77178",
+    "slot_count": 35,
+    "end_reason": "next_table",
+    "ctor_path": [
+     "0xd43d40",
+     "0xd43560"
+    ],
+    "slots": [
+     "0x5a401a0",
+     "0x7d6750",
+     "0x7f3910",
+     "0x1cd640",
+     "0x2542d0",
+     "0x7f21a0",
+     "0x7f21b0",
+     "0x78edb4",
+     "0x34160c",
+     "0x341810",
+     "0x430950",
+     "0xd47590",
+     "0xd47740",
+     "0x3331a8",
+     "0x5b1c04",
+     "0x5b1e20",
+     "0xd46bd0",
+     "0x4dbd50",
+     "0xd47880",
+     "0xd46ad0",
+     "0x7f21f0",
+     "0x43d830",
+     "0x7f2210",
+     "0x7f2200",
+     "0x10c5d0",
+     "0x4df13c",
+     "0x4dcf14",
+     "0x6c0094",
+     "0x7dade8",
+     "0x58ef98",
+     "0x178e4f4",
+     "0x58ee9c",
+     "0x10c604",
+     "0x2fb5f0",
+     "0x5a410d0"
+    ],
+    "destructor": {
+     "frees": "0x458",
+     "delete": "0x8c4370"
+    }
    }
   },
   {
@@ -8882,8 +8921,8 @@
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffb8c8",
-    "slot_count": 43,
-    "end_reason": "non_code",
+    "slot_count": 35,
+    "end_reason": "next_destructor",
     "ctor_path": [
      "0x1c866bc"
     ],
@@ -8922,15 +8961,7 @@
      "0x58ee9c",
      "0x10c604",
      "0x2fb5f0",
-     "0x5e8414",
-     "0x7035830",
-     "0x7f94e0",
-     "0x1c86718",
-     "0x1c86948",
-     "0x7e14c0",
-     "0x7e14d0",
-     "0x7e14f0",
-     "0x7e14e0"
+     "0x5e8414"
     ],
     "destructor": {
      "frees": "0x168",
@@ -13606,13 +13637,55 @@
    "ctor_rva": "0xef89c0",
    "dtor_rva": "0xef89d0",
    "vtable": {
-    "status": "none",
-    "rva": null,
-    "slot_count": null,
-    "end_reason": null,
-    "ctor_path": [],
-    "slots": [],
-    "destructor": null
+    "status": "resolved",
+    "rva": "0x1fac910",
+    "slot_count": 35,
+    "end_reason": "next_destructor",
+    "ctor_path": [
+     "0xef89c0",
+     "0xef8620"
+    ],
+    "slots": [
+     "0x5af8670",
+     "0x7d6750",
+     "0x7f3910",
+     "0x1cd640",
+     "0x2542d0",
+     "0x7f21a0",
+     "0x7f21b0",
+     "0x78edb4",
+     "0x34160c",
+     "0x341810",
+     "0x430950",
+     "0x341690",
+     "0xef9900",
+     "0x3331a8",
+     "0x5b1c04",
+     "0x5b1e20",
+     "0xef9140",
+     "0xef9810",
+     "0xef9ae0",
+     "0x4cac68",
+     "0x7f21f0",
+     "0x43d830",
+     "0x7f2210",
+     "0x7f2200",
+     "0x10c5d0",
+     "0x4df13c",
+     "0x4dcf14",
+     "0x6c0094",
+     "0x7dade8",
+     "0x58ef98",
+     "0x178e4f4",
+     "0x58ee9c",
+     "0x10c604",
+     "0x2fb5f0",
+     "0x5e8414"
+    ],
+    "destructor": {
+     "frees": "0x170",
+     "delete": "0x8c4370"
+    }
    }
   },
   {
@@ -23037,8 +23110,8 @@
    "vtable": {
     "status": "resolved",
     "rva": "0x1f715f8",
-    "slot_count": 43,
-    "end_reason": "next_table",
+    "slot_count": 35,
+    "end_reason": "next_destructor",
     "ctor_path": [
      "0x6aa0560",
      "0x17fef44"
@@ -23078,15 +23151,7 @@
      "0x58ee9c",
      "0x10c604",
      "0x2fb5f0",
-     "0x5e8414",
-     "0x17ff458",
-     "0x7f34d0",
-     "0x7e14a0",
-     "0x180235c",
-     "0x7e14c0",
-     "0x7e14d0",
-     "0x7e14f0",
-     "0x7e14e0"
+     "0x5e8414"
     ],
     "destructor": {
      "frees": "0x970",

@@ -32,8 +32,22 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_028();
     SOW_UNKNOWN_SLOT virtual void Unk_029();
 
-    uint8 _pad_0120[0x458];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CCharacterVisualization store 0x1ffba60 (second, 43 slots) here.
+    void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
+    //     The methods of CCharacterVisualization store 0x1ffbd08 (unnamed, 3 slots) here.
+    uint8 _pad_0130[0x290];
+    void* m_pTable03C0;                          // +0x3C0  derived  the table of an object built in place here
+    //     The methods of CCharacterVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here.
+    uint8 _pad_03C8[0x20];
+    void* m_pTable03E8;                          // +0x3E8  derived  the table of an object built in place here
+    //     The methods of CCharacterVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    uint8 _pad_03F0[0x188];
 };
 static_assert(sizeof(CCharacterVisualization) == 0x578, "CCharacterVisualization size");
+static_assert(offsetof(CCharacterVisualization, m_pTable0120) == 0x120, "CCharacterVisualization::m_pTable0120");
+static_assert(offsetof(CCharacterVisualization, m_pTable0128) == 0x128, "CCharacterVisualization::m_pTable0128");
+static_assert(offsetof(CCharacterVisualization, m_pTable03C0) == 0x3C0, "CCharacterVisualization::m_pTable03C0");
+static_assert(offsetof(CCharacterVisualization, m_pTable03E8) == 0x3E8, "CCharacterVisualization::m_pTable03E8");
 
 }  // namespace sow

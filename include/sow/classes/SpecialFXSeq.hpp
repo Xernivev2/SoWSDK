@@ -30,15 +30,22 @@ public:
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of SpecialFXSeq store 0x1dc14f8 (second, 7 slots) here.
     // +0x240 w:i32/w:i64: Lua SpecialFXSeq:QuickShutdown, SpecialFXSeq:SetEnabled, SpecialFXSeq:Shutdown
     // +0x244 w:i32: Lua SpecialFXSeq:SetEnabled
     // +0x24A r:i8/w:i8: Lua SpecialFXSeq:SetEnabled, SpecialFXSeq:Toggle
     // +0x24B r:i8: Lua SpecialFXSeq:SetEnabled, SpecialFXSeq:Toggle
     // +0x24C r:i8/w:i8: Lua SpecialFXSeq:GetEnabled, SpecialFXSeq:SetEnabled, SpecialFXSeq:Toggle
     // +0x24D r:i8: Lua SpecialFXSeq:SetEnabled, SpecialFXSeq:Shutdown
+    uint8 _pad_0128[0x128];
+    void* m_pTable0250;                          // +0x250  derived  the table of an object built in place here
+    //     The methods of SpecialFXSeq store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
     // +0x278 r:i8: Lua SpecialFXSeq:SetEnabled
-    uint8 _pad_0120[0x160];
+    uint8 _pad_0258[0x28];
 };
 static_assert(sizeof(SpecialFXSeq) == 0x280, "SpecialFXSeq size");
+static_assert(offsetof(SpecialFXSeq, m_pTable0120) == 0x120, "SpecialFXSeq::m_pTable0120");
+static_assert(offsetof(SpecialFXSeq, m_pTable0250) == 0x250, "SpecialFXSeq::m_pTable0250");
 
 }  // namespace sow

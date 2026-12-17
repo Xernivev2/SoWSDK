@@ -31,8 +31,11 @@ public:
     virtual bool AttachObject(GameBase* pObject);  // slot 0x23, Lua WorldModel:AttachObject
     SOW_UNPROVEN_RESULT virtual void DetachObject(GameBase* pObject);  // slot 0x24, Lua WorldModel:DetachObject
 
-    uint8 _pad_0128[0x28];
+    void* m_pTable0128;                          // +0x128  derived  the class's second table (a second base's part)
+    //     The methods of WorldModel store 0x1dc7330 (second, 7 slots) here.
+    uint8 _pad_0130[0x20];
 };
 static_assert(sizeof(WorldModel) == 0x150, "WorldModel size");
+static_assert(offsetof(WorldModel, m_pTable0128) == 0x128, "WorldModel::m_pTable0128");
 
 }  // namespace sow

@@ -179,11 +179,16 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
                   "from that base.", ""]
         lines += [f"- {k}: {b} (ClassDef parent: {p or 'none, a ClassDef root'})"
                   for k, (p, b) in sorted(bases.items())]
-    der = [m for ms in members.values() for m in ms if m.derived]
+    der = [m for ms in members.values() for m in ms if m.derived and m.source != "tables"]
     lines += ["", f"## Members named by accessor bindings ({len(der)})", "",
               "| Class | Offset | Member | Type | Proof |", "| --- | --- | --- | --- | --- |"]
     for m in sorted(der, key=lambda x: (x.cls, x.offset)):
         lines.append(f"| {m.cls} | 0x{m.offset:X} | {m.name} | {m.type} | {', '.join(m.proof)} |")
+    tab = [m for ms in members.values() for m in ms if m.source == "tables"]
+    lines += ["", f"## Table pointers the classes' methods store at this + offset ({len(tab)})", "",
+              "| Class | Offset | Member | What | Evidence |", "| --- | --- | --- | --- | --- |"]
+    for m in sorted(tab, key=lambda x: (x.cls, x.offset)):
+        lines.append(f"| {m.cls} | 0x{m.offset:X} | {m.name} | {m.note} | {m.evidence} |")
     lines += ["", f"Refused ({len(refused) + len(dropped)}):", ""]
     lines += [f"- {x}" for x in refused + dropped]
     return "\n".join(lines) + "\n"
@@ -264,6 +269,16 @@ def cmd_headers(args) -> int:
     derived, derr = check_facts(acc_doc, layout, index, derived=True)
     refused += [f"check: {e}" for e in derr]
     members, dropped = _merge(curated, derived)
+    # roadmap 3.1: the table pointers the classes' methods store at this + offset
+    places = ((cats[args.primary].get("arguments") or {}).get("members") or {}).get("built_in_place", [])
+    tab_doc, trefused = derive.table_members(classes, places, poly)
+    tabled, terr = check_facts(tab_doc, layout, None, derived=True)
+    refused += trefused + [f"check: {e}" for e in terr]
+    for ms in tabled.values():
+        for m in ms:
+            m.source = "tables"
+    members, tdropped = _merge(members, tabled)
+    dropped += tdropped
     slot_names, conflicts = derive.slot_names(classes, plan, binds)
     slot_users = derive.slot_users(classes, plan, binds)
     field_ev = derive.field_evidence(classes, binds, poly)

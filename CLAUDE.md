@@ -125,7 +125,8 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   its rdx is the string's text. A register a callee only hands to a call through a pointer is
   `forwarded`, not read.
 - Slot 0 of every table is MSVC's scalar deleting destructor (flags in edx, bit 0 tested, frees the
-  class's exact size): the headers declare it, protected. Overrides are the table entries that
+  class's exact size): the headers declare it, protected. Only slot 0 holds one, so a table walk
+  ends at one further on (another table begins there, loaded by code the reader may not see). Overrides are the table entries that
   differ from what the parent holds; each class declares them again with `override`.
 - Abstract classes' tables (`sdkgen/abstract.py`, measured 2026-12-16): constructors and
   destructors store every table of the chain into `[this+0]` unless the compiler drops the store;

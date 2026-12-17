@@ -30,11 +30,18 @@ public:
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CharacterProp, Prop store 0x1fab960 (second, 7 slots), 0x1fadf88 (second, 7 slots) here.
     // +0x131 r:i8: Lua Prop:Animate, Prop:AnimateLoop
+    uint8 _pad_0128[0x20];
+    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
+    //     The methods of CharacterProp, Prop store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here.
     // +0x3C8 w:i64: Lua Prop:Animate, Prop:AnimateLoop
     // +0x3D0 w:i8: Lua Prop:Animate, Prop:AnimateLoop
-    uint8 _pad_0120[0x2B8];
+    uint8 _pad_0150[0x288];
 };
 static_assert(sizeof(Prop) == 0x3D8, "Prop size");
+static_assert(offsetof(Prop, m_pTable0120) == 0x120, "Prop::m_pTable0120");
+static_assert(offsetof(Prop, m_pTable0148) == 0x148, "Prop::m_pTable0148");
 
 }  // namespace sow

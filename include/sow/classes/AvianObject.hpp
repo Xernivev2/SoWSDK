@@ -24,8 +24,23 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
 
-    uint8 _pad_0120[0x3F8];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of AvianObject store 0x1dbbbd8 (second, 43 slots) here.
+    uint8 _pad_0128[0x288];
+    void* m_pTable03B0;                          // +0x3B0  derived  the table of an object built in place here
+    //     The methods of AvianObject store 0x1dbbe48 (unnamed, 6 slots) here.
+    uint8 _pad_03B8[0xF8];
+    void* m_pTable04B0;                          // +0x4B0  derived  the table of an object built in place here
+    //     The methods of AvianObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    uint8 _pad_04B8[0x20];
+    void* m_pTable04D8;                          // +0x4D8  derived  the table of an object built in place here
+    //     The methods of AvianObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    uint8 _pad_04E0[0x38];
 };
 static_assert(sizeof(AvianObject) == 0x518, "AvianObject size");
+static_assert(offsetof(AvianObject, m_pTable0120) == 0x120, "AvianObject::m_pTable0120");
+static_assert(offsetof(AvianObject, m_pTable03B0) == 0x3B0, "AvianObject::m_pTable03B0");
+static_assert(offsetof(AvianObject, m_pTable04B0) == 0x4B0, "AvianObject::m_pTable04B0");
+static_assert(offsetof(AvianObject, m_pTable04D8) == 0x4D8, "AvianObject::m_pTable04D8");
 
 }  // namespace sow

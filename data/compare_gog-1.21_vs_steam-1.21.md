@@ -14,9 +14,9 @@ Layouts come from the same source code, so every field below must agree. A disag
 | n_props differs | 0 of 443  |
 | unknown30 differs | 0 of 443  |
 | cpp_base differs | 0 of 443  |
-| slot_count differs | 0 of 434  |
-| destructor differs | 0 of 434  |
-| overrides differs | 0 of 434  |
+| slot_count differs | 0 of 436  |
+| destructor differs | 0 of 436  |
+| overrides differs | 0 of 436  |
 | Lua bindings in both | 1573 |
 | Bindings only in gog-1.21 | 0  |
 | Bindings only in steam-1.21 | 0  |
@@ -26,7 +26,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Globals the bindings read, resolved alike (status, slots, size, stores, record name) | yes |
 | Script classes' None, read alike (references, each metatable's types, reads typed) | yes |
 | Member pointers and inner objects of ClassDef classes (roadmap 3.4), and the one class each holds, alike | yes |
-| Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 253  |
+| Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 56  |
 
 Overall: AGREE

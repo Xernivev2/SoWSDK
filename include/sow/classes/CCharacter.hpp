@@ -126,9 +126,17 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_083();
     SOW_UNPROVEN_RESULT virtual void SetCheckpointRespawnObject(GameBase* pCheckpointRespawnObject);  // slot 0x84, Lua CCharacter:SetCheckpointRespawnObject
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CPlayerObj, NPC store 0x1f96c68 (second, 11 slots), 0x1fb3aa8 (second, 11 slots) here.
+    uint8 _pad_0128[0x438];
+    void* m_pTable0560;                          // +0x560  derived  the class's second table (a second base's part)
+    //     The methods of CPlayerObj, NPC store 0x1f967e8 (second, 3 slots), 0x1fb3a90 (second, 3 slots) here.
+    uint8 _pad_0568[0x8];
+    void* m_pTable0570;                          // +0x570  derived  the class's second table (a second base's part)
+    //     The methods of CPlayerObj, NPC store 0x1f96800 (second, 3 slots), 0x1fb3628 (second, 3 slots) here.
     // +0x1980 r:i64: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
     // +0x20B0 r:i64: Lua CCharacter:HasAmbientQuest, CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower (+3 more)
-    uint8 _pad_0120[0x1FB8];
+    uint8 _pad_0578[0x1B60];
     uint64 m_nActiveQuest;                       // +0x20D8  derived
     //     Lua CCharacter:GetActiveQuest: this field is the method's only effect on self.
     // +0x2128 r:i64: Lua CCharacter:SetIsPlayerFollower, CPlayerObj:SetAISpectatorInvisible, NPC:ActivateBrand, NPC:AnimateClear (+3 more)
@@ -231,6 +239,9 @@ public:
     uint8 _pad_2C1F[0x41];
 };
 static_assert(sizeof(CCharacter) == 0x2C60, "CCharacter size");
+static_assert(offsetof(CCharacter, m_pTable0120) == 0x120, "CCharacter::m_pTable0120");
+static_assert(offsetof(CCharacter, m_pTable0560) == 0x560, "CCharacter::m_pTable0560");
+static_assert(offsetof(CCharacter, m_pTable0570) == 0x570, "CCharacter::m_pTable0570");
 static_assert(offsetof(CCharacter, m_nActiveQuest) == 0x20D8, "CCharacter::m_nActiveQuest");
 static_assert(offsetof(CCharacter, m_pInventory) == 0x2348, "CCharacter::m_pInventory");
 static_assert(offsetof(CCharacter, m_bTraitCatalystEnabled) == 0x24FD, "CCharacter::m_bTraitCatalystEnabled");

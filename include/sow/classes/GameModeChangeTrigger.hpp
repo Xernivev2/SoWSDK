@@ -9,16 +9,25 @@ namespace sow {
 
 // GameModeChangeTrigger
 //   size 0x170 (368 bytes), concrete, ClassDef flags 0x20020
-//   parent: GameBase; virtual slot count unknown (no table of its own was read)
+//   parent: GameBase; 35 virtual slots
 class GameModeChangeTrigger : public GameBase {
 protected:
-    // slot 0x0: its destructor (its own table does not prove it).
+    // slot 0x0: its own destructor (it frees 0x170 bytes).
     // The engine makes and destroys its objects, so `delete` on one does not compile.
     ~GameModeChangeTrigger() override;
 
 public:
-    uint8 _pad_0120[0x50];
+    // overrides: GameModeChangeTrigger's table holds its own function in these slots
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of GameModeChangeTrigger store 0x1fac8e8 (unnamed, 3 slots) here.
+    uint8 _pad_0128[0x48];
 };
 static_assert(sizeof(GameModeChangeTrigger) == 0x170, "GameModeChangeTrigger size");
+static_assert(offsetof(GameModeChangeTrigger, m_pTable0120) == 0x120, "GameModeChangeTrigger::m_pTable0120");
 
 }  // namespace sow

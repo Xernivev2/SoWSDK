@@ -421,10 +421,10 @@ def test_the_data_records_destructors_and_overrides():
         with open(os.path.join(ROOT, "data", build, "classes.json"), encoding="utf-8") as f:
             classes = {c["name"]: c for c in json.load(f)["classes"]}
         tables = [c for c in classes.values() if c["vtable"]["status"] == "resolved"]
-        assert sum(1 for c in tables if c["vtable"]["destructor"]) == len(tables) == 431
+        assert sum(1 for c in tables if c["vtable"]["destructor"]) == len(tables) == 433
         from sdkgen import hierarchy, inheritance
         ovr = inheritance.direct(hierarchy.view(classes))   # the recovered tables included, on the C++ line
-        assert (len(ovr), sum(len(v) for v in ovr.values())) == (431, 1556)
+        assert (len(ovr), sum(len(v) for v in ovr.values())) == (433, 1568)
         assert ovr["GameBase"] == [0, 2, 3, 4, 0xD, 0xE, 0xF, 0x10, 0x13, 0x18, 0x19]   # Nightswitch's list
 
 
@@ -438,7 +438,7 @@ def test_slot_0_of_every_table(steam_table, steam_vtables):
             d = dr.destructor_of(v.slots[0], rec.size)
             got[d["delete"] if d else None] += 1
             assert dr.destructor_of(v.slots[1], rec.size) is None          # no other slot passes
-    assert got == {0x8C4370: 431}                       # one operator delete, every table
+    assert got == {0x8C4370: 433}                       # one operator delete, every table
 
 
 def test_what_the_naming_calls_also_pass(steam_flow):
@@ -480,7 +480,8 @@ def test_the_slot_returns_of_the_steam_exe(steam_flow):
         data = json.load(f)["slot_returns"]
     got = slot_returns(steam_flow.af, steam_flow.raw, classes, steam_flow.side)
     assert got == data
-    assert collections.Counter(v["kind"] for v in got.values()) == {"unknown": 318, "value": 84, "void": 60}
+    # 12 fewer since item 3.2: CGridVisualization's and WorldUIZoneMap's slots 0x23..0x2A were an 8-byte class's
+    assert collections.Counter(v["kind"] for v in got.values()) == {"unknown": 313, "value": 82, "void": 55}
     assert (got["0x1ac9b14"]["values"], got["0x1ac9b14"]["complete"]) == \
         ([["rax", "const:0", 4], ["rax", "const:1", 4]], True)
     assert got["0x35dc78"]["params"] == {"rdx": None, "r8": "bool"}
@@ -493,7 +494,7 @@ def test_what_each_slot_function_reads(steam_flow):
     classes = argflow_classes(steam_flow.reader.table, read_vtables(steam_flow.reader.table))
     got = slot_reads(steam_flow.af, steam_flow.raw, classes)
     fn = got["functions"]
-    assert (len(got["slots"]), len(fn), sum(1 for v in fn.values() if v is None)) == (42, 462, 0)
+    assert (len(got["slots"]), len(fn), sum(1 for v in fn.values() if v is None)) == (42, 450, 0)
     # the three SetVisible implementations the walk once gave up on (3,000 instructions, one walk
     # per set of written registers), read whole: they hand most registers to calls through pointers
     assert fn["0x10af28"] == ["r9", "rcx", "rdx", "xmm0", "xmm1", "xmm2", "xmm3"]          # NPC's

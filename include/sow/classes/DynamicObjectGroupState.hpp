@@ -22,8 +22,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x2A8];
+    uint8 _pad_0120[0x10];
+    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
+    //     The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc10 (unnamed, 2 slots) here.
+    uint8 _pad_0138[0x20];
+    void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
+    //     The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc10 (unnamed, 2 slots) here.
+    uint8 _pad_0160[0x268];
 };
 static_assert(sizeof(DynamicObjectGroupState) == 0x3C8, "DynamicObjectGroupState size");
+static_assert(offsetof(DynamicObjectGroupState, m_pTable0130) == 0x130, "DynamicObjectGroupState::m_pTable0130");
+static_assert(offsetof(DynamicObjectGroupState, m_pTable0158) == 0x158, "DynamicObjectGroupState::m_pTable0158");
 
 }  // namespace sow

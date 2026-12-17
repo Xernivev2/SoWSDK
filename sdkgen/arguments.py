@@ -359,9 +359,13 @@ def member_lines(m: Optional[Dict]) -> List[str]:
                f"{len(one)}: a ClassDef class {kinds['classdef']}, RTTI {kinds['rtti']}, unnamed "
                f"{kinds['unnamed']}; {len(rows) - len(one)} more handed to several classes' |")
     rows = m.get("built_in_place", [])
-    n = collections.Counter(len(r["tables"]) for r in rows)
+    census = [r for r in rows if any(t["kind"] != "second" for t in r["tables"])]
+    n = collections.Counter(len(r["tables"]) for r in census)
     out.append(f"| Objects built in place inside ClassDef classes' objects (a table their methods store at "
-               f"this + offset) | {len(rows)}: one table {n[1]}, two or more {len(rows) - n[1]} |")
+               f"this + offset) | {len(census)}: one table {n[1]}, two or more {len(census) - n[1]} |")
+    second = [r for r in rows if all(t["kind"] == "second" for t in r["tables"])]
+    out.append(f"| Second tables of ClassDef classes (a table no code stores at [x + 0], at this + offset) | "
+               f"{len(second)} places in {len({r['class'] for r in second})} classes |")
     return out
 
 
@@ -431,14 +435,15 @@ def read_members(af: ArgFlow, classes: List[Dict], handed=()) -> Optional[Dict]:
     cd = classdef_tables(classes)
     if not cd:
         return None
-    tables = Census(af.r.pe, cd).tables
-    meth = Methods(af.r, af.fg, af.go, tables)
+    census = Census(af.r.pe, cd)
+    tables = census.tables
+    meth = Methods(af.r, af.fg, af.go, tables, census.slot_count)
     owners = meth.owners()
     rows = candidates_json(meth.members(cd), tables, cd)
     return {"tables": Census.counts_of(tables), "functions_owned": sum(1 for v in owners.values() if v),
             "read": meth.read, "read_all": meth.read_all, "rows": rows,
             "globals": globals_json(owners, meth.build_of, tables, cd, handed),
-            "built_in_place": tables_json(meth.table_stores(cd), tables, cd)}
+            "built_in_place": tables_json(meth.table_stores(cd), tables, cd, census.slot_count)}
 
 
 def globals_named(x) -> Set[int]:

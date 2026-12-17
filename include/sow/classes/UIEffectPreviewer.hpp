@@ -24,8 +24,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on EffectPreviewer
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on EffectPreviewer
 
-    uint8 _pad_0128[0x30];
+    uint8 _pad_0128[0x8];
+    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
+    //     The methods of UIEffectPreviewer store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    uint8 _pad_0138[0x20];
 };
 static_assert(sizeof(UIEffectPreviewer) == 0x158, "UIEffectPreviewer size");
+static_assert(offsetof(UIEffectPreviewer, m_pTable0130) == 0x130, "UIEffectPreviewer::m_pTable0130");
 
 }  // namespace sow

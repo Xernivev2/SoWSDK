@@ -21,18 +21,29 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of WorldFocusPuzzle store 0x200d158 (second, 43 slots) here.
     // +0x140 w:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     // +0x148 r:i64/w:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     // +0x150 r:i32/w:i32: Lua WorldFocusPuzzle:GetEnabled, WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     // +0x168 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
+    uint8 _pad_0128[0x48];
+    void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
+    //     The methods of WorldFocusPuzzle store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x190 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
+    uint8 _pad_0178[0x20];
+    void* m_pTable0198;                          // +0x198  derived  the table of an object built in place here
+    //     The methods of WorldFocusPuzzle store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2f0 (unnamed, 2 slots) here.
     // +0x1B8 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     // +0x1C8 r:i32/w:i32: Lua WorldFocusPuzzle:Reset
     // +0x390 w:i32: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     // +0x394 w:f32: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     // +0x398 r:i8: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    uint8 _pad_0120[0x288];
+    uint8 _pad_01A0[0x208];
 };
 static_assert(sizeof(WorldFocusPuzzle) == 0x3A8, "WorldFocusPuzzle size");
+static_assert(offsetof(WorldFocusPuzzle, m_pTable0120) == 0x120, "WorldFocusPuzzle::m_pTable0120");
+static_assert(offsetof(WorldFocusPuzzle, m_pTable0170) == 0x170, "WorldFocusPuzzle::m_pTable0170");
+static_assert(offsetof(WorldFocusPuzzle, m_pTable0198) == 0x198, "WorldFocusPuzzle::m_pTable0198");
 
 }  // namespace sow

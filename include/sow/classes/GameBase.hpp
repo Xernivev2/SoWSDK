@@ -39,9 +39,13 @@ public:
     // +0xEA r:i8/w:i8: Lua GameBase:GetSolid, GameBase:SetSolid, InventoryItemUI:Respawn
     // +0xEB r:i8/w:i8: Lua GameBase:SetCastsShadow, InventoryItemUI:Respawn
     // +0xEC r:i8: Lua GameBase:HasScriptTag, GameBase:RemoveScriptTag
+    uint8 _pad_00E8[0x8];
+    void* m_pTable00F0;                          // +0xF0  derived  the table of an object built in place here
+    //     The methods of AnimatedCameraAnchor, AssetList, AtmosphereComponent and 101 more store 0x1daaa20 (unnamed, 1 slot), 0x1db7130 (unnamed, 2 slots) here.
     // +0x110 r:i64: Lua GameBase:SetPinRigidBody
-    uint8 _pad_00E8[0x38];
+    uint8 _pad_00F8[0x28];
 };
 static_assert(sizeof(GameBase) == 0x120, "GameBase size");
+static_assert(offsetof(GameBase, m_pTable00F0) == 0xF0, "GameBase::m_pTable00F0");
 
 }  // namespace sow

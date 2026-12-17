@@ -23,14 +23,25 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CClientKeyframer store 0x200cc28 (second, 3 slots) here.
+    uint8 _pad_0128[0x20];
+    void* m_pTable0148;                          // +0x148  derived  the class's second table (a second base's part)
+    //     The methods of CClientKeyframer store 0x200cc70 (second, 3 slots) here.
+    uint8 _pad_0150[0x20];
+    void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
+    //     The methods of CClientKeyframer store 0x200cc40 (unnamed, 3 slots) here.
     // +0x238 r:i64: Lua CClientKeyframer:SetEnabled
     // +0x240 r:i64: Lua CClientKeyframer:SetEnabled
     // +0x26C w:f32: Lua CClientKeyframer:SetTargetOffset
     // +0x270 w:f32: Lua CClientKeyframer:SetTargetOffset
     // +0x274 w:f32: Lua CClientKeyframer:SetTargetOffset
     // +0x2B8 ptr/r:i64: Lua CClientKeyframer:SetEnabled
-    uint8 _pad_0120[0x1D8];
+    uint8 _pad_0178[0x180];
 };
 static_assert(sizeof(CClientKeyframer) == 0x2F8, "CClientKeyframer size");
+static_assert(offsetof(CClientKeyframer, m_pTable0120) == 0x120, "CClientKeyframer::m_pTable0120");
+static_assert(offsetof(CClientKeyframer, m_pTable0148) == 0x148, "CClientKeyframer::m_pTable0148");
+static_assert(offsetof(CClientKeyframer, m_pTable0170) == 0x170, "CClientKeyframer::m_pTable0170");
 
 }  // namespace sow

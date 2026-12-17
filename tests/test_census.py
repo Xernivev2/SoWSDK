@@ -17,6 +17,7 @@ F1, F2, F3, F4, F5, F7 = 0x1000, 0x1010, 0x1030, 0x1050, 0x1060, 0x1080
 F6 = 0x2000
 T1, T2, T3, T4, T5, T6, T7 = 0x3010, 0x3030, 0x3050, 0x3070, 0x3090, 0x30B0, 0x30D0
 COL, COL0, TD = 0x3100, 0x3120, 0x3200
+JUMPS = 0x11C0                                      # a jump table's entry in code: no class's table
 
 
 def lea_rax(at, t):
@@ -41,6 +42,7 @@ class _PE:
         self.code = bytearray(b"\xcc" * 0x200)
         for at, b in CODE_PARTS.items():
             self.code[at - CODE:at - CODE + len(b)] = b
+        self.code[JUMPS - CODE:JUMPS - CODE + 8] = (BASE + F1).to_bytes(8, "little")   # a code address in code
         self.nofn = bytearray(b"\xcc" * 0x100)
         b = lea_rax(F6, T6) + H("488901" "c3")
         self.nofn[:len(b)] = b
@@ -107,6 +109,15 @@ def test_the_tables_code_stores():
     assert Census(pe, classdef_tables=[T2]).counts() == {"classdef": 1, "rtti": 1, "unnamed": 1}
 
 
+def test_how_many_functions_a_table_holds():
+    """slot_count: a table in data holds its code addresses up to the next one code loads (T4,
+    stored only at an offset, is a second table: no code stores it at [x + 0]); code holds none,
+    even where its bytes read as a code address (a jump table's entry), and nor does an address
+    outside the image."""
+    c = Census(_PE())
+    assert (c.slot_count(T1), c.slot_count(T4), c.slot_count(JUMPS), c.slot_count(0x9000)) == (2, 1, 0, 0)
+
+
 def _census(build):
     from sdkgen.builds import find_exe
     from sdkgen.pe import PEImage
@@ -119,9 +130,9 @@ def _census(build):
 def test_the_census_of_both_exes(gog_table, steam_table):
     """Measured 2026-12-16: every ClassDef table is one the code stores, on both builds; the rest
     differ where the builds' code does (Steam's online layer and the functions its DRM wrapper
-    moved; GOG's crash and assert managers)."""
+    moved; GOG's crash and assert managers). 436 ClassDef tables since item 3.2 read the last two."""
     steam, cd_s = _census("steam-1.21")
     gog, cd_g = _census("gog-1.21")
     assert set(cd_s) <= set(steam.tables) and set(cd_g) <= set(gog.tables)
-    assert steam.counts() == {"classdef": 434, "rtti": 1186, "unnamed": 3893}
-    assert gog.counts() == {"classdef": 434, "rtti": 1105, "unnamed": 3732}
+    assert steam.counts() == {"classdef": 436, "rtti": 1186, "unnamed": 3891}
+    assert gog.counts() == {"classdef": 436, "rtti": 1105, "unnamed": 3730}

@@ -23,6 +23,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
 
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of WorldPerspectivePuzzle store 0x200d028 (unnamed, 3 slots) here.
     // +0x138 w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
     // +0x140 r:i64/w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
     // +0x3D0 r:i64: Lua WorldPerspectivePuzzle:StartPuzzle
@@ -31,8 +33,9 @@ public:
     // +0x400 w:f32: Lua WorldPerspectivePuzzle:StartPuzzle
     // +0x404 r:i8/w:i8: Lua WorldPerspectivePuzzle:StartPuzzle
     // +0x405 r:i8: Lua WorldPerspectivePuzzle:IsSolved
-    uint8 _pad_0120[0x2E8];
+    uint8 _pad_0128[0x2E0];
 };
 static_assert(sizeof(WorldPerspectivePuzzle) == 0x408, "WorldPerspectivePuzzle size");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pTable0120) == 0x120, "WorldPerspectivePuzzle::m_pTable0120");
 
 }  // namespace sow

@@ -23,18 +23,26 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of Quest store 0x1db7508 (unnamed, 5 slots), 0x1f9dfb8 (unnamed, 5 slots) here.
     // +0x128 r:i32: Lua Quest:Activate, Quest:DecrementObjective, Quest:EndChallenge, Quest:FailQuestSilent (+6 more)
     // +0x12C r:i32: Lua Quest:Activate, Quest:DecrementObjective, Quest:EndChallenge, Quest:FailQuestSilent (+6 more)
+    uint8 _pad_0128[0x38];
+    void* m_pTable0160;                          // +0x160  derived  the table of an object built in place here
+    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2f0 (unnamed, 2 slots) here.
     // +0x180 r:i64: Lua Quest:ScriptLaunchQuest
     // +0x190 ptr/r:i64: Lua Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:EndChallenge, Quest:GetObjectivePicker, Quest:GetObjectivePickerCount (+2 more)
     // +0x198 r:i64: Lua Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:EndChallenge, Quest:GetObjectivePicker, Quest:GetObjectivePickerCount (+2 more)
     // +0x1C8 ptr/r:i64: Lua Quest:ApplyFactionEvent, Quest:CalcJobsAssignedFromGroup, Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:GetFactionMemberCombatTree (+19 more)
+    uint8 _pad_0168[0x88];
+    void* m_pTable01F0;                          // +0x1F0  derived  the table of an object built in place here
+    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db4ff0 (unnamed, 2 slots) here.
     // +0x210 ptr/r:i64: Lua Quest:ApplyFactionEvent, Quest:GetIsSimEventRecordOnSimEventList, Quest:GetRewardForJob, Quest:GetSimEventRecord (+3 more)
     // +0x218 ptr/r:i64: Lua Quest:SetSimEventResultType, Quest:SimulateSimEvent
     // +0x228 r:i64: Lua Quest:ReleaseCommandSet
     // +0x240 r:i64: Lua Quest:RemoveQuestItem
     // +0x250 r:i64/w:i64: Lua Quest:StartSlowMo, Quest:StopSlowMo
-    uint8 _pad_0120[0x138];
+    uint8 _pad_01F8[0x60];
     uint64 m_nQuestRecord;                       // +0x258  derived
     //     Lua Quest:GetQuestRecord: this field is the method's only effect on self.
     uint64 m_nQuestOverride;                     // +0x260  derived
@@ -55,24 +63,31 @@ public:
     // +0x2D8 r:i32/w:i32: Lua Quest:EndChallenge, Quest:StartChallenge
     // +0x2DC r:i32/w:i32: Lua Quest:EndChallenge, Quest:StartChallenge
     // +0x438 r:i64/w:i64: Lua Quest:ClearFailObject, Quest:SetFailObject, Quest:SetFailObjectWithFakeObjective
+    uint8 _pad_02A0[0x1A8];
+    void* m_pTable0448;                          // +0x448  derived  the table of an object built in place here
+    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
     // +0x487 r:i8/w:i8: Lua Quest:SetSimEventResultType
     // +0x489 r:i8/w:i8: Lua Quest:SetAllowWarchiefReplay
     // +0x48A w:i8: Lua Quest:Activate
     // +0x48B w:i8: Lua Quest:FailQuestSilent
     // +0x48F r:i8/w:i8: Lua Quest:SetCanAwardPower
     // +0x490 r:i8/w:i8: Lua Quest:SetCanAwardItems
-    uint8 _pad_02A0[0x1F1];
+    uint8 _pad_0450[0x41];
     uint8 m_nClearSimEventOnCleanup;             // +0x491  derived
     //     Lua Quest:SetClearSimEventOnCleanup: this field is the method's only effect on self.
     uint8 _pad_0492[0x6];
 };
 static_assert(sizeof(Quest) == 0x498, "Quest size");
+static_assert(offsetof(Quest, m_pTable0120) == 0x120, "Quest::m_pTable0120");
+static_assert(offsetof(Quest, m_pTable0160) == 0x160, "Quest::m_pTable0160");
+static_assert(offsetof(Quest, m_pTable01F0) == 0x1F0, "Quest::m_pTable01F0");
 static_assert(offsetof(Quest, m_nQuestRecord) == 0x258, "Quest::m_nQuestRecord");
 static_assert(offsetof(Quest, m_nQuestOverride) == 0x260, "Quest::m_nQuestOverride");
 static_assert(offsetof(Quest, m_nAreaRecord) == 0x268, "Quest::m_nAreaRecord");
 static_assert(offsetof(Quest, m_nFailureReason) == 0x288, "Quest::m_nFailureReason");
 static_assert(offsetof(Quest, m_nDistanceFailureReason) == 0x290, "Quest::m_nDistanceFailureReason");
 static_assert(offsetof(Quest, m_nPlayerDeathFailureReason) == 0x298, "Quest::m_nPlayerDeathFailureReason");
+static_assert(offsetof(Quest, m_pTable0448) == 0x448, "Quest::m_pTable0448");
 static_assert(offsetof(Quest, m_nClearSimEventOnCleanup) == 0x491, "Quest::m_nClearSimEventOnCleanup");
 
 }  // namespace sow

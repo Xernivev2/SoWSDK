@@ -22,8 +22,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    uint8 _pad_0120[0x20];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CinematicVertexAnim store 0x200d838 (second, 7 slots) here.
+    uint8 _pad_0128[0x18];
 };
 static_assert(sizeof(CinematicVertexAnim) == 0x140, "CinematicVertexAnim size");
+static_assert(offsetof(CinematicVertexAnim, m_pTable0120) == 0x120, "CinematicVertexAnim::m_pTable0120");
 
 }  // namespace sow

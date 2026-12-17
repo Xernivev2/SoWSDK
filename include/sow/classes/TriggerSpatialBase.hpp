@@ -43,7 +43,12 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_02D();
     SOW_UNKNOWN_SLOT virtual void Unk_02E();
 
-    uint8 _pad_0120[0x80];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of TriggerSpatialBase, TriggerSpatialDims, TriggerSpatialShape store 0x1dc1218 (second, 2 slots), 0x1dc1650 (second, 2 slots), 0x1fad998 (second, 2 slots) here.
+    uint8 _pad_0128[0x50];
+    void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
+    //     The methods of TriggerSpatialBase store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
+    uint8 _pad_0180[0x20];
     float m_fTriggeringObjectX;                  // +0x1A0  derived
     //     Lua TriggerSpatialBase:GetTriggeringObjectX: this field is the method's only effect on self.
     float m_fTriggeringObjectY;                  // +0x1A4  derived
@@ -53,6 +58,8 @@ public:
     uint8 _pad_01AC[0x2C];
 };
 static_assert(sizeof(TriggerSpatialBase) == 0x1D8, "TriggerSpatialBase size");
+static_assert(offsetof(TriggerSpatialBase, m_pTable0120) == 0x120, "TriggerSpatialBase::m_pTable0120");
+static_assert(offsetof(TriggerSpatialBase, m_pTable0178) == 0x178, "TriggerSpatialBase::m_pTable0178");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectX) == 0x1A0, "TriggerSpatialBase::m_fTriggeringObjectX");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectY) == 0x1A4, "TriggerSpatialBase::m_fTriggeringObjectY");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectZ) == 0x1A8, "TriggerSpatialBase::m_fTriggeringObjectZ");

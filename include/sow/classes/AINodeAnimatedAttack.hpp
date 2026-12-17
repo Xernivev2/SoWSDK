@@ -33,8 +33,20 @@ public:
     SOW_UNKNOWN_SLOT void Unk_04C() override;  // slot 0x4C, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0xA0];
+    uint8 _pad_02B0[0x18];
+    void* m_pTable02C8;                          // +0x2C8  derived  the table of an object built in place here
+    //     The methods of AINodeAnimatedAttack store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_02D0[0x28];
+    void* m_pTable02F8;                          // +0x2F8  derived  the table of an object built in place here
+    //     The methods of AINodeAnimatedAttack store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_0300[0x28];
+    void* m_pTable0328;                          // +0x328  derived  the table of an object built in place here
+    //     The methods of AINodeAnimatedAttack store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_0330[0x20];
 };
 static_assert(sizeof(AINodeAnimatedAttack) == 0x350, "AINodeAnimatedAttack size");
+static_assert(offsetof(AINodeAnimatedAttack, m_pTable02C8) == 0x2C8, "AINodeAnimatedAttack::m_pTable02C8");
+static_assert(offsetof(AINodeAnimatedAttack, m_pTable02F8) == 0x2F8, "AINodeAnimatedAttack::m_pTable02F8");
+static_assert(offsetof(AINodeAnimatedAttack, m_pTable0328) == 0x328, "AINodeAnimatedAttack::m_pTable0328");
 
 }  // namespace sow

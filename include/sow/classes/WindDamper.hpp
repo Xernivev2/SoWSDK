@@ -20,8 +20,11 @@ public:
     // overrides: WindDamper's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_0120[0x50];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of WindDamper store 0x1fb0170 (second, 2 slots) here.
+    uint8 _pad_0128[0x48];
 };
 static_assert(sizeof(WindDamper) == 0x170, "WindDamper size");
+static_assert(offsetof(WindDamper, m_pTable0120) == 0x120, "WindDamper::m_pTable0120");
 
 }  // namespace sow

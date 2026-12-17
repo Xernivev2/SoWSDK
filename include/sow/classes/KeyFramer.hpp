@@ -23,6 +23,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of KeyFramer store 0x1faeb58 (second, 3 slots) here.
+    uint8 _pad_0128[0x20];
+    void* m_pTable0148;                          // +0x148  derived  the class's second table (a second base's part)
+    //     The methods of KeyFramer store 0x1faeb40 (second, 3 slots) here.
+    uint8 _pad_0150[0x20];
+    void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
+    //     The methods of KeyFramer store 0x1faeca0 (unnamed, 3 slots) here.
+    uint8 _pad_0178[0x20];
+    void* m_pTable0198;                          // +0x198  derived  the table of an object built in place here
+    //     The methods of KeyFramer store 0x1faecd0 (unnamed, 3 slots) here.
     // +0x260 r:i64: Lua KeyFramer:SetEnabled
     // +0x268 r:i64: Lua KeyFramer:SetEnabled
     // +0x294 w:f32: Lua KeyFramer:SetTargetOffset
@@ -32,8 +43,12 @@ public:
     // +0x2FC r:i8: Lua KeyFramer:GetForward
     // +0x300 r:i8: Lua KeyFramer:GetEnabled
     // +0x301 r:i8: Lua KeyFramer:GetPause
-    uint8 _pad_0120[0x1F8];
+    uint8 _pad_01A0[0x178];
 };
 static_assert(sizeof(KeyFramer) == 0x318, "KeyFramer size");
+static_assert(offsetof(KeyFramer, m_pTable0120) == 0x120, "KeyFramer::m_pTable0120");
+static_assert(offsetof(KeyFramer, m_pTable0148) == 0x148, "KeyFramer::m_pTable0148");
+static_assert(offsetof(KeyFramer, m_pTable0170) == 0x170, "KeyFramer::m_pTable0170");
+static_assert(offsetof(KeyFramer, m_pTable0198) == 0x198, "KeyFramer::m_pTable0198");
 
 }  // namespace sow

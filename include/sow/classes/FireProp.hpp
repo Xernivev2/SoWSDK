@@ -24,7 +24,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // +0x130 r:i64: Lua FireProp:ActivateFakeFire
+    uint8 _pad_0130[0x8];
+    void* m_pTable0138;                          // +0x138  derived  the table of an object built in place here
+    //     The methods of FireProp store 0x1dca868 (unnamed, 2 slots) here.
     // +0x158 r:i64: Lua FireProp:DeactivateFakeFire
+    uint8 _pad_0140[0x30];
+    void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
+    //     The methods of FireProp store 0x1dca858 (unnamed, 2 slots) here.
+    uint8 _pad_0178[0x20];
+    void* m_pTable0198;                          // +0x198  derived  the table of an object built in place here
+    //     The methods of FireProp store 0x1daa9d0 (unnamed, 2 slots) here.
     // +0x1B8 ptr/r:i64: Lua FireProp:ActivateFakeFire, FireProp:ClearRenderIDSetup, FireProp:DeactivateFakeFire, FireProp:SetRenderIDSetup
     // +0x1C8 ptr/r:i64: Lua FireProp:ActivateFakeFire
     // +0x1D0 r:i64: Lua FireProp:DeactivateFakeFire
@@ -37,8 +46,11 @@ public:
     // +0x23D r:i8/w:i8: Lua FireProp:ActivateFakeFire, FireProp:DeactivateFakeFire
     // +0x23E r:i8/w:i8: Lua FireProp:DeactivateFakeFire
     // +0x23F r:i8: Lua FireProp:ClearRenderIDSetup
-    uint8 _pad_0130[0x110];
+    uint8 _pad_01A0[0xA0];
 };
 static_assert(sizeof(FireProp) == 0x240, "FireProp size");
+static_assert(offsetof(FireProp, m_pTable0138) == 0x138, "FireProp::m_pTable0138");
+static_assert(offsetof(FireProp, m_pTable0170) == 0x170, "FireProp::m_pTable0170");
+static_assert(offsetof(FireProp, m_pTable0198) == 0x198, "FireProp::m_pTable0198");
 
 }  // namespace sow

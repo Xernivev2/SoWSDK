@@ -30,10 +30,14 @@ public:
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
     // +0x2E0 ptr/r:i64: Lua CClientCinematicModel:AttachCinemaArmor, CClientCinematicModel:AttachCinemaWeapon
+    uint8 _pad_0140[0x1B8];
+    void* m_pTable02F8;                          // +0x2F8  derived  the table of an object built in place here
+    //     The methods of CClientCinematicModel store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here.
     // +0x328 r:i64: Lua CClientCinematicModel:DetachCinemaWeapons
     // +0x350 r:i64: Lua CClientCinematicModel:ApplySeverAction
-    uint8 _pad_0140[0x220];
+    uint8 _pad_0300[0x60];
 };
 static_assert(sizeof(CClientCinematicModel) == 0x360, "CClientCinematicModel size");
+static_assert(offsetof(CClientCinematicModel, m_pTable02F8) == 0x2F8, "CClientCinematicModel::m_pTable02F8");
 
 }  // namespace sow

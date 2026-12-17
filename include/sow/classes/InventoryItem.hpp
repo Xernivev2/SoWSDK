@@ -24,8 +24,15 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();
 
-    uint8 _pad_0120[0xD8];
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of InventoryItem store 0x1daaa20 (unnamed, 1 slot), 0x1dab850 (unnamed, 2 slots) here.
+    uint8 _pad_0128[0x38];
+    void* m_pTable0160;                          // +0x160  derived  the table of an object built in place here
+    //     The methods of InventoryItem store 0x1daaa20 (unnamed, 1 slot), 0x1db1f58 (unnamed, 2 slots) here.
+    uint8 _pad_0168[0x90];
 };
 static_assert(sizeof(InventoryItem) == 0x1F8, "InventoryItem size");
+static_assert(offsetof(InventoryItem, m_pTable0120) == 0x120, "InventoryItem::m_pTable0120");
+static_assert(offsetof(InventoryItem, m_pTable0160) == 0x160, "InventoryItem::m_pTable0160");
 
 }  // namespace sow

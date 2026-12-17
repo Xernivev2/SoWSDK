@@ -29,8 +29,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_04E() override;  // slot 0x4E, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_0240[0x38];
+    uint8 _pad_0240[0x8];
+    void* m_pTable0248;                          // +0x248  derived  the table of an object built in place here
+    //     The methods of AINodeGoto store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_0250[0x28];
 };
 static_assert(sizeof(AINodeGoto) == 0x278, "AINodeGoto size");
+static_assert(offsetof(AINodeGoto, m_pTable0248) == 0x248, "AINodeGoto::m_pTable0248");
 
 }  // namespace sow

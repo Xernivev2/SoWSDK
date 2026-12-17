@@ -138,6 +138,8 @@ class VTableReader:
         self.md = Cs(CS_ARCH_X86, CS_MODE_64)
         self.md.detail = True
         self._lea_targets: Optional[Set[int]] = None
+        self._dtors: Dict[int, bool] = {}
+        self._dtor_reader = None
 
     # -- disassembly ----------------------------------------------------
     def _linear(self, rva: int):
@@ -193,6 +195,12 @@ class VTableReader:
                     else:
                         lea.pop(dst, None)
                     continue
+            if m.startswith("j") and m != "jmp" and ops and ops[0].type == X86_OP_IMM and "rcx" in this:
+                # a branch taken with this in rcx goes on with it, like a jump: MSVC's null-checking
+                # thunk at a ClassDef constructor (`test rcx, rcx; jne ctor; ret`: CAnimatedExtra's
+                # and GameModeChangeTrigger's), whose linear read ends at the ret
+                calls.append(ops[0].imm - base)
+                continue
             if m in ("call", "jmp"):
                 if ops and ops[0].type == X86_OP_IMM and "rcx" in this:
                     calls.append(ops[0].imm - base)
@@ -264,6 +272,12 @@ class VTableReader:
         return out
 
     def walk(self, vt_rva: int, stops: Iterable[int]) -> Tuple[List[int], str]:
+        """The table's slots, up to where another begins: an address code loads (`stops`), an
+        entry that is no code, or a scalar deleting destructor past slot 0. Every class's table
+        holds its own in slot 0 and only there (436 of 436 tables on each build), so one further on
+        starts the next table (Steam's GameModeChangeTrigger runs into a 40-byte class's table no
+        visible code loads; CGridVisualization and WorldUIZoneMap, on both builds, into an 8-byte
+        one's)."""
         stops = stops if isinstance(stops, (set, frozenset)) else set(stops)
         slots: List[int] = []
         for i in range(MAX_SLOTS):
@@ -273,8 +287,19 @@ class VTableReader:
             tgt = self.pe.ptr_rva(at)
             if tgt is None or not self.pe.is_exec(tgt):
                 return slots, "non_code"
+            if i and self._deleting(tgt):
+                return slots, "next_destructor"
             slots.append(tgt)
         return slots, "cap"
+
+    def _deleting(self, fn: int) -> bool:
+        """fn is a scalar deleting destructor (destructor.DestructorReader's shape)."""
+        if fn not in self._dtors:
+            if self._dtor_reader is None:
+                from .destructor import DestructorReader   # it reads with this module's helpers
+                self._dtor_reader = DestructorReader(self.pe)
+            self._dtors[fn] = self._dtor_reader.read(fn) is not None
+        return self._dtors[fn]
 
 
 def read_vtables(table: ClassTable) -> Dict[str, VTable]:

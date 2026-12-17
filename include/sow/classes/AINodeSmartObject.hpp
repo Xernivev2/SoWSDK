@@ -33,8 +33,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04B() override;  // slot 0x4B, declared on AINodeUsableAbstract
 
-    uint8 _pad_0240[0x70];
+    uint8 _pad_0240[0x18];
+    void* m_pTable0258;                          // +0x258  derived  the table of an object built in place here
+    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 13 more store 0x1daaa00 (unnamed, 2 slots) here.
+    uint8 _pad_0260[0x28];
+    void* m_pTable0288;                          // +0x288  derived  the table of an object built in place here
+    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 13 more store 0x1db0718 (unnamed, 2 slots) here.
+    uint8 _pad_0290[0x20];
 };
 static_assert(sizeof(AINodeSmartObject) == 0x2B0, "AINodeSmartObject size");
+static_assert(offsetof(AINodeSmartObject, m_pTable0258) == 0x258, "AINodeSmartObject::m_pTable0258");
+static_assert(offsetof(AINodeSmartObject, m_pTable0288) == 0x288, "AINodeSmartObject::m_pTable0288");
 
 }  // namespace sow

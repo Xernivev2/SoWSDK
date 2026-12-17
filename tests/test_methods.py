@@ -98,6 +98,7 @@ HX = bytes.fromhex
 M, CT, FAB, P, S, X, ALLOC, LF, N = 0x1000, 0x1100, 0x1140, 0x1180, 0x11C0, 0x1200, 0x1240, 0x1280, 0x12C0
 TABLE = 0x3000                                      # TC's table, in data
 DATA = 0x3400                                       # an address in data that is no table
+SECOND = 0x3500                                     # a table no census holds (a second table)
 
 
 def rel(op, at, target):
@@ -124,19 +125,25 @@ def _code():
         LF: rel(HX("e8"), LF, ALLOC) + rel(HX("488d0d"), LF + 5, TABLE) + HX("488908" "c3"),
         # a method of T1 that builds a TC in place at this + 0x60: lea rax, [rip + TC];
         # mov [rcx + 0x60], rax; lea rax, [rip + DATA]; mov [rcx + 0x68], rax; lea rax, [rip + TC];
-        # mov [rdx + 0x70], rax; ret
+        # mov [rdx + 0x70], rax; through the object's own address, a TC at +0x80:
+        # lea r8, [rcx + 0x80]; lea rax, [rip + TC]; mov [r8], rax; a second table at +0x90:
+        # mov r9, rcx; add r9, 0x90; lea rax, [rip + SECOND]; mov [r9], rax; a TC further inside, at
+        # +0xA0: lea r10, [r8 + 0x20]; lea rax, [rip + TC]; mov [r10], rax; ret
         N: rel(HX("488d05"), N, TC) + HX("48894160") + rel(HX("488d05"), N + 0xB, DATA) + HX("48894168")
-        + rel(HX("488d05"), N + 0x16, TC) + HX("48894270" "c3"),
+        + rel(HX("488d05"), N + 0x16, TC) + HX("48894270") + HX("4c8d8180000000")
+        + rel(HX("488d05"), N + 0x28, TC) + HX("498900" "4989c9" "4981c190000000")
+        + rel(HX("488d05"), N + 0x3C, SECOND) + HX("498901" "4d8d5020")
+        + rel(HX("488d05"), N + 0x4A, TC) + HX("498902" "c3"),
     }
 
 
 class _PE:
     image_base = BASE
     ROWS = [(M, M + 0x28, M), (FAB, FAB + 0x1D, FAB), (P, P + 1, P), (S, S + 1, S), (X, X + 8, X),
-            (ALLOC, ALLOC + 1, ALLOC), (N, N + 0x22, N)]   # CT and LF have no row: leaf code
+            (ALLOC, ALLOC + 1, ALLOC), (N, N + 0x55, N)]   # CT and LF have no row: leaf code
 
     def __init__(self):
-        self.code = bytearray(b"\xcc" * 0x300)
+        self.code = bytearray(b"\xcc" * 0x400)
         for at, body in _code().items():
             self.code[at - 0x1000:at - 0x1000 + len(body)] = body
         self.sections = [types.SimpleNamespace(rva=0x1000, vsize=len(self.code), raw_size=len(self.code),
@@ -175,7 +182,7 @@ def code():
                     f"0x1008 call {BASE + CT:#x}", "0x100d mov rcx, qword ptr [rbx + 0x20]",
                     f"0x1011 call {BASE + P:#x}", "0x1016 mov rcx, rbx", f"0x1019 call {BASE + S:#x}",
                     "0x101e lea ecx, [rbx + 0x50]", f"0x1021 call {BASE + X:#x}", "0x1026 pop rbx", "0x1027 ret"]
-    return Methods(reader, FlowGraph(reader), go, tables), go
+    return Methods(reader, FlowGraph(reader), go, tables, lambda a: 3 if a == SECOND else 0), go
 
 
 def test_what_a_method_hands_its_calls(code):
@@ -202,15 +209,22 @@ def test_a_function_storing_a_table_at_its_this_builds_it(code):
 
 
 def test_a_table_stored_inside_this_builds_an_object_there(code):
-    """N, a method of T1, stores TC's table at this + 0x60: a TC is built in place there. An
-    address that is no table (+0x68) and a table stored into another object (rdx) say nothing."""
+    """N, a method of T1, stores TC's table at this + 0x60: a TC is built in place there; so it is
+    at +0x80, stored through the object's own address (an inlined constructor's way), and at
+    +0xA0, through an address further inside; at +0x90 (an address made with add) it stores a
+    table no census holds, a second table. An address that is no table (+0x68) and a table stored
+    into another object (rdx) say nothing."""
     from sdkgen.methods import tables_json
     m, _go = code
     found = m.table_stores([T1])
-    assert found == {(T1, 0x60): {TC}}
-    assert tables_json(found, m.tables, {T1: "Owner"}) == [
-        {"class": "Owner", "offset": "0x60", "status": "MEASURED",
-         "tables": [{"table": "0x3300", "kind": "unnamed", "slots": 1}]}]
+    assert found == {(T1, 0x60): {TC}, (T1, 0x80): {TC}, (T1, 0x90): {SECOND}, (T1, 0xA0): {TC}}
+    unnamed = [{"table": "0x3300", "kind": "unnamed", "slots": 1}]
+    assert tables_json(found, m.tables, {T1: "Owner"}, m.slot_count) == [
+        {"class": "Owner", "offset": "0x60", "status": "MEASURED", "tables": unnamed},
+        {"class": "Owner", "offset": "0x80", "status": "MEASURED", "tables": unnamed},
+        {"class": "Owner", "offset": "0x90", "status": "MEASURED",
+         "tables": [{"table": "0x3500", "kind": "second", "slots": 3}]},
+        {"class": "Owner", "offset": "0xa0", "status": "MEASURED", "tables": unnamed}]
 
 
 def test_what_the_handlers_hand_on():
@@ -271,14 +285,14 @@ def test_the_members_in_the_data():
             for b in ("steam-1.21", "gog-1.21")}
     got = {b: d["members"] for b, d in data.items()}
     assert {b: (m["functions_owned"], m["read"], m["read_all"]) for b, m in got.items()} == {
-        "steam-1.21": (36648, 36648, True), "gog-1.21": (35837, 35837, True)}
+        "steam-1.21": (35889, 35889, True), "gog-1.21": (35120, 35120, True)}
     for m in got.values():
         rows = m["rows"]
         one = [r for r in rows if "holds" in r]
-        assert (len(rows), len(one)) == (396, 204)
+        assert (len(rows), len(one)) == (409, 207)
         assert collections.Counter((r["how"], r["holds"]["kind"], r["built"]) for r in one) == {
             ("member", "classdef", False): 12, ("member", "unnamed", False): 39,
-            ("inner", "unnamed", True): 130, ("inner", "unnamed", False): 23}
+            ("inner", "unnamed", True): 134, ("inner", "unnamed", False): 22}
         named = {(r["class"], r["offset"]): r["holds"]["class"] for r in one if r["holds"]["kind"] == "classdef"}
         assert {k: named[k] for k in [("WorldCameraFocusPoint", "0x120"), ("CombatProjectile", "0x298"),
                                       ("MapMarker", "0x148"), ("NPC", "0x20b0")]} == {
@@ -286,7 +300,9 @@ def test_the_members_in_the_data():
             ("MapMarker", "0x148"): "NavMarker", ("NPC", "0x20b0"): "Quest"}
     for b, d in data.items():                       # step 3: what the code shows directly
         m = d["members"]
-        assert (len(m["built_in_place"]), sum(1 for r in m["built_in_place"] if len(r["tables"]) == 1)) == (213, 11)
+        bip = m["built_in_place"]
+        assert (len(bip), sum(1 for r in bip if len(r["tables"]) == 1)) == (367, 145)
+        assert sum(1 for r in bip if all(t["kind"] == "second" for t in r["tables"])) == 57   # second tables
         assert (len(m["globals"]), sum(1 for r in m["globals"] if "holds" in r)) == (6, 1)
         assert (sum(len(r["handed"]) for r in d["bindings"]), sum(1 for r in d["bindings"] if r["handed"])) == (129, 104)
     assert compare_arguments({"arguments": data["steam-1.21"]}, {"arguments": data["gog-1.21"]})["members_agree"]

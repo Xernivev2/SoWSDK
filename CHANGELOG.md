@@ -303,6 +303,27 @@ Checks and tooling:
   in the roadmap is corrected (GetHealth calls `0x17DC5E8` with its self, not with `+0x26A8`).
   `CLAUDE.md` records the census and ownership facts, and the roadmap three traps met on the way.
   8 new mutants: 485 in all.
+- Items 3.1 and 3.2: every concrete class has its table, and the tables classes store inside their
+  objects are declared.
+  - CAnimatedExtra and GameModeChangeTrigger have their tables: their ClassDef records name a
+    null-checking thunk (`test rcx, rcx; jne ctor; ret`), which the table reader now follows. All
+    433 concrete classes have one on both builds; their headers declare their overrides.
+  - A table walk ends at a scalar deleting destructor past slot 0 (each table holds its own in slot
+    0 alone): GameModeChangeTrigger read 37 slots on Steam and 35 on GOG, CGridVisualization and
+    WorldUIZoneMap 43 on both, the last 8 an 8-byte class's. Breaking: CGridVisualization and
+    WorldUIZoneMap no longer declare `Unk_023` to `Unk_02A`, slots they do not have (413 slots
+    declared, 429 before).
+  - The tables a class's methods store inside its objects are read through the object's own
+    address too (an inlined constructor's way): 310 places hold an object built in place, 57 a
+    class's second table. Each place is a member `void* m_pTable<offset>` on the class that owns
+    those bytes, MEASURED, with its tables as evidence (168 members; `derived.md` lists them).
+  - The census follows the shorter tables, and ownership with it: 35,889 functions owned on Steam,
+    35,120 on GOG.
+  - Measured, in the roadmap: item 1.6's evidence names no slot beyond the 56 (more names come
+    confirmed in game, through the facts intake), and item 3.4's step 4 (a member's class is
+    MEASURED where an object is built in place or a factory's result is stored; the rest needs a
+    type propagation).
+  10 new mutants: 495 in all.
 
 ## 0.1.0 (2026-12-14)
 

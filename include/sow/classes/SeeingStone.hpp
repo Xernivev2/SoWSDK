@@ -23,15 +23,19 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled
+    uint8 _pad_0120[0x98];
+    void* m_pTable01B8;                          // +0x1B8  derived  the table of an object built in place here
+    //     The methods of SeeingStone store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x1D8 r:i64: Lua SeeingStone:SetEnabled
     // +0x211 r:i8: Lua SeeingStone:IsPlayerOwned
-    uint8 _pad_0120[0xF2];
+    uint8 _pad_01C0[0x52];
     uint8 m_bCanExit;                            // +0x212  derived
     //     Lua SeeingStone:SetCanExit: this field is the method's only effect on self.
     // +0x214 r:i8/w:i8: Lua SeeingStone:GetEnabled, SeeingStone:SetEnabled
     uint8 _pad_0213[0x5];
 };
 static_assert(sizeof(SeeingStone) == 0x218, "SeeingStone size");
+static_assert(offsetof(SeeingStone, m_pTable01B8) == 0x1B8, "SeeingStone::m_pTable01B8");
 static_assert(offsetof(SeeingStone, m_bCanExit) == 0x212, "SeeingStone::m_bCanExit");
 
 }  // namespace sow

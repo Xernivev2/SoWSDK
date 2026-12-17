@@ -22,14 +22,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of WorldPuzzleDoor store 0x1f78a88 (second, 43 slots) here.
     // +0x150 w:i64: Lua WorldPuzzleDoor:StartPuzzle
     // +0x158 r:i64/w:i64: Lua WorldPuzzleDoor:StartPuzzle
     // +0x188 r:i8: Lua WorldPuzzleDoor:EndPuzzle
     // +0x18A r:i8/w:i8: Lua WorldPuzzleDoor:EndPuzzle
     // +0x190 r:i64: Lua WorldPuzzleDoor:EndPuzzle, WorldPuzzleDoor:StartPuzzle
     // +0x1B8 r:i64: Lua WorldPuzzleDoor:EndPuzzle, WorldPuzzleDoor:StartPuzzle
-    uint8 _pad_0120[0xA0];
+    uint8 _pad_0128[0x98];
 };
 static_assert(sizeof(WorldPuzzleDoor) == 0x1C0, "WorldPuzzleDoor size");
+static_assert(offsetof(WorldPuzzleDoor, m_pTable0120) == 0x120, "WorldPuzzleDoor::m_pTable0120");
 
 }  // namespace sow

@@ -34,8 +34,16 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_02B();
     SOW_UNKNOWN_SLOT virtual void Unk_02C();
 
-    uint8 _pad_0130[0x68];
+    uint8 _pad_0130[0x10];
+    void* m_pTable0140;                          // +0x140  derived  the table of an object built in place here
+    //     The methods of AtmosphereLinear store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here.
+    uint8 _pad_0148[0x20];
+    void* m_pTable0168;                          // +0x168  derived  the table of an object built in place here
+    //     The methods of AtmosphereLinear store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here.
+    uint8 _pad_0170[0x28];
 };
 static_assert(sizeof(AtmosphereLinear) == 0x198, "AtmosphereLinear size");
+static_assert(offsetof(AtmosphereLinear, m_pTable0140) == 0x140, "AtmosphereLinear::m_pTable0140");
+static_assert(offsetof(AtmosphereLinear, m_pTable0168) == 0x168, "AtmosphereLinear::m_pTable0168");
 
 }  // namespace sow

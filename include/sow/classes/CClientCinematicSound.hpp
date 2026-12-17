@@ -23,8 +23,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    uint8 _pad_0140[0x40];
+    void* m_pTable0140;                          // +0x140  derived  the table of an object built in place here
+    //     The methods of CClientCinematicSound store 0x1dbbe48 (unnamed, 6 slots) here.
+    uint8 _pad_0148[0x38];
 };
 static_assert(sizeof(CClientCinematicSound) == 0x180, "CClientCinematicSound size");
+static_assert(offsetof(CClientCinematicSound, m_pTable0140) == 0x140, "CClientCinematicSound::m_pTable0140");
 
 }  // namespace sow

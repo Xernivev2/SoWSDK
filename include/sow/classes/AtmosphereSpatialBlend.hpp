@@ -34,8 +34,16 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_02B();
     SOW_UNKNOWN_SLOT virtual void Unk_02C();
 
-    uint8 _pad_0130[0x80];
+    uint8 _pad_0130[0x20];
+    void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
+    //     The methods of AtmosphereSpatialBlend store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here.
+    uint8 _pad_0158[0x20];
+    void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
+    //     The methods of AtmosphereSpatialBlend store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here.
+    uint8 _pad_0180[0x30];
 };
 static_assert(sizeof(AtmosphereSpatialBlend) == 0x1B0, "AtmosphereSpatialBlend size");
+static_assert(offsetof(AtmosphereSpatialBlend, m_pTable0150) == 0x150, "AtmosphereSpatialBlend::m_pTable0150");
+static_assert(offsetof(AtmosphereSpatialBlend, m_pTable0178) == 0x178, "AtmosphereSpatialBlend::m_pTable0178");
 
 }  // namespace sow

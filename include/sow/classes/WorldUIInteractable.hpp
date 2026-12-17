@@ -63,8 +63,16 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_049();
     SOW_UNKNOWN_SLOT virtual void Unk_04A();
 
-    uint8 _pad_0150[0x80];
+    uint8 _pad_0150[0x8];
+    void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
+    //     The methods of CWorldUICharacter, CWorldUICollectible, CWorldUIFactionMember and 10 more store 0x1dc0488 (unnamed, 2 slots) here.
+    uint8 _pad_0160[0x20];
+    void* m_pTable0180;                          // +0x180  derived  the table of an object built in place here
+    //     The methods of CWorldUICharacter, CWorldUICollectible, CWorldUIFactionMember and 10 more store 0x1dc0478 (unnamed, 2 slots) here.
+    uint8 _pad_0188[0x48];
 };
 static_assert(sizeof(WorldUIInteractable) == 0x1D0, "WorldUIInteractable size");
+static_assert(offsetof(WorldUIInteractable, m_pTable0158) == 0x158, "WorldUIInteractable::m_pTable0158");
+static_assert(offsetof(WorldUIInteractable, m_pTable0180) == 0x180, "WorldUIInteractable::m_pTable0180");
 
 }  // namespace sow

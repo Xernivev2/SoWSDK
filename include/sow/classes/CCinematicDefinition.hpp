@@ -17,8 +17,10 @@ protected:
     ~CCinematicDefinition() override;
 
 public:
-    uint8 _pad_0120[0x8];
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of CCinematicDefinition store 0x1fde950 (second, 7 slots) here.
 };
 static_assert(sizeof(CCinematicDefinition) == 0x128, "CCinematicDefinition size");
+static_assert(offsetof(CCinematicDefinition, m_pTable0120) == 0x120, "CCinematicDefinition::m_pTable0120");
 
 }  // namespace sow

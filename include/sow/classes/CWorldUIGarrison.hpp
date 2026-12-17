@@ -30,8 +30,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
 
-    uint8 _pad_01D0[0x70];
+    uint8 _pad_01D0[0x38];
+    void* m_pTable0208;                          // +0x208  derived  the table of an object built in place here
+    //     The methods of CWorldUIGarrison store 0x1daaa20 (unnamed, 1 slot), 0x1f79ee0 (unnamed, 2 slots) here.
+    uint8 _pad_0210[0x30];
 };
 static_assert(sizeof(CWorldUIGarrison) == 0x240, "CWorldUIGarrison size");
+static_assert(offsetof(CWorldUIGarrison, m_pTable0208) == 0x208, "CWorldUIGarrison::m_pTable0208");
 
 }  // namespace sow

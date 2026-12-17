@@ -8,19 +8,19 @@ goal, its method, what it produces and the measurable checks that close it.
 | Part | State |
 | --- | --- |
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
-| Virtual tables with slot counts | 431 of 433 concrete classes; 3 of the 10 abstract classes' tables, recovered from their descendants; a floor for 6 of the other 7; 429 slots declared, each on the class that introduces it, every class on its C++ base (items 3.3, 3.9) |
+| Virtual tables with slot counts | all 433 concrete classes (item 3.2); 3 of the 10 abstract classes' tables, recovered from their descendants; a floor for 6 of the other 7; 413 slots declared, each on the class that introduces it, every class on its C++ base (items 3.3, 3.9) |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,549 handlers determined, 0 off their declared results minus arguments; 1 never returns (items 1.2, 1.4) |
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
 | Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 1,115 of the 1,160 call results (by their uses, the function's other call sites in the exe, what the function returns, and what a callee they are handed to does with them; item 3.4 in progress) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
-| Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,058; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
-| Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
-| Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 434 ClassDef tables on both); 36,648 functions owned on Steam, 35,837 on GOG; 213 objects built in place inside ClassDef classes' objects (MEASURED); 51 member pointers and 153 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
+| Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,068; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
+| Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs); 168 table pointers (item 3.1) |
+| Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 438 passing (102 read the Steam exe and 13 the GOG exe, so CI skips them); 485 / 485 mutants killed |
+| Tests | 442 passing (104 read the Steam exe and 13 the GOG exe, so CI skips them); 495 / 495 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -785,6 +785,21 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
 - **Checks:** each rule with its own test and mutant; Steam / GOG agree on every name; the 1.1
   slot probe passes for every new name; the one-name-per-slot rule still holds along every
   inheritance line.
+- **Measured 2026-12-17 (Steam): the binary names no slot beyond the 56.**
+  - Lua methods: the 56 are every binding whose whole effect on self is one call through its
+    table. The 74 that make one direct call on self call non-virtual methods: none is a thin
+    wrapper around a slot (`mov rax, [rcx]; jmp [rax + k]`), none sits in self's own table (a
+    devirtualized call). The 37 that call one slot besides other effects hand it none of the
+    method's arguments and return none of its results: shared notification slots (slot 0x3 after
+    seven setters, 0x2A after three of LightBase's). The 12 calls through an argument's table are
+    the userdata payload's slot 1, no class's.
+  - Strings: 195 of the 2,011 slot functions reference a string; none is a function's name
+    (`Class::Method`): they name properties (`ShadowOpacity`, `ReachRadius`) and log formats.
+    BaseClass's 32 implementations are default stubs (return 0, 1 or false, or `ret`).
+  - So more names need evidence the binary does not hold as names: names confirmed in game and
+    contributed with their proof, through the facts intake the hand-named members use, each
+    re-checked against the exe for its class, slot and line (the method this item continues
+    with); names from the engine family's public SDK can point at what to confirm, as LEADs.
 
 **Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
 reason in `data/<build>/derived.md`, and the README status table says how many were proven. Both
@@ -839,7 +854,7 @@ hold since item 1.5; item 1.6 remains.
 
 ## Milestone 3: coverage (continuous; each item a minor release)
 
-### 3.1 Second tables (TODO)
+### 3.1 Second tables (DONE 2026-12-17)
 
 Objects with an embedded polymorphic part store a second table at `[this+off]` in their
 constructor. NPC and CPlayerObj load theirs right after the main table (`0x1FB3A90`, `0x1F96C68`).
@@ -847,10 +862,39 @@ LEAD to re-derive: GameBase's constructor `0x4DD214` stores `0x1DB7120` at +0xF0
 constructor's stores of table addresses at nonzero offsets; declare each embedded part as a member
 (its table pointer first). Checks: Steam / GOG agree; offsets inside the owning class.
 
-### 3.2 The two classes without a table (TODO)
+- **Done:** item 3.4's step 3 reads the tables every method of a ClassDef class stores inside its
+  object (`members.built_in_place` in `arguments.json`); this item widens the reading and declares
+  each place. A store is read at `[this + off]`, and through an address inside the object, which
+  is how an inlined member constructor writes (`lea rdx, [rcx + 0xF0]`, then `mov [rdx], rax`:
+  GameBase's `0x1DB7120`, the LEAD above, re-derived), an address made with `add` and one further
+  inside included. A table no code stores at `[x + 0]` (`census.slot_count`: it holds code
+  addresses) is the class's own second table ("second"). Measured on each build: 310 places hold
+  an object built in place (95 with one table, 215 with two), 57 places in 51 classes a second
+  table; the build comparison holds them alike.
+- **In the headers:** each place is a member `void* m_pTable<offset>`, MEASURED, on the class that
+  owns those bytes (a base's part is stored by its descendants' methods too), with the tables as
+  its evidence (`derived.md` lists them): 168 members. Curated and accessor members win an overlap;
+  one place no class on its line owns is refused and listed (a function BaseClass owns stores at
+  +0xF0, past BaseClass's 0xE8 bytes; why ownership reaches it is not yet read).
+
+### 3.2 The two classes without a table (DONE 2026-12-17)
 
 CAnimatedExtra and GameModeChangeTrigger: read their constructors, find why the store was not seen,
 and fix the reader or record the reason.
+
+- **Why:** their ClassDef records name a null-checking thunk, `test rcx, rcx; jne ctor; ret`,
+  whose linear read ends at the `ret`. A branch taken with `this` in rcx now goes on like a jump:
+  CAnimatedExtra's table is `0x1F77178`, GameModeChangeTrigger's `0x1FAC910` (GOG `0x1F86C90`,
+  `0x1FC4618`), each with a slot 0 that frees its class's size; no other class's table moves.
+  All 433 concrete classes have a table on both builds.
+- **Found on the way:** GameModeChangeTrigger's table read 37 slots on Steam and 35 on GOG: on Steam
+  no visible code loads the table after it, so the walk ran on into it. A table walk now also ends
+  at a scalar deleting destructor past slot 0 (every table holds its own in slot 0 alone). That
+  cut two more tables on both builds, CGridVisualization's and WorldUIZoneMap's, from 43 slots to
+  35: the 8 after GameBase's are an 8-byte class's table (its destructor frees 8 bytes), so their
+  headers no longer declare 8 slots each that they do not have (413 declared, 429 before). The
+  census's tables shorten alike (197 on Steam, 173 on GOG), so ownership spreads over fewer
+  functions that are not the classes' own: 35,889 owned on Steam, 35,120 on GOG.
 
 ### 3.3 Abstract class floors (DONE 2026-12-16, `c401419`)
 
@@ -875,8 +919,8 @@ store sequence in each child's constructor chain.
   AINodeUsableAbstract (84 slots, stored by its 18 descendants, `0x240` bytes), AINodeSmartObject
   (84, 15, `0x2B0`) and CinematicEffectBase (35, 2, `0x120`). For the other seven abstract
   classes no chain stores a table of theirs. Two stored tables belong to no ClassDef class. One is
-  stored before BaseClass's by 416 classes: BaseClass's own C++ base (LithTech's ILTBaseClass by
-  its place). The other (`0x1824CBD` on Steam) is stored by the 14 classes below
+  stored before BaseClass's by 416 classes (418 since item 3.2 read the last two tables):
+  BaseClass's own C++ base (LithTech's ILTBaseClass by its place). The other (`0x1824CBD` on Steam) is stored by the 14 classes below
   CClientCinematicGameBase, by CinematicFireStream and by CinematicMaterialController; its slot 0
   frees `0x140` bytes, the size of both CClientCinematicEditorBase and CClientCinematicGameBase,
   which have the same descendants, so it is not told which one's it is, if either's.
@@ -1006,7 +1050,22 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
        the bindings read now include those: 25 on each build (19 before).
   4. Use: a call through a member of known class reaches that slot's functions (implreturns,
      argflow), and calls through `this`'s table in a class's methods give each slot evidence from
-     its callers.
+     its callers. Measured 2026-12-17 (Steam), before building it:
+     - Of the 318 slot functions whose return implreturns does not decide, 131 stop at a call
+       through a pointer (in 70 functions); by the code before each such call, 28 of those go
+       through a member's table, 24 through another object's, 16 through this's (lost through a
+       copy the reader does not follow), the rest through registers no load explains. A member
+       of one candidate class is a LEAD (step 2), so what it decides is a LEAD too, and the
+       headers take only proven types.
+     - Of the 333 members a method stores a call's result into, 8 hold an object the called
+       function builds on fresh memory (a factory: MEASURED); for 303 what the callee returns is
+       not followed (getters and lookups, through further calls).
+     - So a member's class is MEASURED today where an object is built in place there (item 3.1)
+       and where a factory's result is stored; the rest comes from a type propagation over the
+       whole program, a fixpoint over two kinds of fact: each member's classes (what its stores
+       hold, what is called on it) and each function's returned class (what its returns hold, a
+       member read included). It is this item's remaining work; item 1.6 comes first by the
+       priorities above.
 - **Done so far (2026-12-16), each rule with a test and a mutant:**
   - A push is a use of what it pushes whether the handler returns that slot or a later pop or
     guard drops it: the 125 Serialize handlers push the object slot 13 of `0x26FF058` finds by
@@ -1120,7 +1179,11 @@ CONFIRMED on Steam and GOG; CI green; documentation complete.
   first put 142 field accesses outside their class.
 - **`r8d` / `r9d`** at the argument check are (arguments, results), not (minimum, maximum).
 - **Tables have no terminator.** A walk to the first non-code entry ran into the next table (NPC
-  read 156 slots, not 138). Stop at any address code loads with `lea`.
+  read 156 slots, not 138). Stop at any address code loads with `lea`, and at a scalar deleting
+  destructor past slot 0 (every table holds its own in slot 0 alone): a table some code loads
+  only where the reader cannot see it (Steam's DRM wrapper) still begins with one. Without that,
+  GameModeChangeTrigger read 37 slots on Steam and 35 on GOG, and CGridVisualization and
+  WorldUIZoneMap 43 on both, 8 of them an 8-byte class's.
 - **Abstract classes** have null constructor and destructor, so a shape scan misses them. Follow
   parent links.
 - **C++ overrides by name.** A repeated virtual name in a subclass overrides instead of adding a

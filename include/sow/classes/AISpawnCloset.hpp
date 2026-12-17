@@ -23,9 +23,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of AISpawnCloset store 0x1db7508 (unnamed, 5 slots), 0x1fb4f30 (second, 5 slots) here.
     // +0x1F8 w:i64: Lua AISpawnCloset:SetFortAssaultSide
-    uint8 _pad_0120[0x130];
+    uint8 _pad_0128[0x128];
 };
 static_assert(sizeof(AISpawnCloset) == 0x250, "AISpawnCloset size");
+static_assert(offsetof(AISpawnCloset, m_pTable0120) == 0x120, "AISpawnCloset::m_pTable0120");
 
 }  // namespace sow

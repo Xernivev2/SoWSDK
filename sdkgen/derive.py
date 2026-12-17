@@ -242,6 +242,47 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
     return doc, refused
 
 
+def table_members(classes: Dict[str, Dict], rows: List[Dict],
+                  has_vptr: Dict[str, bool]) -> Tuple[Dict, List[str]]:
+    """Members from the tables a class's methods store at this + offset (roadmap 3.1, from
+    arguments.json's `members.built_in_place`), as a facts document; and what was refused.
+
+    Each place holds a table pointer: the first qword of an object built in place there (a census
+    table: that object's class), or the class's own second table (one no code stores at [x + 0]:
+    the part of a second base). It is declared on the class that owns those bytes (a base's part
+    is stored by its descendants' methods too) as `m_pTable<offset>`, MEASURED: the code stores it.
+    """
+    places: Dict[Tuple[str, int], Dict] = {}
+    refused: List[str] = []
+    for r in rows:
+        off = int(r["offset"], 16)
+        if r["class"] not in classes:
+            refused.append(f"{r['class']}+{r['offset']}: no such class")
+            continue
+        owner = owner_of_field(classes, r["class"], off, has_vptr)
+        if owner is None:
+            refused.append(f"{r['class']}+{r['offset']}: no class on its line owns the offset")
+            continue
+        e = places.setdefault((owner, off), {"tables": {}, "by": set()})
+        for t in r["tables"]:
+            e["tables"][t["table"]] = t
+        e["by"].add(r["class"])
+    doc: Dict[str, Dict] = {"classes": {}}
+    for (owner, off), e in sorted(places.items()):
+        tabs = sorted(e["tables"].values(), key=lambda t: int(t["table"], 16))
+        second = all(t["kind"] == "second" for t in tabs)
+        what = ", ".join(f"{t['table']} ({t.get('class') or t.get('rtti') or t['kind']}, {t['slots']} "
+                         f"slot{'' if t['slots'] == 1 else 's'})" for t in tabs)
+        by = sorted(e["by"])
+        doc["classes"].setdefault(owner, {"members": []})["members"].append({
+            "offset": f"0x{off:X}", "name": f"m_pTable{off:04X}", "type": "ptr", "status": "MEASURED",
+            "note": "the class's second table (a second base's part)" if second else
+                    "the table of an object built in place here",
+            "evidence": f"The methods of {', '.join(by[:3])}{f' and {len(by) - 3} more' if len(by) > 3 else ''} "
+                        f"store {what} here."})
+    return doc, refused
+
+
 def field_evidence(classes: Dict[str, Dict], bindings: List[Dict],
                    has_vptr: Dict[str, bool]) -> Dict[str, Dict[int, Dict]]:
     """owner class -> offset -> {kinds, bindings}."""

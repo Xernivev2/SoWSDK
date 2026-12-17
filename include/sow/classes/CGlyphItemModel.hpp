@@ -24,8 +24,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
-    uint8 _pad_0120[0x4B0];
+    uint8 _pad_0120[0x470];
+    void* m_pTable0590;                          // +0x590  derived  the table of an object built in place here
+    //     The methods of CGlyphItemModel store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
+    uint8 _pad_0598[0x38];
 };
 static_assert(sizeof(CGlyphItemModel) == 0x5D0, "CGlyphItemModel size");
+static_assert(offsetof(CGlyphItemModel, m_pTable0590) == 0x590, "CGlyphItemModel::m_pTable0590");
 
 }  // namespace sow

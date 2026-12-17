@@ -24,8 +24,12 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();
 
-    uint8 _pad_0120[0x30];
+    uint8 _pad_0120[0x8];
+    void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
+    //     The methods of WorldMapNavMarker, WorldUIMapZoneInfoNode store 0x1daaa20 (unnamed, 1 slot), 0x1dc05d0 (unnamed, 2 slots) here.
+    uint8 _pad_0130[0x20];
 };
 static_assert(sizeof(WorldMapNavMarker) == 0x150, "WorldMapNavMarker size");
+static_assert(offsetof(WorldMapNavMarker, m_pTable0128) == 0x128, "WorldMapNavMarker::m_pTable0128");
 
 }  // namespace sow

@@ -26,8 +26,16 @@ public:
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of InventoryItemUI store 0x1dc00b8 (second, 43 slots) here.
     // +0x8E0 r:i64: Lua InventoryItemUI:Collect, InventoryItemUI:IsCollected, InventoryItemUI:Respawn, InventoryItemUI:SetLocationRevealed (+1 more)
+    uint8 _pad_0128[0x7D0];
+    void* m_pTable08F8;                          // +0x8F8  derived  the table of an object built in place here
+    //     The methods of InventoryItemUI store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x918 ptr/r:i64: Lua InventoryItemUI:Collect, InventoryItemUI:Respawn
+    uint8 _pad_0900[0x20];
+    void* m_pTable0920;                          // +0x920  derived  the table of an object built in place here
+    //     The methods of InventoryItemUI store 0x1daaa20 (unnamed, 1 slot), 0x1dc04a8 (unnamed, 2 slots) here.
     // +0x958 r:i64: Lua InventoryItemUI:Respawn
     // +0x960 r:i64/w:i64: Lua InventoryItemUI:SetOverrideNavMarker
     // +0x978 w:i64: Lua InventoryItemUI:Respawn
@@ -41,8 +49,11 @@ public:
     // +0x9B8 w:i8: Lua InventoryItemUI:Collect
     // +0x9B9 w:i8: Lua InventoryItemUI:Collect
     // +0x9BB r:i8/w:i8: Lua InventoryItemUI:GetLocationRevealed, InventoryItemUI:SetLocationRevealed
-    uint8 _pad_0120[0x8A0];
+    uint8 _pad_0928[0x98];
 };
 static_assert(sizeof(InventoryItemUI) == 0x9C0, "InventoryItemUI size");
+static_assert(offsetof(InventoryItemUI, m_pTable0120) == 0x120, "InventoryItemUI::m_pTable0120");
+static_assert(offsetof(InventoryItemUI, m_pTable08F8) == 0x8F8, "InventoryItemUI::m_pTable08F8");
+static_assert(offsetof(InventoryItemUI, m_pTable0920) == 0x920, "InventoryItemUI::m_pTable0920");
 
 }  // namespace sow

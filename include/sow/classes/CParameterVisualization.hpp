@@ -20,8 +20,12 @@ public:
     // overrides: CParameterVisualization's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_0120[0x68];
+    uint8 _pad_0120[0x38];
+    void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
+    //     The methods of CParameterVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1d00 (unnamed, 2 slots) here.
+    uint8 _pad_0160[0x28];
 };
 static_assert(sizeof(CParameterVisualization) == 0x188, "CParameterVisualization size");
+static_assert(offsetof(CParameterVisualization, m_pTable0158) == 0x158, "CParameterVisualization::m_pTable0158");
 
 }  // namespace sow

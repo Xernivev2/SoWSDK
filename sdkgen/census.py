@@ -100,6 +100,25 @@ class Census:
         self.pe = pe
         self.classdef = set(classdef_tables)
         self._tables: Optional[Dict[int, Dict]] = None
+        self._vt: Optional[VTableReader] = None
+        self._lea = None
+
+    def _reader(self):
+        if self._vt is None:
+            self._vt = VTableReader(self.pe)
+            self._lea = self._vt.lea_targets()
+        return self._vt, self._lea
+
+    def slot_count(self, addr: int) -> int:
+        """How many code addresses a table at `addr` holds (TABLE's walk): 0 where `addr` is code,
+        outside the image, or holds none. A table no code stores at [x + 0] is one a class only
+        stores at an offset: its second table (multiple inheritance, roadmap 3.1)."""
+        sec = self.pe.section_of(addr)
+        if sec is None or sec.executable:
+            return 0
+        vt, lea = self._reader()
+        slots, _end = vt.walk(addr, lea)
+        return len(slots)
 
     def rtti(self, table: int, names: Dict[int, str]) -> Optional[str]:
         """The RTTI name of the class whose table this is: the locator the qword before it points at."""
@@ -110,8 +129,7 @@ class Census:
     def tables(self) -> Dict[int, Dict]:
         """{table: {"slots": [functions], "stores": [lea sites], "kind": ..., "rtti": name or None}}."""
         if self._tables is None:
-            vt = VTableReader(self.pe)
-            lea = vt.lea_targets()
+            vt, lea = self._reader()
             names = rtti_names(self.pe)
             out: Dict[int, Dict] = {}
             for t, sites in stored_tables(self.pe, lea).items():

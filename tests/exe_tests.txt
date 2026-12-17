@@ -19,6 +19,8 @@ steam-1.21    tests/test_classdefs.py::test_unknown30_is_4_exactly_on_abstract_c
 steam-1.21    tests/test_vtables.py::test_known_tables
 steam-1.21    tests/test_vtables.py::test_characters_stop_at_their_second_table
 steam-1.21    tests/test_vtables.py::test_coverage
+steam-1.21    tests/test_vtables.py::test_a_constructor_thunk_is_followed
+steam-1.21    tests/test_vtables.py::test_a_table_ends_where_another_destructor_begins
 steam-1.21    tests/test_vtables.py::test_register_kept_across_call
 steam-1.21    tests/test_vtables.py::test_child_tables_never_shorter
 steam-1.21    tests/test_luahelpers.py::test_type_names_are_the_engines_own

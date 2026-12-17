@@ -25,14 +25,18 @@ public:
 
     // +0x120 r:i32: Lua StreamingStamp:UseAlternateStampGeom
     // +0x124 r:i32: Lua StreamingStamp:UseAlternateStampGeom
+    uint8 _pad_0120[0x8];
+    void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
+    //     The methods of StreamingStamp store 0x1daaa20 (unnamed, 1 slot), 0x1fa9cf0 (unnamed, 2 slots), 0x1fa9d40 (unnamed, 2 slots) here.
     // +0x148 ptr/r:i64: Lua StreamingStamp:UseAlternateStampGeom
     // +0x150 r:i8/w:i8: Lua StreamingStamp:UseAlternateStampGeom
     // +0x152 w:i16/w:i8: Lua StreamingStamp:UseAlternateStampGeom
     // +0x153 w:i8: Lua StreamingStamp:UseAlternateStampGeom
     // +0x168 r:i32: Lua StreamingStamp:UseAlternateStampGeom
     // +0x170 ptr/r:i64: Lua StreamingStamp:UseAlternateStampGeom
-    uint8 _pad_0120[0x88];
+    uint8 _pad_0130[0x78];
 };
 static_assert(sizeof(StreamingStamp) == 0x1A8, "StreamingStamp size");
+static_assert(offsetof(StreamingStamp, m_pTable0128) == 0x128, "StreamingStamp::m_pTable0128");
 
 }  // namespace sow

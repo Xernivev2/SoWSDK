@@ -65,8 +65,15 @@ public:
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on WorldUIInteractable
 
-    uint8 _pad_01D0[0x980];
+    void* m_pTable01D0;                          // +0x1D0  derived  the table of an object built in place here
+    //     The methods of CWorldUICharacter, CWorldUIFactionMember, CWorldUIMount and 2 more store 0x1dbce10 (second, 38 slots), 0x1f728a8 (second, 38 slots), 0x1f73138 (second, 38 slots), 0x1f73618 (second, 38 slots), 0x1f737e8 (unnamed, 38 slots) here.
+    uint8 _pad_01D8[0x400];
+    void* m_pTable05D8;                          // +0x5D8  derived  the class's second table (a second base's part)
+    //     The methods of CWorldUICharacter, CWorldUIFactionMember, CWorldUIMount and 2 more store 0x1dbccb8 (second, 43 slots), 0x1f729d8 (second, 43 slots), 0x1f72b30 (second, 43 slots), 0x1f73268 (second, 43 slots), 0x1f73918 (second, 43 slots) here.
+    uint8 _pad_05E0[0x570];
 };
 static_assert(sizeof(CWorldUICharacter) == 0xB50, "CWorldUICharacter size");
+static_assert(offsetof(CWorldUICharacter, m_pTable01D0) == 0x1D0, "CWorldUICharacter::m_pTable01D0");
+static_assert(offsetof(CWorldUICharacter, m_pTable05D8) == 0x5D8, "CWorldUICharacter::m_pTable05D8");
 
 }  // namespace sow

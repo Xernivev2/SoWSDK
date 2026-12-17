@@ -22,8 +22,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x250];
+    uint8 _pad_0120[0x1F8];
+    void* m_pTable0318;                          // +0x318  derived  the table of an object built in place here
+    //     The methods of PortraitLocation store 0x1daaa20 (unnamed, 1 slot), 0x1db4ef0 (unnamed, 2 slots) here.
+    uint8 _pad_0320[0x20];
+    void* m_pTable0340;                          // +0x340  derived  the table of an object built in place here
+    //     The methods of PortraitLocation store 0x1daaa20 (unnamed, 1 slot), 0x1dc0728 (unnamed, 2 slots) here.
+    uint8 _pad_0348[0x28];
 };
 static_assert(sizeof(PortraitLocation) == 0x370, "PortraitLocation size");
+static_assert(offsetof(PortraitLocation, m_pTable0318) == 0x318, "PortraitLocation::m_pTable0318");
+static_assert(offsetof(PortraitLocation, m_pTable0340) == 0x340, "PortraitLocation::m_pTable0340");
 
 }  // namespace sow

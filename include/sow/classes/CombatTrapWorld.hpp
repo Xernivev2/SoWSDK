@@ -21,8 +21,15 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x80];
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of CombatTrapWorld store 0x1db7508 (unnamed, 5 slots), 0x1dcc110 (second, 5 slots) here.
+    uint8 _pad_0128[0x8];
+    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
+    //     The methods of CombatTrapWorld store 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
+    uint8 _pad_0138[0x68];
 };
 static_assert(sizeof(CombatTrapWorld) == 0x1A0, "CombatTrapWorld size");
+static_assert(offsetof(CombatTrapWorld, m_pTable0120) == 0x120, "CombatTrapWorld::m_pTable0120");
+static_assert(offsetof(CombatTrapWorld, m_pTable0130) == 0x130, "CombatTrapWorld::m_pTable0130");
 
 }  // namespace sow

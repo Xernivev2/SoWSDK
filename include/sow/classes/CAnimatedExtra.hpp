@@ -9,16 +9,31 @@ namespace sow {
 
 // CAnimatedExtra
 //   size 0x458 (1112 bytes), concrete, ClassDef flags 0x0
-//   parent: GameBase; virtual slot count unknown (no table of its own was read)
+//   parent: GameBase; 35 virtual slots
 class CAnimatedExtra : public GameBase {
 protected:
-    // slot 0x0: its destructor (its own table does not prove it).
+    // slot 0x0: its own destructor (it frees 0x458 bytes).
     // The engine makes and destroys its objects, so `delete` on one does not compile.
     ~CAnimatedExtra() override;
 
 public:
-    uint8 _pad_0120[0x338];
+    // overrides: CAnimatedExtra's table holds its own function in these slots
+    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
+    SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
+
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of CAnimatedExtra store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    uint8 _pad_0128[0x20];
+    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
+    //     The methods of CAnimatedExtra store 0x1daaa20 (unnamed, 1 slot), 0x1f77148 (unnamed, 2 slots) here.
+    uint8 _pad_0150[0x308];
 };
 static_assert(sizeof(CAnimatedExtra) == 0x458, "CAnimatedExtra size");
+static_assert(offsetof(CAnimatedExtra, m_pTable0120) == 0x120, "CAnimatedExtra::m_pTable0120");
+static_assert(offsetof(CAnimatedExtra, m_pTable0148) == 0x148, "CAnimatedExtra::m_pTable0148");
 
 }  // namespace sow
