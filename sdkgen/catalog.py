@@ -492,7 +492,7 @@ def compare_md(r: Dict) -> str:
     if ra:
         lines += [f"| Bindings whose arguments go elsewhere (status, fetch, targets, parameters) | "
                   f"{len(ra['differ'])} of {ra['bindings']} {', '.join(ra['differ'][:8])} |",
-                  f"| Globals called through, resolved alike (status, slots, size, stores) | "
+                  f"| Globals the bindings read, resolved alike (status, slots, size, stores, record name) | "
                   f"{'yes' if ra['globals_agree'] else 'no'} |",
                   f"| Script classes' None, read alike (references, each metatable's types, reads typed) | "
                   f"{'yes' if ra['registry_agree'] else 'no'} |"]

@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import collections
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 from . import luahelpers as lh
 from .argflow import ArgFlow
@@ -186,7 +186,7 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "bindings_lost": sum(1 for r in rows if r["lost"]),
             "control": control(rows),
             "results_control": returns.control(rows),
-            "globals": [_global(g) for _a, g in sorted(af.go._got.items())],
+            "globals": read_globals(af, rows),
             "registry": reg,
             "slot_reads": slot_reads(af, raw_bindings, classes),
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
@@ -318,6 +318,8 @@ def control(rows: List[Dict]) -> Dict:
 def report_lines(a: Dict) -> List[str]:
     """The report's section on arguments.json."""
     g = [x for x in a["globals"] if x["status"] == "resolved"]
+    objects = [x for x in a["globals"] if x["status"] == "object"]
+    records = [x for x in a["globals"] if x["status"] == "record"]
     m = a["control"]["returns"]
     return ["", "## Lua arguments (arguments.json)", "",
             "Where every Lua argument of every binding goes: the walk, its rules and statuses are "
@@ -327,8 +329,12 @@ def report_lines(a: Dict) -> List[str]:
             f"| Flows by target | {', '.join(f'{k} {v}' for k, v in a['targets'].items())} |",
             f"| Bindings relying on the table-access premise | {a['bindings_with_premise']} |",
             f"| Bindings with an argument the walk lost | {a['bindings_lost']} |",
-            f"| Globals called through, resolved to a constructor and table | {len(g)} of {len(a['globals'])}"
+            f"| Globals the bindings read, resolved to a constructor and table | {len(g)} of {len(a['globals'])}"
             + "".join(f"; {x['global']} (constructor {x['constructor']}, {x['slot_count']} slots)" for x in g) + " |",
+            f"| Globals holding an object with no table (its constructor) | {len(objects)}"
+            + "".join(f"; {x['global']} ({x['constructor']})" for x in objects) + " |",
+            f"| Globals caching a database record (its name) | {len(records)}"
+            + "".join(f"; {x['global']} ({x['name']})" for x in records) + " |",
             f"| CONTROL: calls receiving more Lua arguments than the handler has besides self | "
             f"{len(a['control']['calls_over_bound'])} of {a['control']['calls_checked']} |",
             f"| CONTROL: handlers whose modelled stack at a return is not results - arguments | "
@@ -351,15 +357,43 @@ def registry_lines(r: Dict) -> List[str]:
             f"({len(r['reads']['left'])} left) |"]
 
 
+def globals_named(x) -> Set[int]:
+    """Every global a binding's row names: a field along its path, the owner of a call through its
+    table, a flow into it (any {"global": address} in the row)."""
+    out: Set[int] = set()
+    if isinstance(x, dict):
+        if isinstance(x.get("global"), str) and x["global"].startswith("0x"):
+            out.add(int(x["global"], 16))
+        for v in x.values():
+            out |= globals_named(v)
+    elif isinstance(x, list):
+        for v in x:
+            out |= globals_named(v)
+    return out
+
+
+def read_globals(af: ArgFlow, rows: List[Dict]) -> List[Dict]:
+    """What each global the bindings read holds (globalobj.resolve): the ones the walk called
+    through, and every other one a row names."""
+    for g in sorted(set().union(*(globals_named(r) for r in rows)) if rows else ()):
+        af.go.resolve(g)
+    return [_global(g) for _a, g in sorted(af.go._got.items())]
+
+
 def _global(g: Dict) -> Dict:
-    """A global pointer a call went through, and what it holds."""
+    """A global pointer a binding reads, and what it holds: an object with a table (resolved), an
+    object with none, a database record, or why it is not known."""
     out = {"global": f"{g['global']:#x}", "status": g["status"]}
-    if g["status"] != "resolved":
+    if g["status"] == "unresolved":
         out["reason"] = g["reason"]
         return out
-    out.update({"constructor": f"{g['constructor']:#x}", "size": g["size"], "table": f"{g['table']:#x}",
-                "slot_count": len(g["slots"]), "slots": [f"{x:#x}" for x in g["slots"]],
-                "stores": [{"at": f"{a:#x}", "what": w} for a, w in g["stores"]]})
+    if g["status"] == "record":
+        out.update({"name": g["name"], "lookup": f"{g['lookup']:#x}", "key": f"{g['key']:#x}"})
+    else:
+        out.update({"constructor": f"{g['constructor']:#x}", "size": g["size"]})
+    if g["status"] == "resolved":
+        out.update({"table": f"{g['table']:#x}", "slot_count": len(g["slots"]), "slots": [f"{x:#x}" for x in g["slots"]]})
+    out["stores"] = [{"at": f"{a:#x}", "what": w} for a, w in g["stores"]]
     return out
 
 
@@ -397,7 +431,7 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
     differ = [f"{c}:{m}" for c, m in both if neutral(ka[(c, m)]) != neutral(kb[(c, m)])]
 
     def globals_of(x: Dict) -> List[Tuple]:
-        return sorted((g["status"], g.get("slot_count"), g.get("size"), len(g.get("stores", [])))
+        return sorted((g["status"], g.get("slot_count"), g.get("size"), len(g.get("stores", [])), g.get("name") or "")
                       for g in x["arguments"]["globals"])
 
     def registry_of(x: Dict) -> Tuple:

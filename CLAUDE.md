@@ -91,6 +91,18 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   names its table (the VM's access gets a copy of it through `r8`); a callee's guard, called or
   inlined, is applied; a tag the walk knows decides a type check of it. A C string built in a frame
   buffer through `strncat_s` (an import) is followed into calls (a record class's name).
+- Globals (`sdkgen/globalobj.py`, measured 2026-12-16): each global a binding reads is named by
+  its stores: an object a constructor builds on fresh memory or that stores itself (`this`), with
+  its table (calls through it are read) or with none; a database record cached by name
+  (`0x45A0E0(db, 0x115B52C(buf, "Quest/Quests"))` on Steam); `and [g], 0` empties it. A reference
+  counts only where a decoding confirms it: from the function .pdata says holds it first, then
+  the entries before it, jumps into it, the int3 padding before it, code pointers stored in data,
+  and the end of a function decoded before it (a packed leaf); MSVC's jump tables are followed
+  (`flowgraph.cases`: `cmp i, n; ja`, then `[base + i*4 + table]` or a byte table first). A place
+  no decoding reaches blocks only if some reading of its bytes writes the global (`may_write`: the
+  opcode before a ModRM decides it wherever decoding starts). The store's value is propagated
+  through the frame (a `this` saved in its home slot; a slot a call is handed holds what the call
+  left there).
 - Script classes' metatables (`sdkgen/registry.py`, `registry` in `arguments.json`): every
   reference to the text "None" is followed to where it goes (Lua strings, or C++ data that may
   differ between builds); each function that makes it a Lua string is walked, and a store helper's

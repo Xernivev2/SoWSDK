@@ -6,22 +6,24 @@ split off into rows of its own): a jmp into a part of the same function is a jum
 other entry (a .pdata begin or a direct call's target) is a tail call. A block the reader cut for
 length goes on at its end (vtables.BLOCK_CAP; no real block is that long).
 
-On that one rule: where control goes after a block, every block a descent from a place reaches,
-the places jumps land in a function, whether an instruction runs again (a loop) and whether a jump
-closes one, and the calls a place reaches. `null_store` names an instruction that always faults: a store to the null page,
-which the engine's fatal-error report (0x819104 on Steam) executes on purpose; luastack ends a
-path there as it does at int3.
+On that one rule: where control goes after a block (a switch's cases too: `cases` reads MSVC's
+jump table after its bound check), every block a descent from a place reaches, the places jumps
+land in a function, whether an instruction runs again (a loop) and whether a jump closes one, and
+the calls a place reaches. `null_store` names an instruction that always faults: a store to the
+null page, which the engine's fatal-error report (0x819104 on Steam) executes on purpose; luastack
+ends a path there as it does at int3.
 """
 
 from __future__ import annotations
 
 from typing import Callable, Dict, Iterator, List, Optional, Set, Tuple
 
-from capstone.x86 import X86_OP_IMM, X86_OP_MEM
+from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
-from .vtables import mnemonic
+from .vtables import _norm, mnemonic
 
 MAX_BLOCKS = 6000        # blocks one descent visits
+MAX_CASES = 1024         # entries a jump table holds at most
 NULL_PAGE = 0x10000      # a store below this address faults
 _MOVES = ("mov", "movss", "movsd", "movaps", "movups", "movd", "movq", "movdqa", "movdqu")
 
@@ -43,6 +45,7 @@ class FlowGraph:
         self._primary: Dict[int, Optional[int]] = {}
         self._targets: Dict[int, frozenset] = {}
         self._loops: Dict[Tuple[int, int], bool] = {}
+        self._cases: Dict[int, List[int]] = {}
 
     @property
     def entries(self) -> Set[int]:
@@ -76,6 +79,64 @@ class FlowGraph:
         t = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
         if t is not None and (m != "jmp" or follow_tail or self.local(t, primary)):
             out.append(t)
+        if m in ("ja", "jae"):
+            out.extend(self.cases(blk))                   # a switch's jump table after its bound check
+        return out
+
+    def cases(self, blk) -> List[int]:
+        """MSVC's jump table: `cmp i, n; ja default` (or jae) falls into a block that loads
+        `dword [b + i*4 + table]`, where b is the image base (`lea b, [rip - x]` makes 0), adds b
+        and jumps there; or that first loads the dword's index from a byte table
+        (`movzx j, byte [b + i + bytes]`). The cases are the table's entries for i up to n, each an
+        address in code; a table read any other way, or one whose entry is not, gives none."""
+        last = blk[-1]
+        key = last.address - self.base
+        if key in self._cases:
+            return self._cases[key]
+        self._cases[key] = out = []
+        bound = None
+        for insn in reversed(blk[:-1]):
+            ops = insn.operands
+            if mnemonic(insn) == "cmp" and len(ops) == 2 and ops[0].type == X86_OP_REG and ops[1].type == X86_OP_IMM:
+                bound = (_norm(insn.reg_name(ops[0].reg)), ops[1].imm + (1 if mnemonic(last) == "ja" else 0))
+            break
+        if bound is None or not 0 < bound[1] <= MAX_CASES:
+            return out
+        body = self.r._block(key + last.size)
+        if not body or mnemonic(body[-1]) != "jmp" or body[-1].operands[0].type != X86_OP_REG:
+            return out
+        target = _norm(body[-1].reg_name(body[-1].operands[0].reg))
+        base, index, table, small, added = None, bound[0], None, None, False
+        for insn in body[:-1]:
+            m, ops = mnemonic(insn), insn.operands
+            if m == "lea" and ops[1].type == X86_OP_MEM and ops[1].mem.base == X86_REG_RIP and not ops[1].mem.index \
+                    and insn.address - self.base + insn.size + ops[1].mem.disp == 0:
+                base = _norm(insn.reg_name(ops[0].reg))
+            elif m == "movzx" and ops[1].type == X86_OP_MEM and ops[1].size == 1 and base is not None \
+                    and _norm(insn.reg_name(ops[1].mem.base)) == base and ops[1].mem.index \
+                    and _norm(insn.reg_name(ops[1].mem.index)) == index and ops[1].mem.scale == 1:
+                small, index = ops[1].mem.disp, _norm(insn.reg_name(ops[0].reg))
+            elif m == "mov" and ops[1].type == X86_OP_MEM and ops[1].size == 4 and base is not None \
+                    and _norm(insn.reg_name(ops[1].mem.base)) == base and ops[1].mem.index \
+                    and _norm(insn.reg_name(ops[1].mem.index)) == index and ops[1].mem.scale == 4:
+                table = ops[1].mem.disp
+            elif m == "add" and table is not None and _norm(insn.reg_name(ops[0].reg)) == target \
+                    and ops[1].type == X86_OP_REG and _norm(insn.reg_name(ops[1].reg)) == base:
+                added = True
+        if table is None or not added:
+            return out
+        n = bound[1]
+        if small is not None:                             # two levels: the byte table first
+            raw = self.pe.read(small, n)
+            if len(raw) != n:
+                return out
+            n = max(raw) + 1
+        raw = self.pe.read(table, 4 * n)
+        if len(raw) != 4 * n:
+            return out
+        got = [int.from_bytes(raw[4 * k:4 * k + 4], "little") for k in range(n)]
+        if all((sec := self.pe.section_of(t)) is not None and sec.executable for t in got):
+            out.extend(sorted(set(got)))
         return out
 
     def reach(self, start: int, primary: Optional[int] = None, follow_tail: bool = False,

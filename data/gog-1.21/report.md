@@ -108,7 +108,9 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Flows by target | call 1491, field 55, global 8, path 6, result 40, slot 57, table 143 |
 | Bindings relying on the table-access premise | 3 |
 | Bindings with an argument the walk lost | 0 |
-| Globals called through, resolved to a constructor and table | 1 of 3; 0x26fe768 (constructor 0x11deffc, 17 slots) |
+| Globals the bindings read, resolved to a constructor and table | 5 of 19; 0x26fe768 (constructor 0x11deffc, 17 slots); 0x26ff1b0 (constructor 0x17990a8, 40 slots); 0x26ff1c8 (constructor 0x17b12bc, 30 slots); 0x26ff328 (constructor 0x1ac1b38, 2 slots); 0x2701ca8 (constructor 0x1799aa0, 1 slots) |
+| Globals holding an object with no table (its constructor) | 3; 0x26ff318 (0x1abf5cc); 0x26ff3a8 (0x1af4210); 0x2aa7b98 (0x19eb3d4) |
+| Globals caching a database record (its name) | 8; 0x26ff948 (Presentation/Relays); 0x26ffcc8 (Quest/Quests); 0x2700c00 (Combat/Attack); 0x2700d68 (Faction/LocationLists); 0x2700dc8 (Faction/Definition); 0x2700e08 (Faction/CountFilters); 0x2700ed8 (Client/PlayerMovement); 0x27019f0 (AI/SpawnAmbient/SpawnScenarioOverrideList) |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1691 |
 | CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1572 (0 not determined; never returning: System:ForceAISpawnWithName) |
 | References to the text "None", by where it goes | escapes 165, lua 130 |

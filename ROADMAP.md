@@ -19,7 +19,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 408 passing (100 read the Steam exe and 12 the GOG exe, so CI skips them); 426 / 426 mutants killed |
+| Tests | 424 passing (101 read the Steam exe and 12 the GOG exe, so CI skips them); 449 / 449 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -404,6 +404,27 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
       or stored as data, a store that does not say what it stores, no or two constructors, a
       constructor with no table, a value the walk cannot name) has a synthetic test and a
       mutant.
+      CLOSED 2026-12-16 by those methods (`sdkgen/globalobj.py`, `flowgraph.cases`). Every
+      global a binding reads is read now, not only those it calls through: 19 on each build
+      (`globals` in `arguments.json`, a row per kind in each report, held by the build
+      comparison). The 8 database records are named by the string their key is made from
+      (`0x45A0E0(db, 0x115B52C(buf, "Quest/Quests"))` on Steam): Quest/Quests,
+      Presentation/Relays, Combat/Attack, Faction/LocationLists, Faction/CountFilters,
+      Faction/Definition, Client/PlayerMovement and AI/SpawnAmbient/SpawnScenarioOverrideList. A
+      singleton whose constructor stores its own `this` (from rcx, or from the home slot it saved
+      it in) holds the object that constructor builds: 5 globals hold an object with a table
+      (17, 40, 30, 2 and 1 slots), 3 one with none (CAvianMgr's `0x2A86878` reports a second
+      instance first; that report never returns, so its path stores nothing); `and [g], 0`
+      empties a global. A reference is confirmed now behind MSVC's jump tables (`cmp i, n; ja`,
+      then `[base + i*4 + table]`, or a byte table first), from code pointers stored in data,
+      from the end of a function decoded before a packed leaf, and by the function .pdata says
+      holds it before any nearer entry (a call's target inside `0x1DF596`'s instruction read it
+      as `add eax, imm32`); a place no decoding reaches whose every reading only reads the global
+      no longer blocks (Steam's one in the DRM wrapper's `.bss`). 3 remain on each build, the
+      same: `0x26FEFE8` and `0x26FFAA8` hold a member (+0x60, +0x40) of the object the storing
+      function is called on, `0x26FEFD0` what a call left in a frame area it was given: their
+      type is item 3.4's (pointee types), whose method reads those members and outputs. Each new
+      rule has a synthetic test and a mutant.
 - **Built:** `sdkgen/argflow.py` (the walk), `sdkgen/arguments.py` (`arguments.json`, the controls,
   the build comparison), `sdkgen/flowgraph.py`, `sdkgen/globalobj.py`; `scan` writes
   `data/<build>/arguments.json` and a section in each `report.md`; the build comparison holds

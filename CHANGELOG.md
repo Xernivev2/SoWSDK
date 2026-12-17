@@ -247,6 +247,18 @@ Checks and tooling:
   never reaches its generic-key lookup with the constant key "PrefabName", so `returns` lists 1,160
   call results (983 with a C type). `docs/lua-internals.md` describes the metatables and the new
   premises, with 13 more functions on both builds. 56 new mutants: 426 in all.
+- Roadmap 1.3's last limit is closed: every global a binding reads is read by what its stores put
+  there (`globals` in `arguments.json`, 19 on each build, held by the build comparison). 8 cache a
+  table of the game's database by name, read from the string its key is made from (Quest/Quests,
+  Faction/Definition, AI/SpawnAmbient/SpawnScenarioOverrideList and five more); 5 hold an object
+  with a table and 3 one with none, singletons whose constructor stores its own `this` among them;
+  3 hold a member of another object or what a call left in a frame area, whose type is item
+  3.4's. References are confirmed behind MSVC's jump tables (`flowgraph.cases`), from code pointers
+  stored in data, from a function packed after another's end, and by a place's own function
+  first; a place no decoding reaches whose every reading only reads the global no longer blocks
+  (Steam's DRM wrapper). `globalobj` follows the frame (a `this` saved in its home slot; a slot a
+  call is handed holds what the call left there). No binding's data changed. 23 new
+  mutants: 449 in all.
 
 ## 0.1.0 (2026-12-14)
 

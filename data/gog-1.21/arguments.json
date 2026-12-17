@@ -52,12 +52,12 @@
   {
    "global": "0x26fe6e8",
    "status": "unresolved",
-   "reason": "a reference at 0x1f66c2 no decoded instruction confirms"
+   "reason": "the store at 0x11c005f stores what the call 0x11bf998 left in a frame area it was given (its type is item 3.4's)"
   },
   {
    "global": "0x26fe700",
    "status": "unresolved",
-   "reason": "a reference at 0xbf574a no decoded instruction confirms"
+   "reason": "the store at 0x11c6945 stores the member at +0x60 of the object 0x11c674c is called on (its type is item 3.4's)"
   },
   {
    "global": "0x26fe768",
@@ -93,6 +93,312 @@
     {
      "at": "0x11c3e8f",
      "what": "an object 0x11deffc builds"
+    }
+   ]
+  },
+  {
+   "global": "0x26ff1b0",
+   "status": "resolved",
+   "constructor": "0x17990a8",
+   "size": null,
+   "table": "0x1f76d78",
+   "slot_count": 40,
+   "slots": [
+    "0x179b57c",
+    "0x289b7c",
+    "0x3617f8",
+    "0x179f96c",
+    "0x17a1318",
+    "0x17a07e8",
+    "0x17a0b5c",
+    "0x179d228",
+    "0x179fdd0",
+    "0x179c210",
+    "0x290334",
+    "0x17a0494",
+    "0x17a0224",
+    "0x179e588",
+    "0x17a0460",
+    "0x179d9d8",
+    "0x17a0484",
+    "0x179da08",
+    "0xc75730",
+    "0x179f914",
+    "0x18f864",
+    "0x179df98",
+    "0x17a0e50",
+    "0x179ed18",
+    "0x179ee28",
+    "0x516ab0",
+    "0x7ed980",
+    "0x179f198",
+    "0x179f304",
+    "0x179d164",
+    "0x179f738",
+    "0x360290",
+    "0x179cac4",
+    "0x179ebdc",
+    "0x179ecec",
+    "0x179eb04",
+    "0x179ec08",
+    "0x17a16c4",
+    "0x17a15e0",
+    "0x179f934"
+   ],
+   "stores": [
+    {
+     "at": "0x1799352",
+     "what": "the object 0x17990a8 is called on"
+    }
+   ]
+  },
+  {
+   "global": "0x26ff1c0",
+   "status": "unresolved",
+   "reason": "the store at 0x17aed3e stores the member at +0x40 of the object 0x17aeccc is called on (its type is item 3.4's)"
+  },
+  {
+   "global": "0x26ff1c8",
+   "status": "resolved",
+   "constructor": "0x17b12bc",
+   "size": null,
+   "table": "0x1f78a98",
+   "slot_count": 30,
+   "slots": [
+    "0x17b2ed0",
+    "0x308c90",
+    "0x17b4f68",
+    "0x17b5698",
+    "0x4092fc",
+    "0x17b4758",
+    "0x17b44d0",
+    "0x17b3980",
+    "0x17b3998",
+    "0x7ede90",
+    "0x361828",
+    "0x17b56b0",
+    "0x7edea0",
+    "0x309544",
+    "0x17b40a8",
+    "0x17b3850",
+    "0x2bc920",
+    "0x2bcc10",
+    "0x7edeb0",
+    "0x7edec0",
+    "0x17b2f60",
+    "0x7ede80",
+    "0x7eded0",
+    "0x17b56d0",
+    "0x17b56c4",
+    "0x72d0ac",
+    "0x17b3db8",
+    "0x7ede40",
+    "0x7ede30",
+    "0x17b4628"
+   ],
+   "stores": [
+    {
+     "at": "0x17b1494",
+     "what": "the object 0x17b12bc is called on"
+    },
+    {
+     "at": "0x17b23ca",
+     "what": "empties it"
+    }
+   ]
+  },
+  {
+   "global": "0x26ff318",
+   "status": "object",
+   "constructor": "0x1abf5cc",
+   "size": null,
+   "stores": [
+    {
+     "at": "0x1abf6c7",
+     "what": "the object 0x1abf5cc is called on"
+    },
+    {
+     "at": "0x1abfb92",
+     "what": "empties it"
+    }
+   ]
+  },
+  {
+   "global": "0x26ff328",
+   "status": "resolved",
+   "constructor": "0x1ac1b38",
+   "size": null,
+   "table": "0x1dc8250",
+   "slot_count": 2,
+   "slots": [
+    "0x2f6f94",
+    "0x7ae1b0"
+   ],
+   "stores": [
+    {
+     "at": "0x1ac1b74",
+     "what": "the object 0x1ac1b38 is called on"
+    },
+    {
+     "at": "0x1ac1b8a",
+     "what": "empties it"
+    }
+   ]
+  },
+  {
+   "global": "0x26ff3a8",
+   "status": "object",
+   "constructor": "0x1af4210",
+   "size": null,
+   "stores": [
+    {
+     "at": "0x1af423b",
+     "what": "the object 0x1af4210 is called on"
+    },
+    {
+     "at": "0x1af42b8",
+     "what": "empties it"
+    }
+   ]
+  },
+  {
+   "global": "0x26ff948",
+   "status": "record",
+   "name": "Presentation/Relays",
+   "lookup": "0x193210",
+   "key": "0x1182d2c",
+   "stores": [
+    {
+     "at": "0x1b362b7",
+     "what": "the record Presentation/Relays"
+    }
+   ]
+  },
+  {
+   "global": "0x26ffcc8",
+   "status": "record",
+   "name": "Quest/Quests",
+   "lookup": "0x193210",
+   "key": "0x1182d2c",
+   "stores": [
+    {
+     "at": "0x1b3813b",
+     "what": "the record Quest/Quests"
+    }
+   ]
+  },
+  {
+   "global": "0x2700c00",
+   "status": "record",
+   "name": "Combat/Attack",
+   "lookup": "0x193210",
+   "key": "0x1182d2c",
+   "stores": [
+    {
+     "at": "0x1b30d77",
+     "what": "the record Combat/Attack"
+    }
+   ]
+  },
+  {
+   "global": "0x2700d68",
+   "status": "record",
+   "name": "Faction/LocationLists",
+   "lookup": "0x193210",
+   "key": "0x1182d2c",
+   "stores": [
+    {
+     "at": "0x1b2a591",
+     "what": "the record Faction/LocationLists"
+    }
+   ]
+  },
+  {
+   "global": "0x2700dc8",
+   "status": "record",
+   "name": "Faction/Definition",
+   "lookup": "0x193210",
+   "key": "0x1182d2c",
+   "stores": [
+    {
+     "at": "0x1b2a2a9",
+     "what": "the record Faction/Definition"
+    }
+   ]
+  },
+  {
+   "global": "0x2700e08",
+   "status": "record",
+   "name": "Faction/CountFilters",
+   "lookup": "0x193210",
+   "key": "0x1182d2c",
+   "stores": [
+    {
+     "at": "0x1b2a499",
+     "what": "the record Faction/CountFilters"
+    }
+   ]
+  },
+  {
+   "global": "0x2700ed8",
+   "status": "record",
+   "name": "Client/PlayerMovement",
+   "lookup": "0x193210",
+   "key": "0x1182d2c",
+   "stores": [
+    {
+     "at": "0x1b29ad0",
+     "what": "the record Client/PlayerMovement"
+    }
+   ]
+  },
+  {
+   "global": "0x27019f0",
+   "status": "record",
+   "name": "AI/SpawnAmbient/SpawnScenarioOverrideList",
+   "lookup": "0x193210",
+   "key": "0x1182d2c",
+   "stores": [
+    {
+     "at": "0x1c1cf48",
+     "what": "the record AI/SpawnAmbient/SpawnScenarioOverrideList"
+    }
+   ]
+  },
+  {
+   "global": "0x2701ca8",
+   "status": "resolved",
+   "constructor": "0x1799aa0",
+   "size": 16,
+   "table": "0x2306af8",
+   "slot_count": 1,
+   "slots": [
+    "0x179b830"
+   ],
+   "stores": [
+    {
+     "at": "0x179dd0a",
+     "what": "an object 0x1799aa0 builds"
+    },
+    {
+     "at": "0x17a0da2",
+     "what": "empties it"
+    }
+   ]
+  },
+  {
+   "global": "0x2aa7b98",
+   "status": "object",
+   "constructor": "0x19eb3d4",
+   "size": null,
+   "stores": [
+    {
+     "at": "0x19eb422",
+     "what": "the object 0x19eb3d4 is called on"
+    },
+    {
+     "at": "0x19eb457",
+     "what": "empties it"
     }
    ]
   }

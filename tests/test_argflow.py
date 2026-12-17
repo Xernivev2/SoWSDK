@@ -7,6 +7,7 @@ flow and the constant propagation behind a global's stores. Against the Steam ex
 per method, values measured 2026-12-15; GOG must read every binding the same way.
 """
 
+import collections
 import types
 
 import pytest
@@ -52,6 +53,59 @@ G_UNC, G_LEA, G_INC, G_ZERO, G_TWO, G_ONE, G_DATA, G_PTR = (0x5100, 0x5108, 0x51
                                                             0x5130, 0x5138)
 
 
+# globals a record, or an object that stores itself, fills (limit B)
+REC, REC2_A, REC2_B, RECB, SELF, NEVER, CLEAR = 0x1A00, 0x1A30, 0x1A60, 0x1A90, 0x1AC0, 0x1AD0, 0x1AF0
+KEY, LOOKUP, FATAL = 0x1B00, 0x1B10, 0x1B20
+LEAF = 0x1B21                                   # right after FATAL's ret: no padding, no .pdata row
+G_LEAF = 0x5168
+SW, SW2, SW3 = 0x1C00, 0x1C40, 0x1C80           # switches (MSVC's jump tables): direct, two-level, refused
+G_SW, G_SW2, G_SW3 = 0x5170, 0x5178, 0x5180
+ORD, G_ORD = 0x1D00, 0x5188                     # nop; mov rax, [rip + G_ORD]; ret, and a call's target at +3
+PACK, G_PACK = 0x1B29, 0x5190                   # packed right after LEAF's ret: nothing points at it
+MEMB, G_MEMB = 0x1D10, 0x5198                   # stores a member of the object it is called on
+# after a function that ends in ud2 (no padding, no ret or jmp before them): reached only by a jump
+# from a function after it, or only through a pointer stored in data
+UD, COLD, UD2F, LEAF2, JMPR = 0x1D30, 0x1D32, 0x1D50, 0x1D52, 0x1E00
+G_COLD, G_LEAF2 = 0x51A0, 0x51A8
+UD3, UD4, HOME = 0x1D60, 0x1D70, 0x1D80        # after ud2: a store, a load no decoding reaches; a frame
+G_UNW, G_RDONLY, G_HOME = 0x51B0, 0x51B8, 0x51C0
+FCALL, G_FC = 0x1DB0, 0x51C8                    # this saved where the callee's home space is, then a call
+OUTP, G_OUT = 0x1DD0, 0x51D0                    # this saved in a frame slot whose address a call is given
+OUTP2, G_OUT2 = 0x1E10, 0x51D8                  # this saved 8 bytes above the frame address a call is given
+TEXT_SIZE = 0x48
+
+
+def _switch(at, g, entries, case1="488b05"):
+    """cmp ecx, 2; ja dflt; lea rdx, [rip - x] (the image base); mov eax, [rdx + rcx*4 + table];
+    add rax, rdx; jmp rax; case 0: ret; case 1: mov rax, [rip + g] (or a store); ret; case 2: ret;
+    dflt: ret; the table (its entries' RVAs) at +0x28"""
+    return (H("83f902" "771d") + rel(H("488d15"), at + 5, 0) + H("8b848a") + (at + 0x28).to_bytes(4, "little")
+            + H("4801d0" "ffe0" "c3") + rel(H(case1), at + 0x19, g) + H("c3c3c3") + H("cc" * 5)
+            + b"".join(e.to_bytes(4, "little") for e in entries))
+
+
+def _switch2(at, g):
+    """cmp ecx, 3; ja dflt; lea rdx, [rip - x]; movzx eax, byte [rdx + rcx + bytes];
+    mov ecx, [rdx + rax*4 + table]; add rcx, rdx; jmp rcx; case A: ret; case B: mov rax, [rip + g];
+    ret; dflt: ret; the byte table (0, 1, 1, 0) at +0x2C, the table at +0x30"""
+    return (H("83f903" "7724") + rel(H("488d15"), at + 5, 0) + H("0fb6840a") + (at + 0x2C).to_bytes(4, "little")
+            + H("8b8c82") + (at + 0x30).to_bytes(4, "little") + H("4801d1" "ffe1" "c3")
+            + rel(H("488b05"), at + 0x21, g) + H("c3c3") + H("cc" * 2) + bytes([0, 1, 1, 0])
+            + (at + 0x20).to_bytes(4, "little") + (at + 0x21).to_bytes(4, "little"))
+G_REC, G_REC2, G_RECB, G_SELF, G_AV = 0x5140, 0x5148, 0x5150, 0x5158, 0x5160
+NAMES = 0x6000                                  # data: "Quest/Quests", "Faction/Definition", bytes no text
+TEXT = {NAMES: b"Quest/Quests\0", NAMES + 0x10: b"Faction/Definition\0", NAMES + 0x30: b"\x01\x02\0",
+        NAMES + 0x38: (BASE + LEAF).to_bytes(8, "little"),           # a table's slot: LEAF's address
+        NAMES + 0x40: (BASE + LEAF2).to_bytes(8, "little")}
+
+
+def _record(at, g, name):
+    """mov r11, [rbx + 0x18]; lea rdx, [rip + name]; lea rcx, [rbp + 0xb0]; call KEY; mov rdx, rax;
+    mov rcx, r11; call LOOKUP; mov [rip + g], rax; ret (Steam's record caches, 0x1B0B417 on)"""
+    return (H("4c8b5b18") + rel(H("488d15"), at + 4, name) + H("488d8db0000000") + rel(H("e8"), at + 18, KEY)
+            + H("4889c2" "4c89d9") + rel(H("e8"), at + 29, LOOKUP) + rel(H("488905"), at + 34, g) + H("c3"))
+
+
 def _setter(at, ctor, g):
     """mov ecx, 0x18; call ALLOC; mov rcx, rax; call ctor; mov [rip + g], rax; ret"""
     return (H("b918000000") + rel(H("e8"), at + 5, ALLOC) + H("4889c1") + rel(H("e8"), at + 0xD, ctor)
@@ -83,12 +137,54 @@ def _functions():
         TWO_A: _setter(TWO_A, CTOR, G_TWO), TWO_B: _setter(TWO_B, CTOR2, G_TWO),
         ONE: _setter(ONE, CTOR, G_ONE),
         # reached only through a pointer: no call or jump names it; int3 padding comes before it
-        PTRFN: rel(H("488b05"), PTRFN, G_PTR) + H("c3"),
+        PTRFN: rel(H("488905"), PTRFN, G_PTR) + H("c3"),
         # reads [rcx], then calls through the table it found: every other register is handed on
         FWD: H("488b01" "ff5008" "c3"),
         # writes edx, then jumps to FWD: hands on what FWD does, but rdx is its own
         HANDS: H("ba01000000") + rel(H("e9"), HANDS + 5, FWD),
         DIAMONDS: _diamonds(),
+        REC: _record(REC, G_REC, NAMES), REC2_A: _record(REC2_A, G_REC2, NAMES),
+        REC2_B: _record(REC2_B, G_REC2, NAMES + 0x10), RECB: _record(RECB, G_RECB, NAMES + 0x30),
+        # stores the object it is called on (a singleton that registers itself)
+        SELF: rel(H("48890d"), SELF, G_SELF) + H("c3"),
+        # mov rax, rcx; test edx, edx; jne bad; ok: mov [rip + G_AV], rax; ret; bad: call FATAL; jmp ok
+        # (CAvianMgr's: the report of a second instance, laid out after the ret)
+        NEVER: H("4889c8" "85d2" "7508") + rel(H("488905"), NEVER + 7, G_AV) + H("c3")
+        + rel(H("e8"), NEVER + 15, FATAL) + H("ebf1"),
+        KEY: H("c3"), LOOKUP: H("c3"), FATAL: H("c3"),
+        # reached only through the pointer stored at NAMES + 0x38: mov rax, [rip + G_LEAF]; ret
+        LEAF: rel(H("488b05"), LEAF, G_LEAF) + H("c3"),
+        SW: _switch(SW, G_SW, (SW + 0x18, SW + 0x19, SW + 0x21)), SW2: _switch2(SW2, G_SW2),
+        SW3: _switch(SW3, G_SW3, (SW3 + 0x18, NAMES, SW3 + 0x21), "488905"),   # an entry outside code
+        ORD: H("90") + rel(H("488905"), ORD + 1, G_ORD) + H("c3"),
+        PACK: rel(H("488905"), PACK, G_PACK) + H("c3"),
+        # mov rax, [rcx + 0x60]; mov [rip + G_MEMB], rax; ret
+        MEMB: H("488b4160") + rel(H("488905"), MEMB + 4, G_MEMB) + H("c3"),
+        UD: H("0f0b"), COLD: rel(H("488905"), COLD, G_COLD) + H("c3"),
+        UD2F: H("0f0b"), LEAF2: rel(H("488905"), LEAF2, G_LEAF2) + H("c3"),
+        JMPR: rel(H("e9"), JMPR, COLD),
+        UD3: H("0f0b") + rel(H("488905"), UD3 + 2, G_UNW) + H("c3"),         # mov [rip + G_UNW], rax
+        UD4: H("0f0b") + rel(H("488b05"), UD4 + 2, G_RDONLY) + H("c3"),      # mov rax, [rip + G_RDONLY]
+        # mov [rsp + 8], rcx; push rbp; push rsi; mov rbp, rsp; sub rsp, 0x20; call KEY;
+        # mov rcx, [rbp + 0x18] (this, from its home slot); mov [rip + G_HOME], rcx; add rsp, 0x20;
+        # pop rsi; pop rbp; ret
+        HOME: H("48894c2408" "55" "56" "488bec" "4883ec20") + rel(H("e8"), HOME + 0xE, KEY) + H("488b4d18")
+        + rel(H("48890d"), HOME + 0x17, G_HOME) + H("4883c420" "5e" "5d" "c3"),
+        # sub rsp, 0x28; mov [rsp + 8], rcx; call KEY; mov rax, [rsp + 8]; mov [rip + G_FC], rax;
+        # add rsp, 0x28; ret
+        FCALL: H("4883ec28" "48894c2408") + rel(H("e8"), FCALL + 9, KEY) + H("488b442408")
+        + rel(H("488905"), FCALL + 0x13, G_FC) + H("4883c428" "c3"),
+        # sub rsp, 0x38; mov [rsp + 0x20], rcx; lea rcx, [rsp + 0x20]; call KEY; mov rax, [rsp + 0x20];
+        # mov [rip + G_OUT], rax; add rsp, 0x38; ret
+        OUTP: H("4883ec38" "48894c2420" "488d4c2420") + rel(H("e8"), OUTP + 0xE, KEY) + H("488b442420")
+        + rel(H("488905"), OUTP + 0x18, G_OUT) + H("4883c438" "c3"),
+        # sub rsp, 0x38; mov [rsp + 0x28], rcx; lea rcx, [rsp + 0x20]; call KEY; mov rax, [rsp + 0x28];
+        # mov [rip + G_OUT2], rax; add rsp, 0x38; ret
+        OUTP2: H("4883ec38" "48894c2428" "488d4c2420") + rel(H("e8"), OUTP2 + 0xE, KEY) + H("488b442428")
+        + rel(H("488905"), OUTP2 + 0x18, G_OUT2) + H("4883c438" "c3"),
+        # and qword ptr [rip + G_SELF], 0; ret (the singleton's destructor empties the global)
+        CLEAR: H("488325") + (G_SELF - (CLEAR + 8)).to_bytes(4, "little", signed=True)
+        + H("00" "c3"),
     }
 
 
@@ -101,6 +197,12 @@ class _PE:
             (INC, 0x1738, INC), (ZERO, 0x174A, ZERO), (TWO_A, 0x177A, TWO_A), (TWO_B, 0x179A, TWO_B),
             (ONE, 0x17BA, ONE), (FWD, 0x1807, FWD), (HANDS, 0x181A, HANDS),
             (DIAMONDS, DIAMONDS + len(_diamonds()), DIAMONDS),
+            (REC, REC + 0x2A, REC), (REC2_A, REC2_A + 0x2A, REC2_A), (REC2_B, REC2_B + 0x2A, REC2_B),
+            (RECB, RECB + 0x2A, RECB), (SELF, SELF + 8, SELF), (NEVER, NEVER + 0x16, NEVER),
+            (KEY, KEY + 1, KEY), (LOOKUP, LOOKUP + 1, LOOKUP), (FATAL, FATAL + 1, FATAL), (CLEAR, CLEAR + 9, CLEAR),
+            (SW, SW + 0x34, SW), (SW2, SW2 + 0x38, SW2), (SW3, SW3 + 0x34, SW3), (ORD, ORD + 9, ORD),
+            (MEMB, MEMB + 0xC, MEMB), (UD, UD + 2, UD), (UD2F, UD2F + 2, UD2F), (JMPR, JMPR + 5, JMPR),
+            (UD3, UD3 + 2, UD3), (UD4, UD4 + 2, UD4), (HOME, HOME + 0x25, HOME), (FCALL, FCALL + 0x1F, FCALL), (OUTP, OUTP + 0x24, OUTP), (OUTP2, OUTP2 + 0x24, OUTP2),
             (LONG, LONG + 2 * BLOCK_CAP + 1, LONG)]
 
     def __init__(self, funcs):
@@ -108,22 +210,32 @@ class _PE:
         for at, body in funcs.items():
             self.code[at - 0x1000:at - 0x1000 + len(body)] = body
         self.sections = [types.SimpleNamespace(rva=0x1000, vsize=len(self.code), raw_size=len(self.code),
-                                               executable=True)]
+                                               executable=True),
+                         types.SimpleNamespace(rva=NAMES, vsize=TEXT_SIZE, raw_size=TEXT_SIZE, executable=False)]
+        self.text = bytearray(TEXT_SIZE)
+        for at, b in TEXT.items():
+            self.text[at - NAMES:at - NAMES + len(b)] = b
         # the file: the code, then data that holds G_DATA's address
         self.data = bytes(self.code) + (BASE + G_DATA).to_bytes(8, "little")
 
-    def section_raw(self, _section):
-        return bytes(self.code)
+    def section_raw(self, section):
+        return bytes(self.code) if section.executable else bytes(self.text)
 
     def is_exec(self, rva):
         return 0x1000 <= rva < 0x1000 + len(self.code)
 
     def section_of(self, rva):
-        return self.sections[0] if self.is_exec(rva) else None
+        return self.sections[0] if self.is_exec(rva) else self.sections[1] if NAMES <= rva < NAMES + TEXT_SIZE else None
 
     def read(self, rva, n):
+        if NAMES <= rva < NAMES + TEXT_SIZE:
+            return bytes(self.text[rva - NAMES:rva - NAMES + n])
         lo = rva - 0x1000
         return bytes(self.code[lo:lo + n]) if 0 <= lo < len(self.code) else b""
+
+    def cstr(self, rva, cap=128):
+        raw = self.read(rva, cap).split(b"\0")[0]
+        return raw.decode("ascii") if raw else None
 
     def function_of(self, rva):
         for begin, end, primary in self.ROWS:
@@ -163,14 +275,41 @@ def synthetic():
     assert text(UNCONF, 2) == [f"0x1700 jmp {BASE + 0x1707:#x}"] and text(UNCONF + 2, 5) == ["0x1702 add eax, 0x39f9"]
     assert [x.split(" ", 1)[1] for x in text(LEA, 7) + text(INC, 7) + text(ZERO, 9) + text(PTRFN, 7)] == \
         ["lea rax, [rip + 0x39e1]", "inc qword ptr [rip + 0x39d9]", "xor eax, eax",
-         "mov qword ptr [rip + 0x39cf], rax", "mov rax, qword ptr [rip + 0x3971]"]
+         "mov qword ptr [rip + 0x39cf], rax", "mov qword ptr [rip + 0x3971], rax"]
     assert text(TWO_B, 0x1A)[3] == f"0x178d call {BASE + CTOR2:#x}"
     assert text(FWD, 7) == ["0x1800 mov rax, qword ptr [rcx]", "0x1803 call qword ptr [rax + 8]", "0x1806 ret"]
     assert text(HANDS, 10) == ["0x1810 mov edx, 1", f"0x1815 jmp {BASE + FWD:#x}"]
     assert text(DIAMONDS, 0x10) == ["0x1900 test r10d, r10d", f"0x1903 je {BASE + 0x190A:#x}", "0x1905 mov edx, 1",
                                     "0x190a test r10d, r10d", f"0x190d je {BASE + 0x1915:#x}"]
     assert text(DIAMONDS + len(_diamonds()) - 3, 3) == ["0x199a mov eax, edx", "0x199c ret"]
-    ns = types.SimpleNamespace(pe=pe, md=md, _blocks={}, entries=set(funcs) - {PTRFN})
+    assert [x.split(" ", 1)[1] for x in text(REC, 0x2A)] == [
+        "mov r11, qword ptr [rbx + 0x18]", "lea rdx, [rip + 0x45f5]", "lea rcx, [rbp + 0xb0]",
+        f"call {BASE + KEY:#x}", "mov rdx, rax", "mov rcx, r11", f"call {BASE + LOOKUP:#x}",
+        "mov qword ptr [rip + 0x3717], rax", "ret"]
+    assert [x.split(" ", 1)[1] for x in text(NEVER, 0x16)] == [
+        "mov rax, rcx", "test edx, edx", f"jne {BASE + NEVER + 15:#x}", "mov qword ptr [rip + 0x3682], rax",
+        "ret", f"call {BASE + FATAL:#x}", f"jmp {BASE + NEVER + 7:#x}"]
+    assert text(CLEAR, 9) == ["0x1af0 and qword ptr [rip + 0x3660], 0", "0x1af8 ret"]
+    assert text(FATAL, 9) == ["0x1b20 ret", "0x1b21 mov rax, qword ptr [rip + 0x3640]", "0x1b28 ret"]
+    assert [x.split(" ", 1)[1] for x in text(SW, 0x23)] == [
+        "cmp ecx, 2", f"ja {BASE + SW + 0x22:#x}", "lea rdx, [rip - 0x1c0c]", "mov eax, dword ptr [rdx + rcx*4 + 0x1c28]",
+        "add rax, rdx", "jmp rax", "ret", "mov rax, qword ptr [rip + 0x3550]", "ret", "ret", "ret"]
+    assert [x.split(" ", 1)[1] for x in text(SW2, 0x2A)] == [
+        "cmp ecx, 3", f"ja {BASE + SW2 + 0x29:#x}", "lea rdx, [rip - 0x1c4c]", "movzx eax, byte ptr [rdx + rcx + 0x1c6c]",
+        "mov ecx, dword ptr [rdx + rax*4 + 0x1c70]", "add rcx, rdx", "jmp rcx", "ret",
+        "mov rax, qword ptr [rip + 0x3510]", "ret", "ret"]
+    assert [x.split(" ", 1)[1] for x in text(ORD + 3, 5)] == ["add eax, 0x3480"]     # from inside the mov
+    assert text(PACK, 8) == ["0x1b29 mov qword ptr [rip + 0x3660], rax", "0x1b30 ret"]
+    assert text(UD, 0xA) == ["0x1d30 ud2", "0x1d32 mov qword ptr [rip + 0x3467], rax", "0x1d39 ret"]
+    assert text(JMPR, 5) == [f"0x1e00 jmp {BASE + COLD:#x}"]
+    assert [x.split(" ", 1)[1] for x in text(OUTP, 0x24)] == [
+        "sub rsp, 0x38", "mov qword ptr [rsp + 0x20], rcx", "lea rcx, [rsp + 0x20]", f"call {BASE + KEY:#x}",
+        "mov rax, qword ptr [rsp + 0x20]", "mov qword ptr [rip + 0x33e1], rax", "add rsp, 0x38", "ret"]
+    assert [x.split(" ", 1)[1] for x in text(HOME, 0x25)] == [
+        "mov qword ptr [rsp + 8], rcx", "push rbp", "push rsi", "mov rbp, rsp", "sub rsp, 0x20",
+        f"call {BASE + KEY:#x}", "mov rcx, qword ptr [rbp + 0x18]", "mov qword ptr [rip + 0x3422], rcx",
+        "add rsp, 0x20", "pop rsi", "pop rbp", "ret"]
+    ns = types.SimpleNamespace(pe=pe, md=md, _blocks={}, entries=set(funcs) - {PTRFN, LEAF, PACK, COLD, LEAF2} | {ORD + 3})
     ns._block = types.MethodType(BindingReader._block, ns)
     return ns
 
@@ -185,6 +324,20 @@ def test_successors_follow_the_function(synthetic):
     assert fg.successors(blk(0x1406), JUMPS) == [PART]                  # PART is chained to JUMPS: a jump
     assert fg.successors(blk(0x1406), None) == []                       # seen from no function: a tail call
     assert fg.targets(JUMPS) == frozenset({0x1406, 0x1410, PART})      # the tail call's target is none
+
+
+def test_a_switch_goes_to_its_cases(synthetic):
+    """MSVC's jump table after `cmp i, n; ja default`: the n + 1 entries are where the bound check's
+    block goes too (flowgraph.cases), directly or through a byte table of indices; a table with an
+    entry outside code is no table. A switch's case is reached, so its reference is confirmed."""
+    fg, blk = FlowGraph(synthetic), synthetic._block
+    assert fg.successors(blk(SW), SW) == [SW + 5, SW + 0x22, SW + 0x18, SW + 0x19, SW + 0x21]
+    assert fg.successors(blk(SW2), SW2) == [SW2 + 5, SW2 + 0x29, SW2 + 0x20, SW2 + 0x21]
+    assert fg.successors(blk(SW3), SW3) == [SW3 + 5, SW3 + 0x22]
+    assert GlobalObjects(synthetic).resolve(G_SW)["reason"] == "0 constructors store into it"   # a load, confirmed
+    assert GlobalObjects(synthetic).resolve(G_SW2)["reason"] == "0 constructors store into it"
+    assert GlobalObjects(synthetic).resolve(G_SW3)["reason"] == \
+        f"a reference at {SW3 + 0x1B:#x} no decoded instruction confirms"
 
 
 def test_a_block_cut_for_length_goes_on(synthetic):
@@ -204,19 +357,62 @@ def test_a_store_to_the_null_page_ends_a_path(synthetic):
 
 
 @pytest.mark.parametrize("g, reason", [
-    (G_UNC, "a reference at 0x1702 no decoded instruction confirms"),
+    (G_UNC, "0 constructors store into it"),               # its place reads as no reference to it
+    (G_UNW, f"a reference at {UD3 + 4:#x} no decoded instruction confirms"),   # its bytes read as a store
+    (G_RDONLY, "0 constructors store into it"),            # its bytes read only as a load
+    (G_FC, f"the store at {FCALL + 0x13:#x} stores a value the walk cannot name"),   # the callee's to write
+    (G_OUT, f"the store at {OUTP + 0x18:#x} stores what the call {KEY:#x} left in a frame area it was given "
+            "(its type is item 3.4's)"),                   # not the this stored there before the call
+    (G_OUT2, f"the store at {OUTP2 + 0x18:#x} stores a value the walk cannot name"),   # the callee may write there
     (G_LEA, "its address is taken at 0x1720"),
     (G_DATA, "its address is stored as data"),
     (G_INC, "a store at 0x1730 (inc) does not say what it stores"),
     (G_ZERO, "0 constructors store into it"),
     (G_TWO, "2 constructors store into it"),
-    (G_ONE, "its constructor 0x1310 stores no table"),
+    (G_REC2, "it holds 2 records"),
+    (G_RECB, f"the store at {RECB + 34:#x} stores a value the walk cannot name"),   # its key is no text
     (G, "the store at 0x1103 stores a value the walk cannot name"),
-    (G_PTR, "0 constructors store into it"),               # its one reference, a load, is confirmed
+    (G_PTR, f"the store at {PTRFN:#x} stores a value the walk cannot name"),   # after int3 padding: confirmed
+    (G_LEAF, "0 constructors store into it"),              # right after FATAL's ret, and pointed at
+    (G_COLD, f"the store at {COLD:#x} stores a value the walk cannot name"),   # reached only by JMPR's jump (cold code)
+    (G_LEAF2, f"the store at {LEAF2:#x} stores a value the walk cannot name"),   # reached only through the pointer to it
+    (G_ORD, f"the store at {ORD + 1:#x} stores a value the walk cannot name"),   # decoded by its function, not from inside
+    (G_PACK, f"the store at {PACK:#x} stores a value the walk cannot name"),   # decoded from where LEAF ends
+    (G_MEMB, f"the store at {MEMB + 4:#x} stores the member at +0x60 of the object {MEMB:#x} is called on "
+             "(its type is item 3.4's)"),
 ])
 def test_what_a_global_cannot_be_said_to_hold(synthetic, g, reason):
     got = GlobalObjects(synthetic).resolve(g)
     assert (got["status"], got["reason"]) == ("unresolved", reason)
+
+
+def test_a_global_that_caches_a_record(synthetic):
+    """A store of what a call returned, given in rdx the key a call made from a constant string, is
+    the record that string names (Steam: 0x45A0E0(db, 0x115B52C(buf, "Quest/Quests")) into
+    0x26FFEE0); one that holds two records, or a key made from bytes that are no text, is not."""
+    got = GlobalObjects(synthetic).resolve(G_REC)
+    assert (got["status"], got["name"], got["lookup"], got["key"]) == ("record", "Quest/Quests", LOOKUP, KEY)
+    assert got["stores"] == [(REC + 34, "the record Quest/Quests")]
+
+
+def test_an_object_that_stores_itself(synthetic):
+    """A singleton that registers itself: the function that stores the object it is called on
+    builds it (no table here: an object its constructor names). Where the other path first calls a
+    function that never returns (the fatal-error report: luastack.raises), that path stores
+    nothing; known to return, it leaves its result, and the paths meet on no one value. A
+    constructor given fresh memory that stores no table makes an object too."""
+    got = GlobalObjects(synthetic).resolve(G_SELF)
+    assert (got["status"], got["constructor"]) == ("object", SELF)
+    assert got["stores"] == [(SELF, f"the object {SELF:#x} is called on"), (CLEAR, "empties it")]   # and [g], 0
+    got = GlobalObjects(synthetic, ends=lambda t: t == FATAL).resolve(G_AV)
+    assert (got["status"], got["constructor"]) == ("object", NEVER)
+    assert GlobalObjects(synthetic).resolve(G_AV)["reason"] == \
+        f"the store at {NEVER + 7:#x} stores a value the walk cannot name"
+    one = GlobalObjects(synthetic).resolve(G_ONE)
+    assert (one["status"], one["constructor"], one["size"]) == ("object", CTOR, 0x18)
+    # this, saved in its home slot at entry, loaded through rbp after two pushes and a call
+    home = GlobalObjects(synthetic).resolve(G_HOME)
+    assert (home["status"], home["constructor"]) == ("object", HOME)
 
 
 def test_what_a_store_stores(synthetic):
@@ -224,7 +420,7 @@ def test_what_a_store_stores(synthetic):
     assert go.values_before(TEARDOWN, [0x1007])[0x1007]["r15"] == ("imm", 0)
     # the store is in two decoded blocks (the entry's and the back edge's): their meet knows nothing
     assert "r15" not in go.values_before(LOOPED, [0x1103])[0x1103]
-    assert go.values_before(SETTER, [0x1212])[0x1212]["rax"] == ("ret", CTOR, ("ret", ALLOC, ("imm", 0x18)))
+    assert go.values_before(SETTER, [0x1212])[0x1212]["rax"] == ("ret", CTOR, ("ret", ALLOC, ("imm", 0x18), None), None)
     # one path stores an unknown r15: the store stores no known value, whichever path is walked first
     assert "r15" not in go.values_before(MEET, [0x160C])[0x160C]
 
@@ -569,6 +765,33 @@ def test_a_singleton_is_read_through_its_constructor(steam_flow):
     assert _params(row, "0x1c66285") == [(3, 2, "r8", None, [])]
 
 
+def test_the_globals_the_bindings_read(steam_flow, steam_rows):
+    """What each global a binding reads holds on Steam (globalobj): the database records cached by
+    name, the objects a constructor builds (with a table, read as a class's, or with none: CAvianMgr's
+    0x2A86878, which reports a second instance), 0x26FFA98's among them (a singleton that stores the
+    this it saved in its home slot; its one place in the DRM wrapper's .bss only reads it), and the
+    three that hold a member of another object or what a call left in a frame area: item 3.4's."""
+    from sdkgen.arguments import read_globals
+    got = {g["global"]: g for g in read_globals(steam_flow.af, steam_rows)}
+    assert {g: x["name"] for g, x in got.items() if x["status"] == "record"} == {
+        "0x26ffee0": "Quest/Quests", "0x2700640": "Presentation/Relays", "0x27008f8": "Combat/Attack",
+        "0x2701a38": "Faction/LocationLists", "0x2701a98": "Faction/CountFilters", "0x2701ad8": "Faction/Definition",
+        "0x2701bc8": "Client/PlayerMovement", "0x2702280": "AI/SpawnAmbient/SpawnScenarioOverrideList"}
+    assert {g: (x["constructor"], x["slot_count"], x["size"]) for g, x in got.items() if x["status"] == "resolved"} == {
+        "0x26ff058": ("0x1198158", 17, 0x18), "0x26ffa98": ("0x176de80", 40, None),
+        "0x26ffab0": ("0x178608c", 30, None), "0x26ffc18": ("0x1aa0bec", 2, None),
+        "0x2702590": ("0x176e878", 1, 0x10)}
+    assert {g: x["constructor"] for g, x in got.items() if x["status"] == "object"} == {
+        "0x26ffc08": "0x1a9e680", "0x26ffc98": "0x1ad4c50", "0x2a86878": "0x19c7d8c"}
+    assert {g: x["reason"] for g, x in got.items() if x["status"] == "unresolved"} == {
+        "0x26fefd0": "the store at 0x1178e5f stores what the call 0x1178778 left in a frame area it was given "
+                     "(its type is item 3.4's)",
+        "0x26fefe8": "the store at 0x117faa9 stores the member at +0x60 of the object 0x117f8b0 is called on "
+                     "(its type is item 3.4's)",
+        "0x26ffaa8": "the store at 0x1783afa stores the member at +0x40 of the object 0x1783a88 is called on "
+                     "(its type is item 3.4's)"}
+
+
 def test_a_function_reached_through_a_pointer(steam_flow):
     """0x5D53D8 reads 0x26FFA98; no call or jump names its function, int3 padding comes before it."""
     insn = steam_flow.af.go._decoded_at(0x5D53DB)
@@ -696,15 +919,15 @@ def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
     """Every binding's arguments go the same places on GOG, at its own addresses, the global both
     call through resolves alike, and the script classes' None reads the same (registry.py)."""
     from conftest import argflow_classes
-    from sdkgen.arguments import _global
+    from sdkgen.arguments import read_globals
     from sdkgen.vtables import read_vtables
     reader = BindingReader(gog_table)
     raw, _ = reader.read()
     gog = read_arguments(reader, raw, argflow_classes(gog_table, read_vtables(gog_table)))
-    steam = {"bindings": steam_rows, "globals": [_global(g) for _a, g in sorted(steam_flow.af.go._got.items())],
-             "registry": steam_registry}
+    steam = {"bindings": steam_rows, "globals": read_globals(steam_flow.af, steam_rows), "registry": steam_registry}
     got = compare_arguments({"arguments": steam}, {"arguments": gog})
     assert (got["bindings"], got["differ"], got["globals_agree"], got["registry_agree"]) == (1573, [], True, True)
-    assert sorted(g["status"] for g in gog["globals"]) == ["resolved", "unresolved", "unresolved"]
-    g, = [g for g in gog["globals"] if g["status"] == "resolved"]
-    assert (g["slot_count"], g["size"], len(g["stores"])) == (17, 0x18, 2)
+    assert collections.Counter(g["status"] for g in gog["globals"]) == \
+        {"record": 8, "resolved": 5, "object": 3, "unresolved": 3}
+    assert sorted((g["slot_count"], g["size"]) for g in gog["globals"] if g["status"] == "resolved") == \
+        [(1, 0x10), (2, None), (17, 0x18), (30, None), (40, None)]

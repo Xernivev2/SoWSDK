@@ -170,7 +170,7 @@ class ArgFlow(Values, Callees, Slots):
         self._fwd = {}
         self._clobbers = {}
         self.classes = {c["name"]: c for c in classes}
-        self.go = GlobalObjects(reader)                 # the objects global pointers hold
+        self.go = GlobalObjects(reader, self.se.raises)  # the objects global pointers hold
         self.fg = FlowGraph(reader)                     # where control goes
         self.start_walk()
 

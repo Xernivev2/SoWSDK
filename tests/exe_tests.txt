@@ -73,6 +73,7 @@ steam-1.21    tests/test_argflow.py::test_a_parameter_handed_on
 steam-1.21    tests/test_argflow.py::test_arguments_passed_by_reference
 steam-1.21    tests/test_argflow.py::test_an_inlined_fetch_hands_on_its_object
 steam-1.21    tests/test_argflow.py::test_a_singleton_is_read_through_its_constructor
+steam-1.21    tests/test_argflow.py::test_the_globals_the_bindings_read
 steam-1.21    tests/test_argflow.py::test_a_function_reached_through_a_pointer
 steam-1.21    tests/test_argflow.py::test_an_array_of_objects
 steam-1.21    tests/test_argflow.py::test_a_search_hands_on_what_it_found
