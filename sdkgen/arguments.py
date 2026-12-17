@@ -21,6 +21,8 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from . import luahelpers as lh
 from .argflow import ArgFlow
+from .census import Census
+from .methods import Methods, candidates_json
 from .registry import Registry, type_reads
 from . import returns
 from .argvalues import target_json, through_json
@@ -197,6 +199,7 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "results_control": returns.control(rows),
             "globals": read_globals(af, rows),
             "registry": reg,
+            "members": read_members(af, classes),
             "slot_reads": slot_reads(af, raw_bindings, classes),
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
             "bindings": rows}
@@ -324,6 +327,29 @@ def control(rows: List[Dict]) -> Dict:
     return {"calls_checked": checked, "calls_over_bound": over, "returns": moved}
 
 
+def member_lines(m: Optional[Dict]) -> List[str]:
+    """The report's rows on the class census and the members' classes (roadmap 3.4)."""
+    if m is None:
+        return []
+    t = m["tables"]
+    out = [f"| Class tables the code stores (roadmap 3.4's census) | {sum(t.values())}: ClassDef {t['classdef']}, "
+           f"RTTI {t['rtti']}, unnamed {t['unnamed']} |",
+           f"| Functions owned by a class (in its table, storing its table at their this, or called with a "
+           f"method's this) | {m['functions_owned']} ({m['read']} read, "
+           f"{'to the fixpoint' if m['read_all'] else 'CUT SHORT'}) |"]
+    for how, what in (("member", "Member pointers of ClassDef classes"),
+                      ("inner", "Objects inside ClassDef classes' objects")):
+        rows = [r for r in m["rows"] if r["how"] == how]
+        one = [r for r in rows if "holds" in r]
+        kinds = collections.Counter(r["holds"]["kind"] for r in one)
+        built = sum(1 for r in one if r["built"])
+        out.append(f"| {what} handed to one class's methods (LEAD) | {len(one)}: a "
+                   f"ClassDef class {kinds['classdef']}, RTTI {kinds['rtti']}, unnamed {kinds['unnamed']}"
+                   + (f" ({built} named by a constructor)" if how == "inner" else "")
+                   + f"; {len(rows) - len(one)} more handed to several classes' |")
+    return out
+
+
 def report_lines(a: Dict) -> List[str]:
     """The report's section on arguments.json."""
     g = [x for x in a["globals"] if x["status"] == "resolved"]
@@ -344,6 +370,7 @@ def report_lines(a: Dict) -> List[str]:
             + "".join(f"; {x['global']} ({x['constructor']})" for x in objects) + " |",
             f"| Globals caching a database record (its name) | {len(records)}"
             + "".join(f"; {x['global']} ({x['name']})" for x in records) + " |",
+        ] + member_lines(a.get("members")) + [
             f"| CONTROL: calls receiving more Lua arguments than the handler has besides self | "
             f"{len(a['control']['calls_over_bound'])} of {a['control']['calls_checked']} |",
             f"| CONTROL: handlers whose modelled stack at a return is not results - arguments | "
@@ -364,6 +391,28 @@ def registry_lines(r: Dict) -> List[str]:
             f"{len(r['unresolved'])}; {len(r['unread'])}; {len(r['cut'])} |",
             f"| Reads of a class's None typed by its registrations | {r['reads']['typed']} "
             f"({len(r['reads']['left'])} left) |"]
+
+
+def classdef_tables(classes: List[Dict]) -> Dict[int, str]:
+    """{table: class name} for every ClassDef class whose table is known: read from its own
+    constructor ("resolved"), or recovered from its descendants' ("recovered": three abstract
+    classes, AINodeUsableAbstract among them)."""
+    return {int(c["vtable"]["rva"], 16): c["name"] for c in classes if (c.get("vtable") or {}).get("rva")}
+
+
+def read_members(af: ArgFlow, classes: List[Dict]) -> Optional[Dict]:
+    """The members of ClassDef classes the methods of their classes hand on as `this`, and the
+    classes owning the functions they are handed to (roadmap 3.4, step 2: methods.py), as LEADs.
+    None without the classes' table addresses (a catalog read before them)."""
+    cd = classdef_tables(classes)
+    if not cd:
+        return None
+    tables = Census(af.r.pe, cd).tables
+    meth = Methods(af.r, af.fg, af.go, tables)
+    owners = meth.owners()
+    rows = candidates_json(meth.members(cd), tables, cd)
+    return {"tables": Census.counts_of(tables), "functions_owned": sum(1 for v in owners.values() if v),
+            "read": meth.read, "read_all": meth.read_all, "rows": rows}
 
 
 def globals_named(x) -> Set[int]:
@@ -454,6 +503,22 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
                                   for n, m in r["metatables"].items()},
                 len(r["unresolved"]), len(r["unread"]), len(r["cut"]), r["reads"]["typed"], r["reads"]["left"])
 
+    def members_of(x: Dict) -> Optional[List[Tuple]]:
+        """Each member and inner object read, whether a constructor names it, and the one class it
+        holds, with no addresses: a ClassDef class by name, an RTTI class by its type name, an
+        unnamed one by its kind alone (its slot count is where the table walk stops, which a
+        reference into the table cuts short on one build: CParameterVisualization's +0x120 holds a
+        table of 11 slots on Steam, 3 on GOG, the same constructor storing it). Several candidates
+        are not compared: they include each build's own classes (Steam's online layer, GOG's
+        assert manager)."""
+        m = x["arguments"].get("members")
+        if m is None:
+            return None
+        def one(h: Optional[Dict]):
+            return (h["kind"], h.get("class") or h.get("rtti")) if h else "several"
+        return sorted((r["class"], r["offset"], r["how"], r["built"], one(r.get("holds"))) for r in m["rows"])
+
     return {"bindings": len(both), "differ": differ,
             "globals_agree": globals_of(a) == globals_of(b),
-            "registry_agree": registry_of(a) == registry_of(b)}
+            "registry_agree": registry_of(a) == registry_of(b),
+            "members_agree": members_of(a) == members_of(b)}

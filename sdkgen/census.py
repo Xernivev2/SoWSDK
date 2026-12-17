@@ -125,7 +125,11 @@ class Census:
         return self._tables
 
     def counts(self) -> Dict[str, int]:
+        return self.counts_of(self.tables)
+
+    @staticmethod
+    def counts_of(tables: Dict[int, Dict]) -> Dict[str, int]:
         got: Dict[str, int] = {"classdef": 0, "rtti": 0, "unnamed": 0}
-        for v in self.tables.values():
+        for v in tables.values():
             got[v["kind"]] += 1
         return got

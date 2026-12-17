@@ -135,7 +135,7 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,058 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** Four hundred and fifty-eight deliberate bugs, one per rule; the tests must
+- **Mutation check.** Four hundred and seventy-seven deliberate bugs, one per rule; the tests must
   catch all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
@@ -149,8 +149,8 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, hierarchy,
                inheritance, bindings, luahelpers, luastack, luaforms, emulate, argflow, argvalues,
                argcallees, argslots, registry, globalobj, flowgraph, returns, implreturns,
-               callsites, arguments, derive, destructor, signatures, facts, emit_cpp, cppcheck,
-               catalog
+               callsites, census, methods, arguments, derive, destructor, signatures, facts,
+               emit_cpp, cppcheck, catalog
 facts/         hand-named members with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, report.md, derived.md
                (every address is here)

@@ -917,7 +917,12 @@ def test_every_argument_is_accounted_for(steam_rows):
 
 def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
     """Every binding's arguments go the same places on GOG, at its own addresses, the global both
-    call through resolves alike, and the script classes' None reads the same (registry.py)."""
+    call through resolves alike, and the script classes' None reads the same (registry.py). GOG's
+    members and inner objects (methods.py, roadmap 3.4 step 2), read over the classes as the
+    catalog gives them (classes.json: each table's address, the three recovered ones included),
+    are those its data records, and read as Steam's data does."""
+    import json
+    import os
     from conftest import argflow_classes
     from sdkgen.arguments import read_globals
     from sdkgen.vtables import read_vtables
@@ -931,3 +936,14 @@ def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
         {"record": 8, "resolved": 5, "object": 3, "unresolved": 3}
     assert sorted((g["slot_count"], g["size"]) for g in gog["globals"] if g["status"] == "resolved") == \
         [(1, 0x10), (2, None), (17, 0x18), (30, None), (40, None)]
+    from sdkgen import luahelpers as lh
+    from sdkgen.arguments import read_members
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data = {b: json.load(open(os.path.join(root, "data", b, "arguments.json"), encoding="utf-8"))
+            for b in ("steam-1.21", "gog-1.21")}
+    classes = json.load(open(os.path.join(root, "data", "gog-1.21", "classes.json"), encoding="utf-8"))["classes"]
+    walk = types.SimpleNamespace(r=reader, fg=FlowGraph(reader),
+                                 go=GlobalObjects(reader, lh.HelperReader(reader).stack.raises))
+    members = read_members(walk, classes)
+    assert members == data["gog-1.21"]["members"]
+    assert compare_arguments({"arguments": data["steam-1.21"]}, {"arguments": {**gog, "members": members}})["members_agree"]

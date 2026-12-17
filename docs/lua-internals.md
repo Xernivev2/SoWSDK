@@ -176,9 +176,15 @@ makes and fills (read by `sdkgen/registry.py`, which walks every registration):
   count at the frame's +0 and the same count at +4: it leaves the stack as it found it). It makes the
   table with `luaL_newmetatable(name)` (which pushes the registry's entry, or a new table it first
   stores there; when the entry already exists the registration pops it and stops), registers the
-  methods, sets the table's `__index` to itself and `__classtype` to the name, and sets the table as
-  the global of the class's name (and of the alias). LEAD: the method registration was not read in
-  detail; its effect on the stack is the guard's.
+  methods (`luaL_register(L, NULL, methods)`, an array of name and function pairs that ends in two
+  nulls), gives the table the base's table as its metatable when the base's name is not empty, sets
+  `__typeof`, `__gc`, `__eq` and `__tostring` to the globals `WBUserDataIsType`,
+  `WBUserDataDestroy`, `WBUserDataCompare` and `WBUserDataToString`, sets `__index` to the table
+  itself and `__classtype` to the name, and sets the table as the global of the class's name. When
+  the alias differs from the name, the alias's global is set to the name (the string, not the
+  table). LEAD: the method registration (`luaI_openlib`) was not read in detail, and the call that
+  sets the metatable is `lua_setmetatable` by its shape and use; their effect on the stack is the
+  guard's.
 - **None**: each object class's registration then makes a script object with no engine object (the
   userdata maker: a full userdata of 0x78 bytes, tag 7, given the class's metatable) and jumps to the
   None store helper, `store(L, name)`: `luaL_newmetatable(name)`, `lua_pushvalue(-2)`,

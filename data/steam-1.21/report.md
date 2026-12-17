@@ -111,6 +111,10 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Globals the bindings read, resolved to a constructor and table | 5 of 19; 0x26ff058 (constructor 0x1198158, 17 slots); 0x26ffa98 (constructor 0x176de80, 40 slots); 0x26ffab0 (constructor 0x178608c, 30 slots); 0x26ffc18 (constructor 0x1aa0bec, 2 slots); 0x2702590 (constructor 0x176e878, 1 slots) |
 | Globals holding an object with no table (its constructor) | 3; 0x26ffc08 (0x1a9e680); 0x26ffc98 (0x1ad4c50); 0x2a86878 (0x19c7d8c) |
 | Globals caching a database record (its name) | 8; 0x26ffee0 (Quest/Quests); 0x2700640 (Presentation/Relays); 0x27008f8 (Combat/Attack); 0x2701a38 (Faction/LocationLists); 0x2701a98 (Faction/CountFilters); 0x2701ad8 (Faction/Definition); 0x2701bc8 (Client/PlayerMovement); 0x2702280 (AI/SpawnAmbient/SpawnScenarioOverrideList) |
+| Class tables the code stores (roadmap 3.4's census) | 5513: ClassDef 434, RTTI 1186, unnamed 3893 |
+| Functions owned by a class (in its table, storing its table at their this, or called with a method's this) | 36648 (36648 read, to the fixpoint) |
+| Member pointers of ClassDef classes handed to one class's methods (LEAD) | 51: a ClassDef class 12, RTTI 0, unnamed 39; 55 more handed to several classes' |
+| Objects inside ClassDef classes' objects handed to one class's methods (LEAD) | 153: a ClassDef class 0, RTTI 0, unnamed 153 (130 named by a constructor); 137 more handed to several classes' |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1691 |
 | CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1572 (0 not determined; never returning: System:ForceAISpawnWithName) |
 | References to the text "None", by where it goes | escapes 163, lua 130 |

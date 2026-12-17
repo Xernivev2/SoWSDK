@@ -274,6 +274,20 @@ Checks and tooling:
   3,732); the builds differ where their code does (Steam's online layer and the functions its DRM
   wrapper moved, GOG's crash and assert managers). Not yet used by the generator's output. 5 new
   mutants: 458 in all.
+- Item 3.4, step 2: method ownership (`sdkgen/methods.py`, `members` in `arguments.json`, all
+  LEADs). A function is a method of the classes whose tables hold it, whose table it stores at its
+  own `this` (constructors and destructors), or whose method calls it with that method's own
+  `this`; a member pointer, or an object inside a class's objects, handed to a function is an
+  object of the classes that function is a method of, or of the class it builds. The spread
+  reaches its fixpoint on both builds (36,648 functions owned on Steam, 35,837 on GOG). 106 member
+  pointers of ClassDef classes are handed to owned functions, 51 to one class's (12 a ClassDef
+  class: WorldCameraFocusPoint + 0x120 a WorldCamera, CombatProjectile + 0x298 an NPC, MapMarker +
+  0x148 a NavMarker, NPC + 0x20B0 a Quest); 290 objects inside them, 153 of one unnamed class, 130
+  named by the constructor or destructor called on them. The build comparison holds all 396 alike.
+  `globalobj` reads an object inside `this` (`lea r, [this + off]`) when asked; the globals'
+  reading is unchanged. `docs/lua-internals.md`: the class registration sets the alias's global to
+  the class's name (a string), not to its table, and the paragraph now lists the base's metatable
+  and the four metamethods it sets. 19 new mutants: 477 in all.
 
 ## 0.1.0 (2026-12-14)
 

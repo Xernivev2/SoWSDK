@@ -4687,6 +4687,6157 @@
    "left": []
   }
  },
+ "members": {
+  "tables": {
+   "classdef": 434,
+   "rtti": 1105,
+   "unnamed": 3732
+  },
+  "functions_owned": 35837,
+  "read": 35837,
+  "read_all": true,
+  "rows": [
+   {
+    "class": "AINodeAnimate",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeAnimatedAttack",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeAttackFixedTarget",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeDetour",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeElevateTransientAlarm",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeFixedArcher",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeMenacePlace",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodePatrol",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeRangedAttack",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeRetreat",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeRoad",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeSearch",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeSet",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 198,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x8c3760"
+    ]
+   },
+   {
+    "class": "AINodeSmartObject",
+    "offset": "0x258",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc68a0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1fdcf0"
+    ]
+   },
+   {
+    "class": "AINodeSmartObject",
+    "offset": "0x288",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x71a810"
+    ]
+   },
+   {
+    "class": "AINodeSmartObject",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeSpawnCloset",
+    "offset": "0x2a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4",
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "AINodeUsableAbstract",
+    "offset": "0x178",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x2f708c"
+    ]
+   },
+   {
+    "class": "AINodeUsableAbstract",
+    "offset": "0x1a0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x2f708c"
+    ]
+   },
+   {
+    "class": "AINodeUsableAbstract",
+    "offset": "0x1c8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x2f708c"
+    ]
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x148",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x720db0"
+    ]
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1a6a230"
+    ]
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x1d0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fcd200",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1acb200"
+    ]
+   },
+   {
+    "class": "AISpawnerAmbientSimEvent",
+    "offset": "0x1e0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fb1740",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "Quest"
+    },
+    "callees": [
+     "0x498d88"
+    ]
+   },
+   {
+    "class": "AIStimulusEmitterPersistent",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x189370"
+    ]
+   },
+   {
+    "class": "AnimatedCameraRig",
+    "offset": "0xe8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "AtmosphereSpatialBlend",
+    "offset": "0x170",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 42,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x2001d8"
+    ]
+   },
+   {
+    "class": "AtmosphereSpatialBlend",
+    "offset": "0x198",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 42,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x2001d8"
+    ]
+   },
+   {
+    "class": "AvianObject",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "AvianObject",
+    "offset": "0x3b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd8df8",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x644984"
+    ]
+   },
+   {
+    "class": "AvianObject",
+    "offset": "0x4b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x331288"
+    ]
+   },
+   {
+    "class": "CBehaviorVisualization",
+    "offset": "0x560",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc8388",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x324664"
+    ]
+   },
+   {
+    "class": "CBehaviorVisualization",
+    "offset": "0x590",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 74,
+     "rtti": 0,
+     "unnamed": 1
+    },
+    "callees": [
+     "0x10cc18",
+     "0x1ec988"
+    ]
+   },
+   {
+    "class": "CBehaviorVisualization",
+    "offset": "0x598",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2014cc0",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1ca26c0"
+    ]
+   },
+   {
+    "class": "CBehaviorVisualization",
+    "offset": "0x5c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2014ca8",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1ca2690"
+    ]
+   },
+   {
+    "class": "CBehaviorVisualization",
+    "offset": "0x5e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2014c90",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1ca2660"
+    ]
+   },
+   {
+    "class": "CBehaviorVisualization",
+    "offset": "0x650",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1ff2138",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1bffbc8"
+    ]
+   },
+   {
+    "class": "CBehaviorVisualization",
+    "offset": "0xf530",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4"
+    ]
+   },
+   {
+    "class": "CCharacterVisualization",
+    "offset": "0x128",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc8388",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x324664"
+    ]
+   },
+   {
+    "class": "CCharacterVisualization",
+    "offset": "0x138",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2014ac8",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1ca1bac"
+    ]
+   },
+   {
+    "class": "CCharacterVisualization",
+    "offset": "0x168",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4"
+    ]
+   },
+   {
+    "class": "CCharacterVisualization",
+    "offset": "0x3e0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc7e40",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x4e8208"
+    ]
+   },
+   {
+    "class": "CClientCinematicEffectSeq",
+    "offset": "0x140",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4ff8",
+     "kind": "unnamed",
+     "slots": 15
+    },
+    "callees": [
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "CClientCinematicEffectSeq",
+    "offset": "0x178",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "CClientCinematicEffectSeq",
+    "offset": "0x1a0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "CClientCinematicModel",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 7
+    },
+    "callees": [
+     "0x31faf4"
+    ]
+   },
+   {
+    "class": "CClientCinematicModel",
+    "offset": "0x228",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 7
+    },
+    "callees": [
+     "0x31faf4"
+    ]
+   },
+   {
+    "class": "CClientKeyframer",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2025438",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1d879d4"
+    ]
+   },
+   {
+    "class": "CClientKeyframer",
+    "offset": "0x148",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2025468",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1d87a04"
+    ]
+   },
+   {
+    "class": "CClientKeyframer",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2025450",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1d87a34"
+    ]
+   },
+   {
+    "class": "CClientModelBase",
+    "offset": "0xe8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CComplexAnimVisualization",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x20143a8",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1c9ede0"
+    ]
+   },
+   {
+    "class": "CGlyphItemModel",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008",
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "CGlyphItemModel",
+    "offset": "0x228",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008",
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "CGlyphItemModel",
+    "offset": "0x338",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CGlyphItemModel",
+    "offset": "0x5b0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 12,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x1fd5bc"
+    ]
+   },
+   {
+    "class": "CParameterVisualization",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2014540",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1c9ff58"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x1ad0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc5a88",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x1bb3a4"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x1e50",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc3e88",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x191410"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2090",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7dd0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x20b0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fb1740",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "Quest"
+    },
+    "callees": [
+     "0x498d88"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x20b8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7dd0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2190",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x21b8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x21e0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2208",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2230",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2268",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd4380",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x51f24c"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x22c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7e98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x4a858c"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x22e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7df0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2de118"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2310",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7df0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2de118"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2348",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fee750",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x171884",
+     "0x51d054"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2358",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f86da8",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0xd22a90"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x24a0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x332f00",
+     "0x333000"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x24c8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18d2d8"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2558",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc3e88",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2dc1d8"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2578",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 2,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x2aeda0"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2680",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fa6b20",
+     "kind": "classdef",
+     "slots": 138,
+     "class": "CPlayerObj"
+    },
+    "callees": [
+     "0x183c00"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2688",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x26a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fabd48",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x1fd500"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x26b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1de0cb0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x72d498"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x26d0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x2204a4"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2810",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6870",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x530dcc"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2900",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6870",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x6f9e18"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2958",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x6f9e60"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x29b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6870",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x762694"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2ae8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18d2d8"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2c90",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x4dc834",
+     "0x505298"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2d48",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fd68c",
+     "0x1fdbec"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2d70",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x18d288",
+     "0x18d2d8"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2f28",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x189370",
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2f50",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x189370",
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2f88",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x230b258",
+     "kind": "unnamed",
+     "slots": 38
+    },
+    "callees": [
+     "0x332f00"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2f90",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f77380",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x17a3544"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2f98",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x17eaef8"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2fa0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f7a8e0",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x17db278"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2fa8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f89bd8",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x18a9090"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2fb0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x19deb94"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2fc8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f7b8e0",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x17e3d48"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2fd0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fa6f70",
+     "kind": "unnamed",
+     "slots": 5
+    },
+    "callees": [
+     "0x19debc0"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x2ff0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1d76470"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x3890",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x19dcb44",
+     "0x19dd7d4"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x38b8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x4a85b0",
+     "0x5b0200"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x38e0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x4a85b0",
+     "0x5b0200"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x3a40",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1fa7018",
+     "kind": "unnamed",
+     "slots": 4
+    },
+    "callees": [
+     "0x19dd34c"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x3a58",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1fa6a38",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x19dcf40",
+     "0x19dde08"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x3a98",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7818",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x282ea4",
+     "0x283164"
+    ]
+   },
+   {
+    "class": "CPlayerObj",
+    "offset": "0x3f50",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1fa6a68",
+     "kind": "unnamed",
+     "slots": 4
+    },
+    "callees": [
+     "0x19dcf2c"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x1d0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x37e00c"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x5f8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x620",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x648",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ede0",
+     "0x34ee04"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x668",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0",
+     "0x5b1dd0",
+     "0x5b2d4c",
+     "0x6c8884",
+     "0x184ba4c"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x670",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2dc188",
+     "0x2dc3f8"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x698",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2de0a4",
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x6c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ed6c",
+     "0x34ed90"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x6e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ecf8",
+     "0x34ed1c"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x778",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc7848",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2836c0"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x780",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2e4244",
+     "0x4a858c"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0x7b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CWorldUICharacter",
+    "offset": "0xa30",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7c10",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x2dc2f8",
+     "0x2dc41c"
+    ]
+   },
+   {
+    "class": "CWorldUICollectible",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "CWorldUICollectible",
+    "offset": "0x1d0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 434,
+     "rtti": 101,
+     "unnamed": 2845
+    },
+    "callees": [
+     "0x8c2c48",
+     "0x187c0d4"
+    ]
+   },
+   {
+    "class": "CWorldUICollectible",
+    "offset": "0x220",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x1d0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x37e00c"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x5f8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x620",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x648",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ede0",
+     "0x34ee04"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x668",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0",
+     "0x5b1dd0",
+     "0x5b2d4c",
+     "0x6c8884",
+     "0x184ba4c"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x670",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2dc188",
+     "0x2dc3f8"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x698",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2de0a4",
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x6c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ed6c",
+     "0x34ed90"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x6e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ecf8",
+     "0x34ed1c"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x778",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc7848",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2836c0"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x780",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2e4244",
+     "0x4a858c"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0x7b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CWorldUIFactionMember",
+    "offset": "0xa30",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7c10",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x2dc2f8",
+     "0x2dc41c"
+    ]
+   },
+   {
+    "class": "CWorldUIGarrison",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "CWorldUIGarrison",
+    "offset": "0x1d0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x5b14d4"
+    ]
+   },
+   {
+    "class": "CWorldUIGarrison",
+    "offset": "0x208",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f89938",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a4340"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x1d0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x37e00c"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x5f8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x620",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x648",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ede0",
+     "0x34ee04"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x668",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0",
+     "0x5b1dd0",
+     "0x5b2d4c",
+     "0x6c8884",
+     "0x184ba4c"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x670",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2dc188",
+     "0x2dc3f8"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x698",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2de0a4",
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x6c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ed6c",
+     "0x34ed90"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x6e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ecf8",
+     "0x34ed1c"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x778",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc7848",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2836c0"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x780",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2e4244",
+     "0x4a858c"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0x7b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CWorldUIMount",
+    "offset": "0xa30",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7c10",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x2dc2f8",
+     "0x2dc41c"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x1d0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x37e00c"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x5f8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x620",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x648",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ede0",
+     "0x34ee04"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x668",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0",
+     "0x5b1dd0",
+     "0x5b2d4c",
+     "0x6c8884",
+     "0x184ba4c"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x670",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2dc188",
+     "0x2dc3f8"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x698",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2de0a4",
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x6c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ed6c",
+     "0x34ed90"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x6e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ecf8",
+     "0x34ed1c"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x778",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc7848",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2836c0"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x780",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2e4244",
+     "0x4a858c"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0x7b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CWorldUIPlayer",
+    "offset": "0xa30",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7c10",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x2dc2f8",
+     "0x2dc41c"
+    ]
+   },
+   {
+    "class": "CWorldUIProductDisplay",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "CWorldUIProductDisplay",
+    "offset": "0x228",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x5b14d4"
+    ]
+   },
+   {
+    "class": "CWorldUIStash",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "CWorldUIStash",
+    "offset": "0x1d0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x5b14d4"
+    ]
+   },
+   {
+    "class": "CWorldUIStash",
+    "offset": "0x1e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f89938",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a4340"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x1d0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x37e00c"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x5f8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x620",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x648",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ede0",
+     "0x34ee04"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x668",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0",
+     "0x5b1dd0",
+     "0x5b2d4c",
+     "0x6c8884",
+     "0x184ba4c"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x670",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2dc188",
+     "0x2dc3f8"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x698",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2de0a4",
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x6c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ed6c",
+     "0x34ed90"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x6e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ecf8",
+     "0x34ed1c"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x778",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc7848",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2836c0"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x780",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2e4244",
+     "0x4a858c"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0x7b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CWorldUIVendor",
+    "offset": "0xa30",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7c10",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x2dc2f8",
+     "0x2dc41c"
+    ]
+   },
+   {
+    "class": "Camera",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4ff8",
+     "kind": "unnamed",
+     "slots": 15
+    },
+    "callees": [
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "Camera",
+    "offset": "0x1a8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "CharacterProp",
+    "offset": "0x140",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1de2788",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x1a77ce4"
+    ]
+   },
+   {
+    "class": "CharacterProp",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CharacterProp",
+    "offset": "0x3d8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6870",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x762694"
+    ]
+   },
+   {
+    "class": "CharacterSeverModel",
+    "offset": "0x130",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x5b14d4"
+    ]
+   },
+   {
+    "class": "CharacterSeverModel",
+    "offset": "0x168",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 12,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x1fd5bc"
+    ]
+   },
+   {
+    "class": "CinemaPlayer",
+    "offset": "0x178",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6710",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x1e1958",
+     "0x17a5f3c"
+    ]
+   },
+   {
+    "class": "CinemaPlayer",
+    "offset": "0x188",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6710",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x1e1958",
+     "0x17a5f3c"
+    ]
+   },
+   {
+    "class": "CombatCompanionModelInstance",
+    "offset": "0x120",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x5b14d4"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x128",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d0b8"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x1f0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x18f110",
+     "0x18f160"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x210",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 433,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x10cc18",
+     "0x18d3f0",
+     "0x1fd5bc"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x228",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x162ef4",
+     "0x18f0ec"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x250",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1fda2c",
+     "0x32d0b8"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x278",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x174aa4",
+     "0x1fdbec"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x298",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fcb7a8",
+     "kind": "classdef",
+     "slots": 138,
+     "class": "NPC"
+    },
+    "callees": [
+     "0x2aedd8"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x2a0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x18e708",
+     "0x18e72c"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x2c0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 16,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x18d3e4"
+    ]
+   },
+   {
+    "class": "CombatProjectile",
+    "offset": "0x2c8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0xe76a60",
+     "0xe793a0"
+    ]
+   },
+   {
+    "class": "CombatProjectileEmitter",
+    "offset": "0x128",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x331288"
+    ]
+   },
+   {
+    "class": "CombatProjectileEmitter",
+    "offset": "0x160",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "CombatProp",
+    "offset": "0x150",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "CombatProp",
+    "offset": "0x3a8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd15e0",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x5b055c"
+    ]
+   },
+   {
+    "class": "CombatProp",
+    "offset": "0x3c8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x331288"
+    ]
+   },
+   {
+    "class": "CombatProp",
+    "offset": "0x3e8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fabd48",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x1fd500"
+    ]
+   },
+   {
+    "class": "CombatProp",
+    "offset": "0x448",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0"
+    ]
+   },
+   {
+    "class": "CombatProp",
+    "offset": "0x4e8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 434,
+     "rtti": 101,
+     "unnamed": 2845
+    },
+    "callees": [
+     "0x8c2c48"
+    ]
+   },
+   {
+    "class": "CombatTrapWorld",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 10
+    },
+    "callees": [
+     "0x5f640c"
+    ]
+   },
+   {
+    "class": "ConstraintBase",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintBase",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintHinge",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintHinge",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintLimitedHinge",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintLimitedHinge",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintPoint",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintPoint",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintPrismatic",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintPrismatic",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintRagdoll",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintRagdoll",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintStiffSpring",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintStiffSpring",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintWheel",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "ConstraintWheel",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1f9818",
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "DynamicObjectGroup",
+    "offset": "0x188",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 23,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x1193e60"
+    ]
+   },
+   {
+    "class": "DynamicObjectGroup",
+    "offset": "0x1c8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dd18e8",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "DynamicObjectGroup"
+    },
+    "callees": [
+     "0x589f34",
+     "0x58a234"
+    ]
+   },
+   {
+    "class": "DynamicObjectGroupBrush",
+    "offset": "0x150",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x331288"
+    ]
+   },
+   {
+    "class": "DynamicOffMeshLink",
+    "offset": "0x140",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fd3048",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "DynamicOffMeshLink"
+    },
+    "callees": [
+     "0x1af11b8"
+    ]
+   },
+   {
+    "class": "FactionMemberProp",
+    "offset": "0x128",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "FactionMemberProp",
+    "offset": "0x380",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc44f8",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x16d9d4"
+    ]
+   },
+   {
+    "class": "FactionMemberProp",
+    "offset": "0x3b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x32d0b8"
+    ]
+   },
+   {
+    "class": "FactionMemberProp",
+    "offset": "0x3e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7e98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x4a858c"
+    ]
+   },
+   {
+    "class": "FireProp",
+    "offset": "0x138",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1bac98"
+    ]
+   },
+   {
+    "class": "FireProp",
+    "offset": "0x158",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1de1a80",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "VegetationPlacementOverridable"
+    },
+    "callees": [
+     "0x1a6c504"
+    ]
+   },
+   {
+    "class": "FireProp",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1bace8"
+    ]
+   },
+   {
+    "class": "FireProp",
+    "offset": "0x198",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1fdbec"
+    ]
+   },
+   {
+    "class": "FireVolume",
+    "offset": "0x150",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1bf894"
+    ]
+   },
+   {
+    "class": "FireVolume",
+    "offset": "0x178",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1bf8e4"
+    ]
+   },
+   {
+    "class": "InventoryItem",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4988",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1731fc"
+    ]
+   },
+   {
+    "class": "InventoryItem",
+    "offset": "0x160",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd52a8",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x551ba8"
+    ]
+   },
+   {
+    "class": "InventoryItemUI",
+    "offset": "0x138",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "InventoryItemUI",
+    "offset": "0x390",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008",
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "InventoryItemUI",
+    "offset": "0x3c8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "InventoryItemUI",
+    "offset": "0x4a0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7818",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x282ea4",
+     "0x283164"
+    ]
+   },
+   {
+    "class": "InventoryItemUI",
+    "offset": "0x8f8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "InventoryItemUI",
+    "offset": "0x920",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc75a8",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x282bb8"
+    ]
+   },
+   {
+    "class": "InventoryItemUISpawner",
+    "offset": "0x188",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 434,
+     "rtti": 101,
+     "unnamed": 2845
+    },
+    "callees": [
+     "0x8c2c48"
+    ]
+   },
+   {
+    "class": "InventoryModel",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1fdbec"
+    ]
+   },
+   {
+    "class": "InventoryModel",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 12,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x1fd5bc"
+    ]
+   },
+   {
+    "class": "InventoryModelProjectile",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "InventoryShield",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4988",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1731fc"
+    ]
+   },
+   {
+    "class": "InventoryShield",
+    "offset": "0x160",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd52a8",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x551ba8"
+    ]
+   },
+   {
+    "class": "InventoryShield",
+    "offset": "0x180",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fee750",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x171ee4"
+    ]
+   },
+   {
+    "class": "KeyFramer",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1fc6910",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1a7e780"
+    ]
+   },
+   {
+    "class": "KeyFramer",
+    "offset": "0x148",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1fc6928",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1a7e7b0"
+    ]
+   },
+   {
+    "class": "KeyFramer",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1fc6940",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1a7e810"
+    ]
+   },
+   {
+    "class": "KeyFramer",
+    "offset": "0x198",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1fc6958",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1a7e7e0"
+    ]
+   },
+   {
+    "class": "LookAtTrigger",
+    "offset": "0x148",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 68,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x1ec988"
+    ]
+   },
+   {
+    "class": "LookAtTrigger",
+    "offset": "0x170",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 2,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x370d50"
+    ]
+   },
+   {
+    "class": "MapMarker",
+    "offset": "0x148",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc75c8",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "NavMarker"
+    },
+    "callees": [
+     "0x1188350"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x1ad0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc5a88",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x1bb3a4"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x1e50",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc3e88",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x191410"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2090",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7dd0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x20b0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fb1740",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "Quest"
+    },
+    "callees": [
+     "0x498d88"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x20b8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7dd0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2190",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x21b8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x21e0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2208",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2230",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f78",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18a978"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2268",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd4380",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x51f24c"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x22c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7e98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x4a858c"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x22e8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7df0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2de118"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2310",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7df0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2de118"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2348",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fee750",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x109dd8",
+     "0x171884",
+     "0x51d054"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2358",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f86da8",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0xd22a90"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x24a0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dd3bb0",
+     "kind": "unnamed",
+     "slots": 38
+    },
+    "callees": [
+     "0x333000"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x24c8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18d2d8"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2558",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc3e88",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2dc1d8"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2578",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 68,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x1ec988"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2688",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x32d094"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x26a8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fabd48",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x1fd500",
+     "0x1190da0",
+     "0x1190dc4"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x26b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1de0cb0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x72d498"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x26d0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 17,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x2204a4"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2810",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6870",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x530dcc"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2900",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6870",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x6f9e18"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2958",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x6f9e60"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x29b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc6870",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x762694"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2ae8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x18d2d8"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2cd8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x230b258",
+     "kind": "unnamed",
+     "slots": 38
+    },
+    "callees": [
+     "0x332f00"
+    ]
+   },
+   {
+    "class": "NPC",
+    "offset": "0x2f50",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 7
+    },
+    "callees": [
+     "0x31faf4"
+    ]
+   },
+   {
+    "class": "NavMarker",
+    "offset": "0x188",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "PerspectivePuzzleMgr",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f88068",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1886f1c",
+     "0x18870e0"
+    ]
+   },
+   {
+    "class": "PerspectivePuzzleMgr",
+    "offset": "0x150",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f88198",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1886f40"
+    ]
+   },
+   {
+    "class": "PhysicsTestRay",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc4fa8",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2331ac"
+    ]
+   },
+   {
+    "class": "PortraitLocation",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd7860",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x5b6d60",
+     "0x5b70b8"
+    ]
+   },
+   {
+    "class": "PortraitLocation",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd1330",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x2c9be0",
+     "0x49bdb4"
+    ]
+   },
+   {
+    "class": "PortraitLocation",
+    "offset": "0x318",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7bf0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x2dc3f8"
+    ]
+   },
+   {
+    "class": "PortraitLocation",
+    "offset": "0x338",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 5,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x5b72f8"
+    ]
+   },
+   {
+    "class": "PortraitLocation",
+    "offset": "0x340",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc8a90",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x34ef04"
+    ]
+   },
+   {
+    "class": "Prop",
+    "offset": "0x140",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1de2788",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x1a77ce4"
+    ]
+   },
+   {
+    "class": "Prop",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x1710f4"
+    ]
+   },
+   {
+    "class": "Quest",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 10
+    },
+    "callees": [
+     "0x5f640c"
+    ]
+   },
+   {
+    "class": "Quest",
+    "offset": "0x2b8",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 18,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x13b9dc"
+    ]
+   },
+   {
+    "class": "Quest",
+    "offset": "0x440",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 434,
+     "rtti": 101,
+     "unnamed": 2845
+    },
+    "callees": [
+     "0x8c2c48"
+    ]
+   },
+   {
+    "class": "QuestTrigger",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1fb2850",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1a2812c",
+     "0x1a282e4"
+    ]
+   },
+   {
+    "class": "QuestTrigger",
+    "offset": "0x148",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x2de0a4",
+     "0x2de0f4"
+    ]
+   },
+   {
+    "class": "QuestTrigger",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1a28150",
+     "0x1a28314"
+    ]
+   },
+   {
+    "class": "QuestTrigger",
+    "offset": "0x1c8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x18e708",
+     "0x18e72c"
+    ]
+   },
+   {
+    "class": "QuestTrigger",
+    "offset": "0x1f0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x4aaea8",
+     "0x4ab054"
+    ]
+   },
+   {
+    "class": "ResurrectionTower",
+    "offset": "0x180",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008",
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "ResurrectionTower",
+    "offset": "0x288",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008",
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "ResurrectionTower",
+    "offset": "0x390",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008",
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "ScaleAlpha",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "SeeingStone",
+    "offset": "0x128",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2023dc8",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1d77bd4"
+    ]
+   },
+   {
+    "class": "SeeingStone",
+    "offset": "0x150",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2023db0",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1d77c04"
+    ]
+   },
+   {
+    "class": "Sound",
+    "offset": "0x138",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd8df8",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x644984"
+    ]
+   },
+   {
+    "class": "SpecialFX",
+    "offset": "0x140",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "SpecialFXSeq",
+    "offset": "0x138",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008"
+    ]
+   },
+   {
+    "class": "SpecialFXSeq",
+    "offset": "0x170",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "SpecialFXSeq",
+    "offset": "0x198",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "SpiderObject",
+    "offset": "0x538",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec6e4",
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "SpiderObject",
+    "offset": "0x7b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dd8df8",
+     "kind": "unnamed",
+     "slots": 6
+    },
+    "callees": [
+     "0x644984"
+    ]
+   },
+   {
+    "class": "SpiderObject",
+    "offset": "0x8c0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6860",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x331288"
+    ]
+   },
+   {
+    "class": "StreamingStampController",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dcd5f0",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x406b58"
+    ]
+   },
+   {
+    "class": "TravelPoint",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7aed0",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x17e0dc4"
+    ]
+   },
+   {
+    "class": "TravelPoint",
+    "offset": "0x168",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc7818",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x282ea4"
+    ]
+   },
+   {
+    "class": "TriggerSpatialBase",
+    "offset": "0x178",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x4b7a20"
+    ]
+   },
+   {
+    "class": "TriggerSpatialDims",
+    "offset": "0x178",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x4b7a20"
+    ]
+   },
+   {
+    "class": "TriggerSpatialShape",
+    "offset": "0x178",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc4f98",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x4b7a20"
+    ]
+   },
+   {
+    "class": "UIEffectPreviewer",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "WeatherFXController",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "WorldCameraFocusPoint",
+    "offset": "0x120",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fbb458",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "WorldCamera"
+    },
+    "callees": [
+     "0x1a4f2a8"
+    ]
+   },
+   {
+    "class": "WorldCameraInfluencePoint",
+    "offset": "0x120",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fbb110",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "WorldCameraController"
+    },
+    "callees": [
+     "0x1a4f5ac"
+    ]
+   },
+   {
+    "class": "WorldCameraInfluencePoint",
+    "offset": "0x128",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1fbb458",
+     "kind": "classdef",
+     "slots": 35,
+     "class": "WorldCamera"
+    },
+    "callees": [
+     "0x1a4f2a8"
+    ]
+   },
+   {
+    "class": "WorldFocusPuzzle",
+    "offset": "0x128",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2025968",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1d8afb8"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x220",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008",
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x328",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008",
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x438",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x18d288",
+     "0x18d2d8"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x458",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 83,
+     "rtti": 0,
+     "unnamed": 1
+    },
+    "callees": [
+     "0x10cc18",
+     "0x1612bc",
+     "0x1ec988"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x478",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x79e57c",
+     "0x1a384b0"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x498",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 433,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x17d8a0",
+     "0x18d3f0",
+     "0x1fd5bc",
+     "0x5b72f8"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x4a8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1f8d00",
+     "0x281374"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x4d0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1f8d00",
+     "0x281374"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x560",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x174aa4",
+     "0x1fdbec"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x580",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 9,
+     "rtti": 0,
+     "unnamed": 1
+    },
+    "callees": [
+     "0x10cc18"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x5b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1a384d4",
+     "0x1a38c24"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x5d8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1a384d4",
+     "0x1a38c24"
+    ]
+   },
+   {
+    "class": "WorldMap",
+    "offset": "0x600",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x1a384d4",
+     "0x1a38c24"
+    ]
+   },
+   {
+    "class": "WorldModel",
+    "offset": "0x130",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1dc5a90",
+     "kind": "unnamed",
+     "slots": 1
+    },
+    "callees": [
+     "0x1bb328"
+    ]
+   },
+   {
+    "class": "WorldNote",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8360",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x1f9f1c"
+    ]
+   },
+   {
+    "class": "WorldPerspectivePuzzle",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x2025838",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1d89040"
+    ]
+   },
+   {
+    "class": "WorldPerspectivePuzzle",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f7f658",
+     "kind": "unnamed",
+     "slots": 7
+    },
+    "callees": [
+     "0x2ec8d4"
+    ]
+   },
+   {
+    "class": "WorldPuzzleDoor",
+    "offset": "0x138",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1f883d0",
+     "kind": "unnamed",
+     "slots": 3
+    },
+    "callees": [
+     "0x1888abc"
+    ]
+   },
+   {
+    "class": "WorldPuzzleDoor",
+    "offset": "0x160",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1fda2c"
+    ]
+   },
+   {
+    "class": "WorldPuzzleDoor",
+    "offset": "0x198",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x1fdbec"
+    ]
+   },
+   {
+    "class": "WorldUIFactionHierarchy",
+    "offset": "0x138",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x185836c",
+     "0x18a2018"
+    ]
+   },
+   {
+    "class": "WorldUIFactionHierarchy",
+    "offset": "0x1c8",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x27e228",
+     "0x1a4982c"
+    ]
+   },
+   {
+    "class": "WorldUIFactionHierarchy",
+    "offset": "0x1f0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x8be38c",
+     "0x1a49768"
+    ]
+   },
+   {
+    "class": "WorldUIFactionHierarchy",
+    "offset": "0x210",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0"
+    ]
+   },
+   {
+    "class": "WorldUIFactionHierarchy",
+    "offset": "0x218",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x7d2848",
+     "0x1a4978c"
+    ]
+   },
+   {
+    "class": "WorldUIFactionHierarchy",
+    "offset": "0x238",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0"
+    ]
+   },
+   {
+    "class": "WorldUIFactionHierarchy",
+    "offset": "0x240",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x7d2848",
+     "0x1a4978c"
+    ]
+   },
+   {
+    "class": "WorldUIFactionHierarchy",
+    "offset": "0x260",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0"
+    ]
+   },
+   {
+    "class": "WorldUIFortPiece",
+    "offset": "0x120",
+    "how": "inner",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 7
+    },
+    "callees": [
+     "0x31faf4"
+    ]
+   },
+   {
+    "class": "WorldUIInteractable",
+    "offset": "0x158",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x283400"
+    ]
+   },
+   {
+    "class": "WorldUIInteractable",
+    "offset": "0x180",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x283450"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x138",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "holds": {
+     "table": "0x1fbbcc8",
+     "kind": "unnamed",
+     "slots": 11
+    },
+    "callees": [
+     "0x1a5614c",
+     "0x1a56244"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x2f0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x19e51e8",
+     "0x19e545c"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x318",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x187c484",
+     "0x19e520c"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x340",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1f848d8",
+     "kind": "unnamed",
+     "slots": 5
+    },
+    "callees": [
+     "0x498054"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x348",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x17f4070",
+     "0x19e51c4"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x368",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 433,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x10cc18",
+     "0x18d3f0",
+     "0x1879164"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x370",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x79e57c",
+     "0x17e3608"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x3b0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x18d288",
+     "0x18d2d8"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x3d0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 41,
+     "rtti": 0,
+     "unnamed": 0
+    },
+    "callees": [
+     "0x1612bc",
+     "0x50e770"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x3f0",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc8a20",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x27ff28"
+    ]
+   },
+   {
+    "class": "WorldUIMenuManager",
+    "offset": "0x408",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x34ed6c",
+     "0x34ed90"
+    ]
+   },
+   {
+    "class": "WorldUIRegionPoint",
+    "offset": "0x198",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 2
+    },
+    "callees": [
+     "0x18e008",
+     "0x18e1ac"
+    ]
+   },
+   {
+    "class": "WorldUIStore",
+    "offset": "0x150",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "holds": {
+     "table": "0x1dc6850",
+     "kind": "unnamed",
+     "slots": 2
+    },
+    "callees": [
+     "0x280210"
+    ]
+   },
+   {
+    "class": "WorldUIStore",
+    "offset": "0x1e0",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x18a4340",
+     "0x18a4364"
+    ]
+   },
+   {
+    "class": "WorldUIStore",
+    "offset": "0x200",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0"
+    ]
+   },
+   {
+    "class": "WorldUIStore",
+    "offset": "0x208",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x18ad864",
+     "0x18ad8fc"
+    ]
+   },
+   {
+    "class": "WorldUIStore",
+    "offset": "0x228",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0"
+    ]
+   },
+   {
+    "class": "WorldUIStore",
+    "offset": "0x230",
+    "how": "inner",
+    "status": "LEAD",
+    "built": true,
+    "candidates": {
+     "classdef": 0,
+     "rtti": 0,
+     "unnamed": 3
+    },
+    "callees": [
+     "0x18ad888",
+     "0x18ad94c"
+    ]
+   },
+   {
+    "class": "WorldUIStore",
+    "offset": "0x250",
+    "how": "member",
+    "status": "LEAD",
+    "built": false,
+    "candidates": {
+     "classdef": 432,
+     "rtti": 0,
+     "unnamed": 4
+    },
+    "callees": [
+     "0x18d3f0"
+    ]
+   }
+  ]
+ },
  "slot_reads": {
   "slots": [
    24,

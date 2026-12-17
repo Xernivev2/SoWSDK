@@ -461,7 +461,8 @@ def compare(a: Dict, b: Dict) -> Dict:
         if "arguments" in a and "arguments" in b:
             ra = compare_arguments(a, b)
             out["arguments"] = ra
-            out["agree"] = out["agree"] and not ra["differ"] and ra["globals_agree"] and ra["registry_agree"]
+            out["agree"] = out["agree"] and not ra["differ"] and ra["globals_agree"] and ra["registry_agree"] \
+                and ra.get("members_agree", True)
     return out
 
 
@@ -495,7 +496,9 @@ def compare_md(r: Dict) -> str:
                   f"| Globals the bindings read, resolved alike (status, slots, size, stores, record name) | "
                   f"{'yes' if ra['globals_agree'] else 'no'} |",
                   f"| Script classes' None, read alike (references, each metatable's types, reads typed) | "
-                  f"{'yes' if ra['registry_agree'] else 'no'} |"]
+                  f"{'yes' if ra['registry_agree'] else 'no'} |",
+                  f"| Member pointers and inner objects of ClassDef classes (roadmap 3.4), and the one class each holds, alike | "
+                  f"{'yes' if ra.get('members_agree', True) else 'no'} |"]
     ri = r.get("inheritance")
     if ri:
         lines += [f"| Classes whose overrides or undecided slots, or abstract floors, differ | "

@@ -3,7 +3,7 @@
 Status as of 2026-12-14: version 0.1.0 (commit `b9ee980`). Work from the top. Each item states its
 goal, its method, what it produces and the measurable checks that close it.
 
-## Where `main` stands (2026-12-16; last release 0.1.0)
+## Where `main` stands (2026-12-17; last release 0.1.0)
 
 | Part | State |
 | --- | --- |
@@ -17,9 +17,10 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
 | Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,058; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
+| Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 434 ClassDef tables on both); 36,648 functions owned on Steam, 35,837 on GOG; 51 member pointers and 153 inner objects of ClassDef classes with one candidate class, LEADs, alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 428 passing (101 read the Steam exe and 13 the GOG exe, so CI skips them); 458 / 458 mutants killed |
+| Tests | 435 passing (101 read the Steam exe and 13 the GOG exe, so CI skips them); 477 / 477 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -958,15 +959,26 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
      functions storing it (constructors and destructors), in any code section that holds
      functions. DONE 2026-12-16 (`sdkgen/census.py`): the counts above, every ClassDef table
      among them on both builds.
-  2. Method ownership: a function's classes, from the tables holding it and the calls made with a
-     method's own `this` (or a copy of it); a call with `this + off` to a function that stores a
-     table at `[this]` builds a sub-object of that class at `off`.
-     Measured (Steam, a prototype reading 40,000 functions from the census's slots): 31,898
-     functions get an owner class. 76 members of ClassDef classes are handed as `this` to owned
-     functions, 38 of them to functions only one class owns: 11 a ClassDef class (`NPC + 0x20B0`
-     and `AISpawnerAmbientSimEvent + 0x1E0` a Quest, `WorldCameraInfluencePoint + 0x128` a
-     WorldCamera), 27 an unnamed one. Only one member is handed to a function a table holds: a
-     member object's own methods are called directly.
+  2. Method ownership: a function's classes, from the tables holding it, the tables it stores at
+     its own `this` (constructors and destructors), and the calls made with a method's own `this`
+     (or a copy of it); a member `[this + off]` or an object inside `this + off` handed to a
+     function is an object of the classes that function is a method of, and of the class it
+     builds where it stores a table at its `this`. DONE 2026-12-17 (`sdkgen/methods.py`,
+     `members` in `arguments.json`, all LEADs): the spread reaches its fixpoint on both builds
+     (36,648 functions owned on Steam, 35,837 on GOG, each read once, about four minutes a
+     build). 106 member pointers of ClassDef classes are handed to owned functions, 51 to one
+     class's (12 a ClassDef class: `WorldCameraFocusPoint + 0x120` a WorldCamera,
+     `CombatProjectile + 0x298` an NPC, `MapMarker + 0x148` a NavMarker, `NPC + 0x20B0` a Quest;
+     39 an unnamed one); 290 objects inside them, 153 of one class (all unnamed), 130 of those
+     named by the constructor or destructor called on them. Steam and GOG agree on all 396. Two
+     traps found on the way (both tested): evidence from several methods is pooled before it is
+     weighed (the first method read decided whether an inner object was built, in an order that
+     differs between builds), and leaf code (no .pdata row) holds the stores its own flow reaches
+     from a call's target, not those after the nearest entry (any byte E8 reads as a call:
+     GOG's FireProp destructor calls 0x1BACE8, whose store a false entry at 0x1BACEB reaches
+     too). Rows with several candidates are kept as counts by kind: a function nearly every
+     class's methods call with their `this` is a method of thousands (Steam's `0x8C4370`, a jump
+     to `0x1B0444`, of 3,465 classes).
   3. Members: the class each member pointer holds, from the stores into it in its owner's (and
      sub-objects') methods of an object a constructor builds, and the methods called with it as
      `this`.

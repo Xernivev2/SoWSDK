@@ -247,10 +247,11 @@ class GlobalObjects:
         return None
 
     # -- what a store stores ------------------------------------------------------------------
-    def values_before(self, fn: int, sites: List[int]) -> Dict[int, Dict]:
+    def values_before(self, fn: int, sites: List[int], inner: bool = False) -> Dict[int, Dict]:
         """Register values just before each site, by constant propagation over fn's blocks, from
         fn's entry with the object it is called on in rcx ("this"); a path ends at a call that
-        never returns."""
+        never returns. With `inner`, `lea r, [this + off]` (off > 0) gives ("inner", fn, off): an
+        object inside fn's own (methods.py asks for it; the globals' reading does not)."""
         primary = self.fg.primary(fn)
         entry: Dict[int, Dict] = {fn: {"rcx": ("this", fn), "_sp": 0}}
         work, done = [fn], 0
@@ -266,7 +267,7 @@ class GlobalObjects:
                 if a in sites:
                     at[(start, a)] = dict(st)
                 m = mnemonic(insn)
-                self._transfer(insn, m, insn.operands, st)
+                self._transfer(insn, m, insn.operands, st, inner)
                 if m == "call" and insn.operands and insn.operands[0].type == X86_OP_IMM \
                         and self.ends(insn.operands[0].imm - self.base):
                     ended = True                         # it never returns: the path ends here
@@ -348,7 +349,7 @@ class GlobalObjects:
                 return True
         return False
 
-    def _transfer(self, insn, m, ops, st) -> None:
+    def _transfer(self, insn, m, ops, st, inner: bool = False) -> None:
         if self._frame_step(insn, m, ops, st):
             return
         if m == "call":
@@ -384,6 +385,8 @@ class GlobalObjects:
                 v = st.get(_norm(insn.reg_name(src.mem.base)))
                 if v and v[0] == "imm":
                     st[d] = ("imm", v[1] + src.mem.disp)         # lea ecx, [r12 + 0x18] with r12 = 0
+                elif inner and v and v[0] == "this" and src.mem.disp > 0 and ops[0].size == 8:
+                    st[d] = ("inner", v[1], src.mem.disp)       # an object inside the one fn is called on
                 else:
                     st.pop(d, None)
                 return
