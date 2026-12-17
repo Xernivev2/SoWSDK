@@ -13,13 +13,13 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,549 handlers determined, 0 off their declared results minus arguments; 1 never returns (items 1.2, 1.4) |
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
-| Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 983 of the 1,160 call results (by their uses, the function's other call sites in the exe, and what the function returns) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
+| Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 1,115 of the 1,160 call results (by their uses, the function's other call sites in the exe, what the function returns, and what a callee they are handed to does with them; item 3.4 in progress) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
 | Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,058; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 434 / 434 slot counts, 1,573 / 1,573 methods, 434 / 434 tables' destructors and entries, 253 / 253 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 424 passing (101 read the Steam exe and 12 the GOG exe, so CI skips them); 449 / 449 mutants killed |
+| Tests | 426 passing (101 read the Steam exe and 12 the GOG exe, so CI skips them); 453 / 453 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -901,7 +901,7 @@ store sequence in each child's constructor chain.
   every named slot compile to their table entries; a synthetic chain, owner rule and each
   inference case have their tests; 20 mutants, all killed.
 
-### 3.4 Pointee types (TODO)
+### 3.4 Pointee types (IN PROGRESS)
 
 The class behind a member pointer (`m_pCombat`, `m_pInventory`). Find the code that stores into the
 member (an allocation of a known size, then a constructor that stores a table). If that table has
@@ -918,6 +918,36 @@ read whole (16). The method: the class of each object a member holds (every stor
 member, as `sdkgen/globalobj.py` reads a global's), the objects calls return (a constructor or a
 factory builds them), and from them the functions those calls reach and the calls through each
 slot elsewhere in the exe, whose uses of the result decide the rest.
+
+- **Measured 2026-12-16 (Steam):**
+  - RTTI: 1,513 tables have a Complete Object Locator before them (x64: signature 1, its own RVA
+    at +20; 1,453 type names, 1,452 tables at offset 0). None of the 443 ClassDef tables does. The
+    RTTI tables hold 5,586 functions, most of them Havok's and the engine's containers.
+  - The ClassDef constructors fill no member with a new object: their stores into `this` are 240
+    tables and 40 constants, and they build 18 objects in place (11 with a table, none with RTTI).
+  - The members the bindings reach are filled at run time. CCharacter's `+0x26A8` (GetHealth reads
+    `[[self + 0x26A8] + 0x42C]`) has two direct stores, both clearing it: a constructor at
+    `0x1B51224` zeroes it, a reset at `0x1B52918` releases the object there through slot 0 first.
+    `0x17DC5E8`, which GetHealth calls with that member as `this`, is in no RTTI table, and neither
+    are its two callers.
+  - So the method is refined: a member's class and type come from the owner class's methods (the
+    functions in its table, and those called with its `this`), each access `[this + off]` read as
+    item 1.4 reads a value, and from the table the pointee's methods call through and the
+    constructor of the objects stored there where a store is reached; RTTI names the pointee where
+    its table has a locator.
+- **Done so far (2026-12-16), each rule with a test and a mutant:**
+  - A push is a use of what it pushes whether the handler returns that slot or a later pop or
+    guard drops it: the 125 Serialize handlers push the object slot 13 of `0x26FF058` finds by
+    name, then their guard keeps only their argument (the guard's destructor `0x407F68` cuts the
+    stack to its results from the bottom). Those results are `BaseClass*`, as the object push
+    `0x4079FC` takes.
+  - A result the handler only hands to a direct call takes the type the callee's own uses of that
+    parameter prove, read as wide as it is handed (one only forwarded to a call through a pointer
+    proves nothing): 7 more, all `void*`.
+  - 1,115 of the 1,160 call results have a C type (983 before). 45 remain: 11 in `xmm0` handed to
+    a call through a pointer, 10 the object an argument's userdata gives through slot 1 of its
+    table, 5 what a call left in a frame area, the rest handed to callees whose uses of the
+    parameter prove nothing, or compared as pointers.
 
 ### 3.5 RTTI classes (TODO)
 

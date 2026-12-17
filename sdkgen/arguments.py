@@ -89,8 +89,10 @@ def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None, extra=None) ->
             "self_arg": got.get("self_arg"), "args": args, "flows": flows, "moved": got.get("moved"),
             "moved_unknown": got.get("moved_unknown", []),
             "results": returns.results_json(got.get("results"), names),
-            "returns": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, extra=extra),
-            "fields": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, fields=True),
+            "returns": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, extra=extra,
+                                            pushed=got.get("pushed")),
+            "fields": returns.returns_json(got.get("results"), got.get("ret_uses", {}), names, fields=True,
+                                           pushed=got.get("pushed")),
             "premise": got.get("premise", []), "lost": got.get("lost", [])}
 
 
@@ -146,6 +148,7 @@ class CallerAndCallee:
         self.calls, self.rets = calls, rets
         self._sites: Dict = {}
         self._values: Dict = {}
+        self._params: Dict = {}
 
     @classmethod
     def of(cls, reader, fg) -> "CallerAndCallee":
@@ -160,6 +163,12 @@ class CallerAndCallee:
         if (f, reg) not in self._sites:
             self._sites[(f, reg)] = self.calls.evidence(f, reg)
         return self._sites[(f, reg)]
+
+    def param(self, f: int, reg: str) -> List[Tuple]:
+        """What f does with its parameter in `reg` (callsites.param_uses), read once per function."""
+        if (f, reg) not in self._params:
+            self._params[(f, reg)] = self.calls.param_uses(f, reg)
+        return self._params[(f, reg)]
 
     def callee(self, target):
         """Every value the callee returns, or none when not known on every path."""

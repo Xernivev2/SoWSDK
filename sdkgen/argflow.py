@@ -1429,7 +1429,8 @@ class ArgFlow(Values, Callees, Slots):
         return {"lua_args": nargs, "self_arg": res.self_arg, "args": args, "flows": res.flows,
                 "lost": sorted(res.lost), "premise": sorted(res.premise), "moved": moved,
                 "moved_unknown": sorted(res.unknown) if moved is None else [],
-                "results": self.results(finals, b.results), "ret_uses": dict(res.ret_uses)}
+                "results": self.results(finals, b.results), "ret_uses": dict(res.ret_uses),
+                "pushed": list(self.pushes)}          # every push the walk saw, kept or dropped later
 
     def results(self, finals, count):
         """What each of the handler's results is: the slots left on top at its returns, each the

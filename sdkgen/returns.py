@@ -36,8 +36,10 @@ value. A member's width is the one it is read from memory at.
 - float / double: read from xmm0 four / eight bytes wide (`movss` / `movsd`), or converted from it
   (the first conversion each use makes says which); an integer moved into an xmm register (`movd`)
   and converted as one (`cvtdq2ps`) is an int32;
-- BaseClass* (or the push helper's C type): pushed by an object push. The script class the push
-  names is only a use: the push checks the class itself and pushes the class's None on a mismatch;
+- BaseClass* (or the push helper's C type): pushed by an object push, whether the handler returns
+  that slot or a later pop or guard drops it (the 125 Serialize handlers push the object a name
+  names, then keep only their argument). The script class the push names is only a use: the push
+  checks the class itself and pushes the class's None on a mismatch;
 - const char*: pushed as a string; void*: pushed as a record or a list, or read through (8 bytes
   used as an address);
 - int8 .. int64 (uint8 .. uint64): tested or compared at 1 .. 8 bytes and branched on as signed
@@ -168,24 +170,25 @@ def other_side(entry: Dict, target, reg: str, evidence: List[Tuple], read: Optio
 
 
 def returns_json(results: Optional[List[List[Dict]]], ret_uses: Dict, names: Dict[int, str],
-                 fields: bool = False, extra=None) -> List[Dict]:
+                 fields: bool = False, extra=None, pushed: Optional[List[Dict]] = None) -> List[Dict]:
     """Every call whose result the handler uses (or, with `fields`, every member it reads and
     uses): the register, the narrowest width read, the conversions, the uses, and the C type they
-    prove. With `extra` (arguments.CallerAndCallee), a direct call's other side as well
-    (other_side): the type it proves beside the handler's uses, and where it comes from
-    (`proof`)."""
+    prove. A push is a use whether the handler returns it or a later pop or guard drops it
+    (`pushed`: every push the walk saw). With `extra` (arguments.CallerAndCallee), a direct call's
+    other side as well (other_side): the type it proves beside the handler's uses, and where it
+    comes from (`proof`)."""
     seen: Dict[Tuple, Dict] = collections.defaultdict(lambda: {"evidence": [], "read": set()})
-    for recs in results or []:
-        for rec in recs:
-            v = rec.get("value")
-            v = carried(v) or v                         # a call's result that carries one argument
-            if not is_ret(v):
-                continue
-            pj = push_json(rec, names)
-            use = {"pushed": pj["lua_type"]}
-            if pj.get("class"):
-                use["class"] = pj["class"]
-            seen[(v[1], v[2])]["evidence"].append((use, v[4], v[3], pj))
+    kept = [rec for recs in results or [] for rec in recs]
+    for rec in kept + [r for r in pushed or [] if r.get("by") != "paths" and r not in kept]:
+        v = rec.get("value")
+        v = carried(v) or v                             # a call's result that carries one argument
+        if not is_ret(v):
+            continue
+        pj = push_json(rec, names)
+        use = {"pushed": pj["lua_type"]}
+        if pj.get("class"):
+            use["class"] = pj["class"]
+        seen[(v[1], v[2])]["evidence"].append((use, v[4], v[3], pj))
     for (target, reg), uses in ret_uses.items():
         e = seen[(target, reg)]
         for how, width, conv in uses:
@@ -209,8 +212,36 @@ def returns_json(results: Optional[List[List[Dict]]], ret_uses: Dict, names: Dic
                  "uses": sorted(uses, key=repr), "c_type": c_type(reg, e["evidence"], read)}
         if not fields and extra is not None and target[0] == "call":
             other_side(entry, target, reg, e["evidence"], read, extra)
+        if not fields and extra is not None and entry["c_type"] is None and "not_bool" not in entry:
+            handed_on(entry, reg, e["evidence"], extra)
         out.append(entry)
     return sorted(out, key=lambda r: (repr(r.get("call") or r.get("field")), r["register"]))
+
+
+PARAMS = {"rax": ("rcx", "rdx", "r8", "r9"), "xmm0": ("xmm0", "xmm1", "xmm2", "xmm3")}
+
+
+def handed_on(entry: Dict, reg: str, evidence: List[Tuple], extra) -> None:
+    """A result the handler's uses leave untyped, handed to a direct call as one of its parameters
+    (item 3.4): the parameter's type, where the callee's own uses of it prove one
+    (`extra.param(f, register)`: callsites.param_uses) and read it as wide as it is handed on; a
+    use the callee only hands to a call through a pointer proves nothing."""
+    more, names = [], []
+    for u, width, conv, _p in evidence:
+        if not (isinstance(u, dict) and "passed" in u and u["passed"].get("kind") == "call"
+                and not u.get("forwarded") and not conv and 1 <= u["position"] <= 4 and reg in PARAMS):
+            continue
+        f = int(u["passed"]["function"], 16)
+        ev = [x for x in extra.param(f, PARAMS[reg][u["position"] - 1]) if proves(tuple(x[2]))]
+        if not ev or any(w is not None and width is not None and w != width for _u, w, _c, _p2 in ev):
+            continue
+        more += ev
+        names.append(f"{f:#x}'s parameter {u['position']}")
+    got = c_type(reg, evidence + more) if more else None
+    if got is not None:
+        entry["c_type"] = got
+        names = sorted(set(names))
+        entry["proof"] = f"its uses here, and what {' and '.join(names)} {'is' if len(names) == 1 else 'are'} used as"
 
 
 TYPED = frozenset(CONV.values())                    # a conversion that says what it converts from

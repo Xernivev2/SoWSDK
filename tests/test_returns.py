@@ -381,6 +381,38 @@ def test_a_result_a_test_of_a_call_chose():
     assert work[0][1]["rdx"][:2] == ("arg", 2)
 
 
+def test_a_push_a_guard_drops_is_still_a_use():
+    """The 125 Serialize handlers push the object a name names, then their guard keeps only their
+    argument: the push is no result, but what it pushed is a BaseClass* all the same."""
+    call = ("table", ("global", 0x26FF058, ()), 13, 0x2F9FB4, False)
+    rec = {"by": "0x4079fc", "tag": 7, "value": ("ret", call, "rax", (), 8), "c_type": "BaseClass*", "form": "object"}
+    names = {7: "userdata"}
+    ret_uses = {(call, "rax"): {(("passed", ("call", "0x4079fc"), 3, False), 8, ())}}
+    got = returns.returns_json([[{"by": "argument", "value": ("arg", 2, None, (), 8, ())}]], ret_uses, names,
+                               pushed=[rec])
+    assert [(e["uses"][-1], e["c_type"]) for e in got] == [({"pushed": "userdata"}, "BaseClass*")]
+    alone = returns.returns_json([[{"by": "argument", "value": ("arg", 2, None, (), 8, ())}]], ret_uses, names)
+    assert [e["c_type"] for e in alone] == [None]                     # passed on only: no type
+
+
+def test_a_value_passed_to_a_call_takes_its_parameters_type():
+    """A result the handler only hands to a direct call takes the type the callee's own uses of that
+    parameter prove (callsites.param_uses), where the callee reads it as wide as it is handed;
+    handed to a call through a pointer, or read narrower, it proves nothing."""
+    call = ("call", "0x10")
+    deref = [("dereferenced", 8, (), None)]
+    extra = types.SimpleNamespace(param=lambda f, reg: {(0x20, "rdx"): deref, (0x30, "rcx"): [("compared signed", 4, (), None)]}
+                                  .get((f, reg), []), sites=lambda t, r: ([], 0, None), callee=lambda t: [])
+    def got(uses):
+        e = returns.returns_json([], {(call, "rax"): uses}, {}, extra=extra)[0]
+        return e["c_type"], e.get("proof")
+    assert got({(("passed", ("call", "0x20"), 2, False), 8, ())}) == \
+        ("void*", "its uses here, and what 0x20's parameter 2 is used as")
+    assert got({(("passed", ("call", "0x20"), 2, True), 8, ())}) == (None, None)        # forwarded
+    assert got({(("passed", ("call", "0x30"), 1, False), 8, ())}) == (None, None)       # read 4 of 8 bytes
+    assert got({(("passed", ("call", "0x40"), 1, False), 8, ())}) == (None, None)       # its parameter unread
+
+
 def test_paths_that_push_differently_leave_one_slot():
     a = af()
     s1, s2 = a.pushed({"by": "inline", "tag": 3}), a.pushed({"by": "0x1159618", "tag": 1})

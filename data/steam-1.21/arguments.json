@@ -12167,9 +12167,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINavMeshObstacle"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -13174,9 +13178,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeAbstract"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -13919,9 +13927,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeAnimate"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -14452,9 +14464,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeAnimatedAttack"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -15142,9 +15158,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeAttackFixedTarget"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -16041,9 +16061,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeAttract"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -17467,9 +17491,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeBattle"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -18239,9 +18267,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeConfinement"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -18772,9 +18804,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeElevateTransientAlarm"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -19305,9 +19341,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeFixedArcher"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -19890,9 +19930,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeFlee"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -20398,9 +20442,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeGather"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -20931,9 +20979,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeGoto"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -21439,9 +21491,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeMenacePlace"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -21972,9 +22028,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodePatrol"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -22557,9 +22617,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeRangedAttack"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -23090,9 +23154,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeRetreat"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -23623,9 +23691,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeRoute"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -24208,9 +24280,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AINodeSet"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -24897,9 +24973,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnCloset"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -26460,9 +26540,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnVolume"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -27382,9 +27466,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnerAmbientBase"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -28070,9 +28158,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnerAmbientBodyGuard"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -28792,9 +28884,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnerAmbientGangMember"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -29514,9 +29610,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnerAmbientGangSimEvent"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -30093,9 +30193,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnerAmbientLocation"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -30724,9 +30828,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnerAmbientQuestJob"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -31354,9 +31462,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnerAmbientQuestJobNormal"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -33842,9 +33954,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnerAmbientSet"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -35418,9 +35534,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AISpawnerVignetteSet"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -36034,9 +36154,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AIStimulusEmitterEvent"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -36657,9 +36781,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AIStimulusEmitterPersistent"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -37416,9 +37544,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AlarmAreaListener"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -38090,9 +38222,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AreaListener"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -38645,9 +38781,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ArenaCameraDirector"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -39318,9 +39458,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AtmosphereController"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -39878,9 +40022,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AtmosphereLinear"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -40386,9 +40534,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AtmosphereSpatialBlend"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -40919,9 +41071,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AtmosphereVolume"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -41635,9 +41791,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "AvianMarker"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -42813,7 +42973,8 @@
        "position": 1
       }
      ],
-     "c_type": null
+     "c_type": "void*",
+     "proof": "its uses here, and what 0xe7c5c0's parameter 1 is used as"
     }
    ],
    "fields": [],
@@ -49196,7 +49357,8 @@
        "position": 1
       }
      ],
-     "c_type": null
+     "c_type": "void*",
+     "proof": "its uses here, and what 0xe7dda0's parameter 1 is used as"
     }
    ],
    "fields": [],
@@ -49848,9 +50010,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CCharacter"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -54658,9 +54824,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CClientCinematicModel"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -55651,9 +55821,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CClientKeyframer"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -57082,7 +57256,8 @@
        "position": 2
       }
      ],
-     "c_type": null
+     "c_type": "void*",
+     "proof": "its uses here, and what 0xce2de0's parameter 2 is used as"
     }
    ],
    "fields": [
@@ -57786,9 +57961,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CPlayerObj"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -59113,9 +59292,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "Camera"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -59872,9 +60055,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CameraPoint"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -60437,9 +60624,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CharacterProp"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -61312,9 +61503,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CinemaPlayer"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -62051,9 +62246,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CombatExplosion"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -62668,9 +62867,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CombatListener"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -63452,9 +63655,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CombatProjectileEmitter"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -64191,9 +64398,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CombatProp"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -64921,7 +65132,8 @@
        "position": 1
       }
      ],
-     "c_type": null
+     "c_type": "void*",
+     "proof": "its uses here, and what 0xef71f0's parameter 1 is used as"
     }
    ],
    "fields": [],
@@ -65060,9 +65272,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CombatTrapPlacement"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -65593,9 +65809,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "CombatTrapWorld"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -66158,9 +66378,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ConstraintBase"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -67080,9 +67304,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "DOGTagOverrideVolume"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -67730,9 +67958,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "DecalLightDirectional"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -68702,9 +68934,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "DynamicObjectGroup"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -69397,9 +69633,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "DynamicObjectGroupBrush"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -70278,9 +70518,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "DynamicOffMeshLink"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -71246,9 +71490,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "EventCounter"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -72117,7 +72365,8 @@
        "position": 4
       }
      ],
-     "c_type": null
+     "c_type": "void*",
+     "proof": "its uses here, and what 0x1b5b610's parameter 3 and 0x1b5b610's parameter 4 are used as"
     },
     {
      "call": {
@@ -76955,9 +77204,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "FactionEventListener"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -77488,9 +77741,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "FactionMemberProp"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -78339,9 +78596,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "FireProp"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -79014,9 +79275,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "FireVolume"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -81660,9 +81925,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "GameBase"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -82540,9 +82809,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "GameStartPoint"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -83454,9 +83727,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "Group"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -84251,9 +84528,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "InventoryItemUI"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -85635,9 +85916,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "KeyFramer"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -86577,9 +86862,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "LightBase"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -87408,9 +87697,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "LightController"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -88045,9 +88338,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "LightCube"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -88630,9 +88927,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "LightDirectional"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -89190,9 +89491,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "LightDirectionalShadow"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -89698,9 +90003,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "LightPoint"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -90231,9 +90540,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "LightSpot"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -90887,9 +91200,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "LightStaticVolume"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -91716,9 +92033,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "LookAtTrigger"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -92301,9 +92622,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "MapCanvas"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -92917,9 +93242,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "MapMarker"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -93166,7 +93495,8 @@
        "position": 1
       }
      ],
-     "c_type": null
+     "c_type": "void*",
+     "proof": "its uses here, and what 0x1835fe0's parameter 1 is used as"
     }
    ],
    "fields": [],
@@ -93766,9 +94096,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "MapPath"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -95291,9 +95625,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "MobController"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -95863,9 +96201,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "Movie"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -102515,9 +102857,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "NPC"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -105218,9 +105564,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "NavMarker"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -107322,9 +107672,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "PhysicsImpulseDirectional"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -107887,9 +108241,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "PhysicsImpulseRadial"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -108510,9 +108868,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "PhysicsTestCollect"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -109396,9 +109758,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "PhysicsTestRay"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -110170,9 +110536,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "Prop"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -116822,9 +117192,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "Quest"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -125015,9 +125389,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "QuestRelay"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -129039,9 +129417,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "QuestTrigger"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -129547,9 +129929,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "RemoteScript"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -130169,9 +130555,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ResurrectionPoint"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -130844,9 +131234,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ResurrectionTower"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -131429,9 +131823,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ScaleAlpha"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -132352,9 +132750,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ScenarioOverrideVolume"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -133276,9 +133678,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ScriptObject"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -133809,9 +134215,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ScriptRelay"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -134848,9 +135258,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ScriptTimer"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -135895,9 +136309,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "SeeingStone"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -136600,9 +137018,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "ShadowVolume"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -137275,9 +137697,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "SnowVolume"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -137942,9 +138368,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "Sound"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -138616,9 +139046,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "SpecialFX"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -139528,9 +139962,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "SpecialFXSeq"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -140321,9 +140759,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "SpiderHabitatMarker"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -140956,9 +141398,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "StreamingStamp"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -142152,7 +142598,8 @@
        "position": 2
       }
      ],
-     "c_type": null
+     "c_type": "void*",
+     "proof": "its uses here, and what 0x1a766b0's parameter 2 is used as"
     }
    ],
    "fields": [],
@@ -147931,9 +148378,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "TeleportPoint"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -148491,9 +148942,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "TravelPoint"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -149649,9 +150104,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "TriggerSpatialBase"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -150235,9 +150694,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "TriggerSpatialDims"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -150768,9 +151231,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "TriggerSpatialShape"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -151422,9 +151889,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "VolumeController"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -152603,9 +153074,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "WorldActiveTag"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -153236,9 +153711,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "WorldActiveTagMgrScript"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -153949,9 +154428,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "WorldCameraController"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -154740,9 +155223,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "WorldFocusPuzzle"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -155510,9 +155997,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "WorldModel"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -156043,9 +156534,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "WorldModelBase"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -156795,9 +157290,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "WorldNote"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -157574,9 +158073,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "WorldPerspectivePuzzle"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],
@@ -158171,9 +158674,13 @@
         "function": "0x4079fc"
        },
        "position": 3
+      },
+      {
+       "pushed": "userdata",
+       "class": "WorldPuzzleDoor"
       }
      ],
-     "c_type": null
+     "c_type": "BaseClass*"
     }
    ],
    "fields": [],

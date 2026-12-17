@@ -259,6 +259,15 @@ Checks and tooling:
   (Steam's DRM wrapper). `globalobj` follows the frame (a `this` saved in its home slot; a slot a
   call is handed holds what the call left there). No binding's data changed. 23 new
   mutants: 449 in all.
+- Item 3.4 begun: 1,115 of the 1,160 call results handlers use have a C type (983 before). A push is
+  a use of what it pushes even where a later pop or guard drops the slot (the 125 Serialize
+  handlers push the object slot 13 of `0x26FF058` finds by name, then keep only their argument:
+  those results are `BaseClass*`), and a result handed only to a direct call takes the type the
+  callee's own uses of that parameter prove (7, all `void*`). Measured for the rest of the item:
+  1,513 tables carry RTTI, none of them a ClassDef class's; the ClassDef constructors fill no
+  member with an object; the members bindings reach are filled at run time, so their types come
+  from their owner classes' methods (the method the roadmap now records). 4 new mutants: 453 in
+  all.
 
 ## 0.1.0 (2026-12-14)
 
