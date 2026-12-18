@@ -33,7 +33,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AISpawnerAmbientGangSimEvent:GetGangSize; Steam 0x1ac4a18, Gog 0x1ae593c
     int32 GetGangSize() {
-        return reinterpret_cast<int32 (*)(AISpawnerAmbientGangSimEvent*)>(sow::Address(sow::ids::AISpawnerAmbientGangSimEvent::GetGangSize))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientGangSimEvent::GetGangSize);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientGangSimEvent::GetGangSize);
+        }
+        return reinterpret_cast<int32 (*)(AISpawnerAmbientGangSimEvent*)>(at)(this);
     }
 
     uint8 _pad_01C0[0x20];

@@ -69,7 +69,8 @@ def ids_hpp(order: List[str], banner: str) -> str:
 def address_hpp(order: List[str], builds: List[Tuple[str, int, int, Dict[str, str]]], banner: str) -> str:
     """include/sow/address.hpp. `builds`: (name, TimeDateStamp, SizeOfImage, ID -> RVA) for every
     known build."""
-    lines = [banner.rstrip("\n"), "#pragma once", "", "#include <cstring>", "", '#include "sow/ids.hpp"', "",
+    lines = [banner.rstrip("\n"), "#pragma once", "", "#include <cstdlib>", "#include <cstring>", "",
+             '#include "sow/ids.hpp"', "",
              "namespace sow {", "", "namespace detail {", "",
              "// A known build: the running exe's PE header names it (TimeDateStamp, SizeOfImage).",
              "struct Build {",
@@ -126,6 +127,18 @@ def address_hpp(order: List[str], builds: List[Tuple[str, int, int, Dict[str, st
               "// The address of an ID in the running build: one indexed read. Null before Init, on an",
               "// unknown build, or for an ID the build lacks.",
               "inline void* Address(uint32 id) noexcept { return detail::g_address[id]; }", "",
+              "// Called with an ID when a declared method's address is null (before Init, or on an",
+              "// unknown build): a mod may set it, to log the ID or throw. A call never jumps to",
+              "// address 0: when this returns, or is not set, the process stops (std::abort).",
+              "inline void (*OnUnavailable)(uint32 id) = nullptr;", "",
+              "namespace detail {", "",
+              "[[noreturn]] inline void Unavailable(uint32 id) {",
+              "    if (OnUnavailable != nullptr) {",
+              "        OnUnavailable(id);",
+              "    }",
+              "    std::abort();",
+              "}", "",
+              "}  // namespace detail", "",
               "}  // namespace sow", ""]
     return "\n".join(lines)
 

@@ -36,27 +36,51 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua Prop:Animate; Steam 0x6d38ec, Gog 0x6d285c
     SOW_UNPROVEN_RESULT void Animate(void* pArg1) {
-        return reinterpret_cast<void (*)(Prop*, void*)>(sow::Address(sow::ids::Prop::Animate))(this, pArg1);
+        void* at = sow::Address(sow::ids::Prop::Animate);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Prop::Animate);
+        }
+        return reinterpret_cast<void (*)(Prop*, void*)>(at)(this, pArg1);
     }
     // Lua Prop:AnimateLoop; Steam 0x6d37f8, Gog 0x6d2768
     SOW_UNPROVEN_RESULT void AnimateLoop(void* pArg1) {
-        return reinterpret_cast<void (*)(Prop*, void*)>(sow::Address(sow::ids::Prop::AnimateLoop))(this, pArg1);
+        void* at = sow::Address(sow::ids::Prop::AnimateLoop);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Prop::AnimateLoop);
+        }
+        return reinterpret_cast<void (*)(Prop*, void*)>(at)(this, pArg1);
     }
     // Lua Prop:AnimateLoopStop; Steam 0x1a56368, Gog 0x1a77d4c
     SOW_UNPROVEN_RESULT void AnimateLoopStop() {
-        return reinterpret_cast<void (*)(Prop*)>(sow::Address(sow::ids::Prop::AnimateLoopStop))(this);
+        void* at = sow::Address(sow::ids::Prop::AnimateLoopStop);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Prop::AnimateLoopStop);
+        }
+        return reinterpret_cast<void (*)(Prop*)>(at)(this);
     }
     // Lua Prop:EnableRigidBody; Steam 0x1a565f4, Gog 0x1a77fd8
     SOW_UNPROVEN_RESULT void EnableRigidBody(bool bRigidBody) {
-        return reinterpret_cast<void (*)(Prop*, bool)>(sow::Address(sow::ids::Prop::EnableRigidBody))(this, bRigidBody);
+        void* at = sow::Address(sow::ids::Prop::EnableRigidBody);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Prop::EnableRigidBody);
+        }
+        return reinterpret_cast<void (*)(Prop*, bool)>(at)(this, bRigidBody);
     }
     // Lua Prop:SetDims; Steam 0x1a57488, Gog 0x1a78e6c
     SOW_UNPROVEN_RESULT void SetDims(float fArg1, float fArg2, float fArg3) {
-        return reinterpret_cast<void (*)(Prop*, float, float, float)>(sow::Address(sow::ids::Prop::SetDims))(this, fArg1, fArg2, fArg3);
+        void* at = sow::Address(sow::ids::Prop::SetDims);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Prop::SetDims);
+        }
+        return reinterpret_cast<void (*)(Prop*, float, float, float)>(at)(this, fArg1, fArg2, fArg3);
     }
     // Lua Prop:UpdateAnimDims; Steam 0x1a57574, Gog 0x1a78f58
     SOW_UNPROVEN_RESULT void UpdateAnimDims(void* pArg1) {
-        return reinterpret_cast<void (*)(Prop*, void*)>(sow::Address(sow::ids::Prop::UpdateAnimDims))(this, pArg1);
+        void* at = sow::Address(sow::ids::Prop::UpdateAnimDims);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Prop::UpdateAnimDims);
+        }
+        return reinterpret_cast<void (*)(Prop*, void*)>(at)(this, pArg1);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

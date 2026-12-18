@@ -25,7 +25,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua ArenaCameraDirector:Start; Steam 0x1d78eb4, Gog 0x1d92244
     SOW_UNPROVEN_RESULT void Start(CCharacter* pArg1, CCharacter* pArg2) {
-        return reinterpret_cast<void (*)(ArenaCameraDirector*, CCharacter*, CCharacter*)>(sow::Address(sow::ids::ArenaCameraDirector::Start))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::ArenaCameraDirector::Start);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ArenaCameraDirector::Start);
+        }
+        return reinterpret_cast<void (*)(ArenaCameraDirector*, CCharacter*, CCharacter*)>(at)(this, pArg1, pArg2);
     }
 
 };

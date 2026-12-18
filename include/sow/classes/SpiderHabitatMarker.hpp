@@ -27,7 +27,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua SpiderHabitatMarker:GetEnabled; Steam 0x1b85594, Gog 0x1ba3afc
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(SpiderHabitatMarker*)>(sow::Address(sow::ids::SpiderHabitatMarker::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::SpiderHabitatMarker::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpiderHabitatMarker::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(SpiderHabitatMarker*)>(at)(this);
     }
 
     uint8 _pad_0120[0x90];

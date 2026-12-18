@@ -33,7 +33,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua LightStaticVolume:SetSpecularDetailEnvMap; Steam 0x1a64c80, Gog 0x1a86514
     SOW_UNPROVEN_RESULT void SetSpecularDetailEnvMap(const char* pszSpecularDetailEnvMap) {
-        return reinterpret_cast<void (*)(LightStaticVolume*, const char*)>(sow::Address(sow::ids::LightStaticVolume::SetSpecularDetailEnvMap))(this, pszSpecularDetailEnvMap);
+        void* at = sow::Address(sow::ids::LightStaticVolume::SetSpecularDetailEnvMap);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightStaticVolume::SetSpecularDetailEnvMap);
+        }
+        return reinterpret_cast<void (*)(LightStaticVolume*, const char*)>(at)(this, pszSpecularDetailEnvMap);
     }
 
     // +0x158 ptr/r:i64: Lua LightStaticVolume:SetSpecularDetailEnvMap

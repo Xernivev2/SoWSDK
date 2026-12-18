@@ -27,7 +27,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua MapPath:SetEnabled; Steam 0x182e9c0, Gog 0x1857190
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(MapPath*, bool)>(sow::Address(sow::ids::MapPath::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::MapPath::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MapPath::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(MapPath*, bool)>(at)(this, bEnabled);
     }
 
     uint8 m_bEnabled;                            // +0x120  derived

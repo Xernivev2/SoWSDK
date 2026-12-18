@@ -27,11 +27,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua EventCounter:EventDecrement; Steam 0x1a5d8c4, Gog 0x1a7f2a8
     SOW_UNPROVEN_RESULT void EventDecrement(int32 nArg1) {
-        return reinterpret_cast<void (*)(EventCounter*, int32)>(sow::Address(sow::ids::EventCounter::EventDecrement))(this, nArg1);
+        void* at = sow::Address(sow::ids::EventCounter::EventDecrement);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::EventCounter::EventDecrement);
+        }
+        return reinterpret_cast<void (*)(EventCounter*, int32)>(at)(this, nArg1);
     }
     // Lua EventCounter:EventIncrement; Steam 0x1a5d958, Gog 0x1a7f33c
     SOW_UNPROVEN_RESULT void EventIncrement(int32 nArg1) {
-        return reinterpret_cast<void (*)(EventCounter*, int32)>(sow::Address(sow::ids::EventCounter::EventIncrement))(this, nArg1);
+        void* at = sow::Address(sow::ids::EventCounter::EventIncrement);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::EventCounter::EventIncrement);
+        }
+        return reinterpret_cast<void (*)(EventCounter*, int32)>(at)(this, nArg1);
     }
 
     // +0x198 r:i32/w:i32: Lua EventCounter:EventDecrement, EventCounter:EventIncrement

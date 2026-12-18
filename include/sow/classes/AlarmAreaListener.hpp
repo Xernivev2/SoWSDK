@@ -26,7 +26,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AlarmAreaListener:GetAlarmLevel; Steam 0x1a622c0, Gog 0x1a83ca4
     void* GetAlarmLevel() {
-        return reinterpret_cast<void* (*)(AlarmAreaListener*)>(sow::Address(sow::ids::AlarmAreaListener::GetAlarmLevel))(this);
+        void* at = sow::Address(sow::ids::AlarmAreaListener::GetAlarmLevel);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AlarmAreaListener::GetAlarmLevel);
+        }
+        return reinterpret_cast<void* (*)(AlarmAreaListener*)>(at)(this);
     }
 
     uint8 _pad_0120[0x10];

@@ -137,499 +137,991 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua CCharacter:AddAudioHookKey; Steam 0x2d9b1c, Gog 0x22993c
     SOW_UNPROVEN_RESULT void AddAudioHookKey(void* pAudioHookKey) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::AddAudioHookKey))(this, pAudioHookKey);
+        void* at = sow::Address(sow::ids::CCharacter::AddAudioHookKey);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AddAudioHookKey);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pAudioHookKey);
     }
     // Lua CCharacter:AddCombatHitCategory; Steam 0x659f38, Gog 0x5a5190
     SOW_UNPROVEN_RESULT void AddCombatHitCategory(void* pArg1, bool bArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, void*, bool)>(sow::Address(sow::ids::CCharacter::AddCombatHitCategory))(this, pArg1, bArg2);
+        void* at = sow::Address(sow::ids::CCharacter::AddCombatHitCategory);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AddCombatHitCategory);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*, bool)>(at)(this, pArg1, bArg2);
     }
     // Lua CCharacter:AddFactionEvent; Steam 0x19b31e0, Gog 0x19d7130
     SOW_UNPROVEN_RESULT void AddFactionEvent(void* pFactionEvent) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::AddFactionEvent))(this, pFactionEvent);
+        void* at = sow::Address(sow::ids::CCharacter::AddFactionEvent);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AddFactionEvent);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pFactionEvent);
     }
     // Lua CCharacter:AddInventoryItem; Steam 0x1e6b88, Gog 0x22df6c
     SOW_UNPROVEN_RESULT void AddInventoryItem(void* pInventoryItem) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::AddInventoryItem))(this, pInventoryItem);
+        void* at = sow::Address(sow::ids::CCharacter::AddInventoryItem);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AddInventoryItem);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pInventoryItem);
     }
     // Lua CCharacter:AddScar; Steam 0x19b3228, Gog 0x19d7178
     SOW_UNPROVEN_RESULT void AddScar(void* pScar) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::AddScar))(this, pScar);
+        void* at = sow::Address(sow::ids::CCharacter::AddScar);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AddScar);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pScar);
     }
     // Lua CCharacter:ApplyBuff; Steam 0x73423c, Gog 0x73243c
     SOW_UNPROVEN_RESULT void ApplyBuff(void* pBuff) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::ApplyBuff))(this, pBuff);
+        void* at = sow::Address(sow::ids::CCharacter::ApplyBuff);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ApplyBuff);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pBuff);
     }
     // Lua CCharacter:ApplyCombatState; Steam 0x19b3230, Gog 0x19d7180
     SOW_UNPROVEN_RESULT void ApplyCombatState(void* pCombatState) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::ApplyCombatState))(this, pCombatState);
+        void* at = sow::Address(sow::ids::CCharacter::ApplyCombatState);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ApplyCombatState);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pCombatState);
     }
     // Lua CCharacter:ApplyCombatStatePreDeath; Steam 0x19b3250, Gog 0x19d71a0
     SOW_UNPROVEN_RESULT void ApplyCombatStatePreDeath(void* pCombatStatePreDeath) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::ApplyCombatStatePreDeath))(this, pCombatStatePreDeath);
+        void* at = sow::Address(sow::ids::CCharacter::ApplyCombatStatePreDeath);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ApplyCombatStatePreDeath);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pCombatStatePreDeath);
     }
     // Lua CCharacter:ApplyThreatRecord; Steam 0x19b3280, Gog 0x19d71d0
     SOW_UNPROVEN_RESULT void ApplyThreatRecord(void* pArg1, GameBase* pArg2, float fArg3) {
-        return reinterpret_cast<void (*)(CCharacter*, void*, GameBase*, float)>(sow::Address(sow::ids::CCharacter::ApplyThreatRecord))(this, pArg1, pArg2, fArg3);
+        void* at = sow::Address(sow::ids::CCharacter::ApplyThreatRecord);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ApplyThreatRecord);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*, GameBase*, float)>(at)(this, pArg1, pArg2, fArg3);
     }
     // Lua CCharacter:AttachCharacter; Steam 0x19b333c, Gog 0x19d728c
     bool AttachCharacter(CCharacter* pArg1, const char* pszArg2) {
-        return reinterpret_cast<bool (*)(CCharacter*, CCharacter*, const char*)>(sow::Address(sow::ids::CCharacter::AttachCharacter))(this, pArg1, pszArg2);
+        void* at = sow::Address(sow::ids::CCharacter::AttachCharacter);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AttachCharacter);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, CCharacter*, const char*)>(at)(this, pArg1, pszArg2);
     }
     // Lua CCharacter:AttachCinemaWeapon; Steam 0x19b33d0, Gog 0x19d7320
     SOW_UNPROVEN_RESULT void AttachCinemaWeapon(void* pCinemaWeapon) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::AttachCinemaWeapon))(this, pCinemaWeapon);
+        void* at = sow::Address(sow::ids::CCharacter::AttachCinemaWeapon);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AttachCinemaWeapon);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pCinemaWeapon);
     }
     // Lua CCharacter:AttachStateTagVolume; Steam 0x19b35c8, Gog 0x19d7518
     SOW_UNPROVEN_RESULT void AttachStateTagVolume(void* pStateTagVolume) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::AttachStateTagVolume))(this, pStateTagVolume);
+        void* at = sow::Address(sow::ids::CCharacter::AttachStateTagVolume);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AttachStateTagVolume);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pStateTagVolume);
     }
     // Lua CCharacter:AttachTriggerSpatial; Steam 0x19b370c, Gog 0x19d765c
     bool AttachTriggerSpatial(TriggerSpatialBase* pArg1, const char* pszArg2) {
-        return reinterpret_cast<bool (*)(CCharacter*, TriggerSpatialBase*, const char*)>(sow::Address(sow::ids::CCharacter::AttachTriggerSpatial))(this, pArg1, pszArg2);
+        void* at = sow::Address(sow::ids::CCharacter::AttachTriggerSpatial);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AttachTriggerSpatial);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, TriggerSpatialBase*, const char*)>(at)(this, pArg1, pszArg2);
     }
     // Lua CCharacter:AttachWorldModel; Steam 0x19b371c, Gog 0x19d766c
     bool AttachWorldModel(WorldModelBase* pArg1, const char* pszArg2) {
-        return reinterpret_cast<bool (*)(CCharacter*, WorldModelBase*, const char*)>(sow::Address(sow::ids::CCharacter::AttachWorldModel))(this, pArg1, pszArg2);
+        void* at = sow::Address(sow::ids::CCharacter::AttachWorldModel);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::AttachWorldModel);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, WorldModelBase*, const char*)>(at)(this, pArg1, pszArg2);
     }
     // Lua CCharacter:ClearAllWeaponModes; Steam 0x19b372c, Gog 0x19d767c
     SOW_UNPROVEN_RESULT void ClearAllWeaponModes() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ClearAllWeaponModes))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ClearAllWeaponModes);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ClearAllWeaponModes);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:ClearCharacterRenderIDSetup; Steam 0x19b3750, Gog 0x19d76a0
     SOW_UNPROVEN_RESULT void ClearCharacterRenderIDSetup() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ClearCharacterRenderIDSetup))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ClearCharacterRenderIDSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ClearCharacterRenderIDSetup);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:ClearCombatHitCategories; Steam 0x19b3778, Gog 0x19d76c8
     SOW_UNPROVEN_RESULT void ClearCombatHitCategories() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ClearCombatHitCategories))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ClearCombatHitCategories);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ClearCombatHitCategories);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:ClearDistanceToObjectEvents; Steam 0x19b3794, Gog 0x19d76e4
     SOW_UNPROVEN_RESULT void ClearDistanceToObjectEvents() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ClearDistanceToObjectEvents))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ClearDistanceToObjectEvents);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ClearDistanceToObjectEvents);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:ClearPerceptionTargetType; Steam 0x19b37c4, Gog 0x19d7714
     SOW_UNPROVEN_RESULT void ClearPerceptionTargetType() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ClearPerceptionTargetType))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ClearPerceptionTargetType);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ClearPerceptionTargetType);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:ClearStateTagVolume; Steam 0x19b37f0, Gog 0x19d7740
     void ClearStateTagVolume() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ClearStateTagVolume))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ClearStateTagVolume);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ClearStateTagVolume);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:ClearVisionModeFXSetup; Steam 0x19b3804, Gog 0x19d7754
     SOW_UNPROVEN_RESULT void ClearVisionModeFXSetup() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ClearVisionModeFXSetup))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ClearVisionModeFXSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ClearVisionModeFXSetup);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:ClearWeaponModeScriptLock; Steam 0x19b3820, Gog 0x19d7770
     SOW_UNPROVEN_RESULT void ClearWeaponModeScriptLock(void* pWeaponModeScriptLock) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::ClearWeaponModeScriptLock))(this, pWeaponModeScriptLock);
+        void* at = sow::Address(sow::ids::CCharacter::ClearWeaponModeScriptLock);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ClearWeaponModeScriptLock);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pWeaponModeScriptLock);
     }
     // Lua CCharacter:DEMO_SetPlayerCanLoseStruggle; Steam 0x19b397c, Gog 0x19d78cc
     SOW_UNPROVEN_RESULT void DEMO_SetPlayerCanLoseStruggle(bool bArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::DEMO_SetPlayerCanLoseStruggle))(this, bArg1);
+        void* at = sow::Address(sow::ids::CCharacter::DEMO_SetPlayerCanLoseStruggle);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::DEMO_SetPlayerCanLoseStruggle);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bArg1);
     }
     // Lua CCharacter:DEMO_SetPlayerCanLoseStruggleAim; Steam 0x19b3998, Gog 0x19d78e8
     SOW_UNPROVEN_RESULT void DEMO_SetPlayerCanLoseStruggleAim(bool bArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::DEMO_SetPlayerCanLoseStruggleAim))(this, bArg1);
+        void* at = sow::Address(sow::ids::CCharacter::DEMO_SetPlayerCanLoseStruggleAim);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::DEMO_SetPlayerCanLoseStruggleAim);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bArg1);
     }
     // Lua CCharacter:Damage; Steam 0x19b39b4, Gog 0x19d7904
     SOW_UNPROVEN_RESULT void Damage(float fArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, float)>(sow::Address(sow::ids::CCharacter::Damage))(this, fArg1);
+        void* at = sow::Address(sow::ids::CCharacter::Damage);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::Damage);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, float)>(at)(this, fArg1);
     }
     // Lua CCharacter:DamageFromAttack; Steam 0x19b39cc, Gog 0x19d791c
     SOW_UNPROVEN_RESULT void DamageFromAttack(float fArg1, void* pArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, float, void*)>(sow::Address(sow::ids::CCharacter::DamageFromAttack))(this, fArg1, pArg2);
+        void* at = sow::Address(sow::ids::CCharacter::DamageFromAttack);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::DamageFromAttack);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, float, void*)>(at)(this, fArg1, pArg2);
     }
     // Lua CCharacter:DetachCharacter; Steam 0x19b3cc8, Gog 0x19d7c18
     SOW_UNPROVEN_RESULT void DetachCharacter(CCharacter* pCharacter) {
-        return reinterpret_cast<void (*)(CCharacter*, CCharacter*)>(sow::Address(sow::ids::CCharacter::DetachCharacter))(this, pCharacter);
+        void* at = sow::Address(sow::ids::CCharacter::DetachCharacter);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::DetachCharacter);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, CCharacter*)>(at)(this, pCharacter);
     }
     // Lua CCharacter:DetachCinemaWeapons; Steam 0x19b3d50, Gog 0x19d7ca0
     SOW_UNPROVEN_RESULT void DetachCinemaWeapons() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::DetachCinemaWeapons))(this);
+        void* at = sow::Address(sow::ids::CCharacter::DetachCinemaWeapons);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::DetachCinemaWeapons);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:DetachTriggerSpatial; Steam 0x19b3eb8, Gog 0x19d7e08
     SOW_UNPROVEN_RESULT void DetachTriggerSpatial(TriggerSpatialBase* pTriggerSpatial) {
-        return reinterpret_cast<void (*)(CCharacter*, TriggerSpatialBase*)>(sow::Address(sow::ids::CCharacter::DetachTriggerSpatial))(this, pTriggerSpatial);
+        void* at = sow::Address(sow::ids::CCharacter::DetachTriggerSpatial);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::DetachTriggerSpatial);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, TriggerSpatialBase*)>(at)(this, pTriggerSpatial);
     }
     // Lua CCharacter:DetachWorldModel; Steam 0x19b3ecc, Gog 0x19d7e1c
     SOW_UNPROVEN_RESULT void DetachWorldModel(WorldModelBase* pWorldModel) {
-        return reinterpret_cast<void (*)(CCharacter*, WorldModelBase*)>(sow::Address(sow::ids::CCharacter::DetachWorldModel))(this, pWorldModel);
+        void* at = sow::Address(sow::ids::CCharacter::DetachWorldModel);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::DetachWorldModel);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, WorldModelBase*)>(at)(this, pWorldModel);
     }
     // Lua CCharacter:Die; Steam 0x19b3ee0, Gog 0x19d7e30
     SOW_UNPROVEN_RESULT void Die() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::Die))(this);
+        void* at = sow::Address(sow::ids::CCharacter::Die);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::Die);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:DisableTraitCatalyst; Steam 0x19b3f44, Gog 0x19d7e94
     SOW_UNPROVEN_RESULT void DisableTraitCatalyst(void* pTraitCatalyst) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::DisableTraitCatalyst))(this, pTraitCatalyst);
+        void* at = sow::Address(sow::ids::CCharacter::DisableTraitCatalyst);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::DisableTraitCatalyst);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pTraitCatalyst);
     }
     // Lua CCharacter:EnableSheathing; Steam 0x19b4244, Gog 0x19d8194
     SOW_UNPROVEN_RESULT void EnableSheathing(bool bSheathing) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::EnableSheathing))(this, bSheathing);
+        void* at = sow::Address(sow::ids::CCharacter::EnableSheathing);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::EnableSheathing);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bSheathing);
     }
     // Lua CCharacter:EvalCanActivateWeaponMode; Steam 0x19b4270, Gog 0x19d81c0
     bool EvalCanActivateWeaponMode(void* pArg1) {
-        return reinterpret_cast<bool (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::EvalCanActivateWeaponMode))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::EvalCanActivateWeaponMode);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::EvalCanActivateWeaponMode);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
     // Lua CCharacter:ForceSetHidden; Steam 0x19b43f0, Gog 0x19d8340
     SOW_UNPROVEN_RESULT void ForceSetHidden(bool bArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::ForceSetHidden))(this, bArg1);
+        void* at = sow::Address(sow::ids::CCharacter::ForceSetHidden);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ForceSetHidden);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bArg1);
     }
     // Lua CCharacter:GetAIWithinDistance; Steam 0x19b441c, Gog 0x19d836c
     SOW_UNPROVEN_RESULT void GetAIWithinDistance(void* pArg1, float fArg2, void* pArg3) {
-        return reinterpret_cast<void (*)(CCharacter*, void*, float, void*)>(sow::Address(sow::ids::CCharacter::GetAIWithinDistance))(this, pArg1, fArg2, pArg3);
+        void* at = sow::Address(sow::ids::CCharacter::GetAIWithinDistance);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetAIWithinDistance);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*, float, void*)>(at)(this, pArg1, fArg2, pArg3);
     }
     // Lua CCharacter:GetAmmoAmount; Steam 0x19b45a8, Gog 0x19d84f8
     int32 GetAmmoAmount() {
-        return reinterpret_cast<int32 (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetAmmoAmount))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetAmmoAmount);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetAmmoAmount);
+        }
+        return reinterpret_cast<int32 (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetAmmoMax; Steam 0x19b45bc, Gog 0x19d850c
     int32 GetAmmoMax() {
-        return reinterpret_cast<int32 (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetAmmoMax))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetAmmoMax);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetAmmoMax);
+        }
+        return reinterpret_cast<int32 (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetCharacterTypeOnList; Steam 0x115f9b0, Gog 0x1186748
     bool GetCharacterTypeOnList(void* pArg1) {
-        return reinterpret_cast<bool (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::GetCharacterTypeOnList))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::GetCharacterTypeOnList);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetCharacterTypeOnList);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
     // Lua CCharacter:GetCurrentCombatState; Steam 0x3667d8, Gog 0x31b45c
     void* GetCurrentCombatState() {
-        return reinterpret_cast<void* (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetCurrentCombatState))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetCurrentCombatState);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetCurrentCombatState);
+        }
+        return reinterpret_cast<void* (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetCurrentTargetOrLastDamager; Steam 0x19b51c0, Gog 0x19d9110
     BaseClass* GetCurrentTargetOrLastDamager() {
-        return reinterpret_cast<BaseClass* (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetCurrentTargetOrLastDamager))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetCurrentTargetOrLastDamager);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetCurrentTargetOrLastDamager);
+        }
+        return reinterpret_cast<BaseClass* (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetHasSummonOnSpawnTrait; Steam 0x19b55e0, Gog 0x19d9530
     bool GetHasSummonOnSpawnTrait() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetHasSummonOnSpawnTrait))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetHasSummonOnSpawnTrait);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetHasSummonOnSpawnTrait);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetHealth; Steam 0x17dc5e8, Gog 0x1804fd4
     int32 GetHealth() {
-        return reinterpret_cast<int32 (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetHealth))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetHealth);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetHealth);
+        }
+        return reinterpret_cast<int32 (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetHealthMax; Steam 0x17dc5fc, Gog 0x1804fe8
     int32 GetHealthMax() {
-        return reinterpret_cast<int32 (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetHealthMax))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetHealthMax);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetHealthMax);
+        }
+        return reinterpret_cast<int32 (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetHealthPct; Steam 0x7aa928, Gog 0x7a51f4
     float GetHealthPct() {
-        return reinterpret_cast<float (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetHealthPct))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetHealthPct);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetHealthPct);
+        }
+        return reinterpret_cast<float (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetIsPlayerFollower; Steam 0x1156af0, Gog 0x118c05c
     bool GetIsPlayerFollower() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetIsPlayerFollower))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetIsPlayerFollower);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetIsPlayerFollower);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetIsRidingCharacterType; Steam 0x19b5600, Gog 0x19d9550
     bool GetIsRidingCharacterType(void* pArg1) {
-        return reinterpret_cast<bool (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::GetIsRidingCharacterType))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::GetIsRidingCharacterType);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetIsRidingCharacterType);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
     // Lua CCharacter:GetLastDamager; Steam 0x4a0030, Gog 0x4d69fc
     BaseClass* GetLastDamager() {
-        return reinterpret_cast<BaseClass* (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetLastDamager))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetLastDamager);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetLastDamager);
+        }
+        return reinterpret_cast<BaseClass* (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetMount; Steam 0x2f9af0, Gog 0x1394d8
     BaseClass* GetMount() {
-        return reinterpret_cast<BaseClass* (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetMount))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetMount);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetMount);
+        }
+        return reinterpret_cast<BaseClass* (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetNumHenchmen; Steam 0x19b57ec, Gog 0x19d973c
     int32 GetNumHenchmen() {
-        return reinterpret_cast<int32 (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetNumHenchmen))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetNumHenchmen);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetNumHenchmen);
+        }
+        return reinterpret_cast<int32 (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetRevengeCameraEnabled; Steam 0x115d0c0, Gog 0x1196174
     bool GetRevengeCameraEnabled() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetRevengeCameraEnabled))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetRevengeCameraEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetRevengeCameraEnabled);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetRider; Steam 0x2fe180, Gog 0x1ff2b0
     BaseClass* GetRider() {
-        return reinterpret_cast<BaseClass* (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetRider))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetRider);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetRider);
+        }
+        return reinterpret_cast<BaseClass* (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetTraitCatalystEnabled; Steam 0x114dfa0, Gog 0x1190968
     bool GetTraitCatalystEnabled() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetTraitCatalystEnabled))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetTraitCatalystEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetTraitCatalystEnabled);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:GetXPLevel; Steam 0x6b9e6c, Gog 0x6b6660
     int32 GetXPLevel() {
-        return reinterpret_cast<int32 (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::GetXPLevel))(this);
+        void* at = sow::Address(sow::ids::CCharacter::GetXPLevel);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::GetXPLevel);
+        }
+        return reinterpret_cast<int32 (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:HasAmbientQuest; Steam 0x186b128, Gog 0x1892b90
     bool HasAmbientQuest() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::HasAmbientQuest))(this);
+        void* at = sow::Address(sow::ids::CCharacter::HasAmbientQuest);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::HasAmbientQuest);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:HasBrand; Steam 0x114a24c, Gog 0x1182770
     bool HasBrand() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::HasBrand))(this);
+        void* at = sow::Address(sow::ids::CCharacter::HasBrand);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::HasBrand);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:HasBuff; Steam 0x19b6470, Gog 0x19da3c0
     bool HasBuff(void* pBuff) {
-        return reinterpret_cast<bool (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::HasBuff))(this, pBuff);
+        void* at = sow::Address(sow::ids::CCharacter::HasBuff);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::HasBuff);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, void*)>(at)(this, pBuff);
     }
     // Lua CCharacter:HasInventoryItem; Steam 0x2f6414, Gog 0x135a7c
     bool HasInventoryItem(void* pInventoryItem) {
-        return reinterpret_cast<bool (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::HasInventoryItem))(this, pInventoryItem);
+        void* at = sow::Address(sow::ids::CCharacter::HasInventoryItem);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::HasInventoryItem);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, void*)>(at)(this, pInventoryItem);
     }
     // Lua CCharacter:HasRider; Steam 0x176f0c, Gog 0x1e3450
     bool HasRider() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::HasRider))(this);
+        void* at = sow::Address(sow::ids::CCharacter::HasRider);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::HasRider);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:HasTraitFromList; Steam 0x19b655c, Gog 0x19da4ac
     bool HasTraitFromList(void* pTraitFromList) {
-        return reinterpret_cast<bool (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::HasTraitFromList))(this, pTraitFromList);
+        void* at = sow::Address(sow::ids::CCharacter::HasTraitFromList);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::HasTraitFromList);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, void*)>(at)(this, pTraitFromList);
     }
     // Lua CCharacter:Heal; Steam 0x19b6584, Gog 0x19da4d4
     SOW_UNPROVEN_RESULT void Heal(float fArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, float)>(sow::Address(sow::ids::CCharacter::Heal))(this, fArg1);
+        void* at = sow::Address(sow::ids::CCharacter::Heal);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::Heal);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, float)>(at)(this, fArg1);
     }
     // Lua CCharacter:Hide; Steam 0x19b65a0, Gog 0x19da4f0
     SOW_UNPROVEN_RESULT void Hide(bool bArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::Hide))(this, bArg1);
+        void* at = sow::Address(sow::ids::CCharacter::Hide);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::Hide);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bArg1);
     }
     // Lua CCharacter:HideHealthBar; Steam 0x19b65f0, Gog 0x19da540
     SOW_UNPROVEN_RESULT void HideHealthBar() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::HideHealthBar))(this);
+        void* at = sow::Address(sow::ids::CCharacter::HideHealthBar);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::HideHealthBar);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:HideHealthBarObjective; Steam 0x19b6600, Gog 0x19da550
     SOW_UNPROVEN_RESULT void HideHealthBarObjective(void* pArg1, void* pArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, void*, void*)>(sow::Address(sow::ids::CCharacter::HideHealthBarObjective))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CCharacter::HideHealthBarObjective);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::HideHealthBarObjective);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*, void*)>(at)(this, pArg1, pArg2);
     }
     // Lua CCharacter:IgnoreDeadBody; Steam 0x19b6884, Gog 0x19da7d4
     SOW_UNPROVEN_RESULT void IgnoreDeadBody() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IgnoreDeadBody))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IgnoreDeadBody);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IgnoreDeadBody);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsAlive; Steam 0x2f63f8, Gog 0x135a60
     bool IsAlive() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsAlive))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsAlive);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsAlive);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsDead; Steam 0x190f1c, Gog 0x1fd59c
     bool IsDead() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsDead))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsDead);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsDead);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsFactionMember; Steam 0x1154898, Gog 0x11819d0
     bool IsFactionMember() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsFactionMember))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsFactionMember);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsFactionMember);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsFactionMemberSpy; Steam 0x7b7eac, Gog 0x7b2d4c
     bool IsFactionMemberSpy() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsFactionMemberSpy))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsFactionMemberSpy);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsFactionMemberSpy);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsGangLeader; Steam 0x19b6b34, Gog 0x19daa84
     bool IsGangLeader() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsGangLeader))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsGangLeader);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsGangLeader);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsGangMember; Steam 0x1b8c330, Gog 0x1baa898
     bool IsGangMember() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsGangMember))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsGangMember);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsGangMember);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsPlayer; Steam 0x1156ae4, Gog 0x118c050
     bool IsPlayer() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsPlayer))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsPlayer);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsPlayer);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsRidingMount; Steam 0x2fb2c0, Gog 0x13cd00
     bool IsRidingMount() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsRidingMount))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsRidingMount);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsRidingMount);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsSpeaking; Steam 0x6cc1d0, Gog 0x62a6e0
     bool IsSpeaking() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsSpeaking))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsSpeaking);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsSpeaking);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:IsVisionModeOn; Steam 0x1154010, Gog 0x118c660
     bool IsVisionModeOn() {
-        return reinterpret_cast<bool (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::IsVisionModeOn))(this);
+        void* at = sow::Address(sow::ids::CCharacter::IsVisionModeOn);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::IsVisionModeOn);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:RegenResource; Steam 0x19b6d80, Gog 0x19dacd0
     SOW_UNPROVEN_RESULT void RegenResource(void* pArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::RegenResource))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::RegenResource);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::RegenResource);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
     // Lua CCharacter:RemoveInventoryItem; Steam 0x4f12b4, Gog 0x51cccc
     SOW_UNPROVEN_RESULT void RemoveInventoryItem(void* pInventoryItem) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::RemoveInventoryItem))(this, pInventoryItem);
+        void* at = sow::Address(sow::ids::CCharacter::RemoveInventoryItem);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::RemoveInventoryItem);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pInventoryItem);
     }
     // Lua CCharacter:RequestDistanceToObjectEvents; Steam 0x19b6f0c, Gog 0x19dae5c
     SOW_UNPROVEN_RESULT void RequestDistanceToObjectEvents(GameBase* pArg1, float fArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, GameBase*, float)>(sow::Address(sow::ids::CCharacter::RequestDistanceToObjectEvents))(this, pArg1, fArg2);
+        void* at = sow::Address(sow::ids::CCharacter::RequestDistanceToObjectEvents);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::RequestDistanceToObjectEvents);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, GameBase*, float)>(at)(this, pArg1, fArg2);
     }
     // Lua CCharacter:ResetEnergy; Steam 0x19b6f80, Gog 0x19daed0
     SOW_UNPROVEN_RESULT void ResetEnergy() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ResetEnergy))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ResetEnergy);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ResetEnergy);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:RestoreBaseModelMeshIndex; Steam 0x19b6f9c, Gog 0x19daeec
     SOW_UNPROVEN_RESULT void RestoreBaseModelMeshIndex() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::RestoreBaseModelMeshIndex))(this);
+        void* at = sow::Address(sow::ids::CCharacter::RestoreBaseModelMeshIndex);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::RestoreBaseModelMeshIndex);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:SetActiveQuest; Steam 0x19b7110, Gog 0x19db060
     SOW_UNPROVEN_RESULT void SetActiveQuest(Quest* pActiveQuest) {
-        return reinterpret_cast<void (*)(CCharacter*, Quest*)>(sow::Address(sow::ids::CCharacter::SetActiveQuest))(this, pActiveQuest);
+        void* at = sow::Address(sow::ids::CCharacter::SetActiveQuest);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetActiveQuest);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, Quest*)>(at)(this, pActiveQuest);
     }
     // Lua CCharacter:SetCanDamage; Steam 0x659d18, Gog 0x5a61a8
     SOW_UNPROVEN_RESULT void SetCanDamage(bool bCanDamage) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::SetCanDamage))(this, bCanDamage);
+        void* at = sow::Address(sow::ids::CCharacter::SetCanDamage);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetCanDamage);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bCanDamage);
     }
     // Lua CCharacter:SetCanGainMenaceXP; Steam 0x19b7190, Gog 0x19db0e0
     SOW_UNPROVEN_RESULT void SetCanGainMenaceXP(bool bCanGainMenaceXP) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::SetCanGainMenaceXP))(this, bCanGainMenaceXP);
+        void* at = sow::Address(sow::ids::CCharacter::SetCanGainMenaceXP);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetCanGainMenaceXP);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bCanGainMenaceXP);
     }
     // Lua CCharacter:SetCharacterRenderIDSetup; Steam 0x19b71a4, Gog 0x19db0f4
     SOW_UNPROVEN_RESULT void SetCharacterRenderIDSetup(void* pCharacterRenderIDSetup) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::SetCharacterRenderIDSetup))(this, pCharacterRenderIDSetup);
+        void* at = sow::Address(sow::ids::CCharacter::SetCharacterRenderIDSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetCharacterRenderIDSetup);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pCharacterRenderIDSetup);
     }
     // Lua CCharacter:SetEnergyPercent; Steam 0x19b71cc, Gog 0x19db11c
     SOW_UNPROVEN_RESULT void SetEnergyPercent(float fEnergyPercent) {
-        return reinterpret_cast<void (*)(CCharacter*, float)>(sow::Address(sow::ids::CCharacter::SetEnergyPercent))(this, fEnergyPercent);
+        void* at = sow::Address(sow::ids::CCharacter::SetEnergyPercent);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetEnergyPercent);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, float)>(at)(this, fEnergyPercent);
     }
     // Lua CCharacter:SetFactionMemberHighPrioritySimEventSelection; Steam 0x19b71e8, Gog 0x19db138
     SOW_UNPROVEN_RESULT void SetFactionMemberHighPrioritySimEventSelection() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::SetFactionMemberHighPrioritySimEventSelection))(this);
+        void* at = sow::Address(sow::ids::CCharacter::SetFactionMemberHighPrioritySimEventSelection);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetFactionMemberHighPrioritySimEventSelection);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:SetFactionMemberNavmarkerVisible; Steam 0x7bae30, Gog 0x7b7018
     SOW_UNPROVEN_RESULT void SetFactionMemberNavmarkerVisible(bool bFactionMemberNavmarkerVisible) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::SetFactionMemberNavmarkerVisible))(this, bFactionMemberNavmarkerVisible);
+        void* at = sow::Address(sow::ids::CCharacter::SetFactionMemberNavmarkerVisible);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetFactionMemberNavmarkerVisible);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bFactionMemberNavmarkerVisible);
     }
     // Lua CCharacter:SetGruntTrait; Steam 0x73ddcc, Gog 0x739ef8
     bool SetGruntTrait(void* pGruntTrait) {
-        return reinterpret_cast<bool (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::SetGruntTrait))(this, pGruntTrait);
+        void* at = sow::Address(sow::ids::CCharacter::SetGruntTrait);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetGruntTrait);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, void*)>(at)(this, pGruntTrait);
     }
     // Lua CCharacter:SetHealthPct; Steam 0x19b7204, Gog 0x19db154
     SOW_UNPROVEN_RESULT void SetHealthPct(float fHealthPct) {
-        return reinterpret_cast<void (*)(CCharacter*, float)>(sow::Address(sow::ids::CCharacter::SetHealthPct))(this, fHealthPct);
+        void* at = sow::Address(sow::ids::CCharacter::SetHealthPct);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetHealthPct);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, float)>(at)(this, fHealthPct);
     }
     // Lua CCharacter:SetIsPlayerFollower; Steam 0x102f0c, Gog 0x54ec60
     SOW_UNPROVEN_RESULT void SetIsPlayerFollower(bool bIsPlayerFollower) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::SetIsPlayerFollower))(this, bIsPlayerFollower);
+        void* at = sow::Address(sow::ids::CCharacter::SetIsPlayerFollower);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetIsPlayerFollower);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bIsPlayerFollower);
     }
     // Lua CCharacter:SetLocationSimEventResultType; Steam 0x19b7268, Gog 0x19db1b8
     SOW_UNPROVEN_RESULT void SetLocationSimEventResultType(void* pLocationSimEventResultType) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::SetLocationSimEventResultType))(this, pLocationSimEventResultType);
+        void* at = sow::Address(sow::ids::CCharacter::SetLocationSimEventResultType);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetLocationSimEventResultType);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pLocationSimEventResultType);
     }
     // Lua CCharacter:SetMinHealthPct; Steam 0x19b7294, Gog 0x19db1e4
     SOW_UNPROVEN_RESULT void SetMinHealthPct(float fMinHealthPct) {
-        return reinterpret_cast<void (*)(CCharacter*, float)>(sow::Address(sow::ids::CCharacter::SetMinHealthPct))(this, fMinHealthPct);
+        void* at = sow::Address(sow::ids::CCharacter::SetMinHealthPct);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetMinHealthPct);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, float)>(at)(this, fMinHealthPct);
     }
     // Lua CCharacter:SetMount; Steam 0xf5e38, Gog 0x58e1b8
     bool SetMount(CCharacter* pArg1, void* pArg2) {
-        return reinterpret_cast<bool (*)(CCharacter*, CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::SetMount))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CCharacter::SetMount);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetMount);
+        }
+        return reinterpret_cast<bool (*)(CCharacter*, CCharacter*, void*)>(at)(this, pArg1, pArg2);
     }
     // Lua CCharacter:SetOverrideNavMarker; Steam 0x19b73b4, Gog 0x19db304
     SOW_UNPROVEN_RESULT void SetOverrideNavMarker(void* pArg1, void* pArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, void*, void*)>(sow::Address(sow::ids::CCharacter::SetOverrideNavMarker))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CCharacter::SetOverrideNavMarker);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetOverrideNavMarker);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*, void*)>(at)(this, pArg1, pArg2);
     }
     // Lua CCharacter:SetOverrideNavMarkerCharacterStates; Steam 0x19b73c8, Gog 0x19db318
     SOW_UNPROVEN_RESULT void SetOverrideNavMarkerCharacterStates(void* pOverrideNavMarkerCharacterStates) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::SetOverrideNavMarkerCharacterStates))(this, pOverrideNavMarkerCharacterStates);
+        void* at = sow::Address(sow::ids::CCharacter::SetOverrideNavMarkerCharacterStates);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetOverrideNavMarkerCharacterStates);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pOverrideNavMarkerCharacterStates);
     }
     // Lua CCharacter:SetPerceptionTargetType; Steam 0x19b73f8, Gog 0x19db348
     SOW_UNPROVEN_RESULT void SetPerceptionTargetType(void* pPerceptionTargetType) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::SetPerceptionTargetType))(this, pPerceptionTargetType);
+        void* at = sow::Address(sow::ids::CCharacter::SetPerceptionTargetType);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetPerceptionTargetType);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pPerceptionTargetType);
     }
     // Lua CCharacter:SetPersonality; Steam 0x73d548, Gog 0x73988c
     SOW_UNPROVEN_RESULT void SetPersonality(void* pPersonality) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::SetPersonality))(this, pPersonality);
+        void* at = sow::Address(sow::ids::CCharacter::SetPersonality);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetPersonality);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pPersonality);
     }
     // Lua CCharacter:SetSheathState; Steam 0x19b7408, Gog 0x19db358
     SOW_UNPROVEN_RESULT void SetSheathState(bool bArg1, bool bArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, bool, bool)>(sow::Address(sow::ids::CCharacter::SetSheathState))(this, bArg1, bArg2);
+        void* at = sow::Address(sow::ids::CCharacter::SetSheathState);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetSheathState);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool, bool)>(at)(this, bArg1, bArg2);
     }
     // Lua CCharacter:SetVisionModeFXSetup; Steam 0x19b74d8, Gog 0x19db428
     SOW_UNPROVEN_RESULT void SetVisionModeFXSetup(void* pVisionModeFXSetup) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::SetVisionModeFXSetup))(this, pVisionModeFXSetup);
+        void* at = sow::Address(sow::ids::CCharacter::SetVisionModeFXSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetVisionModeFXSetup);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pVisionModeFXSetup);
     }
     // Lua CCharacter:SetWeaponModeActive; Steam 0x19b7514, Gog 0x19db464
     SOW_UNPROVEN_RESULT void SetWeaponModeActive(void* pWeaponModeActive) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::SetWeaponModeActive))(this, pWeaponModeActive);
+        void* at = sow::Address(sow::ids::CCharacter::SetWeaponModeActive);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SetWeaponModeActive);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pWeaponModeActive);
     }
     // Lua CCharacter:SheathWeapons; Steam 0x19b755c, Gog 0x19db4ac
     SOW_UNPROVEN_RESULT void SheathWeapons(bool bArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::SheathWeapons))(this, bArg1);
+        void* at = sow::Address(sow::ids::CCharacter::SheathWeapons);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::SheathWeapons);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bArg1);
     }
     // Lua CCharacter:ShowAttachedFX; Steam 0x19b75b0, Gog 0x19db500
     SOW_UNPROVEN_RESULT void ShowAttachedFX(int32 nArg1, bool bArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, int32, bool)>(sow::Address(sow::ids::CCharacter::ShowAttachedFX))(this, nArg1, bArg2);
+        void* at = sow::Address(sow::ids::CCharacter::ShowAttachedFX);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ShowAttachedFX);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, int32, bool)>(at)(this, nArg1, bArg2);
     }
     // Lua CCharacter:ShowAttachedFXSeq; Steam 0x19b75d4, Gog 0x19db524
     SOW_UNPROVEN_RESULT void ShowAttachedFXSeq(int32 nArg1, bool bArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, int32, bool)>(sow::Address(sow::ids::CCharacter::ShowAttachedFXSeq))(this, nArg1, bArg2);
+        void* at = sow::Address(sow::ids::CCharacter::ShowAttachedFXSeq);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ShowAttachedFXSeq);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, int32, bool)>(at)(this, nArg1, bArg2);
     }
     // Lua CCharacter:ShowFactionMemberArrivedAlert; Steam 0x19b75f8, Gog 0x19db548
     SOW_UNPROVEN_RESULT void ShowFactionMemberArrivedAlert() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ShowFactionMemberArrivedAlert))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ShowFactionMemberArrivedAlert);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ShowFactionMemberArrivedAlert);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:ShowHealthBar; Steam 0x19b7668, Gog 0x19db5b8
     SOW_UNPROVEN_RESULT void ShowHealthBar() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::ShowHealthBar))(this);
+        void* at = sow::Address(sow::ids::CCharacter::ShowHealthBar);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ShowHealthBar);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:ShowHealthBarObjective; Steam 0x19b7678, Gog 0x19db5c8
     SOW_UNPROVEN_RESULT void ShowHealthBarObjective(void* pArg1, void* pArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, void*, void*)>(sow::Address(sow::ids::CCharacter::ShowHealthBarObjective))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CCharacter::ShowHealthBarObjective);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ShowHealthBarObjective);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*, void*)>(at)(this, pArg1, pArg2);
     }
     // Lua CCharacter:ShowHealthNavMarker; Steam 0x1e617c, Gog 0x22e7c8
     SOW_UNPROVEN_RESULT void ShowHealthNavMarker(bool bHealthNavMarker) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::ShowHealthNavMarker))(this, bHealthNavMarker);
+        void* at = sow::Address(sow::ids::CCharacter::ShowHealthNavMarker);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ShowHealthNavMarker);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bHealthNavMarker);
     }
     // Lua CCharacter:ShowMapTarget; Steam 0x19b7688, Gog 0x19db5d8
     SOW_UNPROVEN_RESULT void ShowMapTarget(bool bMapTarget) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::ShowMapTarget))(this, bMapTarget);
+        void* at = sow::Address(sow::ids::CCharacter::ShowMapTarget);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ShowMapTarget);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bMapTarget);
     }
     // Lua CCharacter:ShowNavMarker; Steam 0x19b76c4, Gog 0x19db614
     SOW_UNPROVEN_RESULT void ShowNavMarker(bool bNavMarker) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::ShowNavMarker))(this, bNavMarker);
+        void* at = sow::Address(sow::ids::CCharacter::ShowNavMarker);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ShowNavMarker);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bNavMarker);
     }
     // Lua CCharacter:ShowPossibleActionNavMarker; Steam 0x19b76ec, Gog 0x19db63c
     SOW_UNPROVEN_RESULT void ShowPossibleActionNavMarker(bool bPossibleActionNavMarker) {
-        return reinterpret_cast<void (*)(CCharacter*, bool)>(sow::Address(sow::ids::CCharacter::ShowPossibleActionNavMarker))(this, bPossibleActionNavMarker);
+        void* at = sow::Address(sow::ids::CCharacter::ShowPossibleActionNavMarker);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::ShowPossibleActionNavMarker);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, bool)>(at)(this, bPossibleActionNavMarker);
     }
     // Lua CCharacter:StartDeferredCooldown; Steam 0x19b781c, Gog 0x19db76c
     SOW_UNPROVEN_RESULT void StartDeferredCooldown(void* pArg1, NPC* pArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, void*, NPC*)>(sow::Address(sow::ids::CCharacter::StartDeferredCooldown))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CCharacter::StartDeferredCooldown);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StartDeferredCooldown);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*, NPC*)>(at)(this, pArg1, pArg2);
     }
     // Lua CCharacter:StartEffectOnCharacter; Steam 0x19b7844, Gog 0x19db794
     SOW_UNPROVEN_RESULT void StartEffectOnCharacter(void* pArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::StartEffectOnCharacter))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::StartEffectOnCharacter);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StartEffectOnCharacter);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
     // Lua CCharacter:StartEffectSequenceOnCharacter; Steam 0x19b7850, Gog 0x19db7a0
     SOW_UNPROVEN_RESULT void StartEffectSequenceOnCharacter(void* pArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::StartEffectSequenceOnCharacter))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::StartEffectSequenceOnCharacter);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StartEffectSequenceOnCharacter);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
     // Lua CCharacter:StartScriptInterrogation; Steam 0x19b786c, Gog 0x19db7bc
     SOW_UNPROVEN_RESULT void StartScriptInterrogation(void* pArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::StartScriptInterrogation))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::StartScriptInterrogation);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StartScriptInterrogation);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
     // Lua CCharacter:StartScriptInterrogationWithCaptive; Steam 0x19b7898, Gog 0x19db7e8
     SOW_UNPROVEN_RESULT void StartScriptInterrogationWithCaptive(void* pArg1, CCharacter* pArg2) {
-        return reinterpret_cast<void (*)(CCharacter*, void*, CCharacter*)>(sow::Address(sow::ids::CCharacter::StartScriptInterrogationWithCaptive))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CCharacter::StartScriptInterrogationWithCaptive);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StartScriptInterrogationWithCaptive);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*, CCharacter*)>(at)(this, pArg1, pArg2);
     }
     // Lua CCharacter:StartVisionModeLookAt; Steam 0x19b7960, Gog 0x19db8b0
     SOW_UNPROVEN_RESULT void StartVisionModeLookAt() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::StartVisionModeLookAt))(this);
+        void* at = sow::Address(sow::ids::CCharacter::StartVisionModeLookAt);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StartVisionModeLookAt);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:StopAllEffectSequences; Steam 0x19b79ac, Gog 0x19db8fc
     SOW_UNPROVEN_RESULT void StopAllEffectSequences() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::StopAllEffectSequences))(this);
+        void* at = sow::Address(sow::ids::CCharacter::StopAllEffectSequences);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StopAllEffectSequences);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:StopAllEffects; Steam 0x19b79b4, Gog 0x19db904
     SOW_UNPROVEN_RESULT void StopAllEffects() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::StopAllEffects))(this);
+        void* at = sow::Address(sow::ids::CCharacter::StopAllEffects);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StopAllEffects);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:StopCurrentDialog; Steam 0x19b79bc, Gog 0x19db90c
     SOW_UNPROVEN_RESULT void StopCurrentDialog() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::StopCurrentDialog))(this);
+        void* at = sow::Address(sow::ids::CCharacter::StopCurrentDialog);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StopCurrentDialog);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:StopEffectOnCharacter; Steam 0x19b79d4, Gog 0x19db924
     SOW_UNPROVEN_RESULT void StopEffectOnCharacter(void* pArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::StopEffectOnCharacter))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::StopEffectOnCharacter);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StopEffectOnCharacter);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
     // Lua CCharacter:StopEffectSequenceOnCharacter; Steam 0x19b79e0, Gog 0x19db930
     SOW_UNPROVEN_RESULT void StopEffectSequenceOnCharacter(void* pArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::StopEffectSequenceOnCharacter))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::StopEffectSequenceOnCharacter);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::StopEffectSequenceOnCharacter);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
     // Lua CCharacter:TeleportToLastKnowNavMeshPos; Steam 0x19b7aa0, Gog 0x19db9f0
     SOW_UNPROVEN_RESULT void TeleportToLastKnowNavMeshPos() {
-        return reinterpret_cast<void (*)(CCharacter*)>(sow::Address(sow::ids::CCharacter::TeleportToLastKnowNavMeshPos))(this);
+        void* at = sow::Address(sow::ids::CCharacter::TeleportToLastKnowNavMeshPos);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::TeleportToLastKnowNavMeshPos);
+        }
+        return reinterpret_cast<void (*)(CCharacter*)>(at)(this);
     }
     // Lua CCharacter:TrackCombatBehaviorState; Steam 0x19b7ae4, Gog 0x19dba34
     SOW_UNPROVEN_RESULT void TrackCombatBehaviorState(void* pArg1) {
-        return reinterpret_cast<void (*)(CCharacter*, void*)>(sow::Address(sow::ids::CCharacter::TrackCombatBehaviorState))(this, pArg1);
+        void* at = sow::Address(sow::ids::CCharacter::TrackCombatBehaviorState);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CCharacter::TrackCombatBehaviorState);
+        }
+        return reinterpret_cast<void (*)(CCharacter*, void*)>(at)(this, pArg1);
     }
 
-    // non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, or a
-    // name a virtual along this class's line has:
+    // non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, an
+    // address not every build has, or a name a virtual along this class's line has:
     //   void SetBaseModelMeshIndex(uint8 nArg1, uint8 nArg2); (unproven)  Lua CCharacter:SetBaseModelMeshIndex; Steam 0x19b7140, Gog 0x19db090
     //   void StartScriptedInterrogation(void* pArg1, bool bArg2); (unproven)  Lua CCharacter:StartScriptedInterrogation; Steam 0x19b78d4, Gog 0x19db824
 

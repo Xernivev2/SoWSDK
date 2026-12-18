@@ -31,15 +31,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua LookAtTrigger:AttachTo; Steam 0x1a5c17c, Gog 0x1a7db60
     SOW_UNPROVEN_RESULT void AttachTo(GameBase* pArg1) {
-        return reinterpret_cast<void (*)(LookAtTrigger*, GameBase*)>(sow::Address(sow::ids::LookAtTrigger::AttachTo))(this, pArg1);
+        void* at = sow::Address(sow::ids::LookAtTrigger::AttachTo);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LookAtTrigger::AttachTo);
+        }
+        return reinterpret_cast<void (*)(LookAtTrigger*, GameBase*)>(at)(this, pArg1);
     }
     // Lua LookAtTrigger:GetEnabled; Steam 0x1b85018, Gog 0x1ba3580
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(LookAtTrigger*)>(sow::Address(sow::ids::LookAtTrigger::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::LookAtTrigger::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LookAtTrigger::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(LookAtTrigger*)>(at)(this);
     }
     // Lua LookAtTrigger:SetEnabled; Steam 0x1a5c8c4, Gog 0x1a7e2a8
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(LookAtTrigger*, bool)>(sow::Address(sow::ids::LookAtTrigger::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::LookAtTrigger::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LookAtTrigger::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(LookAtTrigger*, bool)>(at)(this, bEnabled);
     }
 
     uint8 _pad_0120[0x8];

@@ -26,7 +26,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua ResurrectionPoint:GetEnabled; Steam 0x19ebe78, Gog 0x1a0f180
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(ResurrectionPoint*)>(sow::Address(sow::ids::ResurrectionPoint::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::ResurrectionPoint::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ResurrectionPoint::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(ResurrectionPoint*)>(at)(this);
     }
 
     // +0x148 r:i64: Lua ResurrectionPoint:GetEnabled

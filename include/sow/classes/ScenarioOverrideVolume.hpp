@@ -28,23 +28,43 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua ScenarioOverrideVolume:Activate; Steam 0x5eef4c, Gog 0x5c7208
     SOW_UNPROVEN_RESULT void Activate() {
-        return reinterpret_cast<void (*)(ScenarioOverrideVolume*)>(sow::Address(sow::ids::ScenarioOverrideVolume::Activate))(this);
+        void* at = sow::Address(sow::ids::ScenarioOverrideVolume::Activate);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScenarioOverrideVolume::Activate);
+        }
+        return reinterpret_cast<void (*)(ScenarioOverrideVolume*)>(at)(this);
     }
     // Lua ScenarioOverrideVolume:GetEnabled; Steam 0x1b852c8, Gog 0x1ba3830
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(ScenarioOverrideVolume*)>(sow::Address(sow::ids::ScenarioOverrideVolume::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::ScenarioOverrideVolume::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScenarioOverrideVolume::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(ScenarioOverrideVolume*)>(at)(this);
     }
     // Lua ScenarioOverrideVolume:GetSets; Steam 0x1ab5114, Gog 0x1ad602c
     SOW_UNPROVEN_RESULT void GetSets(void* pArg1) {
-        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, void*)>(sow::Address(sow::ids::ScenarioOverrideVolume::GetSets))(this, pArg1);
+        void* at = sow::Address(sow::ids::ScenarioOverrideVolume::GetSets);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScenarioOverrideVolume::GetSets);
+        }
+        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, void*)>(at)(this, pArg1);
     }
     // Lua ScenarioOverrideVolume:GetSetsFromCategory; Steam 0x1ab5188, Gog 0x1ad60a0
     SOW_UNPROVEN_RESULT void GetSetsFromCategory(void* pArg1, void* pArg2) {
-        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, void*, void*)>(sow::Address(sow::ids::ScenarioOverrideVolume::GetSetsFromCategory))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::ScenarioOverrideVolume::GetSetsFromCategory);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScenarioOverrideVolume::GetSetsFromCategory);
+        }
+        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, void*, void*)>(at)(this, pArg1, pArg2);
     }
     // Lua ScenarioOverrideVolume:SetEnabled; Steam 0x1ab55f8, Gog 0x1ad6510
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, bool)>(sow::Address(sow::ids::ScenarioOverrideVolume::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::ScenarioOverrideVolume::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScenarioOverrideVolume::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, bool)>(at)(this, bEnabled);
     }
 
     // +0x120 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:SetEnabled

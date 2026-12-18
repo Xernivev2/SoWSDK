@@ -29,19 +29,35 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua CombatExplosion:Explode; Steam 0x695ebc, Gog 0x4b746c
     SOW_UNPROVEN_RESULT void Explode() {
-        return reinterpret_cast<void (*)(CombatExplosion*)>(sow::Address(sow::ids::CombatExplosion::Explode))(this);
+        void* at = sow::Address(sow::ids::CombatExplosion::Explode);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatExplosion::Explode);
+        }
+        return reinterpret_cast<void (*)(CombatExplosion*)>(at)(this);
     }
     // Lua CombatExplosion:ExplodeAt; Steam 0x1a4e604, Gog 0x1a6ffe8
     SOW_UNPROVEN_RESULT void ExplodeAt(float fArg1, float fArg2, float fArg3) {
-        return reinterpret_cast<void (*)(CombatExplosion*, float, float, float)>(sow::Address(sow::ids::CombatExplosion::ExplodeAt))(this, fArg1, fArg2, fArg3);
+        void* at = sow::Address(sow::ids::CombatExplosion::ExplodeAt);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatExplosion::ExplodeAt);
+        }
+        return reinterpret_cast<void (*)(CombatExplosion*, float, float, float)>(at)(this, fArg1, fArg2, fArg3);
     }
     // Lua CombatExplosion:ExplodeFrom; Steam 0x1a4e64c, Gog 0x1a70030
     SOW_UNPROVEN_RESULT void ExplodeFrom(GameBase* pArg1) {
-        return reinterpret_cast<void (*)(CombatExplosion*, GameBase*)>(sow::Address(sow::ids::CombatExplosion::ExplodeFrom))(this, pArg1);
+        void* at = sow::Address(sow::ids::CombatExplosion::ExplodeFrom);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatExplosion::ExplodeFrom);
+        }
+        return reinterpret_cast<void (*)(CombatExplosion*, GameBase*)>(at)(this, pArg1);
     }
     // Lua CombatExplosion:SetOwner; Steam 0x695d98, Gog 0x7cc984
     SOW_UNPROVEN_RESULT void SetOwner(GameBase* pOwner) {
-        return reinterpret_cast<void (*)(CombatExplosion*, GameBase*)>(sow::Address(sow::ids::CombatExplosion::SetOwner))(this, pOwner);
+        void* at = sow::Address(sow::ids::CombatExplosion::SetOwner);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatExplosion::SetOwner);
+        }
+        return reinterpret_cast<void (*)(CombatExplosion*, GameBase*)>(at)(this, pOwner);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here

@@ -30,11 +30,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua MapMarker:ClearNavMarkerObject; Steam 0x1835cd4, Gog 0x185e0f8
     SOW_UNPROVEN_RESULT void ClearNavMarkerObject() {
-        return reinterpret_cast<void (*)(MapMarker*)>(sow::Address(sow::ids::MapMarker::ClearNavMarkerObject))(this);
+        void* at = sow::Address(sow::ids::MapMarker::ClearNavMarkerObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MapMarker::ClearNavMarkerObject);
+        }
+        return reinterpret_cast<void (*)(MapMarker*)>(at)(this);
     }
     // Lua MapMarker:SetNavMarkerObject; Steam 0x1835fe0, Gog 0x185e404
     SOW_UNPROVEN_RESULT void SetNavMarkerObject(GameBase* pNavMarkerObject) {
-        return reinterpret_cast<void (*)(MapMarker*, GameBase*)>(sow::Address(sow::ids::MapMarker::SetNavMarkerObject))(this, pNavMarkerObject);
+        void* at = sow::Address(sow::ids::MapMarker::SetNavMarkerObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MapMarker::SetNavMarkerObject);
+        }
+        return reinterpret_cast<void (*)(MapMarker*, GameBase*)>(at)(this, pNavMarkerObject);
     }
 
     // +0x120 ptr/r:i64/w:i64: Lua MapMarker:SetNavMarkerObject

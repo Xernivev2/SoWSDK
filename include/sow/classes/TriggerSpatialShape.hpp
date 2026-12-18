@@ -31,7 +31,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua TriggerSpatialShape:SetDebugDraw; Steam 0x1a52a34, Gog 0x1a74418
     SOW_UNPROVEN_RESULT void SetDebugDraw(bool bDebugDraw) {
-        return reinterpret_cast<void (*)(TriggerSpatialShape*, bool)>(sow::Address(sow::ids::TriggerSpatialShape::SetDebugDraw))(this, bDebugDraw);
+        void* at = sow::Address(sow::ids::TriggerSpatialShape::SetDebugDraw);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::TriggerSpatialShape::SetDebugDraw);
+        }
+        return reinterpret_cast<void (*)(TriggerSpatialShape*, bool)>(at)(this, bDebugDraw);
     }
 
     // +0x1D8 w:i8: Lua TriggerSpatialShape:SetDebugDraw

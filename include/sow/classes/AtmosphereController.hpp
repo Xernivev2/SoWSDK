@@ -29,7 +29,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AtmosphereController:SetEnabled; Steam 0x1a3428, Gog 0x7ae448
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(AtmosphereController*, bool)>(sow::Address(sow::ids::AtmosphereController::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::AtmosphereController::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AtmosphereController::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(AtmosphereController*, bool)>(at)(this, bEnabled);
     }
 
     uint8 m_bEnabled;                            // +0x120  derived

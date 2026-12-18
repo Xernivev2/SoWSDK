@@ -29,15 +29,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua CharacterProp:ClearNodeTracking; Steam 0x1a4ad80, Gog 0x1a6c764
     SOW_UNPROVEN_RESULT void ClearNodeTracking() {
-        return reinterpret_cast<void (*)(CharacterProp*)>(sow::Address(sow::ids::CharacterProp::ClearNodeTracking))(this);
+        void* at = sow::Address(sow::ids::CharacterProp::ClearNodeTracking);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CharacterProp::ClearNodeTracking);
+        }
+        return reinterpret_cast<void (*)(CharacterProp*)>(at)(this);
     }
     // Lua CharacterProp:SetNodeTrackingCamera; Steam 0x1a4b03c, Gog 0x1a6ca20
     SOW_UNPROVEN_RESULT void SetNodeTrackingCamera(void* pNodeTrackingCamera) {
-        return reinterpret_cast<void (*)(CharacterProp*, void*)>(sow::Address(sow::ids::CharacterProp::SetNodeTrackingCamera))(this, pNodeTrackingCamera);
+        void* at = sow::Address(sow::ids::CharacterProp::SetNodeTrackingCamera);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CharacterProp::SetNodeTrackingCamera);
+        }
+        return reinterpret_cast<void (*)(CharacterProp*, void*)>(at)(this, pNodeTrackingCamera);
     }
     // Lua CharacterProp:SetNodeTrackingTarget; Steam 0x1a4b07c, Gog 0x1a6ca60
     SOW_UNPROVEN_RESULT void SetNodeTrackingTarget(void* pArg1, GameBase* pArg2, const char* pszArg3) {
-        return reinterpret_cast<void (*)(CharacterProp*, void*, GameBase*, const char*)>(sow::Address(sow::ids::CharacterProp::SetNodeTrackingTarget))(this, pArg1, pArg2, pszArg3);
+        void* at = sow::Address(sow::ids::CharacterProp::SetNodeTrackingTarget);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CharacterProp::SetNodeTrackingTarget);
+        }
+        return reinterpret_cast<void (*)(CharacterProp*, void*, GameBase*, const char*)>(at)(this, pArg1, pArg2, pszArg3);
     }
 
     uint8 _pad_03D8[0x130];

@@ -29,59 +29,115 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua KeyFramer:ClearTargetObject; Steam 0x1a5d0a8, Gog 0x1a7ea8c
     SOW_UNPROVEN_RESULT void ClearTargetObject() {
-        return reinterpret_cast<void (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::ClearTargetObject))(this);
+        void* at = sow::Address(sow::ids::KeyFramer::ClearTargetObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::ClearTargetObject);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*)>(at)(this);
     }
     // Lua KeyFramer:GetEnabled; Steam 0x1a5d3cc, Gog 0x1a7edb0
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::KeyFramer::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(KeyFramer*)>(at)(this);
     }
     // Lua KeyFramer:GetForward; Steam 0x1a5d3d8, Gog 0x1a7edbc
     bool GetForward() {
-        return reinterpret_cast<bool (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::GetForward))(this);
+        void* at = sow::Address(sow::ids::KeyFramer::GetForward);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::GetForward);
+        }
+        return reinterpret_cast<bool (*)(KeyFramer*)>(at)(this);
     }
     // Lua KeyFramer:GetPause; Steam 0x1a5d55c, Gog 0x1a7ef40
     bool GetPause() {
-        return reinterpret_cast<bool (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::GetPause))(this);
+        void* at = sow::Address(sow::ids::KeyFramer::GetPause);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::GetPause);
+        }
+        return reinterpret_cast<bool (*)(KeyFramer*)>(at)(this);
     }
     // Lua KeyFramer:GetTotalTime; Steam 0x1a5d5e0, Gog 0x1a7efc4
     float GetTotalTime() {
-        return reinterpret_cast<float (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::GetTotalTime))(this);
+        void* at = sow::Address(sow::ids::KeyFramer::GetTotalTime);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::GetTotalTime);
+        }
+        return reinterpret_cast<float (*)(KeyFramer*)>(at)(this);
     }
     // Lua KeyFramer:GotoKey; Steam 0x1a5d5ec, Gog 0x1a7efd0
     SOW_UNPROVEN_RESULT void GotoKey(const char* pszArg1) {
-        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::GotoKey))(this, pszArg1);
+        void* at = sow::Address(sow::ids::KeyFramer::GotoKey);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::GotoKey);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(at)(this, pszArg1);
     }
     // Lua KeyFramer:GotoLabel; Steam 0x762964, Gog 0x75e6f4
     SOW_UNPROVEN_RESULT void GotoLabel(const char* pszArg1) {
-        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::GotoLabel))(this, pszArg1);
+        void* at = sow::Address(sow::ids::KeyFramer::GotoLabel);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::GotoLabel);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(at)(this, pszArg1);
     }
     // Lua KeyFramer:MoveTo; Steam 0x1a5d5f8, Gog 0x1a7efdc
     SOW_UNPROVEN_RESULT void MoveTo(const char* pszArg1) {
-        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::MoveTo))(this, pszArg1);
+        void* at = sow::Address(sow::ids::KeyFramer::MoveTo);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::MoveTo);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(at)(this, pszArg1);
     }
     // Lua KeyFramer:MoveToLabel; Steam 0x116e298, Gog 0x11a5758
     SOW_UNPROVEN_RESULT void MoveToLabel(const char* pszArg1) {
-        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::MoveToLabel))(this, pszArg1);
+        void* at = sow::Address(sow::ids::KeyFramer::MoveToLabel);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::MoveToLabel);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(at)(this, pszArg1);
     }
     // Lua KeyFramer:SetEnabled; Steam 0x7626d4, Gog 0x75e464
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(KeyFramer*, bool)>(sow::Address(sow::ids::KeyFramer::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::KeyFramer::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*, bool)>(at)(this, bEnabled);
     }
     // Lua KeyFramer:SetForward; Steam 0x7627c4, Gog 0x75e554
     void SetForward(bool bForward) {
-        return reinterpret_cast<void (*)(KeyFramer*, bool)>(sow::Address(sow::ids::KeyFramer::SetForward))(this, bForward);
+        void* at = sow::Address(sow::ids::KeyFramer::SetForward);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::SetForward);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*, bool)>(at)(this, bForward);
     }
     // Lua KeyFramer:SetPause; Steam 0x1a5d6fc, Gog 0x1a7f0e0
     SOW_UNPROVEN_RESULT void SetPause(bool bPause) {
-        return reinterpret_cast<void (*)(KeyFramer*, bool)>(sow::Address(sow::ids::KeyFramer::SetPause))(this, bPause);
+        void* at = sow::Address(sow::ids::KeyFramer::SetPause);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::SetPause);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*, bool)>(at)(this, bPause);
     }
     // Lua KeyFramer:SetTargetObject; Steam 0x1a5d734, Gog 0x1a7f118
     SOW_UNPROVEN_RESULT void SetTargetObject(const char* pszTargetObject) {
-        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::SetTargetObject))(this, pszTargetObject);
+        void* at = sow::Address(sow::ids::KeyFramer::SetTargetObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::SetTargetObject);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(at)(this, pszTargetObject);
     }
     // Lua KeyFramer:ToggleDirection; Steam 0x1a5d73c, Gog 0x1a7f120
     void ToggleDirection() {
-        return reinterpret_cast<void (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::ToggleDirection))(this);
+        void* at = sow::Address(sow::ids::KeyFramer::ToggleDirection);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::KeyFramer::ToggleDirection);
+        }
+        return reinterpret_cast<void (*)(KeyFramer*)>(at)(this);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

@@ -29,23 +29,43 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua DynamicObjectGroupBrush:ClearRenderIDSetup; Steam 0x1a40c34, Gog 0x1a6264c
     SOW_UNPROVEN_RESULT void ClearRenderIDSetup() {
-        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*)>(sow::Address(sow::ids::DynamicObjectGroupBrush::ClearRenderIDSetup))(this);
+        void* at = sow::Address(sow::ids::DynamicObjectGroupBrush::ClearRenderIDSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicObjectGroupBrush::ClearRenderIDSetup);
+        }
+        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*)>(at)(this);
     }
     // Lua DynamicObjectGroupBrush:ResetAlignment; Steam 0x56d1b0, Gog 0x4a9218
     SOW_UNPROVEN_RESULT void ResetAlignment() {
-        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*)>(sow::Address(sow::ids::DynamicObjectGroupBrush::ResetAlignment))(this);
+        void* at = sow::Address(sow::ids::DynamicObjectGroupBrush::ResetAlignment);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicObjectGroupBrush::ResetAlignment);
+        }
+        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*)>(at)(this);
     }
     // Lua DynamicObjectGroupBrush:SetAlignment; Steam 0x56d210, Gog 0x4a9278
     SOW_UNPROVEN_RESULT void SetAlignment(void* pAlignment) {
-        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, void*)>(sow::Address(sow::ids::DynamicObjectGroupBrush::SetAlignment))(this, pAlignment);
+        void* at = sow::Address(sow::ids::DynamicObjectGroupBrush::SetAlignment);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicObjectGroupBrush::SetAlignment);
+        }
+        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, void*)>(at)(this, pAlignment);
     }
     // Lua DynamicObjectGroupBrush:SetPhysicallySimulated; Steam 0x1a40d34, Gog 0x1a6274c
     SOW_UNPROVEN_RESULT void SetPhysicallySimulated(bool bPhysicallySimulated) {
-        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, bool)>(sow::Address(sow::ids::DynamicObjectGroupBrush::SetPhysicallySimulated))(this, bPhysicallySimulated);
+        void* at = sow::Address(sow::ids::DynamicObjectGroupBrush::SetPhysicallySimulated);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicObjectGroupBrush::SetPhysicallySimulated);
+        }
+        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, bool)>(at)(this, bPhysicallySimulated);
     }
     // Lua DynamicObjectGroupBrush:SetRenderIDSetup; Steam 0x56c4f0, Gog 0x73d9ac
     SOW_UNPROVEN_RESULT void SetRenderIDSetup(void* pRenderIDSetup) {
-        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, void*)>(sow::Address(sow::ids::DynamicObjectGroupBrush::SetRenderIDSetup))(this, pRenderIDSetup);
+        void* at = sow::Address(sow::ids::DynamicObjectGroupBrush::SetRenderIDSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicObjectGroupBrush::SetRenderIDSetup);
+        }
+        return reinterpret_cast<void (*)(DynamicObjectGroupBrush*, void*)>(at)(this, pRenderIDSetup);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

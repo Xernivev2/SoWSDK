@@ -35,11 +35,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AISpawnerAmbientBodyGuard:SetBoss; Steam 0x1ac37cc, Gog 0x1ae46e4
     SOW_UNPROVEN_RESULT void SetBoss(NPC* pBoss) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientBodyGuard*, NPC*)>(sow::Address(sow::ids::AISpawnerAmbientBodyGuard::SetBoss))(this, pBoss);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientBodyGuard::SetBoss);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientBodyGuard::SetBoss);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientBodyGuard*, NPC*)>(at)(this, pBoss);
     }
     // Lua AISpawnerAmbientBodyGuard:SetReferenceSpawner; Steam 0x1ac37fc, Gog 0x1ae4714
     SOW_UNPROVEN_RESULT void SetReferenceSpawner(AISpawnerAmbientBase* pReferenceSpawner) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientBodyGuard*, AISpawnerAmbientBase*)>(sow::Address(sow::ids::AISpawnerAmbientBodyGuard::SetReferenceSpawner))(this, pReferenceSpawner);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientBodyGuard::SetReferenceSpawner);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientBodyGuard::SetReferenceSpawner);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientBodyGuard*, AISpawnerAmbientBase*)>(at)(this, pReferenceSpawner);
     }
 
     // +0x1E8 w:i64: Lua AISpawnerAmbientBodyGuard:SetBoss

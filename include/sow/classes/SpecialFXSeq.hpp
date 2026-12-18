@@ -36,35 +36,67 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua SpecialFXSeq:GetEnabled; Steam 0x1b854a8, Gog 0x1ba3a10
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::SpecialFXSeq::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFXSeq::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(SpecialFXSeq*)>(at)(this);
     }
     // Lua SpecialFXSeq:IsPlaying; Steam 0x1b1fef4, Gog 0x1b3f04c
     bool IsPlaying() {
-        return reinterpret_cast<bool (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::IsPlaying))(this);
+        void* at = sow::Address(sow::ids::SpecialFXSeq::IsPlaying);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFXSeq::IsPlaying);
+        }
+        return reinterpret_cast<bool (*)(SpecialFXSeq*)>(at)(this);
     }
     // Lua SpecialFXSeq:QuickShutdown; Steam 0x1b201a4, Gog 0x1b3f2fc
     SOW_UNPROVEN_RESULT void QuickShutdown() {
-        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::QuickShutdown))(this);
+        void* at = sow::Address(sow::ids::SpecialFXSeq::QuickShutdown);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFXSeq::QuickShutdown);
+        }
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(at)(this);
     }
     // Lua SpecialFXSeq:QuickStart; Steam 0x1b201f0, Gog 0x1b3f348
     SOW_UNPROVEN_RESULT void QuickStart() {
-        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::QuickStart))(this);
+        void* at = sow::Address(sow::ids::SpecialFXSeq::QuickStart);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFXSeq::QuickStart);
+        }
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(at)(this);
     }
     // Lua SpecialFXSeq:SetEnabled; Steam 0x3d8eec, Gog 0x5f8db8
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(SpecialFXSeq*, bool)>(sow::Address(sow::ids::SpecialFXSeq::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::SpecialFXSeq::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFXSeq::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(SpecialFXSeq*, bool)>(at)(this, bEnabled);
     }
     // Lua SpecialFXSeq:Shutdown; Steam 0x74f1a0, Gog 0x74bd20
     SOW_UNPROVEN_RESULT void Shutdown() {
-        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::Shutdown))(this);
+        void* at = sow::Address(sow::ids::SpecialFXSeq::Shutdown);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFXSeq::Shutdown);
+        }
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(at)(this);
     }
     // Lua SpecialFXSeq:Start; Steam 0x74f0e4, Gog 0x74bc64
     SOW_UNPROVEN_RESULT void Start() {
-        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::Start))(this);
+        void* at = sow::Address(sow::ids::SpecialFXSeq::Start);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFXSeq::Start);
+        }
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(at)(this);
     }
     // Lua SpecialFXSeq:Toggle; Steam 0x1b2062c, Gog 0x1b3f784
     SOW_UNPROVEN_RESULT void Toggle() {
-        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::Toggle))(this);
+        void* at = sow::Address(sow::ids::SpecialFXSeq::Toggle);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFXSeq::Toggle);
+        }
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(at)(this);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

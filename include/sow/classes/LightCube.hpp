@@ -31,7 +31,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua LightCube:SetCubeProjectionTexture; Steam 0x1c3b5c0, Gog 0x1c565f0
     SOW_UNPROVEN_RESULT void SetCubeProjectionTexture(const char* pszCubeProjectionTexture) {
-        return reinterpret_cast<void (*)(LightCube*, const char*)>(sow::Address(sow::ids::LightCube::SetCubeProjectionTexture))(this, pszCubeProjectionTexture);
+        void* at = sow::Address(sow::ids::LightCube::SetCubeProjectionTexture);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightCube::SetCubeProjectionTexture);
+        }
+        return reinterpret_cast<void (*)(LightCube*, const char*)>(at)(this, pszCubeProjectionTexture);
     }
 
     void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)

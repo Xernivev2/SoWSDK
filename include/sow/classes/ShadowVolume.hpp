@@ -26,7 +26,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua ShadowVolume:SetEnabled; Steam 0x1a52044, Gog 0x1a73a28
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(ShadowVolume*, bool)>(sow::Address(sow::ids::ShadowVolume::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::ShadowVolume::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ShadowVolume::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(ShadowVolume*, bool)>(at)(this, bEnabled);
     }
 
     // +0x128 r:i64: Lua ShadowVolume:SetEnabled

@@ -33,7 +33,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua ConstraintBase:Reset; Steam 0x1a6154c, Gog 0x1a82f30
     SOW_UNPROVEN_RESULT void Reset() {
-        return reinterpret_cast<void (*)(ConstraintBase*)>(sow::Address(sow::ids::ConstraintBase::Reset))(this);
+        void* at = sow::Address(sow::ids::ConstraintBase::Reset);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ConstraintBase::Reset);
+        }
+        return reinterpret_cast<void (*)(ConstraintBase*)>(at)(this);
     }
 
     // +0x128 r:i64: Lua ConstraintBase:Reset

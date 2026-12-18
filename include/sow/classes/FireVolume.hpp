@@ -30,11 +30,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua FireVolume:GetEnabled; Steam 0x115d27c, Gog 0x11a5748
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(FireVolume*)>(sow::Address(sow::ids::FireVolume::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::FireVolume::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FireVolume::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(FireVolume*)>(at)(this);
     }
     // Lua FireVolume:SetEnabled; Steam 0x796868, Gog 0x79170c
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(FireVolume*, bool)>(sow::Address(sow::ids::FireVolume::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::FireVolume::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FireVolume::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(FireVolume*, bool)>(at)(this, bEnabled);
     }
 
     // +0x120 ptr/r:i64: Lua FireVolume:SetEnabled

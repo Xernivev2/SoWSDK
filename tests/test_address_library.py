@@ -153,14 +153,20 @@ def test_the_methods_a_class_declares():
                    _fn("Track", None, [("int32", "nArg1")], "unproven"), _fn("GetVisible", "bool", [], "proven")],
                   ["GetVisible"])
     assert '#include "sow/address.hpp"' in text
-    assert ("    bool Show() {\n        return reinterpret_cast<bool (*)(A*)>(sow::Address(sow::ids::A::Show))"
-            "(this);\n    }") in text
-    assert ("    SOW_UNPROVEN_RESULT void Hide(bool bArg1) {\n        return reinterpret_cast<void (*)(A*, bool)>"
-            "(sow::Address(sow::ids::A::Hide))(this, bArg1);\n    }") in text
+    assert ("    bool Show() {\n        void* at = sow::Address(sow::ids::A::Show);\n        if (at == nullptr) {\n"
+            "            sow::detail::Unavailable(sow::ids::A::Show);\n        }\n"
+            "        return reinterpret_cast<bool (*)(A*)>(at)(this);\n    }") in text
+    assert ("    SOW_UNPROVEN_RESULT void Hide(bool bArg1) {\n        void* at = sow::Address(sow::ids::A::Hide);\n"
+            "        if (at == nullptr) {\n            sow::detail::Unavailable(sow::ids::A::Hide);\n        }\n"
+            "        return reinterpret_cast<void (*)(A*, bool)>(at)(this, bArg1);\n    }") in text
     assert "    //   void Track(int32 nArg1); (unproven)  Lua A:Track; Steam 0x10, Gog 0x20" in text
     assert "    //   bool GetVisible(); (a virtual's name)  Lua A:GetVisible; Steam 0x10, Gog 0x20" in text
     assert "GetVisible() {" not in text and "Track(int32 nArg1) {" not in text
     assert '#include "sow/address.hpp"' not in _class([_fn("Track", None, [], "unproven")])
+    # a method one known build has no address for is not declared: its call could not happen there
+    lone = _class([dict(_fn("Lone", "bool", [], "proven"), everywhere=False)])
+    assert "    //   bool Lone(); (not on every build)  Lua A:Lone; Steam 0x10, Gog 0x20" in lone
+    assert "Lone() {" not in lone
 
 
 def test_a_method_call_is_one_read_and_a_jump():
@@ -180,7 +186,65 @@ def test_a_method_call_is_one_read_and_a_jump():
     reads = [c for c in code if "g_address@" in c]
     assert len(reads) == 1 and reads[0].endswith(f"+{k * 8}"), code
     assert any(c in ("rex_jmp rax", "jmp rax", "call rax") for c in code), code
-    assert not [c for c in code if c.startswith("call") and c != "call rax"], code
+    # the one other call is the unavailable path's, taken where the address is null
+    assert [c for c in code if c.startswith("call") and c != "call rax"] == \
+        ["call ?Unavailable@detail@sow@@YAXI@Z"], code
+    assert any(c.startswith("test rax, rax") for c in code), code
+
+
+CALL = r'''
+#include <cstdio>
+#include "sow/classes/A.hpp"
+
+static sow::uint32 seen = 0;
+static void handler(sow::uint32 id) { seen = id; throw 7; }
+
+int main() {
+    sow::OnUnavailable = handler;
+    auto* a = reinterpret_cast<sow::A*>(&seen);      // any object: the call must not happen
+    try {
+        a->Show();
+        std::printf("FAIL: no throw\n");
+        return 1;
+    } catch (int) {
+    }
+    if (seen != sow::ids::A::Show) {
+        std::printf("FAIL: id %u\n", static_cast<unsigned>(seen));
+        return 1;
+    }
+    std::printf("ok\n");
+    return 0;
+}
+'''
+
+
+def test_a_method_without_its_address_is_never_called():
+    """Before Init a declared method's address is null: its call reaches sow::OnUnavailable with
+    the method's ID (here a handler that throws) and never jumps to address 0."""
+    from sdkgen.cppcheck import compile_run
+    from sdkgen.emit_cpp import core_header
+    with tempfile.TemporaryDirectory(prefix="sow_call_") as tmp:
+        def w(path, text):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+        w(os.path.join(tmp, "sow", "core.hpp"), core_header([]))
+        emit_ids.write(tmp, {"steam-1.21": {"A::Show": "0x100"}}, KNOWN, BANNER, w)
+        w(os.path.join(tmp, "sow", "classes", "A.hpp"), _class([_fn("Show", "bool", [], "proven")]))
+        ok, out = compile_run(tmp, CALL)
+    assert ok and out == "ok", out
+
+
+def test_a_method_on_every_build():
+    """functions_by_class: a method's addresses on every build that names it, and whether every
+    known build does (only such a method is declared callable)."""
+    from sdkgen.__main__ import functions_by_class
+    def cat(names):
+        return {"arguments": {"functions": {"functions": [
+            {"name": f"A::{n}", "class": "A", "method": n, "function": f"0x{k + 1:x}0"} for k, n in enumerate(names)]}}}
+    got = functions_by_class({"steam-1.21": cat(["Show", "Hide"]), "gog-1.21": cat(["Show"])}, "steam-1.21")
+    assert [(f["method"], f["at"], f["everywhere"]) for f in got["A"]] == [
+        ("Hide", [("Steam", "0x20")], False), ("Show", [("Steam", "0x10"), ("Gog", "0x10")], True)]
 
 
 def test_the_steam_exes_header(steam_table):

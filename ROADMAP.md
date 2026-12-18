@@ -23,7 +23,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 2,489 / 2,489 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 489 passing (111 read the Steam exe and 16 the GOG exe, so CI skips them); 591 / 591 mutants killed |
+| Tests | 491 passing (111 read the Steam exe and 16 the GOG exe, so CI skips them); 595 / 595 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -986,6 +986,10 @@ complete (2026-12-18): released as 0.2.0.
   virtual's is (a caller may ignore rax); the 7 with an unproven signature, and any named as a
   virtual along the class's line (a member of that name would override it; none now), stay
   comments. Compiled, `g->HasScriptTag(t)` reads its address once and jumps through it.
+- **Corrected 2026-12-18 (a code review):** a call went through its address unchecked, so before a
+  successful `Init` or on an unknown build it jumped to address 0. Each call now tests its address
+  and, where it is null, calls `sow::OnUnavailable(id)` (a mod's handler: log, throw) and then
+  `std::abort`; a method is declared only where every known build has its address (`everywhere`).
 
 **Milestone 2 is built (2026-12-18):** a mod calls an engine function by a stable name on either
 supported build. Every item is BUILT, NOT RUN until a mod using it runs in the game (milestone 4);
@@ -1207,6 +1211,21 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
        hold, what is called on it) and each function's returned class (what its returns hold, a
        member read included). It is this item's remaining work; item 1.6 comes first by the
        priorities above.
+     - Measured 2026-12-18 (Steam), the propagation built as a measurement over every owned
+       function (31,873 read, about four minutes): what each returns at its `ret`s (a factory's
+       object, `this`, a member of `this`, another call's result, null) and every 8-byte store of
+       a register into `[this + off]`, to a fixpoint (two rounds). 6,290 functions return one
+       class, 420 of them a ClassDef class's; but of the 770 members of ClassDef classes their
+       methods store into, 20 hold one class, 18 of them the owner's own (a back pointer, through
+       `this`: a LEAD) and 2 an unnamed class a factory builds. The members bindings reach are
+       filled through their addresses, which the propagation does not follow: CCharacter's six
+       pointers from `+0x2688` are each set in `0x1B51E8C` by a factory that fills a frame slot
+       (`0x1B5118C` for `+0x26A8`), then `lea rcx, [this + off]` and that slot handed to an
+       assignment (`0x1B51654`, a reference-counted pointer's), then the slot destroyed; no 8-byte
+       store into them but the constructor's and the reset's exists (checked at every alignment).
+       The method goes on there: a member whose address a call is handed, with the frame slot a
+       factory filled, holds the object that factory builds (the factory's own store of a table
+       names its class).
 - **Done so far (2026-12-16), each rule with a test and a mutant:**
   - A push is a use of what it pushes whether the handler returns that slot or a later pop or
     guard drops it: the 125 Serialize handlers push the object slot 13 of `0x26FF058` finds by
@@ -1225,6 +1244,16 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
 
 The 1,486 RTTI-named classes (components, managers, Havok) as a second family of headers. Sizes
 come from their allocation sites; tables from RTTI. Separate namespace or folder.
+
+- **Measured 2026-12-18:** Steam has 1,486 RTTI classes (1,485 with a primary table), GOG 1,391;
+  1,341 on both, with the same bases at the same offsets for all but one; 62 use multiple
+  inheritance, none virtual inheritance; 661 plain names, 473 in namespaces, 352 templates. None
+  is the game's own: 897 are Havok's, 187 WB's online layer (`hydra`, `apiframework`), 190 the
+  C++ runtime's, and the rest Havok's own tests and anonymous helpers. The game's classes (the
+  ClassDef line) carry no RTTI. So this family serves a mod that works with Havok physics or the
+  online layer; for Shadow of War's own objects, items 3.4 and 3.6 come first. The records give,
+  per class, its bases and their offsets (the class hierarchy descriptor) and its secondary
+  tables; sizes come from allocation sites as for the globals' objects.
 
 ### 3.6 More naming rules (IN PROGRESS)
 

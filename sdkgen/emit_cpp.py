@@ -215,7 +215,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     notes = notes or {}
     functions = functions or []
     line_virtuals = line_virtuals or set()
-    calls = [f for f in functions if f["status"] in ("proven", "result")
+    calls = [f for f in functions if f["status"] in ("proven", "result") and f.get("everywhere", True)
              and f["method"] not in line_virtuals and f["method"] != c["name"]]
     overridden = overridden or []
     undecided = undecided or []
@@ -321,18 +321,22 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
             fn = f"{ret} (*)({', '.join([name + '*'] + types)})"
             lines.append(f"    // Lua {_users(f['evidence'])}; " + ", ".join(f"{b} {a}" for b, a in f["at"]))
             lines.append(f"    {MARKERS[f['status']]}{ret} {f['method']}({', '.join(f'{t} {n_}' for t, n_ in f['params'])}) {{")
-            lines.append(f"        return reinterpret_cast<{fn}>(sow::Address(sow::ids::{name}::{f['method']}))"
-                         f"({', '.join(['this'] + names)});")
+            lines.append(f"        void* at = sow::Address(sow::ids::{name}::{f['method']});")
+            lines.append("        if (at == nullptr) {")
+            lines.append(f"            sow::detail::Unavailable(sow::ids::{name}::{f['method']});")
+            lines.append("        }")
+            lines.append(f"        return reinterpret_cast<{fn}>(at)({', '.join(['this'] + names)});")
             lines.append("    }")
         lines.append("")
     rest = [f for f in functions if f not in calls]
     if rest:
         lines += _comment_block([
-            "non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, or a",
-            "name a virtual along this class's line has:"])
+            "non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, an",
+            "address not every build has, or a name a virtual along this class's line has:"])
         for f in rest:
             params = ", ".join(f"{t} {n}" for t, n in f["params"])
-            why = "unproven" if f["status"] == "unproven" else "a virtual's name"
+            why = "unproven" if f["status"] == "unproven" else \
+                "not on every build" if not f.get("everywhere", True) else "a virtual's name"
             lines.append(f"    //   {f['ret'] or 'void'} {f['method']}({params}); ({why})  Lua {_users(f['evidence'])}; "
                          + ", ".join(f"{b} {a}" for b, a in f["at"]))
         lines.append("")

@@ -36,83 +36,163 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua CPlayerObj:ActivateAchievement; Steam 0x19bafd8, Gog 0x19ded68
     SOW_UNPROVEN_RESULT void ActivateAchievement(void* pArg1) {
-        return reinterpret_cast<void (*)(CPlayerObj*, void*)>(sow::Address(sow::ids::CPlayerObj::ActivateAchievement))(this, pArg1);
+        void* at = sow::Address(sow::ids::CPlayerObj::ActivateAchievement);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::ActivateAchievement);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, void*)>(at)(this, pArg1);
     }
     // Lua CPlayerObj:AddMaterialState; Steam 0x19bb020, Gog 0x19dedb0
     SOW_UNPROVEN_RESULT void AddMaterialState(void* pMaterialState) {
-        return reinterpret_cast<void (*)(CPlayerObj*, void*)>(sow::Address(sow::ids::CPlayerObj::AddMaterialState))(this, pMaterialState);
+        void* at = sow::Address(sow::ids::CPlayerObj::AddMaterialState);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::AddMaterialState);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, void*)>(at)(this, pMaterialState);
     }
     // Lua CPlayerObj:AllowMovement; Steam 0x19bb278, Gog 0x19df008
     SOW_UNPROVEN_RESULT void AllowMovement(bool bMovement) {
-        return reinterpret_cast<void (*)(CPlayerObj*, bool)>(sow::Address(sow::ids::CPlayerObj::AllowMovement))(this, bMovement);
+        void* at = sow::Address(sow::ids::CPlayerObj::AllowMovement);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::AllowMovement);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, bool)>(at)(this, bMovement);
     }
     // Lua CPlayerObj:AtmosphereTransitionOverride; Steam 0x11725b0, Gog 0x11a9d84
     SOW_UNPROVEN_RESULT void AtmosphereTransitionOverride() {
-        return reinterpret_cast<void (*)(CPlayerObj*)>(sow::Address(sow::ids::CPlayerObj::AtmosphereTransitionOverride))(this);
+        void* at = sow::Address(sow::ids::CPlayerObj::AtmosphereTransitionOverride);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::AtmosphereTransitionOverride);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*)>(at)(this);
     }
     // Lua CPlayerObj:BaitTypeActivated; Steam 0x19bb30c, Gog 0x19df09c
     SOW_UNPROVEN_RESULT void BaitTypeActivated(void* pArg1) {
-        return reinterpret_cast<void (*)(CPlayerObj*, void*)>(sow::Address(sow::ids::CPlayerObj::BaitTypeActivated))(this, pArg1);
+        void* at = sow::Address(sow::ids::CPlayerObj::BaitTypeActivated);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::BaitTypeActivated);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, void*)>(at)(this, pArg1);
     }
     // Lua CPlayerObj:ClearPlayAsFactionMemberNPC; Steam 0x19bb794, Gog 0x19df524
     SOW_UNPROVEN_RESULT void ClearPlayAsFactionMemberNPC() {
-        return reinterpret_cast<void (*)(CPlayerObj*)>(sow::Address(sow::ids::CPlayerObj::ClearPlayAsFactionMemberNPC))(this);
+        void* at = sow::Address(sow::ids::CPlayerObj::ClearPlayAsFactionMemberNPC);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::ClearPlayAsFactionMemberNPC);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*)>(at)(this);
     }
     // Lua CPlayerObj:ForceRecalculateRespawnLocation; Steam 0x19bbc7c, Gog 0x19dfa0c
     SOW_UNPROVEN_RESULT void ForceRecalculateRespawnLocation() {
-        return reinterpret_cast<void (*)(CPlayerObj*)>(sow::Address(sow::ids::CPlayerObj::ForceRecalculateRespawnLocation))(this);
+        void* at = sow::Address(sow::ids::CPlayerObj::ForceRecalculateRespawnLocation);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::ForceRecalculateRespawnLocation);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*)>(at)(this);
     }
     // Lua CPlayerObj:GetPlayerBeingTargeted; Steam 0x1163778, Gog 0x119a668
     bool GetPlayerBeingTargeted() {
-        return reinterpret_cast<bool (*)(CPlayerObj*)>(sow::Address(sow::ids::CPlayerObj::GetPlayerBeingTargeted))(this);
+        void* at = sow::Address(sow::ids::CPlayerObj::GetPlayerBeingTargeted);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::GetPlayerBeingTargeted);
+        }
+        return reinterpret_cast<bool (*)(CPlayerObj*)>(at)(this);
     }
     // Lua CPlayerObj:IncrementProfileDataInteger; Steam 0x19bd380, Gog 0x19e1110
     SOW_UNPROVEN_RESULT void IncrementProfileDataInteger(const char* pszArg1, int32 nArg2) {
-        return reinterpret_cast<void (*)(CPlayerObj*, const char*, int32)>(sow::Address(sow::ids::CPlayerObj::IncrementProfileDataInteger))(this, pszArg1, nArg2);
+        void* at = sow::Address(sow::ids::CPlayerObj::IncrementProfileDataInteger);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::IncrementProfileDataInteger);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, const char*, int32)>(at)(this, pszArg1, nArg2);
     }
     // Lua CPlayerObj:QueuePresentation; Steam 0x734c30, Gog 0x784b04
     SOW_UNPROVEN_RESULT void QueuePresentation(void* pArg1, GameBase* pArg2) {
-        return reinterpret_cast<void (*)(CPlayerObj*, void*, GameBase*)>(sow::Address(sow::ids::CPlayerObj::QueuePresentation))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CPlayerObj::QueuePresentation);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::QueuePresentation);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, void*, GameBase*)>(at)(this, pArg1, pArg2);
     }
     // Lua CPlayerObj:RemMaterialState; Steam 0x19bef8c, Gog 0x19e2d1c
     SOW_UNPROVEN_RESULT void RemMaterialState(void* pArg1) {
-        return reinterpret_cast<void (*)(CPlayerObj*, void*)>(sow::Address(sow::ids::CPlayerObj::RemMaterialState))(this, pArg1);
+        void* at = sow::Address(sow::ids::CPlayerObj::RemMaterialState);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::RemMaterialState);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, void*)>(at)(this, pArg1);
     }
     // Lua CPlayerObj:Script_ClearCharacterModelOverride; Steam 0x19bf248, Gog 0x19e2fd8
     SOW_UNPROVEN_RESULT void Script_ClearCharacterModelOverride(void* pArg1, void* pArg2) {
-        return reinterpret_cast<void (*)(CPlayerObj*, void*, void*)>(sow::Address(sow::ids::CPlayerObj::Script_ClearCharacterModelOverride))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CPlayerObj::Script_ClearCharacterModelOverride);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::Script_ClearCharacterModelOverride);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, void*, void*)>(at)(this, pArg1, pArg2);
     }
     // Lua CPlayerObj:Script_SetCameraObject; Steam 0x19bf2d8, Gog 0x19e3068
     SOW_UNPROVEN_RESULT void Script_SetCameraObject(GameBase* pArg1) {
-        return reinterpret_cast<void (*)(CPlayerObj*, GameBase*)>(sow::Address(sow::ids::CPlayerObj::Script_SetCameraObject))(this, pArg1);
+        void* at = sow::Address(sow::ids::CPlayerObj::Script_SetCameraObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::Script_SetCameraObject);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, GameBase*)>(at)(this, pArg1);
     }
     // Lua CPlayerObj:Script_SetCharacterModelOverride; Steam 0x19bf2e8, Gog 0x19e3078
     SOW_UNPROVEN_RESULT void Script_SetCharacterModelOverride(void* pArg1, void* pArg2) {
-        return reinterpret_cast<void (*)(CPlayerObj*, void*, void*)>(sow::Address(sow::ids::CPlayerObj::Script_SetCharacterModelOverride))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CPlayerObj::Script_SetCharacterModelOverride);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::Script_SetCharacterModelOverride);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, void*, void*)>(at)(this, pArg1, pArg2);
     }
     // Lua CPlayerObj:SetAISpectatorInvisible; Steam 0x19bf378, Gog 0x19e3108
     SOW_UNPROVEN_RESULT void SetAISpectatorInvisible(bool bAISpectatorInvisible) {
-        return reinterpret_cast<void (*)(CPlayerObj*, bool)>(sow::Address(sow::ids::CPlayerObj::SetAISpectatorInvisible))(this, bAISpectatorInvisible);
+        void* at = sow::Address(sow::ids::CPlayerObj::SetAISpectatorInvisible);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::SetAISpectatorInvisible);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, bool)>(at)(this, bAISpectatorInvisible);
     }
     // Lua CPlayerObj:SetPlayAsFactionMemberNPC; Steam 0x19bfa08, Gog 0x19e3798
     bool SetPlayAsFactionMemberNPC(NPC* pPlayAsFactionMemberNPC) {
-        return reinterpret_cast<bool (*)(CPlayerObj*, NPC*)>(sow::Address(sow::ids::CPlayerObj::SetPlayAsFactionMemberNPC))(this, pPlayAsFactionMemberNPC);
+        void* at = sow::Address(sow::ids::CPlayerObj::SetPlayAsFactionMemberNPC);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::SetPlayAsFactionMemberNPC);
+        }
+        return reinterpret_cast<bool (*)(CPlayerObj*, NPC*)>(at)(this, pPlayAsFactionMemberNPC);
     }
     // Lua CPlayerObj:SetProfileDataInteger; Steam 0x19bfcc4, Gog 0x19e3a54
     SOW_UNPROVEN_RESULT void SetProfileDataInteger(const char* pszArg1, int32 nArg2) {
-        return reinterpret_cast<void (*)(CPlayerObj*, const char*, int32)>(sow::Address(sow::ids::CPlayerObj::SetProfileDataInteger))(this, pszArg1, nArg2);
+        void* at = sow::Address(sow::ids::CPlayerObj::SetProfileDataInteger);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::SetProfileDataInteger);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, const char*, int32)>(at)(this, pszArg1, nArg2);
     }
     // Lua CPlayerObj:SetSpectatorInvisible; Steam 0x19bfd6c, Gog 0x19e3afc
     SOW_UNPROVEN_RESULT void SetSpectatorInvisible(bool bSpectatorInvisible) {
-        return reinterpret_cast<void (*)(CPlayerObj*, bool)>(sow::Address(sow::ids::CPlayerObj::SetSpectatorInvisible))(this, bSpectatorInvisible);
+        void* at = sow::Address(sow::ids::CPlayerObj::SetSpectatorInvisible);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::SetSpectatorInvisible);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, bool)>(at)(this, bSpectatorInvisible);
     }
     // Lua CPlayerObj:StartAttackType; Steam 0x19c0264, Gog 0x19e3ff4
     SOW_UNPROVEN_RESULT void StartAttackType(void* pArg1, GameBase* pArg2) {
-        return reinterpret_cast<void (*)(CPlayerObj*, void*, GameBase*)>(sow::Address(sow::ids::CPlayerObj::StartAttackType))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CPlayerObj::StartAttackType);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::StartAttackType);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, void*, GameBase*)>(at)(this, pArg1, pArg2);
     }
     // Lua CPlayerObj:StartPresentation; Steam 0x19c0458, Gog 0x19e41e8
     SOW_UNPROVEN_RESULT void StartPresentation(void* pArg1, GameBase* pArg2) {
-        return reinterpret_cast<void (*)(CPlayerObj*, void*, GameBase*)>(sow::Address(sow::ids::CPlayerObj::StartPresentation))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CPlayerObj::StartPresentation);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CPlayerObj::StartPresentation);
+        }
+        return reinterpret_cast<void (*)(CPlayerObj*, void*, GameBase*)>(at)(this, pArg1, pArg2);
     }
 
     // +0x2D68 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation

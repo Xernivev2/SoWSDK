@@ -41,19 +41,35 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua SpecialFX:GetEnabled; Steam 0x1b8549c, Gog 0x1ba3a04
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(SpecialFX*)>(sow::Address(sow::ids::SpecialFX::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::SpecialFX::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFX::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(SpecialFX*)>(at)(this);
     }
     // Lua SpecialFX:SetEnabled; Steam 0x72242c, Gog 0x5f9fcc
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(SpecialFX*, bool)>(sow::Address(sow::ids::SpecialFX::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::SpecialFX::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFX::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(SpecialFX*, bool)>(at)(this, bEnabled);
     }
     // Lua SpecialFX:SetTarget; Steam 0x1b1fb08, Gog 0x1b3ec60
     SOW_UNPROVEN_RESULT void SetTarget(GameBase* pTarget) {
-        return reinterpret_cast<void (*)(SpecialFX*, GameBase*)>(sow::Address(sow::ids::SpecialFX::SetTarget))(this, pTarget);
+        void* at = sow::Address(sow::ids::SpecialFX::SetTarget);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFX::SetTarget);
+        }
+        return reinterpret_cast<void (*)(SpecialFX*, GameBase*)>(at)(this, pTarget);
     }
     // Lua SpecialFX:Toggle; Steam 0x1b1fb34, Gog 0x1b3ec8c
     SOW_UNPROVEN_RESULT void Toggle() {
-        return reinterpret_cast<void (*)(SpecialFX*)>(sow::Address(sow::ids::SpecialFX::Toggle))(this);
+        void* at = sow::Address(sow::ids::SpecialFX::Toggle);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SpecialFX::Toggle);
+        }
+        return reinterpret_cast<void (*)(SpecialFX*)>(at)(this);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

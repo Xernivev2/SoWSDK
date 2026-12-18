@@ -28,23 +28,39 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua Group:GetFilteredObjectsWithTag; Steam 0x1c032d0, Gog 0x1c209d4
     SOW_UNPROVEN_RESULT void GetFilteredObjectsWithTag(void* pArg1, const char* pszArg2, void* pArg3) {
-        return reinterpret_cast<void (*)(Group*, void*, const char*, void*)>(sow::Address(sow::ids::Group::GetFilteredObjectsWithTag))(this, pArg1, pszArg2, pArg3);
+        void* at = sow::Address(sow::ids::Group::GetFilteredObjectsWithTag);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Group::GetFilteredObjectsWithTag);
+        }
+        return reinterpret_cast<void (*)(Group*, void*, const char*, void*)>(at)(this, pArg1, pszArg2, pArg3);
     }
     // Lua Group:GetGroup; Steam 0x4a5658, Gog 0x54ac70
     SOW_UNPROVEN_RESULT void GetGroup(void* pArg1) {
-        return reinterpret_cast<void (*)(Group*, void*)>(sow::Address(sow::ids::Group::GetGroup))(this, pArg1);
+        void* at = sow::Address(sow::ids::Group::GetGroup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Group::GetGroup);
+        }
+        return reinterpret_cast<void (*)(Group*, void*)>(at)(this, pArg1);
     }
     // Lua Group:GetObjectsWithTag; Steam 0x1c033d0, Gog 0x1c20ad4
     SOW_UNPROVEN_RESULT void GetObjectsWithTag(void* pArg1, const char* pszArg2) {
-        return reinterpret_cast<void (*)(Group*, void*, const char*)>(sow::Address(sow::ids::Group::GetObjectsWithTag))(this, pArg1, pszArg2);
+        void* at = sow::Address(sow::ids::Group::GetObjectsWithTag);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Group::GetObjectsWithTag);
+        }
+        return reinterpret_cast<void (*)(Group*, void*, const char*)>(at)(this, pArg1, pszArg2);
     }
     // Lua Group:IsEmpty; Steam 0x1b8c040, Gog 0x1baa5a8
     bool IsEmpty() {
-        return reinterpret_cast<bool (*)(Group*)>(sow::Address(sow::ids::Group::IsEmpty))(this);
+        void* at = sow::Address(sow::ids::Group::IsEmpty);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Group::IsEmpty);
+        }
+        return reinterpret_cast<bool (*)(Group*)>(at)(this);
     }
 
-    // non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, or a
-    // name a virtual along this class's line has:
+    // non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, an
+    // address not every build has, or a name a virtual along this class's line has:
     //   void GetFilteredGroup(void* pArg1, void* pArg2, uint64 nArg3); (unproven)  Lua Group:GetFilteredGroup; Steam 0x1c03258, Gog 0x1c2095c
 
     // +0x120 ptr/r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)

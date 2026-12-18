@@ -44,15 +44,23 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua LightBase:SetIntensity; Steam 0x16dab8, Gog 0x4f44c4
     SOW_UNPROVEN_RESULT void SetIntensity(float fIntensity) {
-        return reinterpret_cast<void (*)(LightBase*, float)>(sow::Address(sow::ids::LightBase::SetIntensity))(this, fIntensity);
+        void* at = sow::Address(sow::ids::LightBase::SetIntensity);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightBase::SetIntensity);
+        }
+        return reinterpret_cast<void (*)(LightBase*, float)>(at)(this, fIntensity);
     }
     // Lua LightBase:SetRadius; Steam 0x1becec8, Gog 0x1c0a77c
     SOW_UNPROVEN_RESULT void SetRadius(float fRadius) {
-        return reinterpret_cast<void (*)(LightBase*, float)>(sow::Address(sow::ids::LightBase::SetRadius))(this, fRadius);
+        void* at = sow::Address(sow::ids::LightBase::SetRadius);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightBase::SetRadius);
+        }
+        return reinterpret_cast<void (*)(LightBase*, float)>(at)(this, fRadius);
     }
 
-    // non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, or a
-    // name a virtual along this class's line has:
+    // non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, an
+    // address not every build has, or a name a virtual along this class's line has:
     //   void SetAlpha(uint8 nAlpha); (unproven)  Lua LightBase:SetAlpha; Steam 0x7c0de0, Gog 0x7bcd8c
     //   void SetColor(uint8 nArg1, uint8 nArg2, uint8 nArg3); (unproven)  Lua LightBase:SetColor; Steam 0x1becea0, Gog 0x1c0a754
 

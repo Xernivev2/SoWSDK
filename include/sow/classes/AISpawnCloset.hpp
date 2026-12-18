@@ -29,7 +29,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AISpawnCloset:SetFortAssaultSide; Steam 0x1ab6e6c, Gog 0x1ad7d84
     SOW_UNPROVEN_RESULT void SetFortAssaultSide(void* pFortAssaultSide) {
-        return reinterpret_cast<void (*)(AISpawnCloset*, void*)>(sow::Address(sow::ids::AISpawnCloset::SetFortAssaultSide))(this, pFortAssaultSide);
+        void* at = sow::Address(sow::ids::AISpawnCloset::SetFortAssaultSide);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnCloset::SetFortAssaultSide);
+        }
+        return reinterpret_cast<void (*)(AISpawnCloset*, void*)>(at)(this, pFortAssaultSide);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here

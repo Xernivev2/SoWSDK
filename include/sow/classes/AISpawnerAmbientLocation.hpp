@@ -33,7 +33,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AISpawnerAmbientLocation:SetLocation; Steam 0x1ac3e68, Gog 0x1ae4d80
     void SetLocation(void* pLocation) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientLocation*, void*)>(sow::Address(sow::ids::AISpawnerAmbientLocation::SetLocation))(this, pLocation);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientLocation::SetLocation);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientLocation::SetLocation);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientLocation*, void*)>(at)(this, pLocation);
     }
 
     uint64 m_nLocation;                          // +0x1C0  derived

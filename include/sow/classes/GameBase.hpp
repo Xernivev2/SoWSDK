@@ -40,55 +40,107 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua GameBase:AddScriptTag; Steam 0x60747c, Gog 0x548e9c
     SOW_UNPROVEN_RESULT void AddScriptTag(const char* pszScriptTag) {
-        return reinterpret_cast<void (*)(GameBase*, const char*)>(sow::Address(sow::ids::GameBase::AddScriptTag))(this, pszScriptTag);
+        void* at = sow::Address(sow::ids::GameBase::AddScriptTag);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::AddScriptTag);
+        }
+        return reinterpret_cast<void (*)(GameBase*, const char*)>(at)(this, pszScriptTag);
     }
     // Lua GameBase:CopyXForm; Steam 0x1823b70, Gog 0x184c380
     SOW_UNPROVEN_RESULT void CopyXForm(GameBase* pArg1) {
-        return reinterpret_cast<void (*)(GameBase*, GameBase*)>(sow::Address(sow::ids::GameBase::CopyXForm))(this, pArg1);
+        void* at = sow::Address(sow::ids::GameBase::CopyXForm);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::CopyXForm);
+        }
+        return reinterpret_cast<void (*)(GameBase*, GameBase*)>(at)(this, pArg1);
     }
     // Lua GameBase:GetDistanceToObject; Steam 0x1823bac, Gog 0x184c3bc
     float GetDistanceToObject(GameBase* pArg1) {
-        return reinterpret_cast<float (*)(GameBase*, GameBase*)>(sow::Address(sow::ids::GameBase::GetDistanceToObject))(this, pArg1);
+        void* at = sow::Address(sow::ids::GameBase::GetDistanceToObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::GetDistanceToObject);
+        }
+        return reinterpret_cast<float (*)(GameBase*, GameBase*)>(at)(this, pArg1);
     }
     // Lua GameBase:GetIsFacingTarget; Steam 0x1823c2c, Gog 0x184c43c
     bool GetIsFacingTarget(GameBase* pArg1, float fArg2) {
-        return reinterpret_cast<bool (*)(GameBase*, GameBase*, float)>(sow::Address(sow::ids::GameBase::GetIsFacingTarget))(this, pArg1, fArg2);
+        void* at = sow::Address(sow::ids::GameBase::GetIsFacingTarget);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::GetIsFacingTarget);
+        }
+        return reinterpret_cast<bool (*)(GameBase*, GameBase*, float)>(at)(this, pArg1, fArg2);
     }
     // Lua GameBase:GetName; Steam 0x1152388, Gog 0x1193e60
     const char* GetName() {
-        return reinterpret_cast<const char* (*)(GameBase*)>(sow::Address(sow::ids::GameBase::GetName))(this);
+        void* at = sow::Address(sow::ids::GameBase::GetName);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::GetName);
+        }
+        return reinterpret_cast<const char* (*)(GameBase*)>(at)(this);
     }
     // Lua GameBase:GetSolid; Steam 0x1823c84, Gog 0x184c494
     bool GetSolid() {
-        return reinterpret_cast<bool (*)(GameBase*)>(sow::Address(sow::ids::GameBase::GetSolid))(this);
+        void* at = sow::Address(sow::ids::GameBase::GetSolid);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::GetSolid);
+        }
+        return reinterpret_cast<bool (*)(GameBase*)>(at)(this);
     }
     // Lua GameBase:HasScriptTag; Steam 0x50035c, Gog 0x21f384
     bool HasScriptTag(const char* pszScriptTag) {
-        return reinterpret_cast<bool (*)(GameBase*, const char*)>(sow::Address(sow::ids::GameBase::HasScriptTag))(this, pszScriptTag);
+        void* at = sow::Address(sow::ids::GameBase::HasScriptTag);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::HasScriptTag);
+        }
+        return reinterpret_cast<bool (*)(GameBase*, const char*)>(at)(this, pszScriptTag);
     }
     // Lua GameBase:RemoveAllScriptTags; Steam 0x1823d2c, Gog 0x184c53c
     SOW_UNPROVEN_RESULT void RemoveAllScriptTags() {
-        return reinterpret_cast<void (*)(GameBase*)>(sow::Address(sow::ids::GameBase::RemoveAllScriptTags))(this);
+        void* at = sow::Address(sow::ids::GameBase::RemoveAllScriptTags);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::RemoveAllScriptTags);
+        }
+        return reinterpret_cast<void (*)(GameBase*)>(at)(this);
     }
     // Lua GameBase:RemoveScriptTag; Steam 0x6d7060, Gog 0x548ce4
     SOW_UNPROVEN_RESULT void RemoveScriptTag(const char* pszScriptTag) {
-        return reinterpret_cast<void (*)(GameBase*, const char*)>(sow::Address(sow::ids::GameBase::RemoveScriptTag))(this, pszScriptTag);
+        void* at = sow::Address(sow::ids::GameBase::RemoveScriptTag);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::RemoveScriptTag);
+        }
+        return reinterpret_cast<void (*)(GameBase*, const char*)>(at)(this, pszScriptTag);
     }
     // Lua GameBase:SetCastsShadow; Steam 0x1823d40, Gog 0x184c550
     SOW_UNPROVEN_RESULT void SetCastsShadow(bool bCastsShadow) {
-        return reinterpret_cast<void (*)(GameBase*, bool)>(sow::Address(sow::ids::GameBase::SetCastsShadow))(this, bCastsShadow);
+        void* at = sow::Address(sow::ids::GameBase::SetCastsShadow);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::SetCastsShadow);
+        }
+        return reinterpret_cast<void (*)(GameBase*, bool)>(at)(this, bCastsShadow);
     }
     // Lua GameBase:SetGore; Steam 0x1823d68, Gog 0x184c578
     SOW_UNPROVEN_RESULT void SetGore(bool bGore) {
-        return reinterpret_cast<void (*)(GameBase*, bool)>(sow::Address(sow::ids::GameBase::SetGore))(this, bGore);
+        void* at = sow::Address(sow::ids::GameBase::SetGore);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::SetGore);
+        }
+        return reinterpret_cast<void (*)(GameBase*, bool)>(at)(this, bGore);
     }
     // Lua GameBase:SetPinRigidBody; Steam 0x1823d80, Gog 0x184c590
     SOW_UNPROVEN_RESULT void SetPinRigidBody(bool bPinRigidBody) {
-        return reinterpret_cast<void (*)(GameBase*, bool)>(sow::Address(sow::ids::GameBase::SetPinRigidBody))(this, bPinRigidBody);
+        void* at = sow::Address(sow::ids::GameBase::SetPinRigidBody);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::SetPinRigidBody);
+        }
+        return reinterpret_cast<void (*)(GameBase*, bool)>(at)(this, bPinRigidBody);
     }
     // Lua GameBase:SetSolid; Steam 0x741084, Gog 0x73ce68
     SOW_UNPROVEN_RESULT void SetSolid(bool bSolid) {
-        return reinterpret_cast<void (*)(GameBase*, bool)>(sow::Address(sow::ids::GameBase::SetSolid))(this, bSolid);
+        void* at = sow::Address(sow::ids::GameBase::SetSolid);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::GameBase::SetSolid);
+        }
+        return reinterpret_cast<void (*)(GameBase*, bool)>(at)(this, bSolid);
     }
 
     // +0xE8 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn

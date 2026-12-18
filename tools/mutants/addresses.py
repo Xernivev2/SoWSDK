@@ -95,7 +95,26 @@ MUTANTS = [
      '''            lines.append(f"    {ret} {f['method']}(''',
      [AL, "-k", "methods_a_class_declares"], False, None),
     ("calls: a method is called without its this", "sdkgen/emit_cpp.py",
-     '''                         f"({', '.join(['this'] + names)});")''',
-     '''                         f"({', '.join(names)});")''',
+     '''(at)({', '.join(['this'] + names)});")''',
+     '''(at)({', '.join(names)});")''',
      [AL, "-k", "methods_a_class_declares"], False, None),
+    ("calls: a method's call does not check its address", "sdkgen/emit_cpp.py",
+     '''            lines.append("        if (at == nullptr) {")
+            lines.append(f"            sow::detail::Unavailable(sow::ids::{name}::{f['method']});")
+            lines.append("        }")
+''',
+     "",
+     [AL, "-k", "method_without_its_address"], False, None),
+    ("address: the unavailable path does not call the mod's handler", "sdkgen/emit_ids.py",
+     '"        OnUnavailable(id);",',
+     '"        (void)id;",',
+     [AL, "-k", "method_without_its_address"], False, None),
+    ("calls: a method one build has no address for is declared", "sdkgen/emit_cpp.py",
+     '''f["status"] in ("proven", "result") and f.get("everywhere", True)''',
+     '''f["status"] in ("proven", "result")''',
+     [AL, "-k", "methods_a_class_declares"], False, None),
+    ("calls: every method is taken for on every build", "sdkgen/__main__.py",
+     '''everywhere=len(where[f["name"]]) == len(cats)''',
+     "everywhere=True",
+     [AL, "-k", "method_on_every_build"], False, None),
 ]

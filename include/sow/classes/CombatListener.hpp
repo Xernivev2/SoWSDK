@@ -27,15 +27,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua CombatListener:ClearAll; Steam 0x1a61690, Gog 0x1a83074
     SOW_UNPROVEN_RESULT void ClearAll() {
-        return reinterpret_cast<void (*)(CombatListener*)>(sow::Address(sow::ids::CombatListener::ClearAll))(this);
+        void* at = sow::Address(sow::ids::CombatListener::ClearAll);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatListener::ClearAll);
+        }
+        return reinterpret_cast<void (*)(CombatListener*)>(at)(this);
     }
     // Lua CombatListener:StartListen; Steam 0x1a61840, Gog 0x1a83224
     SOW_UNPROVEN_RESULT void StartListen(void* pArg1) {
-        return reinterpret_cast<void (*)(CombatListener*, void*)>(sow::Address(sow::ids::CombatListener::StartListen))(this, pArg1);
+        void* at = sow::Address(sow::ids::CombatListener::StartListen);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatListener::StartListen);
+        }
+        return reinterpret_cast<void (*)(CombatListener*, void*)>(at)(this, pArg1);
     }
     // Lua CombatListener:StopListen; Steam 0x1a61880, Gog 0x1a83264
     SOW_UNPROVEN_RESULT void StopListen(void* pArg1) {
-        return reinterpret_cast<void (*)(CombatListener*, void*)>(sow::Address(sow::ids::CombatListener::StopListen))(this, pArg1);
+        void* at = sow::Address(sow::ids::CombatListener::StopListen);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatListener::StopListen);
+        }
+        return reinterpret_cast<void (*)(CombatListener*, void*)>(at)(this, pArg1);
     }
 
     uint8 _pad_0120[0x2D0];

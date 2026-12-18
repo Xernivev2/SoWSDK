@@ -28,11 +28,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua SnowVolume:GetEnabled; Steam 0x1b85420, Gog 0x1ba3988
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(SnowVolume*)>(sow::Address(sow::ids::SnowVolume::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::SnowVolume::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SnowVolume::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(SnowVolume*)>(at)(this);
     }
     // Lua SnowVolume:SetEnabled; Steam 0x1a556c4, Gog 0x1a770a8
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(SnowVolume*, bool)>(sow::Address(sow::ids::SnowVolume::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::SnowVolume::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SnowVolume::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(SnowVolume*, bool)>(at)(this, bEnabled);
     }
 
     uint8 m_bEnabled;                            // +0x120  derived

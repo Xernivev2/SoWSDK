@@ -28,11 +28,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua ScaleAlpha:SetAlphaLinear; Steam 0x1a55fb8, Gog 0x1a7799c
     SOW_UNPROVEN_RESULT void SetAlphaLinear(float fArg1, float fArg2) {
-        return reinterpret_cast<void (*)(ScaleAlpha*, float, float)>(sow::Address(sow::ids::ScaleAlpha::SetAlphaLinear))(this, fArg1, fArg2);
+        void* at = sow::Address(sow::ids::ScaleAlpha::SetAlphaLinear);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScaleAlpha::SetAlphaLinear);
+        }
+        return reinterpret_cast<void (*)(ScaleAlpha*, float, float)>(at)(this, fArg1, fArg2);
     }
     // Lua ScaleAlpha:SetAlphaSine; Steam 0x1a55fc0, Gog 0x1a779a4
     SOW_UNPROVEN_RESULT void SetAlphaSine(float fArg1, float fArg2) {
-        return reinterpret_cast<void (*)(ScaleAlpha*, float, float)>(sow::Address(sow::ids::ScaleAlpha::SetAlphaSine))(this, fArg1, fArg2);
+        void* at = sow::Address(sow::ids::ScaleAlpha::SetAlphaSine);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScaleAlpha::SetAlphaSine);
+        }
+        return reinterpret_cast<void (*)(ScaleAlpha*, float, float)>(at)(this, fArg1, fArg2);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here

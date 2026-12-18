@@ -34,39 +34,75 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua InventoryItemUI:Collect; Steam 0x59cacc, Gog 0x618eec
     SOW_UNPROVEN_RESULT void Collect(GameBase* pArg1) {
-        return reinterpret_cast<void (*)(InventoryItemUI*, GameBase*)>(sow::Address(sow::ids::InventoryItemUI::Collect))(this, pArg1);
+        void* at = sow::Address(sow::ids::InventoryItemUI::Collect);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::InventoryItemUI::Collect);
+        }
+        return reinterpret_cast<void (*)(InventoryItemUI*, GameBase*)>(at)(this, pArg1);
     }
     // Lua InventoryItemUI:GetLocationRevealed; Steam 0x1a08478, Gog 0x1a2a220
     bool GetLocationRevealed() {
-        return reinterpret_cast<bool (*)(InventoryItemUI*)>(sow::Address(sow::ids::InventoryItemUI::GetLocationRevealed))(this);
+        void* at = sow::Address(sow::ids::InventoryItemUI::GetLocationRevealed);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::InventoryItemUI::GetLocationRevealed);
+        }
+        return reinterpret_cast<bool (*)(InventoryItemUI*)>(at)(this);
     }
     // Lua InventoryItemUI:IsCollected; Steam 0x1a084fc, Gog 0x1a2a2a4
     bool IsCollected() {
-        return reinterpret_cast<bool (*)(InventoryItemUI*)>(sow::Address(sow::ids::InventoryItemUI::IsCollected))(this);
+        void* at = sow::Address(sow::ids::InventoryItemUI::IsCollected);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::InventoryItemUI::IsCollected);
+        }
+        return reinterpret_cast<bool (*)(InventoryItemUI*)>(at)(this);
     }
     // Lua InventoryItemUI:Respawn; Steam 0x1a0853c, Gog 0x1a2a2e4
     SOW_UNPROVEN_RESULT void Respawn() {
-        return reinterpret_cast<void (*)(InventoryItemUI*)>(sow::Address(sow::ids::InventoryItemUI::Respawn))(this);
+        void* at = sow::Address(sow::ids::InventoryItemUI::Respawn);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::InventoryItemUI::Respawn);
+        }
+        return reinterpret_cast<void (*)(InventoryItemUI*)>(at)(this);
     }
     // Lua InventoryItemUI:SetLocationRevealed; Steam 0x1a08660, Gog 0x1a2a408
     SOW_UNPROVEN_RESULT void SetLocationRevealed(bool bLocationRevealed) {
-        return reinterpret_cast<void (*)(InventoryItemUI*, bool)>(sow::Address(sow::ids::InventoryItemUI::SetLocationRevealed))(this, bLocationRevealed);
+        void* at = sow::Address(sow::ids::InventoryItemUI::SetLocationRevealed);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::InventoryItemUI::SetLocationRevealed);
+        }
+        return reinterpret_cast<void (*)(InventoryItemUI*, bool)>(at)(this, bLocationRevealed);
     }
     // Lua InventoryItemUI:SetLookAtEnabled; Steam 0x1a08740, Gog 0x1a2a4e8
     SOW_UNPROVEN_RESULT void SetLookAtEnabled(bool bLookAtEnabled) {
-        return reinterpret_cast<void (*)(InventoryItemUI*, bool)>(sow::Address(sow::ids::InventoryItemUI::SetLookAtEnabled))(this, bLookAtEnabled);
+        void* at = sow::Address(sow::ids::InventoryItemUI::SetLookAtEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::InventoryItemUI::SetLookAtEnabled);
+        }
+        return reinterpret_cast<void (*)(InventoryItemUI*, bool)>(at)(this, bLookAtEnabled);
     }
     // Lua InventoryItemUI:SetOverrideNavMarker; Steam 0x1a0875c, Gog 0x1a2a504
     SOW_UNPROVEN_RESULT void SetOverrideNavMarker(void* pOverrideNavMarker) {
-        return reinterpret_cast<void (*)(InventoryItemUI*, void*)>(sow::Address(sow::ids::InventoryItemUI::SetOverrideNavMarker))(this, pOverrideNavMarker);
+        void* at = sow::Address(sow::ids::InventoryItemUI::SetOverrideNavMarker);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::InventoryItemUI::SetOverrideNavMarker);
+        }
+        return reinterpret_cast<void (*)(InventoryItemUI*, void*)>(at)(this, pOverrideNavMarker);
     }
     // Lua InventoryItemUI:SetScriptEnabled; Steam 0x1bae4ec, Gog 0x1bcca54
     SOW_UNPROVEN_RESULT void SetScriptEnabled(int32 nScriptEnabled) {
-        return reinterpret_cast<void (*)(InventoryItemUI*, int32)>(sow::Address(sow::ids::InventoryItemUI::SetScriptEnabled))(this, nScriptEnabled);
+        void* at = sow::Address(sow::ids::InventoryItemUI::SetScriptEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::InventoryItemUI::SetScriptEnabled);
+        }
+        return reinterpret_cast<void (*)(InventoryItemUI*, int32)>(at)(this, nScriptEnabled);
     }
     // Lua InventoryItemUI:SetScriptNavMarkerEnabled; Steam 0x1bae580, Gog 0x1bccae8
     SOW_UNPROVEN_RESULT void SetScriptNavMarkerEnabled(int32 nScriptNavMarkerEnabled) {
-        return reinterpret_cast<void (*)(InventoryItemUI*, int32)>(sow::Address(sow::ids::InventoryItemUI::SetScriptNavMarkerEnabled))(this, nScriptNavMarkerEnabled);
+        void* at = sow::Address(sow::ids::InventoryItemUI::SetScriptNavMarkerEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::InventoryItemUI::SetScriptNavMarkerEnabled);
+        }
+        return reinterpret_cast<void (*)(InventoryItemUI*, int32)>(at)(this, nScriptNavMarkerEnabled);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

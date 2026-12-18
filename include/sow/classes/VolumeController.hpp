@@ -28,7 +28,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua VolumeController:SetEnabled; Steam 0x5b21a8, Gog 0x4acc7c
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(VolumeController*, bool)>(sow::Address(sow::ids::VolumeController::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::VolumeController::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::VolumeController::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(VolumeController*, bool)>(at)(this, bEnabled);
     }
 
     // +0x128 r:i64: Lua VolumeController:SetEnabled

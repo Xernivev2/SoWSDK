@@ -36,23 +36,43 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua CombatProp:ApplyCombatState; Steam 0x1a26a68, Gog 0x1a4862c
     SOW_UNPROVEN_RESULT void ApplyCombatState(void* pCombatState) {
-        return reinterpret_cast<void (*)(CombatProp*, void*)>(sow::Address(sow::ids::CombatProp::ApplyCombatState))(this, pCombatState);
+        void* at = sow::Address(sow::ids::CombatProp::ApplyCombatState);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatProp::ApplyCombatState);
+        }
+        return reinterpret_cast<void (*)(CombatProp*, void*)>(at)(this, pCombatState);
     }
     // Lua CombatProp:ClearRenderIDSetup; Steam 0x1a26c1c, Gog 0x1a487e0
     SOW_UNPROVEN_RESULT void ClearRenderIDSetup() {
-        return reinterpret_cast<void (*)(CombatProp*)>(sow::Address(sow::ids::CombatProp::ClearRenderIDSetup))(this);
+        void* at = sow::Address(sow::ids::CombatProp::ClearRenderIDSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatProp::ClearRenderIDSetup);
+        }
+        return reinterpret_cast<void (*)(CombatProp*)>(at)(this);
     }
     // Lua CombatProp:PlayAttack; Steam 0x1a2738c, Gog 0x1a48f50
     SOW_UNPROVEN_RESULT void PlayAttack(void* pArg1, GameBase* pArg2) {
-        return reinterpret_cast<void (*)(CombatProp*, void*, GameBase*)>(sow::Address(sow::ids::CombatProp::PlayAttack))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::CombatProp::PlayAttack);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatProp::PlayAttack);
+        }
+        return reinterpret_cast<void (*)(CombatProp*, void*, GameBase*)>(at)(this, pArg1, pArg2);
     }
     // Lua CombatProp:SetHiddenIgnoreWorldModel; Steam 0x56ddf4, Gog 0x4a7d00
     SOW_UNPROVEN_RESULT void SetHiddenIgnoreWorldModel(bool bHiddenIgnoreWorldModel) {
-        return reinterpret_cast<void (*)(CombatProp*, bool)>(sow::Address(sow::ids::CombatProp::SetHiddenIgnoreWorldModel))(this, bHiddenIgnoreWorldModel);
+        void* at = sow::Address(sow::ids::CombatProp::SetHiddenIgnoreWorldModel);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatProp::SetHiddenIgnoreWorldModel);
+        }
+        return reinterpret_cast<void (*)(CombatProp*, bool)>(at)(this, bHiddenIgnoreWorldModel);
     }
     // Lua CombatProp:SetRenderIDSetup; Steam 0x1a27520, Gog 0x1a490e4
     SOW_UNPROVEN_RESULT void SetRenderIDSetup(void* pRenderIDSetup) {
-        return reinterpret_cast<void (*)(CombatProp*, void*)>(sow::Address(sow::ids::CombatProp::SetRenderIDSetup))(this, pRenderIDSetup);
+        void* at = sow::Address(sow::ids::CombatProp::SetRenderIDSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatProp::SetRenderIDSetup);
+        }
+        return reinterpret_cast<void (*)(CombatProp*, void*)>(at)(this, pRenderIDSetup);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

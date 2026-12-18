@@ -47,7 +47,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AINodeFixedArcher:SetSetupRecord; Steam 0x7500b4, Gog 0x74cacc
     SOW_UNPROVEN_RESULT void SetSetupRecord(void* pSetupRecord) {
-        return reinterpret_cast<void (*)(AINodeFixedArcher*, void*)>(sow::Address(sow::ids::AINodeFixedArcher::SetSetupRecord))(this, pSetupRecord);
+        void* at = sow::Address(sow::ids::AINodeFixedArcher::SetSetupRecord);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeFixedArcher::SetSetupRecord);
+        }
+        return reinterpret_cast<void (*)(AINodeFixedArcher*, void*)>(at)(this, pSetupRecord);
     }
 
     uint8 _pad_02B0[0x10];

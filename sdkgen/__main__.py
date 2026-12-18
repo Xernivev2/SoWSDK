@@ -272,7 +272,8 @@ def _signatures(cats: Dict[str, Dict], build: str) -> Dict:
 
 def functions_by_class(cats: Dict[str, Dict], primary: str) -> Dict[str, List[Dict]]:
     """The primary build's non-virtual methods Lua reaches (roadmap 1.7), by class, each with its
-    address on every build that names it alike (`at`: [(build, rva)])."""
+    address on every build that names it alike (`at`: [(build, rva)]) and whether every build does
+    (`everywhere`: only such a method is declared callable, roadmap 2.4)."""
     def of(build: str) -> List[Dict]:
         return (((cats.get(build) or {}).get("arguments") or {}).get("functions") or {}).get("functions", [])
     where: Dict[str, List[Tuple[str, str]]] = collections.defaultdict(list)
@@ -281,7 +282,7 @@ def functions_by_class(cats: Dict[str, Dict], primary: str) -> Dict[str, List[Di
             where[f["name"]].append((build.split("-")[0].capitalize(), f["function"]))
     out: Dict[str, List[Dict]] = collections.defaultdict(list)
     for f in of(primary):
-        out[f["class"]].append(dict(f, at=where[f["name"]]))
+        out[f["class"]].append(dict(f, at=where[f["name"]], everywhere=len(where[f["name"]]) == len(cats)))
     return {c: sorted(v, key=lambda f: f["method"]) for c, v in out.items()}
 
 

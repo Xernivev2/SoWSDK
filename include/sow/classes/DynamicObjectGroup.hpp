@@ -29,15 +29,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua DynamicObjectGroup:GetStateRecord; Steam 0x5ae10c, Gog 0x589450
     void* GetStateRecord() {
-        return reinterpret_cast<void* (*)(DynamicObjectGroup*)>(sow::Address(sow::ids::DynamicObjectGroup::GetStateRecord))(this);
+        void* at = sow::Address(sow::ids::DynamicObjectGroup::GetStateRecord);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicObjectGroup::GetStateRecord);
+        }
+        return reinterpret_cast<void* (*)(DynamicObjectGroup*)>(at)(this);
     }
     // Lua DynamicObjectGroup:Script_SetState; Steam 0x5adf0c, Gog 0x589370
     SOW_UNPROVEN_RESULT void Script_SetState(void* pArg1) {
-        return reinterpret_cast<void (*)(DynamicObjectGroup*, void*)>(sow::Address(sow::ids::DynamicObjectGroup::Script_SetState))(this, pArg1);
+        void* at = sow::Address(sow::ids::DynamicObjectGroup::Script_SetState);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicObjectGroup::Script_SetState);
+        }
+        return reinterpret_cast<void (*)(DynamicObjectGroup*, void*)>(at)(this, pArg1);
     }
     // Lua DynamicObjectGroup:SetDOGVisible; Steam 0x1a49f94, Gog 0x1a6b970
     SOW_UNPROVEN_RESULT void SetDOGVisible(bool bDOGVisible) {
-        return reinterpret_cast<void (*)(DynamicObjectGroup*, bool)>(sow::Address(sow::ids::DynamicObjectGroup::SetDOGVisible))(this, bDOGVisible);
+        void* at = sow::Address(sow::ids::DynamicObjectGroup::SetDOGVisible);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicObjectGroup::SetDOGVisible);
+        }
+        return reinterpret_cast<void (*)(DynamicObjectGroup*, bool)>(at)(this, bDOGVisible);
     }
 
     // +0x130 r:i64: Lua DynamicObjectGroup:Script_SetState

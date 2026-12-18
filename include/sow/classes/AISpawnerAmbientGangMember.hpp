@@ -37,15 +37,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AISpawnerAmbientGangMember:GetGangSize; Steam 0x1ac5350, Gog 0x1ae6274
     int32 GetGangSize() {
-        return reinterpret_cast<int32 (*)(AISpawnerAmbientGangMember*)>(sow::Address(sow::ids::AISpawnerAmbientGangMember::GetGangSize))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientGangMember::GetGangSize);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientGangMember::GetGangSize);
+        }
+        return reinterpret_cast<int32 (*)(AISpawnerAmbientGangMember*)>(at)(this);
     }
     // Lua AISpawnerAmbientGangMember:SetGangLeader; Steam 0x1ac573c, Gog 0x1ae6660
     SOW_UNPROVEN_RESULT void SetGangLeader(NPC* pGangLeader) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientGangMember*, NPC*)>(sow::Address(sow::ids::AISpawnerAmbientGangMember::SetGangLeader))(this, pGangLeader);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientGangMember::SetGangLeader);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientGangMember::SetGangLeader);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientGangMember*, NPC*)>(at)(this, pGangLeader);
     }
     // Lua AISpawnerAmbientGangMember:SetReferenceSpawner; Steam 0x1ac578c, Gog 0x1ae66b0
     SOW_UNPROVEN_RESULT void SetReferenceSpawner(AISpawnerAmbientBase* pReferenceSpawner) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientGangMember*, AISpawnerAmbientBase*)>(sow::Address(sow::ids::AISpawnerAmbientGangMember::SetReferenceSpawner))(this, pReferenceSpawner);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientGangMember::SetReferenceSpawner);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientGangMember::SetReferenceSpawner);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientGangMember*, AISpawnerAmbientBase*)>(at)(this, pReferenceSpawner);
     }
 
     // +0x1E0 ptr/r:i64: Lua AISpawnerAmbientGangMember:GetGangSize

@@ -26,7 +26,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AIStimulusEmitterEvent:Activate; Steam 0x1ab729c, Gog 0x1ad81b4
     SOW_UNPROVEN_RESULT void Activate() {
-        return reinterpret_cast<void (*)(AIStimulusEmitterEvent*)>(sow::Address(sow::ids::AIStimulusEmitterEvent::Activate))(this);
+        void* at = sow::Address(sow::ids::AIStimulusEmitterEvent::Activate);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AIStimulusEmitterEvent::Activate);
+        }
+        return reinterpret_cast<void (*)(AIStimulusEmitterEvent*)>(at)(this);
     }
 
 };

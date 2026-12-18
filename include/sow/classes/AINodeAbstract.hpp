@@ -62,19 +62,35 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AINodeAbstract:GetActivator; Steam 0x1ad0c00, Gog 0x1af01c0
     BaseClass* GetActivator() {
-        return reinterpret_cast<BaseClass* (*)(AINodeAbstract*)>(sow::Address(sow::ids::AINodeAbstract::GetActivator))(this);
+        void* at = sow::Address(sow::ids::AINodeAbstract::GetActivator);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAbstract::GetActivator);
+        }
+        return reinterpret_cast<BaseClass* (*)(AINodeAbstract*)>(at)(this);
     }
     // Lua AINodeAbstract:GetEnabled; Steam 0x114a4a4, Gog 0x118179c
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(AINodeAbstract*)>(sow::Address(sow::ids::AINodeAbstract::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::AINodeAbstract::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAbstract::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(AINodeAbstract*)>(at)(this);
     }
     // Lua AINodeAbstract:GetNodeSet; Steam 0x160318, Gog 0x4202b0
     BaseClass* GetNodeSet() {
-        return reinterpret_cast<BaseClass* (*)(AINodeAbstract*)>(sow::Address(sow::ids::AINodeAbstract::GetNodeSet))(this);
+        void* at = sow::Address(sow::ids::AINodeAbstract::GetNodeSet);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAbstract::GetNodeSet);
+        }
+        return reinterpret_cast<BaseClass* (*)(AINodeAbstract*)>(at)(this);
     }
     // Lua AINodeAbstract:IsUsable; Steam 0x1ad0dd0, Gog 0x1af0390
     bool IsUsable(NPC* pUsable) {
-        return reinterpret_cast<bool (*)(AINodeAbstract*, NPC*)>(sow::Address(sow::ids::AINodeAbstract::IsUsable))(this, pUsable);
+        void* at = sow::Address(sow::ids::AINodeAbstract::IsUsable);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAbstract::IsUsable);
+        }
+        return reinterpret_cast<bool (*)(AINodeAbstract*, NPC*)>(at)(this, pUsable);
     }
 
     uint8 _pad_0120[0x4C];

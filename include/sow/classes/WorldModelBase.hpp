@@ -30,15 +30,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua WorldModelBase:SetAlphaScale; Steam 0x1a51e24, Gog 0x1a73808
     SOW_UNPROVEN_RESULT void SetAlphaScale(float fAlphaScale) {
-        return reinterpret_cast<void (*)(WorldModelBase*, float)>(sow::Address(sow::ids::WorldModelBase::SetAlphaScale))(this, fAlphaScale);
+        void* at = sow::Address(sow::ids::WorldModelBase::SetAlphaScale);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldModelBase::SetAlphaScale);
+        }
+        return reinterpret_cast<void (*)(WorldModelBase*, float)>(at)(this, fAlphaScale);
     }
     // Lua WorldModelBase:SetRigidBody; Steam 0x1a51e58, Gog 0x1a7383c
     SOW_UNPROVEN_RESULT void SetRigidBody(bool bRigidBody) {
-        return reinterpret_cast<void (*)(WorldModelBase*, bool)>(sow::Address(sow::ids::WorldModelBase::SetRigidBody))(this, bRigidBody);
+        void* at = sow::Address(sow::ids::WorldModelBase::SetRigidBody);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldModelBase::SetRigidBody);
+        }
+        return reinterpret_cast<void (*)(WorldModelBase*, bool)>(at)(this, bRigidBody);
     }
     // Lua WorldModelBase:SetRigidBodyInSimulation; Steam 0x1a51e70, Gog 0x1a73854
     SOW_UNPROVEN_RESULT void SetRigidBodyInSimulation(bool bRigidBodyInSimulation) {
-        return reinterpret_cast<void (*)(WorldModelBase*, bool)>(sow::Address(sow::ids::WorldModelBase::SetRigidBodyInSimulation))(this, bRigidBodyInSimulation);
+        void* at = sow::Address(sow::ids::WorldModelBase::SetRigidBodyInSimulation);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldModelBase::SetRigidBodyInSimulation);
+        }
+        return reinterpret_cast<void (*)(WorldModelBase*, bool)>(at)(this, bRigidBodyInSimulation);
     }
 
     // +0x121 r:i8/w:i8: Lua WorldModelBase:SetAlphaScale

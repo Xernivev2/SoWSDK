@@ -29,7 +29,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua StreamingStamp:UseAlternateStampGeom; Steam 0x1c2d184, Gog 0x1c481b4
     SOW_UNPROVEN_RESULT void UseAlternateStampGeom(bool bArg1) {
-        return reinterpret_cast<void (*)(StreamingStamp*, bool)>(sow::Address(sow::ids::StreamingStamp::UseAlternateStampGeom))(this, bArg1);
+        void* at = sow::Address(sow::ids::StreamingStamp::UseAlternateStampGeom);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::StreamingStamp::UseAlternateStampGeom);
+        }
+        return reinterpret_cast<void (*)(StreamingStamp*, bool)>(at)(this, bArg1);
     }
 
     // +0x120 r:i32: Lua StreamingStamp:UseAlternateStampGeom

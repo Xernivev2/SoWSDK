@@ -28,23 +28,43 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AINodeSet:GetEnabled; Steam 0x1b84c68, Gog 0x1ba31d0
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(AINodeSet*)>(sow::Address(sow::ids::AINodeSet::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::AINodeSet::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeSet::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(AINodeSet*)>(at)(this);
     }
     // Lua AINodeSet:GetNodes; Steam 0x1ac8750, Gog 0x1ae847c
     SOW_UNPROVEN_RESULT void GetNodes(void* pArg1) {
-        return reinterpret_cast<void (*)(AINodeSet*, void*)>(sow::Address(sow::ids::AINodeSet::GetNodes))(this, pArg1);
+        void* at = sow::Address(sow::ids::AINodeSet::GetNodes);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeSet::GetNodes);
+        }
+        return reinterpret_cast<void (*)(AINodeSet*, void*)>(at)(this, pArg1);
     }
     // Lua AINodeSet:SetEnabled; Steam 0x35a420, Gog 0x4cc030
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(AINodeSet*, bool)>(sow::Address(sow::ids::AINodeSet::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::AINodeSet::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeSet::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(AINodeSet*, bool)>(at)(this, bEnabled);
     }
     // Lua AINodeSet:SetSmartObjectOverride; Steam 0x1ac882c, Gog 0x1ae8558
     SOW_UNPROVEN_RESULT void SetSmartObjectOverride(void* pSmartObjectOverride) {
-        return reinterpret_cast<void (*)(AINodeSet*, void*)>(sow::Address(sow::ids::AINodeSet::SetSmartObjectOverride))(this, pSmartObjectOverride);
+        void* at = sow::Address(sow::ids::AINodeSet::SetSmartObjectOverride);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeSet::SetSmartObjectOverride);
+        }
+        return reinterpret_cast<void (*)(AINodeSet*, void*)>(at)(this, pSmartObjectOverride);
     }
     // Lua AINodeSet:SetSmartObjectPickerOverride; Steam 0x1ac88b8, Gog 0x1ae85e4
     SOW_UNPROVEN_RESULT void SetSmartObjectPickerOverride(void* pSmartObjectPickerOverride) {
-        return reinterpret_cast<void (*)(AINodeSet*, void*)>(sow::Address(sow::ids::AINodeSet::SetSmartObjectPickerOverride))(this, pSmartObjectPickerOverride);
+        void* at = sow::Address(sow::ids::AINodeSet::SetSmartObjectPickerOverride);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeSet::SetSmartObjectPickerOverride);
+        }
+        return reinterpret_cast<void (*)(AINodeSet*, void*)>(at)(this, pSmartObjectPickerOverride);
     }
 
     // +0x120 ptr/r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride

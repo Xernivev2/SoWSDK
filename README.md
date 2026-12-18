@@ -101,8 +101,11 @@ float PositionXIfVisibleInCombat(void* engineObject) {
 - Each class declares the non-virtual methods Lua reaches (roadmap 1.7) as members that call the
   running build's address of each: 737 of 744, the other 7 (signature unproven) listed in a
   comment. One whose return type is unproven is declared `void` and marked, as a virtual's is.
-  Built and tested here (compiled, run against made-up headers, the compiled call read); not yet
-  run inside the game (roadmap 4).
+  A call checks its address first: before a successful `sow::Init`, or on a build the SDK does not
+  know, it calls `sow::OnUnavailable(id)` (a mod may set it, to log the ID or throw) and then stops
+  the process; it never jumps to address 0. A method is declared only where every known build has
+  its address. Built and tested here (compiled, run against made-up headers, the compiled call
+  read); not yet run inside the game (roadmap 4).
 - Each class declares again the slots it is proven to override (with `override`, so a declaration
   can never add a slot), and lists in a comment the slots no table decides. Slot 0 is the
   destructor. It is protected: the engine makes and destroys its objects, so `delete` on one does

@@ -27,11 +27,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua Movie:Cache; Steam 0x1a13684, Gog 0x1a353c4
     SOW_UNPROVEN_RESULT void Cache() {
-        return reinterpret_cast<void (*)(Movie*)>(sow::Address(sow::ids::Movie::Cache))(this);
+        void* at = sow::Address(sow::ids::Movie::Cache);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Movie::Cache);
+        }
+        return reinterpret_cast<void (*)(Movie*)>(at)(this);
     }
     // Lua Movie:Play; Steam 0x1a13ad8, Gog 0x1a35818
     SOW_UNPROVEN_RESULT void Play() {
-        return reinterpret_cast<void (*)(Movie*)>(sow::Address(sow::ids::Movie::Play))(this);
+        void* at = sow::Address(sow::ids::Movie::Play);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Movie::Play);
+        }
+        return reinterpret_cast<void (*)(Movie*)>(at)(this);
     }
 
     // +0x120 r:i64: Lua Movie:Cache, Movie:Play

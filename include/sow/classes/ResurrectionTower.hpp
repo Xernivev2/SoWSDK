@@ -29,15 +29,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua ResurrectionTower:IsActive; Steam 0x1b8bcd4, Gog 0x1baa23c
     bool IsActive() {
-        return reinterpret_cast<bool (*)(ResurrectionTower*)>(sow::Address(sow::ids::ResurrectionTower::IsActive))(this);
+        void* at = sow::Address(sow::ids::ResurrectionTower::IsActive);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ResurrectionTower::IsActive);
+        }
+        return reinterpret_cast<bool (*)(ResurrectionTower*)>(at)(this);
     }
     // Lua ResurrectionTower:OverrideCombatMaterialTransform; Steam 0x1a160ac, Gog 0x1a37dec
     SOW_UNPROVEN_RESULT void OverrideCombatMaterialTransform(void* pArg1) {
-        return reinterpret_cast<void (*)(ResurrectionTower*, void*)>(sow::Address(sow::ids::ResurrectionTower::OverrideCombatMaterialTransform))(this, pArg1);
+        void* at = sow::Address(sow::ids::ResurrectionTower::OverrideCombatMaterialTransform);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ResurrectionTower::OverrideCombatMaterialTransform);
+        }
+        return reinterpret_cast<void (*)(ResurrectionTower*, void*)>(at)(this, pArg1);
     }
     // Lua ResurrectionTower:SetActive; Steam 0x1a16104, Gog 0x1a37e50
     SOW_UNPROVEN_RESULT void SetActive(bool bActive) {
-        return reinterpret_cast<void (*)(ResurrectionTower*, bool)>(sow::Address(sow::ids::ResurrectionTower::SetActive))(this, bActive);
+        void* at = sow::Address(sow::ids::ResurrectionTower::SetActive);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ResurrectionTower::SetActive);
+        }
+        return reinterpret_cast<void (*)(ResurrectionTower*, bool)>(at)(this, bActive);
     }
 
     uint8 _pad_0120[0x10];

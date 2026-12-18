@@ -29,19 +29,35 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua FireProp:ActivateFakeFire; Steam 0x1a46284, Gog 0x1a67c74
     SOW_UNPROVEN_RESULT void ActivateFakeFire(int32 nArg1, int32 nArg2) {
-        return reinterpret_cast<void (*)(FireProp*, int32, int32)>(sow::Address(sow::ids::FireProp::ActivateFakeFire))(this, nArg1, nArg2);
+        void* at = sow::Address(sow::ids::FireProp::ActivateFakeFire);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FireProp::ActivateFakeFire);
+        }
+        return reinterpret_cast<void (*)(FireProp*, int32, int32)>(at)(this, nArg1, nArg2);
     }
     // Lua FireProp:ClearRenderIDSetup; Steam 0x1a46598, Gog 0x1a67f88
     SOW_UNPROVEN_RESULT void ClearRenderIDSetup() {
-        return reinterpret_cast<void (*)(FireProp*)>(sow::Address(sow::ids::FireProp::ClearRenderIDSetup))(this);
+        void* at = sow::Address(sow::ids::FireProp::ClearRenderIDSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FireProp::ClearRenderIDSetup);
+        }
+        return reinterpret_cast<void (*)(FireProp*)>(at)(this);
     }
     // Lua FireProp:DeactivateFakeFire; Steam 0x1a465cc, Gog 0x1a67fbc
     SOW_UNPROVEN_RESULT void DeactivateFakeFire() {
-        return reinterpret_cast<void (*)(FireProp*)>(sow::Address(sow::ids::FireProp::DeactivateFakeFire))(this);
+        void* at = sow::Address(sow::ids::FireProp::DeactivateFakeFire);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FireProp::DeactivateFakeFire);
+        }
+        return reinterpret_cast<void (*)(FireProp*)>(at)(this);
     }
     // Lua FireProp:SetRenderIDSetup; Steam 0x1a46974, Gog 0x1a68350
     SOW_UNPROVEN_RESULT void SetRenderIDSetup(void* pRenderIDSetup) {
-        return reinterpret_cast<void (*)(FireProp*, void*)>(sow::Address(sow::ids::FireProp::SetRenderIDSetup))(this, pRenderIDSetup);
+        void* at = sow::Address(sow::ids::FireProp::SetRenderIDSetup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::FireProp::SetRenderIDSetup);
+        }
+        return reinterpret_cast<void (*)(FireProp*, void*)>(at)(this, pRenderIDSetup);
     }
 
     // +0x130 r:i64: Lua FireProp:ActivateFakeFire

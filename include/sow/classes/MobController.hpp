@@ -28,31 +28,59 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua MobController:ActivateMob; Steam 0x180b8a8, Gog 0x1833fd0
     SOW_UNPROVEN_RESULT void ActivateMob() {
-        return reinterpret_cast<void (*)(MobController*)>(sow::Address(sow::ids::MobController::ActivateMob))(this);
+        void* at = sow::Address(sow::ids::MobController::ActivateMob);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MobController::ActivateMob);
+        }
+        return reinterpret_cast<void (*)(MobController*)>(at)(this);
     }
     // Lua MobController:ActivateMobWithSeed; Steam 0x180c66c, Gog 0x1834d94
     SOW_UNPROVEN_RESULT void ActivateMobWithSeed(int32 nArg1) {
-        return reinterpret_cast<void (*)(MobController*, int32)>(sow::Address(sow::ids::MobController::ActivateMobWithSeed))(this, nArg1);
+        void* at = sow::Address(sow::ids::MobController::ActivateMobWithSeed);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MobController::ActivateMobWithSeed);
+        }
+        return reinterpret_cast<void (*)(MobController*, int32)>(at)(this, nArg1);
     }
     // Lua MobController:AddMood; Steam 0x180c674, Gog 0x1834d9c
     SOW_UNPROVEN_RESULT void AddMood(void* pMood) {
-        return reinterpret_cast<void (*)(MobController*, void*)>(sow::Address(sow::ids::MobController::AddMood))(this, pMood);
+        void* at = sow::Address(sow::ids::MobController::AddMood);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MobController::AddMood);
+        }
+        return reinterpret_cast<void (*)(MobController*, void*)>(at)(this, pMood);
     }
     // Lua MobController:AddMoodList; Steam 0x180c698, Gog 0x1834dc0
     SOW_UNPROVEN_RESULT void AddMoodList(void* pMoodList) {
-        return reinterpret_cast<void (*)(MobController*, void*)>(sow::Address(sow::ids::MobController::AddMoodList))(this, pMoodList);
+        void* at = sow::Address(sow::ids::MobController::AddMoodList);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MobController::AddMoodList);
+        }
+        return reinterpret_cast<void (*)(MobController*, void*)>(at)(this, pMoodList);
     }
     // Lua MobController:ClearMoods; Steam 0x180c974, Gog 0x183509c
     SOW_UNPROVEN_RESULT void ClearMoods() {
-        return reinterpret_cast<void (*)(MobController*)>(sow::Address(sow::ids::MobController::ClearMoods))(this);
+        void* at = sow::Address(sow::ids::MobController::ClearMoods);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MobController::ClearMoods);
+        }
+        return reinterpret_cast<void (*)(MobController*)>(at)(this);
     }
     // Lua MobController:DeactivateMob; Steam 0x180ca50, Gog 0x1835178
     SOW_UNPROVEN_RESULT void DeactivateMob() {
-        return reinterpret_cast<void (*)(MobController*)>(sow::Address(sow::ids::MobController::DeactivateMob))(this);
+        void* at = sow::Address(sow::ids::MobController::DeactivateMob);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MobController::DeactivateMob);
+        }
+        return reinterpret_cast<void (*)(MobController*)>(at)(this);
     }
     // Lua MobController:RemoveMoodList; Steam 0x180e56c, Gog 0x1836c94
     SOW_UNPROVEN_RESULT void RemoveMoodList(void* pMoodList) {
-        return reinterpret_cast<void (*)(MobController*, void*)>(sow::Address(sow::ids::MobController::RemoveMoodList))(this, pMoodList);
+        void* at = sow::Address(sow::ids::MobController::RemoveMoodList);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::MobController::RemoveMoodList);
+        }
+        return reinterpret_cast<void (*)(MobController*, void*)>(at)(this, pMoodList);
     }
 
     // +0x120 r:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList

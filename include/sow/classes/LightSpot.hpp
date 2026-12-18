@@ -31,11 +31,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua LightSpot:SetSpotFOV; Steam 0x1c372e4, Gog 0x1c52314
     SOW_UNPROVEN_RESULT void SetSpotFOV(float fArg1, float fArg2) {
-        return reinterpret_cast<void (*)(LightSpot*, float, float)>(sow::Address(sow::ids::LightSpot::SetSpotFOV))(this, fArg1, fArg2);
+        void* at = sow::Address(sow::ids::LightSpot::SetSpotFOV);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightSpot::SetSpotFOV);
+        }
+        return reinterpret_cast<void (*)(LightSpot*, float, float)>(at)(this, fArg1, fArg2);
     }
     // Lua LightSpot:SetSpotProjectionTexture; Steam 0x1c37358, Gog 0x1c52388
     SOW_UNPROVEN_RESULT void SetSpotProjectionTexture(const char* pszSpotProjectionTexture) {
-        return reinterpret_cast<void (*)(LightSpot*, const char*)>(sow::Address(sow::ids::LightSpot::SetSpotProjectionTexture))(this, pszSpotProjectionTexture);
+        void* at = sow::Address(sow::ids::LightSpot::SetSpotProjectionTexture);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightSpot::SetSpotProjectionTexture);
+        }
+        return reinterpret_cast<void (*)(LightSpot*, const char*)>(at)(this, pszSpotProjectionTexture);
     }
 
     void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)

@@ -29,19 +29,35 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua CinemaPlayer:GetCinematicModel; Steam 0x19ce6cc, Gog 0x19f1e94
     BaseClass* GetCinematicModel(const char* pszArg1) {
-        return reinterpret_cast<BaseClass* (*)(CinemaPlayer*, const char*)>(sow::Address(sow::ids::CinemaPlayer::GetCinematicModel))(this, pszArg1);
+        void* at = sow::Address(sow::ids::CinemaPlayer::GetCinematicModel);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CinemaPlayer::GetCinematicModel);
+        }
+        return reinterpret_cast<BaseClass* (*)(CinemaPlayer*, const char*)>(at)(this, pszArg1);
     }
     // Lua CinemaPlayer:Play; Steam 0x19cf5c0, Gog 0x19f2d88
     SOW_UNPROVEN_RESULT void Play() {
-        return reinterpret_cast<void (*)(CinemaPlayer*)>(sow::Address(sow::ids::CinemaPlayer::Play))(this);
+        void* at = sow::Address(sow::ids::CinemaPlayer::Play);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CinemaPlayer::Play);
+        }
+        return reinterpret_cast<void (*)(CinemaPlayer*)>(at)(this);
     }
     // Lua CinemaPlayer:PreRenderPrepComplete; Steam 0x19cf938, Gog 0x19f3100
     SOW_UNPROVEN_RESULT void PreRenderPrepComplete() {
-        return reinterpret_cast<void (*)(CinemaPlayer*)>(sow::Address(sow::ids::CinemaPlayer::PreRenderPrepComplete))(this);
+        void* at = sow::Address(sow::ids::CinemaPlayer::PreRenderPrepComplete);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CinemaPlayer::PreRenderPrepComplete);
+        }
+        return reinterpret_cast<void (*)(CinemaPlayer*)>(at)(this);
     }
     // Lua CinemaPlayer:Stop; Steam 0x19cf9d8, Gog 0x19f31a0
     SOW_UNPROVEN_RESULT void Stop() {
-        return reinterpret_cast<void (*)(CinemaPlayer*)>(sow::Address(sow::ids::CinemaPlayer::Stop))(this);
+        void* at = sow::Address(sow::ids::CinemaPlayer::Stop);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CinemaPlayer::Stop);
+        }
+        return reinterpret_cast<void (*)(CinemaPlayer*)>(at)(this);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here

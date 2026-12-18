@@ -29,7 +29,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AISpawnerVignetteSet:GatherAI; Steam 0x1ab8714, Gog 0x1ad962c
     SOW_UNPROVEN_RESULT void GatherAI(void* pArg1) {
-        return reinterpret_cast<void (*)(AISpawnerVignetteSet*, void*)>(sow::Address(sow::ids::AISpawnerVignetteSet::GatherAI))(this, pArg1);
+        void* at = sow::Address(sow::ids::AISpawnerVignetteSet::GatherAI);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerVignetteSet::GatherAI);
+        }
+        return reinterpret_cast<void (*)(AISpawnerVignetteSet*, void*)>(at)(this, pArg1);
     }
 
     uint8 _pad_0300[0x10];

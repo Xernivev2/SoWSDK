@@ -29,11 +29,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AvianMarker:GetEnabled; Steam 0x1b84e40, Gog 0x1ba33a8
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(AvianMarker*)>(sow::Address(sow::ids::AvianMarker::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::AvianMarker::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AvianMarker::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(AvianMarker*)>(at)(this);
     }
     // Lua AvianMarker:Script_StartAttack; Steam 0x1a41fbc, Gog 0x1a639d4
     SOW_UNPROVEN_RESULT void Script_StartAttack(void* pArg1, GameBase* pArg2) {
-        return reinterpret_cast<void (*)(AvianMarker*, void*, GameBase*)>(sow::Address(sow::ids::AvianMarker::Script_StartAttack))(this, pArg1, pArg2);
+        void* at = sow::Address(sow::ids::AvianMarker::Script_StartAttack);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AvianMarker::Script_StartAttack);
+        }
+        return reinterpret_cast<void (*)(AvianMarker*, void*, GameBase*)>(at)(this, pArg1, pArg2);
     }
 
     uint8 _pad_0120[0x28];

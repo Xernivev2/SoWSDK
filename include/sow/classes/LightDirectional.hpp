@@ -32,7 +32,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua LightDirectional:SetProjectionTexture; Steam 0x1c39f1c, Gog 0x1c54f4c
     SOW_UNPROVEN_RESULT void SetProjectionTexture(const char* pszProjectionTexture) {
-        return reinterpret_cast<void (*)(LightDirectional*, const char*)>(sow::Address(sow::ids::LightDirectional::SetProjectionTexture))(this, pszProjectionTexture);
+        void* at = sow::Address(sow::ids::LightDirectional::SetProjectionTexture);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightDirectional::SetProjectionTexture);
+        }
+        return reinterpret_cast<void (*)(LightDirectional*, const char*)>(at)(this, pszProjectionTexture);
     }
 
     void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)

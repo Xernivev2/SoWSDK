@@ -30,23 +30,43 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua Camera:EaseToFOV; Steam 0x1a00728, Gog 0x1a22524
     SOW_UNPROVEN_RESULT void EaseToFOV(float fArg1, float fArg2, const char* pszArg3) {
-        return reinterpret_cast<void (*)(Camera*, float, float, const char*)>(sow::Address(sow::ids::Camera::EaseToFOV))(this, fArg1, fArg2, pszArg3);
+        void* at = sow::Address(sow::ids::Camera::EaseToFOV);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Camera::EaseToFOV);
+        }
+        return reinterpret_cast<void (*)(Camera*, float, float, const char*)>(at)(this, fArg1, fArg2, pszArg3);
     }
     // Lua Camera:GetEnabled; Steam 0x1b84ebc, Gog 0x1ba3424
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(Camera*)>(sow::Address(sow::ids::Camera::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::Camera::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Camera::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(Camera*)>(at)(this);
     }
     // Lua Camera:MoveTo; Steam 0x1a00cd4, Gog 0x1a22ad0
     SOW_UNPROVEN_RESULT void MoveTo(GameBase* pArg1) {
-        return reinterpret_cast<void (*)(Camera*, GameBase*)>(sow::Address(sow::ids::Camera::MoveTo))(this, pArg1);
+        void* at = sow::Address(sow::ids::Camera::MoveTo);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Camera::MoveTo);
+        }
+        return reinterpret_cast<void (*)(Camera*, GameBase*)>(at)(this, pArg1);
     }
     // Lua Camera:SetEnabled; Steam 0x1a00e4c, Gog 0x1a22c48
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(Camera*, bool)>(sow::Address(sow::ids::Camera::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::Camera::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Camera::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(Camera*, bool)>(at)(this, bEnabled);
     }
     // Lua Camera:Skip; Steam 0x1a00e5c, Gog 0x1a22c58
     SOW_UNPROVEN_RESULT void Skip() {
-        return reinterpret_cast<void (*)(Camera*)>(sow::Address(sow::ids::Camera::Skip))(this);
+        void* at = sow::Address(sow::ids::Camera::Skip);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Camera::Skip);
+        }
+        return reinterpret_cast<void (*)(Camera*)>(at)(this);
     }
 
     // +0x130 r:i32/w:f32: Lua Camera:EaseToFOV, Camera:SnapToFOV

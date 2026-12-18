@@ -44,15 +44,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AISpawnerAmbientBase:GetDesiredGangSize; Steam 0x1ac7b98, Gog 0x1ae7884
     int32 GetDesiredGangSize() {
-        return reinterpret_cast<int32 (*)(AISpawnerAmbientBase*)>(sow::Address(sow::ids::AISpawnerAmbientBase::GetDesiredGangSize))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientBase::GetDesiredGangSize);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientBase::GetDesiredGangSize);
+        }
+        return reinterpret_cast<int32 (*)(AISpawnerAmbientBase*)>(at)(this);
     }
     // Lua AISpawnerAmbientBase:HasGangLeaderTrait; Steam 0x1ac7ebc, Gog 0x1ae7ba8
     bool HasGangLeaderTrait() {
-        return reinterpret_cast<bool (*)(AISpawnerAmbientBase*)>(sow::Address(sow::ids::AISpawnerAmbientBase::HasGangLeaderTrait))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientBase::HasGangLeaderTrait);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientBase::HasGangLeaderTrait);
+        }
+        return reinterpret_cast<bool (*)(AISpawnerAmbientBase*)>(at)(this);
     }
     // Lua AISpawnerAmbientBase:ResetPredicate; Steam 0x1ac8054, Gog 0x1ae7d40
     SOW_UNPROVEN_RESULT void ResetPredicate() {
-        return reinterpret_cast<void (*)(AISpawnerAmbientBase*)>(sow::Address(sow::ids::AISpawnerAmbientBase::ResetPredicate))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientBase::ResetPredicate);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientBase::ResetPredicate);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientBase*)>(at)(this);
     }
 
     // +0x168 w:i64: Lua AISpawnerAmbientBase:ResetPredicate, AISpawnerAmbientBase:SetPredicate

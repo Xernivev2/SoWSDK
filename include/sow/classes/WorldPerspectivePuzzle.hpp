@@ -29,11 +29,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua WorldPerspectivePuzzle:IsSolved; Steam 0x1d7060c, Gog 0x1d8a18c
     bool IsSolved() {
-        return reinterpret_cast<bool (*)(WorldPerspectivePuzzle*)>(sow::Address(sow::ids::WorldPerspectivePuzzle::IsSolved))(this);
+        void* at = sow::Address(sow::ids::WorldPerspectivePuzzle::IsSolved);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldPerspectivePuzzle::IsSolved);
+        }
+        return reinterpret_cast<bool (*)(WorldPerspectivePuzzle*)>(at)(this);
     }
     // Lua WorldPerspectivePuzzle:StartPuzzle; Steam 0x1d70ccc, Gog 0x1d8a84c
     SOW_UNPROVEN_RESULT void StartPuzzle() {
-        return reinterpret_cast<void (*)(WorldPerspectivePuzzle*)>(sow::Address(sow::ids::WorldPerspectivePuzzle::StartPuzzle))(this);
+        void* at = sow::Address(sow::ids::WorldPerspectivePuzzle::StartPuzzle);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldPerspectivePuzzle::StartPuzzle);
+        }
+        return reinterpret_cast<void (*)(WorldPerspectivePuzzle*)>(at)(this);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here

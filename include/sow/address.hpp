@@ -3,6 +3,7 @@
 // or the generator, then regenerate (python -m sdkgen all).
 #pragma once
 
+#include <cstdlib>
 #include <cstring>
 
 #include "sow/ids.hpp"
@@ -694,5 +695,21 @@ inline bool Init(const void* module) noexcept {
 // The address of an ID in the running build: one indexed read. Null before Init, on an
 // unknown build, or for an ID the build lacks.
 inline void* Address(uint32 id) noexcept { return detail::g_address[id]; }
+
+// Called with an ID when a declared method's address is null (before Init, or on an
+// unknown build): a mod may set it, to log the ID or throw. A call never jumps to
+// address 0: when this returns, or is not set, the process stops (std::abort).
+inline void (*OnUnavailable)(uint32 id) = nullptr;
+
+namespace detail {
+
+[[noreturn]] inline void Unavailable(uint32 id) {
+    if (OnUnavailable != nullptr) {
+        OnUnavailable(id);
+    }
+    std::abort();
+}
+
+}  // namespace detail
 
 }  // namespace sow

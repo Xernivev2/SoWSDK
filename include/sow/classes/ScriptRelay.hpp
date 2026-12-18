@@ -31,11 +31,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua ScriptRelay:SetLocked; Steam 0x1a55aac, Gog 0x1a77490
     SOW_UNPROVEN_RESULT void SetLocked(bool bLocked) {
-        return reinterpret_cast<void (*)(ScriptRelay*, bool)>(sow::Address(sow::ids::ScriptRelay::SetLocked))(this, bLocked);
+        void* at = sow::Address(sow::ids::ScriptRelay::SetLocked);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptRelay::SetLocked);
+        }
+        return reinterpret_cast<void (*)(ScriptRelay*, bool)>(at)(this, bLocked);
     }
     // Lua ScriptRelay:Trigger; Steam 0x115f7a0, Gog 0x11a5e48
     SOW_UNPROVEN_RESULT void Trigger() {
-        return reinterpret_cast<void (*)(ScriptRelay*)>(sow::Address(sow::ids::ScriptRelay::Trigger))(this);
+        void* at = sow::Address(sow::ids::ScriptRelay::Trigger);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptRelay::Trigger);
+        }
+        return reinterpret_cast<void (*)(ScriptRelay*)>(at)(this);
     }
 
     // +0x150 w:f64: Lua ScriptRelay:Trigger

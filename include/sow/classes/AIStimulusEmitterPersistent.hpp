@@ -27,11 +27,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AIStimulusEmitterPersistent:GetEnabled; Steam 0x1b84d54, Gog 0x1ba32bc
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(AIStimulusEmitterPersistent*)>(sow::Address(sow::ids::AIStimulusEmitterPersistent::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::AIStimulusEmitterPersistent::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AIStimulusEmitterPersistent::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(AIStimulusEmitterPersistent*)>(at)(this);
     }
     // Lua AIStimulusEmitterPersistent:SetEnabled; Steam 0x1ab718c, Gog 0x1ad80a4
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(AIStimulusEmitterPersistent*, bool)>(sow::Address(sow::ids::AIStimulusEmitterPersistent::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::AIStimulusEmitterPersistent::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AIStimulusEmitterPersistent::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(AIStimulusEmitterPersistent*, bool)>(at)(this, bEnabled);
     }
 
     // +0x140 r:i64: Lua AIStimulusEmitterPersistent:GetEnabled, AIStimulusEmitterPersistent:SetEnabled

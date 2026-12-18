@@ -40,27 +40,51 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AINodeAttract:GetApproachers; Steam 0x1ace9d4, Gog 0x1aedf94
     SOW_UNPROVEN_RESULT void GetApproachers(void* pArg1) {
-        return reinterpret_cast<void (*)(AINodeAttract*, void*)>(sow::Address(sow::ids::AINodeAttract::GetApproachers))(this, pArg1);
+        void* at = sow::Address(sow::ids::AINodeAttract::GetApproachers);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAttract::GetApproachers);
+        }
+        return reinterpret_cast<void (*)(AINodeAttract*, void*)>(at)(this, pArg1);
     }
     // Lua AINodeAttract:GetApproachingCount; Steam 0x1ace9e8, Gog 0x1aedfa8
     int32 GetApproachingCount() {
-        return reinterpret_cast<int32 (*)(AINodeAttract*)>(sow::Address(sow::ids::AINodeAttract::GetApproachingCount))(this);
+        void* at = sow::Address(sow::ids::AINodeAttract::GetApproachingCount);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAttract::GetApproachingCount);
+        }
+        return reinterpret_cast<int32 (*)(AINodeAttract*)>(at)(this);
     }
     // Lua AINodeAttract:GetAttractionPaused; Steam 0x1b84050, Gog 0x1ba25b8
     bool GetAttractionPaused() {
-        return reinterpret_cast<bool (*)(AINodeAttract*)>(sow::Address(sow::ids::AINodeAttract::GetAttractionPaused))(this);
+        void* at = sow::Address(sow::ids::AINodeAttract::GetAttractionPaused);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAttract::GetAttractionPaused);
+        }
+        return reinterpret_cast<bool (*)(AINodeAttract*)>(at)(this);
     }
     // Lua AINodeAttract:GetUserCount; Steam 0x1acebdc, Gog 0x1aee19c
     int32 GetUserCount() {
-        return reinterpret_cast<int32 (*)(AINodeAttract*)>(sow::Address(sow::ids::AINodeAttract::GetUserCount))(this);
+        void* at = sow::Address(sow::ids::AINodeAttract::GetUserCount);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAttract::GetUserCount);
+        }
+        return reinterpret_cast<int32 (*)(AINodeAttract*)>(at)(this);
     }
     // Lua AINodeAttract:GetUsers; Steam 0x1acec0c, Gog 0x1aee1cc
     SOW_UNPROVEN_RESULT void GetUsers(void* pArg1) {
-        return reinterpret_cast<void (*)(AINodeAttract*, void*)>(sow::Address(sow::ids::AINodeAttract::GetUsers))(this, pArg1);
+        void* at = sow::Address(sow::ids::AINodeAttract::GetUsers);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAttract::GetUsers);
+        }
+        return reinterpret_cast<void (*)(AINodeAttract*, void*)>(at)(this, pArg1);
     }
     // Lua AINodeAttract:SetMovementSpeed; Steam 0x1acef8c, Gog 0x1aee54c
     SOW_UNPROVEN_RESULT void SetMovementSpeed(const char* pszMovementSpeed) {
-        return reinterpret_cast<void (*)(AINodeAttract*, const char*)>(sow::Address(sow::ids::AINodeAttract::SetMovementSpeed))(this, pszMovementSpeed);
+        void* at = sow::Address(sow::ids::AINodeAttract::SetMovementSpeed);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodeAttract::SetMovementSpeed);
+        }
+        return reinterpret_cast<void (*)(AINodeAttract*, const char*)>(at)(this, pszMovementSpeed);
     }
 
     // +0x2B0 w:i32: Lua AINodeAttract:SetMovementSpeed

@@ -28,19 +28,35 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua WorldCameraController:AreHintsAllowed; Steam 0x1a2bf24, Gog 0x1a4db00
     bool AreHintsAllowed() {
-        return reinterpret_cast<bool (*)(WorldCameraController*)>(sow::Address(sow::ids::WorldCameraController::AreHintsAllowed))(this);
+        void* at = sow::Address(sow::ids::WorldCameraController::AreHintsAllowed);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldCameraController::AreHintsAllowed);
+        }
+        return reinterpret_cast<bool (*)(WorldCameraController*)>(at)(this);
     }
     // Lua WorldCameraController:IsEnabled; Steam 0x1a2cd10, Gog 0x1a4e8ec
     bool IsEnabled() {
-        return reinterpret_cast<bool (*)(WorldCameraController*)>(sow::Address(sow::ids::WorldCameraController::IsEnabled))(this);
+        void* at = sow::Address(sow::ids::WorldCameraController::IsEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldCameraController::IsEnabled);
+        }
+        return reinterpret_cast<bool (*)(WorldCameraController*)>(at)(this);
     }
     // Lua WorldCameraController:SetAllowHints; Steam 0x1a2d688, Gog 0x1a4f264
     SOW_UNPROVEN_RESULT void SetAllowHints(bool bAllowHints) {
-        return reinterpret_cast<void (*)(WorldCameraController*, bool)>(sow::Address(sow::ids::WorldCameraController::SetAllowHints))(this, bAllowHints);
+        void* at = sow::Address(sow::ids::WorldCameraController::SetAllowHints);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldCameraController::SetAllowHints);
+        }
+        return reinterpret_cast<void (*)(WorldCameraController*, bool)>(at)(this, bAllowHints);
     }
     // Lua WorldCameraController:SetEnabled; Steam 0x1a2d6a4, Gog 0x1a4f280
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(WorldCameraController*, bool)>(sow::Address(sow::ids::WorldCameraController::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::WorldCameraController::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldCameraController::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(WorldCameraController*, bool)>(at)(this, bEnabled);
     }
 
     // +0x120 ptr/r:i64: Lua WorldCameraController:SetAllowHints, WorldCameraController:SetEnabled

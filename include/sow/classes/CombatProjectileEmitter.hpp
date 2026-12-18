@@ -27,7 +27,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua CombatProjectileEmitter:FireProjectile; Steam 0x1a4e91c, Gog 0x1a70300
     SOW_UNPROVEN_RESULT void FireProjectile() {
-        return reinterpret_cast<void (*)(CombatProjectileEmitter*)>(sow::Address(sow::ids::CombatProjectileEmitter::FireProjectile))(this);
+        void* at = sow::Address(sow::ids::CombatProjectileEmitter::FireProjectile);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatProjectileEmitter::FireProjectile);
+        }
+        return reinterpret_cast<void (*)(CombatProjectileEmitter*)>(at)(this);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

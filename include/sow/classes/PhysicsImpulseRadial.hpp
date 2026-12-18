@@ -26,7 +26,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua PhysicsImpulseRadial:Activate; Steam 0x1a57a64, Gog 0x1a79448
     SOW_UNPROVEN_RESULT void Activate() {
-        return reinterpret_cast<void (*)(PhysicsImpulseRadial*)>(sow::Address(sow::ids::PhysicsImpulseRadial::Activate))(this);
+        void* at = sow::Address(sow::ids::PhysicsImpulseRadial::Activate);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::PhysicsImpulseRadial::Activate);
+        }
+        return reinterpret_cast<void (*)(PhysicsImpulseRadial*)>(at)(this);
     }
 
 };

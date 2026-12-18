@@ -28,11 +28,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua DynamicOffMeshLink:GetEnabled; Steam 0x1ad1848, Gog 0x1af0e08
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(DynamicOffMeshLink*)>(sow::Address(sow::ids::DynamicOffMeshLink::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::DynamicOffMeshLink::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicOffMeshLink::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(DynamicOffMeshLink*)>(at)(this);
     }
     // Lua DynamicOffMeshLink:SetEnabled; Steam 0x1ad240c, Gog 0x1af19cc
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(DynamicOffMeshLink*, bool)>(sow::Address(sow::ids::DynamicOffMeshLink::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::DynamicOffMeshLink::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::DynamicOffMeshLink::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(DynamicOffMeshLink*, bool)>(at)(this, bEnabled);
     }
 
     // +0x180 r:i32: Lua DynamicOffMeshLink:SetEnabled

@@ -28,19 +28,35 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua SeeingStone:GetCanExit; Steam 0x1d5f258, Gog 0x1d78dd8
     bool GetCanExit() {
-        return reinterpret_cast<bool (*)(SeeingStone*)>(sow::Address(sow::ids::SeeingStone::GetCanExit))(this);
+        void* at = sow::Address(sow::ids::SeeingStone::GetCanExit);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SeeingStone::GetCanExit);
+        }
+        return reinterpret_cast<bool (*)(SeeingStone*)>(at)(this);
     }
     // Lua SeeingStone:GetEnabled; Steam 0x1d5f2b0, Gog 0x1d78e30
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(SeeingStone*)>(sow::Address(sow::ids::SeeingStone::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::SeeingStone::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SeeingStone::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(SeeingStone*)>(at)(this);
     }
     // Lua SeeingStone:IsPlayerOwned; Steam 0x1170df4, Gog 0x11a86dc
     bool IsPlayerOwned() {
-        return reinterpret_cast<bool (*)(SeeingStone*)>(sow::Address(sow::ids::SeeingStone::IsPlayerOwned))(this);
+        void* at = sow::Address(sow::ids::SeeingStone::IsPlayerOwned);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SeeingStone::IsPlayerOwned);
+        }
+        return reinterpret_cast<bool (*)(SeeingStone*)>(at)(this);
     }
     // Lua SeeingStone:SetEnabled; Steam 0x1d60f74, Gog 0x1d7aaf4
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(SeeingStone*, bool)>(sow::Address(sow::ids::SeeingStone::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::SeeingStone::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::SeeingStone::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(SeeingStone*, bool)>(at)(this, bEnabled);
     }
 
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled

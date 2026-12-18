@@ -26,11 +26,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AISpawnVolume:IsEnabled; Steam 0x11674cc, Gog 0x119a130
     bool IsEnabled() {
-        return reinterpret_cast<bool (*)(AISpawnVolume*)>(sow::Address(sow::ids::AISpawnVolume::IsEnabled))(this);
+        void* at = sow::Address(sow::ids::AISpawnVolume::IsEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnVolume::IsEnabled);
+        }
+        return reinterpret_cast<bool (*)(AISpawnVolume*)>(at)(this);
     }
     // Lua AISpawnVolume:Reset; Steam 0x71ab9c, Gog 0x71e678
     SOW_UNPROVEN_RESULT void Reset() {
-        return reinterpret_cast<void (*)(AISpawnVolume*)>(sow::Address(sow::ids::AISpawnVolume::Reset))(this);
+        void* at = sow::Address(sow::ids::AISpawnVolume::Reset);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnVolume::Reset);
+        }
+        return reinterpret_cast<void (*)(AISpawnVolume*)>(at)(this);
     }
 
     // +0x138 w:f32: Lua AISpawnVolume:Reset

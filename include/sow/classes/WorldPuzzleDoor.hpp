@@ -28,11 +28,19 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua WorldPuzzleDoor:EndPuzzle; Steam 0x1861160, Gog 0x1888dbc
     SOW_UNPROVEN_RESULT void EndPuzzle() {
-        return reinterpret_cast<void (*)(WorldPuzzleDoor*)>(sow::Address(sow::ids::WorldPuzzleDoor::EndPuzzle))(this);
+        void* at = sow::Address(sow::ids::WorldPuzzleDoor::EndPuzzle);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldPuzzleDoor::EndPuzzle);
+        }
+        return reinterpret_cast<void (*)(WorldPuzzleDoor*)>(at)(this);
     }
     // Lua WorldPuzzleDoor:StartPuzzle; Steam 0x1861828, Gog 0x1889484
     SOW_UNPROVEN_RESULT void StartPuzzle() {
-        return reinterpret_cast<void (*)(WorldPuzzleDoor*)>(sow::Address(sow::ids::WorldPuzzleDoor::StartPuzzle))(this);
+        void* at = sow::Address(sow::ids::WorldPuzzleDoor::StartPuzzle);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldPuzzleDoor::StartPuzzle);
+        }
+        return reinterpret_cast<void (*)(WorldPuzzleDoor*)>(at)(this);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

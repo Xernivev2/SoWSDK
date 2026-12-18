@@ -27,35 +27,67 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua ScriptTimer:AddTime; Steam 0x1a29d14, Gog 0x1a4b8f0
     SOW_UNPROVEN_RESULT void AddTime(float fTime) {
-        return reinterpret_cast<void (*)(ScriptTimer*, float)>(sow::Address(sow::ids::ScriptTimer::AddTime))(this, fTime);
+        void* at = sow::Address(sow::ids::ScriptTimer::AddTime);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptTimer::AddTime);
+        }
+        return reinterpret_cast<void (*)(ScriptTimer*, float)>(at)(this, fTime);
     }
     // Lua ScriptTimer:GetIntervalElapseTime; Steam 0x1a29de8, Gog 0x1a4b9c4
     float GetIntervalElapseTime() {
-        return reinterpret_cast<float (*)(ScriptTimer*)>(sow::Address(sow::ids::ScriptTimer::GetIntervalElapseTime))(this);
+        void* at = sow::Address(sow::ids::ScriptTimer::GetIntervalElapseTime);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptTimer::GetIntervalElapseTime);
+        }
+        return reinterpret_cast<float (*)(ScriptTimer*)>(at)(this);
     }
     // Lua ScriptTimer:GetIntervalRemaining; Steam 0x1a29df4, Gog 0x1a4b9d0
     float GetIntervalRemaining() {
-        return reinterpret_cast<float (*)(ScriptTimer*)>(sow::Address(sow::ids::ScriptTimer::GetIntervalRemaining))(this);
+        void* at = sow::Address(sow::ids::ScriptTimer::GetIntervalRemaining);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptTimer::GetIntervalRemaining);
+        }
+        return reinterpret_cast<float (*)(ScriptTimer*)>(at)(this);
     }
     // Lua ScriptTimer:Pause; Steam 0x1a29ffc, Gog 0x1a4bbd8
     SOW_UNPROVEN_RESULT void Pause() {
-        return reinterpret_cast<void (*)(ScriptTimer*)>(sow::Address(sow::ids::ScriptTimer::Pause))(this);
+        void* at = sow::Address(sow::ids::ScriptTimer::Pause);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptTimer::Pause);
+        }
+        return reinterpret_cast<void (*)(ScriptTimer*)>(at)(this);
     }
     // Lua ScriptTimer:Resume; Steam 0x1a2a014, Gog 0x1a4bbf0
     SOW_UNPROVEN_RESULT void Resume() {
-        return reinterpret_cast<void (*)(ScriptTimer*)>(sow::Address(sow::ids::ScriptTimer::Resume))(this);
+        void* at = sow::Address(sow::ids::ScriptTimer::Resume);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptTimer::Resume);
+        }
+        return reinterpret_cast<void (*)(ScriptTimer*)>(at)(this);
     }
     // Lua ScriptTimer:SetTickLength; Steam 0x1a2a02c, Gog 0x1a4bc08
     SOW_UNPROVEN_RESULT void SetTickLength(float fTickLength) {
-        return reinterpret_cast<void (*)(ScriptTimer*, float)>(sow::Address(sow::ids::ScriptTimer::SetTickLength))(this, fTickLength);
+        void* at = sow::Address(sow::ids::ScriptTimer::SetTickLength);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptTimer::SetTickLength);
+        }
+        return reinterpret_cast<void (*)(ScriptTimer*, float)>(at)(this, fTickLength);
     }
     // Lua ScriptTimer:Start; Steam 0x1a2a070, Gog 0x1a4bc4c
     SOW_UNPROVEN_RESULT void Start(float fArg1, float fArg2, bool bArg3, bool bArg4) {
-        return reinterpret_cast<void (*)(ScriptTimer*, float, float, bool, bool)>(sow::Address(sow::ids::ScriptTimer::Start))(this, fArg1, fArg2, bArg3, bArg4);
+        void* at = sow::Address(sow::ids::ScriptTimer::Start);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptTimer::Start);
+        }
+        return reinterpret_cast<void (*)(ScriptTimer*, float, float, bool, bool)>(at)(this, fArg1, fArg2, bArg3, bArg4);
     }
     // Lua ScriptTimer:Stop; Steam 0x7b4568, Gog 0x7af1f8
     SOW_UNPROVEN_RESULT void Stop() {
-        return reinterpret_cast<void (*)(ScriptTimer*)>(sow::Address(sow::ids::ScriptTimer::Stop))(this);
+        void* at = sow::Address(sow::ids::ScriptTimer::Stop);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::ScriptTimer::Stop);
+        }
+        return reinterpret_cast<void (*)(ScriptTimer*)>(at)(this);
     }
 
     // +0x130 r:i32/w:i64: Lua ScriptTimer:AddTime, ScriptTimer:SetTickLength, ScriptTimer:Stop

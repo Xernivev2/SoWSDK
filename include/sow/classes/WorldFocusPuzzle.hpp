@@ -27,19 +27,35 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua WorldFocusPuzzle:GetEnabled; Steam 0x1d72338, Gog 0x1d8beb8
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(WorldFocusPuzzle*)>(sow::Address(sow::ids::WorldFocusPuzzle::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::WorldFocusPuzzle::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldFocusPuzzle::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(WorldFocusPuzzle*)>(at)(this);
     }
     // Lua WorldFocusPuzzle:Reset; Steam 0x1d7374c, Gog 0x1d8d2cc
     SOW_UNPROVEN_RESULT void Reset() {
-        return reinterpret_cast<void (*)(WorldFocusPuzzle*)>(sow::Address(sow::ids::WorldFocusPuzzle::Reset))(this);
+        void* at = sow::Address(sow::ids::WorldFocusPuzzle::Reset);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldFocusPuzzle::Reset);
+        }
+        return reinterpret_cast<void (*)(WorldFocusPuzzle*)>(at)(this);
     }
     // Lua WorldFocusPuzzle:ScriptActivate; Steam 0x1d73854, Gog 0x1d8d3d4
     SOW_UNPROVEN_RESULT void ScriptActivate() {
-        return reinterpret_cast<void (*)(WorldFocusPuzzle*)>(sow::Address(sow::ids::WorldFocusPuzzle::ScriptActivate))(this);
+        void* at = sow::Address(sow::ids::WorldFocusPuzzle::ScriptActivate);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldFocusPuzzle::ScriptActivate);
+        }
+        return reinterpret_cast<void (*)(WorldFocusPuzzle*)>(at)(this);
     }
     // Lua WorldFocusPuzzle:SetEnabled; Steam 0x1d73870, Gog 0x1d8d3f0
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(WorldFocusPuzzle*, bool)>(sow::Address(sow::ids::WorldFocusPuzzle::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::WorldFocusPuzzle::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldFocusPuzzle::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(WorldFocusPuzzle*, bool)>(at)(this, bEnabled);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)

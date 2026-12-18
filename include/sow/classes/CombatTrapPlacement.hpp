@@ -26,7 +26,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua CombatTrapPlacement:CreateTrapInstance; Steam 0x1a4e2d0, Gog 0x1a6fcb4
     SOW_UNPROVEN_RESULT void CreateTrapInstance() {
-        return reinterpret_cast<void (*)(CombatTrapPlacement*)>(sow::Address(sow::ids::CombatTrapPlacement::CreateTrapInstance))(this);
+        void* at = sow::Address(sow::ids::CombatTrapPlacement::CreateTrapInstance);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::CombatTrapPlacement::CreateTrapInstance);
+        }
+        return reinterpret_cast<void (*)(CombatTrapPlacement*)>(at)(this);
     }
 
     uint8 _pad_0120[0x10];

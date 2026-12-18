@@ -26,7 +26,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua Sound:SendAudioHookKey; Steam 0x116d7c4, Gog 0x11a4a54
     SOW_UNPROVEN_RESULT void SendAudioHookKey(void* pArg1) {
-        return reinterpret_cast<void (*)(Sound*, void*)>(sow::Address(sow::ids::Sound::SendAudioHookKey))(this, pArg1);
+        void* at = sow::Address(sow::ids::Sound::SendAudioHookKey);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::Sound::SendAudioHookKey);
+        }
+        return reinterpret_cast<void (*)(Sound*, void*)>(at)(this, pArg1);
     }
 
     uint8 _pad_0120[0x58];

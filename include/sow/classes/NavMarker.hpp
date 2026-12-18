@@ -30,43 +30,83 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua NavMarker:DisplayMapTarget; Steam 0x1a22d94, Gog 0x1a44ac0
     SOW_UNPROVEN_RESULT void DisplayMapTarget(bool bArg1) {
-        return reinterpret_cast<void (*)(NavMarker*, bool)>(sow::Address(sow::ids::NavMarker::DisplayMapTarget))(this, bArg1);
+        void* at = sow::Address(sow::ids::NavMarker::DisplayMapTarget);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::DisplayMapTarget);
+        }
+        return reinterpret_cast<void (*)(NavMarker*, bool)>(at)(this, bArg1);
     }
     // Lua NavMarker:GetEnabled; Steam 0x1a22e18, Gog 0x1a44acc
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(NavMarker*)>(sow::Address(sow::ids::NavMarker::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::NavMarker::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(NavMarker*)>(at)(this);
     }
     // Lua NavMarker:SetEnabled; Steam 0x1162dbc, Gog 0x1188328
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(NavMarker*, bool)>(sow::Address(sow::ids::NavMarker::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::NavMarker::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(NavMarker*, bool)>(at)(this, bEnabled);
     }
     // Lua NavMarker:SetOffset; Steam 0x1a231ac, Gog 0x1a44d58
     SOW_UNPROVEN_RESULT void SetOffset(float fArg1, float fArg2, float fArg3) {
-        return reinterpret_cast<void (*)(NavMarker*, float, float, float)>(sow::Address(sow::ids::NavMarker::SetOffset))(this, fArg1, fArg2, fArg3);
+        void* at = sow::Address(sow::ids::NavMarker::SetOffset);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::SetOffset);
+        }
+        return reinterpret_cast<void (*)(NavMarker*, float, float, float)>(at)(this, fArg1, fArg2, fArg3);
     }
     // Lua NavMarker:SetOn; Steam 0x116e234, Gog 0x11a5730
     SOW_UNPROVEN_RESULT void SetOn(bool bOn) {
-        return reinterpret_cast<void (*)(NavMarker*, bool)>(sow::Address(sow::ids::NavMarker::SetOn))(this, bOn);
+        void* at = sow::Address(sow::ids::NavMarker::SetOn);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::SetOn);
+        }
+        return reinterpret_cast<void (*)(NavMarker*, bool)>(at)(this, bOn);
     }
     // Lua NavMarker:SetOverrideNavMarkerCharacterStates; Steam 0x1a231e8, Gog 0x1a44d94
     SOW_UNPROVEN_RESULT void SetOverrideNavMarkerCharacterStates(void* pOverrideNavMarkerCharacterStates) {
-        return reinterpret_cast<void (*)(NavMarker*, void*)>(sow::Address(sow::ids::NavMarker::SetOverrideNavMarkerCharacterStates))(this, pOverrideNavMarkerCharacterStates);
+        void* at = sow::Address(sow::ids::NavMarker::SetOverrideNavMarkerCharacterStates);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::SetOverrideNavMarkerCharacterStates);
+        }
+        return reinterpret_cast<void (*)(NavMarker*, void*)>(at)(this, pOverrideNavMarkerCharacterStates);
     }
     // Lua NavMarker:SetQuestRecord; Steam 0x1a23234, Gog 0x1a44de0
     SOW_UNPROVEN_RESULT void SetQuestRecord(void* pQuestRecord) {
-        return reinterpret_cast<void (*)(NavMarker*, void*)>(sow::Address(sow::ids::NavMarker::SetQuestRecord))(this, pQuestRecord);
+        void* at = sow::Address(sow::ids::NavMarker::SetQuestRecord);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::SetQuestRecord);
+        }
+        return reinterpret_cast<void (*)(NavMarker*, void*)>(at)(this, pQuestRecord);
     }
     // Lua NavMarker:SetTargetObject; Steam 0x1168e0c, Gog 0x11a396c
     SOW_UNPROVEN_RESULT void SetTargetObject(GameBase* pTargetObject) {
-        return reinterpret_cast<void (*)(NavMarker*, GameBase*)>(sow::Address(sow::ids::NavMarker::SetTargetObject))(this, pTargetObject);
+        void* at = sow::Address(sow::ids::NavMarker::SetTargetObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::SetTargetObject);
+        }
+        return reinterpret_cast<void (*)(NavMarker*, GameBase*)>(at)(this, pTargetObject);
     }
     // Lua NavMarker:SetType; Steam 0x1162de4, Gog 0x1188350
     SOW_UNPROVEN_RESULT void SetType(void* pType) {
-        return reinterpret_cast<void (*)(NavMarker*, void*)>(sow::Address(sow::ids::NavMarker::SetType))(this, pType);
+        void* at = sow::Address(sow::ids::NavMarker::SetType);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::SetType);
+        }
+        return reinterpret_cast<void (*)(NavMarker*, void*)>(at)(this, pType);
     }
     // Lua NavMarker:StartScriptTimer; Steam 0x1a23240, Gog 0x1a44dec
     SOW_UNPROVEN_RESULT void StartScriptTimer(float fArg1) {
-        return reinterpret_cast<void (*)(NavMarker*, float)>(sow::Address(sow::ids::NavMarker::StartScriptTimer))(this, fArg1);
+        void* at = sow::Address(sow::ids::NavMarker::StartScriptTimer);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::NavMarker::StartScriptTimer);
+        }
+        return reinterpret_cast<void (*)(NavMarker*, float)>(at)(this, fArg1);
     }
 
     uint8 _pad_0120[0x28];

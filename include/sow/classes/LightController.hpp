@@ -28,15 +28,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua LightController:RestoreDefaults; Steam 0x1c35f18, Gog 0x1c50f48
     SOW_UNPROVEN_RESULT void RestoreDefaults(float fArg1) {
-        return reinterpret_cast<void (*)(LightController*, float)>(sow::Address(sow::ids::LightController::RestoreDefaults))(this, fArg1);
+        void* at = sow::Address(sow::ids::LightController::RestoreDefaults);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightController::RestoreDefaults);
+        }
+        return reinterpret_cast<void (*)(LightController*, float)>(at)(this, fArg1);
     }
     // Lua LightController:SetDestinationIntensity; Steam 0x1c35f58, Gog 0x1c50f88
     SOW_UNPROVEN_RESULT void SetDestinationIntensity(float fDestinationIntensity) {
-        return reinterpret_cast<void (*)(LightController*, float)>(sow::Address(sow::ids::LightController::SetDestinationIntensity))(this, fDestinationIntensity);
+        void* at = sow::Address(sow::ids::LightController::SetDestinationIntensity);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightController::SetDestinationIntensity);
+        }
+        return reinterpret_cast<void (*)(LightController*, float)>(at)(this, fDestinationIntensity);
     }
     // Lua LightController:Start; Steam 0x1c35f78, Gog 0x1c50fa8
     SOW_UNPROVEN_RESULT void Start(float fArg1) {
-        return reinterpret_cast<void (*)(LightController*, float)>(sow::Address(sow::ids::LightController::Start))(this, fArg1);
+        void* at = sow::Address(sow::ids::LightController::Start);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::LightController::Start);
+        }
+        return reinterpret_cast<void (*)(LightController*, float)>(at)(this, fArg1);
     }
 
     uint8 _pad_0120[0xE8];

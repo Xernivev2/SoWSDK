@@ -36,7 +36,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AINodePatrol:SetMovementSpeed; Steam 0x1acacb8, Gog 0x1aea238
     SOW_UNPROVEN_RESULT void SetMovementSpeed(const char* pszMovementSpeed) {
-        return reinterpret_cast<void (*)(AINodePatrol*, const char*)>(sow::Address(sow::ids::AINodePatrol::SetMovementSpeed))(this, pszMovementSpeed);
+        void* at = sow::Address(sow::ids::AINodePatrol::SetMovementSpeed);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AINodePatrol::SetMovementSpeed);
+        }
+        return reinterpret_cast<void (*)(AINodePatrol*, const char*)>(at)(this, pszMovementSpeed);
     }
 
     // +0x2DC w:i32: Lua AINodePatrol:SetMovementSpeed

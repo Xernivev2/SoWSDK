@@ -29,7 +29,11 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua TeleportPoint:SetRelativeObject; Steam 0x1a43cd4, Gog 0x1a656ec
     SOW_UNPROVEN_RESULT void SetRelativeObject(GameBase* pRelativeObject) {
-        return reinterpret_cast<void (*)(TeleportPoint*, GameBase*)>(sow::Address(sow::ids::TeleportPoint::SetRelativeObject))(this, pRelativeObject);
+        void* at = sow::Address(sow::ids::TeleportPoint::SetRelativeObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::TeleportPoint::SetRelativeObject);
+        }
+        return reinterpret_cast<void (*)(TeleportPoint*, GameBase*)>(at)(this, pRelativeObject);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here

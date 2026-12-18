@@ -28,15 +28,27 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua PhysicsImpulseDirectional:Activate; Steam 0x1a58140, Gog 0x1a79b24
     SOW_UNPROVEN_RESULT void Activate() {
-        return reinterpret_cast<void (*)(PhysicsImpulseDirectional*)>(sow::Address(sow::ids::PhysicsImpulseDirectional::Activate))(this);
+        void* at = sow::Address(sow::ids::PhysicsImpulseDirectional::Activate);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::PhysicsImpulseDirectional::Activate);
+        }
+        return reinterpret_cast<void (*)(PhysicsImpulseDirectional*)>(at)(this);
     }
     // Lua PhysicsImpulseDirectional:AddObject; Steam 0x1a58148, Gog 0x1a79b2c
     SOW_UNPROVEN_RESULT void AddObject(GameBase* pObject) {
-        return reinterpret_cast<void (*)(PhysicsImpulseDirectional*, GameBase*)>(sow::Address(sow::ids::PhysicsImpulseDirectional::AddObject))(this, pObject);
+        void* at = sow::Address(sow::ids::PhysicsImpulseDirectional::AddObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::PhysicsImpulseDirectional::AddObject);
+        }
+        return reinterpret_cast<void (*)(PhysicsImpulseDirectional*, GameBase*)>(at)(this, pObject);
     }
     // Lua PhysicsImpulseDirectional:RemoveObject; Steam 0x1a58530, Gog 0x1a79f14
     SOW_UNPROVEN_RESULT void RemoveObject(GameBase* pObject) {
-        return reinterpret_cast<void (*)(PhysicsImpulseDirectional*, GameBase*)>(sow::Address(sow::ids::PhysicsImpulseDirectional::RemoveObject))(this, pObject);
+        void* at = sow::Address(sow::ids::PhysicsImpulseDirectional::RemoveObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::PhysicsImpulseDirectional::RemoveObject);
+        }
+        return reinterpret_cast<void (*)(PhysicsImpulseDirectional*, GameBase*)>(at)(this, pObject);
     }
 
     // +0x120 r:i64: Lua PhysicsImpulseDirectional:Activate

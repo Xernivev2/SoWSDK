@@ -34,99 +34,195 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua AISpawnerAmbientSet:ForceScenarioShutdown; Steam 0x5eb3fc, Gog 0x5c4734
     SOW_UNPROVEN_RESULT void ForceScenarioShutdown(bool bArg1) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, bool)>(sow::Address(sow::ids::AISpawnerAmbientSet::ForceScenarioShutdown))(this, bArg1);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::ForceScenarioShutdown);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::ForceScenarioShutdown);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, bool)>(at)(this, bArg1);
     }
     // Lua AISpawnerAmbientSet:GetAISpawned; Steam 0x5ebbc0, Gog 0x5c4e00
     SOW_UNPROVEN_RESULT void GetAISpawned(void* pArg1) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, void*)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetAISpawned))(this, pArg1);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetAISpawned);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetAISpawned);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, void*)>(at)(this, pArg1);
     }
     // Lua AISpawnerAmbientSet:GetAIToSpawn; Steam 0x1aba790, Gog 0x1adb6a8
     int32 GetAIToSpawn(int32 nArg1) {
-        return reinterpret_cast<int32 (*)(AISpawnerAmbientSet*, int32)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetAIToSpawn))(this, nArg1);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetAIToSpawn);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetAIToSpawn);
+        }
+        return reinterpret_cast<int32 (*)(AISpawnerAmbientSet*, int32)>(at)(this, nArg1);
     }
     // Lua AISpawnerAmbientSet:GetDisableOnScenarioSpawn; Steam 0x1b84a50, Gog 0x1ba2fb8
     bool GetDisableOnScenarioSpawn() {
-        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetDisableOnScenarioSpawn))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetDisableOnScenarioSpawn);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetDisableOnScenarioSpawn);
+        }
+        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*)>(at)(this);
     }
     // Lua AISpawnerAmbientSet:GetEnableReplenish; Steam 0x1abb974, Gog 0x1adc88c
     bool GetEnableReplenish(int32 nArg1) {
-        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*, int32)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetEnableReplenish))(this, nArg1);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetEnableReplenish);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetEnableReplenish);
+        }
+        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*, int32)>(at)(this, nArg1);
     }
     // Lua AISpawnerAmbientSet:GetEnableRestock; Steam 0x1abbda8, Gog 0x1adccc0
     bool GetEnableRestock(int32 nArg1) {
-        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*, int32)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetEnableRestock))(this, nArg1);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetEnableRestock);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetEnableRestock);
+        }
+        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*, int32)>(at)(this, nArg1);
     }
     // Lua AISpawnerAmbientSet:GetEnabled; Steam 0x1abbf98, Gog 0x1adceb0
     bool GetEnabled() {
-        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetEnabled))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetEnabled);
+        }
+        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*)>(at)(this);
     }
     // Lua AISpawnerAmbientSet:GetForceNextScenario; Steam 0x1aab7c4, Gog 0x1acc6e8
     bool GetForceNextScenario() {
-        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetForceNextScenario))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetForceNextScenario);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetForceNextScenario);
+        }
+        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*)>(at)(this);
     }
     // Lua AISpawnerAmbientSet:GetMaxDistance; Steam 0x1abc3a0, Gog 0x1add2b8
     float GetMaxDistance() {
-        return reinterpret_cast<float (*)(AISpawnerAmbientSet*)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetMaxDistance))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetMaxDistance);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetMaxDistance);
+        }
+        return reinterpret_cast<float (*)(AISpawnerAmbientSet*)>(at)(this);
     }
     // Lua AISpawnerAmbientSet:GetPersistentScenario; Steam 0x1b88d64, Gog 0x1ba72cc
     bool GetPersistentScenario() {
-        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetPersistentScenario))(this);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetPersistentScenario);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetPersistentScenario);
+        }
+        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*)>(at)(this);
     }
     // Lua AISpawnerAmbientSet:GetRestockThreshold; Steam 0x1abe180, Gog 0x1adf098
     int32 GetRestockThreshold(int32 nArg1) {
-        return reinterpret_cast<int32 (*)(AISpawnerAmbientSet*, int32)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetRestockThreshold))(this, nArg1);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetRestockThreshold);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetRestockThreshold);
+        }
+        return reinterpret_cast<int32 (*)(AISpawnerAmbientSet*, int32)>(at)(this, nArg1);
     }
     // Lua AISpawnerAmbientSet:GetRestockWaitTime; Steam 0x1abe5b0, Gog 0x1adf4c8
     float GetRestockWaitTime(int32 nArg1) {
-        return reinterpret_cast<float (*)(AISpawnerAmbientSet*, int32)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetRestockWaitTime))(this, nArg1);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetRestockWaitTime);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetRestockWaitTime);
+        }
+        return reinterpret_cast<float (*)(AISpawnerAmbientSet*, int32)>(at)(this, nArg1);
     }
     // Lua AISpawnerAmbientSet:GetSpawnGroup; Steam 0x4fc848, Gog 0x5c4820
     BaseClass* GetSpawnGroup(int32 nArg1) {
-        return reinterpret_cast<BaseClass* (*)(AISpawnerAmbientSet*, int32)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetSpawnGroup))(this, nArg1);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetSpawnGroup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetSpawnGroup);
+        }
+        return reinterpret_cast<BaseClass* (*)(AISpawnerAmbientSet*, int32)>(at)(this, nArg1);
     }
     // Lua AISpawnerAmbientSet:GetSpawnerList; Steam 0x1abe938, Gog 0x1adf850
     SOW_UNPROVEN_RESULT void GetSpawnerList(void* pArg1) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, void*)>(sow::Address(sow::ids::AISpawnerAmbientSet::GetSpawnerList))(this, pArg1);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::GetSpawnerList);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::GetSpawnerList);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, void*)>(at)(this, pArg1);
     }
     // Lua AISpawnerAmbientSet:HasScenarioCategory; Steam 0x1abecf8, Gog 0x1adfc10
     bool HasScenarioCategory(void* pScenarioCategory) {
-        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*, void*)>(sow::Address(sow::ids::AISpawnerAmbientSet::HasScenarioCategory))(this, pScenarioCategory);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::HasScenarioCategory);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::HasScenarioCategory);
+        }
+        return reinterpret_cast<bool (*)(AISpawnerAmbientSet*, void*)>(at)(this, pScenarioCategory);
     }
     // Lua AISpawnerAmbientSet:SetAIToSpawn; Steam 0x5eb280, Gog 0x5c45b8
     SOW_UNPROVEN_RESULT void SetAIToSpawn(int32 nArg1, int32 nArg2) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, int32)>(sow::Address(sow::ids::AISpawnerAmbientSet::SetAIToSpawn))(this, nArg1, nArg2);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::SetAIToSpawn);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::SetAIToSpawn);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, int32)>(at)(this, nArg1, nArg2);
     }
     // Lua AISpawnerAmbientSet:SetEnableReplenish; Steam 0x1ac0c68, Gog 0x1ae1b80
     SOW_UNPROVEN_RESULT void SetEnableReplenish(int32 nArg1, bool bArg2) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, bool)>(sow::Address(sow::ids::AISpawnerAmbientSet::SetEnableReplenish))(this, nArg1, bArg2);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::SetEnableReplenish);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::SetEnableReplenish);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, bool)>(at)(this, nArg1, bArg2);
     }
     // Lua AISpawnerAmbientSet:SetEnableRestock; Steam 0x1ac0c84, Gog 0x1ae1b9c
     SOW_UNPROVEN_RESULT void SetEnableRestock(int32 nArg1, bool bArg2) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, bool)>(sow::Address(sow::ids::AISpawnerAmbientSet::SetEnableRestock))(this, nArg1, bArg2);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::SetEnableRestock);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::SetEnableRestock);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, bool)>(at)(this, nArg1, bArg2);
     }
     // Lua AISpawnerAmbientSet:SetEnableSpawnDelay; Steam 0x1ac0ca0, Gog 0x1ae1bb8
     SOW_UNPROVEN_RESULT void SetEnableSpawnDelay(int32 nArg1, bool bArg2) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, bool)>(sow::Address(sow::ids::AISpawnerAmbientSet::SetEnableSpawnDelay))(this, nArg1, bArg2);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::SetEnableSpawnDelay);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::SetEnableSpawnDelay);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, bool)>(at)(this, nArg1, bArg2);
     }
     // Lua AISpawnerAmbientSet:SetEnabled; Steam 0x5ec364, Gog 0x5c5254
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, bool)>(sow::Address(sow::ids::AISpawnerAmbientSet::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, bool)>(at)(this, bEnabled);
     }
     // Lua AISpawnerAmbientSet:SetInstanceCooldownTime; Steam 0x1ac0cbc, Gog 0x1ae1bd4
     SOW_UNPROVEN_RESULT void SetInstanceCooldownTime(float fInstanceCooldownTime) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, float)>(sow::Address(sow::ids::AISpawnerAmbientSet::SetInstanceCooldownTime))(this, fInstanceCooldownTime);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::SetInstanceCooldownTime);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::SetInstanceCooldownTime);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, float)>(at)(this, fInstanceCooldownTime);
     }
     // Lua AISpawnerAmbientSet:SetRestockThreshold; Steam 0x1ac0d3c, Gog 0x1ae1c54
     SOW_UNPROVEN_RESULT void SetRestockThreshold(int32 nArg1, int32 nArg2) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, int32)>(sow::Address(sow::ids::AISpawnerAmbientSet::SetRestockThreshold))(this, nArg1, nArg2);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::SetRestockThreshold);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::SetRestockThreshold);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, int32)>(at)(this, nArg1, nArg2);
     }
     // Lua AISpawnerAmbientSet:SetRestockWaitTime; Steam 0x1ac0d58, Gog 0x1ae1c70
     SOW_UNPROVEN_RESULT void SetRestockWaitTime(int32 nArg1, float fArg2) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, float)>(sow::Address(sow::ids::AISpawnerAmbientSet::SetRestockWaitTime))(this, nArg1, fArg2);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::SetRestockWaitTime);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::SetRestockWaitTime);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, float)>(at)(this, nArg1, fArg2);
     }
     // Lua AISpawnerAmbientSet:SetSpawnGroup; Steam 0x1ac0d98, Gog 0x1ae1cb0
     SOW_UNPROVEN_RESULT void SetSpawnGroup(int32 nArg1, GameBase* pArg2) {
-        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, GameBase*)>(sow::Address(sow::ids::AISpawnerAmbientSet::SetSpawnGroup))(this, nArg1, pArg2);
+        void* at = sow::Address(sow::ids::AISpawnerAmbientSet::SetSpawnGroup);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::AISpawnerAmbientSet::SetSpawnGroup);
+        }
+        return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, GameBase*)>(at)(this, nArg1, pArg2);
     }
 
     // +0x130 ptr/r:i64: Lua AISpawnerAmbientSet:GetAIToSpawn, AISpawnerAmbientSet:GetEnableReplenish, AISpawnerAmbientSet:GetEnableRestock, AISpawnerAmbientSet:GetRestockThreshold (+11 more)

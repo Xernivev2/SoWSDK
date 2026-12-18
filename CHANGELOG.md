@@ -22,6 +22,12 @@ virtual function is a breaking change.
   744; `void` and marked where the return type is unproven; the 7 unproven stay comments): the
   README's example calls `npc->HasScriptTag("Boss")`. Tests compile and run `Init` against made-up
   PE headers and read the compiled lookup and call. 23 new mutants for items 2.1 to 2.4: 591 in all.
+- Correction to the typed calls (found by a code review): a declared method's call went through
+  its address unchecked, so before a successful `sow::Init`, or on an unknown build, it jumped to
+  address 0. Each call now checks its address and, where it is null, calls `sow::OnUnavailable(id)`
+  (set by the mod, to log the ID or throw) and stops the process. A method is declared only where
+  every known build has its address (all 737 do now). A compiled and run test calls a method before
+  `Init` and catches its ID. 4 new mutants: 595 in all.
 
 ## 0.2.0 (2026-12-18)
 

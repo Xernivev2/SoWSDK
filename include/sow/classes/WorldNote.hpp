@@ -32,19 +32,35 @@ public:
     // type is unproven is declared void, marked; calling it warns:
     // Lua WorldNote:ClearTargetObject; Steam 0x1c302b0, Gog 0x1c4b2e0
     SOW_UNPROVEN_RESULT void ClearTargetObject() {
-        return reinterpret_cast<void (*)(WorldNote*)>(sow::Address(sow::ids::WorldNote::ClearTargetObject))(this);
+        void* at = sow::Address(sow::ids::WorldNote::ClearTargetObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldNote::ClearTargetObject);
+        }
+        return reinterpret_cast<void (*)(WorldNote*)>(at)(this);
     }
     // Lua WorldNote:SetEnabled; Steam 0x795e44, Gog 0x7929c8
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
-        return reinterpret_cast<void (*)(WorldNote*, bool)>(sow::Address(sow::ids::WorldNote::SetEnabled))(this, bEnabled);
+        void* at = sow::Address(sow::ids::WorldNote::SetEnabled);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldNote::SetEnabled);
+        }
+        return reinterpret_cast<void (*)(WorldNote*, bool)>(at)(this, bEnabled);
     }
     // Lua WorldNote:SetTargetObject; Steam 0x1c304dc, Gog 0x1c4b50c
     SOW_UNPROVEN_RESULT void SetTargetObject(GameBase* pTargetObject) {
-        return reinterpret_cast<void (*)(WorldNote*, GameBase*)>(sow::Address(sow::ids::WorldNote::SetTargetObject))(this, pTargetObject);
+        void* at = sow::Address(sow::ids::WorldNote::SetTargetObject);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldNote::SetTargetObject);
+        }
+        return reinterpret_cast<void (*)(WorldNote*, GameBase*)>(at)(this, pTargetObject);
     }
     // Lua WorldNote:SetText; Steam 0x1c3061c, Gog 0x1c4b64c
     SOW_UNPROVEN_RESULT void SetText(const char* pszText) {
-        return reinterpret_cast<void (*)(WorldNote*, const char*)>(sow::Address(sow::ids::WorldNote::SetText))(this, pszText);
+        void* at = sow::Address(sow::ids::WorldNote::SetText);
+        if (at == nullptr) {
+            sow::detail::Unavailable(sow::ids::WorldNote::SetText);
+        }
+        return reinterpret_cast<void (*)(WorldNote*, const char*)>(at)(this, pszText);
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
