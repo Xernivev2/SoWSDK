@@ -819,7 +819,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   and a "Name a virtual function" issue form say how to add one. The item is blocked on names
   people confirm in game; each one that comes in is checked and declared on the next generation.
 
-### 1.7 The non-virtual methods and functions Lua reaches (IN PROGRESS: step 1 done)
+### 1.7 The non-virtual methods and functions Lua reaches (IN PROGRESS: steps 1 and 2 done)
 
 - **Goal:** each implementation a Lua handler reaches by a direct call gets the method's name and
   a proven signature, so a mod can call `GameBase::HasScriptTag(const char*)` as it can call the
@@ -869,11 +869,30 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   to read all three (GameBase::HasScriptTag among them); 419 of the 720 now read nothing beyond
   self and their arguments on their own code alone (179 before), and the rest hand registers on to
   calls through pointers, which the call-site rule settles.
-- **Next:** the return types nothing uses: from the function's own code and its other call sites
-  in the exe (callsites.py), as 1.4 types a used one; the 123 handlers that split their arguments
-  over several calls and the 17 that take their result elsewhere, where each argument's call is
-  the one it reaches; the 488 static script functions on their globals' classes or as free
-  functions.
+- **Step 2, done 2026-12-17: results nothing uses, and discarded arguments.** A result the
+  handler leaves unused takes the type the function's other call sites in the exe prove, with
+  what the function returns (1.4's other side, `returns.unused_result`), read in the register its
+  code returns in, else rax and xmm0 both; with none, the reason says why. A Lua argument the
+  handler discards unread need not reach the function. Measured on both builds: 726 functions
+  (6 more), 211 proven, 509 with an unproven return type, 6 unproven; the other call sites type
+  one (CClientCinematicModel::AttachCinemaArmor, a bool by its 9 sites), and none of the call
+  sites reads the result of 435 on Steam (436 on GOG: Steam's 0x49FB80 also calls
+  CCharacter::Die, in a loop GOG's code lacks). Reading the call sites needed one correction
+  (`callsites._reached`): a site straight decoding from its function's start does not reach is
+  confirmed where control flow does. Straight decoding misses a site in a cold part chained to
+  its function, past every function between, and one after junk bytes a jump skips in the Steam
+  exe's protected code (a call to Camera::SetEnabled at 0x6F5FB8E): 39 more sites of these
+  functions on GOG, 47 on Steam. How many call sites a function has still differs between the
+  builds for 6 of the 726 (Steam's protected code copies some callers), so a reason's count is
+  not compared; the type it proves is.
+- **Next:** the 134 handlers steps 1 and 2 refuse, measured: 112 are the classes' `Cast`
+  functions (a static test of the object passed, no method of the class: to be reported as
+  such); 18 push a list the function fills in a frame area the handler gives it the address of
+  (an out-parameter: the walk's value for that area needs its offset, to tie the push to the
+  call that filled it; the function then takes a pointer to the list); 4 hand a Lua argument to
+  another call (Faction:SetPlayerBodyguard, QuestSystem:StartAmbientQuest,
+  System:FortDefenseEliminateFactionMember, System:SetCinematicReference). Then the 488 static
+  script functions on their globals' classes or as free functions.
 
 **Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
 reason in `data/<build>/derived.md`, and the README status table says how many were proven. Both

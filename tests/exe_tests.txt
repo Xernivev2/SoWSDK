@@ -117,6 +117,7 @@ steam-1.21    tests/test_signatures.py::test_what_each_slot_function_reads
 steam-1.21    tests/test_signatures.py::test_what_the_slot_functions_return
 steam-1.21    tests/test_signatures.py::test_the_slot_returns_of_the_steam_exe
 steam-1.21    tests/test_functions.py::test_functions_of_the_steam_exe
+steam-1.21    tests/test_functions.py::test_unused_results_of_the_steam_exe
 steam-1.21    tests/test_functions.py::test_every_steam_function_starts_one
 gog-1.21      tests/test_functions.py::test_every_gog_function_starts_one
 steam-1.21    tests/test_inheritance.py::test_the_abstract_tables_of_the_steam_exe

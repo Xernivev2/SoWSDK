@@ -361,6 +361,18 @@ Checks and tooling:
   changes), and two calls no longer count as passed arguments: an empty variadic log stub
   (`0x1A9FBB4`, FortAssaultMgr:ActivateJobGroup) and ParticleSurface:Cast's `0xF76BC0`, which never
   reads r8. 32 new mutants: 548 in all.
+- Item 1.7, step 2: a result the handler leaves unused takes the type the function's other call
+  sites in the exe prove (1.4's other side): CClientCinematicModel::AttachCinemaArmor returns a
+  bool, by its 9 call sites. For the rest the reason says what the call sites show: none of them
+  reads the result of 435 functions on Steam (436 on GOG). A Lua argument the handler discards need
+  not reach the function: 726 functions on each build (6 more), 211 proven, 509 with an unproven
+  return type, 6 unproven, 134 handlers refused (112 classes' Cast functions, 18 that push a list
+  the function fills, 4 others).
+- Correction to the call-site reader (`sdkgen/callsites.py`): a call site straight decoding from
+  its function's start does not reach is confirmed where control flow does. Straight decoding
+  missed sites in cold parts chained to their function, and after junk bytes a jump skips in the
+  Steam exe's protected code (a call to Camera::SetEnabled at `0x6F5FB8E`): 39 more call sites of
+  the 726 functions on GOG, 47 on Steam. 12 new mutants: 560 in all.
 
 ## 0.1.0 (2026-12-14)
 

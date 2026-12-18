@@ -9,6 +9,7 @@ import types
 from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.callsites import CallSites
+from sdkgen.flowgraph import FlowGraph
 
 BASE = 0x140000000
 MD = Cs(CS_ARCH_X86, CS_MODE_64)
@@ -19,6 +20,8 @@ SIGNED, ZEXT, STORED, DEREF, MOVED, RETURNED, KILLED, MIDDLE, PARAM = (0x1100, 0
                                                                        0x1600, 0x1700, 0x1800, 0x1900)
 VALUE, AT, AGAIN, SIGN, ZERO, UNS, LEA, INDEX = 0x1A00, 0x1B00, 0x1C00, 0x1D00, 0x1E00, 0x1F00, 0x2000, 0x2100
 G1, G2, G3 = 0x2200, 0x2300, 0x2400                 # G's callers
+COLDER = 0x2500                                     # its call to F in a part a jump reaches past junk
+COLD = COLDER + 0xB
 
 
 def call(at, f=F):
@@ -65,9 +68,14 @@ FUNCS = {
     LEA: call(LEA) + H("8d0c40" "31c0" "c3"),
     # call F; mov ecx, [rdx + rax*4]; xor eax, eax; ret: an index
     INDEX: call(INDEX) + H("8b0c82" "31c0" "c3"),
+    # test ecx, ecx; jne COLD; ret; then junk (48 b8: mov rax, imm64 swallows what follows when
+    # decoded straight on); COLD: call F; ret
+    COLDER: H("85c9" "0f85") + (COLD - (COLDER + 8)).to_bytes(4, "little", signed=True) + H("c3" "48b8")
+    + call(COLD) + H("c3"),
 }
 ENDS = {F: 1, G: 1, G1: 0xB, G2: 6, G3: 0xE, SIGNED: 0xA, ZEXT: 0x12, STORED: 0xB, DEREF: 0xB, MOVED: 0x10, RETURNED: 6, KILLED: 8, MIDDLE: 6,
-        PARAM: 7, VALUE: 0xB, AT: 0xD, AGAIN: 0xE, SIGN: 0xB, ZERO: 0xC, UNS: 0xC, LEA: 0xB, INDEX: 0xB}
+        PARAM: 7, VALUE: 0xB, AT: 0xD, AGAIN: 0xE, SIGN: 0xB, ZERO: 0xC, UNS: 0xC, LEA: 0xB, INDEX: 0xB,
+        COLDER: 0x11}
 
 
 def _sites():
@@ -75,6 +83,8 @@ def _sites():
     for at, code in FUNCS.items():
         for i in MD.disasm(code, BASE + at):
             ins[i.address - BASE] = i
+    for i in MD.disasm(FUNCS[COLDER][COLD - COLDER:], BASE + COLD):       # what a jump to COLD decodes
+        ins[i.address - BASE] = i
 
     def block(start):
         out, a = [], start
@@ -90,7 +100,7 @@ def _sites():
         f = max((f for f in FUNCS if f <= rva), default=None)
         return (f, f + ENDS[f]) if f is not None and rva < f + ENDS[f] else None
     sites = {F: [SIGNED, ZEXT, STORED, DEREF, MOVED, MOVED + 8, RETURNED, KILLED, MIDDLE + 1, VALUE, AT, AGAIN, SIGN,
-                 ZERO, UNS, LEA, INDEX], G: [G1, G2, G3]}
+                 ZERO, UNS, LEA, INDEX, COLD], G: [G1, G2, G3]}
     image = bytearray(max(FUNCS) + 0x100)
     for at, code in FUNCS.items():
         image[at:at + len(code)] = code
@@ -99,7 +109,8 @@ def _sites():
         return bytes(image[rva:rva + n])
     pe = types.SimpleNamespace(image_base=BASE, function_of=function_of, read=read)
     reader = types.SimpleNamespace(_block=block, pe=pe, sites=sites, md=MD)
-    fg = types.SimpleNamespace(primary=lambda a: function_of(a)[0], local=lambda t, p: False)
+    fg = types.SimpleNamespace(primary=lambda a: function_of(a)[0], local=lambda t, p: False, base=BASE)
+    fg.successors = types.MethodType(FlowGraph.successors, fg)
     return CallSites(reader, fg), ins
 
 
@@ -115,12 +126,15 @@ def test_the_hand_assembled_code():
     assert [text[a] for a in (ZERO + 5, UNS + 5, UNS + 8, LEA + 5, INDEX + 5)] == \
         ["cmp eax, 0", "cmp eax, 5", f"jb {BASE + UNS + 0xB:#x}", "lea ecx, [rax + rax*2]",
          "mov ecx, dword ptr [rdx + rax*4]"]
+    straight = {i.address - BASE: i.mnemonic for i in MD.disasm(FUNCS[COLDER] + bytes(8), BASE + COLDER)}
+    assert COLD not in straight and straight[COLDER + 9] == "movabs" and text[COLD] == f"call {BASE + F:#x}"
 
 
 def test_the_sites_of_a_call():
     cs, _ins = _sites()
     assert cs.sites(F) == [SIGNED, ZEXT, STORED, DEREF, MOVED, MOVED + 8, RETURNED, KILLED, VALUE, AT, AGAIN,
-                           SIGN, ZERO, UNS, LEA, INDEX]                                     # not MIDDLE + 1
+                           SIGN, ZERO, UNS, LEA, INDEX, COLD]                               # not MIDDLE + 1
+    # COLD: straight decoding from COLDER's start reads `mov rax, imm64` over it; the jne reaches it
 
 
 def test_what_each_caller_does_with_it():

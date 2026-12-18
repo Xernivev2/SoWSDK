@@ -627,6 +627,24 @@ def test_the_other_side_of_a_call():
     assert got["c_type"] is None and side.asked == []
 
 
+def test_a_result_its_caller_does_not_use():
+    """returns.unused_result (roadmap 1.7): a result the handler ignores takes the type its other
+    call sites' uses prove (a compare branched on signed: an int32), with what the function
+    returns where they read one byte (only 0 and 1: a bool); a site reading it wider than the
+    byte proves no bool, and nothing to go on proves nothing."""
+    t = ("call", "0x10")
+    assert returns.unused_result(t, "rax", Side([("compared signed", 4, (), None)], 3, widest=4)) == \
+        ("int32", "its uses at its 3 call sites in the exe")
+    truth = [("rax", "truth", 1)]
+    assert returns.unused_result(t, "rax", Side([("condition", 1, (), None)], 2, truth, widest=1)) == \
+        ("bool", "its uses at its 2 call sites in the exe, and it returns only 0 and 1")
+    assert returns.unused_result(t, "rax", Side([("passed", 1, (), None)], 2, truth, widest=1)) == \
+        ("bool", "its 2 call sites in the exe read 1 byte of it, and it returns only 0 and 1")
+    assert returns.unused_result(t, "rax", Side([], 4, truth)) == (None, "none of its 4 call sites in the exe reads it")
+    assert returns.unused_result(t, "rax", Side([("condition", 1, (), None)], 2, [("rax", "const:2", 1)], widest=1)) \
+        == (None, "its uses at its 2 call sites in the exe prove no type")                # 2 is no bool
+
+
 def test_each_callee_is_read_once():
     """arguments.CallerAndCallee: a callee's other call sites and its returns, each read once; the
     values only when known on every path (all the callee returns)."""

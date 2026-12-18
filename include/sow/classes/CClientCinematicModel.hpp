@@ -33,7 +33,7 @@ public:
     // a call goes through the running build's address of it, which the address library (roadmap 2) will
     // give, so they are not declared yet:
     //   void ApplySeverAction(void* pArg1, bool bArg2); (return type unproven)  Lua CClientCinematicModel:ApplySeverAction; Steam 0x1d63cc8, Gog 0x1d7d848
-    //   void AttachCinemaArmor(void* pCinemaArmor); (return type unproven)  Lua CClientCinematicModel:AttachCinemaArmor; Steam 0x1d63da4, Gog 0x1d7d924
+    //   bool AttachCinemaArmor(void* pCinemaArmor);  Lua CClientCinematicModel:AttachCinemaArmor; Steam 0x1d63da4, Gog 0x1d7d924
     //   void AttachCinemaWeapon(void* pCinemaWeapon); (return type unproven)  Lua CClientCinematicModel:AttachCinemaWeapon; Steam 0x1d63dd0, Gog 0x1d7d950
     //   void DetachCinemaWeapons(); (return type unproven)  Lua CClientCinematicModel:DetachCinemaWeapons; Steam 0x1d648d8, Gog 0x1d7e458
     //   void StartCinemaEffectOnCharacter(void* pArg1); (return type unproven)  Lua CClientCinematicModel:StartCinemaEffectOnCharacter; Steam 0x1d685a4, Gog 0x1d82124

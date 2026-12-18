@@ -131,16 +131,34 @@ None yet: names come in with their proof.
 | WorldModel | 0x23 | `bool AttachObject(GameBase* pObject)` | proven | result: its uses | - |
 | WorldModel | 0x24 | `void DetachObject(GameBase* pObject)` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
 
-## Non-virtual methods Lua reaches (720: 210 proven, 505 with proven parameters and an unproven return type, 5 unproven)
+## Non-virtual methods Lua reaches (726: 211 proven, 509 with proven parameters and an unproven return type, 6 unproven)
 
 Each class's header lists its own, with the Lua method that proves each and its address on each build (roadmap 1.7). Reasons, by how many functions give each:
 
-- 505: nothing uses its result, and its code may return one
+- 382: nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it
+- 31: nothing uses its result, and its code may return one; its uses at its 2 call sites in the exe prove no type
+- 27: nothing uses its result, and its code may return one; none of its 2 call sites in the exe reads it
+- 16: nothing uses its result, and its code may return one; its uses at its 3 call sites in the exe prove no type
+- 11: nothing uses its result, and its code may return one; its uses at its 4 call sites in the exe prove no type
+- 11: nothing uses its result, and its code may return one; none of its 3 call sites in the exe reads it
+- 7: nothing uses its result, and its code may return one; its uses at its 5 call sites in the exe prove no type
+- 5: nothing uses its result, and its code may return one; none of its 4 call sites in the exe reads it
+- 5: nothing uses its result, and its code may return one; none of its 5 call sites in the exe reads it
 - 4: argument 3 (int32) is passed 1 bytes wide
 - 3: argument 2 (int32) is passed 1 bytes wide
+- 3: nothing uses its result, and its code may return one; its uses at its 8 call sites in the exe prove no type
+- 3: nothing uses its result, and its code may return one; none of its 6 call sites in the exe reads it
+- 2: nothing uses its result, and its code may return one; its uses at its 7 call sites in the exe prove no type
 - 1: argument 4 (int32) is passed 1 bytes wide
+- 1: nothing uses its result, and its code may return one; its uses at its 13 call sites in the exe prove no type
+- 1: nothing uses its result, and its code may return one; its uses at its 18 call sites in the exe prove no type
+- 1: nothing uses its result, and its code may return one; its uses at its 6 call sites in the exe prove no type
+- 1: nothing uses its result, and its code may return one; its uses at its 9 call sites in the exe prove no type
+- 1: nothing uses its result, and its code may return one; none of its 8 call sites in the exe reads it
+- 1: nothing uses its result, and its code may return one; none of its 9 call sites in the exe reads it
+- 1: the parameters it is passed leave a position out
 
-Handlers that name no function, and names refused (140):
+Handlers that name no function, and names refused (134):
 
 - AINavMeshObstacle:Cast: Lua argument 1 goes elsewhere
 - AINodeAbstract:Cast: Lua argument 1 goes elsewhere
@@ -186,15 +204,11 @@ Handlers that name no function, and names refused (140):
 - AtmosphereController:Cast: Lua argument 1 goes elsewhere
 - AtmosphereVolume:Cast: Lua argument 1 goes elsewhere
 - AvianMarker:Cast: Lua argument 1 goes elsewhere
-- CCharacter:AddInventoryItem: Lua argument 3 goes elsewhere
 - CCharacter:Cast: Lua argument 1 goes elsewhere
-- CCharacter:GetAIWithinDistance: Lua argument 4 goes elsewhere
-- CCharacter:SetWeaponModeActive: Lua argument 3 goes elsewhere
-- CCharacter:StartScriptedInterrogation: Lua argument 3 goes elsewhere
+- CCharacter:GetAIWithinDistance: no result of it is pushed
 - CClientCinematicModel:Cast: Lua argument 1 goes elsewhere
 - CClientKeyframer:Cast: Lua argument 1 goes elsewhere
 - CPlayerObj:Cast: Lua argument 1 goes elsewhere
-- CPlayerObj:StartPresentation: Lua argument 4 goes elsewhere
 - Camera:Cast: Lua argument 1 goes elsewhere
 - CameraPoint:Cast: Lua argument 1 goes elsewhere
 - CharacterProp:Cast: Lua argument 1 goes elsewhere
@@ -239,7 +253,6 @@ Handlers that name no function, and names refused (140):
 - MobController:Cast: Lua argument 1 goes elsewhere
 - NPC:Cast: Lua argument 1 goes elsewhere
 - NPC:GetFollowers: no result of it is pushed
-- NPC:TeleportToNode: Lua argument 3 goes elsewhere
 - NavMarker:Cast: Lua argument 1 goes elsewhere
 - PhysicsImpulseDirectional:Cast: Lua argument 1 goes elsewhere
 - PhysicsImpulseRadial:Cast: Lua argument 1 goes elsewhere
@@ -257,7 +270,6 @@ Handlers that name no function, and names refused (140):
 - ScenarioOverrideVolume:GetSets: no result of it is pushed
 - ScenarioOverrideVolume:GetSetsFromCategory: no result of it is pushed
 - ScriptRelay:Cast: Lua argument 1 goes elsewhere
-- ScriptRelay:Trigger: Lua argument 2 goes elsewhere
 - ScriptTimer:Cast: Lua argument 1 goes elsewhere
 - SeeingStone:Cast: Lua argument 1 goes elsewhere
 - ShadowVolume:Cast: Lua argument 1 goes elsewhere

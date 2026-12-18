@@ -49,6 +49,7 @@ public:
     //   void SetProfileDataInteger(const char* pszArg1, int32 nArg2); (return type unproven)  Lua CPlayerObj:SetProfileDataInteger; Steam 0x19bfcc4, Gog 0x19e3a54
     //   void SetSpectatorInvisible(bool bSpectatorInvisible); (return type unproven)  Lua CPlayerObj:SetSpectatorInvisible; Steam 0x19bfd6c, Gog 0x19e3afc
     //   void StartAttackType(void* pArg1, GameBase* pArg2); (return type unproven)  Lua CPlayerObj:StartAttackType; Steam 0x19c0264, Gog 0x19e3ff4
+    //   void StartPresentation(void* pArg1, GameBase* pArg2); (return type unproven)  Lua CPlayerObj:StartPresentation; Steam 0x19c0458, Gog 0x19e41e8
 
     // +0x2D68 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation
     // +0x2D90 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation

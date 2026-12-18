@@ -29,6 +29,7 @@ public:
     // a call goes through the running build's address of it, which the address library (roadmap 2) will
     // give, so they are not declared yet:
     //   void SetLocked(bool bLocked); (return type unproven)  Lua ScriptRelay:SetLocked; Steam 0x1a55aac, Gog 0x1a77490
+    //   void Trigger(); (return type unproven)  Lua ScriptRelay:Trigger; Steam 0x115f7a0, Gog 0x11a5e48
 
     // +0x150 w:f64: Lua ScriptRelay:Trigger
     // +0x158 r:f64/w:f64: Lua ScriptRelay:Trigger

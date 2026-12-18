@@ -157,7 +157,11 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   all go to one function that receives every Lua argument (and whose result it pushes) names it
   `Class::Member`; the same call-site rule completes its signature (argflow records `live` at
   direct calls on self too). An address must start a `.pdata` function or a leaf no row holds:
-  470 and 250 of the 720, on both builds.
+  475 and 251 of the 726, on both builds. A result the handler leaves unused is typed by the
+  function's other call sites (`returns.unused_result`). A call site counts where straight
+  decoding or control flow from its function's start reaches it (`callsites._reached`: cold parts
+  chained far away, junk after jumps in the Steam exe's protected code); how many call sites a
+  function has can differ between the builds (Steam's protected code copies some callers).
 - What a function returns (`sdkgen/implreturns.py`, measured 2026-12-16): MSVC leaves no register
   write that nothing reads, so rax or xmm0 written and not read before `ret` is the value
   returned, and a function whose paths write neither returns nothing; a byte written into al over

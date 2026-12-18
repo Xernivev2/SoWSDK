@@ -22,7 +22,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from . import luahelpers as lh
 from .argflow import ArgFlow
 from .census import Census
-from .functions import functions_json, starts_function
+from .functions import functions_json, starts_function, unused_type
 from .methods import Methods, candidates_json, globals_json, tables_json
 from .registry import Registry, type_reads
 from . import returns
@@ -216,7 +216,8 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
     """The non-virtual methods Lua reaches, named and typed (roadmap 1.7: functions.py), each
     function's own code read for what it may read of its parameters (af.param_reads), what it
     returns (implreturns, a call through this's table reaching this_impls) and the C type it uses
-    each parameter register as (own_param_types)."""
+    each parameter register as (own_param_types); a result its handler does not use, typed by its
+    other call sites in the exe (returns.unused_result)."""
     selfs = {f"{b.cls}:{b.member}": b.self_class for b in raw_bindings}
     own = Returns(af.r, af.fg, this_impls(classes), block=extra.rets._block)
 
@@ -229,7 +230,11 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
 
     def start(f: int) -> Optional[str]:
         return starts_function(f, af.r.pe.function_of, af.r._block, af.base)
-    return functions_json(rows, selfs, reads, own.of, uses, start)
+
+    def unused(f: int) -> Tuple[Optional[str], Optional[str]]:
+        return unused_type({r for r, _k, _w in own.of(f)["values"]},
+                           lambda reg: returns.unused_result(("call", f"{f:#x}"), reg, extra))
+    return functions_json(rows, selfs, reads, own.of, uses, start, unused)
 
 
 def own_param_types(extra: "CallerAndCallee", f: int) -> Dict[str, Optional[str]]:

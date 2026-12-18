@@ -5,8 +5,9 @@
 import collections
 import json
 import os
+import re
 
-from sdkgen.functions import functions_json, proposal, signature
+from sdkgen.functions import functions_json, proposal, signature, unused_type
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -38,6 +39,10 @@ def test_a_handler_names_the_one_function_it_calls_on_self():
     assert why is None and (p["function"], p["class"], p["method"]) == ("0x10", "Obj", "HasTag")
     assert proposal(HAS_TAG, None) == (None, None)                                  # no self: not this rule
     assert proposal(row("Obj", "Inline", args={}), "Obj") == (None, None)          # nothing called: inlined
+    # a Lua argument the handler discards unread reaches nothing (NPC:TeleportToNode's second)
+    drops = row("Obj", "Teleport", calls=[TAG], args={2: "flows", 3: "discarded"})
+    p, why = proposal(drops, "Obj")
+    assert why is None and sorted(p["params"]) == [2]
 
 
 def test_what_names_no_function():
@@ -81,6 +86,44 @@ def test_the_signature_of_a_function():
     assert (signature(s, ["rcx"], {"kind": "void"})["ret"], signature(s, ["rcx"], {"kind": "void"})["status"]) == \
         ("void", "proven")
     assert signature(s, ["rcx"], {"kind": "value"})["status"] == "result"
+    # nothing uses it here: its other call sites type it (returns.unused_result)
+    got = signature(s, ["rcx"], {"kind": "value"}, None, ("int32", "its uses at its 3 call sites in the exe"))
+    assert (got["ret"], got["status"], got["ret_proof"]) == ("int32", "proven", "its uses at its 3 call sites in the exe")
+    # where the handler uses the result, its use decides, not the other sites
+    p, _ = proposal(HAS_TAG, "Obj")
+    assert signature(p, ["rcx", "rdx"], None, None, ("int32", "x"))["ret"] == "bool"
+    asked = []
+    got = functions_json([row("Obj", "Stop", calls=[("0x30", "self", [])], args={})], {"Obj:Stop": "Obj"},
+                         lambda f: ["rcx"], lambda f: {"kind": "value"},
+                         unused=lambda f: asked.append(f) or ("int32", "its uses at its 3 call sites in the exe"))
+    assert (got["functions"][0]["ret"], asked) == ("int32", [0x30])
+    asked.clear()
+    functions_json([HAS_TAG], {"Obj:HasTag": "Obj"}, lambda f: ["rcx", "rdx"], lambda f: None,
+                   unused=lambda f: asked.append(f) or (None, None))
+    assert asked == []                                                       # its result is used
+    why = signature(s, ["rcx"], {"kind": "value"}, None, (None, "none of its 4 call sites in the exe reads it"))
+    assert why["reasons"] == ["nothing uses its result, and its code may return one; none of its 4 call sites "
+                              "in the exe reads it"]
+
+
+def test_the_register_a_result_is_read_in():
+    """functions.unused_type: the call sites are read in the one register the function's code
+    returns in, else in rax and xmm0 both; a type read in one is the result's, two are none."""
+    def reader(types):
+        asked = []
+        def read(reg):
+            asked.append(reg)
+            return (types[reg], f"its uses at its 2 call sites in the exe") if types.get(reg) else \
+                (None, f"none of its 2 call sites in the exe reads it ({reg})")
+        return read, asked
+    read, asked = reader({"xmm0": "float"})
+    assert (unused_type({"xmm0"}, read), asked) == (("float", "its uses at its 2 call sites in the exe"), ["xmm0"])
+    read, asked = reader({"xmm0": "float"})
+    assert (unused_type(set(), read), asked) == (("float", "its uses at its 2 call sites in the exe"), ["rax", "xmm0"])
+    read, asked = reader({})
+    assert unused_type({"rax", "xmm0"}, read) == (None, "none of its 2 call sites in the exe reads it (rax)")
+    read, asked = reader({"rax": "int32", "xmm0": "float"})
+    assert unused_type(set(), read) == (None, "its call sites read it as float and as int32")
 
 
 def test_a_location_the_function_reads_is_typed_by_its_code():
@@ -152,21 +195,31 @@ def _data_functions(build):
 
 
 def test_the_data_names_and_types_the_functions():
-    """arguments.json's functions, measured 2026-12-17: 720 named on both builds, alike in name,
-    signature and status; 140 handlers refused (121 hand a Lua argument to another call, 2 two
-    arguments, 17 push no result of the one call). The 9 locations the handlers' calls also leave
-    written are read and typed by the functions' own code (8 bools, 1 pointer); the 5 unproven
-    pass an int32 Lua argument one byte wide; the 505 with an unproven return type are the
-    functions whose result nothing uses and whose code may return one."""
+    """arguments.json's functions, measured 2026-12-17: 726 named on both builds, alike in name,
+    signature and status; 134 handlers refused (112 classes' Cast functions, which test the object
+    they are given, 18 that push a list the function fills, 4 that hand a Lua argument to another
+    call). The 9
+    locations the handlers' calls also leave written are read and typed by the functions' own code
+    (8 bools, 1 pointer); 6 are unproven (5 pass an int32 Lua argument one byte wide). Of the 509
+    whose result nothing uses, the other call sites in the exe type one (AttachCinemaArmor: a bool
+    by its 9 sites); at 435 on Steam (436 on GOG) none of them reads it."""
     steam, gog = _data_functions("steam-1.21"), _data_functions("gog-1.21")
     for got in (steam, gog):
         st = collections.Counter(f["status"] for f in got["functions"])
         assert (len(got["functions"]), st["proven"], st["result"], st["unproven"], len(got["refused"])) == \
-            (720, 210, 505, 5, 140)
+            (726, 211, 509, 6, 134)
         assert sum(1 for f in got["functions"] if f["proofs"]) == 9
+        assert [f["name"] for f in got["functions"] if (f["ret_proof"] or "").endswith("call sites in the exe")] == \
+            ["CClientCinematicModel::AttachCinemaArmor"]
+    unread = [sum(1 for f in got["functions"] for w in f["reasons"] if "none of its" in w) for got in (steam, gog)]
+    assert unread == [435, 436]
     def neutral(got):
-        return {f["name"]: (f["ret"], [tuple(p) for p in f["params"]], f["status"], f["reasons"], f["proofs"])
-                for f in got["functions"]}
+        # what the call sites in the exe show differs between the builds, not what it proves: the
+        # Steam exe's protected code copies some callers (Quest::GetIsActive has 25 call sites on
+        # Steam, 21 on GOG), and Steam's 0x49FB80 calls CCharacter::Die in a loop GOG's code lacks
+        return {f["name"]: (f["ret"], [tuple(p) for p in f["params"]], f["status"],
+                            [re.sub(r"; (none of|its uses at) its \d+ call sites.*", "", w) for w in f["reasons"]],
+                            f["proofs"]) for f in got["functions"]}
     assert neutral(steam) == neutral(gog)
     assert [x.split(": ", 1)[1] for x in steam["refused"]] == [x.split(": ", 1)[1] for x in gog["refused"]]
     by = {b: {f["name"]: f for f in got["functions"]} for b, got in (("steam", steam), ("gog", gog))}
@@ -193,11 +246,29 @@ def test_functions_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
     assert got == {"functions": [{
         "name": "AISpawnerAmbientSet::ForceScenarioShutdown", "class": "AISpawnerAmbientSet",
         "method": "ForceScenarioShutdown", "function": "0x5eb3fc", "ret": None, "params": [("bool", "bArg1")],
-        "status": "result", "reasons": ["nothing uses its result, and its code may return one"], "ret_proof": None,
+        "status": "result", "ret_proof": None,
+        "reasons": ["nothing uses its result, and its code may return one; its uses at its 5 call sites in the exe "
+                    "prove no type"],
         "proofs": ["parameter 1 (rdx, the constant 0): its code uses it as bool"], "evidence": [names[1]]}, {
         "name": "GameBase::HasScriptTag", "class": "GameBase", "method": "HasScriptTag", "function": "0x50035c",
         "ret": "bool", "params": [("const char*", "pszScriptTag")], "status": "proven", "reasons": [],
         "ret_proof": "its use by the Lua method", "proofs": [], "evidence": [names[0]]}], "refused": []}
+
+
+def test_unused_results_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
+    """A result the handler leaves unused (step 2, measured 2026-12-17): CClientCinematicModel:
+    AttachCinemaArmor's 0x1D63DA4 is a bool by its uses at its 9 call sites in the exe (each tests
+    al); none of the one call site of AINodeAttackFixedTarget:AddTarget's 0x1ACF128 reads it."""
+    from conftest import argflow_classes
+    from sdkgen.arguments import read_functions
+    names = ["CClientCinematicModel:AttachCinemaArmor", "AINodeAttackFixedTarget:AddTarget"]
+    got = read_functions(steam_flow.af, [steam_flow.by[n] for n in names], [steam_flow.flow(n) for n in names],
+                         argflow_classes(steam_table, steam_vtables), steam_flow.side)
+    assert [(f["name"], f["function"], f["ret"], f["status"], f["ret_proof"], f["reasons"]) for f in got["functions"]] == [
+        ("AINodeAttackFixedTarget::AddTarget", "0x1acf128", None, "result", None,
+         ["nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it"]),
+        ("CClientCinematicModel::AttachCinemaArmor", "0x1d63da4", "bool", "proven",
+         "its uses at its 9 call sites in the exe", [])]
 
 
 def _starts_in_data(build, table):
@@ -214,11 +285,11 @@ def _starts_in_data(build, table):
 
 
 def test_every_steam_function_starts_one(steam_table):
-    """Each address the data gives starts a function (item 2.1's check): 470 a .pdata row's
-    primary entry, 250 leaves no row holds (they call nothing and move no stack)."""
-    assert _starts_in_data("steam-1.21", steam_table) == (720, 250, [])
+    """Each address the data gives starts a function (item 2.1's check): 475 a .pdata row's
+    primary entry, 251 leaves no row holds (they call nothing and move no stack)."""
+    assert _starts_in_data("steam-1.21", steam_table) == (726, 251, [])
 
 
 def test_every_gog_function_starts_one(gog_table):
-    assert _starts_in_data("gog-1.21", gog_table) == (720, 250, [])
+    assert _starts_in_data("gog-1.21", gog_table) == (726, 251, [])
 

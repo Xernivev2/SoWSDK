@@ -145,6 +145,7 @@ public:
     //   void TalkPause(); (return type unproven)  Lua NPC:TalkPause; Steam 0x1a8dff8, Gog 0x1aaf790
     //   void TalkResume(); (return type unproven)  Lua NPC:TalkResume; Steam 0x1a8e018, Gog 0x1aaf7b0
     //   void TalkToPlayer(void* pArg1); (return type unproven)  Lua NPC:TalkToPlayer; Steam 0x1a8e038, Gog 0x1aaf7d0
+    //   void TeleportToNode(AINodeAbstract* pArg1); (return type unproven)  Lua NPC:TeleportToNode; Steam 0x1a8e064, Gog 0x1aaf7fc
     //   void TrackAimAt(GameBase* pArg1, const char* pszArg2); (return type unproven)  Lua NPC:TrackAimAt; Steam 0x1a8e0c0, Gog 0x1aaf858
     //   void TrackAimAtCamera(); (return type unproven)  Lua NPC:TrackAimAtCamera; Steam 0x1a8e100, Gog 0x1aaf898
     //   void TrackLookAt(GameBase* pArg1, const char* pszArg2); (return type unproven)  Lua NPC:TrackLookAt; Steam 0x1a8e14c, Gog 0x1aaf8e4

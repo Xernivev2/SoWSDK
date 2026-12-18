@@ -4,7 +4,7 @@ direct call, named after the method and typed as item 1.5 types the virtual ones
 
 RULE: a handler with a proven self (its cast's class) whose direct calls on self (argflow's flows
 with self in rcx) all go to one function F, which receives every Lua argument the method takes
-besides self, and whose Lua results, if it has any, include F's result (arguments.json's returns:
+besides self and those it discards unread, and whose Lua results, if it has any, include F's result (arguments.json's returns:
 F's result pushed), names F `Class::Member`: the cast's class and the method's name. A function two
 names reach, and a name two functions take, stay unnamed and are reported (`refused`).
 
@@ -13,12 +13,13 @@ this), with the C types their fetches give (signatures._param_type). The list is
 1.5's rule: a call follows the standard ABI, so a register or stack slot carries a parameter only
 if the call site wrote it since the last call that changes it (argflow's `live`, which a handler,
 whose one parameter is the Lua state, starts with every location in); each such location other
-than an argument must be one F's own code does not read (af.param_reads), and F's code matters only
-then; one it reads is a parameter of the C type F's own code uses it as (1.5's rule for an
-implementation: a width that type takes, and 0 or 1 for a bool's constant). The return type is the C type the handler's use of F's result proves (item 1.4), or void
-when nothing uses F's result and F's own code returns nothing (implreturns). Statuses as
-signatures.py's: proven; result (the parameters are proven, the return type is not); unproven,
-with the reasons.
+than an argument must be one F's own code does not read (af.param_reads), and F's code matters
+only then; one it reads is a parameter of the C type F's own code uses it as (1.5's rule for an
+implementation: a width that type takes, and 0 or 1 for a bool's constant). The return type is
+the C type the handler's use of F's result proves (item 1.4); where nothing uses it, void when F's
+own code returns nothing (implreturns), else the type F's other call sites in the exe prove, with
+what F returns (returns.unused_result: 1.4's other side). Statuses as signatures.py's: proven;
+result (the parameters are proven, the return type is not); unproven, with the reasons.
 """
 
 from __future__ import annotations
@@ -83,7 +84,8 @@ def proposal(r: Dict, self_class: Optional[str]) -> Tuple[Optional[Dict], Option
     if len(fns) > 1:
         return None, f"{name}: it calls {len(fns)} functions on self"
     fn = fns.pop()
-    args = {int(k) for k, v in r["args"].items() if v["status"] != "self"}
+    # every Lua argument the handler uses; one it discards (pops unread) reaches nothing
+    args = {int(k) for k, v in r["args"].items() if v["status"] not in ("self", "discarded")}
     passed: Dict[int, List[Dict]] = collections.defaultdict(list)
     live: List[Dict] = []                                # what else the call sites leave written
     for f in direct:
@@ -99,11 +101,14 @@ def proposal(r: Dict, self_class: Optional[str]) -> Tuple[Optional[Dict], Option
             "params": dict(passed), "live": live, "rets": rets}, None
 
 
-def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optional[Dict[str, str]] = None) -> Dict:
+def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optional[Dict[str, str]] = None,
+              unused: Tuple[Optional[str], Optional[str]] = (None, None)) -> Dict:
     """The signature of a proposal's function: `reads` what its code may read of its parameters
     (af.param_reads, None when it cannot be read), `own` what its code returns (implreturns),
     `uses` the C type its own code uses each parameter register as (callsites.param_uses, 1.4's
-    rules: a register it only hands on is not listed)."""
+    rules: a register it only hands on is not listed), `unused` the C type of a result the handler
+    does not use and its proof (returns.unused_result: the function's other call sites in the exe
+    and its own returns)."""
     uses = uses or {}
     reasons: List[str] = []
     proofs: List[str] = []
@@ -143,15 +148,32 @@ def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optiona
             ret, ret_proof = next(iter(ctypes)), "its use by the Lua method"
     elif own is not None and own.get("kind") == "void":
         ret, ret_proof = "void", "its code returns nothing"
+    elif unused[0] is not None:
+        ret, ret_proof = unused                         # its other call sites type it
     status = "unproven" if reasons else "result" if ret is None else "proven"
     if status == "result":
         reasons.append("its result is used, but no use proves its type" if p["rets"]
-                       else "nothing uses its result, and its code may return one")
+                       else "nothing uses its result, and its code may return one"
+                       + (f"; {unused[1]}" if unused[1] else ""))
     # a method's subject names its one parameter only when that is its Lua argument (SetSolid's
     # bSolid); a value the handler passes on its own (ClearFollow's flag) is an Arg
     names = [f"{prefix(t)}Arg{i + 1}" for i, t in enumerate(types)] if extra else param_names(p["method"], types)
     return {"ret": ret, "params": list(zip(types, names)), "status": status,
             "reasons": reasons, "ret_proof": ret_proof, "proofs": proofs}
+
+
+def unused_type(regs: set, read: Callable[[str], Tuple[Optional[str], Optional[str]]]) -> Tuple[Optional[str], Optional[str]]:
+    """The type a function's call sites read a result its handler leaves unused as, and its proof
+    (`read(reg)`: returns.unused_result for one register): in the one register its own code returns
+    in (`regs`, implreturns' values), else in rax and xmm0 both, since a caller reads only the
+    register the result is in. Two types are none; with none, why not, as the first register's
+    call sites give it."""
+    cands = sorted(regs) if regs in ({"rax"}, {"xmm0"}) else ["rax", "xmm0"]
+    got = [read(reg) for reg in cands]
+    typed = {t for t, _why in got if t is not None}
+    if len(typed) > 1:
+        return None, "its call sites read it as " + " and as ".join(sorted(typed))
+    return next((g for g in got if g[0] is not None), got[0])
 
 
 def typed_as(t: Optional[str], x: Dict) -> Optional[str]:
@@ -172,7 +194,8 @@ def typed_as(t: Optional[str], x: Dict) -> Optional[str]:
 def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
                    reads: Callable[[int], Optional[List]], own: Callable[[int], Optional[Dict]],
                    uses: Optional[Callable[[int], Dict[str, str]]] = None,
-                   start: Optional[Callable[[int], Optional[str]]] = None) -> Dict:
+                   start: Optional[Callable[[int], Optional[str]]] = None,
+                   unused: Optional[Callable[[int], Tuple[Optional[str], Optional[str]]]] = None) -> Dict:
     """{"functions": [...], "refused": [...]}: every function the rule names, with its signature,
     and every handler or name it does not take, with why."""
     props, refused = [], []
@@ -205,9 +228,10 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
             refused.append(f"{fn}: {why}")
             continue
         mine = uses(at) if uses and any(p["live"] for p in ps) else {}
-        sig = signature(ps[0], reads(at), own(at), mine)
+        side = unused(at) if unused and not any(p["rets"] for p in ps) else (None, None)
+        sig = signature(ps[0], reads(at), own(at), mine, side)
         if len(ps) > 1:                                  # every naming method passes the same
-            others = [signature(p, reads(at), own(at), mine) for p in ps[1:]]
+            others = [signature(p, reads(at), own(at), mine, side) for p in ps[1:]]
             if any((o["params"], o["ret"]) != (sig["params"], sig["ret"]) for o in others):
                 sig["status"], sig["reasons"] = "unproven", sig["reasons"] + ["its methods pass different parameters"]
         out.append({"name": f"{cls}::{method}", "class": cls, "method": method, "function": fn, **sig,

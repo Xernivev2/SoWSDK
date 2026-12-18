@@ -22,9 +22,9 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot (every slot the exe names); each receives every argument of its method; names confirmed in game come in through `facts/slots.json`, checked against the tables |
 | Virtual signatures | the 56 named slots: 16 proven whole, 40 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,068; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 436 tables read) |
 | Members named | 102: 98 by accessor methods (Get/Set/Is; 27 named only through a leaf method that touches the field and nothing else, 39 citing one), 4 hand-named with checked proofs; and 168 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there) |
-| Non-virtual methods named (item 1.7, in progress) | 720, each the one function a Lua method's handler calls on self with every Lua argument: 210 signatures proven whole, 505 with proven parameters (return type unproven: nothing uses the result), 5 with a Lua integer passed one byte wide; listed in each class's header with the proving Lua method and the Steam and GOG addresses, to be declared once the address library (roadmap 2) can call them |
+| Non-virtual methods named (item 1.7, in progress) | 726, each the one function a Lua method's handler calls on self with every Lua argument it uses: 211 signatures proven whole, 509 with proven parameters (return type unproven: nothing uses the result, and at 435 none of the function's call sites in the exe reads it), 6 unproven (5 a Lua integer passed one byte wide); listed in each class's header with the proving Lua method and the Steam and GOG addresses, to be declared once the address library (roadmap 2) can call them |
 | Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 436 engine classes' among them; which classes each of about 35,000 functions is a method of; 310 objects built in place inside engine classes' objects and 57 second tables (the tables their methods store there); as leads, 51 member pointers and 156 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
-| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 720 / 720 non-virtual methods' names and signatures, every member's and object's candidate classes |
+| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 726 / 726 non-virtual methods' names and signatures, every member's and object's candidate classes |
 
 Everything else is padding, with every offset that a script method touches listed beside it as a
 lead for the next name.
@@ -176,10 +176,10 @@ The plan for each is in [ROADMAP.md](ROADMAP.md).
 - Signatures: only the 56 named slots have them; 40 of them lack a proven return type: no binding
   uses the result, and their implementations' own code does not settle it (roadmap item 3.4 reads
   the objects their calls go through).
-- Non-virtual methods: 720 are named and typed, but not callable until the address library
-  (roadmap 2); 505 lack a proven return type (nothing uses the result), and 140 Lua methods that
-  split their arguments over several calls or push another result, and the 488 static script
-  functions, name none yet (roadmap 1.7's next steps).
+- Non-virtual methods: 726 are named and typed, but not callable until the address library
+  (roadmap 2); 509 lack a proven return type (nothing uses the result), and 18 Lua methods that
+  push a list the function fills, 4 that hand an argument to another call, and the 488 static
+  script functions name none yet (roadmap 1.7's next steps).
 - No constructor or destructor stores a table for 7 abstract classes (inlined into a child's, a
   store that nothing reads before the next one is dropped by the compiler), and one class,
   CinematicMaterialController, is built on a C++ base no ClassDef record names. Below them, 294

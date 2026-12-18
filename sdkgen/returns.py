@@ -169,6 +169,28 @@ def other_side(entry: Dict, target, reg: str, evidence: List[Tuple], read: Optio
             entry["proof"] = "its uses here, and the callee returns only 0 and 1"
 
 
+def unused_result(target, reg: str, extra) -> Tuple[Optional[str], Optional[str]]:
+    """The C type of a direct call's result its caller leaves unused (roadmap 1.7), and its proof:
+    other_side's rules with no use of the caller's own. The uses at the callee's other call sites
+    in the exe, read as wide as the widest reading site; else, where they read it one or four
+    bytes wide, the callee returning only 0 and 1 (a bool, an int32). With no type, why not."""
+    entry: Dict = {"c_type": None, "width": None}
+    other_side(entry, target, reg, [], None, extra)
+    seen, n_sites, wide = extra.sites(target, reg)
+    if entry["c_type"] is None:
+        if not seen:
+            return None, f"none of its {n_sites} call sites in the exe reads it"
+        return None, f"its uses at its {n_sites} call sites in the exe prove no type"
+    if entry["proof"].startswith("its uses here and at"):
+        proof = f"its uses at its {n_sites} call sites in the exe"
+        if entry["proof"].endswith("and the callee returns only 0 and 1"):
+            proof += ", and it returns only 0 and 1"
+    else:
+        proof = (f"its {n_sites} call sites in the exe read {wide} byte{'' if wide == 1 else 's'} of it, "
+                 "and it returns only 0 and 1")
+    return entry["c_type"], proof
+
+
 def returns_json(results: Optional[List[List[Dict]]], ret_uses: Dict, names: Dict[int, str],
                  fields: bool = False, extra=None, pushed: Optional[List[Dict]] = None) -> List[Dict]:
     """Every call whose result the handler uses (or, with `fields`, every member it reads and

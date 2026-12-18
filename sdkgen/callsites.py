@@ -4,7 +4,11 @@ sites in the exe (roadmap 1.4's and 1.5's limits on return types).
 
 THE SITES: every `call f` in the exe (the binding reader's index of direct calls), each confirmed
 an instruction of its function: decoded from the function's start (.pdata), an instruction
-begins at the site and calls f.
+begins at the site and calls f; or, where decoding straight on does not reach it, control flow
+from the function's start does (measured 2026-12-17: 39 more sites of the 726 functions item 1.7
+names on GOG, 47 on Steam). Straight decoding misses a site in a cold part chained to its
+function, which lies past every function between, and one after junk bytes a jump skips, as in
+the Steam exe's protected code (a call to Camera::SetEnabled at 0x6F5FB8E).
 
 AT A SITE the result is followed from rax (and, apart, from xmm0) after the call, through moves
 into other registers, until each register holding it is written again or its path ends (control
@@ -32,6 +36,7 @@ from .returns import WIDE, proves
 from .vtables import _norm, mnemonic
 
 MAX_INSNS = 400                     # instructions followed after one call, over its paths
+REACH_BLOCKS = 4000                 # blocks of a caller's control flow walked to find a site
 VOLATILE = frozenset({"rax", "rcx", "rdx", "r8", "r9", "r10", "r11",
                       "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5"})
 PARAMS = ("rcx", "rdx", "r8", "r9", "xmm0", "xmm1", "xmm2", "xmm3")
@@ -75,7 +80,29 @@ class CallSites:
                     self._confirmed[site] = addr - self.base == site and m == "call" \
                         and op.startswith("0x") and int(op, 16) - self.base == f
                     break
+                if not self._confirmed[site]:
+                    self._confirmed[site] = self._reached(fn[0], site, f)
         return self._confirmed[site]
+
+    def _reached(self, start: int, site: int, f: int) -> bool:
+        """Control flow from the function's start (jumps followed into its chained parts, calls not
+        entered) reaches an instruction at the site that calls f."""
+        primary = self.fg.primary(start)
+        work, seen = [start], set()
+        while work and len(seen) < REACH_BLOCKS:
+            pos = work.pop()
+            if pos in seen:
+                continue
+            seen.add(pos)
+            blk = self._block(pos)
+            for insn in blk or []:
+                if insn.address - self.base == site:
+                    ops = insn.operands
+                    return mnemonic(insn) == "call" and bool(ops) and ops[0].type == X86_OP_IMM \
+                        and ops[0].imm - self.base == f
+            if blk:
+                work.extend(self.fg.successors(blk, primary))
+        return False
 
     def uses(self, site: int, reg: str = "rax") -> List[Tuple]:
         """[(use, width, conversions, None)] of the result at one site, from `reg` (rax or xmm0):

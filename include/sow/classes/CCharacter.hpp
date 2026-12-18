@@ -132,6 +132,7 @@ public:
     //   void AddAudioHookKey(void* pAudioHookKey); (return type unproven)  Lua CCharacter:AddAudioHookKey; Steam 0x2d9b1c, Gog 0x22993c
     //   void AddCombatHitCategory(void* pArg1, bool bArg2); (return type unproven)  Lua CCharacter:AddCombatHitCategory; Steam 0x659f38, Gog 0x5a5190
     //   void AddFactionEvent(void* pFactionEvent); (return type unproven)  Lua CCharacter:AddFactionEvent; Steam 0x19b31e0, Gog 0x19d7130
+    //   void AddInventoryItem(void* pInventoryItem); (return type unproven)  Lua CCharacter:AddInventoryItem; Steam 0x1e6b88, Gog 0x22df6c
     //   void AddScar(void* pScar); (return type unproven)  Lua CCharacter:AddScar; Steam 0x19b3228, Gog 0x19d7178
     //   void ApplyBuff(void* pBuff); (return type unproven)  Lua CCharacter:ApplyBuff; Steam 0x73423c, Gog 0x73243c
     //   void ApplyCombatState(void* pCombatState); (return type unproven)  Lua CCharacter:ApplyCombatState; Steam 0x19b3230, Gog 0x19d7180
@@ -227,6 +228,7 @@ public:
     //   void SetPersonality(void* pPersonality); (return type unproven)  Lua CCharacter:SetPersonality; Steam 0x73d548, Gog 0x73988c
     //   void SetSheathState(bool bArg1, bool bArg2); (return type unproven)  Lua CCharacter:SetSheathState; Steam 0x19b7408, Gog 0x19db358
     //   void SetVisionModeFXSetup(void* pVisionModeFXSetup); (return type unproven)  Lua CCharacter:SetVisionModeFXSetup; Steam 0x19b74d8, Gog 0x19db428
+    //   void SetWeaponModeActive(void* pWeaponModeActive); (return type unproven)  Lua CCharacter:SetWeaponModeActive; Steam 0x19b7514, Gog 0x19db464
     //   void SheathWeapons(bool bArg1); (return type unproven)  Lua CCharacter:SheathWeapons; Steam 0x19b755c, Gog 0x19db4ac
     //   void ShowAttachedFX(int32 nArg1, bool bArg2); (return type unproven)  Lua CCharacter:ShowAttachedFX; Steam 0x19b75b0, Gog 0x19db500
     //   void ShowAttachedFXSeq(int32 nArg1, bool bArg2); (return type unproven)  Lua CCharacter:ShowAttachedFXSeq; Steam 0x19b75d4, Gog 0x19db524
@@ -242,6 +244,7 @@ public:
     //   void StartEffectSequenceOnCharacter(void* pArg1); (return type unproven)  Lua CCharacter:StartEffectSequenceOnCharacter; Steam 0x19b7850, Gog 0x19db7a0
     //   void StartScriptInterrogation(void* pArg1); (return type unproven)  Lua CCharacter:StartScriptInterrogation; Steam 0x19b786c, Gog 0x19db7bc
     //   void StartScriptInterrogationWithCaptive(void* pArg1, CCharacter* pArg2); (return type unproven)  Lua CCharacter:StartScriptInterrogationWithCaptive; Steam 0x19b7898, Gog 0x19db7e8
+    //   void StartScriptedInterrogation(void* pArg1, bool bArg2); (unproven)  Lua CCharacter:StartScriptedInterrogation; Steam 0x19b78d4, Gog 0x19db824
     //   void StartVisionModeLookAt(); (return type unproven)  Lua CCharacter:StartVisionModeLookAt; Steam 0x19b7960, Gog 0x19db8b0
     //   void StopAllEffectSequences(); (return type unproven)  Lua CCharacter:StopAllEffectSequences; Steam 0x19b79ac, Gog 0x19db8fc
     //   void StopAllEffects(); (return type unproven)  Lua CCharacter:StopAllEffects; Steam 0x19b79b4, Gog 0x19db904
