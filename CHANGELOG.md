@@ -3,7 +3,15 @@
 All notable changes. Versions follow Semantic Versioning: renaming or removing a member or a
 virtual function is a breaking change.
 
-## Unreleased
+## 0.2.0 (2026-12-18)
+
+Milestone 1, signatures, is complete. The 56 named virtual functions carry the signatures their
+Lua bindings prove (16 whole, 40 with proven parameters), every proven override is declared, and
+the 744 non-virtual methods Lua reaches are named and typed, each listed in its class's header with
+its Steam and GOG addresses (calling them needs the address library, roadmap 2). Every concrete
+class has its table and every class derives from its C++ base; 102 members are named, and 168
+table pointers of the objects classes build inside themselves. Steam and GOG agree on all of it. Regenerated from both exes for this release: the data and headers are
+byte for byte what `sdkgen` produces, the version string aside.
 
 Headers:
 
@@ -380,6 +388,9 @@ Checks and tooling:
   classes' `Cast` handlers are refused with what they are: the colon call's receiver is the
   class table and the object is self. 744 functions on each build, alike: 211 proven, 526 with
   an unproven return type, 7 unproven; 116 handlers refused. 8 new mutants: 568 in all.
+- Item 1.7 is closed for the methods, completing Milestone 1; the 488 static script functions,
+  measured (each class's `Create` and `Serialize` funnel into slots 14 and 13 of the object the
+  global `0x26FF058` holds), move to item 3.10, after the classes globals hold (item 3.4).
 
 ## 0.1.0 (2026-12-14)
 

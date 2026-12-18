@@ -1,5 +1,5 @@
 {
- "generator": "sdkgen 0.1.0",
+ "generator": "sdkgen 0.2.0",
  "build": {
   "name": "gog-1.21",
   "label": "GOG Definitive Edition, version 1.21",

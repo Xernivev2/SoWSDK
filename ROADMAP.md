@@ -3,7 +3,7 @@
 Status as of 2026-12-14: version 0.1.0 (commit `b9ee980`). Work from the top. Each item states its
 goal, its method, what it produces and the measurable checks that close it.
 
-## Where `main` stands (2026-12-17; last release 0.1.0)
+## Where `main` stands (2026-12-18; last release 0.2.0)
 
 | Part | State |
 | --- | --- |
@@ -16,11 +16,12 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 1,115 of the 1,160 call results (by their uses, the function's other call sites in the exe, what the function returns, and what a callee they are handed to does with them; item 3.4 in progress) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
 | Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,068; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
+| Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Members named | 102 (98 by accessor rule, 27 named only through a leaf method, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 458 passing (105 read the Steam exe and 13 the GOG exe, so CI skips them); 516 / 516 mutants killed |
+| Tests | 476 passing (109 read the Steam exe and 14 the GOG exe, so CI skips them); 568 / 568 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -131,6 +132,9 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
 - From then on: Semantic Versioning. A minor version for each milestone item that changes headers,
   a patch for fixes. Renaming or removing a member or virtual is a breaking change: say so in the
   changelog.
+- 0.2.0, Milestone 1, released 2026-12-18 when the user asked (tag `v0.2.0`, annotated, on the
+  release commit; the GitHub release "SoWSDK 0.2.0"). Before tagging, everything was regenerated
+  from both exes with the version raised, and only the version strings changed.
 
 ### 0.3 Contribution intake (DONE 2026-12-14, `382888f`)
 
@@ -819,7 +823,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   and a "Name a virtual function" issue form say how to add one. The item is blocked on names
   people confirm in game; each one that comes in is checked and declared on the next generation.
 
-### 1.7 The non-virtual methods and functions Lua reaches (IN PROGRESS: steps 1 to 3 done)
+### 1.7 The non-virtual methods and functions Lua reaches (DONE 2026-12-18, `011f0e7`: the methods; the static functions are item 3.10)
 
 - **Goal:** each implementation a Lua handler reaches by a direct call gets the method's name and
   a proven signature, so a mod can call `GameBase::HasScriptTag(const char*)` as it can call the
@@ -896,16 +900,16 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   the Lua arguments, typed (18 lists, 8 bools, 1 pointer); 116 handlers refused (114 receivers,
   2 that hand a Lua argument to another call: Faction:SetPlayerBodyguard and
   System:SetCinematicReference); 488 addresses start a `.pdata` function, 256 a leaf.
-- **Next:** the 488 static script functions (no self), measured: 160 are classes' `Create`
-  (one direct call, given some of the arguments), 132 `Serialize` (calls through a table only),
-  75 make no call, 55 call methods of objects globals hold (`handed`, item 3.4), 35 call
-  several functions, 4 hand every argument to one function. Each kind is a rule of its own: a
-  free function named after the script function, or a method of the global's class.
+- **Closed 2026-12-18 for the methods.** Every handler with a self names its function or is
+  refused with a measured reason (114 colon-call receivers, 2 that hand a Lua argument to another
+  call). The 488 static script functions call methods of objects globals hold, so naming them
+  needs those objects' classes: item 3.10, after item 3.4's globals.
 
 **Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
 reason in `data/<build>/derived.md`, and the README status table says how many were proven. Both
 hold since item 1.5; item 1.6 has named every slot the exe proves, and takes the rest as they are
-confirmed in game.
+confirmed in game; item 1.7 has named the 744 non-virtual methods Lua reaches. Milestone 1 is
+complete (2026-12-18): released as 0.2.0.
 
 ---
 
@@ -1207,6 +1211,22 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   joining the setter that already named their field. One field two accessors name differently stays unnamed
   (AISpawnVolume's +0x18C: `m_bEnabled` and `m_bIsEnabled`; a rule that reads Is-predicates
   as their subject would name it). Steam and GOG agree.
+
+### 3.10 Static script functions (TODO, needs item 3.4's global classes)
+
+- **Goal:** the 488 script functions with no self (System:, Faction:, each class's `Create` and
+  `Serialize`) named as the engine functions they reach.
+- **Measured 2026-12-18 (Steam, from `arguments.json`):** 160 are classes' `Create` and 132 their
+  `Serialize`, and they funnel into one object: every `Class:Serialize(name)` calls slot 13 of the
+  object the global `0x26FF058` holds with the name, and every `Class:Create` reaches slot 14 of
+  the same object through one shared Lua-aware helper (`0x501B64`, given the Lua state and the
+  class's name). 75 make no call, 55 call methods of objects other globals hold (`handed`), 35 call
+  several functions, 4 hand every argument to one function.
+- **Method:** the global's object is a class the census knows by its table (item 3.4) but no
+  record names; once item 3.4 gives the classes globals hold, a static function whose one call
+  goes through such an object's table, given every Lua argument, names that slot as item 1.5
+  names a ClassDef class's; one whose one direct call is given every argument names a free
+  function after the script function.
 
 ### 3.7 Reconcile 435 vs 443 (TODO)
 

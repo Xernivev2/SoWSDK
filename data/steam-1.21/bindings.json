@@ -1,5 +1,5 @@
 {
- "generator": "sdkgen 0.1.0",
+ "generator": "sdkgen 0.2.0",
  "build": {
   "name": "steam-1.21",
   "label": "Steam, version 1.21 (protected exe)",

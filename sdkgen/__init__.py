@@ -5,4 +5,4 @@ Static only. It reads the exe from disk, never attaches to a running game and
 never writes inside a game install. See README.md at the repository root.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
