@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/AINodeSmartObject.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -34,15 +35,33 @@ public:
     SOW_UNKNOWN_SLOT void Unk_04E() override;  // slot 0x4E, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void GetApproachers(void* pArg1); (return type unproven)  Lua AINodeAttract:GetApproachers; Steam 0x1ace9d4, Gog 0x1aedf94
-    //   int32 GetApproachingCount();  Lua AINodeAttract:GetApproachingCount; Steam 0x1ace9e8, Gog 0x1aedfa8
-    //   bool GetAttractionPaused();  Lua AINodeAttract:GetAttractionPaused; Steam 0x1b84050, Gog 0x1ba25b8
-    //   int32 GetUserCount();  Lua AINodeAttract:GetUserCount; Steam 0x1acebdc, Gog 0x1aee19c
-    //   void GetUsers(void* pArg1); (return type unproven)  Lua AINodeAttract:GetUsers; Steam 0x1acec0c, Gog 0x1aee1cc
-    //   void SetMovementSpeed(const char* pszMovementSpeed); (return type unproven)  Lua AINodeAttract:SetMovementSpeed; Steam 0x1acef8c, Gog 0x1aee54c
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AINodeAttract:GetApproachers; Steam 0x1ace9d4, Gog 0x1aedf94
+    SOW_UNPROVEN_RESULT void GetApproachers(void* pArg1) {
+        return reinterpret_cast<void (*)(AINodeAttract*, void*)>(sow::Address(sow::ids::AINodeAttract::GetApproachers))(this, pArg1);
+    }
+    // Lua AINodeAttract:GetApproachingCount; Steam 0x1ace9e8, Gog 0x1aedfa8
+    int32 GetApproachingCount() {
+        return reinterpret_cast<int32 (*)(AINodeAttract*)>(sow::Address(sow::ids::AINodeAttract::GetApproachingCount))(this);
+    }
+    // Lua AINodeAttract:GetAttractionPaused; Steam 0x1b84050, Gog 0x1ba25b8
+    bool GetAttractionPaused() {
+        return reinterpret_cast<bool (*)(AINodeAttract*)>(sow::Address(sow::ids::AINodeAttract::GetAttractionPaused))(this);
+    }
+    // Lua AINodeAttract:GetUserCount; Steam 0x1acebdc, Gog 0x1aee19c
+    int32 GetUserCount() {
+        return reinterpret_cast<int32 (*)(AINodeAttract*)>(sow::Address(sow::ids::AINodeAttract::GetUserCount))(this);
+    }
+    // Lua AINodeAttract:GetUsers; Steam 0x1acec0c, Gog 0x1aee1cc
+    SOW_UNPROVEN_RESULT void GetUsers(void* pArg1) {
+        return reinterpret_cast<void (*)(AINodeAttract*, void*)>(sow::Address(sow::ids::AINodeAttract::GetUsers))(this, pArg1);
+    }
+    // Lua AINodeAttract:SetMovementSpeed; Steam 0x1acef8c, Gog 0x1aee54c
+    SOW_UNPROVEN_RESULT void SetMovementSpeed(const char* pszMovementSpeed) {
+        return reinterpret_cast<void (*)(AINodeAttract*, const char*)>(sow::Address(sow::ids::AINodeAttract::SetMovementSpeed))(this, pszMovementSpeed);
+    }
 
     // +0x2B0 w:i32: Lua AINodeAttract:SetMovementSpeed
     uint8 _pad_02B0[0x10];

@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // CombatProp
 //   size 0x528 (1320 bytes), concrete, ClassDef flags 0x0
@@ -28,14 +31,29 @@ public:
     bool GetHidden() override;  // slot 0x21, declared on GameBase
     SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void ApplyCombatState(void* pCombatState); (return type unproven)  Lua CombatProp:ApplyCombatState; Steam 0x1a26a68, Gog 0x1a4862c
-    //   void ClearRenderIDSetup(); (return type unproven)  Lua CombatProp:ClearRenderIDSetup; Steam 0x1a26c1c, Gog 0x1a487e0
-    //   void PlayAttack(void* pArg1, GameBase* pArg2); (return type unproven)  Lua CombatProp:PlayAttack; Steam 0x1a2738c, Gog 0x1a48f50
-    //   void SetHiddenIgnoreWorldModel(bool bHiddenIgnoreWorldModel); (return type unproven)  Lua CombatProp:SetHiddenIgnoreWorldModel; Steam 0x56ddf4, Gog 0x4a7d00
-    //   void SetRenderIDSetup(void* pRenderIDSetup); (return type unproven)  Lua CombatProp:SetRenderIDSetup; Steam 0x1a27520, Gog 0x1a490e4
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua CombatProp:ApplyCombatState; Steam 0x1a26a68, Gog 0x1a4862c
+    SOW_UNPROVEN_RESULT void ApplyCombatState(void* pCombatState) {
+        return reinterpret_cast<void (*)(CombatProp*, void*)>(sow::Address(sow::ids::CombatProp::ApplyCombatState))(this, pCombatState);
+    }
+    // Lua CombatProp:ClearRenderIDSetup; Steam 0x1a26c1c, Gog 0x1a487e0
+    SOW_UNPROVEN_RESULT void ClearRenderIDSetup() {
+        return reinterpret_cast<void (*)(CombatProp*)>(sow::Address(sow::ids::CombatProp::ClearRenderIDSetup))(this);
+    }
+    // Lua CombatProp:PlayAttack; Steam 0x1a2738c, Gog 0x1a48f50
+    SOW_UNPROVEN_RESULT void PlayAttack(void* pArg1, GameBase* pArg2) {
+        return reinterpret_cast<void (*)(CombatProp*, void*, GameBase*)>(sow::Address(sow::ids::CombatProp::PlayAttack))(this, pArg1, pArg2);
+    }
+    // Lua CombatProp:SetHiddenIgnoreWorldModel; Steam 0x56ddf4, Gog 0x4a7d00
+    SOW_UNPROVEN_RESULT void SetHiddenIgnoreWorldModel(bool bHiddenIgnoreWorldModel) {
+        return reinterpret_cast<void (*)(CombatProp*, bool)>(sow::Address(sow::ids::CombatProp::SetHiddenIgnoreWorldModel))(this, bHiddenIgnoreWorldModel);
+    }
+    // Lua CombatProp:SetRenderIDSetup; Steam 0x1a27520, Gog 0x1a490e4
+    SOW_UNPROVEN_RESULT void SetRenderIDSetup(void* pRenderIDSetup) {
+        return reinterpret_cast<void (*)(CombatProp*, void*)>(sow::Address(sow::ids::CombatProp::SetRenderIDSetup))(this, pRenderIDSetup);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CombatProp store 0x1dbd6f8 (second, 43 slots) here.

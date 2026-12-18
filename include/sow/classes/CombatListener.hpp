@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -21,12 +22,21 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void ClearAll(); (return type unproven)  Lua CombatListener:ClearAll; Steam 0x1a61690, Gog 0x1a83074
-    //   void StartListen(void* pArg1); (return type unproven)  Lua CombatListener:StartListen; Steam 0x1a61840, Gog 0x1a83224
-    //   void StopListen(void* pArg1); (return type unproven)  Lua CombatListener:StopListen; Steam 0x1a61880, Gog 0x1a83264
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua CombatListener:ClearAll; Steam 0x1a61690, Gog 0x1a83074
+    SOW_UNPROVEN_RESULT void ClearAll() {
+        return reinterpret_cast<void (*)(CombatListener*)>(sow::Address(sow::ids::CombatListener::ClearAll))(this);
+    }
+    // Lua CombatListener:StartListen; Steam 0x1a61840, Gog 0x1a83224
+    SOW_UNPROVEN_RESULT void StartListen(void* pArg1) {
+        return reinterpret_cast<void (*)(CombatListener*, void*)>(sow::Address(sow::ids::CombatListener::StartListen))(this, pArg1);
+    }
+    // Lua CombatListener:StopListen; Steam 0x1a61880, Gog 0x1a83264
+    SOW_UNPROVEN_RESULT void StopListen(void* pArg1) {
+        return reinterpret_cast<void (*)(CombatListener*, void*)>(sow::Address(sow::ids::CombatListener::StopListen))(this, pArg1);
+    }
 
     uint8 _pad_0120[0x2D0];
 };

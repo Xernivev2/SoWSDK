@@ -29,5 +29,9 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Non-virtual methods Lua reaches, named and typed alike (roadmap 1.7) | yes |
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 56  |
+| Address IDs both builds derive alike (roadmap 2.1) | 2489: ClassDef 443, Ctor 433, Dtor 433, VTable 436, methods 744 |
+| IDs only gog-1.21 derives | 0  |
+| IDs only steam-1.21 derives | 0  |
+| Method IDs the builds name from other handlers | 0  |
 
 Overall: AGREE

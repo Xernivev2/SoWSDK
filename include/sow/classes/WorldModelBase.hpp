@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -24,12 +25,21 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetAlphaScale(float fAlphaScale); (return type unproven)  Lua WorldModelBase:SetAlphaScale; Steam 0x1a51e24, Gog 0x1a73808
-    //   void SetRigidBody(bool bRigidBody); (return type unproven)  Lua WorldModelBase:SetRigidBody; Steam 0x1a51e58, Gog 0x1a7383c
-    //   void SetRigidBodyInSimulation(bool bRigidBodyInSimulation); (return type unproven)  Lua WorldModelBase:SetRigidBodyInSimulation; Steam 0x1a51e70, Gog 0x1a73854
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua WorldModelBase:SetAlphaScale; Steam 0x1a51e24, Gog 0x1a73808
+    SOW_UNPROVEN_RESULT void SetAlphaScale(float fAlphaScale) {
+        return reinterpret_cast<void (*)(WorldModelBase*, float)>(sow::Address(sow::ids::WorldModelBase::SetAlphaScale))(this, fAlphaScale);
+    }
+    // Lua WorldModelBase:SetRigidBody; Steam 0x1a51e58, Gog 0x1a7383c
+    SOW_UNPROVEN_RESULT void SetRigidBody(bool bRigidBody) {
+        return reinterpret_cast<void (*)(WorldModelBase*, bool)>(sow::Address(sow::ids::WorldModelBase::SetRigidBody))(this, bRigidBody);
+    }
+    // Lua WorldModelBase:SetRigidBodyInSimulation; Steam 0x1a51e70, Gog 0x1a73854
+    SOW_UNPROVEN_RESULT void SetRigidBodyInSimulation(bool bRigidBodyInSimulation) {
+        return reinterpret_cast<void (*)(WorldModelBase*, bool)>(sow::Address(sow::ids::WorldModelBase::SetRigidBodyInSimulation))(this, bRigidBodyInSimulation);
+    }
 
     // +0x121 r:i8/w:i8: Lua WorldModelBase:SetAlphaScale
     uint8 _pad_0120[0x8];

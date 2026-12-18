@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -22,13 +23,25 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void GetDOGs(void* pArg1); (return type unproven)  Lua DOGTagOverrideVolume:GetDOGs; Steam 0x1a47300, Gog 0x1a68cdc
-    //   void GetDOGsWithTag(void* pArg1, void* pArg2); (return type unproven)  Lua DOGTagOverrideVolume:GetDOGsWithTag; Steam 0x1a47374, Gog 0x1a68d50
-    //   void SetDOGsWithTag(void* pArg1, void* pArg2); (return type unproven)  Lua DOGTagOverrideVolume:SetDOGsWithTag; Steam 0x1a47410, Gog 0x1a68dec
-    //   void SetDOGsWithTagList(void* pArg1, void* pArg2); (return type unproven)  Lua DOGTagOverrideVolume:SetDOGsWithTagList; Steam 0x1a47488, Gog 0x1a68e64
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua DOGTagOverrideVolume:GetDOGs; Steam 0x1a47300, Gog 0x1a68cdc
+    SOW_UNPROVEN_RESULT void GetDOGs(void* pArg1) {
+        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*)>(sow::Address(sow::ids::DOGTagOverrideVolume::GetDOGs))(this, pArg1);
+    }
+    // Lua DOGTagOverrideVolume:GetDOGsWithTag; Steam 0x1a47374, Gog 0x1a68d50
+    SOW_UNPROVEN_RESULT void GetDOGsWithTag(void* pArg1, void* pArg2) {
+        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*, void*)>(sow::Address(sow::ids::DOGTagOverrideVolume::GetDOGsWithTag))(this, pArg1, pArg2);
+    }
+    // Lua DOGTagOverrideVolume:SetDOGsWithTag; Steam 0x1a47410, Gog 0x1a68dec
+    SOW_UNPROVEN_RESULT void SetDOGsWithTag(void* pArg1, void* pArg2) {
+        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*, void*)>(sow::Address(sow::ids::DOGTagOverrideVolume::SetDOGsWithTag))(this, pArg1, pArg2);
+    }
+    // Lua DOGTagOverrideVolume:SetDOGsWithTagList; Steam 0x1a47488, Gog 0x1a68e64
+    SOW_UNPROVEN_RESULT void SetDOGsWithTagList(void* pArg1, void* pArg2) {
+        return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*, void*)>(sow::Address(sow::ids::DOGTagOverrideVolume::SetDOGsWithTagList))(this, pArg1, pArg2);
+    }
 
     // +0x130 ptr/r:i64: Lua DOGTagOverrideVolume:GetDOGs, DOGTagOverrideVolume:GetDOGsWithTag, DOGTagOverrideVolume:SetDOGsWithTag, DOGTagOverrideVolume:SetDOGsWithTagList
     // +0x138 r:i64: Lua DOGTagOverrideVolume:GetDOGs, DOGTagOverrideVolume:GetDOGsWithTag, DOGTagOverrideVolume:SetDOGsWithTag, DOGTagOverrideVolume:SetDOGsWithTagList

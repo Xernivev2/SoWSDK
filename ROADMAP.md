@@ -17,11 +17,13 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
 | Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,068; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
+| Address IDs | 2,489 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods (item 2.1) |
+| Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members (items 2.2 to 2.4); BUILT, NOT RUN in the game |
 | Members named | 102 (98 by accessor rule, 27 named only through a leaf method, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 2,489 / 2,489 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 476 passing (109 read the Steam exe and 14 the GOG exe, so CI skips them); 568 / 568 mutants killed |
+| Tests | 489 passing (111 read the Steam exe and 16 the GOG exe, so CI skips them); 591 / 591 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -917,7 +919,7 @@ complete (2026-12-18): released as 0.2.0.
 
 **Goal:** a mod calls an engine function by a stable name on any supported build.
 
-### 2.1 Stable IDs (TODO)
+### 2.1 Stable IDs (DONE 2026-12-18)
 
 - **Method:** IDs are names, never addresses: `CCharacter::GetHealth` for the implementation a
   handler reaches, `ClassDef:CCharacter`, `Ctor:NPC`, `VTable:NPC`. Steam and GOG are paired by ID:
@@ -926,8 +928,17 @@ complete (2026-12-18): released as 0.2.0.
   GOG's compiler inlines some functions that Steam keeps, so expect some.
 - **Checks:** both RVAs of every pair are function starts in their exe's function table (`.pdata`,
   following chained entries); a mutant that pairs by address instead of by handler.
+- **Done 2026-12-18** (`sdkgen/addresses.py`, `data/<build>/addresses.json` with the build's exe
+  identity): `ClassDef:`, `Ctor:`, `Dtor:` and `VTable:` IDs for every class the build knows them
+  for, and item 1.7's `Class::Method` IDs, 2,489 on each build (443, 433, 433, 436, 744), every
+  one paired: a class's IDs by name, a method's by name and the Lua handlers that name it. A class
+  ID only one build derives, or a method the builds name from other handlers, makes the builds
+  disagree; a method only one names is reported (none now). Each ID is held to its exe (both
+  builds): a method, constructor or destructor starts a function (a `.pdata` row's primary entry,
+  or a leaf no row holds), a table's slot 0 starts one, a ClassDef record's first field points at
+  the class's name, each in code where code is meant; a control of wrong IDs fails every check.
 
-### 2.2 Tables and lookup (TODO)
+### 2.2 Tables and lookup (DONE 2026-12-18; BUILT, NOT RUN in the game)
 
 - **Produces:** generated `include/sow/ids.hpp` (one constexpr per ID) and `include/sow/address.hpp`,
   where `sow::Address(id)` returns module base + RVA for the running build.
@@ -942,19 +953,43 @@ complete (2026-12-18): released as 0.2.0.
 - **Checks:** an assembly test that `sow::Address(id)` with a constant ID compiles to one memory
   read (no call, no loop); a test that a lookup before `Init` returns null; a mutant that detects
   the build inside every lookup.
+- **Done 2026-12-18** (`sdkgen/emit_ids.py`): `include/sow/ids.hpp` has one constant per ID
+  (`sow::ids::GameBase::HasScriptTag`, `sow::ids::VTable::NPC`: 2,489), an index for this version
+  of the SDK; `include/sow/address.hpp` has each known build's RVAs in ID order (0 where a build
+  lacks the ID), `sow::Init(module)` and `sow::Address(id)`. `Init` takes the game's module base
+  from the mod (what `GetModuleHandleW(nullptr)` returns in the game's process), so the SDK
+  includes no Windows header. Compiled, `sow::Address(sow::ids::GameBase::HasScriptTag)` is
+  `mov rax, QWORD PTR g_address+off` and `ret`; a program run against made-up headers returns
+  null before `Init`, on an unknown header and for an ID a build lacks.
 
-### 2.3 Runtime build detection (TODO)
+### 2.3 Runtime build detection (DONE 2026-12-18; BUILT, NOT RUN in the game)
 
 - **Method:** read the running module's PE header (TimeDateStamp, SizeOfImage and a hash of the
   header page) and match it against the known builds. On an unknown build every lookup returns null,
   and one diagnostic says which build was seen.
 - **Checks:** a unit test with each known header; a test with an unknown header returns null.
+- **Done 2026-12-18:** `Init` checks the MZ and PE signatures and matches TimeDateStamp and
+  SizeOfImage (`sdkgen/builds.py`: Steam `0x5B7F5782`, `0x73FD000`; GOG `0x631BB422`,
+  `0x2E3D000`, each held to its exe by a test). No hash of the header page: the Steam exe is
+  protected, and what its protection leaves in memory is not measured; the two values already
+  tell the builds apart. A known stamp with another size, a missing signature and a null module
+  are refused; `sow::BuildName()` says which build `Init` found. Not yet run in the game.
 
-### 2.4 Typed calls (TODO)
+### 2.4 Typed calls (DONE 2026-12-18; BUILT, NOT RUN in the game)
 
 - `sow::Call<Id>(args...)` only for IDs whose signature milestone 1 proved; the rest are addresses
   only.
 - **Status after milestone 2:** BUILT, NOT RUN until a mod using it runs in the game (milestone 4).
+- **Done 2026-12-18:** each class declares the non-virtual methods item 1.7 names as members that
+  call through the running build's address (`this` first, as the x64 ABI passes it): 737 of 744.
+  One whose return type is unproven is declared `void` and marked `SOW_UNPROVEN_RESULT`, as a
+  virtual's is (a caller may ignore rax); the 7 with an unproven signature, and any named as a
+  virtual along the class's line (a member of that name would override it; none now), stay
+  comments. Compiled, `g->HasScriptTag(t)` reads its address once and jumps through it.
+
+**Milestone 2 is built (2026-12-18):** a mod calls an engine function by a stable name on either
+supported build. Every item is BUILT, NOT RUN until a mod using it runs in the game (milestone 4);
+tagging 0.3.0 is the maintainer's call.
 
 ---
 

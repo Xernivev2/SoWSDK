@@ -20,6 +20,7 @@ from .second import MUTANTS as _second
 from .names import MUTANTS as _names
 from .naming import MUTANTS as _naming
 from .functions import MUTANTS as _functions
+from .addresses import MUTANTS as _addresses
 
 MUTANTS = (_core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
-           + _limits + _second + _names + _naming + _functions)
+           + _limits + _second + _names + _naming + _functions + _addresses)

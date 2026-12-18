@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -22,14 +23,29 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua Group:GetFilteredObjectsWithTag; Steam 0x1c032d0, Gog 0x1c209d4
+    SOW_UNPROVEN_RESULT void GetFilteredObjectsWithTag(void* pArg1, const char* pszArg2, void* pArg3) {
+        return reinterpret_cast<void (*)(Group*, void*, const char*, void*)>(sow::Address(sow::ids::Group::GetFilteredObjectsWithTag))(this, pArg1, pszArg2, pArg3);
+    }
+    // Lua Group:GetGroup; Steam 0x4a5658, Gog 0x54ac70
+    SOW_UNPROVEN_RESULT void GetGroup(void* pArg1) {
+        return reinterpret_cast<void (*)(Group*, void*)>(sow::Address(sow::ids::Group::GetGroup))(this, pArg1);
+    }
+    // Lua Group:GetObjectsWithTag; Steam 0x1c033d0, Gog 0x1c20ad4
+    SOW_UNPROVEN_RESULT void GetObjectsWithTag(void* pArg1, const char* pszArg2) {
+        return reinterpret_cast<void (*)(Group*, void*, const char*)>(sow::Address(sow::ids::Group::GetObjectsWithTag))(this, pArg1, pszArg2);
+    }
+    // Lua Group:IsEmpty; Steam 0x1b8c040, Gog 0x1baa5a8
+    bool IsEmpty() {
+        return reinterpret_cast<bool (*)(Group*)>(sow::Address(sow::ids::Group::IsEmpty))(this);
+    }
+
+    // non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, or a
+    // name a virtual along this class's line has:
     //   void GetFilteredGroup(void* pArg1, void* pArg2, uint64 nArg3); (unproven)  Lua Group:GetFilteredGroup; Steam 0x1c03258, Gog 0x1c2095c
-    //   void GetFilteredObjectsWithTag(void* pArg1, const char* pszArg2, void* pArg3); (return type unproven)  Lua Group:GetFilteredObjectsWithTag; Steam 0x1c032d0, Gog 0x1c209d4
-    //   void GetGroup(void* pArg1); (return type unproven)  Lua Group:GetGroup; Steam 0x4a5658, Gog 0x54ac70
-    //   void GetObjectsWithTag(void* pArg1, const char* pszArg2); (return type unproven)  Lua Group:GetObjectsWithTag; Steam 0x1c033d0, Gog 0x1c20ad4
-    //   bool IsEmpty();  Lua Group:IsEmpty; Steam 0x1b8c040, Gog 0x1baa5a8
 
     // +0x120 ptr/r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)
     // +0x128 r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -23,23 +24,65 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void ClearTargetObject(); (return type unproven)  Lua KeyFramer:ClearTargetObject; Steam 0x1a5d0a8, Gog 0x1a7ea8c
-    //   bool GetEnabled();  Lua KeyFramer:GetEnabled; Steam 0x1a5d3cc, Gog 0x1a7edb0
-    //   bool GetForward();  Lua KeyFramer:GetForward; Steam 0x1a5d3d8, Gog 0x1a7edbc
-    //   bool GetPause();  Lua KeyFramer:GetPause; Steam 0x1a5d55c, Gog 0x1a7ef40
-    //   float GetTotalTime();  Lua KeyFramer:GetTotalTime; Steam 0x1a5d5e0, Gog 0x1a7efc4
-    //   void GotoKey(const char* pszArg1); (return type unproven)  Lua KeyFramer:GotoKey; Steam 0x1a5d5ec, Gog 0x1a7efd0
-    //   void GotoLabel(const char* pszArg1); (return type unproven)  Lua KeyFramer:GotoLabel; Steam 0x762964, Gog 0x75e6f4
-    //   void MoveTo(const char* pszArg1); (return type unproven)  Lua KeyFramer:MoveTo; Steam 0x1a5d5f8, Gog 0x1a7efdc
-    //   void MoveToLabel(const char* pszArg1); (return type unproven)  Lua KeyFramer:MoveToLabel; Steam 0x116e298, Gog 0x11a5758
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua KeyFramer:SetEnabled; Steam 0x7626d4, Gog 0x75e464
-    //   void SetForward(bool bForward);  Lua KeyFramer:SetForward; Steam 0x7627c4, Gog 0x75e554
-    //   void SetPause(bool bPause); (return type unproven)  Lua KeyFramer:SetPause; Steam 0x1a5d6fc, Gog 0x1a7f0e0
-    //   void SetTargetObject(const char* pszTargetObject); (return type unproven)  Lua KeyFramer:SetTargetObject; Steam 0x1a5d734, Gog 0x1a7f118
-    //   void ToggleDirection();  Lua KeyFramer:ToggleDirection; Steam 0x1a5d73c, Gog 0x1a7f120
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua KeyFramer:ClearTargetObject; Steam 0x1a5d0a8, Gog 0x1a7ea8c
+    SOW_UNPROVEN_RESULT void ClearTargetObject() {
+        return reinterpret_cast<void (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::ClearTargetObject))(this);
+    }
+    // Lua KeyFramer:GetEnabled; Steam 0x1a5d3cc, Gog 0x1a7edb0
+    bool GetEnabled() {
+        return reinterpret_cast<bool (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::GetEnabled))(this);
+    }
+    // Lua KeyFramer:GetForward; Steam 0x1a5d3d8, Gog 0x1a7edbc
+    bool GetForward() {
+        return reinterpret_cast<bool (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::GetForward))(this);
+    }
+    // Lua KeyFramer:GetPause; Steam 0x1a5d55c, Gog 0x1a7ef40
+    bool GetPause() {
+        return reinterpret_cast<bool (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::GetPause))(this);
+    }
+    // Lua KeyFramer:GetTotalTime; Steam 0x1a5d5e0, Gog 0x1a7efc4
+    float GetTotalTime() {
+        return reinterpret_cast<float (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::GetTotalTime))(this);
+    }
+    // Lua KeyFramer:GotoKey; Steam 0x1a5d5ec, Gog 0x1a7efd0
+    SOW_UNPROVEN_RESULT void GotoKey(const char* pszArg1) {
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::GotoKey))(this, pszArg1);
+    }
+    // Lua KeyFramer:GotoLabel; Steam 0x762964, Gog 0x75e6f4
+    SOW_UNPROVEN_RESULT void GotoLabel(const char* pszArg1) {
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::GotoLabel))(this, pszArg1);
+    }
+    // Lua KeyFramer:MoveTo; Steam 0x1a5d5f8, Gog 0x1a7efdc
+    SOW_UNPROVEN_RESULT void MoveTo(const char* pszArg1) {
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::MoveTo))(this, pszArg1);
+    }
+    // Lua KeyFramer:MoveToLabel; Steam 0x116e298, Gog 0x11a5758
+    SOW_UNPROVEN_RESULT void MoveToLabel(const char* pszArg1) {
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::MoveToLabel))(this, pszArg1);
+    }
+    // Lua KeyFramer:SetEnabled; Steam 0x7626d4, Gog 0x75e464
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(KeyFramer*, bool)>(sow::Address(sow::ids::KeyFramer::SetEnabled))(this, bEnabled);
+    }
+    // Lua KeyFramer:SetForward; Steam 0x7627c4, Gog 0x75e554
+    void SetForward(bool bForward) {
+        return reinterpret_cast<void (*)(KeyFramer*, bool)>(sow::Address(sow::ids::KeyFramer::SetForward))(this, bForward);
+    }
+    // Lua KeyFramer:SetPause; Steam 0x1a5d6fc, Gog 0x1a7f0e0
+    SOW_UNPROVEN_RESULT void SetPause(bool bPause) {
+        return reinterpret_cast<void (*)(KeyFramer*, bool)>(sow::Address(sow::ids::KeyFramer::SetPause))(this, bPause);
+    }
+    // Lua KeyFramer:SetTargetObject; Steam 0x1a5d734, Gog 0x1a7f118
+    SOW_UNPROVEN_RESULT void SetTargetObject(const char* pszTargetObject) {
+        return reinterpret_cast<void (*)(KeyFramer*, const char*)>(sow::Address(sow::ids::KeyFramer::SetTargetObject))(this, pszTargetObject);
+    }
+    // Lua KeyFramer:ToggleDirection; Steam 0x1a5d73c, Gog 0x1a7f120
+    void ToggleDirection() {
+        return reinterpret_cast<void (*)(KeyFramer*)>(sow::Address(sow::ids::KeyFramer::ToggleDirection))(this);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of KeyFramer store 0x1faeb58 (second, 3 slots) here.

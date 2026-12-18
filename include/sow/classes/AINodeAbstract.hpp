@@ -4,8 +4,12 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class BaseClass;
+class NPC;
 
 // AINodeAbstract
 //   size 0x178 (376 bytes), abstract (no constructor), ClassDef flags 0x1
@@ -53,13 +57,25 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_040();
     SOW_UNKNOWN_SLOT virtual void Unk_041();
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   BaseClass* GetActivator();  Lua AINodeAbstract:GetActivator; Steam 0x1ad0c00, Gog 0x1af01c0
-    //   bool GetEnabled();  Lua AINodeAbstract:GetEnabled; Steam 0x114a4a4, Gog 0x118179c
-    //   BaseClass* GetNodeSet();  Lua AINodeAbstract:GetNodeSet; Steam 0x160318, Gog 0x4202b0
-    //   bool IsUsable(NPC* pUsable);  Lua AINodeAbstract:IsUsable; Steam 0x1ad0dd0, Gog 0x1af0390
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AINodeAbstract:GetActivator; Steam 0x1ad0c00, Gog 0x1af01c0
+    BaseClass* GetActivator() {
+        return reinterpret_cast<BaseClass* (*)(AINodeAbstract*)>(sow::Address(sow::ids::AINodeAbstract::GetActivator))(this);
+    }
+    // Lua AINodeAbstract:GetEnabled; Steam 0x114a4a4, Gog 0x118179c
+    bool GetEnabled() {
+        return reinterpret_cast<bool (*)(AINodeAbstract*)>(sow::Address(sow::ids::AINodeAbstract::GetEnabled))(this);
+    }
+    // Lua AINodeAbstract:GetNodeSet; Steam 0x160318, Gog 0x4202b0
+    BaseClass* GetNodeSet() {
+        return reinterpret_cast<BaseClass* (*)(AINodeAbstract*)>(sow::Address(sow::ids::AINodeAbstract::GetNodeSet))(this);
+    }
+    // Lua AINodeAbstract:IsUsable; Steam 0x1ad0dd0, Gog 0x1af0390
+    bool IsUsable(NPC* pUsable) {
+        return reinterpret_cast<bool (*)(AINodeAbstract*, NPC*)>(sow::Address(sow::ids::AINodeAbstract::IsUsable))(this, pUsable);
+    }
 
     uint8 _pad_0120[0x4C];
     uint8 m_bEnabled;                            // +0x16C  derived

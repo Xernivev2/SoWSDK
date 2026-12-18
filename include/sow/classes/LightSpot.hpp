@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/LightBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -25,11 +26,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
     SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetSpotFOV(float fArg1, float fArg2); (return type unproven)  Lua LightSpot:SetSpotFOV; Steam 0x1c372e4, Gog 0x1c52314
-    //   void SetSpotProjectionTexture(const char* pszSpotProjectionTexture); (return type unproven)  Lua LightSpot:SetSpotProjectionTexture; Steam 0x1c37358, Gog 0x1c52388
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua LightSpot:SetSpotFOV; Steam 0x1c372e4, Gog 0x1c52314
+    SOW_UNPROVEN_RESULT void SetSpotFOV(float fArg1, float fArg2) {
+        return reinterpret_cast<void (*)(LightSpot*, float, float)>(sow::Address(sow::ids::LightSpot::SetSpotFOV))(this, fArg1, fArg2);
+    }
+    // Lua LightSpot:SetSpotProjectionTexture; Steam 0x1c37358, Gog 0x1c52388
+    SOW_UNPROVEN_RESULT void SetSpotProjectionTexture(const char* pszSpotProjectionTexture) {
+        return reinterpret_cast<void (*)(LightSpot*, const char*)>(sow::Address(sow::ids::LightSpot::SetSpotProjectionTexture))(this, pszSpotProjectionTexture);
+    }
 
     void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)
     //     The methods of LightSpot store 0x1fe0af0 (second, 7 slots) here.

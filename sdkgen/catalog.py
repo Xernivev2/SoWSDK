@@ -509,5 +509,8 @@ def compare_md(r: Dict) -> str:
     if rs:
         lines += [f"| Named slots whose signature differs (return type, parameters, status) | "
                   f"{len(rs['differ'])} of {rs['compared']} {', '.join(rs['differ'][:8])} |"]
+    if r.get("addresses"):
+        from .addresses import compare_lines
+        lines += compare_lines(r["addresses"], r["a"], r["b"])
     lines += ["", f"Overall: {'AGREE' if r['agree'] else 'DISAGREE'}", ""]
     return "\n".join(lines)

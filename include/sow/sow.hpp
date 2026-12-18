@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/core.hpp"
+#include "sow/address.hpp"          // the address library (roadmap 2)
 #include "sow/classes/AINavMeshBrush.hpp"
 #include "sow/classes/AINavMeshCarverBrush.hpp"
 #include "sow/classes/AINavMeshCarverBrushDynamic.hpp"

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/LightBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -27,10 +28,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
     SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetSpecularDetailEnvMap(const char* pszSpecularDetailEnvMap); (return type unproven)  Lua LightStaticVolume:SetSpecularDetailEnvMap; Steam 0x1a64c80, Gog 0x1a86514
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua LightStaticVolume:SetSpecularDetailEnvMap; Steam 0x1a64c80, Gog 0x1a86514
+    SOW_UNPROVEN_RESULT void SetSpecularDetailEnvMap(const char* pszSpecularDetailEnvMap) {
+        return reinterpret_cast<void (*)(LightStaticVolume*, const char*)>(sow::Address(sow::ids::LightStaticVolume::SetSpecularDetailEnvMap))(this, pszSpecularDetailEnvMap);
+    }
 
     // +0x158 ptr/r:i64: Lua LightStaticVolume:SetSpecularDetailEnvMap
     uint8 _pad_0158[0x8];

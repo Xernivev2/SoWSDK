@@ -137,6 +137,15 @@ def _comment_block(lines: Iterable[str], indent: str = "    ") -> List[str]:
     return [f"{indent}// {ln}" if ln else f"{indent}//" for ln in lines]
 
 
+def _line(classes: Dict[str, Dict], n: str) -> set:
+    """A class and its ancestors."""
+    out, cur = set(), n
+    while cur is not None:
+        out.add(cur)
+        cur = classes[cur]["parent"]
+    return out
+
+
 def _users(names: List[str], limit: int = 4) -> str:
     more = f" (+{len(names) - limit} more)" if len(names) > limit else ""
     return ", ".join(names[:limit]) + more
@@ -192,15 +201,22 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                  overridden: Optional[List[Tuple[int, str, Optional[Dict], Optional[Dict]]]] = None,
                  destructor: Optional[str] = None, undecided: Optional[List[int]] = None,
                  between: Optional[List[str]] = None, unlisted: Optional[List[str]] = None,
-                 notes: Optional[Dict[int, Dict]] = None, functions: Optional[List[Dict]] = None) -> str:
+                 notes: Optional[Dict[int, Dict]] = None, functions: Optional[List[Dict]] = None,
+                 line_virtuals: Optional[set] = None) -> str:
     """`overridden`: (slot, declaring class, its name, its signature) of each slot the class's table
     overrides (inheritance.py); `destructor`: "root", "own" or "unproven" when slot 0 is the line's
     destructor, None otherwise; `undecided`: the slots above it no table decides, for the abstract
     classes without a table `between` it and its nearest table; `notes`: slot names people put
-    forward as LEAD or GUESS (facts/slots.json), written as comments."""
+    forward as LEAD or GUESS (facts/slots.json), written as comments. `functions`: the non-virtual
+    methods Lua reaches (roadmap 1.7), declared as calls through the address library (roadmap 2.4)
+    unless unproven or named as a virtual along the class's line (`line_virtuals`: a member of that
+    name would override it)."""
     sigs = sigs or {}
     notes = notes or {}
     functions = functions or []
+    line_virtuals = line_virtuals or set()
+    calls = [f for f in functions if f["status"] in ("proven", "result")
+             and f["method"] not in line_virtuals and f["method"] != c["name"]]
     overridden = overridden or []
     undecided = undecided or []
     between = between or []
@@ -208,9 +224,11 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     name, size = c["name"], c["size"]
     lines: List[str] = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", ""]
     lines.append(f'#include "sow/classes/{parent["name"]}.hpp"' if parent else '#include "sow/core.hpp"')
+    if calls:
+        lines.append('#include "sow/address.hpp"')
     lines += ["", "namespace sow {", ""]
 
-    used = [sg for sg in sigs.values()] + [sg for *_x, sg in overridden if sg]
+    used = [sg for sg in sigs.values()] + [sg for *_x, sg in overridden if sg] + calls
     named_types = {t[:-1] for sg in used for t in [sg["ret"] or ""] + [p for p, _n in sg["params"]]
                    if t.endswith("*") and t[:-1].isidentifier() and t[:-1] not in ("void", "char")}
     fwd = sorted(({m.points_to for m in members if m.points_to} | named_types) - {name})
@@ -291,15 +309,31 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                 lines.append(f"    {slot_decl(i, None, None)}{tail}")
         lines.append("")
 
-    if functions:
+    if calls:
         lines += _comment_block([
-            "non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;",
-            "a call goes through the running build's address of it, which the address library (roadmap 2) will",
-            "give, so they are not declared yet:"])
-        for f in functions:
+            "non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,",
+            "called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return",
+            "type is unproven is declared void, marked; calling it warns:"])
+        for f in calls:
+            types = [t for t, _n in f["params"]]
+            names = [n_ for _t, n_ in f["params"]]
+            ret = f["ret"] or "void"
+            fn = f"{ret} (*)({', '.join([name + '*'] + types)})"
+            lines.append(f"    // Lua {_users(f['evidence'])}; " + ", ".join(f"{b} {a}" for b, a in f["at"]))
+            lines.append(f"    {MARKERS[f['status']]}{ret} {f['method']}({', '.join(f'{t} {n_}' for t, n_ in f['params'])}) {{")
+            lines.append(f"        return reinterpret_cast<{fn}>(sow::Address(sow::ids::{name}::{f['method']}))"
+                         f"({', '.join(['this'] + names)});")
+            lines.append("    }")
+        lines.append("")
+    rest = [f for f in functions if f not in calls]
+    if rest:
+        lines += _comment_block([
+            "non-virtual methods Lua reaches (roadmap 1.7) that are not declared: a signature not proven, or a",
+            "name a virtual along this class's line has:"])
+        for f in rest:
             params = ", ".join(f"{t} {n}" for t, n in f["params"])
-            mark = {"proven": "", "result": " (return type unproven)"}.get(f["status"], " (unproven)")
-            lines.append(f"    //   {f['ret'] or 'void'} {f['method']}({params});{mark}  Lua {_users(f['evidence'])}; "
+            why = "unproven" if f["status"] == "unproven" else "a virtual's name"
+            lines.append(f"    //   {f['ret'] or 'void'} {f['method']}({params}); ({why})  Lua {_users(f['evidence'])}; "
                          + ", ".join(f"{b} {a}" for b, a in f["at"]))
         lines.append("")
 
@@ -387,8 +421,9 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          field_ev: Optional[Dict[str, Dict[int, Dict]]] = None,
          sigs: Optional[Dict[Tuple[str, int], Dict]] = None,
          slot_notes: Optional[Dict[Tuple[str, int], Dict]] = None,
-         functions: Optional[Dict[str, List[Dict]]] = None) -> Dict[str, int]:
-    """Write core.hpp, one header per class and the umbrella sow.hpp. `slot_names` holds the names
+         functions: Optional[Dict[str, List[Dict]]] = None, address: bool = False) -> Dict[str, int]:
+    """Write core.hpp, one header per class and the umbrella sow.hpp (with the address library,
+    sow/address.hpp, when `address`: the caller writes it, emit_ids.py). `slot_names` holds the names
     bindings prove and those people confirmed (with a "status"); `slot_notes` the LEAD and GUESS
     names, written as comments."""
     slot_names = slot_names or {}
@@ -438,9 +473,11 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
            class_header(c, parent, plan[n], totals.get(n), members.get(n, []),
                         vnames, vusers, field_ev.get(n, {}), mine, listed, dtor, undecided,
                         between if undecided else [], c.get("unlisted_bases") or [],
-                        {s: v for (cls, s), v in slot_notes.items() if cls == n}, functions.get(n)))
-    umbrella = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
-                '#include "sow/core.hpp"']
+                        {s: v for (cls, s), v in slot_notes.items() if cls == n}, functions.get(n),
+                        {v["name"] for (cls, s), v in slot_names.items() if cls in _line(classes, n)}))
+    umbrella = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "", '#include "sow/core.hpp"']
+    if address:
+        umbrella.append('#include "sow/address.hpp"          // the address library (roadmap 2)')
     umbrella += [f'#include "sow/classes/{n}.hpp"' for n in sorted(classes)]
     _w(os.path.join(sow_dir, "sow.hpp"), "\n".join(umbrella) + "\n")
     pub = [m for ms in members.values() for m in ms if m.published]
@@ -450,6 +487,10 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "virtuals_confirmed": sum(1 for (c, s), v in slot_names.items()
                                       if v.get("status") and s in plan.get(c, range(0))),
             "functions_listed": sum(len(v) for v in functions.values()),
+            "functions_declared": sum(1 for n, fs in functions.items() for f in fs
+                                      if f["status"] in ("proven", "result") and f["method"] != n
+                                      and f["method"] not in {v["name"] for (cls, _s), v in slot_names.items()
+                                                              if cls in _line(classes, n)}),
             "destructors": sum(1 for n in topo if _root(classes, n) in dtor_line),
             "overrides": n_overrides,
             "undecided": n_undecided,

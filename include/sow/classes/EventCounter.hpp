@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -21,11 +22,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void EventDecrement(int32 nArg1); (return type unproven)  Lua EventCounter:EventDecrement; Steam 0x1a5d8c4, Gog 0x1a7f2a8
-    //   void EventIncrement(int32 nArg1); (return type unproven)  Lua EventCounter:EventIncrement; Steam 0x1a5d958, Gog 0x1a7f33c
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua EventCounter:EventDecrement; Steam 0x1a5d8c4, Gog 0x1a7f2a8
+    SOW_UNPROVEN_RESULT void EventDecrement(int32 nArg1) {
+        return reinterpret_cast<void (*)(EventCounter*, int32)>(sow::Address(sow::ids::EventCounter::EventDecrement))(this, nArg1);
+    }
+    // Lua EventCounter:EventIncrement; Steam 0x1a5d958, Gog 0x1a7f33c
+    SOW_UNPROVEN_RESULT void EventIncrement(int32 nArg1) {
+        return reinterpret_cast<void (*)(EventCounter*, int32)>(sow::Address(sow::ids::EventCounter::EventIncrement))(this, nArg1);
+    }
 
     // +0x198 r:i32/w:i32: Lua EventCounter:EventDecrement, EventCounter:EventIncrement
     uint8 _pad_0120[0x7C];

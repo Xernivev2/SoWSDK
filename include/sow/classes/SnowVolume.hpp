@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -22,11 +23,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   bool GetEnabled();  Lua SnowVolume:GetEnabled; Steam 0x1b85420, Gog 0x1ba3988
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua SnowVolume:SetEnabled; Steam 0x1a556c4, Gog 0x1a770a8
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua SnowVolume:GetEnabled; Steam 0x1b85420, Gog 0x1ba3988
+    bool GetEnabled() {
+        return reinterpret_cast<bool (*)(SnowVolume*)>(sow::Address(sow::ids::SnowVolume::GetEnabled))(this);
+    }
+    // Lua SnowVolume:SetEnabled; Steam 0x1a556c4, Gog 0x1a770a8
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(SnowVolume*, bool)>(sow::Address(sow::ids::SnowVolume::SetEnabled))(this, bEnabled);
+    }
 
     uint8 m_bEnabled;                            // +0x120  derived
     //     Lua SnowVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85420).

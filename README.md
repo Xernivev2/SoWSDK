@@ -23,8 +23,9 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Virtual signatures | the 56 named slots: 16 proven whole, 40 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,068; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 436 tables read) |
 | Members named | 102: 98 by accessor methods (Get/Set/Is; 27 named only through a leaf method that touches the field and nothing else, 39 citing one), 4 hand-named with checked proofs; and 168 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there) |
 | Non-virtual methods named (item 1.7) | 744, each the one function a Lua method's handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters (return type unproven: nothing uses the result, and at 452 none of the function's call sites in the exe reads it), 7 unproven (5 a Lua integer passed one byte wide); listed in each class's header with the proving Lua method and the Steam and GOG addresses, to be declared once the address library (roadmap 2) can call them |
+| Address IDs (item 2.1) | 2,489 on each build in `data/<build>/addresses.json`, each a name (`ClassDef:NPC`, `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`), never an address; every one paired across the builds and held to its exe (a function's start, a table's first entry, a record's name) |
 | Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 436 engine classes' among them; which classes each of about 35,000 functions is a method of; 310 objects built in place inside engine classes' objects and 57 second tables (the tables their methods store there); as leads, 51 member pointers and 156 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
-| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' names and signatures, every member's and object's candidate classes |
+| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' names and signatures, 2,489 / 2,489 address IDs, every member's and object's candidate classes |
 
 Everything else is padding, with every offset that a script method touches listed beside it as a
 lead for the next name.
@@ -68,11 +69,17 @@ Add `include/` to the include path:
 ```cpp
 #include "sow/sow.hpp"
 
+// Once, at start-up, in the game's process: the module base GetModuleHandleW(nullptr) returns.
+bool StartSdk(const void* gameModule) {
+    return sow::Init(gameModule);            // false on an unknown build: every address stays null
+}
+
 float PositionXIfVisibleInCombat(void* engineObject) {
     auto* npc = static_cast<sow::NPC*>(engineObject);
     void* combat = npc->m_pCombat;           // CCharacter +0x26A8: health, death, buffs
     bool visible = npc->GetVisible();        // slot 0x19, CCharacter's: signature proven, no warning
-    return combat && visible ? npc->m_vPos.x : 0.0f;   // BaseClass +0xAC, world position
+    bool boss = npc->HasScriptTag("Boss");   // GameBase's, non-virtual: called by its address
+    return combat && visible && boss ? npc->m_vPos.x : 0.0f;   // BaseClass +0xAC, world position
 }
 ```
 
@@ -85,10 +92,17 @@ float PositionXIfVisibleInCombat(void* engineObject) {
   safe when the result is not needed. A signature with an unproven parameter would keep
   `SOW_UNPROVEN_SIGNATURE` (none does now); `data/<build>/derived.md` gives what proves each
   signature, and why a return type is not proven.
-- Each class lists in a comment the non-virtual methods Lua reaches (roadmap 1.7): signature, the
-  Lua method that proves it, and its address on each build. A non-virtual method has no table
-  slot, so a call needs the running build's address of it: they are declared once the address
-  library (roadmap 2) gives it.
+- The address library (roadmap 2): `sow::Init(module)` is called once, before other threads call
+  into the engine, with the game's module base. It reads the running exe's PE header, knows the
+  build (Steam or GOG 1.21) by its timestamp and image size, and fills one table with module base
+  + RVA for every ID; on an unknown build it returns false and every address stays null.
+  `sow::Address(sow::ids::GameBase::HasScriptTag)` is then one memory read. `sow/ids.hpp` has
+  every ID (`ClassDef::NPC`, `Ctor::NPC`, `Dtor::NPC`, `VTable::NPC`, and each method).
+- Each class declares the non-virtual methods Lua reaches (roadmap 1.7) as members that call the
+  running build's address of each: 737 of 744, the other 7 (signature unproven) listed in a
+  comment. One whose return type is unproven is declared `void` and marked, as a virtual's is.
+  Built and tested here (compiled, run against made-up headers, the compiled call read); not yet
+  run inside the game (roadmap 4).
 - Each class declares again the slots it is proven to override (with `override`, so a declaration
   can never add a slot), and lists in a comment the slots no table decides. Slot 0 is the
   destructor. It is protected: the engine makes and destroys its objects, so `delete` on one does
@@ -176,10 +190,10 @@ The plan for each is in [ROADMAP.md](ROADMAP.md).
 - Signatures: only the 56 named slots have them; 40 of them lack a proven return type: no binding
   uses the result, and their implementations' own code does not settle it (roadmap item 3.4 reads
   the objects their calls go through).
-- Non-virtual methods: 744 are named and typed, but not callable until the address library
-  (roadmap 2); 526 lack a proven return type (nothing uses the result). The 488 static script
-  functions name none yet: they call methods of objects globals hold, whose classes come first
-  (roadmap 3.10).
+- Non-virtual methods: 744 are named and typed, with stable IDs, but not callable until the rest
+  of the address library (roadmap 2.2 to 2.4); 526 lack a proven return type (nothing uses the
+  result). The 488 static script functions name none yet: they call methods of objects globals
+  hold, whose classes come first (roadmap 3.10).
 - No constructor or destructor stores a table for 7 abstract classes (inlined into a child's, a
   store that nothing reads before the next one is dropped by the compiler), and one class,
   CinematicMaterialController, is built on a C++ base no ClassDef record names. Below them, 294

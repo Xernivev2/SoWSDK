@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -22,11 +23,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void EndPuzzle(); (return type unproven)  Lua WorldPuzzleDoor:EndPuzzle; Steam 0x1861160, Gog 0x1888dbc
-    //   void StartPuzzle(); (return type unproven)  Lua WorldPuzzleDoor:StartPuzzle; Steam 0x1861828, Gog 0x1889484
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua WorldPuzzleDoor:EndPuzzle; Steam 0x1861160, Gog 0x1888dbc
+    SOW_UNPROVEN_RESULT void EndPuzzle() {
+        return reinterpret_cast<void (*)(WorldPuzzleDoor*)>(sow::Address(sow::ids::WorldPuzzleDoor::EndPuzzle))(this);
+    }
+    // Lua WorldPuzzleDoor:StartPuzzle; Steam 0x1861828, Gog 0x1889484
+    SOW_UNPROVEN_RESULT void StartPuzzle() {
+        return reinterpret_cast<void (*)(WorldPuzzleDoor*)>(sow::Address(sow::ids::WorldPuzzleDoor::StartPuzzle))(this);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of WorldPuzzleDoor store 0x1f78a88 (second, 43 slots) here.

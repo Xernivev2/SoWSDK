@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -22,11 +23,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   bool GetEnabled();  Lua DynamicOffMeshLink:GetEnabled; Steam 0x1ad1848, Gog 0x1af0e08
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua DynamicOffMeshLink:SetEnabled; Steam 0x1ad240c, Gog 0x1af19cc
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua DynamicOffMeshLink:GetEnabled; Steam 0x1ad1848, Gog 0x1af0e08
+    bool GetEnabled() {
+        return reinterpret_cast<bool (*)(DynamicOffMeshLink*)>(sow::Address(sow::ids::DynamicOffMeshLink::GetEnabled))(this);
+    }
+    // Lua DynamicOffMeshLink:SetEnabled; Steam 0x1ad240c, Gog 0x1af19cc
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(DynamicOffMeshLink*, bool)>(sow::Address(sow::ids::DynamicOffMeshLink::SetEnabled))(this, bEnabled);
+    }
 
     // +0x180 r:i32: Lua DynamicOffMeshLink:SetEnabled
     uint8 _pad_0120[0x70];

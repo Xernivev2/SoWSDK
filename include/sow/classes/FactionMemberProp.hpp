@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -28,10 +29,13 @@ public:
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
     bool GetHidden() override;  // slot 0x21, declared on GameBase
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetRenderID(void* pRenderID); (return type unproven)  Lua FactionMemberProp:SetRenderID; Steam 0x1a4d394, Gog 0x1a6ed78
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua FactionMemberProp:SetRenderID; Steam 0x1a4d394, Gog 0x1a6ed78
+    SOW_UNPROVEN_RESULT void SetRenderID(void* pRenderID) {
+        return reinterpret_cast<void (*)(FactionMemberProp*, void*)>(sow::Address(sow::ids::FactionMemberProp::SetRenderID))(this, pRenderID);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of FactionMemberProp store 0x1fabbb0 (second, 43 slots) here.

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -20,10 +21,13 @@ public:
     // overrides: Sound's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SendAudioHookKey(void* pArg1); (return type unproven)  Lua Sound:SendAudioHookKey; Steam 0x116d7c4, Gog 0x11a4a54
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua Sound:SendAudioHookKey; Steam 0x116d7c4, Gog 0x11a4a54
+    SOW_UNPROVEN_RESULT void SendAudioHookKey(void* pArg1) {
+        return reinterpret_cast<void (*)(Sound*, void*)>(sow::Address(sow::ids::Sound::SendAudioHookKey))(this, pArg1);
+    }
 
     uint8 _pad_0120[0x58];
     uint8 m_nOn;                                 // +0x178  derived

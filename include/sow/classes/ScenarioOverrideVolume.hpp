@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -22,14 +23,29 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void Activate(); (return type unproven)  Lua ScenarioOverrideVolume:Activate; Steam 0x5eef4c, Gog 0x5c7208
-    //   bool GetEnabled();  Lua ScenarioOverrideVolume:GetEnabled; Steam 0x1b852c8, Gog 0x1ba3830
-    //   void GetSets(void* pArg1); (return type unproven)  Lua ScenarioOverrideVolume:GetSets; Steam 0x1ab5114, Gog 0x1ad602c
-    //   void GetSetsFromCategory(void* pArg1, void* pArg2); (return type unproven)  Lua ScenarioOverrideVolume:GetSetsFromCategory; Steam 0x1ab5188, Gog 0x1ad60a0
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua ScenarioOverrideVolume:SetEnabled; Steam 0x1ab55f8, Gog 0x1ad6510
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua ScenarioOverrideVolume:Activate; Steam 0x5eef4c, Gog 0x5c7208
+    SOW_UNPROVEN_RESULT void Activate() {
+        return reinterpret_cast<void (*)(ScenarioOverrideVolume*)>(sow::Address(sow::ids::ScenarioOverrideVolume::Activate))(this);
+    }
+    // Lua ScenarioOverrideVolume:GetEnabled; Steam 0x1b852c8, Gog 0x1ba3830
+    bool GetEnabled() {
+        return reinterpret_cast<bool (*)(ScenarioOverrideVolume*)>(sow::Address(sow::ids::ScenarioOverrideVolume::GetEnabled))(this);
+    }
+    // Lua ScenarioOverrideVolume:GetSets; Steam 0x1ab5114, Gog 0x1ad602c
+    SOW_UNPROVEN_RESULT void GetSets(void* pArg1) {
+        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, void*)>(sow::Address(sow::ids::ScenarioOverrideVolume::GetSets))(this, pArg1);
+    }
+    // Lua ScenarioOverrideVolume:GetSetsFromCategory; Steam 0x1ab5188, Gog 0x1ad60a0
+    SOW_UNPROVEN_RESULT void GetSetsFromCategory(void* pArg1, void* pArg2) {
+        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, void*, void*)>(sow::Address(sow::ids::ScenarioOverrideVolume::GetSetsFromCategory))(this, pArg1, pArg2);
+    }
+    // Lua ScenarioOverrideVolume:SetEnabled; Steam 0x1ab55f8, Gog 0x1ad6510
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(ScenarioOverrideVolume*, bool)>(sow::Address(sow::ids::ScenarioOverrideVolume::SetEnabled))(this, bEnabled);
+    }
 
     // +0x120 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:SetEnabled
     // +0x138 ptr/r:i64: Lua ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory

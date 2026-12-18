@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // AvianMarker
 //   size 0x1E0 (480 bytes), concrete, ClassDef flags 0x0
@@ -21,11 +24,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   bool GetEnabled();  Lua AvianMarker:GetEnabled; Steam 0x1b84e40, Gog 0x1ba33a8
-    //   void Script_StartAttack(void* pArg1, GameBase* pArg2); (return type unproven)  Lua AvianMarker:Script_StartAttack; Steam 0x1a41fbc, Gog 0x1a639d4
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AvianMarker:GetEnabled; Steam 0x1b84e40, Gog 0x1ba33a8
+    bool GetEnabled() {
+        return reinterpret_cast<bool (*)(AvianMarker*)>(sow::Address(sow::ids::AvianMarker::GetEnabled))(this);
+    }
+    // Lua AvianMarker:Script_StartAttack; Steam 0x1a41fbc, Gog 0x1a639d4
+    SOW_UNPROVEN_RESULT void Script_StartAttack(void* pArg1, GameBase* pArg2) {
+        return reinterpret_cast<void (*)(AvianMarker*, void*, GameBase*)>(sow::Address(sow::ids::AvianMarker::Script_StartAttack))(this, pArg1, pArg2);
+    }
 
     uint8 _pad_0120[0x28];
     uint8 m_bEnabled;                            // +0x148  derived

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -23,10 +24,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetFortAssaultSide(void* pFortAssaultSide); (return type unproven)  Lua AISpawnCloset:SetFortAssaultSide; Steam 0x1ab6e6c, Gog 0x1ad7d84
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AISpawnCloset:SetFortAssaultSide; Steam 0x1ab6e6c, Gog 0x1ad7d84
+    SOW_UNPROVEN_RESULT void SetFortAssaultSide(void* pFortAssaultSide) {
+        return reinterpret_cast<void (*)(AISpawnCloset*, void*)>(sow::Address(sow::ids::AISpawnCloset::SetFortAssaultSide))(this, pFortAssaultSide);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of AISpawnCloset store 0x1db7508 (unnamed, 5 slots), 0x1fb4f30 (second, 5 slots) here.

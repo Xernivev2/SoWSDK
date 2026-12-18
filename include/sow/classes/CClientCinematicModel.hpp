@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/CClientCinematicVisibleBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -29,19 +30,49 @@ public:
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void ApplySeverAction(void* pArg1, bool bArg2); (return type unproven)  Lua CClientCinematicModel:ApplySeverAction; Steam 0x1d63cc8, Gog 0x1d7d848
-    //   bool AttachCinemaArmor(void* pCinemaArmor);  Lua CClientCinematicModel:AttachCinemaArmor; Steam 0x1d63da4, Gog 0x1d7d924
-    //   void AttachCinemaWeapon(void* pCinemaWeapon); (return type unproven)  Lua CClientCinematicModel:AttachCinemaWeapon; Steam 0x1d63dd0, Gog 0x1d7d950
-    //   void DetachCinemaWeapons(); (return type unproven)  Lua CClientCinematicModel:DetachCinemaWeapons; Steam 0x1d648d8, Gog 0x1d7e458
-    //   void StartCinemaEffectOnCharacter(void* pArg1); (return type unproven)  Lua CClientCinematicModel:StartCinemaEffectOnCharacter; Steam 0x1d685a4, Gog 0x1d82124
-    //   void StartCinemaEffectSequenceOnCharacter(void* pArg1); (return type unproven)  Lua CClientCinematicModel:StartCinemaEffectSequenceOnCharacter; Steam 0x1d685b0, Gog 0x1d82130
-    //   void StopCinemaEffectOnCharacter(void* pArg1); (return type unproven)  Lua CClientCinematicModel:StopCinemaEffectOnCharacter; Steam 0x1d685cc, Gog 0x1d8214c
-    //   void StopCinemaEffectSequenceOnCharacter(void* pArg1); (return type unproven)  Lua CClientCinematicModel:StopCinemaEffectSequenceOnCharacter; Steam 0x1d685d8, Gog 0x1d82158
-    //   void StopCinemaEffectSequences(); (return type unproven)  Lua CClientCinematicModel:StopCinemaEffectSequences; Steam 0x1d685e4, Gog 0x1d82164
-    //   void StopCinemaEffects(); (return type unproven)  Lua CClientCinematicModel:StopCinemaEffects; Steam 0x1d685ec, Gog 0x1d8216c
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua CClientCinematicModel:ApplySeverAction; Steam 0x1d63cc8, Gog 0x1d7d848
+    SOW_UNPROVEN_RESULT void ApplySeverAction(void* pArg1, bool bArg2) {
+        return reinterpret_cast<void (*)(CClientCinematicModel*, void*, bool)>(sow::Address(sow::ids::CClientCinematicModel::ApplySeverAction))(this, pArg1, bArg2);
+    }
+    // Lua CClientCinematicModel:AttachCinemaArmor; Steam 0x1d63da4, Gog 0x1d7d924
+    bool AttachCinemaArmor(void* pCinemaArmor) {
+        return reinterpret_cast<bool (*)(CClientCinematicModel*, void*)>(sow::Address(sow::ids::CClientCinematicModel::AttachCinemaArmor))(this, pCinemaArmor);
+    }
+    // Lua CClientCinematicModel:AttachCinemaWeapon; Steam 0x1d63dd0, Gog 0x1d7d950
+    SOW_UNPROVEN_RESULT void AttachCinemaWeapon(void* pCinemaWeapon) {
+        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(sow::Address(sow::ids::CClientCinematicModel::AttachCinemaWeapon))(this, pCinemaWeapon);
+    }
+    // Lua CClientCinematicModel:DetachCinemaWeapons; Steam 0x1d648d8, Gog 0x1d7e458
+    SOW_UNPROVEN_RESULT void DetachCinemaWeapons() {
+        return reinterpret_cast<void (*)(CClientCinematicModel*)>(sow::Address(sow::ids::CClientCinematicModel::DetachCinemaWeapons))(this);
+    }
+    // Lua CClientCinematicModel:StartCinemaEffectOnCharacter; Steam 0x1d685a4, Gog 0x1d82124
+    SOW_UNPROVEN_RESULT void StartCinemaEffectOnCharacter(void* pArg1) {
+        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(sow::Address(sow::ids::CClientCinematicModel::StartCinemaEffectOnCharacter))(this, pArg1);
+    }
+    // Lua CClientCinematicModel:StartCinemaEffectSequenceOnCharacter; Steam 0x1d685b0, Gog 0x1d82130
+    SOW_UNPROVEN_RESULT void StartCinemaEffectSequenceOnCharacter(void* pArg1) {
+        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(sow::Address(sow::ids::CClientCinematicModel::StartCinemaEffectSequenceOnCharacter))(this, pArg1);
+    }
+    // Lua CClientCinematicModel:StopCinemaEffectOnCharacter; Steam 0x1d685cc, Gog 0x1d8214c
+    SOW_UNPROVEN_RESULT void StopCinemaEffectOnCharacter(void* pArg1) {
+        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(sow::Address(sow::ids::CClientCinematicModel::StopCinemaEffectOnCharacter))(this, pArg1);
+    }
+    // Lua CClientCinematicModel:StopCinemaEffectSequenceOnCharacter; Steam 0x1d685d8, Gog 0x1d82158
+    SOW_UNPROVEN_RESULT void StopCinemaEffectSequenceOnCharacter(void* pArg1) {
+        return reinterpret_cast<void (*)(CClientCinematicModel*, void*)>(sow::Address(sow::ids::CClientCinematicModel::StopCinemaEffectSequenceOnCharacter))(this, pArg1);
+    }
+    // Lua CClientCinematicModel:StopCinemaEffectSequences; Steam 0x1d685e4, Gog 0x1d82164
+    SOW_UNPROVEN_RESULT void StopCinemaEffectSequences() {
+        return reinterpret_cast<void (*)(CClientCinematicModel*)>(sow::Address(sow::ids::CClientCinematicModel::StopCinemaEffectSequences))(this);
+    }
+    // Lua CClientCinematicModel:StopCinemaEffects; Steam 0x1d685ec, Gog 0x1d8216c
+    SOW_UNPROVEN_RESULT void StopCinemaEffects() {
+        return reinterpret_cast<void (*)(CClientCinematicModel*)>(sow::Address(sow::ids::CClientCinematicModel::StopCinemaEffects))(this);
+    }
 
     // +0x2E0 ptr/r:i64: Lua CClientCinematicModel:AttachCinemaArmor, CClientCinematicModel:AttachCinemaWeapon
     uint8 _pad_0140[0x1B8];

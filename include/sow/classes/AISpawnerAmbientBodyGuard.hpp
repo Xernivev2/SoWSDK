@@ -4,8 +4,12 @@
 #pragma once
 
 #include "sow/classes/AISpawnerAmbientBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class AISpawnerAmbientBase;
+class NPC;
 
 // AISpawnerAmbientBodyGuard
 //   size 0x200 (512 bytes), concrete, ClassDef flags 0x0
@@ -26,11 +30,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetBoss(NPC* pBoss); (return type unproven)  Lua AISpawnerAmbientBodyGuard:SetBoss; Steam 0x1ac37cc, Gog 0x1ae46e4
-    //   void SetReferenceSpawner(AISpawnerAmbientBase* pReferenceSpawner); (return type unproven)  Lua AISpawnerAmbientBodyGuard:SetReferenceSpawner; Steam 0x1ac37fc, Gog 0x1ae4714
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AISpawnerAmbientBodyGuard:SetBoss; Steam 0x1ac37cc, Gog 0x1ae46e4
+    SOW_UNPROVEN_RESULT void SetBoss(NPC* pBoss) {
+        return reinterpret_cast<void (*)(AISpawnerAmbientBodyGuard*, NPC*)>(sow::Address(sow::ids::AISpawnerAmbientBodyGuard::SetBoss))(this, pBoss);
+    }
+    // Lua AISpawnerAmbientBodyGuard:SetReferenceSpawner; Steam 0x1ac37fc, Gog 0x1ae4714
+    SOW_UNPROVEN_RESULT void SetReferenceSpawner(AISpawnerAmbientBase* pReferenceSpawner) {
+        return reinterpret_cast<void (*)(AISpawnerAmbientBodyGuard*, AISpawnerAmbientBase*)>(sow::Address(sow::ids::AISpawnerAmbientBodyGuard::SetReferenceSpawner))(this, pReferenceSpawner);
+    }
 
     // +0x1E8 w:i64: Lua AISpawnerAmbientBodyGuard:SetBoss
     // +0x1F0 w:i32: Lua AISpawnerAmbientBodyGuard:SetBoss

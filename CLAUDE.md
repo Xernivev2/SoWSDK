@@ -164,6 +164,11 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   (`callsites._reached`: cold parts chained far away, junk after jumps in the Steam exe's
   protected code); how many call sites a function has can differ between the builds (Steam's
   protected code copies some callers).
+- Address IDs (`sdkgen/addresses.py`, measured 2026-12-18): an ID is a name (`ClassDef:NPC`,
+  `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`), paired across builds by name (a
+  method also by the handlers naming it), never by address; 2,489 on each build, each held to its
+  exe (`addresses.check`). `sow::Init` knows a build by its PE TimeDateStamp and SizeOfImage
+  (`builds.KNOWN`); `include/sow/ids.hpp` and `address.hpp` come from `sdkgen/emit_ids.py`.
 - What a function returns (`sdkgen/implreturns.py`, measured 2026-12-16): MSVC leaves no register
   write that nothing reads, so rax or xmm0 written and not read before `ret` is the value
   returned, and a function whose paths write neither returns nothing; a byte written into al over

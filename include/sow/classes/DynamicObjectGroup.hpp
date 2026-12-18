@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -23,12 +24,21 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void* GetStateRecord();  Lua DynamicObjectGroup:GetStateRecord; Steam 0x5ae10c, Gog 0x589450
-    //   void Script_SetState(void* pArg1); (return type unproven)  Lua DynamicObjectGroup:Script_SetState; Steam 0x5adf0c, Gog 0x589370
-    //   void SetDOGVisible(bool bDOGVisible); (return type unproven)  Lua DynamicObjectGroup:SetDOGVisible; Steam 0x1a49f94, Gog 0x1a6b970
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua DynamicObjectGroup:GetStateRecord; Steam 0x5ae10c, Gog 0x589450
+    void* GetStateRecord() {
+        return reinterpret_cast<void* (*)(DynamicObjectGroup*)>(sow::Address(sow::ids::DynamicObjectGroup::GetStateRecord))(this);
+    }
+    // Lua DynamicObjectGroup:Script_SetState; Steam 0x5adf0c, Gog 0x589370
+    SOW_UNPROVEN_RESULT void Script_SetState(void* pArg1) {
+        return reinterpret_cast<void (*)(DynamicObjectGroup*, void*)>(sow::Address(sow::ids::DynamicObjectGroup::Script_SetState))(this, pArg1);
+    }
+    // Lua DynamicObjectGroup:SetDOGVisible; Steam 0x1a49f94, Gog 0x1a6b970
+    SOW_UNPROVEN_RESULT void SetDOGVisible(bool bDOGVisible) {
+        return reinterpret_cast<void (*)(DynamicObjectGroup*, bool)>(sow::Address(sow::ids::DynamicObjectGroup::SetDOGVisible))(this, bDOGVisible);
+    }
 
     // +0x130 r:i64: Lua DynamicObjectGroup:Script_SetState
     uint8 _pad_0120[0x18];

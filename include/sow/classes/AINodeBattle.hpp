@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/AINodeUsableAbstract.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -35,20 +36,53 @@ public:
     SOW_UNKNOWN_SLOT void Unk_04E() override;  // slot 0x4E, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   bool GetCaptureAllowed();  Lua AINodeBattle:GetCaptureAllowed; Steam 0x1b841a8, Gog 0x1ba2710
-    //   bool GetPaused();  Lua AINodeBattle:GetPaused; Steam 0x1b88ce8, Gog 0x1ba7250
-    //   int32 GetReachedCount(bool bArg1);  Lua AINodeBattle:GetReachedCount; Steam 0x1ace228, Gog 0x1aed7e8
-    //   int32 GetUserCount(bool bArg1);  Lua AINodeBattle:GetUserCount; Steam 0x448178, Gog 0x32fef4
-    //   void GetUsers(void* pArg1, bool bArg2); (return type unproven)  Lua AINodeBattle:GetUsers; Steam 0x1ace254, Gog 0x1aed814
-    //   bool IsCaptured(bool bCaptured);  Lua AINodeBattle:IsCaptured; Steam 0x1ace3ac, Gog 0x1aed96c
-    //   void ResetCapture(); (return type unproven)  Lua AINodeBattle:ResetCapture; Steam 0x1ace498, Gog 0x1aeda58
-    //   void SetCaptureLimit(float fCaptureLimit); (return type unproven)  Lua AINodeBattle:SetCaptureLimit; Steam 0x1ace4ec, Gog 0x1aedaac
-    //   void SetCaptureNumber(int32 nCaptureNumber); (return type unproven)  Lua AINodeBattle:SetCaptureNumber; Steam 0x7c83e0, Gog 0x63fe68
-    //   void SetCaptured(); (return type unproven)  Lua AINodeBattle:SetCaptured; Steam 0x7b16a8, Gog 0x63fd44
-    //   void SetPaused(bool bPaused); (return type unproven)  Lua AINodeBattle:SetPaused; Steam 0x1ace548, Gog 0x1aedb08
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AINodeBattle:GetCaptureAllowed; Steam 0x1b841a8, Gog 0x1ba2710
+    bool GetCaptureAllowed() {
+        return reinterpret_cast<bool (*)(AINodeBattle*)>(sow::Address(sow::ids::AINodeBattle::GetCaptureAllowed))(this);
+    }
+    // Lua AINodeBattle:GetPaused; Steam 0x1b88ce8, Gog 0x1ba7250
+    bool GetPaused() {
+        return reinterpret_cast<bool (*)(AINodeBattle*)>(sow::Address(sow::ids::AINodeBattle::GetPaused))(this);
+    }
+    // Lua AINodeBattle:GetReachedCount; Steam 0x1ace228, Gog 0x1aed7e8
+    int32 GetReachedCount(bool bArg1) {
+        return reinterpret_cast<int32 (*)(AINodeBattle*, bool)>(sow::Address(sow::ids::AINodeBattle::GetReachedCount))(this, bArg1);
+    }
+    // Lua AINodeBattle:GetUserCount; Steam 0x448178, Gog 0x32fef4
+    int32 GetUserCount(bool bArg1) {
+        return reinterpret_cast<int32 (*)(AINodeBattle*, bool)>(sow::Address(sow::ids::AINodeBattle::GetUserCount))(this, bArg1);
+    }
+    // Lua AINodeBattle:GetUsers; Steam 0x1ace254, Gog 0x1aed814
+    SOW_UNPROVEN_RESULT void GetUsers(void* pArg1, bool bArg2) {
+        return reinterpret_cast<void (*)(AINodeBattle*, void*, bool)>(sow::Address(sow::ids::AINodeBattle::GetUsers))(this, pArg1, bArg2);
+    }
+    // Lua AINodeBattle:IsCaptured; Steam 0x1ace3ac, Gog 0x1aed96c
+    bool IsCaptured(bool bCaptured) {
+        return reinterpret_cast<bool (*)(AINodeBattle*, bool)>(sow::Address(sow::ids::AINodeBattle::IsCaptured))(this, bCaptured);
+    }
+    // Lua AINodeBattle:ResetCapture; Steam 0x1ace498, Gog 0x1aeda58
+    SOW_UNPROVEN_RESULT void ResetCapture() {
+        return reinterpret_cast<void (*)(AINodeBattle*)>(sow::Address(sow::ids::AINodeBattle::ResetCapture))(this);
+    }
+    // Lua AINodeBattle:SetCaptureLimit; Steam 0x1ace4ec, Gog 0x1aedaac
+    SOW_UNPROVEN_RESULT void SetCaptureLimit(float fCaptureLimit) {
+        return reinterpret_cast<void (*)(AINodeBattle*, float)>(sow::Address(sow::ids::AINodeBattle::SetCaptureLimit))(this, fCaptureLimit);
+    }
+    // Lua AINodeBattle:SetCaptureNumber; Steam 0x7c83e0, Gog 0x63fe68
+    SOW_UNPROVEN_RESULT void SetCaptureNumber(int32 nCaptureNumber) {
+        return reinterpret_cast<void (*)(AINodeBattle*, int32)>(sow::Address(sow::ids::AINodeBattle::SetCaptureNumber))(this, nCaptureNumber);
+    }
+    // Lua AINodeBattle:SetCaptured; Steam 0x7b16a8, Gog 0x63fd44
+    SOW_UNPROVEN_RESULT void SetCaptured() {
+        return reinterpret_cast<void (*)(AINodeBattle*)>(sow::Address(sow::ids::AINodeBattle::SetCaptured))(this);
+    }
+    // Lua AINodeBattle:SetPaused; Steam 0x1ace548, Gog 0x1aedb08
+    SOW_UNPROVEN_RESULT void SetPaused(bool bPaused) {
+        return reinterpret_cast<void (*)(AINodeBattle*, bool)>(sow::Address(sow::ids::AINodeBattle::SetPaused))(this, bPaused);
+    }
 
     // +0x2D8 ptr/r:i64: Lua AINodeBattle:SetPaused
     // +0x2E0 r:i64: Lua AINodeBattle:SetPaused

@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // PhysicsImpulseDirectional
 //   size 0x138 (312 bytes), concrete, ClassDef flags 0x0
@@ -20,12 +23,21 @@ public:
     // overrides: PhysicsImpulseDirectional's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void Activate(); (return type unproven)  Lua PhysicsImpulseDirectional:Activate; Steam 0x1a58140, Gog 0x1a79b24
-    //   void AddObject(GameBase* pObject); (return type unproven)  Lua PhysicsImpulseDirectional:AddObject; Steam 0x1a58148, Gog 0x1a79b2c
-    //   void RemoveObject(GameBase* pObject); (return type unproven)  Lua PhysicsImpulseDirectional:RemoveObject; Steam 0x1a58530, Gog 0x1a79f14
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua PhysicsImpulseDirectional:Activate; Steam 0x1a58140, Gog 0x1a79b24
+    SOW_UNPROVEN_RESULT void Activate() {
+        return reinterpret_cast<void (*)(PhysicsImpulseDirectional*)>(sow::Address(sow::ids::PhysicsImpulseDirectional::Activate))(this);
+    }
+    // Lua PhysicsImpulseDirectional:AddObject; Steam 0x1a58148, Gog 0x1a79b2c
+    SOW_UNPROVEN_RESULT void AddObject(GameBase* pObject) {
+        return reinterpret_cast<void (*)(PhysicsImpulseDirectional*, GameBase*)>(sow::Address(sow::ids::PhysicsImpulseDirectional::AddObject))(this, pObject);
+    }
+    // Lua PhysicsImpulseDirectional:RemoveObject; Steam 0x1a58530, Gog 0x1a79f14
+    SOW_UNPROVEN_RESULT void RemoveObject(GameBase* pObject) {
+        return reinterpret_cast<void (*)(PhysicsImpulseDirectional*, GameBase*)>(sow::Address(sow::ids::PhysicsImpulseDirectional::RemoveObject))(this, pObject);
+    }
 
     // +0x120 r:i64: Lua PhysicsImpulseDirectional:Activate
     // +0x128 r:i64: Lua PhysicsImpulseDirectional:Activate, PhysicsImpulseDirectional:RemoveObject

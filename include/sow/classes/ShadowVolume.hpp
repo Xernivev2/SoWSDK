@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -20,10 +21,13 @@ public:
     // overrides: ShadowVolume's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua ShadowVolume:SetEnabled; Steam 0x1a52044, Gog 0x1a73a28
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua ShadowVolume:SetEnabled; Steam 0x1a52044, Gog 0x1a73a28
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(ShadowVolume*, bool)>(sow::Address(sow::ids::ShadowVolume::SetEnabled))(this, bEnabled);
+    }
 
     // +0x128 r:i64: Lua ShadowVolume:SetEnabled
     uint8 _pad_0120[0x10];

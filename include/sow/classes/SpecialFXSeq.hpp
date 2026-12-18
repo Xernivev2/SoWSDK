@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -30,17 +31,41 @@ public:
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   bool GetEnabled();  Lua SpecialFXSeq:GetEnabled; Steam 0x1b854a8, Gog 0x1ba3a10
-    //   bool IsPlaying();  Lua SpecialFXSeq:IsPlaying; Steam 0x1b1fef4, Gog 0x1b3f04c
-    //   void QuickShutdown(); (return type unproven)  Lua SpecialFXSeq:QuickShutdown; Steam 0x1b201a4, Gog 0x1b3f2fc
-    //   void QuickStart(); (return type unproven)  Lua SpecialFXSeq:QuickStart; Steam 0x1b201f0, Gog 0x1b3f348
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua SpecialFXSeq:SetEnabled; Steam 0x3d8eec, Gog 0x5f8db8
-    //   void Shutdown(); (return type unproven)  Lua SpecialFXSeq:Shutdown; Steam 0x74f1a0, Gog 0x74bd20
-    //   void Start(); (return type unproven)  Lua SpecialFXSeq:Start; Steam 0x74f0e4, Gog 0x74bc64
-    //   void Toggle(); (return type unproven)  Lua SpecialFXSeq:Toggle; Steam 0x1b2062c, Gog 0x1b3f784
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua SpecialFXSeq:GetEnabled; Steam 0x1b854a8, Gog 0x1ba3a10
+    bool GetEnabled() {
+        return reinterpret_cast<bool (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::GetEnabled))(this);
+    }
+    // Lua SpecialFXSeq:IsPlaying; Steam 0x1b1fef4, Gog 0x1b3f04c
+    bool IsPlaying() {
+        return reinterpret_cast<bool (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::IsPlaying))(this);
+    }
+    // Lua SpecialFXSeq:QuickShutdown; Steam 0x1b201a4, Gog 0x1b3f2fc
+    SOW_UNPROVEN_RESULT void QuickShutdown() {
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::QuickShutdown))(this);
+    }
+    // Lua SpecialFXSeq:QuickStart; Steam 0x1b201f0, Gog 0x1b3f348
+    SOW_UNPROVEN_RESULT void QuickStart() {
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::QuickStart))(this);
+    }
+    // Lua SpecialFXSeq:SetEnabled; Steam 0x3d8eec, Gog 0x5f8db8
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(SpecialFXSeq*, bool)>(sow::Address(sow::ids::SpecialFXSeq::SetEnabled))(this, bEnabled);
+    }
+    // Lua SpecialFXSeq:Shutdown; Steam 0x74f1a0, Gog 0x74bd20
+    SOW_UNPROVEN_RESULT void Shutdown() {
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::Shutdown))(this);
+    }
+    // Lua SpecialFXSeq:Start; Steam 0x74f0e4, Gog 0x74bc64
+    SOW_UNPROVEN_RESULT void Start() {
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::Start))(this);
+    }
+    // Lua SpecialFXSeq:Toggle; Steam 0x1b2062c, Gog 0x1b3f784
+    SOW_UNPROVEN_RESULT void Toggle() {
+        return reinterpret_cast<void (*)(SpecialFXSeq*)>(sow::Address(sow::ids::SpecialFXSeq::Toggle))(this);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of SpecialFXSeq store 0x1dc14f8 (second, 7 slots) here.

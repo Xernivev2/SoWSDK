@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/AISpawnerAmbientBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -27,10 +28,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetLocation(void* pLocation);  Lua AISpawnerAmbientLocation:SetLocation; Steam 0x1ac3e68, Gog 0x1ae4d80
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AISpawnerAmbientLocation:SetLocation; Steam 0x1ac3e68, Gog 0x1ae4d80
+    void SetLocation(void* pLocation) {
+        return reinterpret_cast<void (*)(AISpawnerAmbientLocation*, void*)>(sow::Address(sow::ids::AISpawnerAmbientLocation::SetLocation))(this, pLocation);
+    }
 
     uint64 m_nLocation;                          // +0x1C0  derived
     //     Lua AISpawnerAmbientLocation:GetLocation, AISpawnerAmbientLocation:SetLocation: this field is the method's only effect on self (through the leaf method 0x1ac3e68).

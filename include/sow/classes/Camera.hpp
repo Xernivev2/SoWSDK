@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // Camera
 //   size 0x280 (640 bytes), concrete, ClassDef flags 0x0
@@ -22,14 +25,29 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void EaseToFOV(float fArg1, float fArg2, const char* pszArg3); (return type unproven)  Lua Camera:EaseToFOV; Steam 0x1a00728, Gog 0x1a22524
-    //   bool GetEnabled();  Lua Camera:GetEnabled; Steam 0x1b84ebc, Gog 0x1ba3424
-    //   void MoveTo(GameBase* pArg1); (return type unproven)  Lua Camera:MoveTo; Steam 0x1a00cd4, Gog 0x1a22ad0
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua Camera:SetEnabled; Steam 0x1a00e4c, Gog 0x1a22c48
-    //   void Skip(); (return type unproven)  Lua Camera:Skip; Steam 0x1a00e5c, Gog 0x1a22c58
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua Camera:EaseToFOV; Steam 0x1a00728, Gog 0x1a22524
+    SOW_UNPROVEN_RESULT void EaseToFOV(float fArg1, float fArg2, const char* pszArg3) {
+        return reinterpret_cast<void (*)(Camera*, float, float, const char*)>(sow::Address(sow::ids::Camera::EaseToFOV))(this, fArg1, fArg2, pszArg3);
+    }
+    // Lua Camera:GetEnabled; Steam 0x1b84ebc, Gog 0x1ba3424
+    bool GetEnabled() {
+        return reinterpret_cast<bool (*)(Camera*)>(sow::Address(sow::ids::Camera::GetEnabled))(this);
+    }
+    // Lua Camera:MoveTo; Steam 0x1a00cd4, Gog 0x1a22ad0
+    SOW_UNPROVEN_RESULT void MoveTo(GameBase* pArg1) {
+        return reinterpret_cast<void (*)(Camera*, GameBase*)>(sow::Address(sow::ids::Camera::MoveTo))(this, pArg1);
+    }
+    // Lua Camera:SetEnabled; Steam 0x1a00e4c, Gog 0x1a22c48
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(Camera*, bool)>(sow::Address(sow::ids::Camera::SetEnabled))(this, bEnabled);
+    }
+    // Lua Camera:Skip; Steam 0x1a00e5c, Gog 0x1a22c58
+    SOW_UNPROVEN_RESULT void Skip() {
+        return reinterpret_cast<void (*)(Camera*)>(sow::Address(sow::ids::Camera::Skip))(this);
+    }
 
     // +0x130 r:i32/w:f32: Lua Camera:EaseToFOV, Camera:SnapToFOV
     // +0x134 w:f32/w:i32: Lua Camera:EaseToFOV, Camera:SnapToFOV

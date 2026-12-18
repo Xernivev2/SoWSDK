@@ -3,6 +3,26 @@
 All notable changes. Versions follow Semantic Versioning: renaming or removing a member or a
 virtual function is a breaking change.
 
+## Unreleased
+
+- Item 2.1: stable IDs. `data/<build>/addresses.json` maps each ID, a name and never an address,
+  to the build's RVA, with the build's exe identity: `ClassDef:`, `Ctor:`, `Dtor:` and `VTable:`
+  for every class, and `Class::Method` for the 744 methods, 2,489 on each build, every one paired
+  across the builds (a method by its name and the Lua handlers that name it). Each ID is held to
+  its exe: a function's ID starts a function, a table's slot 0 starts one, a ClassDef record's
+  first field points at the class's name; a control of wrong IDs fails each check. The cross-build
+  report counts the pairs.
+- Items 2.2 to 2.4: the address library, built and tested, not yet run in the game.
+  `include/sow/ids.hpp` has one constant per ID; `include/sow/address.hpp` has every known build's
+  RVAs, `sow::Init(module)` (the game's module base, from the mod: the SDK includes no Windows
+  header), `sow::Address(id)` and `sow::BuildName()`. `Init` knows the build by the exe's
+  TimeDateStamp and SizeOfImage (held to each exe by a test) and fills one table with module base
+  + RVA; `Address` is one memory read, null before `Init`, on an unknown build, or for an ID a
+  build lacks. Each class declares its non-virtual methods as members that call through it (737 of
+  744; `void` and marked where the return type is unproven; the 7 unproven stay comments): the
+  README's example calls `npc->HasScriptTag("Boss")`. Tests compile and run `Init` against made-up
+  PE headers and read the compiled lookup and call. 23 new mutants for items 2.1 to 2.4: 591 in all.
+
 ## 0.2.0 (2026-12-18)
 
 Milestone 1, signatures, is complete. The 56 named virtual functions carry the signatures their

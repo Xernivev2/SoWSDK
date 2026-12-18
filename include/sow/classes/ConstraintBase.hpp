@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -27,10 +28,13 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // called by Lua ConstraintBase:Reset
     SOW_UNKNOWN_SLOT virtual void Unk_025();  // called by Lua ConstraintBase:Reset
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void Reset(); (return type unproven)  Lua ConstraintBase:Reset; Steam 0x1a6154c, Gog 0x1a82f30
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua ConstraintBase:Reset; Steam 0x1a6154c, Gog 0x1a82f30
+    SOW_UNPROVEN_RESULT void Reset() {
+        return reinterpret_cast<void (*)(ConstraintBase*)>(sow::Address(sow::ids::ConstraintBase::Reset))(this);
+    }
 
     // +0x128 r:i64: Lua ConstraintBase:Reset
     uint8 _pad_0120[0x10];

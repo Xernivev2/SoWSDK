@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -22,14 +23,29 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   bool GetEnabled();  Lua AINodeSet:GetEnabled; Steam 0x1b84c68, Gog 0x1ba31d0
-    //   void GetNodes(void* pArg1); (return type unproven)  Lua AINodeSet:GetNodes; Steam 0x1ac8750, Gog 0x1ae847c
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua AINodeSet:SetEnabled; Steam 0x35a420, Gog 0x4cc030
-    //   void SetSmartObjectOverride(void* pSmartObjectOverride); (return type unproven)  Lua AINodeSet:SetSmartObjectOverride; Steam 0x1ac882c, Gog 0x1ae8558
-    //   void SetSmartObjectPickerOverride(void* pSmartObjectPickerOverride); (return type unproven)  Lua AINodeSet:SetSmartObjectPickerOverride; Steam 0x1ac88b8, Gog 0x1ae85e4
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AINodeSet:GetEnabled; Steam 0x1b84c68, Gog 0x1ba31d0
+    bool GetEnabled() {
+        return reinterpret_cast<bool (*)(AINodeSet*)>(sow::Address(sow::ids::AINodeSet::GetEnabled))(this);
+    }
+    // Lua AINodeSet:GetNodes; Steam 0x1ac8750, Gog 0x1ae847c
+    SOW_UNPROVEN_RESULT void GetNodes(void* pArg1) {
+        return reinterpret_cast<void (*)(AINodeSet*, void*)>(sow::Address(sow::ids::AINodeSet::GetNodes))(this, pArg1);
+    }
+    // Lua AINodeSet:SetEnabled; Steam 0x35a420, Gog 0x4cc030
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(AINodeSet*, bool)>(sow::Address(sow::ids::AINodeSet::SetEnabled))(this, bEnabled);
+    }
+    // Lua AINodeSet:SetSmartObjectOverride; Steam 0x1ac882c, Gog 0x1ae8558
+    SOW_UNPROVEN_RESULT void SetSmartObjectOverride(void* pSmartObjectOverride) {
+        return reinterpret_cast<void (*)(AINodeSet*, void*)>(sow::Address(sow::ids::AINodeSet::SetSmartObjectOverride))(this, pSmartObjectOverride);
+    }
+    // Lua AINodeSet:SetSmartObjectPickerOverride; Steam 0x1ac88b8, Gog 0x1ae85e4
+    SOW_UNPROVEN_RESULT void SetSmartObjectPickerOverride(void* pSmartObjectPickerOverride) {
+        return reinterpret_cast<void (*)(AINodeSet*, void*)>(sow::Address(sow::ids::AINodeSet::SetSmartObjectPickerOverride))(this, pSmartObjectPickerOverride);
+    }
 
     // +0x120 ptr/r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
     // +0x128 r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride

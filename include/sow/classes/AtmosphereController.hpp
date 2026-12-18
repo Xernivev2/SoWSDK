@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -23,10 +24,13 @@ public:
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();  // called by Lua AtmosphereController:SetEnabled
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua AtmosphereController:SetEnabled; Steam 0x1a3428, Gog 0x7ae448
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AtmosphereController:SetEnabled; Steam 0x1a3428, Gog 0x7ae448
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(AtmosphereController*, bool)>(sow::Address(sow::ids::AtmosphereController::SetEnabled))(this, bEnabled);
+    }
 
     uint8 m_bEnabled;                            // +0x120  derived
     //     Lua AtmosphereController:GetEnabled: this field is the method's only effect on self.

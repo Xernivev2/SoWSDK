@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/ParticleSurface.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -23,13 +24,25 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void ActivateFakeFire(int32 nArg1, int32 nArg2); (return type unproven)  Lua FireProp:ActivateFakeFire; Steam 0x1a46284, Gog 0x1a67c74
-    //   void ClearRenderIDSetup(); (return type unproven)  Lua FireProp:ClearRenderIDSetup; Steam 0x1a46598, Gog 0x1a67f88
-    //   void DeactivateFakeFire(); (return type unproven)  Lua FireProp:DeactivateFakeFire; Steam 0x1a465cc, Gog 0x1a67fbc
-    //   void SetRenderIDSetup(void* pRenderIDSetup); (return type unproven)  Lua FireProp:SetRenderIDSetup; Steam 0x1a46974, Gog 0x1a68350
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua FireProp:ActivateFakeFire; Steam 0x1a46284, Gog 0x1a67c74
+    SOW_UNPROVEN_RESULT void ActivateFakeFire(int32 nArg1, int32 nArg2) {
+        return reinterpret_cast<void (*)(FireProp*, int32, int32)>(sow::Address(sow::ids::FireProp::ActivateFakeFire))(this, nArg1, nArg2);
+    }
+    // Lua FireProp:ClearRenderIDSetup; Steam 0x1a46598, Gog 0x1a67f88
+    SOW_UNPROVEN_RESULT void ClearRenderIDSetup() {
+        return reinterpret_cast<void (*)(FireProp*)>(sow::Address(sow::ids::FireProp::ClearRenderIDSetup))(this);
+    }
+    // Lua FireProp:DeactivateFakeFire; Steam 0x1a465cc, Gog 0x1a67fbc
+    SOW_UNPROVEN_RESULT void DeactivateFakeFire() {
+        return reinterpret_cast<void (*)(FireProp*)>(sow::Address(sow::ids::FireProp::DeactivateFakeFire))(this);
+    }
+    // Lua FireProp:SetRenderIDSetup; Steam 0x1a46974, Gog 0x1a68350
+    SOW_UNPROVEN_RESULT void SetRenderIDSetup(void* pRenderIDSetup) {
+        return reinterpret_cast<void (*)(FireProp*, void*)>(sow::Address(sow::ids::FireProp::SetRenderIDSetup))(this, pRenderIDSetup);
+    }
 
     // +0x130 r:i64: Lua FireProp:ActivateFakeFire
     uint8 _pad_0130[0x8];

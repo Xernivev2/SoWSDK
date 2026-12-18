@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -23,18 +24,45 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void ClearTargetObject(); (return type unproven)  Lua CClientKeyframer:ClearTargetObject; Steam 0x1d6e05c, Gog 0x1d87bdc
-    //   void GotoKey(const char* pszArg1); (return type unproven)  Lua CClientKeyframer:GotoKey; Steam 0x1d6e2b4, Gog 0x1d87e34
-    //   void MoveTo(const char* pszArg1); (return type unproven)  Lua CClientKeyframer:MoveTo; Steam 0x1d6e2c0, Gog 0x1d87e40
-    //   void MoveToLabel(const char* pszArg1); (return type unproven)  Lua CClientKeyframer:MoveToLabel; Steam 0x1d6e2cc, Gog 0x1d87e4c
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua CClientKeyframer:SetEnabled; Steam 0x1d6e4b4, Gog 0x1d88034
-    //   void SetForward(bool bForward);  Lua CClientKeyframer:SetForward; Steam 0x1d6e500, Gog 0x1d88080
-    //   void SetPause(bool bPause); (return type unproven)  Lua CClientKeyframer:SetPause; Steam 0x1d6e514, Gog 0x1d88094
-    //   void SetTargetObject(const char* pszTargetObject); (return type unproven)  Lua CClientKeyframer:SetTargetObject; Steam 0x1d6e54c, Gog 0x1d880cc
-    //   void ToggleDirection();  Lua CClientKeyframer:ToggleDirection; Steam 0x1d6e554, Gog 0x1d880d4
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua CClientKeyframer:ClearTargetObject; Steam 0x1d6e05c, Gog 0x1d87bdc
+    SOW_UNPROVEN_RESULT void ClearTargetObject() {
+        return reinterpret_cast<void (*)(CClientKeyframer*)>(sow::Address(sow::ids::CClientKeyframer::ClearTargetObject))(this);
+    }
+    // Lua CClientKeyframer:GotoKey; Steam 0x1d6e2b4, Gog 0x1d87e34
+    SOW_UNPROVEN_RESULT void GotoKey(const char* pszArg1) {
+        return reinterpret_cast<void (*)(CClientKeyframer*, const char*)>(sow::Address(sow::ids::CClientKeyframer::GotoKey))(this, pszArg1);
+    }
+    // Lua CClientKeyframer:MoveTo; Steam 0x1d6e2c0, Gog 0x1d87e40
+    SOW_UNPROVEN_RESULT void MoveTo(const char* pszArg1) {
+        return reinterpret_cast<void (*)(CClientKeyframer*, const char*)>(sow::Address(sow::ids::CClientKeyframer::MoveTo))(this, pszArg1);
+    }
+    // Lua CClientKeyframer:MoveToLabel; Steam 0x1d6e2cc, Gog 0x1d87e4c
+    SOW_UNPROVEN_RESULT void MoveToLabel(const char* pszArg1) {
+        return reinterpret_cast<void (*)(CClientKeyframer*, const char*)>(sow::Address(sow::ids::CClientKeyframer::MoveToLabel))(this, pszArg1);
+    }
+    // Lua CClientKeyframer:SetEnabled; Steam 0x1d6e4b4, Gog 0x1d88034
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(CClientKeyframer*, bool)>(sow::Address(sow::ids::CClientKeyframer::SetEnabled))(this, bEnabled);
+    }
+    // Lua CClientKeyframer:SetForward; Steam 0x1d6e500, Gog 0x1d88080
+    void SetForward(bool bForward) {
+        return reinterpret_cast<void (*)(CClientKeyframer*, bool)>(sow::Address(sow::ids::CClientKeyframer::SetForward))(this, bForward);
+    }
+    // Lua CClientKeyframer:SetPause; Steam 0x1d6e514, Gog 0x1d88094
+    SOW_UNPROVEN_RESULT void SetPause(bool bPause) {
+        return reinterpret_cast<void (*)(CClientKeyframer*, bool)>(sow::Address(sow::ids::CClientKeyframer::SetPause))(this, bPause);
+    }
+    // Lua CClientKeyframer:SetTargetObject; Steam 0x1d6e54c, Gog 0x1d880cc
+    SOW_UNPROVEN_RESULT void SetTargetObject(const char* pszTargetObject) {
+        return reinterpret_cast<void (*)(CClientKeyframer*, const char*)>(sow::Address(sow::ids::CClientKeyframer::SetTargetObject))(this, pszTargetObject);
+    }
+    // Lua CClientKeyframer:ToggleDirection; Steam 0x1d6e554, Gog 0x1d880d4
+    void ToggleDirection() {
+        return reinterpret_cast<void (*)(CClientKeyframer*)>(sow::Address(sow::ids::CClientKeyframer::ToggleDirection))(this);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CClientKeyframer store 0x200cc28 (second, 3 slots) here.

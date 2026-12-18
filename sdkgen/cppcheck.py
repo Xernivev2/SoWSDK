@@ -83,5 +83,29 @@ def compile_asm(include_dir: str, source: str) -> Tuple[bool, str]:
             return True, f.read()
 
 
+def compile_run(include_dir: str, source: str) -> Tuple[bool, str]:
+    """Compile `source` into a program (/O2, warnings as errors) and run it: (compiled and exited 0,
+    what it printed, or the compiler's output). Tests of the address library's run-time part."""
+    vcvars = find_vcvars()
+    if vcvars is None:
+        return False, "no MSVC install found (vswhere / vcvars64.bat)"
+    with tempfile.TemporaryDirectory(prefix="sdkgen_") as tmp:
+        src = os.path.join(tmp, "run.cpp")
+        exe = os.path.join(tmp, "run.exe")
+        with open(src, "w", encoding="utf-8") as f:
+            f.write(source)
+        bat = os.path.join(tmp, "build.bat")
+        flags = ["/nologo", "/std:c++20", "/permissive-", "/W4", "/WX", "/O2", "/EHsc"]
+        with open(bat, "w", encoding="utf-8") as f:
+            f.write("@echo off\r\n")
+            f.write(f'call "{vcvars}" >nul\r\n')
+            f.write("cl " + " ".join(flags) + f' /I "{os.path.abspath(include_dir)}" "/Fe{exe}" "{src}"\r\n')
+        proc = subprocess.run(["cmd", "/c", bat], capture_output=True, text=True, timeout=900, cwd=tmp)
+        if proc.returncode != 0 or not os.path.isfile(exe):
+            return False, (proc.stdout + proc.stderr).strip()
+        run = subprocess.run([exe], capture_output=True, text=True, timeout=120)
+        return run.returncode == 0, (run.stdout + run.stderr).strip()
+
+
 def check_umbrella(include_dir: str) -> Tuple[bool, str]:
     return compile_check(include_dir, '#include "sow/sow.hpp"\nint main() { return 0; }\n')

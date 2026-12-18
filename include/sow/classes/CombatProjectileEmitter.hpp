@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -21,10 +22,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void FireProjectile(); (return type unproven)  Lua CombatProjectileEmitter:FireProjectile; Steam 0x1a4e91c, Gog 0x1a70300
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua CombatProjectileEmitter:FireProjectile; Steam 0x1a4e91c, Gog 0x1a70300
+    SOW_UNPROVEN_RESULT void FireProjectile() {
+        return reinterpret_cast<void (*)(CombatProjectileEmitter*)>(sow::Address(sow::ids::CombatProjectileEmitter::FireProjectile))(this);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CombatProjectileEmitter store 0x1fac298 (second, 43 slots) here.

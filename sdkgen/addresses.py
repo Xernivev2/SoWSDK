@@ -1,0 +1,129 @@
+# SPDX-License-Identifier: MIT
+"""Stable IDs for the engine's addresses (roadmap 2.1), from data/<build>/ alone.
+
+An ID is a name, never an address, so a mod built against one build finds the same thing on
+another: `ClassDef:NPC` (the class's ClassDef record), `Ctor:NPC` and `Dtor:NPC` (the functions
+the record names), `VTable:NPC` (the class's table, read from its constructor or recovered from
+its descendants'), and `NPC::GetFollowers` for a non-virtual method item 1.7 names. Each build's
+IDs map to its RVAs in `data/<build>/addresses.json`.
+
+PAIRING: the builds are paired by ID, never by address. A method's ID pairs only where both builds
+name it from the same Lua handlers (its evidence); a class's IDs pair by the class's name, which
+the ClassDef records carry. An ID one build lacks is reported, not invented: GOG's compiler may
+inline a function Steam keeps.
+
+CHECKS (tests/test_addresses.py, against each exe): every function's ID (a method, a constructor,
+a destructor) starts a function (functions.starts_function: a `.pdata` row's primary entry, or a
+leaf no row holds); every table's slot 0 is a function's start; every ClassDef record's first
+field points at the class's own name.
+"""
+
+from __future__ import annotations
+
+from typing import Callable, Dict, List, Optional, Tuple
+
+from .functions import starts_function
+
+KINDS = ("ClassDef", "Ctor", "Dtor", "VTable")      # a class's IDs: `Kind:Class`
+
+
+def class_ids(classes: List[Dict]) -> Dict[str, str]:
+    """`Kind:Class` -> RVA for every class whose record, constructor, destructor or table the build
+    knows (an abstract record names no constructor, and 7 abstract classes have no table)."""
+    out: Dict[str, str] = {}
+    for c in classes:
+        n = c["name"]
+        vt = c.get("vtable") or {}
+        for kind, rva in (("ClassDef", c.get("record_rva")), ("Ctor", c.get("ctor_rva")),
+                          ("Dtor", c.get("dtor_rva")), ("VTable", vt.get("rva"))):
+            if rva:
+                out[f"{kind}:{n}"] = rva
+    return out
+
+
+def method_ids(functions: Optional[Dict]) -> Dict[str, Tuple[str, Tuple[str, ...]]]:
+    """`Class::Method` -> (RVA, the Lua handlers that name it) for item 1.7's functions."""
+    return {f["name"]: (f["function"], tuple(f["evidence"])) for f in (functions or {}).get("functions", [])}
+
+
+def address_ids(cat: Dict) -> Dict[str, str]:
+    """Every ID one build derives, sorted, to its RVA."""
+    out = class_ids(cat["classes"])
+    out.update({k: v[0] for k, v in method_ids((cat.get("arguments") or {}).get("functions")).items()})
+    return dict(sorted(out.items()))
+
+
+def pair_ids(a: Dict, b: Dict) -> Dict:
+    """The IDs both builds derive alike, and those only one does: a class's IDs by name, a method's
+    by name and the handlers that name it (a name the builds give from other handlers is no pair)."""
+    ia, ib = address_ids(a), address_ids(b)
+    ma = method_ids((a.get("arguments") or {}).get("functions"))
+    mb = method_ids((b.get("arguments") or {}).get("functions"))
+    both, only_a, only_b, unlike = [], [], [], []
+    for i in sorted(set(ia) | set(ib)):
+        if i not in ib:
+            only_a.append(i)
+        elif i not in ia:
+            only_b.append(i)
+        elif i in ma and ma[i][1] != mb.get(i, (None, None))[1]:
+            unlike.append(i)                            # named from other handlers on each build
+        else:
+            both.append(i)
+    return {"both": len(both), "only_a": only_a, "only_b": only_b, "unlike": unlike,
+            "kinds": {k: sum(1 for i in both if i.startswith(k + ":")) for k in KINDS}
+            | {"methods": sum(1 for i in both if "::" in i)}}
+
+
+def agrees(r: Dict) -> bool:
+    """The builds agree on their IDs (pair_ids' result): no class ID only one derives (both read the
+    same classes) and no method named from other handlers. A method only one build names is
+    reported, not a disagreement: a compiler may inline it on one build."""
+    return not r["unlike"] and not [i for i in r["only_a"] + r["only_b"] if "::" not in i]
+
+
+def addresses_json(cat: Dict, generator: str) -> Dict:
+    """data/<build>/addresses.json: the build (its exe's identity) and its IDs' RVAs, by kind."""
+    ids = address_ids(cat)
+    return {"generator": generator, "build": cat["build"],
+            "counts": {k: sum(1 for i in ids if i.startswith(k + ":")) for k in KINDS}
+            | {"methods": sum(1 for i in ids if "::" in i)},
+            "ids": ids}
+
+
+def compare_lines(r: Dict, a: str, b: str) -> List[str]:
+    """The cross-build report's rows on the IDs (roadmap 2.1)."""
+    k = r["kinds"]
+    return [f"| Address IDs both builds derive alike (roadmap 2.1) | {r['both']}: "
+            + ", ".join(f"{n} {k[n]}" for n in (*KINDS, "methods")) + " |",
+            f"| IDs only {a} derives | {len(r['only_a'])} {', '.join(r['only_a'][:8])} |",
+            f"| IDs only {b} derives | {len(r['only_b'])} {', '.join(r['only_b'][:8])} |",
+            f"| Method IDs the builds name from other handlers | {len(r['unlike'])} {', '.join(r['unlike'][:8])} |"]
+
+
+def check(ids: Dict[str, str], pe, block: Callable[[int], list]) -> List[str]:
+    """What is wrong with a build's IDs against its exe (`pe`, `block` a block reader): a method,
+    constructor or destructor that starts no function, a table whose slot 0 starts none, a
+    ClassDef record whose first field does not point at the class's name. Empty when all hold."""
+    out: List[str] = []
+
+    def pointee(rva: int) -> Optional[int]:
+        return pe.va_to_rva(int.from_bytes(pe.read(rva, 8), "little"))
+    for i, text in ids.items():
+        rva = int(text, 16)
+        kind, _, name = i.partition(":")
+        if "::" in i or kind in ("Ctor", "Dtor"):
+            why = "it lies outside the code" if not pe.is_exec(rva) else \
+                starts_function(rva, pe.function_of, block, pe.image_base)
+            if why:
+                out.append(f"{i}: {why}")
+        elif kind == "VTable":
+            slot0 = pointee(rva)
+            why = "it points outside the code" if slot0 is None or not pe.is_exec(slot0) else \
+                starts_function(slot0, pe.function_of, block, pe.image_base)
+            if why:
+                out.append(f"{i}: slot 0: {why}")
+        elif kind == "ClassDef":
+            at = pointee(rva)
+            if at is None or pe.cstr(at) != name:
+                out.append(f"{i}: its first field does not point at the name {name}")
+    return out

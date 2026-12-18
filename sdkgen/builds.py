@@ -19,11 +19,16 @@ KNOWN: Dict[str, Dict[str, object]] = {
         "label": "Steam, version 1.21 (protected exe)",
         "sha256": "ED0D95CABB033CD66AAA99D699374881846C3CB03EC345F1123D82D45E0BDAEF",
         "size": 117732784,
+        # the PE header the running exe carries: how sow::Init knows it (roadmap 2.3)
+        "pe_timestamp": 0x5B7F5782,
+        "size_of_image": 0x73FD000,
     },
     "gog-1.21": {
         "label": "GOG Definitive Edition, version 1.21",
         "sha256": "F16DC9492E0F31565071936A652252C80CA32EB6E9C07C331AE89BDD9C3DE5D8",
         "size": 44474880,
+        "pe_timestamp": 0x631BB422,
+        "size_of_image": 0x2E3D000,
     },
 }
 

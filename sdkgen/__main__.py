@@ -23,13 +23,13 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, derive, inheritance, signatures
+from . import __version__, addresses, derive, emit_ids, inheritance, signatures
 from .abstract import has_table
 from .hierarchy import view
-from .builds import REPO_ROOT, identify, local_paths
+from .builds import KNOWN, REPO_ROOT, identify, local_paths
 from .catalog import compare, compare_md, scan_build, write_catalog
 from .cppcheck import check_umbrella
-from .emit_cpp import emit, plan_slots
+from .emit_cpp import BANNER, _w, emit, plan_slots
 from .facts import COMMENT_ONLY, Layout, binding_index, check as check_facts, check_slots, load as load_facts
 from .guard import checked_output
 
@@ -105,6 +105,8 @@ def cmd_compare(_args) -> int:
         if cats[a].get("arguments") and cats[b].get("arguments"):
             r["signatures"] = signatures_differ(cats, a, b)
             r["agree"] = r["agree"] and not r["signatures"]["differ"]
+        r["addresses"] = addresses.pair_ids(cats[a], cats[b])          # roadmap 2.1: paired by ID
+        r["agree"] = r["agree"] and addresses.agrees(r["addresses"])
         path = checked_output(os.path.join(DATA, f"compare_{a}_vs_{b}.md"))
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(compare_md(r))
@@ -328,7 +330,15 @@ def cmd_headers(args) -> int:
     named = dict(slot_names, **{k: v for k, v in confirmed.items()
                                 if v["status"] not in COMMENT_ONLY and k not in slot_names})
     stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes,
-                 functions_by_class(cats, args.primary))
+                 functions_by_class(cats, args.primary), address=True)
+    for build, cat in sorted(cats.items()):              # roadmap 2.1: every build's IDs
+        with open(checked_output(os.path.join(DATA, build, "addresses.json")), "w", encoding="utf-8",
+                  newline="\n") as f:
+            json.dump(addresses.addresses_json(cat, f"sdkgen {__version__}"), f, indent=1)
+            f.write("\n")
+    # roadmap 2.2 and 2.3: the IDs as constants, every build's table, the lookup
+    stats["ids"] = emit_ids.write(INCLUDE, {b: addresses.address_ids(c) for b, c in cats.items()}, KNOWN,
+                                  BANNER.format(ver=__version__), _w)
     path = checked_output(os.path.join(DATA, args.primary, "derived.md"))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs, confirmed,

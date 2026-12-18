@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -25,11 +26,17 @@ public:
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetLocked(bool bLocked); (return type unproven)  Lua ScriptRelay:SetLocked; Steam 0x1a55aac, Gog 0x1a77490
-    //   void Trigger(); (return type unproven)  Lua ScriptRelay:Trigger; Steam 0x115f7a0, Gog 0x11a5e48
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua ScriptRelay:SetLocked; Steam 0x1a55aac, Gog 0x1a77490
+    SOW_UNPROVEN_RESULT void SetLocked(bool bLocked) {
+        return reinterpret_cast<void (*)(ScriptRelay*, bool)>(sow::Address(sow::ids::ScriptRelay::SetLocked))(this, bLocked);
+    }
+    // Lua ScriptRelay:Trigger; Steam 0x115f7a0, Gog 0x11a5e48
+    SOW_UNPROVEN_RESULT void Trigger() {
+        return reinterpret_cast<void (*)(ScriptRelay*)>(sow::Address(sow::ids::ScriptRelay::Trigger))(this);
+    }
 
     // +0x150 w:f64: Lua ScriptRelay:Trigger
     // +0x158 r:f64/w:f64: Lua ScriptRelay:Trigger

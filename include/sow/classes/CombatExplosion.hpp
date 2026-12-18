@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // CombatExplosion
 //   size 0x178 (376 bytes), concrete, ClassDef flags 0x0
@@ -21,13 +24,25 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void Explode(); (return type unproven)  Lua CombatExplosion:Explode; Steam 0x695ebc, Gog 0x4b746c
-    //   void ExplodeAt(float fArg1, float fArg2, float fArg3); (return type unproven)  Lua CombatExplosion:ExplodeAt; Steam 0x1a4e604, Gog 0x1a6ffe8
-    //   void ExplodeFrom(GameBase* pArg1); (return type unproven)  Lua CombatExplosion:ExplodeFrom; Steam 0x1a4e64c, Gog 0x1a70030
-    //   void SetOwner(GameBase* pOwner); (return type unproven)  Lua CombatExplosion:SetOwner; Steam 0x695d98, Gog 0x7cc984
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua CombatExplosion:Explode; Steam 0x695ebc, Gog 0x4b746c
+    SOW_UNPROVEN_RESULT void Explode() {
+        return reinterpret_cast<void (*)(CombatExplosion*)>(sow::Address(sow::ids::CombatExplosion::Explode))(this);
+    }
+    // Lua CombatExplosion:ExplodeAt; Steam 0x1a4e604, Gog 0x1a6ffe8
+    SOW_UNPROVEN_RESULT void ExplodeAt(float fArg1, float fArg2, float fArg3) {
+        return reinterpret_cast<void (*)(CombatExplosion*, float, float, float)>(sow::Address(sow::ids::CombatExplosion::ExplodeAt))(this, fArg1, fArg2, fArg3);
+    }
+    // Lua CombatExplosion:ExplodeFrom; Steam 0x1a4e64c, Gog 0x1a70030
+    SOW_UNPROVEN_RESULT void ExplodeFrom(GameBase* pArg1) {
+        return reinterpret_cast<void (*)(CombatExplosion*, GameBase*)>(sow::Address(sow::ids::CombatExplosion::ExplodeFrom))(this, pArg1);
+    }
+    // Lua CombatExplosion:SetOwner; Steam 0x695d98, Gog 0x7cc984
+    SOW_UNPROVEN_RESULT void SetOwner(GameBase* pOwner) {
+        return reinterpret_cast<void (*)(CombatExplosion*, GameBase*)>(sow::Address(sow::ids::CombatExplosion::SetOwner))(this, pOwner);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of CombatExplosion store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.

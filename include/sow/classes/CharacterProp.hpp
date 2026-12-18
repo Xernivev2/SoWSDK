@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/Prop.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // CharacterProp
 //   size 0x508 (1288 bytes), concrete, ClassDef flags 0x0
@@ -21,12 +24,21 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void ClearNodeTracking(); (return type unproven)  Lua CharacterProp:ClearNodeTracking; Steam 0x1a4ad80, Gog 0x1a6c764
-    //   void SetNodeTrackingCamera(void* pNodeTrackingCamera); (return type unproven)  Lua CharacterProp:SetNodeTrackingCamera; Steam 0x1a4b03c, Gog 0x1a6ca20
-    //   void SetNodeTrackingTarget(void* pArg1, GameBase* pArg2, const char* pszArg3); (return type unproven)  Lua CharacterProp:SetNodeTrackingTarget; Steam 0x1a4b07c, Gog 0x1a6ca60
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua CharacterProp:ClearNodeTracking; Steam 0x1a4ad80, Gog 0x1a6c764
+    SOW_UNPROVEN_RESULT void ClearNodeTracking() {
+        return reinterpret_cast<void (*)(CharacterProp*)>(sow::Address(sow::ids::CharacterProp::ClearNodeTracking))(this);
+    }
+    // Lua CharacterProp:SetNodeTrackingCamera; Steam 0x1a4b03c, Gog 0x1a6ca20
+    SOW_UNPROVEN_RESULT void SetNodeTrackingCamera(void* pNodeTrackingCamera) {
+        return reinterpret_cast<void (*)(CharacterProp*, void*)>(sow::Address(sow::ids::CharacterProp::SetNodeTrackingCamera))(this, pNodeTrackingCamera);
+    }
+    // Lua CharacterProp:SetNodeTrackingTarget; Steam 0x1a4b07c, Gog 0x1a6ca60
+    SOW_UNPROVEN_RESULT void SetNodeTrackingTarget(void* pArg1, GameBase* pArg2, const char* pszArg3) {
+        return reinterpret_cast<void (*)(CharacterProp*, void*, GameBase*, const char*)>(sow::Address(sow::ids::CharacterProp::SetNodeTrackingTarget))(this, pArg1, pArg2, pszArg3);
+    }
 
     uint8 _pad_03D8[0x130];
 };

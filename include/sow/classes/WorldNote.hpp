@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // WorldNote
 //   size 0x260 (608 bytes), concrete, ClassDef flags 0x2008
@@ -24,13 +27,25 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void ClearTargetObject(); (return type unproven)  Lua WorldNote:ClearTargetObject; Steam 0x1c302b0, Gog 0x1c4b2e0
-    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua WorldNote:SetEnabled; Steam 0x795e44, Gog 0x7929c8
-    //   void SetTargetObject(GameBase* pTargetObject); (return type unproven)  Lua WorldNote:SetTargetObject; Steam 0x1c304dc, Gog 0x1c4b50c
-    //   void SetText(const char* pszText); (return type unproven)  Lua WorldNote:SetText; Steam 0x1c3061c, Gog 0x1c4b64c
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua WorldNote:ClearTargetObject; Steam 0x1c302b0, Gog 0x1c4b2e0
+    SOW_UNPROVEN_RESULT void ClearTargetObject() {
+        return reinterpret_cast<void (*)(WorldNote*)>(sow::Address(sow::ids::WorldNote::ClearTargetObject))(this);
+    }
+    // Lua WorldNote:SetEnabled; Steam 0x795e44, Gog 0x7929c8
+    SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) {
+        return reinterpret_cast<void (*)(WorldNote*, bool)>(sow::Address(sow::ids::WorldNote::SetEnabled))(this, bEnabled);
+    }
+    // Lua WorldNote:SetTargetObject; Steam 0x1c304dc, Gog 0x1c4b50c
+    SOW_UNPROVEN_RESULT void SetTargetObject(GameBase* pTargetObject) {
+        return reinterpret_cast<void (*)(WorldNote*, GameBase*)>(sow::Address(sow::ids::WorldNote::SetTargetObject))(this, pTargetObject);
+    }
+    // Lua WorldNote:SetText; Steam 0x1c3061c, Gog 0x1c4b64c
+    SOW_UNPROVEN_RESULT void SetText(const char* pszText) {
+        return reinterpret_cast<void (*)(WorldNote*, const char*)>(sow::Address(sow::ids::WorldNote::SetText))(this, pszText);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of WorldNote store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.

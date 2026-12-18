@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // TeleportPoint
 //   size 0x148 (328 bytes), concrete, ClassDef flags 0x0
@@ -21,10 +24,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void SetRelativeObject(GameBase* pRelativeObject); (return type unproven)  Lua TeleportPoint:SetRelativeObject; Steam 0x1a43cd4, Gog 0x1a656ec
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua TeleportPoint:SetRelativeObject; Steam 0x1a43cd4, Gog 0x1a656ec
+    SOW_UNPROVEN_RESULT void SetRelativeObject(GameBase* pRelativeObject) {
+        return reinterpret_cast<void (*)(TeleportPoint*, GameBase*)>(sow::Address(sow::ids::TeleportPoint::SetRelativeObject))(this, pRelativeObject);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of TeleportPoint store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.

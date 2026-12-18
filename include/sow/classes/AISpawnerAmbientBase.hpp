@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -38,12 +39,21 @@ public:
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x2F, Lua AISpawnerAmbientBase:SetEnabled
     SOW_UNKNOWN_SLOT virtual void Unk_030();
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   int32 GetDesiredGangSize();  Lua AISpawnerAmbientBase:GetDesiredGangSize; Steam 0x1ac7b98, Gog 0x1ae7884
-    //   bool HasGangLeaderTrait();  Lua AISpawnerAmbientBase:HasGangLeaderTrait; Steam 0x1ac7ebc, Gog 0x1ae7ba8
-    //   void ResetPredicate(); (return type unproven)  Lua AISpawnerAmbientBase:ResetPredicate; Steam 0x1ac8054, Gog 0x1ae7d40
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AISpawnerAmbientBase:GetDesiredGangSize; Steam 0x1ac7b98, Gog 0x1ae7884
+    int32 GetDesiredGangSize() {
+        return reinterpret_cast<int32 (*)(AISpawnerAmbientBase*)>(sow::Address(sow::ids::AISpawnerAmbientBase::GetDesiredGangSize))(this);
+    }
+    // Lua AISpawnerAmbientBase:HasGangLeaderTrait; Steam 0x1ac7ebc, Gog 0x1ae7ba8
+    bool HasGangLeaderTrait() {
+        return reinterpret_cast<bool (*)(AISpawnerAmbientBase*)>(sow::Address(sow::ids::AISpawnerAmbientBase::HasGangLeaderTrait))(this);
+    }
+    // Lua AISpawnerAmbientBase:ResetPredicate; Steam 0x1ac8054, Gog 0x1ae7d40
+    SOW_UNPROVEN_RESULT void ResetPredicate() {
+        return reinterpret_cast<void (*)(AISpawnerAmbientBase*)>(sow::Address(sow::ids::AISpawnerAmbientBase::ResetPredicate))(this);
+    }
 
     // +0x168 w:i64: Lua AISpawnerAmbientBase:ResetPredicate, AISpawnerAmbientBase:SetPredicate
     uint8 _pad_0120[0x50];

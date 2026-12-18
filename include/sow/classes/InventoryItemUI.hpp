@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // InventoryItemUI
 //   size 0x9C0 (2496 bytes), concrete, ClassDef flags 0x0
@@ -26,18 +29,45 @@ public:
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void Collect(GameBase* pArg1); (return type unproven)  Lua InventoryItemUI:Collect; Steam 0x59cacc, Gog 0x618eec
-    //   bool GetLocationRevealed();  Lua InventoryItemUI:GetLocationRevealed; Steam 0x1a08478, Gog 0x1a2a220
-    //   bool IsCollected();  Lua InventoryItemUI:IsCollected; Steam 0x1a084fc, Gog 0x1a2a2a4
-    //   void Respawn(); (return type unproven)  Lua InventoryItemUI:Respawn; Steam 0x1a0853c, Gog 0x1a2a2e4
-    //   void SetLocationRevealed(bool bLocationRevealed); (return type unproven)  Lua InventoryItemUI:SetLocationRevealed; Steam 0x1a08660, Gog 0x1a2a408
-    //   void SetLookAtEnabled(bool bLookAtEnabled); (return type unproven)  Lua InventoryItemUI:SetLookAtEnabled; Steam 0x1a08740, Gog 0x1a2a4e8
-    //   void SetOverrideNavMarker(void* pOverrideNavMarker); (return type unproven)  Lua InventoryItemUI:SetOverrideNavMarker; Steam 0x1a0875c, Gog 0x1a2a504
-    //   void SetScriptEnabled(int32 nScriptEnabled); (return type unproven)  Lua InventoryItemUI:SetScriptEnabled; Steam 0x1bae4ec, Gog 0x1bcca54
-    //   void SetScriptNavMarkerEnabled(int32 nScriptNavMarkerEnabled); (return type unproven)  Lua InventoryItemUI:SetScriptNavMarkerEnabled; Steam 0x1bae580, Gog 0x1bccae8
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua InventoryItemUI:Collect; Steam 0x59cacc, Gog 0x618eec
+    SOW_UNPROVEN_RESULT void Collect(GameBase* pArg1) {
+        return reinterpret_cast<void (*)(InventoryItemUI*, GameBase*)>(sow::Address(sow::ids::InventoryItemUI::Collect))(this, pArg1);
+    }
+    // Lua InventoryItemUI:GetLocationRevealed; Steam 0x1a08478, Gog 0x1a2a220
+    bool GetLocationRevealed() {
+        return reinterpret_cast<bool (*)(InventoryItemUI*)>(sow::Address(sow::ids::InventoryItemUI::GetLocationRevealed))(this);
+    }
+    // Lua InventoryItemUI:IsCollected; Steam 0x1a084fc, Gog 0x1a2a2a4
+    bool IsCollected() {
+        return reinterpret_cast<bool (*)(InventoryItemUI*)>(sow::Address(sow::ids::InventoryItemUI::IsCollected))(this);
+    }
+    // Lua InventoryItemUI:Respawn; Steam 0x1a0853c, Gog 0x1a2a2e4
+    SOW_UNPROVEN_RESULT void Respawn() {
+        return reinterpret_cast<void (*)(InventoryItemUI*)>(sow::Address(sow::ids::InventoryItemUI::Respawn))(this);
+    }
+    // Lua InventoryItemUI:SetLocationRevealed; Steam 0x1a08660, Gog 0x1a2a408
+    SOW_UNPROVEN_RESULT void SetLocationRevealed(bool bLocationRevealed) {
+        return reinterpret_cast<void (*)(InventoryItemUI*, bool)>(sow::Address(sow::ids::InventoryItemUI::SetLocationRevealed))(this, bLocationRevealed);
+    }
+    // Lua InventoryItemUI:SetLookAtEnabled; Steam 0x1a08740, Gog 0x1a2a4e8
+    SOW_UNPROVEN_RESULT void SetLookAtEnabled(bool bLookAtEnabled) {
+        return reinterpret_cast<void (*)(InventoryItemUI*, bool)>(sow::Address(sow::ids::InventoryItemUI::SetLookAtEnabled))(this, bLookAtEnabled);
+    }
+    // Lua InventoryItemUI:SetOverrideNavMarker; Steam 0x1a0875c, Gog 0x1a2a504
+    SOW_UNPROVEN_RESULT void SetOverrideNavMarker(void* pOverrideNavMarker) {
+        return reinterpret_cast<void (*)(InventoryItemUI*, void*)>(sow::Address(sow::ids::InventoryItemUI::SetOverrideNavMarker))(this, pOverrideNavMarker);
+    }
+    // Lua InventoryItemUI:SetScriptEnabled; Steam 0x1bae4ec, Gog 0x1bcca54
+    SOW_UNPROVEN_RESULT void SetScriptEnabled(int32 nScriptEnabled) {
+        return reinterpret_cast<void (*)(InventoryItemUI*, int32)>(sow::Address(sow::ids::InventoryItemUI::SetScriptEnabled))(this, nScriptEnabled);
+    }
+    // Lua InventoryItemUI:SetScriptNavMarkerEnabled; Steam 0x1bae580, Gog 0x1bccae8
+    SOW_UNPROVEN_RESULT void SetScriptNavMarkerEnabled(int32 nScriptNavMarkerEnabled) {
+        return reinterpret_cast<void (*)(InventoryItemUI*, int32)>(sow::Address(sow::ids::InventoryItemUI::SetScriptNavMarkerEnabled))(this, nScriptNavMarkerEnabled);
+    }
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of InventoryItemUI store 0x1dc00b8 (second, 43 slots) here.

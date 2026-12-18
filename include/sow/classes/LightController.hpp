@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
 
@@ -22,12 +23,21 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void RestoreDefaults(float fArg1); (return type unproven)  Lua LightController:RestoreDefaults; Steam 0x1c35f18, Gog 0x1c50f48
-    //   void SetDestinationIntensity(float fDestinationIntensity); (return type unproven)  Lua LightController:SetDestinationIntensity; Steam 0x1c35f58, Gog 0x1c50f88
-    //   void Start(float fArg1); (return type unproven)  Lua LightController:Start; Steam 0x1c35f78, Gog 0x1c50fa8
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua LightController:RestoreDefaults; Steam 0x1c35f18, Gog 0x1c50f48
+    SOW_UNPROVEN_RESULT void RestoreDefaults(float fArg1) {
+        return reinterpret_cast<void (*)(LightController*, float)>(sow::Address(sow::ids::LightController::RestoreDefaults))(this, fArg1);
+    }
+    // Lua LightController:SetDestinationIntensity; Steam 0x1c35f58, Gog 0x1c50f88
+    SOW_UNPROVEN_RESULT void SetDestinationIntensity(float fDestinationIntensity) {
+        return reinterpret_cast<void (*)(LightController*, float)>(sow::Address(sow::ids::LightController::SetDestinationIntensity))(this, fDestinationIntensity);
+    }
+    // Lua LightController:Start; Steam 0x1c35f78, Gog 0x1c50fa8
+    SOW_UNPROVEN_RESULT void Start(float fArg1) {
+        return reinterpret_cast<void (*)(LightController*, float)>(sow::Address(sow::ids::LightController::Start))(this, fArg1);
+    }
 
     uint8 _pad_0120[0xE8];
 };

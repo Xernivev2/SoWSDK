@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/AINodeSmartObject.hpp"
+#include "sow/address.hpp"
 
 namespace sow {
+
+class GameBase;
 
 // AINodeAttackFixedTarget
 //   size 0x308 (776 bytes), concrete, ClassDef flags 0x0
@@ -28,12 +31,21 @@ public:
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
-    // a call goes through the running build's address of it, which the address library (roadmap 2) will
-    // give, so they are not declared yet:
-    //   void AddTarget(GameBase* pTarget); (return type unproven)  Lua AINodeAttackFixedTarget:AddTarget; Steam 0x1acf128, Gog 0x1aee6e8
-    //   void GetTargets(void* pArg1); (return type unproven)  Lua AINodeAttackFixedTarget:GetTargets; Steam 0x1acf3e0, Gog 0x1aee9a0
-    //   void RemoveTarget(GameBase* pTarget); (return type unproven)  Lua AINodeAttackFixedTarget:RemoveTarget; Steam 0x1acf83c, Gog 0x1aeedfc
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
+    // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return
+    // type is unproven is declared void, marked; calling it warns:
+    // Lua AINodeAttackFixedTarget:AddTarget; Steam 0x1acf128, Gog 0x1aee6e8
+    SOW_UNPROVEN_RESULT void AddTarget(GameBase* pTarget) {
+        return reinterpret_cast<void (*)(AINodeAttackFixedTarget*, GameBase*)>(sow::Address(sow::ids::AINodeAttackFixedTarget::AddTarget))(this, pTarget);
+    }
+    // Lua AINodeAttackFixedTarget:GetTargets; Steam 0x1acf3e0, Gog 0x1aee9a0
+    SOW_UNPROVEN_RESULT void GetTargets(void* pArg1) {
+        return reinterpret_cast<void (*)(AINodeAttackFixedTarget*, void*)>(sow::Address(sow::ids::AINodeAttackFixedTarget::GetTargets))(this, pArg1);
+    }
+    // Lua AINodeAttackFixedTarget:RemoveTarget; Steam 0x1acf83c, Gog 0x1aeedfc
+    SOW_UNPROVEN_RESULT void RemoveTarget(GameBase* pTarget) {
+        return reinterpret_cast<void (*)(AINodeAttackFixedTarget*, GameBase*)>(sow::Address(sow::ids::AINodeAttackFixedTarget::RemoveTarget))(this, pTarget);
+    }
 
     uint8 _pad_02B0[0x18];
     void* m_pTable02C8;                          // +0x2C8  derived  the table of an object built in place here
