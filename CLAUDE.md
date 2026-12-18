@@ -168,9 +168,33 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   from `this`, through its calls, conversions and a `setne` truth (never `sete`), constants on
   other paths taken as defaults (GetHealth's 1.0 where its member is null), read in the register
   the method's handlers read its result from (a value left in a register no caller reads is no
-  result: NPC::IsFleeing's float in xmm0, a setter's member in rax); 51 of the 744 methods return
-  one. A getter names the field of `this` its method returns, or the flag byte whose truth it
-  returns (a wider field's truth names nothing).
+  result: NPC::IsFleeing's float in xmm0, a setter's member in rax); a register a 64-bit test
+  finds zero is 0 on that branch, and a field's truth is also returned by branches (1 only where
+  the one field tested is nonzero, null checks of its pointers aside, 0 elsewhere, with some 0;
+  a branch it does not read makes the conditions not known; meeting paths keep the conditions
+  all have); returns come from each block's final state; 63 of the 744 methods return one. A getter names the field of `this` its method returns, or the flag byte
+  whose truth it returns (a wider field's truth names nothing).
+- Stored paths (`sdkgen/storepaths.py`, measured 2026-12-18): where a method stores each argument
+  register's entry value (whole, widened or its low part; a register copy of any width or
+  `lea r, [it]` is it; itself on both branches of a zero test), at paths from `this`, through the
+  callees a call or a jump hands it to; the frame is followed (rsp from entry, frame pointers made
+  from it, spills reloaded). Handed to a call or jump it cannot follow, as a first parameter, on
+  the stack or in a frame area handed on, stored through a pointer no path explains, read as a
+  value by anything else (a conversion, a vector move), or held by one path into a block and not
+  another: not known. `stored` is by Lua argument, read in the register
+  the call sites hand it in, a Lua argument passed converted being none: 41 methods store one at
+  one field. A setter names that field, typed as the binding rule types a write, but never renames
+  a field the other rules name nor takes a name they give another; a proof's binding touches what
+  its named method returns or stores (`facts.add_method_reach`); each proof is cited with its own
+  rule's reason. A byte tested in a wider register is its truth only where the load widened it.
+- Views (`sdkgen/pointees.py`, measured 2026-12-18): a field of what a member points to is named
+  by a getter whose whole effect on self is reading the member and that field (the value it
+  pushes, typed by its uses), a setter storing its Lua argument there, or a getter whose method
+  returns it or a setter whose method stores it (retpaths, storepaths); it is declared in a view
+  nested in the member's class, with no size, typed by the accessor's C type (members of `this`
+  keep the binding rule's types). A member a view hangs from that no one named is
+  `m_pUnk<offset>`: 27 fields in 5 views. NPC's constructor fills its
+  +0x2CE8 through the member's address (`0x49CB20`: 0xFF8 bytes, constructed by `0x45F354`).
 - The class list (`sdkgen/registration.py`, measured 2026-12-18): the class setup stores 435
   ClassDef records (`lea r, [rip + record]`, then `mov [rip + slot], r`) into one array of
   consecutive slots, the same order on both builds; the other 8 records nothing in the exe refers to.

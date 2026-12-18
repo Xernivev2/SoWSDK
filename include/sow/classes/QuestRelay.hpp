@@ -759,10 +759,64 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of QuestRelay store 0x1daaa20 (unnamed, 1 slot), 0x1db5870 (unnamed, 2 slots) here.
-    // +0x140 ptr/r:i64: Lua QuestRelay:Activate, QuestRelay:ActivateBypassTrigger, QuestRelay:AddQuestItem, QuestRelay:AddStateTag (+87 more)
-    uint8 _pad_0128[0x20];
+    uint8 _pad_0128[0x18];
+    // What m_pUnk0140 points to (roadmap 3.4): the fields Lua methods reach through it,
+    // named by their accessors. Its class is not declared yet, so this view has no size
+    // and cannot be made or copied: use it through the pointer only.
+    struct Unk0140View {
+        Unk0140View() = delete;
+        Unk0140View(const Unk0140View&) = delete;
+        Unk0140View& operator=(const Unk0140View&) = delete;
+        // +0x128: Lua QuestRelay:GetIsActive
+        // +0x12C: Lua QuestRelay:GetIsActive
+        // +0x190: Lua QuestRelay:GetObjectivePicker, QuestRelay:GetObjectivePickerCount
+        // +0x198: Lua QuestRelay:GetObjectivePicker, QuestRelay:GetObjectivePickerCount
+        // +0x1C8: Lua QuestRelay:CalcJobsAssignedFromGroup, QuestRelay:GetIsJobAssigned, QuestRelay:GetIsJobGroupAssigned, QuestRelay:GetJobHenchmenCount (+1 more)
+        // +0x210: Lua QuestRelay:GetIsSimEventRecordOnSimEventList, QuestRelay:GetRewardForJob, QuestRelay:GetSimEventRecord, QuestRelay:GetSimEventUnlockSubjectTrait
+        uint8 _pad_0000[0x258];
+        void* m_pQuestRecord;                    // +0x258  derived
+        //     Lua QuestRelay:GetQuestRecord: the value its method 0x7d8214 returns is this field.
+        void* m_pQuestOverride;                  // +0x260  derived
+        //     Lua QuestRelay:GetQuestOverride: the value its method 0x4f7e58 returns is this field.
+        void* m_pAreaRecord;                     // +0x268  derived
+        //     Lua QuestRelay:GetAreaRecord: the value its method 0x1a50cc8 returns is this field.
+        uint8 _pad_0270[0x18];
+        void* m_pFailureReason;                  // +0x288  derived
+        //     Lua QuestRelay:SetFailureReason: its method 0x1a51138 stores its argument in this field.
+        void* m_pDistanceFailureReason;          // +0x290  derived
+        //     Lua QuestRelay:SetDistanceFailureReason: its method 0x1a510c8 stores its argument in this field.
+        void* m_pPlayerDeathFailureReason;       // +0x298  derived
+        //     Lua QuestRelay:SetPlayerDeathFailureReason: its method 0x1a51210 stores its argument in this field.
+        uint8 _pad_02A0[0x1C8];
+        void* m_pNavMarkerTarget;                // +0x468  derived
+        //     Lua QuestRelay:SetNavMarkerTarget: its method 0x1a511bc stores its argument in this field.
+        uint8 _pad_0470[0x19];
+        uint8 m_bAllowWarchiefReplay;            // +0x489  derived
+        //     Lua QuestRelay:SetAllowWarchiefReplay: its method 0x1a51044 stores its argument in this field.
+        uint8 _pad_048A[0x5];
+        uint8 m_bCanAwardPower;                  // +0x48F  derived
+        //     Lua QuestRelay:SetCanAwardPower: its method 0x1a5107c stores its argument in this field.
+        uint8 m_bCanAwardItems;                  // +0x490  derived
+        //     Lua QuestRelay:SetCanAwardItems: its method 0x1a51060 stores its argument in this field.
+        uint8 m_bClearSimEventOnCleanup;         // +0x491  derived
+        //     Lua QuestRelay:SetClearSimEventOnCleanup: its method 0x1a510b4 stores its argument in this field.
+    };
+    Unk0140View* m_pUnk0140;                     // +0x140  derived
+    //     Lua QuestRelay:GetAreaRecord, QuestRelay:GetQuestOverride, QuestRelay:GetQuestRecord, QuestRelay:SetAllowWarchiefReplay, QuestRelay:SetCanAwardItems, QuestRelay:SetCanAwardPower, QuestRelay:SetClearSimEventOnCleanup, QuestRelay:SetDistanceFailureReason, QuestRelay:SetFailureReason, QuestRelay:SetNavMarkerTarget, QuestRelay:SetPlayerDeathFailureReason: a pointer they read and reach the fields of its view through.
 };
 static_assert(sizeof(QuestRelay) == 0x148, "QuestRelay size");
 static_assert(offsetof(QuestRelay, m_pTable0120) == 0x120, "QuestRelay::m_pTable0120");
+static_assert(offsetof(QuestRelay, m_pUnk0140) == 0x140, "QuestRelay::m_pUnk0140");
+static_assert(offsetof(QuestRelay::Unk0140View, m_pQuestRecord) == 0x258, "QuestRelay::Unk0140View::m_pQuestRecord");
+static_assert(offsetof(QuestRelay::Unk0140View, m_pQuestOverride) == 0x260, "QuestRelay::Unk0140View::m_pQuestOverride");
+static_assert(offsetof(QuestRelay::Unk0140View, m_pAreaRecord) == 0x268, "QuestRelay::Unk0140View::m_pAreaRecord");
+static_assert(offsetof(QuestRelay::Unk0140View, m_pFailureReason) == 0x288, "QuestRelay::Unk0140View::m_pFailureReason");
+static_assert(offsetof(QuestRelay::Unk0140View, m_pDistanceFailureReason) == 0x290, "QuestRelay::Unk0140View::m_pDistanceFailureReason");
+static_assert(offsetof(QuestRelay::Unk0140View, m_pPlayerDeathFailureReason) == 0x298, "QuestRelay::Unk0140View::m_pPlayerDeathFailureReason");
+static_assert(offsetof(QuestRelay::Unk0140View, m_pNavMarkerTarget) == 0x468, "QuestRelay::Unk0140View::m_pNavMarkerTarget");
+static_assert(offsetof(QuestRelay::Unk0140View, m_bAllowWarchiefReplay) == 0x489, "QuestRelay::Unk0140View::m_bAllowWarchiefReplay");
+static_assert(offsetof(QuestRelay::Unk0140View, m_bCanAwardPower) == 0x48F, "QuestRelay::Unk0140View::m_bCanAwardPower");
+static_assert(offsetof(QuestRelay::Unk0140View, m_bCanAwardItems) == 0x490, "QuestRelay::Unk0140View::m_bCanAwardItems");
+static_assert(offsetof(QuestRelay::Unk0140View, m_bClearSimEventOnCleanup) == 0x491, "QuestRelay::Unk0140View::m_bClearSimEventOnCleanup");
 
 }  // namespace sow

@@ -143,7 +143,7 @@ public:
     float m_fCaptureLimit;                       // +0x598  derived
     //     Lua AINodeBattle:GetCaptureLimit: this field is the method's only effect on self.
     int32 m_nCaptureNumber;                      // +0x59C  derived
-    //     Lua AINodeBattle:GetCaptureNumber: this field is the method's only effect on self.
+    //     Lua AINodeBattle:GetCaptureNumber: this field is the method's only effect on self. Lua AINodeBattle:SetCaptureNumber: its method 0x7c83e0 stores its argument in this field.
     uint8 _pad_05A0[0x9];
     uint8 m_nPaused;                             // +0x5A9  derived
     //     Lua AINodeBattle:GetPaused: this field is the method's only effect on self (through the leaf method 0x1b88ce8).

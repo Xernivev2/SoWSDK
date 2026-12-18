@@ -39,9 +39,11 @@ public:
         return reinterpret_cast<void (*)(TriggerSpatialShape*, bool)>(at)(this, bDebugDraw);
     }
 
-    // +0x1D8 w:i8: Lua TriggerSpatialShape:SetDebugDraw
-    uint8 _pad_01D8[0x8];
+    uint8 m_nDebugDraw;                          // +0x1D8  derived
+    //     Lua TriggerSpatialShape:SetDebugDraw: its method 0x1a52a34 stores its argument in this field.
+    uint8 _pad_01D9[0x7];
 };
 static_assert(sizeof(TriggerSpatialShape) == 0x1E0, "TriggerSpatialShape size");
+static_assert(offsetof(TriggerSpatialShape, m_nDebugDraw) == 0x1D8, "TriggerSpatialShape::m_nDebugDraw");
 
 }  // namespace sow

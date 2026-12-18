@@ -171,6 +171,32 @@ def _member_type(base: str, kinds: Set[str]) -> Optional[Tuple[str, str]]:
     return {"i16": ("uint16", "n"), "i32": ("int32", "n"), "i64": ("uint64", "n")}.get(w)
 
 
+def _proposal() -> Dict:
+    """A field's proposal: its names, types and proofs, each proof under the rule that gives it."""
+    return {"names": set(), "types": set(), "proof": set(), "leaf": set(), "returns": set(), "stores": set(),
+            "by": {"effect": set(), "returns": set(), "stores": set()}}
+
+
+def _evidence(p: Dict) -> str:
+    """Each rule's reason, for the proofs it gives (a binding the binding rule already cites is not
+    cited again for its method)."""
+    def lua(xs) -> str:
+        return ", ".join(x[4:].replace(".", ":") for x in sorted(xs))
+    effect = p["by"]["effect"]
+    parts = []
+    if effect:
+        parts.append(f"Lua {lua(effect)}: this field is the method's only effect on self"
+                     + (f" (through the leaf method{'s' if len(p['leaf']) > 1 else ''} "
+                        f"{', '.join(sorted(p['leaf']))})." if p["leaf"] else "."))
+    if p["by"]["returns"] - effect:
+        parts.append(f"Lua {lua(p['by']['returns'] - effect)}: the value its method {', '.join(sorted(p['returns']))} "
+                     f"returns is this field, read in the method's code (a constant default aside).")
+    if p["by"]["stores"] - effect:
+        parts.append(f"Lua {lua(p['by']['stores'] - effect)}: its method {', '.join(sorted(p['stores']))} stores its "
+                     f"argument in this field.")
+    return " ".join(parts)
+
+
 def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
                      has_vptr: Dict[str, bool], functions: Optional[List[Dict]] = None) -> Tuple[Dict, List[str]]:
     """Members named by accessor bindings, as a facts document; and what was refused.
@@ -221,12 +247,12 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
             continue
         name = f"m_{typ[1]}{base}"
         key = (owner, off)
-        p = proposals.setdefault(key, {"names": set(), "types": set(), "proof": set(), "leaf": set(), "returns": set()})
+        p = proposals.setdefault(key, _proposal())
         p["names"].add(name)
         p["types"].add(typ[0])
         p["proof"].add(f"lua:{b['class']}.{b['member']}")
+        p["by"]["effect"].add(f"lua:{b['class']}.{b['member']}")
         p["leaf"].update(b["calls"])
-        p["effect"] = True
 
     # roadmap 3.6: a getter whose method's returned value is one field of self (retpaths, the
     # `path` arguments.json gives a named function) names that field, whatever else it touches
@@ -260,12 +286,61 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
                 refused.append(f"{b['class']}:{b['member']} +{off:#x}: its method's returned {path['kind']} names "
                                f"no single type")
                 continue
-            p = proposals.setdefault((owner, off), {"names": set(), "types": set(), "proof": set(), "leaf": set(),
-                                                    "returns": set()})
+            p = proposals.setdefault((owner, off), _proposal())
             p["names"].add(f"m_{typ[1]}{base}")
             p["types"].add(typ[0])
             p["proof"].add(f"lua:{b['class']}.{b['member']}")
+            p["by"]["returns"].add(f"lua:{b['class']}.{b['member']}")
             p["returns"].add(f["function"])
+
+    # roadmap 3.6: a setter whose method stores its Lua argument in one field of self, and nowhere
+    # else it can be followed to (storepaths, the `stored` arguments.json gives a named function),
+    # names that field, typed by how the method stores it, as the binding rule types a write. It
+    # never takes a field's name from the other rules: where they name it, it adds its proof to the
+    # same name or nothing (IsEnabled and SetEnabled: m_bIsEnabled stays)
+    setters: Dict[Tuple[str, int], Dict] = {}
+    for f in functions or []:
+        kept = (f.get("stored") or {}).get("2")
+        acc = _accessor(f["method"])
+        if not kept or len(kept["offsets"]) != 1 or not acc or acc[1] != "set":
+            continue
+        base, _kind = acc
+        off = int(kept["offsets"][0], 16)
+        typ = _member_type(base, {f"w:{_WIDTHS.get(kept['kind'], kept['kind'])}"})
+        for ev in f["evidence"]:
+            b = by_binding.get(ev)
+            if not b or not b.get("self_class") or b["class"] not in classes:
+                continue
+            if (b["lua_args"], b["lua_results"]) != (2, 0):
+                refused.append(f"{b['class']}:{b['member']}: {b['lua_args']} argument(s) and "
+                               f"{b['lua_results']} result(s); a setter has 2 and 0")
+                continue
+            owner = owner_of_field(classes, b["self_class"], off, has_vptr)
+            if typ is None or owner is None:
+                refused.append(f"{b['class']}:{b['member']} +{off:#x}: its method's {kept['kind']} store names "
+                               f"no single type")
+                continue
+            p = setters.setdefault((owner, off), _proposal())
+            p["names"].add(f"m_{typ[1]}{base}")
+            p["types"].add(typ[0])
+            p["proof"].add(f"lua:{b['class']}.{b['member']}")
+            p["by"]["stores"].add(f"lua:{b['class']}.{b['member']}")
+            p["stores"].add(f["function"])
+    taken = {(owner, n) for (owner, _off), p in proposals.items() for n in p["names"]}
+    for key, sp in sorted(setters.items()):
+        have = proposals.get(key)
+        if have is None and {(key[0], n) for n in sp["names"]} & taken:
+            refused.append(f"{key[0]}+0x{key[1]:X}: its setters' methods name it {sorted(sp['names'])}, a name the "
+                           f"other rules give another field, which keeps it")
+        elif have is None:
+            proposals[key] = sp
+        elif (have["names"], have["types"]) == (sp["names"], sp["types"]):
+            have["proof"] |= sp["proof"]
+            have["by"]["stores"] |= sp["by"]["stores"]
+            have["stores"] |= sp["stores"]
+        else:
+            refused.append(f"{key[0]}+0x{key[1]:X}: its setters' methods name it {sorted(sp['names'])}; "
+                           f"{sorted(have['names'])}, from the other rules, stays")
 
     by_name: Dict[Tuple[str, str], List[int]] = defaultdict(list)
     for (owner, off), p in proposals.items():
@@ -285,14 +360,7 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
         doc["classes"].setdefault(owner, {"members": []})["members"].append({
             "offset": f"0x{off:X}", "name": name, "type": next(iter(p["types"])),
             "status": "MEASURED", "proof": proof,
-            "evidence": (f"Lua {', '.join(x[4:].replace('.', ':') for x in proof)}: this field is the "
-                         f"method's only effect on self"
-                         + (f" (through the leaf method{'s' if len(p['leaf']) > 1 else ''} "
-                            f"{', '.join(sorted(p['leaf']))})." if p["leaf"] else "."))
-            if p.get("effect") else
-            (f"Lua {', '.join(x[4:].replace('.', ':') for x in proof)}: the value its method "
-             f"{', '.join(sorted(p['returns']))} returns is this field, read in the method's code (a constant "
-             f"default aside)."),
+            "evidence": _evidence(p),
         })
     return doc, refused
 

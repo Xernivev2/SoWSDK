@@ -65,7 +65,7 @@ public:
     // +0x1CD w:i8: Lua LookAtTrigger:LockLookAway
     uint8 _pad_0158[0x76];
     uint8 m_bEnabled;                            // +0x1CE  derived
-    //     Lua LookAtTrigger:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85018).
+    //     Lua LookAtTrigger:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85018). Lua LookAtTrigger:SetEnabled: its method 0x1a5c8c4 stores its argument in this field.
     uint8 _pad_01CF[0x9];
 };
 static_assert(sizeof(LookAtTrigger) == 0x1D8, "LookAtTrigger size");

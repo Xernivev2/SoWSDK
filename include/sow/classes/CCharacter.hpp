@@ -1166,9 +1166,11 @@ public:
     // +0x2380 ptr/r:i64/w:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+8 more)
     // +0x2390 r:i64/w:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+2 more)
     // +0x2398 r:i64/w:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+6 more)
-    // +0x23A0 w:i64: Lua CCharacter:SetOverrideNavMarkerCharacterStates
+    uint8 _pad_2350[0x50];
+    uint64 m_nOverrideNavMarkerCharacterStates;  // +0x23A0  derived
+    //     Lua CCharacter:SetOverrideNavMarkerCharacterStates: its method 0x19b73c8 stores its argument in this field.
     // +0x23A8 r:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+2 more)
-    uint8 _pad_2350[0x68];
+    uint8 _pad_23A8[0x10];
     uint8 m_bIsPlayerFollower;                   // +0x23B8  derived
     //     Lua CCharacter:GetIsPlayerFollower: this field is the method's only effect on self (through the leaf method 0x1156af0).
     // +0x23BC r:i8: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+2 more)
@@ -1198,7 +1200,43 @@ public:
     void* m_pRider;                              // +0x25A0  derived
     //     Lua CCharacter:GetRider: the value its method 0x2fe180 returns is this field, read in the method's code (a constant default aside).
     uint8 _pad_25A8[0x100];
-    void* m_pCombat;                             // +0x26A8  MEASURED  combat state: health, death, buffs
+    // What m_pCombat points to (roadmap 3.4): the fields Lua methods reach through it,
+    // named by their accessors. Its class is not declared yet, so this view has no size
+    // and cannot be made or copied: use it through the pointer only.
+    struct CombatView {
+        CombatView() = delete;
+        CombatView(const CombatView&) = delete;
+        CombatView& operator=(const CombatView&) = delete;
+        // +0x50: Lua CCharacter:DEMO_SetPlayerCanLoseStruggle, CCharacter:DEMO_SetPlayerCanLoseStruggleAim, CCharacter:EvalCanActivateWeaponMode, CCharacter:StartScriptInterrogation (+2 more)
+        // +0x58: Lua CCharacter:AddScar
+        // +0xA8: Lua CCharacter:Damage, CCharacter:DamageFromAttack, CCharacter:GetCurrentTargetOrLastDamager, CCharacter:GetLastDamager (+6 more)
+        // +0x1A0: Lua CCharacter:HasBuff
+        // +0x1A8: Lua CCharacter:HasBuff
+        // +0x2F0: Lua CCharacter:GetCurrentCombatState
+        // +0x2F8: Lua CCharacter:GetAmmoAmount, CCharacter:GetAmmoMax
+        // +0x318: Lua CCharacter:SetIsPlayerFollower, CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride (+1 more)
+        // +0x390: Lua CPlayerObj:AddMaterialState, CPlayerObj:RemMaterialState
+        // +0x3B8: Lua CCharacter:ClearCharacterRenderIDSetup, CCharacter:SetCharacterRenderIDSetup, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower (+1 more)
+        // +0x3F8: Lua CCharacter:GetCurrentTargetOrLastDamager, CCharacter:GetLastDamager, CPlayerObj:StartAttackType
+        uint8 _pad_0000[0x428];
+        float m_fHealthMax;                      // +0x428  derived
+        //     Lua CCharacter:GetHealthMax: the value its method 0x17dc5fc returns is this field.
+        float m_fHealth;                         // +0x42C  derived
+        //     Lua CCharacter:GetHealth: the value its method 0x17dc5e8 returns is this field.
+        float m_fHealthPct;                      // +0x430  derived
+        //     Lua CCharacter:GetHealthPct: the value its method 0x7aa928 returns is this field.
+        // +0x468: Lua NPC:ResetAlignment, NPC:SetAlignment
+        uint8 _pad_0434[0x6C];
+        uint8 m_bIsDead;                         // +0x4A0  derived
+        //     Lua CCharacter:IsDead: the value its method 0x190f1c returns is this field.
+        uint8 _pad_04A1[0x5];
+        uint8 m_bCanGainMenaceXP;                // +0x4A6  derived
+        //     Lua CCharacter:SetCanGainMenaceXP: its method 0x19b7190 stores its argument in this field.
+        uint8 _pad_04A7[0xC1];
+        int32 m_nXPLevel;                        // +0x568  derived
+        //     Lua CCharacter:GetXPLevel: the value its method 0x6b9e6c returns is this field.
+    };
+    CombatView* m_pCombat;                       // +0x26A8  MEASURED  combat state: health, death, buffs
     //     166 Lua methods go through it. GetHealth returns the float at [m_pCombat+0x42C]; IsAlive tests the byte at [m_pCombat+0x4A0].
     uint8 _pad_26B0[0x40];
     uint64 m_nSpawnArea;                         // +0x26F0  derived
@@ -1256,6 +1294,7 @@ static_assert(offsetof(CCharacter, m_pTable0560) == 0x560, "CCharacter::m_pTable
 static_assert(offsetof(CCharacter, m_pTable0570) == 0x570, "CCharacter::m_pTable0570");
 static_assert(offsetof(CCharacter, m_nActiveQuest) == 0x20D8, "CCharacter::m_nActiveQuest");
 static_assert(offsetof(CCharacter, m_pInventory) == 0x2348, "CCharacter::m_pInventory");
+static_assert(offsetof(CCharacter, m_nOverrideNavMarkerCharacterStates) == 0x23A0, "CCharacter::m_nOverrideNavMarkerCharacterStates");
 static_assert(offsetof(CCharacter, m_bIsPlayerFollower) == 0x23B8, "CCharacter::m_bIsPlayerFollower");
 static_assert(offsetof(CCharacter, m_bTraitCatalystEnabled) == 0x24FD, "CCharacter::m_bTraitCatalystEnabled");
 static_assert(offsetof(CCharacter, m_bRevengeCameraEnabled) == 0x24FE, "CCharacter::m_bRevengeCameraEnabled");
@@ -1273,5 +1312,11 @@ static_assert(offsetof(CCharacter, m_bIsGangMember) == 0x2C0D, "CCharacter::m_bI
 static_assert(offsetof(CCharacter, m_bTargetable) == 0x2C16, "CCharacter::m_bTargetable");
 static_assert(offsetof(CCharacter, m_bAllowEscapedNotice) == 0x2C18, "CCharacter::m_bAllowEscapedNotice");
 static_assert(offsetof(CCharacter, m_bCanSummonOnSpawn) == 0x2C1E, "CCharacter::m_bCanSummonOnSpawn");
+static_assert(offsetof(CCharacter::CombatView, m_fHealthMax) == 0x428, "CCharacter::CombatView::m_fHealthMax");
+static_assert(offsetof(CCharacter::CombatView, m_fHealth) == 0x42C, "CCharacter::CombatView::m_fHealth");
+static_assert(offsetof(CCharacter::CombatView, m_fHealthPct) == 0x430, "CCharacter::CombatView::m_fHealthPct");
+static_assert(offsetof(CCharacter::CombatView, m_bIsDead) == 0x4A0, "CCharacter::CombatView::m_bIsDead");
+static_assert(offsetof(CCharacter::CombatView, m_bCanGainMenaceXP) == 0x4A6, "CCharacter::CombatView::m_bCanGainMenaceXP");
+static_assert(offsetof(CCharacter::CombatView, m_nXPLevel) == 0x568, "CCharacter::CombatView::m_nXPLevel");
 
 }  // namespace sow

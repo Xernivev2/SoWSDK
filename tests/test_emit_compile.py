@@ -58,12 +58,44 @@ def test_control_shifted_member_fails(have_headers, tmp_path):
     path = os.path.join(inc, "sow", "classes", "CCharacter.hpp")
     with open(path, encoding="utf-8") as f:
         text = f.read()
-    m = re.search(r"uint8 (_pad_[0-9A-F]+)\[(0x[0-9A-F]+)\];\n    void\* m_pCombat;", text)
-    assert m, "no padding right before m_pCombat"
+    m = re.search(r"uint8 (_pad_[0-9A-F]+)\[(0x[0-9A-F]+)\];\n    // What m_pCombat points to", text)
+    assert m, "no padding right before m_pCombat's view"
     _edit(path, re.escape(m.group(0)),
-          f"uint8 {m.group(1)}[{hex(int(m.group(2), 16) + 8)}];\n    void* m_pCombat;")
+          f"uint8 {m.group(1)}[{hex(int(m.group(2), 16) + 8)}];\n    // What m_pCombat points to")
     ok, out = check_umbrella(inc)
     assert not ok and "CCharacter::m_pCombat" in out
+
+
+def test_a_views_fields_land_where_the_engine_reads_them(have_headers):
+    """Roadmap 3.4: through m_pCombat's view, health is the float at +0x42C (1068) of the object
+    CCharacter's +0x26A8 (9896) points to, as GetHealth's method reads it; through NPC's +0x2CE8
+    (11496), CanGiveUpOnPlayer is the byte at +0xCBD (3261) SetCanGiveUpOnPlayer stores."""
+    src = ('#include "sow/sow.hpp"\n'
+           'extern "C" float health(sow::CCharacter* c) { return c->m_pCombat->m_fHealth; }\n'
+           'extern "C" unsigned char give_up(sow::NPC* n) { return n->m_pUnk2CE8->m_bCanGiveUpOnPlayer; }\n')
+    ok, asm = compile_asm(INCLUDE, src)
+    assert ok, asm[-3000:]
+    body = dict(re.findall(r"^(\w+)\s+PROC\b.*?\n(.*?)^\1\s+ENDP", asm, re.M | re.S))
+    assert re.search(r"\+9896\]", body["health"]) and re.search(r"\+1068\]", body["health"]), body["health"]
+    assert re.search(r"\+11496\]", body["give_up"]) and re.search(r"\+3261\]", body["give_up"]), body["give_up"]
+
+
+def test_control_a_shifted_view_field_fails(have_headers, tmp_path):
+    """Four more bytes of padding in m_pCombat's view move its fields off their offsets."""
+    inc = str(tmp_path / "include")
+    shutil.copytree(INCLUDE, inc)
+    _edit(os.path.join(inc, "sow", "classes", "CCharacter.hpp"), r"_pad_0000\[0x428\]", "_pad_0000[0x42C]")
+    ok, out = check_umbrella(inc)
+    assert not ok and "CCharacter::CombatView::m_fHealthMax" in out
+
+
+def test_a_view_cannot_be_made(have_headers):
+    """A view has no size: it cannot be made or copied, only used through the member (C2280)."""
+    for body in ("sow::CCharacter::CombatView v;", "void g(sow::CCharacter::CombatView* p) { auto v = *p; }"):
+        ok, out = compile_check(INCLUDE, '#include "sow/sow.hpp"\n'
+                                         + (f"void f() {{ {body} }}\n" if "void g" not in body else body + "\n")
+                                         + "int main() { return 0; }\n")
+        assert not ok and "C2280" in out, body
 
 
 def test_virtual_slot_lands_where_the_table_says(have_headers):

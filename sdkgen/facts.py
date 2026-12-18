@@ -57,7 +57,7 @@ class Member:
     points_to: Optional[str] = None
     proof: Tuple[str, ...] = ()
     derived: bool = False
-    source: str = ""             # a derived member's rule: "" (accessor bindings) or "tables"
+    source: str = ""             # a derived member's rule: "" (accessor bindings), "tables" or "pointees"
 
     @property
     def end(self) -> int:
@@ -134,6 +134,19 @@ def binding_index(bindings: List[Dict]) -> Dict[str, Dict]:
             "offsets": {int(k, 16) for k in b.get("fields", {})},
         }
     return out
+
+
+def add_method_reach(index: Dict[str, Dict], functions: Optional[List[Dict]]) -> Dict[str, Dict]:
+    """A binding also touches, on self, what its named method reads or stores there (roadmap 3.6):
+    the first offset of the path the method returns (retpaths) and of each place it stores a
+    parameter (storepaths), from arguments.json's functions. Changes `index` and returns it."""
+    for f in functions or []:
+        reach = {int(p["offsets"][0], 16) for p in [f.get("path")] + list((f.get("stored") or {}).values()) if p}
+        for ev in f.get("evidence") or []:
+            e = index.get(ev.replace(":", "."))
+            if e is not None:
+                e["offsets"] = set(e["offsets"]) | reach
+    return index
 
 
 def _check_proofs(m: Dict, cls: str, off: int, size: int, layout: Layout,

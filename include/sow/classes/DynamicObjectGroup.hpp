@@ -61,10 +61,23 @@ public:
     uint8 _pad_0140[0x28];
     void* m_pTable0168;                          // +0x168  derived  the table of an object built in place here
     //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc30 (unnamed, 2 slots) here.
-    // +0x188 ptr/r:i64: Lua DynamicObjectGroup:GetStateRecord, DynamicObjectGroup:Script_SetState, DynamicObjectGroup:SetDOGVisible
+    uint8 _pad_0170[0x18];
+    // What m_pUnk0188 points to (roadmap 3.4): the fields Lua methods reach through it,
+    // named by their accessors. Its class is not declared yet, so this view has no size
+    // and cannot be made or copied: use it through the pointer only.
+    struct Unk0188View {
+        Unk0188View() = delete;
+        Unk0188View(const Unk0188View&) = delete;
+        Unk0188View& operator=(const Unk0188View&) = delete;
+        uint8 _pad_0000[0x180];
+        void* m_pStateRecord;                    // +0x180  derived
+        //     Lua DynamicObjectGroup:GetStateRecord: the value its method 0x5ae10c returns is this field.
+    };
+    Unk0188View* m_pUnk0188;                     // +0x188  derived
+    //     Lua DynamicObjectGroup:GetStateRecord: a pointer they read and reach the fields of its view through.
     // +0x190 ptr/r:i64: Lua DynamicObjectGroup:Script_SetState
     // +0x198 r:i64: Lua DynamicObjectGroup:Script_SetState
-    uint8 _pad_0170[0x38];
+    uint8 _pad_0190[0x18];
     void* m_pTable01A8;                          // +0x1A8  derived  the table of an object built in place here
     //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc10 (unnamed, 2 slots) here.
     // +0x1C8 ptr/r:i64: Lua DynamicObjectGroup:Script_SetState
@@ -80,7 +93,9 @@ public:
 static_assert(sizeof(DynamicObjectGroup) == 0x238, "DynamicObjectGroup size");
 static_assert(offsetof(DynamicObjectGroup, m_nScriptID) == 0x138, "DynamicObjectGroup::m_nScriptID");
 static_assert(offsetof(DynamicObjectGroup, m_pTable0168) == 0x168, "DynamicObjectGroup::m_pTable0168");
+static_assert(offsetof(DynamicObjectGroup, m_pUnk0188) == 0x188, "DynamicObjectGroup::m_pUnk0188");
 static_assert(offsetof(DynamicObjectGroup, m_pTable01A8) == 0x1A8, "DynamicObjectGroup::m_pTable01A8");
 static_assert(offsetof(DynamicObjectGroup, m_pTable01D0) == 0x1D0, "DynamicObjectGroup::m_pTable01D0");
+static_assert(offsetof(DynamicObjectGroup::Unk0188View, m_pStateRecord) == 0x180, "DynamicObjectGroup::Unk0188View::m_pStateRecord");
 
 }  // namespace sow

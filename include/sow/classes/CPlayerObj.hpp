@@ -212,14 +212,17 @@ public:
     // +0x384C w:i8: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
     // +0x3880 r:i8: Lua CPlayerObj:ActivateAchievement, CPlayerObj:AllowMovement, CPlayerObj:BaitTypeActivated, CPlayerObj:IncrementProfileDataInteger (+1 more)
     // +0x3881 w:i8: Lua CPlayerObj:AllowMovement
-    // +0x3882 r:i8/w:i8: Lua CPlayerObj:SetSpectatorInvisible
+    uint8 _pad_2C60[0xC22];
+    uint8 m_bSpectatorInvisible;                 // +0x3882  derived
+    //     Lua CPlayerObj:SetSpectatorInvisible: its method 0x19bfd6c stores its argument in this field.
     // +0x3884 r:i8/w:i8: Lua CPlayerObj:AllowMovement
-    uint8 _pad_2C60[0xCB4];
+    uint8 _pad_3883[0x91];
     uint8 m_nPlayerBeingTargeted;                // +0x3914  derived
     //     Lua CPlayerObj:GetPlayerBeingTargeted: this field is the method's only effect on self (through the leaf method 0x1163778).
     uint8 _pad_3915[0x66B];
 };
 static_assert(sizeof(CPlayerObj) == 0x3F80, "CPlayerObj size");
+static_assert(offsetof(CPlayerObj, m_bSpectatorInvisible) == 0x3882, "CPlayerObj::m_bSpectatorInvisible");
 static_assert(offsetof(CPlayerObj, m_nPlayerBeingTargeted) == 0x3914, "CPlayerObj::m_nPlayerBeingTargeted");
 
 }  // namespace sow

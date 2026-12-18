@@ -35,6 +35,7 @@ from .signatures import UNSIGNED, WIDTHS, _param_type, param_names, prefix
 from .vtables import _norm, mnemonic
 
 POSITION = {"rdx": 2, "xmm1": 2, "r8": 3, "xmm2": 3, "r9": 4, "xmm3": 4}   # rcx (and xmm0) is this
+LUA_REGS = tuple(POSITION)               # the registers a Lua argument is handed to a method in
 LEAF_BLOCKS = 64                       # blocks a leaf's code is read in at most (the 250 have 1 to 6)
 
 
@@ -230,11 +231,14 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
                    uses: Optional[Callable[[int], Dict[str, str]]] = None,
                    start: Optional[Callable[[int], Optional[str]]] = None,
                    unused: Optional[Callable[[int], Tuple[Optional[str], Optional[str]]]] = None,
-                   path: Optional[Callable[[int, Set[str]], Optional[Dict]]] = None) -> Dict:
+                   path: Optional[Callable[[int, Set[str]], Optional[Dict]]] = None,
+                   stored: Optional[Callable[[int, Dict[int, str]], Optional[Dict]]] = None) -> Dict:
     """{"functions": [...], "refused": [...]}: every function the rule names, with its signature,
     and every handler or name it does not take, with why; `path` (retpaths: the loads from `this`
     its returned value is, roadmap 3.6) where its code shows one, read in the register its
-    handlers read its result from (none: no handler uses one)."""
+    handlers read its result from (none: no handler uses one); `stored` (storepaths: where it
+    stores each Lua argument, given the register its call sites hand each in) where it stores one
+    at one field, by the Lua argument."""
     props, refused = [], []
     for r in rows:
         p, why = proposal(r, selfs.get(f"{r['class']}:{r['member']}"))
@@ -276,5 +280,13 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
         got = path(at, {x["register"] for p in ps for x in p["rets"]}) if path else None
         if got is not None:
             row["path"] = got
+        handed: Dict[int, set] = collections.defaultdict(set)
+        for p in ps:                                     # the register each Lua argument comes in,
+            for arg, qs in p["params"].items():          # as the Lua value itself (no conversion)
+                handed[int(arg)] |= {q.get("via") if not q.get("conv") else None for q in qs}
+        lua_regs = {a: next(iter(v)) for a, v in handed.items() if len(v) == 1 and next(iter(v)) in LUA_REGS}
+        kept = stored(at, lua_regs) if stored and lua_regs else None
+        if kept:
+            row["stored"] = kept
         out.append(row)
     return {"functions": sorted(out, key=lambda x: x["name"]), "refused": sorted(refused)}

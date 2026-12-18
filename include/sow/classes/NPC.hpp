@@ -1029,7 +1029,92 @@ public:
 
     // +0x2C78 r:i64: Lua NPC:TeleportToNode
     // +0x2CE0 ptr/r:i64: Lua NPC:ClearCombatScriptedTarget, NPC:ClearRoute, NPC:MonitorCharacter, NPC:MonitorCharacterClear (+6 more)
-    // +0x2CE8 ptr/r:i64: Lua NPC:ActivateBrand, NPC:AllowNodeSelection, NPC:AmbientAnimateSmartObject, NPC:AmbientAnimateSmartObjectPicker (+76 more)
+    uint8 _pad_2C60[0x88];
+    // What m_pUnk2CE8 points to (roadmap 3.4): the fields Lua methods reach through it,
+    // named by their accessors. Its class is not declared yet, so this view has no size
+    // and cannot be made or copied: use it through the pointer only.
+    struct Unk2CE8View {
+        Unk2CE8View() = delete;
+        Unk2CE8View(const Unk2CE8View&) = delete;
+        Unk2CE8View& operator=(const Unk2CE8View&) = delete;
+        // +0x28: Lua NPC:Search, NPC:SearchNear
+        // +0x98: Lua NPC:CircleMidPoint, NPC:ClearCircleMidPoint
+        // +0x100: Lua NPC:AllowNodeSelection
+        uint8 _pad_0000[0x110];
+        void* m_pFAStage;                        // +0x110  derived
+        //     Lua NPC:GetFAStage: it reads this field and nothing else through the member.
+        // +0x170: Lua NPC:TrackSuspend
+        // +0x174: Lua NPC:TrackSuspend
+        // +0x220: Lua NPC:TrackAimAt, NPC:TrackAimAtCamera, NPC:TrackLookAt, NPC:TrackLookAtCamera (+3 more)
+        // +0x224: Lua NPC:TrackAimAt, NPC:TrackAimAtCamera, NPC:TrackLookAt, NPC:TrackLookAtCamera (+3 more)
+        // +0x228: Lua NPC:TrackAimAtCamera, NPC:TrackLookAtCamera, NPC:TrackRelaxedAimAtCamera
+        // +0x3AC: Lua NPC:SetAmbientMovementSpeed
+        // +0x43C: Lua NPC:AnimateComplete
+        // +0x4CE: Lua NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities
+        // +0x4D0: Lua NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities
+        // +0x528: Lua NPC:GotoNode, NPC:GotoNodeType, NPC:TeleportToNode
+        // +0x560: Lua NPC:Patrol, NPC:PatrolClear, NPC:PatrolForced
+        // +0x5B0: Lua NPC:FixedArcherNode, NPC:FixedArcherNodeClear
+        // +0x740: Lua NPC:CircleAlly, NPC:CircleMidPoint, NPC:ClearCircleAlly, NPC:ClearCircleMidPoint
+        uint8 _pad_0118[0x670];
+        void* m_pRemovalPolicy;                  // +0x788  derived
+        //     Lua NPC:GetRemovalPolicy: it reads this field and nothing else through the member.
+        uint8 _pad_0790[0x18];
+        void* m_pDisptachConfig;                 // +0x7A8  derived
+        //     Lua NPC:SetDisptachConfig: it stores its argument here and nothing else through the member.
+        // +0x7EF: Lua NPC:ForceFleeToNode
+        // +0x810: Lua NPC:ForceFleeToNode
+        uint8 _pad_07B0[0xC8];
+        void* m_pSpawnSet;                       // +0x878  derived
+        //     Lua NPC:GetSpawnSet: it reads this field and nothing else through the member.
+        // +0x908: Lua NPC:DeactivateBrand
+        // +0x90C: Lua NPC:DespawnAwayFromPlayerWhileBranded
+        // +0x910: Lua NPC:DespawnAwayFromPlayer, NPC:DespawnAwayFromPlayerWhileBranded, NPC:DespawnOffscreen, NPC:ResetAlignment (+2 more)
+        // +0x911: Lua NPC:DespawnPause, NPC:SetFollowLeader
+        // +0x912: Lua NPC:DespawnAwayFromPlayer, NPC:DespawnAwayFromPlayerWhileBranded, NPC:DespawnOffscreen, NPC:ResetAlignment (+1 more)
+        // +0x914: Lua NPC:DespawnAwayFromPlayer, NPC:DespawnAwayFromPlayerWhileBranded, NPC:DespawnOffscreen, NPC:ResetAlignment (+1 more)
+        uint8 _pad_0880[0xA1];
+        uint8 m_bIsDispatched;                   // +0x921  derived
+        //     Lua NPC:IsDispatched: the value its method 0x4a1c08 returns is this field.
+        // +0x922: Lua NPC:SetDispatchedOnBrandActivation
+        // +0x940: Lua NPC:IsRetreating, NPC:ResetAlignment, NPC:Retreat, NPC:RetreatToNode (+2 more)
+        // +0x968: Lua NPC:IsRetreating, NPC:ResetAlignment, NPC:RetreatToNode, NPC:SetAlignment (+1 more)
+        // +0x990: Lua NPC:RetreatToNode
+        // +0xA08: Lua NPC:ActivateBrand, NPC:DeactivateBrand, NPC:DespawnOffscreen, NPC:ResetAlignment (+1 more)
+        // +0xA60: Lua NPC:DeactivateBrand, NPC:IsInfighting
+        // +0xAF0: Lua NPC:ActivateBrand, NPC:DeactivateBrand, NPC:DespawnOffscreen, NPC:ResetAlignment (+1 more)
+        // +0xBC8: Lua NPC:ActivateBrand, NPC:ClearCombatScriptedTarget
+        // +0xBD2: Lua NPC:SetInvestigateDeadBodies
+        // +0xBD8: Lua NPC:SetQuestAssociation
+        // +0xBF0: Lua NPC:AmbientAnimateSmartObject, NPC:AmbientAnimateSmartObjectPicker, NPC:AmbientAnimateSmartObjectPickerLooping, NPC:AmbientAnimateSmartObjectPickerWithTarget (+9 more)
+        // +0xC38: Lua NPC:Search, NPC:SearchNear
+        // +0xC3C: Lua NPC:Search, NPC:SearchNear
+        // +0xC40: Lua NPC:Search, NPC:SearchNear
+        // +0xC48: Lua NPC:Search, NPC:SearchNear
+        // +0xCB8: Lua NPC:ClearRoute, NPC:RouteClear
+        // +0xCBC: Lua NPC:SetRouteSuspension
+        uint8 _pad_0922[0x39B];
+        uint8 m_bCanGiveUpOnPlayer;              // +0xCBD  derived
+        //     Lua NPC:SetCanGiveUpOnPlayer: it stores its argument here and nothing else through the member.
+        // +0xD1C: Lua NPC:AmbientAnimateSmartObject, NPC:AmbientAnimateSmartObjectPicker, NPC:AmbientAnimateSmartObjectPickerLooping, NPC:AmbientAnimateSmartObjectPickerWithTarget (+8 more)
+        // +0xD38: Lua NPC:AmbientAnimateSmartObjectPicker, NPC:AmbientAnimateSmartObjectPickerLooping, NPC:AmbientAnimateSmartObjectPickerWithTarget, NPC:AmbientAnimateSmartObjectPickerWithTargetLooping (+4 more)
+        // +0xD8C: Lua NPC:AmbientAnimateSmartObject, NPC:AmbientAnimateSmartObjectPicker, NPC:AmbientAnimateSmartObjectPickerLooping, NPC:AmbientAnimateSmartObjectPickerWithTarget (+8 more)
+        // +0xDC8: Lua NPC:AnimateClear, NPC:ClearGoto, NPC:ClearLeadPlayer, NPC:ClearTask (+3 more)
+        // +0xDD4: Lua NPC:AnimateClear, NPC:ClearGoto, NPC:ClearLeadPlayer, NPC:ClearTask (+5 more)
+        // +0xED8: Lua NPC:RaiseAlarm, NPC:RaiseAlarmNode
+        // +0xEE0: Lua NPC:RaiseAlarm, NPC:RaiseAlarmNode
+        // +0xEE8: Lua NPC:CircleMidPoint
+        // +0xEEC: Lua NPC:CircleMidPoint
+        // +0xEF0: Lua NPC:CircleMidPoint
+        // +0xEF8: Lua NPC:CircleMidPoint
+        // +0xF00: Lua NPC:CircleMidPoint
+        // +0xF08: Lua NPC:CircleMidPoint, NPC:ClearCircleMidPoint
+        uint8 _pad_0CBE[0x332];
+        uint8 m_bPathfindingVIP;                 // +0xFF0  derived
+        //     Lua NPC:SetPathfindingVIP: it stores its argument here and nothing else through the member.
+    };
+    Unk2CE8View* m_pUnk2CE8;                     // +0x2CE8  derived
+    //     Lua NPC:GetFAStage, NPC:GetRemovalPolicy, NPC:GetSpawnSet, NPC:IsDispatched, NPC:SetCanGiveUpOnPlayer, NPC:SetDisptachConfig, NPC:SetPathfindingVIP: a pointer they read and reach the fields of its view through.
     // +0x2CF0 r:i64: Lua NPC:AddSensorSet, NPC:ClearPerceptionOverride, NPC:SetPerceptionOverride
     // +0x2CF8 ptr/r:i64: Lua NPC:AnimateClear, NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities
     // +0x2D08 ptr/r:i64: Lua NPC:ApplyMoraleModifier, NPC:ForceFlee, NPC:ForceFleeToNode, NPC:IsFleeing (+2 more)
@@ -1052,7 +1137,7 @@ public:
     // +0x2DD7 r:i8: Lua NPC:SetSenses
     // +0x2DDD r:i8/w:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
     // +0x2DDF r:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
-    uint8 _pad_2C60[0x180];
+    uint8 _pad_2CF0[0xF0];
     uint8 m_nMandatoryNodeTags;                  // +0x2DE0  derived
     //     Lua NPC:GetMandatoryNodeTags: this field is the method's only effect on self (through the leaf method 0x114a480).
     // +0x2DE8 r:i32: Lua NPC:HasAnyNodeTags, NPC:HasNodeTag
@@ -1076,7 +1161,15 @@ public:
     uint8 _pad_2E78[0x308];
 };
 static_assert(sizeof(NPC) == 0x3180, "NPC size");
+static_assert(offsetof(NPC, m_pUnk2CE8) == 0x2CE8, "NPC::m_pUnk2CE8");
 static_assert(offsetof(NPC, m_nMandatoryNodeTags) == 0x2DE0, "NPC::m_nMandatoryNodeTags");
 static_assert(offsetof(NPC, m_bCanFleeAlarmWave) == 0x2E77, "NPC::m_bCanFleeAlarmWave");
+static_assert(offsetof(NPC::Unk2CE8View, m_pFAStage) == 0x110, "NPC::Unk2CE8View::m_pFAStage");
+static_assert(offsetof(NPC::Unk2CE8View, m_pRemovalPolicy) == 0x788, "NPC::Unk2CE8View::m_pRemovalPolicy");
+static_assert(offsetof(NPC::Unk2CE8View, m_pDisptachConfig) == 0x7A8, "NPC::Unk2CE8View::m_pDisptachConfig");
+static_assert(offsetof(NPC::Unk2CE8View, m_pSpawnSet) == 0x878, "NPC::Unk2CE8View::m_pSpawnSet");
+static_assert(offsetof(NPC::Unk2CE8View, m_bIsDispatched) == 0x921, "NPC::Unk2CE8View::m_bIsDispatched");
+static_assert(offsetof(NPC::Unk2CE8View, m_bCanGiveUpOnPlayer) == 0xCBD, "NPC::Unk2CE8View::m_bCanGiveUpOnPlayer");
+static_assert(offsetof(NPC::Unk2CE8View, m_bPathfindingVIP) == 0xFF0, "NPC::Unk2CE8View::m_bPathfindingVIP");
 
 }  // namespace sow

@@ -78,11 +78,13 @@ public:
     uint8 _pad_0128[0x18];
     void* m_pTable0140;                          // +0x140  derived  the table of an object built in place here
     //     The methods of SpecialFX store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    // +0x160 r:i64: Lua SpecialFX:SetEnabled
+    uint8 _pad_0148[0x18];
+    uint64 m_nTarget;                            // +0x160  derived
+    //     Lua SpecialFX:SetTarget: its method 0x1b1fb08 stores its argument in this field.
     // +0x168 r:i16: Lua SpecialFX:SetEnabled
     // +0x16A r:i8/w:i8: Lua SpecialFX:SetEnabled, SpecialFX:Toggle
     // +0x16B r:i8: Lua SpecialFX:SetEnabled, SpecialFX:Toggle
-    uint8 _pad_0148[0x24];
+    uint8 _pad_0168[0x4];
     uint8 m_bEnabled;                            // +0x16C  derived
     //     Lua SpecialFX:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b8549c).
     // +0x16D r:i8: Lua SpecialFX:SetEnabled
@@ -93,6 +95,7 @@ public:
 static_assert(sizeof(SpecialFX) == 0x178, "SpecialFX size");
 static_assert(offsetof(SpecialFX, m_pTable0120) == 0x120, "SpecialFX::m_pTable0120");
 static_assert(offsetof(SpecialFX, m_pTable0140) == 0x140, "SpecialFX::m_pTable0140");
+static_assert(offsetof(SpecialFX, m_nTarget) == 0x160, "SpecialFX::m_nTarget");
 static_assert(offsetof(SpecialFX, m_bEnabled) == 0x16C, "SpecialFX::m_bEnabled");
 
 }  // namespace sow

@@ -151,6 +151,35 @@ def _users(names: List[str], limit: int = 4) -> str:
     return ", ".join(names[:limit]) + more
 
 
+def view_lines(m: Member, v: Dict) -> List[str]:
+    """The view of what member m points to (roadmap 3.4, sdkgen/pointees.py): a struct with the
+    fields Lua methods reach through it at their offsets, padding between them, and every other
+    offset reached through the member as a comment; no size, and no way to make or copy one."""
+    n = v["name"]
+    out = _comment_block([f"What {m.name} points to (roadmap 3.4): the fields Lua methods reach through it,",
+                          "named by their accessors. Its class is not declared yet, so this view has no size",
+                          "and cannot be made or copied: use it through the pointer only."])
+    out += [f"    struct {n} {{", f"        {n}() = delete;", f"        {n}(const {n}&) = delete;",
+            f"        {n}& operator=(const {n}&) = delete;"]
+    named = v["fields"]
+
+    def note(lo: int, hi: Optional[int]) -> None:
+        for off in sorted(o for o in v.get("touched") or {} if lo <= o and (hi is None or o < hi)
+                          and not any(f.offset <= o < f.end for f in named)):
+            out.extend(_comment_block([f"+{_hx(off)}: Lua {_users(v['touched'][off])}"], "        "))
+    cursor = 0
+    for f in named:
+        note(cursor, f.offset)
+        if f.offset > cursor:
+            out.append(f"        uint8 _pad_{cursor:04X}[{_hx(f.offset - cursor)}];")
+        out.append(f"        {_member_decl(f):<40} // +{_hx(f.offset)}  derived")
+        out.extend(_comment_block([f"    {f.evidence}"], "        "))
+        cursor = f.end
+    note(cursor, None)
+    out.append("    };")
+    return out
+
+
 MARKERS = {"proven": "", "result": "SOW_UNPROVEN_RESULT ", "unproven": "SOW_UNPROVEN_SIGNATURE "}
 
 
@@ -202,7 +231,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                  destructor: Optional[str] = None, undecided: Optional[List[int]] = None,
                  between: Optional[List[str]] = None, unlisted: Optional[List[str]] = None,
                  notes: Optional[Dict[int, Dict]] = None, functions: Optional[List[Dict]] = None,
-                 line_virtuals: Optional[set] = None) -> str:
+                 line_virtuals: Optional[set] = None, views: Optional[Dict[int, Dict]] = None) -> str:
     """`overridden`: (slot, declaring class, its name, its signature) of each slot the class's table
     overrides (inheritance.py); `destructor`: "root", "own" or "unproven" when slot 0 is the line's
     destructor, None otherwise; `undecided`: the slots above it no table decides, for the abstract
@@ -210,8 +239,10 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     forward as LEAD or GUESS (facts/slots.json), written as comments. `functions`: the non-virtual
     methods Lua reaches (roadmap 1.7), declared as calls through the address library (roadmap 2.4)
     unless unproven or named as a virtual along the class's line (`line_virtuals`: a member of that
-    name would override it)."""
+    name would override it). `views`: what members point to (roadmap 3.4, pointees.views), by the
+    member's offset: each such member is declared a pointer to its view."""
     sigs = sigs or {}
+    views = views or {}
     notes = notes or {}
     functions = functions or []
     line_virtuals = line_virtuals or set()
@@ -372,7 +403,11 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
         pad_to(m.offset)
         tail = f"  {m.note}" if m.note else ""
         how = "derived" if m.derived else m.status
-        lines.append(f"    {_member_decl(m):<44} // +{_hx(m.offset)}  {how}{tail}")
+        v = views.get(m.offset) if m.type == "ptr" else None
+        if v:
+            lines.extend(view_lines(m, v))
+        decl = f"{v['name']}* {m.name};" if v else _member_decl(m)
+        lines.append(f"    {decl:<44} // +{_hx(m.offset)}  {how}{tail}")
         lines.extend(_comment_block([f"    {m.evidence}"]))
         cursor = m.end
     pad_to(size)
@@ -381,6 +416,11 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     lines.append(f'static_assert(sizeof({name}) == {_hx(size)}, "{name} size");')
     for m in published:
         lines.append(f'static_assert(offsetof({name}, {m.name}) == {_hx(m.offset)}, "{name}::{m.name}");')
+    for m in published:
+        v = views.get(m.offset) if m.type == "ptr" else None
+        for f in (v or {}).get("fields", []):
+            lines.append(f'static_assert(offsetof({name}::{v["name"]}, {f.name}) == {_hx(f.offset)}, '
+                         f'"{name}::{v["name"]}::{f.name}");')
     lines += ["", "}  // namespace sow", ""]
     return "\n".join(lines)
 
@@ -429,11 +469,13 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          field_ev: Optional[Dict[str, Dict[int, Dict]]] = None,
          sigs: Optional[Dict[Tuple[str, int], Dict]] = None,
          slot_notes: Optional[Dict[Tuple[str, int], Dict]] = None,
-         functions: Optional[Dict[str, List[Dict]]] = None, address: bool = False) -> Dict[str, int]:
+         functions: Optional[Dict[str, List[Dict]]] = None, address: bool = False,
+         views: Optional[Dict[str, Dict[int, Dict]]] = None) -> Dict[str, int]:
     """Write core.hpp, one header per class and the umbrella sow.hpp (with the address library,
     sow/address.hpp, when `address`: the caller writes it, emit_ids.py). `slot_names` holds the names
     bindings prove and those people confirmed (with a "status"); `slot_notes` the LEAD and GUESS
-    names, written as comments."""
+    names, written as comments. `views`: what members point to (roadmap 3.4), per class."""
+    views = views or {}
     slot_names = slot_names or {}
     slot_notes = slot_notes or {}
     functions = functions or {}
@@ -482,7 +524,8 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
                         vnames, vusers, field_ev.get(n, {}), mine, listed, dtor, undecided,
                         between if undecided else [], c.get("unlisted_bases") or [],
                         {s: v for (cls, s), v in slot_notes.items() if cls == n}, functions.get(n),
-                        {v["name"] for (cls, s), v in slot_names.items() if cls in _line(classes, n)}))
+                        {v["name"] for (cls, s), v in slot_names.items() if cls in _line(classes, n)},
+                        views.get(n)))
     umbrella = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "", '#include "sow/core.hpp"']
     if address:
         umbrella.append('#include "sow/address.hpp"          // the address library (roadmap 2)')
@@ -505,6 +548,12 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "signatures": {k: sum(1 for g in sigs.values() if g["status"] == k)
                            for k in ("proven", "result", "unproven")},
             "members_curated": sum(1 for m in pub if not m.derived),
-            "members_derived": sum(1 for m in pub if m.derived and m.source != "tables"),
+            "members_derived": sum(1 for m in pub if m.derived and not m.source),
             "members_tables": sum(1 for m in pub if m.source == "tables"),
-            "members_comment_only": sum(1 for ms in members.values() for m in ms if not m.published)}
+            "members_pointees": sum(1 for m in pub if m.source == "pointees"),
+            "members_comment_only": sum(1 for ms in members.values() for m in ms if not m.published),
+            "views": sum(1 for n, vs in views.items() for off, v in vs.items()
+                         if any(m.offset == off and m.published and m.type == "ptr" for m in members.get(n, []))),
+            "view_fields": sum(len(v["fields"]) for n, vs in views.items() for off, v in vs.items()
+                               if any(m.offset == off and m.published and m.type == "ptr"
+                                      for m in members.get(n, [])))}

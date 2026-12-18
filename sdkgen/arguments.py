@@ -24,6 +24,7 @@ from .argflow import ArgFlow
 from .census import Census
 from .functions import functions_json, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
+from .storepaths import StorePaths
 from .methods import Methods, candidates_json, globals_json, tables_json
 from .registry import Registry, type_reads
 from . import returns
@@ -237,10 +238,31 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
                            lambda reg: returns.unused_result(("call", f"{f:#x}"), reg, extra))
 
     rp = ReturnPaths(af.r, af.fg)
+    sp = StorePaths(af.r, af.fg)
 
     def path(f: int, read: Set[str]) -> Optional[Dict]:
         return returned_path(rp, f, {r for r, _k, _w in own.of(f)["values"]}, read)
-    return functions_json(rows, selfs, reads, own.of, uses, start, unused, path)
+
+    def stored(f: int, lua_regs: Dict[int, str]) -> Optional[Dict]:
+        return stored_paths(sp, f, lua_regs)
+    return functions_json(rows, selfs, reads, own.of, uses, start, unused, path, stored)
+
+
+def stored_paths(sp: "StorePaths", f: int, lua_regs: Dict[int, str]) -> Optional[Dict[str, Dict]]:
+    """Where function f stores the Lua arguments its call sites hand it (storepaths.StorePaths):
+    {Lua argument: {"offsets", "kind"}} for each it stores at exactly one path from `this` and
+    nowhere not known, read in the register the call sites hand it in (`lua_regs`: a Lua argument
+    to rdx, r8, r9 or xmm1 to xmm3); None when it stores none so."""
+    got = sp.stores(f)
+    if got is None:
+        return None
+    out: Dict[str, Dict] = {}
+    for arg, reg in sorted(lua_regs.items()):
+        where = got.get(reg)
+        if where is not None and len(where) == 1:
+            (offs, kind), = where
+            out[str(arg)] = {"offsets": [f"{o:#x}" for o in offs], "kind": kind}
+    return out or None
 
 
 def returned_path(rp: "ReturnPaths", f: int, regs: Set[str], read: Set[str]) -> Optional[Dict]:

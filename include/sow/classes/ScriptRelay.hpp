@@ -49,11 +49,14 @@ public:
 
     // +0x150 w:f64: Lua ScriptRelay:Trigger
     // +0x158 r:f64/w:f64: Lua ScriptRelay:Trigger
-    // +0x168 r:i8/w:i8: Lua ScriptRelay:SetLocked, ScriptRelay:Trigger
+    uint8 _pad_0120[0x48];
+    uint8 m_nLocked;                             // +0x168  derived
+    //     Lua ScriptRelay:SetLocked: its method 0x1a55aac stores its argument in this field.
     // +0x169 w:i16: Lua ScriptRelay:Trigger
     // +0x16A r:i8: Lua ScriptRelay:Trigger
-    uint8 _pad_0120[0x50];
+    uint8 _pad_0169[0x7];
 };
 static_assert(sizeof(ScriptRelay) == 0x170, "ScriptRelay size");
+static_assert(offsetof(ScriptRelay, m_nLocked) == 0x168, "ScriptRelay::m_nLocked");
 
 }  // namespace sow

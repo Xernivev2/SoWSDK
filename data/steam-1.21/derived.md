@@ -278,16 +278,62 @@ Handlers that name no function, and names refused (116):
 - WorldPerspectivePuzzle:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused
 - WorldPuzzleDoor:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused
 
-## Fields getters reach through a member (4)
+## Fields getters reach through a member (16)
 
-What the method each getter calls returns, read as loads from `this` (roadmap 3.6): the member's offset, then the field's in the object it points at. Not declared yet: the pointed-at object's class is not known (roadmap 3.4).
+What the method each getter calls returns, read as loads from `this` (roadmap 3.6): the member's offset, then the field's in the object it points at. Each getter names its field in the member's view (below).
 
 | Method | Path | Read as | Function |
 | --- | --- | --- | --- |
+| CCharacter::GetCurrentCombatState | +0x26a8 -> +0x2f0 -> +0x58 | i64 | 0x3667d8 |
 | CCharacter::GetHealth | +0x26a8 -> +0x42c | f32, then cvttss2si | 0x17dc5e8 |
 | CCharacter::GetHealthMax | +0x26a8 -> +0x428 | f32, then cvttss2si | 0x17dc5fc |
 | CCharacter::GetHealthPct | +0x26a8 -> +0x430 | f32 | 0x7aa928 |
+| CCharacter::GetXPLevel | +0x26a8 -> +0x568 | i32 | 0x6b9e6c |
+| CCharacter::IsDead | +0x26a8 -> +0x4a0 | i8, its truth | 0x190f1c |
+| DynamicObjectGroup::GetStateRecord | +0x188 -> +0x180 | i64 | 0x5ae10c |
+| NPC::GetLeader | +0x2d10 -> +0x8 -> +0x28 | i64 | 0x79fdb4 |
 | NPC::IsDispatched | +0x2ce8 -> +0x921 | i8, its truth | 0x4a1c08 |
+| Quest::GetSimEventRecord | +0x210 -> +0x48 | i64 | 0x733754 |
+| Quest::GetSimEventUnlockSubjectTrait | +0x210 -> +0x70 | i64 | 0x19f5464 |
+| QuestRelay::GetAreaRecord | +0x140 -> +0x268 | i64 | 0x1a50cc8 |
+| QuestRelay::GetQuestOverride | +0x140 -> +0x260 | i64 | 0x4f7e58 |
+| QuestRelay::GetQuestRecord | +0x140 -> +0x258 | i64 | 0x7d8214 |
+| QuestRelay::GetSimEventRecord | +0x140 -> +0x210 -> +0x48 | i64 | 0x1a50f3c |
+| QuestRelay::GetSimEventUnlockSubjectTrait | +0x140 -> +0x210 -> +0x70 | i64 | 0x1a50f50 |
+
+## Fields of what members point to (27, in 5 views)
+
+The object a member points to, seen through the fields Lua methods reach in it (roadmap 3.4): each class declares a view of it nested in itself, with those fields and no size.
+
+| Class | Member | View | Offset | Field | Type | Proof |
+| --- | --- | --- | --- | --- | --- | --- |
+| CCharacter | m_pCombat (+0x26A8) | CombatView | 0x428 | m_fHealthMax | float | lua:CCharacter.GetHealthMax |
+| CCharacter | m_pCombat (+0x26A8) | CombatView | 0x42C | m_fHealth | float | lua:CCharacter.GetHealth |
+| CCharacter | m_pCombat (+0x26A8) | CombatView | 0x430 | m_fHealthPct | float | lua:CCharacter.GetHealthPct |
+| CCharacter | m_pCombat (+0x26A8) | CombatView | 0x4A0 | m_bIsDead | uint8 | lua:CCharacter.IsDead |
+| CCharacter | m_pCombat (+0x26A8) | CombatView | 0x4A6 | m_bCanGainMenaceXP | uint8 | lua:CCharacter.SetCanGainMenaceXP |
+| CCharacter | m_pCombat (+0x26A8) | CombatView | 0x568 | m_nXPLevel | int32 | lua:CCharacter.GetXPLevel |
+| DynamicObjectGroup | m_pUnk0188 (+0x188) | Unk0188View | 0x180 | m_pStateRecord | ptr | lua:DynamicObjectGroup.GetStateRecord |
+| NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0x110 | m_pFAStage | ptr | lua:NPC.GetFAStage |
+| NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0x788 | m_pRemovalPolicy | ptr | lua:NPC.GetRemovalPolicy |
+| NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0x7A8 | m_pDisptachConfig | ptr | lua:NPC.SetDisptachConfig |
+| NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0x878 | m_pSpawnSet | ptr | lua:NPC.GetSpawnSet |
+| NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0x921 | m_bIsDispatched | uint8 | lua:NPC.IsDispatched |
+| NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xCBD | m_bCanGiveUpOnPlayer | uint8 | lua:NPC.SetCanGiveUpOnPlayer |
+| NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xFF0 | m_bPathfindingVIP | uint8 | lua:NPC.SetPathfindingVIP |
+| Quest | m_pUnk0210 (+0x210) | Unk0210View | 0x48 | m_pSimEventRecord | ptr | lua:Quest.GetSimEventRecord |
+| Quest | m_pUnk0210 (+0x210) | Unk0210View | 0x70 | m_pSimEventUnlockSubjectTrait | ptr | lua:Quest.GetSimEventUnlockSubjectTrait |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x258 | m_pQuestRecord | ptr | lua:QuestRelay.GetQuestRecord |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x260 | m_pQuestOverride | ptr | lua:QuestRelay.GetQuestOverride |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x268 | m_pAreaRecord | ptr | lua:QuestRelay.GetAreaRecord |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x288 | m_pFailureReason | ptr | lua:QuestRelay.SetFailureReason |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x290 | m_pDistanceFailureReason | ptr | lua:QuestRelay.SetDistanceFailureReason |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x298 | m_pPlayerDeathFailureReason | ptr | lua:QuestRelay.SetPlayerDeathFailureReason |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x468 | m_pNavMarkerTarget | ptr | lua:QuestRelay.SetNavMarkerTarget |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x489 | m_bAllowWarchiefReplay | uint8 | lua:QuestRelay.SetAllowWarchiefReplay |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x48F | m_bCanAwardPower | uint8 | lua:QuestRelay.SetCanAwardPower |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x490 | m_bCanAwardItems | uint8 | lua:QuestRelay.SetCanAwardItems |
+| QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x491 | m_bClearSimEventOnCleanup | uint8 | lua:QuestRelay.SetClearSimEventOnCleanup |
 
 ## Abstract classes' table floors (6)
 
@@ -316,7 +362,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 - WorldUIMapZoneInfoNode: WorldMapNavMarker (ClassDef parent: GameBase)
 - WorldUIRegionPoint: WorldMapNavMarker (ClassDef parent: GameBase)
 
-## Members named by accessor bindings (101)
+## Members named by accessor bindings (117)
 
 | Class | Offset | Member | Type | Proof |
 | --- | --- | --- | --- | --- |
@@ -324,10 +370,11 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AINodeAttract | 0x2F0 | m_nAttractionPaused | uint8 | lua:AINodeAttract.GetAttractionPaused, lua:AINodeAttract.SetAttractionPaused |
 | AINodeBattle | 0x594 | m_fCaptureAmount | float | lua:AINodeBattle.GetCaptureAmount |
 | AINodeBattle | 0x598 | m_fCaptureLimit | float | lua:AINodeBattle.GetCaptureLimit |
-| AINodeBattle | 0x59C | m_nCaptureNumber | int32 | lua:AINodeBattle.GetCaptureNumber |
+| AINodeBattle | 0x59C | m_nCaptureNumber | int32 | lua:AINodeBattle.GetCaptureNumber, lua:AINodeBattle.SetCaptureNumber |
 | AINodeBattle | 0x5A9 | m_nPaused | uint8 | lua:AINodeBattle.GetPaused |
 | AINodeBattle | 0x5BC | m_bCaptureAllowed | uint8 | lua:AINodeBattle.GetCaptureAllowed, lua:AINodeBattle.SetCaptureAllowed |
 | AINodeSet | 0x138 | m_bEnabled | uint8 | lua:AINodeSet.GetEnabled |
+| AISpawnCloset | 0x1F8 | m_nFortAssaultSide | uint64 | lua:AISpawnCloset.SetFortAssaultSide |
 | AISpawnerAmbientBase | 0x170 | m_nAutoNodeTag | uint64 | lua:AISpawnerAmbientBase.SetAutoNodeTag |
 | AISpawnerAmbientLocation | 0x1C0 | m_nLocation | uint64 | lua:AISpawnerAmbientLocation.GetLocation, lua:AISpawnerAmbientLocation.SetLocation |
 | AISpawnerAmbientQuestJob | 0x1C0 | m_nJob | uint64 | lua:AISpawnerAmbientQuestJob.GetJob, lua:AISpawnerAmbientQuestJob.SetJob |
@@ -350,6 +397,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AvianMarker | 0x148 | m_bEnabled | uint8 | lua:AvianMarker.GetEnabled, lua:AvianMarker.SetEnabled |
 | AvianMarker | 0x190 | m_nAvianRenderIDSetup | uint64 | lua:AvianMarker.SetAvianRenderIDSetup |
 | CCharacter | 0x20D8 | m_nActiveQuest | uint64 | lua:CCharacter.GetActiveQuest |
+| CCharacter | 0x23A0 | m_nOverrideNavMarkerCharacterStates | uint64 | lua:CCharacter.SetOverrideNavMarkerCharacterStates |
 | CCharacter | 0x23B8 | m_bIsPlayerFollower | uint8 | lua:CCharacter.GetIsPlayerFollower |
 | CCharacter | 0x24FD | m_bTraitCatalystEnabled | uint8 | lua:CCharacter.GetTraitCatalystEnabled, lua:CCharacter.SetTraitCatalystEnabled |
 | CCharacter | 0x24FE | m_bRevengeCameraEnabled | uint8 | lua:CCharacter.GetRevengeCameraEnabled, lua:CCharacter.SetRevengeCameraEnabled |
@@ -366,6 +414,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | CCharacter | 0x2C16 | m_bTargetable | uint8 | lua:CCharacter.SetTargetable |
 | CCharacter | 0x2C18 | m_bAllowEscapedNotice | uint8 | lua:CCharacter.SetAllowEscapedNotice |
 | CCharacter | 0x2C1E | m_bCanSummonOnSpawn | uint8 | lua:CCharacter.SetCanSummonOnSpawn |
+| CPlayerObj | 0x3882 | m_bSpectatorInvisible | uint8 | lua:CPlayerObj.SetSpectatorInvisible |
 | CPlayerObj | 0x3914 | m_nPlayerBeingTargeted | uint8 | lua:CPlayerObj.GetPlayerBeingTargeted |
 | Camera | 0x138 | m_fTargetFOV | float | lua:Camera.GetTargetFOV |
 | Camera | 0x150 | m_nTransitionOut | uint64 | lua:Camera.SetTransitionOut |
@@ -380,11 +429,13 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | EventCounter | 0x19C | m_nLock | uint8 | lua:EventCounter.SetLock |
 | FireVolume | 0x1BC | m_bEnabled | uint8 | lua:FireVolume.GetEnabled |
 | GameBase | 0xEA | m_nSolid | uint8 | lua:GameBase.GetSolid |
+| InventoryItemUI | 0x960 | m_nOverrideNavMarker | uint64 | lua:InventoryItemUI.SetOverrideNavMarker |
 | InventoryItemUI | 0x9BB | m_nLocationRevealed | uint8 | lua:InventoryItemUI.GetLocationRevealed |
 | KeyFramer | 0x300 | m_bEnabled | uint8 | lua:KeyFramer.GetEnabled |
 | KeyFramer | 0x301 | m_nPause | uint8 | lua:KeyFramer.GetPause |
+| LightBase | 0x13B | m_nAlpha | uint8 | lua:LightBase.SetAlpha |
 | LightBase | 0x144 | m_fIntensity | float | lua:LightBase.GetIntensity |
-| LookAtTrigger | 0x1CE | m_bEnabled | uint8 | lua:LookAtTrigger.GetEnabled |
+| LookAtTrigger | 0x1CE | m_bEnabled | uint8 | lua:LookAtTrigger.GetEnabled, lua:LookAtTrigger.SetEnabled |
 | MapCanvas | 0x338 | m_nCanvasSettingsOverride | uint64 | lua:MapCanvas.SetCanvasSettingsOverride |
 | MapPath | 0x120 | m_bEnabled | uint8 | lua:MapPath.GetEnabled |
 | NPC | 0x2DE0 | m_nMandatoryNodeTags | uint8 | lua:NPC.GetMandatoryNodeTags |
@@ -397,10 +448,15 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | Quest | 0x288 | m_nFailureReason | uint64 | lua:Quest.SetFailureReason |
 | Quest | 0x290 | m_nDistanceFailureReason | uint64 | lua:Quest.SetDistanceFailureReason |
 | Quest | 0x298 | m_nPlayerDeathFailureReason | uint64 | lua:Quest.SetPlayerDeathFailureReason |
+| Quest | 0x468 | m_nNavMarkerTarget | uint64 | lua:Quest.SetNavMarkerTarget |
+| Quest | 0x489 | m_bAllowWarchiefReplay | uint8 | lua:Quest.SetAllowWarchiefReplay |
+| Quest | 0x48F | m_bCanAwardPower | uint8 | lua:Quest.SetCanAwardPower |
+| Quest | 0x490 | m_bCanAwardItems | uint8 | lua:Quest.SetCanAwardItems |
 | Quest | 0x491 | m_nClearSimEventOnCleanup | uint8 | lua:Quest.SetClearSimEventOnCleanup |
 | ResurrectionPoint | 0x150 | m_bEnabled | uint8 | lua:ResurrectionPoint.GetEnabled |
 | ResurrectionTower | 0x130 | m_bIsActive | uint8 | lua:ResurrectionTower.IsActive |
 | ScenarioOverrideVolume | 0x156 | m_bEnabled | uint8 | lua:ScenarioOverrideVolume.GetEnabled |
+| ScriptRelay | 0x168 | m_nLocked | uint8 | lua:ScriptRelay.SetLocked |
 | ScriptTimer | 0x134 | m_nIntervalMax | int32 | lua:ScriptTimer.GetIntervalMax |
 | ScriptTimer | 0x140 | m_nTickLength | int32 | lua:ScriptTimer.GetTickLength |
 | ScriptTimer | 0x14B | m_bIsPositive | uint8 | lua:ScriptTimer.SetIsPositive |
@@ -408,18 +464,24 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | SeeingStone | 0x212 | m_bCanExit | uint8 | lua:SeeingStone.GetCanExit, lua:SeeingStone.SetCanExit |
 | SeeingStone | 0x214 | m_bEnabled | uint8 | lua:SeeingStone.GetEnabled |
 | ShadowVolume | 0x130 | m_bEnabled | uint8 | lua:ShadowVolume.GetEnabled |
-| SnowVolume | 0x120 | m_bEnabled | uint8 | lua:SnowVolume.GetEnabled |
+| SnowVolume | 0x120 | m_bEnabled | uint8 | lua:SnowVolume.GetEnabled, lua:SnowVolume.SetEnabled |
 | Sound | 0x178 | m_nOn | uint8 | lua:Sound.SetOn |
+| SpecialFX | 0x160 | m_nTarget | uint64 | lua:SpecialFX.SetTarget |
 | SpecialFX | 0x16C | m_bEnabled | uint8 | lua:SpecialFX.GetEnabled |
 | SpecialFXSeq | 0x24C | m_bEnabled | uint8 | lua:SpecialFXSeq.GetEnabled |
 | SpiderHabitatMarker | 0x1B0 | m_nSpiderRenderIDSetup | uint64 | lua:SpiderHabitatMarker.SetSpiderRenderIDSetup |
 | SpiderHabitatMarker | 0x1E0 | m_bEnabled | uint8 | lua:SpiderHabitatMarker.GetEnabled, lua:SpiderHabitatMarker.SetEnabled |
+| TeleportPoint | 0x140 | m_nRelativeObject | uint64 | lua:TeleportPoint.SetRelativeObject |
 | TriggerSpatialBase | 0x1A0 | m_fTriggeringObjectX | float | lua:TriggerSpatialBase.GetTriggeringObjectX |
 | TriggerSpatialBase | 0x1A4 | m_fTriggeringObjectY | float | lua:TriggerSpatialBase.GetTriggeringObjectY |
 | TriggerSpatialBase | 0x1A8 | m_fTriggeringObjectZ | float | lua:TriggerSpatialBase.GetTriggeringObjectZ |
+| TriggerSpatialShape | 0x1D8 | m_nDebugDraw | uint8 | lua:TriggerSpatialShape.SetDebugDraw |
 | VolumeController | 0x138 | m_bEnabled | uint8 | lua:VolumeController.GetEnabled |
 | WorldActiveTag | 0x120 | m_nTagRecord | uint64 | lua:WorldActiveTag.GetTagRecord |
 | WorldCameraController | 0x138 | m_bIsEnabled | uint8 | lua:WorldCameraController.IsEnabled |
+| WorldCameraController | 0x139 | m_bAllowHints | uint8 | lua:WorldCameraController.SetAllowHints |
+| WorldNote | 0x140 | m_nTargetObject | uint64 | lua:WorldNote.SetTargetObject |
+| WorldNote | 0x158 | m_bEnabled | uint8 | lua:WorldNote.SetEnabled |
 | WorldPerspectivePuzzle | 0x405 | m_bIsSolved | uint8 | lua:WorldPerspectivePuzzle.IsSolved |
 
 ## Table pointers the classes' methods store at this + offset (168)
@@ -595,7 +657,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | WorldUIInteractionPoint | 0x1D0 | m_pTable01D0 | the table of an object built in place here | The methods of WorldUIInteractionPoint store 0x1daa9a0 (unnamed, 2 slots), 0x1daa9b0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here. |
 | WorldUIRegionPoint | 0x2A0 | m_pTable02A0 | the table of an object built in place here | The methods of WorldUIRegionPoint store 0x1daaa20 (unnamed, 1 slot), 0x1dc0488 (unnamed, 2 slots), 0x1dc0718 (unnamed, 2 slots) here. |
 
-Refused (11):
+Refused (15):
 
 - AISpawnVolume:SetDirectionBackFront: 1 argument(s) and 0 result(s); a setter has 2 and 0
 - AISpawnVolume:SetDirectionFrontBack: 1 argument(s) and 0 result(s); a setter has 2 and 0
@@ -604,6 +666,10 @@ Refused (11):
 - AISpawnVolume:SetLayoutColumns: 1 argument(s) and 0 result(s); a setter has 2 and 0
 - AISpawnVolume:SetLayoutRows: 1 argument(s) and 0 result(s); a setter has 2 and 0
 - AIStimulusEmitterPersistent::GetEnabled +0x140: its method returns whether a i64 field is nonzero, which is no flag byte
+- CCharacter:SetOverrideNavMarker: 3 argument(s) and 0 result(s); a setter has 2 and 0
+- NavMarker:SetOffset: 4 argument(s) and 0 result(s); a setter has 2 and 0
+- ResurrectionTower+0x130: its setters' methods name it ['m_bActive']; ['m_bIsActive'], from the other rules, stays
+- WorldCameraController+0x138: its setters' methods name it ['m_bEnabled']; ['m_bIsEnabled'], from the other rules, stays
 - AISpawnVolume+0x18C: ['m_bEnabled', 'm_bIsEnabled'] / ['uint8'] disagree
 - AISpawnerAmbientSet+0x244: ['m_nCount', 'm_nSpawnCount'] / ['uint16'] disagree
 - AISpawnerAmbientSet+0x2D8: ['m_nAutoNodeTag', 'm_nAutoNodeTagRecord'] / ['uint64'] disagree

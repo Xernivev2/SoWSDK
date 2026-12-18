@@ -66,14 +66,20 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of WorldNote store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    // +0x140 ptr/r:i64: Lua WorldNote:SetTargetObject
+    uint8 _pad_0128[0x18];
+    uint64 m_nTargetObject;                      // +0x140  derived
+    //     Lua WorldNote:SetTargetObject: its method 0x1c304dc stores its argument in this field.
     // +0x148 w:f32/w:i32/w:i64: Lua WorldNote:ClearTargetObject, WorldNote:SetTargetObject
     // +0x14C w:f32/w:i32: Lua WorldNote:SetTargetObject
     // +0x150 w:f32/w:i32: Lua WorldNote:ClearTargetObject, WorldNote:SetTargetObject
-    // +0x158 w:i8: Lua WorldNote:SetEnabled
-    uint8 _pad_0128[0x138];
+    uint8 _pad_0148[0x10];
+    uint8 m_bEnabled;                            // +0x158  derived
+    //     Lua WorldNote:SetEnabled: its method 0x795e44 stores its argument in this field.
+    uint8 _pad_0159[0x107];
 };
 static_assert(sizeof(WorldNote) == 0x260, "WorldNote size");
 static_assert(offsetof(WorldNote, m_pTable0120) == 0x120, "WorldNote::m_pTable0120");
+static_assert(offsetof(WorldNote, m_nTargetObject) == 0x140, "WorldNote::m_nTargetObject");
+static_assert(offsetof(WorldNote, m_bEnabled) == 0x158, "WorldNote::m_bEnabled");
 
 }  // namespace sow

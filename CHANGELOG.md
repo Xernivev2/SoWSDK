@@ -48,6 +48,30 @@ virtual function is a breaking change.
   0x26C8-byte class's outside the ClassDef line; CCharacter's member is the pointer inside an
   object its constructor builds in place at `+0x2688`, set to an object whose constructor stores
   the table `0x1F995E0`.
+- Item 3.4: what members point to, seen through their fields (`sdkgen/pointees.py`). A member
+  pointer whose fields Lua accessors reach through it points to a view nested in its class: those
+  fields at their offsets and nothing else (no size; it cannot be made or copied), and every other
+  offset Lua methods reach through the member as a comment. A field is named by a getter whose
+  whole effect on self is reading the member and that field, a setter storing its argument there,
+  or a getter whose method returns it (or a setter whose method stores its argument there). 27
+  fields in 5 views: CCharacter's `m_pCombat` points to a `CombatView` with `m_fHealth` (+0x42C),
+  `m_fHealthMax`, `m_fHealthPct`, `m_bIsDead`, `m_bCanGainMenaceXP` and `m_nXPLevel`; NPC's +0x2CE8
+  is declared `m_pUnk2CE8`, a pointer to an `Unk2CE8View` with 7 fields (four records, three
+  flags); QuestRelay's +0x140, Quest's +0x210 and DynamicObjectGroup's +0x188 hold records. The
+  README's example reads health through the view. 19 new mutants: 638 in all.
+- Item 3.6: null checks, truths by branches, setters. A register a 64-bit test finds zero is 0 on
+  that branch (GetXPLevel returns its member where it is null); a field's truth returned by
+  branches is read (IsDead: 1 only where the byte at `[[this + 0x26A8] + 0x4A0]` is nonzero),
+  with the conditions all meeting paths have; returns are read from each block's final state.
+  63 methods return a path on both builds, alike. Where a method stores its arguments
+  (`sdkgen/storepaths.py`, `stored` in `arguments.json` by Lua argument; the frame followed):
+  41 methods store a Lua argument at one field and nowhere they cannot follow it. A setter whose
+  method stores its Lua argument at one field names it: 16 more members (121 named) and 3 members
+  gain a setter's proof, each with its own rule's reason; a setter never renames a field the other
+  rules name nor takes a name they give another, and a proof's binding touches what its named
+  method returns or stores (Quest's `m_nNavMarkerTarget` is named by its setter alone). Two code
+  reviews found eleven faults before this landed, each fixed with its test. 51 new mutants: 689 in
+  all.
 
 ## 0.2.0 (2026-12-18)
 

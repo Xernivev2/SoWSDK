@@ -3,7 +3,8 @@
 [![CI](https://github.com/Xernivev2/SoWSDK/actions/workflows/ci.yml/badge.svg)](https://github.com/Xernivev2/SoWSDK/actions/workflows/ci.yml)
 
 A C++ SDK for Middle-earth: Shadow of War. Headers describe the game's object classes as the
-engine lays them out, so a mod writes `npc->m_pCombat` instead of `*(void**)(p + 0x26A8)`.
+engine lays them out, so a mod writes `npc->m_pCombat->m_fHealth` instead of
+`*(float*)(*(char**)(p + 0x26A8) + 0x42C)`.
 `sdkgen`, the generator in this repository, builds the headers from the game's executable, and
 every named member and virtual function carries the evidence that proves it.
 
@@ -21,7 +22,7 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type on every path (where a cast refuses its object, the class's `None`: the userdata its registration stores) and the value each pushes (known on every path for 614: a call's result, what a call left in a frame area it was given, a member, an argument, a constant); the C type of each call result and member a handler uses, where its uses (a push the handler later drops among them), the function's other call sites in the exe, what the function itself returns or what a callee it is handed to does with it prove one (1,115 of 1,160 calls, 25 of 39 members) |
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot (every slot the exe names); each receives every argument of its method; names confirmed in game come in through `facts/slots.json`, checked against the tables |
 | Virtual signatures | the 56 named slots: 16 proven whole, 40 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,068; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 436 tables read) |
-| Members named | 105: 101 by accessor methods (Get/Set/Is; 27 named only through a leaf method that touches the field and nothing else, 39 citing one; 3 through the field their method's returned value is read from), 4 hand-named with checked proofs; and 168 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there) |
+| Members named | 121: 117 by accessor methods (Get/Set/Is; 27 named only through a leaf method that touches the field and nothing else, 39 citing one; 3 through the field their method's returned value is read from; 16 through the field their setter's method stores its argument in), 4 hand-named with checked proofs; 168 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there); and 27 fields of what 5 members point to, in views nested in their classes (CCharacter's `m_pCombat`: health, its maximum and its fraction, the dead flag, the XP level), with 4 pointers no one has named yet (`NPC::m_pUnk2CE8` among them) |
 | Non-virtual methods named (item 1.7) | 744, each the one function a Lua method's handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters (return type unproven: nothing uses the result, and at 452 none of the function's call sites in the exe reads it), 7 unproven (5 a Lua integer passed one byte wide); listed in each class's header with the proving Lua method and the Steam and GOG addresses, to be declared once the address library (roadmap 2) can call them |
 | Address IDs (item 2.1) | 2,489 on each build in `data/<build>/addresses.json`, each a name (`ClassDef:NPC`, `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`), never an address; every one paired across the builds and held to its exe (a function's start, a table's first entry, a record's name) |
 | Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 436 engine classes' among them; which classes each of about 35,000 functions is a method of; 310 objects built in place inside engine classes' objects and 57 second tables (the tables their methods store there); as leads, 51 member pointers and 156 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
@@ -74,16 +75,23 @@ bool StartSdk(const void* gameModule) {
     return sow::Init(gameModule);            // false on an unknown build: every address stays null
 }
 
-float PositionXIfVisibleInCombat(void* engineObject) {
+float HealthOfVisibleBoss(void* engineObject) {
     auto* npc = static_cast<sow::NPC*>(engineObject);
-    void* combat = npc->m_pCombat;           // CCharacter +0x26A8: health, death, buffs
+    auto* combat = npc->m_pCombat;           // CCharacter +0x26A8: health, death, buffs
     bool visible = npc->GetVisible();        // slot 0x19, CCharacter's: signature proven, no warning
     bool boss = npc->HasScriptTag("Boss");   // GameBase's, non-virtual: called by its address
-    return combat && visible && boss ? npc->m_vPos.x : 0.0f;   // BaseClass +0xAC, world position
+    return combat && visible && boss ? combat->m_fHealth : 0.0f;   // +0x42C of what it points to
+}
+
+float PositionX(const sow::NPC* npc) {
+    return npc->m_vPos.x;                    // BaseClass +0xAC, world position
 }
 ```
 
 - Classes cannot be constructed or copied: they mirror engine objects.
+- A member pointer whose fields Lua methods reach is a pointer to a view of what it points to
+  (`CCharacter::CombatView`): those fields at their offsets and nothing else, so it has no size and
+  is used through the pointer only. A pointer no one has named yet is `m_pUnk` and its offset.
 - `Unk_0A3()` is virtual slot 0xA3 with unknown name and signature. It is there so that every later
   slot sits where the engine's table has it, not to be called: calling one produces warning C4996.
 - A named virtual carries the signature its Lua binding proves. `bool GetVisible()` is proven whole

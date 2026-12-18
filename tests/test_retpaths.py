@@ -15,6 +15,12 @@ FLOAT, TRUTH, INVERT, NULLCHK, CALLER, TWO, FIVE, ZERO = (0x1000, 0x1100, 0x1200
                                                           0x1600, 0x1700)
 INNER = 0x1800                                     # an object inside this: the offsets add up
 FLEE, SETTER = 0x1900, 0x1A00                      # NPC::IsFleeing's shape, a setter's
+NULLJE, NULLJNE, CHANGED, HALF, FLAGGED = 0x1B00, 0x1B40, 0x1B80, 0x1BC0, 0x1C00   # null checks
+DEAD, ALIVE, BOTH, ALWAYS, CLOBBER, FLAG = 0x1C40, 0x1C80, 0x1CC0, 0x1D00, 0x1D40, 0x1D80   # truths by branches
+WIDE, EITHER, AND_MERGE, MANY = 0x1DC0, 0x1E00, 0x1E40, 0x1E80
+CALLAND, GREATER, ONLYONE = 0x1EC0, 0x1F00, 0x1F40          # branches it does not read; no 0
+NOTFLAG = 0x1F80                                             # 1 where the byte is zero
+STALE, WIDENED = 0x1FC0, 0x2000                              # a byte tested in a wider register
 ZEROS = 0x3000                                     # 16 zero bytes in the image: a constant 0.0
 
 
@@ -44,6 +50,59 @@ FUNCS = {
     FLEE: H("488b81082d0000" "f30f104018") + rel(H("0f2e05"), FLEE + 0xC, ZEROS)
     + H("7a02" "7403" "31c0" "c3" "b801000000" "c3"),
     SETTER: H("488b81a8260000" "8890a6040000" "c3"),                   # mov rax, [rcx+0x26a8]; mov [rax+0x4a6], dl
+    # CCharacter::GetXPLevel's shape: mov rax, [rcx+0x26a8]; test rax, rax; je null;
+    # mov eax, [rax+0x568]; ret; null: ret (the member itself, zero there)
+    NULLJE: H("488b81a8260000" "4885c0" "7407" "8b8068050000" "c3" "c3"),
+    # the same with jne: mov rax, [rcx+0x26a8]; test rax, rax; jne go; ret; go: mov eax, [rax+0x568]; ret
+    NULLJNE: H("488b81a8260000" "4885c0" "7501" "c3" "8b8068050000" "c3"),
+    # rax written after the test: mov rax, [rcx+0x26a8]; test rax, rax; mov rax, [rcx+8]; je ...
+    CHANGED: H("488b81a8260000" "4885c0" "488b4108" "7407" "8b8068050000" "c3" "c3"),
+    # half the register tested: mov rax, [rcx+0x26a8]; test eax, eax; je ...
+    HALF: H("488b81a8260000" "85c0" "7407" "8b8068050000" "c3" "c3"),
+    # the flags written after the test: mov rax, [rcx+0x26a8]; test rax, rax; add rcx, 8; je ...
+    FLAGGED: H("488b81a8260000" "4885c0" "4883c108" "7407" "8b8068050000" "c3" "c3"),
+    # CCharacter::IsDead's shape: mov rdx, [rcx+0x26a8]; xor eax, eax; test rdx, rdx; je out;
+    # cmp byte [rdx+0x4a0], al; jne one; out: ret; one: mov eax, 1; ret
+    DEAD: H("488b91a8260000" "31c0" "4885d2" "7408" "3882a0040000" "7501" "c3" "b801000000" "c3"),
+    # IsAlive's, the opposite: ... je one; cmp byte [rdx+0x4a0], al; jne out; one: mov eax, 1; out: ret
+    ALIVE: H("488b91a8260000" "31c0" "4885d2" "7408" "3882a0040000" "7505" "b801000000" "c3"),
+    # two fields: cmp byte [rcx+0x10], 0; je no; cmp byte [rcx+0x11], 0; je no; mov eax, 1; ret; no: xor; ret
+    BOTH: H("80791000" "740c" "80791100" "7406" "b801000000" "c3" "31c0" "c3"),
+    # 1 on both branches: cmp byte [rcx+0x10], 0; jne one; mov eax, 1; ret; one: mov eax, 1; ret
+    ALWAYS: H("80791000" "7506" "b801000000" "c3" "b801000000" "c3"),
+    # the flags written after the compare: cmp byte [rcx+0x10], 0; add rcx, 8; jne one; xor; ret; one: ...
+    CLOBBER: H("80791000" "4883c108" "7503" "31c0" "c3" "b801000000" "c3"),
+    # a flag byte by branches: cmp byte [rcx+0x10], 0; jne one; xor eax, eax; ret; one: mov eax, 1; ret
+    FLAG: H("80791000" "7503" "31c0" "c3" "b801000000" "c3"),
+    # half a field tested: mov rax, [rcx+0x10]; test eax, eax; jne one; xor eax, eax; ret; one: mov eax, 1; ret
+    WIDE: H("488b4110" "85c0" "7503" "31c0" "c3" "b801000000" "c3"),
+    # b || a, a merge between them: mov rdx, [rcx+0x20]; test rdx, rdx; je l; cmp byte [rdx+0x30], 0;
+    # jne one_b; jmp m; l: jmp m; m: cmp byte [rcx+0x10], 0; jne one_a; xor eax, eax; ret;
+    # one_b: mov eax, 1; ret; one_a: mov eax, 1; ret
+    EITHER: H("488b5120" "4885d2" "7408" "807a3000" "750d" "eb02" "eb00" "80791000" "7509" "31c0" "c3"
+              "b801000000" "c3" "b801000000" "c3"),
+    # a && b, a merge between them (the jump back is read first, so b is read once every path into
+    # m met): cmp byte [rcx+0x10], 0; je zero; cmp byte [rcx+0x12], 0; jne k; m: cmp byte [rcx+0x11], 0;
+    # jne one; zero: xor eax, eax; ret; one: mov eax, 1; ret; k: jmp m
+    AND_MERGE: H("80791000" "740c" "80791200" "750f" "80791100" "7503" "31c0" "c3" "b801000000" "c3" "ebef"),
+    # five fields in a row, then 1: cmp byte [rcx+0x10..0x13], 0 each with je zero;
+    # cmp byte [rcx+0x14], 0; jne one; zero: xor eax, eax; ret; one: mov eax, 1; ret
+    MANY: H("80791000" "7418" "80791100" "7412" "80791200" "740c" "80791300" "7406" "80791400" "7503"
+            "31c0" "c3" "b801000000" "c3"),
+    # flag && Check(): cmp byte [rcx+0x10], 0; je zero; call FLOAT; test al, al; je zero; mov eax, 1;
+    # ret; zero: xor eax, eax; ret
+    CALLAND: H("80791000" "740f") + rel(H("e8"), CALLAND + 6, FLOAT) + H("84c0" "7406" "b801000000" "c3" "31c0" "c3"),
+    # flag && x > 5: cmp byte [rcx+0x10], 0; je zero; cmp dword [rcx+0x14], 5; jle zero; mov eax, 1;
+    # ret; zero: xor eax, eax; ret
+    GREATER: H("80791000" "740c" "83791405" "7e06" "b801000000" "c3" "31c0" "c3"),
+    # 1 or nothing: cmp byte [rcx+0x10], 0; je out; mov eax, 1; ret; out: ud2
+    ONLYONE: H("80791000" "7406" "b801000000" "c3" "0f0b"),
+    # the byte's opposite: cmp byte [rcx+0x10], 0; jne zero; mov eax, 1; ret; zero: xor eax, eax; ret
+    NOTFLAG: H("80791000" "7506" "b801000000" "c3" "31c0" "c3"),
+    # mov al, [rcx+0x10]; test eax, eax; jne one; xor eax, eax; ret; one: mov eax, 1; ret
+    STALE: H("8a4110" "85c0" "7503" "31c0" "c3" "b801000000" "c3"),
+    # movzx eax, byte [rcx+0x10]; test eax, eax; jne one; xor eax, eax; ret; one: mov eax, 1; ret
+    WIDENED: H("0fb64110" "85c0" "7503" "31c0" "c3" "b801000000" "c3"),
 }
 
 
@@ -101,6 +160,50 @@ def test_the_hand_assembled_code():
                                 f"jp {BASE + FLEE + 0x17:#x}", f"je {BASE + FLEE + 0x1A:#x}",
                                 "xor eax, eax", "ret", "mov eax, 1", "ret"]
     assert text(SETTER, 14) == ["mov rax, qword ptr [rcx + 0x26a8]", "mov byte ptr [rax + 0x4a6], dl", "ret"]
+    assert text(NULLJE, 0x14) == ["mov rax, qword ptr [rcx + 0x26a8]", "test rax, rax", f"je {BASE + NULLJE + 0x13:#x}",
+                                  "mov eax, dword ptr [rax + 0x568]", "ret", "ret"]
+    assert text(NULLJNE, 0x14) == ["mov rax, qword ptr [rcx + 0x26a8]", "test rax, rax",
+                                   f"jne {BASE + NULLJNE + 0xD:#x}", "ret", "mov eax, dword ptr [rax + 0x568]", "ret"]
+    assert text(CHANGED, 0x18)[2:4] == ["mov rax, qword ptr [rcx + 8]", f"je {BASE + CHANGED + 0x17:#x}"]
+    assert text(HALF, 0x13)[1:3] == ["test eax, eax", f"je {BASE + HALF + 0x12:#x}"]
+    assert text(FLAGGED, 0x18)[2:4] == ["add rcx, 8", f"je {BASE + FLAGGED + 0x17:#x}"]
+    assert text(DEAD, 0x1D) == ["mov rdx, qword ptr [rcx + 0x26a8]", "xor eax, eax", "test rdx, rdx",
+                                f"je {BASE + DEAD + 0x16:#x}", "cmp byte ptr [rdx + 0x4a0], al",
+                                f"jne {BASE + DEAD + 0x17:#x}", "ret", "mov eax, 1", "ret"]
+    assert text(ALIVE, 0x1C)[3:] == [f"je {BASE + ALIVE + 0x16:#x}", "cmp byte ptr [rdx + 0x4a0], al",
+                                     f"jne {BASE + ALIVE + 0x1B:#x}", "mov eax, 1", "ret"]
+    assert text(BOTH, 0x15) == ["cmp byte ptr [rcx + 0x10], 0", f"je {BASE + BOTH + 0x12:#x}",
+                                "cmp byte ptr [rcx + 0x11], 0", f"je {BASE + BOTH + 0x12:#x}", "mov eax, 1",
+                                "ret", "xor eax, eax", "ret"]
+    assert text(ALWAYS, 0x12)[1] == f"jne {BASE + ALWAYS + 0xC:#x}"
+    assert text(CLOBBER, 0x13)[1:3] == ["add rcx, 8", f"jne {BASE + CLOBBER + 0xD:#x}"]
+    assert text(FLAG, 0xF) == ["cmp byte ptr [rcx + 0x10], 0", f"jne {BASE + FLAG + 9:#x}", "xor eax, eax", "ret",
+                               "mov eax, 1", "ret"]
+    assert text(WIDE, 0x12)[:3] == ["mov rax, qword ptr [rcx + 0x10]", "test eax, eax", f"jne {BASE + WIDE + 0xB:#x}"]
+    assert text(EITHER, 0x28) == [
+        "mov rdx, qword ptr [rcx + 0x20]", "test rdx, rdx", f"je {BASE + EITHER + 0x11:#x}",
+        "cmp byte ptr [rdx + 0x30], 0", f"jne {BASE + EITHER + 0x1C:#x}", f"jmp {BASE + EITHER + 0x13:#x}",
+        f"jmp {BASE + EITHER + 0x13:#x}", "cmp byte ptr [rcx + 0x10], 0", f"jne {BASE + EITHER + 0x22:#x}",
+        "xor eax, eax", "ret", "mov eax, 1", "ret", "mov eax, 1", "ret"]
+    assert text(AND_MERGE, 0x1D) == [
+        "cmp byte ptr [rcx + 0x10], 0", f"je {BASE + AND_MERGE + 0x12:#x}", "cmp byte ptr [rcx + 0x12], 0",
+        f"jne {BASE + AND_MERGE + 0x1B:#x}", "cmp byte ptr [rcx + 0x11], 0", f"jne {BASE + AND_MERGE + 0x15:#x}",
+        "xor eax, eax", "ret", "mov eax, 1", "ret", f"jmp {BASE + AND_MERGE + 0xC:#x}"]
+    assert [x for x in text(MANY, 0x27) if x.startswith("j")] == \
+        [f"je {BASE + MANY + 0x1E:#x}"] * 4 + [f"jne {BASE + MANY + 0x21:#x}"]
+    assert text(CALLAND, 0x18) == ["cmp byte ptr [rcx + 0x10], 0", f"je {BASE + CALLAND + 0x15:#x}",
+                                   f"call {BASE + FLOAT:#x}", "test al, al", f"je {BASE + CALLAND + 0x15:#x}",
+                                   "mov eax, 1", "ret", "xor eax, eax", "ret"]
+    assert text(GREATER, 0x15) == ["cmp byte ptr [rcx + 0x10], 0", f"je {BASE + GREATER + 0x12:#x}",
+                                   "cmp dword ptr [rcx + 0x14], 5", f"jle {BASE + GREATER + 0x12:#x}",
+                                   "mov eax, 1", "ret", "xor eax, eax", "ret"]
+    assert text(ONLYONE, 0xE) == ["cmp byte ptr [rcx + 0x10], 0", f"je {BASE + ONLYONE + 0xC:#x}", "mov eax, 1",
+                                  "ret", "ud2"]
+    assert text(NOTFLAG, 0xF) == ["cmp byte ptr [rcx + 0x10], 0", f"jne {BASE + NOTFLAG + 0xC:#x}", "mov eax, 1",
+                                  "ret", "xor eax, eax", "ret"]
+    assert text(STALE, 0x10)[:3] == ["mov al, byte ptr [rcx + 0x10]", "test eax, eax", f"jne {BASE + STALE + 0xA:#x}"]
+    assert text(WIDENED, 0x11)[:3] == ["movzx eax, byte ptr [rcx + 0x10]", "test eax, eax",
+                                       f"jne {BASE + WIDENED + 0xB:#x}"]
 
 
 def test_what_a_function_returns_from_this():
@@ -139,3 +242,37 @@ def test_the_register_its_handlers_read_decides():
     assert returned_path(rp, CALLER, {"xmm0"}, {"rax"}) is None
     assert returned_path(rp, FLOAT, {"xmm0"}, {"xmm0"}) == {"offsets": ["0x20"], "kind": "f32", "truth": False,
                                                              "conv": None}
+
+
+def test_a_register_tested_for_zero_is_zero_on_that_branch():
+    """A register a 64-bit test finds zero is the constant 0 on the branch that says so, so the
+    member a getter returns where it is null is a default (CCharacter::GetXPLevel, with je or jne):
+    the field through it is what the function returns. Not where the register was written after
+    the test, where only its low half was tested, or where something wrote the flags since."""
+    rp, _md, _read = _image()
+    for f in (NULLJE, NULLJNE):
+        assert path_of(rp.of(f)) == ((0x26A8, 0x568), "i32", False, None), hex(f)
+    assert [rp.of(f) for f in (CHANGED, HALF, FLAGGED)] == [None, None, None]
+
+
+def test_a_fields_truth_returned_by_branches():
+    """A function returning 1 only where the field it tested is nonzero, beside a null check of the
+    pointer it is read through, and 0 everywhere else returns that field's truth (IsDead's byte;
+    a flag byte with no null check); not the opposite (IsAlive), not two fields at once, not 1 on
+    both branches, and not where the flags were written between the compare and the branch."""
+    rp, _md, _read = _image()
+    assert path_of(rp.of(DEAD)) == ((0x26A8, 0x4A0), "i8", True, None)
+    assert path_of(rp.of(FLAG)) == ((0x10,), "i8", True, None)
+    assert [rp.of(f) for f in (ALIVE, BOTH, ALWAYS, CLOBBER)] == [None, None, None, None]
+    # nor half a field (test eax, eax of a qword), nor either of two fields across a merge (b || a),
+    # nor the last of two (a && b) whose first a merge comes after (paths that meet keep the
+    # conditions they all have), nor the last of more conditions than are kept
+    assert [rp.of(f) for f in (WIDE, EITHER, AND_MERGE, MANY)] == [None, None, None, None]
+    # nor a 1 past a branch it does not read (a call's result, a compare with 5: flag && Check(),
+    # flag && x > 5), nor a function that never returns 0
+    assert [rp.of(f) for f in (CALLAND, GREATER, ONLYONE)] == [None, None, None]
+    # nor the opposite of a flag with nothing between (1 where the byte is zero, 0 where it is not)
+    assert rp.of(NOTFLAG) is None
+    # a byte tested in eax: the truth of the byte where movzx widened it, nothing where `mov al`
+    # left the rest of eax as it was
+    assert (path_of(rp.of(WIDENED)), rp.of(STALE)) == (((0x10,), "z8", True, None), None)

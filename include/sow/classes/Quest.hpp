@@ -731,12 +731,32 @@ public:
     uint8 _pad_0168[0x88];
     void* m_pTable01F0;                          // +0x1F0  derived  the table of an object built in place here
     //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db4ff0 (unnamed, 2 slots) here.
-    // +0x210 ptr/r:i64: Lua Quest:ApplyFactionEvent, Quest:GetIsSimEventRecordOnSimEventList, Quest:GetRewardForJob, Quest:GetSimEventRecord (+3 more)
+    uint8 _pad_01F8[0x18];
+    // What m_pUnk0210 points to (roadmap 3.4): the fields Lua methods reach through it,
+    // named by their accessors. Its class is not declared yet, so this view has no size
+    // and cannot be made or copied: use it through the pointer only.
+    struct Unk0210View {
+        Unk0210View() = delete;
+        Unk0210View(const Unk0210View&) = delete;
+        Unk0210View& operator=(const Unk0210View&) = delete;
+        // +0x18: Lua Quest:GetRewardForJob
+        // +0x20: Lua Quest:GetRewardForJob
+        uint8 _pad_0000[0x48];
+        void* m_pSimEventRecord;                 // +0x48  derived
+        //     Lua Quest:GetSimEventRecord: the value its method 0x733754 returns is this field.
+        uint8 _pad_0050[0x20];
+        void* m_pSimEventUnlockSubjectTrait;     // +0x70  derived
+        //     Lua Quest:GetSimEventUnlockSubjectTrait: the value its method 0x19f5464 returns is this field.
+        // +0x80: Lua Quest:SetSimEventResultType
+        // +0x88: Lua Quest:SetSimEventResultType
+    };
+    Unk0210View* m_pUnk0210;                     // +0x210  derived
+    //     Lua Quest:GetSimEventRecord, Quest:GetSimEventUnlockSubjectTrait: a pointer they read and reach the fields of its view through.
     // +0x218 ptr/r:i64: Lua Quest:SetSimEventResultType, Quest:SimulateSimEvent
     // +0x228 r:i64: Lua Quest:ReleaseCommandSet
     // +0x240 r:i64: Lua Quest:RemoveQuestItem
     // +0x250 r:i64/w:i64: Lua Quest:StartSlowMo, Quest:StopSlowMo
-    uint8 _pad_01F8[0x60];
+    uint8 _pad_0218[0x40];
     uint64 m_nQuestRecord;                       // +0x258  derived
     //     Lua Quest:GetQuestRecord: this field is the method's only effect on self.
     uint64 m_nQuestOverride;                     // +0x260  derived
@@ -760,13 +780,20 @@ public:
     uint8 _pad_02A0[0x1A8];
     void* m_pTable0448;                          // +0x448  derived  the table of an object built in place here
     //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
+    uint8 _pad_0450[0x18];
+    uint64 m_nNavMarkerTarget;                   // +0x468  derived
+    //     Lua Quest:SetNavMarkerTarget: its method 0x19fa030 stores its argument in this field.
     // +0x487 r:i8/w:i8: Lua Quest:SetSimEventResultType
-    // +0x489 r:i8/w:i8: Lua Quest:SetAllowWarchiefReplay
+    uint8 _pad_0470[0x19];
+    uint8 m_bAllowWarchiefReplay;                // +0x489  derived
+    //     Lua Quest:SetAllowWarchiefReplay: its method 0x19f9660 stores its argument in this field.
     // +0x48A w:i8: Lua Quest:Activate
     // +0x48B w:i8: Lua Quest:FailQuestSilent
-    // +0x48F r:i8/w:i8: Lua Quest:SetCanAwardPower
-    // +0x490 r:i8/w:i8: Lua Quest:SetCanAwardItems
-    uint8 _pad_0450[0x41];
+    uint8 _pad_048A[0x5];
+    uint8 m_bCanAwardPower;                      // +0x48F  derived
+    //     Lua Quest:SetCanAwardPower: its method 0x19f97ac stores its argument in this field.
+    uint8 m_bCanAwardItems;                      // +0x490  derived
+    //     Lua Quest:SetCanAwardItems: its method 0x19f9740 stores its argument in this field.
     uint8 m_nClearSimEventOnCleanup;             // +0x491  derived
     //     Lua Quest:SetClearSimEventOnCleanup: this field is the method's only effect on self.
     uint8 _pad_0492[0x6];
@@ -775,6 +802,7 @@ static_assert(sizeof(Quest) == 0x498, "Quest size");
 static_assert(offsetof(Quest, m_pTable0120) == 0x120, "Quest::m_pTable0120");
 static_assert(offsetof(Quest, m_pTable0160) == 0x160, "Quest::m_pTable0160");
 static_assert(offsetof(Quest, m_pTable01F0) == 0x1F0, "Quest::m_pTable01F0");
+static_assert(offsetof(Quest, m_pUnk0210) == 0x210, "Quest::m_pUnk0210");
 static_assert(offsetof(Quest, m_nQuestRecord) == 0x258, "Quest::m_nQuestRecord");
 static_assert(offsetof(Quest, m_nQuestOverride) == 0x260, "Quest::m_nQuestOverride");
 static_assert(offsetof(Quest, m_nAreaRecord) == 0x268, "Quest::m_nAreaRecord");
@@ -782,6 +810,12 @@ static_assert(offsetof(Quest, m_nFailureReason) == 0x288, "Quest::m_nFailureReas
 static_assert(offsetof(Quest, m_nDistanceFailureReason) == 0x290, "Quest::m_nDistanceFailureReason");
 static_assert(offsetof(Quest, m_nPlayerDeathFailureReason) == 0x298, "Quest::m_nPlayerDeathFailureReason");
 static_assert(offsetof(Quest, m_pTable0448) == 0x448, "Quest::m_pTable0448");
+static_assert(offsetof(Quest, m_nNavMarkerTarget) == 0x468, "Quest::m_nNavMarkerTarget");
+static_assert(offsetof(Quest, m_bAllowWarchiefReplay) == 0x489, "Quest::m_bAllowWarchiefReplay");
+static_assert(offsetof(Quest, m_bCanAwardPower) == 0x48F, "Quest::m_bCanAwardPower");
+static_assert(offsetof(Quest, m_bCanAwardItems) == 0x490, "Quest::m_bCanAwardItems");
 static_assert(offsetof(Quest, m_nClearSimEventOnCleanup) == 0x491, "Quest::m_nClearSimEventOnCleanup");
+static_assert(offsetof(Quest::Unk0210View, m_pSimEventRecord) == 0x48, "Quest::Unk0210View::m_pSimEventRecord");
+static_assert(offsetof(Quest::Unk0210View, m_pSimEventUnlockSubjectTrait) == 0x70, "Quest::Unk0210View::m_pSimEventUnlockSubjectTrait");
 
 }  // namespace sow

@@ -191,6 +191,70 @@ def test_a_getter_names_the_field_its_method_returns():
     assert "Leaf" not in doc2["classes"]
 
 
+def _setter(method, params, offsets, kind, function="0x500"):
+    return {"name": f"Leaf::{method}", "class": "Leaf", "method": method, "function": function, "ret": None,
+            "params": params, "evidence": [f"Leaf:{method}"], "stored": {"2": {"offsets": offsets, "kind": kind}}}
+
+
+def test_a_setter_names_the_field_its_method_stores_its_argument_in():
+    """Roadmap 3.6: a setter whose method stores its Lua argument in one field of self names it,
+    whatever else the binding touches, typed by how the method stores it (as the binding rule types
+    a write: a byte stays uint8 and takes its prefix from its name); through a member it names
+    nothing here (sdkgen/pointees.py); a getter, or a setter with a result, names nothing."""
+    binds = [b("Leaf", "SetSpeed", fields={"0x48": ["w:f32"], "0x50": ["r:i64"]}, calls=["0x9"], args=2, results=0),
+             b("Leaf", "SetArmed", calls=["0x9"], args=2, results=0),
+             b("Leaf", "SetThrough", calls=["0x9"], args=2, results=0),
+             b("Leaf", "SetBack", calls=["0x9"], args=2, results=1),
+             b("Leaf", "GetStored", calls=["0x9"])]
+    fns = [_setter("SetSpeed", [["float", "fSpeed"]], ["0x48"], "f32"),
+           _setter("SetArmed", [["bool", "bArmed"]], ["0x4c"], "i8", "0x510"),
+           _setter("SetThrough", [["bool", "bThrough"]], ["0x50", "0x20"], "i8"),
+           _setter("SetBack", [["bool", "bBack"]], ["0x58"], "i8"),
+           _setter("GetStored", [["bool", "bStored"]], ["0x5c"], "i8")]
+    doc, refused = derive.accessor_members(CLASSES, binds, POLY, fns)
+    got = {m["name"]: (m["offset"], m["type"]) for m in doc["classes"]["Leaf"]["members"]}
+    assert got == {"m_fSpeed": ("0x48", "float"), "m_nArmed": ("0x4C", "uint8")}
+    speed = next(m for m in doc["classes"]["Leaf"]["members"] if m["name"] == "m_fSpeed")
+    assert speed["evidence"] == "Lua Leaf:SetSpeed: its method 0x500 stores its argument in this field."
+    assert "Leaf:SetBack: 2 argument(s) and 1 result(s); a setter has 2 and 0" in refused
+
+
+def test_a_setters_method_never_renames_a_field():
+    """Where the other rules name a field, a setter's method adds its proof to that name or
+    nothing (IsActive names +0x50 m_bIsActive, SetActive's method stores there as m_bActive: the
+    getter's name stays); two setters naming one field two ways name neither."""
+    binds = [b("Leaf", "IsActive", fields={"0x50": ["r:i8"]}),
+             b("Leaf", "SetActive", calls=["0x9"], args=2, results=0),
+             b("Leaf", "GetLevel", fields={"0x54": ["r:i32"]}),
+             b("Leaf", "SetLevel", calls=["0x9"], args=2, results=0),
+             b("Leaf", "SetHeat", calls=["0x9"], args=2, results=0),
+             b("Leaf", "SetWarmth", calls=["0x9"], args=2, results=0)]
+    fns = [_setter("SetActive", [["bool", "bActive"]], ["0x50"], "i8"),
+           _setter("SetLevel", [["int32", "nLevel"]], ["0x54"], "i32", "0x520"),
+           _setter("SetHeat", [["float", "fHeat"]], ["0x58"], "f32", "0x530"),
+           _setter("SetWarmth", [["float", "fWarmth"]], ["0x58"], "f32", "0x540")]
+    doc, refused = derive.accessor_members(CLASSES, binds, POLY, fns)
+    got = {m["name"]: (m["offset"], m["proof"]) for m in doc["classes"]["Leaf"]["members"]}
+    assert got == {"m_bIsActive": ("0x50", ["lua:Leaf.IsActive"]),
+                   "m_nLevel": ("0x54", ["lua:Leaf.GetLevel", "lua:Leaf.SetLevel"])}
+    assert "Leaf+0x50: its setters' methods name it ['m_bActive']; ['m_bIsActive'], from the other rules, stays" \
+        in refused
+    assert "Leaf+0x58: ['m_fHeat', 'm_fWarmth'] / ['float'] disagree" in refused
+    # a setter's method naming another field with a name the other rules give one keeps away from it
+    doc, refused = derive.accessor_members(
+        CLASSES, binds + [b("Leaf", "GetHealth", fields={"0x5c": ["r:f32"]}), b("Leaf", "SetHealth", calls=["0x9"],
+                                                                             args=2, results=0)],
+        POLY, fns + [_setter("SetHealth", [["float", "fHealth"]], ["0x48"], "f32", "0x550")])
+    assert {m["name"]: m["offset"] for m in doc["classes"]["Leaf"]["members"]}["m_fHealth"] == "0x5C"
+    assert "Leaf+0x48: its setters' methods name it ['m_fHealth'], a name the other rules give another field, " \
+           "which keeps it" in refused
+    doc, refused = derive.accessor_members(CLASSES, binds, POLY, fns)
+    # each proof under its own rule's reason
+    level = next(m for m in doc["classes"]["Leaf"]["members"] if m["name"] == "m_nLevel")
+    assert level["evidence"] == ("Lua Leaf:GetLevel: this field is the method's only effect on self. "
+                                 "Lua Leaf:SetLevel: its method 0x520 stores its argument in this field.")
+
+
 def test_the_truth_of_a_wider_field_names_nothing():
     """Roadmap 3.6: a getter whose method returns whether a field wider than a byte is nonzero
     (AIStimulusEmitterPersistent::GetEnabled returns [this + 0x140] != 0, a pointer tested for null)

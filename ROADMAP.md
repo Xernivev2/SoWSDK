@@ -19,11 +19,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Address IDs | 2,489 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods (item 2.1) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members (items 2.2 to 2.4); BUILT, NOT RUN in the game |
-| Members named | 105 (101 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1) |
+| Members named | 121 (117 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1); 27 fields of what 5 members point to, in views, and 4 pointers they hang from that no one has named yet (item 3.4) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 2,489 / 2,489 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 504 passing (113 read the Steam exe and 17 the GOG exe, so CI skips them); 619 / 619 mutants killed |
+| Tests | 525 passing (113 read the Steam exe and 17 the GOG exe, so CI skips them); 689 / 689 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -1253,6 +1253,30 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
     a call through a pointer, 10 the object an argument's userdata gives through slot 1 of its
     table, 5 what a call left in a frame area, the rest handed to callees whose uses of the
     parameter prove nothing, or compared as pointers.
+- **Done 2026-12-18: what members point to, seen through their fields** (`sdkgen/pointees.py`, the
+  views the headers declare). A member pointer whose fields Lua accessors reach through it gets a
+  view of the object it points to, nested in its class: those fields at their offsets and nothing
+  else, so no size and no way to make or copy one, and every other offset Lua methods reach
+  through the member as a comment. A field is named by a getter whose whole effect on self is
+  reading the member and that field (the value it pushes, typed by its uses), a setter storing its
+  Lua argument there, or a getter whose method returns it or a setter whose method stores its
+  argument there (item 3.6's paths). On both builds, alike, 27 fields in 5 views: CCharacter's
+  `m_pCombat` (+0x26A8) points to a `CombatView` with the health, its maximum and its fraction
+  (`m_fHealth` +0x42C, `m_fHealthMax` +0x428, `m_fHealthPct` +0x430), the dead flag
+  (`m_bIsDead` +0x4A0), `m_bCanGainMenaceXP` (+0x4A6) and the XP level (`m_nXPLevel` +0x568);
+  NPC's +0x2CE8, which no one had named, is declared `m_pUnk2CE8`, a pointer to an `Unk2CE8View`
+  with four records its getters push or its setter stores (FAStage +0x110, RemovalPolicy +0x788,
+  DisptachConfig +0x7A8, SpawnSet +0x878), the flag IsDispatched's method returns (+0x921) and
+  those SetCanGiveUpOnPlayer (+0xCBD) and SetPathfindingVIP (+0xFF0) store; QuestRelay's +0x140
+  (11 fields, a quest's: the records its getters return, the failure reasons and flags its setters
+  store),
+  Quest's +0x210 (2) and DynamicObjectGroup's +0x188 (1) are declared the same way. 19 new
+  mutants.
+  - Measured on the way (Steam): NPC's constructor fills +0x2CE8 itself, through its address:
+    `0x49CB20` allocates 0xFF8 bytes, constructs them with `0x45F354` and stores the object there
+    (the view's fields all lie below 0xFF8), and `0x49C3F0` does the same at +0x2D08 (0xA8 bytes,
+    constructed with `0x49C428`, given the NPC). Where every store into a member is such a
+    constructor's, the view gets its class's size and identity: the method's next step.
 
 ### 3.5 RTTI classes (TODO)
 
@@ -1306,8 +1330,45 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   ResurrectionPoint's `m_bEnabled`. Whether a wider field is nonzero names nothing, as with the
   leaf rule (AIStimulusEmitterPersistent::GetEnabled returns `[this + 0x140] != 0`). The 4 through
   a member (`[[this + 0x26A8] + 0x42C]`, CCharacter::GetHealth's float) are listed in
-  `derived.md`; declaring them waits for the class of the object the member holds (item 3.4).
-  18 new mutants.
+  `derived.md`, and declared in the views of what their members point to (item 3.4). 18 new
+  mutants.
+- **Done 2026-12-18: null checks, truths by branches, and setters** (`sdkgen/retpaths.py`,
+  `sdkgen/storepaths.py`). A register a 64-bit test finds zero is the constant 0 on the branch
+  that says so (CCharacter::GetXPLevel returns its member itself where it is null). A field's
+  truth is also returned by branches: a jz or jnz after a compare of a field with zero gives each
+  branch its condition, any other conditional branch makes them not known, paths that meet keep
+  the conditions all of them have (more than three are not known), and a function returning 1
+  only where the one field it tested is nonzero (null checks of the pointers it is read through
+  aside) and 0 everywhere else, with some 0, returns that field's truth (CCharacter::IsDead's byte
+  at `[[this + 0x26A8] + 0x4A0]`; IsAlive's opposite names nothing; `flag && m_p->Check()` names
+  nothing). Returns are read from each block's state once every path into it has met. 63 methods
+  return a path on both builds, alike: 47 a field of `this`, 12 through a member, 4 further in.
+  Where a method stores its arguments (storepaths): each store of what a parameter register held
+  at entry (whole, widened or its low part; still itself on both branches of a test for zero) at
+  a path from `this`, through the callees a direct call or a jump hands it to; the frame is
+  followed (rsp from entry, frame pointers made from it, spills reloaded). One handed to a call or
+  jump it cannot follow (through a pointer), as a first parameter, on the stack or in a frame area
+  a call is handed, or stored through a pointer no path explains, goes somewhere not known. Each
+  Lua argument is read in the register its call sites hand it in. A setter whose method stores
+  its Lua argument at one field and nowhere else names it: 41 methods store a Lua argument so
+  (the first: 27 at a field of `this`, 10 through a member, 2 further in); the others hand it on
+  too (AINodeSet::SetEnabled also calls each child's SetEnabled with it), and their fields keep
+  their getters' names alone. 16 more members (117 by the accessor rules, 101 before), typed as
+  the binding rule types a write, and 3 members gain a setter's proof, each proof cited with its
+  own rule's reason. A setter never renames a field the other rules name (WorldCameraController's
+  +0x138 stays `m_bIsEnabled`, its SetEnabled's method aside) nor takes a name they give another,
+  and a proof's binding touches what its named method returns or stores
+  (`facts.add_method_reach`): Quest's `m_nNavMarkerTarget` is named by SetNavMarkerTarget, whose
+  binding only calls the method that stores there.
+  Members of `this` keep the binding rule's types (an integer unless dereferenced) where views
+  take the accessor's C type: Quest's `m_nNavMarkerTarget` (+0x468) is the pointer QuestRelay's
+  view of its +0x140 calls `m_pNavMarkerTarget`. Next: a setter whose method stores a converted
+  argument (`setne`: WorldCameraController's +0x120 object) and getters reading a bit of a field.
+  51 new mutants. Two code reviews of the change found eleven faults before it landed, each fixed
+  with its test: an indirect tail jump; argument values lost at a zero test, a spill, a `movzx`, a
+  vector move, a conversion or a meet; branches not read; the Lua argument taken for the first
+  parameter or passed converted; merged evidence; a setter taking a name another field has; a
+  byte tested in a wider register over stale bits; a view field before the object's start.
 
 ### 3.10 Static script functions (TODO, needs item 3.4's global classes)
 

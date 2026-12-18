@@ -66,14 +66,17 @@ public:
     //   void SetColor(uint8 nArg1, uint8 nArg2, uint8 nArg3); (unproven)  Lua LightBase:SetColor; Steam 0x1becea0, Gog 0x1c0a754
 
     // +0x138 r:i32/w:i32: Lua LightBase:SetAlpha, LightBase:SetColor
-    // +0x13B w:i8: Lua LightBase:SetAlpha
+    uint8 _pad_0120[0x1B];
+    uint8 m_nAlpha;                              // +0x13B  derived
+    //     Lua LightBase:SetAlpha: its method 0x7c0de0 stores its argument in this field.
     // +0x140 r:f32/w:f32: Lua LightBase:SetRadius
-    uint8 _pad_0120[0x24];
+    uint8 _pad_013C[0x8];
     float m_fIntensity;                          // +0x144  derived
     //     Lua LightBase:GetIntensity: this field is the method's only effect on self.
     uint8 _pad_0148[0x10];
 };
 static_assert(sizeof(LightBase) == 0x158, "LightBase size");
+static_assert(offsetof(LightBase, m_nAlpha) == 0x13B, "LightBase::m_nAlpha");
 static_assert(offsetof(LightBase, m_fIntensity) == 0x144, "LightBase::m_fIntensity");
 
 }  // namespace sow

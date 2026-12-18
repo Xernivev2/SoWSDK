@@ -16,7 +16,16 @@ through calls (a callee's own result, its `this` replaced by what the call gave 
 `DEPTH` calls down. A path that returns a constant (an immediate, `xor`, or a constant read from
 the image) beside one value is a default, as a null check's (CCharacter::GetHealth returns 1.0
 where its member is null, 0x72DD30's cold path), and leaves that value: the field is what the
-function returns wherever it returns one. Two values, or a path not known, give nothing. KINDS of a load: i8..i64 as wide as read, z8 /
+function returns wherever it returns one. A register a 64-bit `test r, r` (or `cmp r, 0`) finds
+zero is the constant 0 on the branch that says so, while it still holds what was tested
+(CCharacter::GetXPLevel returns its member itself where that is null). A field's TRUTH is also
+returned by branches: a jz or jnz after a compare of a field with zero (nothing since wrote the
+flags) gives each branch its condition, any other conditional branch makes the conditions not
+known, paths that meet keep the conditions all of them have, and a function that returns 1 only
+where the one field it tested is nonzero (null checks of the pointers that field is read through
+aside) and 0 everywhere else returns the field's truth
+(CCharacter::IsDead's byte at [[this + 0x26A8] + 0x4A0]; IsAlive returns the opposite, which names
+nothing). Two values, or a path not known, give nothing. KINDS of a load: i8..i64 as wide as read, z8 /
 z16 for movzx, s8.. for movsx, f32 / f64 for movss / movsd.
 """
 
@@ -29,6 +38,8 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 from .vtables import _norm, mnemonic
 
 DEPTH = 4               # calls followed down
+CONDITIONS = 3          # branch conditions known along a path; more makes them unknown
+UNKNOWN = "?"           # conditions not known (too many)
 MAX_BLOCKS = 400        # blocks walked in one function
 VOLATILE = frozenset({"rax", "rcx", "rdx", "r8", "r9", "r10", "r11",
                       "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5"})
@@ -36,11 +47,21 @@ LOADS = {"mov": "i", "movzx": "z", "movsx": "s", "movsxd": "s", "movss": "f", "m
          "movd": "i", "movq": "i"}
 CONVERTS = ("cvttss2si", "cvtss2si", "cvttsd2si", "cvtsd2si", "cvtss2sd", "cvtsd2ss", "cvtsi2ss", "cvtsi2sd")
 ZERO = ("xor", "xorps", "xorpd", "pxor", "sub")
+# instructions that leave the flags as a test set them (a jz after them still reads the test)
+FLAGS_KEPT = ("mov", "movzx", "movsx", "movsxd", "movss", "movsd", "movaps", "movups", "movd", "movq", "lea",
+              "push", "pop", "nop")
 
 
 class ReturnPaths:
     """Return paths over one image (reader: a BindingReader, for its blocks and image; fg: a
     FlowGraph)."""
+
+    ENTRY: Dict[str, tuple] = {"rcx": ("this",)}        # the state a walk starts from
+
+    def _observe(self, insn, st: Dict, primary) -> Optional[tuple]:
+        """What a walk notes of an instruction in the state before it (sdkgen/storepaths.py: the
+        stores and calls an argument reaches); returns are all this reads."""
+        return None
 
     def __init__(self, reader, fg):
         self.r, self.fg = reader, fg
@@ -61,8 +82,25 @@ class ReturnPaths:
 
     def _step(self, insn, st: Dict) -> None:
         m, ops = mnemonic(insn), insn.operands
+        if ("_zero" in st or "_test" in st) and m not in ("cmp", "test"):
+            try:
+                _rd, wr = insn.regs_access()
+            except Exception:  # noqa: BLE001 - capstone raises on some encodings
+                wr = None
+            kept = wr is not None and (m in FLAGS_KEPT or m.startswith(("set", "cmov")))
+            if not kept or st.get("_zero") in {_norm(insn.reg_name(w)) for w in wr}:
+                st.pop("_zero", None)                    # the register or the flags changed since the test
+            if not kept:
+                st.pop("_test", None)                    # the flags changed since the test
         if m in ("cmp", "test") and len(ops) == 2:
             st.pop("_flags", None)
+            st.pop("_zero", None)
+            st.pop("_test", None)
+            whole = ops[0].type == X86_OP_REG and ops[0].size == 8 and (
+                (m == "test" and ops[1].type == X86_OP_REG and ops[1].reg == ops[0].reg)
+                or (m == "cmp" and ops[1].type == X86_OP_IMM and ops[1].imm == 0))
+            if whole:                                    # which register a jz or jnz finds zero
+                st["_zero"] = _norm(insn.reg_name(ops[0].reg))
             if m == "test" and ops[0].type == X86_OP_REG and ops[1].type == X86_OP_REG and ops[0].reg == ops[1].reg:
                 v = st.get(_norm(insn.reg_name(ops[0].reg)))
                 if v is not None:
@@ -79,6 +117,9 @@ class ReturnPaths:
                 a = self._address(st, insn, ops[0])      # cmp byte [x], al with eax zeroed
                 if a is not None:
                     st["_flags"] = ("load", a[0], a[1], f"i{ops[0].size * 8}")
+            v = st.get("_flags")
+            if v is not None and v[0] == "load" and _tests_whole(v[3], ops[0].size):
+                st["_test"] = v                          # a field the flags say is zero or not
             return
         if m.startswith("set") and ops and ops[0].type == X86_OP_REG:
             d = _norm(insn.reg_name(ops[0].reg))
@@ -150,66 +191,162 @@ class ReturnPaths:
             st.pop(_norm(insn.reg_name(w)), None)
         if m in ("add", "sub", "and", "or", "xor", "inc", "dec", "neg", "shl", "shr", "sar"):
             st.pop("_flags", None)
+            st.pop("_zero", None)
+
+    def _run(self, pos: int, st: Dict, primary) -> Optional[Tuple[bool, list, object, list, list]]:
+        """Run one block from state `st` (changed in place): (whether it ends the function, its
+        returns as (rax, xmm0, conditions), the jump it ends with, the block, what _observe noted);
+        None when it cannot be read."""
+        blk = self.r._block(pos)
+        if not blk:
+            return None
+        out: list = []
+        noted: list = []
+        for insn in blk:
+            m, ops = mnemonic(insn), insn.operands
+            seen = self._observe(insn, st, primary)
+            if seen:
+                noted.extend(seen if isinstance(seen, list) else [seen])
+            if m == "ret":
+                out.append((st.get("rax"), st.get("xmm0"), st.get("_cond", frozenset())))
+                return True, out, None, blk, noted
+            if m in ("int3", "ud2"):
+                return True, out, None, blk, noted
+            tail = m == "jmp" and ops and ops[0].type == X86_OP_IMM \
+                and not self.fg.local(ops[0].imm - self.base, primary)
+            if m == "call" or tail:
+                t = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
+                given = st.get("rcx")
+                for v in VOLATILE:
+                    st.pop(v, None)
+                st.pop("_flags", None)
+                if t is not None:
+                    st["rax"] = ("ret", t, given, "rax")
+                    st["xmm0"] = ("ret", t, given, "xmm0")
+                if tail:
+                    out.append((st.get("rax"), st.get("xmm0"), st.get("_cond", frozenset())))
+                    return True, out, None, blk, noted
+                st.pop("_zero", None)
+                st.pop("_test", None)
+                continue
+            if m.startswith("j"):
+                return False, out, insn, blk, noted
+            self._step(insn, st)
+        return False, out, None, blk, noted
 
     def walk(self, f: int) -> Optional[Dict[str, list]]:
-        """{"rax": [values at each return], "xmm0": [...]}, or None when cut short."""
+        """{"rax": [values at each return], "xmm0": [...], "cond": [its branch conditions]}, read
+        from each block's state once every path into it has met (a visit before then knows more
+        than holds); None when cut short."""
         if f in self._walked:
             return self._walked[f]
         self._walked[f] = None
         primary = self.fg.primary(f)
-        entry: Dict[int, Dict] = {f: {"rcx": ("this",)}}
+        entry: Dict[int, Dict] = {f: dict(self.ENTRY)}
         work, done = [f], 0
-        rets: Dict[str, list] = {"rax": [], "xmm0": []}
         while work and done < MAX_BLOCKS:
             pos = work.pop()
             done += 1
             st = dict(entry[pos])
-            blk = self.r._block(pos)
-            if not blk:
+            got = self._run(pos, st, primary)
+            if got is None:
                 return None
-            ended = False
-            for insn in blk:
-                m, ops = mnemonic(insn), insn.operands
-                if m == "ret":
-                    rets["rax"].append(st.get("rax"))
-                    rets["xmm0"].append(st.get("xmm0"))
-                    ended = True
-                    break
-                if m in ("int3", "ud2"):
-                    ended = True
-                    break
-                tail = m == "jmp" and ops and ops[0].type == X86_OP_IMM \
-                    and not self.fg.local(ops[0].imm - self.base, primary)
-                if m == "call" or tail:
-                    t = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
-                    given = st.get("rcx")
-                    for v in VOLATILE:
-                        st.pop(v, None)
-                    st.pop("_flags", None)
-                    if t is not None:
-                        st["rax"] = ("ret", t, given, "rax")
-                        st["xmm0"] = ("ret", t, given, "xmm0")
-                    if tail:
-                        rets["rax"].append(st.get("rax"))
-                        rets["xmm0"].append(st.get("xmm0"))
-                        ended = True
-                        break
-                    continue
-                if m.startswith("j"):
-                    break
-                self._step(insn, st)
+            ended, _out, jcc, blk, _noted = got
             if ended:
                 continue
+            zero = self._zero_edge(jcc, st)
             for s in self.fg.successors(blk, primary):
+                out = dict(st)
+                if zero is not None and s == zero[0]:
+                    out[zero[1]] = ("imm", 0)            # the branch on which it is zero
+                cond = self._condition(jcc, st, s)
+                if cond is not None:
+                    have = out.get("_cond", frozenset())
+                    more = UNKNOWN if have == UNKNOWN else have | {cond}
+                    out["_cond"] = UNKNOWN if more != UNKNOWN and len(more) > CONDITIONS else more
+                elif jcc is not None and mnemonic(jcc) != "jmp":
+                    out["_cond"] = UNKNOWN                   # a branch on something it does not read
                 old = entry.get(s)
-                new = dict(st) if old is None else {k: v for k, v in old.items() if st.get(k) == v}
+                new = dict(out) if old is None else self._meet_states(old, out)
                 if old is None or new != old:
                     entry[s] = new
                     work.append(s)
         if work:
             return None
+        rets: Dict[str, list] = {"rax": [], "xmm0": [], "cond": [], "noted": []}
+        for pos in sorted(entry):                        # each return from its block's final state
+            got = self._run(pos, dict(entry[pos]), primary)
+            if got is None:
+                return None
+            for rax, xmm0, cond in got[1]:
+                rets["rax"].append(rax)
+                rets["xmm0"].append(xmm0)
+                rets["cond"].append(cond)
+            rets["noted"] += got[4]
         self._walked[f] = rets
         return rets
+
+    def _meet_states(self, old: Dict, out: Dict) -> Dict:
+        """What every path into a block has in common: the values they agree on, and the branch
+        conditions all of them have."""
+        new = {k: v for k, v in old.items() if k != "_cond" and out.get(k) == v}
+        both = _meet(old.get("_cond", frozenset()), out.get("_cond", frozenset()))
+        if both:
+            new["_cond"] = both
+        return new
+
+    def _zero_edge(self, jcc, st: Dict) -> Optional[Tuple[int, str]]:
+        """(the successor, the register) where a block's jz or jnz finds a register zero that a
+        64-bit test of it left in the flags: nothing since wrote the register or the flags (_step
+        drops the record then); None otherwise."""
+        if jcc is None or mnemonic(jcc) not in ("je", "jz", "jne", "jnz") or "_zero" not in st:
+            return None
+        ops = jcc.operands
+        if not ops or ops[0].type != X86_OP_IMM:
+            return None
+        r = st["_zero"]
+        target, after = ops[0].imm - self.base, jcc.address - self.base + jcc.size
+        if target == after:
+            return None
+        return (target if mnemonic(jcc) in ("je", "jz") else after), r
+
+    def _condition(self, jcc, st: Dict, succ: int) -> Optional[Tuple[tuple, bool]]:
+        """(the field, whether it is nonzero) on the branch to `succ` of a block's jz or jnz after a
+        compare of that field with zero (`_test`); None otherwise."""
+        if jcc is None or "_test" not in st or mnemonic(jcc) not in ("je", "jz", "jne", "jnz"):
+            return None
+        ops = jcc.operands
+        if not ops or ops[0].type != X86_OP_IMM:
+            return None
+        target, after = ops[0].imm - self.base, jcc.address - self.base + jcc.size
+        if target == after or succ not in (target, after):
+            return None
+        return st["_test"], (succ == target) != (mnemonic(jcc) in ("je", "jz"))
+
+    def _branch_truth(self, vals: list, conds: list, depth: int) -> Optional[tuple]:
+        """("truth", field) where every return is 0 but those of 1 made only where the one field
+        tested is nonzero, beside null checks of the pointers it is read through, and where some
+        return is 0 (every branch on the way to a 1 read: one it does not read makes the conditions
+        not known); None otherwise."""
+        if ("imm", 0) not in vals:
+            return None
+        subject = None
+        for v, cs in zip(vals, conds):
+            if v == ("imm", 0):
+                continue
+            if v != ("imm", 1) or not cs or cs == UNKNOWN:
+                return None
+            got = [(self._resolve(c, depth), nonzero) for c, nonzero in cs]
+            if any(c is None or not nonzero for c, nonzero in got):
+                return None                              # 1 where something is zero, or not known
+            fields = {c for c, _n in got}
+            main = [c for c in fields if not any(c in _bases(o) for o in fields if o != c)]
+            if len(main) != 1:
+                return None                              # two fields tested, not one through another
+            if subject not in (None, main[0]):
+                return None
+            subject = main[0]
+        return None if subject is None else ("truth", subject)
 
     def _subst(self, v, this):
         """v, with `this` the value the call gave its callee."""
@@ -251,8 +388,37 @@ class ReturnPaths:
                 real = {v for v in vals if v[0] not in ("imm", "const")}
                 if len(real) == 1:
                     got = real.pop()
+                elif not real and reg == "rax":
+                    got = self._branch_truth(vals, w["cond"], depth)
         self._memo[key] = got
         return got
+
+
+def _meet(a, b):
+    """The branch conditions two paths that meet both have; unknown if either's are not known."""
+    return UNKNOWN if UNKNOWN in (a, b) else a & b
+
+
+def _bits(kind: str) -> int:
+    """The width in bits of a load's kind (i8, z16, f32...)."""
+    return int(kind[1:])
+
+
+def _tests_whole(kind: str, size: int) -> bool:
+    """Whether a test `size` bytes wide of a register a load of `kind` wrote tests that field and
+    nothing else: as wide as it, or wider over a load that zero- or sign-extended it (movzx, movsx,
+    a dword's mov); `mov al, [x]` leaves the rest of eax as it was."""
+    bits = _bits(kind)
+    return bits == size * 8 or (bits < size * 8 and (kind[0] in "zs" or kind == "i32"))
+
+
+def _bases(v) -> list:
+    """The values a load is read through: [[this + a] + b]'s [this + a] and this."""
+    out = []
+    while v is not None and v[0] in ("load", "addr", "conv", "truth"):
+        v = v[1]
+        out.append(v)
+    return out
 
 
 def path_of(v) -> Optional[Tuple[Tuple[int, ...], str, bool, Optional[str]]]:

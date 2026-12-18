@@ -24167,7 +24167,15 @@
     "proofs": [],
     "evidence": [
      "AINodeBattle:SetCaptureNumber"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x59c"
+      ],
+      "kind": "i32"
+     }
+    }
    },
    {
     "name": "AINodeBattle::SetCaptured",
@@ -24385,7 +24393,15 @@
     "proofs": [],
     "evidence": [
      "AISpawnCloset:SetFortAssaultSide"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x1f8"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "AISpawnVolume::IsEnabled",
@@ -24610,7 +24626,15 @@
     "proofs": [],
     "evidence": [
      "AISpawnerAmbientLocation:SetLocation"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x1c0"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "AISpawnerAmbientSet::ForceScenarioShutdown",
@@ -25840,7 +25864,17 @@
     "proofs": [],
     "evidence": [
      "CCharacter:DEMO_SetPlayerCanLoseStruggle"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x26a8",
+       "0x50",
+       "0xf5f"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "CCharacter::DEMO_SetPlayerCanLoseStruggleAim",
@@ -25862,7 +25896,17 @@
     "proofs": [],
     "evidence": [
      "CCharacter:DEMO_SetPlayerCanLoseStruggleAim"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x26a8",
+       "0x50",
+       "0xf60"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "CCharacter::Damage",
@@ -26193,7 +26237,17 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetCurrentCombatState"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x26a8",
+      "0x2f0",
+      "0x58"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::GetCurrentTargetOrLastDamager",
@@ -26475,7 +26529,16 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetXPLevel"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x26a8",
+      "0x568"
+     ],
+     "kind": "i32",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::HasAmbientQuest",
@@ -26730,7 +26793,16 @@
     "proofs": [],
     "evidence": [
      "CCharacter:IsDead"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x26a8",
+      "0x4a0"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::IsFactionMember",
@@ -26944,7 +27016,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:RequestDistanceToObjectEvents"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x24e8"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "CCharacter::ResetEnergy",
@@ -27071,7 +27151,16 @@
     "proofs": [],
     "evidence": [
      "CCharacter:SetCanGainMenaceXP"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x26a8",
+       "0x4a6"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "CCharacter::SetCharacterRenderIDSetup",
@@ -27312,7 +27401,21 @@
     "proofs": [],
     "evidence": [
      "CCharacter:SetOverrideNavMarker"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x2390"
+      ],
+      "kind": "i64"
+     },
+     "3": {
+      "offsets": [
+       "0x2398"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "CCharacter::SetOverrideNavMarkerCharacterStates",
@@ -27334,7 +27437,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:SetOverrideNavMarkerCharacterStates"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x23a0"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "CCharacter::SetPerceptionTargetType",
@@ -28756,7 +28867,15 @@
     "proofs": [],
     "evidence": [
      "CPlayerObj:SetSpectatorInvisible"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x3882"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "CPlayerObj::StartAttackType",
@@ -29493,7 +29612,16 @@
     "proofs": [],
     "evidence": [
      "DynamicObjectGroup:GetStateRecord"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x188",
+      "0x180"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "DynamicObjectGroup::Script_SetState",
@@ -30422,7 +30550,15 @@
     "proofs": [],
     "evidence": [
      "InventoryItemUI:SetOverrideNavMarker"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x960"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "InventoryItemUI::SetScriptEnabled",
@@ -30770,7 +30906,15 @@
     "proofs": [],
     "evidence": [
      "LightBase:SetAlpha"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x13b"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "LightBase::SetColor",
@@ -31048,7 +31192,15 @@
     "proofs": [],
     "evidence": [
      "LookAtTrigger:AttachTo"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x148"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "LookAtTrigger::GetEnabled",
@@ -31093,7 +31245,15 @@
     "proofs": [],
     "evidence": [
      "LookAtTrigger:SetEnabled"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x1ce"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "MapMarker::ClearNavMarkerObject",
@@ -31898,7 +32058,16 @@
     "proofs": [],
     "evidence": [
      "NPC:CircleMidPoint"
-    ]
+    ],
+    "stored": {
+     "4": {
+      "offsets": [
+       "0x2ce8",
+       "0x740"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "NPC::ClearCircleAlly",
@@ -32474,7 +32643,17 @@
     "proofs": [],
     "evidence": [
      "NPC:GetLeader"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2d10",
+      "0x8",
+      "0x28"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "NPC::GetMandatoryNodeTags",
@@ -34043,7 +34222,27 @@
     "proofs": [],
     "evidence": [
      "NavMarker:SetOffset"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x21c"
+      ],
+      "kind": "f32"
+     },
+     "3": {
+      "offsets": [
+       "0x220"
+      ],
+      "kind": "f32"
+     },
+     "4": {
+      "offsets": [
+       "0x224"
+      ],
+      "kind": "f32"
+     }
+    }
    },
    {
     "name": "NavMarker::SetOn",
@@ -34768,7 +34967,15 @@
     "proofs": [],
     "evidence": [
      "Quest:ForceNoTarget"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x2b0"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "Quest::GetCheckpointRecord",
@@ -35424,7 +35631,16 @@
     "proofs": [],
     "evidence": [
      "Quest:GetSimEventRecord"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x210",
+      "0x48"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "Quest::GetSimEventUnlockSubjectTrait",
@@ -35439,7 +35655,16 @@
     "proofs": [],
     "evidence": [
      "Quest:GetSimEventUnlockSubjectTrait"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x210",
+      "0x70"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "Quest::HideObjectiveHealthBar",
@@ -35698,7 +35923,15 @@
     "proofs": [],
     "evidence": [
      "Quest:SetAllowWarchiefReplay"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x489"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "Quest::SetAsStreamingOverrideQuest",
@@ -35759,7 +35992,15 @@
     "proofs": [],
     "evidence": [
      "Quest:SetCanAwardItems"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x490"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "Quest::SetCanAwardPower",
@@ -35781,7 +36022,15 @@
     "proofs": [],
     "evidence": [
      "Quest:SetCanAwardPower"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x48f"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "Quest::SetCheckpointRecord",
@@ -36021,7 +36270,15 @@
     "proofs": [],
     "evidence": [
      "Quest:SetNavMarkerTarget"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x468"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "Quest::SetObjectiveHealthBar",
@@ -36572,7 +36829,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:ForceNoTarget"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140",
+       "0x2b0"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "QuestRelay::GetAreaRecord",
@@ -36587,7 +36853,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:GetAreaRecord"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x140",
+      "0x268"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "QuestRelay::GetCheckpointRecord",
@@ -37208,7 +37483,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:GetQuestOverride"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x140",
+      "0x260"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "QuestRelay::GetQuestRecord",
@@ -37223,7 +37507,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:GetQuestRecord"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x140",
+      "0x258"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "QuestRelay::GetQuestTypeRecord",
@@ -37273,7 +37566,17 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:GetSimEventRecord"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x140",
+      "0x210",
+      "0x48"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "QuestRelay::GetSimEventUnlockSubjectTrait",
@@ -37288,7 +37591,17 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:GetSimEventUnlockSubjectTrait"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x140",
+      "0x210",
+      "0x70"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "QuestRelay::HideObjectiveHealthBar",
@@ -37530,7 +37843,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:SetAllowWarchiefReplay"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140",
+       "0x489"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "QuestRelay::SetCanAwardItems",
@@ -37552,7 +37874,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:SetCanAwardItems"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140",
+       "0x490"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "QuestRelay::SetCanAwardPower",
@@ -37574,7 +37905,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:SetCanAwardPower"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140",
+       "0x48f"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "QuestRelay::SetCheckpointRecord",
@@ -37618,7 +37958,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:SetClearSimEventOnCleanup"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140",
+       "0x491"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "QuestRelay::SetDistanceFailureReason",
@@ -37640,7 +37989,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:SetDistanceFailureReason"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140",
+       "0x290"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "QuestRelay::SetFactionMemberTarget",
@@ -37770,7 +38128,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:SetFailureReason"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140",
+       "0x288"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "QuestRelay::SetFortAssaultComplete",
@@ -37880,7 +38247,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:SetNavMarkerTarget"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140",
+       "0x468"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "QuestRelay::SetObjectiveHealthBar",
@@ -37980,7 +38356,16 @@
     "proofs": [],
     "evidence": [
      "QuestRelay:SetPlayerDeathFailureReason"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140",
+       "0x298"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "QuestRelay::SetSimEventResultType",
@@ -38165,7 +38550,15 @@
     "proofs": [],
     "evidence": [
      "ResurrectionTower:SetActive"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x130"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "ScaleAlpha::SetAlphaLinear",
@@ -38353,7 +38746,15 @@
     "proofs": [],
     "evidence": [
      "ScriptRelay:SetLocked"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x168"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "ScriptRelay::Trigger",
@@ -38512,7 +38913,15 @@
     "proofs": [],
     "evidence": [
      "ScriptTimer:Start"
-    ]
+    ],
+    "stored": {
+     "4": {
+      "offsets": [
+       "0x14a"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "ScriptTimer::Stop",
@@ -38687,7 +39096,15 @@
     "proofs": [],
     "evidence": [
      "SnowVolume:SetEnabled"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x120"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "Sound::SendAudioHookKey",
@@ -38776,7 +39193,15 @@
     "proofs": [],
     "evidence": [
      "SpecialFX:SetTarget"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x160"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "SpecialFX::Toggle",
@@ -39005,7 +39430,15 @@
     "proofs": [],
     "evidence": [
      "TeleportPoint:SetRelativeObject"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "TriggerSpatialShape::SetDebugDraw",
@@ -39027,7 +39460,15 @@
     "proofs": [],
     "evidence": [
      "TriggerSpatialShape:SetDebugDraw"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x1d8"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "VolumeController::SetEnabled",
@@ -39117,7 +39558,15 @@
     "proofs": [],
     "evidence": [
      "WorldCameraController:SetAllowHints"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x139"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "WorldCameraController::SetEnabled",
@@ -39139,7 +39588,15 @@
     "proofs": [],
     "evidence": [
      "WorldCameraController:SetEnabled"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x138"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "WorldFocusPuzzle::GetEnabled",
@@ -39315,7 +39772,15 @@
     "proofs": [],
     "evidence": [
      "WorldNote:SetEnabled"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x158"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "WorldNote::SetTargetObject",
@@ -39337,7 +39802,15 @@
     "proofs": [],
     "evidence": [
      "WorldNote:SetTargetObject"
-    ]
+    ],
+    "stored": {
+     "2": {
+      "offsets": [
+       "0x140"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "WorldNote::SetText",

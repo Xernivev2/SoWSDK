@@ -58,6 +58,31 @@ def test_a_returned_path_is_read_in_the_register_its_handlers_read():
     assert sorted(asked, key=lambda x: x[0]) == [(0x10, {"rax"}), (0x30, set()), (0x40, {"xmm0"})]
 
 
+def test_where_a_method_stores_its_parameters():
+    """Roadmap 3.6: each Lua argument is read in the register its call sites hand it in (rdx, r8,
+    r9; xmm1 to xmm3), and kept, by the Lua argument, where the method stores it at exactly one
+    field and nowhere it cannot be followed to; functions_json gives each the register its handlers
+    pass it in (a constant the handler adds is no Lua argument's)."""
+    from sdkgen.arguments import stored_paths
+
+    class Fake:
+        def stores(self, f):
+            return {"rdx": {((0x150,), "i8")}, "r8": {((0x30,), "i8"), ((0x31,), "i8")}, "r9": None,
+                    "xmm1": {((0x26A8, 0x42C), "f32")}, "xmm2": set(), "xmm3": set()}
+    assert stored_paths(Fake(), 0x10, {2: "rdx", 3: "r8", 4: "r9"}) == {"2": {"offsets": ["0x150"], "kind": "i8"}}
+    assert stored_paths(Fake(), 0x10, {2: "xmm1"}) == {"2": {"offsets": ["0x26a8", "0x42c"], "kind": "f32"}}
+    assert stored_paths(Fake(), 0x10, {3: "rdx"}) == {"3": {"offsets": ["0x150"], "kind": "i8"}}
+    asked = []
+    pair = row("Obj", "SetPair", calls=[("0x60", "self", [(3, 2, "bool", 1, "r8")])], args={2: "flows"})
+    looked = row("Obj", "SetLooked", calls=[("0x70", "self", [(2, 2, "void*", 8, "rdx")])], args={2: "flows"})
+    looked["flows"][0]["params"][0]["conv"] = ["lookup"]           # the record a name gives, not the name
+    got = functions_json([HAS_TAG, pair, looked], {"Obj:HasTag": "Obj", "Obj:SetPair": "Obj", "Obj:SetLooked": "Obj"},
+                         lambda f: ["rcx", "rdx", "r8"], lambda f: None,
+                         stored=lambda f, regs: asked.append((f, regs)) or {"2": {"offsets": ["0x20"], "kind": "i64"}})
+    assert sorted(asked, key=lambda x: x[0]) == [(0x10, {2: "rdx"}), (0x60, {2: "r8"})]   # its Lua argument in r8
+    assert got["functions"][0]["stored"] == {"2": {"offsets": ["0x20"], "kind": "i64"}}
+
+
 def test_what_names_no_function():
     two = row("Obj", "Both", calls=[TAG, ("0x20", "self", [])], args={2: "flows"})
     away = row("Obj", "Away", calls=[("0x10", "self", [])], args={2: "condition"})
@@ -270,13 +295,22 @@ def test_the_data_names_and_types_the_functions():
             ["CClientCinematicModel::AttachCinemaArmor"]
     unread = [sum(1 for f in got["functions"] for w in f["reasons"] if "none of its" in w) for got in (steam, gog)]
     assert unread == [452, 453]
-    # roadmap 3.6: the methods whose returned value is a field of this (47) or one through a member
-    # (4), read in the register their handlers read; none whose result no handler uses has one
+    # roadmap 3.6: the methods whose returned value is a field of this (47), one through a member (12)
+    # or one further in (4), read in the register their handlers read, null checks and truths by
+    # branches read (every branch on the way to a 1 read); none whose result no handler uses has
+    # one. 41 store a Lua argument at one field and nowhere they cannot follow it (the first: 27 of
+    # this, 10 through a member, 2 further in)
     for got in (steam, gog):
         depths = collections.Counter(len(f["path"]["offsets"]) for f in got["functions"] if f.get("path"))
-        assert dict(depths) == {1: 47, 2: 4}
-        assert [f["name"] for f in got["functions"] if f.get("path") and len(f["path"]["offsets"]) == 2] == \
-            ["CCharacter::GetHealth", "CCharacter::GetHealthMax", "CCharacter::GetHealthPct", "NPC::IsDispatched"]
+        assert dict(depths) == {1: 47, 2: 12, 3: 4}
+        assert [f["name"] for f in got["functions"] if f.get("path") and len(f["path"]["offsets"]) == 2] == [
+            "CCharacter::GetHealth", "CCharacter::GetHealthMax", "CCharacter::GetHealthPct", "CCharacter::GetXPLevel",
+            "CCharacter::IsDead", "DynamicObjectGroup::GetStateRecord", "NPC::IsDispatched", "Quest::GetSimEventRecord",
+            "Quest::GetSimEventUnlockSubjectTrait", "QuestRelay::GetAreaRecord", "QuestRelay::GetQuestOverride",
+            "QuestRelay::GetQuestRecord"]
+        kept = collections.Counter(len(f["stored"]["2"]["offsets"]) for f in got["functions"]
+                                   if (f.get("stored") or {}).get("2"))
+        assert (dict(kept), sum(1 for f in got["functions"] if f.get("stored"))) == ({1: 27, 2: 10, 3: 2}, 41)
         assert [f["name"] for f in got["functions"] if f.get("path") and f["ret"] is None] == []
     paths = [{f["name"]: f.get("path") for f in got["functions"]} for got in (steam, gog)]
     assert paths[0] == paths[1]
@@ -361,17 +395,24 @@ def test_returned_paths_of_the_steam_exe(steam_flow, steam_table, steam_vtables)
     truth of the byte at +0x16C. NPC::IsFleeing (0x2FC030) returns 0 or 1 in eax from a compare of
     the float at [[this + 0x2D08] + 0x18], which it leaves in xmm0, and CCharacter::SetCanGainMenaceXP
     returns nothing its handler reads (it leaves the member it writes through in rax): neither
-    returns a path."""
+    returns a path; that setter stores its argument through the member. GetXPLevel returns the
+    member itself where it is null (zero there), IsDead the truth of the byte at +0x4A0 by branches."""
     from conftest import argflow_classes
     from sdkgen.arguments import read_functions
-    names = ["CCharacter:GetHealth", "AINodeAbstract:GetEnabled", "NPC:IsFleeing", "CCharacter:SetCanGainMenaceXP"]
+    names = ["CCharacter:GetHealth", "AINodeAbstract:GetEnabled", "NPC:IsFleeing", "CCharacter:SetCanGainMenaceXP",
+             "CCharacter:IsDead", "CCharacter:GetXPLevel"]
     got = read_functions(steam_flow.af, [steam_flow.by[n] for n in names], [steam_flow.flow(n) for n in names],
                          argflow_classes(steam_table, steam_vtables), steam_flow.side)
     assert [(f["name"], f.get("path")) for f in got["functions"]] == [
         ("AINodeAbstract::GetEnabled", {"offsets": ["0x16c"], "kind": "i8", "truth": True, "conv": None}),
         ("CCharacter::GetHealth", {"offsets": ["0x26a8", "0x42c"], "kind": "f32", "truth": False,
                                    "conv": "cvttss2si"}),
+        ("CCharacter::GetXPLevel", {"offsets": ["0x26a8", "0x568"], "kind": "i32", "truth": False, "conv": None}),
+        ("CCharacter::IsDead", {"offsets": ["0x26a8", "0x4a0"], "kind": "i8", "truth": True, "conv": None}),
         ("CCharacter::SetCanGainMenaceXP", None), ("NPC::IsFleeing", None)]
+    # 0x19B7190 stores its bool, behind a null check of the member, at [[this + 0x26A8] + 0x4A6]
+    assert [(f["name"], f.get("stored")) for f in got["functions"] if f.get("stored")] == [
+        ("CCharacter::SetCanGainMenaceXP", {"2": {"offsets": ["0x26a8", "0x4a6"], "kind": "i8"}})]
 
 
 def _starts_in_data(build, table):

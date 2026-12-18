@@ -117,7 +117,9 @@ public:
     void* m_pTable0920;                          // +0x920  derived  the table of an object built in place here
     //     The methods of InventoryItemUI store 0x1daaa20 (unnamed, 1 slot), 0x1dc04a8 (unnamed, 2 slots) here.
     // +0x958 r:i64: Lua InventoryItemUI:Respawn
-    // +0x960 r:i64/w:i64: Lua InventoryItemUI:SetOverrideNavMarker
+    uint8 _pad_0928[0x38];
+    uint64 m_nOverrideNavMarker;                 // +0x960  derived
+    //     Lua InventoryItemUI:SetOverrideNavMarker: its method 0x1a0875c stores its argument in this field.
     // +0x978 w:i64: Lua InventoryItemUI:Respawn
     // +0x990 r:f32/w:f32: Lua InventoryItemUI:Respawn
     // +0x9A0 r:i16/w:i16: Lua InventoryItemUI:Respawn
@@ -128,7 +130,7 @@ public:
     // +0x9B5 r:i8/w:i8: Lua InventoryItemUI:Respawn
     // +0x9B8 w:i8: Lua InventoryItemUI:Collect
     // +0x9B9 w:i8: Lua InventoryItemUI:Collect
-    uint8 _pad_0928[0x93];
+    uint8 _pad_0968[0x53];
     uint8 m_nLocationRevealed;                   // +0x9BB  derived
     //     Lua InventoryItemUI:GetLocationRevealed: this field is the method's only effect on self (through the leaf method 0x1a08478).
     uint8 _pad_09BC[0x4];
@@ -137,6 +139,7 @@ static_assert(sizeof(InventoryItemUI) == 0x9C0, "InventoryItemUI size");
 static_assert(offsetof(InventoryItemUI, m_pTable0120) == 0x120, "InventoryItemUI::m_pTable0120");
 static_assert(offsetof(InventoryItemUI, m_pTable08F8) == 0x8F8, "InventoryItemUI::m_pTable08F8");
 static_assert(offsetof(InventoryItemUI, m_pTable0920) == 0x920, "InventoryItemUI::m_pTable0920");
+static_assert(offsetof(InventoryItemUI, m_nOverrideNavMarker) == 0x960, "InventoryItemUI::m_nOverrideNavMarker");
 static_assert(offsetof(InventoryItemUI, m_nLocationRevealed) == 0x9BB, "InventoryItemUI::m_nLocationRevealed");
 
 }  // namespace sow

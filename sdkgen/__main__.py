@@ -23,14 +23,15 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, derive, emit_ids, inheritance, signatures
+from . import __version__, addresses, derive, emit_ids, inheritance, pointees, signatures
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
 from .catalog import compare, compare_md, scan_build, write_catalog
 from .cppcheck import check_umbrella
 from .emit_cpp import BANNER, _w, emit, plan_slots
-from .facts import COMMENT_ONLY, Layout, binding_index, check as check_facts, check_slots, load as load_facts
+from .facts import (COMMENT_ONLY, Layout, add_method_reach, binding_index, check as check_facts, check_slots,
+                    load as load_facts)
 from .guard import checked_output
 
 DATA = os.path.join(REPO_ROOT, "data")
@@ -149,7 +150,8 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
 
 
 def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
-                confirmed=None, recovered=None, bases=None, functions=None) -> str:
+                confirmed=None, recovered=None, bases=None, functions=None, views=None) -> str:
+    views = views or {}
     sigs = sigs or {}
     confirmed = confirmed or {}
     recovered = recovered or {}
@@ -191,13 +193,21 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
         deep = [f for f in fs if f.get("path") and len(f["path"]["offsets"]) > 1]
         lines += ["", f"## Fields getters reach through a member ({len(deep)})", "",
                   "What the method each getter calls returns, read as loads from `this` (roadmap 3.6): the "
-                  "member's offset, then the field's in the object it points at. Not declared yet: the "
-                  "pointed-at object's class is not known (roadmap 3.4).", "",
+                  "member's offset, then the field's in the object it points at. Each getter names its field "
+                  "in the member's view (below).", "",
                   "| Method | Path | Read as | Function |", "| --- | --- | --- | --- |"]
         for f in sorted(deep, key=lambda x: x["name"]):
             pth = f["path"]
             how = pth["kind"] + (", its truth" if pth["truth"] else "") + (f", then {pth['conv']}" if pth["conv"] else "")
             lines.append(f"| {f['name']} | {' -> '.join('+' + o for o in pth['offsets'])} | {how} | {f['function']} |")
+    rows = [(c, off, v, f) for c, vs in sorted(views.items()) for off, v in sorted(vs.items()) for f in v["fields"]]
+    lines += ["", f"## Fields of what members point to ({len(rows)}, in {sum(len(vs) for vs in views.values())} views)",
+              "", "The object a member points to, seen through the fields Lua methods reach in it (roadmap 3.4): "
+              "each class declares a view of it nested in itself, with those fields and no size.", "",
+              "| Class | Member | View | Offset | Field | Type | Proof |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    for c, off, v, f in rows:
+        lines.append(f"| {c} | {v['member']} (+0x{off:X}) | {v['name']} | 0x{f.offset:X} | {f.name} | {f.type} | "
+                     f"{', '.join(f.proof)} |")
     lines += ["", f"## Abstract classes' table floors ({len(floors)})", ""]
     lines += [f"- {k}: at least {v} slots" for k, v in sorted(floors.items())]
     if recovered:
@@ -209,7 +219,7 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
                   "from that base.", ""]
         lines += [f"- {k}: {b} (ClassDef parent: {p or 'none, a ClassDef root'})"
                   for k, (p, b) in sorted(bases.items())]
-    der = [m for ms in members.values() for m in ms if m.derived and m.source != "tables"]
+    der = [m for ms in members.values() for m in ms if m.derived and not m.source]
     lines += ["", f"## Members named by accessor bindings ({len(der)})", "",
               "| Class | Offset | Member | Type | Proof |", "| --- | --- | --- | --- | --- |"]
     for m in sorted(der, key=lambda x: (x.cls, x.offset)):
@@ -304,7 +314,9 @@ def cmd_headers(args) -> int:
     classes, topo, totals, floors, plan, binds = slot_plan(cats, args.primary)
     poly = {n: len(plan[n]) > 0 for n in classes if classes[n]["parent"] is None}
     layout = Layout({n: {"parent": c["parent"], "size": c["size"]} for n, c in classes.items()}, poly)
-    index = binding_index(binds)
+    # a proof's binding touches what it touches on self, or what its named method returns or stores
+    index = add_method_reach(binding_index(binds), (((cats[args.primary].get("arguments") or {})
+                                                     .get("functions") or {}).get("functions")))
     curated, errors = check_facts(load_facts(FACTS), layout, index)
     if errors:
         print(f"{len(errors)} error(s) in {FACTS}; no headers written:")
@@ -326,6 +338,20 @@ def cmd_headers(args) -> int:
             m.source = "tables"
     members, tdropped = _merge(members, tabled)
     dropped += tdropped
+    # roadmap 3.4: the fields of what members point to, in views; a member a view hangs from that no
+    # member names is declared m_pUnk<offset>
+    arg = cats[args.primary].get("arguments") or {}
+    found, vrefused = pointees.fields(classes, binds, arg.get("bindings") or [],
+                                      (arg.get("functions") or {}).get("functions"), poly)
+    unk, uerr = check_facts(pointees.unnamed_members(found, members), layout, index, derived=True)
+    refused += vrefused + [f"check: {e}" for e in uerr]
+    for ms in unk.values():
+        for m in ms:
+            m.source = "pointees"
+    members, udropped = _merge(members, unk)
+    dropped += udropped
+    views, vrefused = pointees.views(found, members, pointees.touched(classes, binds, poly))
+    refused += vrefused
     slot_names, conflicts = derive.slot_names(classes, plan, binds)
     slot_users = derive.slot_users(classes, plan, binds)
     field_ev = derive.field_evidence(classes, binds, poly)
@@ -342,7 +368,7 @@ def cmd_headers(args) -> int:
     named = dict(slot_names, **{k: v for k, v in confirmed.items()
                                 if v["status"] not in COMMENT_ONLY and k not in slot_names})
     stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes,
-                 functions_by_class(cats, args.primary), address=True)
+                 functions_by_class(cats, args.primary), address=True, views=views)
     for build, cat in sorted(cats.items()):              # roadmap 2.1: every build's IDs
         with open(checked_output(os.path.join(DATA, build, "addresses.json")), "w", encoding="utf-8",
                   newline="\n") as f:
@@ -358,7 +384,7 @@ def cmd_headers(args) -> int:
                              if c["vtable"].get("status") == "recovered"},
                             {n: (c["classdef_parent"], c["parent"]) for n, c in classes.items()
                              if c.get("cpp_base")},
-                            (cats[args.primary].get("arguments") or {}).get("functions")))
+                            (cats[args.primary].get("arguments") or {}).get("functions"), views))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

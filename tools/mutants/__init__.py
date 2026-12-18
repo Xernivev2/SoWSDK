@@ -22,6 +22,7 @@ from .naming import MUTANTS as _naming
 from .functions import MUTANTS as _functions
 from .addresses import MUTANTS as _addresses
 from .registration import MUTANTS as _registration
+from .pointees import MUTANTS as _pointees
 
 MUTANTS = (_core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
-           + _limits + _second + _names + _naming + _functions + _addresses + _registration)
+           + _limits + _second + _names + _naming + _functions + _addresses + _registration + _pointees)

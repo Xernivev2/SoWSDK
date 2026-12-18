@@ -64,10 +64,12 @@ public:
     uint8 _pad_0120[0x18];
     uint8 m_bIsEnabled;                          // +0x138  derived
     //     Lua WorldCameraController:IsEnabled: this field is the method's only effect on self (through the leaf method 0x1a2cd10).
-    // +0x139 r:i8/w:i8: Lua WorldCameraController:AreHintsAllowed, WorldCameraController:SetAllowHints
-    uint8 _pad_0139[0x7];
+    uint8 m_bAllowHints;                         // +0x139  derived
+    //     Lua WorldCameraController:SetAllowHints: its method 0x1a2d688 stores its argument in this field.
+    uint8 _pad_013A[0x6];
 };
 static_assert(sizeof(WorldCameraController) == 0x140, "WorldCameraController size");
 static_assert(offsetof(WorldCameraController, m_bIsEnabled) == 0x138, "WorldCameraController::m_bIsEnabled");
+static_assert(offsetof(WorldCameraController, m_bAllowHints) == 0x139, "WorldCameraController::m_bAllowHints");
 
 }  // namespace sow

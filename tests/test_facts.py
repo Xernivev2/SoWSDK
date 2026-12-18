@@ -123,6 +123,21 @@ def test_proof_must_touch_the_member():
     assert "never touches [0x28, 0x2c)" in e
 
 
+def test_a_proof_reaches_what_its_method_returns_or_stores():
+    """Roadmap 3.6: a binding also touches, on self, the first offset of what its named method
+    returns or stores a parameter at (arguments.json's functions); Leaf:Other's method stores its
+    argument at +0x28, Leaf:GetZ's returns [[this + 0x40] + 8]: the member at +0x40."""
+    from sdkgen.facts import add_method_reach
+    index = {k: dict(v) for k, v in INDEX.items()}
+    index["Leaf.GetZ"] = {"self_class": "Leaf", "offsets": set()}
+    fns = [{"evidence": ["Leaf:Other"], "stored": {"2": {"offsets": ["0x28"], "kind": "i32"}}},
+           {"evidence": ["Leaf:GetZ"], "path": {"offsets": ["0x40", "0x8"], "kind": "i64", "truth": False,
+                                                 "conv": None}}]
+    assert add_method_reach(index, fns) is index
+    assert (index["Leaf.Other"]["offsets"], index["Leaf.GetZ"]["offsets"]) == ({0x28, 0x30}, {0x40})
+    assert proved("lua:Leaf.Other", index) == [] and proved("lua:Leaf.Other") != []
+
+
 def test_proof_must_exist():
     (e,) = proved("lua:Leaf.Nope")
     assert "no such Lua binding" in e
