@@ -21,6 +21,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void Explode(); (return type unproven)  Lua CombatExplosion:Explode; Steam 0x695ebc, Gog 0x4b746c
+    //   void ExplodeAt(float fArg1, float fArg2, float fArg3); (return type unproven)  Lua CombatExplosion:ExplodeAt; Steam 0x1a4e604, Gog 0x1a6ffe8
+    //   void ExplodeFrom(GameBase* pArg1); (return type unproven)  Lua CombatExplosion:ExplodeFrom; Steam 0x1a4e64c, Gog 0x1a70030
+    //   void SetOwner(GameBase* pOwner); (return type unproven)  Lua CombatExplosion:SetOwner; Steam 0x695d98, Gog 0x7cc984
+
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of CombatExplosion store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x140 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom

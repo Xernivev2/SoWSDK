@@ -34,6 +34,23 @@ public:
     virtual bool GetHidden();  // slot 0x21, Lua GameBase:GetHidden
     SOW_UNKNOWN_SLOT virtual void Unk_022();
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void AddScriptTag(const char* pszScriptTag); (return type unproven)  Lua GameBase:AddScriptTag; Steam 0x60747c, Gog 0x548e9c
+    //   void CopyXForm(GameBase* pArg1); (return type unproven)  Lua GameBase:CopyXForm; Steam 0x1823b70, Gog 0x184c380
+    //   float GetDistanceToObject(GameBase* pArg1);  Lua GameBase:GetDistanceToObject; Steam 0x1823bac, Gog 0x184c3bc
+    //   bool GetIsFacingTarget(GameBase* pArg1, float fArg2);  Lua GameBase:GetIsFacingTarget; Steam 0x1823c2c, Gog 0x184c43c
+    //   const char* GetName();  Lua GameBase:GetName; Steam 0x1152388, Gog 0x1193e60
+    //   bool GetSolid();  Lua GameBase:GetSolid; Steam 0x1823c84, Gog 0x184c494
+    //   bool HasScriptTag(const char* pszScriptTag);  Lua GameBase:HasScriptTag; Steam 0x50035c, Gog 0x21f384
+    //   void RemoveAllScriptTags(); (return type unproven)  Lua GameBase:RemoveAllScriptTags; Steam 0x1823d2c, Gog 0x184c53c
+    //   void RemoveScriptTag(const char* pszScriptTag); (return type unproven)  Lua GameBase:RemoveScriptTag; Steam 0x6d7060, Gog 0x548ce4
+    //   void SetCastsShadow(bool bCastsShadow); (return type unproven)  Lua GameBase:SetCastsShadow; Steam 0x1823d40, Gog 0x184c550
+    //   void SetGore(bool bGore); (return type unproven)  Lua GameBase:SetGore; Steam 0x1823d68, Gog 0x184c578
+    //   void SetPinRigidBody(bool bPinRigidBody); (return type unproven)  Lua GameBase:SetPinRigidBody; Steam 0x1823d80, Gog 0x184c590
+    //   void SetSolid(bool bSolid); (return type unproven)  Lua GameBase:SetSolid; Steam 0x741084, Gog 0x73ce68
+
     // +0xE8 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn
     // +0xE9 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn
     uint8 _pad_00E8[0x2];

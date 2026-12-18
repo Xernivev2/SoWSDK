@@ -17,6 +17,11 @@ protected:
     ~ArenaCameraDirector() override;
 
 public:
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void Start(CCharacter* pArg1, CCharacter* pArg2); (return type unproven)  Lua ArenaCameraDirector:Start; Steam 0x1d78eb4, Gog 0x1d92244
+
 };
 static_assert(sizeof(ArenaCameraDirector) == 0x120, "ArenaCameraDirector size");
 

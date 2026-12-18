@@ -21,6 +21,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ClearAll(); (return type unproven)  Lua CombatListener:ClearAll; Steam 0x1a61690, Gog 0x1a83074
+    //   void StartListen(void* pArg1); (return type unproven)  Lua CombatListener:StartListen; Steam 0x1a61840, Gog 0x1a83224
+    //   void StopListen(void* pArg1); (return type unproven)  Lua CombatListener:StopListen; Steam 0x1a61880, Gog 0x1a83264
+
     uint8 _pad_0120[0x2D0];
 };
 static_assert(sizeof(CombatListener) == 0x3F0, "CombatListener size");

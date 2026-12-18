@@ -21,6 +21,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void EventDecrement(int32 nArg1); (return type unproven)  Lua EventCounter:EventDecrement; Steam 0x1a5d8c4, Gog 0x1a7f2a8
+    //   void EventIncrement(int32 nArg1); (return type unproven)  Lua EventCounter:EventIncrement; Steam 0x1a5d958, Gog 0x1a7f33c
+
     // +0x198 r:i32/w:i32: Lua EventCounter:EventDecrement, EventCounter:EventIncrement
     uint8 _pad_0120[0x7C];
     uint8 m_nLock;                               // +0x19C  derived

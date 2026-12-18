@@ -22,6 +22,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool GetEnabled();  Lua AINodeSet:GetEnabled; Steam 0x1b84c68, Gog 0x1ba31d0
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua AINodeSet:SetEnabled; Steam 0x35a420, Gog 0x4cc030
+    //   void SetSmartObjectOverride(void* pSmartObjectOverride); (return type unproven)  Lua AINodeSet:SetSmartObjectOverride; Steam 0x1ac882c, Gog 0x1ae8558
+    //   void SetSmartObjectPickerOverride(void* pSmartObjectPickerOverride); (return type unproven)  Lua AINodeSet:SetSmartObjectPickerOverride; Steam 0x1ac88b8, Gog 0x1ae85e4
+
     // +0x120 ptr/r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
     // +0x128 r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
     uint8 _pad_0120[0x18];

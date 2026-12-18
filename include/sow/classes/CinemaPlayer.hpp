@@ -21,6 +21,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   BaseClass* GetCinematicModel(const char* pszArg1);  Lua CinemaPlayer:GetCinematicModel; Steam 0x19ce6cc, Gog 0x19f1e94
+    //   void Play(); (return type unproven)  Lua CinemaPlayer:Play; Steam 0x19cf5c0, Gog 0x19f2d88
+    //   void PreRenderPrepComplete(); (return type unproven)  Lua CinemaPlayer:PreRenderPrepComplete; Steam 0x19cf938, Gog 0x19f3100
+    //   void Stop(); (return type unproven)  Lua CinemaPlayer:Stop; Steam 0x19cf9d8, Gog 0x19f31a0
+
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of CinemaPlayer store 0x1f97f20 (second, 4 slots), 0x1f98058 (unnamed, 4 slots) here.
     // +0x140 ptr/r:i64: Lua CinemaPlayer:GetCinematicModel

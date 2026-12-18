@@ -25,6 +25,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on TriggerSpatialBase
     SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on TriggerSpatialBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetDebugDraw(bool bDebugDraw); (return type unproven)  Lua TriggerSpatialShape:SetDebugDraw; Steam 0x1a52a34, Gog 0x1a74418
+
     // +0x1D8 w:i8: Lua TriggerSpatialShape:SetDebugDraw
     uint8 _pad_01D8[0x8];
 };

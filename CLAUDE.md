@@ -115,6 +115,12 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   on that (`mov rcx, r11` after two calls). The walk drops a register only where the callee is
   seen to write it on a path that returns, or after a call through a pointer; what it cannot
   read proves nothing.
+- Home slots (`HOME_SLOTS` in `sdkgen/argcallees.py`, measured 2026-12-17): a parameter register
+  stored in the 32 bytes above the return address is read only where that slot is (read through
+  rsp, an address taken in the home area reaching the slots above it, a tail jump). The variadic
+  fatal-error report `0x819104` saves rdx, r8 and r9 and reads none, so code that calls it on a
+  cold path reads none of them (GameBase::HasScriptTag). PREMISE: only rsp, a copy of it or a
+  frame register built from it (rbp, r11) reaches the slots.
 - Return flow (`sdkgen/returns.py`; `results`, `returns` and `fields` in `arguments.json`): a
   call's result (rax, and xmm0 unless the callee leaves it), a member read, and what a call left
   in a frame area it was given the address of (until the handler stores there) are values; a
@@ -147,6 +153,11 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   Lua arguments are the parameters unless another such location is read by an implementation,
   which then types it by its own uses. A slot no binding uses the result of is void when every
   implementation writes no return register.
+- Non-virtual methods (`sdkgen/functions.py`, measured 2026-12-17): a handler whose calls on self
+  all go to one function that receives every Lua argument (and whose result it pushes) names it
+  `Class::Member`; the same call-site rule completes its signature (argflow records `live` at
+  direct calls on self too). An address must start a `.pdata` function or a leaf no row holds:
+  470 and 250 of the 720, on both builds.
 - What a function returns (`sdkgen/implreturns.py`, measured 2026-12-16): MSVC leaves no register
   write that nothing reads, so rax or xmm0 written and not read before `ret` is the value
   returned, and a function whose paths write neither returns nothing; a byte written into al over

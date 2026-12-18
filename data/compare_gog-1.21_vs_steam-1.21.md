@@ -26,6 +26,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Globals the bindings read, resolved alike (status, slots, size, stores, record name) | yes |
 | Script classes' None, read alike (references, each metatable's types, reads typed) | yes |
 | Member pointers and inner objects of ClassDef classes (roadmap 3.4), and the one class each holds, alike | yes |
+| Non-virtual methods Lua reaches, named and typed alike (roadmap 1.7) | yes |
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 56  |
 

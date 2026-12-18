@@ -31,6 +31,130 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_088();
     SOW_UNKNOWN_SLOT virtual void Unk_089();
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ActivateBrand(); (return type unproven)  Lua NPC:ActivateBrand; Steam 0x1a8a9a0, Gog 0x1aac0fc
+    //   void AddNodeTag(void* pNodeTag); (return type unproven)  Lua NPC:AddNodeTag; Steam 0x500084, Gog 0x22f1d4
+    //   void AddSensorSet(void* pSensorSet); (return type unproven)  Lua NPC:AddSensorSet; Steam 0x1a8a9d4, Gog 0x1aac130
+    //   void AllowMoveTowardSpawner(bool bMoveTowardSpawner); (return type unproven)  Lua NPC:AllowMoveTowardSpawner; Steam 0x1a8a9f8, Gog 0x1aac154
+    //   void AmbientAnimateSmartObject(void* pArg1); (return type unproven)  Lua NPC:AmbientAnimateSmartObject; Steam 0x1a8aa20, Gog 0x1aac17c
+    //   void AmbientAnimateSmartObjectPicker(void* pArg1); (return type unproven)  Lua NPC:AmbientAnimateSmartObjectPicker; Steam 0x1a8aa64, Gog 0x1aac1c0
+    //   void AmbientAnimateSmartObjectPickerLooping(void* pArg1, float fArg2); (return type unproven)  Lua NPC:AmbientAnimateSmartObjectPickerLooping; Steam 0x1a8aaa8, Gog 0x1aac204
+    //   void AmbientAnimateSmartObjectPickerWithTarget(void* pArg1, GameBase* pArg2); (return type unproven)  Lua NPC:AmbientAnimateSmartObjectPickerWithTarget; Steam 0x1a8ab00, Gog 0x1aac25c
+    //   void AmbientAnimateSmartObjectPickerWithTargetLooping(void* pArg1, GameBase* pArg2, float fArg3); (return type unproven)  Lua NPC:AmbientAnimateSmartObjectPickerWithTargetLooping; Steam 0x1a8ab5c, Gog 0x1aac2b8
+    //   void AmbientAnimateSmartObjectWithTarget(void* pArg1, GameBase* pArg2); (return type unproven)  Lua NPC:AmbientAnimateSmartObjectWithTarget; Steam 0x1a8abcc, Gog 0x1aac328
+    //   void AnimateClear(bool bArg1); (return type unproven)  Lua NPC:AnimateClear; Steam 0x757f50, Gog 0x79d860
+    //   void AnimateComplete(); (return type unproven)  Lua NPC:AnimateComplete; Steam 0x1a8ac28, Gog 0x1aac384
+    //   void AnimateSmartObject(void* pArg1); (return type unproven)  Lua NPC:AnimateSmartObject; Steam 0x1a8ac48, Gog 0x1aac3a4
+    //   void AnimateSmartObjectPicker(void* pArg1); (return type unproven)  Lua NPC:AnimateSmartObjectPicker; Steam 0x757d6c, Gog 0x79d67c
+    //   void AnimateSmartObjectPickerLooping(void* pArg1, float fArg2); (return type unproven)  Lua NPC:AnimateSmartObjectPickerLooping; Steam 0x1a8ac8c, Gog 0x1aac3e8
+    //   void AnimateSmartObjectPickerWithTarget(void* pArg1, GameBase* pArg2); (return type unproven)  Lua NPC:AnimateSmartObjectPickerWithTarget; Steam 0x1a8ace4, Gog 0x1aac440
+    //   void AnimateSmartObjectPickerWithTargetLooping(void* pArg1, GameBase* pArg2, float fArg3); (return type unproven)  Lua NPC:AnimateSmartObjectPickerWithTargetLooping; Steam 0x1a8ad40, Gog 0x1aac49c
+    //   void AnimateSmartObjectWithTarget(void* pArg1, GameBase* pArg2); (return type unproven)  Lua NPC:AnimateSmartObjectWithTarget; Steam 0x1a8ae68, Gog 0x1aac5c4
+    //   void ApplyMoraleModifier(void* pArg1, CCharacter* pArg2); (return type unproven)  Lua NPC:ApplyMoraleModifier; Steam 0x1a8b368, Gog 0x1aacac4
+    //   void AssignNode(AINodeAbstract* pArg1); (return type unproven)  Lua NPC:AssignNode; Steam 0x690220, Gog 0x4c9724
+    //   void BattleNode(AINodeBattle* pArg1); (return type unproven)  Lua NPC:BattleNode; Steam 0x1a8b3dc, Gog 0x1aacb38
+    //   void BattleNodeClear(); (return type unproven)  Lua NPC:BattleNodeClear; Steam 0x1a8b3f8, Gog 0x1aacb54
+    //   void CircleAlly(CCharacter* pArg1, void* pArg2); (return type unproven)  Lua NPC:CircleAlly; Steam 0x1a8b45c, Gog 0x1aacbb8
+    //   void CircleMidPoint(CCharacter* pArg1, CCharacter* pArg2, void* pArg3); (return type unproven)  Lua NPC:CircleMidPoint; Steam 0x1a8b498, Gog 0x1aacbf4
+    //   void ClearCircleAlly(); (return type unproven)  Lua NPC:ClearCircleAlly; Steam 0x1a8b5ac, Gog 0x1aacd08
+    //   void ClearCircleMidPoint(); (return type unproven)  Lua NPC:ClearCircleMidPoint; Steam 0x1a8b5e0, Gog 0x1aacd3c
+    //   void ClearCombatScriptedTarget(bool bArg1); (return type unproven)  Lua NPC:ClearCombatScriptedTarget; Steam 0x1a8b640, Gog 0x1aacd9c
+    //   void ClearDispatchConfig(); (return type unproven)  Lua NPC:ClearDispatchConfig; Steam 0x1a8b6a0, Gog 0x1aacdfc
+    //   void ClearFollow(bool bArg1); (return type unproven)  Lua NPC:ClearFollow; Steam 0x1a8b6cc, Gog 0x1aace28
+    //   void ClearGoto(); (return type unproven)  Lua NPC:ClearGoto; Steam 0x1a8b788, Gog 0x1aacee4
+    //   void ClearLeadPlayer(); (return type unproven)  Lua NPC:ClearLeadPlayer; Steam 0x1a8b7ec, Gog 0x1aacf48
+    //   void ClearOffMeshCapabilities(); (return type unproven)  Lua NPC:ClearOffMeshCapabilities; Steam 0x1a8b808, Gog 0x1aacf64
+    //   void ClearPerceptionOverride(); (return type unproven)  Lua NPC:ClearPerceptionOverride; Steam 0x1a8b838, Gog 0x1aacf94
+    //   void ClearRoute(); (return type unproven)  Lua NPC:ClearRoute; Steam 0x1b7c890, Gog 0x1b9adf8
+    //   void ClearSearch(); (return type unproven)  Lua NPC:ClearSearch; Steam 0x1a8b858, Gog 0x1aacfb4
+    //   void ClearTask(); (return type unproven)  Lua NPC:ClearTask; Steam 0x3604f8, Gog 0x41935c
+    //   void ClearThreat(); (return type unproven)  Lua NPC:ClearThreat; Steam 0x1a8b878, Gog 0x1aacfd4
+    //   void CopyAutoNodeRestrictedList(NPC* pArg1); (return type unproven)  Lua NPC:CopyAutoNodeRestrictedList; Steam 0x1a8b93c, Gog 0x1aad098
+    //   void CreateCharacterFact(CCharacter* pArg1, bool bArg2); (return type unproven)  Lua NPC:CreateCharacterFact; Steam 0x1a8b9b4, Gog 0x1aad110
+    //   void DeactivateBrand(); (return type unproven)  Lua NPC:DeactivateBrand; Steam 0x1a8ba14, Gog 0x1aad170
+    //   void Debug(); (return type unproven)  Lua NPC:Debug; Steam 0x1a8ba2c, Gog 0x1aad188
+    //   void DespawnAwayFromPlayer(const char* pszArg1); (return type unproven)  Lua NPC:DespawnAwayFromPlayer; Steam 0x1a8ba4c, Gog 0x1aad1a8
+    //   void DespawnAwayFromPlayerWhileBranded(bool bArg1); (return type unproven)  Lua NPC:DespawnAwayFromPlayerWhileBranded; Steam 0x608974, Gog 0x544124
+    //   void DespawnOffscreen(bool bArg1); (return type unproven)  Lua NPC:DespawnOffscreen; Steam 0x1a8bc08, Gog 0x1aad364
+    //   void DespawnPause(bool bArg1); (return type unproven)  Lua NPC:DespawnPause; Steam 0x1a8bc40, Gog 0x1aad39c
+    //   void FixedArcherNode(AINodeFixedArcher* pArg1); (return type unproven)  Lua NPC:FixedArcherNode; Steam 0x1a8c0e4, Gog 0x1aad840
+    //   void FixedArcherNodeClear(bool bArg1); (return type unproven)  Lua NPC:FixedArcherNodeClear; Steam 0x36056c, Gog 0x4193d0
+    //   void ForceFlee(CCharacter* pArg1); (return type unproven)  Lua NPC:ForceFlee; Steam 0x1a8c118, Gog 0x1aad874
+    //   void ForceFleeToNode(CCharacter* pArg1, AINodeFlee* pArg2); (return type unproven)  Lua NPC:ForceFleeToNode; Steam 0x1a8c170, Gog 0x1aad8cc
+    //   void* GetAlertness();  Lua NPC:GetAlertness; Steam 0x190f70, Gog 0x1fd5f0
+    //   BaseClass* GetJobBattleNode();  Lua NPC:GetJobBattleNode; Steam 0x1a8c924, Gog 0x1aae080
+    //   BaseClass* GetLeader();  Lua NPC:GetLeader; Steam 0x79fdb4, Gog 0x70bb34
+    //   bool GetMandatoryNodeTags();  Lua NPC:GetMandatoryNodeTags; Steam 0x114a480, Gog 0x1181778
+    //   void GotoNode(AINodeAbstract* pArg1, const char* pszArg2, bool bArg3); (return type unproven)  Lua NPC:GotoNode; Steam 0x690150, Gog 0x4c94c4
+    //   BaseClass* GotoNodeType(const char* pszArg1, const char* pszArg2, bool bArg3);  Lua NPC:GotoNodeType; Steam 0x1a8cd68, Gog 0x1aae4c4
+    //   bool HasAnyNodeTags();  Lua NPC:HasAnyNodeTags; Steam 0x1b8ac38, Gog 0x1ba91a0
+    //   bool HasNodeTag(void* pNodeTag);  Lua NPC:HasNodeTag; Steam 0x1a8ce40, Gog 0x1aae59c
+    //   void HidePiece(const char* pszArg1, bool bArg2); (return type unproven)  Lua NPC:HidePiece; Steam 0x1a8ce98, Gog 0x1aae5f4
+    //   bool IsDispatched();  Lua NPC:IsDispatched; Steam 0x4a1c08, Gog 0x4d85a8
+    //   bool IsFleeing();  Lua NPC:IsFleeing; Steam 0x2fc030, Gog 0x13d0f8
+    //   bool IsInfighting();  Lua NPC:IsInfighting; Steam 0x1a8d1b8, Gog 0x1aae92c
+    //   bool IsLeaderOfBand();  Lua NPC:IsLeaderOfBand; Steam 0x1a8d21c, Gog 0x1aae990
+    //   bool IsMoraleInRange(void* pMoraleInRange);  Lua NPC:IsMoraleInRange; Steam 0x1a8d294, Gog 0x1aaea08
+    //   bool IsPresetFactionMember(void* pPresetFactionMember);  Lua NPC:IsPresetFactionMember; Steam 0x19b6b78, Gog 0x19daac8
+    //   bool IsRetreating();  Lua NPC:IsRetreating; Steam 0x2f9ba0, Gog 0x13b5d0
+    //   void LeadPlayer(AINodeAbstract* pArg1, void* pArg2); (return type unproven)  Lua NPC:LeadPlayer; Steam 0x1a8d2c8, Gog 0x1aaea3c
+    //   void Menace(AINodeMenacePlace* pArg1, const char* pszArg2); (return type unproven)  Lua NPC:Menace; Steam 0x1a8d3c8, Gog 0x1aaeb60
+    //   void MenaceClear(); (return type unproven)  Lua NPC:MenaceClear; Steam 0x1a8d41c, Gog 0x1aaebb4
+    //   void MonitorCharacter(CCharacter* pArg1); (return type unproven)  Lua NPC:MonitorCharacter; Steam 0xf28d90, Gog 0xf3ed60
+    //   void MonitorCharacterClear(CCharacter* pArg1); (return type unproven)  Lua NPC:MonitorCharacterClear; Steam 0xf28dc0, Gog 0xf3ed90
+    //   void MonitorCharacterClearAll(); (return type unproven)  Lua NPC:MonitorCharacterClearAll; Steam 0x1a8d438, Gog 0x1aaebd0
+    //   void NodeAnimate(AINodeAnimate* pArg1, const char* pszArg2); (return type unproven)  Lua NPC:NodeAnimate; Steam 0x1a8d474, Gog 0x1aaec0c
+    //   void Patrol(AINodePatrol* pArg1); (return type unproven)  Lua NPC:Patrol; Steam 0x1a8d580, Gog 0x1aaed18
+    //   void PatrolClear(); (return type unproven)  Lua NPC:PatrolClear; Steam 0x3605cc, Gog 0x419430
+    //   void PatrolForced(AINodePatrol* pArg1); (return type unproven)  Lua NPC:PatrolForced; Steam 0x1a8d5a8, Gog 0x1aaed40
+    //   bool RaiseAlarm();  Lua NPC:RaiseAlarm; Steam 0x1a8d63c, Gog 0x1aaedd4
+    //   bool RaiseAlarmNode(AINodeElevateTransientAlarm* pArg1);  Lua NPC:RaiseAlarmNode; Steam 0x1a8d65c, Gog 0x1aaedf4
+    //   void RemoveAllNodeTags(); (return type unproven)  Lua NPC:RemoveAllNodeTags; Steam 0x1a8d794, Gog 0x1aaef2c
+    //   void RemoveNodeTag(void* pNodeTag); (return type unproven)  Lua NPC:RemoveNodeTag; Steam 0x7bc94c, Gog 0x7b8a1c
+    //   void ResetAlignment(); (return type unproven)  Lua NPC:ResetAlignment; Steam 0x7d722c, Gog 0x7d3c58
+    //   void Retreat(CCharacter* pArg1); (return type unproven)  Lua NPC:Retreat; Steam 0x1a8d7cc, Gog 0x1aaef64
+    //   void RetreatToNode(CCharacter* pArg1, AINodeRetreat* pArg2); (return type unproven)  Lua NPC:RetreatToNode; Steam 0x1a8d80c, Gog 0x1aaefa4
+    //   void Route(AINodeRoute* pArg1); (return type unproven)  Lua NPC:Route; Steam 0x1a8d910, Gog 0x1aaf0a8
+    //   void RouteClear(); (return type unproven)  Lua NPC:RouteClear; Steam 0x1a8d934, Gog 0x1aaf0cc
+    //   void Search(GameBase* pArg1, void* pArg2); (return type unproven)  Lua NPC:Search; Steam 0x1a8d9a4, Gog 0x1aaf13c
+    //   void SearchNear(GameBase* pArg1, GameBase* pArg2, void* pArg3); (return type unproven)  Lua NPC:SearchNear; Steam 0x1a8da74, Gog 0x1aaf20c
+    //   void SetAlertnessProfile(void* pAlertnessProfile); (return type unproven)  Lua NPC:SetAlertnessProfile; Steam 0x4ffb3c, Gog 0x2301d4
+    //   void SetAlignment(void* pAlignment); (return type unproven)  Lua NPC:SetAlignment; Steam 0x7d2ed4, Gog 0x7cfe04
+    //   void SetAmbientMovementSpeed(const char* pszAmbientMovementSpeed); (return type unproven)  Lua NPC:SetAmbientMovementSpeed; Steam 0x1a8db54, Gog 0x1aaf2ec
+    //   void SetBlockMountedBehavior(bool bBlockMountedBehavior); (return type unproven)  Lua NPC:SetBlockMountedBehavior; Steam 0x1a8dba4, Gog 0x1aaf33c
+    //   void SetCombatScriptedTarget(GameBase* pArg1, bool bArg2); (return type unproven)  Lua NPC:SetCombatScriptedTarget; Steam 0x1a8dc60, Gog 0x1aaf3f8
+    //   void SetConfinement(GameBase* pConfinement); (return type unproven)  Lua NPC:SetConfinement; Steam 0x76425c, Gog 0x75f560
+    //   void SetDispatchedOnBrandActivation(bool bDispatchedOnBrandActivation); (return type unproven)  Lua NPC:SetDispatchedOnBrandActivation; Steam 0x1a8dce0, Gog 0x1aaf478
+    //   void SetFollowLeader(CCharacter* pArg1, void* pArg2); (return type unproven)  Lua NPC:SetFollowLeader; Steam 0x1a8dd04, Gog 0x1aaf49c
+    //   void SetInvestigateDeadBodies(bool bInvestigateDeadBodies); (return type unproven)  Lua NPC:SetInvestigateDeadBodies; Steam 0x1a8dd90, Gog 0x1aaf528
+    //   void SetMandatoryNodeTags(bool bMandatoryNodeTags); (return type unproven)  Lua NPC:SetMandatoryNodeTags; Steam 0x1a8ddb4, Gog 0x1aaf54c
+    //   void SetMorale(void* pMorale); (return type unproven)  Lua NPC:SetMorale; Steam 0x1a8ddd0, Gog 0x1aaf568
+    //   void SetNeverSimulate(bool bNeverSimulate); (return type unproven)  Lua NPC:SetNeverSimulate; Steam 0x1a8de04, Gog 0x1aaf59c
+    //   void SetOffMeshCapabilities(void* pOffMeshCapabilities); (return type unproven)  Lua NPC:SetOffMeshCapabilities; Steam 0x4fef5c, Gog 0x720c58
+    //   void SetPerceptionOverride(void* pPerceptionOverride); (return type unproven)  Lua NPC:SetPerceptionOverride; Steam 0x1a8de20, Gog 0x1aaf5b8
+    //   void SetPursuitConstraint(void* pPursuitConstraint); (return type unproven)  Lua NPC:SetPursuitConstraint; Steam 0x1a8de44, Gog 0x1aaf5dc
+    //   void SetQuestAssociation(void* pQuestAssociation); (return type unproven)  Lua NPC:SetQuestAssociation; Steam 0x1a8de74, Gog 0x1aaf60c
+    //   void SetRouteSuspension(bool bRouteSuspension); (return type unproven)  Lua NPC:SetRouteSuspension; Steam 0x1a8de98, Gog 0x1aaf630
+    //   void SetSenses(bool bSenses); (return type unproven)  Lua NPC:SetSenses; Steam 0x35d6d4, Gog 0x416310
+    //   void TalkAdvance(); (return type unproven)  Lua NPC:TalkAdvance; Steam 0x1a8df78, Gog 0x1aaf710
+    //   void TalkClear(); (return type unproven)  Lua NPC:TalkClear; Steam 0x1a8df98, Gog 0x1aaf730
+    //   void TalkLinkPause(); (return type unproven)  Lua NPC:TalkLinkPause; Steam 0x1a8dfb8, Gog 0x1aaf750
+    //   void TalkLinkResume(); (return type unproven)  Lua NPC:TalkLinkResume; Steam 0x1a8dfd8, Gog 0x1aaf770
+    //   void TalkPause(); (return type unproven)  Lua NPC:TalkPause; Steam 0x1a8dff8, Gog 0x1aaf790
+    //   void TalkResume(); (return type unproven)  Lua NPC:TalkResume; Steam 0x1a8e018, Gog 0x1aaf7b0
+    //   void TalkToPlayer(void* pArg1); (return type unproven)  Lua NPC:TalkToPlayer; Steam 0x1a8e038, Gog 0x1aaf7d0
+    //   void TrackAimAt(GameBase* pArg1, const char* pszArg2); (return type unproven)  Lua NPC:TrackAimAt; Steam 0x1a8e0c0, Gog 0x1aaf858
+    //   void TrackAimAtCamera(); (return type unproven)  Lua NPC:TrackAimAtCamera; Steam 0x1a8e100, Gog 0x1aaf898
+    //   void TrackLookAt(GameBase* pArg1, const char* pszArg2); (return type unproven)  Lua NPC:TrackLookAt; Steam 0x1a8e14c, Gog 0x1aaf8e4
+    //   void TrackLookAtCamera(); (return type unproven)  Lua NPC:TrackLookAtCamera; Steam 0x1a8e18c, Gog 0x1aaf924
+    //   void TrackNone(bool bArg1); (return type unproven)  Lua NPC:TrackNone; Steam 0x1a8e1d8, Gog 0x1aaf970
+    //   void TrackRelaxedAimAt(GameBase* pArg1, const char* pszArg2); (return type unproven)  Lua NPC:TrackRelaxedAimAt; Steam 0x1a8e204, Gog 0x1aaf99c
+    //   void TrackRelaxedAimAtCamera(); (return type unproven)  Lua NPC:TrackRelaxedAimAtCamera; Steam 0x1a8e244, Gog 0x1aaf9dc
+    //   void TrackSuspend(bool bArg1); (return type unproven)  Lua NPC:TrackSuspend; Steam 0x1a8e28c, Gog 0x1aafa24
+    //   void UseRigidBodyWeightSet(bool bArg1); (return type unproven)  Lua NPC:UseRigidBodyWeightSet; Steam 0x1a8e59c, Gog 0x1aafd34
+
     // +0x2C78 r:i64: Lua NPC:TeleportToNode
     // +0x2CE0 ptr/r:i64: Lua NPC:ClearCombatScriptedTarget, NPC:ClearRoute, NPC:MonitorCharacter, NPC:MonitorCharacterClear (+6 more)
     // +0x2CE8 ptr/r:i64: Lua NPC:ActivateBrand, NPC:AllowNodeSelection, NPC:AmbientAnimateSmartObject, NPC:AmbientAnimateSmartObjectPicker (+76 more)

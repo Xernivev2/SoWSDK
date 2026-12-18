@@ -53,6 +53,14 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_040();
     SOW_UNKNOWN_SLOT virtual void Unk_041();
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   BaseClass* GetActivator();  Lua AINodeAbstract:GetActivator; Steam 0x1ad0c00, Gog 0x1af01c0
+    //   bool GetEnabled();  Lua AINodeAbstract:GetEnabled; Steam 0x114a4a4, Gog 0x118179c
+    //   BaseClass* GetNodeSet();  Lua AINodeAbstract:GetNodeSet; Steam 0x160318, Gog 0x4202b0
+    //   bool IsUsable(NPC* pUsable);  Lua AINodeAbstract:IsUsable; Steam 0x1ad0dd0, Gog 0x1af0390
+
     uint8 _pad_0120[0x4C];
     uint8 m_bEnabled;                            // +0x16C  derived
     //     Lua AINodeAbstract:GetEnabled: this field is the method's only effect on self (through the leaf method 0x114a4a4).

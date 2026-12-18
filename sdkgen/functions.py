@@ -1,0 +1,215 @@
+# SPDX-License-Identifier: MIT
+"""The non-virtual methods Lua reaches (roadmap 1.7): each implementation a handler reaches by a
+direct call, named after the method and typed as item 1.5 types the virtual ones.
+
+RULE: a handler with a proven self (its cast's class) whose direct calls on self (argflow's flows
+with self in rcx) all go to one function F, which receives every Lua argument the method takes
+besides self, and whose Lua results, if it has any, include F's result (arguments.json's returns:
+F's result pushed), names F `Class::Member`: the cast's class and the method's name. A function two
+names reach, and a name two functions take, stay unnamed and are reported (`refused`).
+
+SIGNATURE: the parameters are the Lua arguments at the positions the call passes them (rcx is
+this), with the C types their fetches give (signatures._param_type). The list is complete by item
+1.5's rule: a call follows the standard ABI, so a register or stack slot carries a parameter only
+if the call site wrote it since the last call that changes it (argflow's `live`, which a handler,
+whose one parameter is the Lua state, starts with every location in); each such location other
+than an argument must be one F's own code does not read (af.param_reads), and F's code matters only
+then; one it reads is a parameter of the C type F's own code uses it as (1.5's rule for an
+implementation: a width that type takes, and 0 or 1 for a bool's constant). The return type is the C type the handler's use of F's result proves (item 1.4), or void
+when nothing uses F's result and F's own code returns nothing (implreturns). Statuses as
+signatures.py's: proven; result (the parameters are proven, the return type is not); unproven,
+with the reasons.
+"""
+
+from __future__ import annotations
+
+import collections
+from typing import Callable, Dict, List, Optional, Tuple
+
+from capstone.x86 import X86_OP_IMM, X86_OP_REG
+
+from .signatures import UNSIGNED, WIDTHS, _param_type, param_names, prefix
+from .vtables import _norm, mnemonic
+
+POSITION = {"rdx": 2, "xmm1": 2, "r8": 3, "xmm2": 3, "r9": 4, "xmm3": 4}   # rcx (and xmm0) is this
+LEAF_BLOCKS = 64                       # blocks a leaf's code is read in at most (the 250 have 1 to 6)
+
+
+def starts_function(rva: int, function_of: Callable[[int], Optional[tuple]], block: Callable[[int], list],
+                    base: int) -> Optional[str]:
+    """None when a function starts at rva (item 2.1's check), else why not. A function starts where
+    a .pdata row's primary entry begins (`function_of`: the row holding an address, its chained
+    parts followed back), or, where no row holds the address, a leaf does: code that calls nothing
+    and moves no stack needs no unwind data (a jump into a row's code is a tail jump, not its own)."""
+    fo = function_of(rva)
+    if fo is not None:
+        return None if fo[0] == rva else f"it lies inside the function at {fo[0]:#x}"
+    seen, work = set(), [rva]
+    while work:
+        p = work.pop()
+        if p in seen:
+            continue
+        if len(seen) >= LEAF_BLOCKS:
+            return f"no .pdata row holds it, and its code runs past {LEAF_BLOCKS} blocks"
+        seen.add(p)
+        for insn in block(p) or []:
+            m, ops = mnemonic(insn), insn.operands
+            at = insn.address - base
+            if m == "call":
+                return f"no .pdata row holds it, yet it calls ({at:#x})"
+            if m in ("push", "pop") or (m in ("sub", "add") and ops and ops[0].type == X86_OP_REG
+                                        and _norm(insn.reg_name(ops[0].reg)) == "rsp"):
+                return f"no .pdata row holds it, yet it moves the stack ({at:#x})"
+            if m.startswith("j"):
+                if ops and ops[0].type == X86_OP_IMM and function_of(ops[0].imm - base) is None:
+                    work.append(ops[0].imm - base)      # its own code
+                if m != "jmp":
+                    work.append(at + insn.size)
+                break
+            if m in ("ret", "int3", "ud2"):
+                break
+    return None
+
+
+def proposal(r: Dict, self_class: Optional[str]) -> Tuple[Optional[Dict], Optional[str]]:
+    """The function a handler row names, or why it names none (None: not this rule's case)."""
+    name = f"{r['class']}:{r['member']}"
+    if not self_class:
+        return None, None                                # a static function (item 1.7's next rule)
+    direct = [f for f in r["flows"] if f["target"]["kind"] == "call" and f.get("rcx") == "self"]
+    fns = {f["target"]["function"] for f in direct}
+    if not fns:
+        return None, None                                # inlined: no function to name
+    if len(fns) > 1:
+        return None, f"{name}: it calls {len(fns)} functions on self"
+    fn = fns.pop()
+    args = {int(k) for k, v in r["args"].items() if v["status"] != "self"}
+    passed: Dict[int, List[Dict]] = collections.defaultdict(list)
+    live: List[Dict] = []                                # what else the call sites leave written
+    for f in direct:
+        for p in f["params"]:
+            passed[p["arg"]].append(p)
+        live += [x for x in f.get("live", []) if x not in live]
+    if not args <= set(passed):
+        return None, f"{name}: Lua argument {', '.join(map(str, sorted(args - set(passed))))} goes elsewhere"
+    rets = [x for x in r.get("returns", []) if x["call"] == {"kind": "call", "function": fn}]
+    if r["lua_results"] and not any("pushed" in u for x in rets for u in x.get("uses", [])):
+        return None, f"{name}: no result of it is pushed"
+    return {"function": fn, "class": self_class, "method": r["member"], "binding": name,
+            "params": dict(passed), "live": live, "rets": rets}, None
+
+
+def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optional[Dict[str, str]] = None) -> Dict:
+    """The signature of a proposal's function: `reads` what its code may read of its parameters
+    (af.param_reads, None when it cannot be read), `own` what its code returns (implreturns),
+    `uses` the C type its own code uses each parameter register as (callsites.param_uses, 1.4's
+    rules: a register it only hands on is not listed)."""
+    uses = uses or {}
+    reasons: List[str] = []
+    proofs: List[str] = []
+    by_pos: Dict[int, set] = collections.defaultdict(set)
+    extra: set = set()                                  # positions no Lua argument fills
+    for ps in p["params"].values():
+        for q in ps:
+            t, why = _param_type(q)
+            if why:
+                reasons.append(why)
+            by_pos[q["position"]].add(t or UNSIGNED.get(q.get("width"), "uint64"))
+    for x in p.get("live", []):                         # written by the call site, not an argument
+        where = x["position"] if x["via"].startswith("[") else x["via"]   # a stack slot by its number
+        if reads is not None and where not in reads:
+            continue                                    # its code does not read it: no parameter
+        v = x["value"] or {}
+        what = f"the constant {v.get('value')}" if v.get("from") == "constant" else f"a value ({v.get('from')})"
+        t = typed_as(uses.get(x["via"]), x) if reads is not None else None
+        extra.add(x["position"])
+        if t is not None:                               # a parameter its code types (1.5's rule)
+            by_pos[x["position"]].add(t)
+            proofs.append(f"parameter {x['position'] - 1} ({x['via']}, {what}): its code uses it as {t}")
+            continue
+        reasons.append(f"the call also passes {what} in {x['via']}, which "
+                       + ("its code, which cannot be read whole, may read" if reads is None else "its code reads"))
+        by_pos[x["position"]].add(UNSIGNED.get(x["width"], "uint64"))
+    positions = sorted(by_pos)
+    if positions != list(range(2, len(positions) + 2)):
+        reasons.append("the parameters it is passed leave a position out")
+    if any(len(v) > 1 for v in by_pos.values()):
+        reasons.append("its call sites pass different types")
+    types = [sorted(by_pos[pos])[0] for pos in positions]
+    ctypes = {x.get("c_type") for x in p["rets"]}
+    ret, ret_proof = None, None
+    if p["rets"]:
+        if len(ctypes) == 1 and None not in ctypes:
+            ret, ret_proof = next(iter(ctypes)), "its use by the Lua method"
+    elif own is not None and own.get("kind") == "void":
+        ret, ret_proof = "void", "its code returns nothing"
+    status = "unproven" if reasons else "result" if ret is None else "proven"
+    if status == "result":
+        reasons.append("its result is used, but no use proves its type" if p["rets"]
+                       else "nothing uses its result, and its code may return one")
+    # a method's subject names its one parameter only when that is its Lua argument (SetSolid's
+    # bSolid); a value the handler passes on its own (ClearFollow's flag) is an Arg
+    names = [f"{prefix(t)}Arg{i + 1}" for i, t in enumerate(types)] if extra else param_names(p["method"], types)
+    return {"ret": ret, "params": list(zip(types, names)), "status": status,
+            "reasons": reasons, "ret_proof": ret_proof, "proofs": proofs}
+
+
+def typed_as(t: Optional[str], x: Dict) -> Optional[str]:
+    """The C type a location the call site leaves written is passed as: what the function's own
+    code uses it as, when the call passes it at a width that type takes; for a bool, a constant
+    passed must be 0 or 1 (signatures.read_as's rule for one implementation)."""
+    if t is None:
+        return None
+    want = (8,) if t.endswith("*") else WIDTHS.get(t)
+    if want is None or x["width"] not in want:
+        return None
+    v = x["value"] or {}
+    if t == "bool" and v.get("from") == "constant" and v.get("value") not in (0, 1):
+        return None
+    return t
+
+
+def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
+                   reads: Callable[[int], Optional[List]], own: Callable[[int], Optional[Dict]],
+                   uses: Optional[Callable[[int], Dict[str, str]]] = None,
+                   start: Optional[Callable[[int], Optional[str]]] = None) -> Dict:
+    """{"functions": [...], "refused": [...]}: every function the rule names, with its signature,
+    and every handler or name it does not take, with why."""
+    props, refused = [], []
+    for r in rows:
+        p, why = proposal(r, selfs.get(f"{r['class']}:{r['member']}"))
+        if p:
+            props.append(p)
+        elif why:
+            refused.append(why)
+    by_fn: Dict[str, List[Dict]] = collections.defaultdict(list)
+    for p in props:
+        by_fn[p["function"]].append(p)
+    by_name: Dict[Tuple[str, str], set] = collections.defaultdict(set)
+    for fn, ps in by_fn.items():
+        for p in ps:
+            by_name[(p["class"], p["method"])].add(fn)
+    out = []
+    for fn, ps in sorted(by_fn.items(), key=lambda kv: int(kv[0], 16)):
+        names = sorted({(p["class"], p["method"]) for p in ps})
+        if len(names) > 1:
+            refused.append(f"{fn}: {len(names)} methods name it ({', '.join(f'{c}::{m}' for c, m in names)})")
+            continue
+        cls, method = names[0]
+        if len(by_name[(cls, method)]) > 1:
+            refused.append(f"{cls}::{method}: {len(by_name[(cls, method)])} functions take the name")
+            continue
+        at = int(fn, 16)
+        why = start(at) if start else None
+        if why:
+            refused.append(f"{fn}: {why}")
+            continue
+        mine = uses(at) if uses and any(p["live"] for p in ps) else {}
+        sig = signature(ps[0], reads(at), own(at), mine)
+        if len(ps) > 1:                                  # every naming method passes the same
+            others = [signature(p, reads(at), own(at), mine) for p in ps[1:]]
+            if any((o["params"], o["ret"]) != (sig["params"], sig["ret"]) for o in others):
+                sig["status"], sig["reasons"] = "unproven", sig["reasons"] + ["its methods pass different parameters"]
+        out.append({"name": f"{cls}::{method}", "class": cls, "method": method, "function": fn, **sig,
+                    "evidence": sorted(p["binding"] for p in ps)})
+    return {"functions": sorted(out, key=lambda x: x["name"]), "refused": sorted(refused)}

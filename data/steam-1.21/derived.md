@@ -131,6 +131,158 @@ None yet: names come in with their proof.
 | WorldModel | 0x23 | `bool AttachObject(GameBase* pObject)` | proven | result: its uses | - |
 | WorldModel | 0x24 | `void DetachObject(GameBase* pObject)` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
 
+## Non-virtual methods Lua reaches (720: 210 proven, 505 with proven parameters and an unproven return type, 5 unproven)
+
+Each class's header lists its own, with the Lua method that proves each and its address on each build (roadmap 1.7). Reasons, by how many functions give each:
+
+- 505: nothing uses its result, and its code may return one
+- 4: argument 3 (int32) is passed 1 bytes wide
+- 3: argument 2 (int32) is passed 1 bytes wide
+- 1: argument 4 (int32) is passed 1 bytes wide
+
+Handlers that name no function, and names refused (140):
+
+- AINavMeshObstacle:Cast: Lua argument 1 goes elsewhere
+- AINodeAbstract:Cast: Lua argument 1 goes elsewhere
+- AINodeAnimate:Cast: Lua argument 1 goes elsewhere
+- AINodeAnimatedAttack:Cast: Lua argument 1 goes elsewhere
+- AINodeAttackFixedTarget:Cast: Lua argument 1 goes elsewhere
+- AINodeAttackFixedTarget:GetTargets: no result of it is pushed
+- AINodeAttract:Cast: Lua argument 1 goes elsewhere
+- AINodeAttract:GetApproachers: no result of it is pushed
+- AINodeAttract:GetUsers: no result of it is pushed
+- AINodeBattle:Cast: Lua argument 1 goes elsewhere
+- AINodeBattle:GetUsers: no result of it is pushed
+- AINodeConfinement:Cast: Lua argument 1 goes elsewhere
+- AINodeElevateTransientAlarm:Cast: Lua argument 1 goes elsewhere
+- AINodeFixedArcher:Cast: Lua argument 1 goes elsewhere
+- AINodeFlee:Cast: Lua argument 1 goes elsewhere
+- AINodeGoto:Cast: Lua argument 1 goes elsewhere
+- AINodePatrol:Cast: Lua argument 1 goes elsewhere
+- AINodeRangedAttack:Cast: Lua argument 1 goes elsewhere
+- AINodeRetreat:Cast: Lua argument 1 goes elsewhere
+- AINodeRoute:Cast: Lua argument 1 goes elsewhere
+- AINodeSet:Cast: Lua argument 1 goes elsewhere
+- AINodeSet:GetNodes: no result of it is pushed
+- AISpawnCloset:Cast: Lua argument 1 goes elsewhere
+- AISpawnVolume:Cast: Lua argument 1 goes elsewhere
+- AISpawnerAmbientBase:Cast: Lua argument 1 goes elsewhere
+- AISpawnerAmbientBodyGuard:Cast: Lua argument 1 goes elsewhere
+- AISpawnerAmbientGangMember:Cast: Lua argument 1 goes elsewhere
+- AISpawnerAmbientGangSimEvent:Cast: Lua argument 1 goes elsewhere
+- AISpawnerAmbientLocation:Cast: Lua argument 1 goes elsewhere
+- AISpawnerAmbientQuestJob:Cast: Lua argument 1 goes elsewhere
+- AISpawnerAmbientQuestJobNormal:Cast: Lua argument 1 goes elsewhere
+- AISpawnerAmbientSet:Cast: Lua argument 1 goes elsewhere
+- AISpawnerAmbientSet:GetAISpawned: no result of it is pushed
+- AISpawnerAmbientSet:GetSpawnerList: no result of it is pushed
+- AISpawnerVignetteSet:Cast: Lua argument 1 goes elsewhere
+- AISpawnerVignetteSet:GatherAI: no result of it is pushed
+- AIStimulusEmitterEvent:Cast: Lua argument 1 goes elsewhere
+- AIStimulusEmitterPersistent:Cast: Lua argument 1 goes elsewhere
+- AlarmAreaListener:Cast: Lua argument 1 goes elsewhere
+- AreaListener:Cast: Lua argument 1 goes elsewhere
+- ArenaCameraDirector:Cast: Lua argument 1 goes elsewhere
+- AtmosphereController:Cast: Lua argument 1 goes elsewhere
+- AtmosphereVolume:Cast: Lua argument 1 goes elsewhere
+- AvianMarker:Cast: Lua argument 1 goes elsewhere
+- CCharacter:AddInventoryItem: Lua argument 3 goes elsewhere
+- CCharacter:Cast: Lua argument 1 goes elsewhere
+- CCharacter:GetAIWithinDistance: Lua argument 4 goes elsewhere
+- CCharacter:SetWeaponModeActive: Lua argument 3 goes elsewhere
+- CCharacter:StartScriptedInterrogation: Lua argument 3 goes elsewhere
+- CClientCinematicModel:Cast: Lua argument 1 goes elsewhere
+- CClientKeyframer:Cast: Lua argument 1 goes elsewhere
+- CPlayerObj:Cast: Lua argument 1 goes elsewhere
+- CPlayerObj:StartPresentation: Lua argument 4 goes elsewhere
+- Camera:Cast: Lua argument 1 goes elsewhere
+- CameraPoint:Cast: Lua argument 1 goes elsewhere
+- CharacterProp:Cast: Lua argument 1 goes elsewhere
+- CinemaPlayer:Cast: Lua argument 1 goes elsewhere
+- CombatExplosion:Cast: Lua argument 1 goes elsewhere
+- CombatListener:Cast: Lua argument 1 goes elsewhere
+- CombatProjectileEmitter:Cast: Lua argument 1 goes elsewhere
+- CombatProp:Cast: Lua argument 1 goes elsewhere
+- CombatTrapPlacement:Cast: Lua argument 1 goes elsewhere
+- CombatTrapWorld:Cast: Lua argument 1 goes elsewhere
+- ConstraintBase:Cast: Lua argument 1 goes elsewhere
+- DOGTagOverrideVolume:Cast: Lua argument 1 goes elsewhere
+- DOGTagOverrideVolume:GetDOGs: no result of it is pushed
+- DOGTagOverrideVolume:GetDOGsWithTag: no result of it is pushed
+- DynamicObjectGroup:Cast: Lua argument 1 goes elsewhere
+- DynamicObjectGroupBrush:Cast: Lua argument 1 goes elsewhere
+- DynamicOffMeshLink:Cast: Lua argument 1 goes elsewhere
+- EventCounter:Cast: Lua argument 1 goes elsewhere
+- Faction:SetPlayerBodyguard: Lua argument 1, 3 goes elsewhere
+- FactionMemberProp:Cast: Lua argument 1 goes elsewhere
+- FireProp:Cast: Lua argument 1 goes elsewhere
+- FireVolume:Cast: Lua argument 1 goes elsewhere
+- GameBase:Cast: Lua argument 1 goes elsewhere
+- GameStartPoint:Cast: Lua argument 1 goes elsewhere
+- Group:Cast: Lua argument 1 goes elsewhere
+- Group:GetFilteredGroup: no result of it is pushed
+- Group:GetFilteredObjectsWithTag: no result of it is pushed
+- Group:GetGroup: no result of it is pushed
+- Group:GetObjectsWithTag: no result of it is pushed
+- InventoryItemUI:Cast: Lua argument 1 goes elsewhere
+- KeyFramer:Cast: Lua argument 1 goes elsewhere
+- LightBase:Cast: Lua argument 1 goes elsewhere
+- LightController:Cast: Lua argument 1 goes elsewhere
+- LightCube:Cast: Lua argument 1 goes elsewhere
+- LightDirectional:Cast: Lua argument 1 goes elsewhere
+- LightSpot:Cast: Lua argument 1 goes elsewhere
+- LightStaticVolume:Cast: Lua argument 1 goes elsewhere
+- LookAtTrigger:Cast: Lua argument 1 goes elsewhere
+- MapCanvas:Cast: Lua argument 1 goes elsewhere
+- MapMarker:Cast: Lua argument 1 goes elsewhere
+- MapPath:Cast: Lua argument 1 goes elsewhere
+- MobController:Cast: Lua argument 1 goes elsewhere
+- NPC:Cast: Lua argument 1 goes elsewhere
+- NPC:GetFollowers: no result of it is pushed
+- NPC:TeleportToNode: Lua argument 3 goes elsewhere
+- NavMarker:Cast: Lua argument 1 goes elsewhere
+- PhysicsImpulseDirectional:Cast: Lua argument 1 goes elsewhere
+- PhysicsImpulseRadial:Cast: Lua argument 1 goes elsewhere
+- PhysicsTestCollect:Cast: Lua argument 1 goes elsewhere
+- PhysicsTestRay:Cast: Lua argument 1 goes elsewhere
+- Prop:Cast: Lua argument 1 goes elsewhere
+- Quest:Cast: Lua argument 1 goes elsewhere
+- QuestRelay:Cast: Lua argument 1 goes elsewhere
+- QuestSystem:StartAmbientQuest: Lua argument 1 goes elsewhere
+- QuestTrigger:Cast: Lua argument 1 goes elsewhere
+- ResurrectionPoint:Cast: Lua argument 1 goes elsewhere
+- ResurrectionTower:Cast: Lua argument 1 goes elsewhere
+- ScaleAlpha:Cast: Lua argument 1 goes elsewhere
+- ScenarioOverrideVolume:Cast: Lua argument 1 goes elsewhere
+- ScenarioOverrideVolume:GetSets: no result of it is pushed
+- ScenarioOverrideVolume:GetSetsFromCategory: no result of it is pushed
+- ScriptRelay:Cast: Lua argument 1 goes elsewhere
+- ScriptRelay:Trigger: Lua argument 2 goes elsewhere
+- ScriptTimer:Cast: Lua argument 1 goes elsewhere
+- SeeingStone:Cast: Lua argument 1 goes elsewhere
+- ShadowVolume:Cast: Lua argument 1 goes elsewhere
+- SnowVolume:Cast: Lua argument 1 goes elsewhere
+- Sound:Cast: Lua argument 1 goes elsewhere
+- SpecialFX:Cast: Lua argument 1 goes elsewhere
+- SpecialFXSeq:Cast: Lua argument 1 goes elsewhere
+- SpiderHabitatMarker:Cast: Lua argument 1 goes elsewhere
+- StreamingStamp:Cast: Lua argument 1 goes elsewhere
+- System:FortDefenseEliminateFactionMember: Lua argument 1 goes elsewhere
+- System:SetCinematicReference: Lua argument 1, 2 goes elsewhere
+- TeleportPoint:Cast: Lua argument 1 goes elsewhere
+- TriggerSpatialBase:Cast: Lua argument 1 goes elsewhere
+- TriggerSpatialDims:Cast: Lua argument 1 goes elsewhere
+- TriggerSpatialShape:Cast: Lua argument 1 goes elsewhere
+- VolumeController:Cast: Lua argument 1 goes elsewhere
+- WorldActiveTag:Cast: Lua argument 1 goes elsewhere
+- WorldCameraController:Cast: Lua argument 1 goes elsewhere
+- WorldFocusPuzzle:Cast: Lua argument 1 goes elsewhere
+- WorldModel:Cast: Lua argument 1 goes elsewhere
+- WorldModelBase:Cast: Lua argument 1 goes elsewhere
+- WorldNote:Cast: Lua argument 1 goes elsewhere
+- WorldPerspectivePuzzle:Cast: Lua argument 1 goes elsewhere
+- WorldPuzzleDoor:Cast: Lua argument 1 goes elsewhere
+
 ## Abstract classes' table floors (6)
 
 - AINodeAbstract: at least 66 slots

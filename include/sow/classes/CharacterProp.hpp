@@ -21,6 +21,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ClearNodeTracking(); (return type unproven)  Lua CharacterProp:ClearNodeTracking; Steam 0x1a4ad80, Gog 0x1a6c764
+    //   void SetNodeTrackingCamera(void* pNodeTrackingCamera); (return type unproven)  Lua CharacterProp:SetNodeTrackingCamera; Steam 0x1a4b03c, Gog 0x1a6ca20
+    //   void SetNodeTrackingTarget(void* pArg1, GameBase* pArg2, const char* pszArg3); (return type unproven)  Lua CharacterProp:SetNodeTrackingTarget; Steam 0x1a4b07c, Gog 0x1a6ca60
+
     uint8 _pad_03D8[0x130];
 };
 static_assert(sizeof(CharacterProp) == 0x508, "CharacterProp size");

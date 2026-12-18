@@ -21,6 +21,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetRelativeObject(GameBase* pRelativeObject); (return type unproven)  Lua TeleportPoint:SetRelativeObject; Steam 0x1a43cd4, Gog 0x1a656ec
+
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of TeleportPoint store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     uint8 _pad_0128[0x20];

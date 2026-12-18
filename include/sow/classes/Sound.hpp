@@ -20,6 +20,11 @@ public:
     // overrides: Sound's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SendAudioHookKey(void* pArg1); (return type unproven)  Lua Sound:SendAudioHookKey; Steam 0x116d7c4, Gog 0x11a4a54
+
     uint8 _pad_0120[0x58];
     uint8 m_nOn;                                 // +0x178  derived
     //     Lua Sound:SetOn: this field is the method's only effect on self.

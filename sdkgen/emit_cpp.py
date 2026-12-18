@@ -192,7 +192,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                  overridden: Optional[List[Tuple[int, str, Optional[Dict], Optional[Dict]]]] = None,
                  destructor: Optional[str] = None, undecided: Optional[List[int]] = None,
                  between: Optional[List[str]] = None, unlisted: Optional[List[str]] = None,
-                 notes: Optional[Dict[int, Dict]] = None) -> str:
+                 notes: Optional[Dict[int, Dict]] = None, functions: Optional[List[Dict]] = None) -> str:
     """`overridden`: (slot, declaring class, its name, its signature) of each slot the class's table
     overrides (inheritance.py); `destructor`: "root", "own" or "unproven" when slot 0 is the line's
     destructor, None otherwise; `undecided`: the slots above it no table decides, for the abstract
@@ -200,6 +200,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     forward as LEAD or GUESS (facts/slots.json), written as comments."""
     sigs = sigs or {}
     notes = notes or {}
+    functions = functions or []
     overridden = overridden or []
     undecided = undecided or []
     between = between or []
@@ -290,6 +291,18 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                 lines.append(f"    {slot_decl(i, None, None)}{tail}")
         lines.append("")
 
+    if functions:
+        lines += _comment_block([
+            "non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;",
+            "a call goes through the running build's address of it, which the address library (roadmap 2) will",
+            "give, so they are not declared yet:"])
+        for f in functions:
+            params = ", ".join(f"{t} {n}" for t, n in f["params"])
+            mark = {"proven": "", "result": " (return type unproven)"}.get(f["status"], " (unproven)")
+            lines.append(f"    //   {f['ret'] or 'void'} {f['method']}({params});{mark}  Lua {_users(f['evidence'])}; "
+                         + ", ".join(f"{b} {a}" for b, a in f["at"]))
+        lines.append("")
+
     # a root that declares a virtual has the table pointer at +0
     start = parent["size"] if parent else (8 if len(declared_slots) else 0)
     cursor = start
@@ -373,12 +386,14 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          slot_users: Optional[Dict[Tuple[str, int], List[str]]] = None,
          field_ev: Optional[Dict[str, Dict[int, Dict]]] = None,
          sigs: Optional[Dict[Tuple[str, int], Dict]] = None,
-         slot_notes: Optional[Dict[Tuple[str, int], Dict]] = None) -> Dict[str, int]:
+         slot_notes: Optional[Dict[Tuple[str, int], Dict]] = None,
+         functions: Optional[Dict[str, List[Dict]]] = None) -> Dict[str, int]:
     """Write core.hpp, one header per class and the umbrella sow.hpp. `slot_names` holds the names
     bindings prove and those people confirmed (with a "status"); `slot_notes` the LEAD and GUESS
     names, written as comments."""
     slot_names = slot_names or {}
     slot_notes = slot_notes or {}
+    functions = functions or {}
     slot_users = slot_users or {}
     field_ev = field_ev or {}
     sigs = sigs or {}
@@ -423,7 +438,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
            class_header(c, parent, plan[n], totals.get(n), members.get(n, []),
                         vnames, vusers, field_ev.get(n, {}), mine, listed, dtor, undecided,
                         between if undecided else [], c.get("unlisted_bases") or [],
-                        {s: v for (cls, s), v in slot_notes.items() if cls == n}))
+                        {s: v for (cls, s), v in slot_notes.items() if cls == n}, functions.get(n)))
     umbrella = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
                 '#include "sow/core.hpp"']
     umbrella += [f'#include "sow/classes/{n}.hpp"' for n in sorted(classes)]
@@ -434,6 +449,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "virtuals_named": sum(1 for (c, s) in slot_names if s in plan.get(c, range(0))),
             "virtuals_confirmed": sum(1 for (c, s), v in slot_names.items()
                                       if v.get("status") and s in plan.get(c, range(0))),
+            "functions_listed": sum(len(v) for v in functions.values()),
             "destructors": sum(1 for n in topo if _root(classes, n) in dtor_line),
             "overrides": n_overrides,
             "undecided": n_undecided,

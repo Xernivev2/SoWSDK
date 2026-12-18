@@ -22,6 +22,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool AreHintsAllowed();  Lua WorldCameraController:AreHintsAllowed; Steam 0x1a2bf24, Gog 0x1a4db00
+    //   bool IsEnabled();  Lua WorldCameraController:IsEnabled; Steam 0x1a2cd10, Gog 0x1a4e8ec
+    //   void SetAllowHints(bool bAllowHints); (return type unproven)  Lua WorldCameraController:SetAllowHints; Steam 0x1a2d688, Gog 0x1a4f264
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua WorldCameraController:SetEnabled; Steam 0x1a2d6a4, Gog 0x1a4f280
+
     // +0x120 ptr/r:i64: Lua WorldCameraController:SetAllowHints, WorldCameraController:SetEnabled
     uint8 _pad_0120[0x18];
     uint8 m_bIsEnabled;                          // +0x138  derived

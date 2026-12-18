@@ -23,6 +23,24 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ClearTargetObject(); (return type unproven)  Lua KeyFramer:ClearTargetObject; Steam 0x1a5d0a8, Gog 0x1a7ea8c
+    //   bool GetEnabled();  Lua KeyFramer:GetEnabled; Steam 0x1a5d3cc, Gog 0x1a7edb0
+    //   bool GetForward();  Lua KeyFramer:GetForward; Steam 0x1a5d3d8, Gog 0x1a7edbc
+    //   bool GetPause();  Lua KeyFramer:GetPause; Steam 0x1a5d55c, Gog 0x1a7ef40
+    //   float GetTotalTime();  Lua KeyFramer:GetTotalTime; Steam 0x1a5d5e0, Gog 0x1a7efc4
+    //   void GotoKey(const char* pszArg1); (return type unproven)  Lua KeyFramer:GotoKey; Steam 0x1a5d5ec, Gog 0x1a7efd0
+    //   void GotoLabel(const char* pszArg1); (return type unproven)  Lua KeyFramer:GotoLabel; Steam 0x762964, Gog 0x75e6f4
+    //   void MoveTo(const char* pszArg1); (return type unproven)  Lua KeyFramer:MoveTo; Steam 0x1a5d5f8, Gog 0x1a7efdc
+    //   void MoveToLabel(const char* pszArg1); (return type unproven)  Lua KeyFramer:MoveToLabel; Steam 0x116e298, Gog 0x11a5758
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua KeyFramer:SetEnabled; Steam 0x7626d4, Gog 0x75e464
+    //   void SetForward(bool bForward);  Lua KeyFramer:SetForward; Steam 0x7627c4, Gog 0x75e554
+    //   void SetPause(bool bPause); (return type unproven)  Lua KeyFramer:SetPause; Steam 0x1a5d6fc, Gog 0x1a7f0e0
+    //   void SetTargetObject(const char* pszTargetObject); (return type unproven)  Lua KeyFramer:SetTargetObject; Steam 0x1a5d734, Gog 0x1a7f118
+    //   void ToggleDirection();  Lua KeyFramer:ToggleDirection; Steam 0x1a5d73c, Gog 0x1a7f120
+
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of KeyFramer store 0x1faeb58 (second, 3 slots) here.
     uint8 _pad_0128[0x20];

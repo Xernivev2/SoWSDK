@@ -27,6 +27,11 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // called by Lua ConstraintBase:Reset
     SOW_UNKNOWN_SLOT virtual void Unk_025();  // called by Lua ConstraintBase:Reset
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void Reset(); (return type unproven)  Lua ConstraintBase:Reset; Steam 0x1a6154c, Gog 0x1a82f30
+
     // +0x128 r:i64: Lua ConstraintBase:Reset
     uint8 _pad_0120[0x10];
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here

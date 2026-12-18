@@ -22,6 +22,17 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ActivateMob(); (return type unproven)  Lua MobController:ActivateMob; Steam 0x180b8a8, Gog 0x1833fd0
+    //   void ActivateMobWithSeed(int32 nArg1); (return type unproven)  Lua MobController:ActivateMobWithSeed; Steam 0x180c66c, Gog 0x1834d94
+    //   void AddMood(void* pMood); (return type unproven)  Lua MobController:AddMood; Steam 0x180c674, Gog 0x1834d9c
+    //   void AddMoodList(void* pMoodList); (return type unproven)  Lua MobController:AddMoodList; Steam 0x180c698, Gog 0x1834dc0
+    //   void ClearMoods(); (return type unproven)  Lua MobController:ClearMoods; Steam 0x180c974, Gog 0x183509c
+    //   void DeactivateMob(); (return type unproven)  Lua MobController:DeactivateMob; Steam 0x180ca50, Gog 0x1835178
+    //   void RemoveMoodList(void* pMoodList); (return type unproven)  Lua MobController:RemoveMoodList; Steam 0x180e56c, Gog 0x1836c94
+
     // +0x120 r:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
     // +0x128 ptr/r:i64/w:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
     // +0x150 r:i8/w:i8: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:DeactivateMob

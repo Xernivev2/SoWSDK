@@ -20,6 +20,12 @@ public:
     // overrides: AISpawnVolume's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool IsEnabled();  Lua AISpawnVolume:IsEnabled; Steam 0x11674cc, Gog 0x119a130
+    //   void Reset(); (return type unproven)  Lua AISpawnVolume:Reset; Steam 0x71ab9c, Gog 0x71e678
+
     // +0x138 w:f32: Lua AISpawnVolume:Reset
     // +0x13C w:f32: Lua AISpawnVolume:Reset
     // +0x140 w:f32: Lua AISpawnVolume:Reset

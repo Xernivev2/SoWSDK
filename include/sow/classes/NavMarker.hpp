@@ -22,6 +22,20 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void DisplayMapTarget(bool bArg1); (return type unproven)  Lua NavMarker:DisplayMapTarget; Steam 0x1a22d94, Gog 0x1a44ac0
+    //   bool GetEnabled();  Lua NavMarker:GetEnabled; Steam 0x1a22e18, Gog 0x1a44acc
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua NavMarker:SetEnabled; Steam 0x1162dbc, Gog 0x1188328
+    //   void SetOffset(float fArg1, float fArg2, float fArg3); (return type unproven)  Lua NavMarker:SetOffset; Steam 0x1a231ac, Gog 0x1a44d58
+    //   void SetOn(bool bOn); (return type unproven)  Lua NavMarker:SetOn; Steam 0x116e234, Gog 0x11a5730
+    //   void SetOverrideNavMarkerCharacterStates(void* pOverrideNavMarkerCharacterStates); (return type unproven)  Lua NavMarker:SetOverrideNavMarkerCharacterStates; Steam 0x1a231e8, Gog 0x1a44d94
+    //   void SetQuestRecord(void* pQuestRecord); (return type unproven)  Lua NavMarker:SetQuestRecord; Steam 0x1a23234, Gog 0x1a44de0
+    //   void SetTargetObject(GameBase* pTargetObject); (return type unproven)  Lua NavMarker:SetTargetObject; Steam 0x1168e0c, Gog 0x11a396c
+    //   void SetType(void* pType); (return type unproven)  Lua NavMarker:SetType; Steam 0x1162de4, Gog 0x1188350
+    //   void StartScriptTimer(float fArg1); (return type unproven)  Lua NavMarker:StartScriptTimer; Steam 0x1a23240, Gog 0x1a44dec
+
     uint8 _pad_0120[0x28];
     uint8 m_bEnabled;                            // +0x148  derived
     //     Lua NavMarker:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1a22e18).

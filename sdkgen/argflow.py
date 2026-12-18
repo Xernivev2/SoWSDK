@@ -1198,7 +1198,9 @@ class ArgFlow(Values, Callees, Slots):
                 res.flows.append({"site": f"{a:#x}", "target": target,
                                   "rcx": "self" if st.get("rcx") == SELF else "L" if st.get("rcx") == L_STATE else None,
                                   "params": p})
-                if target[0] == "slot":                 # what else the call may pass (roadmap 1.5)
+                # what else the call may pass: a call through a table (roadmap 1.5), a direct call
+                # on self (roadmap 1.7: a non-virtual method)
+                if target[0] == "slot" or (target[0] == "call" and st.get("rcx") == SELF):
                     res.flows[-1]["live"] = self.live_at(insn, st, p)
             # what a call computes from one argument carries it: a direct call's result, and one
             # through a table (an inlined fetch asks the userdata's object for the game object)

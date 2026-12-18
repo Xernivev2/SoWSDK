@@ -340,6 +340,27 @@ Checks and tooling:
   rows that have one). The roadmap records Nightswitch's third feedback, the non-virtual methods
   Lua reaches (720 measured, named and typed by the data already read), as item 1.7, next.
   11 new mutants: 516 in all.
+- Item 1.7, step 1: the non-virtual methods Lua reaches are named and typed (Nightswitch's third
+  feedback). A handler whose calls on self all go to one function, which receives every Lua
+  argument and whose result the method pushes, names it `Class::Member` (`sdkgen/functions.py`,
+  `functions` in `arguments.json`): 720 functions on each build, alike in name, signature and
+  status; 140 handlers that split their arguments or push another result are listed, refused.
+  Each class's header lists its own in a comment, with the Lua method that proves each and its
+  Steam and GOG addresses (`GameBase::HasScriptTag(const char* pszScriptTag)` returns bool, at
+  `0x50035C` on Steam and `0x21F384` on GOG); they become callable with the address library
+  (roadmap 2), since a non-virtual method has no table slot. A signature is complete by item 1.5's
+  call-site rule, now read at direct calls on self too: 210 are proven whole, 505 have proven
+  parameters and a result nothing uses, 5 pass an int32 Lua argument one byte wide. Nine calls
+  also pass a value of the handler's own, typed by the function's own code (NPC::ClearFollow
+  takes a bool, passed false). Every address starts a `.pdata` function (470) or a leaf no row
+  holds (250); one that does not is refused. `derived.md` tallies the statuses and reasons.
+- Correction to the parameter reader (`argcallees.param_reads`): a register saved in its home
+  slot is read only where the slot is. The fatal-error report `0x819104` is variadic and saves
+  rdx, r8 and r9 before it crashes; every function that reports a failure on a cold path seemed
+  to read all three. Four slot implementations read fewer registers (no named slot's signature
+  changes), and two calls no longer count as passed arguments: an empty variadic log stub
+  (`0x1A9FBB4`, FortAssaultMgr:ActivateJobGroup) and ParticleSurface:Cast's `0xF76BC0`, which never
+  reads r8. 32 new mutants: 548 in all.
 
 ## 0.1.0 (2026-12-14)
 

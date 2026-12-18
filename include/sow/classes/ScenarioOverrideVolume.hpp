@@ -22,6 +22,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void Activate(); (return type unproven)  Lua ScenarioOverrideVolume:Activate; Steam 0x5eef4c, Gog 0x5c7208
+    //   bool GetEnabled();  Lua ScenarioOverrideVolume:GetEnabled; Steam 0x1b852c8, Gog 0x1ba3830
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua ScenarioOverrideVolume:SetEnabled; Steam 0x1ab55f8, Gog 0x1ad6510
+
     // +0x120 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:SetEnabled
     // +0x138 ptr/r:i64: Lua ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory
     // +0x140 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory, ScenarioOverrideVolume:SetEnabled

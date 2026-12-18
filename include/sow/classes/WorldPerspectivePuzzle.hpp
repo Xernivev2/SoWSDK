@@ -23,6 +23,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool IsSolved();  Lua WorldPerspectivePuzzle:IsSolved; Steam 0x1d7060c, Gog 0x1d8a18c
+    //   void StartPuzzle(); (return type unproven)  Lua WorldPerspectivePuzzle:StartPuzzle; Steam 0x1d70ccc, Gog 0x1d8a84c
+
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of WorldPerspectivePuzzle store 0x200d028 (unnamed, 3 slots) here.
     // +0x138 w:i64: Lua WorldPerspectivePuzzle:StartPuzzle

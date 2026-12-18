@@ -27,6 +27,29 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_088();  // called by Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
     SOW_UNKNOWN_SLOT virtual void Unk_089();
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ActivateAchievement(void* pArg1); (return type unproven)  Lua CPlayerObj:ActivateAchievement; Steam 0x19bafd8, Gog 0x19ded68
+    //   void AddMaterialState(void* pMaterialState); (return type unproven)  Lua CPlayerObj:AddMaterialState; Steam 0x19bb020, Gog 0x19dedb0
+    //   void AllowMovement(bool bMovement); (return type unproven)  Lua CPlayerObj:AllowMovement; Steam 0x19bb278, Gog 0x19df008
+    //   void AtmosphereTransitionOverride(); (return type unproven)  Lua CPlayerObj:AtmosphereTransitionOverride; Steam 0x11725b0, Gog 0x11a9d84
+    //   void BaitTypeActivated(void* pArg1); (return type unproven)  Lua CPlayerObj:BaitTypeActivated; Steam 0x19bb30c, Gog 0x19df09c
+    //   void ClearPlayAsFactionMemberNPC(); (return type unproven)  Lua CPlayerObj:ClearPlayAsFactionMemberNPC; Steam 0x19bb794, Gog 0x19df524
+    //   void ForceRecalculateRespawnLocation(); (return type unproven)  Lua CPlayerObj:ForceRecalculateRespawnLocation; Steam 0x19bbc7c, Gog 0x19dfa0c
+    //   bool GetPlayerBeingTargeted();  Lua CPlayerObj:GetPlayerBeingTargeted; Steam 0x1163778, Gog 0x119a668
+    //   void IncrementProfileDataInteger(const char* pszArg1, int32 nArg2); (return type unproven)  Lua CPlayerObj:IncrementProfileDataInteger; Steam 0x19bd380, Gog 0x19e1110
+    //   void QueuePresentation(void* pArg1, GameBase* pArg2); (return type unproven)  Lua CPlayerObj:QueuePresentation; Steam 0x734c30, Gog 0x784b04
+    //   void RemMaterialState(void* pArg1); (return type unproven)  Lua CPlayerObj:RemMaterialState; Steam 0x19bef8c, Gog 0x19e2d1c
+    //   void Script_ClearCharacterModelOverride(void* pArg1, void* pArg2); (return type unproven)  Lua CPlayerObj:Script_ClearCharacterModelOverride; Steam 0x19bf248, Gog 0x19e2fd8
+    //   void Script_SetCameraObject(GameBase* pArg1); (return type unproven)  Lua CPlayerObj:Script_SetCameraObject; Steam 0x19bf2d8, Gog 0x19e3068
+    //   void Script_SetCharacterModelOverride(void* pArg1, void* pArg2); (return type unproven)  Lua CPlayerObj:Script_SetCharacterModelOverride; Steam 0x19bf2e8, Gog 0x19e3078
+    //   void SetAISpectatorInvisible(bool bAISpectatorInvisible); (return type unproven)  Lua CPlayerObj:SetAISpectatorInvisible; Steam 0x19bf378, Gog 0x19e3108
+    //   bool SetPlayAsFactionMemberNPC(NPC* pPlayAsFactionMemberNPC);  Lua CPlayerObj:SetPlayAsFactionMemberNPC; Steam 0x19bfa08, Gog 0x19e3798
+    //   void SetProfileDataInteger(const char* pszArg1, int32 nArg2); (return type unproven)  Lua CPlayerObj:SetProfileDataInteger; Steam 0x19bfcc4, Gog 0x19e3a54
+    //   void SetSpectatorInvisible(bool bSpectatorInvisible); (return type unproven)  Lua CPlayerObj:SetSpectatorInvisible; Steam 0x19bfd6c, Gog 0x19e3afc
+    //   void StartAttackType(void* pArg1, GameBase* pArg2); (return type unproven)  Lua CPlayerObj:StartAttackType; Steam 0x19c0264, Gog 0x19e3ff4
+
     // +0x2D68 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation
     // +0x2D90 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation
     // +0x2EC0 r:i64: Lua CPlayerObj:Script_SetCharacterModelOverride

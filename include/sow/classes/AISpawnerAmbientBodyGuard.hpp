@@ -26,6 +26,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetBoss(NPC* pBoss); (return type unproven)  Lua AISpawnerAmbientBodyGuard:SetBoss; Steam 0x1ac37cc, Gog 0x1ae46e4
+    //   void SetReferenceSpawner(AISpawnerAmbientBase* pReferenceSpawner); (return type unproven)  Lua AISpawnerAmbientBodyGuard:SetReferenceSpawner; Steam 0x1ac37fc, Gog 0x1ae4714
+
     // +0x1E8 w:i64: Lua AISpawnerAmbientBodyGuard:SetBoss
     // +0x1F0 w:i32: Lua AISpawnerAmbientBodyGuard:SetBoss
     uint8 _pad_01C0[0x40];

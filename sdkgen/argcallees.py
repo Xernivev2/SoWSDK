@@ -20,6 +20,11 @@ from .vtables import _norm, mnemonic
 # written on every path into it: at most ten times, so a function of up to 2,000 instructions is
 # read whole.
 READS_BUDGET = 20000
+# the home slots: the 32 bytes above the return address ([rsp + 8] .. [rsp + 0x20] at entry) the caller
+# leaves for the four register parameters. MSVC saves a parameter there to read it back later, and
+# a variadic function saves rdx, r8 and r9 at entry whatever it is passed (the fatal-error report
+# 0x819104 saves them, then crashes): a register saved there is read only where its slot is.
+HOME_SLOTS = (0x8, 0x10, 0x18, 0x20)
 
 
 class Callees:
@@ -35,13 +40,21 @@ class Callees:
         A register is read before it is written on some path exactly when it is read where not
         every path into that point has written it: each block is walked with the registers every
         path into it has written (their intersection), again only when that shrinks, so branches
-        one after another cost one pass each, not one per combination."""
+        one after another cost one pass each, not one per combination.
+
+        A register stored unwritten into a home slot (HOME_SLOTS) through rsp is read only if that
+        slot is: read through rsp, or reached by an address taken in the home area (va_start: the
+        slots at and above it), or by a tail jump (the callee's home slots are fn's). PREMISE: a
+        copy of rsp (`mov r, rsp`) or a frame register (rbp, r11) built from it may reach any slot,
+        so fn has one, every register saved counts; an address below the return address (a
+        local's) reaches none, the return address lies between."""
         key = (fn, depth)
         if key in self._reads:
             return self._reads[key]
         self._reads[key] = None                        # recursion guard: unknown
         base = self.base
         reads, fwd = set(), set()
+        homed, slots_read, framed = set(), set(), False     # (slot, register) saved; slots read
         work = [(fn, frozenset(), 0)]
         every: Dict[Tuple[int, int], frozenset] = {}   # (block, rsp) -> written on every path into it
         n = 0
@@ -61,13 +74,34 @@ class Callees:
                 n += 1
                 m, ops = mnemonic(insn), insn.operands
                 a = insn.address - base
+                saved = None                                    # a parameter register stored in a home slot
                 # stack parameters: [rsp + d] at entry + 0x28 and up (rsp moves tracked)
                 for op in ops:
                     if op.type == X86_OP_MEM and op.mem.base and _norm(insn.reg_name(op.mem.base)) == "rsp" \
                             and not op.mem.index:                # a lea of it passes it on by address
                         e = op.mem.disp + rsp
-                        if e >= 0x28 and (e - 0x28) % 8 == 0 and not (op is ops[0] and m in MOVES):
+                        store = op is ops[0] and m in MOVES
+                        if e >= 0x28 and (e - 0x28) % 8 == 0 and not store:
                             reads.add(5 + (e - 0x28) // 8)
+                        elif 0x8 <= e < 0x28 and m == "lea":
+                            slots_read |= {s for s in HOME_SLOTS if s + 8 > e}
+                        elif 0x8 <= e < 0x28:
+                            over = {s for s in HOME_SLOTS if s < e + max(op.size, 1) and e < s + 8}
+                            src = _norm(insn.reg_name(ops[1].reg)) if store and len(ops) == 2 \
+                                and ops[1].type == X86_OP_REG else None
+                            if src in PARAM_REGS and src not in written:
+                                saved = src
+                                homed |= {(s_, src) for s_ in over}
+                            elif not store:
+                                slots_read |= over
+                if len(ops) == 2 and ops[0].type == X86_OP_REG and m in ("mov", "lea"):
+                    dst = _norm(insn.reg_name(ops[0].reg))
+                    src_op = ops[1]
+                    if m == "mov" and src_op.type == X86_OP_REG and _norm(insn.reg_name(src_op.reg)) == "rsp":
+                        framed = True                           # a copy of rsp
+                    elif m == "lea" and dst in ("rbp", "r11") and src_op.mem.base \
+                            and _norm(insn.reg_name(src_op.mem.base)) == "rsp":
+                        framed = True                           # a frame register
                 if m in ("call", "jmp"):
                     t = ops[0].imm - base if ops and ops[0].type == X86_OP_IMM else None
                     if m == "jmp" and t is not None and self.fg.local(t, self.fg.primary(fn)):
@@ -87,6 +121,8 @@ class Callees:
                         # an indirect call reads what the target takes: unknown, so every unwritten register
                         fwd |= {r for r in PARAM_REGS if r not in written}
                     if m == "jmp":
+                        if rsp == 0:
+                            slots_read |= set(HOME_SLOTS)       # the callee's home slots are fn's
                         break
                     written = written | {"rax", "xmm0"}
                     continue
@@ -112,7 +148,7 @@ class Callees:
                     rd, wr = insn.regs_access()
                 except Exception:
                     rd, wr = (), ()
-                rd = {_norm(insn.reg_name(x)) for x in rd}
+                rd = {_norm(insn.reg_name(x)) for x in rd} - {saved}
                 wr = {_norm(insn.reg_name(x)) for x in wr}
                 if m in ZEROING and len(ops) == 2 and ops[0].type == X86_OP_REG and ops[1].type == X86_OP_REG \
                         and ops[0].reg == ops[1].reg:
@@ -122,6 +158,7 @@ class Callees:
         if work:
             self._reads[key] = None
             return None
+        reads |= {r_ for s_, r_ in homed if framed or s_ in slots_read}
         self._reads[key] = frozenset(reads | fwd)
         self._fwd[key] = frozenset(fwd - reads)
         return self._reads[key]

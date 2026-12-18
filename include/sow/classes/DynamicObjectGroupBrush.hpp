@@ -23,6 +23,15 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ClearRenderIDSetup(); (return type unproven)  Lua DynamicObjectGroupBrush:ClearRenderIDSetup; Steam 0x1a40c34, Gog 0x1a6264c
+    //   void ResetAlignment(); (return type unproven)  Lua DynamicObjectGroupBrush:ResetAlignment; Steam 0x56d1b0, Gog 0x4a9218
+    //   void SetAlignment(void* pAlignment); (return type unproven)  Lua DynamicObjectGroupBrush:SetAlignment; Steam 0x56d210, Gog 0x4a9278
+    //   void SetPhysicallySimulated(bool bPhysicallySimulated); (return type unproven)  Lua DynamicObjectGroupBrush:SetPhysicallySimulated; Steam 0x1a40d34, Gog 0x1a6274c
+    //   void SetRenderIDSetup(void* pRenderIDSetup); (return type unproven)  Lua DynamicObjectGroupBrush:SetRenderIDSetup; Steam 0x56c4f0, Gog 0x73d9ac
+
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of DynamicObjectGroupBrush store 0x1dbd418 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here

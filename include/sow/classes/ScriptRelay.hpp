@@ -25,6 +25,11 @@ public:
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetLocked(bool bLocked); (return type unproven)  Lua ScriptRelay:SetLocked; Steam 0x1a55aac, Gog 0x1a77490
+
     // +0x150 w:f64: Lua ScriptRelay:Trigger
     // +0x158 r:f64/w:f64: Lua ScriptRelay:Trigger
     // +0x168 r:i8/w:i8: Lua ScriptRelay:SetLocked, ScriptRelay:Trigger

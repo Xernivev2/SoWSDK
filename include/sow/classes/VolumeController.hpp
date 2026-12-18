@@ -22,6 +22,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua VolumeController:SetEnabled; Steam 0x5b21a8, Gog 0x4acc7c
+
     // +0x128 r:i64: Lua VolumeController:SetEnabled
     // +0x130 ptr/r:i64: Lua VolumeController:SetEnabled
     uint8 _pad_0120[0x18];

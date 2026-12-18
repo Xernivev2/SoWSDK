@@ -22,6 +22,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool GetCanExit();  Lua SeeingStone:GetCanExit; Steam 0x1d5f258, Gog 0x1d78dd8
+    //   bool GetEnabled();  Lua SeeingStone:GetEnabled; Steam 0x1d5f2b0, Gog 0x1d78e30
+    //   bool IsPlayerOwned();  Lua SeeingStone:IsPlayerOwned; Steam 0x1170df4, Gog 0x11a86dc
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua SeeingStone:SetEnabled; Steam 0x1d60f74, Gog 0x1d7aaf4
+
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled
     uint8 _pad_0120[0x98];
     void* m_pTable01B8;                          // +0x1B8  derived  the table of an object built in place here

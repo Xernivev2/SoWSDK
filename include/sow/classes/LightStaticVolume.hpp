@@ -27,6 +27,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
     SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetSpecularDetailEnvMap(const char* pszSpecularDetailEnvMap); (return type unproven)  Lua LightStaticVolume:SetSpecularDetailEnvMap; Steam 0x1a64c80, Gog 0x1a86514
+
     // +0x158 ptr/r:i64: Lua LightStaticVolume:SetSpecularDetailEnvMap
     uint8 _pad_0158[0x8];
 };

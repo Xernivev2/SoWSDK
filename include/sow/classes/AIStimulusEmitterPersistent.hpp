@@ -21,6 +21,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool GetEnabled();  Lua AIStimulusEmitterPersistent:GetEnabled; Steam 0x1b84d54, Gog 0x1ba32bc
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua AIStimulusEmitterPersistent:SetEnabled; Steam 0x1ab718c, Gog 0x1ad80a4
+
     // +0x140 r:i64: Lua AIStimulusEmitterPersistent:GetEnabled, AIStimulusEmitterPersistent:SetEnabled
     uint8 _pad_0120[0x28];
 };

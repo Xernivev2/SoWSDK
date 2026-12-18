@@ -23,6 +23,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void UseAlternateStampGeom(bool bArg1); (return type unproven)  Lua StreamingStamp:UseAlternateStampGeom; Steam 0x1c2d184, Gog 0x1c481b4
+
     // +0x120 r:i32: Lua StreamingStamp:UseAlternateStampGeom
     // +0x124 r:i32: Lua StreamingStamp:UseAlternateStampGeom
     uint8 _pad_0120[0x8];

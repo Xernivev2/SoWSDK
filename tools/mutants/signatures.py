@@ -121,7 +121,7 @@ MUTANTS = [
      '    st: Dict = {("live", r): 8 if r in INT else 16 for r in PARAMETERS}', '    st: Dict = {}',
      [SG, "-k", "starts_with_every"], False, None),
     ("liveness: what a call also passes is not kept", "sdkgen/arguments.py",
-     '        if "live" in f:                                 # a call through self\'s table (roadmap 1.5)',
+     '        if "live" in f:                                 # a call through a table (1.5) or on self (1.7)',
      '        if False:',
      [SG, "-k", "naming_calls_also_pass"], False, STEAM),
     ("liveness: the builds do not compare what a call also passes", "sdkgen/arguments.py",

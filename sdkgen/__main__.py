@@ -15,6 +15,7 @@ identified by its SHA-256 first; an unknown file is refused unless
 from __future__ import annotations
 
 import argparse
+import collections
 import glob
 import itertools
 import json
@@ -146,7 +147,7 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
 
 
 def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
-                confirmed=None, recovered=None, bases=None) -> str:
+                confirmed=None, recovered=None, bases=None, functions=None) -> str:
     sigs = sigs or {}
     confirmed = confirmed or {}
     recovered = recovered or {}
@@ -173,6 +174,18 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
             proofs = ([f"result: {g['ret_proof']}"] if g.get("ret_proof") else []) + g.get("proofs", [])
             lines.append(f"| {c} | 0x{s:X} | `{g['ret'] or 'void'} {g['name']}({params})` | {g['status']} | "
                          f"{'; '.join(proofs) or '-'} | {'; '.join(g['reasons']) or '-'} |")
+    if functions:
+        fs = functions["functions"]
+        count = collections.Counter(f["status"] for f in fs)
+        why = collections.Counter(w for f in fs for w in f["reasons"])
+        lines += ["", f"## Non-virtual methods Lua reaches ({len(fs)}: {count['proven']} proven, "
+                      f"{count['result']} with proven parameters and an unproven return type, "
+                      f"{count['unproven']} unproven)", "",
+                  "Each class's header lists its own, with the Lua method that proves each and its address on "
+                  "each build (roadmap 1.7). Reasons, by how many functions give each:", ""]
+        lines += [f"- {n}: {w}" for w, n in sorted(why.items(), key=lambda kv: (-kv[1], kv[0]))]
+        lines += ["", f"Handlers that name no function, and names refused ({len(functions['refused'])}):", ""]
+        lines += [f"- {x}" for x in functions["refused"]]
     lines += ["", f"## Abstract classes' table floors ({len(floors)})", ""]
     lines += [f"- {k}: at least {v} slots" for k, v in sorted(floors.items())]
     if recovered:
@@ -255,6 +268,21 @@ def _signatures(cats: Dict[str, Dict], build: str) -> Dict:
             for k, g in sigs.items()}
 
 
+def functions_by_class(cats: Dict[str, Dict], primary: str) -> Dict[str, List[Dict]]:
+    """The primary build's non-virtual methods Lua reaches (roadmap 1.7), by class, each with its
+    address on every build that names it alike (`at`: [(build, rva)])."""
+    def of(build: str) -> List[Dict]:
+        return (((cats.get(build) or {}).get("arguments") or {}).get("functions") or {}).get("functions", [])
+    where: Dict[str, List[Tuple[str, str]]] = collections.defaultdict(list)
+    for build in sorted(cats, key=lambda b: (b != primary, b)):
+        for f in of(build):
+            where[f["name"]].append((build.split("-")[0].capitalize(), f["function"]))
+    out: Dict[str, List[Dict]] = collections.defaultdict(list)
+    for f in of(primary):
+        out[f["class"]].append(dict(f, at=where[f["name"]]))
+    return {c: sorted(v, key=lambda f: f["method"]) for c, v in out.items()}
+
+
 def cmd_headers(args) -> int:
     cats = _catalogs()
     if args.primary not in cats:
@@ -299,14 +327,16 @@ def cmd_headers(args) -> int:
     notes = {k: v for k, v in confirmed.items() if v["status"] in COMMENT_ONLY}
     named = dict(slot_names, **{k: v for k, v in confirmed.items()
                                 if v["status"] not in COMMENT_ONLY and k not in slot_names})
-    stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes)
+    stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes,
+                 functions_by_class(cats, args.primary))
     path = checked_output(os.path.join(DATA, args.primary, "derived.md"))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs, confirmed,
                             {n: c["vtable"]["slot_count"] for n, c in classes.items()
                              if c["vtable"].get("status") == "recovered"},
                             {n: (c["classdef_parent"], c["parent"]) for n, c in classes.items()
-                             if c.get("cpp_base")}))
+                             if c.get("cpp_base")},
+                            (cats[args.primary].get("arguments") or {}).get("functions")))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

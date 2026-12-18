@@ -41,6 +41,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetSetupRecord(void* pSetupRecord); (return type unproven)  Lua AINodeFixedArcher:SetSetupRecord; Steam 0x7500b4, Gog 0x74cacc
+
     uint8 _pad_02B0[0x10];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.

@@ -23,6 +23,11 @@ public:
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();  // called by Lua AtmosphereController:SetEnabled
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua AtmosphereController:SetEnabled; Steam 0x1a3428, Gog 0x7ae448
+
     uint8 m_bEnabled;                            // +0x120  derived
     //     Lua AtmosphereController:GetEnabled: this field is the method's only effect on self.
     uint8 _pad_0121[0xF];

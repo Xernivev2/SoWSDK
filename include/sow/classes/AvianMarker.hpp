@@ -21,6 +21,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool GetEnabled();  Lua AvianMarker:GetEnabled; Steam 0x1b84e40, Gog 0x1ba33a8
+    //   void Script_StartAttack(void* pArg1, GameBase* pArg2); (return type unproven)  Lua AvianMarker:Script_StartAttack; Steam 0x1a41fbc, Gog 0x1a639d4
+
     uint8 _pad_0120[0x28];
     uint8 m_bEnabled;                            // +0x148  derived
     //     Lua AvianMarker:GetEnabled, AvianMarker:SetEnabled: this field is the method's only effect on self (through the leaf method 0x1b84e40).

@@ -30,6 +30,16 @@ public:
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void Animate(void* pArg1); (return type unproven)  Lua Prop:Animate; Steam 0x6d38ec, Gog 0x6d285c
+    //   void AnimateLoop(void* pArg1); (return type unproven)  Lua Prop:AnimateLoop; Steam 0x6d37f8, Gog 0x6d2768
+    //   void AnimateLoopStop(); (return type unproven)  Lua Prop:AnimateLoopStop; Steam 0x1a56368, Gog 0x1a77d4c
+    //   void EnableRigidBody(bool bRigidBody); (return type unproven)  Lua Prop:EnableRigidBody; Steam 0x1a565f4, Gog 0x1a77fd8
+    //   void SetDims(float fArg1, float fArg2, float fArg3); (return type unproven)  Lua Prop:SetDims; Steam 0x1a57488, Gog 0x1a78e6c
+    //   void UpdateAnimDims(void* pArg1); (return type unproven)  Lua Prop:UpdateAnimDims; Steam 0x1a57574, Gog 0x1a78f58
+
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CharacterProp, Prop store 0x1fab960 (second, 7 slots), 0x1fadf88 (second, 7 slots) here.
     // +0x131 r:i8: Lua Prop:Animate, Prop:AnimateLoop

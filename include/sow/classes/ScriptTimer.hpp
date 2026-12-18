@@ -21,6 +21,18 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void AddTime(float fTime); (return type unproven)  Lua ScriptTimer:AddTime; Steam 0x1a29d14, Gog 0x1a4b8f0
+    //   float GetIntervalElapseTime();  Lua ScriptTimer:GetIntervalElapseTime; Steam 0x1a29de8, Gog 0x1a4b9c4
+    //   float GetIntervalRemaining();  Lua ScriptTimer:GetIntervalRemaining; Steam 0x1a29df4, Gog 0x1a4b9d0
+    //   void Pause(); (return type unproven)  Lua ScriptTimer:Pause; Steam 0x1a29ffc, Gog 0x1a4bbd8
+    //   void Resume(); (return type unproven)  Lua ScriptTimer:Resume; Steam 0x1a2a014, Gog 0x1a4bbf0
+    //   void SetTickLength(float fTickLength); (return type unproven)  Lua ScriptTimer:SetTickLength; Steam 0x1a2a02c, Gog 0x1a4bc08
+    //   void Start(float fArg1, float fArg2, bool bArg3, bool bArg4); (return type unproven)  Lua ScriptTimer:Start; Steam 0x1a2a070, Gog 0x1a4bc4c
+    //   void Stop(); (return type unproven)  Lua ScriptTimer:Stop; Steam 0x7b4568, Gog 0x7af1f8
+
     // +0x130 r:i32/w:i64: Lua ScriptTimer:AddTime, ScriptTimer:SetTickLength, ScriptTimer:Stop
     uint8 _pad_0120[0x14];
     int32 m_nIntervalMax;                        // +0x134  derived

@@ -25,6 +25,32 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // called by Lua AISpawnerAmbientSet:ForceScenarioShutdown
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ForceScenarioShutdown(bool bArg1); (return type unproven)  Lua AISpawnerAmbientSet:ForceScenarioShutdown; Steam 0x5eb3fc, Gog 0x5c4734
+    //   int32 GetAIToSpawn(int32 nArg1);  Lua AISpawnerAmbientSet:GetAIToSpawn; Steam 0x1aba790, Gog 0x1adb6a8
+    //   bool GetDisableOnScenarioSpawn();  Lua AISpawnerAmbientSet:GetDisableOnScenarioSpawn; Steam 0x1b84a50, Gog 0x1ba2fb8
+    //   bool GetEnableReplenish(int32 nArg1);  Lua AISpawnerAmbientSet:GetEnableReplenish; Steam 0x1abb974, Gog 0x1adc88c
+    //   bool GetEnableRestock(int32 nArg1);  Lua AISpawnerAmbientSet:GetEnableRestock; Steam 0x1abbda8, Gog 0x1adccc0
+    //   bool GetEnabled();  Lua AISpawnerAmbientSet:GetEnabled; Steam 0x1abbf98, Gog 0x1adceb0
+    //   bool GetForceNextScenario();  Lua AISpawnerAmbientSet:GetForceNextScenario; Steam 0x1aab7c4, Gog 0x1acc6e8
+    //   float GetMaxDistance();  Lua AISpawnerAmbientSet:GetMaxDistance; Steam 0x1abc3a0, Gog 0x1add2b8
+    //   bool GetPersistentScenario();  Lua AISpawnerAmbientSet:GetPersistentScenario; Steam 0x1b88d64, Gog 0x1ba72cc
+    //   int32 GetRestockThreshold(int32 nArg1);  Lua AISpawnerAmbientSet:GetRestockThreshold; Steam 0x1abe180, Gog 0x1adf098
+    //   float GetRestockWaitTime(int32 nArg1);  Lua AISpawnerAmbientSet:GetRestockWaitTime; Steam 0x1abe5b0, Gog 0x1adf4c8
+    //   BaseClass* GetSpawnGroup(int32 nArg1);  Lua AISpawnerAmbientSet:GetSpawnGroup; Steam 0x4fc848, Gog 0x5c4820
+    //   bool HasScenarioCategory(void* pScenarioCategory);  Lua AISpawnerAmbientSet:HasScenarioCategory; Steam 0x1abecf8, Gog 0x1adfc10
+    //   void SetAIToSpawn(int32 nArg1, int32 nArg2); (return type unproven)  Lua AISpawnerAmbientSet:SetAIToSpawn; Steam 0x5eb280, Gog 0x5c45b8
+    //   void SetEnableReplenish(int32 nArg1, bool bArg2); (return type unproven)  Lua AISpawnerAmbientSet:SetEnableReplenish; Steam 0x1ac0c68, Gog 0x1ae1b80
+    //   void SetEnableRestock(int32 nArg1, bool bArg2); (return type unproven)  Lua AISpawnerAmbientSet:SetEnableRestock; Steam 0x1ac0c84, Gog 0x1ae1b9c
+    //   void SetEnableSpawnDelay(int32 nArg1, bool bArg2); (return type unproven)  Lua AISpawnerAmbientSet:SetEnableSpawnDelay; Steam 0x1ac0ca0, Gog 0x1ae1bb8
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua AISpawnerAmbientSet:SetEnabled; Steam 0x5ec364, Gog 0x5c5254
+    //   void SetInstanceCooldownTime(float fInstanceCooldownTime); (return type unproven)  Lua AISpawnerAmbientSet:SetInstanceCooldownTime; Steam 0x1ac0cbc, Gog 0x1ae1bd4
+    //   void SetRestockThreshold(int32 nArg1, int32 nArg2); (return type unproven)  Lua AISpawnerAmbientSet:SetRestockThreshold; Steam 0x1ac0d3c, Gog 0x1ae1c54
+    //   void SetRestockWaitTime(int32 nArg1, float fArg2); (return type unproven)  Lua AISpawnerAmbientSet:SetRestockWaitTime; Steam 0x1ac0d58, Gog 0x1ae1c70
+    //   void SetSpawnGroup(int32 nArg1, GameBase* pArg2); (return type unproven)  Lua AISpawnerAmbientSet:SetSpawnGroup; Steam 0x1ac0d98, Gog 0x1ae1cb0
+
     // +0x130 ptr/r:i64: Lua AISpawnerAmbientSet:GetAIToSpawn, AISpawnerAmbientSet:GetEnableReplenish, AISpawnerAmbientSet:GetEnableRestock, AISpawnerAmbientSet:GetRestockThreshold (+11 more)
     // +0x138 r:i64: Lua AISpawnerAmbientSet:GetAIToSpawn, AISpawnerAmbientSet:GetEnableReplenish, AISpawnerAmbientSet:GetEnableRestock, AISpawnerAmbientSet:GetRestockThreshold (+11 more)
     uint8 _pad_0120[0x30];

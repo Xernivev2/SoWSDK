@@ -23,6 +23,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool IsActive();  Lua ResurrectionTower:IsActive; Steam 0x1b8bcd4, Gog 0x1baa23c
+    //   void OverrideCombatMaterialTransform(void* pArg1); (return type unproven)  Lua ResurrectionTower:OverrideCombatMaterialTransform; Steam 0x1a160ac, Gog 0x1a37dec
+    //   void SetActive(bool bActive); (return type unproven)  Lua ResurrectionTower:SetActive; Steam 0x1a16104, Gog 0x1a37e50
+
     uint8 _pad_0120[0x10];
     uint8 m_bIsActive;                           // +0x130  derived
     //     Lua ResurrectionTower:IsActive: this field is the method's only effect on self (through the leaf method 0x1b8bcd4).

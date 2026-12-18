@@ -20,6 +20,11 @@ public:
     // overrides: AIStimulusEmitterEvent's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void Activate(); (return type unproven)  Lua AIStimulusEmitterEvent:Activate; Steam 0x1ab729c, Gog 0x1ad81b4
+
 };
 static_assert(sizeof(AIStimulusEmitterEvent) == 0x120, "AIStimulusEmitterEvent size");
 

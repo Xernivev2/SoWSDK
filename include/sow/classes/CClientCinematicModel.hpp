@@ -29,6 +29,20 @@ public:
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ApplySeverAction(void* pArg1, bool bArg2); (return type unproven)  Lua CClientCinematicModel:ApplySeverAction; Steam 0x1d63cc8, Gog 0x1d7d848
+    //   void AttachCinemaArmor(void* pCinemaArmor); (return type unproven)  Lua CClientCinematicModel:AttachCinemaArmor; Steam 0x1d63da4, Gog 0x1d7d924
+    //   void AttachCinemaWeapon(void* pCinemaWeapon); (return type unproven)  Lua CClientCinematicModel:AttachCinemaWeapon; Steam 0x1d63dd0, Gog 0x1d7d950
+    //   void DetachCinemaWeapons(); (return type unproven)  Lua CClientCinematicModel:DetachCinemaWeapons; Steam 0x1d648d8, Gog 0x1d7e458
+    //   void StartCinemaEffectOnCharacter(void* pArg1); (return type unproven)  Lua CClientCinematicModel:StartCinemaEffectOnCharacter; Steam 0x1d685a4, Gog 0x1d82124
+    //   void StartCinemaEffectSequenceOnCharacter(void* pArg1); (return type unproven)  Lua CClientCinematicModel:StartCinemaEffectSequenceOnCharacter; Steam 0x1d685b0, Gog 0x1d82130
+    //   void StopCinemaEffectOnCharacter(void* pArg1); (return type unproven)  Lua CClientCinematicModel:StopCinemaEffectOnCharacter; Steam 0x1d685cc, Gog 0x1d8214c
+    //   void StopCinemaEffectSequenceOnCharacter(void* pArg1); (return type unproven)  Lua CClientCinematicModel:StopCinemaEffectSequenceOnCharacter; Steam 0x1d685d8, Gog 0x1d82158
+    //   void StopCinemaEffectSequences(); (return type unproven)  Lua CClientCinematicModel:StopCinemaEffectSequences; Steam 0x1d685e4, Gog 0x1d82164
+    //   void StopCinemaEffects(); (return type unproven)  Lua CClientCinematicModel:StopCinemaEffects; Steam 0x1d685ec, Gog 0x1d8216c
+
     // +0x2E0 ptr/r:i64: Lua CClientCinematicModel:AttachCinemaArmor, CClientCinematicModel:AttachCinemaWeapon
     uint8 _pad_0140[0x1B8];
     void* m_pTable02F8;                          // +0x2F8  derived  the table of an object built in place here

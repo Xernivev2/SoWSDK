@@ -105,7 +105,7 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | What | Count |
 | --- | --- |
 | Arguments by status | computed 2, condition 5, discarded 220, flows 1447, read inline 2, receiver 493, self 1085 |
-| Flows by target | call 1491, field 55, global 8, path 6, result 40, slot 57, table 143 |
+| Flows by target | call 1489, field 55, global 8, path 6, result 40, slot 57, table 143 |
 | Bindings relying on the table-access premise | 3 |
 | Bindings with an argument the walk lost | 0 |
 | Globals the bindings read, resolved to a constructor and table | 5 of 25; 0x26ff058 (constructor 0x1198158, 17 slots); 0x26ffa98 (constructor 0x176de80, 40 slots); 0x26ffab0 (constructor 0x178608c, 30 slots); 0x26ffc18 (constructor 0x1aa0bec, 2 slots); 0x2702590 (constructor 0x176e878, 1 slots) |
@@ -118,7 +118,8 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Objects along globals' paths the handlers hand to one class's methods (LEAD) | 1: a ClassDef class 0, RTTI 0, unnamed 1; 5 more handed to several classes' |
 | Objects built in place inside ClassDef classes' objects (a table their methods store at this + offset) | 310: one table 95, two or more 215 |
 | Second tables of ClassDef classes (a table no code stores at [x + 0], at this + offset) | 57 places in 51 classes |
-| CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1691 |
+| Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | 720: proven 210, return type unproven 505, unproven 5; 140 handlers or names refused |
+| CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1689 |
 | CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1572 (0 not determined; never returning: System:ForceAISpawnWithName) |
 | References to the text "None", by where it goes | escapes 163, lua 130 |
 | Metatables whose None a registration stores, by the Lua tags stored | [5, None] 200, [7] 125 |
@@ -130,5 +131,5 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Results whose value is known on every path (a call's result, a member, an argument, a constant, or computed from them; nil has none) | 614 of 730 |
 | Handlers whose results the walk cannot read (a stack lost) | 0 |
 | Pushes by Lua type | argument 126, boolean 324, nil 1, number 113, string 2, table or struct 24, table 89, userdata 787 |
-| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, float 9, int32 326, not proven 45, uint32 4, void* 101 |
+| Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, float 9, int32 326, not proven 44, uint32 4, void* 101 |
 | Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, double 1, float 9, int32 3, not proven 14, uint16 2, uint8 1, void* 2 |

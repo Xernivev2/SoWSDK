@@ -23,6 +23,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void* GetStateRecord();  Lua DynamicObjectGroup:GetStateRecord; Steam 0x5ae10c, Gog 0x589450
+    //   void Script_SetState(void* pArg1); (return type unproven)  Lua DynamicObjectGroup:Script_SetState; Steam 0x5adf0c, Gog 0x589370
+    //   void SetDOGVisible(bool bDOGVisible); (return type unproven)  Lua DynamicObjectGroup:SetDOGVisible; Steam 0x1a49f94, Gog 0x1a6b970
+
     // +0x130 r:i64: Lua DynamicObjectGroup:Script_SetState
     uint8 _pad_0120[0x18];
     uint64 m_nScriptID;                          // +0x138  derived

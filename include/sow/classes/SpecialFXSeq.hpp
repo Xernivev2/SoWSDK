@@ -30,6 +30,18 @@ public:
     // slots 0x23..0x23: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool GetEnabled();  Lua SpecialFXSeq:GetEnabled; Steam 0x1b854a8, Gog 0x1ba3a10
+    //   bool IsPlaying();  Lua SpecialFXSeq:IsPlaying; Steam 0x1b1fef4, Gog 0x1b3f04c
+    //   void QuickShutdown(); (return type unproven)  Lua SpecialFXSeq:QuickShutdown; Steam 0x1b201a4, Gog 0x1b3f2fc
+    //   void QuickStart(); (return type unproven)  Lua SpecialFXSeq:QuickStart; Steam 0x1b201f0, Gog 0x1b3f348
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua SpecialFXSeq:SetEnabled; Steam 0x3d8eec, Gog 0x5f8db8
+    //   void Shutdown(); (return type unproven)  Lua SpecialFXSeq:Shutdown; Steam 0x74f1a0, Gog 0x74bd20
+    //   void Start(); (return type unproven)  Lua SpecialFXSeq:Start; Steam 0x74f0e4, Gog 0x74bc64
+    //   void Toggle(); (return type unproven)  Lua SpecialFXSeq:Toggle; Steam 0x1b2062c, Gog 0x1b3f784
+
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of SpecialFXSeq store 0x1dc14f8 (second, 7 slots) here.
     // +0x240 w:i32/w:i64: Lua SpecialFXSeq:QuickShutdown, SpecialFXSeq:SetEnabled, SpecialFXSeq:Shutdown

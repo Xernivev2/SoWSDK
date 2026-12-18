@@ -28,6 +28,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void AddTarget(GameBase* pTarget); (return type unproven)  Lua AINodeAttackFixedTarget:AddTarget; Steam 0x1acf128, Gog 0x1aee6e8
+    //   void RemoveTarget(GameBase* pTarget); (return type unproven)  Lua AINodeAttackFixedTarget:RemoveTarget; Steam 0x1acf83c, Gog 0x1aeedfc
+
     uint8 _pad_02B0[0x18];
     void* m_pTable02C8;                          // +0x2C8  derived  the table of an object built in place here
     //     The methods of AINodeAttackFixedTarget store 0x1daa9e0 (unnamed, 2 slots) here.

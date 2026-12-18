@@ -35,6 +35,20 @@ public:
     SOW_UNKNOWN_SLOT void Unk_04E() override;  // slot 0x4E, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool GetCaptureAllowed();  Lua AINodeBattle:GetCaptureAllowed; Steam 0x1b841a8, Gog 0x1ba2710
+    //   bool GetPaused();  Lua AINodeBattle:GetPaused; Steam 0x1b88ce8, Gog 0x1ba7250
+    //   int32 GetReachedCount(bool bArg1);  Lua AINodeBattle:GetReachedCount; Steam 0x1ace228, Gog 0x1aed7e8
+    //   int32 GetUserCount(bool bArg1);  Lua AINodeBattle:GetUserCount; Steam 0x448178, Gog 0x32fef4
+    //   bool IsCaptured(bool bCaptured);  Lua AINodeBattle:IsCaptured; Steam 0x1ace3ac, Gog 0x1aed96c
+    //   void ResetCapture(); (return type unproven)  Lua AINodeBattle:ResetCapture; Steam 0x1ace498, Gog 0x1aeda58
+    //   void SetCaptureLimit(float fCaptureLimit); (return type unproven)  Lua AINodeBattle:SetCaptureLimit; Steam 0x1ace4ec, Gog 0x1aedaac
+    //   void SetCaptureNumber(int32 nCaptureNumber); (return type unproven)  Lua AINodeBattle:SetCaptureNumber; Steam 0x7c83e0, Gog 0x63fe68
+    //   void SetCaptured(); (return type unproven)  Lua AINodeBattle:SetCaptured; Steam 0x7b16a8, Gog 0x63fd44
+    //   void SetPaused(bool bPaused); (return type unproven)  Lua AINodeBattle:SetPaused; Steam 0x1ace548, Gog 0x1aedb08
+
     // +0x2D8 ptr/r:i64: Lua AINodeBattle:SetPaused
     // +0x2E0 r:i64: Lua AINodeBattle:SetPaused
     // +0x328 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured

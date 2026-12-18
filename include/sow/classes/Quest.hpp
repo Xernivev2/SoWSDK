@@ -23,6 +23,97 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void Activate(); (return type unproven)  Lua Quest:Activate; Steam 0x19f0600, Gog 0x1a125d4
+    //   void ActivateBypassTrigger(); (return type unproven)  Lua Quest:ActivateBypassTrigger; Steam 0x19f060c, Gog 0x1a125e0
+    //   void AddQuestItem(void* pQuestItem); (return type unproven)  Lua Quest:AddQuestItem; Steam 0x574978, Gog 0x5bd050
+    //   void AddStateTag(void* pStateTag); (return type unproven)  Lua Quest:AddStateTag; Steam 0x591778, Gog 0x5bd528
+    //   void ApplyCommandSet(void* pCommandSet); (return type unproven)  Lua Quest:ApplyCommandSet; Steam 0x7d21ac, Gog 0x7ce99c
+    //   bool ApplyFactionEvent(void* pArg1, void* pArg2, void* pArg3);  Lua Quest:ApplyFactionEvent; Steam 0x19f0bf0, Gog 0x1a12bc8
+    //   int32 CalcJobsAssignedFromGroup(void* pArg1);  Lua Quest:CalcJobsAssignedFromGroup; Steam 0x19f0e24, Gog 0x1a12dfc
+    //   void ClearFailObject(); (return type unproven)  Lua Quest:ClearFailObject; Steam 0x765cb4, Gog 0x73e2fc
+    //   void DEBUG_SelectNextObjectiveFromPicker(void* pArg1); (return type unproven)  Lua Quest:DEBUG_SelectNextObjectiveFromPicker; Steam 0x19f1744, Gog 0x1a13714
+    //   void DecrementObjective(void* pArg1); (return type unproven)  Lua Quest:DecrementObjective; Steam 0x19f1a90, Gog 0x1a13a60
+    //   void DisplayObjective(void* pArg1, bool bArg2); (return type unproven)  Lua Quest:DisplayObjective; Steam 0x7d3b84, Gog 0x7d0cfc
+    //   void DisplayObjectiveList(void* pArg1, bool bArg2); (return type unproven)  Lua Quest:DisplayObjectiveList; Steam 0x19f1ea0, Gog 0x1a13e70
+    //   void EndChallenge(); (return type unproven)  Lua Quest:EndChallenge; Steam 0x19f1f1c, Gog 0x1a13eec
+    //   void FailObjective(void* pArg1); (return type unproven)  Lua Quest:FailObjective; Steam 0x19f2b4c, Gog 0x1a14b1c
+    //   void FailObjectiveList(void* pArg1); (return type unproven)  Lua Quest:FailObjectiveList; Steam 0x19f2c98, Gog 0x1a14c68
+    //   void FailQuest(); (return type unproven)  Lua Quest:FailQuest; Steam 0x19f2ce8, Gog 0x1a14cb8
+    //   void FailQuestSilent(); (return type unproven)  Lua Quest:FailQuestSilent; Steam 0x19f2dbc, Gog 0x1a14d8c
+    //   void ForceNoTarget(bool bArg1); (return type unproven)  Lua Quest:ForceNoTarget; Steam 0x625c8c, Gog 0x596f34
+    //   void* GetCheckpointRecord();  Lua Quest:GetCheckpointRecord; Steam 0x5984a4, Gog 0x269e1c
+    //   void* GetCombatHint(int32 nArg1);  Lua Quest:GetCombatHint; Steam 0x19f3a34, Gog 0x1a159cc
+    //   int32 GetCombatHintCount();  Lua Quest:GetCombatHintCount; Steam 0x19f3a78, Gog 0x1a15a10
+    //   void* GetFactionMemberCombatTree(bool bArg1);  Lua Quest:GetFactionMemberCombatTree; Steam 0x19f3c4c, Gog 0x1a15be4
+    //   bool GetFactionMemberHasPersonality(bool bArg1, void* pArg2);  Lua Quest:GetFactionMemberHasPersonality; Steam 0x19f3c68, Gog 0x1a15c00
+    //   bool GetFactionMemberHasTrait(bool bArg1, void* pArg2);  Lua Quest:GetFactionMemberHasTrait; Steam 0x19f3c90, Gog 0x1a15c28
+    //   int32 GetFactionMemberHenchmenCount(bool bArg1);  Lua Quest:GetFactionMemberHenchmenCount; Steam 0x19f3cc0, Gog 0x1a15c58
+    //   bool GetFactionMemberIsGangLeader(bool bArg1);  Lua Quest:GetFactionMemberIsGangLeader; Steam 0x19f3ce0, Gog 0x1a15c78
+    //   bool GetFactionMemberIsPlayerFollower(bool bArg1);  Lua Quest:GetFactionMemberIsPlayerFollower; Steam 0x19f3d04, Gog 0x1a15c9c
+    //   int32 GetFactionMemberLevel(bool bArg1);  Lua Quest:GetFactionMemberLevel; Steam 0x19f3d24, Gog 0x1a15cbc
+    //   bool GetFactionMemberOnRoleList(bool bArg1, void* pArg2);  Lua Quest:GetFactionMemberOnRoleList; Steam 0x19f3d98, Gog 0x1a15d30
+    //   bool GetFactionMemberOnTribeList(bool bArg1, void* pArg2);  Lua Quest:GetFactionMemberOnTribeList; Steam 0x19f3dc8, Gog 0x1a15d60
+    //   int32 GetFactionMemberRow(bool bArg1);  Lua Quest:GetFactionMemberRow; Steam 0x19f3e44, Gog 0x1a15ddc
+    //   bool GetIsActive();  Lua Quest:GetIsActive; Steam 0x171a20, Gog 0x498d88
+    //   bool GetIsComplete();  Lua Quest:GetIsComplete; Steam 0x19f4064, Gog 0x1a15ffc
+    //   bool GetIsJobAssigned(void* pArg1);  Lua Quest:GetIsJobAssigned; Steam 0x4f8e04, Gog 0x78cb18
+    //   bool GetIsJobGroupAssigned(void* pArg1);  Lua Quest:GetIsJobGroupAssigned; Steam 0x19f408c, Gog 0x1a16024
+    //   bool GetIsQuestOverrideOnQuestList(void* pArg1);  Lua Quest:GetIsQuestOverrideOnQuestList; Steam 0x19f4104, Gog 0x1a1609c
+    //   bool GetIsQuestRecordOnQuestList(void* pArg1);  Lua Quest:GetIsQuestRecordOnQuestList; Steam 0x19f4118, Gog 0x1a160b0
+    //   bool GetIsSimEventRecordOnSimEventList(void* pArg1);  Lua Quest:GetIsSimEventRecordOnSimEventList; Steam 0x19f4174, Gog 0x1a1610c
+    //   void* GetJobForNPC(NPC* pArg1);  Lua Quest:GetJobForNPC; Steam 0x4f9920, Gog 0x554f94
+    //   int32 GetJobHenchmenCount(void* pArg1);  Lua Quest:GetJobHenchmenCount; Steam 0x19f4270, Gog 0x1a16208
+    //   void* GetJobItem(void* pArg1);  Lua Quest:GetJobItem; Steam 0x4fbd2c, Gog 0x79555c
+    //   bool GetObjectiveComplete(void* pArg1);  Lua Quest:GetObjectiveComplete; Steam 0x4fb504, Gog 0x798a3c
+    //   bool GetObjectiveFailed(void* pArg1);  Lua Quest:GetObjectiveFailed; Steam 0x19f44b8, Gog 0x1a1645c
+    //   bool GetObjectiveListComplete(void* pArg1);  Lua Quest:GetObjectiveListComplete; Steam 0x19f44e0, Gog 0x1a16484
+    //   bool GetObjectiveListFailed(void* pArg1);  Lua Quest:GetObjectiveListFailed; Steam 0x19f4538, Gog 0x1a164dc
+    //   void* GetObjectivePicker(int32 nArg1);  Lua Quest:GetObjectivePicker; Steam 0x19f4590, Gog 0x1a16534
+    //   int32 GetObjectivePickerCount();  Lua Quest:GetObjectivePickerCount; Steam 0x19f45c8, Gog 0x1a1656c
+    //   int32 GetObjectiveProgress(void* pArg1);  Lua Quest:GetObjectiveProgress; Steam 0x7befa8, Gog 0x7bb078
+    //   int32 GetPlayerFactionMemberIndex();  Lua Quest:GetPlayerFactionMemberIndex; Steam 0x19f4d30, Gog 0x1a16cd4
+    //   void* GetQuestTypeRecord();  Lua Quest:GetQuestTypeRecord; Steam 0x1169628, Gog 0x118f688
+    //   void* GetRewardForJob(void* pArg1);  Lua Quest:GetRewardForJob; Steam 0x19f52f8, Gog 0x1a1729c
+    //   void* GetSimEventRecord();  Lua Quest:GetSimEventRecord; Steam 0x733754, Gog 0x73168c
+    //   void* GetSimEventUnlockSubjectTrait();  Lua Quest:GetSimEventUnlockSubjectTrait; Steam 0x19f5464, Gog 0x1a17408
+    //   void HideObjectiveHealthBar(void* pArg1); (return type unproven)  Lua Quest:HideObjectiveHealthBar; Steam 0x19f6894, Gog 0x1a18864
+    //   void IncrementObjective(void* pArg1); (return type unproven)  Lua Quest:IncrementObjective; Steam 0x4aef04, Gog 0x5e401c
+    //   void IncrementObjectiveList(void* pArg1); (return type unproven)  Lua Quest:IncrementObjectiveList; Steam 0x19f6c30, Gog 0x1a18c00
+    //   void RegisterForCleanup(GameBase* pArg1); (return type unproven)  Lua Quest:RegisterForCleanup; Steam 0x19f92a8, Gog 0x1a1b27c
+    //   void ReleaseCommandSet(void* pCommandSet); (return type unproven)  Lua Quest:ReleaseCommandSet; Steam 0x7ce194, Gog 0x5c3704
+    //   void RemoveQuestItem(void* pQuestItem); (return type unproven)  Lua Quest:RemoveQuestItem; Steam 0x7d5f94, Gog 0x5c35e0
+    //   void RemoveStateTag(void* pStateTag); (return type unproven)  Lua Quest:RemoveStateTag; Steam 0x19f92e4, Gog 0x1a1b2b8
+    //   void ResetObjective(void* pObjective); (return type unproven)  Lua Quest:ResetObjective; Steam 0x19f9350, Gog 0x1a1b324
+    //   void ResetObjectiveList(void* pObjectiveList); (return type unproven)  Lua Quest:ResetObjectiveList; Steam 0x19f945c, Gog 0x1a1b430
+    //   void ResetToCheckpoint(float fArg1); (return type unproven)  Lua Quest:ResetToCheckpoint; Steam 0x19f94ac, Gog 0x1a1b480
+    //   void ScriptLaunchQuest(); (return type unproven)  Lua Quest:ScriptLaunchQuest; Steam 0x19f960c, Gog 0x1a1b5e0
+    //   void SetAllowWarchiefReplay(bool bAllowWarchiefReplay); (return type unproven)  Lua Quest:SetAllowWarchiefReplay; Steam 0x19f9660, Gog 0x1a1b634
+    //   void SetAsStreamingOverrideQuest(bool bAsStreamingOverrideQuest); (return type unproven)  Lua Quest:SetAsStreamingOverrideQuest; Steam 0x19f96cc, Gog 0x1a1b6ac
+    //   void SetAsTarget(); (return type unproven)  Lua Quest:SetAsTarget; Steam 0x19f9714, Gog 0x1a1b6f4
+    //   void SetCanAwardItems(bool bCanAwardItems); (return type unproven)  Lua Quest:SetCanAwardItems; Steam 0x19f9740, Gog 0x1a1b720
+    //   void SetCanAwardPower(bool bCanAwardPower); (return type unproven)  Lua Quest:SetCanAwardPower; Steam 0x19f97ac, Gog 0x1a1b798
+    //   void SetCheckpointRecord(void* pCheckpointRecord); (return type unproven)  Lua Quest:SetCheckpointRecord; Steam 0x19f9818, Gog 0x1a1b810
+    //   void SetFactionMemberTarget(void* pFactionMemberTarget); (return type unproven)  Lua Quest:SetFactionMemberTarget; Steam 0x19f9b34, Gog 0x1a1bb34
+    //   void SetFactionMemberTarget_Job(void* pFactionMemberTargetJob); (return type unproven)  Lua Quest:SetFactionMemberTarget_Job; Steam 0x19f9b3c, Gog 0x1a1bb3c
+    //   void SetFailObject(GameBase* pArg1, float fArg2, float fArg3); (return type unproven)  Lua Quest:SetFailObject; Steam 0x765a2c, Gog 0x73de20
+    //   void SetFailObjectWithFakeObjective(GameBase* pArg1, float fArg2, float fArg3, void* pArg4); (return type unproven)  Lua Quest:SetFailObjectWithFakeObjective; Steam 0x765aa8, Gog 0x73de9c
+    //   void SetFortAssaultComplete(bool bFortAssaultComplete); (return type unproven)  Lua Quest:SetFortAssaultComplete; Steam 0x19f9b8c, Gog 0x1a1bb8c
+    //   void SetFortAssaultCompleteNoPresentation(bool bFortAssaultCompleteNoPresentation); (return type unproven)  Lua Quest:SetFortAssaultCompleteNoPresentation; Steam 0x19f9d3c, Gog 0x1a1bd3c
+    //   void SetFortDefenseComplete(bool bFortDefenseComplete); (return type unproven)  Lua Quest:SetFortDefenseComplete; Steam 0x19f9de4, Gog 0x1a1bde4
+    //   void SetFortDefenseCompleteNoPresentation(bool bFortDefenseCompleteNoPresentation); (return type unproven)  Lua Quest:SetFortDefenseCompleteNoPresentation; Steam 0x19f9f14, Gog 0x1a1bf14
+    //   void SetNavMarkerTarget(GameBase* pNavMarkerTarget); (return type unproven)  Lua Quest:SetNavMarkerTarget; Steam 0x19fa030, Gog 0x1a1c030
+    //   void SetObjectiveHealthBar(void* pArg1, float fArg2); (return type unproven)  Lua Quest:SetObjectiveHealthBar; Steam 0x19fa03c, Gog 0x1a1c03c
+    //   void SetObjectiveListProgressMax(void* pArg1, uint8 nArg2); (unproven)  Lua Quest:SetObjectiveListProgressMax; Steam 0x19fa0a0, Gog 0x1a1c0a0
+    //   void SetObjectiveProgressMax(void* pArg1, uint8 nArg2); (unproven)  Lua Quest:SetObjectiveProgressMax; Steam 0x4ae538, Gog 0x5e596c
+    //   void SetSimEventResultType(void* pSimEventResultType); (return type unproven)  Lua Quest:SetSimEventResultType; Steam 0x19fa100, Gog 0x1a1c100
+    //   void SimulateSimEvent(); (return type unproven)  Lua Quest:SimulateSimEvent; Steam 0x19fa8ec, Gog 0x1a1c8ec
+    //   void StartChallenge(); (return type unproven)  Lua Quest:StartChallenge; Steam 0x19fa934, Gog 0x1a1c934
+    //   void StartSlowMo(void* pArg1); (return type unproven)  Lua Quest:StartSlowMo; Steam 0x19faaf0, Gog 0x1a1caf0
+    //   void StopSlowMo(); (return type unproven)  Lua Quest:StopSlowMo; Steam 0x626c60, Gog 0x73e574
+
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of Quest store 0x1db7508 (unnamed, 5 slots), 0x1f9dfb8 (unnamed, 5 slots) here.
     // +0x128 r:i32: Lua Quest:Activate, Quest:DecrementObjective, Quest:EndChallenge, Quest:FailQuestSilent (+6 more)

@@ -22,6 +22,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void ClearNavMarkerObject(); (return type unproven)  Lua MapMarker:ClearNavMarkerObject; Steam 0x1835cd4, Gog 0x185e0f8
+    //   void SetNavMarkerObject(GameBase* pNavMarkerObject); (return type unproven)  Lua MapMarker:SetNavMarkerObject; Steam 0x1835fe0, Gog 0x185e404
+
     // +0x120 ptr/r:i64/w:i64: Lua MapMarker:SetNavMarkerObject
     uint8 _pad_0120[0x8];
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here

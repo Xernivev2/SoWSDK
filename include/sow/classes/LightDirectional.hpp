@@ -26,6 +26,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
     SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetProjectionTexture(const char* pszProjectionTexture); (return type unproven)  Lua LightDirectional:SetProjectionTexture; Steam 0x1c39f1c, Gog 0x1c54f4c
+
     void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)
     //     The methods of LightDirectional store 0x1fe0d08 (second, 7 slots) here.
     // +0x160 ptr/r:i64: Lua LightDirectional:SetProjectionTexture

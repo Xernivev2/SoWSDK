@@ -24,6 +24,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void SetAlphaScale(float fAlphaScale); (return type unproven)  Lua WorldModelBase:SetAlphaScale; Steam 0x1a51e24, Gog 0x1a73808
+    //   void SetRigidBody(bool bRigidBody); (return type unproven)  Lua WorldModelBase:SetRigidBody; Steam 0x1a51e58, Gog 0x1a7383c
+    //   void SetRigidBodyInSimulation(bool bRigidBodyInSimulation); (return type unproven)  Lua WorldModelBase:SetRigidBodyInSimulation; Steam 0x1a51e70, Gog 0x1a73854
+
     // +0x121 r:i8/w:i8: Lua WorldModelBase:SetAlphaScale
     uint8 _pad_0120[0x8];
 };

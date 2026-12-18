@@ -22,6 +22,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void EndPuzzle(); (return type unproven)  Lua WorldPuzzleDoor:EndPuzzle; Steam 0x1861160, Gog 0x1888dbc
+    //   void StartPuzzle(); (return type unproven)  Lua WorldPuzzleDoor:StartPuzzle; Steam 0x1861828, Gog 0x1889484
+
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of WorldPuzzleDoor store 0x1f78a88 (second, 43 slots) here.
     // +0x150 w:i64: Lua WorldPuzzleDoor:StartPuzzle

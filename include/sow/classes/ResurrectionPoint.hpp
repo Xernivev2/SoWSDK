@@ -20,6 +20,11 @@ public:
     // overrides: ResurrectionPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   bool GetEnabled();  Lua ResurrectionPoint:GetEnabled; Steam 0x19ebe78, Gog 0x1a0f180
+
     // +0x148 r:i64: Lua ResurrectionPoint:GetEnabled
     // +0x150 r:i8/w:i8: Lua ResurrectionPoint:GetEnabled
     // +0x151 r:i8/w:i8: Lua ResurrectionPoint:GetEnabled

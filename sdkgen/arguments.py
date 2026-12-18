@@ -22,6 +22,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from . import luahelpers as lh
 from .argflow import ArgFlow
 from .census import Census
+from .functions import functions_json, starts_function
 from .methods import Methods, candidates_json, globals_json, tables_json
 from .registry import Registry, type_reads
 from . import returns
@@ -62,7 +63,7 @@ def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None, extra=None) ->
             q = _param(k, p)
             if q not in have:
                 have.append(q)
-        if "live" in f:                                 # a call through self's table (roadmap 1.5)
+        if "live" in f:                                 # a call through a table (1.5) or on self (1.7)
             live = merged[key].setdefault("live", [])
             for x in f["live"]:
                 q = {"via": x["via"], "position": x["position"], "width": x["width"],
@@ -207,7 +208,39 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "members": read_members(af, classes, handed_of(rows)),
             "slot_reads": slot_reads(af, raw_bindings, classes),
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
+            "functions": read_functions(af, raw_bindings, rows, classes, extra),
             "bindings": rows}
+
+
+def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Dict], extra: "CallerAndCallee") -> Dict:
+    """The non-virtual methods Lua reaches, named and typed (roadmap 1.7: functions.py), each
+    function's own code read for what it may read of its parameters (af.param_reads), what it
+    returns (implreturns, a call through this's table reaching this_impls) and the C type it uses
+    each parameter register as (own_param_types)."""
+    selfs = {f"{b.cls}:{b.member}": b.self_class for b in raw_bindings}
+    own = Returns(af.r, af.fg, this_impls(classes), block=extra.rets._block)
+
+    def reads(f: int) -> Optional[List]:
+        got = af.param_reads(f)
+        return None if got is None else sorted(got, key=str)
+
+    def uses(f: int) -> Dict[str, str]:
+        return {reg: t for reg, t in own_param_types(extra, f).items() if t is not None}
+
+    def start(f: int) -> Optional[str]:
+        return starts_function(f, af.r.pe.function_of, af.r._block, af.base)
+    return functions_json(rows, selfs, reads, own.of, uses, start)
+
+
+def own_param_types(extra: "CallerAndCallee", f: int) -> Dict[str, Optional[str]]:
+    """The C type function f's own code uses each parameter register it reads as (callsites.py,
+    returns.c_type; None: its uses prove none). A register it only hands on whole is not listed."""
+    params: Dict[str, Optional[str]] = {}
+    for reg in SLOT_PARAMS:
+        ev = extra.calls.param_uses(f, reg)
+        if any(u[0] not in HANDED_ON for u in ev):     # a register the function reads
+            params[reg] = returns.c_type("xmm" if reg.startswith("xmm") else "mem", ev)
+    return params
 
 
 def slot_reads(af: ArgFlow, raw_bindings, classes: List[Dict]) -> Dict:
@@ -292,13 +325,9 @@ def slot_returns(af: ArgFlow, raw_bindings, classes: List[Dict], extra: "CallerA
             if i < len(vt["slots"]) and vt["slots"][i] not in out:
                 f = int(vt["slots"][i], 16)
                 got = r.of(f)
-                params = {}
-                for reg in SLOT_PARAMS:
-                    ev = extra.calls.param_uses(f, reg)
-                    if any(u[0] not in HANDED_ON for u in ev):     # a register the function reads
-                        params[reg] = returns.c_type("xmm" if reg.startswith("xmm") else "mem", ev)
                 out[vt["slots"][i]] = {"kind": got["kind"], "values": [list(v) for v in got["values"]],
-                                       "complete": got["complete"], "why": got["why"], "params": params}
+                                       "complete": got["complete"], "why": got["why"],
+                                       "params": own_param_types(extra, f)}
     return {k: out[k] for k in sorted(out, key=lambda x: int(x, 16))}
 
 
@@ -389,7 +418,7 @@ def report_lines(a: Dict) -> List[str]:
             + "".join(f"; {x['global']} ({x['constructor']})" for x in objects) + " |",
             f"| Globals caching a database record (its name) | {len(records)}"
             + "".join(f"; {x['global']} ({x['name']})" for x in records) + " |",
-        ] + member_lines(a.get("members")) + [
+        ] + member_lines(a.get("members")) + function_lines(a.get("functions")) + [
             f"| CONTROL: calls receiving more Lua arguments than the handler has besides self | "
             f"{len(a['control']['calls_over_bound'])} of {a['control']['calls_checked']} |",
             f"| CONTROL: handlers whose modelled stack at a return is not results - arguments | "
@@ -397,6 +426,16 @@ def report_lines(a: Dict) -> List[str]:
             f"{': ' + ', '.join(m['unknown']) if m['unknown'] else ''}; "
             f"never returning: {', '.join(m['never_return']) if m['never_return'] else 'none'}) |"] \
         + registry_lines(a["registry"]) + returns.report_lines(a["results_control"], a["bindings"])
+
+
+def function_lines(fs: Optional[Dict]) -> List[str]:
+    """The report's row on the non-virtual methods Lua reaches (roadmap 1.7)."""
+    if not fs:
+        return []
+    st = collections.Counter(f["status"] for f in fs["functions"])
+    return [f"| Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | "
+            f"{len(fs['functions'])}: proven {st['proven']}, return type unproven {st['result']}, unproven "
+            f"{st['unproven']}; {len(fs['refused'])} handlers or names refused |"]
 
 
 def registry_lines(r: Dict) -> List[str]:
@@ -555,7 +594,16 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
                       + [(r["class"], r["offset"], "built in place", True, kinds(r["tables"]))
                          for r in m.get("built_in_place", [])], key=repr)
 
+    def functions_of(x: Dict) -> Optional[List[Tuple]]:
+        """Each function named, by name, with its signature and status (no addresses)."""
+        fs = x["arguments"].get("functions")
+        if fs is None:
+            return None
+        return sorted((f["name"], f["ret"] or "", tuple(t for t, _n in f["params"]), f["status"])
+                      for f in fs["functions"])
+
     return {"bindings": len(both), "differ": differ,
+            "functions_agree": functions_of(a) == functions_of(b),
             "globals_agree": globals_of(a) == globals_of(b),
             "registry_agree": registry_of(a) == registry_of(b),
             "members_agree": members_of(a) == members_of(b)}

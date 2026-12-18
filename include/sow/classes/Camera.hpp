@@ -22,6 +22,15 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void EaseToFOV(float fArg1, float fArg2, const char* pszArg3); (return type unproven)  Lua Camera:EaseToFOV; Steam 0x1a00728, Gog 0x1a22524
+    //   bool GetEnabled();  Lua Camera:GetEnabled; Steam 0x1b84ebc, Gog 0x1ba3424
+    //   void MoveTo(GameBase* pArg1); (return type unproven)  Lua Camera:MoveTo; Steam 0x1a00cd4, Gog 0x1a22ad0
+    //   void SetEnabled(bool bEnabled); (return type unproven)  Lua Camera:SetEnabled; Steam 0x1a00e4c, Gog 0x1a22c48
+    //   void Skip(); (return type unproven)  Lua Camera:Skip; Steam 0x1a00e5c, Gog 0x1a22c58
+
     // +0x130 r:i32/w:f32: Lua Camera:EaseToFOV, Camera:SnapToFOV
     // +0x134 w:f32/w:i32: Lua Camera:EaseToFOV, Camera:SnapToFOV
     uint8 _pad_0120[0x18];

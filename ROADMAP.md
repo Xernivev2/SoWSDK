@@ -819,7 +819,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   and a "Name a virtual function" issue form say how to add one. The item is blocked on names
   people confirm in game; each one that comes in is checked and declared on the next generation.
 
-### 1.7 The non-virtual methods and functions Lua reaches (TODO, next)
+### 1.7 The non-virtual methods and functions Lua reaches (IN PROGRESS: step 1 done)
 
 - **Goal:** each implementation a Lua handler reaches by a direct call gets the method's name and
   a proven signature, so a mod can call `GameBase::HasScriptTag(const char*)` as it can call the
@@ -838,12 +838,42 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   differently stays unnamed and is reported. Then the 123 and the 17 by the same evidence where it
   holds part-way (the call each argument reaches), and the 488 static functions on their globals'
   classes or as free functions.
-- **Produces:** `data/<build>/functions.json` (name, RVA, signature, proving binding), paired across
-  builds by name (item 2.1's IDs); in the headers, each class's non-virtual methods, declared once
-  the address library can define them (items 2.2 to 2.4: a non-virtual method has no table slot,
-  so a call goes through the running build's address of it).
+- **Produces:** `functions` in `data/<build>/arguments.json` (name, RVA, signature, status and
+  reasons, proving binding), compared across builds by name (item 2.1's IDs); in the headers, each
+  class lists its non-virtual methods in a comment (signature, proving Lua method, Steam and GOG
+  RVAs), declared once the address library can define them (items 2.2 to 2.4: a non-virtual method
+  has no table slot, so a call goes through the running build's address of it); `derived.md`
+  tallies the statuses and reasons and lists every handler the rule refuses.
 - **Checks:** the rule's test and mutant; Steam / GOG agree on every name and signature; every RVA
   a function start in `.pdata` (item 2.1's check).
+- **Step 1, done 2026-12-17: the one-call rule** (`sdkgen/functions.py`). A handler with a proven self
+  whose direct calls on self all go to one function F, which receives every Lua argument besides
+  self and whose result the method pushes (if it has results), names F `Class::Member`; a function
+  two names reach and a name two functions take stay unnamed (none on either build). The
+  parameters are the Lua arguments with their fetches' C types; the list is complete by item 1.5's
+  rule: a location the handler's call leaves written (`live`, now read at direct calls on self too)
+  that is no argument must be one F's own code does not read. The return type is the handler's use
+  of F's result, or void when nothing uses it and F's code returns nothing. A location the call
+  leaves written that F's code reads is a parameter of the type F's code uses it as (1.5's rule),
+  named ArgN: the handler's own value, not the method's subject. An address must start a `.pdata`
+  function or a leaf no row holds (one calling nothing and moving no stack), else it is refused.
+  Measured on both builds, alike: 720 functions, 210 proven whole, 505 with proven parameters and
+  a result nothing uses, 5 that pass an int32 Lua argument one byte wide; nine calls also pass a
+  value of the handler's own (8 bools such as NPC::ClearFollow's flag, passed false, and a
+  pointer), typed by the function's code; 140 handlers refused (121 hand a Lua argument to another
+  call, 2 two of them, 17 push no result of the one call); 470 addresses start a `.pdata`
+  function, 250 a leaf.
+  Reading F's code needed one more rule (`argcallees.HOME_SLOTS`): a parameter register saved in
+  its home slot is read only where the slot is. The fatal-error report `0x819104` is variadic: it
+  saves rdx, r8 and r9 and crashes, so every function that reports a failure on a cold path seemed
+  to read all three (GameBase::HasScriptTag among them); 419 of the 720 now read nothing beyond
+  self and their arguments on their own code alone (179 before), and the rest hand registers on to
+  calls through pointers, which the call-site rule settles.
+- **Next:** the return types nothing uses: from the function's own code and its other call sites
+  in the exe (callsites.py), as 1.4 types a used one; the 123 handlers that split their arguments
+  over several calls and the 17 that take their result elsewhere, where each argument's call is
+  the one it reaches; the 488 static script functions on their globals' classes or as free
+  functions.
 
 **Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
 reason in `data/<build>/derived.md`, and the README status table says how many were proven. Both

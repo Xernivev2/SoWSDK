@@ -28,6 +28,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   int32 GetGangSize();  Lua AISpawnerAmbientGangMember:GetGangSize; Steam 0x1ac5350, Gog 0x1ae6274
+    //   void SetGangLeader(NPC* pGangLeader); (return type unproven)  Lua AISpawnerAmbientGangMember:SetGangLeader; Steam 0x1ac573c, Gog 0x1ae6660
+    //   void SetReferenceSpawner(AISpawnerAmbientBase* pReferenceSpawner); (return type unproven)  Lua AISpawnerAmbientGangMember:SetReferenceSpawner; Steam 0x1ac578c, Gog 0x1ae66b0
+
     // +0x1E0 ptr/r:i64: Lua AISpawnerAmbientGangMember:GetGangSize
     // +0x1E8 w:i64: Lua AISpawnerAmbientGangMember:SetGangLeader
     // +0x1F0 r:i32/w:i32: Lua AISpawnerAmbientGangMember:GetGangSize, AISpawnerAmbientGangMember:SetGangLeader

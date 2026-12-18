@@ -72,6 +72,11 @@ G_UNW, G_RDONLY, G_HOME = 0x51B0, 0x51B8, 0x51C0
 FCALL, G_FC = 0x1DB0, 0x51C8                    # this saved where the callee's home space is, then a call
 OUTP, G_OUT = 0x1DD0, 0x51D0                    # this saved in a frame slot whose address a call is given
 OUTP2, G_OUT2 = 0x1E10, 0x51D8                  # this saved 8 bytes above the frame address a call is given
+# parameter registers saved in the home slots: a variadic report that crashes, its caller, a slot
+# read back, an address in the home area (va_start), a frame register, a tail jump
+REPORT, ASSERTS, KEEPS, VARARGS, FRAMED, TAILS, TAILED = 0x1E40, 0x1E60, 0x1E80, 0x1EA0, 0x1EC0, 0x1EE0, 0x1F00
+FRAMED2 = 0x1F10
+NOROW, NOROW2, NOROW3 = 0x1F30, 0x1F40, 0x1F48   # no .pdata row: calls, moves the stack, tail-jumps
 TEXT_SIZE = 0x48
 
 
@@ -182,6 +187,22 @@ def _functions():
         # mov [rip + G_OUT2], rax; add rsp, 0x38; ret
         OUTP2: H("4883ec38" "48894c2428" "488d4c2420") + rel(H("e8"), OUTP2 + 0xE, KEY) + H("488b442428")
         + rel(H("488905"), OUTP2 + 0x18, G_OUT2) + H("4883c438" "c3"),
+        # mov [rsp + 0x10], rdx; mov [rsp + 0x18], r8; mov [rsp + 0x20], r9; mov dword ptr [0], 0; ret
+        REPORT: H("4889542410" "4c89442418" "4c894c2420" "c704250000000000000000" "c3"),
+        ASSERTS: H("31c9") + rel(H("e8"), ASSERTS + 2, REPORT) + H("c3"),     # xor ecx, ecx; call REPORT
+        # mov [rsp + 0x18], r8d; push rbx; sub rsp, 0x20; mov eax, [rsp + 0x40]; add rsp, 0x20; pop rbx
+        KEEPS: H("4489442418" "53" "4883ec20" "8b442440" "4883c420" "5b" "c3"),
+        # the report's three saves; lea rax, [rsp + 0x18]; ret
+        VARARGS: H("4889542410" "4c89442418" "4c894c2420" "488d442418" "c3"),
+        # mov [rsp + 0x20], r9; push rbp; mov rbp, rsp; mov eax, [rbp + 0x28]; pop rbp; ret
+        FRAMED: H("4c894c2420" "55" "4889e5" "8b4528" "5d" "c3"),
+        # mov [rsp + 0x20], r9; push rbp; lea rbp, [rsp - 0x10]; mov eax, [rbp + 0x38]; pop rbp; ret
+        FRAMED2: H("4c894c2420" "55" "488d6c24f0" "8b4538" "5d" "c3"),
+        NOROW: rel(H("e8"), NOROW, KEY) + H("c3"),                         # call KEY; ret
+        NOROW2: H("53" "5b" "c3"),                                         # push rbx; pop rbx; ret
+        NOROW3: H("85c9") + rel(H("0f85"), NOROW3 + 2, SETTER) + H("c3"),  # test ecx, ecx; jne SETTER; ret
+        TAILS: H("4c894c2420") + rel(H("e9"), TAILS + 5, TAILED),          # mov [rsp + 0x20], r9; jmp TAILED
+        TAILED: H("8b442420" "c3"),                                       # mov eax, [rsp + 0x20]; ret
         # and qword ptr [rip + G_SELF], 0; ret (the singleton's destructor empties the global)
         CLEAR: H("488325") + (G_SELF - (CLEAR + 8)).to_bytes(4, "little", signed=True)
         + H("00" "c3"),
@@ -203,6 +224,9 @@ class _PE:
             (SW, SW + 0x34, SW), (SW2, SW2 + 0x38, SW2), (SW3, SW3 + 0x34, SW3), (ORD, ORD + 9, ORD),
             (MEMB, MEMB + 0xC, MEMB), (UD, UD + 2, UD), (UD2F, UD2F + 2, UD2F), (JMPR, JMPR + 5, JMPR),
             (UD3, UD3 + 2, UD3), (UD4, UD4 + 2, UD4), (HOME, HOME + 0x25, HOME), (FCALL, FCALL + 0x1F, FCALL), (OUTP, OUTP + 0x24, OUTP), (OUTP2, OUTP2 + 0x24, OUTP2),
+            (REPORT, REPORT + 0x1B, REPORT), (ASSERTS, ASSERTS + 8, ASSERTS), (KEEPS, KEEPS + 0x14, KEEPS),
+            (VARARGS, VARARGS + 0x15, VARARGS), (FRAMED, FRAMED + 0xE, FRAMED), (TAILS, TAILS + 0xA, TAILS),
+            (TAILED, TAILED + 5, TAILED), (FRAMED2, FRAMED2 + 0x10, FRAMED2),
             (LONG, LONG + 2 * BLOCK_CAP + 1, LONG)]
 
     def __init__(self, funcs):
@@ -447,6 +471,39 @@ def test_what_a_callee_only_hands_on(synthetic):
     assert af.forwarded(FWD) == frozenset(every - {"rcx"})              # rcx: read by the load
     assert af.param_reads(HANDS) == frozenset(every - {"rdx"})          # rdx: written first
     assert af.forwarded(HANDS) == frozenset(every - {"rcx", "rdx"})
+
+
+def test_where_a_function_starts(synthetic):
+    """functions.starts_function (item 2.1's check on item 1.7's addresses): a .pdata row's primary
+    entry starts a function; a chained part (PART, JUMPS's cold code) or an address inside a function
+    does not; where no row holds an address, a leaf starts there (LEAF), and code that calls or
+    moves the stack does not; a leaf's jump into a row's code (NOROW3 into SETTER, which calls) is a
+    tail jump, not its own code."""
+    from sdkgen.functions import starts_function
+    def start(rva):
+        return starts_function(rva, synthetic.pe.function_of, synthetic._block, BASE)
+    assert [start(x) for x in (TEARDOWN, SETTER, LEAF, NOROW3)] == [None] * 4
+    assert start(PART) == f"it lies inside the function at {JUMPS:#x}"
+    assert start(TEARDOWN + 3) == f"it lies inside the function at {TEARDOWN:#x}"
+    assert start(NOROW) == f"no .pdata row holds it, yet it calls ({NOROW:#x})"
+    assert start(NOROW2) == f"no .pdata row holds it, yet it moves the stack ({NOROW2:#x})"
+
+
+def test_a_register_saved_in_its_home_slot(synthetic):
+    """A parameter register stored in a home slot is read only where the slot is: the variadic
+    fatal-error report saves rdx, r8 and r9 and reads none (so a function that calls it on a cold
+    path reads none of them: GameBase::HasScriptTag); a slot read back through rsp, an address in
+    the home area (the slots at and above it), a frame register, or a tail jump reads them."""
+    af = ArgFlow.__new__(ArgFlow)
+    af.r, af.base, af.fg, af._reads, af._fwd = synthetic, BASE, FlowGraph(synthetic), {}, {}
+    assert af.param_reads(REPORT) == frozenset()
+    assert af.param_reads(ASSERTS) == frozenset()
+    assert af.param_reads(KEEPS) == frozenset({"r8"})
+    assert af.param_reads(VARARGS) == frozenset({"r8", "r9"})            # rdx: below the address
+    assert af.param_reads(FRAMED) == frozenset({"r9"})
+    assert af.param_reads(FRAMED2) == frozenset({"r9"})
+    assert af.param_reads(TAILED) == frozenset()
+    assert af.param_reads(TAILS) == frozenset({"r9"})
 
 
 # -- without an exe: the rules on states -------------------------------------------------------
@@ -915,7 +972,7 @@ def test_every_argument_is_accounted_for(steam_rows):
     assert dict(counts) == {"self": 1085, "flows": 1447, "receiver": 493, "discarded": 220, "condition": 5,
                             "computed": 2, "read inline": 2}
     c = control(steam_rows)
-    assert c["calls_over_bound"] == [] and c["calls_checked"] == 1691       # 1,688 before xmm0 carried
+    assert c["calls_over_bound"] == [] and c["calls_checked"] == 1689       # 1,691 before the home slots
     m = c["returns"]
     assert (m["checked"], m["mismatched"], m["never_return"], m["unknown"]) == \
         (1572, [], ["System:ForceAISpawnWithName"], [])

@@ -26,6 +26,19 @@ public:
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void Collect(GameBase* pArg1); (return type unproven)  Lua InventoryItemUI:Collect; Steam 0x59cacc, Gog 0x618eec
+    //   bool GetLocationRevealed();  Lua InventoryItemUI:GetLocationRevealed; Steam 0x1a08478, Gog 0x1a2a220
+    //   bool IsCollected();  Lua InventoryItemUI:IsCollected; Steam 0x1a084fc, Gog 0x1a2a2a4
+    //   void Respawn(); (return type unproven)  Lua InventoryItemUI:Respawn; Steam 0x1a0853c, Gog 0x1a2a2e4
+    //   void SetLocationRevealed(bool bLocationRevealed); (return type unproven)  Lua InventoryItemUI:SetLocationRevealed; Steam 0x1a08660, Gog 0x1a2a408
+    //   void SetLookAtEnabled(bool bLookAtEnabled); (return type unproven)  Lua InventoryItemUI:SetLookAtEnabled; Steam 0x1a08740, Gog 0x1a2a4e8
+    //   void SetOverrideNavMarker(void* pOverrideNavMarker); (return type unproven)  Lua InventoryItemUI:SetOverrideNavMarker; Steam 0x1a0875c, Gog 0x1a2a504
+    //   void SetScriptEnabled(int32 nScriptEnabled); (return type unproven)  Lua InventoryItemUI:SetScriptEnabled; Steam 0x1bae4ec, Gog 0x1bcca54
+    //   void SetScriptNavMarkerEnabled(int32 nScriptNavMarkerEnabled); (return type unproven)  Lua InventoryItemUI:SetScriptNavMarkerEnabled; Steam 0x1bae580, Gog 0x1bccae8
+
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of InventoryItemUI store 0x1dc00b8 (second, 43 slots) here.
     // +0x8E0 r:i64: Lua InventoryItemUI:Collect, InventoryItemUI:IsCollected, InventoryItemUI:Respawn, InventoryItemUI:SetLocationRevealed (+1 more)
