@@ -23,6 +23,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AISpawnerAmbientSet
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientSet
 
+    // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
+    // a call goes through the running build's address of it, which the address library (roadmap 2) will
+    // give, so they are not declared yet:
+    //   void GatherAI(void* pArg1); (return type unproven)  Lua AISpawnerVignetteSet:GatherAI; Steam 0x1ab8714, Gog 0x1ad962c
+
     uint8 _pad_0300[0x10];
     uint64 m_nGatherParams;                      // +0x310  derived
     //     Lua AISpawnerVignetteSet:SetGatherParams: this field is the method's only effect on self.

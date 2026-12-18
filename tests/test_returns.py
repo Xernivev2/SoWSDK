@@ -627,6 +627,13 @@ def test_the_other_side_of_a_call():
     assert got["c_type"] is None and side.asked == []
 
 
+def test_where_an_addr_value_lies():
+    """A frame area's value keeps where it lies (from rsp at entry), so a push of the area can be
+    tied to the call handed its address (roadmap 1.7: a list the function fills)."""
+    assert returns.value_json(("addr", -0x48)) == {"from": "addr", "frame": "-0x48"}
+    assert returns.value_json(("addr", 0x20)) == {"from": "addr", "frame": "0x20"}
+
+
 def test_a_result_its_caller_does_not_use():
     """returns.unused_result (roadmap 1.7): a result the handler ignores takes the type its other
     call sites' uses prove (a compare branched on signed: an int32), with what the function

@@ -26,6 +26,7 @@ public:
     // a call goes through the running build's address of it, which the address library (roadmap 2) will
     // give, so they are not declared yet:
     //   bool GetEnabled();  Lua AINodeSet:GetEnabled; Steam 0x1b84c68, Gog 0x1ba31d0
+    //   void GetNodes(void* pArg1); (return type unproven)  Lua AINodeSet:GetNodes; Steam 0x1ac8750, Gog 0x1ae847c
     //   void SetEnabled(bool bEnabled); (return type unproven)  Lua AINodeSet:SetEnabled; Steam 0x35a420, Gog 0x4cc030
     //   void SetSmartObjectOverride(void* pSmartObjectOverride); (return type unproven)  Lua AINodeSet:SetSmartObjectOverride; Steam 0x1ac882c, Gog 0x1ae8558
     //   void SetSmartObjectPickerOverride(void* pSmartObjectPickerOverride); (return type unproven)  Lua AINodeSet:SetSmartObjectPickerOverride; Steam 0x1ac88b8, Gog 0x1ae85e4

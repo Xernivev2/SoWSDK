@@ -25,6 +25,10 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
     // a call goes through the running build's address of it, which the address library (roadmap 2) will
     // give, so they are not declared yet:
+    //   void GetFilteredGroup(void* pArg1, void* pArg2, uint64 nArg3); (unproven)  Lua Group:GetFilteredGroup; Steam 0x1c03258, Gog 0x1c2095c
+    //   void GetFilteredObjectsWithTag(void* pArg1, const char* pszArg2, void* pArg3); (return type unproven)  Lua Group:GetFilteredObjectsWithTag; Steam 0x1c032d0, Gog 0x1c209d4
+    //   void GetGroup(void* pArg1); (return type unproven)  Lua Group:GetGroup; Steam 0x4a5658, Gog 0x54ac70
+    //   void GetObjectsWithTag(void* pArg1, const char* pszArg2); (return type unproven)  Lua Group:GetObjectsWithTag; Steam 0x1c033d0, Gog 0x1c20ad4
     //   bool IsEmpty();  Lua Group:IsEmpty; Steam 0x1b8c040, Gog 0x1baa5a8
 
     // +0x120 ptr/r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)

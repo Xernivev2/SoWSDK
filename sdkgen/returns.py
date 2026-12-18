@@ -83,6 +83,8 @@ def value_json(v) -> Dict:
                                                    for x in v[1]), key=repr)}
     if v[0] == "rip":
         return {"from": "image", "at": f"{v[1]:#x}"}
+    if v[0] == "addr" and isinstance(v[1], int):    # a frame area: where it lies (from rsp at entry)
+        return {"from": "addr", "frame": f"{v[1]:#x}"}
     return {"from": v[0]}
 
 

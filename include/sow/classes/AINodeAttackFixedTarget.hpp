@@ -32,6 +32,7 @@ public:
     // a call goes through the running build's address of it, which the address library (roadmap 2) will
     // give, so they are not declared yet:
     //   void AddTarget(GameBase* pTarget); (return type unproven)  Lua AINodeAttackFixedTarget:AddTarget; Steam 0x1acf128, Gog 0x1aee6e8
+    //   void GetTargets(void* pArg1); (return type unproven)  Lua AINodeAttackFixedTarget:GetTargets; Steam 0x1acf3e0, Gog 0x1aee9a0
     //   void RemoveTarget(GameBase* pTarget); (return type unproven)  Lua AINodeAttackFixedTarget:RemoveTarget; Steam 0x1acf83c, Gog 0x1aeedfc
 
     uint8 _pad_02B0[0x18];

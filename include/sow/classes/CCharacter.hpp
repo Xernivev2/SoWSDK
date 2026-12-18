@@ -164,6 +164,7 @@ public:
     //   void EnableSheathing(bool bSheathing); (return type unproven)  Lua CCharacter:EnableSheathing; Steam 0x19b4244, Gog 0x19d8194
     //   bool EvalCanActivateWeaponMode(void* pArg1);  Lua CCharacter:EvalCanActivateWeaponMode; Steam 0x19b4270, Gog 0x19d81c0
     //   void ForceSetHidden(bool bArg1); (return type unproven)  Lua CCharacter:ForceSetHidden; Steam 0x19b43f0, Gog 0x19d8340
+    //   void GetAIWithinDistance(void* pArg1, float fArg2, void* pArg3); (return type unproven)  Lua CCharacter:GetAIWithinDistance; Steam 0x19b441c, Gog 0x19d836c
     //   int32 GetAmmoAmount();  Lua CCharacter:GetAmmoAmount; Steam 0x19b45a8, Gog 0x19d84f8
     //   int32 GetAmmoMax();  Lua CCharacter:GetAmmoMax; Steam 0x19b45bc, Gog 0x19d850c
     //   bool GetCharacterTypeOnList(void* pArg1);  Lua CCharacter:GetCharacterTypeOnList; Steam 0x115f9b0, Gog 0x1186748

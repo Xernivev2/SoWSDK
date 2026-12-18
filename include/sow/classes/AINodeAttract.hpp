@@ -37,9 +37,11 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
     // a call goes through the running build's address of it, which the address library (roadmap 2) will
     // give, so they are not declared yet:
+    //   void GetApproachers(void* pArg1); (return type unproven)  Lua AINodeAttract:GetApproachers; Steam 0x1ace9d4, Gog 0x1aedf94
     //   int32 GetApproachingCount();  Lua AINodeAttract:GetApproachingCount; Steam 0x1ace9e8, Gog 0x1aedfa8
     //   bool GetAttractionPaused();  Lua AINodeAttract:GetAttractionPaused; Steam 0x1b84050, Gog 0x1ba25b8
     //   int32 GetUserCount();  Lua AINodeAttract:GetUserCount; Steam 0x1acebdc, Gog 0x1aee19c
+    //   void GetUsers(void* pArg1); (return type unproven)  Lua AINodeAttract:GetUsers; Steam 0x1acec0c, Gog 0x1aee1cc
     //   void SetMovementSpeed(const char* pszMovementSpeed); (return type unproven)  Lua AINodeAttract:SetMovementSpeed; Steam 0x1acef8c, Gog 0x1aee54c
 
     // +0x2B0 w:i32: Lua AINodeAttract:SetMovementSpeed

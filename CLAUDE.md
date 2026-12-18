@@ -153,15 +153,17 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   Lua arguments are the parameters unless another such location is read by an implementation,
   which then types it by its own uses. A slot no binding uses the result of is void when every
   implementation writes no return register.
-- Non-virtual methods (`sdkgen/functions.py`, measured 2026-12-17): a handler whose calls on self
+- Non-virtual methods (`sdkgen/functions.py`, measured 2026-12-18): a handler whose calls on self
   all go to one function that receives every Lua argument (and whose result it pushes) names it
   `Class::Member`; the same call-site rule completes its signature (argflow records `live` at
   direct calls on self too). An address must start a `.pdata` function or a leaf no row holds:
-  475 and 251 of the 726, on both builds. A result the handler leaves unused is typed by the
-  function's other call sites (`returns.unused_result`). A call site counts where straight
-  decoding or control flow from its function's start reaches it (`callsites._reached`: cold parts
-  chained far away, junk after jumps in the Steam exe's protected code); how many call sites a
-  function has can differ between the builds (Steam's protected code copies some callers).
+  488 and 256 of the 744, on both builds. A list the method pushes ties to the call handed the
+  frame area's address (`frame` in an `addr` value): a `void*` parameter. A result the handler
+  leaves unused is typed by the function's other call sites (`returns.unused_result`). A call
+  site counts where straight decoding or control flow from its function's start reaches it
+  (`callsites._reached`: cold parts chained far away, junk after jumps in the Steam exe's
+  protected code); how many call sites a function has can differ between the builds (Steam's
+  protected code copies some callers).
 - What a function returns (`sdkgen/implreturns.py`, measured 2026-12-16): MSVC leaves no register
   write that nothing reads, so rax or xmm0 written and not read before `ret` is the value
   returned, and a function whose paths write neither returns nothing; a byte written into al over

@@ -373,6 +373,13 @@ Checks and tooling:
   missed sites in cold parts chained to their function, and after junk bytes a jump skips in the
   Steam exe's protected code (a call to Camera::SetEnabled at `0x6F5FB8E`): 39 more call sites of
   the 726 functions on GOG, 47 on Steam. 12 new mutants: 560 in all.
+- Item 1.7, step 3: the 18 Lua methods that push a list name the function that fills it. A frame
+  area's value in `arguments.json` keeps where it lies (`frame`), which ties a pushed list to the
+  call handed its address; that address is a `void*` parameter by the call site's own value
+  (NPC::GetFollowers takes the list and its Lua argument: `(void* pArg1, void* pArg2)`). The
+  classes' `Cast` handlers are refused with what they are: the colon call's receiver is the
+  class table and the object is self. 744 functions on each build, alike: 211 proven, 526 with
+  an unproven return type, 7 unproven; 116 handlers refused. 8 new mutants: 568 in all.
 
 ## 0.1.0 (2026-12-14)
 

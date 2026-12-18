@@ -25,6 +25,8 @@ public:
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it;
     // a call goes through the running build's address of it, which the address library (roadmap 2) will
     // give, so they are not declared yet:
+    //   void GetDOGs(void* pArg1); (return type unproven)  Lua DOGTagOverrideVolume:GetDOGs; Steam 0x1a47300, Gog 0x1a68cdc
+    //   void GetDOGsWithTag(void* pArg1, void* pArg2); (return type unproven)  Lua DOGTagOverrideVolume:GetDOGsWithTag; Steam 0x1a47374, Gog 0x1a68d50
     //   void SetDOGsWithTag(void* pArg1, void* pArg2); (return type unproven)  Lua DOGTagOverrideVolume:SetDOGsWithTag; Steam 0x1a47410, Gog 0x1a68dec
     //   void SetDOGsWithTagList(void* pArg1, void* pArg2); (return type unproven)  Lua DOGTagOverrideVolume:SetDOGsWithTagList; Steam 0x1a47488, Gog 0x1a68e64
 

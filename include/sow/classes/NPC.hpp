@@ -84,6 +84,7 @@ public:
     //   void ForceFlee(CCharacter* pArg1); (return type unproven)  Lua NPC:ForceFlee; Steam 0x1a8c118, Gog 0x1aad874
     //   void ForceFleeToNode(CCharacter* pArg1, AINodeFlee* pArg2); (return type unproven)  Lua NPC:ForceFleeToNode; Steam 0x1a8c170, Gog 0x1aad8cc
     //   void* GetAlertness();  Lua NPC:GetAlertness; Steam 0x190f70, Gog 0x1fd5f0
+    //   void GetFollowers(void* pArg1, void* pArg2); (return type unproven)  Lua NPC:GetFollowers; Steam 0x1a8c900, Gog 0x1aae05c
     //   BaseClass* GetJobBattleNode();  Lua NPC:GetJobBattleNode; Steam 0x1a8c924, Gog 0x1aae080
     //   BaseClass* GetLeader();  Lua NPC:GetLeader; Steam 0x79fdb4, Gog 0x70bb34
     //   bool GetMandatoryNodeTags();  Lua NPC:GetMandatoryNodeTags; Steam 0x114a480, Gog 0x1181778

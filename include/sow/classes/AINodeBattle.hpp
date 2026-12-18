@@ -42,6 +42,7 @@ public:
     //   bool GetPaused();  Lua AINodeBattle:GetPaused; Steam 0x1b88ce8, Gog 0x1ba7250
     //   int32 GetReachedCount(bool bArg1);  Lua AINodeBattle:GetReachedCount; Steam 0x1ace228, Gog 0x1aed7e8
     //   int32 GetUserCount(bool bArg1);  Lua AINodeBattle:GetUserCount; Steam 0x448178, Gog 0x32fef4
+    //   void GetUsers(void* pArg1, bool bArg2); (return type unproven)  Lua AINodeBattle:GetUsers; Steam 0x1ace254, Gog 0x1aed814
     //   bool IsCaptured(bool bCaptured);  Lua AINodeBattle:IsCaptured; Steam 0x1ace3ac, Gog 0x1aed96c
     //   void ResetCapture(); (return type unproven)  Lua AINodeBattle:ResetCapture; Steam 0x1ace498, Gog 0x1aeda58
     //   void SetCaptureLimit(float fCaptureLimit); (return type unproven)  Lua AINodeBattle:SetCaptureLimit; Steam 0x1ace4ec, Gog 0x1aedaac

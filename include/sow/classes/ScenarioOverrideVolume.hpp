@@ -27,6 +27,8 @@ public:
     // give, so they are not declared yet:
     //   void Activate(); (return type unproven)  Lua ScenarioOverrideVolume:Activate; Steam 0x5eef4c, Gog 0x5c7208
     //   bool GetEnabled();  Lua ScenarioOverrideVolume:GetEnabled; Steam 0x1b852c8, Gog 0x1ba3830
+    //   void GetSets(void* pArg1); (return type unproven)  Lua ScenarioOverrideVolume:GetSets; Steam 0x1ab5114, Gog 0x1ad602c
+    //   void GetSetsFromCategory(void* pArg1, void* pArg2); (return type unproven)  Lua ScenarioOverrideVolume:GetSetsFromCategory; Steam 0x1ab5188, Gog 0x1ad60a0
     //   void SetEnabled(bool bEnabled); (return type unproven)  Lua ScenarioOverrideVolume:SetEnabled; Steam 0x1ab55f8, Gog 0x1ad6510
 
     // +0x120 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:SetEnabled

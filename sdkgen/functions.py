@@ -4,9 +4,11 @@ direct call, named after the method and typed as item 1.5 types the virtual ones
 
 RULE: a handler with a proven self (its cast's class) whose direct calls on self (argflow's flows
 with self in rcx) all go to one function F, which receives every Lua argument the method takes
-besides self and those it discards unread, and whose Lua results, if it has any, include F's result (arguments.json's returns:
-F's result pushed), names F `Class::Member`: the cast's class and the method's name. A function two
-names reach, and a name two functions take, stay unnamed and are reported (`refused`).
+besides self and those it discards unread, and whose Lua results, if it has any, include F's
+result (arguments.json's returns: F's result pushed) or are a frame area whose address F is handed
+(a list F fills: `filled`), names F `Class::Member`: the cast's class and the method's name. A
+function two names reach, and a name two functions take, stay unnamed and are reported
+(`refused`).
 
 SIGNATURE: the parameters are the Lua arguments at the positions the call passes them (rcx is
 this), with the C types their fetches give (signatures._param_type). The list is complete by item
@@ -93,12 +95,34 @@ def proposal(r: Dict, self_class: Optional[str]) -> Tuple[Optional[Dict], Option
             passed[p["arg"]].append(p)
         live += [x for x in f.get("live", []) if x not in live]
     if not args <= set(passed):
-        return None, f"{name}: Lua argument {', '.join(map(str, sorted(args - set(passed))))} goes elsewhere"
+        missing = sorted(args - set(passed))
+        if all(r["args"][str(k)]["status"] == "receiver" for k in missing):
+            # Class:Cast(obj): the colon call's receiver is the class table, the object is self
+            return None, f"{name}: Lua argument 1 is the receiver (the class table a colon call passes), unused"
+        return None, f"{name}: Lua argument {', '.join(map(str, missing))} goes elsewhere"
     rets = [x for x in r.get("returns", []) if x["call"] == {"kind": "call", "function": fn}]
+    out = None
     if r["lua_results"] and not any("pushed" in u for x in rets for u in x.get("uses", [])):
-        return None, f"{name}: no result of it is pushed"
+        out = filled(r, live)
+        if out is None:
+            return None, f"{name}: no result of it is pushed"
     return {"function": fn, "class": self_class, "method": r["member"], "binding": name,
-            "params": dict(passed), "live": live, "rets": rets}, None
+            "params": dict(passed), "live": live, "rets": rets, "out": out}, None
+
+
+def filled(r: Dict, live: List[Dict]) -> Optional[Dict]:
+    """The location through which the one call fills what the handler pushes: every push of every
+    result is the same frame area (`addr`, at one offset from rsp at entry: a list), whose address
+    the call is handed in a location it leaves written (`live`). None otherwise."""
+    values = [p.get("value") or {} for res in r.get("results") or [] for p in res["pushes"]]
+    if not values or any(v.get("from") != "addr" or v.get("frame") is None for v in values):
+        return None
+    frames = {v["frame"] for v in values}
+    if len(frames) != 1:
+        return None
+    frame = frames.pop()
+    got = [x for x in live if (x.get("value") or {}).get("from") == "addr" and x["value"].get("frame") == frame]
+    return got[0] if len(got) == 1 else None
 
 
 def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optional[Dict[str, str]] = None,
@@ -122,15 +146,25 @@ def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optiona
             by_pos[q["position"]].add(t or UNSIGNED.get(q.get("width"), "uint64"))
     for x in p.get("live", []):                         # written by the call site, not an argument
         where = x["position"] if x["via"].startswith("[") else x["via"]   # a stack slot by its number
+        out = x == p.get("out")                         # the area whose contents the method pushes
         if reads is not None and where not in reads:
+            if out:
+                reasons.append(f"its code does not read {x['via']}, the address of what the Lua method pushes")
             continue                                    # its code does not read it: no parameter
         v = x["value"] or {}
-        what = f"the constant {v.get('value')}" if v.get("from") == "constant" else f"a value ({v.get('from')})"
+        what = ("the address of the list the Lua method pushes" if out
+                else f"the constant {v.get('value')}" if v.get("from") == "constant" else f"a value ({v.get('from')})")
         t = typed_as(uses.get(x["via"]), x) if reads is not None else None
         extra.add(x["position"])
         if t is not None:                               # a parameter its code types (1.5's rule)
             by_pos[x["position"]].add(t)
             proofs.append(f"parameter {x['position'] - 1} ({x['via']}, {what}): its code uses it as {t}")
+            continue
+        if v.get("from") == "addr" and x["width"] == 8 and reads is not None:
+            # the address of a frame area of the handler's: a pointer, whatever the code does with it
+            by_pos[x["position"]].add("void*")
+            proofs.append(f"parameter {x['position'] - 1} ({x['via']}): the call site passes "
+                          + (what if out else "the address of a frame area"))
             continue
         reasons.append(f"the call also passes {what} in {x['via']}, which "
                        + ("its code, which cannot be read whole, may read" if reads is None else "its code reads"))

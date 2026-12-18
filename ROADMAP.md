@@ -819,7 +819,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   and a "Name a virtual function" issue form say how to add one. The item is blocked on names
   people confirm in game; each one that comes in is checked and declared on the next generation.
 
-### 1.7 The non-virtual methods and functions Lua reaches (IN PROGRESS: steps 1 and 2 done)
+### 1.7 The non-virtual methods and functions Lua reaches (IN PROGRESS: steps 1 to 3 done)
 
 - **Goal:** each implementation a Lua handler reaches by a direct call gets the method's name and
   a proven signature, so a mod can call `GameBase::HasScriptTag(const char*)` as it can call the
@@ -885,14 +885,22 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   functions on GOG, 47 on Steam. How many call sites a function has still differs between the
   builds for 6 of the 726 (Steam's protected code copies some callers), so a reason's count is
   not compared; the type it proves is.
-- **Next:** the 134 handlers steps 1 and 2 refuse, measured: 112 are the classes' `Cast`
-  functions (a static test of the object passed, no method of the class: to be reported as
-  such); 18 push a list the function fills in a frame area the handler gives it the address of
-  (an out-parameter: the walk's value for that area needs its offset, to tie the push to the
-  call that filled it; the function then takes a pointer to the list); 4 hand a Lua argument to
-  another call (Faction:SetPlayerBodyguard, QuestSystem:StartAmbientQuest,
-  System:FortDefenseEliminateFactionMember, System:SetCinematicReference). Then the 488 static
-  script functions on their globals' classes or as free functions.
+- **Step 3, done 2026-12-18: lists the function fills.** A frame area's value keeps its offset
+  from rsp at entry (`frame`), so a push of the area is tied to the call handed its address: a
+  method whose results are such an area names the one function given it (`functions.filled`).
+  A frame address a call site passes is a pointer parameter by the call site's own value
+  (`void*`), whatever the function's code does with it (the 18 hand it on). A handler whose
+  missing Lua argument is the colon call's receiver (the class table `Class:Cast(obj)` passes;
+  the object is self) is refused as such. Measured on both builds, alike: 744 functions (18
+  more), 211 proven, 526 with an unproven return type, 7 unproven; 27 take a parameter beyond
+  the Lua arguments, typed (18 lists, 8 bools, 1 pointer); 116 handlers refused (114 receivers,
+  2 that hand a Lua argument to another call: Faction:SetPlayerBodyguard and
+  System:SetCinematicReference); 488 addresses start a `.pdata` function, 256 a leaf.
+- **Next:** the 488 static script functions (no self), measured: 160 are classes' `Create`
+  (one direct call, given some of the arguments), 132 `Serialize` (calls through a table only),
+  75 make no call, 55 call methods of objects globals hold (`handed`, item 3.4), 35 call
+  several functions, 4 hand every argument to one function. Each kind is a rule of its own: a
+  free function named after the script function, or a method of the global's class.
 
 **Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
 reason in `data/<build>/derived.md`, and the README status table says how many were proven. Both

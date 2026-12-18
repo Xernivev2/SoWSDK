@@ -49,13 +49,56 @@ def test_what_names_no_function():
     two = row("Obj", "Both", calls=[TAG, ("0x20", "self", [])], args={2: "flows"})
     away = row("Obj", "Away", calls=[("0x10", "self", [])], args={2: "condition"})
     unpushed = row("Obj", "Unpushed", calls=[TAG], args={2: "flows"}, results=1, returns=[("0x10", "bool", False)])
-    assert [proposal(r, "Obj")[1] for r in (two, away, unpushed)] == [
+    cast = row("Obj", "Cast", calls=[("0x20", "self", [])], args={1: "receiver"}, results=1)
+    cast["args"] = {"1": {"status": "receiver"}, "2": {"status": "self"}}     # Obj:Cast(obj): obj is self
+    assert [proposal(r, "Obj")[1] for r in (two, away, unpushed, cast)] == [
         "Obj:Both: it calls 2 functions on self", "Obj:Away: Lua argument 2 goes elsewhere",
-        "Obj:Unpushed: no result of it is pushed"]
+        "Obj:Unpushed: no result of it is pushed",
+        "Obj:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused"]
 
 
 R8 = {"via": "r8", "position": 3, "width": 4, "value": {"from": "constant", "value": 0}}
 STK = {"via": "[rsp+0x20]", "position": 5, "width": 8, "value": {"from": "unknown"}}
+
+
+def _lister(frame_pushed, frame_handed):
+    """Obj:GetUsers: the handler hands 0x60 the address of a frame area in rdx and pushes the area
+    as a list (NPC:GetFollowers' shape)."""
+    area = {"via": "rdx", "position": 2, "width": 8, "value": {"from": "addr", "frame": frame_handed}}
+    r = row("Obj", "GetUsers", calls=[("0x60", "self", [], [area])], args={}, results=1)
+    r["results"] = [{"position": 1, "pushes": [{"by": "0x115d200", "lua_type": "table or struct", "form": "list",
+                                                 "value": {"from": "addr", "frame": frame_pushed}}]}]
+    return r, area
+
+
+def test_a_list_the_function_fills():
+    """A method whose result is a frame area the handler pushes as a list names the one function it
+    hands the area's address: the area is its parameter (typed by the function's own uses)."""
+    r, area = _lister("-0x48", "-0x48")
+    p, why = proposal(r, "Obj")
+    assert why is None and p["out"] == area
+    got = signature(p, ["rcx", "rdx"], {"kind": "void"}, {"rdx": "void*"})
+    assert (got["ret"], got["params"], got["status"], got["proofs"]) == (
+        "void", [("void*", "pArg1")], "proven",
+        ["parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"])
+    assert signature(p, ["rcx"], {"kind": "void"}, {})["reasons"] == [
+        "its code does not read rdx, the address of what the Lua method pushes"]
+    # its code hands the address on (no type of its own): the call site's value makes it a pointer
+    got = signature(p, ["rcx", "rdx"], {"kind": "void"}, {})
+    assert (got["params"], got["status"], got["proofs"]) == (
+        [("void*", "pArg1")], "proven", ["parameter 1 (rdx): the call site passes the address of the list the Lua "
+                                         "method pushes"])
+    other = dict(area, value={"from": "addr", "frame": "-0x80"})                # another frame area
+    p2 = dict(p, live=[other], out=None)
+    assert signature(p2, ["rcx", "rdx"], {"kind": "void"}, {})["proofs"] == [
+        "parameter 1 (rdx): the call site passes the address of a frame area"]
+    narrow = dict(other, width=4)                                             # four bytes of an address: no pointer
+    assert signature(dict(p, live=[narrow], out=None), ["rcx", "rdx"], {"kind": "void"}, {})["status"] == "unproven"
+    r2, _ = _lister("-0x48", "-0x50")                                     # another area: not what it fills
+    assert proposal(r2, "Obj") == (None, "Obj:GetUsers: no result of it is pushed")
+    r3, _ = _lister("-0x48", "-0x48")
+    r3["results"][0]["pushes"].append({"by": "0x1", "lua_type": "nil", "value": {"from": "constant", "value": 0}})
+    assert proposal(r3, "Obj")[1] == "Obj:GetUsers: no result of it is pushed"   # a path pushes another value
 
 
 def test_the_signature_of_a_function():
@@ -195,24 +238,25 @@ def _data_functions(build):
 
 
 def test_the_data_names_and_types_the_functions():
-    """arguments.json's functions, measured 2026-12-17: 726 named on both builds, alike in name,
-    signature and status; 134 handlers refused (112 classes' Cast functions, which test the object
-    they are given, 18 that push a list the function fills, 4 that hand a Lua argument to another
-    call). The 9
-    locations the handlers' calls also leave written are read and typed by the functions' own code
-    (8 bools, 1 pointer); 6 are unproven (5 pass an int32 Lua argument one byte wide). Of the 509
-    whose result nothing uses, the other call sites in the exe type one (AttachCinemaArmor: a bool
-    by its 9 sites); at 435 on Steam (436 on GOG) none of them reads it."""
+    """arguments.json's functions, measured 2026-12-18: 744 named on both builds, alike in name,
+    signature and status; 116 handlers refused (114 whose first Lua argument is the colon call's
+    receiver, the classes' Cast functions among them, and 2 that hand a Lua argument to another
+    call). 27 have a parameter beyond the Lua arguments, typed: 18 the address of the list the
+    Lua method pushes (a pointer by the call site's value), 8 bools and 1 pointer by the
+    functions' own code; 7 are unproven (5 pass an int32 Lua argument one byte wide). Of the 526
+    whose result nothing uses, the other call sites in the exe type one (AttachCinemaArmor: a
+    bool by its 9 sites); at 452 on Steam (453 on GOG) none of them reads it."""
     steam, gog = _data_functions("steam-1.21"), _data_functions("gog-1.21")
     for got in (steam, gog):
         st = collections.Counter(f["status"] for f in got["functions"])
         assert (len(got["functions"]), st["proven"], st["result"], st["unproven"], len(got["refused"])) == \
-            (726, 211, 509, 6, 134)
-        assert sum(1 for f in got["functions"] if f["proofs"]) == 9
+            (744, 211, 526, 7, 116)
+        assert sum(1 for f in got["functions"] if f["proofs"]) == 27
+        assert sum(1 for f in got["functions"] for p in f["proofs"] if p.endswith("the list the Lua method pushes")) == 18
         assert [f["name"] for f in got["functions"] if (f["ret_proof"] or "").endswith("call sites in the exe")] == \
             ["CClientCinematicModel::AttachCinemaArmor"]
     unread = [sum(1 for f in got["functions"] for w in f["reasons"] if "none of its" in w) for got in (steam, gog)]
-    assert unread == [435, 436]
+    assert unread == [452, 453]
     def neutral(got):
         # what the call sites in the exe show differs between the builds, not what it proves: the
         # Steam exe's protected code copies some callers (Quest::GetIsActive has 25 call sites on
@@ -271,6 +315,22 @@ def test_unused_results_of_the_steam_exe(steam_flow, steam_table, steam_vtables)
          "its uses at its 9 call sites in the exe", [])]
 
 
+def test_lists_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
+    """A list the function fills (step 3, measured 2026-12-18): AINodeAttract:GetUsers hands
+    0x1ACEC0C the address of a frame area in rdx and pushes the area as a list; NPC:GetFollowers
+    hands 0x1A8C900 the same, with its Lua argument in r8. The area's address is a pointer
+    parameter by the call site's own value; nothing reads either result."""
+    from conftest import argflow_classes
+    from sdkgen.arguments import read_functions
+    names = ["AINodeAttract:GetUsers", "NPC:GetFollowers"]
+    got = read_functions(steam_flow.af, [steam_flow.by[n] for n in names], [steam_flow.flow(n) for n in names],
+                         argflow_classes(steam_table, steam_vtables), steam_flow.side)
+    filled = "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+    assert [(f["name"], f["function"], f["params"], f["status"], f["proofs"]) for f in got["functions"]] == [
+        ("AINodeAttract::GetUsers", "0x1acec0c", [("void*", "pArg1")], "result", [filled]),
+        ("NPC::GetFollowers", "0x1a8c900", [("void*", "pArg1"), ("void*", "pArg2")], "result", [filled])]
+
+
 def _starts_in_data(build, table):
     """How many of the build's functions the data names, how many lie in no .pdata row (leaves),
     and those no function starts at (functions.starts_function)."""
@@ -285,11 +345,11 @@ def _starts_in_data(build, table):
 
 
 def test_every_steam_function_starts_one(steam_table):
-    """Each address the data gives starts a function (item 2.1's check): 475 a .pdata row's
-    primary entry, 251 leaves no row holds (they call nothing and move no stack)."""
-    assert _starts_in_data("steam-1.21", steam_table) == (726, 251, [])
+    """Each address the data gives starts a function (item 2.1's check): 488 a .pdata row's
+    primary entry, 256 leaves no row holds (they call nothing and move no stack)."""
+    assert _starts_in_data("steam-1.21", steam_table) == (744, 256, [])
 
 
 def test_every_gog_function_starts_one(gog_table):
-    assert _starts_in_data("gog-1.21", gog_table) == (726, 251, [])
+    assert _starts_in_data("gog-1.21", gog_table) == (744, 256, [])
 
