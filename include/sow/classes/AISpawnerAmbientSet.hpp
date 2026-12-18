@@ -51,19 +51,21 @@ public:
     // +0x244 r:i16: Lua AISpawnerAmbientSet:GetCount, AISpawnerAmbientSet:GetSpawnCount
     // +0x248 r:i16/w:i16: Lua AISpawnerAmbientSet:SetAIToSpawn, AISpawnerAmbientSet:SetEnabled
     // +0x24A r:i16: Lua AISpawnerAmbientSet:SetEnabled
-    // +0x256 r:i8: Lua AISpawnerAmbientSet:GetEnabled, AISpawnerAmbientSet:SetEnabled
+    uint8 _pad_01C0[0x96];
+    uint8 m_bEnabled;                            // +0x256  derived
+    //     Lua AISpawnerAmbientSet:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1abbf98).
     // +0x257 r:i8/w:i8: Lua AISpawnerAmbientSet:SetEnabled
     // +0x259 r:i8: Lua AISpawnerAmbientSet:SetEnabled, AISpawnerVignetteSet:GatherAI
-    uint8 _pad_01C0[0x9A];
+    uint8 _pad_0257[0x3];
     uint8 m_bDisableOnScenarioSpawn;             // +0x25A  derived
-    //     Lua AISpawnerAmbientSet:SetDisableOnScenarioSpawn: this field is the method's only effect on self.
+    //     Lua AISpawnerAmbientSet:GetDisableOnScenarioSpawn, AISpawnerAmbientSet:SetDisableOnScenarioSpawn: this field is the method's only effect on self (through the leaf method 0x1b84a50).
     uint8 m_nPersistentScenario;                 // +0x25B  derived
-    //     Lua AISpawnerAmbientSet:SetPersistentScenario: this field is the method's only effect on self.
+    //     Lua AISpawnerAmbientSet:GetPersistentScenario, AISpawnerAmbientSet:SetPersistentScenario: this field is the method's only effect on self (through the leaf method 0x1b88d64).
     // +0x25E w:i8: Lua AISpawnerAmbientSet:ForceScenarioShutdown
     // +0x25F r:i8/w:i8: Lua AISpawnerAmbientSet:SetEnabled
     uint8 _pad_025C[0x8];
     uint8 m_nForceNextScenario;                  // +0x264  derived
-    //     Lua AISpawnerAmbientSet:SetForceNextScenario: this field is the method's only effect on self.
+    //     Lua AISpawnerAmbientSet:GetForceNextScenario, AISpawnerAmbientSet:SetForceNextScenario: this field is the method's only effect on self (through the leaf method 0x1aab7c4).
     // +0x266 r:i8: Lua AISpawnerAmbientSet:SetEnabled
     // +0x26A r:i8/w:i8: Lua AISpawnerAmbientSet:SetEnabled, AISpawnerAmbientSet:SetSpawnGroup
     // +0x2A8 ptr/r:i64: Lua AISpawnerAmbientSet:HasScenarioCategory
@@ -78,6 +80,7 @@ static_assert(offsetof(AISpawnerAmbientSet, m_nAreaRecord) == 0x168, "AISpawnerA
 static_assert(offsetof(AISpawnerAmbientSet, m_nSpawnPredicate) == 0x178, "AISpawnerAmbientSet::m_nSpawnPredicate");
 static_assert(offsetof(AISpawnerAmbientSet, m_nRemovalRecord) == 0x188, "AISpawnerAmbientSet::m_nRemovalRecord");
 static_assert(offsetof(AISpawnerAmbientSet, m_nScenarioSetup) == 0x1B8, "AISpawnerAmbientSet::m_nScenarioSetup");
+static_assert(offsetof(AISpawnerAmbientSet, m_bEnabled) == 0x256, "AISpawnerAmbientSet::m_bEnabled");
 static_assert(offsetof(AISpawnerAmbientSet, m_bDisableOnScenarioSpawn) == 0x25A, "AISpawnerAmbientSet::m_bDisableOnScenarioSpawn");
 static_assert(offsetof(AISpawnerAmbientSet, m_nPersistentScenario) == 0x25B, "AISpawnerAmbientSet::m_nPersistentScenario");
 static_assert(offsetof(AISpawnerAmbientSet, m_nForceNextScenario) == 0x264, "AISpawnerAmbientSet::m_nForceNextScenario");

@@ -34,11 +34,14 @@ public:
     // +0x158 r:i64: Lua Camera:SetEnabled, Camera:Skip
     // +0x160 r:i64: Lua Camera:SetEnabled, Camera:Skip
     // +0x168 r:i64: Lua Camera:SetEnabled, Camera:Skip
-    // +0x278 r:i8/w:i8: Lua Camera:GetEnabled, Camera:SetEnabled, Camera:Skip
-    uint8 _pad_0158[0x128];
+    uint8 _pad_0158[0x120];
+    uint8 m_bEnabled;                            // +0x278  derived
+    //     Lua Camera:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b84ebc).
+    uint8 _pad_0279[0x7];
 };
 static_assert(sizeof(Camera) == 0x280, "Camera size");
 static_assert(offsetof(Camera, m_fTargetFOV) == 0x138, "Camera::m_fTargetFOV");
 static_assert(offsetof(Camera, m_nTransitionOut) == 0x150, "Camera::m_nTransitionOut");
+static_assert(offsetof(Camera, m_bEnabled) == 0x278, "Camera::m_bEnabled");
 
 }  // namespace sow

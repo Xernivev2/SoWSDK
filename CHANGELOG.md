@@ -324,6 +324,22 @@ Checks and tooling:
     MEASURED where an object is built in place or a factory's result is stored; the rest needs a
     type propagation).
   10 new mutants: 495 in all.
+- Item 1.6: slot names confirmed in game have an intake. The exe names no slot beyond the 56 its
+  Lua bindings prove (measured with the previous entry), so `facts/slots.json` takes a name with
+  its status, evidence and who confirmed it. Each is checked on every generation: the class must
+  first declare the slot, the name must be new along its inheritance line and no class's name
+  there, and a slot a binding names keeps that name; an error stops the build. An IN-GAME
+  CONFIRMED name is declared `SOW_CONFIRMED_NAME` (a new marker in `core.hpp`: calling it warns
+  until its signature is proven); LEAD and GUESS names are comments beside the `Unk_` declaration.
+  CONTRIBUTING.md and a "Name a virtual function" issue form say how to add one. The file starts
+  empty. 10 new mutants: 505 in all.
+- Item 3.6 begun: accessors through a leaf method. An accessor binding whose one call on self goes
+  to a leaf method (no branch, no call, one access to the field: its value or a flag byte's truth
+  returned, or the argument stored) names the field it touches: 27 more members, 98 by the accessor
+  rule (71 before), alike on both builds; 39 members cite a leaf method. `bindings.json` records each leaf call (`leaf`, in the
+  rows that have one). The roadmap records Nightswitch's third feedback, the non-virtual methods
+  Lua reaches (720 measured, named and typed by the data already read), as item 1.7, next.
+  11 new mutants: 516 in all.
 
 ## 0.1.0 (2026-12-14)
 

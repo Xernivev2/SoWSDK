@@ -48,12 +48,15 @@ public:
     // +0x9B5 r:i8/w:i8: Lua InventoryItemUI:Respawn
     // +0x9B8 w:i8: Lua InventoryItemUI:Collect
     // +0x9B9 w:i8: Lua InventoryItemUI:Collect
-    // +0x9BB r:i8/w:i8: Lua InventoryItemUI:GetLocationRevealed, InventoryItemUI:SetLocationRevealed
-    uint8 _pad_0928[0x98];
+    uint8 _pad_0928[0x93];
+    uint8 m_nLocationRevealed;                   // +0x9BB  derived
+    //     Lua InventoryItemUI:GetLocationRevealed: this field is the method's only effect on self (through the leaf method 0x1a08478).
+    uint8 _pad_09BC[0x4];
 };
 static_assert(sizeof(InventoryItemUI) == 0x9C0, "InventoryItemUI size");
 static_assert(offsetof(InventoryItemUI, m_pTable0120) == 0x120, "InventoryItemUI::m_pTable0120");
 static_assert(offsetof(InventoryItemUI, m_pTable08F8) == 0x8F8, "InventoryItemUI::m_pTable08F8");
 static_assert(offsetof(InventoryItemUI, m_pTable0920) == 0x920, "InventoryItemUI::m_pTable0920");
+static_assert(offsetof(InventoryItemUI, m_nLocationRevealed) == 0x9BB, "InventoryItemUI::m_nLocationRevealed");
 
 }  // namespace sow

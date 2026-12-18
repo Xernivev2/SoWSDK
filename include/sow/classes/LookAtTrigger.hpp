@@ -31,11 +31,14 @@ public:
     //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1f66fb0 (unnamed, 2 slots) here.
     // +0x1CC w:i8: Lua LookAtTrigger:LockLookAt
     // +0x1CD w:i8: Lua LookAtTrigger:LockLookAway
-    // +0x1CE r:i8/w:i8: Lua LookAtTrigger:GetEnabled, LookAtTrigger:SetEnabled
-    uint8 _pad_0158[0x80];
+    uint8 _pad_0158[0x76];
+    uint8 m_bEnabled;                            // +0x1CE  derived
+    //     Lua LookAtTrigger:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85018).
+    uint8 _pad_01CF[0x9];
 };
 static_assert(sizeof(LookAtTrigger) == 0x1D8, "LookAtTrigger size");
 static_assert(offsetof(LookAtTrigger, m_pTable0128) == 0x128, "LookAtTrigger::m_pTable0128");
 static_assert(offsetof(LookAtTrigger, m_pTable0150) == 0x150, "LookAtTrigger::m_pTable0150");
+static_assert(offsetof(LookAtTrigger, m_bEnabled) == 0x1CE, "LookAtTrigger::m_bEnabled");
 
 }  // namespace sow

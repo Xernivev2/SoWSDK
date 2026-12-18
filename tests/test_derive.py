@@ -138,3 +138,24 @@ def test_a_table_stored_inside_this_is_a_table_pointer_member():
     assert doc["classes"]["Mid"]["members"][0]["evidence"] == \
         "The methods of Leaf, Mid store 0x3300 (unnamed, 1 slot), 0x3310 (unnamed, 2 slots) here."
     assert refused == ["Leaf+0x60: no class on its line owns the offset"]
+
+
+def test_an_accessor_through_a_leaf_method_names_its_field():
+    """Roadmap 3.6: a getter whose one call on self is a leaf method reading that field (or a setter
+    whose leaf stores its argument there) names the field; a call that is no leaf, or a leaf on
+    another field, names nothing."""
+    def leafy(member, off, calls, leaf, kind="r", args=1, results=1):
+        x = b("Leaf", member, fields={off: [f"{kind}:i8"]}, calls=calls, args=args, results=results)
+        if leaf:
+            x["leaf"] = leaf
+        return x
+    doc, _ = derive.accessor_members(CLASSES, [
+        leafy("GetReady", "0x48", ["0x10"], {"0x10": "r:0x48"}),
+        leafy("SetArmed", "0x50", ["0x20"], {"0x20": "w:0x50"}, kind="w", args=2, results=0),
+        leafy("GetBusy", "0x58", ["0x30"], None),
+        leafy("GetLoaded", "0x5c", ["0x40"], {"0x40": "r:0x50"})], POLY)
+    got = [(m["name"], m["offset"], m["evidence"]) for m in doc["classes"]["Leaf"]["members"]]
+    assert got == [("m_nReady", "0x48", "Lua Leaf:GetReady: this field is the method's only effect on self "
+                                        "(through the leaf method 0x10)."),
+                   ("m_nArmed", "0x50", "Lua Leaf:SetArmed: this field is the method's only effect on self "
+                                        "(through the leaf method 0x20).")]

@@ -30,12 +30,9 @@ public:
     // +0x180 w:i32: Lua AISpawnVolume:SetLayoutColumns, AISpawnVolume:SetLayoutRows
     // +0x184 w:i32: Lua AISpawnVolume:SetDirectionLeftRight, AISpawnVolume:SetDirectionRightLeft
     // +0x188 w:i32: Lua AISpawnVolume:SetDirectionBackFront, AISpawnVolume:SetDirectionFrontBack
-    uint8 _pad_0120[0x6C];
-    uint8 m_bEnabled;                            // +0x18C  derived
-    //     Lua AISpawnVolume:SetEnabled: this field is the method's only effect on self.
-    uint8 _pad_018D[0x3];
+    // +0x18C r:i8/w:i8: Lua AISpawnVolume:IsEnabled, AISpawnVolume:SetEnabled
+    uint8 _pad_0120[0x70];
 };
 static_assert(sizeof(AISpawnVolume) == 0x190, "AISpawnVolume size");
-static_assert(offsetof(AISpawnVolume, m_bEnabled) == 0x18C, "AISpawnVolume::m_bEnabled");
 
 }  // namespace sow

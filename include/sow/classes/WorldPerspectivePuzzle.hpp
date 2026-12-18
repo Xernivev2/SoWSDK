@@ -32,10 +32,13 @@ public:
     // +0x3F8 w:f32: Lua WorldPerspectivePuzzle:StartPuzzle
     // +0x400 w:f32: Lua WorldPerspectivePuzzle:StartPuzzle
     // +0x404 r:i8/w:i8: Lua WorldPerspectivePuzzle:StartPuzzle
-    // +0x405 r:i8: Lua WorldPerspectivePuzzle:IsSolved
-    uint8 _pad_0128[0x2E0];
+    uint8 _pad_0128[0x2DD];
+    uint8 m_bIsSolved;                           // +0x405  derived
+    //     Lua WorldPerspectivePuzzle:IsSolved: this field is the method's only effect on self (through the leaf method 0x1d7060c).
+    uint8 _pad_0406[0x2];
 };
 static_assert(sizeof(WorldPerspectivePuzzle) == 0x408, "WorldPerspectivePuzzle size");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pTable0120) == 0x120, "WorldPerspectivePuzzle::m_pTable0120");
+static_assert(offsetof(WorldPerspectivePuzzle, m_bIsSolved) == 0x405, "WorldPerspectivePuzzle::m_bIsSolved");
 
 }  // namespace sow

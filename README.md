@@ -19,9 +19,9 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Lua helpers classified | all 50 that 5 or more handlers call: what each fetches or pushes and how far it moves the Lua stack, with the Lua type and the C value (type and register) of every fetch and push |
 | Lua arguments traced | all 3,254 arguments of the 1,573 handlers, to the call parameter, slot, field or result each reaches; none lost |
 | Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type on every path (where a cast refuses its object, the class's `None`: the userdata its registration stores) and the value each pushes (known on every path for 614: a call's result, what a call left in a frame area it was given, a member, an argument, a constant); the C type of each call result and member a handler uses, where its uses (a push the handler later drops among them), the function's other call sites in the exe, what the function itself returns or what a callee it is handed to does with it prove one (1,115 of 1,160 calls, 25 of 39 members) |
-| Virtual functions named | 56, each by the Lua method that calls exactly that slot; each receives every argument of its method |
+| Virtual functions named | 56, each by the Lua method that calls exactly that slot (every slot the exe names); each receives every argument of its method; names confirmed in game come in through `facts/slots.json`, checked against the tables |
 | Virtual signatures | the 56 named slots: 16 proven whole, 40 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,068; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 436 tables read) |
-| Members named | 75: 71 by accessor methods (Get/Set/Is), 4 hand-named with checked proofs; and 168 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there) |
+| Members named | 102: 98 by accessor methods (Get/Set/Is; 27 named only through a leaf method that touches the field and nothing else, 39 citing one), 4 hand-named with checked proofs; and 168 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there) |
 | Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 436 engine classes' among them; which classes each of about 35,000 functions is a method of; 310 objects built in place inside engine classes' objects and 57 second tables (the tables their methods store there); as leads, 51 member pointers and 156 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
 | Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, every member's and object's candidate classes |
 
@@ -97,7 +97,9 @@ float PositionXIfVisibleInCombat(void* engineObject) {
 Only **MEASURED** and **IN-GAME CONFIRMED** facts become C++. **LEAD** and **GUESS** are written
 as comments. A hand-named member in `facts/members.json` cites the Lua methods that prove it
 (`"proof": ["lua:CCharacter.GetHealth"]`). Every generation re-checks each citation against the
-exe: the method must take `self` of that class or a subclass and touch the member's bytes.
+exe: the method must take `self` of that class or a subclass and touch the member's bytes. A
+virtual function named in game goes in `facts/slots.json`, checked against the class's table and
+the names the bindings prove (CONTRIBUTING.md).
 
 ## Regenerating
 
@@ -136,12 +138,12 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,068 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** Four hundred and ninety-five deliberate bugs, one per rule; the tests must
+- **Mutation check.** Five hundred and sixteen deliberate bugs, one per rule; the tests must
   catch all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check must hold. The 117 tests that read a game exe skip
+  tests must pass, and the mutation check must hold. The 118 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout
@@ -152,7 +154,7 @@ sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, h
                argcallees, argslots, registry, globalobj, flowgraph, returns, implreturns,
                callsites, census, methods, arguments, derive, destructor, signatures, facts,
                emit_cpp, cppcheck, catalog
-facts/         hand-named members with their proofs (the only hand-edited input)
+facts/         hand-named members and slot names with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, report.md, derived.md
                (every address is here)
 include/sow/   generated headers: core.hpp, sow.hpp, classes/<Class>.hpp

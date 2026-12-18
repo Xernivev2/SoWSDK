@@ -40,6 +40,11 @@ static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 // with a warning on purpose.
 #define SOW_UNPROVEN_RESULT [[deprecated("sow: name and parameters proven by a Lua binding; return type not proven (declared void)")]]
 
+// A virtual whose slot is the engine table's and whose NAME people confirmed
+// in game (facts/slots.json, each with its proof); its signature is not proven.
+// Calling one compiles with a warning on purpose.
+#define SOW_CONFIRMED_NAME [[deprecated("sow: slot from the engine's table, name confirmed in game; signature not yet proven")]]
+
 // A virtual with unknown name and signature (Unk_0A3 is slot 0xA3). It is
 // declared so that every later slot sits where the engine's table has it, not
 // to be called: calling one compiles with a warning on purpose.

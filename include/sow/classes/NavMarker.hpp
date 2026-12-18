@@ -22,8 +22,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // +0x148 r:i8: Lua NavMarker:GetEnabled
-    uint8 _pad_0120[0xE8];
+    uint8 _pad_0120[0x28];
+    uint8 m_bEnabled;                            // +0x148  derived
+    //     Lua NavMarker:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1a22e18).
+    uint8 _pad_0149[0xBF];
     uint64 m_nQuestRecord;                       // +0x208  derived
     //     Lua NavMarker:GetQuestRecord: this field is the method's only effect on self.
     // +0x540 w:i32: Lua NavMarker:StopScriptTimer
@@ -31,6 +33,7 @@ public:
     uint8 _pad_0210[0x348];
 };
 static_assert(sizeof(NavMarker) == 0x558, "NavMarker size");
+static_assert(offsetof(NavMarker, m_bEnabled) == 0x148, "NavMarker::m_bEnabled");
 static_assert(offsetof(NavMarker, m_nQuestRecord) == 0x208, "NavMarker::m_nQuestRecord");
 
 }  // namespace sow

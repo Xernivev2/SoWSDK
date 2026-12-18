@@ -40,7 +40,7 @@ public:
     //     The methods of AINodeAttract store 0x1daa9e0 (unnamed, 2 slots) here.
     uint8 _pad_02C8[0x28];
     uint8 m_nAttractionPaused;                   // +0x2F0  derived
-    //     Lua AINodeAttract:SetAttractionPaused: this field is the method's only effect on self.
+    //     Lua AINodeAttract:GetAttractionPaused, AINodeAttract:SetAttractionPaused: this field is the method's only effect on self (through the leaf method 0x1b84050).
     // +0x2F8 r:i64: Lua AINodeAttract:GetUserCount
     // +0x300 r:i64: Lua AINodeAttract:GetUserCount
     // +0x310 r:i64: Lua AINodeAttract:GetApproachingCount

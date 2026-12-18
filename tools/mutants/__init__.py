@@ -17,6 +17,8 @@ from .bases import MUTANTS as _bases
 from .both_sides import MUTANTS as _both_sides
 from .limits import MUTANTS as _limits
 from .second import MUTANTS as _second
+from .names import MUTANTS as _names
+from .naming import MUTANTS as _naming
 
 MUTANTS = (_core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
-           + _limits + _second)
+           + _limits + _second + _names + _naming)

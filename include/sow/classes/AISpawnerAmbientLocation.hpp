@@ -28,7 +28,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
 
     uint64 m_nLocation;                          // +0x1C0  derived
-    //     Lua AISpawnerAmbientLocation:GetLocation: this field is the method's only effect on self.
+    //     Lua AISpawnerAmbientLocation:GetLocation, AISpawnerAmbientLocation:SetLocation: this field is the method's only effect on self (through the leaf method 0x1ac3e68).
 };
 static_assert(sizeof(AISpawnerAmbientLocation) == 0x1C8, "AISpawnerAmbientLocation size");
 static_assert(offsetof(AISpawnerAmbientLocation, m_nLocation) == 0x1C0, "AISpawnerAmbientLocation::m_nLocation");

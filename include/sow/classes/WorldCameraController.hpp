@@ -23,10 +23,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
     // +0x120 ptr/r:i64: Lua WorldCameraController:SetAllowHints, WorldCameraController:SetEnabled
-    // +0x138 r:i8/w:i8: Lua WorldCameraController:IsEnabled, WorldCameraController:SetEnabled
+    uint8 _pad_0120[0x18];
+    uint8 m_bIsEnabled;                          // +0x138  derived
+    //     Lua WorldCameraController:IsEnabled: this field is the method's only effect on self (through the leaf method 0x1a2cd10).
     // +0x139 r:i8/w:i8: Lua WorldCameraController:AreHintsAllowed, WorldCameraController:SetAllowHints
-    uint8 _pad_0120[0x20];
+    uint8 _pad_0139[0x7];
 };
 static_assert(sizeof(WorldCameraController) == 0x140, "WorldCameraController size");
+static_assert(offsetof(WorldCameraController, m_bIsEnabled) == 0x138, "WorldCameraController::m_bIsEnabled");
 
 }  // namespace sow

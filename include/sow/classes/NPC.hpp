@@ -56,10 +56,12 @@ public:
     // +0x2DD7 r:i8: Lua NPC:SetSenses
     // +0x2DDD r:i8/w:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
     // +0x2DDF r:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
-    // +0x2DE0 r:i8/w:i8: Lua NPC:GetMandatoryNodeTags, NPC:SetMandatoryNodeTags
+    uint8 _pad_2C60[0x180];
+    uint8 m_nMandatoryNodeTags;                  // +0x2DE0  derived
+    //     Lua NPC:GetMandatoryNodeTags: this field is the method's only effect on self (through the leaf method 0x114a480).
     // +0x2DE8 r:i32: Lua NPC:HasAnyNodeTags, NPC:HasNodeTag
     // +0x2E75 r:i8/w:i8: Lua NPC:ClearRoute, NPC:Route, NPC:RouteClear
-    uint8 _pad_2C60[0x217];
+    uint8 _pad_2DE1[0x96];
     uint8 m_bCanFleeAlarmWave;                   // +0x2E77  derived
     //     Lua NPC:SetCanFleeAlarmWave: this field is the method's only effect on self.
     // +0x2E7B w:i8: Lua NPC:CopyAutoNodeRestrictedList
@@ -78,6 +80,7 @@ public:
     uint8 _pad_2E78[0x308];
 };
 static_assert(sizeof(NPC) == 0x3180, "NPC size");
+static_assert(offsetof(NPC, m_nMandatoryNodeTags) == 0x2DE0, "NPC::m_nMandatoryNodeTags");
 static_assert(offsetof(NPC, m_bCanFleeAlarmWave) == 0x2E77, "NPC::m_bCanFleeAlarmWave");
 
 }  // namespace sow

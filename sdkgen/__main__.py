@@ -29,12 +29,13 @@ from .builds import REPO_ROOT, identify, local_paths
 from .catalog import compare, compare_md, scan_build, write_catalog
 from .cppcheck import check_umbrella
 from .emit_cpp import emit, plan_slots
-from .facts import Layout, binding_index, check as check_facts, load as load_facts
+from .facts import COMMENT_ONLY, Layout, binding_index, check as check_facts, check_slots, load as load_facts
 from .guard import checked_output
 
 DATA = os.path.join(REPO_ROOT, "data")
 INCLUDE = os.path.join(REPO_ROOT, "include")
 FACTS = os.path.join(REPO_ROOT, "facts", "members.json")
+SLOT_FACTS = os.path.join(REPO_ROOT, "facts", "slots.json")
 
 
 def _catalogs() -> Dict[str, Dict]:
@@ -145,8 +146,9 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
 
 
 def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
-                recovered=None, bases=None) -> str:
+                confirmed=None, recovered=None, bases=None) -> str:
     sigs = sigs or {}
+    confirmed = confirmed or {}
     recovered = recovered or {}
     bases = bases or {}
     lines = [f"# Derived from the Lua bindings ({build})", "",
@@ -156,6 +158,9 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
     for (c, s), v in sorted(slot_names.items(), key=lambda kv: (kv[0][0], kv[0][1])):
         lines.append(f"| {c} | 0x{s:X} | {v['name']} | {', '.join(v['evidence'])} |")
     lines += ["", f"Not named, with reasons ({len(conflicts)}):", ""] + [f"- {x}" for x in conflicts]
+    lines += ["", f"## Slot names confirmed in game (facts/slots.json: {len(confirmed)})", ""]
+    lines += [f"- {c} slot 0x{s:X}: {v['name']} ({v['status']}{', ' + v['by'] if v['by'] else ''}): {v['evidence']}"
+              for (c, s), v in sorted(confirmed.items())] or ["None yet: names come in with their proof."]
     if sigs:
         count = {k: sum(1 for g in sigs.values() if g["status"] == k) for k in ("proven", "result", "unproven")}
         lines += ["", f"## Signatures of the named slots ({len(sigs)}: {count['proven']} proven, "
@@ -283,10 +288,21 @@ def cmd_headers(args) -> int:
     slot_users = derive.slot_users(classes, plan, binds)
     field_ev = derive.field_evidence(classes, binds, poly)
     sigs = signatures.signatures(classes, slot_names, cats[args.primary].get("arguments"))
-    stats = emit(INCLUDE, classes, topo, totals, members, slot_names, slot_users, field_ev, sigs)
+    # roadmap 1.6: names confirmed in game, checked against the tables and the bindings' names
+    confirmed, serr = check_slots(load_facts(SLOT_FACTS) if os.path.isfile(SLOT_FACTS) else {},
+                                  classes, plan, slot_names)
+    if serr:
+        print(f"{len(serr)} error(s) in {SLOT_FACTS}; no headers written:")
+        for e in serr:
+            print("  " + e)
+        return 1
+    notes = {k: v for k, v in confirmed.items() if v["status"] in COMMENT_ONLY}
+    named = dict(slot_names, **{k: v for k, v in confirmed.items()
+                                if v["status"] not in COMMENT_ONLY and k not in slot_names})
+    stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes)
     path = checked_output(os.path.join(DATA, args.primary, "derived.md"))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs,
+        f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs, confirmed,
                             {n: c["vtable"]["slot_count"] for n, c in classes.items()
                              if c["vtable"].get("status") == "recovered"},
                             {n: (c["classdef_parent"], c["parent"]) for n, c in classes.items()

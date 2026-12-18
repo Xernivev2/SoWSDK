@@ -19,6 +19,23 @@ Not ready for a pull request? Open a "Name a member" issue: it asks for the same
 Use LithTech naming: `m_` and a type prefix (`p` pointer, `f` float, `n` integer, `b` flag,
 `v` LTVector, `r` LTRotation), then the name in PascalCase.
 
+## Naming a virtual function
+
+The exe names no slot beyond the 56 its Lua bindings prove (roadmap 1.6), so a new name comes from
+the game: what calling or hooking the slot does.
+
+1. Find the slot: an `Unk_` declaration under "first declared on this class" in the class's
+   header (`Unk_022` is slot 0x22).
+2. Add it to `facts/slots.json` under that class, with `slot`, `name`, `status`, `evidence` (what
+   you hooked or called, on which objects, and what the game did) and `by`.
+3. Run `python -m sdkgen headers` and `python -m pytest`. The generator refuses a slot the class
+   does not first declare, a name already used on its inheritance line or a class's name there,
+   and a name other than the one a Lua binding proves for that slot.
+4. Commit the regenerated `include/` and `data/` with the entry.
+
+An IN-GAME CONFIRMED name is declared `SOW_CONFIRMED_NAME`: calling it warns until its signature is
+proven. Not ready for a pull request? Open a "Name a virtual function" issue.
+
 ## Status words
 
 - **MEASURED**: read and proven, with the proof cited. Becomes C++.

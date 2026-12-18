@@ -6,6 +6,7 @@
 # build       pytest node id
 steam-1.21    tests/test_bindings.py::test_handler_table
 steam-1.21    tests/test_bindings.py::test_get_health
+steam-1.21    tests/test_bindings.py::test_a_getter_through_a_leaf_method
 steam-1.21    tests/test_bindings.py::test_counts_reach_r8d_through_another_register
 steam-1.21    tests/test_bindings.py::test_set_visible_is_one_virtual_call
 steam-1.21    tests/test_bindings.py::test_self_is_the_last_cast

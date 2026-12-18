@@ -173,8 +173,10 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
     """Members named by accessor bindings, as a facts document; and what was refused.
 
     The rule: a Get/Set/Is method OF AN OBJECT CLASS whose ENTIRE effect on
-    self is one field (no virtual call, no call with self, nothing reached
-    through the field) names that field. A getter takes only self, returns one
+    self is one field (no virtual call, nothing reached through the field, and
+    no call with self but to a leaf method that only reads that field into its
+    result or stores the argument there: bindings.leaf_access, roadmap 3.6)
+    names that field. A getter takes only self, returns one
     Lua value and only reads; a setter takes self and one value, returns
     nothing and writes. GetRevengeCameraEnabled
     reads only +0x24FE and SetRevengeCameraEnabled writes only it:
@@ -188,8 +190,11 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
         s = b.get("self_class")
         if not s or b["class"] not in classes:
             continue
-        if b["vslots"] or b["calls"] or b["paths"] or len(b["fields"]) != 1:
+        if b["vslots"] or b["paths"] or len(b["fields"]) != 1:
             continue
+        leaf = b.get("leaf") or {}
+        if any(leaf.get(c, "")[2:] != next(iter(b["fields"])) for c in b["calls"]):
+            continue                                    # a call that may do more than touch the field
         acc = _accessor(b["member"])
         if not acc:
             continue
@@ -213,10 +218,11 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
             continue
         name = f"m_{typ[1]}{base}"
         key = (owner, off)
-        p = proposals.setdefault(key, {"names": set(), "types": set(), "proof": set()})
+        p = proposals.setdefault(key, {"names": set(), "types": set(), "proof": set(), "leaf": set()})
         p["names"].add(name)
         p["types"].add(typ[0])
         p["proof"].add(f"lua:{b['class']}.{b['member']}")
+        p["leaf"].update(b["calls"])
 
     by_name: Dict[Tuple[str, str], List[int]] = defaultdict(list)
     for (owner, off), p in proposals.items():
@@ -237,7 +243,9 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
             "offset": f"0x{off:X}", "name": name, "type": next(iter(p["types"])),
             "status": "MEASURED", "proof": proof,
             "evidence": f"Lua {', '.join(x[4:].replace('.', ':') for x in proof)}: this field is the "
-                        f"method's only effect on self.",
+                        f"method's only effect on self"
+                        + (f" (through the leaf method{'s' if len(p['leaf']) > 1 else ''} "
+                           f"{', '.join(sorted(p['leaf']))})." if p["leaf"] else "."),
         })
     return doc, refused
 

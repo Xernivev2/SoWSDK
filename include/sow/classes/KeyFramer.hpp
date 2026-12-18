@@ -41,14 +41,19 @@ public:
     // +0x29C w:f32: Lua KeyFramer:SetTargetOffset
     // +0x2E0 ptr/r:i64: Lua KeyFramer:SetEnabled
     // +0x2FC r:i8: Lua KeyFramer:GetForward
-    // +0x300 r:i8: Lua KeyFramer:GetEnabled
-    // +0x301 r:i8: Lua KeyFramer:GetPause
-    uint8 _pad_01A0[0x178];
+    uint8 _pad_01A0[0x160];
+    uint8 m_bEnabled;                            // +0x300  derived
+    //     Lua KeyFramer:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1a5d3cc).
+    uint8 m_nPause;                              // +0x301  derived
+    //     Lua KeyFramer:GetPause: this field is the method's only effect on self (through the leaf method 0x1a5d55c).
+    uint8 _pad_0302[0x16];
 };
 static_assert(sizeof(KeyFramer) == 0x318, "KeyFramer size");
 static_assert(offsetof(KeyFramer, m_pTable0120) == 0x120, "KeyFramer::m_pTable0120");
 static_assert(offsetof(KeyFramer, m_pTable0148) == 0x148, "KeyFramer::m_pTable0148");
 static_assert(offsetof(KeyFramer, m_pTable0170) == 0x170, "KeyFramer::m_pTable0170");
 static_assert(offsetof(KeyFramer, m_pTable0198) == 0x198, "KeyFramer::m_pTable0198");
+static_assert(offsetof(KeyFramer, m_bEnabled) == 0x300, "KeyFramer::m_bEnabled");
+static_assert(offsetof(KeyFramer, m_nPause) == 0x301, "KeyFramer::m_nPause");
 
 }  // namespace sow

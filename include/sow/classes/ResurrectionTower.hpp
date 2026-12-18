@@ -23,8 +23,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // +0x130 r:i8/w:i8: Lua ResurrectionTower:IsActive, ResurrectionTower:SetActive
-    uint8 _pad_0120[0x18];
+    uint8 _pad_0120[0x10];
+    uint8 m_bIsActive;                           // +0x130  derived
+    //     Lua ResurrectionTower:IsActive: this field is the method's only effect on self (through the leaf method 0x1b8bcd4).
+    uint8 _pad_0131[0x7];
     void* m_pTable0138;                          // +0x138  derived  the table of an object built in place here
     //     The methods of ResurrectionTower store 0x1daaa20 (unnamed, 1 slot), 0x1dc80a0 (unnamed, 2 slots), 0x1fa08b0 (unnamed, 2 slots) here.
     // +0x170 r:i64: Lua ResurrectionTower:SetActive
@@ -38,6 +40,7 @@ public:
     uint8 _pad_04E0[0x20];
 };
 static_assert(sizeof(ResurrectionTower) == 0x500, "ResurrectionTower size");
+static_assert(offsetof(ResurrectionTower, m_bIsActive) == 0x130, "ResurrectionTower::m_bIsActive");
 static_assert(offsetof(ResurrectionTower, m_pTable0138) == 0x138, "ResurrectionTower::m_pTable0138");
 static_assert(offsetof(ResurrectionTower, m_pTable04B0) == 0x4B0, "ResurrectionTower::m_pTable04B0");
 static_assert(offsetof(ResurrectionTower, m_pTable04D8) == 0x4D8, "ResurrectionTower::m_pTable04D8");

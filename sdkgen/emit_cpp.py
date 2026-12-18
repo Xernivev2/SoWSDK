@@ -97,6 +97,11 @@ static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 // with a warning on purpose.
 #define SOW_UNPROVEN_RESULT [[deprecated("sow: name and parameters proven by a Lua binding; return type not proven (declared void)")]]
 
+// A virtual whose slot is the engine table's and whose NAME people confirmed
+// in game (facts/slots.json, each with its proof); its signature is not proven.
+// Calling one compiles with a warning on purpose.
+#define SOW_CONFIRMED_NAME [[deprecated("sow: slot from the engine's table, name confirmed in game; signature not yet proven")]]
+
 // A virtual with unknown name and signature (Unk_0A3 is slot 0xA3). It is
 // declared so that every later slot sits where the engine's table has it, not
 // to be called: calling one compiles with a warning on purpose.
@@ -146,6 +151,8 @@ def slot_decl(slot: int, v: Optional[Dict], sig: Optional[Dict], override: bool 
     virt = "" if override else "virtual "
     if v is None:
         return f"SOW_UNKNOWN_SLOT {virt}void Unk_{slot:03X}(){tail}"
+    if v.get("status"):                                  # a name confirmed in game (facts/slots.json)
+        return f"SOW_CONFIRMED_NAME {virt}void {v['name']}(){tail}"
     if sig is None:
         return f"SOW_UNPROVEN_SIGNATURE {virt}void {v['name']}(){tail}"
     params = ", ".join(f"{t} {n}" for t, n in sig["params"])
@@ -184,12 +191,15 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                  fev: Dict[int, Dict], sigs: Optional[Dict[int, Dict]] = None,
                  overridden: Optional[List[Tuple[int, str, Optional[Dict], Optional[Dict]]]] = None,
                  destructor: Optional[str] = None, undecided: Optional[List[int]] = None,
-                 between: Optional[List[str]] = None, unlisted: Optional[List[str]] = None) -> str:
+                 between: Optional[List[str]] = None, unlisted: Optional[List[str]] = None,
+                 notes: Optional[Dict[int, Dict]] = None) -> str:
     """`overridden`: (slot, declaring class, its name, its signature) of each slot the class's table
     overrides (inheritance.py); `destructor`: "root", "own" or "unproven" when slot 0 is the line's
     destructor, None otherwise; `undecided`: the slots above it no table decides, for the abstract
-    classes without a table `between` it and its nearest table."""
+    classes without a table `between` it and its nearest table; `notes`: slot names people put
+    forward as LEAD or GUESS (facts/slots.json), written as comments."""
     sigs = sigs or {}
+    notes = notes or {}
     overridden = overridden or []
     undecided = undecided or []
     between = between or []
@@ -267,10 +277,16 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
         for i in declared:
             v = vnames.get(i)
             users = vusers.get(i, [])
-            if v:
+            if v and v.get("status"):
+                lines.append(f"    {slot_decl(i, v, None)}  // slot {_hx(i)}, {v['status']}"
+                             + (f" ({v['by']})" if v.get("by") else "") + f": {v['evidence']}")
+            elif v:
                 lines.append(f"    {slot_decl(i, v, sigs.get(i))}  // slot {_hx(i)}, Lua {_users(v['evidence'])}")
             else:
+                note = notes.get(i)
                 tail = f"  // called by Lua {_users(users)}" if users else ""
+                if note:
+                    tail += f"  // {note['status']}: {note['name']} - {note['evidence']}"
                 lines.append(f"    {slot_decl(i, None, None)}{tail}")
         lines.append("")
 
@@ -356,9 +372,13 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          slot_names: Optional[Dict[Tuple[str, int], Dict]] = None,
          slot_users: Optional[Dict[Tuple[str, int], List[str]]] = None,
          field_ev: Optional[Dict[str, Dict[int, Dict]]] = None,
-         sigs: Optional[Dict[Tuple[str, int], Dict]] = None) -> Dict[str, int]:
-    """Write core.hpp, one header per class and the umbrella sow.hpp."""
+         sigs: Optional[Dict[Tuple[str, int], Dict]] = None,
+         slot_notes: Optional[Dict[Tuple[str, int], Dict]] = None) -> Dict[str, int]:
+    """Write core.hpp, one header per class and the umbrella sow.hpp. `slot_names` holds the names
+    bindings prove and those people confirmed (with a "status"); `slot_notes` the LEAD and GUESS
+    names, written as comments."""
     slot_names = slot_names or {}
+    slot_notes = slot_notes or {}
     slot_users = slot_users or {}
     field_ev = field_ev or {}
     sigs = sigs or {}
@@ -402,7 +422,8 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
         _w(os.path.join(sow_dir, "classes", f"{n}.hpp"),
            class_header(c, parent, plan[n], totals.get(n), members.get(n, []),
                         vnames, vusers, field_ev.get(n, {}), mine, listed, dtor, undecided,
-                        between if undecided else [], c.get("unlisted_bases") or []))
+                        between if undecided else [], c.get("unlisted_bases") or [],
+                        {s: v for (cls, s), v in slot_notes.items() if cls == n}))
     umbrella = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
                 '#include "sow/core.hpp"']
     umbrella += [f'#include "sow/classes/{n}.hpp"' for n in sorted(classes)]
@@ -411,6 +432,8 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
     return {"classes": len(topo),
             "virtuals_declared": sum(len(r) for r in plan.values()),
             "virtuals_named": sum(1 for (c, s) in slot_names if s in plan.get(c, range(0))),
+            "virtuals_confirmed": sum(1 for (c, s), v in slot_names.items()
+                                      if v.get("status") and s in plan.get(c, range(0))),
             "destructors": sum(1 for n in topo if _root(classes, n) in dtor_line),
             "overrides": n_overrides,
             "undecided": n_undecided,

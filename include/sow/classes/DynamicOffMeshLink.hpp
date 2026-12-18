@@ -23,9 +23,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // +0x180 r:i32: Lua DynamicOffMeshLink:SetEnabled
-    // +0x190 r:i8: Lua DynamicOffMeshLink:GetEnabled
-    uint8 _pad_0120[0x78];
+    uint8 _pad_0120[0x70];
+    uint8 m_bEnabled;                            // +0x190  derived
+    //     Lua DynamicOffMeshLink:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1ad1848).
+    uint8 _pad_0191[0x7];
 };
 static_assert(sizeof(DynamicOffMeshLink) == 0x198, "DynamicOffMeshLink size");
+static_assert(offsetof(DynamicOffMeshLink, m_bEnabled) == 0x190, "DynamicOffMeshLink::m_bEnabled");
 
 }  // namespace sow

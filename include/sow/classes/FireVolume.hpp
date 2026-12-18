@@ -25,9 +25,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // +0x120 ptr/r:i64: Lua FireVolume:SetEnabled
-    // +0x1BC r:i8/w:i8: Lua FireVolume:GetEnabled, FireVolume:SetEnabled
-    uint8 _pad_0120[0xA0];
+    uint8 _pad_0120[0x9C];
+    uint8 m_bEnabled;                            // +0x1BC  derived
+    //     Lua FireVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x115d27c).
+    uint8 _pad_01BD[0x3];
 };
 static_assert(sizeof(FireVolume) == 0x1C0, "FireVolume size");
+static_assert(offsetof(FireVolume, m_bEnabled) == 0x1BC, "FireVolume::m_bEnabled");
 
 }  // namespace sow

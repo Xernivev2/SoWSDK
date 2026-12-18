@@ -179,3 +179,68 @@ def test_real_facts_file_is_clean():
          "evidence": "e", "proof": ["lua:CCharacter.GetHealth"]}]}}}
     (e,) = check(wrong, layout, index)[1]
     assert "never touches [0xac, 0xb8)" in e
+
+
+# -- slot names confirmed in game (facts/slots.json, roadmap 1.6) ------------------------------------
+SLOT_CLASSES = {"Root": {"parent": None, "children": ["Mid"]}, "Mid": {"parent": "Root", "children": ["Leaf"]},
+                "Leaf": {"parent": "Mid", "children": []}}
+PLAN = {"Root": range(0, 4), "Mid": range(4, 6), "Leaf": range(6, 8)}
+PROVED = {("Root", 2): {"name": "SetVisible", "evidence": ["Root:SetVisible"]}}
+
+
+def slots(cls, **e):
+    base = {"slot": "0x5", "name": "Think", "status": "IN-GAME CONFIRMED", "evidence": "hooked it: runs each frame",
+            "by": "a modder"}
+    base.update(e)
+    return {"classes": {cls: {"slots": [base]}}}
+
+
+def test_a_confirmed_slot_name_is_checked_and_kept():
+    from sdkgen.facts import check_slots
+    got, errors = check_slots(slots("Mid"), SLOT_CLASSES, PLAN, PROVED)
+    assert errors == [] and got == {("Mid", 5): {"name": "Think", "status": "IN-GAME CONFIRMED",
+                                                 "evidence": "hooked it: runs each frame", "by": "a modder"}}
+    lead, errors = check_slots(slots("Mid", status="LEAD"), SLOT_CLASSES, PLAN, PROVED)
+    assert errors == [] and lead[("Mid", 5)]["status"] == "LEAD"
+    agree, errors = check_slots(slots("Root", slot="0x2", name="SetVisible"), SLOT_CLASSES, PLAN, PROVED)
+    assert errors == [] and agree[("Root", 2)]["name"] == "SetVisible"   # the binding's name, confirmed too
+
+
+@pytest.mark.parametrize("raw, msg", [
+    (slots("Nope"), "Nope: no such class"),
+    (slots("Leaf", slot="0x5"), "slot 0x5 is not first declared on Leaf but on Mid"),
+    (slots("Mid", slot="0x9"), "slot 0x9 is not first declared on Mid: no class on its line declares it"),
+    (slots("Mid", name="Unk_005"), "bad slot name 'Unk_005'"),
+    (slots("Mid", name="9lives"), "bad slot name '9lives'"),
+    (slots("Mid", status="SURE"), "status 'SURE' is not one of"),
+    (slots("Mid", evidence=" "), "Think has no evidence"),
+    (slots("Root", slot="0x2", name="Show"), "Lua Root:SetVisible proves slot 0x2 is SetVisible, not Show"),
+    (slots("Mid", name="SetVisible"), "SetVisible already names another slot on Mid's line"),
+    (slots("Mid", name="Leaf"), "Leaf is a class name on Mid's line"),
+])
+def test_a_slot_name_that_does_not_hold_is_refused(raw, msg):
+    from sdkgen.facts import check_slots
+    got, errors = check_slots(raw, SLOT_CLASSES, PLAN, PROVED)
+    assert got == {} and len(errors) == 1 and msg in errors[0], errors
+
+
+def test_two_confirmed_names_on_one_line_must_differ():
+    from sdkgen.facts import check_slots
+    raw = {"classes": {"Mid": {"slots": [dict(slots("Mid")["classes"]["Mid"]["slots"][0])]},
+                       "Leaf": {"slots": [dict(slots("Mid")["classes"]["Mid"]["slots"][0], slot="0x6")]}}}
+    got, errors = check_slots(raw, SLOT_CLASSES, PLAN, PROVED)
+    assert len(got) == 1 and len(errors) == 1 and "Think already names another slot on" in errors[0]   # any error stops the build
+
+
+def test_a_confirmed_name_is_declared_and_a_lead_is_a_comment():
+    """The header declares a confirmed name with its own marker and evidence; a LEAD stays a
+    comment beside the unknown slot."""
+    from sdkgen.emit_cpp import class_header
+    mid = {"name": "Mid", "size": 0x40, "abstract": False, "flags": 0, "vtable": {"status": "resolved"}}
+    root = {"name": "Root", "size": 0x20}
+    text = class_header(mid, root, range(4, 6), 6, [], {5: {"name": "Think", "status": "IN-GAME CONFIRMED",
+                                                           "evidence": "hooked it", "by": "a modder"}},
+                        {}, {}, notes={4: {"name": "Tick", "status": "LEAD", "evidence": "looks like it"}})
+    assert "    SOW_CONFIRMED_NAME virtual void Think();  // slot 0x5, IN-GAME CONFIRMED (a modder): hooked it" \
+        in text.splitlines()
+    assert "    SOW_UNKNOWN_SLOT virtual void Unk_004();  // LEAD: Tick - looks like it" in text.splitlines()

@@ -22,10 +22,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    // +0x120 r:i8/w:i8: Lua SnowVolume:GetEnabled, SnowVolume:SetEnabled
+    uint8 m_bEnabled;                            // +0x120  derived
+    //     Lua SnowVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85420).
     // +0x158 ptr/r:i64: Lua SnowVolume:SetEnabled
-    uint8 _pad_0120[0x58];
+    uint8 _pad_0121[0x57];
 };
 static_assert(sizeof(SnowVolume) == 0x178, "SnowVolume size");
+static_assert(offsetof(SnowVolume, m_bEnabled) == 0x120, "SnowVolume::m_bEnabled");
 
 }  // namespace sow

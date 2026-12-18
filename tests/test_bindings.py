@@ -27,6 +27,15 @@ def test_get_health(steam_bindings):
     assert set(b.fields) == {0x26A8} and b.paths == {(0x26A8, 0x42C)}
 
 
+def test_a_getter_through_a_leaf_method(steam_bindings):
+    """AINodeAbstract:GetEnabled calls 0x114A4A4, which returns the truth of the byte at +0x16C and
+    does nothing else: the binding records the leaf (roadmap 3.6). GetHealth's call reads through
+    a member: no leaf."""
+    by = steam_bindings[0]
+    assert by[("AINodeAbstract", "GetEnabled")].leaf == {0x114A4A4: "r:0x16c"}
+    assert by[("CCharacter", "GetHealth")].leaf == {}
+
+
 def test_counts_reach_r8d_through_another_register(steam_bindings):
     """System:IsDayTime sets edi = 1 and later `mov r8d, edi`: the count is read wherever it goes."""
     by = steam_bindings[0]
@@ -79,3 +88,33 @@ def test_branch_prefixes_end_blocks(steam_table):
     (0x8C3D50) on both builds; a block must end at its first branch, not run on past its return."""
     reader = BindingReader(steam_table)
     assert [i.mnemonic for i in reader._block(0x8C3D50)] == ["cmp", "bnd jne"]
+
+
+LEAVES = {                                                  # hand-assembled leaf methods (no exe)
+    0x10: "33c0" "38816c010000" "0f95c0" "c3",          # xor eax, eax; cmp byte [rcx + 0x16C], al; setne al
+    0x30: "8b8140010000" "c3",                          # mov eax, [rcx + 0x140]
+    0x40: "488991c0010000" "c3",                        # mov [rcx + 0x1C0], rdx
+    0x50: "4883b94001000000" "0f95c0" "c3",             # cmp qword [rcx + 0x140], 0; setne al: no flag
+    0x60: "33c0" "38816c010000" "0f94c0" "c3",          # ... sete al: the field's negation
+    0x70: "80b96c01000004" "0f95c0" "c3",               # cmp byte [rcx + 0x16C], 4: a compare with 4
+    0x80: "488b8140010000" "4885c0" "7501" "c3",        # a branch
+    0x90: "8b8240010000" "c3",                          # mov eax, [rdx + 0x140]: another object's
+    0xA0: "488981c0010000" "c3",                        # mov [rcx + 0x1C0], rax: not the argument
+    0xB0: "33c0" "38816c010000" "c3",                   # a compare with no setne after it
+    0xC0: "8b8940010000" "c3",                          # mov ecx, [rcx + 0x140]: not the result
+}
+
+
+def test_a_leaf_method_that_only_touches_one_field():
+    """leaf_access (roadmap 3.6): a method that reads one field of this into its result, or returns
+    a flag byte's truth, or stores its argument into one field, and does nothing else."""
+    import types
+    from capstone import CS_ARCH_X86, CS_MODE_64, Cs
+    r = BindingReader.__new__(BindingReader)
+    r.md = Cs(CS_ARCH_X86, CS_MODE_64)
+    r.md.detail = True
+    r.pe = types.SimpleNamespace(image_base=0x140000000, read=lambda a, n: bytes.fromhex(LEAVES[a])[:n])
+    assert {a: r.leaf_access(a) for a in LEAVES} == {
+        0x10: "r:0x16c", 0x30: "r:0x140", 0x40: "w:0x1c0",
+        0x50: None, 0x60: None, 0x70: None, 0x80: None, 0x90: None, 0xA0: None, 0xB0: None, 0xC0: None}
+

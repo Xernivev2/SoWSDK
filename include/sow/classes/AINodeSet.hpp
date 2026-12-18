@@ -24,11 +24,14 @@ public:
 
     // +0x120 ptr/r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
     // +0x128 r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
-    // +0x138 r:i8/w:i8: Lua AINodeSet:GetEnabled, AINodeSet:SetEnabled
+    uint8 _pad_0120[0x18];
+    uint8 m_bEnabled;                            // +0x138  derived
+    //     Lua AINodeSet:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b84c68).
     // +0x140 r:i64/w:i64: Lua AINodeSet:SetSmartObjectOverride
     // +0x148 r:i64: Lua AINodeSet:SetSmartObjectPickerOverride
-    uint8 _pad_0120[0x58];
+    uint8 _pad_0139[0x3F];
 };
 static_assert(sizeof(AINodeSet) == 0x178, "AINodeSet size");
+static_assert(offsetof(AINodeSet, m_bEnabled) == 0x138, "AINodeSet::m_bEnabled");
 
 }  // namespace sow

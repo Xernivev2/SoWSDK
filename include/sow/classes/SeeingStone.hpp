@@ -27,15 +27,20 @@ public:
     void* m_pTable01B8;                          // +0x1B8  derived  the table of an object built in place here
     //     The methods of SeeingStone store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x1D8 r:i64: Lua SeeingStone:SetEnabled
-    // +0x211 r:i8: Lua SeeingStone:IsPlayerOwned
-    uint8 _pad_01C0[0x52];
+    uint8 _pad_01C0[0x51];
+    uint8 m_bIsPlayerOwned;                      // +0x211  derived
+    //     Lua SeeingStone:IsPlayerOwned: this field is the method's only effect on self (through the leaf method 0x1170df4).
     uint8 m_bCanExit;                            // +0x212  derived
-    //     Lua SeeingStone:SetCanExit: this field is the method's only effect on self.
-    // +0x214 r:i8/w:i8: Lua SeeingStone:GetEnabled, SeeingStone:SetEnabled
-    uint8 _pad_0213[0x5];
+    //     Lua SeeingStone:GetCanExit, SeeingStone:SetCanExit: this field is the method's only effect on self (through the leaf method 0x1d5f258).
+    uint8 _pad_0213[0x1];
+    uint8 m_bEnabled;                            // +0x214  derived
+    //     Lua SeeingStone:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1d5f2b0).
+    uint8 _pad_0215[0x3];
 };
 static_assert(sizeof(SeeingStone) == 0x218, "SeeingStone size");
 static_assert(offsetof(SeeingStone, m_pTable01B8) == 0x1B8, "SeeingStone::m_pTable01B8");
+static_assert(offsetof(SeeingStone, m_bIsPlayerOwned) == 0x211, "SeeingStone::m_bIsPlayerOwned");
 static_assert(offsetof(SeeingStone, m_bCanExit) == 0x212, "SeeingStone::m_bCanExit");
+static_assert(offsetof(SeeingStone, m_bEnabled) == 0x214, "SeeingStone::m_bEnabled");
 
 }  // namespace sow

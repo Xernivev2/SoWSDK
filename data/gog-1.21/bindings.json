@@ -227,7 +227,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x118179c": "r:0x16c"
+   }
   },
   {
    "class": "AINodeAbstract",
@@ -833,7 +836,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba25b8": "r:0x2f0"
+   }
   },
   {
    "class": "AINodeAttract",
@@ -1057,7 +1063,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba2710": "r:0x5bc"
+   }
   },
   {
    "class": "AINodeBattle",
@@ -1153,7 +1162,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba7250": "r:0x5a9"
+   }
   },
   {
    "class": "AINodeBattle",
@@ -2539,7 +2551,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba31d0": "r:0x138"
+   }
   },
   {
    "class": "AINodeSet",
@@ -3135,7 +3150,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x119a130": "r:0x18c"
+   }
   },
   {
    "class": "AISpawnVolume",
@@ -4087,7 +4105,10 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ae4d80": "w:0x1c0"
+   }
   },
   {
    "class": "AISpawnerAmbientQuestJob",
@@ -4602,7 +4623,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba2fb8": "r:0x25a"
+   }
   },
   {
    "class": "AISpawnerAmbientSet",
@@ -4705,7 +4729,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1adceb0": "r:0x256"
+   }
   },
   {
    "class": "AISpawnerAmbientSet",
@@ -4732,7 +4759,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1acc6e8": "r:0x264"
+   }
   },
   {
    "class": "AISpawnerAmbientSet",
@@ -4830,7 +4860,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba72cc": "r:0x25b"
+   }
   },
   {
    "class": "AISpawnerAmbientSet",
@@ -6930,7 +6963,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba33a8": "r:0x148"
+   }
   },
   {
    "class": "AvianMarker",
@@ -7617,7 +7653,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x118c050": "r:0x2700"
+   }
   },
   {
    "class": "CCharacter",
@@ -7850,7 +7889,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x118c050": "r:0x2700"
+   }
   },
   {
    "class": "CCharacter",
@@ -8849,7 +8891,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x118c05c": "r:0x23b8"
+   }
   },
   {
    "class": "CCharacter",
@@ -9022,7 +9067,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1196174": "r:0x24fe"
+   }
   },
   {
    "class": "CCharacter",
@@ -9104,7 +9152,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1190968": "r:0x24fd"
+   }
   },
   {
    "class": "CCharacter",
@@ -9189,7 +9240,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1182770": "r:0x2c04"
+   }
   },
   {
    "class": "CCharacter",
@@ -9736,7 +9790,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1baa898": "r:0x2c0d"
+   }
   },
   {
    "class": "CCharacter",
@@ -9763,7 +9820,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x118c050": "r:0x2700"
+   }
   },
   {
    "class": "CCharacter",
@@ -9843,7 +9903,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x118c660": "r:0x2c0b"
+   }
   },
   {
    "class": "CCharacter",
@@ -10617,7 +10680,13 @@
      "0x26a8",
      "0x430"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11831a0": "r:0xe1",
+    "0x118c050": "r:0x2700",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CCharacter",
@@ -10735,7 +10804,13 @@
      "0x26a8",
      "0x430"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11831a0": "r:0xe1",
+    "0x118c050": "r:0x2700",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CCharacter",
@@ -10919,7 +10994,14 @@
      "0x26a8",
      "0x430"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x1182770": "r:0x2c04",
+    "0x11831a0": "r:0xe1",
+    "0x118c050": "r:0x2700",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CCharacter",
@@ -11223,7 +11305,13 @@
      "0x26a8",
      "0x430"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11831a0": "r:0xe1",
+    "0x118c050": "r:0x2700",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CCharacter",
@@ -11334,7 +11422,13 @@
      "0x26a8",
      "0x430"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11831a0": "r:0xe1",
+    "0x118c050": "r:0x2700",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CCharacter",
@@ -11625,7 +11719,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x118c050": "r:0x2700"
+   }
   },
   {
    "class": "CCharacter",
@@ -12006,7 +12103,13 @@
      "0x26a8",
      "0x430"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11831a0": "r:0xe1",
+    "0x118c050": "r:0x2700",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CCharacter",
@@ -13593,7 +13696,12 @@
      "0x2fa0",
      "0xc60"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11831a0": "r:0xe1",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CPlayerObj",
@@ -13692,7 +13800,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x119a668": "r:0x3914"
+   }
   },
   {
    "class": "CPlayerObj",
@@ -13980,7 +14091,12 @@
      "0x2fa0",
      "0xc60"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11831a0": "r:0xe1",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CPlayerObj",
@@ -14172,7 +14288,12 @@
      "0x2fa0",
      "0xc60"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11831a0": "r:0xe1",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CPlayerObj",
@@ -14425,7 +14546,12 @@
      "0x2fa0",
      "0xc60"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11831a0": "r:0xe1",
+    "0x118c05c": "r:0x23b8",
+    "0x118c0d0": "r:0x2c04"
+   }
   },
   {
    "class": "CPlayerObj",
@@ -14736,7 +14862,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba3424": "r:0x278"
+   }
   },
   {
    "class": "Camera",
@@ -17687,7 +17816,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1af0e08": "r:0x190"
+   }
   },
   {
    "class": "DynamicOffMeshLink",
@@ -19851,7 +19983,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x11a5748": "r:0x1bc"
+   }
   },
   {
    "class": "FireVolume",
@@ -20462,7 +20597,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x184c494": "r:0xea"
+   }
   },
   {
    "class": "GameBase",
@@ -21275,7 +21413,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1a2a220": "r:0x9bb"
+   }
   },
   {
    "class": "InventoryItemUI",
@@ -21686,7 +21827,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1a7edb0": "r:0x300"
+   }
   },
   {
    "class": "KeyFramer",
@@ -21740,7 +21884,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1a7ef40": "r:0x301"
+   }
   },
   {
    "class": "KeyFramer",
@@ -23121,7 +23268,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba3580": "r:0x1ce"
+   }
   },
   {
    "class": "LookAtTrigger",
@@ -26976,7 +27126,10 @@
      "0x2ce8",
      "0x5b0"
     ]
-   ]
+   ],
+   "leaf": {
+    "0x11923dc": "r:0x2e7c"
+   }
   },
   {
    "class": "NPC",
@@ -27286,7 +27439,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1181778": "r:0x2de0"
+   }
   },
   {
    "class": "NPC",
@@ -30737,7 +30893,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1a44acc": "r:0x148"
+   }
   },
   {
    "class": "NavMarker",
@@ -38575,7 +38734,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1baa23c": "r:0x130"
+   }
   },
   {
    "class": "ResurrectionTower",
@@ -38968,7 +39130,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba3830": "r:0x156"
+   }
   },
   {
    "class": "ScenarioOverrideVolume",
@@ -39983,7 +40148,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1d78dd8": "r:0x212"
+   }
   },
   {
    "class": "SeeingStone",
@@ -40010,7 +40178,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1d78e30": "r:0x214"
+   }
   },
   {
    "class": "SeeingStone",
@@ -40037,7 +40208,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x11a86dc": "r:0x211"
+   }
   },
   {
    "class": "SeeingStone",
@@ -40326,7 +40500,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba3988": "r:0x120"
+   }
   },
   {
    "class": "SnowVolume",
@@ -40602,7 +40779,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba3a04": "r:0x16c"
+   }
   },
   {
    "class": "SpecialFX",
@@ -40839,7 +41019,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba3a10": "r:0x24c"
+   }
   },
   {
    "class": "SpecialFXSeq",
@@ -41225,7 +41408,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1ba3afc": "r:0x1e0"
+   }
   },
   {
    "class": "SpiderHabitatMarker",
@@ -44503,7 +44689,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1a4db00": "r:0x139"
+   }
   },
   {
    "class": "WorldCameraController",
@@ -44583,7 +44772,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1a4e8ec": "r:0x138"
+   }
   },
   {
    "class": "WorldCameraController",
@@ -45609,7 +45801,10 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "leaf": {
+    "0x1d8a18c": "r:0x405"
+   }
   },
   {
    "class": "WorldPerspectivePuzzle",

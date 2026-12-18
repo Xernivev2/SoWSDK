@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 PUBLISHED = ("MEASURED", "IN-GAME CONFIRMED")
 COMMENT_ONLY = ("LEAD", "GUESS")
@@ -232,3 +232,73 @@ def check(raw: Dict, layout: Layout, bindings: Optional[Dict[str, Dict]] = None,
                               f"{b.name} at {b.offset:#x}")
         out[cls] = members
     return out, errors
+
+
+def check_slots(raw: Dict, classes: Dict[str, Dict], plan: Dict[str, range],
+                derived: Dict[Tuple[str, int], Dict]) -> Tuple[Dict[Tuple[str, int], Dict], List[str]]:
+    """Slot names people confirmed (facts/slots.json, roadmap 1.6), checked against the exe's
+    tables and the names the bindings prove: {(declaring class, slot): {name, status, evidence,
+    by}}, and every error. A name goes on the class that first declares the slot, once per
+    inheritance line (a repeated name would read as an override in C++), never a class's name on
+    that line, and agrees with the name a binding proves for the same slot. Only MEASURED and
+    IN-GAME CONFIRMED names are declared; LEAD and GUESS stay comments."""
+    def line(cls: str) -> List[str]:
+        up, cur = [], classes[cls]["parent"]
+        while cur is not None:
+            up.append(cur)
+            cur = classes[cur]["parent"]
+        down, stack = [], list(classes[cls]["children"])
+        while stack:
+            x = stack.pop()
+            down.append(x)
+            stack += classes[x]["children"]
+        return [cls] + up + down
+
+    errors: List[str] = []
+    out: Dict[Tuple[str, int], Dict] = {}
+    taken: Dict[str, Set[str]] = {}                       # class -> names declared there
+    for (c, _s), v in derived.items():
+        taken.setdefault(c, set()).add(v["name"])
+    for cls, body in sorted((raw.get("classes") or {}).items()):
+        if cls not in classes:
+            errors.append(f"{cls}: no such class")
+            continue
+        for i, e in enumerate(body.get("slots") or []):
+            where = f"{cls}.slots[{i}]"
+            try:
+                slot, name, status = int(str(e["slot"]), 0), e["name"], e["status"]
+            except (KeyError, ValueError, TypeError) as ex:
+                errors.append(f"{where}: {ex}")
+                continue
+            if slot not in plan.get(cls, range(0)):
+                owner = next((c for c in line(cls) if slot in plan.get(c, range(0))), None)
+                errors.append(f"{where}: slot {slot:#x} is not first declared on {cls}"
+                              + (f" but on {owner}" if owner else ": no class on its line declares it"))
+                continue
+            if not _NAME.match(name) or name.startswith("Unk_"):
+                errors.append(f"{where}: bad slot name {name!r}")
+                continue
+            if status not in PUBLISHED and status not in COMMENT_ONLY:
+                errors.append(f"{where}: status {status!r} is not one of {PUBLISHED + COMMENT_ONLY}")
+                continue
+            if not str(e.get("evidence", "")).strip():
+                errors.append(f"{where}: {name} has no evidence")
+                continue
+            proved = derived.get((cls, slot))
+            if proved is not None and proved["name"] != name:
+                errors.append(f"{where}: Lua {', '.join(proved['evidence'])} proves slot {slot:#x} is "
+                              f"{proved['name']}, not {name}")
+                continue
+            ln = line(cls)
+            if name in ln:
+                errors.append(f"{where}: {name} is a class name on {cls}'s line")
+                continue
+            if proved is None and any(name in taken.get(c, set()) for c in ln):
+                errors.append(f"{where}: {name} already names another slot on {cls}'s line")
+                continue
+            if status in PUBLISHED and proved is None:
+                taken.setdefault(cls, set()).add(name)
+            out[(cls, slot)] = {"name": name, "status": status, "evidence": str(e["evidence"]).strip(),
+                                "by": str(e.get("by", "")).strip()}
+    return out, errors
+

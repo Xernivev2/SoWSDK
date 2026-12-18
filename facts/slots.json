@@ -1,0 +1,15 @@
+{
+  "_about": [
+    "Virtual slot names people confirmed (roadmap 1.6): the exe names no slot beyond the 56 its Lua",
+    "bindings prove, so a name confirmed in game comes in here with its proof. Every entry is checked",
+    "on each generation: the slot must be first declared on the class named (its table is the",
+    "engine's), the name used once along the class's inheritance line and never a class's name there,",
+    "and a slot a Lua binding names keeps that name. A check that fails stops the build.",
+    "Only MEASURED and IN-GAME CONFIRMED become C++ names (declared SOW_CONFIRMED_NAME, signature",
+    "unproven); LEAD and GUESS are written as comments. Fields: slot (hex), name, status, evidence",
+    "(how it was confirmed: what was hooked or called, and what it did), by (who confirmed it).",
+    "Example entry, under \"classes\": {\"GameBase\": {\"slots\": [{\"slot\": \"0x22\", \"name\": \"Example\",",
+    "\"status\": \"IN-GAME CONFIRMED\", \"evidence\": \"...\", \"by\": \"...\"}]}}."
+  ],
+  "classes": {}
+}

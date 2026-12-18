@@ -23,7 +23,7 @@ public:
 
     uint8 _pad_0120[0x28];
     uint8 m_bEnabled;                            // +0x148  derived
-    //     Lua AvianMarker:SetEnabled: this field is the method's only effect on self.
+    //     Lua AvianMarker:GetEnabled, AvianMarker:SetEnabled: this field is the method's only effect on self (through the leaf method 0x1b84e40).
     uint8 _pad_0149[0x47];
     uint64 m_nAvianRenderIDSetup;                // +0x190  derived
     //     Lua AvianMarker:SetAvianRenderIDSetup: this field is the method's only effect on self.

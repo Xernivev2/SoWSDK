@@ -26,7 +26,7 @@ public:
     //     Lua SpiderHabitatMarker:SetSpiderRenderIDSetup: this field is the method's only effect on self.
     uint8 _pad_01B8[0x28];
     uint8 m_bEnabled;                            // +0x1E0  derived
-    //     Lua SpiderHabitatMarker:SetEnabled: this field is the method's only effect on self.
+    //     Lua SpiderHabitatMarker:GetEnabled, SpiderHabitatMarker:SetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85594).
     uint8 _pad_01E1[0x37];
 };
 static_assert(sizeof(SpiderHabitatMarker) == 0x218, "SpiderHabitatMarker size");

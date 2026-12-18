@@ -42,14 +42,17 @@ public:
     // +0x168 r:i16: Lua SpecialFX:SetEnabled
     // +0x16A r:i8/w:i8: Lua SpecialFX:SetEnabled, SpecialFX:Toggle
     // +0x16B r:i8: Lua SpecialFX:SetEnabled, SpecialFX:Toggle
-    // +0x16C r:i8/w:i8: Lua SpecialFX:GetEnabled, SpecialFX:SetEnabled, SpecialFX:Toggle
+    uint8 _pad_0148[0x24];
+    uint8 m_bEnabled;                            // +0x16C  derived
+    //     Lua SpecialFX:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b8549c).
     // +0x16D r:i8: Lua SpecialFX:SetEnabled
     // +0x16E r:i8: Lua SpecialFX:SetEnabled, SpecialFX:Toggle
     // +0x16F r:i8: Lua SpecialFX:SetEnabled
-    uint8 _pad_0148[0x30];
+    uint8 _pad_016D[0xB];
 };
 static_assert(sizeof(SpecialFX) == 0x178, "SpecialFX size");
 static_assert(offsetof(SpecialFX, m_pTable0120) == 0x120, "SpecialFX::m_pTable0120");
 static_assert(offsetof(SpecialFX, m_pTable0140) == 0x140, "SpecialFX::m_pTable0140");
+static_assert(offsetof(SpecialFX, m_bEnabled) == 0x16C, "SpecialFX::m_bEnabled");
 
 }  // namespace sow

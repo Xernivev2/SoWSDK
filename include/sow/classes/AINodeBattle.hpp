@@ -50,19 +50,22 @@ public:
     //     Lua AINodeBattle:GetCaptureLimit: this field is the method's only effect on self.
     int32 m_nCaptureNumber;                      // +0x59C  derived
     //     Lua AINodeBattle:GetCaptureNumber: this field is the method's only effect on self.
-    // +0x5A9 r:i8/w:i8: Lua AINodeBattle:GetPaused, AINodeBattle:SetPaused
+    uint8 _pad_05A0[0x9];
+    uint8 m_nPaused;                             // +0x5A9  derived
+    //     Lua AINodeBattle:GetPaused: this field is the method's only effect on self (through the leaf method 0x1b88ce8).
     // +0x5AC w:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
     // +0x5AD r:i8/w:i8: Lua AINodeBattle:IsCaptured, AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber (+1 more)
     // +0x5B0 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
-    uint8 _pad_05A0[0x1C];
+    uint8 _pad_05AA[0x12];
     uint8 m_bCaptureAllowed;                     // +0x5BC  derived
-    //     Lua AINodeBattle:SetCaptureAllowed: this field is the method's only effect on self.
+    //     Lua AINodeBattle:GetCaptureAllowed, AINodeBattle:SetCaptureAllowed: this field is the method's only effect on self (through the leaf method 0x1b841a8).
     uint8 _pad_05BD[0x3];
 };
 static_assert(sizeof(AINodeBattle) == 0x5C0, "AINodeBattle size");
 static_assert(offsetof(AINodeBattle, m_fCaptureAmount) == 0x594, "AINodeBattle::m_fCaptureAmount");
 static_assert(offsetof(AINodeBattle, m_fCaptureLimit) == 0x598, "AINodeBattle::m_fCaptureLimit");
 static_assert(offsetof(AINodeBattle, m_nCaptureNumber) == 0x59C, "AINodeBattle::m_nCaptureNumber");
+static_assert(offsetof(AINodeBattle, m_nPaused) == 0x5A9, "AINodeBattle::m_nPaused");
 static_assert(offsetof(AINodeBattle, m_bCaptureAllowed) == 0x5BC, "AINodeBattle::m_bCaptureAllowed");
 
 }  // namespace sow

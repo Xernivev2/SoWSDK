@@ -79,6 +79,7 @@ class Binding:
     paths: Set[Tuple[int, int]] = field(default_factory=set)  # (off, off2)
     events: int = 0                                          # total self events (thinness test)
     l_fetches: List[int] = field(default_factory=list)       # helpers called on the Lua state, in order
+    leaf: Dict[int, str] = field(default_factory=dict)       # call -> "r:0x16c" / "w:0x1c0" (leaf_access)
 
 
 class BindingReader:
@@ -522,6 +523,7 @@ class BindingReader:
         if self_at is None:
             return
         b.calls = ev["calls"]
+        b.leaf = {c: got for c in set(b.calls) if (got := self.leaf_access(c)) is not None}
         b.vslots = sorted(set(ev["vslots"]))
         b.fields = {k: set(v) for k, v in ev["fields"].items()}
         b.paths = set(ev["paths"])
@@ -574,7 +576,57 @@ class BindingReader:
             "vslots": sorted(set(b.vslots)),
             "fields": {f"{k:#x}": sorted(v) for k, v in sorted(b.fields.items())},
             "paths": [[f"{a:#x}", f"{c:#x}"] for a, c in sorted(b.paths)],
+            **({"leaf": {f"{c:#x}": v for c, v in sorted(b.leaf.items())}} if b.leaf else {}),
         }
+
+    def leaf_access(self, fn: int) -> Optional[str]:
+        """How a leaf method touches its object, when that is all it does: "r:0x16c" for one that
+        reads one field of `this` into its return register and returns it, or returns a flag byte's
+        truth (`xor eax, eax; cmp byte [rcx + 0x16C], al; setne al`: a compare with zero, then
+        setne; a wider field's truth is not its value);
+        "w:0x1c0" for one that stores its argument (rdx, xmm1) into one field. None for anything
+        else: a branch, a call, a second memory access, another register's memory, a compare with
+        anything but zero, or sete (the field's negation)."""
+        insns = []
+        for insn in self.md.disasm(self.pe.read(fn, 64), self.pe.image_base + fn):
+            insns.append(insn)
+            if mnemonic(insn) == "ret" or len(insns) >= 6:
+                break
+        if not insns or mnemonic(insns[-1]) != "ret":
+            return None
+        access, zero, compared = None, set(), False
+        for insn in insns[:-1]:
+            m, ops = mnemonic(insn), insn.operands
+            mems = [op for op in ops if op.type == X86_OP_MEM]
+            if not mems:
+                if m == "xor" and len(ops) == 2 and ops[0].type == ops[1].type == X86_OP_REG \
+                        and ops[0].reg == ops[1].reg:
+                    zero.add(_norm(insn.reg_name(ops[0].reg)))
+                elif m == "setne" and compared and _norm(insn.reg_name(ops[0].reg)) == "rax":
+                    compared = False
+                else:
+                    return None
+                continue
+            mem = mems[0].mem
+            if access is not None or len(mems) != 1 or len(ops) != 2 or not mem.base or mem.index \
+                    or _norm(insn.reg_name(mem.base)) != "rcx":
+                return None
+            if m == "cmp":                               # a flag byte's truth, if setne follows
+                if not (ops[0].type == X86_OP_MEM and ops[0].size == 1 and (ops[1].type == X86_OP_IMM and
+                        ops[1].imm == 0 or ops[1].type == X86_OP_REG and _norm(insn.reg_name(ops[1].reg)) in zero)):
+                    return None
+                access, compared = f"r:{mem.disp:#x}", True
+            elif ops[0].type == X86_OP_MEM:              # a store: of the argument, and nothing else
+                if m not in ("mov", "movss", "movsd") or ops[1].type != X86_OP_REG \
+                        or _norm(insn.reg_name(ops[1].reg)) not in ("rdx", "xmm1"):
+                    return None
+                access = f"w:{mem.disp:#x}"
+            elif m in ("mov", "movzx", "movsx", "movsxd", "movss", "movsd") and ops[0].type == X86_OP_REG \
+                    and _norm(insn.reg_name(ops[0].reg)) in ("rax", "xmm0"):
+                access = f"r:{mem.disp:#x}"
+            else:
+                return None
+        return None if compared else access
 
     def _related(self, a: str, b: str) -> bool:
         if a == b:

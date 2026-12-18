@@ -16,11 +16,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 1,115 of the 1,160 call results (by their uses, the function's other call sites in the exe, what the function returns, and what a callee they are handed to does with them; item 3.4 in progress) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
 | Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,068; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
-| Members named | 75 (71 by accessor rule, 4 hand-named with re-checked proofs); 168 table pointers (item 3.1) |
+| Members named | 102 (98 by accessor rule, 27 named only through a leaf method, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 442 passing (104 read the Steam exe and 13 the GOG exe, so CI skips them); 495 / 495 mutants killed |
+| Tests | 458 passing (105 read the Steam exe and 13 the GOG exe, so CI skips them); 516 / 516 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -35,6 +35,16 @@ roadmap's order follows it:
 2. More virtual functions named: item 1.6.
 3. Member types: items 3.4 (pointee types) and 3.6 (more naming rules), next after Milestone 1,
    before the address library (Milestone 2).
+
+Third feedback (2026-12-17, Nightswitch): a handler gives its implementation's signature, read
+off its pseudocode (GameBase:HasScriptTag: `lua_checkargs(..., 2, 1, ...)` gives two arguments,
+self included, and one result; the fetches, taken in reverse order, give `const char*` then
+`self`; `lua_pushboolean` gives `bool`), so the non-virtual methods Lua reaches can be covered as
+the virtual ones are. Items 1.2 to 1.4 already read exactly this from every handler (the counts,
+the fetches' and pushes' C types, the reverse order, each argument to its parameter);
+`arguments.json` holds `bool HasScriptTag(const char*)` at `0x50035C` already. What it adds is
+naming and emitting the non-virtual implementations: item 1.7, ahead of the rest, and with it the
+address library's first IDs (items 2.1 to 2.4), since a non-virtual method is called by address.
 
 Second feedback (2026-12-15, Nightswitch): the headers miss the virtual overrides. A class's table
 holds its own function in each slot it overrides, so each class should declare those slots again,
@@ -775,7 +785,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   such a path; nothing else in `arguments.json` changed. 49 mutants for this item and two 1.1
   mutants re-pointed at the new declarations: 225 in all, all killed.
 
-### 1.6 Name more virtual functions (TODO)
+### 1.6 Name more virtual functions (BLOCKED: the exe names no more; names come confirmed in game)
 
 - **Goal:** more of the 429 virtual slots the headers declare get names, each with evidence
   (56 are named now, each by the one Lua method that calls exactly that slot).
@@ -800,10 +810,45 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
     contributed with their proof, through the facts intake the hand-named members use, each
     re-checked against the exe for its class, slot and line (the method this item continues
     with); names from the engine family's public SDK can point at what to confirm, as LEADs.
+- **Done 2026-12-17: the intake.** `facts/slots.json` takes a slot's name with its status, evidence
+  and who confirmed it; `sdkgen/facts.py` (`check_slots`) refuses one on a class that does not
+  first declare the slot, a name used again along the line or a class's name there, and one other
+  than a Lua binding's for the same slot, and every error stops the build. An IN-GAME CONFIRMED
+  name is declared `SOW_CONFIRMED_NAME` (calling it warns until its signature is proven); LEAD and
+  GUESS ones are comments beside the `Unk_` declaration; `derived.md` lists them all. CONTRIBUTING.md
+  and a "Name a virtual function" issue form say how to add one. The item is blocked on names
+  people confirm in game; each one that comes in is checked and declared on the next generation.
+
+### 1.7 The non-virtual methods and functions Lua reaches (TODO, next)
+
+- **Goal:** each implementation a Lua handler reaches by a direct call gets the method's name and
+  a proven signature, so a mod can call `GameBase::HasScriptTag(const char*)` as it can call the
+  56 named virtual slots.
+- **Measured 2026-12-17 (data already in `arguments.json`, alike on both builds):** of the 1,085
+  handlers with a proven self, 720 make one direct call on self that takes every Lua argument and
+  gives the method's result, every parameter and result with its C type proven: 720 distinct
+  functions, none reached by two methods of different names. 57 call a virtual slot (item 1.5),
+  168 make no call on self (the implementation is inlined: their fields are item 3.6's), 123 hand
+  their arguments to more than one call, 17 take their result elsewhere. 488 handlers have no self
+  (System:, Faction: and the other static script classes): they call methods of what globals hold
+  (`handed` in each row, item 3.4) or free functions.
+- **Method:** the rule is item 1.5's for virtual slots: a handler whose one direct call on self
+  receives every Lua argument (and whose results come from it) names the function `Class::Member`
+  and types it by the parameters and returns already proven; a function two methods name
+  differently stays unnamed and is reported. Then the 123 and the 17 by the same evidence where it
+  holds part-way (the call each argument reaches), and the 488 static functions on their globals'
+  classes or as free functions.
+- **Produces:** `data/<build>/functions.json` (name, RVA, signature, proving binding), paired across
+  builds by name (item 2.1's IDs); in the headers, each class's non-virtual methods, declared once
+  the address library can define them (items 2.2 to 2.4: a non-virtual method has no table slot,
+  so a call goes through the running build's address of it).
+- **Checks:** the rule's test and mutant; Steam / GOG agree on every name and signature; every RVA
+  a function start in `.pdata` (item 2.1's check).
 
 **Milestone 1 is done when** every one of the 56 named slots has a proven signature or a written
 reason in `data/<build>/derived.md`, and the README status table says how many were proven. Both
-hold since item 1.5; item 1.6 remains.
+hold since item 1.5; item 1.6 has named every slot the exe proves, and takes the rest as they are
+confirmed in game.
 
 ---
 
@@ -1085,10 +1130,26 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
 The 1,486 RTTI-named classes (components, managers, Havok) as a second family of headers. Sizes
 come from their allocation sites; tables from RTTI. Separate namespace or folder.
 
-### 3.6 More naming rules (TODO)
+### 3.6 More naming rules (IN PROGRESS)
 
 Each with its own mutant: getters that convert on the way (`cvttss2si`); Get/Set pairs on paths;
 Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
+
+- **Measured 2026-12-17 (Steam):** of the 521 accessor-named bindings with a proven self, 128 touch
+  one field of self but also call a function on self, which the accessor rule refused. 41 of those
+  calls (alike on GOG) go to a leaf method: no branch, no call, one access to `[rcx + off]`, either
+  that field read into the result (or a flag byte's truth: `xor eax, eax; cmp byte [rcx + 0x16C],
+  al; setne al`, AINodeAbstract::GetEnabled's) or the argument stored there (`mov [rcx + 0x1C0],
+  rdx`). The rest branch on, call on through a member, or compare with a constant other than zero
+  (CCharacter:IsFactionMember's `!= -1`); a wider field's truth (`cmp qword ..., 0`: a pointer
+  tested for null) names no flag.
+- **Done 2026-12-17: accessors through a leaf method.** The binding reader records each call that
+  is a leaf (`leaf` in a binding's row of `bindings.json`: `r:0x16c`, `w:0x1c0`;
+  `bindings.leaf_access`), and the accessor rule accepts a call when it is a leaf touching the same
+  field: 27 more members (98 by the accessor rule, 71 before); 39 cite a leaf, the other 12 getters
+  joining the setter that already named their field. One field two accessors name differently stays unnamed
+  (AISpawnVolume's +0x18C: `m_bEnabled` and `m_bIsEnabled`; a rule that reads Is-predicates
+  as their subject would name it). Steam and GOG agree.
 
 ### 3.7 Reconcile 435 vs 443 (TODO)
 

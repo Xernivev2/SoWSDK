@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: MIT
+name: Name a virtual function
+description: Propose a name for a virtual slot (an Unk_ in a class's header), confirmed in the game.
+title: "Name a slot: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The exe names no virtual function beyond the 56 its Lua bindings prove, so a new name comes
+        from the game: what calling or hooking the slot does. The generator checks each name against
+        the exe's tables (CONTRIBUTING.md). If you can, open a pull request that adds the entry to
+        `facts/slots.json` instead.
+
+        Do not paste game code bytes or assets. Names, slots, addresses and what a function does are
+        fine.
+  - type: input
+    id: class
+    attributes:
+      label: Class
+      description: >-
+        The class that first declares the slot: the header's "slots 0x..: first declared on this
+        class" list. A name on any other class of its line is refused.
+      placeholder: GameBase
+    validations:
+      required: true
+  - type: input
+    id: slot
+    attributes:
+      label: Slot
+      description: Hexadecimal, as the header's Unk_ declaration has it (Unk_022 is slot 0x22).
+      placeholder: "0x22"
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: >-
+        PascalCase, once along the class's inheritance line (a name repeated there would read as
+        an override in C++), never a class's name.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: >-
+        How it was confirmed: what you hooked or called, on which objects, and what the game did.
+        Cite addresses as Steam 1.21 RVAs.
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: >-
+        IN-GAME CONFIRMED: seen working in the game. Only it (and MEASURED) becomes a C++ name,
+        declared with a warning until its signature is proven; LEAD and GUESS are written as
+        comments.
+      options:
+        - IN-GAME CONFIRMED
+        - LEAD
+        - GUESS
+    validations:
+      required: true
+  - type: checkboxes
+    id: builds
+    attributes:
+      label: Builds checked
+      options:
+        - label: Steam 1.21
+        - label: GOG 1.21
+  - type: checkboxes
+    id: no-game-content
+    attributes:
+      label: No game content
+      options:
+        - label: This issue contains no game code bytes and no game assets.
+          required: true

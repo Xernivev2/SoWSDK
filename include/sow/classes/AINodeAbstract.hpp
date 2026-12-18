@@ -53,11 +53,14 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_040();
     SOW_UNKNOWN_SLOT virtual void Unk_041();
 
-    // +0x16C r:i8: Lua AINodeAbstract:GetEnabled, AINodeBattle:SetPaused
+    uint8 _pad_0120[0x4C];
+    uint8 m_bEnabled;                            // +0x16C  derived
+    //     Lua AINodeAbstract:GetEnabled: this field is the method's only effect on self (through the leaf method 0x114a4a4).
     // +0x16F r:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
     // +0x170 r:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
-    uint8 _pad_0120[0x58];
+    uint8 _pad_016D[0xB];
 };
 static_assert(sizeof(AINodeAbstract) == 0x178, "AINodeAbstract size");
+static_assert(offsetof(AINodeAbstract, m_bEnabled) == 0x16C, "AINodeAbstract::m_bEnabled");
 
 }  // namespace sow

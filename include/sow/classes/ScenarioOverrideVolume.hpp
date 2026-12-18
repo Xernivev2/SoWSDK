@@ -25,13 +25,16 @@ public:
     // +0x120 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:SetEnabled
     // +0x138 ptr/r:i64: Lua ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory
     // +0x140 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory, ScenarioOverrideVolume:SetEnabled
-    // +0x156 r:i8/w:i8: Lua ScenarioOverrideVolume:GetEnabled, ScenarioOverrideVolume:SetEnabled
+    uint8 _pad_0120[0x36];
+    uint8 m_bEnabled;                            // +0x156  derived
+    //     Lua ScenarioOverrideVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b852c8).
     // +0x157 w:i8: Lua ScenarioOverrideVolume:SetEnabled
     // +0x158 r:i8: Lua ScenarioOverrideVolume:SetEnabled
     // +0x159 r:i8: Lua ScenarioOverrideVolume:SetEnabled
     // +0x15C r:i8: Lua ScenarioOverrideVolume:SetEnabled
-    uint8 _pad_0120[0x40];
+    uint8 _pad_0157[0x9];
 };
 static_assert(sizeof(ScenarioOverrideVolume) == 0x160, "ScenarioOverrideVolume size");
+static_assert(offsetof(ScenarioOverrideVolume, m_bEnabled) == 0x156, "ScenarioOverrideVolume::m_bEnabled");
 
 }  // namespace sow
