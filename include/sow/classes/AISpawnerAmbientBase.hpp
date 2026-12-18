@@ -11,6 +11,7 @@ namespace sow {
 // AISpawnerAmbientBase
 //   size 0x1C0 (448 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 49 virtual slots
+//   registered: entry 233 of the engine's class list
 class AISpawnerAmbientBase : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1C0 bytes).

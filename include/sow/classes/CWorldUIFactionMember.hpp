@@ -10,6 +10,7 @@ namespace sow {
 // CWorldUIFactionMember
 //   size 0xB58 (2904 bytes), concrete, ClassDef flags 0x1
 //   parent: CWorldUICharacter; 75 virtual slots
+//   registered: entry 355 of the engine's class list
 class CWorldUIFactionMember : public CWorldUICharacter {
 protected:
     // slot 0x0: its own destructor (it frees 0xB58 bytes).

@@ -45,6 +45,19 @@ def test_a_handler_names_the_one_function_it_calls_on_self():
     assert why is None and sorted(p["params"]) == [2]
 
 
+def test_a_returned_path_is_read_in_the_register_its_handlers_read():
+    """Roadmap 3.6: functions_json asks for each method's returned path in the register its
+    handlers read its result from: rax for Obj::HasTag, xmm0 for a float, none for a method whose
+    result no handler uses (a value it leaves in rax is no result)."""
+    asked = []
+    pct = row("Obj", "GetPct", calls=[("0x40", "self", [])], args={}, results=1, returns=[("0x40", "float", True)])
+    pct["returns"][0]["register"] = "xmm0"
+    stop = row("Obj", "Stop", calls=[("0x30", "self", [])], args={})
+    functions_json([HAS_TAG, pct, stop], {"Obj:HasTag": "Obj", "Obj:GetPct": "Obj", "Obj:Stop": "Obj"},
+                   lambda f: ["rcx"], lambda f: None, path=lambda f, read: asked.append((f, read)))
+    assert sorted(asked, key=lambda x: x[0]) == [(0x10, {"rax"}), (0x30, set()), (0x40, {"xmm0"})]
+
+
 def test_what_names_no_function():
     two = row("Obj", "Both", calls=[TAG, ("0x20", "self", [])], args={2: "flows"})
     away = row("Obj", "Away", calls=[("0x10", "self", [])], args={2: "condition"})
@@ -257,6 +270,16 @@ def test_the_data_names_and_types_the_functions():
             ["CClientCinematicModel::AttachCinemaArmor"]
     unread = [sum(1 for f in got["functions"] for w in f["reasons"] if "none of its" in w) for got in (steam, gog)]
     assert unread == [452, 453]
+    # roadmap 3.6: the methods whose returned value is a field of this (47) or one through a member
+    # (4), read in the register their handlers read; none whose result no handler uses has one
+    for got in (steam, gog):
+        depths = collections.Counter(len(f["path"]["offsets"]) for f in got["functions"] if f.get("path"))
+        assert dict(depths) == {1: 47, 2: 4}
+        assert [f["name"] for f in got["functions"] if f.get("path") and len(f["path"]["offsets"]) == 2] == \
+            ["CCharacter::GetHealth", "CCharacter::GetHealthMax", "CCharacter::GetHealthPct", "NPC::IsDispatched"]
+        assert [f["name"] for f in got["functions"] if f.get("path") and f["ret"] is None] == []
+    paths = [{f["name"]: f.get("path") for f in got["functions"]} for got in (steam, gog)]
+    assert paths[0] == paths[1]
     def neutral(got):
         # what the call sites in the exe show differs between the builds, not what it proves: the
         # Steam exe's protected code copies some callers (Quest::GetIsActive has 25 call sites on
@@ -329,6 +352,26 @@ def test_lists_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
     assert [(f["name"], f["function"], f["params"], f["status"], f["proofs"]) for f in got["functions"]] == [
         ("AINodeAttract::GetUsers", "0x1acec0c", [("void*", "pArg1")], "result", [filled]),
         ("NPC::GetFollowers", "0x1a8c900", [("void*", "pArg1"), ("void*", "pArg2")], "result", [filled])]
+
+
+def test_returned_paths_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
+    """What a named method's returned value is, as loads from this (roadmap 3.6, measured
+    2026-12-18): CCharacter::GetHealth (0x17DC5E8) converts the float 0x72DD30 reads at
+    [[this + 0x26A8] + 0x42C] (1.0 when the pointer is null); AINodeAbstract::GetEnabled returns the
+    truth of the byte at +0x16C. NPC::IsFleeing (0x2FC030) returns 0 or 1 in eax from a compare of
+    the float at [[this + 0x2D08] + 0x18], which it leaves in xmm0, and CCharacter::SetCanGainMenaceXP
+    returns nothing its handler reads (it leaves the member it writes through in rax): neither
+    returns a path."""
+    from conftest import argflow_classes
+    from sdkgen.arguments import read_functions
+    names = ["CCharacter:GetHealth", "AINodeAbstract:GetEnabled", "NPC:IsFleeing", "CCharacter:SetCanGainMenaceXP"]
+    got = read_functions(steam_flow.af, [steam_flow.by[n] for n in names], [steam_flow.flow(n) for n in names],
+                         argflow_classes(steam_table, steam_vtables), steam_flow.side)
+    assert [(f["name"], f.get("path")) for f in got["functions"]] == [
+        ("AINodeAbstract::GetEnabled", {"offsets": ["0x16c"], "kind": "i8", "truth": True, "conv": None}),
+        ("CCharacter::GetHealth", {"offsets": ["0x26a8", "0x42c"], "kind": "f32", "truth": False,
+                                   "conv": "cvttss2si"}),
+        ("CCharacter::SetCanGainMenaceXP", None), ("NPC::IsFleeing", None)]
 
 
 def _starts_in_data(build, table):

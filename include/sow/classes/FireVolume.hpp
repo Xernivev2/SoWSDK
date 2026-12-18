@@ -11,6 +11,7 @@ namespace sow {
 // FireVolume
 //   size 0x1C0 (448 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 414 of the engine's class list
 class FireVolume : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1C0 bytes).

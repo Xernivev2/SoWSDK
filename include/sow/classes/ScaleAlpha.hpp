@@ -11,6 +11,7 @@ namespace sow {
 // ScaleAlpha
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 164 of the engine's class list
 class ScaleAlpha : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x160 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // StaticLightArea
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x2
 //   parent: BaseClass; 32 virtual slots
+//   registered: entry 179 of the engine's class list
 class StaticLightArea : public BaseClass {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // BrushBase
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x203
 //   parent: none (root); 32 virtual slots
+//   registered: entry 0 of the engine's class list
 class BrushBase {
 public:
     BrushBase() = delete;

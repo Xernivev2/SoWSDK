@@ -10,6 +10,7 @@ namespace sow {
 // WindDamper
 //   size 0x170 (368 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 108 of the engine's class list
 class WindDamper : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x170 bytes).

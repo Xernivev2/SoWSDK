@@ -10,6 +10,7 @@ namespace sow {
 // ClientCinematic
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0xC041
 //   parent: Cinematic; 35 virtual slots
+//   registered: entry 289 of the engine's class list
 class ClientCinematic : public Cinematic {
 protected:
     // slot 0x0: its own destructor (it frees 0x120 bytes).

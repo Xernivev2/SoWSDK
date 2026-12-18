@@ -10,6 +10,7 @@ namespace sow {
 // CWorldUICollectible
 //   size 0x498 (1176 bytes), concrete, ClassDef flags 0x0
 //   parent: WorldUIInteractable; 75 virtual slots
+//   registered: entry 359 of the engine's class list
 class CWorldUICollectible : public WorldUIInteractable {
 protected:
     // slot 0x0: its own destructor (it frees 0x498 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // StaticLightGroup
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x42
 //   parent: BaseClass; 32 virtual slots
+//   registered: entry 181 of the engine's class list
 class StaticLightGroup : public BaseClass {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // CClientModelBase
 //   size 0x348 (840 bytes), concrete, ClassDef flags 0x1
 //   parent: BaseClass; 33 virtual slots
+//   registered: entry 383 of the engine's class list
 class CClientModelBase : public BaseClass {
 protected:
     // slot 0x0: its own destructor (it frees 0x348 bytes).

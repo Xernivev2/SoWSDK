@@ -10,6 +10,7 @@ namespace sow {
 // CinematicDirLight
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0xA002
 //   parent: CinematicLightBase; 35 virtual slots
+//   registered: entry 300 of the engine's class list
 class CinematicDirLight : public CinematicLightBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x120 bytes).

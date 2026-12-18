@@ -10,6 +10,7 @@ namespace sow {
 // AnimatedCameraRig
 //   size 0x3B8 (952 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientModelBase; 33 virtual slots
+//   registered: entry 256 of the engine's class list
 class AnimatedCameraRig : public CClientModelBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x3B8 bytes).

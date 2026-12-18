@@ -13,6 +13,7 @@ class BaseClass;
 // CinemaPlayer
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x4040
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 377 of the engine's class list
 class CinemaPlayer : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1B0 bytes).

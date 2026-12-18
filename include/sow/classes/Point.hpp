@@ -10,6 +10,7 @@ namespace sow {
 // Point
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x0
 //   parent: PointAbstract; 32 virtual slots
+//   registered: entry 157 of the engine's class list
 class Point : public PointAbstract {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

@@ -19,11 +19,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Address IDs | 2,489 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods (item 2.1) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members (items 2.2 to 2.4); BUILT, NOT RUN in the game |
-| Members named | 102 (98 by accessor rule, 27 named only through a leaf method, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1) |
+| Members named | 105 (101 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 2,489 / 2,489 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 491 passing (111 read the Steam exe and 16 the GOG exe, so CI skips them); 595 / 595 mutants killed |
+| Tests | 504 passing (113 read the Steam exe and 17 the GOG exe, so CI skips them); 619 / 619 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -1116,10 +1116,13 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
   - The ClassDef constructors fill no member with a new object: their stores into `this` are 240
     tables and 40 constants, and they build 18 objects in place (11 with a table, none with RTTI).
   - The members the bindings reach are filled at run time. CCharacter's `+0x26A8` (GetHealth reads
-    `[[self + 0x26A8] + 0x42C]`) has two direct stores, both clearing it: a constructor at
-    `0x1B51224` zeroes it, a reset at `0x1B52918` releases the object there through slot 0 first.
-    `0x17DC5E8`, which GetHealth calls with its `self` (corrected 2026-12-17: the member is read one
-    call down, in `0x72DD30`), is in no RTTI table, and neither are its two callers.
+    `[[self + 0x26A8] + 0x42C]`) is the pointer at `+0x20` of a 0x28-byte object CCharacter's
+    constructor (`0x44209C`, which NPC's and CPlayerObj's call first) builds in place at `+0x2688`
+    with `0x2E20F0`: a table, a list link at `+8`, its owner at `+0x18`, the pointer cleared
+    (corrected 2026-12-18: the two stores this note named, `0x1B51224`'s and `0x1B52918`'s, are
+    another class's; see below). `0x17DC5E8`, which GetHealth calls with its `self` (corrected
+    2026-12-17: the member is read one call down, in `0x72DD30`), is in no RTTI table, and neither
+    are its two callers.
   - So the method is refined: a member's class and type come from the owner class's methods (the
     functions in its table, and those called with its `this`), each access `[this + off]` read as
     item 1.4 reads a value, and from the table the pointee's methods call through and the
@@ -1132,12 +1135,21 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
     reader: Steam's main code holds 114 RTTI classes GOG lacks (WB's `hydra` online layer), GOG 91
     Steam lacks (`CAssertWin32Mgr`, `CrashParams`, some `std` exceptions), and Steam's DRM wrapper
     stores 106 tables more.
-  - A member is not always stored by its offset: CCharacter's `+0x26A8` is the last of five pointers
-    (`+0x2688` to `+0x26A8`) its constructor `0x1B51224` zeroes together and its reset releases
-    through slot 0, and no instruction stores into `[x + 0x26A8]` but those two (`+0x2640` before
-    them is a 64-byte name, which `0x2FDCFC` copies in). `0x17DC5E8` is a CCharacter method (its
-    other caller is handed a character): it calls `0x72DD30`, which reads `[this + 0x26A8]` and
-    returns the float at `+0x42C` of the object there.
+  - A member is not always stored by its offset, and an offset is not always the member
+    (corrected 2026-12-18). CCharacter's `+0x26A8` is set by `0x11CD9C`, the in-place object's
+    set (it unlinks the object, clears the pointer and calls `0x18D8D0` with the new one), handed
+    `this + 0x2688` and what `0x1161CFC` returns: an object it allocates from a pool (`0x2A34E58`)
+    and constructs with `0x15CC30`, which stores the table `0x1F995E0` (step 2's LEAD for the
+    member) and writes `+0x428`, `+0x42C` and `+0x4A0`, the fields GetHealthMax, GetHealth and
+    IsAlive read. `0x3F9B1C` does it, at `0x3F9C58`; `0x19BE02C` calls it and `0x72DD30` on one
+    object. The stores a displacement scan finds at `[x + 0x26A8]` (`0x1B51328`, `0x1B529CA`) are
+    not CCharacter's: they are a 0x26C8-byte class's outside the ClassDef line, whose constructor
+    `0x1B51224` only `0x17C31E8` calls, after allocating 0x26C8 bytes (stored at `+0xAA8` of the
+    object `0x17C4550` runs on), with eight owned pointers at `+0x2688` to `+0x26C0`. A store
+    counts for a member only where its base is an object of the member's class (step 2's
+    ownership). `0x17DC5E8` is a CCharacter method (its other caller is handed a character): it
+    calls `0x72DD30`, which reads `[this + 0x26A8]` and returns the float at `+0x42C` of the
+    object there.
   - The 40 named slots with an unproven return type are mostly setters whose implementations end
     in a call through a member object (a reference-counted pointer's release, `0x341B9C`, calls
     slot 5), which a void function and one that returns that call's value read alike; and the
@@ -1218,14 +1230,16 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
        class, 420 of them a ClassDef class's; but of the 770 members of ClassDef classes their
        methods store into, 20 hold one class, 18 of them the owner's own (a back pointer, through
        `this`: a LEAD) and 2 an unnamed class a factory builds. The members bindings reach are
-       filled through their addresses, which the propagation does not follow: CCharacter's six
-       pointers from `+0x2688` are each set in `0x1B51E8C` by a factory that fills a frame slot
-       (`0x1B5118C` for `+0x26A8`), then `lea rcx, [this + off]` and that slot handed to an
-       assignment (`0x1B51654`, a reference-counted pointer's), then the slot destroyed; no 8-byte
-       store into them but the constructor's and the reset's exists (checked at every alignment).
-       The method goes on there: a member whose address a call is handed, with the frame slot a
-       factory filled, holds the object that factory builds (the factory's own store of a table
-       names its class).
+       filled through their addresses, which the propagation does not follow: CCharacter's
+       `+0x26A8` lies in an object built in place at `+0x2688`, whose set (`0x11CD9C`) is handed
+       that object's address and the object `0x1161CFC` builds (above). The class of 0x26C8 bytes
+       that shares the offsets fills its own eight pointers the same way, through their addresses:
+       `0x1B51E8C` hands each a factory's object (`0x1B5118C` allocates 0x88 bytes and constructs
+       them with `0x184A09C`) through a frame slot and a move assignment (`0x1B51654`). (Corrected
+       2026-12-18: this note had taken that class's members for CCharacter's.) The method goes on
+       there: a member that a call handed its address, or the address of the object it lies in,
+       sets to an object a factory builds holds that factory's class (the factory's own store of a
+       table names it), where every store into it is found.
 - **Done so far (2026-12-16), each rule with a test and a mutant:**
   - A push is a use of what it pushes whether the handler returns that slot or a later pop or
     guard drops it: the 125 Serialize handlers push the object slot 13 of `0x26FF058` finds by
@@ -1275,6 +1289,25 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   joining the setter that already named their field. One field two accessors name differently stays unnamed
   (AISpawnVolume's +0x18C: `m_bEnabled` and `m_bIsEnabled`; a rule that reads Is-predicates
   as their subject would name it). Steam and GOG agree.
+- **Done 2026-12-18: a getter names the field its method returns** (`sdkgen/retpaths.py`, `path`
+  on each function in `arguments.json`, `derive.accessor_members`). What each method item 1.7
+  names returns is read as loads from `this` through its own code and the calls it makes: a
+  conversion on top (`cvttss2si`), a flag byte's truth (`setne` after a compare with zero; a
+  `sete` inverts it and names nothing), and constants on other paths as defaults
+  (CCharacter::GetHealth returns 1.0 where its member is null). It is read in the register the
+  method's handlers read its result from (implreturns, where it names one, agreeing): a value a
+  function leaves in a register its callers do not read is no result (NPC::IsFleeing returns 0 or
+  1 in eax from a compare of the float it leaves in xmm0; nine setters leave in rax the member
+  they write through; CCharacter::GetHealthPct returns in xmm0, its handler's register, the float
+  at `[[this + 0x26A8] + 0x430]`, while rax still holds the member). 51 of the 744 methods return
+  such a path on both builds, alike: 47 a field of `this`, 4 a field through a member. A getter whose method returns one field of `this`, or a
+  flag byte's truth, names it whatever else its binding touches: 3 more members (101 by the
+  accessor rules, 98 before): CCharacter's `m_pMount` (+0x2578) and `m_pRider` (+0x25A0),
+  ResurrectionPoint's `m_bEnabled`. Whether a wider field is nonzero names nothing, as with the
+  leaf rule (AIStimulusEmitterPersistent::GetEnabled returns `[this + 0x140] != 0`). The 4 through
+  a member (`[[this + 0x26A8] + 0x42C]`, CCharacter::GetHealth's float) are listed in
+  `derived.md`; declaring them waits for the class of the object the member holds (item 3.4).
+  18 new mutants.
 
 ### 3.10 Static script functions (TODO, needs item 3.4's global classes)
 
@@ -1292,11 +1325,22 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   names a ClassDef class's; one whose one direct call is given every argument names a free
   function after the script function.
 
-### 3.7 Reconcile 435 vs 443 (TODO)
+### 3.7 Reconcile 435 vs 443 (DONE 2026-12-18)
 
 The engine's class-setup function fills a 435-entry list. Find it with the SDK's own reader (code
 that stores ClassDef record addresses into one contiguous array) and record which 8 records it
 leaves out and why.
+
+- **Done 2026-12-18** (`sdkgen/registration.py`, `registered` on each class in `classes.json`,
+  `class_list` in its stats): 435 code references to ClassDef records are each `lea r, [rip +
+  record]` then `mov qword ptr [rip + slot], r`, into 435 consecutive slots, `0x2A61A30` on
+  Steam and `0x2A82D60` on GOG, in the same order (BrushBase first, UIEffectPreviewer last); a
+  class's entry is its slot's position. The 8 records left out are referenced by nothing in
+  either exe, neither by an instruction (rip-relative lea or mov) nor by a pointer in any
+  section: StreamingRegion, StreamingBrush, CComplexAnimVisualization, CParameterVisualization,
+  CGridVisualization, CCharacterVisualization, CBehaviorVisualization and HostEffectPreviewer,
+  all concrete leaves. They are compiled in and never registered, so the class system cannot
+  make their objects; their headers say so. Steam and GOG agree on every class's entry.
 
 ### 3.8 Microsoft Store build (TODO)
 
@@ -1428,6 +1472,14 @@ CONFIRMED on Steam and GOG; CI green; documentation complete.
 - **The first evidence read decides nothing.** Where several functions bear on one answer, pool
   them, then weigh: the methods of a class are read in an order that follows addresses, which
   differ between builds, and the first one read decided whether an inner object was built.
+- **An offset is not a member.** A scan of the code for a displacement finds every class's
+  accesses at that offset: the stores at `[x + 0x26A8]` are a 0x26C8-byte class's, while
+  CCharacter's `+0x26A8` lies in an object built in place at `+0x2688` and is set through its
+  address. A store counts for a member only where its base is an object of the member's class.
+- **A register its callers do not read is no result.** A function leaves values in rax and xmm0
+  that are not its result: a setter the member it wrote through, NPC::IsFleeing the float it
+  compared before returning 0 or 1. What a function returns is read in the register its callers
+  read.
 - **A test's classes are the catalog's.** `conftest.argflow_classes` gives what argflow reads of
   a class (no table address, no recovered table); anything keyed by table reads the classes as
   `data/<build>/classes.json` has them, recovered tables included. Built from the former, GOG's

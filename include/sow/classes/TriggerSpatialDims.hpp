@@ -10,6 +10,7 @@ namespace sow {
 // TriggerSpatialDims
 //   size 0x1D8 (472 bytes), concrete, ClassDef flags 0x0
 //   parent: TriggerSpatialBase; 47 virtual slots
+//   registered: entry 196 of the engine's class list
 class TriggerSpatialDims : public TriggerSpatialBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1D8 bytes).

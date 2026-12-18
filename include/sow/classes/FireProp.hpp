@@ -11,6 +11,7 @@ namespace sow {
 // FireProp
 //   size 0x240 (576 bytes), concrete, ClassDef flags 0x70
 //   parent: ParticleSurface; 35 virtual slots
+//   registered: entry 416 of the engine's class list
 class FireProp : public ParticleSurface {
 protected:
     // slot 0x0: its own destructor (it frees 0x240 bytes).

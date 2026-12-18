@@ -13,6 +13,7 @@ class GameBase;
 // CharacterProp
 //   size 0x508 (1288 bytes), concrete, ClassDef flags 0x0
 //   parent: Prop; 35 virtual slots
+//   registered: entry 280 of the engine's class list
 class CharacterProp : public Prop {
 protected:
     // slot 0x0: its own destructor (it frees 0x508 bytes).

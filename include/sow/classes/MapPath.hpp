@@ -11,6 +11,7 @@ namespace sow {
 // MapPath
 //   size 0x138 (312 bytes), concrete, ClassDef flags 0x20
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 163 of the engine's class list
 class MapPath : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x138 bytes).

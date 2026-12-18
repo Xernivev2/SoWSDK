@@ -25,6 +25,7 @@ class GameBase;
 // NPC
 //   size 0x3180 (12672 bytes), concrete, ClassDef flags 0x81
 //   parent: CCharacter; 138 virtual slots
+//   registered: entry 209 of the engine's class list
 class NPC : public CCharacter {
 protected:
     // slot 0x0: its own destructor (it frees 0x3180 bytes).

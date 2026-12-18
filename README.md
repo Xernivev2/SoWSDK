@@ -13,7 +13,7 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 
 | Part | State |
 | --- | --- |
-| Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract), from the engine's own class table |
+| Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract), from the engine's own class table; 435 registered in the engine's class list, 8 never (nothing in the exe refers to their records: debug visualizations and two streaming classes) |
 | Virtual tables: address and slot count | all 433 concrete classes; 3 of the 10 abstract classes, their tables recovered from their descendants' constructors and destructors; a proven lower bound for 6 of the other 7 |
 | Lua script methods decoded | 1,573 handlers in 142 script classes |
 | Lua helpers classified | all 50 that 5 or more handlers call: what each fetches or pushes and how far it moves the Lua stack, with the Lua type and the C value (type and register) of every fetch and push |
@@ -21,7 +21,7 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type on every path (where a cast refuses its object, the class's `None`: the userdata its registration stores) and the value each pushes (known on every path for 614: a call's result, what a call left in a frame area it was given, a member, an argument, a constant); the C type of each call result and member a handler uses, where its uses (a push the handler later drops among them), the function's other call sites in the exe, what the function itself returns or what a callee it is handed to does with it prove one (1,115 of 1,160 calls, 25 of 39 members) |
 | Virtual functions named | 56, each by the Lua method that calls exactly that slot (every slot the exe names); each receives every argument of its method; names confirmed in game come in through `facts/slots.json`, checked against the tables |
 | Virtual signatures | the 56 named slots: 16 proven whole, 40 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,068; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 436 tables read) |
-| Members named | 102: 98 by accessor methods (Get/Set/Is; 27 named only through a leaf method that touches the field and nothing else, 39 citing one), 4 hand-named with checked proofs; and 168 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there) |
+| Members named | 105: 101 by accessor methods (Get/Set/Is; 27 named only through a leaf method that touches the field and nothing else, 39 citing one; 3 through the field their method's returned value is read from), 4 hand-named with checked proofs; and 168 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there) |
 | Non-virtual methods named (item 1.7) | 744, each the one function a Lua method's handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters (return type unproven: nothing uses the result, and at 452 none of the function's call sites in the exe reads it), 7 unproven (5 a Lua integer passed one byte wide); listed in each class's header with the proving Lua method and the Steam and GOG addresses, to be declared once the address library (roadmap 2) can call them |
 | Address IDs (item 2.1) | 2,489 on each build in `data/<build>/addresses.json`, each a name (`ClassDef:NPC`, `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`), never an address; every one paired across the builds and held to its exe (a function's start, a table's first entry, a record's name) |
 | Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 436 engine classes' among them; which classes each of about 35,000 functions is a method of; 310 objects built in place inside engine classes' objects and 57 second tables (the tables their methods store there); as leads, 51 member pointers and 156 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
@@ -205,7 +205,6 @@ The plan for each is in [ROADMAP.md](ROADMAP.md).
 - 2 concrete classes (CAnimatedExtra, GameModeChangeTrigger) have no table read yet.
 - Second tables (embedded polymorphic parts, such as GameBase's at +0xF0) are inside padding.
 - The Microsoft Store build is not supported: its exe cannot be read from disk.
-- The engine's class-setup function fills a 435-entry list; the class table here has 443 records.
 
 ## Legal
 

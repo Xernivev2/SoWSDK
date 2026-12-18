@@ -10,6 +10,7 @@ namespace sow {
 // DecalBrush
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x202
 //   parent: Brush; 32 virtual slots
+//   registered: entry 37 of the engine's class list
 class DecalBrush : public Brush {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

@@ -11,6 +11,7 @@ namespace sow {
 // AINodePatrol
 //   size 0x2E0 (736 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
+//   registered: entry 224 of the engine's class list
 class AINodePatrol : public AINodeSmartObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x2E0 bytes).

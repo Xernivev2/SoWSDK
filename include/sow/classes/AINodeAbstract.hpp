@@ -14,6 +14,7 @@ class NPC;
 // AINodeAbstract
 //   size 0x178 (376 bytes), abstract (no constructor), ClassDef flags 0x1
 //   parent: GameBase; 66 virtual slots (at least: Lua bindings, and the slots its descendants share)
+//   registered: entry 212 of the engine's class list
 class AINodeAbstract : public GameBase {
 protected:
     // slot 0x0: its destructor (its own table does not prove it).

@@ -10,6 +10,8 @@ namespace sow {
 // CCharacterVisualization
 //   size 0x578 (1400 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 42 virtual slots
+//   never registered: the class setup leaves its ClassDef record out, and nothing in the exe
+//   refers to the record, so the class system cannot make its objects (roadmap 3.7)
 class CCharacterVisualization : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x578 bytes).

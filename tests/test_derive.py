@@ -159,3 +159,52 @@ def test_an_accessor_through_a_leaf_method_names_its_field():
                                         "(through the leaf method 0x10)."),
                    ("m_nArmed", "0x50", "Lua Leaf:SetArmed: this field is the method's only effect on self "
                                         "(through the leaf method 0x20).")]
+
+
+def _fn(cls, method, offsets, kind, truth=False, ret=None, evidence=None):
+    return {"name": f"{cls}::{method}", "class": cls, "method": method, "function": "0x500", "ret": ret,
+            "evidence": evidence or [f"{cls}:{method}"],
+            "path": {"offsets": offsets, "kind": kind, "truth": truth, "conv": None}}
+
+
+def test_a_getter_names_the_field_its_method_returns():
+    """Roadmap 3.6: a getter whose method returns one field of self (retpaths) names it, whatever
+    else the binding touches (here a call, which the binding rule refuses): a float, a flag byte's
+    truth (kept uint8, as the binding rule does), a pointer the method returns as an object. A
+    path through a member names nothing yet; a setter, or a getter with an argument, names nothing."""
+    binds = [b("Leaf", "GetSpeed", fields={"0x48": ["r:f32"], "0x50": ["r:i64"]}, calls=["0x9"]),
+             b("Leaf", "IsReady", fields={"0x4c": ["r:i8"]}, calls=["0x9"]),
+             b("Leaf", "GetOwner", fields={"0x58": ["r:i64"]}, calls=["0x9"]),
+             b("Leaf", "GetHealth", fields={"0x50": ["ptr", "r:i64"]}, calls=["0x9"]),
+             b("Leaf", "GetSize", fields={"0x5c": ["r:i32"]}, calls=["0x9"], args=2)]
+    fns = [_fn("Leaf", "GetSpeed", ["0x48"], "f32"), _fn("Leaf", "IsReady", ["0x4c"], "i8", truth=True),
+           _fn("Leaf", "GetOwner", ["0x58"], "i64", ret="BaseClass*"), _fn("Leaf", "GetHealth", ["0x50", "0x42c"], "f32"),
+           _fn("Leaf", "SetSpeed", ["0x48"], "f32"), _fn("Leaf", "GetSize", ["0x5c"], "i32")]
+    doc, refused = derive.accessor_members(CLASSES, binds, POLY, fns)
+    got = {m["name"]: (m["offset"], m["type"]) for m in doc["classes"]["Leaf"]["members"]}
+    assert got == {"m_fSpeed": ("0x48", "float"), "m_bIsReady": ("0x4C", "uint8"), "m_pOwner": ("0x58", "ptr")}
+    speed = next(m for m in doc["classes"]["Leaf"]["members"] if m["name"] == "m_fSpeed")
+    assert speed["evidence"] == ("Lua Leaf:GetSpeed: the value its method 0x500 returns is this field, read in the "
+                                 "method's code (a constant default aside).")
+    assert "Leaf:GetSize: 2 argument(s) and 1 result(s); a getter has 1 and 1" in refused
+    doc2, _ = derive.accessor_members(CLASSES, binds, POLY)                      # without the methods' paths
+    assert "Leaf" not in doc2["classes"]
+
+
+def test_the_truth_of_a_wider_field_names_nothing():
+    """Roadmap 3.6: a getter whose method returns whether a field wider than a byte is nonzero
+    (AIStimulusEmitterPersistent::GetEnabled returns [this + 0x140] != 0, a pointer tested for null)
+    names nothing: that is not the field's value, and only a byte's truth is a flag, as the leaf rule
+    has it. A flag byte's truth still names its byte."""
+    binds = [b("Leaf", "GetArmed", fields={"0x50": ["r:i64"]}, calls=["0x9"]),
+             b("Leaf", "GetBusy", fields={"0x58": ["r:i32"]}, calls=["0x9"]),
+             b("Leaf", "GetReady", fields={"0x5c": ["r:i8"]}, calls=["0x9"])]
+    fns = [_fn("Leaf", "GetArmed", ["0x50"], "i64", truth=True, ret="bool"),
+           _fn("Leaf", "GetBusy", ["0x58"], "s32", truth=True, ret="bool"),
+           _fn("Leaf", "GetReady", ["0x5c"], "z8", truth=True, ret="bool")]
+    doc, refused = derive.accessor_members(CLASSES, binds, POLY, fns)
+    assert [(m["name"], m["offset"], m["type"]) for m in doc["classes"]["Leaf"]["members"]] == \
+        [("m_nReady", "0x5C", "uint8")]
+    assert [x for x in refused if "nonzero" in x] == [
+        "Leaf::GetArmed +0x50: its method returns whether a i64 field is nonzero, which is no flag byte",
+        "Leaf::GetBusy +0x58: its method returns whether a s32 field is nonzero, which is no flag byte"]

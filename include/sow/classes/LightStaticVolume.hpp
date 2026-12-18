@@ -11,6 +11,7 @@ namespace sow {
 // LightStaticVolume
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x40
 //   parent: LightBase; 43 virtual slots
+//   registered: entry 102 of the engine's class list
 class LightStaticVolume : public LightBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x160 bytes).

@@ -11,6 +11,7 @@ namespace sow {
 // LightDirectional
 //   size 0x168 (360 bytes), concrete, ClassDef flags 0x2000
 //   parent: LightBase; 43 virtual slots
+//   registered: entry 97 of the engine's class list
 class LightDirectional : public LightBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x168 bytes).

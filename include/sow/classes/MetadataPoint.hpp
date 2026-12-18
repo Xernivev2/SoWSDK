@@ -10,6 +10,7 @@ namespace sow {
 // MetadataPoint
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x2
 //   parent: PointAbstract; 32 virtual slots
+//   registered: entry 159 of the engine's class list
 class MetadataPoint : public PointAbstract {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // InventoryModelProjectile
 //   size 0x398 (920 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 386 of the engine's class list
 class InventoryModelProjectile : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x398 bytes).

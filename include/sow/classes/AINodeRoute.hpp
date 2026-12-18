@@ -10,6 +10,7 @@ namespace sow {
 // AINodeRoute
 //   size 0x1E8 (488 bytes), concrete, ClassDef flags 0x40
 //   parent: AINodeAbstract; 67 virtual slots
+//   registered: entry 227 of the engine's class list
 class AINodeRoute : public AINodeAbstract {
 protected:
     // slot 0x0: its own destructor (it frees 0x1E8 bytes).

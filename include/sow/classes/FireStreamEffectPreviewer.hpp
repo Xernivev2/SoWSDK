@@ -10,6 +10,7 @@ namespace sow {
 // FireStreamEffectPreviewer
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x8000
 //   parent: EffectPreviewer; 37 virtual slots
+//   registered: entry 433 of the engine's class list
 class FireStreamEffectPreviewer : public EffectPreviewer {
 protected:
     // slot 0x0: its own destructor (it frees 0x130 bytes).

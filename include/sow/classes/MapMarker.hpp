@@ -13,6 +13,7 @@ class GameBase;
 // MapMarker
 //   size 0x158 (344 bytes), concrete, ClassDef flags 0x20
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 151 of the engine's class list
 class MapMarker : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x158 bytes).

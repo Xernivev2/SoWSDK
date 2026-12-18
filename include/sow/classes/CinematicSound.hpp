@@ -10,6 +10,7 @@ namespace sow {
 // CinematicSound
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0xA002
 //   parent: CinematicObject; 35 virtual slots
+//   registered: entry 305 of the engine's class list
 class CinematicSound : public CinematicObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x120 bytes).

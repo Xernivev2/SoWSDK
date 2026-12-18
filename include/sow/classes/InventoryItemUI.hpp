@@ -13,6 +13,7 @@ class GameBase;
 // InventoryItemUI
 //   size 0x9C0 (2496 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 382 of the engine's class list
 class InventoryItemUI : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x9C0 bytes).

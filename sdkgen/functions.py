@@ -27,7 +27,7 @@ result (the parameters are proven, the return type is not); unproven, with the r
 from __future__ import annotations
 
 import collections
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_REG
 
@@ -229,9 +229,12 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
                    reads: Callable[[int], Optional[List]], own: Callable[[int], Optional[Dict]],
                    uses: Optional[Callable[[int], Dict[str, str]]] = None,
                    start: Optional[Callable[[int], Optional[str]]] = None,
-                   unused: Optional[Callable[[int], Tuple[Optional[str], Optional[str]]]] = None) -> Dict:
+                   unused: Optional[Callable[[int], Tuple[Optional[str], Optional[str]]]] = None,
+                   path: Optional[Callable[[int, Set[str]], Optional[Dict]]] = None) -> Dict:
     """{"functions": [...], "refused": [...]}: every function the rule names, with its signature,
-    and every handler or name it does not take, with why."""
+    and every handler or name it does not take, with why; `path` (retpaths: the loads from `this`
+    its returned value is, roadmap 3.6) where its code shows one, read in the register its
+    handlers read its result from (none: no handler uses one)."""
     props, refused = [], []
     for r in rows:
         p, why = proposal(r, selfs.get(f"{r['class']}:{r['member']}"))
@@ -268,6 +271,10 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
             others = [signature(p, reads(at), own(at), mine, side) for p in ps[1:]]
             if any((o["params"], o["ret"]) != (sig["params"], sig["ret"]) for o in others):
                 sig["status"], sig["reasons"] = "unproven", sig["reasons"] + ["its methods pass different parameters"]
-        out.append({"name": f"{cls}::{method}", "class": cls, "method": method, "function": fn, **sig,
-                    "evidence": sorted(p["binding"] for p in ps)})
+        row = {"name": f"{cls}::{method}", "class": cls, "method": method, "function": fn, **sig,
+               "evidence": sorted(p["binding"] for p in ps)}
+        got = path(at, {x["register"] for p in ps for x in p["rets"]}) if path else None
+        if got is not None:
+            row["path"] = got
+        out.append(row)
     return {"functions": sorted(out, key=lambda x: x["name"]), "refused": sorted(refused)}

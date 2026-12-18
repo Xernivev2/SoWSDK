@@ -10,6 +10,7 @@ namespace sow {
 // ClutterInstance
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x822
 //   parent: BaseClass; 32 virtual slots
+//   registered: entry 378 of the engine's class list
 class ClutterInstance : public BaseClass {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // WorldUIInteractionPoint
 //   size 0x210 (528 bytes), concrete, ClassDef flags 0x0
 //   parent: WorldUIInteractable; 75 virtual slots
+//   registered: entry 341 of the engine's class list
 class WorldUIInteractionPoint : public WorldUIInteractable {
 protected:
     // slot 0x0: its own destructor (it frees 0x210 bytes).

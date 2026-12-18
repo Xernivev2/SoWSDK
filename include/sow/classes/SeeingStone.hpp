@@ -11,6 +11,7 @@ namespace sow {
 // SeeingStone
 //   size 0x218 (536 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 169 of the engine's class list
 class SeeingStone : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x218 bytes).

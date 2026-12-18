@@ -119,6 +119,7 @@ steam-1.21    tests/test_signatures.py::test_the_slot_returns_of_the_steam_exe
 steam-1.21    tests/test_functions.py::test_functions_of_the_steam_exe
 steam-1.21    tests/test_functions.py::test_unused_results_of_the_steam_exe
 steam-1.21    tests/test_functions.py::test_lists_of_the_steam_exe
+steam-1.21    tests/test_functions.py::test_returned_paths_of_the_steam_exe
 steam-1.21    tests/test_functions.py::test_every_steam_function_starts_one
 gog-1.21      tests/test_functions.py::test_every_gog_function_starts_one
 steam-1.21    tests/test_inheritance.py::test_the_abstract_tables_of_the_steam_exe
@@ -131,3 +132,5 @@ steam-1.21    tests/test_addresses.py::test_every_steam_id_holds
 gog-1.21      tests/test_addresses.py::test_every_gog_id_holds
 steam-1.21    tests/test_address_library.py::test_the_steam_exes_header
 gog-1.21      tests/test_address_library.py::test_the_gog_exes_header
+steam-1.21    tests/test_registration.py::test_the_steam_class_list
+gog-1.21      tests/test_registration.py::test_the_gog_class_list

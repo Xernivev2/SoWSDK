@@ -10,6 +10,7 @@ namespace sow {
 // WorldUIMapZoneInfoNode
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x20
 //   parent: WorldMapNavMarker; 37 virtual slots
+//   registered: entry 346 of the engine's class list
 //   ClassDef parent: GameBase (the line the engine checks a class by); its constructor and destructor build WorldMapNavMarker (they store its table)
 class WorldUIMapZoneInfoNode : public WorldMapNavMarker {
 protected:

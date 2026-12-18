@@ -11,6 +11,7 @@ namespace sow {
 // ResurrectionTower
 //   size 0x500 (1280 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 410 of the engine's class list
 class ResurrectionTower : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x500 bytes).

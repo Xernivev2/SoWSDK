@@ -10,6 +10,7 @@ namespace sow {
 // AINodeDetour
 //   size 0x320 (800 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
+//   registered: entry 220 of the engine's class list
 class AINodeDetour : public AINodeSmartObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x320 bytes).

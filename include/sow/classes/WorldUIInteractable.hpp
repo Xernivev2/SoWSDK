@@ -10,6 +10,7 @@ namespace sow {
 // WorldUIInteractable
 //   size 0x1D0 (464 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldMapNavMarker; 75 virtual slots
+//   registered: entry 354 of the engine's class list
 class WorldUIInteractable : public WorldMapNavMarker {
 protected:
     // slot 0x0: its own destructor (it frees 0x1D0 bytes).

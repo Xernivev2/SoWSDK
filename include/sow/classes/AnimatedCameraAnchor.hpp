@@ -10,6 +10,7 @@ namespace sow {
 // AnimatedCameraAnchor
 //   size 0x378 (888 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 257 of the engine's class list
 class AnimatedCameraAnchor : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x378 bytes).

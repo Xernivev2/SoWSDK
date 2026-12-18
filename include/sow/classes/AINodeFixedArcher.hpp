@@ -11,6 +11,7 @@ namespace sow {
 // AINodeFixedArcher
 //   size 0x398 (920 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
+//   registered: entry 251 of the engine's class list
 class AINodeFixedArcher : public AINodeSmartObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x398 bytes).

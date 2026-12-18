@@ -13,6 +13,7 @@ class GameBase;
 // NavMarker
 //   size 0x558 (1368 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 150 of the engine's class list
 class NavMarker : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x558 bytes).

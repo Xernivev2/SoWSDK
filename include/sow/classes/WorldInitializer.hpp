@@ -10,6 +10,7 @@ namespace sow {
 // WorldInitializer
 //   size 0x100 (256 bytes), concrete, ClassDef flags 0x1
 //   parent: BaseClass; 32 virtual slots
+//   registered: entry 55 of the engine's class list
 class WorldInitializer : public BaseClass {
 protected:
     // slot 0x0: its own destructor (it frees 0x100 bytes).

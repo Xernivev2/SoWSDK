@@ -10,6 +10,7 @@ namespace sow {
 // AtmosphereVolume
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x22060
 //   parent: AtmosphereController; 45 virtual slots
+//   registered: entry 374 of the engine's class list
 class AtmosphereVolume : public AtmosphereController {
 protected:
     // slot 0x0: its own destructor (it frees 0x160 bytes).

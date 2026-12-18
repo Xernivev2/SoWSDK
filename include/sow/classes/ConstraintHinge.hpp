@@ -10,6 +10,7 @@ namespace sow {
 // ConstraintHinge
 //   size 0x1B8 (440 bytes), concrete, ClassDef flags 0x0
 //   parent: ConstraintBase; 38 virtual slots
+//   registered: entry 122 of the engine's class list
 class ConstraintHinge : public ConstraintBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1B8 bytes).

@@ -11,6 +11,7 @@ namespace sow {
 // AISpawnerVignetteSet
 //   size 0x338 (824 bytes), concrete, ClassDef flags 0x20
 //   parent: AISpawnerAmbientSet; 37 virtual slots
+//   registered: entry 249 of the engine's class list
 class AISpawnerVignetteSet : public AISpawnerAmbientSet {
 protected:
     // slot 0x0: its own destructor (it frees 0x338 bytes).

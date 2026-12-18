@@ -10,6 +10,7 @@ namespace sow {
 // AISpawnerAmbientQuestJob
 //   size 0x1D8 (472 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 50 virtual slots
+//   registered: entry 242 of the engine's class list
 class AISpawnerAmbientQuestJob : public AISpawnerAmbientBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1D8 bytes).

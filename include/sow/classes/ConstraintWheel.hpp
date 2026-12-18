@@ -10,6 +10,7 @@ namespace sow {
 // ConstraintWheel
 //   size 0x1C8 (456 bytes), concrete, ClassDef flags 0x0
 //   parent: ConstraintBase; 38 virtual slots
+//   registered: entry 128 of the engine's class list
 class ConstraintWheel : public ConstraintBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1C8 bytes).

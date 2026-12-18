@@ -11,6 +11,7 @@ namespace sow {
 // ConstraintBase
 //   size 0x188 (392 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 38 virtual slots
+//   registered: entry 121 of the engine's class list
 class ConstraintBase : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x188 bytes).

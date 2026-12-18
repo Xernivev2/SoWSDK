@@ -13,6 +13,7 @@ class GameBase;
 // LookAtTrigger
 //   size 0x1D8 (472 bytes), concrete, ClassDef flags 0x10
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 139 of the engine's class list
 class LookAtTrigger : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1D8 bytes).

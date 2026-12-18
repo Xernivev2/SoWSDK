@@ -11,6 +11,7 @@ namespace sow {
 // AINodeAttract
 //   size 0x328 (808 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
+//   registered: entry 215 of the engine's class list
 class AINodeAttract : public AINodeSmartObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x328 bytes).

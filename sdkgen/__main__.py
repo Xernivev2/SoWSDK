@@ -188,6 +188,16 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
         lines += [f"- {n}: {w}" for w, n in sorted(why.items(), key=lambda kv: (-kv[1], kv[0]))]
         lines += ["", f"Handlers that name no function, and names refused ({len(functions['refused'])}):", ""]
         lines += [f"- {x}" for x in functions["refused"]]
+        deep = [f for f in fs if f.get("path") and len(f["path"]["offsets"]) > 1]
+        lines += ["", f"## Fields getters reach through a member ({len(deep)})", "",
+                  "What the method each getter calls returns, read as loads from `this` (roadmap 3.6): the "
+                  "member's offset, then the field's in the object it points at. Not declared yet: the "
+                  "pointed-at object's class is not known (roadmap 3.4).", "",
+                  "| Method | Path | Read as | Function |", "| --- | --- | --- | --- |"]
+        for f in sorted(deep, key=lambda x: x["name"]):
+            pth = f["path"]
+            how = pth["kind"] + (", its truth" if pth["truth"] else "") + (f", then {pth['conv']}" if pth["conv"] else "")
+            lines.append(f"| {f['name']} | {' -> '.join('+' + o for o in pth['offsets'])} | {how} | {f['function']} |")
     lines += ["", f"## Abstract classes' table floors ({len(floors)})", ""]
     lines += [f"- {k}: at least {v} slots" for k, v in sorted(floors.items())]
     if recovered:
@@ -301,7 +311,8 @@ def cmd_headers(args) -> int:
         for e in errors:
             print("  " + e)
         return 1
-    acc_doc, refused = derive.accessor_members(classes, binds, poly)
+    acc_doc, refused = derive.accessor_members(
+        classes, binds, poly, (((cats[args.primary].get("arguments") or {}).get("functions") or {}).get("functions")))
     derived, derr = check_facts(acc_doc, layout, index, derived=True)
     refused += [f"check: {e}" for e in derr]
     members, dropped = _merge(curated, derived)

@@ -18,6 +18,7 @@ class WorldModelBase;
 // CCharacter
 //   size 0x2C60 (11360 bytes), abstract (no constructor), ClassDef flags 0x1
 //   parent: GameBase; 133 virtual slots (at least: Lua bindings, and the slots its descendants share)
+//   registered: entry 118 of the engine's class list
 class CCharacter : public GameBase {
 protected:
     // slot 0x0: its destructor (its own table does not prove it).
@@ -1190,9 +1191,13 @@ public:
     // +0x253C w:f32: Lua CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
     // +0x2540 w:f32: Lua CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
     // +0x2544 w:f32: Lua CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
-    // +0x2578 ptr/r:i64: Lua CCharacter:GetIsRidingCharacterType, CCharacter:GetMount, CCharacter:GetRider, CCharacter:HasRider (+5 more)
-    // +0x25A0 ptr/r:i64: Lua CCharacter:GetIsRidingCharacterType, CCharacter:GetMount, CCharacter:GetRider, CCharacter:HasRider (+6 more)
-    uint8 _pad_2504[0x1A4];
+    uint8 _pad_2504[0x74];
+    void* m_pMount;                              // +0x2578  derived
+    //     Lua CCharacter:GetMount: the value its method 0x2f9af0 returns is this field, read in the method's code (a constant default aside).
+    uint8 _pad_2580[0x20];
+    void* m_pRider;                              // +0x25A0  derived
+    //     Lua CCharacter:GetRider: the value its method 0x2fe180 returns is this field, read in the method's code (a constant default aside).
+    uint8 _pad_25A8[0x100];
     void* m_pCombat;                             // +0x26A8  MEASURED  combat state: health, death, buffs
     //     166 Lua methods go through it. GetHealth returns the float at [m_pCombat+0x42C]; IsAlive tests the byte at [m_pCombat+0x4A0].
     uint8 _pad_26B0[0x40];
@@ -1255,6 +1260,8 @@ static_assert(offsetof(CCharacter, m_bIsPlayerFollower) == 0x23B8, "CCharacter::
 static_assert(offsetof(CCharacter, m_bTraitCatalystEnabled) == 0x24FD, "CCharacter::m_bTraitCatalystEnabled");
 static_assert(offsetof(CCharacter, m_bRevengeCameraEnabled) == 0x24FE, "CCharacter::m_bRevengeCameraEnabled");
 static_assert(offsetof(CCharacter, m_fMinHealth) == 0x2500, "CCharacter::m_fMinHealth");
+static_assert(offsetof(CCharacter, m_pMount) == 0x2578, "CCharacter::m_pMount");
+static_assert(offsetof(CCharacter, m_pRider) == 0x25A0, "CCharacter::m_pRider");
 static_assert(offsetof(CCharacter, m_pCombat) == 0x26A8, "CCharacter::m_pCombat");
 static_assert(offsetof(CCharacter, m_nSpawnArea) == 0x26F0, "CCharacter::m_nSpawnArea");
 static_assert(offsetof(CCharacter, m_bIsPlayer) == 0x2700, "CCharacter::m_bIsPlayer");

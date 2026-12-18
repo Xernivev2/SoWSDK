@@ -10,6 +10,7 @@ namespace sow {
 // WeatherCameraFXController
 //   size 0x150 (336 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 427 of the engine's class list
 class WeatherCameraFXController : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x150 bytes).

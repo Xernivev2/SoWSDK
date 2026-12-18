@@ -10,6 +10,7 @@ namespace sow {
 // CWorldUIMount
 //   size 0xB50 (2896 bytes), concrete, ClassDef flags 0x1
 //   parent: CWorldUICharacter; 75 virtual slots
+//   registered: entry 357 of the engine's class list
 class CWorldUIMount : public CWorldUICharacter {
 protected:
     // slot 0x0: its own destructor (it frees 0xB50 bytes).

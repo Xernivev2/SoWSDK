@@ -10,6 +10,7 @@ namespace sow {
 // CWorldUIGarrison
 //   size 0x240 (576 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldUIInteractable; 75 virtual slots
+//   registered: entry 351 of the engine's class list
 class CWorldUIGarrison : public WorldUIInteractable {
 protected:
     // slot 0x0: its own destructor (it frees 0x240 bytes).

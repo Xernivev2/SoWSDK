@@ -10,6 +10,7 @@ namespace sow {
 // AINodeSpawnCloset
 //   size 0x2B8 (696 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
+//   registered: entry 230 of the engine's class list
 class AINodeSpawnCloset : public AINodeSmartObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x2B8 bytes).

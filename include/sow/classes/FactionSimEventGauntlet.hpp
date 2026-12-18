@@ -10,6 +10,7 @@ namespace sow {
 // FactionSimEventGauntlet
 //   size 0x170 (368 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 113 of the engine's class list
 class FactionSimEventGauntlet : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x170 bytes).

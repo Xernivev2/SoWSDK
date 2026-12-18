@@ -10,6 +10,7 @@ namespace sow {
 // WorldModelDetail
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x54
 //   parent: BaseClass; 32 virtual slots
+//   registered: entry 201 of the engine's class list
 //   ClassDef parent: none (a ClassDef root); its constructor and destructor build BaseClass (they store its table)
 class WorldModelDetail : public BaseClass {
 protected:

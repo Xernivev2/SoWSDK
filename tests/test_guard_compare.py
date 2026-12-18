@@ -38,7 +38,7 @@ def test_compare_agrees_on_equal_builds():
 
 
 @pytest.mark.parametrize("field, value", [("size", 0x48), ("parent", None), ("flags", 0),
-                                          ("abstract", True), ("unknown30", 4)])
+                                          ("abstract", True), ("unknown30", 4), ("registered", 5)])
 def test_compare_catches_each_field(field, value):
     b = copy.deepcopy(_cat("y"))
     b["classes"][1][field] = value

@@ -10,6 +10,7 @@ namespace sow {
 // BubblePrefabSection
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x10E2
 //   parent: Section; 32 virtual slots
+//   registered: entry 88 of the engine's class list
 class BubblePrefabSection : public Section {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

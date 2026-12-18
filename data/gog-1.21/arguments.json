@@ -23738,7 +23738,15 @@
     "proofs": [],
     "evidence": [
      "AINodeAbstract:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x16c"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AINodeAbstract::GetNodeSet",
@@ -23895,7 +23903,15 @@
     "proofs": [],
     "evidence": [
      "AINodeAttract:GetAttractionPaused"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2f0"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AINodeAttract::GetUserCount",
@@ -23971,7 +23987,15 @@
     "proofs": [],
     "evidence": [
      "AINodeBattle:GetCaptureAllowed"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x5bc"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AINodeBattle::GetPaused",
@@ -23986,7 +24010,15 @@
     "proofs": [],
     "evidence": [
      "AINodeBattle:GetPaused"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x5a9"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AINodeBattle::GetReachedCount",
@@ -24233,7 +24265,15 @@
     "proofs": [],
     "evidence": [
      "AINodeSet:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x138"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AINodeSet::GetNodes",
@@ -24360,7 +24400,15 @@
     "proofs": [],
     "evidence": [
      "AISpawnVolume:IsEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x18c"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AISpawnVolume::Reset",
@@ -24645,7 +24693,15 @@
     "proofs": [],
     "evidence": [
      "AISpawnerAmbientSet:GetDisableOnScenarioSpawn"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x25a"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AISpawnerAmbientSet::GetEnableReplenish",
@@ -24700,7 +24756,15 @@
     "proofs": [],
     "evidence": [
      "AISpawnerAmbientSet:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x256"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AISpawnerAmbientSet::GetForceNextScenario",
@@ -24715,7 +24779,15 @@
     "proofs": [],
     "evidence": [
      "AISpawnerAmbientSet:GetForceNextScenario"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x264"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AISpawnerAmbientSet::GetMaxDistance",
@@ -24745,7 +24817,15 @@
     "proofs": [],
     "evidence": [
      "AISpawnerAmbientSet:GetPersistentScenario"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x25b"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AISpawnerAmbientSet::GetRestockThreshold",
@@ -25131,7 +25211,15 @@
     "proofs": [],
     "evidence": [
      "AIStimulusEmitterPersistent:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x140"
+     ],
+     "kind": "i64",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AIStimulusEmitterPersistent::SetEnabled",
@@ -25231,7 +25319,15 @@
     "proofs": [],
     "evidence": [
      "AvianMarker:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x148"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "AvianMarker::Script_StartAttack",
@@ -26142,7 +26238,16 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetHealth"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x26a8",
+      "0x42c"
+     ],
+     "kind": "f32",
+     "truth": false,
+     "conv": "cvttss2si"
+    }
    },
    {
     "name": "CCharacter::GetHealthMax",
@@ -26157,7 +26262,16 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetHealthMax"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x26a8",
+      "0x428"
+     ],
+     "kind": "f32",
+     "truth": false,
+     "conv": "cvttss2si"
+    }
    },
    {
     "name": "CCharacter::GetHealthPct",
@@ -26172,7 +26286,16 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetHealthPct"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x26a8",
+      "0x430"
+     ],
+     "kind": "f32",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::GetIsPlayerFollower",
@@ -26187,7 +26310,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetIsPlayerFollower"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x23b8"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::GetIsRidingCharacterType",
@@ -26237,7 +26368,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetMount"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2578"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::GetNumHenchmen",
@@ -26267,7 +26406,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetRevengeCameraEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x24fe"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::GetRider",
@@ -26282,7 +26429,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetRider"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x25a0"
+     ],
+     "kind": "i64",
+     "truth": false,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::GetTraitCatalystEnabled",
@@ -26297,7 +26452,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:GetTraitCatalystEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x24fd"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::GetXPLevel",
@@ -26327,7 +26490,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:HasAmbientQuest"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x20b0"
+     ],
+     "kind": "i64",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::HasBrand",
@@ -26342,7 +26513,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:HasBrand"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2c04"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::HasBuff",
@@ -26611,7 +26790,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:IsGangMember"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2c0d"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::IsPlayer",
@@ -26626,7 +26813,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:IsPlayer"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2700"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::IsRidingMount",
@@ -26671,7 +26866,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:IsVisionModeOn"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2c0b"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CCharacter::RegenResource",
@@ -28307,7 +28510,15 @@
     "proofs": [],
     "evidence": [
      "CPlayerObj:GetPlayerBeingTargeted"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x3914"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "CPlayerObj::IncrementProfileDataInteger",
@@ -28642,7 +28853,15 @@
     "proofs": [],
     "evidence": [
      "Camera:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x278"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "Camera::MoveTo",
@@ -29433,7 +29652,15 @@
     "proofs": [],
     "evidence": [
      "DynamicOffMeshLink:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x190"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "DynamicOffMeshLink::SetEnabled",
@@ -29618,7 +29845,15 @@
     "proofs": [],
     "evidence": [
      "FireVolume:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x1bc"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "FireVolume::SetEnabled",
@@ -29758,7 +29993,15 @@
     "proofs": [],
     "evidence": [
      "GameBase:GetSolid"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0xea"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "GameBase::HasScriptTag",
@@ -30073,7 +30316,15 @@
     "proofs": [],
     "evidence": [
      "InventoryItemUI:GetLocationRevealed"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x9bb"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "InventoryItemUI::IsCollected",
@@ -30247,7 +30498,15 @@
     "proofs": [],
     "evidence": [
      "KeyFramer:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x300"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "KeyFramer::GetForward",
@@ -30277,7 +30536,15 @@
     "proofs": [],
     "evidence": [
      "KeyFramer:GetPause"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x301"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "KeyFramer::GetTotalTime",
@@ -30796,7 +31063,15 @@
     "proofs": [],
     "evidence": [
      "LookAtTrigger:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x1ce"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "LookAtTrigger::SetEnabled",
@@ -32214,7 +32489,15 @@
     "proofs": [],
     "evidence": [
      "NPC:GetMandatoryNodeTags"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2de0"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "NPC::GotoNode",
@@ -32287,7 +32570,15 @@
     "proofs": [],
     "evidence": [
      "NPC:HasAnyNodeTags"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2de8"
+     ],
+     "kind": "i32",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "NPC::HasNodeTag",
@@ -32348,7 +32639,16 @@
     "proofs": [],
     "evidence": [
      "NPC:IsDispatched"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2ce8",
+      "0x921"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "NPC::IsFleeing",
@@ -33683,7 +33983,15 @@
     "proofs": [],
     "evidence": [
      "NavMarker:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x148"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "NavMarker::SetEnabled",
@@ -37782,7 +38090,15 @@
     "proofs": [],
     "evidence": [
      "ResurrectionPoint:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x150"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "ResurrectionTower::IsActive",
@@ -37797,7 +38113,15 @@
     "proofs": [],
     "evidence": [
      "ResurrectionTower:IsActive"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x130"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "ResurrectionTower::OverrideCombatMaterialTransform",
@@ -37925,7 +38249,15 @@
     "proofs": [],
     "evidence": [
      "ScenarioOverrideVolume:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x156"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "ScenarioOverrideVolume::GetSets",
@@ -38212,7 +38544,15 @@
     "proofs": [],
     "evidence": [
      "SeeingStone:GetCanExit"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x212"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "SeeingStone::GetEnabled",
@@ -38227,7 +38567,15 @@
     "proofs": [],
     "evidence": [
      "SeeingStone:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x214"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "SeeingStone::IsPlayerOwned",
@@ -38242,7 +38590,15 @@
     "proofs": [],
     "evidence": [
      "SeeingStone:IsPlayerOwned"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x211"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "SeeingStone::SetEnabled",
@@ -38301,7 +38657,15 @@
     "proofs": [],
     "evidence": [
      "SnowVolume:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x120"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "SnowVolume::SetEnabled",
@@ -38360,7 +38724,15 @@
     "proofs": [],
     "evidence": [
      "SpecialFX:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x16c"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "SpecialFX::SetEnabled",
@@ -38436,7 +38808,15 @@
     "proofs": [],
     "evidence": [
      "SpecialFXSeq:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x24c"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "SpecialFXSeq::IsPlaying",
@@ -38573,7 +38953,15 @@
     "proofs": [],
     "evidence": [
      "SpiderHabitatMarker:GetEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x1e0"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "StreamingStamp::UseAlternateStampGeom",
@@ -38676,7 +39064,15 @@
     "proofs": [],
     "evidence": [
      "WorldCameraController:AreHintsAllowed"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x139"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "WorldCameraController::IsEnabled",
@@ -38691,7 +39087,15 @@
     "proofs": [],
     "evidence": [
      "WorldCameraController:IsEnabled"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x138"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "WorldCameraController::SetAllowHints",
@@ -38970,7 +39374,15 @@
     "proofs": [],
     "evidence": [
      "WorldPerspectivePuzzle:IsSolved"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x405"
+     ],
+     "kind": "i8",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "WorldPerspectivePuzzle::StartPuzzle",

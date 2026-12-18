@@ -10,6 +10,7 @@ namespace sow {
 // ObjectRemover
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 152 of the engine's class list
 class ObjectRemover : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x130 bytes).

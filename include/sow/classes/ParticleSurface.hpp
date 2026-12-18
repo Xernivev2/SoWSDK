@@ -10,6 +10,7 @@ namespace sow {
 // ParticleSurface
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x70
 //   parent: WorldModelBase; 35 virtual slots
+//   registered: entry 418 of the engine's class list
 class ParticleSurface : public WorldModelBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x130 bytes).

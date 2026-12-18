@@ -11,6 +11,7 @@ namespace sow {
 // CombatListener
 //   size 0x3F0 (1008 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 115 of the engine's class list
 class CombatListener : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x3F0 bytes).

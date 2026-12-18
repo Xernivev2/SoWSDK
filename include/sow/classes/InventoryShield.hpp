@@ -10,6 +10,7 @@ namespace sow {
 // InventoryShield
 //   size 0x210 (528 bytes), concrete, ClassDef flags 0x1
 //   parent: InventoryItem; 37 virtual slots
+//   registered: entry 269 of the engine's class list
 class InventoryShield : public InventoryItem {
 protected:
     // slot 0x0: its own destructor (it frees 0x210 bytes).

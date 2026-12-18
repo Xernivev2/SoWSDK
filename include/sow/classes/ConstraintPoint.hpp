@@ -10,6 +10,7 @@ namespace sow {
 // ConstraintPoint
 //   size 0x1A0 (416 bytes), concrete, ClassDef flags 0x0
 //   parent: ConstraintBase; 38 virtual slots
+//   registered: entry 124 of the engine's class list
 class ConstraintPoint : public ConstraintBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1A0 bytes).

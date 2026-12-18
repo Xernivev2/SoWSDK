@@ -10,6 +10,7 @@ namespace sow {
 // CClientCinematicEditorBase
 //   size 0x140 (320 bytes), abstract (no constructor), ClassDef flags 0x1
 //   parent: CClientCinematicNonAnimPropEdit; 39 virtual slots (at least: Lua bindings, and the slots its descendants share)
+//   registered: entry 391 of the engine's class list
 class CClientCinematicEditorBase : public CClientCinematicNonAnimPropEdit {
 protected:
     // slot 0x0: its destructor (its own table does not prove it).

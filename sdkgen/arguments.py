@@ -23,6 +23,7 @@ from . import luahelpers as lh
 from .argflow import ArgFlow
 from .census import Census
 from .functions import functions_json, starts_function, unused_type
+from .retpaths import ReturnPaths, path_of
 from .methods import Methods, candidates_json, globals_json, tables_json
 from .registry import Registry, type_reads
 from . import returns
@@ -234,7 +235,33 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
     def unused(f: int) -> Tuple[Optional[str], Optional[str]]:
         return unused_type({r for r, _k, _w in own.of(f)["values"]},
                            lambda reg: returns.unused_result(("call", f"{f:#x}"), reg, extra))
-    return functions_json(rows, selfs, reads, own.of, uses, start, unused)
+
+    rp = ReturnPaths(af.r, af.fg)
+
+    def path(f: int, read: Set[str]) -> Optional[Dict]:
+        return returned_path(rp, f, {r for r, _k, _w in own.of(f)["values"]}, read)
+    return functions_json(rows, selfs, reads, own.of, uses, start, unused, path)
+
+
+def returned_path(rp: "ReturnPaths", f: int, regs: Set[str], read: Set[str]) -> Optional[Dict]:
+    """The loads from `this` function f returns (retpaths.ReturnPaths): {"offsets", "kind",
+    "truth", "conv"}, read in the register its handlers read its result from (`read`: the
+    registers of the handlers' returns of the call; one, or the function returns nothing they use).
+    Where implreturns names the one register its code returns in (`regs`), it must name the same.
+    A value a function leaves in a register its callers do not read is no result: a setter that
+    returns nothing leaves the member it wrote through in rax (CCharacter::SetCanGainMenaceXP), and
+    NPC::IsFleeing returns 0 or 1 in eax from a compare of the float it leaves in xmm0. None
+    otherwise."""
+    if len(read) != 1:
+        return None                                      # no handler uses a result of it
+    reg = next(iter(read))
+    if reg not in ("rax", "xmm0") or (len(regs) == 1 and regs != {reg}):
+        return None                                      # implreturns: another register
+    got = path_of(rp.of(f, reg))
+    if got is None:
+        return None
+    offs, kind, truth, conv = got
+    return {"offsets": [f"{o:#x}" for o in offs], "kind": kind, "truth": truth, "conv": conv}
 
 
 def own_param_types(extra: "CallerAndCallee", f: int) -> Dict[str, Optional[str]]:

@@ -10,6 +10,7 @@ namespace sow {
 // Cinematic
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0xC040
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 288 of the engine's class list
 class Cinematic : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x120 bytes).

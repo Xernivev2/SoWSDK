@@ -11,6 +11,7 @@ namespace sow {
 // ScriptRelay
 //   size 0x170 (368 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 36 virtual slots
+//   registered: entry 166 of the engine's class list
 class ScriptRelay : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x170 bytes).

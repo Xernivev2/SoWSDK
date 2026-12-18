@@ -10,6 +10,7 @@ namespace sow {
 // Section
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x10E2
 //   parent: Layer; 32 virtual slots
+//   registered: entry 87 of the engine's class list
 class Section : public Layer {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

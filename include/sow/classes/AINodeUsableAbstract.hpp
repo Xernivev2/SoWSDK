@@ -10,6 +10,7 @@ namespace sow {
 // AINodeUsableAbstract
 //   size 0x240 (576 bytes), abstract (no constructor), ClassDef flags 0x1
 //   parent: AINodeAbstract; 84 virtual slots (its table, recovered from its descendants' constructors and destructors)
+//   registered: entry 217 of the engine's class list
 class AINodeUsableAbstract : public AINodeAbstract {
 protected:
     // slot 0x0: its own destructor (it frees 0x240 bytes).

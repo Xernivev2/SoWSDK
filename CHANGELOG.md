@@ -28,6 +28,26 @@ virtual function is a breaking change.
   (set by the mod, to log the ID or throw) and stops the process. A method is declared only where
   every known build has its address (all 737 do now). A compiled and run test calls a method before
   `Init` and catches its ID. 4 new mutants: 595 in all.
+- Item 3.7: the engine's class list. The class setup stores 435 of the 443 ClassDef records into
+  one array (`0x2A61A30` on Steam, `0x2A82D60` on GOG, in the same order); each class records its
+  entry (`registered` in `classes.json`), and its header says it. The 8 left out are referenced by
+  nothing in either exe (StreamingRegion, StreamingBrush, five debug visualizations and
+  HostEffectPreviewer): compiled in, never registered, so the class system cannot make them.
+  6 new mutants: 601 in all.
+- Item 3.6: a getter names the field its method's returned value is read from. Each method item
+  1.7 names records `path` in `arguments.json` where its code (and the calls it makes) returns
+  loads from `this`, read in the register its handlers read its result from: 51 on both builds,
+  alike, 47 a field of `this` and 4 one through a member; a conversion (`cvttss2si`), a flag's
+  truth (`setne`) and constant defaults (GetHealth's 1.0 where its member is null) are read, an
+  inverted truth (`sete`) names nothing, and neither does whether a field wider than a byte is
+  nonzero. 3 more members: CCharacter's `m_pMount` and `m_pRider`, ResurrectionPoint's
+  `m_bEnabled` (105 named members). `derived.md` lists the 4 fields reached through a member
+  (CCharacter::GetHealth reads the float at `[[this + 0x26A8] + 0x42C]`). 18 new mutants: 619 in
+  all.
+- Roadmap 3.4's notes on CCharacter's `+0x26A8` are corrected: the stores they named are a
+  0x26C8-byte class's outside the ClassDef line; CCharacter's member is the pointer inside an
+  object its constructor builds in place at `+0x2688`, set to an object whose constructor stores
+  the table `0x1F995E0`.
 
 ## 0.2.0 (2026-12-18)
 

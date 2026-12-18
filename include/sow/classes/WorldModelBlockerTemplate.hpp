@@ -10,6 +10,7 @@ namespace sow {
 // WorldModelBlockerTemplate
 //   size 0x128 (296 bytes), concrete, ClassDef flags 0x50
 //   parent: WorldModelBlocker; 35 virtual slots
+//   registered: entry 205 of the engine's class list
 class WorldModelBlockerTemplate : public WorldModelBlocker {
 protected:
     // slot 0x0: its own destructor (it frees 0x128 bytes).

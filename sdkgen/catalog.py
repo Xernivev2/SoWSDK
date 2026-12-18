@@ -24,6 +24,7 @@ from .guard import checked_output
 from .arguments import compare_arguments, read_arguments, report_lines as arguments_md
 from .luahelpers import classify_helpers, compare_by_handler
 from .pe import PEImage
+from .registration import class_list
 from .hierarchy import find_bases, unlisted, view
 from .inheritance import direct
 from .vtables import VTableReader, read_vtables
@@ -116,6 +117,7 @@ def scan_build(build: str, exe: str) -> Dict:
             "record_rva": _hex(rec.record_rva),
             "ctor_rva": _hex(rec.ctor_rva),
             "dtor_rva": _hex(rec.dtor_rva),
+            "registered": None,                 # its entry in the engine's class list (3.7)
             "vtable": {
                 "status": v.status,
                 "rva": _hex(v.rva),
@@ -127,6 +129,10 @@ def scan_build(build: str, exe: str) -> Dict:
                 "destructor": {"frees": _hex(dtor["frees"]), "delete": _hex(dtor["delete"])} if dtor else None,
             },
         })
+    # roadmap 3.7: the engine's class list, and the records it leaves out
+    reg = class_list(pe, {rec.record_rva: rec.name for rec in table.topo() if rec.record_rva})
+    for c in classes:
+        c["registered"] = reg["index"].get(c["name"])
     reader = BindingReader(table)
     vt_reader = VTableReader(pe)
     # the tables each class's constructor and destructor store: its C++ bases (3.9), and the
@@ -179,6 +185,7 @@ def scan_build(build: str, exe: str) -> Dict:
             "vtables_unresolved": sorted(c["name"] for c in classes
                                          if c["vtable"]["status"] == "none"),
             "bindings": bstats,
+            "class_list": {"rva": reg["rva"], "entries": reg["entries"], "left_out": reg["left_out"]},
         },
         "classes": classes,
         "bindings": bindings,
@@ -422,13 +429,13 @@ def compare(a: Dict, b: Dict) -> Dict:
     ca = {c["name"]: c for c in a["classes"]}
     cb = {c["name"]: c for c in b["classes"]}
     both = sorted(set(ca) & set(cb))
-    fields = ("parent", "size", "flags", "abstract", "n_props", "unknown30")
+    fields = ("parent", "size", "flags", "abstract", "n_props", "unknown30", "registered")
     mism: Dict[str, List[str]] = {f: [] for f in fields + ("cpp_base", "slot_count", "destructor", "overrides")}
     slot_pairs = 0
     oa, ob = direct(view(ca)), direct(view(cb))
     for n in both:
         for f in fields:
-            if ca[n][f] != cb[n][f]:
+            if ca[n].get(f) != cb[n].get(f):
                 mism[f].append(n)
         # the C++ base the chains prove, and how many unowned tables lie under it
         if ((ca[n].get("cpp_base") or {}).get("name"), len(ca[n].get("unlisted_bases", []))) != \

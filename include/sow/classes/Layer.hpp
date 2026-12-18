@@ -10,6 +10,7 @@ namespace sow {
 // Layer
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0xE3
 //   parent: BaseLayerClass; 32 virtual slots
+//   registered: entry 86 of the engine's class list
 class Layer : public BaseLayerClass {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // AISpawnerAmbientNemesis
 //   size 0x1E8 (488 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 50 virtual slots
+//   registered: entry 236 of the engine's class list
 class AISpawnerAmbientNemesis : public AISpawnerAmbientBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1E8 bytes).

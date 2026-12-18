@@ -12,6 +12,7 @@ class GameBase;
 // WorldModel
 //   size 0x150 (336 bytes), concrete, ClassDef flags 0x2050
 //   parent: WorldModelBase; 37 virtual slots
+//   registered: entry 203 of the engine's class list
 class WorldModel : public WorldModelBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x150 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // InventoryItem
 //   size 0x1F8 (504 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 37 virtual slots
+//   registered: entry 268 of the engine's class list
 class InventoryItem : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1F8 bytes).

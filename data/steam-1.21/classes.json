@@ -91,6 +91,44 @@
     "results_checked": 943,
     "results_mismatched": []
    }
+  },
+  "class_list": {
+   "rva": "0x2a61a30",
+   "entries": 435,
+   "left_out": [
+    {
+     "name": "StreamingRegion",
+     "referenced": false
+    },
+    {
+     "name": "StreamingBrush",
+     "referenced": false
+    },
+    {
+     "name": "CComplexAnimVisualization",
+     "referenced": false
+    },
+    {
+     "name": "CParameterVisualization",
+     "referenced": false
+    },
+    {
+     "name": "CGridVisualization",
+     "referenced": false
+    },
+    {
+     "name": "CCharacterVisualization",
+     "referenced": false
+    },
+    {
+     "name": "CBehaviorVisualization",
+     "referenced": false
+    },
+    {
+     "name": "HostEffectPreviewer",
+     "referenced": false
+    }
+   ]
   }
  },
  "classes": [
@@ -167,6 +205,7 @@
    "record_rva": "0x2670c78",
    "ctor_rva": "0x6ab51a0",
    "dtor_rva": "0x1823b68",
+   "registered": 57,
    "vtable": {
     "status": "resolved",
     "rva": "0x1db7258",
@@ -229,6 +268,7 @@
    "record_rva": "0x2673af0",
    "ctor_rva": "0x19e74ec",
    "dtor_rva": "0x19e7520",
+   "registered": 94,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f99c78",
@@ -290,6 +330,7 @@
    "record_rva": "0x2673f50",
    "ctor_rva": "0x19e7528",
    "dtor_rva": "0x19e755c",
+   "registered": 69,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b378",
@@ -351,6 +392,7 @@
    "record_rva": "0x26741b8",
    "ctor_rva": "0x19e7594",
    "dtor_rva": "0x19e75c8",
+   "registered": 58,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9bd78",
@@ -412,6 +454,7 @@
    "record_rva": "0x2674260",
    "ctor_rva": "0x6c9cc80",
    "dtor_rva": "0x19e7604",
+   "registered": 35,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a278",
@@ -475,6 +518,7 @@
    "record_rva": "0x266f880",
    "ctor_rva": "0x4dbdec",
    "dtor_rva": "0x4dbd8c",
+   "registered": 383,
    "vtable": {
     "status": "resolved",
     "rva": "0x1db7018",
@@ -538,6 +582,7 @@
    "record_rva": "0x2671d10",
    "ctor_rva": "0x6b2cb10",
    "dtor_rva": "0x186924c",
+   "registered": 256,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f79110",
@@ -600,6 +645,7 @@
    "record_rva": "0x266f8b8",
    "ctor_rva": "0x6a94c90",
    "dtor_rva": "0x17d95a4",
+   "registered": 384,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f6f850",
@@ -661,6 +707,7 @@
    "record_rva": "0x2673ab8",
    "ctor_rva": "0x19e7648",
    "dtor_rva": "0x19e767c",
+   "registered": 105,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f99d78",
@@ -722,6 +769,7 @@
    "record_rva": "0x2673a80",
    "ctor_rva": "0x19e7684",
    "dtor_rva": "0x19e76b8",
+   "registered": 106,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f99e78",
@@ -783,6 +831,7 @@
    "record_rva": "0x266da68",
    "ctor_rva": "0x178e114",
    "dtor_rva": "0x178e148",
+   "registered": 378,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f68f60",
@@ -844,6 +893,7 @@
    "record_rva": "0x2673ee0",
    "ctor_rva": "0x6c9e390",
    "dtor_rva": "0x19e76f4",
+   "registered": 71,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b578",
@@ -905,6 +955,7 @@
    "record_rva": "0x2673a48",
    "ctor_rva": "0x19e76fc",
    "dtor_rva": "0x19e7730",
+   "registered": 107,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f99f78",
@@ -1146,6 +1197,7 @@
    "record_rva": "0x2670cb0",
    "ctor_rva": "0x7dcc78",
    "dtor_rva": "0x7d4ac8",
+   "registered": 132,
    "vtable": {
     "status": "resolved",
     "rva": "0x1db7140",
@@ -1211,6 +1263,7 @@
    "record_rva": "0x2679520",
    "ctor_rva": "0x1ad0eac",
    "dtor_rva": "0x7a6af0",
+   "registered": 211,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fba708",
@@ -1276,6 +1329,7 @@
    "record_rva": "0x2679558",
    "ctor_rva": "0x49326f0",
    "dtor_rva": "0x74a1e0",
+   "registered": 210,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcb420",
@@ -1345,6 +1399,7 @@
    "record_rva": "0x26794e8",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 212,
    "vtable": {
     "status": "abstract",
     "rva": null,
@@ -1368,6 +1423,7 @@
    "record_rva": "0x2679318",
    "ctor_rva": "0x7b6f94",
    "dtor_rva": "0x1acc008",
+   "registered": 219,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcc9c0",
@@ -1465,6 +1521,7 @@
    "record_rva": "0x2679128",
    "ctor_rva": "0x1ac9608",
    "dtor_rva": "0x1ac961c",
+   "registered": 227,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb85d0",
@@ -1567,6 +1624,7 @@
    "record_rva": "0x26793c0",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 217,
    "vtable": {
     "status": "recovered",
     "rva": "0x1db09f8",
@@ -1679,6 +1737,7 @@
    "record_rva": "0x2679400",
    "ctor_rva": "0x744af8",
    "dtor_rva": "0x1acdf10",
+   "registered": 216,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb9e90",
@@ -1793,6 +1852,7 @@
    "record_rva": "0x2679240",
    "ctor_rva": "0x1acb498",
    "dtor_rva": "0x1acb4ac",
+   "registered": 222,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb9360",
@@ -1907,6 +1967,7 @@
    "record_rva": "0x2679208",
    "ctor_rva": "0x6f06670",
    "dtor_rva": "0x1acb014",
+   "registered": 223,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb90a0",
@@ -2036,6 +2097,7 @@
    "record_rva": "0x26790b8",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 229,
    "vtable": {
     "status": "recovered",
     "rva": "0x1db0738",
@@ -2148,6 +2210,7 @@
    "record_rva": "0x2678b08",
    "ctor_rva": "0x7d00b4",
    "dtor_rva": "0x1ab7490",
+   "registered": 253,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcdf18",
@@ -2262,6 +2325,7 @@
    "record_rva": "0x26794a8",
    "ctor_rva": "0x1acfca8",
    "dtor_rva": "0x1acfcbc",
+   "registered": 213,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fba420",
@@ -2376,6 +2440,7 @@
    "record_rva": "0x2679470",
    "ctor_rva": "0x1acf168",
    "dtor_rva": "0x1acf17c",
+   "registered": 214,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fba168",
@@ -2490,6 +2555,7 @@
    "record_rva": "0x2679438",
    "ctor_rva": "0x4963c00",
    "dtor_rva": "0x1ace968",
+   "registered": 215,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcd5a8",
@@ -2604,6 +2670,7 @@
    "record_rva": "0x26792b0",
    "ctor_rva": "0x1acbae4",
    "dtor_rva": "0x1acbaf8",
+   "registered": 220,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb9620",
@@ -2718,6 +2785,7 @@
    "record_rva": "0x2678b40",
    "ctor_rva": "0x1ab76c8",
    "dtor_rva": "0x1ab76dc",
+   "registered": 252,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb5350",
@@ -2832,6 +2900,7 @@
    "record_rva": "0x2678b80",
    "ctor_rva": "0x6be1a4",
    "dtor_rva": "0x1ab7b24",
+   "registered": 251,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc4180",
@@ -2946,6 +3015,7 @@
    "record_rva": "0x2679278",
    "ctor_rva": "0x6bdb54",
    "dtor_rva": "0x1acb888",
+   "registered": 221,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc3ee0",
@@ -3060,6 +3130,7 @@
    "record_rva": "0x2678bb8",
    "ctor_rva": "0x2bfb9c",
    "dtor_rva": "0x1ab830c",
+   "registered": 250,
    "vtable": {
     "status": "resolved",
     "rva": "0x1db0478",
@@ -3176,6 +3247,7 @@
    "record_rva": "0x2679198",
    "ctor_rva": "0x1aca674",
    "dtor_rva": "0x1aca688",
+   "registered": 224,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb8b08",
@@ -3290,6 +3362,7 @@
    "record_rva": "0x2679160",
    "ctor_rva": "0x6f059e0",
    "dtor_rva": "0x1aca6b8",
+   "registered": 226,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb8868",
@@ -3404,6 +3477,7 @@
    "record_rva": "0x2679350",
    "ctor_rva": "0x6f099a0",
    "dtor_rva": "0x1acc4c4",
+   "registered": 218,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb9908",
@@ -3518,6 +3592,7 @@
    "record_rva": "0x26791d0",
    "ctor_rva": "0x1acae8c",
    "dtor_rva": "0x1acaea0",
+   "registered": 225,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb8db8",
@@ -3632,6 +3707,7 @@
    "record_rva": "0x26790f0",
    "ctor_rva": "0x1ac8e7c",
    "dtor_rva": "0x1ac8e90",
+   "registered": 228,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb8328",
@@ -3746,6 +3822,7 @@
    "record_rva": "0x2679068",
    "ctor_rva": "0x1ac8998",
    "dtor_rva": "0x1ac89ac",
+   "registered": 230,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb7fe8",
@@ -3860,6 +3937,7 @@
    "record_rva": "0x2679030",
    "ctor_rva": "0x7934cc",
    "dtor_rva": "0x1ac8634",
+   "registered": 231,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcb7b0",
@@ -3925,6 +4003,7 @@
    "record_rva": "0x2678ff8",
    "ctor_rva": "0x7b8d5c",
    "dtor_rva": "0x1ac81cc",
+   "registered": 232,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dccce8",
@@ -3990,6 +4069,7 @@
    "record_rva": "0x2678a60",
    "ctor_rva": "0x1ab5e68",
    "dtor_rva": "0x1ab5e7c",
+   "registered": 412,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb4f58",
@@ -4055,6 +4135,7 @@
    "record_rva": "0x26789f8",
    "ctor_rva": "0x78911c",
    "dtor_rva": "0x1ab5790",
+   "registered": 413,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcaec8",
@@ -4135,6 +4216,7 @@
    "record_rva": "0x2678fc0",
    "ctor_rva": "0x1ac7b54",
    "dtor_rva": "0x1ac7b68",
+   "registered": 233,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc5988",
@@ -4214,6 +4296,7 @@
    "record_rva": "0x2678e58",
    "ctor_rva": "0x48cd3c0",
    "dtor_rva": "0x1ac3524",
+   "registered": 239,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc5678",
@@ -4293,6 +4376,7 @@
    "record_rva": "0x2678f70",
    "ctor_rva": "0x1ac50c8",
    "dtor_rva": "0x1ac50dc",
+   "registered": 234,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb7950",
@@ -4372,6 +4456,7 @@
    "record_rva": "0x2678f38",
    "ctor_rva": "0x1ac4774",
    "dtor_rva": "0x1ac4788",
+   "registered": 235,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb7788",
@@ -4451,6 +4536,7 @@
    "record_rva": "0x2678e20",
    "ctor_rva": "0x1ac3028",
    "dtor_rva": "0x1ac303c",
+   "registered": 240,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb7168",
@@ -4530,6 +4616,7 @@
    "record_rva": "0x2678e90",
    "ctor_rva": "0x1ac393c",
    "dtor_rva": "0x1ac3950",
+   "registered": 238,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb7378",
@@ -4609,6 +4696,7 @@
    "record_rva": "0x2678f00",
    "ctor_rva": "0x6f008e0",
    "dtor_rva": "0x1ac4224",
+   "registered": 236,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb7598",
@@ -4689,6 +4777,7 @@
    "record_rva": "0x2678ec8",
    "ctor_rva": "0x48ce4a0",
    "dtor_rva": "0x1ac3f6c",
+   "registered": 237,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc5800",
@@ -4768,6 +4857,7 @@
    "record_rva": "0x2678db0",
    "ctor_rva": "0x6f1718",
    "dtor_rva": "0x1ac21b0",
+   "registered": 242,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc5360",
@@ -4848,6 +4938,7 @@
    "record_rva": "0x2678d78",
    "ctor_rva": "0x48cc5d0",
    "dtor_rva": "0x1ac2088",
+   "registered": 243,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc54f0",
@@ -4927,6 +5018,7 @@
    "record_rva": "0x2678d40",
    "ctor_rva": "0x1ac1cf4",
    "dtor_rva": "0x1ac1d08",
+   "registered": 244,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb6d00",
@@ -5006,6 +5098,7 @@
    "record_rva": "0x2678d08",
    "ctor_rva": "0x1ac195c",
    "dtor_rva": "0x1ac1970",
+   "registered": 245,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb6b40",
@@ -5085,6 +5178,7 @@
    "record_rva": "0x2678de8",
    "ctor_rva": "0x6efd590",
    "dtor_rva": "0x1ac2694",
+   "registered": 241,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb6fc8",
@@ -5164,6 +5258,7 @@
    "record_rva": "0x2678c98",
    "ctor_rva": "0x1ac1374",
    "dtor_rva": "0x1ac1388",
+   "registered": 247,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb67f0",
@@ -5243,6 +5338,7 @@
    "record_rva": "0x2678cd0",
    "ctor_rva": "0x1ac168c",
    "dtor_rva": "0x1ac16a0",
+   "registered": 246,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb6990",
@@ -5324,6 +5420,7 @@
    "record_rva": "0x2678c60",
    "ctor_rva": "0x1ab9c38",
    "dtor_rva": "0x1ab9c4c",
+   "registered": 248,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb6668",
@@ -5391,6 +5488,7 @@
    "record_rva": "0x2678c08",
    "ctor_rva": "0x1ab86f8",
    "dtor_rva": "0x1ab870c",
+   "registered": 249,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb5690",
@@ -5458,6 +5556,7 @@
    "record_rva": "0x2678ad0",
    "ctor_rva": "0x1ab7328",
    "dtor_rva": "0x1ab733c",
+   "registered": 254,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb51d0",
@@ -5523,6 +5622,7 @@
    "record_rva": "0x2678a98",
    "ctor_rva": "0x1ab6f48",
    "dtor_rva": "0x1ab6f5c",
+   "registered": 255,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb50a0",
@@ -5588,6 +5688,7 @@
    "record_rva": "0x2678188",
    "ctor_rva": "0x6dcc5e0",
    "dtor_rva": "0x1a62274",
+   "registered": 110,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fafe28",
@@ -5652,6 +5753,7 @@
    "record_rva": "0x2683158",
    "ctor_rva": "0x7dedf4",
    "dtor_rva": "0x1d78e14",
+   "registered": 257,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dced98",
@@ -5716,6 +5818,7 @@
    "record_rva": "0x26781c0",
    "ctor_rva": "0x1a6227c",
    "dtor_rva": "0x1a622b8",
+   "registered": 109,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faff40",
@@ -5780,6 +5883,7 @@
    "record_rva": "0x2683190",
    "ctor_rva": "0x1d78e6c",
    "dtor_rva": "0x1d78e8c",
+   "registered": 111,
    "vtable": {
     "status": "resolved",
     "rva": "0x200d888",
@@ -5844,6 +5948,7 @@
    "record_rva": "0x2677750",
    "ctor_rva": "0x6da17f0",
    "dtor_rva": "0x1a515b4",
+   "registered": 207,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fad120",
@@ -5918,6 +6023,7 @@
    "record_rva": "0x267a7e0",
    "ctor_rva": "0x6f564f0",
    "dtor_rva": "0x1b501c4",
+   "registered": 363,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcc8a0",
@@ -5983,6 +6089,7 @@
    "record_rva": "0x267a8c0",
    "ctor_rva": "0x1b501cc",
    "dtor_rva": "0x1b50200",
+   "registered": 370,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcc788",
@@ -6047,6 +6154,7 @@
    "record_rva": "0x267a968",
    "ctor_rva": "0x1b50208",
    "dtor_rva": "0x1b5023c",
+   "registered": 365,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcc318",
@@ -6111,6 +6219,7 @@
    "record_rva": "0x267a9d8",
    "ctor_rva": "0x1b50244",
    "dtor_rva": "0x1b50278",
+   "registered": 364,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcbeb8",
@@ -6175,6 +6284,7 @@
    "record_rva": "0x267a930",
    "ctor_rva": "0x6f573c0",
    "dtor_rva": "0x1b502b4",
+   "registered": 368,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcc0e8",
@@ -6239,6 +6349,7 @@
    "record_rva": "0x267a8f8",
    "ctor_rva": "0x1b502bc",
    "dtor_rva": "0x1b502f8",
+   "registered": 369,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcc660",
@@ -6305,6 +6416,7 @@
    "record_rva": "0x267a818",
    "ctor_rva": "0x6f580a0",
    "dtor_rva": "0x1b50334",
+   "registered": 367,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcbfd0",
@@ -6369,6 +6481,7 @@
    "record_rva": "0x267a9a0",
    "ctor_rva": "0x1b5033c",
    "dtor_rva": "0x1b50370",
+   "registered": 366,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcc200",
@@ -6433,6 +6546,7 @@
    "record_rva": "0x267a850",
    "ctor_rva": "0x1b50378",
    "dtor_rva": "0x1b503ac",
+   "registered": 372,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcc548",
@@ -6497,6 +6611,7 @@
    "record_rva": "0x267a888",
    "ctor_rva": "0x1b503b4",
    "dtor_rva": "0x1b503e8",
+   "registered": 371,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fcc430",
@@ -6565,6 +6680,7 @@
    "record_rva": "0x267b6b8",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 373,
    "vtable": {
     "status": "abstract",
     "rva": null,
@@ -6588,6 +6704,7 @@
    "record_rva": "0x267bdf8",
    "ctor_rva": "0x6f9aae0",
    "dtor_rva": "0x1c2f750",
+   "registered": 375,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdee38",
@@ -6662,6 +6779,7 @@
    "record_rva": "0x267bdc0",
    "ctor_rva": "0x1c2df04",
    "dtor_rva": "0x1c2df18",
+   "registered": 376,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdecd0",
@@ -6737,6 +6855,7 @@
    "record_rva": "0x267be30",
    "ctor_rva": "0x6f9b700",
    "dtor_rva": "0x1c30038",
+   "registered": 374,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdefb8",
@@ -6811,6 +6930,7 @@
    "record_rva": "0x2675a98",
    "ctor_rva": "0x1a41204",
    "dtor_rva": "0x1a41218",
+   "registered": 143,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa4cd0",
@@ -6876,6 +6996,7 @@
    "record_rva": "0x2677d50",
    "ctor_rva": "0x1a59e38",
    "dtor_rva": "0x575cf0",
+   "registered": 144,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbbd30",
@@ -6941,6 +7062,7 @@
    "record_rva": "0x2675ad0",
    "ctor_rva": "0x6d5b530",
    "dtor_rva": "0x1a41240",
+   "registered": 142,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa4bb8",
@@ -7005,6 +7127,7 @@
    "record_rva": "0x2671558",
    "ctor_rva": "0xd43d40",
    "dtor_rva": "0xd43d50",
+   "registered": 114,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f77178",
@@ -7070,6 +7193,7 @@
    "record_rva": "0x267deb8",
    "ctor_rva": "0x1c87da8",
    "dtor_rva": "0x1c87dbc",
+   "registered": null,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffbdb0",
@@ -7140,6 +7264,7 @@
    "record_rva": "0x2672d38",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 118,
    "vtable": {
     "status": "abstract",
     "rva": null,
@@ -7163,6 +7288,7 @@
    "record_rva": "0x26733f0",
    "ctor_rva": "0x19bb984",
    "dtor_rva": "0x19bb998",
+   "registered": 156,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f96818",
@@ -7331,6 +7457,7 @@
    "record_rva": "0x26785f0",
    "ctor_rva": "0x75f2c8",
    "dtor_rva": "0x78ff30",
+   "registered": 209,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb3640",
@@ -7499,6 +7626,7 @@
    "record_rva": "0x267de80",
    "ctor_rva": "0x1c871c4",
    "dtor_rva": "0x1c871d8",
+   "registered": null,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffbbb8",
@@ -7571,6 +7699,7 @@
    "record_rva": "0x267bd18",
    "ctor_rva": "0x1c2d418",
    "dtor_rva": "0x1c2d458",
+   "registered": 389,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdeaa0",
@@ -7637,6 +7766,7 @@
    "record_rva": "0x2671e80",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 390,
    "vtable": {
     "status": "abstract",
     "rva": null,
@@ -7662,6 +7792,7 @@
    "record_rva": "0x2671e48",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 391,
    "vtable": {
     "status": "abstract",
     "rva": null,
@@ -7688,6 +7819,7 @@
    "record_rva": "0x2671e10",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 394,
    "vtable": {
     "status": "abstract",
     "rva": null,
@@ -7711,6 +7843,7 @@
    "record_rva": "0x2682ea8",
    "ctor_rva": "0x1d6cfe8",
    "dtor_rva": "0x1d6d028",
+   "registered": 395,
    "vtable": {
     "status": "resolved",
     "rva": "0x200c9a0",
@@ -7785,6 +7918,7 @@
    "record_rva": "0x2671eb8",
    "ctor_rva": "0x6b306c0",
    "dtor_rva": "0x1877348",
+   "registered": 392,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f74100",
@@ -7854,6 +7988,7 @@
    "record_rva": "0x2670e70",
    "ctor_rva": "0x1824dd4",
    "dtor_rva": "0x1824de8",
+   "registered": 399,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f74270",
@@ -7926,6 +8061,7 @@
    "record_rva": "0x2682e58",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 396,
    "vtable": {
     "status": "abstract",
     "rva": null,
@@ -7949,6 +8085,7 @@
    "record_rva": "0x2682e20",
    "ctor_rva": "0x727ad90",
    "dtor_rva": "0x1d6c078",
+   "registered": 397,
    "vtable": {
     "status": "resolved",
     "rva": "0x200c650",
@@ -8020,6 +8157,7 @@
    "record_rva": "0x2682de8",
    "ctor_rva": "0x727bbc0",
    "dtor_rva": "0x1d6c0c4",
+   "registered": 398,
    "vtable": {
     "status": "resolved",
     "rva": "0x200c7d8",
@@ -8091,6 +8229,7 @@
    "record_rva": "0x2682cd0",
    "ctor_rva": "0x1d68ae4",
    "dtor_rva": "0x1d68aec",
+   "registered": 404,
    "vtable": {
     "status": "resolved",
     "rva": "0x200be08",
@@ -8164,6 +8303,7 @@
    "record_rva": "0x2671dd8",
    "ctor_rva": "0x6b322e0",
    "dtor_rva": "0x1877378",
+   "registered": 393,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f798e0",
@@ -8233,6 +8373,7 @@
    "record_rva": "0x2682c28",
    "ctor_rva": "0x7219fd0",
    "dtor_rva": "0x1d61670",
+   "registered": 407,
    "vtable": {
     "status": "resolved",
     "rva": "0x200b780",
@@ -8305,6 +8446,7 @@
    "record_rva": "0x2682db0",
    "ctor_rva": "0x1d68fec",
    "dtor_rva": "0x1d69014",
+   "registered": 400,
    "vtable": {
     "status": "resolved",
     "rva": "0x200c140",
@@ -8376,6 +8518,7 @@
    "record_rva": "0x2682d08",
    "ctor_rva": "0x1d68f9c",
    "dtor_rva": "0x1d68fe4",
+   "registered": 403,
    "vtable": {
     "status": "resolved",
     "rva": "0x200c2c0",
@@ -8446,6 +8589,7 @@
    "record_rva": "0x2682d40",
    "ctor_rva": "0x1d6901c",
    "dtor_rva": "0x1d69064",
+   "registered": 402,
    "vtable": {
     "status": "resolved",
     "rva": "0x200c440",
@@ -8516,6 +8660,7 @@
    "record_rva": "0x2682d78",
    "ctor_rva": "0x1d6906c",
    "dtor_rva": "0x1d690b4",
+   "registered": 401,
    "vtable": {
     "status": "resolved",
     "rva": "0x200bfc0",
@@ -8586,6 +8731,7 @@
    "record_rva": "0x2682c60",
    "ctor_rva": "0x1d648bc",
    "dtor_rva": "0x1d648d0",
+   "registered": 406,
    "vtable": {
     "status": "resolved",
     "rva": "0x200baf0",
@@ -8655,6 +8801,7 @@
    "record_rva": "0x2682c98",
    "ctor_rva": "0x1d6894c",
    "dtor_rva": "0x1d6898c",
+   "registered": 405,
    "vtable": {
     "status": "resolved",
     "rva": "0x200bc80",
@@ -8723,6 +8870,7 @@
    "record_rva": "0x2682ee0",
    "ctor_rva": "0x1d6e1fc",
    "dtor_rva": "0x1d6e210",
+   "registered": 388,
    "vtable": {
     "status": "resolved",
     "rva": "0x200cb10",
@@ -8788,6 +8936,7 @@
    "record_rva": "0x267ddc8",
    "ctor_rva": "0x7030ac0",
    "dtor_rva": "0x1c843f4",
+   "registered": null,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffb610",
@@ -8853,6 +9002,7 @@
    "record_rva": "0x2682f18",
    "ctor_rva": "0x1d6e6ec",
    "dtor_rva": "0x1d6e700",
+   "registered": 387,
    "vtable": {
     "status": "resolved",
     "rva": "0x200ccb0",
@@ -8918,6 +9068,7 @@
    "record_rva": "0x267de48",
    "ctor_rva": "0x1c866bc",
    "dtor_rva": "0x1c86710",
+   "registered": null,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffb8c8",
@@ -8982,6 +9133,7 @@
    "record_rva": "0x267de08",
    "ctor_rva": "0x7032f70",
    "dtor_rva": "0x1c85500",
+   "registered": null,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffb798",
@@ -9046,6 +9198,7 @@
    "record_rva": "0x267dd78",
    "ctor_rva": "0x1c8272c",
    "dtor_rva": "0x1c82740",
+   "registered": 408,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffb3c0",
@@ -9111,6 +9264,7 @@
    "record_rva": "0x267dd28",
    "ctor_rva": "0x1c81dfc",
    "dtor_rva": "0x1c81e10",
+   "registered": 409,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffb290",
@@ -9176,6 +9330,7 @@
    "record_rva": "0x26747b0",
    "ctor_rva": "0x1a0070c",
    "dtor_rva": "0x1a00720",
+   "registered": 116,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9e250",
@@ -9241,6 +9396,7 @@
    "record_rva": "0x2674778",
    "ctor_rva": "0x49738f0",
    "dtor_rva": "0x7df4f8",
+   "registered": 117,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dce7d8",
@@ -9305,6 +9461,7 @@
    "record_rva": "0x2674fc8",
    "ctor_rva": "0x72aa58",
    "dtor_rva": "0x78f504",
+   "registered": 120,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc81f8",
@@ -9369,6 +9526,7 @@
    "record_rva": "0x2675208",
    "ctor_rva": "0x5bca24",
    "dtor_rva": "0x1a263dc",
+   "registered": 119,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa2a38",
@@ -9434,6 +9592,7 @@
    "record_rva": "0x2673700",
    "ctor_rva": "0x19cde14",
    "dtor_rva": "0x19cde28",
+   "registered": 377,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f97f40",
@@ -9501,6 +9660,7 @@
    "record_rva": "0x267bd88",
    "ctor_rva": "0x6f98110",
    "dtor_rva": "0x1c2d488",
+   "registered": 288,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdebb8",
@@ -9566,6 +9726,7 @@
    "record_rva": "0x267bd50",
    "ctor_rva": "0x6f98950",
    "dtor_rva": "0x1c2d4c4",
+   "registered": 289,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fde988",
@@ -9630,6 +9791,7 @@
    "record_rva": "0x26830e8",
    "ctor_rva": "0x1d77c14",
    "dtor_rva": "0x1d77c6c",
+   "registered": 309,
    "vtable": {
     "status": "resolved",
     "rva": "0x200d5f0",
@@ -9697,6 +9859,7 @@
    "record_rva": "0x26770e0",
    "ctor_rva": "0x6d8e250",
    "dtor_rva": "0x1a4a6b8",
+   "registered": 291,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faab70",
@@ -9762,6 +9925,7 @@
    "record_rva": "0x2683078",
    "ctor_rva": "0x1d74b6c",
    "dtor_rva": "0x1d74b94",
+   "registered": 311,
    "vtable": {
     "status": "resolved",
     "rva": "0x200d2e8",
@@ -9844,6 +10008,7 @@
    "record_rva": "0x2677118",
    "ctor_rva": "0x1a4a81c",
    "dtor_rva": "0x1a4a844",
+   "registered": 290,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faaa58",
@@ -9909,6 +10074,7 @@
    "record_rva": "0x2677000",
    "ctor_rva": "0x6d8d4c0",
    "dtor_rva": "0x1a4a5d4",
+   "registered": 295,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faa5f8",
@@ -9973,6 +10139,7 @@
    "record_rva": "0x2677038",
    "ctor_rva": "0x1a4a654",
    "dtor_rva": "0x1a4a688",
+   "registered": 294,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faa710",
@@ -10040,6 +10207,7 @@
    "record_rva": "0x2676e78",
    "ctor_rva": null,
    "dtor_rva": null,
+   "registered": 302,
    "vtable": {
     "status": "recovered",
     "rva": "0x1faac88",
@@ -10103,6 +10271,7 @@
    "record_rva": "0x2676e40",
    "ctor_rva": "0x6d8ed20",
    "dtor_rva": "0x1a4a6f4",
+   "registered": 303,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fab200",
@@ -10167,6 +10336,7 @@
    "record_rva": "0x2676e08",
    "ctor_rva": "0x1a4a6fc",
    "dtor_rva": "0x1a4a730",
+   "registered": 304,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fab0e8",
@@ -10231,6 +10401,7 @@
    "record_rva": "0x26830b0",
    "ctor_rva": "0x1d76b84",
    "dtor_rva": "0x1d76bec",
+   "registered": 310,
    "vtable": {
     "status": "resolved",
     "rva": "0x200d470",
@@ -10305,6 +10476,7 @@
    "record_rva": "0x2677070",
    "ctor_rva": "0x1a4a738",
    "dtor_rva": "0x1a4a76c",
+   "registered": 293,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faa828",
@@ -10369,6 +10541,7 @@
    "record_rva": "0x2676eb0",
    "ctor_rva": "0x1a4a7a4",
    "dtor_rva": "0x1a4a7d8",
+   "registered": 301,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa9f68",
@@ -10433,6 +10606,7 @@
    "record_rva": "0x2676dd0",
    "ctor_rva": "0x1a4a888",
    "dtor_rva": "0x1a4a8bc",
+   "registered": 305,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faafd0",
@@ -10501,6 +10675,7 @@
    "record_rva": "0x26770a8",
    "ctor_rva": "0x6d92a80",
    "dtor_rva": "0x1a4a928",
+   "registered": 292,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faa940",
@@ -10566,6 +10741,7 @@
    "record_rva": "0x2676d60",
    "ctor_rva": "0x1a4a5dc",
    "dtor_rva": "0x1a4a610",
+   "registered": 307,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faada0",
@@ -10634,6 +10810,7 @@
    "record_rva": "0x2676f90",
    "ctor_rva": "0x1a4a774",
    "dtor_rva": "0x1a4a79c",
+   "registered": 297,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faa3c8",
@@ -10699,6 +10876,7 @@
    "record_rva": "0x2676ee8",
    "ctor_rva": "0x1a4a618",
    "dtor_rva": "0x1a4a64c",
+   "registered": 300,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faa080",
@@ -10763,6 +10941,7 @@
    "record_rva": "0x2676f20",
    "ctor_rva": "0x1a4a84c",
    "dtor_rva": "0x1a4a880",
+   "registered": 299,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faa198",
@@ -10827,6 +11006,7 @@
    "record_rva": "0x2676f58",
    "ctor_rva": "0x1a4a8c4",
    "dtor_rva": "0x1a4a8f8",
+   "registered": 298,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faa2b0",
@@ -10891,6 +11071,7 @@
    "record_rva": "0x2676d98",
    "ctor_rva": "0x6d901d0",
    "dtor_rva": "0x1a4a814",
+   "registered": 306,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faaeb8",
@@ -10955,6 +11136,7 @@
    "record_rva": "0x2676fc8",
    "ctor_rva": "0x6d933f0",
    "dtor_rva": "0x1a4a964",
+   "registered": 296,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faa4e0",
@@ -11019,6 +11201,7 @@
    "record_rva": "0x2683120",
    "ctor_rva": "0x728be10",
    "dtor_rva": "0x1d78190",
+   "registered": 308,
    "vtable": {
     "status": "resolved",
     "rva": "0x200d720",
@@ -11083,6 +11266,7 @@
    "record_rva": "0x266da30",
    "ctor_rva": "0x69cb5c0",
    "dtor_rva": "0x7dc504",
+   "registered": 379,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcebd8",
@@ -11147,6 +11331,7 @@
    "record_rva": "0x2675710",
    "ctor_rva": "0x6d288d0",
    "dtor_rva": "0x1a30394",
+   "registered": 276,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa3970",
@@ -11212,6 +11397,7 @@
    "record_rva": "0x2674cf0",
    "ctor_rva": "0x1a130b4",
    "dtor_rva": "0x7e0b84",
+   "registered": 278,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbd198",
@@ -11276,6 +11462,7 @@
    "record_rva": "0x2677468",
    "ctor_rva": "0x775fa8",
    "dtor_rva": "0x7c9c98",
+   "registered": 273,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dca058",
@@ -11340,6 +11527,7 @@
    "record_rva": "0x26780b0",
    "ctor_rva": "0x1a616dc",
    "dtor_rva": "0x1a61718",
+   "registered": 115,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fafa68",
@@ -11404,6 +11592,7 @@
    "record_rva": "0x26774f8",
    "ctor_rva": "0x4ee1cc",
    "dtor_rva": "0x764f90",
+   "registered": 270,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fac690",
@@ -11469,6 +11658,7 @@
    "record_rva": "0x26774a0",
    "ctor_rva": "0x6d9a3f0",
    "dtor_rva": "0x1a4e914",
+   "registered": 271,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fac3f0",
@@ -11534,6 +11724,7 @@
    "record_rva": "0x2675240",
    "ctor_rva": "0x48754b0",
    "dtor_rva": "0x7e0b8c",
+   "registered": 272,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbd850",
@@ -11599,6 +11790,7 @@
    "record_rva": "0x26773a8",
    "ctor_rva": "0x6d98710",
    "dtor_rva": "0x1a4d438",
+   "registered": 277,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fabe88",
@@ -11663,6 +11855,7 @@
    "record_rva": "0x2677430",
    "ctor_rva": "0x1a4e30c",
    "dtor_rva": "0x1a4e360",
+   "registered": 274,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fac130",
@@ -11727,6 +11920,7 @@
    "record_rva": "0x26773f8",
    "ctor_rva": "0x7a47fc",
    "dtor_rva": "0x1a4db50",
+   "registered": 275,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcc138",
@@ -11800,6 +11994,7 @@
    "record_rva": "0x2678078",
    "ctor_rva": "0x6dc7880",
    "dtor_rva": "0x1a61154",
+   "registered": 121,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faf928",
@@ -11868,6 +12063,7 @@
    "record_rva": "0x2678040",
    "ctor_rva": "0x1a60b0c",
    "dtor_rva": "0x1a60b5c",
+   "registered": 122,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faf7e8",
@@ -11935,6 +12131,7 @@
    "record_rva": "0x2678008",
    "ctor_rva": "0x1a60514",
    "dtor_rva": "0x1a60578",
+   "registered": 123,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faf690",
@@ -12002,6 +12199,7 @@
    "record_rva": "0x2677fd0",
    "ctor_rva": "0x1a601e4",
    "dtor_rva": "0x1a60234",
+   "registered": 124,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faf560",
@@ -12069,6 +12267,7 @@
    "record_rva": "0x2677f98",
    "ctor_rva": "0x1a5fd94",
    "dtor_rva": "0x1a5fdf8",
+   "registered": 125,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faf408",
@@ -12136,6 +12335,7 @@
    "record_rva": "0x2677f60",
    "ctor_rva": "0x6dc50a0",
    "dtor_rva": "0x1a5f704",
+   "registered": 126,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faf2c0",
@@ -12203,6 +12403,7 @@
    "record_rva": "0x2677f28",
    "ctor_rva": "0x1a5ee58",
    "dtor_rva": "0x1a5eeb0",
+   "registered": 127,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faf178",
@@ -12270,6 +12471,7 @@
    "record_rva": "0x2677ef0",
    "ctor_rva": "0x6dc2140",
    "dtor_rva": "0x1a5ea1c",
+   "registered": 128,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faf038",
@@ -12337,6 +12539,7 @@
    "record_rva": "0x2676c38",
    "ctor_rva": "0x7d6cb4",
    "dtor_rva": "0x1a472f8",
+   "registered": 316,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dce4d0",
@@ -12401,6 +12604,7 @@
    "record_rva": "0x2671978",
    "ctor_rva": "0x7ab958",
    "dtor_rva": "0x1858078",
+   "registered": 197,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f783d8",
@@ -12465,6 +12669,7 @@
    "record_rva": "0x2676998",
    "ctor_rva": "0x1a459fc",
    "dtor_rva": "0x1a45a34",
+   "registered": 420,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa94d8",
@@ -12529,6 +12734,7 @@
    "record_rva": "0x2676d28",
    "ctor_rva": "0x5bd384",
    "dtor_rva": "0x7d6bb8",
+   "registered": 312,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbd300",
@@ -12594,6 +12800,7 @@
    "record_rva": "0x2675a48",
    "ctor_rva": "0x4875f50",
    "dtor_rva": "0x7e0b7c",
+   "registered": 314,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbd570",
@@ -12659,6 +12866,7 @@
    "record_rva": "0x2676c88",
    "ctor_rva": "0x1a4756c",
    "dtor_rva": "0x1a475a8",
+   "registered": 315,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa9bb0",
@@ -12723,6 +12931,7 @@
    "record_rva": "0x2676cd8",
    "ctor_rva": "0x5af74c",
    "dtor_rva": "0x7c4870",
+   "registered": 313,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbcae8",
@@ -12788,6 +12997,7 @@
    "record_rva": "0x2679598",
    "ctor_rva": "0x1ad119c",
    "dtor_rva": "0x782868",
+   "registered": 129,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fba858",
@@ -12857,6 +13067,7 @@
    "record_rva": "0x267dcd8",
    "ctor_rva": "0x1c81bc4",
    "dtor_rva": "0x1c81bec",
+   "registered": 432,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffaec8",
@@ -12924,6 +13135,7 @@
    "record_rva": "0x267dca0",
    "ctor_rva": "0x702b160",
    "dtor_rva": "0x1c8199c",
+   "registered": 433,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffb138",
@@ -12990,6 +13202,7 @@
    "record_rva": "0x267def0",
    "ctor_rva": "0x1c8859c",
    "dtor_rva": "0x1c885e4",
+   "registered": null,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffbf30",
@@ -13056,6 +13269,7 @@
    "record_rva": "0x267dc68",
    "ctor_rva": "0x7029030",
    "dtor_rva": "0x1c814d0",
+   "registered": 434,
    "vtable": {
     "status": "resolved",
     "rva": "0x1ffaff0",
@@ -13122,6 +13336,7 @@
    "record_rva": "0x2677eb8",
    "ctor_rva": "0x6db8d20",
    "dtor_rva": "0x1a5d8bc",
+   "registered": 130,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faef20",
@@ -13186,6 +13401,7 @@
    "record_rva": "0x2678138",
    "ctor_rva": "0x1a61ecc",
    "dtor_rva": "0x1a61eec",
+   "registered": 112,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fafce8",
@@ -13250,6 +13466,7 @@
    "record_rva": "0x2677370",
    "ctor_rva": "0x1a4ba18",
    "dtor_rva": "0x1a4ba2c",
+   "registered": 279,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fabd08",
@@ -13315,6 +13532,7 @@
    "record_rva": "0x26780e8",
    "ctor_rva": "0x6dc9b50",
    "dtor_rva": "0x1a61a0c",
+   "registered": 113,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fafbb8",
@@ -13379,6 +13597,7 @@
    "record_rva": "0x2675468",
    "ctor_rva": "0x78f178",
    "dtor_rva": "0x2b8c04",
+   "registered": 414,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcb2c8",
@@ -13444,6 +13663,7 @@
    "record_rva": "0x26776e0",
    "ctor_rva": "0x1a513ec",
    "dtor_rva": "0x1a51420",
+   "registered": 131,
    "vtable": {
     "status": "resolved",
     "rva": "0x1facdc8",
@@ -13508,6 +13728,7 @@
    "record_rva": "0x2682fa8",
    "ctor_rva": "0x1d6e9ac",
    "dtor_rva": "0x1d6ea00",
+   "registered": 353,
    "vtable": {
     "status": "resolved",
     "rva": "0x200cdf8",
@@ -13572,6 +13793,7 @@
    "record_rva": "0x2677e80",
    "ctor_rva": "0x1a5d7f8",
    "dtor_rva": "0x1a5d82c",
+   "registered": 133,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faedf8",
@@ -13636,6 +13858,7 @@
    "record_rva": "0x2677590",
    "ctor_rva": "0xef89c0",
    "dtor_rva": "0xef89d0",
+   "registered": 264,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fac910",
@@ -13701,6 +13924,7 @@
    "record_rva": "0x26757f8",
    "ctor_rva": "0x1a342a4",
    "dtor_rva": "0x1a342c8",
+   "registered": 134,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa3e80",
@@ -13765,6 +13989,7 @@
    "record_rva": "0x2677530",
    "ctor_rva": "0x1a50498",
    "dtor_rva": "0x1a504cc",
+   "registered": 267,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fac7a8",
@@ -13829,6 +14054,7 @@
    "record_rva": "0x2677600",
    "ctor_rva": "0x1a512f4",
    "dtor_rva": "0x1a51314",
+   "registered": 259,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faca48",
@@ -13893,6 +14119,7 @@
    "record_rva": "0x267b7e0",
    "ctor_rva": "0x769064",
    "dtor_rva": "0x7d51e4",
+   "registered": 135,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc9d50",
@@ -13957,6 +14184,7 @@
    "record_rva": "0x26776a8",
    "ctor_rva": "0x1a51428",
    "dtor_rva": "0x1a5145c",
+   "registered": 136,
    "vtable": {
     "status": "resolved",
     "rva": "0x1facb98",
@@ -14021,6 +14249,7 @@
    "record_rva": "0x26772a0",
    "ctor_rva": "0x6d955e0",
    "dtor_rva": "0x1a4ad34",
+   "registered": 281,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fab838",
@@ -14087,6 +14316,7 @@
    "record_rva": "0x267b2e0",
    "ctor_rva": "0x37bfbc",
    "dtor_rva": "0x74a43c",
+   "registered": 268,
    "vtable": {
     "status": "resolved",
     "rva": "0x1db1f68",
@@ -14154,6 +14384,7 @@
    "record_rva": "0x2674b10",
    "ctor_rva": "0x782514",
    "dtor_rva": "0x7c6b4c",
+   "registered": 269,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dca710",
@@ -14220,6 +14451,7 @@
    "record_rva": "0x2674928",
    "ctor_rva": "0x60cad4",
    "dtor_rva": "0x7e0da0",
+   "registered": 382,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbffa0",
@@ -14285,6 +14517,7 @@
    "record_rva": "0x2675b28",
    "ctor_rva": "0x6d5d2c0",
    "dtor_rva": "0x1a42f54",
+   "registered": 381,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa4e78",
@@ -14350,6 +14583,7 @@
    "record_rva": "0x2671940",
    "ctor_rva": "0x48d03e0",
    "dtor_rva": "0x77b0e4",
+   "registered": 385,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f782c0",
@@ -14415,6 +14649,7 @@
    "record_rva": "0x2682f50",
    "ctor_rva": "0x479f280",
    "dtor_rva": "0x766548",
+   "registered": 386,
    "vtable": {
     "status": "resolved",
     "rva": "0x1daa4b0",
@@ -14479,6 +14714,7 @@
    "record_rva": "0x2677e10",
    "ctor_rva": "0x6db7ca0",
    "dtor_rva": "0x1a5d2d4",
+   "registered": 138,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faeb70",
@@ -14553,6 +14789,7 @@
    "record_rva": "0x267b668",
    "ctor_rva": "0x1bebb94",
    "dtor_rva": "0x1bebba8",
+   "registered": 95,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dca990",
@@ -14626,6 +14863,7 @@
    "record_rva": "0x267c518",
    "ctor_rva": "0x1c380d8",
    "dtor_rva": "0x7c8f80",
+   "registered": 99,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0d40",
@@ -14698,6 +14936,7 @@
    "record_rva": "0x267c5f0",
    "ctor_rva": "0x6fbf2b0",
    "dtor_rva": "0x1c3aa98",
+   "registered": 96,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe1148",
@@ -14770,6 +15009,7 @@
    "record_rva": "0x267c550",
    "ctor_rva": "0x6fbaf80",
    "dtor_rva": "0x1c38168",
+   "registered": 97,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0e98",
@@ -14842,6 +15082,7 @@
    "record_rva": "0x267c5a0",
    "ctor_rva": "0x6fbe390",
    "dtor_rva": "0x1c3a12c",
+   "registered": 98,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0ff0",
@@ -14914,6 +15155,7 @@
    "record_rva": "0x267c4c8",
    "ctor_rva": "0x6fb08a0",
    "dtor_rva": "0x1c374e8",
+   "registered": 100,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0b60",
@@ -14986,6 +15228,7 @@
    "record_rva": "0x267c478",
    "ctor_rva": "0x1c36218",
    "dtor_rva": "0x1c36260",
+   "registered": 101,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0998",
@@ -15058,6 +15301,7 @@
    "record_rva": "0x2678248",
    "ctor_rva": "0x1a62eec",
    "dtor_rva": "0x1a62f28",
+   "registered": 103,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb0268",
@@ -15130,6 +15374,7 @@
    "record_rva": "0x2678298",
    "ctor_rva": "0x1a640a8",
    "dtor_rva": "0x1a640e4",
+   "registered": 102,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb03e0",
@@ -15202,6 +15447,7 @@
    "record_rva": "0x267c428",
    "ctor_rva": "0x1c35bbc",
    "dtor_rva": "0x1c35c08",
+   "registered": 104,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0880",
@@ -15266,6 +15512,7 @@
    "record_rva": "0x2677dd8",
    "ctor_rva": "0x1a5c1dc",
    "dtor_rva": "0x1a5c1f0",
+   "registered": 139,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fae9f0",
@@ -15331,6 +15578,7 @@
    "record_rva": "0x2671b58",
    "ctor_rva": "0x7bdba8",
    "dtor_rva": "0x7bdb68",
+   "registered": 162,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dccf90",
@@ -15395,6 +15643,7 @@
    "record_rva": "0x2671340",
    "ctor_rva": "0x1835cf4",
    "dtor_rva": "0x1835d48",
+   "registered": 151,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f74d58",
@@ -15459,6 +15708,7 @@
    "record_rva": "0x26712d0",
    "ctor_rva": "0x182e504",
    "dtor_rva": "0x182e54c",
+   "registered": 163,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f74bc8",
@@ -15523,6 +15773,7 @@
    "record_rva": "0x267a010",
    "ctor_rva": "0x1b1aebc",
    "dtor_rva": "0x1b1aedc",
+   "registered": 161,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fc7070",
@@ -15587,6 +15838,7 @@
    "record_rva": "0x2676b48",
    "ctor_rva": "0x7c82f8",
    "dtor_rva": "0x7bb044",
+   "registered": 325,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcda40",
@@ -15651,6 +15903,7 @@
    "record_rva": "0x26707d0",
    "ctor_rva": "0x7cdd7c",
    "dtor_rva": "0x180ca9c",
+   "registered": 430,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcdd88",
@@ -15715,6 +15968,7 @@
    "record_rva": "0x2670808",
    "ctor_rva": "0x735ed8",
    "dtor_rva": "0x180caa4",
+   "registered": 429,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc8490",
@@ -15779,6 +16033,7 @@
    "record_rva": "0x2677638",
    "ctor_rva": "0x1a51464",
    "dtor_rva": "0x1a51498",
+   "registered": 258,
    "vtable": {
     "status": "resolved",
     "rva": "0x1facee0",
@@ -15843,6 +16098,7 @@
    "record_rva": "0x2674d28",
    "ctor_rva": "0x1a136a4",
    "dtor_rva": "0x1a136e0",
+   "registered": 140,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa0680",
@@ -15907,6 +16163,7 @@
    "record_rva": "0x2677da0",
    "ctor_rva": "0x1a5bc48",
    "dtor_rva": "0x1a5bc7c",
+   "registered": 141,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fae8c8",
@@ -15971,6 +16228,7 @@
    "record_rva": "0x26750a8",
    "ctor_rva": "0x60cc44",
    "dtor_rva": "0x1a22d8c",
+   "registered": 150,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc04b8",
@@ -16035,6 +16293,7 @@
    "record_rva": "0x2677718",
    "ctor_rva": "0x6d9fd70",
    "dtor_rva": "0x1a51544",
+   "registered": 208,
    "vtable": {
     "status": "resolved",
     "rva": "0x1facff8",
@@ -16099,6 +16358,7 @@
    "record_rva": "0x2677cf8",
    "ctor_rva": "0x1a58dc4",
    "dtor_rva": "0x1a58df4",
+   "registered": 152,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fae788",
@@ -16163,6 +16423,7 @@
    "record_rva": "0x2676a70",
    "ctor_rva": "0x1a469f8",
    "dtor_rva": "0x1a46a18",
+   "registered": 380,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa96b8",
@@ -16227,6 +16488,7 @@
    "record_rva": "0x2671a60",
    "ctor_rva": "0x185fbf4",
    "dtor_rva": "0x185fc08",
+   "registered": 329,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f78640",
@@ -16292,6 +16554,7 @@
    "record_rva": "0x2671a28",
    "ctor_rva": "0x6b206b0",
    "dtor_rva": "0x185fc24",
+   "registered": 330,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f78758",
@@ -16357,6 +16620,7 @@
    "record_rva": "0x2677cc0",
    "ctor_rva": "0x1a586f4",
    "dtor_rva": "0x1a58728",
+   "registered": 153,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fae648",
@@ -16421,6 +16685,7 @@
    "record_rva": "0x2677c88",
    "ctor_rva": "0x1a583a4",
    "dtor_rva": "0x1a583e0",
+   "registered": 154,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fae530",
@@ -16485,6 +16750,7 @@
    "record_rva": "0x2677c50",
    "ctor_rva": "0x1a57cfc",
    "dtor_rva": "0x1a57d1c",
+   "registered": 155,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fae3f8",
@@ -16549,6 +16815,7 @@
    "record_rva": "0x2677a30",
    "ctor_rva": "0x1a52dd8",
    "dtor_rva": "0x1a52e18",
+   "registered": 193,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fad9c0",
@@ -16615,6 +16882,7 @@
    "record_rva": "0x2677a68",
    "ctor_rva": "0x1a5340c",
    "dtor_rva": "0x1a53420",
+   "registered": 192,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fadb20",
@@ -16687,6 +16955,7 @@
    "record_rva": "0x266f968",
    "ctor_rva": "0x17e1c78",
    "dtor_rva": "0x17e1ce4",
+   "registered": 361,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f6fbb8",
@@ -16751,6 +17020,7 @@
    "record_rva": "0x2677268",
    "ctor_rva": "0x6d94a00",
    "dtor_rva": "0x1a4acc4",
+   "registered": 282,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fab708",
@@ -16817,6 +17087,7 @@
    "record_rva": "0x2677b70",
    "ctor_rva": "0x1a565d8",
    "dtor_rva": "0x1a565ec",
+   "registered": 160,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fadfc0",
@@ -16882,6 +17153,7 @@
    "record_rva": "0x26772d8",
    "ctor_rva": "0x6d95e30",
    "dtor_rva": "0x1a4addc",
+   "registered": 280,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fab998",
@@ -16946,6 +17218,7 @@
    "record_rva": "0x2674700",
    "ctor_rva": "0x6cf4360",
    "dtor_rva": "0x19f1be4",
+   "registered": 261,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9dfe0",
@@ -17011,6 +17284,7 @@
    "record_rva": "0x26775c8",
    "ctor_rva": "0x7db394",
    "dtor_rva": "0x1a506c8",
+   "registered": 262,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dce948",
@@ -17075,6 +17349,7 @@
    "record_rva": "0x26748d0",
    "ctor_rva": "0x1a06dc8",
    "dtor_rva": "0x1a06ddc",
+   "registered": 263,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9ed60",
@@ -17140,6 +17415,7 @@
    "record_rva": "0x2677670",
    "ctor_rva": "0x6d9f0c0",
    "dtor_rva": "0x1a514d4",
+   "registered": 174,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faccb0",
@@ -17204,6 +17480,7 @@
    "record_rva": "0x267c3a0",
    "ctor_rva": "0x4889000",
    "dtor_rva": "0x605554",
+   "registered": 168,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbfda8",
@@ -17268,6 +17545,7 @@
    "record_rva": "0x26744e0",
    "ctor_rva": "0x6cf0ee0",
    "dtor_rva": "0x19ebc6c",
+   "registered": 266,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9c748",
@@ -17332,6 +17610,7 @@
    "record_rva": "0x2674d78",
    "ctor_rva": "0x6d0e370",
    "dtor_rva": "0x1a14284",
+   "registered": 410,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa08c0",
@@ -17397,6 +17676,7 @@
    "record_rva": "0x2677b38",
    "ctor_rva": "0x1a55c2c",
    "dtor_rva": "0x1a55c9c",
+   "registered": 164,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fade40",
@@ -17461,6 +17741,7 @@
    "record_rva": "0x26789c0",
    "ctor_rva": "0x1ab4f9c",
    "dtor_rva": "0x1ab4fb0",
+   "registered": 421,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb4ba0",
@@ -17526,6 +17807,7 @@
    "record_rva": "0x267c3d8",
    "ctor_rva": "0x784dd4",
    "dtor_rva": "0x784d50",
+   "registered": 165,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcab18",
@@ -17590,6 +17872,7 @@
    "record_rva": "0x2677ae8",
    "ctor_rva": "0xfced4",
    "dtor_rva": "0x1a559b8",
+   "registered": 166,
    "vtable": {
     "status": "resolved",
     "rva": "0x1da9218",
@@ -17656,6 +17939,7 @@
    "record_rva": "0x2675418",
    "ctor_rva": "0x7922ac",
    "dtor_rva": "0x7e0d90",
+   "registered": 167,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcb698",
@@ -17720,6 +18004,7 @@
    "record_rva": "0x2682bf0",
    "ctor_rva": "0x72172d0",
    "dtor_rva": "0x1d5eb34",
+   "registered": 169,
    "vtable": {
     "status": "resolved",
     "rva": "0x200b5e8",
@@ -17785,6 +18070,7 @@
    "record_rva": "0x26778a0",
    "ctor_rva": "0x1a51ee4",
    "dtor_rva": "0x1a51f18",
+   "registered": 198,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fad548",
@@ -17849,6 +18135,7 @@
    "record_rva": "0x2677ab0",
    "ctor_rva": "0x1a54984",
    "dtor_rva": "0x1a54998",
+   "registered": 173,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fadca0",
@@ -17914,6 +18201,7 @@
    "record_rva": "0x26749f0",
    "ctor_rva": "0x4861df0",
    "dtor_rva": "0x7e0d98",
+   "registered": 260,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbbe78",
@@ -17979,6 +18267,7 @@
    "record_rva": "0x267a200",
    "ctor_rva": "0x655868",
    "dtor_rva": "0x7d7690",
+   "registered": 170,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc13d8",
@@ -18045,6 +18334,7 @@
    "record_rva": "0x267a250",
    "ctor_rva": "0x6558fc",
    "dtor_rva": "0x7cf104",
+   "registered": 172,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc1530",
@@ -18111,6 +18401,7 @@
    "record_rva": "0x267c308",
    "ctor_rva": "0x1c358b8",
    "dtor_rva": "0x1c358ec",
+   "registered": 171,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0670",
@@ -18175,6 +18466,7 @@
    "record_rva": "0x2675970",
    "ctor_rva": "0x1a3602c",
    "dtor_rva": "0x1a36040",
+   "registered": 145,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa43d0",
@@ -18240,6 +18532,7 @@
    "record_rva": "0x2675900",
    "ctor_rva": "0x1a36048",
    "dtor_rva": "0x1a36078",
+   "registered": 147,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa41a0",
@@ -18304,6 +18597,7 @@
    "record_rva": "0x26759c0",
    "ctor_rva": "0x6d57410",
    "dtor_rva": "0x1a38c94",
+   "registered": 149,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa4600",
@@ -18369,6 +18663,7 @@
    "record_rva": "0x2675938",
    "ctor_rva": "0x1a36080",
    "dtor_rva": "0x1a360c4",
+   "registered": 146,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa44e8",
@@ -18433,6 +18728,7 @@
    "record_rva": "0x26758c8",
    "ctor_rva": "0x1a360cc",
    "dtor_rva": "0x1a360ec",
+   "registered": 148,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa42b8",
@@ -18497,6 +18793,7 @@
    "record_rva": "0x2674740",
    "ctor_rva": "0x48c34d0",
    "dtor_rva": "0x6d1604",
+   "registered": 175,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc4a28",
@@ -18561,6 +18858,7 @@
    "record_rva": "0x267bce0",
    "ctor_rva": "0x1c2cd14",
    "dtor_rva": "0x1c2cd28",
+   "registered": 74,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fde810",
@@ -18626,6 +18924,7 @@
    "record_rva": "0x267c628",
    "ctor_rva": "0x1c3b6e8",
    "dtor_rva": "0x1c3b72c",
+   "registered": 77,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe12f8",
@@ -18690,6 +18989,7 @@
    "record_rva": "0x2675b60",
    "ctor_rva": "0x767fc8",
    "dtor_rva": "0x7de564",
+   "registered": 191,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc9c38",
@@ -18754,6 +19054,7 @@
    "record_rva": "0x266e518",
    "ctor_rva": "0x69de150",
    "dtor_rva": "0x17b63d4",
+   "registered": 265,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f6b048",
@@ -18822,6 +19123,7 @@
    "record_rva": "0x26779f8",
    "ctor_rva": "0x1a52c88",
    "dtor_rva": "0x1a52c9c",
+   "registered": 194,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fad820",
@@ -18899,6 +19201,7 @@
    "record_rva": "0x2677930",
    "ctor_rva": "0x65599c",
    "dtor_rva": "0x1a52870",
+   "registered": 196,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc1660",
@@ -18975,6 +19278,7 @@
    "record_rva": "0x26779c0",
    "ctor_rva": "0x65575c",
    "dtor_rva": "0x7d8034",
+   "registered": 195,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc1228",
@@ -19051,6 +19355,7 @@
    "record_rva": "0x2675058",
    "ctor_rva": "0x1a2263c",
    "dtor_rva": "0x1a22650",
+   "registered": 362,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa23e0",
@@ -19116,6 +19421,7 @@
    "record_rva": "0x2677188",
    "ctor_rva": "0x1a4aa3c",
    "dtor_rva": "0x1a4aa70",
+   "registered": 286,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fab4c0",
@@ -19180,6 +19486,7 @@
    "record_rva": "0x2677150",
    "ctor_rva": "0x1a4aa78",
    "dtor_rva": "0x1a4aaac",
+   "registered": 287,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fab3a8",
@@ -19246,6 +19553,7 @@
    "record_rva": "0x2677230",
    "ctor_rva": "0x1a4aab4",
    "dtor_rva": "0x1a4aadc",
+   "registered": 283,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc8d18",
@@ -19311,6 +19619,7 @@
    "record_rva": "0x26771f8",
    "ctor_rva": "0x747d04",
    "dtor_rva": "0x747d38",
+   "registered": 284,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc8c00",
@@ -19375,6 +19684,7 @@
    "record_rva": "0x26771c0",
    "ctor_rva": "0x1a4aae4",
    "dtor_rva": "0x1a4ab18",
+   "registered": 285,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fab5d8",
@@ -19439,6 +19749,7 @@
    "record_rva": "0x26782d0",
    "ctor_rva": "0x47dd1c0",
    "dtor_rva": "0x7c4878",
+   "registered": 91,
    "vtable": {
     "status": "resolved",
     "rva": "0x1db0340",
@@ -19503,6 +19814,7 @@
    "record_rva": "0x267bbf0",
    "ctor_rva": "0x1c2a6d4",
    "dtor_rva": "0x1c2a728",
+   "registered": 424,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fde490",
@@ -19567,6 +19879,7 @@
    "record_rva": "0x267bc28",
    "ctor_rva": "0x6f8f4e0",
    "dtor_rva": "0x1c2a784",
+   "registered": 423,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fde378",
@@ -19631,6 +19944,7 @@
    "record_rva": "0x267bb48",
    "ctor_rva": "0x1c2a78c",
    "dtor_rva": "0x1c2a7d0",
+   "registered": 427,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fde260",
@@ -19695,6 +20009,7 @@
    "record_rva": "0x267bb80",
    "ctor_rva": "0x1c2a7d8",
    "dtor_rva": "0x7e0b74",
+   "registered": 426,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fde030",
@@ -19759,6 +20074,7 @@
    "record_rva": "0x267bb10",
    "ctor_rva": "0x1c2a838",
    "dtor_rva": "0x1c2a884",
+   "registered": 428,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fde5a8",
@@ -19823,6 +20139,7 @@
    "record_rva": "0x267bbb8",
    "ctor_rva": "0x1c2a88c",
    "dtor_rva": "0x1c2a8ac",
+   "registered": 425,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fde148",
@@ -19887,6 +20204,7 @@
    "record_rva": "0x26781f8",
    "ctor_rva": "0x1a626d4",
    "dtor_rva": "0x1a62724",
+   "registered": 108,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fb0058",
@@ -19951,6 +20269,7 @@
    "record_rva": "0x2676be8",
    "ctor_rva": "0x7dee74",
    "dtor_rva": "0x1a47260",
+   "registered": 318,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcef38",
@@ -20015,6 +20334,7 @@
    "record_rva": "0x2676b98",
    "ctor_rva": "0x1a470fc",
    "dtor_rva": "0x1a4711c",
+   "registered": 319,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa9a58",
@@ -20079,6 +20399,7 @@
    "record_rva": "0x2675598",
    "ctor_rva": "0x1a2c028",
    "dtor_rva": "0x1a2c098",
+   "registered": 322,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa34c0",
@@ -20143,6 +20464,7 @@
    "record_rva": "0x2675560",
    "ctor_rva": "0x6d210f0",
    "dtor_rva": "0x1a2c090",
+   "registered": 323,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa33a8",
@@ -20207,6 +20529,7 @@
    "record_rva": "0x2675608",
    "ctor_rva": "0x6d21d60",
    "dtor_rva": "0x1a2c0c8",
+   "registered": 320,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa36f0",
@@ -20271,6 +20594,7 @@
    "record_rva": "0x26755d0",
    "ctor_rva": "0x6d23060",
    "dtor_rva": "0x1a2c100",
+   "registered": 321,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa35d8",
@@ -20335,6 +20659,7 @@
    "record_rva": "0x2683040",
    "ctor_rva": "0x1d71d64",
    "dtor_rva": "0x1d71d78",
+   "registered": 327,
    "vtable": {
     "status": "resolved",
     "rva": "0x200d040",
@@ -20400,6 +20725,7 @@
    "record_rva": "0x2674f20",
    "ctor_rva": "0x6d0ee50",
    "dtor_rva": "0x1a17a34",
+   "registered": 343,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa0b20",
@@ -20467,6 +20793,7 @@
    "record_rva": "0x2675640",
    "ctor_rva": "0x1a2df44",
    "dtor_rva": "0x1a2df58",
+   "registered": 342,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc05e0",
@@ -20542,6 +20869,7 @@
    "record_rva": "0x2674f90",
    "ctor_rva": "0x1a21254",
    "dtor_rva": "0x1a21268",
+   "registered": 354,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc0210",
@@ -20652,6 +20980,7 @@
    "record_rva": "0x2670c40",
    "ctor_rva": "0x5bc568",
    "dtor_rva": "0x7d1d44",
+   "registered": 358,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f73a70",
@@ -20757,6 +21086,7 @@
    "record_rva": "0x2670c08",
    "ctor_rva": "0x1822164",
    "dtor_rva": "0x7d47c0",
+   "registered": 355,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f733c0",
@@ -20861,6 +21191,7 @@
    "record_rva": "0x2670b98",
    "ctor_rva": "0x4874330",
    "dtor_rva": "0x7e0b94",
+   "registered": 357,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dbcf40",
@@ -20965,6 +21296,7 @@
    "record_rva": "0x2670bd0",
    "ctor_rva": "0x18221b4",
    "dtor_rva": "0x7e0da8",
+   "registered": 356,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f72c88",
@@ -21069,6 +21401,7 @@
    "record_rva": "0x2670b60",
    "ctor_rva": "0x1822204",
    "dtor_rva": "0x1822254",
+   "registered": 360,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f72ee0",
@@ -21173,6 +21506,7 @@
    "record_rva": "0x2671738",
    "ctor_rva": "0x185031c",
    "dtor_rva": "0x1850330",
+   "registered": 359,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f77738",
@@ -21278,6 +21612,7 @@
    "record_rva": "0x2671f88",
    "ctor_rva": "0x187e094",
    "dtor_rva": "0x187e0a8",
+   "registered": 351,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f79f28",
@@ -21383,6 +21718,7 @@
    "record_rva": "0x2672050",
    "ctor_rva": "0x1885478",
    "dtor_rva": "0x188548c",
+   "registered": 349,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f7a360",
@@ -21488,6 +21824,7 @@
    "record_rva": "0x2671f38",
    "ctor_rva": "0x187d3e4",
    "dtor_rva": "0x187d438",
+   "registered": 350,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f79c88",
@@ -21592,6 +21929,7 @@
    "record_rva": "0x2675020",
    "ctor_rva": "0x1a21fb4",
    "dtor_rva": "0x1a22014",
+   "registered": 341,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa2158",
@@ -21696,6 +22034,7 @@
    "record_rva": "0x26720a0",
    "ctor_rva": "0x6b43f00",
    "dtor_rva": "0x1887aa4",
+   "registered": 352,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f7a5e8",
@@ -21804,6 +22143,7 @@
    "record_rva": "0x2677868",
    "ctor_rva": "0x1a51d9c",
    "dtor_rva": "0x7cf340",
+   "registered": 199,
    "vtable": {
     "status": "resolved",
     "rva": "0x1db0208",
@@ -21871,6 +22211,7 @@
    "record_rva": "0x26769d0",
    "ctor_rva": "0x492a570",
    "dtor_rva": "0x1a45c44",
+   "registered": 418,
    "vtable": {
     "status": "resolved",
     "rva": "0x1db00f0",
@@ -21936,6 +22277,7 @@
    "record_rva": "0x2676a20",
    "ctor_rva": "0x7834d4",
    "dtor_rva": "0x2b8e40",
+   "registered": 416,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dca878",
@@ -22001,6 +22343,7 @@
    "record_rva": "0x26754a0",
    "ctor_rva": "0x1a2ae74",
    "dtor_rva": "0x7048a0",
+   "registered": 203,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dc7368",
@@ -22069,6 +22412,7 @@
    "record_rva": "0x2677788",
    "ctor_rva": "0x1a515bc",
    "dtor_rva": "0x1a515e4",
+   "registered": 204,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa3c00",
@@ -22134,6 +22478,7 @@
    "record_rva": "0x26757c0",
    "ctor_rva": "0x6d2a2e0",
    "dtor_rva": "0x1a33aa0",
+   "registered": 205,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa3d18",
@@ -22198,6 +22543,7 @@
    "record_rva": "0x2677830",
    "ctor_rva": "0x4972c40",
    "dtor_rva": "0x7e0d88",
+   "registered": 200,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dce6c0",
@@ -22262,6 +22608,7 @@
    "record_rva": "0x267bea0",
    "ctor_rva": "0x7c766c",
    "dtor_rva": "0x1c302d8",
+   "registered": 206,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcd8b0",
@@ -22326,6 +22673,7 @@
    "record_rva": "0x2682ff0",
    "ctor_rva": "0x1d6fc38",
    "dtor_rva": "0x1d6fc4c",
+   "registered": 328,
    "vtable": {
     "status": "resolved",
     "rva": "0x200cf10",
@@ -22391,6 +22739,7 @@
    "record_rva": "0x2671b08",
    "ctor_rva": "0x18610a8",
    "dtor_rva": "0x1861124",
+   "registered": 326,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f78970",
@@ -22455,6 +22804,7 @@
    "record_rva": "0x2676ad8",
    "ctor_rva": "0x1a46d34",
    "dtor_rva": "0x1a46d68",
+   "registered": 340,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa97e8",
@@ -22519,6 +22869,7 @@
    "record_rva": "0x2676b10",
    "ctor_rva": "0x1a46edc",
    "dtor_rva": "0x1a46f20",
+   "registered": 335,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa9918",
@@ -22583,6 +22934,7 @@
    "record_rva": "0x26753a8",
    "ctor_rva": "0x1a287ec",
    "dtor_rva": "0x1a28800",
+   "registered": 338,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa2fb8",
@@ -22648,6 +23000,7 @@
    "record_rva": "0x2675138",
    "ctor_rva": "0x6d11ea0",
    "dtor_rva": "0x1a245c4",
+   "registered": 347,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa2698",
@@ -22760,6 +23113,7 @@
    "record_rva": "0x2675100",
    "ctor_rva": "0x1a245cc",
    "dtor_rva": "0x1a245e0",
+   "registered": 348,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa2580",
@@ -22825,6 +23179,7 @@
    "record_rva": "0x2675198",
    "ctor_rva": "0x1a25a34",
    "dtor_rva": "0x1a25ab4",
+   "registered": 345,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa2910",
@@ -22897,6 +23252,7 @@
    "record_rva": "0x26756a0",
    "ctor_rva": "0x6d26b00",
    "dtor_rva": "0x1a2e27c",
+   "registered": 346,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa3838",
@@ -22969,6 +23325,7 @@
    "record_rva": "0x2673490",
    "ctor_rva": "0x19c2718",
    "dtor_rva": "0x19c272c",
+   "registered": 339,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f97950",
@@ -23034,6 +23391,7 @@
    "record_rva": "0x2675870",
    "ctor_rva": "0x1a34938",
    "dtor_rva": "0x1a3494c",
+   "registered": 344,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa4008",
@@ -23107,6 +23465,7 @@
    "record_rva": "0x26703e8",
    "ctor_rva": "0x6aa0560",
    "dtor_rva": "0x17ff6d4",
+   "registered": 337,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f715f8",
@@ -23172,6 +23531,7 @@
    "record_rva": "0x2673b60",
    "ctor_rva": "0x19e7738",
    "dtor_rva": "0x19e776c",
+   "registered": 92,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a878",
@@ -23233,6 +23593,7 @@
    "record_rva": "0x2673fc0",
    "ctor_rva": "0x19e7774",
    "dtor_rva": "0x19e77a8",
+   "registered": 67,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b178",
@@ -23294,6 +23655,7 @@
    "record_rva": "0x2677e48",
    "ctor_rva": "0x1a5d788",
    "dtor_rva": "0x1a5d7bc",
+   "registered": 137,
    "vtable": {
     "status": "resolved",
     "rva": "0x1faece8",
@@ -23355,6 +23717,7 @@
    "record_rva": "0x2673ea8",
    "ctor_rva": "0x6c9f460",
    "dtor_rva": "0x19e77e4",
+   "registered": 72,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b678",
@@ -23416,6 +23779,7 @@
    "record_rva": "0x2673e70",
    "ctor_rva": "0x19e781c",
    "dtor_rva": "0x19e7850",
+   "registered": 73,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b778",
@@ -23477,6 +23841,7 @@
    "record_rva": "0x2673f18",
    "ctor_rva": "0x19e7858",
    "dtor_rva": "0x19e788c",
+   "registered": 70,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b478",
@@ -23538,6 +23903,7 @@
    "record_rva": "0x2673ff8",
    "ctor_rva": "0x19e7894",
    "dtor_rva": "0x19e78c8",
+   "registered": 66,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9bc78",
@@ -23599,6 +23965,7 @@
    "record_rva": "0x26740d8",
    "ctor_rva": "0x6ca0080",
    "dtor_rva": "0x19e7904",
+   "registered": 62,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b978",
@@ -23660,6 +24027,7 @@
    "record_rva": "0x2674030",
    "ctor_rva": "0x19e790c",
    "dtor_rva": "0x19e7940",
+   "registered": 65,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b878",
@@ -23721,6 +24089,7 @@
    "record_rva": "0x2674068",
    "ctor_rva": "0x19e7948",
    "dtor_rva": "0x19e797c",
+   "registered": 64,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9bb78",
@@ -23782,6 +24151,7 @@
    "record_rva": "0x2674110",
    "ctor_rva": "0x19e7984",
    "dtor_rva": "0x19e79b8",
+   "registered": 61,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9c378",
@@ -23843,6 +24213,7 @@
    "record_rva": "0x26740a0",
    "ctor_rva": "0x6ca0a80",
    "dtor_rva": "0x19e79f4",
+   "registered": 63,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9ba78",
@@ -23904,6 +24275,7 @@
    "record_rva": "0x2674148",
    "ctor_rva": "0x19e79fc",
    "dtor_rva": "0x19e7a30",
+   "registered": 60,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9c278",
@@ -23965,6 +24337,7 @@
    "record_rva": "0x2673d90",
    "ctor_rva": "0x19e7a38",
    "dtor_rva": "0x19e7a6c",
+   "registered": 81,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9ab78",
@@ -24026,6 +24399,7 @@
    "record_rva": "0x2673b98",
    "ctor_rva": "0x19e7a74",
    "dtor_rva": "0x19e7aa8",
+   "registered": 90,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a578",
@@ -24090,6 +24464,7 @@
    "record_rva": "0x2677c18",
    "ctor_rva": "0x6db05e0",
    "dtor_rva": "0x1a57a28",
+   "registered": 158,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fae2e8",
@@ -24152,6 +24527,7 @@
    "record_rva": "0x2677ba8",
    "ctor_rva": "0x1a57988",
    "dtor_rva": "0x1a579bc",
+   "registered": 159,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fae0e8",
@@ -24213,6 +24589,7 @@
    "record_rva": "0x2677be0",
    "ctor_rva": "0x1a579c4",
    "dtor_rva": "0x1a579f8",
+   "registered": 157,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fae1e8",
@@ -24274,6 +24651,7 @@
    "record_rva": "0x2673dc8",
    "ctor_rva": "0x6ceb630",
    "dtor_rva": "0x19e7ae4",
+   "registered": 80,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9aa78",
@@ -24335,6 +24713,7 @@
    "record_rva": "0x2673e38",
    "ctor_rva": "0x19e7aec",
    "dtor_rva": "0x19e7b20",
+   "registered": 78,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b078",
@@ -24396,6 +24775,7 @@
    "record_rva": "0x2673e00",
    "ctor_rva": "0x19e7b28",
    "dtor_rva": "0x19e7b5c",
+   "registered": 79,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9bf78",
@@ -24457,6 +24837,7 @@
    "record_rva": "0x2673bd0",
    "ctor_rva": "0x19e7b64",
    "dtor_rva": "0x19e7b98",
+   "registered": 89,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a478",
@@ -24518,6 +24899,7 @@
    "record_rva": "0x2674180",
    "ctor_rva": "0x6cec440",
    "dtor_rva": "0x19e7bd4",
+   "registered": 59,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9be78",
@@ -24579,6 +24961,7 @@
    "record_rva": "0x2674228",
    "ctor_rva": "0x19e7bdc",
    "dtor_rva": "0x19e7c10",
+   "registered": 36,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a778",
@@ -24640,6 +25023,7 @@
    "record_rva": "0x2673ce8",
    "ctor_rva": "0x19e7c48",
    "dtor_rva": "0x19e7c7c",
+   "registered": 84,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9ae78",
@@ -24701,6 +25085,7 @@
    "record_rva": "0x2673d20",
    "ctor_rva": "0x19e7c84",
    "dtor_rva": "0x19e7cb8",
+   "registered": 83,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9ad78",
@@ -24762,6 +25147,7 @@
    "record_rva": "0x26734e8",
    "ctor_rva": "0x19c67d8",
    "dtor_rva": "0x19c6804",
+   "registered": 54,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f97b60",
@@ -24835,6 +25221,7 @@
    "record_rva": "0x267c2d0",
    "ctor_rva": "0x6fa9720",
    "dtor_rva": "0x1c33d18",
+   "registered": 176,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdfc18",
@@ -24897,6 +25284,7 @@
    "record_rva": "0x267c298",
    "ctor_rva": "0x1c33cb4",
    "dtor_rva": "0x1c33ce8",
+   "registered": 177,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdf918",
@@ -24958,6 +25346,7 @@
    "record_rva": "0x267c260",
    "ctor_rva": "0x6faa640",
    "dtor_rva": "0x1c33d54",
+   "registered": 178,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdfa18",
@@ -25019,6 +25408,7 @@
    "record_rva": "0x267c228",
    "ctor_rva": "0x1c33d5c",
    "dtor_rva": "0x1c33d90",
+   "registered": 179,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0318",
@@ -25080,6 +25470,7 @@
    "record_rva": "0x267c1f0",
    "ctor_rva": "0x1c33d98",
    "dtor_rva": "0x1c33dcc",
+   "registered": 180,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdf818",
@@ -25141,6 +25532,7 @@
    "record_rva": "0x267c068",
    "ctor_rva": "0x1c33dd4",
    "dtor_rva": "0x1c33e08",
+   "registered": 187,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdfe18",
@@ -25202,6 +25594,7 @@
    "record_rva": "0x267c030",
    "ctor_rva": "0x6fab390",
    "dtor_rva": "0x1c33e44",
+   "registered": 188,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdf618",
@@ -25263,6 +25656,7 @@
    "record_rva": "0x267c1b8",
    "ctor_rva": "0x1c33e4c",
    "dtor_rva": "0x1c33e80",
+   "registered": 181,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdfb18",
@@ -25324,6 +25718,7 @@
    "record_rva": "0x267c148",
    "ctor_rva": "0x1c33e88",
    "dtor_rva": "0x1c33ebc",
+   "registered": 183,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0218",
@@ -25385,6 +25780,7 @@
    "record_rva": "0x267c180",
    "ctor_rva": "0x1c33ec4",
    "dtor_rva": "0x1c33ef8",
+   "registered": 182,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0418",
@@ -25446,6 +25842,7 @@
    "record_rva": "0x267c0a0",
    "ctor_rva": "0x6fac060",
    "dtor_rva": "0x1c33f34",
+   "registered": 186,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdfd18",
@@ -25507,6 +25904,7 @@
    "record_rva": "0x267c110",
    "ctor_rva": "0x1c33f3c",
    "dtor_rva": "0x1c33f70",
+   "registered": 184,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdff18",
@@ -25568,6 +25966,7 @@
    "record_rva": "0x267c0d8",
    "ctor_rva": "0x1c33f78",
    "dtor_rva": "0x1c33fac",
+   "registered": 185,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0018",
@@ -25629,6 +26028,7 @@
    "record_rva": "0x267bfc0",
    "ctor_rva": "0x1c33fb4",
    "dtor_rva": "0x1c33fe8",
+   "registered": 190,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fdf718",
@@ -25690,6 +26090,7 @@
    "record_rva": "0x267bff8",
    "ctor_rva": "0x6fadc50",
    "dtor_rva": "0x1c34024",
+   "registered": 189,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fe0118",
@@ -25751,6 +26152,7 @@
    "record_rva": "0x1e68cd0",
    "ctor_rva": "0x6cedb60",
    "dtor_rva": "0x19e7cf4",
+   "registered": null,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9c178",
@@ -25812,6 +26214,7 @@
    "record_rva": "0x2673f88",
    "ctor_rva": "0x19e7cfc",
    "dtor_rva": "0x19e7d30",
+   "registered": 68,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9b278",
@@ -25873,6 +26276,7 @@
    "record_rva": "0x2673b28",
    "ctor_rva": "0x19e7d38",
    "dtor_rva": "0x19e7d6c",
+   "registered": 93,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a978",
@@ -25934,6 +26338,7 @@
    "record_rva": "0x2674298",
    "ctor_rva": "0x19e7d74",
    "dtor_rva": "0x19e7da8",
+   "registered": 34,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a678",
@@ -25995,6 +26400,7 @@
    "record_rva": "0x2673a10",
    "ctor_rva": "0x6cef560",
    "dtor_rva": "0x19e7de4",
+   "registered": 431,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a378",
@@ -26056,6 +26462,7 @@
    "record_rva": "0x2673d58",
    "ctor_rva": "0x19e7dec",
    "dtor_rva": "0x19e7e20",
+   "registered": 82,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9ac78",
@@ -26117,6 +26524,7 @@
    "record_rva": "0x26742d0",
    "ctor_rva": "0x7c6208",
    "dtor_rva": "0x7b93b4",
+   "registered": 56,
    "vtable": {
     "status": "resolved",
     "rva": "0x1dcd4a8",
@@ -26178,6 +26586,7 @@
    "record_rva": "0x26741f0",
    "ctor_rva": "0x481f9c",
    "dtor_rva": "0x4816d4",
+   "registered": 55,
    "vtable": {
     "status": "resolved",
     "rva": "0x1db5e28",
@@ -26239,6 +26648,7 @@
    "record_rva": "0x2670420",
    "ctor_rva": "0x17ff6dc",
    "dtor_rva": "0x17ff710",
+   "registered": 336,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f714f8",
@@ -26302,6 +26712,7 @@
    "record_rva": "0x2673cb0",
    "ctor_rva": "0x19e7564",
    "dtor_rva": "0x19e758c",
+   "registered": 85,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9c078",
@@ -26366,6 +26777,7 @@
    "record_rva": "0x2673c78",
    "ctor_rva": "0x19e77ec",
    "dtor_rva": "0x19e7814",
+   "registered": 86,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9af78",
@@ -26430,6 +26842,7 @@
    "record_rva": "0x2673c40",
    "ctor_rva": "0x19e7c18",
    "dtor_rva": "0x19e7c40",
+   "registered": 87,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a078",
@@ -26492,6 +26905,7 @@
    "record_rva": "0x2673c08",
    "ctor_rva": "0x19e760c",
    "dtor_rva": "0x19e7640",
+   "registered": 88,
    "vtable": {
     "status": "resolved",
     "rva": "0x1f9a178",
@@ -26610,6 +27024,7 @@
    "record_rva": "0x2676960",
    "ctor_rva": "0x6d710d0",
    "dtor_rva": "0x1a44d88",
+   "registered": 0,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa88d8",
@@ -26672,6 +27087,7 @@
    "record_rva": "0x2676810",
    "ctor_rva": "0x6d6eab0",
    "dtor_rva": "0x1a44ac4",
+   "registered": 6,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa8fd8",
@@ -26733,6 +27149,7 @@
    "record_rva": "0x26767d8",
    "ctor_rva": "0x1a44acc",
    "dtor_rva": "0x1a44b00",
+   "registered": 7,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa90d8",
@@ -26794,6 +27211,7 @@
    "record_rva": "0x2676768",
    "ctor_rva": "0x1a44b08",
    "dtor_rva": "0x1a44b3c",
+   "registered": 9,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa92d8",
@@ -26855,6 +27273,7 @@
    "record_rva": "0x2676500",
    "ctor_rva": "0x1a44b44",
    "dtor_rva": "0x1a44b78",
+   "registered": 20,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa72d8",
@@ -26916,6 +27335,7 @@
    "record_rva": "0x2676730",
    "ctor_rva": "0x6d6f430",
    "dtor_rva": "0x1a44bb4",
+   "registered": 10,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa93d8",
@@ -26977,6 +27397,7 @@
    "record_rva": "0x26766c0",
    "ctor_rva": "0x1a44bbc",
    "dtor_rva": "0x1a44bf0",
+   "registered": 12,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa79d8",
@@ -27038,6 +27459,7 @@
    "record_rva": "0x26760a0",
    "ctor_rva": "0x1a44bf8",
    "dtor_rva": "0x1a44c2c",
+   "registered": 43,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa80d8",
@@ -27099,6 +27521,7 @@
    "record_rva": "0x2676148",
    "ctor_rva": "0x1a44c34",
    "dtor_rva": "0x1a44c68",
+   "registered": 40,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa5fd8",
@@ -27160,6 +27583,7 @@
    "record_rva": "0x2676110",
    "ctor_rva": "0x6d701d0",
    "dtor_rva": "0x1a44ca4",
+   "registered": 41,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa60d8",
@@ -27221,6 +27645,7 @@
    "record_rva": "0x26760d8",
    "ctor_rva": "0x1a44cac",
    "dtor_rva": "0x1a44ce0",
+   "registered": 42,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa7fd8",
@@ -27282,6 +27707,7 @@
    "record_rva": "0x2676458",
    "ctor_rva": "0x1a44ce8",
    "dtor_rva": "0x1a44d1c",
+   "registered": 23,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa87d8",
@@ -27343,6 +27769,7 @@
    "record_rva": "0x26764c8",
    "ctor_rva": "0x1a44d24",
    "dtor_rva": "0x1a44d58",
+   "registered": 21,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa7dd8",
@@ -27410,6 +27837,7 @@
    "record_rva": "0x2676928",
    "ctor_rva": "0x6d71eb0",
    "dtor_rva": "0x1a44db8",
+   "registered": 1,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa89d8",
@@ -27472,6 +27900,7 @@
    "record_rva": "0x26761f0",
    "ctor_rva": "0x1a44fdc",
    "dtor_rva": "0x1a45010",
+   "registered": 37,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa5cd8",
@@ -27533,6 +27962,7 @@
    "record_rva": "0x26761b8",
    "ctor_rva": "0x6d79d90",
    "dtor_rva": "0x1a454b4",
+   "registered": 38,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa5dd8",
@@ -27594,6 +28024,7 @@
    "record_rva": "0x2676180",
    "ctor_rva": "0x1a45534",
    "dtor_rva": "0x1a45568",
+   "registered": 39,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa5ed8",
@@ -27655,6 +28086,7 @@
    "record_rva": "0x2675e00",
    "ctor_rva": "0x1a4561c",
    "dtor_rva": "0x1a45650",
+   "registered": 76,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa6bd8",
@@ -27716,6 +28148,7 @@
    "record_rva": "0x26768f0",
    "ctor_rva": "0x6d7bf10",
    "dtor_rva": "0x1a45694",
+   "registered": 2,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa8bd8",
@@ -27777,6 +28210,7 @@
    "record_rva": "0x2675f18",
    "ctor_rva": "0x6d72920",
    "dtor_rva": "0x1a44df4",
+   "registered": 50,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa63d8",
@@ -27838,6 +28272,7 @@
    "record_rva": "0x2675ea8",
    "ctor_rva": "0x1a44dfc",
    "dtor_rva": "0x1a44e30",
+   "registered": 52,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa56d8",
@@ -27899,6 +28334,7 @@
    "record_rva": "0x2675e70",
    "ctor_rva": "0x1a44e38",
    "dtor_rva": "0x1a44e6c",
+   "registered": 53,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa57d8",
@@ -27960,6 +28396,7 @@
    "record_rva": "0x2675f88",
    "ctor_rva": "0x1a44e74",
    "dtor_rva": "0x1a44ea8",
+   "registered": 48,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa86d8",
@@ -28021,6 +28458,7 @@
    "record_rva": "0x2676068",
    "ctor_rva": "0x6d733b0",
    "dtor_rva": "0x1a44ee4",
+   "registered": 44,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa82d8",
@@ -28082,6 +28520,7 @@
    "record_rva": "0x2676030",
    "ctor_rva": "0x1a44eec",
    "dtor_rva": "0x1a44f20",
+   "registered": 45,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa83d8",
@@ -28143,6 +28582,7 @@
    "record_rva": "0x26767a0",
    "ctor_rva": "0x1a44f64",
    "dtor_rva": "0x1a44f98",
+   "registered": 8,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa91d8",
@@ -28204,6 +28644,7 @@
    "record_rva": "0x2675dc8",
    "ctor_rva": "0x6d74720",
    "dtor_rva": "0x1a44fd4",
+   "registered": 317,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa59d8",
@@ -28265,6 +28706,7 @@
    "record_rva": "0x2675fc0",
    "ctor_rva": "0x1a45018",
    "dtor_rva": "0x1a4504c",
+   "registered": 47,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa85d8",
@@ -28326,6 +28768,7 @@
    "record_rva": "0x2675ce8",
    "ctor_rva": "0x1a45054",
    "dtor_rva": "0x1a45088",
+   "registered": 333,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa67d8",
@@ -28387,6 +28830,7 @@
    "record_rva": "0x2675d20",
    "ctor_rva": "0x6d75480",
    "dtor_rva": "0x1a450c4",
+   "registered": 332,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa66d8",
@@ -28448,6 +28892,7 @@
    "record_rva": "0x2675d58",
    "ctor_rva": "0x1a450cc",
    "dtor_rva": "0x1a45100",
+   "registered": 331,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa65d8",
@@ -28509,6 +28954,7 @@
    "record_rva": "0x2675c40",
    "ctor_rva": "0x1a45108",
    "dtor_rva": "0x1a4513c",
+   "registered": 415,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa53d8",
@@ -28570,6 +29016,7 @@
    "record_rva": "0x2676688",
    "ctor_rva": "0x1a45144",
    "dtor_rva": "0x1a45178",
+   "registered": 13,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa7ad8",
@@ -28631,6 +29078,7 @@
    "record_rva": "0x2675ee0",
    "ctor_rva": "0x6d76ad0",
    "dtor_rva": "0x1a451b4",
+   "registered": 51,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa55d8",
@@ -28692,6 +29140,7 @@
    "record_rva": "0x2675c08",
    "ctor_rva": "0x1a451bc",
    "dtor_rva": "0x1a451f0",
+   "registered": 417,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa64d8",
@@ -28753,6 +29202,7 @@
    "record_rva": "0x26766f8",
    "ctor_rva": "0x1a451f8",
    "dtor_rva": "0x1a4522c",
+   "registered": 11,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa78d8",
@@ -28814,6 +29264,7 @@
    "record_rva": "0x2676880",
    "ctor_rva": "0x1a45234",
    "dtor_rva": "0x1a45268",
+   "registered": 4,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa8dd8",
@@ -28875,6 +29326,7 @@
    "record_rva": "0x2676848",
    "ctor_rva": "0x6d77620",
    "dtor_rva": "0x1a452a4",
+   "registered": 5,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa8ed8",
@@ -28936,6 +29388,7 @@
    "record_rva": "0x2676260",
    "ctor_rva": "0x1a452ac",
    "dtor_rva": "0x1a452e0",
+   "registered": 32,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa7cd8",
@@ -28999,6 +29452,7 @@
    "record_rva": "0x26763e8",
    "ctor_rva": "0x1a452e8",
    "dtor_rva": "0x1a45310",
+   "registered": 25,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa8ad8",
@@ -29061,6 +29515,7 @@
    "record_rva": "0x2676420",
    "ctor_rva": "0x1a44f28",
    "dtor_rva": "0x1a44f5c",
+   "registered": 24,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa7bd8",
@@ -29122,6 +29577,7 @@
    "record_rva": "0x2675bd0",
    "ctor_rva": "0x1a45318",
    "dtor_rva": "0x1a4534c",
+   "registered": 419,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa54d8",
@@ -29183,6 +29639,7 @@
    "record_rva": "0x2675f50",
    "ctor_rva": "0x1a45354",
    "dtor_rva": "0x1a45388",
+   "registered": 49,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa62d8",
@@ -29244,6 +29701,7 @@
    "record_rva": "0x2676340",
    "ctor_rva": "0x6d784b0",
    "dtor_rva": "0x1a453c4",
+   "registered": 28,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa74d8",
@@ -29305,6 +29763,7 @@
    "record_rva": "0x2676228",
    "ctor_rva": "0x1a453cc",
    "dtor_rva": "0x1a45400",
+   "registered": 33,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa5bd8",
@@ -29366,6 +29825,7 @@
    "record_rva": "0x2675c78",
    "ctor_rva": "0x1a45408",
    "dtor_rva": "0x1a4543c",
+   "registered": 411,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa77d8",
@@ -29427,6 +29887,7 @@
    "record_rva": "0x2675b98",
    "ctor_rva": "0x1a45444",
    "dtor_rva": "0x1a45478",
+   "registered": 422,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa58d8",
@@ -29488,6 +29949,7 @@
    "record_rva": "0x2676538",
    "ctor_rva": "0x1a454bc",
    "dtor_rva": "0x1a454f0",
+   "registered": 19,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa70d8",
@@ -29549,6 +30011,7 @@
    "record_rva": "0x2675ff8",
    "ctor_rva": "0x1a454f8",
    "dtor_rva": "0x1a4552c",
+   "registered": 46,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa84d8",
@@ -29610,6 +30073,7 @@
    "record_rva": "0x26763b0",
    "ctor_rva": "0x6d7a980",
    "dtor_rva": "0x1a455a4",
+   "registered": 26,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa69d8",
@@ -29671,6 +30135,7 @@
    "record_rva": "0x1e68d40",
    "ctor_rva": "0x1a455ac",
    "dtor_rva": "0x1a455e0",
+   "registered": null,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa71d8",
@@ -29732,6 +30197,7 @@
    "record_rva": "0x2675e38",
    "ctor_rva": "0x1a455e8",
    "dtor_rva": "0x1a45658",
+   "registered": 75,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa68d8",
@@ -29793,6 +30259,7 @@
    "record_rva": "0x26768b8",
    "ctor_rva": "0x1a4569c",
    "dtor_rva": "0x1a456d0",
+   "registered": 3,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa8cd8",
@@ -29854,6 +30321,7 @@
    "record_rva": "0x26762d0",
    "ctor_rva": "0x1a456d8",
    "dtor_rva": "0x1a4570c",
+   "registered": 30,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa76d8",
@@ -29915,6 +30383,7 @@
    "record_rva": "0x2676298",
    "ctor_rva": "0x1a45714",
    "dtor_rva": "0x1a45748",
+   "registered": 31,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa5ad8",
@@ -29976,6 +30445,7 @@
    "record_rva": "0x2676570",
    "ctor_rva": "0x1a4578c",
    "dtor_rva": "0x1a457c0",
+   "registered": 18,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa6fd8",
@@ -30037,6 +30507,7 @@
    "record_rva": "0x26765a8",
    "ctor_rva": "0x1a457c8",
    "dtor_rva": "0x1a457fc",
+   "registered": 17,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa6ed8",
@@ -30101,6 +30572,7 @@
    "record_rva": "0x2676650",
    "ctor_rva": "0x1a45804",
    "dtor_rva": "0x1a4582c",
+   "registered": 14,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa6ad8",
@@ -30163,6 +30635,7 @@
    "record_rva": "0x2676618",
    "ctor_rva": "0x6d7cb10",
    "dtor_rva": "0x1a45784",
+   "registered": 15,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa6cd8",
@@ -30224,6 +30697,7 @@
    "record_rva": "0x26765e0",
    "ctor_rva": "0x1a45834",
    "dtor_rva": "0x1a45868",
+   "registered": 16,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa6dd8",
@@ -30285,6 +30759,7 @@
    "record_rva": "0x2676308",
    "ctor_rva": "0x6d7e010",
    "dtor_rva": "0x1a458a4",
+   "registered": 29,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa75d8",
@@ -30346,6 +30821,7 @@
    "record_rva": "0x2676490",
    "ctor_rva": "0x1a458ac",
    "dtor_rva": "0x1a458e0",
+   "registered": 22,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa7ed8",
@@ -30407,6 +30883,7 @@
    "record_rva": "0x2675d90",
    "ctor_rva": "0x1a458e8",
    "dtor_rva": "0x1a4591c",
+   "registered": 324,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa61d8",
@@ -30468,6 +30945,7 @@
    "record_rva": "0x2676378",
    "ctor_rva": "0x1a45924",
    "dtor_rva": "0x1a45958",
+   "registered": 27,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa73d8",
@@ -30529,6 +31007,7 @@
    "record_rva": "0x2675cb0",
    "ctor_rva": "0x6d7f570",
    "dtor_rva": "0x1a45994",
+   "registered": 334,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fa81d8",
@@ -30592,6 +31071,7 @@
    "record_rva": "0x26777f8",
    "ctor_rva": "0x1a516e8",
    "dtor_rva": "0x1a51710",
+   "registered": 201,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fad390",
@@ -30660,6 +31140,7 @@
    "record_rva": "0x26777c0",
    "ctor_rva": "0x1a51718",
    "dtor_rva": "0x1a5174c",
+   "registered": 202,
    "vtable": {
     "status": "resolved",
     "rva": "0x1fad290",

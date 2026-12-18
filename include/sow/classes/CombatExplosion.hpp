@@ -13,6 +13,7 @@ class GameBase;
 // CombatExplosion
 //   size 0x178 (376 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 273 of the engine's class list
 class CombatExplosion : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x178 bytes).

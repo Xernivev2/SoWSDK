@@ -13,6 +13,7 @@ class GameBase;
 // AvianMarker
 //   size 0x1E0 (480 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 143 of the engine's class list
 class AvianMarker : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1E0 bytes).

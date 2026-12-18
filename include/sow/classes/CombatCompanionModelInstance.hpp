@@ -10,6 +10,7 @@ namespace sow {
 // CombatCompanionModelInstance
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 278 of the engine's class list
 class CombatCompanionModelInstance : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x160 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // WorldUIFort
 //   size 0x278 (632 bytes), concrete, ClassDef flags 0x20020
 //   parent: WorldUIInteractable; 75 virtual slots
+//   registered: entry 347 of the engine's class list
 //   ClassDef parent: GameBase (the line the engine checks a class by); its constructor and destructor build WorldUIInteractable (they store its table)
 class WorldUIFort : public WorldUIInteractable {
 protected:

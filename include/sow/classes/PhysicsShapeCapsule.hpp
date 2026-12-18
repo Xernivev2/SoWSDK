@@ -10,6 +10,7 @@ namespace sow {
 // PhysicsShapeCapsule
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x2
 //   parent: BaseClass; 32 virtual slots
+//   registered: entry 66 of the engine's class list
 class PhysicsShapeCapsule : public BaseClass {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

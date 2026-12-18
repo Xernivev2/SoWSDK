@@ -11,6 +11,7 @@ namespace sow {
 // AtmosphereController
 //   size 0x130 (304 bytes), abstract (no constructor), ClassDef flags 0x2
 //   parent: GameBase; 36 virtual slots (at least: Lua bindings, and the slots its descendants share)
+//   registered: entry 373 of the engine's class list
 class AtmosphereController : public GameBase {
 protected:
     // slot 0x0: its destructor (its own table does not prove it).

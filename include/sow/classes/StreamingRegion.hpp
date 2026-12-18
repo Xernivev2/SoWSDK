@@ -10,6 +10,8 @@ namespace sow {
 // StreamingRegion
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x62
 //   parent: BaseClass; 32 virtual slots
+//   never registered: the class setup leaves its ClassDef record out, and nothing in the exe
+//   refers to the record, so the class system cannot make its objects (roadmap 3.7)
 class StreamingRegion : public BaseClass {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

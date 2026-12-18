@@ -14,6 +14,7 @@ class NPC;
 // AISpawnerAmbientGangMember
 //   size 0x208 (520 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 49 virtual slots
+//   registered: entry 234 of the engine's class list
 class AISpawnerAmbientGangMember : public AISpawnerAmbientBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x208 bytes).

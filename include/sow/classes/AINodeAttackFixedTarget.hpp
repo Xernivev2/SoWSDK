@@ -13,6 +13,7 @@ class GameBase;
 // AINodeAttackFixedTarget
 //   size 0x308 (776 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
+//   registered: entry 214 of the engine's class list
 class AINodeAttackFixedTarget : public AINodeSmartObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x308 bytes).

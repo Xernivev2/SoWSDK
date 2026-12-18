@@ -10,6 +10,7 @@ namespace sow {
 // VegetationPlacementOverridable
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x0
 //   parent: VegetationPlacement; 35 virtual slots
+//   registered: entry 284 of the engine's class list
 class VegetationPlacementOverridable : public VegetationPlacement {
 protected:
     // slot 0x0: its own destructor (it frees 0x130 bytes).

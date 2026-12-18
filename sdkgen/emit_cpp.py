@@ -246,11 +246,15 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     else:
         slots = "virtual slot count unknown (no table of its own was read)"
     cp = c.get("classdef_parent", parent["name"] if parent else None)
+    reg = c.get("registered", "unread")
     lines += _comment_block([
         f"{name}",
         f"  size {_hx(size)} ({size} bytes), {kind}, ClassDef flags {_hx(c['flags'])}",
         f"  parent: {parent['name'] if parent else 'none (root)'}; {slots}",
-    ] + ([f"  ClassDef parent: {cp + ' (the line the engine checks a class by)' if cp else 'none (a ClassDef root)'}; "
+    ] + ([f"  registered: entry {reg} of the engine's class list"] if isinstance(reg, int) else
+         ["  never registered: the class setup leaves its ClassDef record out, and nothing in the exe",
+          "  refers to the record, so the class system cannot make its objects (roadmap 3.7)"] if reg is None else [])
+      + ([f"  ClassDef parent: {cp + ' (the line the engine checks a class by)' if cp else 'none (a ClassDef root)'}; "
           f"its constructor and destructor build {parent['name']} (they store its table)"]
          if parent and cp != parent["name"] else []), indent="")
     lines.append(f"class {name}" + (f" : public {parent['name']}" if parent else "") + " {")

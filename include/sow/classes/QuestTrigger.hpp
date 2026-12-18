@@ -10,6 +10,7 @@ namespace sow {
 // QuestTrigger
 //   size 0x238 (568 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 263 of the engine's class list
 class QuestTrigger : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x238 bytes).

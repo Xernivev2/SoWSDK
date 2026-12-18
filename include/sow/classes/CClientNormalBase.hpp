@@ -10,6 +10,7 @@ namespace sow {
 // CClientNormalBase
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x1
 //   parent: BaseClass; 32 virtual slots
+//   registered: entry 384 of the engine's class list
 class CClientNormalBase : public BaseClass {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

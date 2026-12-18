@@ -3,8 +3,10 @@
 (sdkgen/bindings.py's leaf_access, sdkgen/derive.py's accessor_members; tests/test_bindings.py,
 tests/test_derive.py)."""
 
+RP = "tests/test_retpaths.py"
 BI = "tests/test_bindings.py"
 DE = "tests/test_derive.py"
+FN = "tests/test_functions.py"
 
 MUTANTS = [
     ("naming: the binding reader records no leaf", "sdkgen/bindings.py",
@@ -50,4 +52,73 @@ MUTANTS = [
      "                else:\n                    return None\n                continue\n            mem = mems[0].mem",
      "                else:\n                    pass\n                continue\n            mem = mems[0].mem",
      [BI, "-k", "leaf_method"], False, None),
+    ("retpaths: a sete is a truth", "sdkgen/retpaths.py",
+     '            if m == "setne" and f is not None:', '            if f is not None:',
+     [RP, "-k", "returns_from_this"], False, None),
+    ("retpaths: a constant on another path is a second value", "sdkgen/retpaths.py",
+     '                real = {v for v in vals if v[0] not in ("imm", "const")}',
+     '                real = set(vals)',
+     [RP, "-k", "returns_from_this"], False, None),
+    ("retpaths: a constant read from the image is not known", "sdkgen/retpaths.py",
+     '                    st[d] = ("const", at)                # a constant in the image',
+     '                    st.pop(d, None)',
+     [RP, "-k", "returns_from_this"], False, None),
+    ("retpaths: a call's result is not followed", "sdkgen/retpaths.py",
+     "            got = self.of(v[1], v[3], depth - 1)", "            got = None",
+     [RP, "-k", "returns_from_this"], False, None),
+    ("retpaths: a conversion drops its source", "sdkgen/retpaths.py",
+     '                st[d] = ("conv", v, m)', '                st.pop(d, None)',
+     [RP, "-k", "returns_from_this"], False, None),
+    ("retpaths: of two values, one is taken", "sdkgen/retpaths.py",
+     "                if len(real) == 1:", "                if real:",
+     [RP, "-k", "returns_from_this"], False, None),
+    ("retpaths: an address inside this adds no offset", "sdkgen/retpaths.py",
+     "            return b[1], b[2] + op.mem.disp", "            return b, op.mem.disp",
+     [RP, "-k", "returns_from_this"], False, None),
+    ("naming: a getter's returned path names nothing", "sdkgen/derive.py",
+     '''        if not path or len(path["offsets"]) != 1 or not acc or acc[1] != "get":''',
+     "        if True:",
+     [DE, "-k", "its_method_returns"], False, None),
+    ("naming: a path through a member names its first field", "sdkgen/derive.py",
+     '''        if not path or len(path["offsets"]) != 1 or not acc or acc[1] != "get":''',
+     '''        if not path or not acc or acc[1] != "get":''',
+     [DE, "-k", "its_method_returns"], False, None),
+    ("naming: a getter through its method may take arguments", "sdkgen/derive.py",
+     '''            if (b["lua_args"], b["lua_results"]) != (1, 1):
+                refused.append(f"{b['class']}:{b['member']}: {b['lua_args']} argument(s) and "
+                               f"{b['lua_results']} result(s); a getter has 1 and 1")''',
+     '''            if False:
+                refused.append(f"{b['class']}:{b['member']}: {b['lua_args']} argument(s) and "
+                               f"{b['lua_results']} result(s); a getter has 1 and 1")''',
+     [DE, "-k", "its_method_returns"], False, None),
+    ("naming: a pointer a method returns as an object is an integer", "sdkgen/derive.py",
+     '''| ({"ptr"} if (f.get("ret") or "").endswith("*") and width == "i64" else set())''',
+     "| set()",
+     [DE, "-k", "its_method_returns"], False, None),
+    ("naming: a field named by a returned value cites the binding rule's evidence", "sdkgen/derive.py",
+     '''            if p.get("effect") else''',
+     "            if True else",
+     [DE, "-k", "its_method_returns"], False, None),
+    ("retpaths: a method whose result no handler reads returns what it leaves in rax", "sdkgen/arguments.py",
+     """    if len(read) != 1:
+        return None                                      # no handler uses a result of it
+    reg = next(iter(read))""",
+     """    reg = next(iter(read), "rax")""",
+     [RP, "-k", "handlers_read_decides"], False, None),
+    ("retpaths: a register the handlers do not read is the result", "sdkgen/arguments.py",
+     "    got = path_of(rp.of(f, reg))",
+     '''    got = path_of(rp.of(f, reg)) or path_of(rp.of(f, "xmm0"))''',
+     [RP, "-k", "handlers_read_decides"], False, None),
+    ("retpaths: the register implreturns names need not be the one read", "sdkgen/arguments.py",
+     '''    if reg not in ("rax", "xmm0") or (len(regs) == 1 and regs != {reg}):''',
+     '''    if reg not in ("rax", "xmm0"):''',
+     [RP, "-k", "handlers_read_decides"], False, None),
+    ("retpaths: every method's path is read in rax", "sdkgen/functions.py",
+     '''        got = path(at, {x["register"] for p in ps for x in p["rets"]}) if path else None''',
+     '''        got = path(at, {"rax"}) if path else None''',
+     [FN, "-k", "register_its_handlers_read"], False, None),
+    ("naming: a wider field's truth names its field", "sdkgen/derive.py",
+     '''        if path["truth"] and width != "i8":''',
+     "        if False:",
+     [DE, "-k", "wider_field"], False, None),
 ]

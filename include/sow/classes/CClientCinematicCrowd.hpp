@@ -10,6 +10,7 @@ namespace sow {
 // CClientCinematicCrowd
 //   size 0x2160 (8544 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicVisibleBase; 39 virtual slots
+//   registered: entry 407 of the engine's class list
 class CClientCinematicCrowd : public CClientCinematicVisibleBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x2160 bytes).

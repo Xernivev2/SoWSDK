@@ -10,6 +10,7 @@ namespace sow {
 // AINodeRoad
 //   size 0x2E0 (736 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodePatrol; 84 virtual slots
+//   registered: entry 226 of the engine's class list
 class AINodeRoad : public AINodePatrol {
 protected:
     // slot 0x0: its own destructor (it frees 0x2E0 bytes).

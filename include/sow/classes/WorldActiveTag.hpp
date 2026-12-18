@@ -10,6 +10,7 @@ namespace sow {
 // WorldActiveTag
 //   size 0x128 (296 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 318 of the engine's class list
 class WorldActiveTag : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x128 bytes).

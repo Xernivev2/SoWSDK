@@ -10,6 +10,7 @@ namespace sow {
 // CClientCinematicSound
 //   size 0x180 (384 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicMovementBase; 39 virtual slots
+//   registered: entry 404 of the engine's class list
 class CClientCinematicSound : public CClientCinematicMovementBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x180 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // CAnimatedExtra
 //   size 0x458 (1112 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 114 of the engine's class list
 class CAnimatedExtra : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x458 bytes).

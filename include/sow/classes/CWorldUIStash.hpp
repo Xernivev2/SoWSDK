@@ -10,6 +10,7 @@ namespace sow {
 // CWorldUIStash
 //   size 0x218 (536 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldUIInteractable; 75 virtual slots
+//   registered: entry 350 of the engine's class list
 class CWorldUIStash : public WorldUIInteractable {
 protected:
     // slot 0x0: its own destructor (it frees 0x218 bytes).

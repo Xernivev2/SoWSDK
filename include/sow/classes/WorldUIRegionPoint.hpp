@@ -10,6 +10,7 @@ namespace sow {
 // WorldUIRegionPoint
 //   size 0x528 (1320 bytes), concrete, ClassDef flags 0x20020
 //   parent: WorldMapNavMarker; 37 virtual slots
+//   registered: entry 344 of the engine's class list
 //   ClassDef parent: GameBase (the line the engine checks a class by); its constructor and destructor build WorldMapNavMarker (they store its table)
 class WorldUIRegionPoint : public WorldMapNavMarker {
 protected:

@@ -10,6 +10,7 @@ namespace sow {
 // UIEffectPreviewer
 //   size 0x158 (344 bytes), concrete, ClassDef flags 0x8000
 //   parent: EffectPreviewer; 37 virtual slots
+//   registered: entry 434 of the engine's class list
 class UIEffectPreviewer : public EffectPreviewer {
 protected:
     // slot 0x0: its own destructor (it frees 0x158 bytes).

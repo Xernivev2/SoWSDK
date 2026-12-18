@@ -10,6 +10,7 @@ namespace sow {
 // InventoryItemUISpawner
 //   size 0x1A8 (424 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 381 of the engine's class list
 class InventoryItemUISpawner : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1A8 bytes).

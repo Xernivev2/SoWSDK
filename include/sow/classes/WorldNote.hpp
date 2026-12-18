@@ -13,6 +13,7 @@ class GameBase;
 // WorldNote
 //   size 0x260 (608 bytes), concrete, ClassDef flags 0x2008
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 206 of the engine's class list
 class WorldNote : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x260 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // ContextActionBrush
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x202
 //   parent: MetaBrush; 32 virtual slots
+//   registered: entry 24 of the engine's class list
 class ContextActionBrush : public MetaBrush {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

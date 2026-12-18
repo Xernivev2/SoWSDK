@@ -10,6 +10,7 @@ namespace sow {
 // DecalLightDirectional
 //   size 0x168 (360 bytes), concrete, ClassDef flags 0x0
 //   parent: LightBase; 43 virtual slots
+//   registered: entry 99 of the engine's class list
 class DecalLightDirectional : public LightBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x168 bytes).

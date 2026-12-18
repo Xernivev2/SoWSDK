@@ -278,6 +278,17 @@ Handlers that name no function, and names refused (116):
 - WorldPerspectivePuzzle:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused
 - WorldPuzzleDoor:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused
 
+## Fields getters reach through a member (4)
+
+What the method each getter calls returns, read as loads from `this` (roadmap 3.6): the member's offset, then the field's in the object it points at. Not declared yet: the pointed-at object's class is not known (roadmap 3.4).
+
+| Method | Path | Read as | Function |
+| --- | --- | --- | --- |
+| CCharacter::GetHealth | +0x26a8 -> +0x42c | f32, then cvttss2si | 0x17dc5e8 |
+| CCharacter::GetHealthMax | +0x26a8 -> +0x428 | f32, then cvttss2si | 0x17dc5fc |
+| CCharacter::GetHealthPct | +0x26a8 -> +0x430 | f32 | 0x7aa928 |
+| NPC::IsDispatched | +0x2ce8 -> +0x921 | i8, its truth | 0x4a1c08 |
+
 ## Abstract classes' table floors (6)
 
 - AINodeAbstract: at least 66 slots
@@ -305,7 +316,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 - WorldUIMapZoneInfoNode: WorldMapNavMarker (ClassDef parent: GameBase)
 - WorldUIRegionPoint: WorldMapNavMarker (ClassDef parent: GameBase)
 
-## Members named by accessor bindings (98)
+## Members named by accessor bindings (101)
 
 | Class | Offset | Member | Type | Proof |
 | --- | --- | --- | --- | --- |
@@ -343,6 +354,8 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | CCharacter | 0x24FD | m_bTraitCatalystEnabled | uint8 | lua:CCharacter.GetTraitCatalystEnabled, lua:CCharacter.SetTraitCatalystEnabled |
 | CCharacter | 0x24FE | m_bRevengeCameraEnabled | uint8 | lua:CCharacter.GetRevengeCameraEnabled, lua:CCharacter.SetRevengeCameraEnabled |
 | CCharacter | 0x2500 | m_fMinHealth | float | lua:CCharacter.SetMinHealth |
+| CCharacter | 0x2578 | m_pMount | ptr | lua:CCharacter.GetMount |
+| CCharacter | 0x25A0 | m_pRider | ptr | lua:CCharacter.GetRider |
 | CCharacter | 0x26F0 | m_nSpawnArea | uint64 | lua:CCharacter.GetSpawnArea |
 | CCharacter | 0x2700 | m_bIsPlayer | uint8 | lua:CCharacter.IsPlayer |
 | CCharacter | 0x2708 | m_nFaction | uint64 | lua:CCharacter.GetFaction |
@@ -385,6 +398,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | Quest | 0x290 | m_nDistanceFailureReason | uint64 | lua:Quest.SetDistanceFailureReason |
 | Quest | 0x298 | m_nPlayerDeathFailureReason | uint64 | lua:Quest.SetPlayerDeathFailureReason |
 | Quest | 0x491 | m_nClearSimEventOnCleanup | uint8 | lua:Quest.SetClearSimEventOnCleanup |
+| ResurrectionPoint | 0x150 | m_bEnabled | uint8 | lua:ResurrectionPoint.GetEnabled |
 | ResurrectionTower | 0x130 | m_bIsActive | uint8 | lua:ResurrectionTower.IsActive |
 | ScenarioOverrideVolume | 0x156 | m_bEnabled | uint8 | lua:ScenarioOverrideVolume.GetEnabled |
 | ScriptTimer | 0x134 | m_nIntervalMax | int32 | lua:ScriptTimer.GetIntervalMax |
@@ -581,7 +595,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | WorldUIInteractionPoint | 0x1D0 | m_pTable01D0 | the table of an object built in place here | The methods of WorldUIInteractionPoint store 0x1daa9a0 (unnamed, 2 slots), 0x1daa9b0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here. |
 | WorldUIRegionPoint | 0x2A0 | m_pTable02A0 | the table of an object built in place here | The methods of WorldUIRegionPoint store 0x1daaa20 (unnamed, 1 slot), 0x1dc0488 (unnamed, 2 slots), 0x1dc0718 (unnamed, 2 slots) here. |
 
-Refused (10):
+Refused (11):
 
 - AISpawnVolume:SetDirectionBackFront: 1 argument(s) and 0 result(s); a setter has 2 and 0
 - AISpawnVolume:SetDirectionFrontBack: 1 argument(s) and 0 result(s); a setter has 2 and 0
@@ -589,6 +603,7 @@ Refused (10):
 - AISpawnVolume:SetDirectionRightLeft: 1 argument(s) and 0 result(s); a setter has 2 and 0
 - AISpawnVolume:SetLayoutColumns: 1 argument(s) and 0 result(s); a setter has 2 and 0
 - AISpawnVolume:SetLayoutRows: 1 argument(s) and 0 result(s); a setter has 2 and 0
+- AIStimulusEmitterPersistent::GetEnabled +0x140: its method returns whether a i64 field is nonzero, which is no flag byte
 - AISpawnVolume+0x18C: ['m_bEnabled', 'm_bIsEnabled'] / ['uint8'] disagree
 - AISpawnerAmbientSet+0x244: ['m_nCount', 'm_nSpawnCount'] / ['uint16'] disagree
 - AISpawnerAmbientSet+0x2D8: ['m_nAutoNodeTag', 'm_nAutoNodeTagRecord'] / ['uint64'] disagree

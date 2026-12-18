@@ -10,6 +10,7 @@ namespace sow {
 // CClientCinematicEffectBase
 //   size 0x140 (320 bytes), abstract (no constructor), ClassDef flags 0x1
 //   parent: CClientCinematicMovementBase; virtual slot count unknown (no table of its own was read)
+//   registered: entry 396 of the engine's class list
 class CClientCinematicEffectBase : public CClientCinematicMovementBase {
 protected:
     // slot 0x0: its destructor (its own table does not prove it).

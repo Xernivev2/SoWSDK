@@ -10,6 +10,7 @@ namespace sow {
 // CCinematicDefinition
 //   size 0x128 (296 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 389 of the engine's class list
 class CCinematicDefinition : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x128 bytes).

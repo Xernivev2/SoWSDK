@@ -10,6 +10,7 @@ namespace sow {
 // CClientCinematicEffectSeq
 //   size 0x250 (592 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicEffectBase; 42 virtual slots
+//   registered: entry 398 of the engine's class list
 class CClientCinematicEffectSeq : public CClientCinematicEffectBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x250 bytes).

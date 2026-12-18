@@ -11,6 +11,7 @@ namespace sow {
 // SpecialFXSeq
 //   size 0x280 (640 bytes), concrete, ClassDef flags 0x2000
 //   parent: GameBase; 36 virtual slots
+//   registered: entry 172 of the engine's class list
 class SpecialFXSeq : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x280 bytes).

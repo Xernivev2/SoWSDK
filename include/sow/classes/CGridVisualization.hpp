@@ -10,6 +10,8 @@ namespace sow {
 // CGridVisualization
 //   size 0x168 (360 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
+//   never registered: the class setup leaves its ClassDef record out, and nothing in the exe
+//   refers to the record, so the class system cannot make its objects (roadmap 3.7)
 class CGridVisualization : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x168 bytes).

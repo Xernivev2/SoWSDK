@@ -11,6 +11,7 @@ namespace sow {
 // FactionMemberProp
 //   size 0x430 (1072 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 279 of the engine's class list
 class FactionMemberProp : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x430 bytes).

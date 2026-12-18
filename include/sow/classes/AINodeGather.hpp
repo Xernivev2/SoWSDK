@@ -10,6 +10,7 @@ namespace sow {
 // AINodeGather
 //   size 0x2A8 (680 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeUsableAbstract; 84 virtual slots
+//   registered: entry 222 of the engine's class list
 class AINodeGather : public AINodeUsableAbstract {
 protected:
     // slot 0x0: its own destructor (it frees 0x2A8 bytes).

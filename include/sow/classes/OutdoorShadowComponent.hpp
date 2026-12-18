@@ -10,6 +10,7 @@ namespace sow {
 // OutdoorShadowComponent
 //   size 0x128 (296 bytes), concrete, ClassDef flags 0x2000
 //   parent: AtmosphereComponent; 37 virtual slots
+//   registered: entry 369 of the engine's class list
 class OutdoorShadowComponent : public AtmosphereComponent {
 protected:
     // slot 0x0: its own destructor (it frees 0x128 bytes).

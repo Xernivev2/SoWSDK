@@ -10,6 +10,7 @@ namespace sow {
 // SkyCamera
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 54 of the engine's class list
 //   ClassDef parent: BaseClass (the line the engine checks a class by); its constructor and destructor build GameBase (they store its table)
 class SkyCamera : public GameBase {
 protected:

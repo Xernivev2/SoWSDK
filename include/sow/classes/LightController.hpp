@@ -11,6 +11,7 @@ namespace sow {
 // LightController
 //   size 0x208 (520 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 104 of the engine's class list
 class LightController : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x208 bytes).

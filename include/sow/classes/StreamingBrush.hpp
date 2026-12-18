@@ -10,6 +10,8 @@ namespace sow {
 // StreamingBrush
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x202
 //   parent: BrushBase; 32 virtual slots
+//   never registered: the class setup leaves its ClassDef record out, and nothing in the exe
+//   refers to the record, so the class system cannot make its objects (roadmap 3.7)
 class StreamingBrush : public BrushBase {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

@@ -10,6 +10,7 @@ namespace sow {
 // ConstraintPrismatic
 //   size 0x1D0 (464 bytes), concrete, ClassDef flags 0x0
 //   parent: ConstraintBase; 38 virtual slots
+//   registered: entry 125 of the engine's class list
 class ConstraintPrismatic : public ConstraintBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1D0 bytes).

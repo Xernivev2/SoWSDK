@@ -10,6 +10,7 @@ namespace sow {
 // CinematicEffectBase
 //   size 0x120 (288 bytes), abstract (no constructor), ClassDef flags 0xA003
 //   parent: CinematicObject; 35 virtual slots (its table, recovered from its descendants' constructors and destructors)
+//   registered: entry 302 of the engine's class list
 class CinematicEffectBase : public CinematicObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x120 bytes).

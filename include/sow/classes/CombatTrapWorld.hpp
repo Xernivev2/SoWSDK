@@ -10,6 +10,7 @@ namespace sow {
 // CombatTrapWorld
 //   size 0x1A0 (416 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 275 of the engine's class list
 class CombatTrapWorld : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1A0 bytes).

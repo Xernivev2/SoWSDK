@@ -10,6 +10,7 @@ namespace sow {
 // GrappleTarget
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0x51
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 259 of the engine's class list
 class GrappleTarget : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x120 bytes).

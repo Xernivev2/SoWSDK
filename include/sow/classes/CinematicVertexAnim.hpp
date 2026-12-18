@@ -10,6 +10,7 @@ namespace sow {
 // CinematicVertexAnim
 //   size 0x140 (320 bytes), concrete, ClassDef flags 0x2000
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 308 of the engine's class list
 class CinematicVertexAnim : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x140 bytes).

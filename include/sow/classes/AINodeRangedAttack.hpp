@@ -10,6 +10,7 @@ namespace sow {
 // AINodeRangedAttack
 //   size 0x358 (856 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
+//   registered: entry 218 of the engine's class list
 class AINodeRangedAttack : public AINodeSmartObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x358 bytes).

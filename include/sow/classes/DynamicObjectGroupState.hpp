@@ -10,6 +10,7 @@ namespace sow {
 // DynamicObjectGroupState
 //   size 0x3C8 (968 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 313 of the engine's class list
 class DynamicObjectGroupState : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x3C8 bytes).

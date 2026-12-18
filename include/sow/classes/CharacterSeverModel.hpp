@@ -10,6 +10,7 @@ namespace sow {
 // CharacterSeverModel
 //   size 0x210 (528 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 119 of the engine's class list
 class CharacterSeverModel : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x210 bytes).

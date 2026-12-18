@@ -10,6 +10,7 @@ namespace sow {
 // CGlyphItemModel
 //   size 0x5D0 (1488 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 387 of the engine's class list
 class CGlyphItemModel : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x5D0 bytes).

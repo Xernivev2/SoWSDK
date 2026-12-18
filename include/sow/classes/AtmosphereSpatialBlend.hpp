@@ -10,6 +10,7 @@ namespace sow {
 // AtmosphereSpatialBlend
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x2040
 //   parent: AtmosphereController; 45 virtual slots
+//   registered: entry 376 of the engine's class list
 class AtmosphereSpatialBlend : public AtmosphereController {
 protected:
     // slot 0x0: its own destructor (it frees 0x1B0 bytes).

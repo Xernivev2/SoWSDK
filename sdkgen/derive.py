@@ -144,6 +144,9 @@ def _accessor(member: str) -> Optional[Tuple[str, str]]:
     return None
 
 
+_WIDTHS = {"z8": "i8", "s8": "i8", "z16": "i16", "s16": "i16", "s32": "i32", "z32": "i32"}
+
+
 def _member_type(base: str, kinds: Set[str]) -> Optional[Tuple[str, str]]:
     """(facts type, LithTech Hungarian prefix) from the access kinds, or None.
 
@@ -169,7 +172,7 @@ def _member_type(base: str, kinds: Set[str]) -> Optional[Tuple[str, str]]:
 
 
 def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
-                     has_vptr: Dict[str, bool]) -> Tuple[Dict, List[str]]:
+                     has_vptr: Dict[str, bool], functions: Optional[List[Dict]] = None) -> Tuple[Dict, List[str]]:
     """Members named by accessor bindings, as a facts document; and what was refused.
 
     The rule: a Get/Set/Is method OF AN OBJECT CLASS whose ENTIRE effect on
@@ -218,11 +221,51 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
             continue
         name = f"m_{typ[1]}{base}"
         key = (owner, off)
-        p = proposals.setdefault(key, {"names": set(), "types": set(), "proof": set(), "leaf": set()})
+        p = proposals.setdefault(key, {"names": set(), "types": set(), "proof": set(), "leaf": set(), "returns": set()})
         p["names"].add(name)
         p["types"].add(typ[0])
         p["proof"].add(f"lua:{b['class']}.{b['member']}")
         p["leaf"].update(b["calls"])
+        p["effect"] = True
+
+    # roadmap 3.6: a getter whose method's returned value is one field of self (retpaths, the
+    # `path` arguments.json gives a named function) names that field, whatever else it touches
+    by_binding = {f"{b['class']}:{b['member']}": b for b in bindings}
+    for f in functions or []:
+        path = f.get("path")
+        acc = _accessor(f["method"])
+        if not path or len(path["offsets"]) != 1 or not acc or acc[1] != "get":
+            continue
+        base, _kind = acc
+        off = int(path["offsets"][0], 16)
+        width = _WIDTHS.get(path["kind"], path["kind"])
+        if path["truth"] and width != "i8":
+            # whether a wider field is nonzero is not its value (AIStimulusEmitterPersistent::GetEnabled
+            # returns [this + 0x140] != 0, a pointer tested for null): it names no flag, as the leaf rule
+            refused.append(f"{f['name']} +{off:#x}: its method returns whether a {path['kind']} field is "
+                           f"nonzero, which is no flag byte")
+            continue
+        kinds = {f"r:{width}"} | ({"ptr"} if (f.get("ret") or "").endswith("*") and width == "i64" else set())
+        for ev in f["evidence"]:
+            b = by_binding.get(ev)
+            if not b or not b.get("self_class") or b["class"] not in classes:
+                continue
+            if (b["lua_args"], b["lua_results"]) != (1, 1):
+                refused.append(f"{b['class']}:{b['member']}: {b['lua_args']} argument(s) and "
+                               f"{b['lua_results']} result(s); a getter has 1 and 1")
+                continue
+            typ = _member_type(base, kinds)
+            owner = owner_of_field(classes, b["self_class"], off, has_vptr)
+            if typ is None or owner is None:
+                refused.append(f"{b['class']}:{b['member']} +{off:#x}: its method's returned {path['kind']} names "
+                               f"no single type")
+                continue
+            p = proposals.setdefault((owner, off), {"names": set(), "types": set(), "proof": set(), "leaf": set(),
+                                                    "returns": set()})
+            p["names"].add(f"m_{typ[1]}{base}")
+            p["types"].add(typ[0])
+            p["proof"].add(f"lua:{b['class']}.{b['member']}")
+            p["returns"].add(f["function"])
 
     by_name: Dict[Tuple[str, str], List[int]] = defaultdict(list)
     for (owner, off), p in proposals.items():
@@ -242,10 +285,14 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
         doc["classes"].setdefault(owner, {"members": []})["members"].append({
             "offset": f"0x{off:X}", "name": name, "type": next(iter(p["types"])),
             "status": "MEASURED", "proof": proof,
-            "evidence": f"Lua {', '.join(x[4:].replace('.', ':') for x in proof)}: this field is the "
-                        f"method's only effect on self"
-                        + (f" (through the leaf method{'s' if len(p['leaf']) > 1 else ''} "
-                           f"{', '.join(sorted(p['leaf']))})." if p["leaf"] else "."),
+            "evidence": (f"Lua {', '.join(x[4:].replace('.', ':') for x in proof)}: this field is the "
+                         f"method's only effect on self"
+                         + (f" (through the leaf method{'s' if len(p['leaf']) > 1 else ''} "
+                            f"{', '.join(sorted(p['leaf']))})." if p["leaf"] else "."))
+            if p.get("effect") else
+            (f"Lua {', '.join(x[4:].replace('.', ':') for x in proof)}: the value its method "
+             f"{', '.join(sorted(p['returns']))} returns is this field, read in the method's code (a constant "
+             f"default aside)."),
         })
     return doc, refused
 

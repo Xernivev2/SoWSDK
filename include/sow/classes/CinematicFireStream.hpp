@@ -10,6 +10,7 @@ namespace sow {
 // CinematicFireStream
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x2000
 //   parent: CClientCinematicMovementBase; 39 virtual slots
+//   registered: entry 310 of the engine's class list
 //   ClassDef parent: CinematicObject (the line the engine checks a class by); its constructor and destructor build CClientCinematicMovementBase (they store its table)
 class CinematicFireStream : public CClientCinematicMovementBase {
 protected:

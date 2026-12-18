@@ -10,6 +10,7 @@ namespace sow {
 // BaseLayerClass
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x1
 //   parent: none (root); 32 virtual slots
+//   registered: entry 85 of the engine's class list
 class BaseLayerClass {
 public:
     BaseLayerClass() = delete;

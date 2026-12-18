@@ -164,6 +164,16 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   (`callsites._reached`: cold parts chained far away, junk after jumps in the Steam exe's
   protected code); how many call sites a function has can differ between the builds (Steam's
   protected code copies some callers).
+- Returned paths (`sdkgen/retpaths.py`, measured 2026-12-18): a method's returned value as loads
+  from `this`, through its calls, conversions and a `setne` truth (never `sete`), constants on
+  other paths taken as defaults (GetHealth's 1.0 where its member is null), read in the register
+  the method's handlers read its result from (a value left in a register no caller reads is no
+  result: NPC::IsFleeing's float in xmm0, a setter's member in rax); 51 of the 744 methods return
+  one. A getter names the field of `this` its method returns, or the flag byte whose truth it
+  returns (a wider field's truth names nothing).
+- The class list (`sdkgen/registration.py`, measured 2026-12-18): the class setup stores 435
+  ClassDef records (`lea r, [rip + record]`, then `mov [rip + slot], r`) into one array of
+  consecutive slots, the same order on both builds; the other 8 records nothing in the exe refers to.
 - Address IDs (`sdkgen/addresses.py`, measured 2026-12-18): an ID is a name (`ClassDef:NPC`,
   `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`), paired across builds by name (a
   method also by the handlers naming it), never by address; 2,489 on each build, each held to its
@@ -193,4 +203,6 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   (any byte E8 reads as a call, so the entry before an address can be false), and evidence from
   several functions is pooled before it is weighed (their order follows addresses). A table a
   method stores at `this + off` is an object built in place there; a member handed to a function
-  as its `this` is an object of that function's classes (LEAD).
+  as its `this` is an object of that function's classes (LEAD). An offset alone names no member:
+  the stores a scan finds at `[x + 0x26A8]` are a 0x26C8-byte class's, while CCharacter's
+  `+0x26A8` lies in an object built in place at `+0x2688` and is set through its address.

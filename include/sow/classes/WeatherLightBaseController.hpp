@@ -10,6 +10,7 @@ namespace sow {
 // WeatherLightBaseController
 //   size 0x148 (328 bytes), concrete, ClassDef flags 0x40
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 428 of the engine's class list
 class WeatherLightBaseController : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x148 bytes).

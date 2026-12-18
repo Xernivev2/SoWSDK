@@ -10,6 +10,7 @@ namespace sow {
 // GameModeChangeTrigger
 //   size 0x170 (368 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 264 of the engine's class list
 class GameModeChangeTrigger : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x170 bytes).

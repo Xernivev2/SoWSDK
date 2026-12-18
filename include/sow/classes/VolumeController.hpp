@@ -11,6 +11,7 @@ namespace sow {
 // VolumeController
 //   size 0x148 (328 bytes), concrete, ClassDef flags 0x20060
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 91 of the engine's class list
 class VolumeController : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x148 bytes).

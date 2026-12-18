@@ -10,6 +10,7 @@ namespace sow {
 // LeaveRestrictedVolumeBrush
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x600
 //   parent: BrushBase; 32 virtual slots
+//   registered: entry 417 of the engine's class list
 class LeaveRestrictedVolumeBrush : public BrushBase {
 protected:
     // slot 0x0: its own destructor (it frees 0xE8 bytes).

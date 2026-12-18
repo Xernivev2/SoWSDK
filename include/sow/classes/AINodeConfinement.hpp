@@ -10,6 +10,7 @@ namespace sow {
 // AINodeConfinement
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeAbstract; 67 virtual slots
+//   registered: entry 219 of the engine's class list
 class AINodeConfinement : public AINodeAbstract {
 protected:
     // slot 0x0: its own destructor (it frees 0x1B0 bytes).

@@ -11,6 +11,7 @@ namespace sow {
 // ResurrectionPoint
 //   size 0x158 (344 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 266 of the engine's class list
 class ResurrectionPoint : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x158 bytes).
@@ -34,10 +35,13 @@ public:
     }
 
     // +0x148 r:i64: Lua ResurrectionPoint:GetEnabled
-    // +0x150 r:i8/w:i8: Lua ResurrectionPoint:GetEnabled
+    uint8 _pad_0120[0x30];
+    uint8 m_bEnabled;                            // +0x150  derived
+    //     Lua ResurrectionPoint:GetEnabled: the value its method 0x19ebe78 returns is this field, read in the method's code (a constant default aside).
     // +0x151 r:i8/w:i8: Lua ResurrectionPoint:GetEnabled
-    uint8 _pad_0120[0x38];
+    uint8 _pad_0151[0x7];
 };
 static_assert(sizeof(ResurrectionPoint) == 0x158, "ResurrectionPoint size");
+static_assert(offsetof(ResurrectionPoint, m_bEnabled) == 0x150, "ResurrectionPoint::m_bEnabled");
 
 }  // namespace sow

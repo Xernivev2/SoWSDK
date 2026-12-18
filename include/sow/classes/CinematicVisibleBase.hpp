@@ -10,6 +10,7 @@ namespace sow {
 // CinematicVisibleBase
 //   size 0x120 (288 bytes), concrete, ClassDef flags 0xA003
 //   parent: CinematicObject; 35 virtual slots
+//   registered: entry 292 of the engine's class list
 class CinematicVisibleBase : public CinematicObject {
 protected:
     // slot 0x0: its own destructor (it frees 0x120 bytes).

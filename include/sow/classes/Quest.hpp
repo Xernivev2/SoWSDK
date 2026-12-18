@@ -14,6 +14,7 @@ class NPC;
 // Quest
 //   size 0x498 (1176 bytes), concrete, ClassDef flags 0x60
 //   parent: GameBase; 35 virtual slots
+//   registered: entry 261 of the engine's class list
 class Quest : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x498 bytes).

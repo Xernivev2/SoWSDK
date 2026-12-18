@@ -13,6 +13,7 @@ class GameBase;
 // SpecialFX
 //   size 0x178 (376 bytes), concrete, ClassDef flags 0x2000
 //   parent: GameBase; 36 virtual slots
+//   registered: entry 170 of the engine's class list
 class SpecialFX : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x178 bytes).

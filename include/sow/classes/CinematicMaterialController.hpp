@@ -10,6 +10,7 @@ namespace sow {
 // CinematicMaterialController
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x2000
 //   parent: CinematicEditorBase; 39 virtual slots
+//   registered: entry 311 of the engine's class list
 class CinematicMaterialController : public CinematicEditorBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x1B0 bytes).

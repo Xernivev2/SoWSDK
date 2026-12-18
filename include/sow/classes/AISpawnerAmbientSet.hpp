@@ -14,6 +14,7 @@ class GameBase;
 // AISpawnerAmbientSet
 //   size 0x300 (768 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 37 virtual slots
+//   registered: entry 248 of the engine's class list
 class AISpawnerAmbientSet : public GameBase {
 protected:
     // slot 0x0: its own destructor (it frees 0x300 bytes).

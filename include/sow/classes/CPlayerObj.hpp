@@ -14,6 +14,7 @@ class NPC;
 // CPlayerObj
 //   size 0x3F80 (16256 bytes), concrete, ClassDef flags 0x81
 //   parent: CCharacter; 138 virtual slots
+//   registered: entry 156 of the engine's class list
 class CPlayerObj : public CCharacter {
 protected:
     // slot 0x0: its own destructor (it frees 0x3F80 bytes).
