@@ -506,7 +506,7 @@ def compare_md(r: Dict) -> str:
                   f"{'yes' if ra['registry_agree'] else 'no'} |",
                   f"| Member pointers and inner objects of ClassDef classes (roadmap 3.4), and the one class each holds, alike | "
                   f"{'yes' if ra.get('members_agree', True) else 'no'} |",
-                  f"| Non-virtual methods Lua reaches, named and typed alike (roadmap 1.7) | "
+                  f"| Non-virtual methods and free functions Lua reaches, named and typed alike (roadmap 1.7, 3.10) | "
                   f"{'yes' if ra.get('functions_agree', True) else 'no'} |"]
     ri = r.get("inheritance")
     if ri:

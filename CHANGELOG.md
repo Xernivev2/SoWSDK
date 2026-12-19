@@ -72,6 +72,30 @@ virtual function is a breaking change.
   method returns or stores (Quest's `m_nNavMarkerTarget` is named by its setter alone). Two code
   reviews found eleven faults before this landed, each fixed with its test. 51 new mutants: 689 in
   all.
+- Item 3.10, step 1: free functions. A static script function names the one engine function its
+  handler calls with every Lua argument (or whose result it pushes) when the rest of what the
+  handler's own code calls keeps the Lua stack, pushes that result or fetches an argument it is
+  given, and the function is not called on an object a global leads to (a method of that object's
+  class: step 2); it calls the function at one place, and the function is not shaped as a method
+  (position 1 holds no Lua argument while the arguments begin after it or its code reads it). A
+  handler given nothing names the one function it calls. 23 on each build, alike: 7 proven whole
+  (`System::GetPlayer`, `Math::GetRandomInt`, `Math::GetRandomFloat`), 8 with proven parameters, 8
+  unproven. Each has an address ID (2,512 on each build; the reports count methods and free
+  functions apart) and is declared in `include/sow/script/<Class>.hpp`, in `sow::script::<Class>`,
+  as a call through its address checked as a method's is; `derived.md` lists each with why, and
+  why each of the other 214 static handlers besides `Create` and `Serialize` names none. A header
+  no class needs any more is removed when the headers are written. The build comparison and the
+  ID pairing hold the free functions to agree, apart from methods. Roadmap 3.10's count of
+  `Create` and `Serialize` is corrected (125 and 126, not 160 and 132).
+- argflow records what the call site leaves written at a static handler's own calls, as at a call
+  on self (`live`, read by the signature rule: `Math::GetRandomInt`'s function hands r8 and r9 on
+  unwritten to an import, and the handler writes neither); a fetch's value is as wide as the
+  register it returns in (a float left in xmm0 was taken as 8 bytes wide). A code review found the
+  marker of a return type not proven placed between `inline` and the type (standard C++ forbids
+  it), handlers given nothing skipped, functions shaped as methods named, and five rules untested;
+  each is fixed with its test. 50 new mutants: 739 in all.
+- Correction to the README: each class's header declares its non-virtual methods (item 2.4); the
+  status table still said they were to be declared.
 
 ## 0.2.0 (2026-12-18)
 

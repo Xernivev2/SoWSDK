@@ -200,9 +200,23 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   consecutive slots, the same order on both builds; the other 8 records nothing in the exe refers to.
 - Address IDs (`sdkgen/addresses.py`, measured 2026-12-18): an ID is a name (`ClassDef:NPC`,
   `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`), paired across builds by name (a
-  method also by the handlers naming it), never by address; 2,489 on each build, each held to its
-  exe (`addresses.check`). `sow::Init` knows a build by its PE TimeDateStamp and SizeOfImage
-  (`builds.KNOWN`); `include/sow/ids.hpp` and `address.hpp` come from `sdkgen/emit_ids.py`.
+  method also by the handlers naming it), never by address; 2,512 on each build (23 free
+  functions), each held to its exe (`addresses.check`). `sow::Init` knows a build by its PE
+  TimeDateStamp and SizeOfImage (`builds.KNOWN`); `include/sow/ids.hpp` and `address.hpp` come
+  from `sdkgen/emit_ids.py`.
+- Free functions (`static_proposal` in `sdkgen/functions.py`, measured 2026-12-18): a static
+  script function names the one function its handler calls with every Lua argument (or whose
+  result it pushes) when the rest of what the handler's own code calls (`arguments.engine_calls`,
+  cold parts and tail calls included) keeps the Lua stack (a helper of a classified kind: a
+  function called with the Lua state left in rcx is ranked too, `unclassified` where it never
+  moves the stack; the guard frame; the cookie check; a call that does not return), pushes that
+  result or fetches an argument it is given (a handler given nothing: its one call); the function
+  is called at one place, not on what a global leads to (`handed`: a method of that object's
+  class), nor shaped as a method (position 1, rcx or xmm0, holds no Lua argument while the
+  arguments begin after it or its code reads it: its ID would be renamed). argflow records `live`
+  at a static handler's own calls (positions 2 on), and a fetch's value is as wide as its return
+  register (all of xmm0). 23 on both builds, in `include/sow/script/<Class>.hpp`
+  (`sow::script::System::GetPlayer`); a script header's marker precedes `inline` (standard C++).
 - What a function returns (`sdkgen/implreturns.py`, measured 2026-12-16): MSVC leaves no register
   write that nothing reads, so rax or xmm0 written and not read before `ret` is the value
   returned, and a function whose paths write neither returns nothing; a byte written into al over

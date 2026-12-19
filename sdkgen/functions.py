@@ -35,6 +35,7 @@ from .signatures import UNSIGNED, WIDTHS, _param_type, param_names, prefix
 from .vtables import _norm, mnemonic
 
 POSITION = {"rdx": 2, "xmm1": 2, "r8": 3, "xmm2": 3, "r9": 4, "xmm3": 4}   # rcx (and xmm0) is this
+STATIC_POSITION = {"rcx": 1, "xmm0": 1, **POSITION}                      # a free function's: no this
 LUA_REGS = tuple(POSITION)               # the registers a Lua argument is handed to a method in
 LEAF_BLOCKS = 64                       # blocks a leaf's code is read in at most (the 250 have 1 to 6)
 
@@ -111,6 +112,83 @@ def proposal(r: Dict, self_class: Optional[str]) -> Tuple[Optional[Dict], Option
             "params": dict(passed), "live": live, "rets": rets, "out": out}, None
 
 
+# what a static handler does with a Lua argument besides a direct call (argflow's targets)
+NOT_A_CALL = {"table": "calls through a table", "indirect": "calls through a pointer",
+              "result": "pushes a value it makes of a Lua argument itself", "global": "stores a Lua argument in a global",
+              "field": "stores a Lua argument in memory", "path": "stores a Lua argument in memory"}
+
+
+def static_proposal(r: Dict, engine: Optional[List[str]]) -> Tuple[Optional[Dict], Optional[str]]:
+    """The free function a static script function's handler names (roadmap 3.10), or why none: a
+    handler with no self whose own calls (`engine`: every call its code makes, cold parts and tail
+    calls included, a call through a pointer by its operand, the Lua bookkeeping left out; None
+    where its code cannot be read whole) are one function F, called at one place, besides the calls
+    that push F's result and those an argument F is given comes through (a fetch into a frame
+    area); F given every Lua argument the handler uses besides the receiver (argflow's flows; a
+    function that takes none is the handler's one call) and its result, where the Lua function has
+    one, pushed. Only calls are held to this: what the handler stores or pushes itself besides is
+    not. A handler that calls F once per element of a list it builds also calls the function that
+    builds it, so it names nothing; one that calls F on an object a global leads to (argflow's
+    `handed`) calls a method of that object's class (item 3.10's next step). Create and Serialize
+    reach the one object the database holds (the same step), not a function of their own."""
+    name = f"{r['class']}:{r['member']}"
+    if r["member"] in ("Create", "Serialize"):
+        return None, None
+    if engine is None:
+        return None, f"{name}: its handler cannot be read whole, so what else it calls is not known"
+    flows = r.get("flows") or []
+    other = sorted({f["target"]["kind"] for f in flows} - {"call"})
+    if other:
+        return None, f"{name}: it " + " and ".join(NOT_A_CALL.get(k, f"hands a Lua argument to a {k}") for k in other)
+    rets = r.get("returns") or []
+    fns = {f["target"]["function"] for f in flows} | {
+        x["call"]["function"] for x in rets
+        if x["call"].get("kind") == "call" and any("pushed" in u for u in x.get("uses", []) if isinstance(u, dict))}
+    if not fns:                                         # given no argument, its result not pushed
+        if not engine:
+            return None, f"{name}: it calls no engine function"
+        if len(engine) > 1 or not engine[0].startswith("0x"):
+            return None, f"{name}: it calls {', '.join(engine)}, none given a Lua argument or pushed"
+        fns = {engine[0]}
+    if len(fns) != 1:
+        return None, f"{name}: it calls {len(fns)} functions with its arguments or for its results"
+    fn = fns.pop()
+    if fn not in engine:
+        return None, f"{name}: {fn} is called inside another function, not by the handler"
+    sites = {f["site"] for f in flows}
+    if len(sites) > 1:
+        return None, f"{name}: it calls {fn} at {len(sites)} places"
+    held = sorted({h["global"] for h in r.get("handed") or [] if h["function"] == fn})
+    if held:
+        return None, (f"{name}: it calls {fn} on an object the global {', '.join(held)} leads to: a method of "
+                      f"that object's class, not a free function")
+    mine = [x for x in rets if x["call"] == {"kind": "call", "function": fn}]
+    pushers = {p.get("by") for res in r.get("results") or [] for p in res.get("pushes") or []
+               if (p.get("value") or {}).get("call") == {"kind": "call", "function": fn}}
+    through = {c for f in flows for q in f["params"] for c in q.get("through") or []}
+    others = sorted(set(engine) - {fn} - pushers - through)
+    if others:
+        return None, f"{name}: it also calls {', '.join(others)}"
+    args = {int(k) for k, v in r["args"].items() if v["status"] not in ("receiver", "discarded")}
+    passed: Dict[int, List[Dict]] = collections.defaultdict(list)
+    for f in flows:
+        for q in f["params"]:
+            passed[q["arg"]].append(q)
+    if not args <= set(passed):
+        return None, f"{name}: Lua argument {', '.join(map(str, sorted(args - set(passed))))} goes elsewhere"
+    if r["lua_results"] and not any("pushed" in u for x in mine for u in x.get("uses", []) if isinstance(u, dict)):
+        return None, f"{name}: no result of it is pushed"
+    # what else the call sites leave written (argflow's live, positions 2 on): none known where no
+    # call of F is given a Lua argument (argflow records only such calls)
+    live: Optional[List[Dict]] = None
+    if flows and all("live" in f for f in flows):
+        live = []
+        for f in flows:
+            live += [x for x in f["live"] if x not in live]
+    return {"function": fn, "class": r["class"], "method": r["member"], "binding": name, "params": dict(passed),
+            "live": live, "rets": mine, "out": None, "static": True}, None
+
+
 def filled(r: Dict, live: List[Dict]) -> Optional[Dict]:
     """The location through which the one call fills what the handler pushes: every push of every
     result is the same frame area (`addr`, at one offset from rsp at entry: a list), whose address
@@ -137,6 +215,21 @@ def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optiona
     uses = uses or {}
     reasons: List[str] = []
     proofs: List[str] = []
+    first = 1 if p.get("static") else 2                 # a free function's parameters start at rcx
+    if p.get("static"):
+        # a position a Lua argument fills is that argument; of the others, `live` (the locations the
+        # call site leaves written) holds positions 2 on, and none where no call of the function
+        # is given a Lua argument: a read of a location the walk does not follow there (position
+        # 1's rcx and xmm0 always) may be a parameter the call site sets
+        filled = {q["position"] for qs in p["params"].values() for q in qs}
+        if reads is None:
+            reasons.append("its code cannot be read whole, so what else it reads is not known")
+        else:
+            unseen = [x for x in reads if STATIC_POSITION.get(x, x) not in filled
+                      and (p.get("live") is None or STATIC_POSITION.get(x, x) == 1)]
+            if unseen:
+                reasons.append(f"its code reads {', '.join(str(x) for x in unseen)}, which its call site may set "
+                               f"and the walk does not follow")
     by_pos: Dict[int, set] = collections.defaultdict(set)
     extra: set = set()                                  # positions no Lua argument fills
     for ps in p["params"].values():
@@ -145,7 +238,7 @@ def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optiona
             if why:
                 reasons.append(why)
             by_pos[q["position"]].add(t or UNSIGNED.get(q.get("width"), "uint64"))
-    for x in p.get("live", []):                         # written by the call site, not an argument
+    for x in p.get("live") or []:                       # written by the call site, not an argument
         where = x["position"] if x["via"].startswith("[") else x["via"]   # a stack slot by its number
         out = x == p.get("out")                         # the area whose contents the method pushes
         if reads is not None and where not in reads:
@@ -159,19 +252,19 @@ def signature(p: Dict, reads: Optional[List], own: Optional[Dict], uses: Optiona
         extra.add(x["position"])
         if t is not None:                               # a parameter its code types (1.5's rule)
             by_pos[x["position"]].add(t)
-            proofs.append(f"parameter {x['position'] - 1} ({x['via']}, {what}): its code uses it as {t}")
+            proofs.append(f"parameter {x['position'] - first + 1} ({x['via']}, {what}): its code uses it as {t}")
             continue
         if v.get("from") == "addr" and x["width"] == 8 and reads is not None:
             # the address of a frame area of the handler's: a pointer, whatever the code does with it
             by_pos[x["position"]].add("void*")
-            proofs.append(f"parameter {x['position'] - 1} ({x['via']}): the call site passes "
+            proofs.append(f"parameter {x['position'] - first + 1} ({x['via']}): the call site passes "
                           + (what if out else "the address of a frame area"))
             continue
         reasons.append(f"the call also passes {what} in {x['via']}, which "
                        + ("its code, which cannot be read whole, may read" if reads is None else "its code reads"))
         by_pos[x["position"]].add(UNSIGNED.get(x["width"], "uint64"))
     positions = sorted(by_pos)
-    if positions != list(range(2, len(positions) + 2)):
+    if positions != list(range(first, len(positions) + first)):
         reasons.append("the parameters it is passed leave a position out")
     if any(len(v) > 1 for v in by_pos.values()):
         reasons.append("its call sites pass different types")
@@ -232,13 +325,16 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
                    start: Optional[Callable[[int], Optional[str]]] = None,
                    unused: Optional[Callable[[int], Tuple[Optional[str], Optional[str]]]] = None,
                    path: Optional[Callable[[int, Set[str]], Optional[Dict]]] = None,
-                   stored: Optional[Callable[[int, Dict[int, str]], Optional[Dict]]] = None) -> Dict:
+                   stored: Optional[Callable[[int, Dict[int, str]], Optional[Dict]]] = None,
+                   engine: Optional[Dict[str, List[str]]] = None) -> Dict:
     """{"functions": [...], "refused": [...]}: every function the rule names, with its signature,
     and every handler or name it does not take, with why; `path` (retpaths: the loads from `this`
     its returned value is, roadmap 3.6) where its code shows one, read in the register its
     handlers read its result from (none: no handler uses one); `stored` (storepaths: where it
     stores each Lua argument, given the register its call sites hand each in) where it stores one
-    at one field, by the Lua argument."""
+    at one field, by the Lua argument. With `engine` (each static handler's calls that are no Lua
+    helper), the free functions static script functions name (roadmap 3.10) too: `statics`, and
+    `statics_refused`."""
     props, refused = [], []
     for r in rows:
         p, why = proposal(r, selfs.get(f"{r['class']}:{r['member']}"))
@@ -289,4 +385,66 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
         if kept:
             row["stored"] = kept
         out.append(row)
-    return {"functions": sorted(out, key=lambda x: x["name"]), "refused": sorted(refused)}
+    got = {"functions": sorted(out, key=lambda x: x["name"]), "refused": sorted(refused)}
+    if engine is not None:
+        got["statics"], got["statics_refused"] = _statics(rows, selfs, engine, {r["function"] for r in out},
+                                                          {r["name"] for r in out}, reads, own, uses, start, unused)
+    return got
+
+
+def _statics(rows: List[Dict], selfs: Dict[str, Optional[str]], engine: Dict[str, Optional[List[str]]],
+             methods: Set[str], method_names: Set[str], reads: Callable[[int], Optional[List]],
+             own: Callable[[int], Optional[Dict]], uses: Optional[Callable[[int], Dict[str, str]]],
+             start: Optional[Callable[[int], Optional[str]]],
+             unused: Optional[Callable[[int], Tuple[Optional[str], Optional[str]]]]) -> Tuple[List[Dict], List[str]]:
+    """The free functions static script functions name (static_proposal), each typed by
+    `signature` from its position 1, and those refused: a function two names reach, one a named
+    method is too, a name a named method has, an address no function starts at, and a function
+    shaped as a method (position 1, rcx or xmm0, holds no Lua argument, and the Lua arguments begin
+    after it or its code reads it: a this, or a parameter the walk does not follow; its address
+    would be renamed once its class is known, so it takes no name yet)."""
+    props, refused = [], []
+    for r in rows:
+        name = f"{r['class']}:{r['member']}"
+        if selfs.get(name) is None:
+            p, why = static_proposal(r, engine.get(name, []))
+            if p:
+                props.append(p)
+            elif why:
+                refused.append(why)
+    by_fn: Dict[str, List[Dict]] = collections.defaultdict(list)
+    for p in props:
+        by_fn[p["function"]].append(p)
+    out = []
+    for fn, ps in sorted(by_fn.items(), key=lambda kv: int(kv[0], 16)):
+        names = sorted({(p["class"], p["method"]) for p in ps})
+        if len(names) > 1:
+            refused.append(f"{fn}: {len(names)} script functions name it ({', '.join(f'{c}::{m}' for c, m in names)})")
+            continue
+        cls, method = names[0]
+        if fn in methods or f"{cls}::{method}" in method_names:
+            refused.append(f"{cls}::{method}: {fn if fn in methods else 'the name'} is a named method's too")
+            continue
+        at = int(fn, 16)
+        why = start(at) if start else None
+        if why:
+            refused.append(f"{fn}: {why}")
+            continue
+        (p,) = ps                                       # one script function (names) names it once
+        filled = {q["position"] for qs in p["params"].values() for q in qs}
+        got = reads(at)
+        if 1 not in filled:
+            first = [x for x in got or [] if STATIC_POSITION.get(x) == 1]
+            if filled or got is None or first:
+                refused.append(f"{cls}::{method}: " + (
+                    f"its Lua arguments begin at position {min(filled)}" if filled else
+                    "its code cannot be read whole" if got is None else
+                    f"its code reads {', '.join(first)}, which no Lua argument fills") +
+                    ": position 1 may be a method's this or a parameter the walk does not follow")
+                continue
+        side = unused(at) if unused and not any(p["rets"] for p in ps) else (None, None)
+        mine = uses(at) if uses and p["live"] else {}
+        sig = signature(p, got, own(at), mine, side)
+        out.append({"name": f"{cls}::{method}", "class": cls, "method": method, "function": fn, **sig,
+                    "evidence": [p["binding"]]})
+    return sorted(out, key=lambda x: x["name"]), sorted(refused)

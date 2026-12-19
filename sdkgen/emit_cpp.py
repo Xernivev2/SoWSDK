@@ -151,6 +151,55 @@ def _users(names: List[str], limit: int = 4) -> str:
     return ", ".join(names[:limit]) + more
 
 
+def script_header(cls: str, statics: List[Dict]) -> str:
+    """The free functions static script functions of `cls` name (roadmap 3.10), declared in
+    namespace sow::script::<cls> as calls through the running build's address of each (roadmap
+    2.4): those whose parameters are proven and whose address every build has; the others listed."""
+    calls = [f for f in statics if f["status"] in ("proven", "result") and f.get("everywhere", True)]
+    lines: List[str] = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
+                        '#include "sow/address.hpp"', ""]
+    named_types = sorted({t[:-1] for f in calls for t in [f["ret"] or ""] + [p for p, _n in f["params"]]
+                          if t.endswith("*") and t[:-1].isidentifier() and t[:-1] not in ("void", "char")})
+    if named_types:
+        lines += ["namespace sow {"] + [f"class {t};" for t in named_types] + ["}", ""]
+
+    def cpp(t: str) -> str:
+        # a class by its namespace: inside sow::script::X, a bare X is that namespace, not class X
+        return f"sow::{t}" if t.endswith("*") and t[:-1] in named_types else t
+    lines += _comment_block([
+        f"Lua's static {cls} functions (roadmap 3.10): each the one engine function its handler calls with",
+        "every Lua argument, named and typed by it and called through the running build's address of it",
+        "(roadmap 2.4: sow::Init first). One whose return type is unproven is declared void, marked; calling",
+        "it warns."], indent="")
+    lines += [f"namespace sow::script::{cls} {{", ""]
+    for f in calls:
+        types = [cpp(t) for t, _n in f["params"]]
+        names = [n_ for _t, n_ in f["params"]]
+        ret = cpp(f["ret"] or "void")
+        fn = f"{ret} (*)({', '.join(types)})"
+        lines.append(f"// Lua {_users(f['evidence'])}; " + ", ".join(f"{b} {a}" for b, a in f["at"]))
+        # an attribute goes before every specifier ([dcl.spec]: not between inline and the type)
+        lines.append(f"{MARKERS[f['status']]}inline {ret} {f['method']}({', '.join(f'{t} {n_}' for t, n_ in zip(types, names))}) {{")
+        lines.append(f"    void* at = sow::Address(sow::ids::{cls}::{f['method']});")
+        lines.append("    if (at == nullptr) {")
+        lines.append(f"        sow::detail::Unavailable(sow::ids::{cls}::{f['method']});")
+        lines.append("    }")
+        lines.append(f"    return reinterpret_cast<{fn}>(at)({', '.join(names)});")
+        lines.append("}")
+        lines.append("")
+    rest = [f for f in statics if f not in calls]
+    if rest:
+        lines += _comment_block(["not declared: a signature not proven, or an address not every build has:"], indent="")
+        for f in rest:
+            params = ", ".join(f"{t} {n}" for t, n in f["params"])
+            why = "unproven" if f["status"] == "unproven" else "not on every build"
+            lines.append(f"//   {f['ret'] or 'void'} {f['method']}({params}); ({why})  Lua {_users(f['evidence'])}; "
+                         + ", ".join(f"{b} {a}" for b, a in f["at"]))
+        lines.append("")
+    lines += [f"}}  // namespace sow::script::{cls}", ""]
+    return "\n".join(lines)
+
+
 def view_lines(m: Member, v: Dict) -> List[str]:
     """The view of what member m points to (roadmap 3.4, sdkgen/pointees.py): a struct with the
     fields Lua methods reach through it at their offsets, padding between them, and every other
@@ -470,12 +519,16 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          sigs: Optional[Dict[Tuple[str, int], Dict]] = None,
          slot_notes: Optional[Dict[Tuple[str, int], Dict]] = None,
          functions: Optional[Dict[str, List[Dict]]] = None, address: bool = False,
-         views: Optional[Dict[str, Dict[int, Dict]]] = None) -> Dict[str, int]:
+         views: Optional[Dict[str, Dict[int, Dict]]] = None,
+         statics: Optional[Dict[str, List[Dict]]] = None) -> Dict[str, int]:
     """Write core.hpp, one header per class and the umbrella sow.hpp (with the address library,
     sow/address.hpp, when `address`: the caller writes it, emit_ids.py). `slot_names` holds the names
     bindings prove and those people confirmed (with a "status"); `slot_notes` the LEAD and GUESS
-    names, written as comments. `views`: what members point to (roadmap 3.4), per class."""
+    names, written as comments. `views`: what members point to (roadmap 3.4), per class; `statics`:
+    the free functions static script functions name (roadmap 3.10), per script class, each written
+    to sow/script/<class>.hpp."""
     views = views or {}
+    statics = statics or {}
     slot_names = slot_names or {}
     slot_notes = slot_notes or {}
     functions = functions or {}
@@ -530,6 +583,16 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
     if address:
         umbrella.append('#include "sow/address.hpp"          // the address library (roadmap 2)')
     umbrella += [f'#include "sow/classes/{n}.hpp"' for n in sorted(classes)]
+    # a class none of whose static functions names a free function any more: its stale header
+    # would declare what is no longer proven
+    script_dir = os.path.join(sow_dir, "script")
+    if os.path.isdir(script_dir):
+        for name in sorted(os.listdir(script_dir)):
+            if name.endswith(".hpp") and name[:-4] not in statics:
+                os.remove(checked_output(os.path.join(script_dir, name)))
+    for cls, fs in sorted(statics.items()):
+        _w(os.path.join(script_dir, f"{cls}.hpp"), script_header(cls, fs))
+        umbrella.append(f'#include "sow/script/{cls}.hpp"')
     _w(os.path.join(sow_dir, "sow.hpp"), "\n".join(umbrella) + "\n")
     pub = [m for ms in members.values() for m in ms if m.published]
     return {"classes": len(topo),
@@ -552,6 +615,9 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "members_tables": sum(1 for m in pub if m.source == "tables"),
             "members_pointees": sum(1 for m in pub if m.source == "pointees"),
             "members_comment_only": sum(1 for ms in members.values() for m in ms if not m.published),
+            "statics_listed": sum(len(v) for v in statics.values()),
+            "statics_declared": sum(1 for v in statics.values() for f in v
+                                    if f["status"] in ("proven", "result") and f.get("everywhere", True)),
             "views": sum(1 for n, vs in views.items() for off, v in vs.items()
                          if any(m.offset == off and m.published and m.type == "ptr" for m in members.get(n, []))),
             "view_fields": sum(len(v["fields"]) for n, vs in views.items() for off, v in vs.items()

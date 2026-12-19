@@ -17,13 +17,14 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
 | Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,068; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
-| Address IDs | 2,489 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods (item 2.1) |
-| Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members (items 2.2 to 2.4); BUILT, NOT RUN in the game |
+| Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
+| Address IDs | 2,512 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10) |
+| Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
 | Members named | 121 (117 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1); 27 fields of what 5 members point to, in views, and 4 pointers they hang from that no one has named yet (item 3.4) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 2,489 / 2,489 address IDs |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,512 / 2,512 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 525 passing (113 read the Steam exe and 17 the GOG exe, so CI skips them); 689 / 689 mutants killed |
+| Tests | 539 passing (114 read the Steam exe and 17 the GOG exe, so CI skips them); 739 / 739 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -1370,21 +1371,58 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   parameter or passed converted; merged evidence; a setter taking a name another field has; a
   byte tested in a wider register over stale bits; a view field before the object's start.
 
-### 3.10 Static script functions (TODO, needs item 3.4's global classes)
+### 3.10 Static script functions (IN PROGRESS: step 1 DONE 2026-12-18; steps 2 and 3 need item 3.4's global classes)
 
 - **Goal:** the 488 script functions with no self (System:, Faction:, each class's `Create` and
   `Serialize`) named as the engine functions they reach.
-- **Measured 2026-12-18 (Steam, from `arguments.json`):** 160 are classes' `Create` and 132 their
-  `Serialize`, and they funnel into one object: every `Class:Serialize(name)` calls slot 13 of the
-  object the global `0x26FF058` holds with the name, and every `Class:Create` reaches slot 14 of
-  the same object through one shared Lua-aware helper (`0x501B64`, given the Lua state and the
-  class's name). 75 make no call, 55 call methods of objects other globals hold (`handed`), 35 call
-  several functions, 4 hand every argument to one function.
+- **Measured 2026-12-18 (Steam, from `arguments.json`; the counts corrected the same day, an
+  earlier count having said 160 and 132):** 125 are classes' `Create` and 126 their `Serialize`,
+  and they funnel into one object: every `Class:Serialize(name)` calls slot 13 of the object the
+  global `0x26FF058` holds with the name, and every `Class:Create` reaches slot 14 of the same
+  object through one shared Lua-aware helper (`0x501B64`, given the Lua state and the class's
+  name). Step 1 accounts for the other 237.
+- **Step 1, free functions (DONE 2026-12-18, `static_proposal` in `sdkgen/functions.py`):** a
+  static script function names the one engine function its handler calls with every Lua argument
+  it uses (or whose result it pushes; a handler given nothing, the one function it calls) when the
+  rest of what the handler's own code calls (`arguments.engine_calls`: cold parts and tail calls
+  included, a call through a pointer by its operand) keeps the Lua stack (a Lua helper of a
+  classified kind, the guard frame's constructor and destructor, the stack cookie's check, a call
+  that does not return), pushes that function's result or fetches an argument it is given; it
+  calls the function at one place, not on an object a global leads to, and the function is not
+  shaped as a method (position 1, rcx or xmm0, holds a Lua argument, or the arguments begin there
+  and its code does not read it: else it may be a this, and its ID would be renamed once its
+  class is known). Only calls are held to this, not what the handler stores or pushes besides.
+  23 on each build, alike in names, signatures and handlers: 7 proven whole (`BaseClass*
+  System::GetPlayer()`, `int32 Math::GetRandomInt(int32, int32)`, `float
+  Math::GetRandomFloat(float, float)`), 8 with proven parameters, 8 unproven. Each has an address
+  ID (2,512 on each build) and is declared in `include/sow/script/<Class>.hpp`, in
+  `sow::script::<Class>`, as a call through the running build's address of it, checked as a
+  method's is; the unproven are listed there, and `derived.md` gives each with why. Their
+  signatures follow item 1.7's call-site rule: argflow now records what the call site leaves
+  written at a static handler's own calls (`live`, positions 2 on), and a fetch's value is as wide
+  as the register it returns in (all of xmm0: `GetRandomFloat`'s first float). The other 214
+  handlers say why (211 refusals in `statics_refused`): 48 call no engine function, 47 call theirs
+  on an object a global leads to (step 2; `Faction:SetAllCurrentWorldAreasPlayerOwned` does so
+  for each entry of a list `0x1A03E88` fills), 35 hand their arguments to several functions or
+  push their results, 21 push a value they make themselves (`Math:Floor`), 20 call several
+  functions none given an argument, 11 call through a table, 9 store an argument, 8 are shaped as
+  methods, 8 call another engine function too (`Faction:AddFactionSimEventPicker` calls
+  `0x18DE04` for the object its function is called on), 1 pushes no result of its function, and 3
+  functions are reached by two script functions each. A code review found the marker of a
+  return type not proven placed between `inline` and the type (standard C++ forbids it; MSVC
+  accepts it), handlers given nothing skipped, functions shaped as methods named, and five rules
+  untested: each fixed with its test.
+- **Step 2, methods of the objects globals lead to:** the 41 handlers whose function is called on
+  an object a global leads to (argflow's `handed`: `Faction:SetAreaPlayerOwned` calls `0x1B5ECA8`
+  on `[0x26FFAA8] + 0x6C68`): once item 3.4 names the class of each such object, the function is
+  that class's method, named as item 1.7 names a ClassDef class's.
+- **Step 3, `Create` and `Serialize`:** through slots 14 and 13 of the object the global
+  `0x26FF058` holds, once item 3.4 gives its class (the method below).
 - **Method:** the global's object is a class the census knows by its table (item 3.4) but no
   record names; once item 3.4 gives the classes globals hold, a static function whose one call
   goes through such an object's table, given every Lua argument, names that slot as item 1.5
   names a ClassDef class's; one whose one direct call is given every argument names a free
-  function after the script function.
+  function after the script function (step 1).
 
 ### 3.7 Reconcile 435 vs 443 (DONE 2026-12-18)
 

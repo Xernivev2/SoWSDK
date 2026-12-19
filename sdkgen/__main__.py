@@ -190,6 +190,24 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
         lines += [f"- {n}: {w}" for w, n in sorted(why.items(), key=lambda kv: (-kv[1], kv[0]))]
         lines += ["", f"Handlers that name no function, and names refused ({len(functions['refused'])}):", ""]
         lines += [f"- {x}" for x in functions["refused"]]
+        statics = functions.get("statics") or []
+        count = collections.Counter(f["status"] for f in statics)
+        lines += ["", f"## Free functions static Lua functions name ({len(statics)}: {count['proven']} proven, "
+                      f"{count['result']} with proven parameters and an unproven return type, "
+                      f"{count['unproven']} unproven)", "",
+                  "Each the one engine function a static script function's handler calls with every Lua argument, "
+                  "its other calls only keeping the Lua stack; declared in `include/sow/script/<Class>.hpp` "
+                  "(roadmap 3.10).", "",
+                  "| Function | Lua | Address | Signature | Status | Why not proven |",
+                  "| --- | --- | --- | --- | --- | --- |"]
+        for f in statics:
+            params = ", ".join(f"{t} {n}" for t, n in f["params"])
+            lines.append(f"| {f['name']} | {', '.join(f['evidence'])} | {f['function']} | "
+                         f"`{f['ret'] or 'void'} {f['method']}({params})` | {f['status']} | "
+                         f"{'; '.join(f['reasons']) or '-'} |")
+        lines += ["", f"Static handlers that name no free function, and names refused "
+                      f"({len(functions.get('statics_refused') or [])}):", ""]
+        lines += [f"- {x}" for x in functions.get("statics_refused") or []]
         deep = [f for f in fs if f.get("path") and len(f["path"]["offsets"]) > 1]
         lines += ["", f"## Fields getters reach through a member ({len(deep)})", "",
                   "What the method each getter calls returns, read as loads from `this` (roadmap 3.6): the "
@@ -290,12 +308,13 @@ def _signatures(cats: Dict[str, Dict], build: str) -> Dict:
             for k, g in sigs.items()}
 
 
-def functions_by_class(cats: Dict[str, Dict], primary: str) -> Dict[str, List[Dict]]:
-    """The primary build's non-virtual methods Lua reaches (roadmap 1.7), by class, each with its
+def functions_by_class(cats: Dict[str, Dict], primary: str, key: str = "functions") -> Dict[str, List[Dict]]:
+    """The primary build's non-virtual methods Lua reaches (roadmap 1.7), or with `key` "statics"
+    the free functions static script functions name (roadmap 3.10), by class, each with its
     address on every build that names it alike (`at`: [(build, rva)]) and whether every build does
-    (`everywhere`: only such a method is declared callable, roadmap 2.4)."""
+    (`everywhere`: only such a function is declared callable, roadmap 2.4)."""
     def of(build: str) -> List[Dict]:
-        return (((cats.get(build) or {}).get("arguments") or {}).get("functions") or {}).get("functions", [])
+        return (((cats.get(build) or {}).get("arguments") or {}).get("functions") or {}).get(key, [])
     where: Dict[str, List[Tuple[str, str]]] = collections.defaultdict(list)
     for build in sorted(cats, key=lambda b: (b != primary, b)):
         for f in of(build):
@@ -368,7 +387,8 @@ def cmd_headers(args) -> int:
     named = dict(slot_names, **{k: v for k, v in confirmed.items()
                                 if v["status"] not in COMMENT_ONLY and k not in slot_names})
     stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes,
-                 functions_by_class(cats, args.primary), address=True, views=views)
+                 functions_by_class(cats, args.primary), address=True, views=views,
+                 statics=functions_by_class(cats, args.primary, "statics"))
     for build, cat in sorted(cats.items()):              # roadmap 2.1: every build's IDs
         with open(checked_output(os.path.join(DATA, build, "addresses.json")), "w", encoding="utf-8",
                   newline="\n") as f:

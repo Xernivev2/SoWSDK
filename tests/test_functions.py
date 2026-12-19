@@ -83,6 +83,293 @@ def test_where_a_method_stores_its_parameters():
     assert got["functions"][0]["stored"] == {"2": {"offsets": ["0x20"], "kind": "i64"}}
 
 
+def _static(member, calls=(), returns=(), args=None, results=0, pushed_by=None, through=()):
+    """A static handler row: Lua argument 1 the receiver (the class table), the others as given;
+    `pushed_by` the call that pushes the first returned function's result, `through` the calls
+    each parameter of the calls comes through (a fetch into a frame area)."""
+    r = row("System", member, calls=[(fn, None, params) for fn, params in calls], args=args or {}, results=results)
+    r["args"]["1"] = {"status": "receiver"}
+    r["returns"] = [{"call": {"kind": "call", "function": fn}, "register": "rax", "width": 8, "conv": [],
+                     "uses": uses, "c_type": t} for fn, t, uses in returns]
+    if pushed_by:
+        r["results"] = [{"position": 1, "pushes": [{"by": pushed_by, "value": {
+            "from": "call", "call": {"kind": "call", "function": returns[0][0]}, "register": "rax"}}]}]
+    for f in r["flows"]:
+        for q in f["params"]:
+            q["through"] = list(through)
+    return r
+
+
+PUSH = {"passed": {"kind": "call", "function": "0x4fd368"}, "position": 3}
+
+
+def test_a_static_function_names_its_one_engine_call():
+    """Roadmap 3.10: a static script function whose one engine call (besides the Lua bookkeeping,
+    the push of its result and the fetches an argument comes through) gets every Lua argument and
+    gives the result it pushes names that function: System:GetPlayer pushes what 0x2F9F90 returns
+    (a CPlayerObj) through 0x4FD368; Math:GetRandomInt hands both its arguments to 0x164918 in rcx
+    and rdx and pushes its result; QuestSystem:MarkQuestComplete fetches its quest's ID through
+    0x4092D4 and hands 0x103EF50 the record a search finds by it. Its parameters start at rcx."""
+    from sdkgen.functions import static_proposal
+    player = _static("GetPlayer", returns=[("0x2f9f90", "BaseClass*", [PUSH, {"pushed": "userdata"}])], results=1,
+                     pushed_by="0x4fd368")
+    rand = _static("GetRandomInt", calls=[("0x164918", [(1, 2, "int32", 4, "rcx"), (2, 3, "int32", 4, "rdx")])],
+                   returns=[("0x164918", "int32", [{"pushed": "number"}])], args={2: "flows", 3: "flows"}, results=1)
+    quest = _static("MarkQuestComplete", calls=[("0x103ef50", [(1, 2, None, 8, "rcx")])], args={2: "flows"},
+                    through=["0x4092d4", "search of [*0x26ffee0 + 0x38]"])
+    p, why = static_proposal(player, ["0x2f9f90", "0x4fd368"])
+    assert why is None and (p["function"], p["method"], p["static"], p["params"]) == ("0x2f9f90", "GetPlayer", True, {})
+    p, why = static_proposal(quest, ["0x103ef50", "0x4092d4"])
+    assert why is None and p["function"] == "0x103ef50"
+    got = functions_json([player, rand], {}, lambda f: [] if f == 0x2F9F90 else ["rcx", "rdx"], lambda f: None,
+                         engine={"System:GetPlayer": ["0x2f9f90", "0x4fd368"], "System:GetRandomInt": ["0x164918"]})
+    assert [(f["name"], f["ret"], f["params"], f["status"]) for f in got["statics"]] == [
+        ("System::GetPlayer", "BaseClass*", [], "proven"),
+        ("System::GetRandomInt", "int32", [("int32", "nArg1"), ("int32", "nArg2")], "proven")]
+    assert got["functions"] == [] and got["statics_refused"] == []
+
+
+def test_what_names_no_static_function():
+    """A static function that also calls another engine function (one that builds a list it
+    calls the function for each element of: Faction:SetAllCurrentWorldAreasPlayerOwned), one its
+    result is handed to besides the call that pushes it, or one through a pointer, that calls the
+    function only inside another, at two places, or on an object a global leads to (Faction:
+    SetAreaPlayerOwned's 0x1B5ECA8: a method), hands its arguments to two functions, pushes no
+    result of it, calls through a table, stores or pushes a Lua argument itself, or hands one
+    elsewhere names nothing, nor does one whose handler cannot be read whole; one that calls no
+    engine function says so, and one that calls several, none given an argument or pushed; Create
+    and Serialize are no free functions. A handler given nothing that calls one function (System:
+    BenchmarkBegin) names it."""
+    from sdkgen.functions import static_proposal
+    two = _static("Both", calls=[("0x10", [(1, 2, "void*", 8, "rcx")])], args={2: "flows"})
+    table = _static("Table", args={})
+    table["flows"] = [{"site": "0x1", "target": {"kind": "table", "slot": 13}, "rcx": None, "params": []}]
+    floor = _static("Floor", args={2: "flows"})
+    floor["flows"] = [{"site": "0x1", "target": {"kind": "result"}, "rcx": None, "params": []},
+                      {"site": "0x2", "target": {"kind": "global", "address": "0x10"}, "rcx": None, "params": []}]
+    away = _static("Away", calls=[("0x10", [])], args={2: "condition"})
+    create = _static("Create", calls=[("0x20", [(1, 2, "void*", 8, "rcx")])], args={2: "flows"})
+    handed = _static("Handed", returns=[("0x2f9f90", "BaseClass*", [PUSH, {"pushed": "userdata"}])], results=1,
+                     pushed_by="0x500000")
+    each = _static("SetAll", calls=[("0x1b5eca8", [(3, 2, "bool", 1, "r8")])], args={2: "flows"})
+    held = _static("SetArea", calls=[("0x1b5eca8", [(2, 2, "void*", 8, "rdx"), (3, 3, "bool", 1, "r8")])],
+                   args={2: "flows", 3: "flows"})
+    held["handed"] = [{"site": "0x1", "function": "0x1b5eca8", "global": "0x26ffaa8", "path": ["0x6c68"],
+                       "inner": "0x0"}]
+    pair = _static("Pair", calls=[("0x10", [(1, 2, "void*", 8, "rcx")]), ("0x20", [(1, 3, "void*", 8, "rcx")])],
+                   args={2: "flows", 3: "flows"})
+    twice = _static("Twice", calls=[("0x10", [(1, 2, "void*", 8, "rcx")]), ("0x10", [(1, 3, "void*", 8, "rcx")])],
+                    args={2: "flows", 3: "flows"})
+    twice["flows"][1]["site"] = "0x2"
+    tested = _static("Tested", calls=[("0x10", [(1, 2, "void*", 8, "rcx")])], args={2: "flows"}, results=1,
+                     returns=[("0x10", "bool", [{"condition": True}])])
+    bench = _static("BenchmarkBegin", args={})
+    assert [static_proposal(r, e) for r, e in (
+            (two, ["0x10", "0x30"]), (two, ["0x10", "qword ptr [rax + 0x18]"]), (two, []), (two, None),
+            (table, []), (floor, []),
+            (away, ["0x10"]), (create, ["0x20"]), (handed, ["0x2f9f90", "0x4fd368", "0x500000"]),
+            (each, ["0x169cc0", "0x1a03e88", "0x1b5eca8"]), (held, ["0x1b5eca8"]), (pair, ["0x10", "0x20"]),
+            (twice, ["0x10"]), (tested, ["0x10"]), (bench, []), (bench, ["0x80", "0x90"]),
+            (bench, ["qword ptr [rax]"]))] == [
+        (None, "System:Both: it also calls 0x30"), (None, "System:Both: it also calls qword ptr [rax + 0x18]"),
+        (None, "System:Both: 0x10 is called inside another function, not by the handler"),
+        (None, "System:Both: its handler cannot be read whole, so what else it calls is not known"),
+        (None, "System:Table: it calls through a table"),
+        (None, "System:Floor: it stores a Lua argument in a global and pushes a value it makes of a Lua argument itself"),
+        (None, "System:Away: Lua argument 2 goes elsewhere"),
+        (None, None), (None, "System:Handed: it also calls 0x4fd368"),
+        (None, "System:SetAll: it also calls 0x169cc0, 0x1a03e88"),
+        (None, "System:SetArea: it calls 0x1b5eca8 on an object the global 0x26ffaa8 leads to: a method of that "
+               "object's class, not a free function"),
+        (None, "System:Pair: it calls 2 functions with its arguments or for its results"),
+        (None, "System:Twice: it calls 0x10 at 2 places"), (None, "System:Tested: no result of it is pushed"),
+        (None, "System:BenchmarkBegin: it calls no engine function"),
+        (None, "System:BenchmarkBegin: it calls 0x80, 0x90, none given a Lua argument or pushed"),
+        (None, "System:BenchmarkBegin: it calls qword ptr [rax], none given a Lua argument or pushed")]
+    p, why = static_proposal(bench, ["0x80"])
+    assert why is None and (p["function"], p["params"], p["live"]) == ("0x80", {}, None)
+
+
+def test_what_free_function_takes_no_name():
+    """Of the functions static script functions name, none is named that two script functions
+    reach (System:ChangeWeather and ChangeForecast's 0x1D86BCC), that a named method is or whose
+    name a method has, that starts no function, or that is shaped as a method: its Lua arguments
+    begin after position 1 (rcx, xmm0), or none fills position 1 and its code reads it, or its code
+    cannot be read whole. Its address would be renamed once its class is known."""
+    s = _static("SetMode", calls=[("0x40", [(2, 2, "int32", 4, "rdx")])], args={2: "flows"})
+    q = _static("GetActiveQuest", returns=[("0x43d984", "BaseClass*", [{"pushed": "userdata"}])], results=1)
+    u = _static("Unread", calls=[("0x45", [])], args={})
+    a = _static("ChangeWeather", calls=[("0x50", [(1, 2, "void*", 8, "rcx")])], args={2: "flows"})
+    b = _static("ChangeForecast", calls=[("0x50", [(1, 2, "void*", 8, "rcx")])], args={2: "flows"})
+    nowhere = _static("Nowhere", calls=[("0x55", [(1, 2, "void*", 8, "rcx")])], args={2: "flows"})
+    # FortAssaultMgr:GetJobGroupActive's arguments in rdx and r8, its function reading no rcx
+    job = _static("GetJobGroupActive", calls=[("0x46", [(2, 2, "void*", 8, "rdx"), (3, 3, "void*", 8, "r8")])],
+                  args={2: "flows", 3: "flows"})
+    reads = {0x40: ["rcx", "rdx"], 0x43d984: ["rcx"], 0x45: None, 0x46: ["r8", "rdx"], 0x50: ["rcx"], 0x55: ["rcx"]}
+    got = functions_json([s, q, u, job, a, b, nowhere], {}, lambda f: reads[f], lambda f: None,
+                         start=lambda f: "no function starts there" if f == 0x55 else None,
+                         engine={"System:SetMode": ["0x40"], "System:GetActiveQuest": ["0x43d984"],
+                                 "System:Unread": ["0x45"], "System:GetJobGroupActive": ["0x46"],
+                                 "System:ChangeWeather": ["0x50"],
+                                 "System:ChangeForecast": ["0x50"], "System:Nowhere": ["0x55"]})
+    shape = ": position 1 may be a method's this or a parameter the walk does not follow"
+    assert (got["statics"], got["statics_refused"]) == ([], sorted([
+        "0x50: 2 script functions name it (System::ChangeForecast, System::ChangeWeather)",
+        "0x55: no function starts there",
+        "System::SetMode: its Lua arguments begin at position 2" + shape,
+        "System::GetJobGroupActive: its Lua arguments begin at position 2" + shape,
+        "System::GetActiveQuest: its code reads rcx, which no Lua argument fills" + shape,
+        "System::Unread: its code cannot be read whole" + shape]))
+    # a static whose name a named method has (Sub:Ping's self is an Obj: Obj::Ping), or whose
+    # function one is (Obj:Pong's 0x60), names nothing
+    method = row("Sub", "Ping", calls=[("0x60", "self", [])], args={})
+    static = row("Obj", "Ping", calls=[("0x70", None, [])], args={})
+    static["args"]["1"] = {"status": "receiver"}
+    pong = row("Obj", "Pong", calls=[("0x60", None, [])], args={})
+    pong["args"]["1"] = {"status": "receiver"}
+    got = functions_json([method, static, pong], {"Sub:Ping": "Obj"}, lambda f: ["rcx"], lambda f: {"kind": "void"},
+                         engine={"Obj:Ping": ["0x70"], "Obj:Pong": ["0x60"]})
+    assert ([f["name"] for f in got["functions"]], got["statics"], got["statics_refused"]) == (
+        ["Obj::Ping"], [], ["Obj::Ping: the name is a named method's too", "Obj::Pong: 0x60 is a named method's too"])
+
+
+def test_the_signature_of_a_static_function():
+    """A free function's parameters start at rcx (position 1). A position a Lua argument fills is
+    that argument; another location its code reads is a parameter only where the call site leaves
+    it written (argflow's live, positions 2 on), as a method's, and typed by its code: a function
+    that hands r8 and r9 unwritten to a call through a pointer (Math:GetRandomInt's 0x164918 calls
+    an import so) has only its Lua arguments where the call site writes neither. Position 1 is no
+    location the walk follows, and with no call given a Lua argument no location is: a read there
+    is unproven."""
+    from sdkgen.functions import signature, static_proposal
+    regs = ["rcx", "rdx", "r8", "r9", "xmm0", "xmm1", "xmm2", "xmm3"]
+    rand = _static("GetRandomInt", calls=[("0x164918", [(1, 2, "int32", 4, "rcx"), (2, 3, "int32", 4, "rdx")])],
+                   returns=[("0x164918", "int32", [{"pushed": "number"}])], args={2: "flows", 3: "flows"}, results=1)
+    p, _why = static_proposal(rand, ["0x164918"])
+    assert p["live"] == []
+    sig = signature(p, regs, None)
+    assert (sig["params"], sig["status"], sig["reasons"]) == ([("int32", "nArg1"), ("int32", "nArg2")], "proven", [])
+    three = {"via": "r8", "position": 3, "width": 4, "value": {"from": "constant", "value": 3}}
+    sig = signature(dict(p, live=[three]), regs, None)
+    assert (sig["status"], sig["reasons"]) == ("unproven", ["the call also passes the constant 3 in r8, which its code reads"])
+    assert signature(dict(p, live=[three]), ["rcx", "rdx"], None)["status"] == "proven"     # it does not read r8
+    # the live locations of every call of the function are collected, and typed by its own code
+    flag = {"via": "r8", "position": 3, "width": 1, "value": {"from": "constant", "value": 1}}
+    rand["flows"][0]["live"] = [flag]
+    p, _why = static_proposal(rand, ["0x164918"])
+    assert p["live"] == [flag]
+    got = functions_json([rand], {}, lambda f: ["rcx", "rdx", "r8"], lambda f: None, uses=lambda f: {"r8": "bool"},
+                         engine={"System:GetRandomInt": ["0x164918"]})
+    (f,) = got["statics"]
+    assert (f["params"], f["status"], f["proofs"]) == (
+        [("int32", "nArg1"), ("int32", "nArg2"), ("bool", "bArg3")], "proven",
+        ["parameter 3 (r8, the constant 1): its code uses it as bool"])
+    # the Lua argument in rdx (position 2): rcx and xmm0 are not followed, whatever live holds
+    mode = _static("SetMode", calls=[("0x40", [(2, 2, "int32", 4, "rdx")])], args={2: "flows"})
+    p, _why = static_proposal(mode, ["0x40"])
+    assert "its code reads xmm0, which its call site may set and the walk does not follow" in \
+        signature(p, ["rdx", "xmm0"], {"kind": "void"})["reasons"]
+    # no call given a Lua argument (System:GetPlayer): nothing the call site leaves is known
+    player = _static("GetPlayer", returns=[("0x2f9f90", "BaseClass*", [PUSH, {"pushed": "userdata"}])], results=1,
+                     pushed_by="0x4fd368")
+    p, _why = static_proposal(player, ["0x2f9f90", "0x4fd368"])
+    assert p["live"] is None and signature(p, [], None)["status"] == "proven"
+    assert signature(p, ["r8"], None)["reasons"] == ["its code reads r8, which its call site may set and the walk "
+                                                     "does not follow"]
+
+
+def test_the_calls_a_static_handler_makes():
+    """Roadmap 3.10: what a static handler calls besides keeping the Lua stack is every call its
+    code makes but a Lua helper (0x10), the guard frame's constructor (0x20, and 0x60, a thunk of
+    one) and destructor (0x30), the stack cookie's check (0x40) and a call that does not return
+    (0x50); a call through a pointer counts by its operand. A function a handler calls with the Lua
+    state left in rcx is classified too, "unclassified" where it never moves the stack (0x70:
+    System:GetPlayer's 0x2F9F90): an engine call. A handler the walk would stop in at its limit of
+    blocks has none known."""
+    from types import SimpleNamespace as NS
+    from sdkgen.arguments import engine_calls
+    from sdkgen.flowgraph import MAX_BLOCKS
+    calls = {"0x10", "0x20", "0x30", "0x40", "0x50", "0x60", "0x70", "qword ptr [rax + 0x18]"}
+    af = NS(fg=NS(calls_from=lambda h, ends: set(calls) if h == 0x1000 else set(), primary=lambda h: h,
+                  reach=lambda h, primary: iter(range(3 if h == 0x1000 else MAX_BLOCKS))),
+            kind=lambda t: "fetch" if t == 0x10 else "unclassified" if t == 0x70 else "unlisted",
+            through_thunks=lambda t: 0x21 if t == 0x60 else t,
+            se=NS(is_guard_ctor=lambda t: t in (0x20, 0x21), is_guard_dtor=lambda t: t == 0x30),
+            hr=NS(cookie_check=lambda t: t == 0x40), ends=lambda t: t == 0x50)
+    assert engine_calls(af, 0x1000) == ["0x70", "qword ptr [rax + 0x18]"]
+    assert engine_calls(af, 0x2000) is None
+
+
+def test_a_script_header_no_class_needs_is_removed(tmp_path):
+    """Writing the headers removes sow/script/<class>.hpp of a class none of whose static functions
+    names a free function any more: a stale header would declare what is no longer proven."""
+    from sdkgen.emit_cpp import emit
+    classes = {"Root": {"name": "Root", "parent": None, "children": [], "size": 0x20, "flags": 1,
+                        "abstract": False, "unknown30": 8}}
+    f = {"name": "System::GetPlayer", "class": "System", "method": "GetPlayer", "function": "0x10",
+         "ret": "BaseClass*", "params": [], "status": "proven", "evidence": ["System:GetPlayer"],
+         "at": [("steam-1.21", "0x10")], "everywhere": True}
+    inc = str(tmp_path / "include")
+    emit(inc, classes, ["Root"], {"Root": 3}, {}, statics={"System": [f]})
+    assert os.listdir(os.path.join(inc, "sow", "script")) == ["System.hpp"]
+    emit(inc, classes, ["Root"], {"Root": 3}, {}, statics={"Math": [dict(f, name="Math::GetPlayer", **{"class": "Math"})]})
+    assert os.listdir(os.path.join(inc, "sow", "script")) == ["Math.hpp"]
+    with open(os.path.join(inc, "sow", "sow.hpp"), encoding="utf-8") as fh:
+        assert '#include "sow/script/Math.hpp"' in fh.read()
+
+
+def test_the_builds_agree_on_the_static_functions():
+    """The build comparison (sdkgen compare) holds the free functions to agree too: by name,
+    signature and status, never by address."""
+    from sdkgen.arguments import compare_arguments
+
+    def cat(status, at):
+        return {"arguments": {"bindings": [], "globals": [], "functions": {"functions": [], "statics": [
+            {"name": "System::GetPlayer", "function": at, "ret": "BaseClass*", "params": [], "status": status}]}}}
+    assert compare_arguments(cat("proven", "0x10"), cat("proven", "0x20"))["functions_agree"]
+    assert not compare_arguments(cat("proven", "0x10"), cat("unproven", "0x10"))["functions_agree"]
+    # a method on one build, a free function on the other: no agreement
+    method = cat("proven", "0x10")
+    fs = method["arguments"]["functions"]
+    fs["functions"], fs["statics"] = fs["statics"], []
+    assert not compare_arguments(method, cat("proven", "0x10"))["functions_agree"]
+
+
+def test_a_static_function_has_an_address_id():
+    """Item 2.1's IDs take the free functions too, by name: System::GetPlayer."""
+    from sdkgen.addresses import method_ids
+    assert method_ids({"functions": [], "statics": [{"name": "System::GetPlayer", "function": "0x10",
+                                                     "evidence": ["System:GetPlayer"]}]}) == \
+        {"System::GetPlayer": ("0x10", ("System:GetPlayer",))}
+
+
+def test_a_static_function_is_declared_in_its_script_namespace():
+    """Roadmap 3.10: sow/script/<class>.hpp declares each proven free function as a call through the
+    running build's address of it, in sow::script::<class>; an unproven one, or one not every build
+    has, is listed only."""
+    from sdkgen.emit_cpp import script_header
+    at = [("Steam", "0x2f9f90"), ("Gog", "0x123")]
+    player = {"name": "System::GetPlayer", "class": "System", "method": "GetPlayer", "function": "0x2f9f90",
+              "ret": "BaseClass*", "params": [], "status": "proven", "evidence": ["System:GetPlayer"], "at": at,
+              "everywhere": True}
+    rand = dict(player, name="System::GetRandomInt", method="GetRandomInt", ret="int32",
+                params=[("int32", "nArg1"), ("int32", "nArg2")], evidence=["Math:GetRandomInt"])
+    mode = dict(player, name="System::SetMode", method="SetMode", ret=None, status="unproven", params=[("int32", "nMode")])
+    alarm = dict(player, name="System::DisableAlarm", method="DisableAlarm", ret=None, status="result",
+                 params=[("void*", "pAlarm")])
+    text = script_header("System", [player, rand, mode, alarm])
+    # a return type not proven: declared void, the marker before every specifier (standard C++)
+    assert "SOW_UNPROVEN_RESULT inline void DisableAlarm(void* pAlarm) {" in text
+    assert "namespace sow {\nclass BaseClass;\n}" in text and "namespace sow::script::System {" in text
+    body = text[text.index("inline sow::BaseClass* GetPlayer() {"):text.index("inline int32 GetRandomInt")]
+    assert [x.strip() for x in body.splitlines() if x.strip()][1:] == [
+        "void* at = sow::Address(sow::ids::System::GetPlayer);", "if (at == nullptr) {",
+        "sow::detail::Unavailable(sow::ids::System::GetPlayer);", "}",
+        "return reinterpret_cast<sow::BaseClass* (*)()>(at)();", "}", "// Lua Math:GetRandomInt; Steam 0x2f9f90, Gog 0x123"]
+    assert "return reinterpret_cast<int32 (*)(int32, int32)>(at)(nArg1, nArg2);" in text
+    assert "//   void SetMode(int32 nMode); (unproven)" in text and "inline void SetMode" not in text
+
+
 def test_what_names_no_function():
     two = row("Obj", "Both", calls=[TAG, ("0x20", "self", [])], args={2: "flows"})
     away = row("Obj", "Away", calls=[("0x10", "self", [])], args={2: "condition"})
@@ -329,6 +616,47 @@ def test_the_data_names_and_types_the_functions():
     assert by["steam"]["NPC::ClearFollow"]["params"] == [["bool", "bArg1"]]       # the handler's own flag
 
 
+def test_the_data_names_the_free_functions():
+    """arguments.json's free functions (roadmap 3.10), measured 2026-12-18: 23 on both builds, alike
+    in name, signature, status and handler: 7 proven whole, 8 with proven parameters, 8 unproven.
+    211 refusals, each with why, account for the other 214 of the 237 static handlers besides
+    Create and Serialize: 47 call their function on an object a global leads to (a method of its
+    class: step 2), 8 shaped as a method, 48 call no engine function, 8 another too, and 3
+    functions are reached by two script functions each. Steam and GOG refuse the same, at their
+    own addresses. Where a function is unproven its reason names the registers its code reads,
+    which may differ: Faction::ForceRepickBundles's reads rdx on Steam and r9, rdx, xmm1-3 on GOG,
+    whose code calls a variadic logger once more with two arguments (both unproven alike)."""
+    steam, gog = _data_functions("steam-1.21"), _data_functions("gog-1.21")
+    for got in (steam, gog):
+        st = collections.Counter(f["status"] for f in got["statics"])
+        assert (len(got["statics"]), st["proven"], st["result"], st["unproven"], len(got["statics_refused"])) == \
+            (23, 7, 8, 8, 211)
+        why = [w.split(": ", 1)[1] for w in got["statics_refused"]]
+        assert (sum(1 for w in why if w.endswith("a method of that object's class, not a free function")),
+                sum(1 for w in why if "position 1 may be a method's this" in w),
+                sum(1 for w in why if w == "it calls no engine function"),
+                sum(1 for w in why if w.startswith("it also calls ")),
+                sum(1 for w in why if "script functions name it" in w)) == (47, 8, 48, 8, 3)
+
+    def neutral(got):
+        return [(f["name"], f["ret"], [tuple(p) for p in f["params"]], f["status"], f["evidence"],
+                 [re.sub(r"its code reads .*?, which", "its code reads, which", w) for w in f["reasons"]])
+                for f in got["statics"]]
+    assert neutral(steam) == neutral(gog)
+    # an entry may begin with the function's address, which orders it on each build its own way
+    assert sorted(re.sub(r"0x[0-9a-f]+", "", w) for w in steam["statics_refused"]) == \
+        sorted(re.sub(r"0x[0-9a-f]+", "", w) for w in gog["statics_refused"])
+    assert [f["name"] for f in steam["statics"] if f["status"] == "proven"] == [
+        "CombatManager::DoesAttackUseCategory", "Engine::GetActivePlayer", "Faction::IsEventOnEventList",
+        "Faction::IsTraitOnTraitList", "Math::GetRandomFloat", "Math::GetRandomInt", "System::GetPlayer"]
+    by = {b: {f["name"]: f for f in got["statics"]} for b, got in (("steam", steam), ("gog", gog))}
+    assert by["steam"]["System::GetPlayer"]["function"] == "0x2f9f90"
+    assert by["steam"]["System::GetPlayer"]["function"] != by["gog"]["System::GetPlayer"]["function"]
+    assert [by[b]["Faction::ForceRepickBundles"]["reasons"] for b in ("steam", "gog")] == [
+        ["its code reads rdx, which its call site may set and the walk does not follow"],
+        ["its code reads r9, rdx, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"]]
+
+
 # -- against the Steam exe ---------------------------------------------------------------------
 def test_functions_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
     """GameBase:HasScriptTag (Nightswitch's reading, 2026-12-17): the handler casts self, fetches
@@ -353,7 +681,8 @@ def test_functions_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
         "proofs": ["parameter 1 (rdx, the constant 0): its code uses it as bool"], "evidence": [names[1]]}, {
         "name": "GameBase::HasScriptTag", "class": "GameBase", "method": "HasScriptTag", "function": "0x50035c",
         "ret": "bool", "params": [("const char*", "pszScriptTag")], "status": "proven", "reasons": [],
-        "ret_proof": "its use by the Lua method", "proofs": [], "evidence": [names[0]]}], "refused": []}
+        "ret_proof": "its use by the Lua method", "proofs": [], "evidence": [names[0]]}], "refused": [],
+        "statics": [], "statics_refused": []}                  # two methods' handlers: no static one
 
 
 def test_unused_results_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
@@ -413,6 +742,45 @@ def test_returned_paths_of_the_steam_exe(steam_flow, steam_table, steam_vtables)
     # 0x19B7190 stores its bool, behind a null check of the member, at [[this + 0x26A8] + 0x4A6]
     assert [(f["name"], f.get("stored")) for f in got["functions"] if f.get("stored")] == [
         ("CCharacter::SetCanGainMenaceXP", {"2": {"offsets": ["0x26a8", "0x4a6"], "kind": "i8"}})]
+
+
+def test_static_functions_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
+    """Roadmap 3.10 (measured 2026-12-18). System:GetPlayer's handler calls 0x2F9F90 (the Lua state
+    left in rcx, which the function does not read) and pushes its result through 0x4FD368, besides
+    keeping the Lua stack: BaseClass* System::GetPlayer(), proven. Math:GetRandomInt hands its two
+    integers to 0x164918 in ecx and edx; the function hands r8 and r9 on unwritten to an import,
+    and the handler leaves neither written: int32 GetRandomInt(int32, int32), proven. Math:
+    GetRandomFloat hands 0x114A314 the float its last fetch leaves in xmm0 and a copy of the other
+    in xmm1: float GetRandomFloat(float, float), proven (a fetch's value is as wide as the register
+    it returns in, all of xmm0). QuestSystem:MarkQuestComplete hands 0x103EF50 the record a search
+    finds by its ID: unproven (argument 2 has no C type, a search's result standing for it, and the
+    call site leaves rdx and r9 written, which the function reads). Faction:SetAreaPlayerOwned calls 0x1B5ECA8 on the
+    object at [global 0x26FFAA8] + 0x6C68, and Faction:SetAllCurrentWorldAreasPlayerOwned calls it
+    so with its bool for each entry of a list 0x1A03E88 fills and 0x169CC0 frees: a method of that
+    object's class. Faction:AddFactionSimEventPicker hands its picker to 0x1C1B200 called on what
+    0x18DE04 returns: it also calls 0x18DE04. None of the three names a free function."""
+    from conftest import argflow_classes
+    from sdkgen.arguments import read_functions
+    names = ["System:GetPlayer", "Math:GetRandomInt", "Math:GetRandomFloat", "QuestSystem:MarkQuestComplete",
+             "Faction:SetAllCurrentWorldAreasPlayerOwned", "Faction:SetAreaPlayerOwned",
+             "Faction:AddFactionSimEventPicker"]
+    got = read_functions(steam_flow.af, [steam_flow.by[n] for n in names], [steam_flow.flow(n) for n in names],
+                         argflow_classes(steam_table, steam_vtables), steam_flow.side)
+    assert [(f["name"], f["function"], f["ret"], f["params"], f["status"]) for f in got["statics"]] == [
+        ("Math::GetRandomFloat", "0x114a314", "float", [("float", "fArg1"), ("float", "fArg2")], "proven"),
+        ("Math::GetRandomInt", "0x164918", "int32", [("int32", "nArg1"), ("int32", "nArg2")], "proven"),
+        ("QuestSystem::MarkQuestComplete", "0x103ef50", None,
+         [("uint64", "nArg1"), ("uint64", "nArg2"), ("uint64", "nArg3")], "unproven"),
+        ("System::GetPlayer", "0x2f9f90", "BaseClass*", [], "proven")]
+    (quest,) = [f for f in got["statics"] if f["method"] == "MarkQuestComplete"]
+    assert quest["reasons"] == ["argument 2 has no C type", "the call also passes a value (field) in r9, which its "
+                                "code reads", "the call also passes a value (topv) in rdx, which its code reads",
+                                "the parameters it is passed leave a position out"]
+    method = "it calls 0x1b5eca8 on an object the global 0x26ffaa8 leads to: a method of that object's class, " \
+             "not a free function"
+    assert got["statics_refused"] == [
+        "Faction:AddFactionSimEventPicker: it also calls 0x18de04",
+        f"Faction:SetAllCurrentWorldAreasPlayerOwned: {method}", f"Faction:SetAreaPlayerOwned: {method}"]
 
 
 def _starts_in_data(build, table):

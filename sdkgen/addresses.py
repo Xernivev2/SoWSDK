@@ -20,7 +20,7 @@ field points at the class's own name.
 
 from __future__ import annotations
 
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Set, Tuple
 
 from .functions import starts_function
 
@@ -42,8 +42,25 @@ def class_ids(classes: List[Dict]) -> Dict[str, str]:
 
 
 def method_ids(functions: Optional[Dict]) -> Dict[str, Tuple[str, Tuple[str, ...]]]:
-    """`Class::Method` -> (RVA, the Lua handlers that name it) for item 1.7's functions."""
-    return {f["name"]: (f["function"], tuple(f["evidence"])) for f in (functions or {}).get("functions", [])}
+    """`Class::Method` -> (RVA, the Lua handlers that name it) for item 1.7's functions and the free
+    functions static script functions name (item 3.10: `System::GetPlayer`)."""
+    functions = functions or {}
+    return {f["name"]: (f["function"], tuple(f["evidence"]))
+            for f in functions.get("functions", []) + functions.get("statics", [])}
+
+
+def free_functions(cat: Dict) -> Set[str]:
+    """The IDs of the free functions static script functions name (item 3.10): `System::GetPlayer`
+    is spelled as a method's ID is, so the counts tell them apart by this list."""
+    return {f["name"] for f in (((cat.get("arguments") or {}).get("functions") or {}).get("statics") or [])}
+
+
+def id_kinds(ids, free: Set[str]) -> Dict[str, int]:
+    """How many of `ids` are of each kind: a class's (ClassDef:, Ctor:, Dtor:, VTable:), a method's
+    and a free function's."""
+    return {k: sum(1 for i in ids if i.startswith(k + ":")) for k in KINDS} \
+        | {"methods": sum(1 for i in ids if "::" in i and i not in free),
+           "free functions": sum(1 for i in ids if i in free)}
 
 
 def address_ids(cat: Dict) -> Dict[str, str]:
@@ -55,10 +72,12 @@ def address_ids(cat: Dict) -> Dict[str, str]:
 
 def pair_ids(a: Dict, b: Dict) -> Dict:
     """The IDs both builds derive alike, and those only one does: a class's IDs by name, a method's
-    by name and the handlers that name it (a name the builds give from other handlers is no pair)."""
+    by name and the handlers that name it (a name the builds give from other handlers is no pair,
+    nor one that is a method on one build and a free function on the other)."""
     ia, ib = address_ids(a), address_ids(b)
     ma = method_ids((a.get("arguments") or {}).get("functions"))
     mb = method_ids((b.get("arguments") or {}).get("functions"))
+    fa, fb = free_functions(a), free_functions(b)
     both, only_a, only_b, unlike = [], [], [], []
     for i in sorted(set(ia) | set(ib)):
         if i not in ib:
@@ -67,11 +86,12 @@ def pair_ids(a: Dict, b: Dict) -> Dict:
             only_b.append(i)
         elif i in ma and ma[i][1] != mb.get(i, (None, None))[1]:
             unlike.append(i)                            # named from other handlers on each build
+        elif (i in fa) != (i in fb):
+            unlike.append(i)                            # a method on one build, a free function on the other
         else:
             both.append(i)
     return {"both": len(both), "only_a": only_a, "only_b": only_b, "unlike": unlike,
-            "kinds": {k: sum(1 for i in both if i.startswith(k + ":")) for k in KINDS}
-            | {"methods": sum(1 for i in both if "::" in i)}}
+            "kinds": id_kinds(both, fa | fb)}
 
 
 def agrees(r: Dict) -> bool:
@@ -84,17 +104,14 @@ def agrees(r: Dict) -> bool:
 def addresses_json(cat: Dict, generator: str) -> Dict:
     """data/<build>/addresses.json: the build (its exe's identity) and its IDs' RVAs, by kind."""
     ids = address_ids(cat)
-    return {"generator": generator, "build": cat["build"],
-            "counts": {k: sum(1 for i in ids if i.startswith(k + ":")) for k in KINDS}
-            | {"methods": sum(1 for i in ids if "::" in i)},
-            "ids": ids}
+    return {"generator": generator, "build": cat["build"], "counts": id_kinds(ids, free_functions(cat)), "ids": ids}
 
 
 def compare_lines(r: Dict, a: str, b: str) -> List[str]:
     """The cross-build report's rows on the IDs (roadmap 2.1)."""
     k = r["kinds"]
     return [f"| Address IDs both builds derive alike (roadmap 2.1) | {r['both']}: "
-            + ", ".join(f"{n} {k[n]}" for n in (*KINDS, "methods")) + " |",
+            + ", ".join(f"{n} {k[n]}" for n in (*KINDS, "methods", "free functions")) + " |",
             f"| IDs only {a} derives | {len(r['only_a'])} {', '.join(r['only_a'][:8])} |",
             f"| IDs only {b} derives | {len(r['only_b'])} {', '.join(r['only_b'][:8])} |",
             f"| Method IDs the builds name from other handlers | {len(r['unlike'])} {', '.join(r['unlike'][:8])} |"]

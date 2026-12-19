@@ -1060,8 +1060,8 @@ class ArgFlow(Values, Callees, Slots):
                             result = ("rax", SELF)
                             res.self_arg = x
                         else:
-                            ct, fam = self.value_of(t)
-                            result = (fam, ("arg", x, ct, (), 8, ()))
+                            ct, fam = self.value_of(t)       # as wide as the register it returns in
+                            result = (fam, ("arg", x, ct, (), 16 if fam == "xmm0" else 8, ()))
                             res.fetch.setdefault(x, (f"{t:#x}", kd, ct))
                 handled = True
             elif kd == "shared" or (eff is not None and len(eff) == 1 and eff[0] < 0 and kd not in ("push", "raises")):
@@ -1199,8 +1199,10 @@ class ArgFlow(Values, Callees, Slots):
                                   "rcx": "self" if st.get("rcx") == SELF else "L" if st.get("rcx") == L_STATE else None,
                                   "params": p})
                 # what else the call may pass: a call through a table (roadmap 1.5), a direct call
-                # on self (roadmap 1.7: a non-virtual method)
-                if target[0] == "slot" or (target[0] == "call" and st.get("rcx") == SELF):
+                # on self (roadmap 1.7: a non-virtual method) or in a static handler's own code
+                # (roadmap 3.10: a free function)
+                if target[0] == "slot" or (target[0] == "call" and (st.get("rcx") == SELF
+                                                                    or (depth == 0 and not b.self_class))):
                     res.flows[-1]["live"] = self.live_at(insn, st, p)
             # what a call computes from one argument carries it: a direct call's result, and one
             # through a table (an inlined fetch asks the userdata's object for the game object)

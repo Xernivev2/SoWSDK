@@ -39989,6 +39989,706 @@
    "WorldNote:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused",
    "WorldPerspectivePuzzle:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused",
    "WorldPuzzleDoor:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused"
+  ],
+  "statics": [
+   {
+    "name": "CombatManager::DoesAttackUseCategory",
+    "class": "CombatManager",
+    "method": "DoesAttackUseCategory",
+    "function": "0x27745c",
+    "ret": "bool",
+    "params": [
+     [
+      "void*",
+      "pArg1"
+     ],
+     [
+      "void*",
+      "pArg2"
+     ]
+    ],
+    "status": "proven",
+    "reasons": [],
+    "ret_proof": "its use by the Lua method",
+    "proofs": [],
+    "evidence": [
+     "CombatManager:DoesAttackUseCategory"
+    ]
+   },
+   {
+    "name": "DifficultyMgr::SetScriptDifficultyRange",
+    "class": "DifficultyMgr",
+    "method": "SetScriptDifficultyRange",
+    "function": "0x1d86fd8",
+    "ret": null,
+    "params": [
+     [
+      "void*",
+      "pScriptDifficultyRange"
+     ]
+    ],
+    "status": "result",
+    "reasons": [
+     "nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "DifficultyMgr:SetScriptDifficultyRange"
+    ]
+   },
+   {
+    "name": "Engine::GetActivePlayer",
+    "class": "Engine",
+    "method": "GetActivePlayer",
+    "function": "0x360950",
+    "ret": "BaseClass*",
+    "params": [],
+    "status": "proven",
+    "reasons": [],
+    "ret_proof": "its use by the Lua method",
+    "proofs": [],
+    "evidence": [
+     "Engine:GetActivePlayer"
+    ]
+   },
+   {
+    "name": "Faction::ForceRemoveAllSimEvents",
+    "class": "Faction",
+    "method": "ForceRemoveAllSimEvents",
+    "function": "0x1d86c00",
+    "ret": null,
+    "params": [
+     [
+      "void*",
+      "pArg1"
+     ]
+    ],
+    "status": "result",
+    "reasons": [
+     "nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "Faction:ForceRemoveAllSimEvents"
+    ]
+   },
+   {
+    "name": "Faction::ForceRepickBundles",
+    "class": "Faction",
+    "method": "ForceRepickBundles",
+    "function": "0x103ed80",
+    "ret": null,
+    "params": [],
+    "status": "unproven",
+    "reasons": [
+     "its code reads rdx, which its call site may set and the walk does not follow"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "Faction:ForceRepickBundles"
+    ]
+   },
+   {
+    "name": "Faction::IsEventOnEventList",
+    "class": "Faction",
+    "method": "IsEventOnEventList",
+    "function": "0x723ddc",
+    "ret": "bool",
+    "params": [
+     [
+      "void*",
+      "pArg1"
+     ],
+     [
+      "void*",
+      "pArg2"
+     ]
+    ],
+    "status": "proven",
+    "reasons": [],
+    "ret_proof": "its use by the Lua method",
+    "proofs": [],
+    "evidence": [
+     "Faction:IsEventOnEventList"
+    ]
+   },
+   {
+    "name": "Faction::IsTraitOnTraitList",
+    "class": "Faction",
+    "method": "IsTraitOnTraitList",
+    "function": "0x4b3788",
+    "ret": "bool",
+    "params": [
+     [
+      "void*",
+      "pArg1"
+     ],
+     [
+      "void*",
+      "pArg2"
+     ]
+    ],
+    "status": "proven",
+    "reasons": [],
+    "ret_proof": "its use by the Lua method",
+    "proofs": [],
+    "evidence": [
+     "Faction:IsTraitOnTraitList"
+    ]
+   },
+   {
+    "name": "FortAssaultMgr::DeactivateJobGroup",
+    "class": "FortAssaultMgr",
+    "method": "DeactivateJobGroup",
+    "function": "0x11721e8",
+    "ret": null,
+    "params": [
+     [
+      "void*",
+      "pArg1"
+     ],
+     [
+      "void*",
+      "pArg2"
+     ]
+    ],
+    "status": "result",
+    "reasons": [
+     "nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "FortAssaultMgr:DeactivateJobGroup"
+    ]
+   },
+   {
+    "name": "Math::GetRandomFloat",
+    "class": "Math",
+    "method": "GetRandomFloat",
+    "function": "0x114a314",
+    "ret": "float",
+    "params": [
+     [
+      "float",
+      "fArg1"
+     ],
+     [
+      "float",
+      "fArg2"
+     ]
+    ],
+    "status": "proven",
+    "reasons": [],
+    "ret_proof": "its use by the Lua method",
+    "proofs": [],
+    "evidence": [
+     "Math:GetRandomFloat"
+    ]
+   },
+   {
+    "name": "Math::GetRandomInt",
+    "class": "Math",
+    "method": "GetRandomInt",
+    "function": "0x164918",
+    "ret": "int32",
+    "params": [
+     [
+      "int32",
+      "nArg1"
+     ],
+     [
+      "int32",
+      "nArg2"
+     ]
+    ],
+    "status": "proven",
+    "reasons": [],
+    "ret_proof": "its use by the Lua method",
+    "proofs": [],
+    "evidence": [
+     "Math:GetRandomInt"
+    ]
+   },
+   {
+    "name": "QuestSystem::MarkQuestComplete",
+    "class": "QuestSystem",
+    "method": "MarkQuestComplete",
+    "function": "0x103ef50",
+    "ret": null,
+    "params": [
+     [
+      "uint64",
+      "nArg1"
+     ],
+     [
+      "uint64",
+      "nArg2"
+     ],
+     [
+      "uint64",
+      "nArg3"
+     ]
+    ],
+    "status": "unproven",
+    "reasons": [
+     "argument 2 has no C type",
+     "the call also passes a value (field) in r9, which its code reads",
+     "the call also passes a value (topv) in rdx, which its code reads",
+     "the parameters it is passed leave a position out"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "QuestSystem:MarkQuestComplete"
+    ]
+   },
+   {
+    "name": "System::ActivatePerspectivePuzzle",
+    "class": "System",
+    "method": "ActivatePerspectivePuzzle",
+    "function": "0x1d86b40",
+    "ret": null,
+    "params": [
+     [
+      "void*",
+      "pArg1"
+     ]
+    ],
+    "status": "result",
+    "reasons": [
+     "nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:ActivatePerspectivePuzzle"
+    ]
+   },
+   {
+    "name": "System::AdvanceTimeOfDay",
+    "class": "System",
+    "method": "AdvanceTimeOfDay",
+    "function": "0x1787d08",
+    "ret": null,
+    "params": [],
+    "status": "result",
+    "reasons": [
+     "nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:AdvanceTimeOfDay"
+    ]
+   },
+   {
+    "name": "System::ClearUIHUDCapturePointWidget",
+    "class": "System",
+    "method": "ClearUIHUDCapturePointWidget",
+    "function": "0x7e0f38",
+    "ret": null,
+    "params": [],
+    "status": "result",
+    "reasons": [
+     "nothing uses its result, and its code may return one; none of its 2 call sites in the exe reads it"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:ClearUIHUDCapturePointWidget"
+    ]
+   },
+   {
+    "name": "System::DisableAlarm",
+    "class": "System",
+    "method": "DisableAlarm",
+    "function": "0x1aa08a0",
+    "ret": null,
+    "params": [
+     [
+      "void*",
+      "pAlarm"
+     ]
+    ],
+    "status": "result",
+    "reasons": [
+     "nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:DisableAlarm"
+    ]
+   },
+   {
+    "name": "System::DisplayTrialModeUpsell",
+    "class": "System",
+    "method": "DisplayTrialModeUpsell",
+    "function": "0xca3e80",
+    "ret": null,
+    "params": [],
+    "status": "unproven",
+    "reasons": [
+     "its code reads 557, 558, 559, 560, r8, r9, rdx, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:DisplayTrialModeUpsell"
+    ]
+   },
+   {
+    "name": "System::ElevateAlarmLevel",
+    "class": "System",
+    "method": "ElevateAlarmLevel",
+    "function": "0x1aa0974",
+    "ret": null,
+    "params": [
+     [
+      "void*",
+      "pArg1"
+     ]
+    ],
+    "status": "result",
+    "reasons": [
+     "nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:ElevateAlarmLevel"
+    ]
+   },
+   {
+    "name": "System::GetPlayer",
+    "class": "System",
+    "method": "GetPlayer",
+    "function": "0x2f9f90",
+    "ret": "BaseClass*",
+    "params": [],
+    "status": "proven",
+    "reasons": [],
+    "ret_proof": "its use by the Lua method",
+    "proofs": [],
+    "evidence": [
+     "System:GetPlayer"
+    ]
+   },
+   {
+    "name": "System::OpenHierarchyMenuCommand",
+    "class": "System",
+    "method": "OpenHierarchyMenuCommand",
+    "function": "0x1d86cb0",
+    "ret": null,
+    "params": [],
+    "status": "unproven",
+    "reasons": [
+     "its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:OpenHierarchyMenuCommand"
+    ]
+   },
+   {
+    "name": "System::OpenHierarchyMenuInterrogation",
+    "class": "System",
+    "method": "OpenHierarchyMenuInterrogation",
+    "function": "0x1d86d50",
+    "ret": null,
+    "params": [],
+    "status": "unproven",
+    "reasons": [
+     "its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:OpenHierarchyMenuInterrogation"
+    ]
+   },
+   {
+    "name": "System::OpenHierarchyMenuNormal",
+    "class": "System",
+    "method": "OpenHierarchyMenuNormal",
+    "function": "0x1d86df8",
+    "ret": null,
+    "params": [],
+    "status": "unproven",
+    "reasons": [
+     "its code reads r9, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:OpenHierarchyMenuNormal"
+    ]
+   },
+   {
+    "name": "System::OpenHierarchyMenuReplay",
+    "class": "System",
+    "method": "OpenHierarchyMenuReplay",
+    "function": "0x1d86e80",
+    "ret": null,
+    "params": [],
+    "status": "unproven",
+    "reasons": [
+     "its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:OpenHierarchyMenuReplay"
+    ]
+   },
+   {
+    "name": "System::SetAlarmLevel",
+    "class": "System",
+    "method": "SetAlarmLevel",
+    "function": "0x1aa0a80",
+    "ret": null,
+    "params": [
+     [
+      "void*",
+      "pArg1"
+     ],
+     [
+      "void*",
+      "pArg2"
+     ],
+     [
+      "uint32",
+      "nArg3"
+     ]
+    ],
+    "status": "unproven",
+    "reasons": [
+     "the call also passes the constant 0 in r8, which its code reads"
+    ],
+    "ret_proof": null,
+    "proofs": [],
+    "evidence": [
+     "System:SetAlarmLevel"
+    ]
+   }
+  ],
+  "statics_refused": [
+   "0x1d86bcc: 2 script functions name it (System::ChangeForecast, System::ChangeWeather)",
+   "0x1d86f28: 2 script functions name it (System::DebugScreenFade, System::ScreenFadeForAll)",
+   "0x626c98: 2 script functions name it (System::SlowMoStart, System::SlowMoStop)",
+   "AISpawnManager::RemoveAllAmbientAI: its code reads xmm0, which no Lua argument fills: position 1 may be a method's this or a parameter the walk does not follow",
+   "AISpawnManager:AddScenarioOverrideRecord: it calls 0xf39810 on an object the global 0x26ffbe8 leads to: a method of that object's class, not a free function",
+   "AISpawnManager:AddScenarioOverrideRecordPersistent: it calls 0xf39810 on an object the global 0x26ffbe8 leads to: a method of that object's class, not a free function",
+   "AISpawnManager:CalcNumFactionMembersForHijackRecord: it pushes a value it makes of a Lua argument itself",
+   "AISpawnManager:Debug_ResetScenarioMgr: it calls no engine function",
+   "AISpawnManager:Disable: it calls no engine function",
+   "AISpawnManager:Enable: it calls no engine function",
+   "AISpawnManager:ForceAISpawnerSet: it calls 2 functions with its arguments or for its results",
+   "AISpawnManager:ForceAISpots: it calls 0x713ed0 on an object the global 0x26ffbe8 leads to: a method of that object's class, not a free function",
+   "AISpawnManager:RemoveScenarioOverrideRecord: it calls 0x5ef37c on an object the global 0x26ffbe8 leads to: a method of that object's class, not a free function",
+   "AISystem:RemoveBodyStimuli: it calls 0x190f1c, 0x19b68d4, none given a Lua argument or pushed",
+   "CCharacter:AttachCombatProp: it calls through a table",
+   "CCharacter:DetachCombatProp: it calls through a table",
+   "CCharacter:PreventFactionMemberDeath: it calls through a table",
+   "CCharacter:TriggerBehaviorStateDispatchEvents: it stores a Lua argument in memory and calls through a table",
+   "CPlayerObj:OnNPCReleasedFromCage: it calls through a table",
+   "CPlayerObj:Script_OnExitThermalVent: it calls through a table",
+   "CombatTrapPlacement:RemoveTrapInstance: it calls through a table",
+   "DOGMgr:SetDOGsToState: it calls 0x19fd584 on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function",
+   "DOGMgr:SetDOGsToStateList: it calls 2 functions with its arguments or for its results",
+   "DOGMgr:SetVisGroupVisible: it calls 0x19fd5e0 on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function",
+   "DifficultyMgr:ClearLockedAITemplates: it calls no engine function",
+   "DifficultyMgr:GetSpawnLimit: it pushes a value it makes of a Lua argument itself",
+   "DifficultyMgr:LockAITemplate: it calls no engine function",
+   "DifficultyMgr:UnlockAITemplate: it calls no engine function",
+   "Faction:AddFactionEventJobSourceAndOther: it calls 0x1b5a47c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:AddFactionEventJobSourceAndOtherForFaction: it calls 0x1b5a47c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:AddFactionSimEventPicker: it also calls 0x18de04",
+   "Faction:ApplyAreaOwnershipTransform: it calls 0xf624e0 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:ApplyFortUpgradeTransform: it calls 4 functions with its arguments or for its results",
+   "Faction:AutoFillAssaultGroups: it calls 0x1b5a96c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:CanSpawnLocation: it pushes a value it makes of a Lua argument itself",
+   "Faction:ClearForcedBundleVolume: it calls no engine function",
+   "Faction:CreateAndProcessFactionEvent_Job: it calls 2 functions with its arguments or for its results",
+   "Faction:CreateEmergencyPlayerFollower: it calls 0x18de04, 0x1c1cb20, none given a Lua argument or pushed",
+   "Faction:CreateFactionMemberBuilder: it calls 0x1b5b824 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:DEBUG_ActivateSimEventSequence: it calls no engine function",
+   "Faction:DEBUG_AddFactionEvent: it calls no engine function",
+   "Faction:DEBUG_AddFactionEventJobOther: it calls no engine function",
+   "Faction:DEBUG_AddFactionEventJobSourceAndOther: it calls no engine function",
+   "Faction:DEBUG_AddFactionEventPos: it calls no engine function",
+   "Faction:DEBUG_AddFactionEventSubjectAndOtherRowCol: it calls no engine function",
+   "Faction:DEBUG_AddZonePower: it calls no engine function",
+   "Faction:DEBUG_ApplyFortUpgradeTransform: it calls no engine function",
+   "Faction:DEBUG_ClearBundlePredicates: it calls 0x18de04, 0x191830, 0x4b1410, none given a Lua argument or pushed",
+   "Faction:DEBUG_GetFactionBundleCountX: no result of it is pushed",
+   "Faction:DEBUG_GetFactionBundleCountY: it calls 2 functions with its arguments or for its results",
+   "Faction:DEBUG_GetFactionTarget: it calls no engine function",
+   "Faction:DEBUG_GrantFortUpgrade: it calls 0x1b5ba1c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:DEBUG_LoadFactionBundle: it calls 0x1c3d3fc on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:DEBUG_PassBundlePredicate: it calls 0x1b5b974 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:DEBUG_ResetAllMonuments: it calls no engine function",
+   "Faction:DEBUG_ResetAllMonumentsForFaction: it calls no engine function",
+   "Faction:DEBUG_ResetFaction: it calls no engine function",
+   "Faction:DEBUG_ResetFactionRole: it calls no engine function",
+   "Faction:DEBUG_ResetFactionTrait: it calls no engine function",
+   "Faction:DEBUG_SetFortToUpgradeGroup: it calls 0x1b5ba1c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:DEBUG_SetFortUpgrade: it calls 2 functions with its arguments or for its results",
+   "Faction:DEBUG_SetJobFillChance: it calls no engine function",
+   "Faction:DEBUG_SetJobGroupSize: it calls no engine function",
+   "Faction:DEBUG_SetLocationSimEvent: it calls no engine function",
+   "Faction:DEBUG_SetZoneOwnership: it calls no engine function",
+   "Faction:DoJobsOverlap: it pushes a value it makes of a Lua argument itself",
+   "Faction:FlipAllSpies: it calls 0x18de04, 0x1c1e818, none given a Lua argument or pushed",
+   "Faction:ForceInsideBundleVolume: it stores a Lua argument in a global",
+   "Faction:ForceOutsideAllBundleVolumes: it calls no engine function",
+   "Faction:GenerateSimEventForOverlord: it calls 2 functions with its arguments or for its results",
+   "Faction:GetAreaPlayerOwned: it pushes a value it makes of a Lua argument itself",
+   "Faction:GetFactionPlayerOwned: it pushes a value it makes of a Lua argument itself",
+   "Faction:GetMonumentIsAlive: it pushes a value it makes of a Lua argument itself",
+   "Faction:GetOutpostCount_PlayerFollowerOrEmpty: it pushes a value it makes of a Lua argument itself",
+   "Faction:GetOverlordTribe: it calls 0x1e4bd8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:GetPlayerFollowerCount: it calls 0x1b5c7b8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:GetPlayerFollowerCountWithFilter: it pushes a value it makes of a Lua argument itself",
+   "Faction:HasFactionMemberAtPosition: it calls 0x16e128 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:HasFortUpgrade: it pushes a value it makes of a Lua argument itself",
+   "Faction:HasFortUpgradeEquipped: it pushes a value it makes of a Lua argument itself",
+   "Faction:IsOverlordTribeOnList: it pushes a value it makes of a Lua argument itself",
+   "Faction:IsPlayerFollower: it calls 0x16e128 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:RemoveFortUpgradeList: it also calls 0x1150460, 0x1b5e448",
+   "Faction:SetAllCurrentWorldAreasPlayerOwned: it calls 0x1b5eca8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:SetAreaPlayerOwned: it calls 0x1b5eca8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:SetMonumentIsAlive: it calls 0x1c5fdf4 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:TriggerAmbush: it calls 0x6ddcb8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "Faction:VacateLocationList: it calls 0xf6c4d0 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "FireManager:ExtinguishAllFire: it calls no engine function",
+   "FireManager:StartAllFiresOnScreen: it stores a Lua argument in a global",
+   "FortAssaultMgr::DisableTagGroup: its Lua arguments begin at position 2: position 1 may be a method's this or a parameter the walk does not follow",
+   "FortAssaultMgr::GetJobGroupActive: its Lua arguments begin at position 2: position 1 may be a method's this or a parameter the walk does not follow",
+   "FortAssaultMgr:ActivateJobGroup: it calls 3 functions with its arguments or for its results",
+   "FortAssaultMgr:ChangeComposition: it calls 0x1a9f088 on an object the global 0x26ffc08 leads to: a method of that object's class, not a free function",
+   "FortAssaultMgr:GetCurrentStage: it calls no engine function",
+   "FortAssaultMgr:GetEnabled: it calls no engine function",
+   "FortAssaultMgr:GetJobGroupGangMembers: it calls 2 functions with its arguments or for its results",
+   "FortAssaultMgr:GetPlayerSide: it calls no engine function",
+   "FortAssaultMgr:InstantiateTagGroup: it pushes a value it makes of a Lua argument itself",
+   "FortAssaultMgr:PublishDemoOrc: it calls no engine function",
+   "FortAssaultMgr:SelectAllNPCsMatchingFilter: it also calls 0x115f358",
+   "FortAssaultMgr:SetStage: it calls 0x74c1d8 on an object the global 0x26ffc08 leads to: a method of that object's class, not a free function",
+   "FortAssaultMgr:TelemetryMarkAsWon: it calls no engine function",
+   "MapMarkerUtilities:ClearNavMarkerObject: it calls 2 functions with its arguments or for its results",
+   "Math:Ceiling: it pushes a value it makes of a Lua argument itself",
+   "Math:Floor: it pushes a value it makes of a Lua argument itself",
+   "Math:Modulus: it calls no engine function",
+   "Math:Round: it pushes a value it makes of a Lua argument itself",
+   "NPC:DEBUG_AnimateRecoil: it calls through a table",
+   "NPC:QueuePresentation: it stores a Lua argument in memory and calls through a table",
+   "ParticleSurface:Cast: it calls through a table",
+   "QuestSystem::GetActiveQuest: its code reads rcx, which no Lua argument fills: position 1 may be a method's this or a parameter the walk does not follow",
+   "QuestSystem:ActivateQuest: it calls 2 functions with its arguments or for its results",
+   "QuestSystem:ClearFailObject: it calls 2 functions with its arguments or for its results",
+   "QuestSystem:DEBUG_CompleteQuest: it calls no engine function",
+   "QuestSystem:DisplayObjective: it calls 2 functions with its arguments or for its results",
+   "QuestSystem:FailObjective: it calls 2 functions with its arguments or for its results",
+   "QuestSystem:FailQuest: it calls 2 functions with its arguments or for its results",
+   "QuestSystem:GetActiveOrActivatingQuest: it calls 2 functions with its arguments or for its results",
+   "QuestSystem:GetIsActive: it pushes a value it makes of a Lua argument itself",
+   "QuestSystem:GetIsComplete: it pushes a value it makes of a Lua argument itself",
+   "QuestSystem:GetObjectiveComplete: it calls 2 functions with its arguments or for its results",
+   "QuestSystem:GetObjectiveFailed: it calls 2 functions with its arguments or for its results",
+   "QuestSystem:IncrementObjective: it calls 2 functions with its arguments or for its results",
+   "QuestSystem:IsAnyCheckpointSet: it calls no engine function",
+   "ScriptAudioManager:AddConversation: it calls 0x7b096c on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function",
+   "ScriptAudioManager:AddConversationSoundObject: it calls 2 functions with its arguments or for its results",
+   "ScriptAudioManager:KillConversation: it calls 3 functions with its arguments or for its results",
+   "ScriptAudioManager:PauseConversation: it calls 3 functions with its arguments or for its results",
+   "ScriptAudioManager:ResumeConversation: it calls 3 functions with its arguments or for its results",
+   "System::AddCharacterTypeInventoryItem: its Lua arguments begin at position 2: position 1 may be a method's this or a parameter the walk does not follow",
+   "System::BenchmarkBegin: its code reads rcx, which no Lua argument fills: position 1 may be a method's this or a parameter the walk does not follow",
+   "System::RemoveCharacterTypeInventoryItem: its Lua arguments begin at position 2: position 1 may be a method's this or a parameter the walk does not follow",
+   "System::RemoveDeadBodies: its code reads xmm0, which no Lua argument fills: position 1 may be a method's this or a parameter the walk does not follow",
+   "System:ActivateRemoteScript: it pushes a value it makes of a Lua argument itself",
+   "System:AddGlobalFXContext: it also calls 0x432078",
+   "System:AdvanceDemoSequence: it calls through a table",
+   "System:ApplyFactionTransform: it calls 3 functions with its arguments or for its results",
+   "System:BenchmarkEnd: it calls 0x17c3014, 0x8c4370, none given a Lua argument or pushed",
+   "System:CacheLoadWorldVideo: it calls 2 functions with its arguments or for its results",
+   "System:ChangeWeatherPattern: it stores a Lua argument in a global",
+   "System:ClearCharacterTypeInventoryItems: it calls 4 functions with its arguments or for its results",
+   "System:ClearCurrentTarget: it calls 0x17a8c5c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "System:ClearCustomGPSPath: it calls 0x182e414, 0x182e80c, none given a Lua argument or pushed",
+   "System:ClearCustomHuntLoop: it calls 0x17e686c on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function",
+   "System:ClearRetreatCount: it calls 0x1ad4dc8, 0x405ea4, none given a Lua argument or pushed",
+   "System:CreateAndProcessFactionEvent: it calls 2 functions with its arguments or for its results",
+   "System:DEBUG_AssignFactionTargetToLocation: it calls no engine function",
+   "System:DEBUG_GetInfoTarget: it calls no engine function",
+   "System:DEBUG_GetNPC: it calls through a table",
+   "System:DEBUG_SetAllFactionMemberLevel: it calls no engine function",
+   "System:DEBUG_SimulateFramerateHitch: it calls no engine function",
+   "System:DemoPerformInterrogation: it calls 0x1b5e044 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "System:DestroyBadAI: it calls 0x1154630, 0x19b3c54, none given a Lua argument or pushed",
+   "System:DisableAlarmWaves: it calls 0x120000, 0x1a9b274, none given a Lua argument or pushed",
+   "System:EnableAlarm: it calls 0x11fd20 on an object the global 0x26ffbf0 leads to: a method of that object's class, not a free function",
+   "System:EnableAlarmWaves: it calls no engine function",
+   "System:EnableCombatWidget: it calls 0x188bfa4, 0x437a9c, none given a Lua argument or pushed",
+   "System:EnableFireObstacles: it calls through a table",
+   "System:EnableLevelUpWidget: it calls 0x188bfa4, 0x437a9c, none given a Lua argument or pushed",
+   "System:EndOfDemo: it calls no engine function",
+   "System:EnterFortAssaultCompleteFlow: it calls 0x11551e4, 0x17bdcd4, none given a Lua argument or pushed",
+   "System:EnterQuestCompleteMenu: it calls 0x17bdcd4 on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function",
+   "System:FactionSimEventGenerate: it calls 0x18de04, 0x597a9c, none given a Lua argument or pushed",
+   "System:ForceAISpawnWithName: it calls no engine function",
+   "System:GetAlarmLevel: it calls 2 functions with its arguments or for its results",
+   "System:GetFaction: it calls no engine function",
+   "System:GetHierarchyTutorialViewed: it also calls 0x30c46c, 0x30f414",
+   "System:GetObjectsWithTag: it also calls 0x115f358",
+   "System:GetRegion: it calls no engine function",
+   "System:GetSpawnableFactionMemberLocation: it calls 2 functions with its arguments or for its results",
+   "System:GiveRandomFactionIntel: it calls 0x1b2c814, 0x1b5cd64, 0x30b254, 0x31cc08, none given a Lua argument or pushed",
+   "System:HasRandomIntelToGive: it calls 0x712a34 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "System:HierarchyResetPreSetMemberData: it calls 2 functions with its arguments or for its results",
+   "System:HierarchyUnlockPreSetMemberData: it calls 0x1b5cec0 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "System:HierarchyUnlockPreSetMemberDataTutorial: it calls 0x1b5cec0 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "System:IsAnyFullScreenVideoPlaying: it calls 0x381cdc on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function",
+   "System:IsDayTime: it calls 0x43ce3c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "System:IsNPCBundleListLoaded: it pushes a value it makes of a Lua argument itself",
+   "System:IsRetreatingEnabled: it calls no engine function",
+   "System:IsTrialMode: it calls qword ptr [rdx + 0x550], none given a Lua argument or pushed",
+   "System:LoadDefaultNPCBundleList: it calls 0xe9f300 on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function",
+   "System:LoadOverrideNPCBundleList: it calls 0xe9f330 on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function",
+   "System:LoadWorld: it calls 0x1780824 on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function",
+   "System:LoadWorldCustom: it calls 0x1780824 on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function",
+   "System:OnGameCompleted: it calls 0x30c46c, 0x679074, none given a Lua argument or pushed",
+   "System:OverrideAlarmWaveTimer: it calls 0x11fd20 on an object the global 0x26ffbf0 leads to: a method of that object's class, not a free function",
+   "System:QuitGame: it calls 0x1e6b58, qword ptr [rax + 0x130], none given a Lua argument or pushed",
+   "System:RecalcFactionSpawnConditions: it calls no engine function",
+   "System:RemoveBadAI: it calls 0x1154630, 0x6c0690, none given a Lua argument or pushed",
+   "System:RemoveGlobalFXContext: it also calls 0x43509c",
+   "System:ResetHierarchyTutorial: it also calls 0x30f414",
+   "System:ScreenFadeWaitForStreamingStamps: it calls 0xff0b4 on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function",
+   "System:SetAICount: it stores a Lua argument in a global",
+   "System:SetCanInterrogateAboutPresetFactionMember: it calls 2 functions with its arguments or for its results",
+   "System:SetCanSave: it calls no engine function",
+   "System:SetCustomHuntLoopObjects: it calls 3 functions with its arguments or for its results",
+   "System:SetEnabledAvians: it stores a Lua argument in a global",
+   "System:SetItemLocationRevealed: it calls 0x19c9afc on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "System:SetRegion: it calls 0x1b5ecdc on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function",
+   "System:SetRegionFaction: it calls no engine function",
+   "System:SetRetreatCount: it stores a Lua argument in a global",
+   "System:SetRetreatingEnabled: it stores a Lua argument in a global",
+   "System:ShowDebugMenu: it calls 0x188b120, 0x1890924, none given a Lua argument or pushed",
+   "System:ShowHUDFortDefenseWave: it calls 0x19186dc on an object the global 0x26ffb08 leads to: a method of that object's class, not a free function",
+   "System:WorldReset: it calls 0x178a4ac on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function",
+   "WBEventSystem:Add: it calls 2 functions with its arguments or for its results",
+   "WBEventSystem:ClearAll: it calls 2 functions with its arguments or for its results",
+   "WBEventSystem:Remove: it calls 2 functions with its arguments or for its results",
+   "WorldActiveTagMgr:GetGroup: it calls 0x115f358, 0x19ff350, none given a Lua argument or pushed",
+   "WorldActiveTagMgr:HasTag: it pushes a value it makes of a Lua argument itself"
   ]
  },
  "bindings": [
@@ -53676,6 +54376,26 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      }
      ]
     }
    ],
@@ -53738,6 +54458,26 @@
        ],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 1,
+       "value": {
+        "from": "constant",
+        "value": 1
+       }
       }
      ]
     }
@@ -53868,7 +54608,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b76be1",
@@ -54083,6 +54824,20 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 3,
+        "c_type": null,
+        "conv": [],
+        "through": []
+       }
+      }
      ]
     },
     {
@@ -54117,7 +54872,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -54170,7 +54926,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -54253,6 +55010,17 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
       }
      ]
     }
@@ -71884,7 +72652,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -73668,7 +74437,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -78504,7 +79274,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -86606,6 +87377,47 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "computed",
+        "of": [
+         {
+          "kind": "indirect",
+          "operand": "qword ptr [rax + 8]"
+         }
+        ]
+       }
+      },
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "field",
+         "owner": "arg1",
+         "offset": "0x3880"
+        },
+        "width": 1,
+        "conv": [
+         "zext"
+        ]
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "gp"
+       }
+      }
      ]
     }
    ],
@@ -86976,7 +87788,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0xf7b875",
@@ -86998,6 +87811,17 @@
        ],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
       }
      ]
     }
@@ -92553,7 +93377,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -94597,7 +95422,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -96000,7 +96826,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -96071,7 +96898,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1ba9807",
@@ -96091,6 +96919,23 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "call",
+         "function": "0x19fce58"
+        },
+        "register": "rax",
+        "width": 8,
+        "conv": []
+       }
       }
      ]
     }
@@ -96214,7 +97059,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -97670,7 +98516,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b89c56",
@@ -97828,7 +98675,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -101319,6 +102167,38 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x20]",
+       "position": 5,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 4,
+        "c_type": "void*",
+        "conv": [],
+        "through": []
+       }
+      },
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffaa8",
+         "offsets": [
+          "0x6c68",
+          "0x1b8"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      }
      ]
     }
    ],
@@ -101428,6 +102308,20 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x20]",
+       "position": 5,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 5,
+        "c_type": "void*",
+        "conv": [],
+        "through": []
+       }
+      }
      ]
     }
    ],
@@ -101491,7 +102385,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -101576,7 +102471,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -101647,7 +102543,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7578a",
@@ -101668,7 +102565,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b75792",
@@ -101691,7 +102589,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7579a",
@@ -101714,7 +102613,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -101838,6 +102738,17 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 1,
+       "value": {
+        "from": "constant",
+        "value": 1
+       }
       }
      ]
     },
@@ -102007,7 +102918,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7f3df",
@@ -102028,7 +102940,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7f3fb",
@@ -102075,7 +102988,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -102294,6 +103208,26 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
       }
      ]
     }
@@ -102846,6 +103780,20 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x68]",
+       "position": 14,
+       "width": 4,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": "int32",
+        "conv": [],
+        "through": []
+       }
+      }
      ]
     },
     {
@@ -102882,7 +103830,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -103059,7 +104008,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -103141,7 +104091,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -103268,7 +104219,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -103486,7 +104438,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -103549,6 +104502,35 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      },
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffaa8",
+         "offsets": [
+          "0x6c68",
+          "0x1b8"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      }
      ]
     },
     {
@@ -103569,6 +104551,26 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffaa8",
+         "offsets": [
+          "0x6c68",
+          "0x1b8"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
       }
      ]
     }
@@ -103840,7 +104842,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x4fde94",
@@ -103861,7 +104864,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x4fdeaf",
@@ -104123,7 +105127,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -104199,7 +105204,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b836e1",
@@ -104222,7 +105228,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -104307,7 +105314,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x695e38",
@@ -104435,7 +105443,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x7a2885",
@@ -104600,7 +105609,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b87fa4",
@@ -104728,6 +105738,42 @@
        ],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 8,
+       "value": {
+        "from": "computed",
+        "of": [
+         {
+          "kind": "global",
+          "global": "0x2701ad8",
+          "offsets": [
+           "0x28"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x2701ad8",
+         "offsets": [
+          "0x38"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
       }
      ]
     },
@@ -105086,6 +106132,50 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 8,
+       "value": {
+        "from": "computed",
+        "of": [
+         {
+          "kind": "global",
+          "global": "0x2701a98",
+          "offsets": [
+           "0x28"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x2701a98",
+         "offsets": [
+          "0x38"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      },
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "topv"
+       }
+      }
      ]
     },
     {
@@ -105324,7 +106414,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -105434,7 +106525,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x7d67cc",
@@ -105562,7 +106654,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x4ff250",
@@ -105709,7 +106802,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -105805,6 +106899,22 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "computed",
+        "of": [
+         {
+          "kind": "call",
+          "function": "0x1e4bd8"
+         }
+        ]
+       }
       }
      ]
     },
@@ -105996,7 +107106,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -106139,7 +107250,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -106236,7 +107348,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -106346,6 +107459,27 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "computed",
+        "of": [
+         {
+          "kind": "output",
+          "call": {
+           "kind": "call",
+           "function": "0x1a03e88"
+          },
+          "via": "rcx",
+          "offset": "0x0"
+         }
+        ]
+       }
       }
      ]
     }
@@ -106470,7 +107604,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -106552,7 +107687,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -106700,6 +107836,17 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      }
      ]
     }
    ],
@@ -106763,6 +107910,39 @@
        ],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": null,
+        "conv": [],
+        "through": [
+         "0x4092d4"
+        ]
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x2701a38",
+         "offsets": [
+          "0x38"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
       }
      ]
     }
@@ -109578,7 +110758,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7390a",
@@ -109598,6 +110779,22 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": null,
+        "conv": [],
+        "through": [
+         "0x18bdb0"
+        ]
+       }
       }
      ]
     },
@@ -109619,6 +110816,22 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": null,
+        "conv": [],
+        "through": [
+         "0x18bdb0"
+        ]
+       }
       }
      ]
     },
@@ -109654,7 +110867,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -109808,6 +111022,25 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffc08",
+         "offsets": [
+          "0x88"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      }
      ]
     }
    ],
@@ -109888,7 +111121,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -109960,7 +111194,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -110152,7 +111387,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -110257,6 +111493,24 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x40]",
+       "position": 9,
+       "width": 16,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "[rsp+0x50]",
+       "position": 11,
+       "width": 4,
+       "value": {
+        "from": "unknown"
+       }
+      }
      ]
     },
     {
@@ -110290,6 +111544,17 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "addr",
+        "frame": "-0x28"
+       }
       }
      ]
     }
@@ -110444,7 +111709,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x7b66dc",
@@ -110584,6 +111850,33 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x40]",
+       "position": 9,
+       "width": 16,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "[rsp+0x50]",
+       "position": 11,
+       "width": 4,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "addr",
+        "frame": "-0x28"
+       }
+      }
      ]
     }
    ],
@@ -110659,7 +111952,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -123780,7 +125074,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7c46c",
@@ -123803,7 +125098,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -124637,14 +125933,15 @@
        "arg": 2,
        "via": "xmm0",
        "c_type": "float",
-       "width": 8,
+       "width": 16,
        "conv": [],
        "through": [],
        "set": false,
        "read": true,
        "forwarded": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7b592",
@@ -124758,14 +126055,15 @@
        "arg": 2,
        "via": "xmm0",
        "c_type": "float",
-       "width": 8,
+       "width": 16,
        "conv": [],
        "through": [],
        "set": false,
        "read": true,
        "forwarded": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b8301b",
@@ -124884,7 +126182,7 @@
        "arg": 2,
        "via": "xmm0",
        "c_type": "float",
-       "width": 8,
+       "width": 16,
        "conv": [],
        "through": [],
        "set": false,
@@ -124901,7 +126199,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -125012,7 +126311,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -125162,13 +126462,14 @@
        "arg": 2,
        "via": "xmm0",
        "c_type": "float",
-       "width": 8,
+       "width": 16,
        "conv": [],
        "through": [],
        "set": false,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1ba3eb3",
@@ -132610,7 +133911,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -136988,6 +138290,17 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "image",
+        "at": "0x1fa9608"
+       }
+      }
      ]
     }
    ],
@@ -137343,6 +138656,47 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x20]",
+       "position": 5,
+       "width": 8,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "[rsp+0x28]",
+       "position": 6,
+       "width": 1,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 8,
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "call",
+         "function": "0x5647b4"
+        },
+        "register": "rax",
+        "width": 8,
+        "conv": []
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "unknown"
+       }
+      }
      ]
     }
    ],
@@ -137570,6 +138924,17 @@
        ],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "image",
+        "at": "0x1fa9608"
+       }
       }
      ]
     }
@@ -158141,7 +159506,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b73b18",
@@ -158164,7 +159530,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -158239,7 +159606,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7c0d8",
@@ -158262,7 +159630,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -158384,7 +159753,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b81cb2",
@@ -158429,7 +159799,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -158512,7 +159883,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b829dc",
@@ -158546,7 +159918,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -158621,7 +159994,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b82c2c",
@@ -158644,7 +160018,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -158906,7 +160281,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b86eda",
@@ -158928,6 +160304,17 @@
        ],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
       }
      ]
     },
@@ -159079,7 +160466,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b87064",
@@ -159102,7 +160490,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b87076",
@@ -159259,7 +160648,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b882c9",
@@ -159293,7 +160683,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -159429,7 +160820,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b884a6",
@@ -159462,6 +160854,17 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
       }
      ]
     }
@@ -159599,7 +161002,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b8ba48",
@@ -159633,7 +161037,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -159780,6 +161185,47 @@
        ],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": null,
+        "conv": [],
+        "through": [
+         "0x4092d4"
+        ]
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffee0",
+         "offsets": [
+          "0x38"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      },
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "topv"
+       }
       }
      ]
     }
@@ -164226,6 +165672,26 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      }
      ]
     }
    ],
@@ -164363,6 +165829,20 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 3,
+        "c_type": null,
+        "conv": [],
+        "through": []
+       }
+      }
      ]
     },
     {
@@ -164383,6 +165863,32 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "field",
+         "owner": "arg3",
+         "offset": "0x140"
+        },
+        "width": 4,
+        "conv": []
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": -1
+       }
       }
      ]
     }
@@ -164555,6 +166061,54 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x40]",
+       "position": 9,
+       "width": 4,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "[rsp+0xc0]",
+       "position": 25,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": "void*",
+        "conv": [],
+        "through": []
+       }
+      },
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffa98",
+         "offsets": [
+          "0xa28"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      }
      ]
     },
     {
@@ -164578,7 +166132,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b8d5af",
@@ -164602,7 +166157,8 @@
        "read": true,
        "forwarded": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -164785,6 +166341,54 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x40]",
+       "position": 9,
+       "width": 4,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "[rsp+0xc0]",
+       "position": 25,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": "void*",
+        "conv": [],
+        "through": []
+       }
+      },
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffa98",
+         "offsets": [
+          "0xa28"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      }
      ]
     },
     {
@@ -164808,7 +166412,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b8e517",
@@ -164832,7 +166437,8 @@
        "read": true,
        "forwarded": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -164918,6 +166524,54 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x40]",
+       "position": 9,
+       "width": 4,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "[rsp+0xc0]",
+       "position": 25,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": "void*",
+        "conv": [],
+        "through": []
+       }
+      },
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffa98",
+         "offsets": [
+          "0xa28"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      }
      ]
     },
     {
@@ -164941,7 +166595,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1ba3d33",
@@ -164965,7 +166620,8 @@
        "read": true,
        "forwarded": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -173078,7 +174734,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -173131,7 +174788,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x6056f6",
@@ -173275,7 +174933,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -173328,7 +174987,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -173523,7 +175183,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b75686",
@@ -173544,7 +175205,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b756b8",
@@ -173566,6 +175228,23 @@
        ],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "call",
+        "call": {
+         "kind": "call",
+         "function": "0x1156ac0"
+        },
+        "register": "rax",
+        "width": 8,
+        "conv": []
+       }
       }
      ]
     }
@@ -173763,7 +175442,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b769fe",
@@ -173800,7 +175480,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -173905,7 +175586,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -173958,7 +175640,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -174076,7 +175759,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7bc25",
@@ -174097,7 +175781,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7bc46",
@@ -174147,7 +175832,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b7bc4e",
@@ -174170,7 +175856,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -174552,6 +176239,26 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffaa8",
+         "offsets": [
+          "0x6c68",
+          "0x1b8"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      }
      ]
     },
     {
@@ -174572,6 +176279,26 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffaa8",
+         "offsets": [
+          "0x6c68",
+          "0x1b8"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
       }
      ]
     },
@@ -174620,7 +176347,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -174893,6 +176621,22 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": null,
+        "conv": [],
+        "through": [
+         "a global's object slot 0xd (0x2f9fb4)"
+        ]
+       }
+      }
      ]
     },
     {
@@ -174917,6 +176661,31 @@
        ],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": null,
+        "conv": [],
+        "through": [
+         "a global's object slot 0xd (0x2f9fb4)"
+        ]
+       }
+      },
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "image",
+        "at": "0x1da963c"
+       }
       }
      ]
     }
@@ -175142,7 +176911,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -175213,6 +176983,34 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x20]",
+       "position": 5,
+       "width": 8,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffaa8",
+         "offsets": [
+          "0x6c68",
+          "0x1b8"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
       }
      ]
     }
@@ -175361,7 +177159,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -175460,7 +177259,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -175514,6 +177314,20 @@
        "by_reference": true,
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x48]",
+       "position": 10,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": "void*",
+        "conv": [],
+        "through": []
+       }
       }
      ]
     }
@@ -175835,6 +177649,17 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 1,
+       "value": {
+        "from": "constant",
+        "value": 1
+       }
+      }
      ]
     }
    ],
@@ -176052,7 +177877,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b83b8d",
@@ -176075,7 +177901,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -176224,7 +178051,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -176360,6 +178188,24 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x40]",
+       "position": 9,
+       "width": 16,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "[rsp+0x50]",
+       "position": 11,
+       "width": 4,
+       "value": {
+        "from": "unknown"
+       }
       }
      ]
     }
@@ -176558,7 +178404,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b89df0",
@@ -176581,7 +178428,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -176919,7 +178767,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b8b6f5",
@@ -176953,7 +178802,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -177095,6 +178945,16 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x28]",
+       "position": 6,
+       "width": 1,
+       "value": {
+        "from": "unknown"
+       }
+      }
      ]
     }
    ],
@@ -177214,6 +179074,16 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x28]",
+       "position": 6,
+       "width": 1,
+       "value": {
+        "from": "unknown"
+       }
       }
      ]
     }
@@ -177434,7 +179304,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1b8ce50",
@@ -177745,6 +179616,17 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 1
+       }
+      }
      ]
     }
    ],
@@ -177805,6 +179687,17 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
       }
      ]
     }
@@ -177888,7 +179781,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -178134,6 +180028,20 @@
        "by_reference": true,
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x48]",
+       "position": 10,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": "void*",
+        "conv": [],
+        "through": []
+       }
       }
      ]
     }
@@ -178383,7 +180291,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -178459,7 +180368,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -178538,6 +180448,25 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffa98",
+         "offsets": [
+          "0x888"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
       }
      ]
     }
@@ -178750,7 +180679,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -178836,7 +180766,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x1ba7d0b",
@@ -179004,6 +180935,17 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
+      }
      ]
     }
    ],
@@ -179065,6 +181007,26 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "field",
+        "field": {
+         "kind": "global",
+         "global": "0x26ffaa8",
+         "offsets": [
+          "0x6c68",
+          "0x1b8"
+         ]
+        },
+        "width": 8,
+        "conv": []
+       }
+      }
      ]
     },
     {
@@ -179098,6 +181060,26 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 1,
+       "value": {
+        "from": "constant",
+        "value": 1
+       }
+      },
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 22
+       }
       }
      ]
     }
@@ -179310,6 +181292,20 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 3,
+        "c_type": null,
+        "conv": [],
+        "through": []
+       }
+      }
      ]
     },
     {
@@ -179330,6 +181326,20 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 8,
+       "value": {
+        "from": "argument",
+        "arg": 2,
+        "c_type": null,
+        "conv": [],
+        "through": []
+       }
       }
      ]
     },
@@ -179367,7 +181377,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -179494,7 +181505,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -179557,7 +181569,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -179921,6 +181934,17 @@
        "set": true,
        "read": true
       }
+     ],
+     "live": [
+      {
+       "via": "rdx",
+       "position": 2,
+       "width": 8,
+       "value": {
+        "from": "addr",
+        "frame": "-0x28"
+       }
+      }
      ]
     }
    ],
@@ -180006,7 +182030,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -180081,6 +182106,42 @@
        "through": [],
        "set": true,
        "read": true
+      }
+     ],
+     "live": [
+      {
+       "via": "[rsp+0x20]",
+       "position": 5,
+       "width": 1,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "[rsp+0x28]",
+       "position": 6,
+       "width": 1,
+       "value": {
+        "from": "unknown"
+       }
+      },
+      {
+       "via": "r8",
+       "position": 3,
+       "width": 1,
+       "value": {
+        "from": "constant",
+        "value": 1
+       }
+      },
+      {
+       "via": "r9",
+       "position": 4,
+       "width": 4,
+       "value": {
+        "from": "constant",
+        "value": 0
+       }
       }
      ]
     }
@@ -184294,7 +186355,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x5006a4",
@@ -184342,7 +186404,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -184510,7 +186573,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x7c6706",
@@ -184544,7 +186608,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [
@@ -184628,7 +186693,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     },
     {
      "site": "0x35630c",
@@ -184676,7 +186742,8 @@
        "set": true,
        "read": true
       }
-     ]
+     ],
+     "live": []
     }
    ],
    "moved": [

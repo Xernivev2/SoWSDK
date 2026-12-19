@@ -27,10 +27,10 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Globals the bindings read, resolved alike (status, slots, size, stores, record name) | yes |
 | Script classes' None, read alike (references, each metatable's types, reads typed) | yes |
 | Member pointers and inner objects of ClassDef classes (roadmap 3.4), and the one class each holds, alike | yes |
-| Non-virtual methods Lua reaches, named and typed alike (roadmap 1.7) | yes |
+| Non-virtual methods and free functions Lua reaches, named and typed alike (roadmap 1.7, 3.10) | yes |
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 56  |
-| Address IDs both builds derive alike (roadmap 2.1) | 2489: ClassDef 443, Ctor 433, Dtor 433, VTable 436, methods 744 |
+| Address IDs both builds derive alike (roadmap 2.1) | 2512: ClassDef 443, Ctor 433, Dtor 433, VTable 436, methods 744, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |
 | Method IDs the builds name from other handlers | 0  |

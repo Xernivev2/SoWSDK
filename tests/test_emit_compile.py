@@ -157,6 +157,53 @@ def test_a_proven_signature_compiles_clean(have_headers):
     assert ok, out[-3000:]
 
 
+def test_a_free_function_calls_cleanly(have_headers):
+    """Roadmap 3.10: a static Lua function's free function is declared in sow::script::<class> as a
+    call through the running build's address of it. System::GetPlayer and Math::GetRandomInt are
+    proven whole: calls need no suppression, warnings as errors."""
+    src = ('#include "sow/sow.hpp"\n'
+           "sow::BaseClass* f() { return sow::script::System::GetPlayer(); }\n"
+           "sow::int32 g() { return sow::script::Math::GetRandomInt(1, 6); }\n"
+           "int main() { return 0; }\n")
+    ok, out = compile_check(INCLUDE, src)
+    assert ok, out[-3000:]
+
+
+def test_a_free_function_with_an_unproven_result_warns(have_headers):
+    """System::DisableAlarm's parameters are proven, its return type not: declared void and marked,
+    a call warns (C4996), as a method's does."""
+    src = ('#include "sow/sow.hpp"\n'
+           "void f(void* p) { sow::script::System::DisableAlarm(p); }\n"
+           "int main() { return 0; }\n")
+    ok, out = compile_check(INCLUDE, src)
+    assert not ok and "C4996" in out and "return type not proven" in out
+
+
+def test_a_script_namespace_named_like_a_class_still_names_the_class(have_headers, tmp_path):
+    """Inside namespace sow::script::CPlayerObj a bare CPlayerObj is that namespace, not the class,
+    so a free function's class types are written sow::CPlayerObj*. A made-up header in a copy of
+    the headers compiles and calls; the same header with the bare name does not."""
+    from sdkgen.emit_cpp import script_header
+    inc = tmp_path / "include"
+    shutil.copytree(INCLUDE, inc)
+    f = {"name": "CPlayerObj::ActivateAchievement", "class": "CPlayerObj", "method": "ActivateAchievement",
+         "function": "0x10", "ret": "CPlayerObj*", "params": [("CPlayerObj*", "pOther")], "status": "proven",
+         "evidence": ["CPlayerObj:ActivateAchievement"], "at": [("steam-1.21", "0x10")], "everywhere": True}
+    text = script_header("CPlayerObj", [f])
+    assert "inline sow::CPlayerObj* ActivateAchievement(sow::CPlayerObj* pOther) {" in text
+    made = inc / "sow" / "script" / "Made.hpp"
+    made.parent.mkdir(exist_ok=True)
+    made.write_text(text, encoding="utf-8")
+    src = ('#include "sow/sow.hpp"\n#include "sow/script/Made.hpp"\n'
+           "sow::CPlayerObj* f(sow::CPlayerObj* p) { return sow::script::CPlayerObj::ActivateAchievement(p); }\n"
+           "int main() { return 0; }\n")
+    ok, out = compile_check(str(inc), src)
+    assert ok, out[-3000:]
+    made.write_text(text.replace("sow::CPlayerObj*", "CPlayerObj*"), encoding="utf-8")
+    ok, _out = compile_check(str(inc), src)
+    assert not ok
+
+
 def test_unknown_slot_warns_on_use(have_headers):
     """An Unk_ slot holds the later slots in place; calling one must not pass silently either,
     declared on the class (CCharacter's 0x3E) or overridden there (NPC's 0x9)."""

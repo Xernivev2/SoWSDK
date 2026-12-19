@@ -278,6 +278,250 @@ Handlers that name no function, and names refused (116):
 - WorldPerspectivePuzzle:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused
 - WorldPuzzleDoor:Cast: Lua argument 1 is the receiver (the class table a colon call passes), unused
 
+## Free functions static Lua functions name (23: 7 proven, 8 with proven parameters and an unproven return type, 8 unproven)
+
+Each the one engine function a static script function's handler calls with every Lua argument, its other calls only keeping the Lua stack; declared in `include/sow/script/<Class>.hpp` (roadmap 3.10).
+
+| Function | Lua | Address | Signature | Status | Why not proven |
+| --- | --- | --- | --- | --- | --- |
+| CombatManager::DoesAttackUseCategory | CombatManager:DoesAttackUseCategory | 0x27745c | `bool DoesAttackUseCategory(void* pArg1, void* pArg2)` | proven | - |
+| DifficultyMgr::SetScriptDifficultyRange | DifficultyMgr:SetScriptDifficultyRange | 0x1d86fd8 | `void SetScriptDifficultyRange(void* pScriptDifficultyRange)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| Engine::GetActivePlayer | Engine:GetActivePlayer | 0x360950 | `BaseClass* GetActivePlayer()` | proven | - |
+| Faction::ForceRemoveAllSimEvents | Faction:ForceRemoveAllSimEvents | 0x1d86c00 | `void ForceRemoveAllSimEvents(void* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| Faction::ForceRepickBundles | Faction:ForceRepickBundles | 0x103ed80 | `void ForceRepickBundles()` | unproven | its code reads rdx, which its call site may set and the walk does not follow |
+| Faction::IsEventOnEventList | Faction:IsEventOnEventList | 0x723ddc | `bool IsEventOnEventList(void* pArg1, void* pArg2)` | proven | - |
+| Faction::IsTraitOnTraitList | Faction:IsTraitOnTraitList | 0x4b3788 | `bool IsTraitOnTraitList(void* pArg1, void* pArg2)` | proven | - |
+| FortAssaultMgr::DeactivateJobGroup | FortAssaultMgr:DeactivateJobGroup | 0x11721e8 | `void DeactivateJobGroup(void* pArg1, void* pArg2)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| Math::GetRandomFloat | Math:GetRandomFloat | 0x114a314 | `float GetRandomFloat(float fArg1, float fArg2)` | proven | - |
+| Math::GetRandomInt | Math:GetRandomInt | 0x164918 | `int32 GetRandomInt(int32 nArg1, int32 nArg2)` | proven | - |
+| QuestSystem::MarkQuestComplete | QuestSystem:MarkQuestComplete | 0x103ef50 | `void MarkQuestComplete(uint64 nArg1, uint64 nArg2, uint64 nArg3)` | unproven | argument 2 has no C type; the call also passes a value (field) in r9, which its code reads; the call also passes a value (topv) in rdx, which its code reads; the parameters it is passed leave a position out |
+| System::ActivatePerspectivePuzzle | System:ActivatePerspectivePuzzle | 0x1d86b40 | `void ActivatePerspectivePuzzle(void* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| System::AdvanceTimeOfDay | System:AdvanceTimeOfDay | 0x1787d08 | `void AdvanceTimeOfDay()` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| System::ClearUIHUDCapturePointWidget | System:ClearUIHUDCapturePointWidget | 0x7e0f38 | `void ClearUIHUDCapturePointWidget()` | result | nothing uses its result, and its code may return one; none of its 2 call sites in the exe reads it |
+| System::DisableAlarm | System:DisableAlarm | 0x1aa08a0 | `void DisableAlarm(void* pAlarm)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| System::DisplayTrialModeUpsell | System:DisplayTrialModeUpsell | 0xca3e80 | `void DisplayTrialModeUpsell()` | unproven | its code reads 557, 558, 559, 560, r8, r9, rdx, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
+| System::ElevateAlarmLevel | System:ElevateAlarmLevel | 0x1aa0974 | `void ElevateAlarmLevel(void* pArg1)` | result | nothing uses its result, and its code may return one; none of its 1 call sites in the exe reads it |
+| System::GetPlayer | System:GetPlayer | 0x2f9f90 | `BaseClass* GetPlayer()` | proven | - |
+| System::OpenHierarchyMenuCommand | System:OpenHierarchyMenuCommand | 0x1d86cb0 | `void OpenHierarchyMenuCommand()` | unproven | its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
+| System::OpenHierarchyMenuInterrogation | System:OpenHierarchyMenuInterrogation | 0x1d86d50 | `void OpenHierarchyMenuInterrogation()` | unproven | its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
+| System::OpenHierarchyMenuNormal | System:OpenHierarchyMenuNormal | 0x1d86df8 | `void OpenHierarchyMenuNormal()` | unproven | its code reads r9, xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
+| System::OpenHierarchyMenuReplay | System:OpenHierarchyMenuReplay | 0x1d86e80 | `void OpenHierarchyMenuReplay()` | unproven | its code reads xmm1, xmm2, xmm3, which its call site may set and the walk does not follow |
+| System::SetAlarmLevel | System:SetAlarmLevel | 0x1aa0a80 | `void SetAlarmLevel(void* pArg1, void* pArg2, uint32 nArg3)` | unproven | the call also passes the constant 0 in r8, which its code reads |
+
+Static handlers that name no free function, and names refused (211):
+
+- 0x1d86bcc: 2 script functions name it (System::ChangeForecast, System::ChangeWeather)
+- 0x1d86f28: 2 script functions name it (System::DebugScreenFade, System::ScreenFadeForAll)
+- 0x626c98: 2 script functions name it (System::SlowMoStart, System::SlowMoStop)
+- AISpawnManager::RemoveAllAmbientAI: its code reads xmm0, which no Lua argument fills: position 1 may be a method's this or a parameter the walk does not follow
+- AISpawnManager:AddScenarioOverrideRecord: it calls 0xf39810 on an object the global 0x26ffbe8 leads to: a method of that object's class, not a free function
+- AISpawnManager:AddScenarioOverrideRecordPersistent: it calls 0xf39810 on an object the global 0x26ffbe8 leads to: a method of that object's class, not a free function
+- AISpawnManager:CalcNumFactionMembersForHijackRecord: it pushes a value it makes of a Lua argument itself
+- AISpawnManager:Debug_ResetScenarioMgr: it calls no engine function
+- AISpawnManager:Disable: it calls no engine function
+- AISpawnManager:Enable: it calls no engine function
+- AISpawnManager:ForceAISpawnerSet: it calls 2 functions with its arguments or for its results
+- AISpawnManager:ForceAISpots: it calls 0x713ed0 on an object the global 0x26ffbe8 leads to: a method of that object's class, not a free function
+- AISpawnManager:RemoveScenarioOverrideRecord: it calls 0x5ef37c on an object the global 0x26ffbe8 leads to: a method of that object's class, not a free function
+- AISystem:RemoveBodyStimuli: it calls 0x190f1c, 0x19b68d4, none given a Lua argument or pushed
+- CCharacter:AttachCombatProp: it calls through a table
+- CCharacter:DetachCombatProp: it calls through a table
+- CCharacter:PreventFactionMemberDeath: it calls through a table
+- CCharacter:TriggerBehaviorStateDispatchEvents: it stores a Lua argument in memory and calls through a table
+- CPlayerObj:OnNPCReleasedFromCage: it calls through a table
+- CPlayerObj:Script_OnExitThermalVent: it calls through a table
+- CombatTrapPlacement:RemoveTrapInstance: it calls through a table
+- DOGMgr:SetDOGsToState: it calls 0x19fd584 on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function
+- DOGMgr:SetDOGsToStateList: it calls 2 functions with its arguments or for its results
+- DOGMgr:SetVisGroupVisible: it calls 0x19fd5e0 on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function
+- DifficultyMgr:ClearLockedAITemplates: it calls no engine function
+- DifficultyMgr:GetSpawnLimit: it pushes a value it makes of a Lua argument itself
+- DifficultyMgr:LockAITemplate: it calls no engine function
+- DifficultyMgr:UnlockAITemplate: it calls no engine function
+- Faction:AddFactionEventJobSourceAndOther: it calls 0x1b5a47c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:AddFactionEventJobSourceAndOtherForFaction: it calls 0x1b5a47c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:AddFactionSimEventPicker: it also calls 0x18de04
+- Faction:ApplyAreaOwnershipTransform: it calls 0xf624e0 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:ApplyFortUpgradeTransform: it calls 4 functions with its arguments or for its results
+- Faction:AutoFillAssaultGroups: it calls 0x1b5a96c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:CanSpawnLocation: it pushes a value it makes of a Lua argument itself
+- Faction:ClearForcedBundleVolume: it calls no engine function
+- Faction:CreateAndProcessFactionEvent_Job: it calls 2 functions with its arguments or for its results
+- Faction:CreateEmergencyPlayerFollower: it calls 0x18de04, 0x1c1cb20, none given a Lua argument or pushed
+- Faction:CreateFactionMemberBuilder: it calls 0x1b5b824 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:DEBUG_ActivateSimEventSequence: it calls no engine function
+- Faction:DEBUG_AddFactionEvent: it calls no engine function
+- Faction:DEBUG_AddFactionEventJobOther: it calls no engine function
+- Faction:DEBUG_AddFactionEventJobSourceAndOther: it calls no engine function
+- Faction:DEBUG_AddFactionEventPos: it calls no engine function
+- Faction:DEBUG_AddFactionEventSubjectAndOtherRowCol: it calls no engine function
+- Faction:DEBUG_AddZonePower: it calls no engine function
+- Faction:DEBUG_ApplyFortUpgradeTransform: it calls no engine function
+- Faction:DEBUG_ClearBundlePredicates: it calls 0x18de04, 0x191830, 0x4b1410, none given a Lua argument or pushed
+- Faction:DEBUG_GetFactionBundleCountX: no result of it is pushed
+- Faction:DEBUG_GetFactionBundleCountY: it calls 2 functions with its arguments or for its results
+- Faction:DEBUG_GetFactionTarget: it calls no engine function
+- Faction:DEBUG_GrantFortUpgrade: it calls 0x1b5ba1c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:DEBUG_LoadFactionBundle: it calls 0x1c3d3fc on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:DEBUG_PassBundlePredicate: it calls 0x1b5b974 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:DEBUG_ResetAllMonuments: it calls no engine function
+- Faction:DEBUG_ResetAllMonumentsForFaction: it calls no engine function
+- Faction:DEBUG_ResetFaction: it calls no engine function
+- Faction:DEBUG_ResetFactionRole: it calls no engine function
+- Faction:DEBUG_ResetFactionTrait: it calls no engine function
+- Faction:DEBUG_SetFortToUpgradeGroup: it calls 0x1b5ba1c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:DEBUG_SetFortUpgrade: it calls 2 functions with its arguments or for its results
+- Faction:DEBUG_SetJobFillChance: it calls no engine function
+- Faction:DEBUG_SetJobGroupSize: it calls no engine function
+- Faction:DEBUG_SetLocationSimEvent: it calls no engine function
+- Faction:DEBUG_SetZoneOwnership: it calls no engine function
+- Faction:DoJobsOverlap: it pushes a value it makes of a Lua argument itself
+- Faction:FlipAllSpies: it calls 0x18de04, 0x1c1e818, none given a Lua argument or pushed
+- Faction:ForceInsideBundleVolume: it stores a Lua argument in a global
+- Faction:ForceOutsideAllBundleVolumes: it calls no engine function
+- Faction:GenerateSimEventForOverlord: it calls 2 functions with its arguments or for its results
+- Faction:GetAreaPlayerOwned: it pushes a value it makes of a Lua argument itself
+- Faction:GetFactionPlayerOwned: it pushes a value it makes of a Lua argument itself
+- Faction:GetMonumentIsAlive: it pushes a value it makes of a Lua argument itself
+- Faction:GetOutpostCount_PlayerFollowerOrEmpty: it pushes a value it makes of a Lua argument itself
+- Faction:GetOverlordTribe: it calls 0x1e4bd8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:GetPlayerFollowerCount: it calls 0x1b5c7b8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:GetPlayerFollowerCountWithFilter: it pushes a value it makes of a Lua argument itself
+- Faction:HasFactionMemberAtPosition: it calls 0x16e128 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:HasFortUpgrade: it pushes a value it makes of a Lua argument itself
+- Faction:HasFortUpgradeEquipped: it pushes a value it makes of a Lua argument itself
+- Faction:IsOverlordTribeOnList: it pushes a value it makes of a Lua argument itself
+- Faction:IsPlayerFollower: it calls 0x16e128 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:RemoveFortUpgradeList: it also calls 0x1150460, 0x1b5e448
+- Faction:SetAllCurrentWorldAreasPlayerOwned: it calls 0x1b5eca8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:SetAreaPlayerOwned: it calls 0x1b5eca8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:SetMonumentIsAlive: it calls 0x1c5fdf4 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:TriggerAmbush: it calls 0x6ddcb8 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- Faction:VacateLocationList: it calls 0xf6c4d0 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- FireManager:ExtinguishAllFire: it calls no engine function
+- FireManager:StartAllFiresOnScreen: it stores a Lua argument in a global
+- FortAssaultMgr::DisableTagGroup: its Lua arguments begin at position 2: position 1 may be a method's this or a parameter the walk does not follow
+- FortAssaultMgr::GetJobGroupActive: its Lua arguments begin at position 2: position 1 may be a method's this or a parameter the walk does not follow
+- FortAssaultMgr:ActivateJobGroup: it calls 3 functions with its arguments or for its results
+- FortAssaultMgr:ChangeComposition: it calls 0x1a9f088 on an object the global 0x26ffc08 leads to: a method of that object's class, not a free function
+- FortAssaultMgr:GetCurrentStage: it calls no engine function
+- FortAssaultMgr:GetEnabled: it calls no engine function
+- FortAssaultMgr:GetJobGroupGangMembers: it calls 2 functions with its arguments or for its results
+- FortAssaultMgr:GetPlayerSide: it calls no engine function
+- FortAssaultMgr:InstantiateTagGroup: it pushes a value it makes of a Lua argument itself
+- FortAssaultMgr:PublishDemoOrc: it calls no engine function
+- FortAssaultMgr:SelectAllNPCsMatchingFilter: it also calls 0x115f358
+- FortAssaultMgr:SetStage: it calls 0x74c1d8 on an object the global 0x26ffc08 leads to: a method of that object's class, not a free function
+- FortAssaultMgr:TelemetryMarkAsWon: it calls no engine function
+- MapMarkerUtilities:ClearNavMarkerObject: it calls 2 functions with its arguments or for its results
+- Math:Ceiling: it pushes a value it makes of a Lua argument itself
+- Math:Floor: it pushes a value it makes of a Lua argument itself
+- Math:Modulus: it calls no engine function
+- Math:Round: it pushes a value it makes of a Lua argument itself
+- NPC:DEBUG_AnimateRecoil: it calls through a table
+- NPC:QueuePresentation: it stores a Lua argument in memory and calls through a table
+- ParticleSurface:Cast: it calls through a table
+- QuestSystem::GetActiveQuest: its code reads rcx, which no Lua argument fills: position 1 may be a method's this or a parameter the walk does not follow
+- QuestSystem:ActivateQuest: it calls 2 functions with its arguments or for its results
+- QuestSystem:ClearFailObject: it calls 2 functions with its arguments or for its results
+- QuestSystem:DEBUG_CompleteQuest: it calls no engine function
+- QuestSystem:DisplayObjective: it calls 2 functions with its arguments or for its results
+- QuestSystem:FailObjective: it calls 2 functions with its arguments or for its results
+- QuestSystem:FailQuest: it calls 2 functions with its arguments or for its results
+- QuestSystem:GetActiveOrActivatingQuest: it calls 2 functions with its arguments or for its results
+- QuestSystem:GetIsActive: it pushes a value it makes of a Lua argument itself
+- QuestSystem:GetIsComplete: it pushes a value it makes of a Lua argument itself
+- QuestSystem:GetObjectiveComplete: it calls 2 functions with its arguments or for its results
+- QuestSystem:GetObjectiveFailed: it calls 2 functions with its arguments or for its results
+- QuestSystem:IncrementObjective: it calls 2 functions with its arguments or for its results
+- QuestSystem:IsAnyCheckpointSet: it calls no engine function
+- ScriptAudioManager:AddConversation: it calls 0x7b096c on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function
+- ScriptAudioManager:AddConversationSoundObject: it calls 2 functions with its arguments or for its results
+- ScriptAudioManager:KillConversation: it calls 3 functions with its arguments or for its results
+- ScriptAudioManager:PauseConversation: it calls 3 functions with its arguments or for its results
+- ScriptAudioManager:ResumeConversation: it calls 3 functions with its arguments or for its results
+- System::AddCharacterTypeInventoryItem: its Lua arguments begin at position 2: position 1 may be a method's this or a parameter the walk does not follow
+- System::BenchmarkBegin: its code reads rcx, which no Lua argument fills: position 1 may be a method's this or a parameter the walk does not follow
+- System::RemoveCharacterTypeInventoryItem: its Lua arguments begin at position 2: position 1 may be a method's this or a parameter the walk does not follow
+- System::RemoveDeadBodies: its code reads xmm0, which no Lua argument fills: position 1 may be a method's this or a parameter the walk does not follow
+- System:ActivateRemoteScript: it pushes a value it makes of a Lua argument itself
+- System:AddGlobalFXContext: it also calls 0x432078
+- System:AdvanceDemoSequence: it calls through a table
+- System:ApplyFactionTransform: it calls 3 functions with its arguments or for its results
+- System:BenchmarkEnd: it calls 0x17c3014, 0x8c4370, none given a Lua argument or pushed
+- System:CacheLoadWorldVideo: it calls 2 functions with its arguments or for its results
+- System:ChangeWeatherPattern: it stores a Lua argument in a global
+- System:ClearCharacterTypeInventoryItems: it calls 4 functions with its arguments or for its results
+- System:ClearCurrentTarget: it calls 0x17a8c5c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- System:ClearCustomGPSPath: it calls 0x182e414, 0x182e80c, none given a Lua argument or pushed
+- System:ClearCustomHuntLoop: it calls 0x17e686c on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function
+- System:ClearRetreatCount: it calls 0x1ad4dc8, 0x405ea4, none given a Lua argument or pushed
+- System:CreateAndProcessFactionEvent: it calls 2 functions with its arguments or for its results
+- System:DEBUG_AssignFactionTargetToLocation: it calls no engine function
+- System:DEBUG_GetInfoTarget: it calls no engine function
+- System:DEBUG_GetNPC: it calls through a table
+- System:DEBUG_SetAllFactionMemberLevel: it calls no engine function
+- System:DEBUG_SimulateFramerateHitch: it calls no engine function
+- System:DemoPerformInterrogation: it calls 0x1b5e044 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- System:DestroyBadAI: it calls 0x1154630, 0x19b3c54, none given a Lua argument or pushed
+- System:DisableAlarmWaves: it calls 0x120000, 0x1a9b274, none given a Lua argument or pushed
+- System:EnableAlarm: it calls 0x11fd20 on an object the global 0x26ffbf0 leads to: a method of that object's class, not a free function
+- System:EnableAlarmWaves: it calls no engine function
+- System:EnableCombatWidget: it calls 0x188bfa4, 0x437a9c, none given a Lua argument or pushed
+- System:EnableFireObstacles: it calls through a table
+- System:EnableLevelUpWidget: it calls 0x188bfa4, 0x437a9c, none given a Lua argument or pushed
+- System:EndOfDemo: it calls no engine function
+- System:EnterFortAssaultCompleteFlow: it calls 0x11551e4, 0x17bdcd4, none given a Lua argument or pushed
+- System:EnterQuestCompleteMenu: it calls 0x17bdcd4 on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function
+- System:FactionSimEventGenerate: it calls 0x18de04, 0x597a9c, none given a Lua argument or pushed
+- System:ForceAISpawnWithName: it calls no engine function
+- System:GetAlarmLevel: it calls 2 functions with its arguments or for its results
+- System:GetFaction: it calls no engine function
+- System:GetHierarchyTutorialViewed: it also calls 0x30c46c, 0x30f414
+- System:GetObjectsWithTag: it also calls 0x115f358
+- System:GetRegion: it calls no engine function
+- System:GetSpawnableFactionMemberLocation: it calls 2 functions with its arguments or for its results
+- System:GiveRandomFactionIntel: it calls 0x1b2c814, 0x1b5cd64, 0x30b254, 0x31cc08, none given a Lua argument or pushed
+- System:HasRandomIntelToGive: it calls 0x712a34 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- System:HierarchyResetPreSetMemberData: it calls 2 functions with its arguments or for its results
+- System:HierarchyUnlockPreSetMemberData: it calls 0x1b5cec0 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- System:HierarchyUnlockPreSetMemberDataTutorial: it calls 0x1b5cec0 on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- System:IsAnyFullScreenVideoPlaying: it calls 0x381cdc on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function
+- System:IsDayTime: it calls 0x43ce3c on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- System:IsNPCBundleListLoaded: it pushes a value it makes of a Lua argument itself
+- System:IsRetreatingEnabled: it calls no engine function
+- System:IsTrialMode: it calls qword ptr [rdx + 0x550], none given a Lua argument or pushed
+- System:LoadDefaultNPCBundleList: it calls 0xe9f300 on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function
+- System:LoadOverrideNPCBundleList: it calls 0xe9f330 on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function
+- System:LoadWorld: it calls 0x1780824 on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function
+- System:LoadWorldCustom: it calls 0x1780824 on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function
+- System:OnGameCompleted: it calls 0x30c46c, 0x679074, none given a Lua argument or pushed
+- System:OverrideAlarmWaveTimer: it calls 0x11fd20 on an object the global 0x26ffbf0 leads to: a method of that object's class, not a free function
+- System:QuitGame: it calls 0x1e6b58, qword ptr [rax + 0x130], none given a Lua argument or pushed
+- System:RecalcFactionSpawnConditions: it calls no engine function
+- System:RemoveBadAI: it calls 0x1154630, 0x6c0690, none given a Lua argument or pushed
+- System:RemoveGlobalFXContext: it also calls 0x43509c
+- System:ResetHierarchyTutorial: it also calls 0x30f414
+- System:ScreenFadeWaitForStreamingStamps: it calls 0xff0b4 on an object the global 0x26ffa98 leads to: a method of that object's class, not a free function
+- System:SetAICount: it stores a Lua argument in a global
+- System:SetCanInterrogateAboutPresetFactionMember: it calls 2 functions with its arguments or for its results
+- System:SetCanSave: it calls no engine function
+- System:SetCustomHuntLoopObjects: it calls 3 functions with its arguments or for its results
+- System:SetEnabledAvians: it stores a Lua argument in a global
+- System:SetItemLocationRevealed: it calls 0x19c9afc on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- System:SetRegion: it calls 0x1b5ecdc on an object the global 0x26ffaa8 leads to: a method of that object's class, not a free function
+- System:SetRegionFaction: it calls no engine function
+- System:SetRetreatCount: it stores a Lua argument in a global
+- System:SetRetreatingEnabled: it stores a Lua argument in a global
+- System:ShowDebugMenu: it calls 0x188b120, 0x1890924, none given a Lua argument or pushed
+- System:ShowHUDFortDefenseWave: it calls 0x19186dc on an object the global 0x26ffb08 leads to: a method of that object's class, not a free function
+- System:WorldReset: it calls 0x178a4ac on an object the global 0x26ffab0 leads to: a method of that object's class, not a free function
+- WBEventSystem:Add: it calls 2 functions with its arguments or for its results
+- WBEventSystem:ClearAll: it calls 2 functions with its arguments or for its results
+- WBEventSystem:Remove: it calls 2 functions with its arguments or for its results
+- WorldActiveTagMgr:GetGroup: it calls 0x115f358, 0x19ff350, none given a Lua argument or pushed
+- WorldActiveTagMgr:HasTag: it pushes a value it makes of a Lua argument itself
+
 ## Fields getters reach through a member (16)
 
 What the method each getter calls returns, read as loads from `this` (roadmap 3.6): the member's offset, then the field's in the object it points at. Each getter names its field in the member's view (below).

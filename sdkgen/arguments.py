@@ -30,6 +30,7 @@ from .registry import Registry, type_reads
 from . import returns
 from .argvalues import hex_or_text, target_json, through_json
 from .bindings import BindingReader
+from .flowgraph import MAX_BLOCKS
 from .callsites import HANDED_ON, CallSites
 from .derive import thin_virtuals
 from .hierarchy import view
@@ -65,7 +66,7 @@ def to_json(b, got: Dict, names: Optional[Dict[int, str]] = None, extra=None) ->
             q = _param(k, p)
             if q not in have:
                 have.append(q)
-        if "live" in f:                                 # a call through a table (1.5) or on self (1.7)
+        if "live" in f:                                 # a call through a table (1.5), on self (1.7), static (3.10)
             live = merged[key].setdefault("live", [])
             for x in f["live"]:
                 q = {"via": x["via"], "position": x["position"], "width": x["width"],
@@ -245,7 +246,35 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
 
     def stored(f: int, lua_regs: Dict[int, str]) -> Optional[Dict]:
         return stored_paths(sp, f, lua_regs)
-    return functions_json(rows, selfs, reads, own.of, uses, start, unused, path, stored)
+
+    # roadmap 3.10: what each static handler calls besides keeping the Lua stack
+    engine = {f"{b.cls}:{b.member}": engine_calls(af, b.handler) for b in raw_bindings if not b.self_class}
+    return functions_json(rows, selfs, reads, own.of, uses, start, unused, path, stored, engine)
+
+
+# what a Lua helper is classified as (luahelpers.classify); a function any handler calls with the
+# Lua state left in rcx is classified too, and one that never moves the stack is "unclassified"
+LUA_KINDS = ("fetch", "cast", "push", "stack", "shared", "raises")
+
+
+def lua_bookkeeping(af: ArgFlow, t: int) -> bool:
+    """A call that keeps the Lua stack or ends its path (roadmap 3.10): a Lua helper (luahelpers'
+    kinds), the guard frame's constructor or destructor (luastack; through a thunk too), the stack
+    cookie's check, or a call that does not return."""
+    j = af.through_thunks(t)
+    return af.kind(t) in LUA_KINDS or af.se.is_guard_ctor(j) or af.se.is_guard_dtor(j) \
+        or af.hr.cookie_check(j) or af.ends(t)
+
+
+def engine_calls(af: ArgFlow, handler: int) -> Optional[List[str]]:
+    """Every call a handler's own code makes that is no Lua bookkeeping (roadmap 3.10: what a
+    static script function does besides keeping the Lua stack): cold parts and tail calls
+    included, a call through a pointer by its operand. None where the walk would stop at its
+    limit of blocks before reading the whole handler."""
+    if sum(1 for _ in af.fg.reach(handler, af.fg.primary(handler))) >= MAX_BLOCKS:
+        return None
+    return sorted(c for c in af.fg.calls_from(handler, af.ends)
+                  if not (c.startswith("0x") and lua_bookkeeping(af, int(c, 16))))
 
 
 def stored_paths(sp: "StorePaths", f: int, lua_regs: Dict[int, str]) -> Optional[Dict[str, Dict]]:
@@ -487,9 +516,16 @@ def function_lines(fs: Optional[Dict]) -> List[str]:
     if not fs:
         return []
     st = collections.Counter(f["status"] for f in fs["functions"])
-    return [f"| Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | "
-            f"{len(fs['functions'])}: proven {st['proven']}, return type unproven {st['result']}, unproven "
-            f"{st['unproven']}; {len(fs['refused'])} handlers or names refused |"]
+    out = [f"| Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | "
+           f"{len(fs['functions'])}: proven {st['proven']}, return type unproven {st['result']}, unproven "
+           f"{st['unproven']}; {len(fs['refused'])} handlers or names refused |"]
+    if "statics" in fs:
+        ss = collections.Counter(f["status"] for f in fs["statics"])
+        out.append(f"| Free functions static Lua functions name, the one engine call each handler makes with every "
+                   f"argument (item 3.10) | {len(fs['statics'])}: proven {ss['proven']}, return type unproven "
+                   f"{ss['result']}, unproven {ss['unproven']}; {len(fs['statics_refused'])} handlers or names "
+                   f"refused |")
+    return out
 
 
 def registry_lines(r: Dict) -> List[str]:
@@ -649,12 +685,13 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
                          for r in m.get("built_in_place", [])], key=repr)
 
     def functions_of(x: Dict) -> Optional[List[Tuple]]:
-        """Each function named, by name, with its signature and status (no addresses)."""
+        """Each function named, by name, with its signature and status (no addresses): the methods
+        and the free functions static script functions name (roadmap 3.10)."""
         fs = x["arguments"].get("functions")
         if fs is None:
             return None
-        return sorted((f["name"], f["ret"] or "", tuple(t for t, _n in f["params"]), f["status"])
-                      for f in fs["functions"])
+        return sorted((f["name"], kind, f["ret"] or "", tuple(t for t, _n in f["params"]), f["status"])
+                      for kind, key in (("method", "functions"), ("free", "statics")) for f in fs.get(key, []))
 
     return {"bindings": len(both), "differ": differ,
             "functions_agree": functions_of(a) == functions_of(b),

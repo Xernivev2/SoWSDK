@@ -11,13 +11,16 @@ from sdkgen.addresses import address_ids, agrees, class_ids, pair_ids
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def cat(build, classes, functions=()):
-    """A catalog as data/ holds it: the classes, and item 1.7's functions (name, RVA, handlers)."""
+def cat(build, classes, functions=(), statics=()):
+    """A catalog as data/ holds it: the classes, item 1.7's functions and item 3.10's free functions
+    (name, RVA, handlers)."""
     return {"build": {"name": build},
             "classes": [{"name": n, "record_rva": r, "ctor_rva": c, "dtor_rva": d, "vtable": {"rva": t}}
                         for n, r, c, d, t in classes],
             "arguments": {"functions": {"functions": [{"name": n, "function": f, "evidence": list(e)}
-                                                      for n, f, e in functions]}}}
+                                                      for n, f, e in functions],
+                                        "statics": [{"name": n, "function": f, "evidence": list(e)}
+                                                    for n, f, e in statics]}}}
 
 
 NPC = ("NPC", "0x100", "0x200", "0x210", "0x300")
@@ -37,18 +40,24 @@ def test_the_ids_of_a_build():
 def test_two_builds_pair_by_id_never_by_address():
     """Every RVA differs between the builds, and every ID pairs; a method the builds name from other
     handlers is no pair, and an ID one build lacks is reported."""
+    player = [("System::GetPlayer", "0x600", ["System:GetPlayer"])]
     a = cat("steam", [NPC], [("NPC::GetFollowers", "0x400", ["NPC:GetFollowers"]),
-                             ("NPC::Track", "0x500", ["NPC:Track"])])
+                             ("NPC::Track", "0x500", ["NPC:Track"])], player)
     b = cat("gog", [("NPC", "0x1100", "0x1200", "0x1210", "0x1300")],
             [("NPC::GetFollowers", "0x1400", ["NPC:GetFollowers"]), ("NPC::Track", "0x1500", ["NPC:Follow"]),
-             ("NPC::Hide", "0x1600", ["NPC:Hide"])])
+             ("NPC::Hide", "0x1600", ["NPC:Hide"])], [("System::GetPlayer", "0x1700", ["System:GetPlayer"])])
     got = pair_ids(a, b)
-    assert (got["both"], got["only_a"], got["only_b"], got["unlike"]) == (5, [], ["NPC::Hide"], ["NPC::Track"])
-    assert got["kinds"] == {"ClassDef": 1, "Ctor": 1, "Dtor": 1, "VTable": 1, "methods": 1}
+    assert (got["both"], got["only_a"], got["only_b"], got["unlike"]) == (6, [], ["NPC::Hide"], ["NPC::Track"])
+    # a free function (item 3.10) is counted apart from the methods, though spelled as one's ID is
+    assert got["kinds"] == {"ClassDef": 1, "Ctor": 1, "Dtor": 1, "VTable": 1, "methods": 1, "free functions": 1}
     # a method named from other handlers disagrees; one only a build names does not; a class ID
     # only one build derives does (both read the same classes)
     assert not agrees(got) and agrees(dict(got, unlike=[]))
     assert not agrees(dict(got, unlike=[], only_a=["VTable:NPC"]))
+    # one name, from the same handler, a free function on one build and a method on the other
+    c = cat("gog", [("NPC", "0x1100", "0x1200", "0x1210", "0x1300")], player + [("NPC::GetFollowers", "0x1400",
+                                                                                 ["NPC:GetFollowers"])])
+    assert pair_ids(a, c)["unlike"] == ["System::GetPlayer"]
 
 
 def _data(build):
@@ -57,15 +66,17 @@ def _data(build):
 
 
 def test_the_data_ids():
-    """addresses.json, measured 2026-12-18: 2,489 IDs on each build, every one paired (443 records,
-    433 constructors and destructors, 436 tables, 744 methods); GameBase::HasScriptTag at 0x50035C
-    on Steam and 0x21F384 on GOG."""
+    """addresses.json, measured 2026-12-18: 2,512 IDs on each build, every one paired (443 records,
+    433 constructors and destructors, 436 tables, 744 methods, 23 free functions); GameBase::
+    HasScriptTag at 0x50035C on Steam and 0x21F384 on GOG, System::GetPlayer at 0x2F9F90 on Steam."""
     steam, gog = _data("steam-1.21"), _data("gog-1.21")
     for d in (steam, gog):
-        assert d["counts"] == {"ClassDef": 443, "Ctor": 433, "Dtor": 433, "VTable": 436, "methods": 744}
-        assert len(d["ids"]) == 2489
+        assert d["counts"] == {"ClassDef": 443, "Ctor": 433, "Dtor": 433, "VTable": 436, "methods": 744,
+                               "free functions": 23}
+        assert len(d["ids"]) == 2512
     assert set(steam["ids"]) == set(gog["ids"])
     assert (steam["ids"]["GameBase::HasScriptTag"], gog["ids"]["GameBase::HasScriptTag"]) == ("0x50035c", "0x21f384")
+    assert steam["ids"]["System::GetPlayer"] == "0x2f9f90"
     assert steam["build"]["pe_timestamp"] != gog["build"]["pe_timestamp"]        # each file names its exe
 
 

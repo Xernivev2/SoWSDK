@@ -119,6 +119,7 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Objects built in place inside ClassDef classes' objects (a table their methods store at this + offset) | 310: one table 95, two or more 215 |
 | Second tables of ClassDef classes (a table no code stores at [x + 0], at this + offset) | 57 places in 51 classes |
 | Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | 744: proven 211, return type unproven 526, unproven 7; 116 handlers or names refused |
+| Free functions static Lua functions name, the one engine call each handler makes with every argument (item 3.10) | 23: proven 7, return type unproven 8, unproven 8; 211 handlers or names refused |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1689 |
 | CONTROL: handlers whose modelled stack at a return is not results - arguments | 0 of 1572 (0 not determined; never returning: System:ForceAISpawnWithName) |
 | References to the text "None", by where it goes | escapes 165, lua 130 |
