@@ -41,8 +41,23 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_052();
     SOW_UNKNOWN_SLOT virtual void Unk_053();
 
-    uint8 _pad_0178[0xC8];
+    void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
+    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.
+    uint8 _pad_0180[0x20];
+    void* m_pTable01A0;                          // +0x1A0  derived  the table of an object built in place here
+    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.
+    uint8 _pad_01A8[0x20];
+    void* m_pTable01C8;                          // +0x1C8  derived  the table of an object built in place here
+    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.
+    uint8 _pad_01D0[0x38];
+    void* m_pTable0208;                          // +0x208  derived  the table of an object built in place here
+    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db09d8 (unnamed, 2 slots) here.
+    uint8 _pad_0210[0x30];
 };
 static_assert(sizeof(AINodeUsableAbstract) == 0x240, "AINodeUsableAbstract size");
+static_assert(offsetof(AINodeUsableAbstract, m_pTable0178) == 0x178, "AINodeUsableAbstract::m_pTable0178");
+static_assert(offsetof(AINodeUsableAbstract, m_pTable01A0) == 0x1A0, "AINodeUsableAbstract::m_pTable01A0");
+static_assert(offsetof(AINodeUsableAbstract, m_pTable01C8) == 0x1C8, "AINodeUsableAbstract::m_pTable01C8");
+static_assert(offsetof(AINodeUsableAbstract, m_pTable0208) == 0x208, "AINodeUsableAbstract::m_pTable0208");
 
 }  // namespace sow

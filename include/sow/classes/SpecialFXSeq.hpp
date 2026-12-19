@@ -112,7 +112,7 @@ public:
     // +0x24D r:i8: Lua SpecialFXSeq:SetEnabled, SpecialFXSeq:Shutdown
     uint8 _pad_024D[0x3];
     void* m_pTable0250;                          // +0x250  derived  the table of an object built in place here
-    //     The methods of SpecialFXSeq store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
+    //     The methods of SpecialFXSeq store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
     // +0x278 r:i8: Lua SpecialFXSeq:SetEnabled
     uint8 _pad_0258[0x28];
 };

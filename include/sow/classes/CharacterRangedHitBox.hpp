@@ -19,7 +19,7 @@ protected:
 
 public:
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of CharacterRangedHitBox store 0x1daaa20 (unnamed, 1 slot), 0x1db6bf0 (unnamed, 2 slots) here.
+    //     The methods of CharacterRangedHitBox store 0x1daaa20 (unnamed, 1 slot), 0x1db6be0 (unnamed, 2 slots), 0x1db6bf0 (unnamed, 2 slots) here.
     uint8 _pad_0128[0x30];
 };
 static_assert(sizeof(CharacterRangedHitBox) == 0x158, "CharacterRangedHitBox size");

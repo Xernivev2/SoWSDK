@@ -27,10 +27,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of CAnimatedExtra store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    //     The methods of CAnimatedExtra store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     uint8 _pad_0128[0x20];
     void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
-    //     The methods of CAnimatedExtra store 0x1daaa20 (unnamed, 1 slot), 0x1f77148 (unnamed, 2 slots) here.
+    //     The methods of CAnimatedExtra store 0x1daaa20 (unnamed, 1 slot), 0x1f77148 (unnamed, 2 slots), 0x1f77290 (unnamed, 2 slots) here.
     uint8 _pad_0150[0x308];
 };
 static_assert(sizeof(CAnimatedExtra) == 0x458, "CAnimatedExtra size");

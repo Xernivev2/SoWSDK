@@ -26,7 +26,7 @@ public:
     //     The methods of CombatTrapWorld store 0x1db7508 (unnamed, 5 slots), 0x1dcc110 (second, 5 slots) here.
     uint8 _pad_0128[0x8];
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of CombatTrapWorld store 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
+    //     The methods of CombatTrapWorld store 0x1daa5f8 (unnamed, 2 slots), 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
     uint8 _pad_0138[0x68];
 };
 static_assert(sizeof(CombatTrapWorld) == 0x1A0, "CombatTrapWorld size");

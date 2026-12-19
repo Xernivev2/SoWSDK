@@ -23,7 +23,7 @@ public:
 
     uint8 _pad_0120[0x10];
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of PerspectivePuzzle store 0x1da95f8 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
+    //     The methods of PerspectivePuzzle store 0x1da95e8 (unnamed, 2 slots), 0x1da95f8 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
     uint8 _pad_0138[0x30];
 };
 static_assert(sizeof(PerspectivePuzzle) == 0x168, "PerspectivePuzzle size");

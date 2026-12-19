@@ -26,7 +26,7 @@ public:
 
     uint8 _pad_0120[0x10];
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of WeatherFXController store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    //     The methods of WeatherFXController store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     uint8 _pad_0138[0x30];
 };
 static_assert(sizeof(WeatherFXController) == 0x168, "WeatherFXController size");

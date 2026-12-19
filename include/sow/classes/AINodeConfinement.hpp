@@ -24,8 +24,12 @@ public:
     // slots 0x42..0x42: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_042();
 
-    uint8 _pad_0178[0x38];
+    uint8 _pad_0178[0x8];
+    void* m_pTable0180;                          // +0x180  derived  the table of an object built in place here
+    //     The methods of AINodeConfinement store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_0188[0x28];
 };
 static_assert(sizeof(AINodeConfinement) == 0x1B0, "AINodeConfinement size");
+static_assert(offsetof(AINodeConfinement, m_pTable0180) == 0x180, "AINodeConfinement::m_pTable0180");
 
 }  // namespace sow

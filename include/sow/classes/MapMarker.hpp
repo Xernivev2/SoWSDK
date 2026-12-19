@@ -49,7 +49,7 @@ public:
     // +0x120 ptr/r:i64/w:i64: Lua MapMarker:SetNavMarkerObject
     uint8 _pad_0120[0x8];
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
-    //     The methods of MapMarker store 0x1daaa20 (unnamed, 1 slot), 0x1db0728 (unnamed, 2 slots) here.
+    //     The methods of MapMarker store 0x1daaa20 (unnamed, 1 slot), 0x1db0718 (unnamed, 2 slots), 0x1db0728 (unnamed, 2 slots) here.
     // +0x148 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
     // +0x150 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
     uint8 _pad_0130[0x28];

@@ -43,9 +43,12 @@ public:
         return reinterpret_cast<void (*)(AIStimulusEmitterPersistent*, bool)>(at)(this, bEnabled);
     }
 
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of AIStimulusEmitterPersistent store 0x1db5390 (unnamed, 2 slots) here.
     // +0x140 r:i64: Lua AIStimulusEmitterPersistent:GetEnabled, AIStimulusEmitterPersistent:SetEnabled
-    uint8 _pad_0120[0x28];
+    uint8 _pad_0128[0x20];
 };
 static_assert(sizeof(AIStimulusEmitterPersistent) == 0x148, "AIStimulusEmitterPersistent size");
+static_assert(offsetof(AIStimulusEmitterPersistent, m_pTable0120) == 0x120, "AIStimulusEmitterPersistent::m_pTable0120");
 
 }  // namespace sow

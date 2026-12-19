@@ -273,10 +273,13 @@ def test_every_classdef_table_names_its_class():
 
 
 def test_the_members_in_the_data():
-    """Measured 2026-12-17 (data/<build>/arguments.json, which `python -m sdkgen all` writes from
+    """Measured 2026-12-19 (data/<build>/arguments.json, which `python -m sdkgen all` writes from
     each exe; tests/test_argflow.py holds GOG's to its exe): ownership spreads to its fixpoint on
     both builds, each function read once, and the members and inner objects read alike; so do the
-    objects built in place and the objects along globals' paths handlers call methods on."""
+    objects built in place and the objects along globals' paths handlers call methods on. The value
+    walk keeps a register a call is not seen to change (registers.clobbers), so all 433 classes'
+    constructors are seen storing their tables through the rcx they keep across their bases'
+    (274 before): 490 more functions owned on Steam, 320 more places where a table is stored."""
     import json
     import os
     from sdkgen.arguments import compare_arguments
@@ -285,14 +288,14 @@ def test_the_members_in_the_data():
             for b in ("steam-1.21", "gog-1.21")}
     got = {b: d["members"] for b, d in data.items()}
     assert {b: (m["functions_owned"], m["read"], m["read_all"]) for b, m in got.items()} == {
-        "steam-1.21": (35889, 35889, True), "gog-1.21": (35120, 35120, True)}
+        "steam-1.21": (36379, 36379, True), "gog-1.21": (35605, 35605, True)}
     for m in got.values():
         rows = m["rows"]
         one = [r for r in rows if "holds" in r]
-        assert (len(rows), len(one)) == (409, 207)
+        assert (len(rows), len(one)) == (448, 216)
         assert collections.Counter((r["how"], r["holds"]["kind"], r["built"]) for r in one) == {
-            ("member", "classdef", False): 12, ("member", "unnamed", False): 39,
-            ("inner", "unnamed", True): 134, ("inner", "unnamed", False): 22}
+            ("member", "classdef", False): 13, ("member", "unnamed", False): 40,
+            ("inner", "unnamed", True): 142, ("inner", "unnamed", False): 20, ("inner", "classdef", False): 1}
         named = {(r["class"], r["offset"]): r["holds"]["class"] for r in one if r["holds"]["kind"] == "classdef"}
         assert {k: named[k] for k in [("WorldCameraFocusPoint", "0x120"), ("CombatProjectile", "0x298"),
                                       ("MapMarker", "0x148"), ("NPC", "0x20b0")]} == {
@@ -301,8 +304,8 @@ def test_the_members_in_the_data():
     for b, d in data.items():                       # step 3: what the code shows directly
         m = d["members"]
         bip = m["built_in_place"]
-        assert (len(bip), sum(1 for r in bip if len(r["tables"]) == 1)) == (367, 145)
-        assert sum(1 for r in bip if all(t["kind"] == "second" for t in r["tables"])) == 57   # second tables
-        assert (len(m["globals"]), sum(1 for r in m["globals"] if "holds" in r)) == (6, 1)
+        assert (len(bip), sum(1 for r in bip if len(r["tables"]) == 1)) == (687, 447)
+        assert sum(1 for r in bip if all(t["kind"] == "second" for t in r["tables"])) == 62   # second tables
+        assert (len(m["globals"]), sum(1 for r in m["globals"] if "holds" in r)) == (9, 4)
         assert (sum(len(r["handed"]) for r in d["bindings"]), sum(1 for r in d["bindings"] if r["handed"])) == (129, 104)
     assert compare_arguments({"arguments": data["steam-1.21"]}, {"arguments": data["gog-1.21"]})["members_agree"]

@@ -60,10 +60,17 @@ public:
         return reinterpret_cast<void (*)(SeeingStone*, bool)>(at)(this, bEnabled);
     }
 
+    void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
+    //     The methods of SeeingStone store 0x200b490 (second, 43 slots) here.
+    void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
+    //     The methods of SeeingStone store 0x200b700 (unnamed, 3 slots) here.
+    uint8 _pad_0130[0x20];
+    void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
+    //     The methods of SeeingStone store 0x200b718 (unnamed, 3 slots) here.
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled
-    uint8 _pad_0120[0x98];
+    uint8 _pad_0158[0x60];
     void* m_pTable01B8;                          // +0x1B8  derived  the table of an object built in place here
-    //     The methods of SeeingStone store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    //     The methods of SeeingStone store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x1D8 r:i64: Lua SeeingStone:SetEnabled
     uint8 _pad_01C0[0x51];
     uint8 m_bIsPlayerOwned;                      // +0x211  derived
@@ -76,6 +83,9 @@ public:
     uint8 _pad_0215[0x3];
 };
 static_assert(sizeof(SeeingStone) == 0x218, "SeeingStone size");
+static_assert(offsetof(SeeingStone, m_pTable0120) == 0x120, "SeeingStone::m_pTable0120");
+static_assert(offsetof(SeeingStone, m_pTable0128) == 0x128, "SeeingStone::m_pTable0128");
+static_assert(offsetof(SeeingStone, m_pTable0150) == 0x150, "SeeingStone::m_pTable0150");
 static_assert(offsetof(SeeingStone, m_pTable01B8) == 0x1B8, "SeeingStone::m_pTable01B8");
 static_assert(offsetof(SeeingStone, m_bIsPlayerOwned) == 0x211, "SeeingStone::m_bIsPlayerOwned");
 static_assert(offsetof(SeeingStone, m_bCanExit) == 0x212, "SeeingStone::m_bCanExit");

@@ -61,11 +61,14 @@ public:
         return reinterpret_cast<void (*)(AISpawnerAmbientGangMember*, AISpawnerAmbientBase*)>(at)(this, pReferenceSpawner);
     }
 
+    void* m_pTable01C0;                          // +0x1C0  derived  the table of an object built in place here
+    //     The methods of AISpawnerAmbientGangMember store 0x1daa840 (unnamed, 2 slots) here.
     // +0x1E0 ptr/r:i64: Lua AISpawnerAmbientGangMember:GetGangSize
     // +0x1E8 w:i64: Lua AISpawnerAmbientGangMember:SetGangLeader
     // +0x1F0 r:i32/w:i32: Lua AISpawnerAmbientGangMember:GetGangSize, AISpawnerAmbientGangMember:SetGangLeader
-    uint8 _pad_01C0[0x48];
+    uint8 _pad_01C8[0x40];
 };
 static_assert(sizeof(AISpawnerAmbientGangMember) == 0x208, "AISpawnerAmbientGangMember size");
+static_assert(offsetof(AISpawnerAmbientGangMember, m_pTable01C0) == 0x1C0, "AISpawnerAmbientGangMember::m_pTable01C0");
 
 }  // namespace sow

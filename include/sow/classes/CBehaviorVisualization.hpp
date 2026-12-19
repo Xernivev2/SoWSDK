@@ -35,19 +35,31 @@ public:
     //     The methods of CBehaviorVisualization store 0x1ffbd80 (unnamed, 3 slots) here.
     uint8 _pad_0568[0x8];
     void* m_pTable0570;                          // +0x570  derived  the table of an object built in place here
-    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb4d8 (unnamed, 2 slots) here.
-    uint8 _pad_0578[0xB0];
+    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb4d8 (unnamed, 2 slots), 0x1ffb4e8 (unnamed, 2 slots) here.
+    uint8 _pad_0578[0x20];
+    void* m_pTable0598;                          // +0x598  derived  the class's second table (a second base's part)
+    //     The methods of CBehaviorVisualization store 0x1ffbd68 (second, 3 slots) here.
+    uint8 _pad_05A0[0x20];
+    void* m_pTable05C0;                          // +0x5C0  derived  the table of an object built in place here
+    //     The methods of CBehaviorVisualization store 0x1ffbd38 (unnamed, 3 slots) here.
+    uint8 _pad_05C8[0x20];
+    void* m_pTable05E8;                          // +0x5E8  derived  the table of an object built in place here
+    //     The methods of CBehaviorVisualization store 0x1ffbd50 (unnamed, 3 slots) here.
+    uint8 _pad_05F0[0x38];
     void* m_pTable0628;                          // +0x628  derived  the table of an object built in place here
-    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db5890 (unnamed, 2 slots) here.
+    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db5880 (unnamed, 2 slots), 0x1db5890 (unnamed, 2 slots) here.
     uint8 _pad_0630[0xE2E8];
     void* m_pTableE918;                          // +0xE918  derived  the table of an object built in place here
-    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1d00 (unnamed, 2 slots) here.
+    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1ce0 (unnamed, 2 slots), 0x1db1d00 (unnamed, 2 slots) here.
     uint8 _pad_E920[0xEB0];
 };
 static_assert(sizeof(CBehaviorVisualization) == 0xF7D0, "CBehaviorVisualization size");
 static_assert(offsetof(CBehaviorVisualization, m_pTable0120) == 0x120, "CBehaviorVisualization::m_pTable0120");
 static_assert(offsetof(CBehaviorVisualization, m_pTable0560) == 0x560, "CBehaviorVisualization::m_pTable0560");
 static_assert(offsetof(CBehaviorVisualization, m_pTable0570) == 0x570, "CBehaviorVisualization::m_pTable0570");
+static_assert(offsetof(CBehaviorVisualization, m_pTable0598) == 0x598, "CBehaviorVisualization::m_pTable0598");
+static_assert(offsetof(CBehaviorVisualization, m_pTable05C0) == 0x5C0, "CBehaviorVisualization::m_pTable05C0");
+static_assert(offsetof(CBehaviorVisualization, m_pTable05E8) == 0x5E8, "CBehaviorVisualization::m_pTable05E8");
 static_assert(offsetof(CBehaviorVisualization, m_pTable0628) == 0x628, "CBehaviorVisualization::m_pTable0628");
 static_assert(offsetof(CBehaviorVisualization, m_pTableE918) == 0xE918, "CBehaviorVisualization::m_pTableE918");
 

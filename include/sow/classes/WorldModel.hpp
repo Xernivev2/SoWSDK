@@ -34,9 +34,12 @@ public:
 
     void* m_pTable0128;                          // +0x128  derived  the class's second table (a second base's part)
     //     The methods of WorldModel store 0x1dc7330 (second, 7 slots) here.
-    uint8 _pad_0130[0x20];
+    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
+    //     The methods of WorldModel store 0x1dc7490 (unnamed, 1 slot) here.
+    uint8 _pad_0138[0x18];
 };
 static_assert(sizeof(WorldModel) == 0x150, "WorldModel size");
 static_assert(offsetof(WorldModel, m_pTable0128) == 0x128, "WorldModel::m_pTable0128");
+static_assert(offsetof(WorldModel, m_pTable0130) == 0x130, "WorldModel::m_pTable0130");
 
 }  // namespace sow

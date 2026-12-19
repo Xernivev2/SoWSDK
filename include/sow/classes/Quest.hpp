@@ -723,14 +723,14 @@ public:
     // +0x12C r:i32: Lua Quest:Activate, Quest:DecrementObjective, Quest:EndChallenge, Quest:FailQuestSilent (+6 more)
     uint8 _pad_0128[0x38];
     void* m_pTable0160;                          // +0x160  derived  the table of an object built in place here
-    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2f0 (unnamed, 2 slots) here.
+    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
     // +0x180 r:i64: Lua Quest:ScriptLaunchQuest
     // +0x190 ptr/r:i64: Lua Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:EndChallenge, Quest:GetObjectivePicker, Quest:GetObjectivePickerCount (+2 more)
     // +0x198 r:i64: Lua Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:EndChallenge, Quest:GetObjectivePicker, Quest:GetObjectivePickerCount (+2 more)
     // +0x1C8 ptr/r:i64: Lua Quest:ApplyFactionEvent, Quest:CalcJobsAssignedFromGroup, Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:GetFactionMemberCombatTree (+19 more)
     uint8 _pad_0168[0x88];
     void* m_pTable01F0;                          // +0x1F0  derived  the table of an object built in place here
-    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db4ff0 (unnamed, 2 slots) here.
+    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db4fe0 (unnamed, 2 slots), 0x1db4ff0 (unnamed, 2 slots) here.
     uint8 _pad_01F8[0x18];
     // What m_pUnk0210 points to (roadmap 3.4): the fields Lua methods reach through it,
     // named by their accessors. Its class is not declared yet, so this view has no size
@@ -779,7 +779,7 @@ public:
     // +0x438 r:i64/w:i64: Lua Quest:ClearFailObject, Quest:SetFailObject, Quest:SetFailObjectWithFakeObjective
     uint8 _pad_02A0[0x1A8];
     void* m_pTable0448;                          // +0x448  derived  the table of an object built in place here
-    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
+    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
     uint8 _pad_0450[0x18];
     uint64 m_nNavMarkerTarget;                   // +0x468  derived
     //     Lua Quest:SetNavMarkerTarget: its method 0x19fa030 stores its argument in this field.

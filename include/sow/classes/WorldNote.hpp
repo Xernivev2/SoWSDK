@@ -65,7 +65,7 @@ public:
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of WorldNote store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    //     The methods of WorldNote store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     uint8 _pad_0128[0x18];
     uint64 m_nTargetObject;                      // +0x140  derived
     //     Lua WorldNote:SetTargetObject: its method 0x1c304dc stores its argument in this field.

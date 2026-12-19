@@ -108,16 +108,16 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Flows by target | call 1489, field 55, global 8, path 6, result 40, slot 57, table 143 |
 | Bindings relying on the table-access premise | 3 |
 | Bindings with an argument the walk lost | 0 |
-| Globals the bindings read, resolved to a constructor and table | 5 of 25; 0x26fe768 (constructor 0x11deffc, 17 slots); 0x26ff1b0 (constructor 0x17990a8, 40 slots); 0x26ff1c8 (constructor 0x17b12bc, 30 slots); 0x26ff328 (constructor 0x1ac1b38, 2 slots); 0x2701ca8 (constructor 0x1799aa0, 1 slots) |
+| Globals the bindings read, resolved to a constructor and table | 6 of 25; 0x26fe768 (constructor 0x11deffc, 17 slots); 0x26ff1b0 (constructor 0x17990a8, 40 slots); 0x26ff1c8 (constructor 0x17b12bc, 30 slots); 0x26ff218 (constructor 0x18af8b4, 3 slots); 0x26ff328 (constructor 0x1ac1b38, 2 slots); 0x2701ca8 (constructor 0x1799aa0, 1 slots) |
 | Globals holding an object with no table (its constructor) | 5; 0x26ff288 (0x1a002a0); 0x26ff2f8 (0x1ab1a60); 0x26ff318 (0x1abf5cc); 0x26ff3a8 (0x1af4210); 0x2aa7b98 (0x19eb3d4) |
 | Globals caching a database record (its name) | 8; 0x26ff948 (Presentation/Relays); 0x26ffcc8 (Quest/Quests); 0x2700c00 (Combat/Attack); 0x2700d68 (Faction/LocationLists); 0x2700dc8 (Faction/Definition); 0x2700e08 (Faction/CountFilters); 0x2700ed8 (Client/PlayerMovement); 0x27019f0 (AI/SpawnAmbient/SpawnScenarioOverrideList) |
 | Class tables the code stores (roadmap 3.4's census) | 5271: ClassDef 436, RTTI 1105, unnamed 3730 |
-| Functions owned by a class (in its table, storing its table at their this, or called with a method's this) | 35120 (35120 read, to the fixpoint) |
-| Member pointers of ClassDef classes handed to one class's methods (LEAD) | 51: a ClassDef class 12, RTTI 0, unnamed 39; 55 more handed to several classes' |
-| Objects inside ClassDef classes' objects handed to one class's methods (LEAD) | 156: a ClassDef class 0, RTTI 0, unnamed 156 (134 named by a constructor); 147 more handed to several classes' |
-| Objects along globals' paths the handlers hand to one class's methods (LEAD) | 1: a ClassDef class 0, RTTI 0, unnamed 1; 5 more handed to several classes' |
-| Objects built in place inside ClassDef classes' objects (a table their methods store at this + offset) | 310: one table 95, two or more 215 |
-| Second tables of ClassDef classes (a table no code stores at [x + 0], at this + offset) | 57 places in 51 classes |
+| Functions owned by a class (in its table, storing its table at their this, or called with a method's this) | 35605 (35605 read, to the fixpoint) |
+| Member pointers of ClassDef classes handed to one class's methods (LEAD) | 53: a ClassDef class 13, RTTI 0, unnamed 40; 57 more handed to several classes' |
+| Objects inside ClassDef classes' objects handed to one class's methods (LEAD) | 163: a ClassDef class 1, RTTI 0, unnamed 162 (142 named by a constructor); 175 more handed to several classes' |
+| Objects along globals' paths the handlers hand to one class's methods (LEAD) | 4: a ClassDef class 3, RTTI 0, unnamed 1; 5 more handed to several classes' |
+| Objects built in place inside ClassDef classes' objects (a table their methods store at this + offset) | 625: one table 408, two or more 217 |
+| Second tables of ClassDef classes (a table no code stores at [x + 0], at this + offset) | 62 places in 55 classes |
 | Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | 744: proven 211, return type unproven 526, unproven 7; 116 handlers or names refused |
 | Free functions static Lua functions name, the one engine call each handler makes with every argument (item 3.10) | 23: proven 7, return type unproven 8, unproven 8; 211 handlers or names refused |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1689 |

@@ -13,6 +13,10 @@ one of four outcomes, read from pytest's exit code and its JUnit counts:
 - ERROR: pytest did not run the tests (collection error, nothing selected),
   or the headers could not be regenerated. A broken run proves nothing.
 
+A run past TIMEOUT is stopped; it counts as killed only where the report pytest
+wrote as its session ended records a failing test (the interpreter can take
+minutes more to free a test session's exe readings), and as an error otherwise.
+
 A mutant that names `needs` but is killed without that exe fails as well: its
 tests no longer need the exe, and the stale mark would hide a later skip.
 
@@ -43,9 +47,16 @@ from sdkgen.builds import find_exe  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # tools/, for the mutants package
 from mutants import MUTANTS  # noqa: E402
 
+# seconds one mutant's tests may run: those reading both exes through test_steam_and_gog_agree run
+# about 26 minutes, then free some 40 GB of readings as the interpreter exits (measured 2026-12-19)
+TIMEOUT = 3600
 
-def classify(rc: int, counts: Dict[str, int]) -> str:
-    """killed, survived, not run or error, from pytest's exit code and counts."""
+
+def classify(rc: Optional[int], counts: Dict[str, int]) -> str:
+    """killed, survived, not run or error, from pytest's exit code and counts; a run stopped past
+    the time limit (rc None) is killed only where its report records a failing test."""
+    if rc is None:
+        return "killed" if counts.get("failures", 0) > 0 else "error"
     if rc == 1:
         return "killed"
     if rc == 0 and counts.get("passed", 0) > 0:
@@ -101,9 +112,13 @@ def _patch(path, old, new):
         f.write(text.replace(old, new))
 
 
-def _run(cwd, *args):
-    p = subprocess.run([sys.executable, *args], cwd=cwd, capture_output=True, text=True,
-                       errors="replace", timeout=1800)
+def _run(cwd, *args) -> Tuple[Optional[int], str]:
+    """(exit code, output) of a Python run in cwd; (None, why) for one stopped past TIMEOUT."""
+    try:
+        p = subprocess.run([sys.executable, *args], cwd=cwd, capture_output=True, text=True,
+                           errors="replace", timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return None, f"stopped after {TIMEOUT} s"
     return p.returncode, p.stdout + p.stderr
 
 
@@ -125,7 +140,7 @@ def main() -> int:
             outcome, detail = "error", ""
             if regen:
                 rc, out = _run(d, "-m", "sdkgen", "headers")
-                if rc != 0:
+                if rc != 0:                              # failed, or stopped past the limit (None)
                     detail = f"regenerating the headers failed ({rc}): {out.strip()[-300:]}"
             if not detail:
                 xml = os.path.join(tmp, f"m{i}.xml")
@@ -133,7 +148,7 @@ def main() -> int:
                 c = junit_counts(xml)
                 outcome = classify(rc, c)
                 detail = (f"{c['failures'] + c['errors']} failed, {c['passed']} passed, "
-                          f"{c['skipped']} skipped")
+                          f"{c['skipped']} skipped") + (f" ({out}, its report counts)" if rc is None else "")
                 if outcome == "error":
                     detail += f" (pytest exit {rc}): {out.strip()[-300:]}"
             ok, why = judge(outcome, needs, available)

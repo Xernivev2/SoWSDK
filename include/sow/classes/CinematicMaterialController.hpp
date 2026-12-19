@@ -28,7 +28,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_026();
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
-    //     The methods of CinematicMaterialController store 0x200d420 (second, 7 slots) here.
+    //     The methods of CinematicMaterialController store 0x1f79a50 (second, 7 slots), 0x200d420 (second, 7 slots) here.
     uint8 _pad_0128[0x88];
 };
 static_assert(sizeof(CinematicMaterialController) == 0x1B0, "CinematicMaterialController size");

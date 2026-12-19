@@ -113,6 +113,19 @@ virtual function is a breaking change.
   so no published name changes. AISpawnVolume's +0x18C, which `IsEnabled` and `SetEnabled` had
   named two ways, is `m_bIsEnabled` (122 members named); ResurrectionTower's `m_bIsActive` and
   WorldCameraController's `m_bIsEnabled` gain their setters' proofs. 5 new mutants: 778 in all.
+- Item 3.4: the value walk keeps a register a call is not seen to change (`sdkgen/registers.py`,
+  the argument walk's reading, now shared). It dropped every volatile register at a call, so the
+  159 constructors that store their table through the rcx they keep across their base's (BaseClass's
+  and GameBase's among them) were not seen building their classes. All 433 are now: 490 more
+  functions owned on Steam, 320 more places inside ClassDef objects where a table is stored, 28
+  more table pointers declared (196), no member lost or moved, one more global resolved (6 of
+  25: Steam's 0x26FFB08, a singleton whose constructor stores its own this there). 3 new
+  mutants.
+- The mutation check lets a mutant's tests run an hour (`TIMEOUT`, 30 minutes before): the two
+  whose tests read both exes through test_steam_and_gog_agree now run about 26 minutes and then
+  free some 40 GB as the interpreter exits. A run stopped past the limit no longer ends the
+  check: it counts as killed only where the report pytest wrote as its session ended records a
+  failing test, and as an error otherwise. 1 new mutant: 782 in all.
 
 ## 0.2.0 (2026-12-18)
 

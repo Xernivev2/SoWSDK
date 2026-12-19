@@ -34,12 +34,16 @@ public:
         return reinterpret_cast<void (*)(Sound*, void*)>(at)(this, pArg1);
     }
 
-    uint8 _pad_0120[0x58];
+    uint8 _pad_0120[0x18];
+    void* m_pTable0138;                          // +0x138  derived  the table of an object built in place here
+    //     The methods of Sound store 0x1dbbe48 (unnamed, 6 slots) here.
+    uint8 _pad_0140[0x38];
     uint8 m_nOn;                                 // +0x178  derived
     //     Lua Sound:SetOn: this field is the method's only effect on self.
     uint8 _pad_0179[0x7];
 };
 static_assert(sizeof(Sound) == 0x180, "Sound size");
+static_assert(offsetof(Sound, m_pTable0138) == 0x138, "Sound::m_pTable0138");
 static_assert(offsetof(Sound, m_nOn) == 0x178, "Sound::m_nOn");
 
 }  // namespace sow

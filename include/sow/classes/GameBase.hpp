@@ -153,7 +153,7 @@ public:
     // +0xEC r:i8: Lua GameBase:HasScriptTag, GameBase:RemoveScriptTag
     uint8 _pad_00EB[0x5];
     void* m_pTable00F0;                          // +0xF0  derived  the table of an object built in place here
-    //     The methods of AnimatedCameraAnchor, AssetList, AtmosphereComponent and 101 more store 0x1daaa20 (unnamed, 1 slot), 0x1db7130 (unnamed, 2 slots) here.
+    //     The methods of AINavMeshDynamicNavMeshPiece, AINavMeshObstacle, AINodeAnimate and 299 more store 0x1daaa20 (unnamed, 1 slot), 0x1db7120 (unnamed, 2 slots), 0x1db7130 (unnamed, 2 slots) here.
     // +0x110 r:i64: Lua GameBase:SetPinRigidBody
     uint8 _pad_00F8[0x28];
 };

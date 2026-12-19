@@ -39,13 +39,21 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of AISpawnCloset store 0x1db7508 (unnamed, 5 slots), 0x1fb4f30 (second, 5 slots) here.
-    uint8 _pad_0128[0xD0];
+    uint8 _pad_0128[0x20];
+    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
+    //     The methods of AISpawnCloset store 0x1fa08b0 (unnamed, 2 slots) here.
+    uint8 _pad_0150[0x20];
+    void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
+    //     The methods of AISpawnCloset store 0x1dc9e98 (unnamed, 2 slots) here.
+    uint8 _pad_0178[0x80];
     uint64 m_nFortAssaultSide;                   // +0x1F8  derived
     //     Lua AISpawnCloset:SetFortAssaultSide: its method 0x1ab6e6c stores its argument in this field.
     uint8 _pad_0200[0x50];
 };
 static_assert(sizeof(AISpawnCloset) == 0x250, "AISpawnCloset size");
 static_assert(offsetof(AISpawnCloset, m_pTable0120) == 0x120, "AISpawnCloset::m_pTable0120");
+static_assert(offsetof(AISpawnCloset, m_pTable0148) == 0x148, "AISpawnCloset::m_pTable0148");
+static_assert(offsetof(AISpawnCloset, m_pTable0170) == 0x170, "AISpawnCloset::m_pTable0170");
 static_assert(offsetof(AISpawnCloset, m_nFortAssaultSide) == 0x1F8, "AISpawnCloset::m_nFortAssaultSide");
 
 }  // namespace sow

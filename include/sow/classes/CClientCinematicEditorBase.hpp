@@ -19,7 +19,7 @@ protected:
 
 public:
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
-    //     The methods of CClientCinematicCamera, CClientCinematicCrowd, CClientCinematicDirLight and 9 more store 0x1f743a8 (second, 7 slots), 0x200b748 (second, 7 slots), 0x200bab8 (second, 7 slots), 0x200bc48 (second, 7 slots), 0x200bdd0 (second, 7 slots), 0x200c108 (second, 7 slots), 0x200c408 (second, 7 slots), 0x200c588 (second, 7 slots), 0x200c618 (second, 7 slots), 0x200c7a0 (second, 7 slots), 0x200cad8 (second, 7 slots), 0x200d5a8 (second, 7 slots) here.
+    //     The methods of CClientCinematicCamera, CClientCinematicCrowd, CClientCinematicDirLight and 12 more store 0x1f74238 (second, 7 slots), 0x1f743a8 (second, 7 slots), 0x1f79a18 (second, 7 slots), 0x1f79a50 (second, 7 slots), 0x200b748 (second, 7 slots), 0x200bab8 (second, 7 slots), 0x200bc48 (second, 7 slots), 0x200bdd0 (second, 7 slots), 0x200c108 (second, 7 slots), 0x200c288 (second, 7 slots), 0x200c408 (second, 7 slots), 0x200c588 (second, 7 slots), 0x200c618 (second, 7 slots), 0x200c7a0 (second, 7 slots), 0x200cad8 (second, 7 slots), 0x200d5a8 (second, 7 slots) here.
     uint8 _pad_0128[0x18];
 };
 static_assert(sizeof(CClientCinematicEditorBase) == 0x140, "CClientCinematicEditorBase size");

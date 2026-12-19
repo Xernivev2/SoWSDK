@@ -729,7 +729,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | WorldNote | 0x158 | m_bEnabled | uint8 | lua:WorldNote.SetEnabled |
 | WorldPerspectivePuzzle | 0x405 | m_bIsSolved | uint8 | lua:WorldPerspectivePuzzle.IsSolved |
 
-## Table pointers the classes' methods store at this + offset (168)
+## Table pointers the classes' methods store at this + offset (196)
 
 | Class | Offset | Member | What | Evidence |
 | --- | --- | --- | --- | --- |
@@ -738,6 +738,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AINodeAnimatedAttack | 0x328 | m_pTable0328 | the table of an object built in place here | The methods of AINodeAnimatedAttack store 0x1daa9e0 (unnamed, 2 slots) here. |
 | AINodeAttackFixedTarget | 0x2C8 | m_pTable02C8 | the table of an object built in place here | The methods of AINodeAttackFixedTarget store 0x1daa9e0 (unnamed, 2 slots) here. |
 | AINodeAttract | 0x2C0 | m_pTable02C0 | the table of an object built in place here | The methods of AINodeAttract store 0x1daa9e0 (unnamed, 2 slots) here. |
+| AINodeConfinement | 0x180 | m_pTable0180 | the table of an object built in place here | The methods of AINodeConfinement store 0x1daa9e0 (unnamed, 2 slots) here. |
 | AINodeDetour | 0x2C0 | m_pTable02C0 | the table of an object built in place here | The methods of AINodeDetour store 0x1daa9e0 (unnamed, 2 slots) here. |
 | AINodeDetour | 0x2F0 | m_pTable02F0 | the table of an object built in place here | The methods of AINodeDetour store 0x1daa9e0 (unnamed, 2 slots) here. |
 | AINodeElevateTransientAlarm | 0x2C0 | m_pTable02C0 | the table of an object built in place here | The methods of AINodeElevateTransientAlarm store 0x1daa9e0 (unnamed, 2 slots) here. |
@@ -755,56 +756,73 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AINodeRangedAttack | 0x328 | m_pTable0328 | the table of an object built in place here | The methods of AINodeRangedAttack store 0x1daa9e0 (unnamed, 2 slots) here. |
 | AINodeSmartObject | 0x258 | m_pTable0258 | the table of an object built in place here | The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 13 more store 0x1daaa00 (unnamed, 2 slots) here. |
 | AINodeSmartObject | 0x288 | m_pTable0288 | the table of an object built in place here | The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 13 more store 0x1db0718 (unnamed, 2 slots) here. |
+| AINodeUsableAbstract | 0x178 | m_pTable0178 | the table of an object built in place here | The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here. |
+| AINodeUsableAbstract | 0x1A0 | m_pTable01A0 | the table of an object built in place here | The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here. |
+| AINodeUsableAbstract | 0x1C8 | m_pTable01C8 | the table of an object built in place here | The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here. |
+| AINodeUsableAbstract | 0x208 | m_pTable0208 | the table of an object built in place here | The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db09d8 (unnamed, 2 slots) here. |
 | AISpawnCloset | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of AISpawnCloset store 0x1db7508 (unnamed, 5 slots), 0x1fb4f30 (second, 5 slots) here. |
+| AISpawnCloset | 0x148 | m_pTable0148 | the table of an object built in place here | The methods of AISpawnCloset store 0x1fa08b0 (unnamed, 2 slots) here. |
+| AISpawnCloset | 0x170 | m_pTable0170 | the table of an object built in place here | The methods of AISpawnCloset store 0x1dc9e98 (unnamed, 2 slots) here. |
+| AISpawnerAmbientBodyGuard | 0x1C0 | m_pTable01C0 | the table of an object built in place here | The methods of AISpawnerAmbientBodyGuard store 0x1daa840 (unnamed, 2 slots) here. |
+| AISpawnerAmbientGangMember | 0x1C0 | m_pTable01C0 | the table of an object built in place here | The methods of AISpawnerAmbientGangMember store 0x1daa840 (unnamed, 2 slots) here. |
+| AISpawnerAmbientSimEvent | 0x1C0 | m_pTable01C0 | the table of an object built in place here | The methods of AISpawnerAmbientSimEvent store 0x1db5860 (unnamed, 2 slots) here. |
+| AIStimulusEmitterPersistent | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of AIStimulusEmitterPersistent store 0x1db5390 (unnamed, 2 slots) here. |
 | AnimatedCameraRig | 0x350 | m_pTable0350 | the table of an object built in place here | The methods of AnimatedCameraRig store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
 | AtmosphereLinear | 0x140 | m_pTable0140 | the table of an object built in place here | The methods of AtmosphereLinear store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here. |
 | AtmosphereLinear | 0x168 | m_pTable0168 | the table of an object built in place here | The methods of AtmosphereLinear store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here. |
 | AtmosphereSpatialBlend | 0x150 | m_pTable0150 | the table of an object built in place here | The methods of AtmosphereSpatialBlend store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here. |
 | AtmosphereSpatialBlend | 0x178 | m_pTable0178 | the table of an object built in place here | The methods of AtmosphereSpatialBlend store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here. |
-| AvianMarker | 0x1B0 | m_pTable01B0 | the table of an object built in place here | The methods of AvianMarker store 0x1daaa20 (unnamed, 1 slot), 0x1fa4ba8 (unnamed, 2 slots) here. |
+| AvianMarker | 0x1B0 | m_pTable01B0 | the table of an object built in place here | The methods of AvianMarker store 0x1daaa20 (unnamed, 1 slot), 0x1fa4ba8 (unnamed, 2 slots), 0x1fa4de8 (unnamed, 2 slots) here. |
 | AvianObject | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of AvianObject store 0x1dbbbd8 (second, 43 slots) here. |
 | AvianObject | 0x3B0 | m_pTable03B0 | the table of an object built in place here | The methods of AvianObject store 0x1dbbe48 (unnamed, 6 slots) here. |
 | AvianObject | 0x4B0 | m_pTable04B0 | the table of an object built in place here | The methods of AvianObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
 | AvianObject | 0x4D8 | m_pTable04D8 | the table of an object built in place here | The methods of AvianObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
-| CAnimatedExtra | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CAnimatedExtra store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
-| CAnimatedExtra | 0x148 | m_pTable0148 | the table of an object built in place here | The methods of CAnimatedExtra store 0x1daaa20 (unnamed, 1 slot), 0x1f77148 (unnamed, 2 slots) here. |
+| CAnimatedExtra | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CAnimatedExtra store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
+| CAnimatedExtra | 0x148 | m_pTable0148 | the table of an object built in place here | The methods of CAnimatedExtra store 0x1daaa20 (unnamed, 1 slot), 0x1f77148 (unnamed, 2 slots), 0x1f77290 (unnamed, 2 slots) here. |
 | CBehaviorVisualization | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CBehaviorVisualization store 0x1ffbd98 (second, 3 slots) here. |
 | CBehaviorVisualization | 0x560 | m_pTable0560 | the table of an object built in place here | The methods of CBehaviorVisualization store 0x1ffbd80 (unnamed, 3 slots) here. |
-| CBehaviorVisualization | 0x570 | m_pTable0570 | the table of an object built in place here | The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb4d8 (unnamed, 2 slots) here. |
-| CBehaviorVisualization | 0x628 | m_pTable0628 | the table of an object built in place here | The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db5890 (unnamed, 2 slots) here. |
-| CBehaviorVisualization | 0xE918 | m_pTableE918 | the table of an object built in place here | The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1d00 (unnamed, 2 slots) here. |
+| CBehaviorVisualization | 0x570 | m_pTable0570 | the table of an object built in place here | The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb4d8 (unnamed, 2 slots), 0x1ffb4e8 (unnamed, 2 slots) here. |
+| CBehaviorVisualization | 0x598 | m_pTable0598 | the class's second table (a second base's part) | The methods of CBehaviorVisualization store 0x1ffbd68 (second, 3 slots) here. |
+| CBehaviorVisualization | 0x5C0 | m_pTable05C0 | the table of an object built in place here | The methods of CBehaviorVisualization store 0x1ffbd38 (unnamed, 3 slots) here. |
+| CBehaviorVisualization | 0x5E8 | m_pTable05E8 | the table of an object built in place here | The methods of CBehaviorVisualization store 0x1ffbd50 (unnamed, 3 slots) here. |
+| CBehaviorVisualization | 0x628 | m_pTable0628 | the table of an object built in place here | The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db5880 (unnamed, 2 slots), 0x1db5890 (unnamed, 2 slots) here. |
+| CBehaviorVisualization | 0xE918 | m_pTableE918 | the table of an object built in place here | The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1ce0 (unnamed, 2 slots), 0x1db1d00 (unnamed, 2 slots) here. |
 | CCharacter | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CPlayerObj, NPC store 0x1f96c68 (second, 11 slots), 0x1fb3aa8 (second, 11 slots) here. |
 | CCharacter | 0x560 | m_pTable0560 | the class's second table (a second base's part) | The methods of CPlayerObj, NPC store 0x1f967e8 (second, 3 slots), 0x1fb3a90 (second, 3 slots) here. |
 | CCharacter | 0x570 | m_pTable0570 | the class's second table (a second base's part) | The methods of CPlayerObj, NPC store 0x1f96800 (second, 3 slots), 0x1fb3628 (second, 3 slots) here. |
 | CCharacterVisualization | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CCharacterVisualization store 0x1ffba60 (second, 43 slots) here. |
 | CCharacterVisualization | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of CCharacterVisualization store 0x1ffbd08 (unnamed, 3 slots) here. |
-| CCharacterVisualization | 0x3C0 | m_pTable03C0 | the table of an object built in place here | The methods of CCharacterVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here. |
-| CCharacterVisualization | 0x3E8 | m_pTable03E8 | the table of an object built in place here | The methods of CCharacterVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
+| CCharacterVisualization | 0x138 | m_pTable0138 | the table of an object built in place here | The methods of CCharacterVisualization store 0x1ffba48 (unnamed, 3 slots) here. |
+| CCharacterVisualization | 0x3C0 | m_pTable03C0 | the table of an object built in place here | The methods of CCharacterVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here. |
+| CCharacterVisualization | 0x3E8 | m_pTable03E8 | the table of an object built in place here | The methods of CCharacterVisualization store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
 | CCinematicDefinition | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CCinematicDefinition store 0x1fde950 (second, 7 slots) here. |
-| CClientCinematicEditorBase | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CClientCinematicCamera, CClientCinematicCrowd, CClientCinematicDirLight and 9 more store 0x1f743a8 (second, 7 slots), 0x200b748 (second, 7 slots), 0x200bab8 (second, 7 slots), 0x200bc48 (second, 7 slots), 0x200bdd0 (second, 7 slots), 0x200c108 (second, 7 slots), 0x200c408 (second, 7 slots), 0x200c588 (second, 7 slots), 0x200c618 (second, 7 slots), 0x200c7a0 (second, 7 slots), 0x200cad8 (second, 7 slots), 0x200d5a8 (second, 7 slots) here. |
+| CClientCinematicEditorBase | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CClientCinematicCamera, CClientCinematicCrowd, CClientCinematicDirLight and 12 more store 0x1f74238 (second, 7 slots), 0x1f743a8 (second, 7 slots), 0x1f79a18 (second, 7 slots), 0x1f79a50 (second, 7 slots), 0x200b748 (second, 7 slots), 0x200bab8 (second, 7 slots), 0x200bc48 (second, 7 slots), 0x200bdd0 (second, 7 slots), 0x200c108 (second, 7 slots), 0x200c288 (second, 7 slots), 0x200c408 (second, 7 slots), 0x200c588 (second, 7 slots), 0x200c618 (second, 7 slots), 0x200c7a0 (second, 7 slots), 0x200cad8 (second, 7 slots), 0x200d5a8 (second, 7 slots) here. |
 | CClientCinematicModel | 0x2F8 | m_pTable02F8 | the table of an object built in place here | The methods of CClientCinematicModel store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here. |
 | CClientCinematicSound | 0x140 | m_pTable0140 | the table of an object built in place here | The methods of CClientCinematicSound store 0x1dbbe48 (unnamed, 6 slots) here. |
 | CClientKeyframer | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CClientKeyframer store 0x200cc28 (second, 3 slots) here. |
 | CClientKeyframer | 0x148 | m_pTable0148 | the class's second table (a second base's part) | The methods of CClientKeyframer store 0x200cc70 (second, 3 slots) here. |
 | CClientKeyframer | 0x170 | m_pTable0170 | the table of an object built in place here | The methods of CClientKeyframer store 0x200cc40 (unnamed, 3 slots) here. |
-| CComplexAnimVisualization | 0x148 | m_pTable0148 | the table of an object built in place here | The methods of CComplexAnimVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb5f0 (unnamed, 2 slots) here. |
+| CComplexAnimVisualization | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CComplexAnimVisualization store 0x1ffb5d8 (unnamed, 3 slots) here. |
+| CComplexAnimVisualization | 0x148 | m_pTable0148 | the table of an object built in place here | The methods of CComplexAnimVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb5f0 (unnamed, 2 slots), 0x1ffb600 (unnamed, 2 slots) here. |
 | CGlyphItemModel | 0x590 | m_pTable0590 | the table of an object built in place here | The methods of CGlyphItemModel store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here. |
-| CParameterVisualization | 0x158 | m_pTable0158 | the table of an object built in place here | The methods of CParameterVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1d00 (unnamed, 2 slots) here. |
+| CParameterVisualization | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CParameterVisualization store 0x1ffb740 (unnamed, 3 slots) here. |
+| CParameterVisualization | 0x158 | m_pTable0158 | the table of an object built in place here | The methods of CParameterVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1ce0 (unnamed, 2 slots), 0x1db1d00 (unnamed, 2 slots) here. |
 | CWorldUICharacter | 0x1D0 | m_pTable01D0 | the table of an object built in place here | The methods of CWorldUICharacter, CWorldUIFactionMember, CWorldUIMount and 2 more store 0x1dbce10 (second, 38 slots), 0x1f728a8 (second, 38 slots), 0x1f73138 (second, 38 slots), 0x1f73618 (second, 38 slots), 0x1f737e8 (unnamed, 38 slots) here. |
 | CWorldUICharacter | 0x5D8 | m_pTable05D8 | the class's second table (a second base's part) | The methods of CWorldUICharacter, CWorldUIFactionMember, CWorldUIMount and 2 more store 0x1dbccb8 (second, 43 slots), 0x1f729d8 (second, 43 slots), 0x1f72b30 (second, 43 slots), 0x1f73268 (second, 43 slots), 0x1f73918 (second, 43 slots) here. |
 | CWorldUIGarrison | 0x208 | m_pTable0208 | the table of an object built in place here | The methods of CWorldUIGarrison store 0x1daaa20 (unnamed, 1 slot), 0x1f79ee0 (unnamed, 2 slots) here. |
 | CWorldUIStash | 0x1E8 | m_pTable01E8 | the table of an object built in place here | The methods of CWorldUIStash store 0x1daaa20 (unnamed, 1 slot), 0x1f79ee0 (unnamed, 2 slots) here. |
-| CharacterRangedHitBox | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CharacterRangedHitBox store 0x1daaa20 (unnamed, 1 slot), 0x1db6bf0 (unnamed, 2 slots) here. |
+| CharacterRangedHitBox | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CharacterRangedHitBox store 0x1daaa20 (unnamed, 1 slot), 0x1db6be0 (unnamed, 2 slots), 0x1db6bf0 (unnamed, 2 slots) here. |
 | CharacterSeverModel | 0x148 | m_pTable0148 | the table of an object built in place here | The methods of CharacterSeverModel store 0x1daaa20 (unnamed, 1 slot), 0x1db6bf0 (unnamed, 2 slots) here. |
 | CharacterSeverModel | 0x170 | m_pTable0170 | the table of an object built in place here | The methods of CharacterSeverModel store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here. |
 | CinemaPlayer | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CinemaPlayer store 0x1f97f20 (second, 4 slots), 0x1f98058 (unnamed, 4 slots) here. |
-| CinematicMaterialController | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CinematicMaterialController store 0x200d420 (second, 7 slots) here. |
+| CinematicMaterialController | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CinematicMaterialController store 0x1f79a50 (second, 7 slots), 0x200d420 (second, 7 slots) here. |
 | CinematicVertexAnim | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CinematicVertexAnim store 0x200d838 (second, 7 slots) here. |
-| CombatExplosion | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CombatExplosion store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
-| CombatExplosion | 0x148 | m_pTable0148 | the table of an object built in place here | The methods of CombatExplosion store 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here. |
+| CombatCompanionModelInstance | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of CombatCompanionModelInstance store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here. |
+| CombatExplosion | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CombatExplosion store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
+| CombatExplosion | 0x148 | m_pTable0148 | the table of an object built in place here | The methods of CombatExplosion store 0x1daa5f8 (unnamed, 2 slots), 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here. |
 | CombatProjectile | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CombatProjectile store 0x1fac538 (second, 43 slots) here. |
 | CombatProjectileEmitter | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CombatProjectileEmitter store 0x1fac298 (second, 43 slots) here. |
-| CombatProjectileEmitter | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of CombatProjectileEmitter store 0x1daa9c0 (unnamed, 2 slots) here. |
+| CombatProjectileEmitter | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of CombatProjectileEmitter store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
 | CombatProjectileEmitter | 0x160 | m_pTable0160 | the table of an object built in place here | The methods of CombatProjectileEmitter store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
 | CombatProp | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CombatProp store 0x1dbd6f8 (second, 43 slots) here. |
 | CombatProp | 0x3A8 | m_pTable03A8 | the table of an object built in place here | The methods of CombatProp store 0x1dbd6c8 (unnamed, 6 slots) here. |
@@ -814,30 +832,32 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | CombatProp | 0x468 | m_pTable0468 | the table of an object built in place here | The methods of CombatProp store 0x1daaa20 (unnamed, 1 slot), 0x1dbd6a8 (unnamed, 2 slots), 0x1dbd6b8 (unnamed, 2 slots) here. |
 | CombatProp | 0x490 | m_pTable0490 | the table of an object built in place here | The methods of CombatProp store 0x1daaa20 (unnamed, 1 slot), 0x1dbd688 (unnamed, 2 slots), 0x1dbd698 (unnamed, 2 slots) here. |
 | CombatProp | 0x4B8 | m_pTable04B8 | the table of an object built in place here | The methods of CombatProp store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here. |
-| CombatTrapPlacement | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of CombatTrapPlacement store 0x1daaa20 (unnamed, 1 slot), 0x1dbd698 (unnamed, 2 slots) here. |
+| CombatTrapPlacement | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of CombatTrapPlacement store 0x1daaa20 (unnamed, 1 slot), 0x1dbd688 (unnamed, 2 slots), 0x1dbd698 (unnamed, 2 slots) here. |
 | CombatTrapWorld | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of CombatTrapWorld store 0x1db7508 (unnamed, 5 slots), 0x1dcc110 (second, 5 slots) here. |
-| CombatTrapWorld | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of CombatTrapWorld store 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here. |
-| ConstraintBase | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
-| ConstraintBase | 0x158 | m_pTable0158 | the table of an object built in place here | The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
+| CombatTrapWorld | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of CombatTrapWorld store 0x1daa5f8 (unnamed, 2 slots), 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here. |
+| ConstraintBase | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
+| ConstraintBase | 0x158 | m_pTable0158 | the table of an object built in place here | The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
 | DecalLightDirectional | 0x158 | m_pTable0158 | the class's second table (a second base's part) | The methods of DecalLightDirectional store 0x1fe0cd0 (second, 7 slots) here. |
-| DynamicObjectGroup | 0x168 | m_pTable0168 | the table of an object built in place here | The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc30 (unnamed, 2 slots) here. |
-| DynamicObjectGroup | 0x1A8 | m_pTable01A8 | the table of an object built in place here | The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc10 (unnamed, 2 slots) here. |
-| DynamicObjectGroup | 0x1D0 | m_pTable01D0 | the table of an object built in place here | The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2f0 (unnamed, 2 slots) here. |
+| DynamicObjectGroup | 0x168 | m_pTable0168 | the table of an object built in place here | The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc20 (unnamed, 2 slots), 0x1dbcc30 (unnamed, 2 slots) here. |
+| DynamicObjectGroup | 0x1A8 | m_pTable01A8 | the table of an object built in place here | The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc00 (unnamed, 2 slots), 0x1dbcc10 (unnamed, 2 slots) here. |
+| DynamicObjectGroup | 0x1D0 | m_pTable01D0 | the table of an object built in place here | The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here. |
 | DynamicObjectGroupBrush | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of DynamicObjectGroupBrush store 0x1dbd418 (second, 43 slots) here. |
-| DynamicObjectGroupBrush | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc30 (unnamed, 2 slots) here. |
-| DynamicObjectGroupBrush | 0x150 | m_pTable0150 | the table of an object built in place here | The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
-| DynamicObjectGroupBrush | 0x178 | m_pTable0178 | the table of an object built in place here | The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2f0 (unnamed, 2 slots) here. |
-| DynamicObjectGroupState | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc10 (unnamed, 2 slots) here. |
-| DynamicObjectGroupState | 0x158 | m_pTable0158 | the table of an object built in place here | The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc10 (unnamed, 2 slots) here. |
+| DynamicObjectGroupBrush | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc20 (unnamed, 2 slots), 0x1dbcc30 (unnamed, 2 slots) here. |
+| DynamicObjectGroupBrush | 0x150 | m_pTable0150 | the table of an object built in place here | The methods of DynamicObjectGroupBrush store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
+| DynamicObjectGroupBrush | 0x178 | m_pTable0178 | the table of an object built in place here | The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here. |
+| DynamicObjectGroupState | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc00 (unnamed, 2 slots), 0x1dbcc10 (unnamed, 2 slots) here. |
+| DynamicObjectGroupState | 0x158 | m_pTable0158 | the table of an object built in place here | The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc00 (unnamed, 2 slots), 0x1dbcc10 (unnamed, 2 slots) here. |
 | FactionMemberProp | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of FactionMemberProp store 0x1fabbb0 (second, 43 slots) here. |
 | FactionMemberProp | 0x380 | m_pTable0380 | the table of an object built in place here | The methods of FactionMemberProp store 0x1daaa20 (unnamed, 1 slot), 0x1dab1d0 (unnamed, 2 slots) here. |
 | FactionMemberProp | 0x3B0 | m_pTable03B0 | the table of an object built in place here | The methods of FactionMemberProp store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
 | FactionMemberProp | 0x3E8 | m_pTable03E8 | the table of an object built in place here | The methods of FactionMemberProp store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here. |
-| FactionSimEventGauntlet | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of FactionSimEventGauntlet store 0x1daaa20 (unnamed, 1 slot), 0x1db5870 (unnamed, 2 slots) here. |
+| FactionSimEventGauntlet | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of FactionSimEventGauntlet store 0x1daaa20 (unnamed, 1 slot), 0x1db5860 (unnamed, 2 slots), 0x1db5870 (unnamed, 2 slots) here. |
 | FireProp | 0x138 | m_pTable0138 | the table of an object built in place here | The methods of FireProp store 0x1dca868 (unnamed, 2 slots) here. |
 | FireProp | 0x170 | m_pTable0170 | the table of an object built in place here | The methods of FireProp store 0x1dca858 (unnamed, 2 slots) here. |
 | FireProp | 0x198 | m_pTable0198 | the table of an object built in place here | The methods of FireProp store 0x1daa9d0 (unnamed, 2 slots) here. |
-| GameBase | 0xF0 | m_pTable00F0 | the table of an object built in place here | The methods of AnimatedCameraAnchor, AssetList, AtmosphereComponent and 101 more store 0x1daaa20 (unnamed, 1 slot), 0x1db7130 (unnamed, 2 slots) here. |
+| FireVolume | 0x150 | m_pTable0150 | the table of an object built in place here | The methods of FireVolume store 0x1dcb2b8 (unnamed, 2 slots) here. |
+| FireVolume | 0x178 | m_pTable0178 | the table of an object built in place here | The methods of FireVolume store 0x1dcb2a8 (unnamed, 2 slots) here. |
+| GameBase | 0xF0 | m_pTable00F0 | the table of an object built in place here | The methods of AINavMeshDynamicNavMeshPiece, AINavMeshObstacle, AINodeAnimate and 299 more store 0x1daaa20 (unnamed, 1 slot), 0x1db7120 (unnamed, 2 slots), 0x1db7130 (unnamed, 2 slots) here. |
 | GameModeChangeTrigger | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of GameModeChangeTrigger store 0x1fac8e8 (unnamed, 3 slots) here. |
 | InventoryItem | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of InventoryItem store 0x1daaa20 (unnamed, 1 slot), 0x1dab850 (unnamed, 2 slots) here. |
 | InventoryItem | 0x160 | m_pTable0160 | the table of an object built in place here | The methods of InventoryItem store 0x1daaa20 (unnamed, 1 slot), 0x1db1f58 (unnamed, 2 slots) here. |
@@ -852,49 +872,57 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | LightDirectional | 0x158 | m_pTable0158 | the class's second table (a second base's part) | The methods of LightDirectional store 0x1fe0d08 (second, 7 slots) here. |
 | LightPoint | 0x158 | m_pTable0158 | the class's second table (a second base's part) | The methods of LightPoint store 0x1fe0b28 (second, 7 slots) here. |
 | LightSpot | 0x158 | m_pTable0158 | the class's second table (a second base's part) | The methods of LightSpot store 0x1fe0af0 (second, 7 slots) here. |
-| LookAtTrigger | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here. |
-| LookAtTrigger | 0x150 | m_pTable0150 | the table of an object built in place here | The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1f66fb0 (unnamed, 2 slots) here. |
-| MapMarker | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of MapMarker store 0x1daaa20 (unnamed, 1 slot), 0x1db0728 (unnamed, 2 slots) here. |
-| PerspectivePuzzle | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of PerspectivePuzzle store 0x1da95f8 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here. |
-| PhysicsTestRay | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of PhysicsTestRay store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here. |
+| LookAtTrigger | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of LookAtTrigger store 0x1faeb08 (unnamed, 2 slots) here. |
+| LookAtTrigger | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here. |
+| LookAtTrigger | 0x150 | m_pTable0150 | the table of an object built in place here | The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1f66fb0 (unnamed, 2 slots), 0x1faeb18 (unnamed, 2 slots) here. |
+| MapMarker | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of MapMarker store 0x1daaa20 (unnamed, 1 slot), 0x1db0718 (unnamed, 2 slots), 0x1db0728 (unnamed, 2 slots) here. |
+| PerspectivePuzzle | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of PerspectivePuzzle store 0x1da95e8 (unnamed, 2 slots), 0x1da95f8 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here. |
+| PhysicsTestRay | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of PhysicsTestRay store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here. |
 | PortraitLocation | 0x318 | m_pTable0318 | the table of an object built in place here | The methods of PortraitLocation store 0x1daaa20 (unnamed, 1 slot), 0x1db4ef0 (unnamed, 2 slots) here. |
 | PortraitLocation | 0x340 | m_pTable0340 | the table of an object built in place here | The methods of PortraitLocation store 0x1daaa20 (unnamed, 1 slot), 0x1dc0728 (unnamed, 2 slots) here. |
 | Prop | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of CharacterProp, Prop store 0x1fab960 (second, 7 slots), 0x1fadf88 (second, 7 slots) here. |
 | Prop | 0x148 | m_pTable0148 | the table of an object built in place here | The methods of CharacterProp, Prop store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here. |
 | Quest | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of Quest store 0x1db7508 (unnamed, 5 slots), 0x1f9dfb8 (unnamed, 5 slots) here. |
-| Quest | 0x160 | m_pTable0160 | the table of an object built in place here | The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2f0 (unnamed, 2 slots) here. |
-| Quest | 0x1F0 | m_pTable01F0 | the table of an object built in place here | The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db4ff0 (unnamed, 2 slots) here. |
-| Quest | 0x448 | m_pTable0448 | the table of an object built in place here | The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here. |
-| QuestRelay | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of QuestRelay store 0x1daaa20 (unnamed, 1 slot), 0x1db5870 (unnamed, 2 slots) here. |
+| Quest | 0x160 | m_pTable0160 | the table of an object built in place here | The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here. |
+| Quest | 0x1F0 | m_pTable01F0 | the table of an object built in place here | The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db4fe0 (unnamed, 2 slots), 0x1db4ff0 (unnamed, 2 slots) here. |
+| Quest | 0x448 | m_pTable0448 | the table of an object built in place here | The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here. |
+| QuestRelay | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of QuestRelay store 0x1daaa20 (unnamed, 1 slot), 0x1db5860 (unnamed, 2 slots), 0x1db5870 (unnamed, 2 slots) here. |
 | ResurrectionTower | 0x138 | m_pTable0138 | the table of an object built in place here | The methods of ResurrectionTower store 0x1daaa20 (unnamed, 1 slot), 0x1dc80a0 (unnamed, 2 slots), 0x1fa08b0 (unnamed, 2 slots) here. |
 | ResurrectionTower | 0x4B0 | m_pTable04B0 | the table of an object built in place here | The methods of ResurrectionTower store 0x1daaa20 (unnamed, 1 slot), 0x1dc80a0 (unnamed, 2 slots), 0x1fa08b0 (unnamed, 2 slots) here. |
 | ResurrectionTower | 0x4D8 | m_pTable04D8 | the table of an object built in place here | The methods of ResurrectionTower store 0x1daaa20 (unnamed, 1 slot), 0x1fa08a0 (unnamed, 2 slots), 0x1fa09d8 (unnamed, 2 slots) here. |
-| ScaleAlpha | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of ScaleAlpha store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
-| SeeingStone | 0x1B8 | m_pTable01B8 | the table of an object built in place here | The methods of SeeingStone store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
+| ScaleAlpha | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of ScaleAlpha store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
+| SeeingStone | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of SeeingStone store 0x200b490 (second, 43 slots) here. |
+| SeeingStone | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of SeeingStone store 0x200b700 (unnamed, 3 slots) here. |
+| SeeingStone | 0x150 | m_pTable0150 | the table of an object built in place here | The methods of SeeingStone store 0x200b718 (unnamed, 3 slots) here. |
+| SeeingStone | 0x1B8 | m_pTable01B8 | the table of an object built in place here | The methods of SeeingStone store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
+| Sound | 0x138 | m_pTable0138 | the table of an object built in place here | The methods of Sound store 0x1dbbe48 (unnamed, 6 slots) here. |
 | SpecialFX | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of SpecialFX store 0x1dc13a0 (second, 7 slots) here. |
-| SpecialFX | 0x140 | m_pTable0140 | the table of an object built in place here | The methods of SpecialFX store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
+| SpecialFX | 0x140 | m_pTable0140 | the table of an object built in place here | The methods of SpecialFX store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
 | SpecialFXSeq | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of SpecialFXSeq store 0x1dc14f8 (second, 7 slots) here. |
-| SpecialFXSeq | 0x250 | m_pTable0250 | the table of an object built in place here | The methods of SpecialFXSeq store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here. |
+| SpecialFXSeq | 0x250 | m_pTable0250 | the table of an object built in place here | The methods of SpecialFXSeq store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here. |
 | SpiderObject | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of SpiderObject store 0x1fa4718 (second, 43 slots) here. |
 | SpiderObject | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of SpiderObject store 0x1fa4870 (unnamed, 38 slots) here. |
 | SpiderObject | 0x7B0 | m_pTable07B0 | the table of an object built in place here | The methods of SpiderObject store 0x1dbbe48 (unnamed, 6 slots) here. |
 | SpiderObject | 0x8C0 | m_pTable08C0 | the table of an object built in place here | The methods of SpiderObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
 | SpiderObject | 0x910 | m_pTable0910 | the table of an object built in place here | The methods of SpiderObject store 0x1daaa20 (unnamed, 1 slot), 0x1db1080 (unnamed, 2 slots), 0x1db1090 (unnamed, 2 slots) here. |
 | StreamingStamp | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of StreamingStamp store 0x1daaa20 (unnamed, 1 slot), 0x1fa9cf0 (unnamed, 2 slots), 0x1fa9d40 (unnamed, 2 slots) here. |
-| StreamingStampController | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of StreamingStampController store 0x1daaa20 (unnamed, 1 slot), 0x1dac080 (unnamed, 2 slots) here. |
+| StreamingStampController | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of StreamingStampController store 0x1daaa20 (unnamed, 1 slot), 0x1dac070 (unnamed, 2 slots), 0x1dac080 (unnamed, 2 slots) here. |
 | TeleportPoint | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of TeleportPoint store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
+| TravelPoint | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of TravelPoint store 0x1f6b030 (unnamed, 3 slots) here. |
 | TriggerSpatialBase | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of TriggerSpatialBase, TriggerSpatialDims, TriggerSpatialShape store 0x1dc1218 (second, 2 slots), 0x1dc1650 (second, 2 slots), 0x1fad998 (second, 2 slots) here. |
 | TriggerSpatialBase | 0x178 | m_pTable0178 | the table of an object built in place here | The methods of TriggerSpatialBase store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here. |
 | UIEffectPreviewer | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of UIEffectPreviewer store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
 | VegetationPlacementOverridable | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of VegetationPlacementOverridable store 0x1dc8bf8 (second, 1 slot) here. |
-| WeatherFXController | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of WeatherFXController store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
+| WeatherFXController | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of WeatherFXController store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
 | WindDamper | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of WindDamper store 0x1fb0170 (second, 2 slots) here. |
 | WorldFocusPuzzle | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of WorldFocusPuzzle store 0x200d158 (second, 43 slots) here. |
-| WorldFocusPuzzle | 0x170 | m_pTable0170 | the table of an object built in place here | The methods of WorldFocusPuzzle store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
-| WorldFocusPuzzle | 0x198 | m_pTable0198 | the table of an object built in place here | The methods of WorldFocusPuzzle store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2f0 (unnamed, 2 slots) here. |
-| WorldMapNavMarker | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of WorldMapNavMarker, WorldUIMapZoneInfoNode store 0x1daaa20 (unnamed, 1 slot), 0x1dc05d0 (unnamed, 2 slots) here. |
+| WorldFocusPuzzle | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of WorldFocusPuzzle store 0x200d2b0 (unnamed, 3 slots) here. |
+| WorldFocusPuzzle | 0x170 | m_pTable0170 | the table of an object built in place here | The methods of WorldFocusPuzzle store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here. |
+| WorldFocusPuzzle | 0x198 | m_pTable0198 | the table of an object built in place here | The methods of WorldFocusPuzzle store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here. |
+| WorldMapNavMarker | 0x128 | m_pTable0128 | the table of an object built in place here | The methods of CWorldUICharacter, CWorldUICollectible, CWorldUIFactionMember and 14 more store 0x1daaa20 (unnamed, 1 slot), 0x1dc0468 (unnamed, 2 slots), 0x1dc05d0 (unnamed, 2 slots) here. |
 | WorldModel | 0x128 | m_pTable0128 | the class's second table (a second base's part) | The methods of WorldModel store 0x1dc7330 (second, 7 slots) here. |
-| WorldNote | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of WorldNote store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
+| WorldModel | 0x130 | m_pTable0130 | the table of an object built in place here | The methods of WorldModel store 0x1dc7490 (unnamed, 1 slot) here. |
+| WorldNote | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of WorldNote store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here. |
 | WorldPerspectivePuzzle | 0x120 | m_pTable0120 | the table of an object built in place here | The methods of WorldPerspectivePuzzle store 0x200d028 (unnamed, 3 slots) here. |
 | WorldPuzzleDoor | 0x120 | m_pTable0120 | the class's second table (a second base's part) | The methods of WorldPuzzleDoor store 0x1f78a88 (second, 43 slots) here. |
 | WorldUIInteractable | 0x158 | m_pTable0158 | the table of an object built in place here | The methods of CWorldUICharacter, CWorldUICollectible, CWorldUIFactionMember and 10 more store 0x1dc0488 (unnamed, 2 slots) here. |

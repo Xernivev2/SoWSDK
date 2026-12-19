@@ -53,7 +53,7 @@ public:
     //     Lua AvianMarker:SetAvianRenderIDSetup: this field is the method's only effect on self.
     uint8 _pad_0198[0x18];
     void* m_pTable01B0;                          // +0x1B0  derived  the table of an object built in place here
-    //     The methods of AvianMarker store 0x1daaa20 (unnamed, 1 slot), 0x1fa4ba8 (unnamed, 2 slots) here.
+    //     The methods of AvianMarker store 0x1daaa20 (unnamed, 1 slot), 0x1fa4ba8 (unnamed, 2 slots), 0x1fa4de8 (unnamed, 2 slots) here.
     // +0x1D0 r:i64: Lua AvianMarker:Script_StartAttack
     uint8 _pad_01B8[0x28];
 };

@@ -62,11 +62,11 @@ public:
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of CombatExplosion store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    //     The methods of CombatExplosion store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x140 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
     uint8 _pad_0128[0x20];
     void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
-    //     The methods of CombatExplosion store 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
+    //     The methods of CombatExplosion store 0x1daa5f8 (unnamed, 2 slots), 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
     // +0x168 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
     // +0x170 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
     uint8 _pad_0150[0x28];

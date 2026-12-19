@@ -72,14 +72,14 @@ public:
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of DynamicObjectGroupBrush store 0x1dbd418 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc30 (unnamed, 2 slots) here.
+    //     The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc20 (unnamed, 2 slots), 0x1dbcc30 (unnamed, 2 slots) here.
     uint8 _pad_0130[0x20];
     void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    //     The methods of DynamicObjectGroupBrush store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x170 ptr/r:i64: Lua DynamicObjectGroupBrush:ClearRenderIDSetup, DynamicObjectGroupBrush:SetRenderIDSetup
     uint8 _pad_0158[0x20];
     void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2f0 (unnamed, 2 slots) here.
+    //     The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
     // +0x1A8 r:i64: Lua DynamicObjectGroupBrush:ResetAlignment
     uint8 _pad_0180[0x48];
     uint64 m_nAlignment;                         // +0x1C8  derived

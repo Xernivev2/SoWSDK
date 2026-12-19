@@ -22,8 +22,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x478];
+    uint8 _pad_0120[0x10];
+    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
+    //     The methods of TravelPoint store 0x1f6b030 (unnamed, 3 slots) here.
+    uint8 _pad_0138[0x460];
 };
 static_assert(sizeof(TravelPoint) == 0x598, "TravelPoint size");
+static_assert(offsetof(TravelPoint, m_pTable0130) == 0x130, "TravelPoint::m_pTable0130");
 
 }  // namespace sow

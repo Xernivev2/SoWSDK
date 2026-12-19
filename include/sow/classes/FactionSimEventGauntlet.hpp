@@ -23,7 +23,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of FactionSimEventGauntlet store 0x1daaa20 (unnamed, 1 slot), 0x1db5870 (unnamed, 2 slots) here.
+    //     The methods of FactionSimEventGauntlet store 0x1daaa20 (unnamed, 1 slot), 0x1db5860 (unnamed, 2 slots), 0x1db5870 (unnamed, 2 slots) here.
     uint8 _pad_0128[0x48];
 };
 static_assert(sizeof(FactionSimEventGauntlet) == 0x170, "FactionSimEventGauntlet size");

@@ -77,7 +77,7 @@ public:
     //     The methods of SpecialFX store 0x1dc13a0 (second, 7 slots) here.
     uint8 _pad_0128[0x18];
     void* m_pTable0140;                          // +0x140  derived  the table of an object built in place here
-    //     The methods of SpecialFX store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    //     The methods of SpecialFX store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     uint8 _pad_0148[0x18];
     uint64 m_nTarget;                            // +0x160  derived
     //     Lua SpecialFX:SetTarget: its method 0x1b1fb08 stores its argument in this field.

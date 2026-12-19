@@ -20,11 +20,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
 | Address IDs | 2,512 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
-| Members named | 122 (118 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, an Is-predicate and its setter naming one subject, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1); 27 fields of what 5 members point to, in views, and 4 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
-| Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
+| Members named | 122 (118 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, an Is-predicate and its setter naming one subject, item 3.6; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 27 fields of what 5 members point to, in views, and 4 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
+| Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,512 / 2,512 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 551 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 778 / 778 mutants killed |
+| Tests | 557 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 782 / 782 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -1305,6 +1305,22 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
   and the Lua leads of the declared offsets lost: each fixed with its test. Next: those calls'
   implementations through the in-place objects' known tables, and the moves followed to their
   sources, toward the members' classes.
+
+- **Done 2026-12-19: the value walk keeps what a call leaves** (`sdkgen/registers.py`, read by
+  `globalobj.values_before`). The walk that follows `this` through a function (ownership, the
+  objects built in place, the fills, the globals) dropped every volatile register at a call, the
+  ABI's rule; MSVC's whole-program optimization keeps using one the callee leaves, and 159 of the
+  433 classes' constructors store their table through the rcx they keep across their base's
+  (BaseClass's and GameBase's among them), so none of them was seen building its class. It now
+  drops a register at a direct call only where the callee is seen to write it on a path that
+  returns (the argument walk's reading, `clobbers`, moved into one module both walks share), and
+  every one at a call through a pointer. All 433 constructors are seen; on Steam 490 more
+  functions are owned (36,379; GOG 35,605) and a table is stored at 320 more places inside
+  ClassDef objects (687: 625 objects built in place, 62 second tables; 178 places already read
+  show more of their chain), so the headers declare 28 more table pointers (196) and lose or move
+  no member. One more global is resolved (6 of 25): Steam's `0x26FFB08`, a singleton whose
+  constructor (`0x1889674`, 0x860 bytes, a table of 3 slots) stores its own `this` there after
+  two calls to a leaf that writes only through rcx. Steam and GOG agree. 3 new mutants.
 
 ### 3.5 RTTI classes (TODO)
 

@@ -51,10 +51,13 @@ public:
         return reinterpret_cast<void (*)(AISpawnerAmbientBodyGuard*, AISpawnerAmbientBase*)>(at)(this, pReferenceSpawner);
     }
 
+    void* m_pTable01C0;                          // +0x1C0  derived  the table of an object built in place here
+    //     The methods of AISpawnerAmbientBodyGuard store 0x1daa840 (unnamed, 2 slots) here.
     // +0x1E8 w:i64: Lua AISpawnerAmbientBodyGuard:SetBoss
     // +0x1F0 w:i32: Lua AISpawnerAmbientBodyGuard:SetBoss
-    uint8 _pad_01C0[0x40];
+    uint8 _pad_01C8[0x38];
 };
 static_assert(sizeof(AISpawnerAmbientBodyGuard) == 0x200, "AISpawnerAmbientBodyGuard size");
+static_assert(offsetof(AISpawnerAmbientBodyGuard, m_pTable01C0) == 0x1C0, "AISpawnerAmbientBodyGuard::m_pTable01C0");
 
 }  // namespace sow

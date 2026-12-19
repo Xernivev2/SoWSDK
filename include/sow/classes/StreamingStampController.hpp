@@ -23,7 +23,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of StreamingStampController store 0x1daaa20 (unnamed, 1 slot), 0x1dac080 (unnamed, 2 slots) here.
+    //     The methods of StreamingStampController store 0x1daaa20 (unnamed, 1 slot), 0x1dac070 (unnamed, 2 slots), 0x1dac080 (unnamed, 2 slots) here.
     uint8 _pad_0128[0x20];
 };
 static_assert(sizeof(StreamingStampController) == 0x148, "StreamingStampController size");

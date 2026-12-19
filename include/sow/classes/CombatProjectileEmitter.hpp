@@ -38,7 +38,7 @@ public:
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CombatProjectileEmitter store 0x1fac298 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
-    //     The methods of CombatProjectileEmitter store 0x1daa9c0 (unnamed, 2 slots) here.
+    //     The methods of CombatProjectileEmitter store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
     // +0x148 r:i64: Lua CombatProjectileEmitter:FireProjectile
     // +0x150 r:i64: Lua CombatProjectileEmitter:FireProjectile
     uint8 _pad_0130[0x28];

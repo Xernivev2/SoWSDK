@@ -101,6 +101,10 @@ def test_skips_the_real_list_reads():
     (2, {"passed": 0, "skipped": 0}, "error"),       # collection error, e.g. a syntax error
     (5, {"passed": 0, "skipped": 0}, "error"),       # no tests selected
     (4, {}, "error"),                                # usage error, no JUnit file
+    # stopped past the time limit: its report decides (pytest writes it as the session ends)
+    (None, {"failures": 1, "passed": 0, "skipped": 0}, "killed"),
+    (None, {"failures": 0, "passed": 3, "skipped": 0}, "error"),
+    (None, {}, "error"),                             # no report written
 ])
 def test_mutation_classify(rc, counts, want):
     assert mutation.classify(rc, counts) == want

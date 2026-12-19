@@ -826,9 +826,11 @@ def test_the_globals_the_bindings_read(steam_flow, steam_rows):
     """What each global a binding reads holds on Steam (globalobj): the database records cached by
     name, the objects a constructor builds (with a table, read as a class's, or with none: CAvianMgr's
     0x2A86878, which reports a second instance), 0x26FFA98's among them (a singleton that stores the
-    this it saved in its home slot; its one place in the DRM wrapper's .bss only reads it), and the
-    four that hold a member of another object or what a call left in a frame area: item 3.4's. Six
-    are named only by the objects handlers call methods on (roadmap 3.4, step 3: `handed`)."""
+    this it saved in its home slot; its one place in the DRM wrapper's .bss only reads it), and
+    0x26FFB08's (another, which stores that this after two calls to a leaf that writes only through
+    rcx: the value walk keeps a register a call leaves, measured 2026-12-19), and the four that hold
+    a member of another object or what a call left in a frame area: item 3.4's. Six are named only
+    by the objects handlers call methods on (roadmap 3.4, step 3: `handed`)."""
     from sdkgen.arguments import read_globals
     got = {g["global"]: g for g in read_globals(steam_flow.af, steam_rows)}
     assert {g: x["name"] for g, x in got.items() if x["status"] == "record"} == {
@@ -837,8 +839,8 @@ def test_the_globals_the_bindings_read(steam_flow, steam_rows):
         "0x2701bc8": "Client/PlayerMovement", "0x2702280": "AI/SpawnAmbient/SpawnScenarioOverrideList"}
     assert {g: (x["constructor"], x["slot_count"], x["size"]) for g, x in got.items() if x["status"] == "resolved"} == {
         "0x26ff058": ("0x1198158", 17, 0x18), "0x26ffa98": ("0x176de80", 40, None),
-        "0x26ffab0": ("0x178608c", 30, None), "0x26ffc18": ("0x1aa0bec", 2, None),
-        "0x2702590": ("0x176e878", 1, 0x10)}
+        "0x26ffab0": ("0x178608c", 30, None), "0x26ffb08": ("0x1889674", 3, 0x860),
+        "0x26ffc18": ("0x1aa0bec", 2, None), "0x2702590": ("0x176e878", 1, 0x10)}
     assert {g: x["constructor"] for g, x in got.items() if x["status"] == "object"} == {
         "0x26ffb70": "0x19dcd68", "0x26ffbe8": "0x1a902c8",
         "0x26ffc08": "0x1a9e680", "0x26ffc98": "0x1ad4c50", "0x2a86878": "0x19c7d8c"}
@@ -849,7 +851,6 @@ def test_the_globals_the_bindings_read(steam_flow, steam_rows):
                      "(its type is item 3.4's)",
         "0x26ffaa8": "the store at 0x1783afa stores the member at +0x40 of the object 0x1783a88 is called on "
                      "(its type is item 3.4's)",
-        "0x26ffb08": "the store at 0x18899e3 stores a value the walk cannot name",
         "0x26ffbf0": "the store at 0x1a93c3c stores the member at +0x20 of the object 0x1a93ae4 is called on "
                      "(its type is item 3.4's)",
         "0x2728ed0": "its address is taken at 0xf1188", "0x2a34c68": "its address is taken at 0x6d19c6"}
@@ -1014,9 +1015,9 @@ def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
     got = compare_arguments({"arguments": steam}, {"arguments": gog})
     assert (got["bindings"], got["differ"], got["globals_agree"], got["registry_agree"]) == (1573, [], True, True)
     assert collections.Counter(g["status"] for g in gog["globals"]) == \
-        {"record": 8, "resolved": 5, "object": 5, "unresolved": 7}
+        {"record": 8, "resolved": 6, "object": 5, "unresolved": 6}
     assert sorted((g["slot_count"], g["size"]) for g in gog["globals"] if g["status"] == "resolved") == \
-        [(1, 0x10), (2, None), (17, 0x18), (30, None), (40, None)]
+        [(1, 0x10), (2, None), (3, 0x860), (17, 0x18), (30, None), (40, None)]
     from sdkgen import luahelpers as lh
     from sdkgen.arguments import handed_of, read_members
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

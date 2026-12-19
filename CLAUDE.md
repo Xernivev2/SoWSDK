@@ -110,11 +110,13 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   `None`, each record class's a table or the global `WBNullRecord`; a cast's read of `None` takes
   that type. PREMISE: nothing replaces a class's `None` (the class table is also a global, so a
   script could); an inlined copy of the VM's table read reads what the VM's read does.
-- Registers across calls (`clobbers` in `sdkgen/argcallees.py`): MSVC keeps a volatile register
+- Registers across calls (`clobbers` in `sdkgen/registers.py`, read by the argument walk and,
+  measured 2026-12-19, the value walk `globalobj.values_before`): MSVC keeps a volatile register
   across a call only when the callee leaves it, and whole-program optimization lets a caller rely
-  on that (`mov rcx, r11` after two calls). The walk drops a register only where the callee is
-  seen to write it on a path that returns, or after a call through a pointer; what it cannot
-  read proves nothing.
+  on that (`mov rcx, r11` after two calls; a constructor storing its table through the rcx it kept
+  across its base's: 159 of the 433). A walk drops a register only where the callee is seen to
+  write it on a path that returns, or after a call through a pointer; what it cannot read proves
+  nothing.
 - Home slots (`HOME_SLOTS` in `sdkgen/argcallees.py`, measured 2026-12-17): a parameter register
   stored in the 32 bytes above the return address is read only where that slot is (read through
   rsp, an address taken in the home area reaching the slots above it, a tail jump). The variadic
@@ -197,13 +199,13 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   +0x2CE8 through the member's address (`0x49CB20`: 0xFF8 bytes, constructed by `0x45F354`).
 - Constructor fills (`sdkgen/fills.py`, measured 2026-12-18): a ClassDef class's constructor (the
   end of its vtable's `ctor_path`: what its ClassDef record's constructor reaches that stores its
-  own table, rcx followed across calls; methods' `builds` also count destructors and drop rcx at a
-  call) hands `this + off` to a function whose every write over its own first 8 bytes stores zero
-  or one object a builder returned for an allocation of a constant size, which writes through no
-  pointer the walk lost and hands its `this` to no call (read as a global's object:
-  `globalobj.table_of`); the member, wholly in the class's own part, past its C++ base: 32 on both
-  builds, 31 declared `m_pUnk<offset>` pointers. Only that store is claimed: any code holding the
-  object may store into the member after it (a move assignment).
+  own table, rcx followed across calls; methods' `builds` also count destructors) hands `this +
+  off` to a function whose every write over its own first 8 bytes stores zero or one object a
+  builder returned for an allocation of a constant size, which writes through no pointer the walk
+  lost and hands its `this` to no call (read as a global's object: `globalobj.table_of`); the
+  member, wholly in the class's own part, past its C++ base: 32 on both builds, 31 declared
+  `m_pUnk<offset>` pointers. Only that store is claimed: any code holding the object may store into
+  the member after it (a move assignment).
 - The class list (`sdkgen/registration.py`, measured 2026-12-18): the class setup stores 435
   ClassDef records (`lea r, [rip + record]`, then `mov [rip + slot], r`) into one array of
   consecutive slots, the same order on both builds; the other 8 records nothing in the exe refers to.

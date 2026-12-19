@@ -55,12 +55,13 @@ public:
         return reinterpret_cast<void (*)(LookAtTrigger*, bool)>(at)(this, bEnabled);
     }
 
-    uint8 _pad_0120[0x8];
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of LookAtTrigger store 0x1faeb08 (unnamed, 2 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
-    //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
+    //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
     uint8 _pad_0130[0x20];
     void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
-    //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1f66fb0 (unnamed, 2 slots) here.
+    //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1f66fb0 (unnamed, 2 slots), 0x1faeb18 (unnamed, 2 slots) here.
     // +0x1CC w:i8: Lua LookAtTrigger:LockLookAt
     // +0x1CD w:i8: Lua LookAtTrigger:LockLookAway
     uint8 _pad_0158[0x76];
@@ -69,6 +70,7 @@ public:
     uint8 _pad_01CF[0x9];
 };
 static_assert(sizeof(LookAtTrigger) == 0x1D8, "LookAtTrigger size");
+static_assert(offsetof(LookAtTrigger, m_pTable0120) == 0x120, "LookAtTrigger::m_pTable0120");
 static_assert(offsetof(LookAtTrigger, m_pTable0128) == 0x128, "LookAtTrigger::m_pTable0128");
 static_assert(offsetof(LookAtTrigger, m_pTable0150) == 0x150, "LookAtTrigger::m_pTable0150");
 static_assert(offsetof(LookAtTrigger, m_bEnabled) == 0x1CE, "LookAtTrigger::m_bEnabled");

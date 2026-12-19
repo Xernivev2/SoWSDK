@@ -29,8 +29,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_01D() override;  // slot 0x1D, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_01F() override;  // slot 0x1F, declared on BaseClass
 
-    uint8 _pad_0120[0x40];
+    uint8 _pad_0120[0x10];
+    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
+    //     The methods of CombatCompanionModelInstance store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here.
+    uint8 _pad_0138[0x28];
 };
 static_assert(sizeof(CombatCompanionModelInstance) == 0x160, "CombatCompanionModelInstance size");
+static_assert(offsetof(CombatCompanionModelInstance, m_pTable0130) == 0x130, "CombatCompanionModelInstance::m_pTable0130");
 
 }  // namespace sow

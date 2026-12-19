@@ -45,7 +45,7 @@ public:
     }
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of ScaleAlpha store 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    //     The methods of ScaleAlpha store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
     // +0x148 r:i32/w:i32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     // +0x14C r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     // +0x150 r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine

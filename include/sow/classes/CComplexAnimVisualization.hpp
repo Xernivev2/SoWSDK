@@ -23,12 +23,15 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    uint8 _pad_0120[0x28];
+    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
+    //     The methods of CComplexAnimVisualization store 0x1ffb5d8 (unnamed, 3 slots) here.
+    uint8 _pad_0128[0x20];
     void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
-    //     The methods of CComplexAnimVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb5f0 (unnamed, 2 slots) here.
+    //     The methods of CComplexAnimVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb5f0 (unnamed, 2 slots), 0x1ffb600 (unnamed, 2 slots) here.
     uint8 _pad_0150[0x1F0];
 };
 static_assert(sizeof(CComplexAnimVisualization) == 0x340, "CComplexAnimVisualization size");
+static_assert(offsetof(CComplexAnimVisualization, m_pTable0120) == 0x120, "CComplexAnimVisualization::m_pTable0120");
 static_assert(offsetof(CComplexAnimVisualization, m_pTable0148) == 0x148, "CComplexAnimVisualization::m_pTable0148");
 
 }  // namespace sow

@@ -50,6 +50,7 @@ from capstone import CS_AC_WRITE
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from .flowgraph import MAX_BLOCKS, FlowGraph
+from .registers import clobbers
 from .vtables import VTableReader, _norm, mnemonic
 
 # ModRM bytes of [rip + disp32]: mod 00, r/m 101, any reg field
@@ -83,6 +84,7 @@ class GlobalObjects:
         self._vt: Optional[VTableReader] = None
         self._got: Dict[int, Dict] = {}
         self._ptrs: Optional[List[int]] = None            # code addresses stored in data
+        self._clobbers: Dict[Tuple[int, int], frozenset] = {}   # registers.clobbers, by (function, depth)
 
     # -- references --------------------------------------------------------------------------
     def references(self, g: int) -> Tuple[Dict[int, object], List[int]]:
@@ -357,8 +359,12 @@ class GlobalObjects:
             t = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
             given, key = st.get("rcx"), st.get("rdx")
             areas = [v[1] for r in ("rcx", "rdx", "r8", "r9") if (v := st.get(r)) and v[0] == "sp"]
+            # a register the callee is not seen to change stays (registers.clobbers: a constructor
+            # keeps rcx across its base's); a call through a pointer changes every one
+            changed = clobbers(self.r, self.base, self.fg, self.ends, self._clobbers, t) if t is not None else None
             for r in VOLATILE:
-                st.pop(r, None)
+                if changed is None or r == "rax" or r in changed:
+                    st.pop(r, None)
             low = min(areas) if areas else None
             for k in [k for k in st if isinstance(k, tuple) and k[0] == "frame"
                       and (k[1] < st.get("_sp", 0) + 0x20 or (low is not None and k[1] >= low))]:

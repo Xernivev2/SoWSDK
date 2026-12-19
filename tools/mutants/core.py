@@ -59,4 +59,7 @@ MUTANTS = [
     ("mutation check: an all-skipped run passes without a missing exe", "tools/mutation_check.py",
      'if outcome == "not run":\n        if missing:', 'if outcome == "not run":\n        if True:',
      ["tests/test_ci_tools.py", "-k", "mutation"], False, None),
+    ("mutation check: a run stopped past the limit is a kill", "tools/mutation_check.py",
+     '''        return "killed" if counts.get("failures", 0) > 0 else "error"''', '''        return "killed"''',
+     ["tests/test_ci_tools.py", "-k", "mutation"], False, None),
 ]

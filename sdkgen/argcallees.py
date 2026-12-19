@@ -10,6 +10,7 @@ from typing import Dict, Optional, Tuple
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from . import luahelpers as lh
+from . import registers
 from .argvalues import INT, MOVES, PARAM_REGS, VOLATILE, ZEROING, reg_size
 from .bindings import L_STATE
 from .luastack import DEPTH
@@ -171,64 +172,9 @@ class Callees:
         return self._fwd.get((fn, depth), frozenset())
 
     def clobbers(self, fn, depth=3) -> frozenset:
-        """The volatile registers (besides rax and xmm0) a call of fn is seen to change: those it
-        writes on a path that returns, and those its callees change; a call through a pointer
-        changes every one (the ABI's rule: no caller relies on a register across it). What the walk
-        cannot read (a callee `depth` calls down, a switch, a walk cut short) proves nothing, so
-        a register it may change is kept: whole-program optimization lets the caller rely on what
-        a callee leaves (`mov rcx, r11` after two calls). A register the function pushes is its own
-        to restore."""
-        key = (fn, depth)
-        if key in self._clobbers:
-            return self._clobbers[key]
-        self._clobbers[key] = frozenset()               # recursion guard: nothing seen
-        base = self.base
-        out, saved = set(), set()
-        work = [(fn, frozenset())]
-        seen, n = set(), 0
-        while work and n < 3000:
-            pos, written = work.pop()
-            if (pos, written) in seen:
-                continue
-            seen.add((pos, written))
-            for insn in self.r._block(pos) or ():
-                n += 1
-                m, ops = mnemonic(insn), insn.operands
-                if m in ("call", "jmp"):
-                    t = ops[0].imm - base if ops and ops[0].type == X86_OP_IMM else None
-                    if m == "jmp" and t is None:
-                        break                           # a switch, or a tail call it cannot name
-                    if m == "jmp" and self.fg.local(t, self.fg.primary(fn)):
-                        work.append((t, written))
-                        break
-                    if t is not None and self.ends(t):
-                        break                           # the call does not return: nor does this path
-                    written = written | (VOLATILE if t is None else
-                                         self.clobbers(t, depth - 1) if depth > 0 else frozenset())
-                    if m == "jmp":                      # a tail call: its callee returns for this one
-                        out |= written
-                        break
-                    continue
-                if m == "ret":
-                    out |= written
-                    break
-                if m in ("int3", "ud2", "hlt"):
-                    break
-                if m.startswith("j"):
-                    if ops and ops[0].type == X86_OP_IMM:
-                        work.append((ops[0].imm - base, written))
-                    work.append((insn.address - base + insn.size, written))
-                    break
-                if m == "push" and ops and ops[0].type == X86_OP_REG:
-                    saved.add(_norm(insn.reg_name(ops[0].reg)))
-                try:
-                    _rd, wr = insn.regs_access()
-                except Exception:  # noqa: BLE001
-                    continue
-                written = written | {x for x in (_norm(insn.reg_name(r)) for r in wr) if x in VOLATILE}
-        got = frozenset(out - saved)
-        self._clobbers[key] = got
-        return got
+        """The volatile registers (besides rax and xmm0) a call of fn is seen to change
+        (registers.clobbers, which the value walk reads too)."""
+        return registers.clobbers(self.r, self.base, self.fg, self.ends, self._clobbers, fn, depth)
 
     def slot_impls(self, cls, slot):
         """The functions in slot `slot` of cls's table and of every subclass's table."""

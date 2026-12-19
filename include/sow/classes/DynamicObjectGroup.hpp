@@ -60,7 +60,7 @@ public:
     // +0x160 w:i64: Lua DynamicObjectGroup:Script_SetState
     uint8 _pad_0140[0x28];
     void* m_pTable0168;                          // +0x168  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc30 (unnamed, 2 slots) here.
+    //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc20 (unnamed, 2 slots), 0x1dbcc30 (unnamed, 2 slots) here.
     uint8 _pad_0170[0x18];
     // What m_pUnk0188 points to (roadmap 3.4): the fields Lua methods reach through it,
     // named by their accessors. Its class is not declared yet, so this view has no size
@@ -79,11 +79,11 @@ public:
     // +0x198 r:i64: Lua DynamicObjectGroup:Script_SetState
     uint8 _pad_0190[0x18];
     void* m_pTable01A8;                          // +0x1A8  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc10 (unnamed, 2 slots) here.
+    //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc00 (unnamed, 2 slots), 0x1dbcc10 (unnamed, 2 slots) here.
     // +0x1C8 ptr/r:i64: Lua DynamicObjectGroup:Script_SetState
     uint8 _pad_01B0[0x20];
     void* m_pTable01D0;                          // +0x1D0  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2f0 (unnamed, 2 slots) here.
+    //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
     // +0x1F8 ptr/r:i64: Lua DynamicObjectGroup:Script_SetState
     // +0x200 r:i64: Lua DynamicObjectGroup:Script_SetState
     // +0x22C r:i8: Lua DynamicObjectGroup:Script_SetState

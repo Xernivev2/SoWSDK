@@ -25,10 +25,10 @@ public:
 
     uint8 _pad_0120[0x10];
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc10 (unnamed, 2 slots) here.
+    //     The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc00 (unnamed, 2 slots), 0x1dbcc10 (unnamed, 2 slots) here.
     uint8 _pad_0138[0x20];
     void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc10 (unnamed, 2 slots) here.
+    //     The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc00 (unnamed, 2 slots), 0x1dbcc10 (unnamed, 2 slots) here.
     uint8 _pad_0160[0x268];
 };
 static_assert(sizeof(DynamicObjectGroupState) == 0x3C8, "DynamicObjectGroupState size");

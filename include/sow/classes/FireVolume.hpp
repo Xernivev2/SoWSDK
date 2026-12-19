@@ -47,12 +47,20 @@ public:
     }
 
     // +0x120 ptr/r:i64: Lua FireVolume:SetEnabled
-    uint8 _pad_0120[0x9C];
+    uint8 _pad_0120[0x30];
+    void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
+    //     The methods of FireVolume store 0x1dcb2b8 (unnamed, 2 slots) here.
+    uint8 _pad_0158[0x20];
+    void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
+    //     The methods of FireVolume store 0x1dcb2a8 (unnamed, 2 slots) here.
+    uint8 _pad_0180[0x3C];
     uint8 m_bEnabled;                            // +0x1BC  derived
     //     Lua FireVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x115d27c).
     uint8 _pad_01BD[0x3];
 };
 static_assert(sizeof(FireVolume) == 0x1C0, "FireVolume size");
+static_assert(offsetof(FireVolume, m_pTable0150) == 0x150, "FireVolume::m_pTable0150");
+static_assert(offsetof(FireVolume, m_pTable0178) == 0x178, "FireVolume::m_pTable0178");
 static_assert(offsetof(FireVolume, m_bEnabled) == 0x1BC, "FireVolume::m_bEnabled");
 
 }  // namespace sow
