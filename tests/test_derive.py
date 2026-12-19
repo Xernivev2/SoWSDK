@@ -193,27 +193,33 @@ def test_a_getter_names_the_field_its_method_returns():
 
 def _setter(method, params, offsets, kind, function="0x500"):
     return {"name": f"Leaf::{method}", "class": "Leaf", "method": method, "function": function, "ret": None,
-            "params": params, "evidence": [f"Leaf:{method}"], "stored": {"2": {"offsets": offsets, "kind": kind}}}
+            "params": params, "evidence": [f"Leaf:{method}"], "stored": {"2": [{"offsets": offsets, "kind": kind}]}}
 
 
 def test_a_setter_names_the_field_its_method_stores_its_argument_in():
     """Roadmap 3.6: a setter whose method stores its Lua argument in one field of self names it,
     whatever else the binding touches, typed by how the method stores it (as the binding rule types
     a write: a byte stays uint8 and takes its prefix from its name); through a member it names
-    nothing here (sdkgen/pointees.py); a getter, or a setter with a result, names nothing."""
+    nothing here (sdkgen/pointees.py), and a method storing it in both names self's field (the
+    one field of self among its paths, one per object); a getter, or a setter with a result,
+    names nothing."""
     binds = [b("Leaf", "SetSpeed", fields={"0x48": ["w:f32"], "0x50": ["r:i64"]}, calls=["0x9"], args=2, results=0),
              b("Leaf", "SetArmed", calls=["0x9"], args=2, results=0),
              b("Leaf", "SetThrough", calls=["0x9"], args=2, results=0),
              b("Leaf", "SetBack", calls=["0x9"], args=2, results=1),
-             b("Leaf", "GetStored", calls=["0x9"])]
-    fns = [_setter("SetSpeed", [["float", "fSpeed"]], ["0x48"], "f32"),
+             b("Leaf", "GetStored", calls=["0x9"]),
+             b("Leaf", "SetHints", calls=["0x9"], args=2, results=0)]
+    hints = dict(_setter("SetHints", [["bool", "bHints"]], ["0x5e"], "i8", "0x550"))
+    hints["stored"] = {"2": [{"offsets": ["0x50", "0x2b"], "kind": "i8"}, {"offsets": ["0x5e"], "kind": "i8"}]}
+    fns = [hints,
+           _setter("SetSpeed", [["float", "fSpeed"]], ["0x48"], "f32"),
            _setter("SetArmed", [["bool", "bArmed"]], ["0x4c"], "i8", "0x510"),
            _setter("SetThrough", [["bool", "bThrough"]], ["0x50", "0x20"], "i8"),
            _setter("SetBack", [["bool", "bBack"]], ["0x58"], "i8"),
            _setter("GetStored", [["bool", "bStored"]], ["0x5c"], "i8")]
     doc, refused = derive.accessor_members(CLASSES, binds, POLY, fns)
     got = {m["name"]: (m["offset"], m["type"]) for m in doc["classes"]["Leaf"]["members"]}
-    assert got == {"m_fSpeed": ("0x48", "float"), "m_nArmed": ("0x4C", "uint8")}
+    assert got == {"m_fSpeed": ("0x48", "float"), "m_nArmed": ("0x4C", "uint8"), "m_nHints": ("0x5E", "uint8")}
     speed = next(m for m in doc["classes"]["Leaf"]["members"] if m["name"] == "m_fSpeed")
     assert speed["evidence"] == "Lua Leaf:SetSpeed: its method 0x500 stores its argument in this field."
     assert "Leaf:SetBack: 2 argument(s) and 1 result(s); a setter has 2 and 0" in refused

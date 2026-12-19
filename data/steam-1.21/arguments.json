@@ -30091,12 +30091,14 @@
      "AINodeBattle:SetCaptureNumber"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x59c"
-      ],
-      "kind": "i32"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x59c"
+       ],
+       "kind": "i32"
+      }
+     ]
     }
    },
    {
@@ -30317,12 +30319,14 @@
      "AISpawnCloset:SetFortAssaultSide"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x1f8"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x1f8"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -30550,12 +30554,14 @@
      "AISpawnerAmbientLocation:SetLocation"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x1c0"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x1c0"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -31788,14 +31794,16 @@
      "CCharacter:DEMO_SetPlayerCanLoseStruggle"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x26a8",
-       "0x50",
-       "0xf5f"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x26a8",
+        "0x50",
+        "0xf5f"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -31820,14 +31828,16 @@
      "CCharacter:DEMO_SetPlayerCanLoseStruggleAim"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x26a8",
-       "0x50",
-       "0xf60"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x26a8",
+        "0x50",
+        "0xf60"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -32940,12 +32950,14 @@
      "CCharacter:RequestDistanceToObjectEvents"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x24e8"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x24e8"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -33075,13 +33087,15 @@
      "CCharacter:SetCanGainMenaceXP"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x26a8",
-       "0x4a6"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x26a8",
+        "0x4a6"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -33325,18 +33339,22 @@
      "CCharacter:SetOverrideNavMarker"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x2390"
-      ],
-      "kind": "i64"
-     },
-     "3": {
-      "offsets": [
-       "0x2398"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x2390"
+       ],
+       "kind": "i64"
+      }
+     ],
+     "3": [
+      {
+       "offsets": [
+        "0x2398"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -33361,12 +33379,14 @@
      "CCharacter:SetOverrideNavMarkerCharacterStates"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x23a0"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x23a0"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -34791,12 +34811,14 @@
      "CPlayerObj:SetSpectatorInvisible"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x3882"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x3882"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -36474,12 +36496,14 @@
      "InventoryItemUI:SetOverrideNavMarker"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x960"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x960"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -36830,12 +36854,14 @@
      "LightBase:SetAlpha"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x13b"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x13b"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -37116,12 +37142,14 @@
      "LookAtTrigger:AttachTo"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x148"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x148"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -37169,12 +37197,14 @@
      "LookAtTrigger:SetEnabled"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x1ce"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x1ce"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -37982,13 +38012,15 @@
      "NPC:CircleMidPoint"
     ],
     "stored": {
-     "4": {
-      "offsets": [
-       "0x2ce8",
-       "0x740"
-      ],
-      "kind": "i64"
-     }
+     "4": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0x740"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -40146,24 +40178,30 @@
      "NavMarker:SetOffset"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x21c"
-      ],
-      "kind": "f32"
-     },
-     "3": {
-      "offsets": [
-       "0x220"
-      ],
-      "kind": "f32"
-     },
-     "4": {
-      "offsets": [
-       "0x224"
-      ],
-      "kind": "f32"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x21c"
+       ],
+       "kind": "f32"
+      }
+     ],
+     "3": [
+      {
+       "offsets": [
+        "0x220"
+       ],
+       "kind": "f32"
+      }
+     ],
+     "4": [
+      {
+       "offsets": [
+        "0x224"
+       ],
+       "kind": "f32"
+      }
+     ]
     }
    },
    {
@@ -40230,7 +40268,24 @@
     "proofs": [],
     "evidence": [
      "NavMarker:SetQuestRecord"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x180",
+        "0x2c8"
+       ],
+       "kind": "i64"
+      },
+      {
+       "offsets": [
+        "0x208"
+       ],
+       "kind": "i64"
+      }
+     ]
+    }
    },
    {
     "name": "NavMarker::SetTargetObject",
@@ -40891,12 +40946,14 @@
      "Quest:ForceNoTarget"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x2b0"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x2b0"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -41847,12 +41904,14 @@
      "Quest:SetAllowWarchiefReplay"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x489"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x489"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -41916,12 +41975,14 @@
      "Quest:SetCanAwardItems"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x490"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x490"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -41946,12 +42007,14 @@
      "Quest:SetCanAwardPower"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x48f"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x48f"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -42194,12 +42257,14 @@
      "Quest:SetNavMarkerTarget"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x468"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x468"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -42753,13 +42818,15 @@
      "QuestRelay:ForceNoTarget"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140",
-       "0x2b0"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140",
+        "0x2b0"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -43767,13 +43834,15 @@
      "QuestRelay:SetAllowWarchiefReplay"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140",
-       "0x489"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140",
+        "0x489"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -43798,13 +43867,15 @@
      "QuestRelay:SetCanAwardItems"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140",
-       "0x490"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140",
+        "0x490"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -43829,13 +43900,15 @@
      "QuestRelay:SetCanAwardPower"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140",
-       "0x48f"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140",
+        "0x48f"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -43882,13 +43955,15 @@
      "QuestRelay:SetClearSimEventOnCleanup"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140",
-       "0x491"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140",
+        "0x491"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -43913,13 +43988,15 @@
      "QuestRelay:SetDistanceFailureReason"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140",
-       "0x290"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140",
+        "0x290"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -44052,13 +44129,15 @@
      "QuestRelay:SetFailureReason"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140",
-       "0x288"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140",
+        "0x288"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -44171,13 +44250,15 @@
      "QuestRelay:SetNavMarkerTarget"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140",
-       "0x468"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140",
+        "0x468"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -44280,13 +44361,15 @@
      "QuestRelay:SetPlayerDeathFailureReason"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140",
-       "0x298"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140",
+        "0x298"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -44474,12 +44557,14 @@
      "ResurrectionTower:SetActive"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x130"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x130"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -44670,12 +44755,14 @@
      "ScriptRelay:SetLocked"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x168"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x168"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -44837,12 +44924,14 @@
      "ScriptTimer:Start"
     ],
     "stored": {
-     "4": {
-      "offsets": [
-       "0x14a"
-      ],
-      "kind": "i8"
-     }
+     "4": [
+      {
+       "offsets": [
+        "0x14a"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -45020,12 +45109,14 @@
      "SnowVolume:SetEnabled"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x120"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x120"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -45117,12 +45208,14 @@
      "SpecialFX:SetTarget"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x160"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x160"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -45354,12 +45447,14 @@
      "TeleportPoint:SetRelativeObject"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {
@@ -45384,12 +45479,14 @@
      "TriggerSpatialShape:SetDebugDraw"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x1d8"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x1d8"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -45482,12 +45579,21 @@
      "WorldCameraController:SetAllowHints"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x139"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x120",
+        "0x2b"
+       ],
+       "kind": "i8"
+      },
+      {
+       "offsets": [
+        "0x139"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -45512,12 +45618,21 @@
      "WorldCameraController:SetEnabled"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x138"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x120",
+        "0x2a"
+       ],
+       "kind": "i8"
+      },
+      {
+       "offsets": [
+        "0x138"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -45696,12 +45811,14 @@
      "WorldNote:SetEnabled"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x158"
-      ],
-      "kind": "i8"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x158"
+       ],
+       "kind": "i8"
+      }
+     ]
     }
    },
    {
@@ -45726,12 +45843,14 @@
      "WorldNote:SetTargetObject"
     ],
     "stored": {
-     "2": {
-      "offsets": [
-       "0x140"
-      ],
-      "kind": "i64"
-     }
+     "2": [
+      {
+       "offsets": [
+        "0x140"
+       ],
+       "kind": "i64"
+      }
+     ]
     }
    },
    {

@@ -325,14 +325,15 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
                    start: Optional[Callable[[int], Optional[str]]] = None,
                    unused: Optional[Callable[[int], Tuple[Optional[str], Optional[str]]]] = None,
                    path: Optional[Callable[[int, Set[str]], Optional[Dict]]] = None,
-                   stored: Optional[Callable[[int, Dict[int, str]], Optional[Dict]]] = None,
+                   stored: Optional[Callable[[int, Dict[int, str], Set[int]], Optional[Dict]]] = None,
                    engine: Optional[Dict[str, List[str]]] = None) -> Dict:
     """{"functions": [...], "refused": [...]}: every function the rule names, with its signature,
     and every handler or name it does not take, with why; `path` (retpaths: the loads from `this`
     its returned value is, roadmap 3.6) where its code shows one, read in the register its
     handlers read its result from (none: no handler uses one); `stored` (storepaths: where it
-    stores each Lua argument, given the register its call sites hand each in) where it stores one
-    at one field, by the Lua argument. With `engine` (each static handler's calls that are no Lua
+    stores each Lua argument, given the register its call sites hand each in and which arguments
+    are bools) where it stores one at one field of each object it reaches, by the Lua argument.
+    With `engine` (each static handler's calls that are no Lua
     helper), the free functions static script functions name (roadmap 3.10) too: `statics`, and
     `statics_refused`."""
     props, refused = [], []
@@ -381,7 +382,12 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
             for arg, qs in p["params"].items():          # as the Lua value itself (no conversion)
                 handed[int(arg)] |= {q.get("via") if not q.get("conv") else None for q in qs}
         lua_regs = {a: next(iter(v)) for a, v in handed.items() if len(v) == 1 and next(iter(v)) in LUA_REGS}
-        kept = stored(at, lua_regs) if stored and lua_regs else None
+        types: Dict[int, set] = collections.defaultdict(set)
+        for p in ps:                                     # the C type each Lua argument is fetched as
+            for arg, qs in p["params"].items():
+                types[int(arg)] |= {q.get("c_type") for q in qs}
+        bools = {a for a, ts in types.items() if ts == {"bool"}}
+        kept = stored(at, lua_regs, bools) if stored and lua_regs else None
         if kept:
             row["stored"] = kept
         out.append(row)

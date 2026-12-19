@@ -241,13 +241,13 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
                            lambda reg: returns.unused_result(("call", f"{f:#x}"), reg, extra))
 
     rp = ReturnPaths(af.r, af.fg)
-    sp = StorePaths(af.r, af.fg)
+    sp, spt = StorePaths(af.r, af.fg), StorePaths(af.r, af.fg, truths=True)
 
     def path(f: int, read: Set[str]) -> Optional[Dict]:
         return returned_path(rp, f, {r for r, _k, _w in own.of(f)["values"]}, read)
 
-    def stored(f: int, lua_regs: Dict[int, str]) -> Optional[Dict]:
-        return stored_paths(sp, f, lua_regs)
+    def stored(f: int, lua_regs: Dict[int, str], bools: Set[int]) -> Optional[Dict]:
+        return stored_paths(sp, f, lua_regs, bools, spt)
 
     # roadmap 3.10: what each static handler calls besides keeping the Lua stack
     engine = {f"{b.cls}:{b.member}": engine_calls(af, b.handler) for b in raw_bindings if not b.self_class}
@@ -279,20 +279,29 @@ def engine_calls(af: ArgFlow, handler: int) -> Optional[List[str]]:
                   if not (c.startswith("0x") and lua_bookkeeping(af, int(c, 16))))
 
 
-def stored_paths(sp: "StorePaths", f: int, lua_regs: Dict[int, str]) -> Optional[Dict[str, Dict]]:
+def stored_paths(sp: "StorePaths", f: int, lua_regs: Dict[int, str], bools: Set[int] = frozenset(),
+                 truths: Optional["StorePaths"] = None) -> Optional[Dict[str, List[Dict]]]:
     """Where function f stores the Lua arguments its call sites hand it (storepaths.StorePaths):
-    {Lua argument: {"offsets", "kind"}} for each it stores at exactly one path from `this` and
-    nowhere not known, read in the register the call sites hand it in (`lua_regs`: a Lua argument
-    to rdx, r8, r9 or xmm1 to xmm3); None when it stores none so."""
-    got = sp.stores(f)
-    if got is None:
-        return None
-    out: Dict[str, Dict] = {}
+    {Lua argument: [{"offsets", "kind"}, ...]}, one path in each object it stores the argument in
+    (`this`, or the object a path of members leads to: the path but its last offset), for each it
+    stores so and nowhere not known, read in the register the call sites hand it in (`lua_regs`: a
+    Lua argument to rdx, r8, r9 or xmm1 to xmm3). A bool's (`bools`) are read with `truths` (the
+    same reading, its truth the bool itself: roadmap 3.6, WorldCameraController::SetEnabled stores
+    its bool at its +0x138 and its truth at +0x2A of the object its +0x120 holds). None when it
+    stores none so."""
+    got = {False: sp.stores(f), True: truths.stores(f) if truths is not None and bools else None}
+    out: Dict[str, List[Dict]] = {}
     for arg, reg in sorted(lua_regs.items()):
-        where = got.get(reg)
-        if where is not None and len(where) == 1:
-            (offs, kind), = where
-            out[str(arg)] = {"offsets": [f"{o:#x}" for o in offs], "kind": kind}
+        where = (got[arg in bools and truths is not None] or {}).get(reg)
+        if not where:
+            continue                                     # not known, or stored nowhere
+        by_object: Dict[Tuple[int, ...], Tuple[Tuple[int, ...], str]] = {}
+        for offs, kind in sorted(where):
+            if by_object.setdefault(offs[:-1], (offs, kind)) != (offs, kind):
+                break                                    # two places in one object
+        else:
+            out[str(arg)] = [{"offsets": [f"{o:#x}" for o in offs], "kind": kind}
+                             for offs, kind in sorted(by_object.values())]
     return out or None
 
 

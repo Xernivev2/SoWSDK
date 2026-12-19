@@ -20,11 +20,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
 | Address IDs | 2,512 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
-| Members named | 122 (118 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, an Is-predicate and its setter naming one subject, item 3.6; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 27 fields of what 5 members point to, in views, and 4 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
+| Members named | 122 (118 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, an Is-predicate and its setter naming one subject, item 3.6; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 30 fields of what 7 members point to, in views, and 6 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,512 / 2,512 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 557 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 782 / 782 mutants killed |
+| Tests | 561 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 793 / 793 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -1427,6 +1427,25 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   bit, then a `setcc`): of the three single-bit tests in their straight-line code, two choose a
   branch in Prop's size code and one in a Quest job's; the Is-predicates read whole bytes. The
   rule waits for a case (deeper in the calls, or confirmed in game).
+- **Done 2026-12-19: a bool's truth, and one field in each object** (`sdkgen/storepaths.py`,
+  `arguments.stored_paths`). A setter may store its bool as `setne` makes it after a test of it
+  for zero (`test dl, dl; setne al; mov [r8 + 0x2A], al`): read with truths, for a bool argument,
+  that is the argument itself (a bool is 0 or 1), followed as the argument is. Any other value made
+  from its flags (`sete`, `setg`, `cmovne` on its test), and an int's truth, is not its value,
+  neither stored nor somewhere it goes: CPlayerObj::SetSpectatorInvisible hands `!bInvisible` to a
+  call and Quest::SetCanAwardItems a log string its bool chooses, and both still name their fields
+  (a first reading that counted such values as the argument going somewhere unknown lost seven
+  such setters). A method's stores are kept one path in each object it reaches (`this`, or what a
+  path of members leads to), two fields of one object naming neither: WorldCameraController's
+  SetEnabled and SetAllowHints store their bool at +0x138 and +0x139 and its truth at +0x2A and
+  +0x2B of what +0x120 points to; NavMarker::SetQuestRecord stores its record at +0x208 (through
+  the object built in place at +0x120) and at +0x2C8 of what +0x180 points to. On both builds,
+  alike: 42 methods store a Lua argument so (41 before; 28 fields of `this`, 13 through a member, 2
+  further in), 3 of them in two objects; 30 fields in 7 views (27 in 5), the new two views hanging
+  from `m_pUnk0120` and `m_pUnk0180`; `m_nQuestRecord` gains SetQuestRecord's proof; no name
+  changes. Found on the way: retpaths kept a compare's flags across `add rcx, 8` (it reads the add
+  as an address and returned before forgetting them), so a setne after it read the old truth;
+  fixed, nothing the exe holds changed by it. 11 new mutants.
 
 ### 3.10 Static script functions (IN PROGRESS: step 1 DONE 2026-12-18; steps 2 and 3 need item 3.4's global classes)
 

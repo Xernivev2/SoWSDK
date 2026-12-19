@@ -141,7 +141,8 @@ def add_method_reach(index: Dict[str, Dict], functions: Optional[List[Dict]]) ->
     the first offset of the path the method returns (retpaths) and of each place it stores a
     parameter (storepaths), from arguments.json's functions. Changes `index` and returns it."""
     for f in functions or []:
-        reach = {int(p["offsets"][0], 16) for p in [f.get("path")] + list((f.get("stored") or {}).values()) if p}
+        stored = [p for ps in (f.get("stored") or {}).values() for p in ps]
+        reach = {int(p["offsets"][0], 16) for p in [f.get("path")] + stored if p}
         for ev in f.get("evidence") or []:
             e = index.get(ev.replace(":", "."))
             if e is not None:

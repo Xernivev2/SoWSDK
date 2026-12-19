@@ -60,8 +60,22 @@ public:
         return reinterpret_cast<void (*)(WorldCameraController*, bool)>(at)(this, bEnabled);
     }
 
-    // +0x120 ptr/r:i64: Lua WorldCameraController:SetAllowHints, WorldCameraController:SetEnabled
-    uint8 _pad_0120[0x18];
+    // What m_pUnk0120 points to (roadmap 3.4): the fields Lua methods reach through it,
+    // named by their accessors. Its class is not declared yet, so this view has no size
+    // and cannot be made or copied: use it through the pointer only.
+    struct Unk0120View {
+        Unk0120View() = delete;
+        Unk0120View(const Unk0120View&) = delete;
+        Unk0120View& operator=(const Unk0120View&) = delete;
+        uint8 _pad_0000[0x2A];
+        uint8 m_bEnabled;                        // +0x2A  derived
+        //     Lua WorldCameraController:SetEnabled: its method 0x1a2d6a4 stores its argument in this field.
+        uint8 m_bAllowHints;                     // +0x2B  derived
+        //     Lua WorldCameraController:SetAllowHints: its method 0x1a2d688 stores its argument in this field.
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  derived
+    //     Lua WorldCameraController:SetAllowHints, WorldCameraController:SetEnabled: a pointer they read and reach the fields of its view through.
+    uint8 _pad_0128[0x10];
     uint8 m_bIsEnabled;                          // +0x138  derived
     //     Lua WorldCameraController:IsEnabled: this field is the method's only effect on self (through the leaf method 0x1a2cd10). Lua WorldCameraController:SetEnabled: its method 0x1a2d6a4 stores its argument in this field.
     uint8 m_bAllowHints;                         // +0x139  derived
@@ -69,7 +83,10 @@ public:
     uint8 _pad_013A[0x6];
 };
 static_assert(sizeof(WorldCameraController) == 0x140, "WorldCameraController size");
+static_assert(offsetof(WorldCameraController, m_pUnk0120) == 0x120, "WorldCameraController::m_pUnk0120");
 static_assert(offsetof(WorldCameraController, m_bIsEnabled) == 0x138, "WorldCameraController::m_bIsEnabled");
 static_assert(offsetof(WorldCameraController, m_bAllowHints) == 0x139, "WorldCameraController::m_bAllowHints");
+static_assert(offsetof(WorldCameraController::Unk0120View, m_bEnabled) == 0x2A, "WorldCameraController::Unk0120View::m_bEnabled");
+static_assert(offsetof(WorldCameraController::Unk0120View, m_bAllowHints) == 0x2B, "WorldCameraController::Unk0120View::m_bAllowHints");
 
 }  // namespace sow

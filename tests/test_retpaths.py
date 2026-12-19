@@ -21,6 +21,7 @@ WIDE, EITHER, AND_MERGE, MANY = 0x1DC0, 0x1E00, 0x1E40, 0x1E80
 CALLAND, GREATER, ONLYONE = 0x1EC0, 0x1F00, 0x1F40          # branches it does not read; no 0
 NOTFLAG = 0x1F80                                             # 1 where the byte is zero
 STALE, WIDENED = 0x1FC0, 0x2000                              # a byte tested in a wider register
+STALEFLAGS = 0x2040                                          # flags another instruction wrote since
 ZEROS = 0x3000                                     # 16 zero bytes in the image: a constant 0.0
 
 
@@ -103,6 +104,8 @@ FUNCS = {
     STALE: H("8a4110" "85c0" "7503" "31c0" "c3" "b801000000" "c3"),
     # movzx eax, byte [rcx+0x10]; test eax, eax; jne one; xor eax, eax; ret; one: mov eax, 1; ret
     WIDENED: H("0fb64110" "85c0" "7503" "31c0" "c3" "b801000000" "c3"),
+    # cmp byte [rcx+0x16c], 0; add rcx, 8; setne al; ret: the setne reads the add's flags
+    STALEFLAGS: H("80b96c01000000" "4883c108" "0f95c0" "c3"),
 }
 
 
@@ -204,6 +207,7 @@ def test_the_hand_assembled_code():
     assert text(STALE, 0x10)[:3] == ["mov al, byte ptr [rcx + 0x10]", "test eax, eax", f"jne {BASE + STALE + 0xA:#x}"]
     assert text(WIDENED, 0x11)[:3] == ["movzx eax, byte ptr [rcx + 0x10]", "test eax, eax",
                                        f"jne {BASE + WIDENED + 0xB:#x}"]
+    assert text(STALEFLAGS, 15) == ["cmp byte ptr [rcx + 0x16c], 0", "add rcx, 8", "setne al", "ret"]
 
 
 def test_what_a_function_returns_from_this():
@@ -276,3 +280,11 @@ def test_a_fields_truth_returned_by_branches():
     # a byte tested in eax: the truth of the byte where movzx widened it, nothing where `mov al`
     # left the rest of eax as it was
     assert (path_of(rp.of(WIDENED)), rp.of(STALE)) == (((0x10,), "z8", True, None), None)
+
+
+def test_flags_another_instruction_wrote():
+    """A setne reads the flags the last instruction to write them left: after `add rcx, 8` (which
+    retpaths reads as an address and returns from early) they are the add's, so no truth of the
+    field compared before it."""
+    rp, _md, _read = _image()
+    assert rp.of(STALEFLAGS) is None

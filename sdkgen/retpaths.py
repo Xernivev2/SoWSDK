@@ -82,7 +82,7 @@ class ReturnPaths:
 
     def _step(self, insn, st: Dict) -> None:
         m, ops = mnemonic(insn), insn.operands
-        if ("_zero" in st or "_test" in st) and m not in ("cmp", "test"):
+        if ("_zero" in st or "_test" in st or "_flags" in st) and m not in ("cmp", "test"):
             try:
                 _rd, wr = insn.regs_access()
             except Exception:  # noqa: BLE001 - capstone raises on some encodings
@@ -92,6 +92,7 @@ class ReturnPaths:
                 st.pop("_zero", None)                    # the register or the flags changed since the test
             if not kept:
                 st.pop("_test", None)                    # the flags changed since the test
+                st.pop("_flags", None)                   # what a setne would read (add rcx, 8 returns early)
         if m in ("cmp", "test") and len(ops) == 2:
             st.pop("_flags", None)
             st.pop("_zero", None)

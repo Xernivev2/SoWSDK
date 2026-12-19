@@ -113,15 +113,31 @@ public:
     uint8 _pad_0120[0x28];
     uint8 m_bEnabled;                            // +0x148  derived
     //     Lua NavMarker:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1a22e18).
-    uint8 _pad_0149[0xBF];
+    uint8 _pad_0149[0x37];
+    // What m_pUnk0180 points to (roadmap 3.4): the fields Lua methods reach through it,
+    // named by their accessors. Its class is not declared yet, so this view has no size
+    // and cannot be made or copied: use it through the pointer only.
+    struct Unk0180View {
+        Unk0180View() = delete;
+        Unk0180View(const Unk0180View&) = delete;
+        Unk0180View& operator=(const Unk0180View&) = delete;
+        uint8 _pad_0000[0x2C8];
+        void* m_pQuestRecord;                    // +0x2C8  derived
+        //     Lua NavMarker:SetQuestRecord: its method 0x1a23234 stores its argument in this field.
+    };
+    Unk0180View* m_pUnk0180;                     // +0x180  derived
+    //     Lua NavMarker:SetQuestRecord: a pointer they read and reach the fields of its view through.
+    uint8 _pad_0188[0x80];
     uint64 m_nQuestRecord;                       // +0x208  derived
-    //     Lua NavMarker:GetQuestRecord: this field is the method's only effect on self.
+    //     Lua NavMarker:GetQuestRecord: this field is the method's only effect on self. Lua NavMarker:SetQuestRecord: its method 0x1a23234 stores its argument in this field.
     // +0x540 w:i32: Lua NavMarker:StopScriptTimer
     // +0x544 w:i32: Lua NavMarker:StopScriptTimer
     uint8 _pad_0210[0x348];
 };
 static_assert(sizeof(NavMarker) == 0x558, "NavMarker size");
 static_assert(offsetof(NavMarker, m_bEnabled) == 0x148, "NavMarker::m_bEnabled");
+static_assert(offsetof(NavMarker, m_pUnk0180) == 0x180, "NavMarker::m_pUnk0180");
 static_assert(offsetof(NavMarker, m_nQuestRecord) == 0x208, "NavMarker::m_nQuestRecord");
+static_assert(offsetof(NavMarker::Unk0180View, m_pQuestRecord) == 0x2C8, "NavMarker::Unk0180View::m_pQuestRecord");
 
 }  // namespace sow

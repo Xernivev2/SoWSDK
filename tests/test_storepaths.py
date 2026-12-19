@@ -15,6 +15,9 @@ H = bytes.fromhex
  FRAMEP) = (0x1000, 0x1040, 0x1080, 0x10C0, 0x1100, 0x1140, 0x1180, 0x11C0, 0x1200, 0x1240, 0x1280)
 RELOAD, TESTED, WIDEN, VIRTUAL, STACKPARAM = 0x12C0, 0x1300, 0x1340, 0x1380, 0x13C0
 BYTECOPY, VECTOR, MEETS, CONVERTED, LEACOPY = 0x1400, 0x1440, 0x1480, 0x14C0, 0x1500
+TRUTH, TRUTHWIDE, TRUTHMEM, INVERSE, COMPARED, CMOV = 0x1540, 0x1580, 0x15C0, 0x1600, 0x1640, 0x1680
+RAWTRUTH, TRUTHSPILL, TRUTHMEET, FLAGSGONE, TRUTHCALL = 0x16C0, 0x1700, 0x1740, 0x1780, 0x17C0
+TRUTHZERO, TRUTHMATH, CONDCALL = 0x1800, 0x1840, 0x1880
 
 
 def rel(op, at, target, n=4):
@@ -56,10 +59,29 @@ FUNCS = {
     MEETS: H("4d85c0" "7405" "488bda" "eb04" "31db" "eb00" "48895930" "c3"),
     CONVERTED: H("f30f2ac2" "f30f114130" "c3"),                        # cvtsi2ss xmm0, edx; movss [rcx+0x30], xmm0
     LEACOPY: H("488d02" "48894130" "c3"),                              # lea rax, [rdx]; mov [rcx+0x30], rax
+    TRUTH: H("84d2" "0f95c0" "884130" "c3"),                           # test dl, dl; setne al; mov [rcx+0x30], al
+    # test edx, edx; setne al; movzx eax, al; mov [rcx+0x30], eax
+    TRUTHWIDE: H("85d2" "0f95c0" "0fb6c0" "894130" "c3"),
+    TRUTHMEM: H("84d2" "0f954130" "c3"),                               # test dl, dl; setne byte [rcx+0x30]
+    INVERSE: H("84d2" "0f94c0" "884130" "c3"),                         # test dl, dl; sete al; mov [rcx+0x30], al
+    COMPARED: H("83fa05" "0f9fc0" "884130" "c3"),                      # cmp edx, 5; setg al; mov [rcx+0x30], al
+    # xor eax, eax; mov r8d, 7; test dl, dl; cmovne eax, r8d; mov [rcx+0x30], eax
+    CMOV: H("31c0" "41b807000000" "84d2" "410f45c0" "894130" "c3"),
+    # WorldCameraController::SetEnabled's shape: mov [rcx+0x138], dl; mov r8, [rcx+0x120]; test r8, r8;
+    # je out; test dl, dl; setne al; mov [r8+0x2a], al; out: ret
+    RAWTRUTH: H("889138010000" "4c8b8120010000" "4d85c0" "7409" "84d2" "0f95c0" "4188402a" "c3"),
+    TRUTHSPILL: H("84d2" "0f95c0" "88442408" "c3"),                    # test dl, dl; setne al; mov [rsp+8], al
+    # test r8, r8; je l; test dl, dl; setne al; jmp m; l: xor eax, eax; jmp m; m: mov [rcx+0x30], al; ret
+    TRUTHMEET: H("4d85c0" "7407" "84d2" "0f95c0" "eb04" "31c0" "eb00" "884130" "c3"),
+    FLAGSGONE: H("84d2" "4883c108" "0f95c0" "884130" "c3"),            # test dl, dl; add rcx, 8; setne al; ...
+    TRUTHCALL: H("84d2" "0f95c2") + rel(H("e9"), TRUTHCALL + 5, SETSELF),   # test dl, dl; setne dl; jmp SETSELF
+    TRUTHZERO: H("84d2" "0f95c0" "884130" "31c0" "c3"),               # ... mov [rcx+0x30], al; xor eax, eax
+    TRUTHMATH: H("84d2" "0f95c0" "0401" "884130" "c3"),                # test dl, dl; setne al; add al, 1; mov ...
+    CONDCALL: H("83fa05" "0f9fc2") + rel(H("e9"), CONDCALL + 6, SETSELF),   # cmp edx, 5; setg dl; jmp SETSELF
 }
 
 
-def _image():
+def _image(truths=False):
     md = Cs(CS_ARCH_X86, CS_MODE_64)
     md.detail = True
     code = bytearray(0x2000)
@@ -84,7 +106,7 @@ def _image():
         return (f, ends[f]) if f is not None and rva < ends[f] else None
     pe = types.SimpleNamespace(image_base=BASE, read=read, function_of=function_of)
     reader = types.SimpleNamespace(pe=pe, _block=block, entries=set(FUNCS), sites={})
-    return StorePaths(reader, FlowGraph(reader)), md, read
+    return StorePaths(reader, FlowGraph(reader), truths), md, read
 
 
 def test_the_hand_assembled_code():
@@ -121,6 +143,26 @@ def test_the_hand_assembled_code():
                                  "mov qword ptr [rcx + 0x30], rbx", "ret"]
     assert text(CONVERTED, 10) == ["cvtsi2ss xmm0, edx", "movss dword ptr [rcx + 0x30], xmm0", "ret"]
     assert text(LEACOPY, 8) == ["lea rax, [rdx]", "mov qword ptr [rcx + 0x30], rax", "ret"]
+    assert text(TRUTH, 9) == ["test dl, dl", "setne al", "mov byte ptr [rcx + 0x30], al", "ret"]
+    assert text(TRUTHWIDE, 12) == ["test edx, edx", "setne al", "movzx eax, al", "mov dword ptr [rcx + 0x30], eax",
+                                   "ret"]
+    assert text(TRUTHMEM, 7) == ["test dl, dl", "setne byte ptr [rcx + 0x30]", "ret"]
+    assert text(INVERSE, 9) == ["test dl, dl", "sete al", "mov byte ptr [rcx + 0x30], al", "ret"]
+    assert text(COMPARED, 10) == ["cmp edx, 5", "setg al", "mov byte ptr [rcx + 0x30], al", "ret"]
+    assert text(CMOV, 19) == ["xor eax, eax", "mov r8d, 7", "test dl, dl", "cmovne eax, r8d",
+                              "mov dword ptr [rcx + 0x30], eax", "ret"]
+    assert text(RAWTRUTH, 28) == ["mov byte ptr [rcx + 0x138], dl", "mov r8, qword ptr [rcx + 0x120]", "test r8, r8",
+                                  f"je {BASE + RAWTRUTH + 27:#x}", "test dl, dl", "setne al",
+                                  "mov byte ptr [r8 + 0x2a], al", "ret"]
+    assert text(TRUTHSPILL, 10) == ["test dl, dl", "setne al", "mov byte ptr [rsp + 8], al", "ret"]
+    assert text(TRUTHMEET, 20) == ["test r8, r8", f"je {BASE + TRUTHMEET + 12:#x}", "test dl, dl", "setne al",
+                                   f"jmp {BASE + TRUTHMEET + 16:#x}", "xor eax, eax", f"jmp {BASE + TRUTHMEET + 16:#x}",
+                                   "mov byte ptr [rcx + 0x30], al", "ret"]
+    assert text(FLAGSGONE, 13) == ["test dl, dl", "add rcx, 8", "setne al", "mov byte ptr [rcx + 0x30], al", "ret"]
+    assert text(TRUTHCALL, 10) == ["test dl, dl", "setne dl", f"jmp {BASE + SETSELF:#x}"]
+    assert text(TRUTHZERO, 11) == ["test dl, dl", "setne al", "mov byte ptr [rcx + 0x30], al", "xor eax, eax", "ret"]
+    assert text(TRUTHMATH, 11) == ["test dl, dl", "setne al", "add al, 1", "mov byte ptr [rcx + 0x30], al", "ret"]
+    assert text(CONDCALL, 11) == ["cmp edx, 5", "setg dl", f"jmp {BASE + SETSELF:#x}"]
 
 
 def test_where_a_method_stores_its_argument():
@@ -154,3 +196,35 @@ def test_where_an_argument_goes_is_not_always_known():
     # read as a value by an instruction it does not follow (movd, a conversion), or held by one path
     # into a block and not another
     assert [sp.stores(f)["rdx"] for f in (VECTOR, CONVERTED, MEETS)] == [None, None, None]
+
+
+def test_the_truth_of_a_bool():
+    """Read with truths (for a bool argument), `setne` after a test of it for zero is the argument
+    itself, a bool being 0 or 1: a store of it is a store of the argument, as wide as stored,
+    through a register or straight into memory, and a callee handed it stores the argument.
+    WorldCameraController::SetEnabled's shape stores the bool in its field and its truth in the
+    object its +0x120 holds. Flags another instruction wrote since the test are no truth of it."""
+    sp, _md, _read = _image(truths=True)
+    assert sp.stores(TRUTH)["rdx"] == {((0x30,), "i8")}
+    assert sp.stores(TRUTHWIDE)["rdx"] == {((0x30,), "i32")}
+    assert sp.stores(TRUTHMEM)["rdx"] == {((0x30,), "i8")}
+    assert sp.stores(TRUTHCALL)["rdx"] == {((0x150,), "i8")}
+    assert sp.stores(RAWTRUTH)["rdx"] == {((0x138,), "i8"), ((0x120, 0x2A), "i8")}
+    assert sp.stores(TRUTHZERO)["rdx"] == {((0x30,), "i8")}           # stored, then zeroed for the result
+    assert sp.stores(FLAGSGONE)["rdx"] == set()
+    # followed as the argument is: spilled to the frame and not reloaded (stored nowhere), read as a
+    # value (`add al, 1`), held by one path into a block and not another
+    assert [sp.stores(f)["rdx"] for f in (TRUTHSPILL, TRUTHMATH, TRUTHMEET)] == [set(), None, None]
+
+
+def test_other_values_made_from_its_flags():
+    """Its inverse (`sete`), a compare with another constant (`setg`), a conditional move on its
+    test, handed to a call or stored: not the argument's value, so no store of it, with truths or
+    without; and without truths (an argument that is no bool, whose truth is not its value) its
+    truth is none either."""
+    for truths in (False, True):
+        sp, _md, _read = _image(truths=truths)
+        assert [sp.stores(f)["rdx"] for f in (INVERSE, COMPARED, CMOV, CONDCALL)] == [set()] * 4
+    sp, _md, _read = _image()
+    assert [sp.stores(f)["rdx"] for f in (TRUTH, TRUTHMEM, TRUTHCALL)] == [set()] * 3
+    assert sp.stores(RAWTRUTH)["rdx"] == {((0x138,), "i8")}

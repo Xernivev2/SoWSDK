@@ -126,6 +126,15 @@ virtual function is a breaking change.
   free some 40 GB as the interpreter exits. A run stopped past the limit no longer ends the
   check: it counts as killed only where the report pytest wrote as its session ended records a
   failing test, and as an error otherwise. 1 new mutant: 782 in all.
+- Item 3.6: a setter that stores its bool's truth (`setne` after a test of it for zero) stores the
+  bool, and a method's stores are kept one path in each object it reaches, two fields of one
+  object naming neither. WorldCameraController's SetEnabled and SetAllowHints also store their
+  bools in the object at +0x120, now a view with `m_bEnabled` and `m_bAllowHints`; NavMarker's
+  +0x180 points to a view with `m_pQuestRecord`, and `m_nQuestRecord` gains SetQuestRecord's
+  proof: 30 fields in 7 views, no name changed. Other values made from an argument's flags
+  (`sete`, `setg`, `cmovne`) and an int's truth are not its value. retpaths no longer reads a
+  compare's flags across an instruction that wrote them since (`add rcx, 8`). 11 new mutants: 793
+  in all.
 
 ## 0.2.0 (2026-12-18)
 

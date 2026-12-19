@@ -60,27 +60,52 @@ def test_a_returned_path_is_read_in_the_register_its_handlers_read():
 
 def test_where_a_method_stores_its_parameters():
     """Roadmap 3.6: each Lua argument is read in the register its call sites hand it in (rdx, r8,
-    r9; xmm1 to xmm3), and kept, by the Lua argument, where the method stores it at exactly one
-    field and nowhere it cannot be followed to; functions_json gives each the register its handlers
-    pass it in (a constant the handler adds is no Lua argument's)."""
+    r9; xmm1 to xmm3), and kept, by the Lua argument, where the method stores it at one field of
+    each object and nowhere it cannot be followed to; functions_json gives each the register its
+    handlers pass it in (a constant the handler adds is no Lua argument's) and says which are
+    bools."""
     from sdkgen.arguments import stored_paths
 
     class Fake:
         def stores(self, f):
             return {"rdx": {((0x150,), "i8")}, "r8": {((0x30,), "i8"), ((0x31,), "i8")}, "r9": None,
                     "xmm1": {((0x26A8, 0x42C), "f32")}, "xmm2": set(), "xmm3": set()}
-    assert stored_paths(Fake(), 0x10, {2: "rdx", 3: "r8", 4: "r9"}) == {"2": {"offsets": ["0x150"], "kind": "i8"}}
-    assert stored_paths(Fake(), 0x10, {2: "xmm1"}) == {"2": {"offsets": ["0x26a8", "0x42c"], "kind": "f32"}}
-    assert stored_paths(Fake(), 0x10, {3: "rdx"}) == {"3": {"offsets": ["0x150"], "kind": "i8"}}
+    assert stored_paths(Fake(), 0x10, {2: "rdx", 3: "r8", 4: "r9"}) == {"2": [{"offsets": ["0x150"], "kind": "i8"}]}
+    assert stored_paths(Fake(), 0x10, {2: "xmm1"}) == {"2": [{"offsets": ["0x26a8", "0x42c"], "kind": "f32"}]}
+    assert stored_paths(Fake(), 0x10, {3: "rdx"}) == {"3": [{"offsets": ["0x150"], "kind": "i8"}]}
     asked = []
     pair = row("Obj", "SetPair", calls=[("0x60", "self", [(3, 2, "bool", 1, "r8")])], args={2: "flows"})
     looked = row("Obj", "SetLooked", calls=[("0x70", "self", [(2, 2, "void*", 8, "rdx")])], args={2: "flows"})
     looked["flows"][0]["params"][0]["conv"] = ["lookup"]           # the record a name gives, not the name
     got = functions_json([HAS_TAG, pair, looked], {"Obj:HasTag": "Obj", "Obj:SetPair": "Obj", "Obj:SetLooked": "Obj"},
                          lambda f: ["rcx", "rdx", "r8"], lambda f: None,
-                         stored=lambda f, regs: asked.append((f, regs)) or {"2": {"offsets": ["0x20"], "kind": "i64"}})
-    assert sorted(asked, key=lambda x: x[0]) == [(0x10, {2: "rdx"}), (0x60, {2: "r8"})]   # its Lua argument in r8
-    assert got["functions"][0]["stored"] == {"2": {"offsets": ["0x20"], "kind": "i64"}}
+                         stored=lambda f, regs, bools: asked.append((f, regs, bools)) or
+                         {"2": [{"offsets": ["0x20"], "kind": "i64"}]})
+    # SetPair's Lua argument in r8, a bool; HasTag's a string
+    assert sorted(asked, key=lambda x: x[0]) == [(0x10, {2: "rdx"}, set()), (0x60, {2: "r8"}, {2})]
+    assert got["functions"][0]["stored"] == {"2": [{"offsets": ["0x20"], "kind": "i64"}]}
+
+
+def test_a_bools_truth_and_one_field_in_each_object():
+    """Roadmap 3.6: a method may store its argument in this and in an object a member points to,
+    one field in each (WorldCameraController::SetEnabled: its bool at +0x138, and its truth at
+    +0x2A of what +0x120 holds); a bool's stores are read with truths (storepaths: its truth is the
+    bool), any other argument's without; two fields of one object name neither."""
+    from sdkgen.arguments import stored_paths
+
+    class Fake:
+        def __init__(self, truths):
+            self.truths = truths
+
+        def stores(self, f):
+            truth = {((0x120, 0x2A), "i8")} if self.truths else set()
+            return {"rdx": {((0x138,), "i8")} | truth,
+                    "r8": {((0x30,), "i8"), ((0x120, 0x2A), "i8"), ((0x120, 0x2B), "i8")}}
+    raw, truths = Fake(False), Fake(True)
+    assert stored_paths(raw, 0x10, {2: "rdx"}, {2}, truths) == {
+        "2": [{"offsets": ["0x120", "0x2a"], "kind": "i8"}, {"offsets": ["0x138"], "kind": "i8"}]}
+    assert stored_paths(raw, 0x10, {2: "rdx"}, set(), truths) == {"2": [{"offsets": ["0x138"], "kind": "i8"}]}
+    assert stored_paths(raw, 0x10, {3: "r8"}, {3}, truths) is None        # two fields of what +0x120 holds
 
 
 def _static(member, calls=(), returns=(), args=None, results=0, pushed_by=None, through=()):
@@ -585,8 +610,9 @@ def test_the_data_names_and_types_the_functions():
     # roadmap 3.6: the methods whose returned value is a field of this (47), one through a member (12)
     # or one further in (4), read in the register their handlers read, null checks and truths by
     # branches read (every branch on the way to a 1 read); none whose result no handler uses has
-    # one. 41 store a Lua argument at one field and nowhere they cannot follow it (the first: 27 of
-    # this, 10 through a member, 2 further in)
+    # one. 42 store a Lua argument at one field of each object it reaches and nowhere they cannot
+    # follow it (measured 2026-12-19: 28 fields of this, 13 through a member, 2 further in), a
+    # bool's truth being the bool; 3 store it in two objects
     for got in (steam, gog):
         depths = collections.Counter(len(f["path"]["offsets"]) for f in got["functions"] if f.get("path"))
         assert dict(depths) == {1: 47, 2: 12, 3: 4}
@@ -595,12 +621,16 @@ def test_the_data_names_and_types_the_functions():
             "CCharacter::IsDead", "DynamicObjectGroup::GetStateRecord", "NPC::IsDispatched", "Quest::GetSimEventRecord",
             "Quest::GetSimEventUnlockSubjectTrait", "QuestRelay::GetAreaRecord", "QuestRelay::GetQuestOverride",
             "QuestRelay::GetQuestRecord"]
-        kept = collections.Counter(len(f["stored"]["2"]["offsets"]) for f in got["functions"]
-                                   if (f.get("stored") or {}).get("2"))
-        assert (dict(kept), sum(1 for f in got["functions"] if f.get("stored"))) == ({1: 27, 2: 10, 3: 2}, 41)
+        kept = collections.Counter(len(p["offsets"]) for f in got["functions"]
+                                   for p in (f.get("stored") or {}).get("2") or [])
+        assert (dict(kept), sum(1 for f in got["functions"] if f.get("stored"))) == ({1: 28, 2: 13, 3: 2}, 42)
+        assert [f["name"] for f in got["functions"] if len((f.get("stored") or {}).get("2") or []) > 1] == [
+            "NavMarker::SetQuestRecord", "WorldCameraController::SetAllowHints", "WorldCameraController::SetEnabled"]
         assert [f["name"] for f in got["functions"] if f.get("path") and f["ret"] is None] == []
     paths = [{f["name"]: f.get("path") for f in got["functions"]} for got in (steam, gog)]
     assert paths[0] == paths[1]
+    stored = [{f["name"]: f.get("stored") for f in got["functions"]} for got in (steam, gog)]
+    assert stored[0] == stored[1]
     def neutral(got):
         # what the call sites in the exe show differs between the builds, not what it proves: the
         # Steam exe's protected code copies some callers (Quest::GetIsActive has 25 call sites on
@@ -741,7 +771,7 @@ def test_returned_paths_of_the_steam_exe(steam_flow, steam_table, steam_vtables)
         ("CCharacter::SetCanGainMenaceXP", None), ("NPC::IsFleeing", None)]
     # 0x19B7190 stores its bool, behind a null check of the member, at [[this + 0x26A8] + 0x4A6]
     assert [(f["name"], f.get("stored")) for f in got["functions"] if f.get("stored")] == [
-        ("CCharacter::SetCanGainMenaceXP", {"2": {"offsets": ["0x26a8", "0x4a6"], "kind": "i8"}})]
+        ("CCharacter::SetCanGainMenaceXP", {"2": [{"offsets": ["0x26a8", "0x4a6"], "kind": "i8"}]})]
 
 
 def test_static_functions_of_the_steam_exe(steam_flow, steam_table, steam_vtables):

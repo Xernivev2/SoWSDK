@@ -176,26 +176,31 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   a branch it does not read makes the conditions not known; meeting paths keep the conditions
   all have); returns come from each block's final state; 63 of the 744 methods return one. A getter names the field of `this` its method returns, or the flag byte
   whose truth it returns (a wider field's truth names nothing).
-- Stored paths (`sdkgen/storepaths.py`, measured 2026-12-18): where a method stores each argument
-  register's entry value (whole, widened or its low part; a register copy of any width or
-  `lea r, [it]` is it; itself on both branches of a zero test), at paths from `this`, through the
-  callees a call or a jump hands it to; the frame is followed (rsp from entry, frame pointers made
-  from it, spills reloaded). Handed to a call or jump it cannot follow, as a first parameter, on
-  the stack or in a frame area handed on, stored through a pointer no path explains, read as a
-  value by anything else (a conversion, a vector move), or held by one path into a block and not
-  another: not known. `stored` is by Lua argument, read in the register
-  the call sites hand it in, a Lua argument passed converted being none: 41 methods store one at
-  one field. A setter names that field, typed as the binding rule types a write, but never renames
-  a field the other rules name nor takes a name they give another; a proof's binding touches what
-  its named method returns or stores (`facts.add_method_reach`); each proof is cited with its own
-  rule's reason. A byte tested in a wider register is its truth only where the load widened it.
+- Stored paths (`sdkgen/storepaths.py`, measured 2026-12-18; truths 2026-12-19): where a method
+  stores each argument register's entry value (whole, widened or its low part; a register copy of
+  any width or `lea r, [it]` is it; itself on both branches of a zero test), at paths from `this`,
+  through the callees a call or a jump hands it to; the frame is followed (rsp from entry, frame
+  pointers made from it, spills reloaded). Read with truths (a bool argument), `setne` on a test of
+  it for zero is the argument (a bool is 0 or 1); any other value made from its flags (`sete`,
+  `setg`, `cmovne`), and an int's truth, is not its value. Handed to a call or jump it cannot
+  follow, as a first parameter, on the stack or in a frame area handed on, stored through a pointer
+  no path explains, read as a value by anything else (a conversion, a vector move), or held by one
+  path into a block and not another: not known. `stored` is by Lua argument, one path in each
+  object it reaches (`this`, or what a path of members leads to), read in the register the call
+  sites hand it in, a bool's with truths, a Lua argument passed converted being none: 42 methods
+  store one so. A setter names the field of `this` among them (a view, a member's object's), typed
+  as the binding rule types a write, but never renames a field the other rules name nor takes a
+  name they give another; a proof's binding touches what its named method returns or stores
+  (`facts.add_method_reach`); each proof is cited with its own rule's reason. A byte tested in a
+  wider register is its truth only where the load widened it; flags another instruction wrote since
+  a compare make no truth of it (retpaths).
 - Views (`sdkgen/pointees.py`, measured 2026-12-18): a field of what a member points to is named
   by a getter whose whole effect on self is reading the member and that field (the value it
   pushes, typed by its uses), a setter storing its Lua argument there, or a getter whose method
   returns it or a setter whose method stores it (retpaths, storepaths); it is declared in a view
   nested in the member's class, with no size, typed by the accessor's C type (members of `this`
   keep the binding rule's types). A member a view hangs from that no one named is
-  `m_pUnk<offset>`: 27 fields in 5 views. NPC's constructor fills its
+  `m_pUnk<offset>`: 30 fields in 7 views. NPC's constructor fills its
   +0x2CE8 through the member's address (`0x49CB20`: 0xFF8 bytes, constructed by `0x45F354`).
 - Constructor fills (`sdkgen/fills.py`, measured 2026-12-18): a ClassDef class's constructor (the
   end of its vtable's `ctor_path`: what its ClassDef record's constructor reaches that stores its

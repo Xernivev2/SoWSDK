@@ -11,6 +11,13 @@ zero, it is still the argument on both branches. Read as a value by anything els
 a vector move, arithmetic), or held by one path into a block and not another, it goes somewhere
 not followed.
 
+TRUTHS (roadmap 3.6, measured 2026-12-19): read with `truths`, for a bool argument, `setne` after a
+test of it for zero (`test r, r`, `cmp r, 0`) is the argument itself (a bool is 0 or 1), in a
+register or straight into memory, and is followed as the argument is: WorldCameraController::
+SetEnabled stores `bEnabled != 0` at +0x2A of the object its +0x120 holds. Any other value made
+from its flags (`sete`, `setg`, `cmovne` on its test), and the truth of any other argument, is not
+the argument's value: neither a store of it nor somewhere it goes.
+
 THE FRAME: rsp is followed from entry through push, pop and constants added or taken, and a
 register made from it (rbp, r11) holds a frame address. An argument stored into the frame is kept
 in its slot and is itself again where it is loaded back; one in the stack parameters of a call
@@ -71,8 +78,9 @@ class StorePaths(ReturnPaths):
 
     ENTRY = dict({"rcx": ("this",), "_sp": 0}, **{r: ("arg", r) for r in ARGS})
 
-    def __init__(self, reader, fg):
+    def __init__(self, reader, fg, truths: bool = False):
         super().__init__(reader, fg)
+        self.truths = truths                             # a bool's truth is the bool (TRUTHS above)
         self._stores: Dict[Tuple[int, int], Optional[Stores]] = {}
 
     def _zero_edge(self, jcc, st: Dict):
@@ -105,8 +113,16 @@ class StorePaths(ReturnPaths):
     def _step(self, insn, st: Dict) -> None:
         """retpaths' step, and the frame: rsp moved by push, pop and constants, frame addresses in
         registers, and arguments reloaded from the slots they were spilled to; `movzx` or `movsx`
-        of an argument keeps it."""
+        of an argument keeps it; with truths, `setne` on a test of an argument is the argument."""
         m, ops = mnemonic(insn), insn.operands
+        if self.truths and m == "setne" and ops and ops[0].type == X86_OP_REG \
+                and (f := st.get("_flags")) is not None and f[0] == "arg":
+            d = _norm(insn.reg_name(ops[0].reg))
+            st.pop("_flags", None)
+            if st.get("_zero") == d:
+                st.pop("_zero", None)                    # the register a jz would find zero changed
+            st[d] = f                                    # a bool's truth is the bool
+            return
         if m in ("push", "pop") and len(ops) == 1 and "_sp" in st:
             if m == "push":
                 st["_sp"] -= 8
@@ -211,27 +227,17 @@ class StorePaths(ReturnPaths):
         if held and not (copy or zeroing or m == "lea" or m in ("cmp", "test", "push", "call", "jmp")
                          or (m in STORES and ops[0].type == X86_OP_MEM)):
             notes.append(("lost", None, None, held))
+        if self.truths and m == "setne" and ops and ops[0].type == X86_OP_MEM \
+                and (f := st.get("_flags")) is not None and f[0] == "arg":
+            return notes + self._store(insn, ops[0], st, f, "i8")     # a bool's truth, straight into memory
         if ops and ops[0].type == X86_OP_MEM and m not in ("cmp", "test", "push") and m not in STORES:
             at = self._frame(insn, ops[0], st)           # anything else written into a slot
             if at is not None:
                 self._drop(st, at, at + ops[0].size)
         if m in STORES and len(ops) == 2 and ops[0].type == X86_OP_MEM:
             src = st.get(_norm(insn.reg_name(ops[1].reg))) if ops[1].type == X86_OP_REG else None
-            at = self._frame(insn, ops[0], st)
-            if at is not None:                           # a spill: the slot keeps it until reloaded
-                self._drop(st, at, at + ops[0].size)
-                if src is not None and src[0] == "arg":
-                    st[("frame", at)] = src
-                return notes
-            if src is None or src[0] != "arg":
-                return notes
-            base = _norm(insn.reg_name(ops[0].mem.base)) if ops[0].mem.base else None
-            if base == "rsp":
-                return notes + [("lost", None, None, {src[1]})]    # the stack, its frame not followed
-            a = self._address(st, insn, ops[0])
-            path = None if a is None else _chain(a[0])
-            kind = {"movss": "f32", "movsd": "f64"}.get(m, f"i{ops[0].size * 8}")
-            return notes + [("store", src[1], None if path is None else path + (a[1],), kind)]
+            return notes + self._store(insn, ops[0], st, src, {"movss": "f32", "movsd": "f64"}.get(
+                m, f"i{ops[0].size * 8}"))
         tail = m == "jmp" and ops and (ops[0].type != X86_OP_IMM
                                         or not self.fg.local(ops[0].imm - self.base, primary))
         if m == "call" or tail:
@@ -252,6 +258,25 @@ class StorePaths(ReturnPaths):
                 t = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
                 notes.append(("call", t, st.get("rcx"), handed, lost))
         return notes
+
+    def _store(self, insn, op, st: Dict, src, kind: str) -> list:
+        """The notes for a store of value `src` (as wide as `kind`) at memory operand `op`: an
+        argument's at its path from `this` (none: through a pointer no path explains); a spill into
+        the frame keeps it in its slot until reloaded, the stack's frame not followed loses it."""
+        at = self._frame(insn, op, st)
+        if at is not None:                               # a spill: the slot keeps it until reloaded
+            self._drop(st, at, at + op.size)
+            if src is not None and src[0] == "arg":
+                st[("frame", at)] = src
+            return []
+        if src is None or src[0] != "arg":
+            return []
+        base = _norm(insn.reg_name(op.mem.base)) if op.mem.base else None
+        if base == "rsp":
+            return [("lost", None, None, {src[1]})]      # the stack, its frame not followed
+        a = self._address(st, insn, op)
+        path = None if a is None else _chain(a[0])
+        return [("store", src[1], None if path is None else path + (a[1],), kind)]
 
     def stores(self, f: int, depth: int = DEPTH) -> Optional[Stores]:
         """{argument register: {(path offsets, kind)} or None (not known)}, or None when the

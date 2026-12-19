@@ -133,20 +133,26 @@ def test_a_methods_path_through_a_member_names_its_field():
 def test_a_setters_method_storing_through_a_member_names_its_field():
     """A setter whose method stores its Lua argument through the member (CCharacter's
     SetCanGainMenaceXP: the byte at [[this + 0x26A8] + 0x4A6]) names that field, of the C type the
-    binding fetches the argument as, a float where the method stores one (movss) whatever that."""
+    binding fetches the argument as, a float where the method stores one (movss) whatever that;
+    a method storing it in a field of self too names the field it stores through the member (its
+    paths, one per object: WorldCameraController::SetAllowHints)."""
     def setter(method, params, offsets, kind, function):
         return {"name": f"Leaf::{method}", "method": method, "function": function, "ret": None, "params": params,
-                "evidence": [f"Leaf:{method}"], "stored": {"2": {"offsets": offsets, "kind": kind}}}
+                "evidence": [f"Leaf:{method}"], "stored": {"2": [{"offsets": offsets, "kind": kind}]}}
     fns = [setter("SetMenace", [["bool", "bMenace"]], ["0x48", "0x4a6"], "i8", "0x600"),
            setter("SetHeat", [["uint32", "nHeat"]], ["0x48", "0x50"], "f32", "0x610"),
-           setter("SetOwn", [["bool", "bOwn"]], ["0x4c"], "i8", "0x620")]
+           setter("SetOwn", [["bool", "bOwn"]], ["0x4c"], "i8", "0x620"),
+           dict(setter("SetHinted", [["bool", "bHinted"]], ["0x44"], "i8", "0x630"),
+                stored={"2": [{"offsets": ["0x44"], "kind": "i8"}, {"offsets": ["0x48", "0x2b"], "kind": "i8"}]})]
     binds = [b("Leaf", "SetMenace", f="0x4a6", calls=["0x600"], args=2, results=0),
              b("Leaf", "SetHeat", f="0x50", calls=["0x610"], args=2, results=0),
-             b("Leaf", "SetOwn", f="0x4c", calls=["0x620"], args=2, results=0)]
+             b("Leaf", "SetOwn", f="0x4c", calls=["0x620"], args=2, results=0),
+             b("Leaf", "SetHinted", f="0x44", calls=["0x630"], args=2, results=0)]
     rows = [{"class": "Leaf", "member": "SetMenace", "args": {"2": {"status": "flows", "fetch": {"c_type": "bool"}}}},
+            {"class": "Leaf", "member": "SetHinted", "args": {"2": {"status": "flows", "fetch": {"c_type": "bool"}}}},
             {"class": "Leaf", "member": "SetHeat", "args": {"2": {"status": "flows", "fetch": {"c_type": "int32"}}}}]
     found, refused = pointees.fields(CLASSES, binds, rows, fns, POLY)
-    assert _names(found) == {0x4A6: ("m_bMenace", "uint8"), 0x50: ("m_fHeat", "float")}
+    assert _names(found) == {0x4A6: ("m_bMenace", "uint8"), 0x50: ("m_fHeat", "float"), 0x2B: ("m_bHinted", "uint8")}
     assert found[("Leaf", 0x48)][0x4A6]["evidence"] == \
         "Lua Leaf:SetMenace: its method 0x600 stores its argument in this field."
     assert refused == []
@@ -231,7 +237,10 @@ def test_the_fields_the_data_names_through_members():
     getters push or its setter stores, a flag IsDispatched's method returns and two flags its
     setters store; Quest's +0x210, QuestRelay's +0x140 (an object whose fields are a quest's) and
     DynamicObjectGroup's +0x188 hold the records their getters' methods return and their setters'
-    methods store."""
+    methods store. Measured 2026-12-19 (roadmap 3.6, a setter's stores one per object): what
+    WorldCameraController's +0x120 points to holds the truths of the bools SetEnabled and
+    SetAllowHints also store in fields of self, and what NavMarker's +0x180 points to the record
+    SetQuestRecord also stores at +0x208."""
     got = [_data(b) for b in ("steam-1.21", "gog-1.21")]
 
     def neutral(x):                      # the evidence names each build's own method addresses
@@ -243,6 +252,8 @@ def test_the_fields_the_data_names_through_members():
                                  0x430: ("m_fHealthPct", "float"), 0x4A0: ("m_bIsDead", "uint8"),
                                  0x4A6: ("m_bCanGainMenaceXP", "uint8"), 0x568: ("m_nXPLevel", "int32")},
         ("DynamicObjectGroup", 0x188): {0x180: ("m_pStateRecord", "ptr")},
+        ("NavMarker", 0x180): {0x2C8: ("m_pQuestRecord", "ptr")},
+        ("WorldCameraController", 0x120): {0x2A: ("m_bEnabled", "uint8"), 0x2B: ("m_bAllowHints", "uint8")},
         ("NPC", 0x2CE8): {0x110: ("m_pFAStage", "ptr"), 0x788: ("m_pRemovalPolicy", "ptr"),
                           0x7A8: ("m_pDisptachConfig", "ptr"), 0x878: ("m_pSpawnSet", "ptr"),
                           0x921: ("m_bIsDispatched", "uint8"), 0xCBD: ("m_bCanGiveUpOnPlayer", "uint8"),

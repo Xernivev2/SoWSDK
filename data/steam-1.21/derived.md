@@ -545,7 +545,7 @@ What the method each getter calls returns, read as loads from `this` (roadmap 3.
 | QuestRelay::GetSimEventRecord | +0x140 -> +0x210 -> +0x48 | i64 | 0x1a50f3c |
 | QuestRelay::GetSimEventUnlockSubjectTrait | +0x140 -> +0x210 -> +0x70 | i64 | 0x1a50f50 |
 
-## Fields of what members point to (27, in 5 views)
+## Fields of what members point to (30, in 7 views)
 
 The object a member points to, seen through the fields Lua methods reach in it (roadmap 3.4): each class declares a view of it nested in itself, with those fields and no size.
 
@@ -565,6 +565,7 @@ The object a member points to, seen through the fields Lua methods reach in it (
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0x921 | m_bIsDispatched | uint8 | lua:NPC.IsDispatched |
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xCBD | m_bCanGiveUpOnPlayer | uint8 | lua:NPC.SetCanGiveUpOnPlayer |
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xFF0 | m_bPathfindingVIP | uint8 | lua:NPC.SetPathfindingVIP |
+| NavMarker | m_pUnk0180 (+0x180) | Unk0180View | 0x2C8 | m_pQuestRecord | ptr | lua:NavMarker.SetQuestRecord |
 | Quest | m_pUnk0210 (+0x210) | Unk0210View | 0x48 | m_pSimEventRecord | ptr | lua:Quest.GetSimEventRecord |
 | Quest | m_pUnk0210 (+0x210) | Unk0210View | 0x70 | m_pSimEventUnlockSubjectTrait | ptr | lua:Quest.GetSimEventUnlockSubjectTrait |
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x258 | m_pQuestRecord | ptr | lua:QuestRelay.GetQuestRecord |
@@ -578,6 +579,8 @@ The object a member points to, seen through the fields Lua methods reach in it (
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x48F | m_bCanAwardPower | uint8 | lua:QuestRelay.SetCanAwardPower |
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x490 | m_bCanAwardItems | uint8 | lua:QuestRelay.SetCanAwardItems |
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x491 | m_bClearSimEventOnCleanup | uint8 | lua:QuestRelay.SetClearSimEventOnCleanup |
+| WorldCameraController | m_pUnk0120 (+0x120) | Unk0120View | 0x2A | m_bEnabled | uint8 | lua:WorldCameraController.SetEnabled |
+| WorldCameraController | m_pUnk0120 (+0x120) | Unk0120View | 0x2B | m_bAllowHints | uint8 | lua:WorldCameraController.SetAllowHints |
 
 ## Abstract classes' table floors (6)
 
@@ -686,7 +689,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | NPC | 0x2DE0 | m_nMandatoryNodeTags | uint8 | lua:NPC.GetMandatoryNodeTags |
 | NPC | 0x2E77 | m_bCanFleeAlarmWave | uint8 | lua:NPC.SetCanFleeAlarmWave |
 | NavMarker | 0x148 | m_bEnabled | uint8 | lua:NavMarker.GetEnabled |
-| NavMarker | 0x208 | m_nQuestRecord | uint64 | lua:NavMarker.GetQuestRecord |
+| NavMarker | 0x208 | m_nQuestRecord | uint64 | lua:NavMarker.GetQuestRecord, lua:NavMarker.SetQuestRecord |
 | Quest | 0x258 | m_nQuestRecord | uint64 | lua:Quest.GetQuestRecord |
 | Quest | 0x260 | m_nQuestOverride | uint64 | lua:Quest.GetQuestOverride |
 | Quest | 0x268 | m_nAreaRecord | uint64 | lua:Quest.GetAreaRecord |

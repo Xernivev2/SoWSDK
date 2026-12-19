@@ -326,9 +326,11 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
     # same name or nothing (IsEnabled and SetEnabled: m_bIsEnabled stays)
     setters: Dict[Tuple[str, int], Dict] = {}
     for f in functions or []:
-        kept = (f.get("stored") or {}).get("2")
+        # the one field of this it stores its argument in (others may lie in the objects its
+        # members point to: pointees.py names those)
+        kept = next((p for p in (f.get("stored") or {}).get("2") or [] if len(p["offsets"]) == 1), None)
         acc = _accessor(f["method"])
-        if not kept or len(kept["offsets"]) != 1 or not acc or acc[1] != "set":
+        if not kept or not acc or acc[1] != "set":
             continue
         base, _kind = acc
         off = int(kept["offsets"][0], 16)

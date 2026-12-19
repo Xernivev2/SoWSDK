@@ -18,9 +18,10 @@ A field F of the object member M of class C points to is named by
   Lua argument at [M + F] (its one flow): as wide as it is stored and of the C type its fetch gives;
 - a getter whose METHOD returns [M + F] (retpaths: the `path` of a function item 1.7 names, two
   offsets): its load's kind, a flag byte's truth, or a pointer the method returns as an object;
-- a setter whose METHOD stores its Lua argument at [M + F] and nowhere else it can be followed to
-  (storepaths: the function's `stored` for Lua argument 2): as wide as it stores it, of the C type
-  the binding fetches the argument as (a float where the method stores one with movss).
+- a setter whose METHOD stores its Lua argument at [M + F], at no other field of that object and
+  nowhere not followed (storepaths: a path of the function's `stored` for Lua argument 2, which
+  holds one per object, a bool's truth counting as the bool): as wide as it stores it, of the C
+  type the binding fetches the argument as (a float where the method stores one with movss).
 Two names for one field, or one name for two fields of one object, name neither. M is the member
 of C (owner_of_field) at that offset: a pointer, or none, in which case it is declared
 `m_pUnk<offset>`, the pointer those methods read and reach the fields through.
@@ -176,22 +177,25 @@ def fields(classes: Dict[str, Dict], bindings: List[Dict], rows: List[Dict],
             propose(b, path["offsets"][0], path["offsets"][1], acc[0], _member_type(acc[0], kinds),
                     f"method {fn['function']}")
     for fn in functions or []:
-        kept, acc = (fn.get("stored") or {}).get("2"), _accessor(fn["method"])
-        if not kept or len(kept["offsets"]) != 2 or not acc or acc[1] != "set":
+        acc = _accessor(fn["method"])
+        if not acc or acc[1] != "set":
             continue
-        kind = kept["kind"]
-        for ev in fn["evidence"]:
-            b = by_binding.get(ev)
-            if not b or not b.get("self_class") or b["class"] not in classes:
-                continue
-            if (b["lua_args"], b["lua_results"]) != (2, 0):
-                refused.append(f"{ev}: {b['lua_args']} argument(s) and {b['lua_results']} result(s); "
-                               f"a setter has 2 and 0")
-                continue
-            fetched = (((by_row.get(ev) or {}).get("args") or {}).get("2") or {}).get("fetch") or {}
-            c_type = {"f32": "float", "f64": "double"}.get(kind, fetched.get("c_type"))   # movss: a float
-            propose(b, kept["offsets"][0], kept["offsets"][1], acc[0],
-                    _value_type(acc[0], int(kind[1:]) // 8, c_type, False), f"stores {fn['function']}")
+        # each object a member of this points to that the method stores its argument in, at one field
+        for kept in (p for p in (fn.get("stored") or {}).get("2") or [] if len(p["offsets"]) == 2):
+            kind = kept["kind"]
+            for ev in fn["evidence"]:
+                b = by_binding.get(ev)
+                if not b or not b.get("self_class") or b["class"] not in classes:
+                    continue
+                if (b["lua_args"], b["lua_results"]) != (2, 0):
+                    why = f"{ev}: {b['lua_args']} argument(s) and {b['lua_results']} result(s); a setter has 2 and 0"
+                    if why not in refused:
+                        refused.append(why)
+                    continue
+                fetched = (((by_row.get(ev) or {}).get("args") or {}).get("2") or {}).get("fetch") or {}
+                c_type = {"f32": "float", "f64": "double"}.get(kind, fetched.get("c_type"))   # movss: a float
+                propose(b, kept["offsets"][0], kept["offsets"][1], acc[0],
+                        _value_type(acc[0], int(kind[1:]) // 8, c_type, False), f"stores {fn['function']}")
 
     out: Dict[Key, Dict[int, Dict]] = defaultdict(dict)
     by_name: Dict[Tuple[str, int, str], Set[int]] = defaultdict(set)
