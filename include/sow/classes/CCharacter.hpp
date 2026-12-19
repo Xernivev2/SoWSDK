@@ -1166,11 +1166,9 @@ public:
     // +0x2380 ptr/r:i64/w:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+8 more)
     // +0x2390 r:i64/w:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+2 more)
     // +0x2398 r:i64/w:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+6 more)
-    uint8 _pad_2350[0x50];
-    uint64 m_nOverrideNavMarkerCharacterStates;  // +0x23A0  derived
-    //     Lua CCharacter:SetOverrideNavMarkerCharacterStates: its method 0x19b73c8 stores its argument in this field.
+    // +0x23A0 w:i64: Lua CCharacter:SetOverrideNavMarkerCharacterStates
     // +0x23A8 r:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+2 more)
-    uint8 _pad_23A8[0x10];
+    uint8 _pad_2350[0x68];
     uint8 m_bIsPlayerFollower;                   // +0x23B8  derived
     //     Lua CCharacter:GetIsPlayerFollower: this field is the method's only effect on self (through the leaf method 0x1156af0).
     // +0x23BC r:i8: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+2 more)
@@ -1258,7 +1256,8 @@ public:
     uint8 _pad_2B10[0x10];
     uint64 m_nCombatCharacterType;               // +0x2B20  derived
     //     Lua CCharacter:GetCombatCharacterType: this field is the method's only effect on self.
-    // +0x2B28 r:i64/w:i64: Lua CCharacter:SetPersonality, CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
+    uint64 m_nPersonality;                       // +0x2B28  derived
+    //     Lua CCharacter:SetPersonality: its method 0x73d548 stores its argument in this field.
     // +0x2B30 r:i64: Lua CCharacter:HideHealthBar, CCharacter:HideHealthBarObjective, CCharacter:RestoreBaseModelMeshIndex, CCharacter:SetBaseModelMeshIndex (+15 more)
     // +0x2B40 r:i64/w:i64: Lua CCharacter:AttachStateTagVolume, CCharacter:ClearStateTagVolume
     // +0x2B78 r:i64/w:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetMount (+7 more)
@@ -1267,7 +1266,7 @@ public:
     // +0x2BC0 r:f32: Lua CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC, NPC:AnimateClear (+1 more)
     // +0x2BF8 r:i32: Lua CCharacter:ClearPerceptionTargetType, CCharacter:SetPerceptionTargetType, NPC:AnimateClear, NPC:MonitorCharacter (+2 more)
     // +0x2C04 r:i8: Lua CCharacter:HasBrand, CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower (+5 more)
-    uint8 _pad_2B28[0xE3];
+    uint8 _pad_2B30[0xDB];
     uint8 m_bIsVisionModeOn;                     // +0x2C0B  derived
     //     Lua CCharacter:IsVisionModeOn: this field is the method's only effect on self (through the leaf method 0x1154010).
     uint8 _pad_2C0C[0x1];
@@ -1294,7 +1293,6 @@ static_assert(offsetof(CCharacter, m_pTable0560) == 0x560, "CCharacter::m_pTable
 static_assert(offsetof(CCharacter, m_pTable0570) == 0x570, "CCharacter::m_pTable0570");
 static_assert(offsetof(CCharacter, m_nActiveQuest) == 0x20D8, "CCharacter::m_nActiveQuest");
 static_assert(offsetof(CCharacter, m_pInventory) == 0x2348, "CCharacter::m_pInventory");
-static_assert(offsetof(CCharacter, m_nOverrideNavMarkerCharacterStates) == 0x23A0, "CCharacter::m_nOverrideNavMarkerCharacterStates");
 static_assert(offsetof(CCharacter, m_bIsPlayerFollower) == 0x23B8, "CCharacter::m_bIsPlayerFollower");
 static_assert(offsetof(CCharacter, m_bTraitCatalystEnabled) == 0x24FD, "CCharacter::m_bTraitCatalystEnabled");
 static_assert(offsetof(CCharacter, m_bRevengeCameraEnabled) == 0x24FE, "CCharacter::m_bRevengeCameraEnabled");
@@ -1307,6 +1305,7 @@ static_assert(offsetof(CCharacter, m_bIsPlayer) == 0x2700, "CCharacter::m_bIsPla
 static_assert(offsetof(CCharacter, m_nFaction) == 0x2708, "CCharacter::m_nFaction");
 static_assert(offsetof(CCharacter, m_nObjectAttachedTo) == 0x2B08, "CCharacter::m_nObjectAttachedTo");
 static_assert(offsetof(CCharacter, m_nCombatCharacterType) == 0x2B20, "CCharacter::m_nCombatCharacterType");
+static_assert(offsetof(CCharacter, m_nPersonality) == 0x2B28, "CCharacter::m_nPersonality");
 static_assert(offsetof(CCharacter, m_bIsVisionModeOn) == 0x2C0B, "CCharacter::m_bIsVisionModeOn");
 static_assert(offsetof(CCharacter, m_bIsGangMember) == 0x2C0D, "CCharacter::m_bIsGangMember");
 static_assert(offsetof(CCharacter, m_bTargetable) == 0x2C16, "CCharacter::m_bTargetable");

@@ -1083,7 +1083,8 @@ public:
         uint8 _pad_0880[0xA1];
         uint8 m_bIsDispatched;                   // +0x921  derived
         //     Lua NPC:IsDispatched: the value its method 0x4a1c08 returns is this field.
-        // +0x922: Lua NPC:SetDispatchedOnBrandActivation
+        uint8 m_bDispatchedOnBrandActivation;    // +0x922  derived
+        //     Lua NPC:SetDispatchedOnBrandActivation: its method 0x1a8dce0 stores its argument in this field.
         // +0x940: Lua NPC:IsRetreating, NPC:ResetAlignment, NPC:Retreat, NPC:RetreatToNode (+2 more)
         // +0x968: Lua NPC:IsRetreating, NPC:ResetAlignment, NPC:RetreatToNode, NPC:SetAlignment (+1 more)
         // +0x990: Lua NPC:RetreatToNode
@@ -1091,16 +1092,21 @@ public:
         // +0xA60: Lua NPC:DeactivateBrand, NPC:IsInfighting
         // +0xAF0: Lua NPC:ActivateBrand, NPC:DeactivateBrand, NPC:DespawnOffscreen, NPC:ResetAlignment (+1 more)
         // +0xBC8: Lua NPC:ActivateBrand, NPC:ClearCombatScriptedTarget
-        // +0xBD2: Lua NPC:SetInvestigateDeadBodies
-        // +0xBD8: Lua NPC:SetQuestAssociation
+        uint8 _pad_0923[0x2AF];
+        uint8 m_bInvestigateDeadBodies;          // +0xBD2  derived
+        //     Lua NPC:SetInvestigateDeadBodies: its method 0x1a8dd90 stores its argument in this field.
+        uint8 _pad_0BD3[0x5];
+        void* m_pQuestAssociation;               // +0xBD8  derived
+        //     Lua NPC:SetQuestAssociation: its method 0x1a8de74 stores its argument in this field.
         // +0xBF0: Lua NPC:AmbientAnimateSmartObject, NPC:AmbientAnimateSmartObjectPicker, NPC:AmbientAnimateSmartObjectPickerLooping, NPC:AmbientAnimateSmartObjectPickerWithTarget (+9 more)
         // +0xC38: Lua NPC:Search, NPC:SearchNear
         // +0xC3C: Lua NPC:Search, NPC:SearchNear
         // +0xC40: Lua NPC:Search, NPC:SearchNear
         // +0xC48: Lua NPC:Search, NPC:SearchNear
         // +0xCB8: Lua NPC:ClearRoute, NPC:RouteClear
-        // +0xCBC: Lua NPC:SetRouteSuspension
-        uint8 _pad_0922[0x39B];
+        uint8 _pad_0BE0[0xDC];
+        uint8 m_bRouteSuspension;                // +0xCBC  derived
+        //     Lua NPC:SetRouteSuspension: its method 0x1a8de98 stores its argument in this field.
         uint8 m_bCanGiveUpOnPlayer;              // +0xCBD  derived
         //     Lua NPC:SetCanGiveUpOnPlayer: it stores its argument here and nothing else through the member.
         // +0xD1C: Lua NPC:AmbientAnimateSmartObject, NPC:AmbientAnimateSmartObjectPicker, NPC:AmbientAnimateSmartObjectPickerLooping, NPC:AmbientAnimateSmartObjectPickerWithTarget (+8 more)
@@ -1121,9 +1127,20 @@ public:
         //     Lua NPC:SetPathfindingVIP: it stores its argument here and nothing else through the member.
     };
     Unk2CE8View* m_pUnk2CE8;                     // +0x2CE8  derived
-    //     Lua NPC:GetFAStage, NPC:GetRemovalPolicy, NPC:GetSpawnSet, NPC:IsDispatched, NPC:SetCanGiveUpOnPlayer, NPC:SetDisptachConfig, NPC:SetPathfindingVIP: a pointer they read and reach the fields of its view through. NPC's constructor stores in it a new 0xff8-byte object (built by Steam 0x45f354, Gog 0x18e77c); what is stored there after that is not read.
-    void* m_pUnk2CF0;                            // +0x2CF0  derived
-    //     NPC's constructor stores in it a new 0x1c8-byte object (built by Steam 0x49add8, Gog 0x2d86c8); what is stored there after that is not read. Lua NPC:AddSensorSet, NPC:ClearPerceptionOverride, NPC:SetPerceptionOverride reach it (r:i64).
+    //     Lua NPC:GetFAStage, NPC:GetRemovalPolicy, NPC:GetSpawnSet, NPC:IsDispatched, NPC:SetCanGiveUpOnPlayer, NPC:SetDispatchedOnBrandActivation, NPC:SetDisptachConfig, NPC:SetInvestigateDeadBodies, NPC:SetPathfindingVIP, NPC:SetQuestAssociation, NPC:SetRouteSuspension: a pointer they read and reach the fields of its view through. NPC's constructor stores in it a new 0xff8-byte object (built by Steam 0x45f354, Gog 0x18e77c); what is stored there after that is not read.
+    // What m_pUnk2CF0 points to (roadmap 3.4): the fields Lua methods reach through it,
+    // named by their accessors. Its class is not declared yet, so this view has no size
+    // and cannot be made or copied: use it through the pointer only.
+    struct Unk2CF0View {
+        Unk2CF0View() = delete;
+        Unk2CF0View(const Unk2CF0View&) = delete;
+        Unk2CF0View& operator=(const Unk2CF0View&) = delete;
+        uint8 _pad_0000[0xA8];
+        void* m_pPerceptionOverride;             // +0xA8  derived
+        //     Lua NPC:SetPerceptionOverride: its method 0x1a8de20 stores its argument in this field.
+    };
+    Unk2CF0View* m_pUnk2CF0;                     // +0x2CF0  derived
+    //     Lua NPC:SetPerceptionOverride: a pointer they read and reach the fields of its view through. NPC's constructor stores in it a new 0x1c8-byte object (built by Steam 0x49add8, Gog 0x2d86c8); what is stored there after that is not read.
     void* m_pUnk2CF8;                            // +0x2CF8  derived
     //     NPC's constructor stores in it a new 0x4a0-byte object (built by Steam 0x49c530, Gog 0x504d04); what is stored there after that is not read. Lua NPC:AnimateClear, NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities reach it (ptr/r:i64).
     void* m_pUnk2D00;                            // +0x2D00  derived
@@ -1149,23 +1166,29 @@ public:
     // +0x2DA8 w:f32: Lua NPC:TeleportToNode
     // +0x2DAC w:f32: Lua NPC:TeleportToNode
     // +0x2DD4 r:i8/w:i8: Lua NPC:SetSenses
-    // +0x2DD5 r:i8/w:i8: Lua NPC:SetSenses
+    uint8 _pad_2D38[0x9D];
+    uint8 m_nSenses;                             // +0x2DD5  derived
+    //     Lua NPC:SetSenses: its method 0x35d6d4 stores its argument in this field.
     // +0x2DD6 r:i8: Lua NPC:SetSenses
     // +0x2DD7 r:i8: Lua NPC:SetSenses
     // +0x2DDD r:i8/w:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
     // +0x2DDF r:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
-    uint8 _pad_2D38[0xA8];
+    uint8 _pad_2DD6[0xA];
     uint8 m_nMandatoryNodeTags;                  // +0x2DE0  derived
-    //     Lua NPC:GetMandatoryNodeTags: this field is the method's only effect on self (through the leaf method 0x114a480).
+    //     Lua NPC:GetMandatoryNodeTags: this field is the method's only effect on self (through the leaf method 0x114a480). Lua NPC:SetMandatoryNodeTags: its method 0x1a8ddb4 stores its argument in this field.
     // +0x2DE8 r:i32: Lua NPC:HasAnyNodeTags, NPC:HasNodeTag
     // +0x2E75 r:i8/w:i8: Lua NPC:ClearRoute, NPC:Route, NPC:RouteClear
     uint8 _pad_2DE1[0x96];
     uint8 m_bCanFleeAlarmWave;                   // +0x2E77  derived
     //     Lua NPC:SetCanFleeAlarmWave: this field is the method's only effect on self.
     // +0x2E7B w:i8: Lua NPC:CopyAutoNodeRestrictedList
-    // +0x2E7C r:i8: Lua NPC:AnimateClear, NPC:FixedArcherNode
+    uint8 _pad_2E78[0x4];
+    uint8 m_nBlockMountedBehavior;               // +0x2E7C  derived
+    //     Lua NPC:SetBlockMountedBehavior: its method 0x1a8dba4 writes this field and no other of its object, a value made from its argument.
     // +0x2E7D r:i8: Lua NPC:AnimateClear
-    // +0x2E80 w:i8: Lua NPC:SetNeverSimulate
+    uint8 _pad_2E7D[0x3];
+    uint8 m_nNeverSimulate;                      // +0x2E80  derived
+    //     Lua NPC:SetNeverSimulate: its method 0x1a8de04 stores its argument in this field.
     // +0x2E82 w:i8: Lua NPC:SetRemovalPolicy
     // +0x2EC8 w:i64: Lua NPC:DespawnOffscreen
     // +0x2EE0 w:i64: Lua NPC:DeactivateBrand
@@ -1175,7 +1198,7 @@ public:
     // +0x2F0C w:i32: Lua NPC:DeactivateBrand
     // +0x2F1F w:f64: Lua NPC:TeleportToNode
     // +0x2F27 w:i32: Lua NPC:TeleportToNode
-    uint8 _pad_2E78[0x308];
+    uint8 _pad_2E81[0x2FF];
 };
 static_assert(sizeof(NPC) == 0x3180, "NPC size");
 static_assert(offsetof(NPC, m_pUnk2C70) == 0x2C70, "NPC::m_pUnk2C70");
@@ -1192,14 +1215,22 @@ static_assert(offsetof(NPC, m_pUnk2D18) == 0x2D18, "NPC::m_pUnk2D18");
 static_assert(offsetof(NPC, m_pUnk2D20) == 0x2D20, "NPC::m_pUnk2D20");
 static_assert(offsetof(NPC, m_pUnk2D28) == 0x2D28, "NPC::m_pUnk2D28");
 static_assert(offsetof(NPC, m_pUnk2D30) == 0x2D30, "NPC::m_pUnk2D30");
+static_assert(offsetof(NPC, m_nSenses) == 0x2DD5, "NPC::m_nSenses");
 static_assert(offsetof(NPC, m_nMandatoryNodeTags) == 0x2DE0, "NPC::m_nMandatoryNodeTags");
 static_assert(offsetof(NPC, m_bCanFleeAlarmWave) == 0x2E77, "NPC::m_bCanFleeAlarmWave");
+static_assert(offsetof(NPC, m_nBlockMountedBehavior) == 0x2E7C, "NPC::m_nBlockMountedBehavior");
+static_assert(offsetof(NPC, m_nNeverSimulate) == 0x2E80, "NPC::m_nNeverSimulate");
 static_assert(offsetof(NPC::Unk2CE8View, m_pFAStage) == 0x110, "NPC::Unk2CE8View::m_pFAStage");
 static_assert(offsetof(NPC::Unk2CE8View, m_pRemovalPolicy) == 0x788, "NPC::Unk2CE8View::m_pRemovalPolicy");
 static_assert(offsetof(NPC::Unk2CE8View, m_pDisptachConfig) == 0x7A8, "NPC::Unk2CE8View::m_pDisptachConfig");
 static_assert(offsetof(NPC::Unk2CE8View, m_pSpawnSet) == 0x878, "NPC::Unk2CE8View::m_pSpawnSet");
 static_assert(offsetof(NPC::Unk2CE8View, m_bIsDispatched) == 0x921, "NPC::Unk2CE8View::m_bIsDispatched");
+static_assert(offsetof(NPC::Unk2CE8View, m_bDispatchedOnBrandActivation) == 0x922, "NPC::Unk2CE8View::m_bDispatchedOnBrandActivation");
+static_assert(offsetof(NPC::Unk2CE8View, m_bInvestigateDeadBodies) == 0xBD2, "NPC::Unk2CE8View::m_bInvestigateDeadBodies");
+static_assert(offsetof(NPC::Unk2CE8View, m_pQuestAssociation) == 0xBD8, "NPC::Unk2CE8View::m_pQuestAssociation");
+static_assert(offsetof(NPC::Unk2CE8View, m_bRouteSuspension) == 0xCBC, "NPC::Unk2CE8View::m_bRouteSuspension");
 static_assert(offsetof(NPC::Unk2CE8View, m_bCanGiveUpOnPlayer) == 0xCBD, "NPC::Unk2CE8View::m_bCanGiveUpOnPlayer");
 static_assert(offsetof(NPC::Unk2CE8View, m_bPathfindingVIP) == 0xFF0, "NPC::Unk2CE8View::m_bPathfindingVIP");
+static_assert(offsetof(NPC::Unk2CF0View, m_pPerceptionOverride) == 0xA8, "NPC::Unk2CF0View::m_pPerceptionOverride");
 
 }  // namespace sow

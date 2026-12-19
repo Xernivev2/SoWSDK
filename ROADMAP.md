@@ -20,11 +20,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
 | Address IDs | 2,512 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
-| Members named | 122 (118 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, an Is-predicate and its setter naming one subject, item 3.6; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 30 fields of what 7 members point to, in views, and 6 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
+| Members named | 134 (130 by accessor rules: 86 the accessor's only effect on self, 31 of them through a leaf method; 20 the field their setter's method stores its argument in; 8 the one field their setter's method writes; 3 the field their method returns; 13 by two of these; an Is-predicate and its setter naming one subject, item 3.6; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,512 / 2,512 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 561 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 793 / 793 mutants killed |
+| Tests | 568 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 816 / 816 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -1446,8 +1446,31 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   changes. Found on the way: retpaths kept a compare's flags across `add rcx, 8` (it reads the add
   as an address and returned before forgetting them), so a setne after it read the old truth;
   fixed, nothing the exe holds changed by it. 11 new mutants.
+- **Done 2026-12-19: the one field a setter's method writes** (`sdkgen/writepaths.py`, `written`
+  in `arguments.json`'s functions). A setter whose method's only write to its object is one field,
+  of a value made from its Lua argument by data flow (a branch it chooses makes nothing of it, so a
+  dirty flag set on one is not named), names that field where no stored argument does:
+  AINodeAttract's and AINodePatrol's SetMovementSpeed store at +0x2B0 and +0x2DC the speed their
+  string names (`m_nMovementSpeed`). The walk notes every write at a path from `this` with the
+  parameters its value is made from (a call's result is made from what its callee reads:
+  argcallees' `param_reads`), follows a callee handed `this` in rcx, and makes the writes not
+  known where `this` reaches a call any other way or a write goes through a pointer it does not
+  know (PREMISE: what a method is handed or a call returns is another object). Measured on the way:
+  the return, stored and write walks dropped every volatile register at a call, while Steam's
+  Quest::SetCanAwardItems keeps its `this` in r10 across its log call (GOG's in rbx), so the builds
+  disagreed; they now keep what a callee leaves (`registers.clobbers`, as the value walk does since
+  item 3.4's change), and agree. On both builds, alike: 27 methods write one field so; 58 store a
+  Lua argument (42 before: arguments kept in registers across calls that leave them reach their
+  stores); 64 return a path (NPC::IsInfighting's, through +0x2CE8, is a wide field's truth and names
+  nothing); 130 members named by the accessor rules (118 before), 8 by the new rule alone, among
+  them `m_nGore` (+0xCC, BaseClass, GameBase:SetGore), `m_nPersonality`, `m_bScriptEnabled`, and
+  the NPC flags `m_nBlockMountedBehavior` and `m_nNeverSimulate`; 35 fields in 8 views (30 in 7):
+  NPC's +0x2CE8 gains four and +0x2CF0 a view with `m_pPerceptionOverride`. Withdrawn:
+  CCharacter's `m_nOverrideNavMarkerCharacterStates` (+0x23A0): its setter tail-jumps to
+  `0x10AFB0`, which forwards rdx, still the argument, to a call through a pointer, so the walk no
+  longer proves the field is where the argument goes. 23 new mutants.
 
-### 3.10 Static script functions (IN PROGRESS: step 1 DONE 2026-12-18; steps 2 and 3 need item 3.4's global classes)
+### 3.10 Static script functions (IN PROGRESS: step 1 DONE 2026-12-18; step 2 awaits the user's choice of names, measured 2026-12-19; step 3 needs its object's class)
 
 - **Goal:** the 488 script functions with no self (System:, Faction:, each class's `Create` and
   `Serialize`) named as the engine functions they reach.
@@ -1494,6 +1517,22 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   that class's method, named as item 1.7 names a ClassDef class's.
 - **Step 3, `Create` and `Serialize`:** through slots 14 and 13 of the object the global
   `0x26FF058` holds, once item 3.4 gives its class (the method below).
+- **Measured 2026-12-19 for step 2 (both builds, alike):** the 47 handlers each make one call, on
+  one of 20 objects a global leads to (the object a global holds, a member along it, or an object
+  inside either: 20 of the calls on `[[0x26FFAA8] + 0x6C68]` on Steam); 8 functions are reached by
+  two script functions each (`System:LoadWorld` and `LoadWorldCustom` call `0x1780824`), so 31
+  are reached by one: 14 System, 10 Faction, 2 each AISpawnManager, DOGMgr and FortAssaultMgr, 1
+  ScriptAudioManager. Item 3.4 cannot name these objects' classes from the exe: no RTTI names any of
+  the 11 globals' tables, and only 2 constructors name their class at all, in the free text of an
+  error report ("Multiple CAvianMgrs constructed", "Failed to destroy the previous
+  CGameModeClientHydra prior to creating a new instance"). So naming step 2's functions is a
+  decision about the public API, not a measurement.
+- **Proposal (awaiting the user's choice):** name each of the 31 after the one script function that
+  reaches it, as step 1 names free functions (`Faction::SetAreaPlayerOwned`): an address ID that
+  stays when a class name is confirmed in game later (the class's header would then call the same
+  ID). Declare it in `sow::script::<Class>` as a call on the object read along its global's path
+  at the call (the global's address an ID of its own), reported unavailable where a pointer on the
+  way is null. The alternative is to leave step 2 until the classes are confirmed in game.
 - **Method:** the global's object is a class the census knows by its table (item 3.4) but no
   record names; once item 3.4 gives the classes globals hold, a static function whose one call
   goes through such an object's table, given every Lua argument, names that slot as item 1.5

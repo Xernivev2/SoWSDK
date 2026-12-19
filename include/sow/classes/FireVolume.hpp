@@ -55,7 +55,7 @@ public:
     //     The methods of FireVolume store 0x1dcb2a8 (unnamed, 2 slots) here.
     uint8 _pad_0180[0x3C];
     uint8 m_bEnabled;                            // +0x1BC  derived
-    //     Lua FireVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x115d27c).
+    //     Lua FireVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x115d27c). Lua FireVolume:SetEnabled: its method 0x796868 writes this field and no other of its object, a value made from its argument.
     uint8 _pad_01BD[0x3];
 };
 static_assert(sizeof(FireVolume) == 0x1C0, "FireVolume size");

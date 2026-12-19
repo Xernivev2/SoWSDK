@@ -310,3 +310,30 @@ def test_the_truth_of_a_wider_field_names_nothing():
     assert [x for x in refused if "nonzero" in x] == [
         "Leaf::GetArmed +0x50: its method returns whether a i64 field is nonzero, which is no flag byte",
         "Leaf::GetBusy +0x58: its method returns whether a s32 field is nonzero, which is no flag byte"]
+
+
+def test_a_setter_names_the_one_field_its_method_writes():
+    """Roadmap 3.6: where a setter's method stores its argument at no field of self, a method whose
+    only write to its object is one field, of a value made from its argument (writepaths, `written`:
+    an enum its string names), names that field, typed by its write; a field its method stores the
+    argument in comes first; a getter names nothing."""
+    binds = [b("Leaf", "SetSpeedMode", calls=["0x9"], args=2, results=0),
+             b("Leaf", "SetBoth", calls=["0x9"], args=2, results=0),
+             b("Leaf", "GetWritten", calls=["0x9"])]
+
+    def writer(method, offsets, kind, function, stored=None):
+        f = {"name": f"Leaf::{method}", "class": "Leaf", "method": method, "function": function, "ret": None,
+             "params": [["void*", "pArg1"]], "evidence": [f"Leaf:{method}"],
+             "written": {"2": {"offsets": offsets, "kind": kind}}}
+        if stored:
+            f["stored"] = stored
+        return f
+    fns = [writer("SetSpeedMode", ["0x48"], "i32", "0x600"),
+           writer("SetBoth", ["0x50"], "i32", "0x610", stored={"2": [{"offsets": ["0x54"], "kind": "i32"}]}),
+           writer("GetWritten", ["0x58"], "i32", "0x620")]
+    doc, _refused = derive.accessor_members(CLASSES, binds, POLY, fns)
+    got = {m["name"]: (m["offset"], m["type"]) for m in doc["classes"]["Leaf"]["members"]}
+    assert got == {"m_nSpeedMode": ("0x48", "int32"), "m_nBoth": ("0x54", "int32")}
+    mode = next(m for m in doc["classes"]["Leaf"]["members"] if m["name"] == "m_nSpeedMode")
+    assert mode["evidence"] == ("Lua Leaf:SetSpeedMode: its method 0x600 writes this field and no other of its "
+                                "object, a value made from its argument.")

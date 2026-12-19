@@ -35,6 +35,7 @@ from typing import Dict, Optional, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
+from .registers import clobbers
 from .vtables import _norm, mnemonic
 
 DEPTH = 4               # calls followed down
@@ -68,6 +69,14 @@ class ReturnPaths:
         self.base = reader.pe.image_base
         self._walked: Dict[int, Optional[Dict[str, list]]] = {}
         self._memo: Dict[Tuple[int, str, int], Optional[tuple]] = {}
+        self._clobbers: Dict[Tuple[int, int], frozenset] = {}     # registers.clobbers, by (function, depth)
+
+    def _changed(self, t: Optional[int]) -> Optional[frozenset]:
+        """The volatile registers a direct call of t is seen to change (registers.clobbers: MSVC
+        keeps one across a call the callee leaves, and the caller may rely on that; Steam's
+        Quest::SetCanAwardItems keeps its this in r10 across its log call); None for a call through
+        a pointer, which may change any."""
+        return None if t is None else clobbers(self.r, self.base, self.fg, lambda f: False, self._clobbers, t)
 
     def _address(self, st: Dict, insn, op) -> Optional[Tuple[tuple, int]]:
         """(base value, offset) of a memory operand on a known value; None otherwise."""
@@ -218,8 +227,10 @@ class ReturnPaths:
             if m == "call" or tail:
                 t = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
                 given = st.get("rcx")
-                for v in VOLATILE:
-                    st.pop(v, None)
+                changed = self._changed(t)
+                for v in VOLATILE:                       # what the callee leaves stays (rax and xmm0: its result)
+                    if changed is None or v in ("rax", "xmm0") or v in changed:
+                        st.pop(v, None)
                 st.pop("_flags", None)
                 if t is not None:
                     st["rax"] = ("ret", t, given, "rax")

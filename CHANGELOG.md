@@ -135,6 +135,17 @@ virtual function is a breaking change.
   (`sete`, `setg`, `cmovne`) and an int's truth are not its value. retpaths no longer reads a
   compare's flags across an instruction that wrote them since (`add rcx, 8`). 11 new mutants: 793
   in all.
+- Item 3.6: a setter whose method's only write to its object is one field, of a value made from
+  its argument (`sdkgen/writepaths.py`, `written`), names that field where no stored argument
+  does: AINodeAttract's and AINodePatrol's `m_nMovementSpeed`, `m_nGore`, `m_nPersonality`, NPC's
+  `m_nBlockMountedBehavior` and `m_nNeverSimulate` among 8 new members, and setters' proofs for
+  existing names. The return, stored and write walks now keep a register a call's callee leaves,
+  as the value walk does (Steam's Quest::SetCanAwardItems keeps its this in r10 across a call):
+  58 methods store a Lua argument (42 before), 130 members named by the accessor rules (118), 35
+  fields in 8 views (30 in 7). Breaking: CCharacter's `m_nOverrideNavMarkerCharacterStates`
+  (+0x23A0) is withdrawn: its setter hands its argument on, in rdx, to code that forwards it to a
+  call through a pointer, which the walk now sees, so the field is no longer proven to be where
+  the argument goes. 23 new mutants: 816 in all.
 
 ## 0.2.0 (2026-12-18)
 

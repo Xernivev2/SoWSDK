@@ -148,7 +148,7 @@ public:
     // +0xE9 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn
     uint8 _pad_00E8[0x2];
     uint8 m_nSolid;                              // +0xEA  derived
-    //     Lua GameBase:GetSolid: this field is the method's only effect on self (through the leaf method 0x1823c84).
+    //     Lua GameBase:GetSolid: this field is the method's only effect on self (through the leaf method 0x1823c84). Lua GameBase:SetSolid: its method 0x741084 stores its argument in this field.
     // +0xEB r:i8/w:i8: Lua GameBase:SetCastsShadow, InventoryItemUI:Respawn
     // +0xEC r:i8: Lua GameBase:HasScriptTag, GameBase:RemoveScriptTag
     uint8 _pad_00EB[0x5];

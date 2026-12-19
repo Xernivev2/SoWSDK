@@ -88,8 +88,9 @@ public:
         return reinterpret_cast<void (*)(AINodeAttract*, const char*)>(at)(this, pszMovementSpeed);
     }
 
-    // +0x2B0 w:i32: Lua AINodeAttract:SetMovementSpeed
-    uint8 _pad_02B0[0x10];
+    int32 m_nMovementSpeed;                      // +0x2B0  derived
+    //     Lua AINodeAttract:SetMovementSpeed: its method 0x1acef8c writes this field and no other of its object, a value made from its argument.
+    uint8 _pad_02B4[0xC];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeAttract store 0x1daa9e0 (unnamed, 2 slots) here.
     uint8 _pad_02C8[0x28];
@@ -102,6 +103,7 @@ public:
     uint8 _pad_02F1[0x37];
 };
 static_assert(sizeof(AINodeAttract) == 0x328, "AINodeAttract size");
+static_assert(offsetof(AINodeAttract, m_nMovementSpeed) == 0x2B0, "AINodeAttract::m_nMovementSpeed");
 static_assert(offsetof(AINodeAttract, m_pTable02C0) == 0x2C0, "AINodeAttract::m_pTable02C0");
 static_assert(offsetof(AINodeAttract, m_nAttractionPaused) == 0x2F0, "AINodeAttract::m_nAttractionPaused");
 

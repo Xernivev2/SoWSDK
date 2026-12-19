@@ -83,7 +83,7 @@ public:
     // +0x1A8 r:i64: Lua DynamicObjectGroupBrush:ResetAlignment
     uint8 _pad_0180[0x48];
     uint64 m_nAlignment;                         // +0x1C8  derived
-    //     Lua DynamicObjectGroupBrush:GetAlignment: this field is the method's only effect on self.
+    //     Lua DynamicObjectGroupBrush:GetAlignment: this field is the method's only effect on self. Lua DynamicObjectGroupBrush:SetAlignment: its method 0x56d210 writes this field and no other of its object, a value made from its argument.
     uint8 _pad_01D0[0x8];
     float m_fMinHealth;                          // +0x1D8  derived
     //     Lua DynamicObjectGroupBrush:SetMinHealth: this field is the method's only effect on self.

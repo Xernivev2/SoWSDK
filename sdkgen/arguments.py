@@ -27,6 +27,7 @@ from .fills import neutral as fills_neutral
 from .functions import functions_json, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
 from .storepaths import StorePaths
+from .writepaths import WritePaths, one_field
 from .methods import Methods, candidates_json, globals_json, tables_json
 from .registry import Registry, type_reads
 from . import returns
@@ -242,6 +243,7 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
 
     rp = ReturnPaths(af.r, af.fg)
     sp, spt = StorePaths(af.r, af.fg), StorePaths(af.r, af.fg, truths=True)
+    wp = WritePaths(af.r, af.fg, af.param_reads)
 
     def path(f: int, read: Set[str]) -> Optional[Dict]:
         return returned_path(rp, f, {r for r, _k, _w in own.of(f)["values"]}, read)
@@ -249,9 +251,12 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
     def stored(f: int, lua_regs: Dict[int, str], bools: Set[int]) -> Optional[Dict]:
         return stored_paths(sp, f, lua_regs, bools, spt)
 
+    def written(f: int, lua_regs: Dict[int, str]) -> Optional[Dict]:
+        return written_field(wp, f, lua_regs)
+
     # roadmap 3.10: what each static handler calls besides keeping the Lua stack
     engine = {f"{b.cls}:{b.member}": engine_calls(af, b.handler) for b in raw_bindings if not b.self_class}
-    return functions_json(rows, selfs, reads, own.of, uses, start, unused, path, stored, engine)
+    return functions_json(rows, selfs, reads, own.of, uses, start, unused, path, stored, engine, written)
 
 
 # what a Lua helper is classified as (luahelpers.classify); a function any handler calls with the
@@ -302,6 +307,19 @@ def stored_paths(sp: "StorePaths", f: int, lua_regs: Dict[int, str], bools: Set[
         else:
             out[str(arg)] = [{"offsets": [f"{o:#x}" for o in offs], "kind": kind}
                              for offs, kind in sorted(by_object.values())]
+    return out or None
+
+
+def written_field(wp: "WritePaths", f: int, lua_regs: Dict[int, str]) -> Optional[Dict[str, Dict]]:
+    """The one field of its object function f writes (writepaths.WritePaths, writepaths.one_field),
+    for each Lua argument its call sites hand it (`lua_regs`) one of whose writes there is made
+    from: {Lua argument: {"offsets", "kind"}}; None when there is none (roadmap 3.6)."""
+    got = wp.writes(f)
+    out: Dict[str, Dict] = {}
+    for arg, reg in sorted(lua_regs.items()):
+        one = one_field(got, reg)
+        if one is not None:
+            out[str(arg)] = {"offsets": [f"{one[0]:#x}"], "kind": one[1]}
     return out or None
 
 

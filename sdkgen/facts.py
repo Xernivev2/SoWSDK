@@ -138,11 +138,13 @@ def binding_index(bindings: List[Dict]) -> Dict[str, Dict]:
 
 def add_method_reach(index: Dict[str, Dict], functions: Optional[List[Dict]]) -> Dict[str, Dict]:
     """A binding also touches, on self, what its named method reads or stores there (roadmap 3.6):
-    the first offset of the path the method returns (retpaths) and of each place it stores a
-    parameter (storepaths), from arguments.json's functions. Changes `index` and returns it."""
+    the first offset of the path the method returns (retpaths), of each place it stores a
+    parameter (storepaths) and of the one field it writes (writepaths), from arguments.json's
+    functions. Changes `index` and returns it."""
     for f in functions or []:
         stored = [p for ps in (f.get("stored") or {}).values() for p in ps]
-        reach = {int(p["offsets"][0], 16) for p in [f.get("path")] + stored if p}
+        written = list((f.get("written") or {}).values())
+        reach = {int(p["offsets"][0], 16) for p in [f.get("path")] + stored + written if p}
         for ev in f.get("evidence") or []:
             e = index.get(ev.replace(":", "."))
             if e is not None:

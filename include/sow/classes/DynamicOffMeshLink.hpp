@@ -47,7 +47,7 @@ public:
     // +0x180 r:i32: Lua DynamicOffMeshLink:SetEnabled
     uint8 _pad_0120[0x70];
     uint8 m_bEnabled;                            // +0x190  derived
-    //     Lua DynamicOffMeshLink:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1ad1848).
+    //     Lua DynamicOffMeshLink:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1ad1848). Lua DynamicOffMeshLink:SetEnabled: its method 0x1ad240c stores its argument in this field.
     uint8 _pad_0191[0x7];
 };
 static_assert(sizeof(DynamicOffMeshLink) == 0x198, "DynamicOffMeshLink size");

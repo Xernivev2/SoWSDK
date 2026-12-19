@@ -54,9 +54,12 @@ public:
         return reinterpret_cast<void (*)(WorldModelBase*, bool)>(at)(this, bRigidBodyInSimulation);
     }
 
-    // +0x121 r:i8/w:i8: Lua WorldModelBase:SetAlphaScale
-    uint8 _pad_0120[0x8];
+    uint8 _pad_0120[0x1];
+    uint8 m_nAlphaScale;                         // +0x121  derived
+    //     Lua WorldModelBase:SetAlphaScale: its method 0x1a51e24 writes this field and no other of its object, a value made from its argument.
+    uint8 _pad_0122[0x6];
 };
 static_assert(sizeof(WorldModelBase) == 0x128, "WorldModelBase size");
+static_assert(offsetof(WorldModelBase, m_nAlphaScale) == 0x121, "WorldModelBase::m_nAlphaScale");
 
 }  // namespace sow

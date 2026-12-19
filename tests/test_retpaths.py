@@ -22,6 +22,7 @@ CALLAND, GREATER, ONLYONE = 0x1EC0, 0x1F00, 0x1F40          # branches it does n
 NOTFLAG = 0x1F80                                             # 1 where the byte is zero
 STALE, WIDENED = 0x1FC0, 0x2000                              # a byte tested in a wider register
 STALEFLAGS = 0x2040                                          # flags another instruction wrote since
+RKEEP, RLEAF, RKEEPW, RLEAFW = 0x2080, 0x20C0, 0x2100, 0x2140   # a register a callee leaves
 ZEROS = 0x3000                                     # 16 zero bytes in the image: a constant 0.0
 
 
@@ -106,6 +107,11 @@ FUNCS = {
     WIDENED: H("0fb64110" "85c0" "7503" "31c0" "c3" "b801000000" "c3"),
     # cmp byte [rcx+0x16c], 0; add rcx, 8; setne al; ret: the setne reads the add's flags
     STALEFLAGS: H("80b96c01000000" "4883c108" "0f95c0" "c3"),
+    # mov r10, rcx; call RLEAF; mov eax, [r10+0x10]; ret: this kept in r10 across a call that leaves it
+    RKEEP: H("4989ca") + rel(H("e8"), RKEEP + 3, RLEAF) + H("418b4210" "c3"),
+    RLEAF: H("c3"),
+    RKEEPW: H("4989ca") + rel(H("e8"), RKEEPW + 3, RLEAFW) + H("418b4210" "c3"),
+    RLEAFW: H("4531d2" "c3"),                                         # xor r10d, r10d; ret
 }
 
 
@@ -208,6 +214,7 @@ def test_the_hand_assembled_code():
     assert text(WIDENED, 0x11)[:3] == ["movzx eax, byte ptr [rcx + 0x10]", "test eax, eax",
                                        f"jne {BASE + WIDENED + 0xB:#x}"]
     assert text(STALEFLAGS, 15) == ["cmp byte ptr [rcx + 0x16c], 0", "add rcx, 8", "setne al", "ret"]
+    assert text(RKEEP, 13) == ["mov r10, rcx", f"call {BASE + RLEAF:#x}", "mov eax, dword ptr [r10 + 0x10]", "ret"]
 
 
 def test_what_a_function_returns_from_this():
@@ -288,3 +295,12 @@ def test_flags_another_instruction_wrote():
     field compared before it."""
     rp, _md, _read = _image()
     assert rp.of(STALEFLAGS) is None
+
+
+def test_a_register_a_callee_leaves():
+    """MSVC keeps a volatile register across a call the callee leaves, and the caller may rely on
+    it (registers.clobbers): this kept in r10 across a call of a function that writes nothing is
+    still this, so the field read through it is returned; across one that writes r10 it is not."""
+    rp, _md, _read = _image()
+    assert path_of(rp.of(RKEEP)) == ((0x10,), "i32", False, None)
+    assert rp.of(RKEEPW) is None

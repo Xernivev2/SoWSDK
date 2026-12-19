@@ -127,7 +127,10 @@ public:
     };
     Unk0180View* m_pUnk0180;                     // +0x180  derived
     //     Lua NavMarker:SetQuestRecord: a pointer they read and reach the fields of its view through.
-    uint8 _pad_0188[0x80];
+    uint8 _pad_0188[0x48];
+    uint64 m_nTargetObject;                      // +0x1D0  derived
+    //     Lua NavMarker:SetTargetObject: its method 0x1168e0c stores its argument in this field.
+    uint8 _pad_01D8[0x30];
     uint64 m_nQuestRecord;                       // +0x208  derived
     //     Lua NavMarker:GetQuestRecord: this field is the method's only effect on self. Lua NavMarker:SetQuestRecord: its method 0x1a23234 stores its argument in this field.
     // +0x540 w:i32: Lua NavMarker:StopScriptTimer
@@ -137,6 +140,7 @@ public:
 static_assert(sizeof(NavMarker) == 0x558, "NavMarker size");
 static_assert(offsetof(NavMarker, m_bEnabled) == 0x148, "NavMarker::m_bEnabled");
 static_assert(offsetof(NavMarker, m_pUnk0180) == 0x180, "NavMarker::m_pUnk0180");
+static_assert(offsetof(NavMarker, m_nTargetObject) == 0x1D0, "NavMarker::m_nTargetObject");
 static_assert(offsetof(NavMarker, m_nQuestRecord) == 0x208, "NavMarker::m_nQuestRecord");
 static_assert(offsetof(NavMarker::Unk0180View, m_pQuestRecord) == 0x2C8, "NavMarker::Unk0180View::m_pQuestRecord");
 

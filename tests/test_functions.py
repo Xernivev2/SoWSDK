@@ -610,26 +610,30 @@ def test_the_data_names_and_types_the_functions():
     # roadmap 3.6: the methods whose returned value is a field of this (47), one through a member (12)
     # or one further in (4), read in the register their handlers read, null checks and truths by
     # branches read (every branch on the way to a 1 read); none whose result no handler uses has
-    # one. 42 store a Lua argument at one field of each object it reaches and nowhere they cannot
-    # follow it (measured 2026-12-19: 28 fields of this, 13 through a member, 2 further in), a
-    # bool's truth being the bool; 3 store it in two objects
+    # one. 58 store a Lua argument at one field of each object it reaches and nowhere they cannot
+    # follow it (measured 2026-12-19: 34 fields of this, 23 through a member, 2 further in), a
+    # bool's truth being the bool and a register a callee leaves kept across its call; 3 store it
+    # in two objects. 27 write one field of their object, of a value made from a Lua argument
+    # (writepaths), alike on both builds
     for got in (steam, gog):
         depths = collections.Counter(len(f["path"]["offsets"]) for f in got["functions"] if f.get("path"))
-        assert dict(depths) == {1: 47, 2: 12, 3: 4}
+        assert dict(depths) == {1: 47, 2: 13, 3: 4}
         assert [f["name"] for f in got["functions"] if f.get("path") and len(f["path"]["offsets"]) == 2] == [
             "CCharacter::GetHealth", "CCharacter::GetHealthMax", "CCharacter::GetHealthPct", "CCharacter::GetXPLevel",
-            "CCharacter::IsDead", "DynamicObjectGroup::GetStateRecord", "NPC::IsDispatched", "Quest::GetSimEventRecord",
+            "CCharacter::IsDead", "DynamicObjectGroup::GetStateRecord", "NPC::IsDispatched", "NPC::IsInfighting",
+            "Quest::GetSimEventRecord",
             "Quest::GetSimEventUnlockSubjectTrait", "QuestRelay::GetAreaRecord", "QuestRelay::GetQuestOverride",
             "QuestRelay::GetQuestRecord"]
         kept = collections.Counter(len(p["offsets"]) for f in got["functions"]
                                    for p in (f.get("stored") or {}).get("2") or [])
-        assert (dict(kept), sum(1 for f in got["functions"] if f.get("stored"))) == ({1: 28, 2: 13, 3: 2}, 42)
+        assert (dict(kept), sum(1 for f in got["functions"] if f.get("stored"))) == ({1: 34, 2: 23, 3: 2}, 58)
+        assert sum(1 for f in got["functions"] if f.get("written")) == 27
         assert [f["name"] for f in got["functions"] if len((f.get("stored") or {}).get("2") or []) > 1] == [
             "NavMarker::SetQuestRecord", "WorldCameraController::SetAllowHints", "WorldCameraController::SetEnabled"]
         assert [f["name"] for f in got["functions"] if f.get("path") and f["ret"] is None] == []
     paths = [{f["name"]: f.get("path") for f in got["functions"]} for got in (steam, gog)]
     assert paths[0] == paths[1]
-    stored = [{f["name"]: f.get("stored") for f in got["functions"]} for got in (steam, gog)]
+    stored = [{f["name"]: (f.get("stored"), f.get("written")) for f in got["functions"]} for got in (steam, gog)]
     assert stored[0] == stored[1]
     def neutral(got):
         # what the call sites in the exe show differs between the builds, not what it proves: the
@@ -835,3 +839,24 @@ def test_every_steam_function_starts_one(steam_table):
 def test_every_gog_function_starts_one(gog_table):
     assert _starts_in_data("gog-1.21", gog_table) == (744, 256, [])
 
+
+
+def test_the_one_field_a_method_writes():
+    """Roadmap 3.6: functions_json records, by Lua argument, the one field of its object a method
+    writes of a value made from it (writepaths, read in the register its call sites hand it in);
+    written_field reads it from the walk: one field written, made from that argument's register."""
+    from sdkgen.arguments import written_field
+
+    class Fake:
+        def writes(self, f):
+            return {0x10: [((0x30,), "i32", frozenset({"rdx"})), ((0x40, 8), "i8", frozenset())],
+                    0x20: [((0x30,), "i32", frozenset({"rdx"})), ((0x34,), "i8", frozenset())],
+                    0x30: None}[f]
+    assert written_field(Fake(), 0x10, {2: "rdx", 3: "r8"}) == {"2": {"offsets": ["0x30"], "kind": "i32"}}
+    assert [written_field(Fake(), f, {2: "rdx"}) for f in (0x20, 0x30)] == [None, None]
+    asked = []
+    pair = row("Obj", "SetPair", calls=[("0x60", "self", [(3, 2, "bool", 1, "r8")])], args={2: "flows"})
+    got = functions_json([pair], {"Obj:SetPair": "Obj"}, lambda f: ["rcx", "rdx", "r8"], lambda f: None,
+                         written=lambda f, regs: asked.append((f, regs)) or {"2": {"offsets": ["0x30"], "kind": "i8"}})
+    assert asked == [(0x60, {2: "r8"})]
+    assert got["functions"][0]["written"] == {"2": {"offsets": ["0x30"], "kind": "i8"}}

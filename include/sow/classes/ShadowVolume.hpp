@@ -37,7 +37,7 @@ public:
     // +0x128 r:i64: Lua ShadowVolume:SetEnabled
     uint8 _pad_0120[0x10];
     uint8 m_bEnabled;                            // +0x130  derived
-    //     Lua ShadowVolume:GetEnabled: this field is the method's only effect on self.
+    //     Lua ShadowVolume:GetEnabled: this field is the method's only effect on self. Lua ShadowVolume:SetEnabled: its method 0x1a52044 writes this field and no other of its object, a value made from its argument.
     uint8 _pad_0131[0x7];
 };
 static_assert(sizeof(ShadowVolume) == 0x138, "ShadowVolume size");

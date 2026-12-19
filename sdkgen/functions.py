@@ -326,14 +326,16 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
                    unused: Optional[Callable[[int], Tuple[Optional[str], Optional[str]]]] = None,
                    path: Optional[Callable[[int, Set[str]], Optional[Dict]]] = None,
                    stored: Optional[Callable[[int, Dict[int, str], Set[int]], Optional[Dict]]] = None,
-                   engine: Optional[Dict[str, List[str]]] = None) -> Dict:
+                   engine: Optional[Dict[str, List[str]]] = None,
+                   written: Optional[Callable[[int, Dict[int, str]], Optional[Dict]]] = None) -> Dict:
     """{"functions": [...], "refused": [...]}: every function the rule names, with its signature,
     and every handler or name it does not take, with why; `path` (retpaths: the loads from `this`
     its returned value is, roadmap 3.6) where its code shows one, read in the register its
     handlers read its result from (none: no handler uses one); `stored` (storepaths: where it
     stores each Lua argument, given the register its call sites hand each in and which arguments
-    are bools) where it stores one at one field of each object it reaches, by the Lua argument.
-    With `engine` (each static handler's calls that are no Lua
+    are bools) where it stores one at one field of each object it reaches, by the Lua argument;
+    `written` (writepaths: the one field of its object it writes, of a value made from each Lua
+    argument) where it writes one so. With `engine` (each static handler's calls that are no Lua
     helper), the free functions static script functions name (roadmap 3.10) too: `statics`, and
     `statics_refused`."""
     props, refused = [], []
@@ -390,6 +392,9 @@ def functions_json(rows: List[Dict], selfs: Dict[str, Optional[str]],
         kept = stored(at, lua_regs, bools) if stored and lua_regs else None
         if kept:
             row["stored"] = kept
+        wrote = written(at, lua_regs) if written and lua_regs else None
+        if wrote:
+            row["written"] = wrote
         out.append(row)
     got = {"functions": sorted(out, key=lambda x: x["name"]), "refused": sorted(refused)}
     if engine is not None:

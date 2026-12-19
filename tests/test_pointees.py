@@ -240,7 +240,10 @@ def test_the_fields_the_data_names_through_members():
     methods store. Measured 2026-12-19 (roadmap 3.6, a setter's stores one per object): what
     WorldCameraController's +0x120 points to holds the truths of the bools SetEnabled and
     SetAllowHints also store in fields of self, and what NavMarker's +0x180 points to the record
-    SetQuestRecord also stores at +0x208."""
+    SetQuestRecord also stores at +0x208; with a register a callee leaves kept across its call,
+    NPC's +0x2CE8 holds four more fields its setters' methods store and +0x2CF0 the perception
+    override SetPerceptionOverride's method stores at its +0xA8. NPC::IsInfighting returns whether
+    an 8-byte field there is nonzero: no flag byte."""
     got = [_data(b) for b in ("steam-1.21", "gog-1.21")]
 
     def neutral(x):                      # the evidence names each build's own method addresses
@@ -256,8 +259,11 @@ def test_the_fields_the_data_names_through_members():
         ("WorldCameraController", 0x120): {0x2A: ("m_bEnabled", "uint8"), 0x2B: ("m_bAllowHints", "uint8")},
         ("NPC", 0x2CE8): {0x110: ("m_pFAStage", "ptr"), 0x788: ("m_pRemovalPolicy", "ptr"),
                           0x7A8: ("m_pDisptachConfig", "ptr"), 0x878: ("m_pSpawnSet", "ptr"),
-                          0x921: ("m_bIsDispatched", "uint8"), 0xCBD: ("m_bCanGiveUpOnPlayer", "uint8"),
+                          0x921: ("m_bIsDispatched", "uint8"), 0x922: ("m_bDispatchedOnBrandActivation", "uint8"),
+                          0xBD2: ("m_bInvestigateDeadBodies", "uint8"), 0xBD8: ("m_pQuestAssociation", "ptr"),
+                          0xCBC: ("m_bRouteSuspension", "uint8"), 0xCBD: ("m_bCanGiveUpOnPlayer", "uint8"),
                           0xFF0: ("m_bPathfindingVIP", "uint8")},
+        ("NPC", 0x2CF0): {0xA8: ("m_pPerceptionOverride", "ptr")},
         ("Quest", 0x210): {0x48: ("m_pSimEventRecord", "ptr"), 0x70: ("m_pSimEventUnlockSubjectTrait", "ptr")},
         ("QuestRelay", 0x140): {0x258: ("m_pQuestRecord", "ptr"), 0x260: ("m_pQuestOverride", "ptr"),
                                 0x268: ("m_pAreaRecord", "ptr"), 0x288: ("m_pFailureReason", "ptr"),
@@ -265,7 +271,8 @@ def test_the_fields_the_data_names_through_members():
                                 0x298: ("m_pPlayerDeathFailureReason", "ptr"), 0x468: ("m_pNavMarkerTarget", "ptr"),
                                 0x489: ("m_bAllowWarchiefReplay", "uint8"), 0x48F: ("m_bCanAwardPower", "uint8"),
                                 0x490: ("m_bCanAwardItems", "uint8"), 0x491: ("m_bClearSimEventOnCleanup", "uint8")}}
-    assert refused == []
+    assert refused == ["NPC::IsInfighting +0x2ce8 -> +0xa60: its method returns whether a i64 field is nonzero, "
+                       "which is no flag byte"]
     with open(os.path.join(ROOT, "data", "steam-1.21", "bindings.json"), encoding="utf-8") as f:
         binds = json.load(f)["bindings"]
     with open(os.path.join(ROOT, "data", "steam-1.21", "classes.json"), encoding="utf-8") as f:

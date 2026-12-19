@@ -29931,7 +29931,15 @@
     "proofs": [],
     "evidence": [
      "AINodeAttract:SetMovementSpeed"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x2b0"
+      ],
+      "kind": "i32"
+     }
+    }
    },
    {
     "name": "AINodeBattle::GetCaptureAllowed",
@@ -30219,7 +30227,15 @@
     "proofs": [],
     "evidence": [
      "AINodePatrol:SetMovementSpeed"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x2dc"
+      ],
+      "kind": "i32"
+     }
+    }
    },
    {
     "name": "AINodeSet::GetEnabled",
@@ -30288,7 +30304,15 @@
     "proofs": [],
     "evidence": [
      "AINodeSet:SetEnabled"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x138"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "AINodeSet::SetSmartObjectOverride",
@@ -30310,7 +30334,15 @@
     "proofs": [],
     "evidence": [
      "AINodeSet:SetSmartObjectOverride"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x140"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "AINodeSet::SetSmartObjectPickerOverride",
@@ -30599,6 +30631,14 @@
        "kind": "i64"
       }
      ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x1c0"
+      ],
+      "kind": "i64"
+     }
     }
    },
    {
@@ -30944,7 +30984,21 @@
     "proofs": [],
     "evidence": [
      "AISpawnerAmbientSet:SetAIToSpawn"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x248"
+      ],
+      "kind": "i16"
+     },
+     "3": {
+      "offsets": [
+       "0x248"
+      ],
+      "kind": "i16"
+     }
+    }
    },
    {
     "name": "AISpawnerAmbientSet::SetEnableReplenish",
@@ -33324,7 +33378,15 @@
     "proofs": [],
     "evidence": [
      "CCharacter:SetMinHealthPct"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x2500"
+      ],
+      "kind": "f32"
+     }
+    }
    },
    {
     "name": "CCharacter::SetMount",
@@ -33374,25 +33436,7 @@
     "proofs": [],
     "evidence": [
      "CCharacter:SetOverrideNavMarker"
-    ],
-    "stored": {
-     "2": [
-      {
-       "offsets": [
-        "0x2390"
-       ],
-       "kind": "i64"
-      }
-     ],
-     "3": [
-      {
-       "offsets": [
-        "0x2398"
-       ],
-       "kind": "i64"
-      }
-     ]
-    }
+    ]
    },
    {
     "name": "CCharacter::SetOverrideNavMarkerCharacterStates",
@@ -33414,17 +33458,7 @@
     "proofs": [],
     "evidence": [
      "CCharacter:SetOverrideNavMarkerCharacterStates"
-    ],
-    "stored": {
-     "2": [
-      {
-       "offsets": [
-        "0x23a0"
-       ],
-       "kind": "i64"
-      }
-     ]
-    }
+    ]
    },
    {
     "name": "CCharacter::SetPerceptionTargetType",
@@ -33468,7 +33502,25 @@
     "proofs": [],
     "evidence": [
      "CCharacter:SetPersonality"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2b28"
+       ],
+       "kind": "i64"
+      }
+     ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x2b28"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "CCharacter::SetSheathState",
@@ -33716,7 +33768,17 @@
     "proofs": [],
     "evidence": [
      "CCharacter:ShowMapTarget"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x23bb"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
    },
    {
     "name": "CCharacter::ShowNavMarker",
@@ -35702,7 +35764,15 @@
     "proofs": [],
     "evidence": [
      "DynamicObjectGroupBrush:SetAlignment"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x1c8"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "DynamicObjectGroupBrush::SetPhysicallySimulated",
@@ -35791,7 +35861,17 @@
     "proofs": [],
     "evidence": [
      "DynamicOffMeshLink:SetEnabled"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x190"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
    },
    {
     "name": "EventCounter::EventDecrement",
@@ -35984,7 +36064,15 @@
     "proofs": [],
     "evidence": [
      "FireVolume:SetEnabled"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x1bc"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "GameBase::AddScriptTag",
@@ -36213,7 +36301,15 @@
     "proofs": [],
     "evidence": [
      "GameBase:SetGore"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0xcc"
+      ],
+      "kind": "i32"
+     }
+    }
    },
    {
     "name": "GameBase::SetPinRigidBody",
@@ -36257,7 +36353,17 @@
     "proofs": [],
     "evidence": [
      "GameBase:SetSolid"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0xea"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
    },
    {
     "name": "Group::GetFilteredGroup",
@@ -36509,7 +36615,25 @@
     "proofs": [],
     "evidence": [
      "InventoryItemUI:SetLookAtEnabled"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x9ae"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x9ae"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "InventoryItemUI::SetOverrideNavMarker",
@@ -36563,7 +36687,15 @@
     "proofs": [],
     "evidence": [
      "InventoryItemUI:SetScriptEnabled"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x9ac"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "InventoryItemUI::SetScriptNavMarkerEnabled",
@@ -36585,7 +36717,15 @@
     "proofs": [],
     "evidence": [
      "InventoryItemUI:SetScriptNavMarkerEnabled"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x9ad"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "KeyFramer::ClearTargetObject",
@@ -38017,7 +38157,27 @@
     "proofs": [],
     "evidence": [
      "NPC:CircleAlly"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0x738"
+       ],
+       "kind": "i64"
+      }
+     ],
+     "3": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0x740"
+       ],
+       "kind": "i64"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::CircleMidPoint",
@@ -38421,7 +38581,18 @@
     "proofs": [],
     "evidence": [
      "NPC:DespawnAwayFromPlayerWhileBranded"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0x90c"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::DespawnOffscreen",
@@ -38467,7 +38638,18 @@
     "proofs": [],
     "evidence": [
      "NPC:DespawnPause"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0x911"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::FixedArcherNode",
@@ -38848,7 +39030,16 @@
     "proofs": [],
     "evidence": [
      "NPC:IsInfighting"
-    ]
+    ],
+    "path": {
+     "offsets": [
+      "0x2ce8",
+      "0xa60"
+     ],
+     "kind": "i64",
+     "truth": true,
+     "conv": null
+    }
    },
    {
     "name": "NPC::IsLeaderOfBand",
@@ -39248,7 +39439,18 @@
     "proofs": [],
     "evidence": [
      "NPC:Retreat"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0x968"
+       ],
+       "kind": "i64"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::RetreatToNode",
@@ -39274,7 +39476,18 @@
     "proofs": [],
     "evidence": [
      "NPC:RetreatToNode"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0x968"
+       ],
+       "kind": "i64"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::Route",
@@ -39457,7 +39670,15 @@
     "proofs": [],
     "evidence": [
      "NPC:SetBlockMountedBehavior"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x2e7c"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "NPC::SetCombatScriptedTarget",
@@ -39527,7 +39748,18 @@
     "proofs": [],
     "evidence": [
      "NPC:SetDispatchedOnBrandActivation"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0x922"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::SetFollowLeader",
@@ -39575,7 +39807,18 @@
     "proofs": [],
     "evidence": [
      "NPC:SetInvestigateDeadBodies"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0xbd2"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::SetMandatoryNodeTags",
@@ -39597,7 +39840,25 @@
     "proofs": [],
     "evidence": [
      "NPC:SetMandatoryNodeTags"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2de0"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x2de0"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "NPC::SetMorale",
@@ -39641,7 +39902,25 @@
     "proofs": [],
     "evidence": [
      "NPC:SetNeverSimulate"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2e80"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x2e80"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "NPC::SetOffMeshCapabilities",
@@ -39685,7 +39964,18 @@
     "proofs": [],
     "evidence": [
      "NPC:SetPerceptionOverride"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2cf0",
+        "0xa8"
+       ],
+       "kind": "i64"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::SetPursuitConstraint",
@@ -39729,7 +40019,18 @@
     "proofs": [],
     "evidence": [
      "NPC:SetQuestAssociation"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0xbd8"
+       ],
+       "kind": "i64"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::SetRouteSuspension",
@@ -39751,7 +40052,18 @@
     "proofs": [],
     "evidence": [
      "NPC:SetRouteSuspension"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2ce8",
+        "0xcbc"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::SetSenses",
@@ -39773,7 +40085,17 @@
     "proofs": [],
     "evidence": [
      "NPC:SetSenses"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x2dd5"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
    },
    {
     "name": "NPC::TalkAdvance",
@@ -40213,33 +40535,7 @@
     "proofs": [],
     "evidence": [
      "NavMarker:SetOffset"
-    ],
-    "stored": {
-     "2": [
-      {
-       "offsets": [
-        "0x21c"
-       ],
-       "kind": "f32"
-      }
-     ],
-     "3": [
-      {
-       "offsets": [
-        "0x220"
-       ],
-       "kind": "f32"
-      }
-     ],
-     "4": [
-      {
-       "offsets": [
-        "0x224"
-       ],
-       "kind": "f32"
-      }
-     ]
-    }
+    ]
    },
    {
     "name": "NavMarker::SetOn",
@@ -40322,6 +40618,14 @@
        "kind": "i64"
       }
      ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x208"
+      ],
+      "kind": "i64"
+     }
     }
    },
    {
@@ -40344,7 +40648,17 @@
     "proofs": [],
     "evidence": [
      "NavMarker:SetTargetObject"
-    ]
+    ],
+    "stored": {
+     "2": [
+      {
+       "offsets": [
+        "0x1d0"
+       ],
+       "kind": "i64"
+      }
+     ]
+    }
    },
    {
     "name": "NavMarker::SetType",
@@ -41949,6 +42263,14 @@
        "kind": "i8"
       }
      ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x489"
+      ],
+      "kind": "i8"
+     }
     }
    },
    {
@@ -42020,6 +42342,14 @@
        "kind": "i8"
       }
      ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x490"
+      ],
+      "kind": "i8"
+     }
     }
    },
    {
@@ -42052,6 +42382,14 @@
        "kind": "i8"
       }
      ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x48f"
+      ],
+      "kind": "i8"
+     }
     }
    },
    {
@@ -42458,7 +42796,15 @@
     "proofs": [],
     "evidence": [
      "Quest:StartSlowMo"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x250"
+      ],
+      "kind": "i64"
+     }
+    }
    },
    {
     "name": "Quest::StopSlowMo",
@@ -45099,7 +45445,15 @@
     "proofs": [],
     "evidence": [
      "ShadowVolume:SetEnabled"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x130"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "SnowVolume::GetEnabled",
@@ -45154,6 +45508,14 @@
        "kind": "i8"
       }
      ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x120"
+      ],
+      "kind": "i8"
+     }
     }
    },
    {
@@ -45631,6 +45993,14 @@
        "kind": "i8"
       }
      ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x139"
+      ],
+      "kind": "i8"
+     }
     }
    },
    {
@@ -45670,6 +46040,14 @@
        "kind": "i8"
       }
      ]
+    },
+    "written": {
+     "2": {
+      "offsets": [
+       "0x138"
+      ],
+      "kind": "i8"
+     }
     }
    },
    {
@@ -45763,7 +46141,15 @@
     "proofs": [],
     "evidence": [
      "WorldModelBase:SetAlphaScale"
-    ]
+    ],
+    "written": {
+     "2": {
+      "offsets": [
+       "0x121"
+      ],
+      "kind": "i8"
+     }
+    }
    },
    {
     "name": "WorldModelBase::SetRigidBody",

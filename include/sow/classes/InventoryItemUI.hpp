@@ -124,13 +124,18 @@ public:
     // +0x990 r:f32/w:f32: Lua InventoryItemUI:Respawn
     // +0x9A0 r:i16/w:i16: Lua InventoryItemUI:Respawn
     // +0x9A4 w:i32: Lua InventoryItemUI:Collect
-    // +0x9AC w:i8: Lua InventoryItemUI:Respawn, InventoryItemUI:SetScriptEnabled
-    // +0x9AD w:i8: Lua InventoryItemUI:SetScriptNavMarkerEnabled
+    uint8 _pad_0968[0x44];
+    uint8 m_bScriptEnabled;                      // +0x9AC  derived
+    //     Lua InventoryItemUI:SetScriptEnabled: its method 0x1bae4ec writes this field and no other of its object, a value made from its argument.
+    uint8 m_bScriptNavMarkerEnabled;             // +0x9AD  derived
+    //     Lua InventoryItemUI:SetScriptNavMarkerEnabled: its method 0x1bae580 writes this field and no other of its object, a value made from its argument.
+    uint8 m_bLookAtEnabled;                      // +0x9AE  derived
+    //     Lua InventoryItemUI:SetLookAtEnabled: its method 0x1a08740 stores its argument in this field.
     // +0x9B0 w:i8: Lua InventoryItemUI:Respawn
     // +0x9B5 r:i8/w:i8: Lua InventoryItemUI:Respawn
     // +0x9B8 w:i8: Lua InventoryItemUI:Collect
     // +0x9B9 w:i8: Lua InventoryItemUI:Collect
-    uint8 _pad_0968[0x53];
+    uint8 _pad_09AF[0xC];
     uint8 m_nLocationRevealed;                   // +0x9BB  derived
     //     Lua InventoryItemUI:GetLocationRevealed: this field is the method's only effect on self (through the leaf method 0x1a08478).
     uint8 _pad_09BC[0x4];
@@ -140,6 +145,9 @@ static_assert(offsetof(InventoryItemUI, m_pTable0120) == 0x120, "InventoryItemUI
 static_assert(offsetof(InventoryItemUI, m_pTable08F8) == 0x8F8, "InventoryItemUI::m_pTable08F8");
 static_assert(offsetof(InventoryItemUI, m_pTable0920) == 0x920, "InventoryItemUI::m_pTable0920");
 static_assert(offsetof(InventoryItemUI, m_nOverrideNavMarker) == 0x960, "InventoryItemUI::m_nOverrideNavMarker");
+static_assert(offsetof(InventoryItemUI, m_bScriptEnabled) == 0x9AC, "InventoryItemUI::m_bScriptEnabled");
+static_assert(offsetof(InventoryItemUI, m_bScriptNavMarkerEnabled) == 0x9AD, "InventoryItemUI::m_bScriptNavMarkerEnabled");
+static_assert(offsetof(InventoryItemUI, m_bLookAtEnabled) == 0x9AE, "InventoryItemUI::m_bLookAtEnabled");
 static_assert(offsetof(InventoryItemUI, m_nLocationRevealed) == 0x9BB, "InventoryItemUI::m_nLocationRevealed");
 
 }  // namespace sow

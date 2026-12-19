@@ -126,17 +126,18 @@ def test_proof_must_touch_the_member():
 def test_a_proof_reaches_what_its_method_returns_or_stores():
     """Roadmap 3.6: a binding also touches, on self, the first offset of what its named method
     returns or stores a parameter at (arguments.json's functions); Leaf:Other's method stores its
-    argument at +0x28 and at +0x10 of what its +0x40 points to, Leaf:GetZ's returns
-    [[this + 0x40] + 8]: the member at +0x40."""
+    argument at +0x28 and at +0x10 of what its +0x40 points to and writes the one field +0x48 (of a
+    value made from its third), Leaf:GetZ's returns [[this + 0x40] + 8]: the member at +0x40."""
     from sdkgen.facts import add_method_reach
     index = {k: dict(v) for k, v in INDEX.items()}
     index["Leaf.GetZ"] = {"self_class": "Leaf", "offsets": set()}
     fns = [{"evidence": ["Leaf:Other"], "stored": {"2": [{"offsets": ["0x28"], "kind": "i32"},
-                                                         {"offsets": ["0x40", "0x10"], "kind": "i32"}]}},
+                                                         {"offsets": ["0x40", "0x10"], "kind": "i32"}]},
+            "written": {"3": {"offsets": ["0x48"], "kind": "i8"}}},
            {"evidence": ["Leaf:GetZ"], "path": {"offsets": ["0x40", "0x8"], "kind": "i64", "truth": False,
                                                  "conv": None}}]
     assert add_method_reach(index, fns) is index
-    assert (index["Leaf.Other"]["offsets"], index["Leaf.GetZ"]["offsets"]) == ({0x28, 0x30, 0x40}, {0x40})
+    assert (index["Leaf.Other"]["offsets"], index["Leaf.GetZ"]["offsets"]) == ({0x28, 0x30, 0x40, 0x48}, {0x40})
     assert proved("lua:Leaf.Other", index) == [] and proved("lua:Leaf.Other") != []
 
 

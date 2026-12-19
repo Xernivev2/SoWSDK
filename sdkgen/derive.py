@@ -200,7 +200,7 @@ def _one_name(names: Set[str]) -> Optional[str]:
 def _proposal() -> Dict:
     """A field's proposal: its names, types and proofs, each proof under the rule that gives it."""
     return {"names": set(), "types": set(), "proof": set(), "leaf": set(), "returns": set(), "stores": set(),
-            "by": {"effect": set(), "returns": set(), "stores": set()}}
+            "writes": set(), "by": {"effect": set(), "returns": set(), "stores": set(), "writes": set()}}
 
 
 def _evidence(p: Dict) -> str:
@@ -220,6 +220,9 @@ def _evidence(p: Dict) -> str:
     if p["by"]["stores"] - effect:
         parts.append(f"Lua {lua(p['by']['stores'] - effect)}: its method {', '.join(sorted(p['stores']))} stores its "
                      f"argument in this field.")
+    if p["by"]["writes"] - effect:
+        parts.append(f"Lua {lua(p['by']['writes'] - effect)}: its method {', '.join(sorted(p['writes']))} writes this "
+                     f"field and no other of its object, a value made from its argument.")
     return " ".join(parts)
 
 
@@ -321,14 +324,19 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
 
     # roadmap 3.6: a setter whose method stores its Lua argument in one field of self, and nowhere
     # else it can be followed to (storepaths, the `stored` arguments.json gives a named function),
-    # names that field, typed by how the method stores it, as the binding rule types a write. It
-    # never takes a field's name from the other rules: where they name it, it adds its proof to the
-    # same name or nothing (IsEnabled and SetEnabled: m_bIsEnabled stays)
+    # names that field, typed by how the method stores it, as the binding rule types a write. Where
+    # none is stored so, a method whose only write to its object is one field, of a value made from
+    # its Lua argument (writepaths, `written`: AINodeAttract::SetMovementSpeed's enum), names that
+    # one. It never takes a field's name from the other rules: where they name it, it adds its
+    # proof to the same name or nothing (IsEnabled and SetEnabled: m_bIsEnabled stays)
     setters: Dict[Tuple[str, int], Dict] = {}
     for f in functions or []:
         # the one field of this it stores its argument in (others may lie in the objects its
         # members point to: pointees.py names those)
         kept = next((p for p in (f.get("stored") or {}).get("2") or [] if len(p["offsets"]) == 1), None)
+        how = "stores"
+        if kept is None:
+            kept, how = (f.get("written") or {}).get("2"), "writes"
         acc = _accessor(f["method"])
         if not kept or not acc or acc[1] != "set":
             continue
@@ -352,8 +360,8 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
             p["names"].add(f"m_{typ[1]}{base}")
             p["types"].add(typ[0])
             p["proof"].add(f"lua:{b['class']}.{b['member']}")
-            p["by"]["stores"].add(f"lua:{b['class']}.{b['member']}")
-            p["stores"].add(f["function"])
+            p["by"][how].add(f"lua:{b['class']}.{b['member']}")
+            p[how].add(f["function"])
     taken = {(owner, _subject(n)) for (owner, _off), p in proposals.items() for n in p["names"]}
     for key, sp in sorted(setters.items()):
         have = proposals.get(key)
@@ -366,8 +374,9 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
                 _one_name(have["names"] | sp["names"]) == _one_name(have["names"]):
             have["names"] |= sp["names"]                # one subject: the other rules' name stays
             have["proof"] |= sp["proof"]
-            have["by"]["stores"] |= sp["by"]["stores"]
-            have["stores"] |= sp["stores"]
+            for how in ("stores", "writes"):
+                have["by"][how] |= sp["by"][how]
+                have[how] |= sp[how]
         else:
             refused.append(f"{key[0]}+0x{key[1]:X}: its setters' methods name it {sorted(sp['names'])}; "
                            f"{sorted(have['names'])}, from the other rules, stays")

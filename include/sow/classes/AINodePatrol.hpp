@@ -44,9 +44,11 @@ public:
         return reinterpret_cast<void (*)(AINodePatrol*, const char*)>(at)(this, pszMovementSpeed);
     }
 
-    // +0x2DC w:i32: Lua AINodePatrol:SetMovementSpeed
-    uint8 _pad_02B0[0x30];
+    uint8 _pad_02B0[0x2C];
+    int32 m_nMovementSpeed;                      // +0x2DC  derived
+    //     Lua AINodePatrol:SetMovementSpeed: its method 0x1acacb8 writes this field and no other of its object, a value made from its argument.
 };
 static_assert(sizeof(AINodePatrol) == 0x2E0, "AINodePatrol size");
+static_assert(offsetof(AINodePatrol, m_nMovementSpeed) == 0x2DC, "AINodePatrol::m_nMovementSpeed");
 
 }  // namespace sow

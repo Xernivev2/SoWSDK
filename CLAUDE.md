@@ -111,7 +111,9 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   that type. PREMISE: nothing replaces a class's `None` (the class table is also a global, so a
   script could); an inlined copy of the VM's table read reads what the VM's read does.
 - Registers across calls (`clobbers` in `sdkgen/registers.py`, read by the argument walk and,
-  measured 2026-12-19, the value walk `globalobj.values_before`): MSVC keeps a volatile register
+  measured 2026-12-19, the value walk `globalobj.values_before` and the return, stored and write
+  walks: Steam's Quest::SetCanAwardItems keeps its this in r10 across its log call, GOG's in rbx):
+  MSVC keeps a volatile register
   across a call only when the callee leaves it, and whole-program optimization lets a caller rely
   on that (`mov rcx, r11` after two calls; a constructor storing its table through the rcx it kept
   across its base's: 159 of the 433). A walk drops a register only where the callee is seen to
@@ -187,20 +189,28 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   no path explains, read as a value by anything else (a conversion, a vector move), or held by one
   path into a block and not another: not known. `stored` is by Lua argument, one path in each
   object it reaches (`this`, or what a path of members leads to), read in the register the call
-  sites hand it in, a bool's with truths, a Lua argument passed converted being none: 42 methods
+  sites hand it in, a bool's with truths, a Lua argument passed converted being none: 58 methods
   store one so. A setter names the field of `this` among them (a view, a member's object's), typed
   as the binding rule types a write, but never renames a field the other rules name nor takes a
   name they give another; a proof's binding touches what its named method returns or stores
   (`facts.add_method_reach`); each proof is cited with its own rule's reason. A byte tested in a
   wider register is its truth only where the load widened it; flags another instruction wrote since
   a compare make no truth of it (retpaths).
+- Written fields (`sdkgen/writepaths.py`, measured 2026-12-19): every write a method makes at a
+  path from `this`, with the parameters its value is made from by data flow (registers, the frame,
+  the flags; a call's result from what its callee reads, `param_reads`; a branch makes nothing);
+  a callee handed `this` in rcx is followed, and `this` handed any other way, a write through a
+  pointer the walk does not know, an indexed or string write through `this`: not known. PREMISE:
+  what a method is handed or a call returns is another object. `written` gives the one field of
+  its object a method writes, of a value made from a Lua argument: 27 methods; a setter names it
+  where no stored argument names a field of `this` (8 members by it alone).
 - Views (`sdkgen/pointees.py`, measured 2026-12-18): a field of what a member points to is named
   by a getter whose whole effect on self is reading the member and that field (the value it
   pushes, typed by its uses), a setter storing its Lua argument there, or a getter whose method
   returns it or a setter whose method stores it (retpaths, storepaths); it is declared in a view
   nested in the member's class, with no size, typed by the accessor's C type (members of `this`
   keep the binding rule's types). A member a view hangs from that no one named is
-  `m_pUnk<offset>`: 30 fields in 7 views. NPC's constructor fills its
+  `m_pUnk<offset>`: 35 fields in 8 views. NPC's constructor fills its
   +0x2CE8 through the member's address (`0x49CB20`: 0xFF8 bytes, constructed by `0x45F354`).
 - Constructor fills (`sdkgen/fills.py`, measured 2026-12-18): a ClassDef class's constructor (the
   end of its vtable's `ctor_path`: what its ClassDef record's constructor reaches that stores its
