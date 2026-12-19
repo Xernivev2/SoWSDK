@@ -24,8 +24,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on WorldMapNavMarker
 
-    uint8 _pad_01D0[0x90];
+    uint8 _pad_01D0[0x8];
+    void* m_pUnk01D8;                            // +0x1D8  derived
+    //     WorldUIStore's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
+    uint8 _pad_01E0[0x80];
 };
 static_assert(sizeof(WorldUIStore) == 0x260, "WorldUIStore size");
+static_assert(offsetof(WorldUIStore, m_pUnk01D8) == 0x1D8, "WorldUIStore::m_pUnk01D8");
 
 }  // namespace sow

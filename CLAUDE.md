@@ -195,6 +195,15 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   keep the binding rule's types). A member a view hangs from that no one named is
   `m_pUnk<offset>`: 27 fields in 5 views. NPC's constructor fills its
   +0x2CE8 through the member's address (`0x49CB20`: 0xFF8 bytes, constructed by `0x45F354`).
+- Constructor fills (`sdkgen/fills.py`, measured 2026-12-18): a ClassDef class's constructor (the
+  end of its vtable's `ctor_path`: what its ClassDef record's constructor reaches that stores its
+  own table, rcx followed across calls; methods' `builds` also count destructors and drop rcx at a
+  call) hands `this + off` to a function whose every write over its own first 8 bytes stores zero
+  or one object a builder returned for an allocation of a constant size, which writes through no
+  pointer the walk lost and hands its `this` to no call (read as a global's object:
+  `globalobj.table_of`); the member, wholly in the class's own part, past its C++ base: 32 on both
+  builds, 31 declared `m_pUnk<offset>` pointers. Only that store is claimed: any code holding the
+  object may store into the member after it (a move assignment).
 - The class list (`sdkgen/registration.py`, measured 2026-12-18): the class setup stores 435
   ClassDef records (`lea r, [rip + record]`, then `mov [rip + slot], r`) into one array of
   consecutive slots, the same order on both builds; the other 8 records nothing in the exe refers to.

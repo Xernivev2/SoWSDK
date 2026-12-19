@@ -22,6 +22,8 @@ from typing import Dict, List, Optional, Set, Tuple
 from . import luahelpers as lh
 from .argflow import ArgFlow
 from .census import Census
+from .fills import base_of_classes, constructors, fill_of, fills_json, read_fills
+from .fills import neutral as fills_neutral
 from .functions import functions_json, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
 from .storepaths import StorePaths
@@ -569,10 +571,17 @@ def read_members(af: ArgFlow, classes: List[Dict], handed=()) -> Optional[Dict]:
     meth = Methods(af.r, af.fg, af.go, tables, census.slot_count)
     owners = meth.owners()
     rows = candidates_json(meth.members(cd), tables, cd)
+    # roadmap 3.4: the members the classes' constructors fill through their address (fills.py)
+    by_name = {c["name"]: c for c in classes}
+    filled, frefused = read_fills(constructors(by_name), meth.calls,
+                                  lambda g: fill_of(meth.insns(g), lambda s: af.go.values_before(g, s), g),
+                                  by_name, base_of_classes(by_name))
     return {"tables": Census.counts_of(tables), "functions_owned": sum(1 for v in owners.values() if v),
             "read": meth.read, "read_all": meth.read_all, "rows": rows,
             "globals": globals_json(owners, meth.build_of, tables, cd, handed),
-            "built_in_place": tables_json(meth.table_stores(cd), tables, cd, census.slot_count)}
+            "built_in_place": tables_json(meth.table_stores(cd), tables, cd, census.slot_count),
+            "filled": fills_json(filled, af.go.table_of, lambda t: (tables.get(t) or {}).get("rtti")),
+            "filled_refused": frefused}
 
 
 def globals_named(x) -> Set[int]:
@@ -682,7 +691,8 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
                       + [(" ".join(r["handlers"]), "/".join(r["path"]) + "+" + r["inner"], "global", r["built"],
                           one(r.get("holds"))) for r in m.get("globals", [])]
                       + [(r["class"], r["offset"], "built in place", True, kinds(r["tables"]))
-                         for r in m.get("built_in_place", [])], key=repr)
+                         for r in m.get("built_in_place", [])]
+                      + [("filled",) + x for x in fills_neutral(m.get("filled", []))], key=repr)
 
     def functions_of(x: Dict) -> Optional[List[Tuple]]:
         """Each function named, by name, with its signature and status (no addresses): the methods

@@ -25,8 +25,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
-    uint8 _pad_01D0[0x80];
+    uint8 _pad_01D0[0x58];
+    void* m_pUnk0228;                            // +0x228  derived
+    //     CWorldUIProductDisplay's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
+    uint8 _pad_0230[0x20];
 };
 static_assert(sizeof(CWorldUIProductDisplay) == 0x250, "CWorldUIProductDisplay size");
+static_assert(offsetof(CWorldUIProductDisplay, m_pUnk0228) == 0x228, "CWorldUIProductDisplay::m_pUnk0228");
 
 }  // namespace sow

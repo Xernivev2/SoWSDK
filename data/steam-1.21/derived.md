@@ -901,6 +901,45 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | WorldUIInteractionPoint | 0x1D0 | m_pTable01D0 | the table of an object built in place here | The methods of WorldUIInteractionPoint store 0x1daa9a0 (unnamed, 2 slots), 0x1daa9b0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here. |
 | WorldUIRegionPoint | 0x2A0 | m_pTable02A0 | the table of an object built in place here | The methods of WorldUIRegionPoint store 0x1daaa20 (unnamed, 1 slot), 0x1dc0488 (unnamed, 2 slots), 0x1dc0718 (unnamed, 2 slots) here. |
 
+## Members their class's constructor fills through their address (32)
+
+The class's constructor hands the member's address to a function that stores there a new object a builder makes of fresh memory (roadmap 3.4). What is stored there after that is not read, so no type is claimed for the member.
+
+| Class | Offset | Member | Size | Table | Constructor | Filler | Builder |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CWorldUICharacter | 0x728 | m_pUnk0728 | 0x40 | none | 0x5bc588 | 0x62dc8c | 0x62dcb4 |
+| CWorldUICharacter | 0x730 | m_pUnk0730 | 0xe8 | 0x1da9610 | 0x5bc588 | 0x1027f0 | 0x102818 |
+| CWorldUICollectible | 0x1D8 | m_pUnk01D8 | 0x150 | none | 0x184fb9c | 0x184f9c4 | 0x184fc74 |
+| CWorldUICollectible | 0x1E0 | m_pUnk01E0 | 0x150 | none | 0x184fb9c | 0x184f9c4 | 0x184fc74 |
+| CWorldUIGarrison | 0x1D0 | m_pUnk01D0 | 0x258 | 0x1f6f950 | 0x187deac | 0x5bcdb0 | 0x4dccec |
+| CWorldUIGarrison | 0x200 | m_pUnk0200 | 0x70 | 0x1fdd1f0 | 0x187deac | 0x187ddf4 | 0x1c12500 |
+| CWorldUIProductDisplay | 0x228 | m_pUnk0228 | 0x258 | 0x1f6f950 | 0x1884c64 | 0x5bcdb0 | 0x4dccec |
+| CWorldUIStash | 0x1D0 | m_pUnk01D0 | 0x258 | 0x1f6f950 | 0x187d3e4 | 0x5bcdb0 | 0x4dccec |
+| CinemaPlayer | 0x170 | m_pUnk0170 | 0x258 | none | 0x19cd998 | 0x1785f08 | 0x1d297ec |
+| NPC | 0x2C70 | m_pUnk2C70 | 0x80 | none | 0x49b858 | 0x70b440 | 0x70b478 |
+| NPC | 0x2C78 | m_pUnk2C78 | 0x188 | none | 0x49b858 | 0x455410 | 0x455448 |
+| NPC | 0x2CD8 | m_pUnk2CD8 | 0x530 | 0x1db73b0 | 0x49b858 | 0x4e5e18 | 0x4e5e50 |
+| NPC | 0x2CE0 | m_pUnk2CE0 | 0x218 | none | 0x49b858 | 0x49cb48 | 0x49cb70 |
+| NPC | 0x2CE8 | m_pUnk2CE8 | 0xff8 | none | 0x49b858 | 0x49cb20 | 0x45f354 |
+| NPC | 0x2CF0 | m_pUnk2CF0 | 0x1c8 | none | 0x49b858 | 0x49b820 | 0x49add8 |
+| NPC | 0x2CF8 | m_pUnk2CF8 | 0x4a0 | none | 0x49b858 | 0x49c4f8 | 0x49c530 |
+| NPC | 0x2D00 | m_pUnk2D00 | 0x38 | none | 0x49b858 | 0x49c498 | 0x49c4d0 |
+| NPC | 0x2D08 | m_pUnk2D08 | 0xa8 | none | 0x49b858 | 0x49c3f0 | 0x49c428 |
+| NPC | 0x2D10 | m_pUnk2D10 | 0x38 | none | 0x49b858 | 0x49c38c | 0x49c3c4 |
+| NPC | 0x2D18 | m_pUnk2D18 | 0x738 | none | 0x49b858 | 0x49c28c | 0x49c2c4 |
+| NPC | 0x2D20 | m_pUnk2D20 | 0xc0 | none | 0x49b858 | 0x49c254 | 0x460550 |
+| NPC | 0x2D28 | m_pUnk2D28 | 0x100 | none | 0x49b858 | 0x49c1a0 | 0x49c1d8 |
+| NPC | 0x2D30 | m_pUnk2D30 | 0xf8 | none | 0x49b858 | 0x49c07c | 0x49c0b4 |
+| WorldMap | 0x210 | m_pUnk0210 | 0x88 | none | 0x1a16ab4 | 0x1a16714 | 0x1a79388 |
+| WorldUIFactionHierarchy | 0x1B8 | m_pUnk01B8 | 0x9f60 | 0x1dc08c0 | 0x1a27e20 | 0x19c19d4 | 0x62b574 |
+| WorldUIFort | 0x1D8 | m_pUnk01D8 | 0x20 | none | 0x1a23ae0 | 0x1a23760 | 0x629ce4 |
+| WorldUIFort | 0x1E0 | m_pUnk01E0 | 0x258 | 0x1f6f950 | 0x1a23ae0 | 0x5bcdb0 | 0x4dccec |
+| WorldUIFort | 0x220 | m_pUnk0220 | 0x9f60 | 0x1dc08c0 | 0x1a23ae0 | 0x19c19d4 | 0x62b574 |
+| WorldUIFortPiece | 0x1E8 | m_pUnk01E8 | 0x258 | none | 0x1a23bb0 | 0x1785f08 | 0x1d297ec |
+| WorldUIMenuManager | 0x340 | m_pUnk0340 | 0x1000 | 0x1f74d30 | 0x19c1b70 | 0x19c199c | 0x182facc |
+| WorldUIStore | 0x1D8 | m_pUnk01D8 | 0x258 | 0x1f6f950 | 0x6b43f00 | 0x5bcdb0 | 0x4dccec |
+| WorldUIZoneMap | 0x2D0 | m_pUnk02D0 | 0x258 | none | 0x17fef44 | 0x1785f08 | 0x1d297ec |
+
 Refused (15):
 
 - AISpawnVolume:SetDirectionBackFront: 1 argument(s) and 0 result(s); a setter has 2 and 0

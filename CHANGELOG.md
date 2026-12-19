@@ -96,6 +96,18 @@ virtual function is a breaking change.
   each is fixed with its test. 50 new mutants: 739 in all.
 - Correction to the README: each class's header declares its non-virtual methods (item 2.4); the
   status table still said they were to be declared.
+- Item 3.4: what a class's constructor stores in a member through its address
+  (`sdkgen/fills.py`, `filled` in `arguments.json`'s members). A class's constructor (where its
+  vtable's `ctor_path` ends) hands `this + off` to a function whose every write over its own
+  first 8 bytes stores zero or one object a builder makes of a constant-size allocation: 32 members
+  on each build, alike, in 14 classes (NPC's 14 components among them: +0x2CE8 takes the 0xFF8
+  bytes `0x45F354` builds on Steam). The headers declare the 31 no other rule declares as
+  `m_pUnk<offset>` pointers that say what the constructor stores there on both builds and keep the
+  Lua methods reaching them, and `derived.md` lists each. Only that store is claimed: what is
+  stored there after it is not read. The global reader and this rule share the reading of a
+  builder's table (`globalobj.table_of`). A code review found destructors counted as
+  constructors, unread writes over the member, a crash on a third fill of a refused member and the
+  Lua leads lost; each is fixed with its test. 34 new mutants: 773 in all.
 
 ## 0.2.0 (2026-12-18)
 

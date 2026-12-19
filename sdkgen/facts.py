@@ -57,7 +57,7 @@ class Member:
     points_to: Optional[str] = None
     proof: Tuple[str, ...] = ()
     derived: bool = False
-    source: str = ""             # a derived member's rule: "" (accessor bindings), "tables" or "pointees"
+    source: str = ""             # a derived member's rule: "" (accessor bindings), "tables", "pointees", "fills"
 
     @property
     def end(self) -> int:

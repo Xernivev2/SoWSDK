@@ -23,15 +23,15 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, derive, emit_ids, inheritance, pointees, signatures
+from . import __version__, addresses, derive, emit_ids, fills, inheritance, pointees, signatures
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
 from .catalog import compare, compare_md, scan_build, write_catalog
 from .cppcheck import check_umbrella
-from .emit_cpp import BANNER, _w, emit, plan_slots
-from .facts import (COMMENT_ONLY, Layout, add_method_reach, binding_index, check as check_facts, check_slots,
-                    load as load_facts)
+from .emit_cpp import BANNER, _users, _w, emit, plan_slots
+from .facts import (COMMENT_ONLY, Layout, Member, add_method_reach, binding_index, check as check_facts,
+                    check_slots, load as load_facts)
 from .guard import checked_output
 
 DATA = os.path.join(REPO_ROOT, "data")
@@ -150,8 +150,9 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
 
 
 def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
-                confirmed=None, recovered=None, bases=None, functions=None, views=None) -> str:
+                confirmed=None, recovered=None, bases=None, functions=None, views=None, filled=None) -> str:
     views = views or {}
+    filled = filled or []
     sigs = sigs or {}
     confirmed = confirmed or {}
     recovered = recovered or {}
@@ -247,6 +248,18 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
               "| Class | Offset | Member | What | Evidence |", "| --- | --- | --- | --- | --- |"]
     for m in sorted(tab, key=lambda x: (x.cls, x.offset)):
         lines.append(f"| {m.cls} | 0x{m.offset:X} | {m.name} | {m.note} | {m.evidence} |")
+    names = {(m.cls, m.offset): m.name for ms in members.values() for m in ms}
+    lines += ["", f"## Members their class's constructor fills through their address ({len(filled)})", "",
+              "The class's constructor hands the member's address to a function that stores there a new object "
+              "a builder makes of fresh memory (roadmap 3.4). What is stored there after that is not read, so no "
+              "type is claimed for the member.", "",
+              "| Class | Offset | Member | Size | Table | Constructor | Filler | Builder |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for r in filled:
+        off = int(r["offset"], 16)
+        lines.append(f"| {r['class']} | 0x{off:X} | {names.get((r['class'], off), '-')} | {r['size']} | "
+                     f"{(r['rtti'] or r['table']) if r['table'] else 'none'} | {r['constructor']} | {r['filler']} | "
+                     f"{r['builder']} |")
     lines += ["", f"Refused ({len(refused) + len(dropped)}):", ""]
     lines += [f"- {x}" for x in refused + dropped]
     return "\n".join(lines) + "\n"
@@ -369,11 +382,27 @@ def cmd_headers(args) -> int:
             m.source = "pointees"
     members, udropped = _merge(members, unk)
     dropped += udropped
+    # roadmap 3.4: a member its class's constructor fills through its address with a new object: one
+    # no rule declares is declared m_pUnk<offset>, a pointer; one declared says so too
+    filled = {b: ((c.get("arguments") or {}).get("members") or {}).get("filled") or [] for b, c in cats.items()}
+
+    def taken(cls: str, off: int) -> List[Member]:
+        return [x for x in members.get(cls, []) if x.offset < off + 8 and off < x.end]
+    fdoc = fills.members_doc(filled, args.primary, lambda c, o: bool(taken(c, o)))
+    fmem, ferr = check_facts(fdoc, layout, None, derived=True)
+    refused += [f"check: {e}" for e in ferr]
+    for ms in fmem.values():
+        for m in ms:
+            m.source = "fills"
+    members, fdropped = _merge(members, fmem)
+    dropped += fdropped
+    refused += fills.annotate(filled, args.primary, taken)
     views, vrefused = pointees.views(found, members, pointees.touched(classes, binds, poly))
     refused += vrefused
     slot_names, conflicts = derive.slot_names(classes, plan, binds)
     slot_users = derive.slot_users(classes, plan, binds)
     field_ev = derive.field_evidence(classes, binds, poly)
+    fills.with_leads(members, field_ev, _users)          # a filled member keeps the Lua methods reaching it
     sigs = signatures.signatures(classes, slot_names, cats[args.primary].get("arguments"))
     # roadmap 1.6: names confirmed in game, checked against the tables and the bindings' names
     confirmed, serr = check_slots(load_facts(SLOT_FACTS) if os.path.isfile(SLOT_FACTS) else {},
@@ -404,7 +433,8 @@ def cmd_headers(args) -> int:
                              if c["vtable"].get("status") == "recovered"},
                             {n: (c["classdef_parent"], c["parent"]) for n, c in classes.items()
                              if c.get("cpp_base")},
-                            (cats[args.primary].get("arguments") or {}).get("functions"), views))
+                            (cats[args.primary].get("arguments") or {}).get("functions"), views,
+                            filled.get(args.primary, [])))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

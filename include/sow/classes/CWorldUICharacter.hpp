@@ -71,10 +71,17 @@ public:
     uint8 _pad_01D8[0x400];
     void* m_pTable05D8;                          // +0x5D8  derived  the class's second table (a second base's part)
     //     The methods of CWorldUICharacter, CWorldUIFactionMember, CWorldUIMount and 2 more store 0x1dbccb8 (second, 43 slots), 0x1f729d8 (second, 43 slots), 0x1f72b30 (second, 43 slots), 0x1f73268 (second, 43 slots), 0x1f73918 (second, 43 slots) here.
-    uint8 _pad_05E0[0x570];
+    uint8 _pad_05E0[0x148];
+    void* m_pUnk0728;                            // +0x728  derived
+    //     CWorldUICharacter's constructor stores in it a new 0x40-byte object (built by Steam 0x62dcb4, Gog 0x5b7984); what is stored there after that is not read.
+    void* m_pUnk0730;                            // +0x730  derived
+    //     CWorldUICharacter's constructor stores in it a new 0xe8-byte object with a table (built by Steam 0x102818, Gog 0x551788); what is stored there after that is not read.
+    uint8 _pad_0738[0x418];
 };
 static_assert(sizeof(CWorldUICharacter) == 0xB50, "CWorldUICharacter size");
 static_assert(offsetof(CWorldUICharacter, m_pTable01D0) == 0x1D0, "CWorldUICharacter::m_pTable01D0");
 static_assert(offsetof(CWorldUICharacter, m_pTable05D8) == 0x5D8, "CWorldUICharacter::m_pTable05D8");
+static_assert(offsetof(CWorldUICharacter, m_pUnk0728) == 0x728, "CWorldUICharacter::m_pUnk0728");
+static_assert(offsetof(CWorldUICharacter, m_pUnk0730) == 0x730, "CWorldUICharacter::m_pUnk0730");
 
 }  // namespace sow

@@ -18,8 +18,12 @@ protected:
     ~WorldUIFortPiece() override;
 
 public:
-    uint8 _pad_0120[0xF0];
+    uint8 _pad_0120[0xC8];
+    void* m_pUnk01E8;                            // +0x1E8  derived
+    //     WorldUIFortPiece's constructor stores in it a new 0x258-byte object (built by Steam 0x1d297ec, Gog 0x1d43338); what is stored there after that is not read.
+    uint8 _pad_01F0[0x20];
 };
 static_assert(sizeof(WorldUIFortPiece) == 0x210, "WorldUIFortPiece size");
+static_assert(offsetof(WorldUIFortPiece, m_pUnk01E8) == 0x1E8, "WorldUIFortPiece::m_pUnk01E8");
 
 }  // namespace sow

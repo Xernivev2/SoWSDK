@@ -31,12 +31,15 @@ public:
     SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
 
-    uint8 _pad_01D0[0x18];
+    void* m_pUnk01D0;                            // +0x1D0  derived
+    //     CWorldUIStash's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
+    uint8 _pad_01D8[0x10];
     void* m_pTable01E8;                          // +0x1E8  derived  the table of an object built in place here
     //     The methods of CWorldUIStash store 0x1daaa20 (unnamed, 1 slot), 0x1f79ee0 (unnamed, 2 slots) here.
     uint8 _pad_01F0[0x28];
 };
 static_assert(sizeof(CWorldUIStash) == 0x218, "CWorldUIStash size");
+static_assert(offsetof(CWorldUIStash, m_pUnk01D0) == 0x1D0, "CWorldUIStash::m_pUnk01D0");
 static_assert(offsetof(CWorldUIStash, m_pTable01E8) == 0x1E8, "CWorldUIStash::m_pTable01E8");
 
 }  // namespace sow

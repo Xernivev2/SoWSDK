@@ -1027,9 +1027,16 @@ public:
         return reinterpret_cast<void (*)(NPC*, bool)>(at)(this, bArg1);
     }
 
-    // +0x2C78 r:i64: Lua NPC:TeleportToNode
-    // +0x2CE0 ptr/r:i64: Lua NPC:ClearCombatScriptedTarget, NPC:ClearRoute, NPC:MonitorCharacter, NPC:MonitorCharacterClear (+6 more)
-    uint8 _pad_2C60[0x88];
+    uint8 _pad_2C60[0x10];
+    void* m_pUnk2C70;                            // +0x2C70  derived
+    //     NPC's constructor stores in it a new 0x80-byte object (built by Steam 0x70b478, Gog 0x5053b8); what is stored there after that is not read.
+    void* m_pUnk2C78;                            // +0x2C78  derived
+    //     NPC's constructor stores in it a new 0x188-byte object (built by Steam 0x455448, Gog 0x2dda54); what is stored there after that is not read. Lua NPC:TeleportToNode reach it (r:i64).
+    uint8 _pad_2C80[0x58];
+    void* m_pUnk2CD8;                            // +0x2CD8  derived
+    //     NPC's constructor stores in it a new 0x530-byte object with a table (built by Steam 0x4e5e50, Gog 0x5051fc); what is stored there after that is not read.
+    void* m_pUnk2CE0;                            // +0x2CE0  derived
+    //     NPC's constructor stores in it a new 0x218-byte object (built by Steam 0x49cb70, Gog 0x504f50); what is stored there after that is not read. Lua NPC:ClearCombatScriptedTarget, NPC:ClearRoute, NPC:MonitorCharacter, NPC:MonitorCharacterClear (+6 more) reach it (ptr/r:i64).
     // What m_pUnk2CE8 points to (roadmap 3.4): the fields Lua methods reach through it,
     // named by their accessors. Its class is not declared yet, so this view has no size
     // and cannot be made or copied: use it through the pointer only.
@@ -1114,15 +1121,25 @@ public:
         //     Lua NPC:SetPathfindingVIP: it stores its argument here and nothing else through the member.
     };
     Unk2CE8View* m_pUnk2CE8;                     // +0x2CE8  derived
-    //     Lua NPC:GetFAStage, NPC:GetRemovalPolicy, NPC:GetSpawnSet, NPC:IsDispatched, NPC:SetCanGiveUpOnPlayer, NPC:SetDisptachConfig, NPC:SetPathfindingVIP: a pointer they read and reach the fields of its view through.
-    // +0x2CF0 r:i64: Lua NPC:AddSensorSet, NPC:ClearPerceptionOverride, NPC:SetPerceptionOverride
-    // +0x2CF8 ptr/r:i64: Lua NPC:AnimateClear, NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities
-    // +0x2D08 ptr/r:i64: Lua NPC:ApplyMoraleModifier, NPC:ForceFlee, NPC:ForceFleeToNode, NPC:IsFleeing (+2 more)
-    // +0x2D10 ptr/r:i64: Lua NPC:ClearFollow, NPC:DespawnAwayFromPlayer, NPC:DespawnAwayFromPlayerWhileBranded, NPC:DespawnOffscreen (+5 more)
-    // +0x2D18 ptr/r:i64: Lua NPC:ActivateBrand, NPC:DeactivateBrand, NPC:GetAlertness, NPC:SetAlertnessProfile (+1 more)
-    // +0x2D20 ptr/r:i64: Lua NPC:TalkAdvance, NPC:TalkClear, NPC:TalkLinkPause, NPC:TalkLinkResume (+3 more)
-    // +0x2D28 r:i64: Lua NPC:ClearThreat, NPC:SetCombatScriptedTarget
-    // +0x2D30 r:i64: Lua NPC:LeadPlayer
+    //     Lua NPC:GetFAStage, NPC:GetRemovalPolicy, NPC:GetSpawnSet, NPC:IsDispatched, NPC:SetCanGiveUpOnPlayer, NPC:SetDisptachConfig, NPC:SetPathfindingVIP: a pointer they read and reach the fields of its view through. NPC's constructor stores in it a new 0xff8-byte object (built by Steam 0x45f354, Gog 0x18e77c); what is stored there after that is not read.
+    void* m_pUnk2CF0;                            // +0x2CF0  derived
+    //     NPC's constructor stores in it a new 0x1c8-byte object (built by Steam 0x49add8, Gog 0x2d86c8); what is stored there after that is not read. Lua NPC:AddSensorSet, NPC:ClearPerceptionOverride, NPC:SetPerceptionOverride reach it (r:i64).
+    void* m_pUnk2CF8;                            // +0x2CF8  derived
+    //     NPC's constructor stores in it a new 0x4a0-byte object (built by Steam 0x49c530, Gog 0x504d04); what is stored there after that is not read. Lua NPC:AnimateClear, NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities reach it (ptr/r:i64).
+    void* m_pUnk2D00;                            // +0x2D00  derived
+    //     NPC's constructor stores in it a new 0x38-byte object (built by Steam 0x49c4d0, Gog 0x504ca4); what is stored there after that is not read.
+    void* m_pUnk2D08;                            // +0x2D08  derived
+    //     NPC's constructor stores in it a new 0xa8-byte object (built by Steam 0x49c428, Gog 0x504bfc); what is stored there after that is not read. Lua NPC:ApplyMoraleModifier, NPC:ForceFlee, NPC:ForceFleeToNode, NPC:IsFleeing (+2 more) reach it (ptr/r:i64).
+    void* m_pUnk2D10;                            // +0x2D10  derived
+    //     NPC's constructor stores in it a new 0x38-byte object (built by Steam 0x49c3c4, Gog 0x504b98); what is stored there after that is not read. Lua NPC:ClearFollow, NPC:DespawnAwayFromPlayer, NPC:DespawnAwayFromPlayerWhileBranded, NPC:DespawnOffscreen (+5 more) reach it (ptr/r:i64).
+    void* m_pUnk2D18;                            // +0x2D18  derived
+    //     NPC's constructor stores in it a new 0x738-byte object (built by Steam 0x49c2c4, Gog 0x504a98); what is stored there after that is not read. Lua NPC:ActivateBrand, NPC:DeactivateBrand, NPC:GetAlertness, NPC:SetAlertnessProfile (+1 more) reach it (ptr/r:i64).
+    void* m_pUnk2D20;                            // +0x2D20  derived
+    //     NPC's constructor stores in it a new 0xc0-byte object (built by Steam 0x460550, Gog 0x2dd5c4); what is stored there after that is not read. Lua NPC:TalkAdvance, NPC:TalkClear, NPC:TalkLinkPause, NPC:TalkLinkResume (+3 more) reach it (ptr/r:i64).
+    void* m_pUnk2D28;                            // +0x2D28  derived
+    //     NPC's constructor stores in it a new 0x100-byte object (built by Steam 0x49c1d8, Gog 0x5049e4); what is stored there after that is not read. Lua NPC:ClearThreat, NPC:SetCombatScriptedTarget reach it (r:i64).
+    void* m_pUnk2D30;                            // +0x2D30  derived
+    //     NPC's constructor stores in it a new 0xf8-byte object (built by Steam 0x49c0b4, Gog 0x5048c0); what is stored there after that is not read. Lua NPC:LeadPlayer reach it (r:i64).
     // +0x2D38 ptr/r:i64: Lua NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities
     // +0x2D5C w:i8: Lua NPC:TeleportToNode
     // +0x2D6C w:i8: Lua NPC:TeleportToNode
@@ -1137,7 +1154,7 @@ public:
     // +0x2DD7 r:i8: Lua NPC:SetSenses
     // +0x2DDD r:i8/w:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
     // +0x2DDF r:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
-    uint8 _pad_2CF0[0xF0];
+    uint8 _pad_2D38[0xA8];
     uint8 m_nMandatoryNodeTags;                  // +0x2DE0  derived
     //     Lua NPC:GetMandatoryNodeTags: this field is the method's only effect on self (through the leaf method 0x114a480).
     // +0x2DE8 r:i32: Lua NPC:HasAnyNodeTags, NPC:HasNodeTag
@@ -1161,7 +1178,20 @@ public:
     uint8 _pad_2E78[0x308];
 };
 static_assert(sizeof(NPC) == 0x3180, "NPC size");
+static_assert(offsetof(NPC, m_pUnk2C70) == 0x2C70, "NPC::m_pUnk2C70");
+static_assert(offsetof(NPC, m_pUnk2C78) == 0x2C78, "NPC::m_pUnk2C78");
+static_assert(offsetof(NPC, m_pUnk2CD8) == 0x2CD8, "NPC::m_pUnk2CD8");
+static_assert(offsetof(NPC, m_pUnk2CE0) == 0x2CE0, "NPC::m_pUnk2CE0");
 static_assert(offsetof(NPC, m_pUnk2CE8) == 0x2CE8, "NPC::m_pUnk2CE8");
+static_assert(offsetof(NPC, m_pUnk2CF0) == 0x2CF0, "NPC::m_pUnk2CF0");
+static_assert(offsetof(NPC, m_pUnk2CF8) == 0x2CF8, "NPC::m_pUnk2CF8");
+static_assert(offsetof(NPC, m_pUnk2D00) == 0x2D00, "NPC::m_pUnk2D00");
+static_assert(offsetof(NPC, m_pUnk2D08) == 0x2D08, "NPC::m_pUnk2D08");
+static_assert(offsetof(NPC, m_pUnk2D10) == 0x2D10, "NPC::m_pUnk2D10");
+static_assert(offsetof(NPC, m_pUnk2D18) == 0x2D18, "NPC::m_pUnk2D18");
+static_assert(offsetof(NPC, m_pUnk2D20) == 0x2D20, "NPC::m_pUnk2D20");
+static_assert(offsetof(NPC, m_pUnk2D28) == 0x2D28, "NPC::m_pUnk2D28");
+static_assert(offsetof(NPC, m_pUnk2D30) == 0x2D30, "NPC::m_pUnk2D30");
 static_assert(offsetof(NPC, m_nMandatoryNodeTags) == 0x2DE0, "NPC::m_nMandatoryNodeTags");
 static_assert(offsetof(NPC, m_bCanFleeAlarmWave) == 0x2E77, "NPC::m_bCanFleeAlarmWave");
 static_assert(offsetof(NPC::Unk2CE8View, m_pFAStage) == 0x110, "NPC::Unk2CE8View::m_pFAStage");

@@ -122,6 +122,7 @@ steam-1.21    tests/test_functions.py::test_lists_of_the_steam_exe
 steam-1.21    tests/test_functions.py::test_returned_paths_of_the_steam_exe
 steam-1.21    tests/test_functions.py::test_static_functions_of_the_steam_exe
 steam-1.21    tests/test_functions.py::test_every_steam_function_starts_one
+steam-1.21    tests/test_fills.py::test_the_fills_of_the_steam_exe
 gog-1.21      tests/test_functions.py::test_every_gog_function_starts_one
 steam-1.21    tests/test_inheritance.py::test_the_abstract_tables_of_the_steam_exe
 steam-1.21    tests/test_hierarchy.py::test_the_bases_of_the_steam_exe

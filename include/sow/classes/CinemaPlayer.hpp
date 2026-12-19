@@ -67,14 +67,17 @@ public:
     // +0x148 r:i64: Lua CinemaPlayer:GetCinematicModel
     // +0x158 ptr/r:i64: Lua CinemaPlayer:GetCinematicModel
     // +0x160 r:i64: Lua CinemaPlayer:GetCinematicModel
-    // +0x170 ptr/r:i64: Lua CinemaPlayer:Play, CinemaPlayer:Stop
+    uint8 _pad_0128[0x48];
+    void* m_pUnk0170;                            // +0x170  derived
+    //     CinemaPlayer's constructor stores in it a new 0x258-byte object (built by Steam 0x1d297ec, Gog 0x1d43338); what is stored there after that is not read. Lua CinemaPlayer:Play, CinemaPlayer:Stop reach it (ptr/r:i64).
     // +0x198 w:i32: Lua CinemaPlayer:Play, CinemaPlayer:PreRenderPrepComplete
     // +0x1A8 r:i8/w:i8: Lua CinemaPlayer:Play, CinemaPlayer:PreRenderPrepComplete, CinemaPlayer:Stop
     // +0x1A9 r:i8/w:i8: Lua CinemaPlayer:Play, CinemaPlayer:Stop
     // +0x1AA w:i8: Lua CinemaPlayer:Play, CinemaPlayer:Stop
-    uint8 _pad_0128[0x88];
+    uint8 _pad_0178[0x38];
 };
 static_assert(sizeof(CinemaPlayer) == 0x1B0, "CinemaPlayer size");
 static_assert(offsetof(CinemaPlayer, m_pTable0120) == 0x120, "CinemaPlayer::m_pTable0120");
+static_assert(offsetof(CinemaPlayer, m_pUnk0170) == 0x170, "CinemaPlayer::m_pUnk0170");
 
 }  // namespace sow

@@ -276,14 +276,19 @@ def test_a_setters_method_adds_its_proof_to_a_member():
 
 def test_the_headers_declare_the_views():
     """CCharacter's m_pCombat points to its view, whose health lands at +0x42C; NPC declares the
-    pointer at +0x2CE8 no one has named, and its view."""
+    pointer at +0x2CE8 no one has named, and its view, saying the view's accessors reach it (NPC's
+    constructor also fills it: fills.py would declare it, without that); QuestRelay's +0x140, which
+    only this rule declares, likewise."""
     def read(name):
         with open(os.path.join(ROOT, "include", "sow", "classes", f"{name}.hpp"), encoding="utf-8") as f:
             return f.read()
-    character, npc = read("CCharacter"), read("NPC")
+    character, npc, relay = read("CCharacter"), read("NPC"), read("QuestRelay")
     assert "    CombatView* m_pCombat;                       // +0x26A8  MEASURED" in character
     assert 'static_assert(offsetof(CCharacter::CombatView, m_fHealth) == 0x42C, ' \
            '"CCharacter::CombatView::m_fHealth");' in character
     assert "    Unk2CE8View* m_pUnk2CE8;                     // +0x2CE8  derived" in npc
+    assert ": a pointer they read and reach the fields of its view through." in \
+        npc[npc.index("Unk2CE8View* m_pUnk2CE8;"):].split("\n", 2)[1]
+    assert "    Unk0140View* m_pUnk0140;                     // +0x140  derived" in relay
     assert 'static_assert(offsetof(NPC::Unk2CE8View, m_bPathfindingVIP) == 0xFF0, ' \
            '"NPC::Unk2CE8View::m_bPathfindingVIP");' in npc

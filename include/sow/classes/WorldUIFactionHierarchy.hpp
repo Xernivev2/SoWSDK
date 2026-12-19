@@ -22,8 +22,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x208];
+    uint8 _pad_0120[0x98];
+    void* m_pUnk01B8;                            // +0x1B8  derived
+    //     WorldUIFactionHierarchy's constructor stores in it a new 0x9f60-byte object with a table (built by Steam 0x62b574, Gog 0x5b5244); what is stored there after that is not read.
+    uint8 _pad_01C0[0x168];
 };
 static_assert(sizeof(WorldUIFactionHierarchy) == 0x328, "WorldUIFactionHierarchy size");
+static_assert(offsetof(WorldUIFactionHierarchy, m_pUnk01B8) == 0x1B8, "WorldUIFactionHierarchy::m_pUnk01B8");
 
 }  // namespace sow

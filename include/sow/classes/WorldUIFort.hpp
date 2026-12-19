@@ -24,8 +24,19 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_033() override;  // slot 0x33, declared on WorldUIInteractable
 
-    uint8 _pad_01D0[0xA8];
+    uint8 _pad_01D0[0x8];
+    void* m_pUnk01D8;                            // +0x1D8  derived
+    //     WorldUIFort's constructor stores in it a new 0x20-byte object (built by Steam 0x629ce4, Gog 0x5b39b4); what is stored there after that is not read.
+    void* m_pUnk01E0;                            // +0x1E0  derived
+    //     WorldUIFort's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
+    uint8 _pad_01E8[0x38];
+    void* m_pUnk0220;                            // +0x220  derived
+    //     WorldUIFort's constructor stores in it a new 0x9f60-byte object with a table (built by Steam 0x62b574, Gog 0x5b5244); what is stored there after that is not read.
+    uint8 _pad_0228[0x50];
 };
 static_assert(sizeof(WorldUIFort) == 0x278, "WorldUIFort size");
+static_assert(offsetof(WorldUIFort, m_pUnk01D8) == 0x1D8, "WorldUIFort::m_pUnk01D8");
+static_assert(offsetof(WorldUIFort, m_pUnk01E0) == 0x1E0, "WorldUIFort::m_pUnk01E0");
+static_assert(offsetof(WorldUIFort, m_pUnk0220) == 0x220, "WorldUIFort::m_pUnk0220");
 
 }  // namespace sow

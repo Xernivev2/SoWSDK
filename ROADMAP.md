@@ -3,7 +3,7 @@
 Status as of 2026-12-14: version 0.1.0 (commit `b9ee980`). Work from the top. Each item states its
 goal, its method, what it produces and the measurable checks that close it.
 
-## Where `main` stands (2026-12-18; last release 0.2.0)
+## Where `main` stands (2026-12-19; last release 0.2.0)
 
 | Part | State |
 | --- | --- |
@@ -20,11 +20,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
 | Address IDs | 2,512 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
-| Members named | 121 (117 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1); 27 fields of what 5 members point to, in views, and 4 pointers they hang from that no one has named yet (item 3.4) |
+| Members named | 121 (117 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1); 27 fields of what 5 members point to, in views, and 4 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,512 / 2,512 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 539 passing (114 read the Steam exe and 17 the GOG exe, so CI skips them); 739 / 739 mutants killed |
+| Tests | 550 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 773 / 773 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -1278,6 +1278,33 @@ slot elsewhere in the exe, whose uses of the result decide the rest.
     (the view's fields all lie below 0xFF8), and `0x49C3F0` does the same at +0x2D08 (0xA8 bytes,
     constructed with `0x49C428`, given the NPC). Where every store into a member is such a
     constructor's, the view gets its class's size and identity: the method's next step.
+- **Done 2026-12-19 (measured 2026-12-18): what a class's constructor stores in a member through its address**
+  (`sdkgen/fills.py`, `filled` in `arguments.json`'s members). A ClassDef class's constructor (the
+  function its ClassDef record's constructor reaches that stores the class's own table at the
+  object's start: the end of the vtable reader's `ctor_path`, which follows rcx across calls)
+  hands `this + off` to a filler whose every write over its own first 8 bytes is a store of zero
+  or of one object (what a builder returned, called on the memory the allocator returned for a
+  constant size), which writes through no pointer the walk lost and hands its `this` to no call;
+  the object is read as a global's is (the same value, the same table at its start:
+  `globalobj.table_of`). A fill counts for the class only where the member lies wholly in its own
+  part, past its C++ base. 32 members on each build, alike, in 14 classes, none refused; 11 of the
+  objects have a table at their start, none named by RTTI. NPC's constructor fills 14, +0x2C70 to
+  +0x2D30 (+0x2CE8 with the 0xFF8 bytes `0x45F354` builds on Steam); CinemaPlayer's (`0x19CD998`,
+  which stores its table through rcx kept across its base's constructor) fills +0x170. The headers
+  declare the 31 no other rule declares as `m_pUnk<offset>` pointers that say what the constructor
+  stores there on both builds and keep the Lua methods reaching them; `m_pUnk2CE8`, which a view
+  hangs from, says so too; `derived.md` lists each. What is MEASURED is that store, an event of the
+  construction: nothing after it is read, in the constructor or elsewhere (any code holding the
+  object can store into the member: CWorldUICollectible's +0x1D8 takes another holder's object by a
+  move assignment, `0x184FE84` on Steam), so no size or type is claimed. Measured first (Steam): a
+  walk proves 10 of the 32 set by nothing but their fill and zero in their class's methods and the
+  calls handed an address at or below them; 22 meet a call through an in-place object's table
+  (NPC's +0x2100) or a move assignment. A code review found, before this landed, destructors and
+  other classes' constructors counted as the class's (any function storing its table), writes over
+  the member the filler rule did not read, a third fill of a refused member crashing the reader,
+  and the Lua leads of the declared offsets lost: each fixed with its test. Next: those calls'
+  implementations through the in-place objects' known tables, and the moves followed to their
+  sources, toward the members' classes.
 
 ### 3.5 RTTI classes (TODO)
 

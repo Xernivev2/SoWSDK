@@ -23,8 +23,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x310];
+    uint8 _pad_0120[0x220];
+    void* m_pUnk0340;                            // +0x340  derived
+    //     WorldUIMenuManager's constructor stores in it a new 0x1000-byte object with a table (built by Steam 0x182facc, Gog 0x1857f18); what is stored there after that is not read.
+    uint8 _pad_0348[0xE8];
 };
 static_assert(sizeof(WorldUIMenuManager) == 0x430, "WorldUIMenuManager size");
+static_assert(offsetof(WorldUIMenuManager, m_pUnk0340) == 0x340, "WorldUIMenuManager::m_pUnk0340");
 
 }  // namespace sow

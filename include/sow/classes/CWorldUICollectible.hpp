@@ -39,8 +39,15 @@ public:
     SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
 
-    uint8 _pad_01D0[0x2C8];
+    uint8 _pad_01D0[0x8];
+    void* m_pUnk01D8;                            // +0x1D8  derived
+    //     CWorldUICollectible's constructor stores in it a new 0x150-byte object (built by Steam 0x184fc74, Gog 0x1877de0); what is stored there after that is not read.
+    void* m_pUnk01E0;                            // +0x1E0  derived
+    //     CWorldUICollectible's constructor stores in it a new 0x150-byte object (built by Steam 0x184fc74, Gog 0x1877de0); what is stored there after that is not read.
+    uint8 _pad_01E8[0x2B0];
 };
 static_assert(sizeof(CWorldUICollectible) == 0x498, "CWorldUICollectible size");
+static_assert(offsetof(CWorldUICollectible, m_pUnk01D8) == 0x1D8, "CWorldUICollectible::m_pUnk01D8");
+static_assert(offsetof(CWorldUICollectible, m_pUnk01E0) == 0x1E0, "CWorldUICollectible::m_pUnk01E0");
 
 }  // namespace sow

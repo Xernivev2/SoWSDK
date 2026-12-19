@@ -24,8 +24,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x5B8];
+    uint8 _pad_0120[0xF0];
+    void* m_pUnk0210;                            // +0x210  derived
+    //     WorldMap's constructor stores in it a new 0x88-byte object (built by Steam 0x1a79388, Gog 0x1a9ae90); what is stored there after that is not read.
+    uint8 _pad_0218[0x4C0];
 };
 static_assert(sizeof(WorldMap) == 0x6D8, "WorldMap size");
+static_assert(offsetof(WorldMap, m_pUnk0210) == 0x210, "WorldMap::m_pUnk0210");
 
 }  // namespace sow

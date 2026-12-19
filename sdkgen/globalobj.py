@@ -497,18 +497,28 @@ class GlobalObjects:
         ctor = ctors.pop()
         alloc = allocs.pop() if len(allocs) == 1 else None
         size = alloc[2][1] if alloc and alloc[2] and alloc[2][0] == "imm" else None
+        got = self.table_of(ctor)
+        if got is None:
+            # an object with no table: nothing to call through, its constructor names it
+            out.update({"status": "object", "constructor": ctor, "size": size, "stores": kinds})
+            return out
+        vt, slots = got
+        out.update({"status": "resolved", "constructor": ctor, "size": size, "table": vt,
+                    "slots": slots, "stores": kinds})
+        return out
+
+    def table_of(self, ctor: int) -> Optional[Tuple[int, List[int]]]:
+        """The table a constructor stores at its object's start, and its slots (VTableReader); None
+        for an object with no table (one the constructor does not store, or one lying in code). A
+        filled member's object is read so too (fills.py)."""
         if self._vt is None:
             self._vt = VTableReader(self.pe)
         vt, _path = self._vt.primary_from_ctor(ctor)
         sec = self.pe.section_of(vt) if vt is not None else None
         if vt is None or sec is None or sec.executable:
-            # an object with no table: nothing to call through, its constructor names it
-            out.update({"status": "object", "constructor": ctor, "size": size, "stores": kinds})
-            return out
+            return None
         slots, _end = self._vt.walk(vt, self._vt.lea_targets())
-        out.update({"status": "resolved", "constructor": ctor, "size": size, "table": vt,
-                    "slots": slots, "stores": kinds})
-        return out
+        return vt, slots
 
     def record_name(self, v) -> Optional[str]:
         """The record a stored value is, when it is one: what a call returned, given in rdx the key a

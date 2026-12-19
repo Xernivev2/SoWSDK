@@ -614,6 +614,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "members_derived": sum(1 for m in pub if m.derived and not m.source),
             "members_tables": sum(1 for m in pub if m.source == "tables"),
             "members_pointees": sum(1 for m in pub if m.source == "pointees"),
+            "members_fills": sum(1 for m in pub if m.source == "fills"),
             "members_comment_only": sum(1 for ms in members.values() for m in ms if not m.published),
             "statics_listed": sum(len(v) for v in statics.values()),
             "statics_declared": sum(1 for v in statics.values() for f in v

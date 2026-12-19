@@ -31,12 +31,18 @@ public:
     SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
 
-    uint8 _pad_01D0[0x38];
+    void* m_pUnk01D0;                            // +0x1D0  derived
+    //     CWorldUIGarrison's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
+    uint8 _pad_01D8[0x28];
+    void* m_pUnk0200;                            // +0x200  derived
+    //     CWorldUIGarrison's constructor stores in it a new 0x70-byte object with a table (built by Steam 0x1c12500, Gog 0x1c2fc10); what is stored there after that is not read.
     void* m_pTable0208;                          // +0x208  derived  the table of an object built in place here
     //     The methods of CWorldUIGarrison store 0x1daaa20 (unnamed, 1 slot), 0x1f79ee0 (unnamed, 2 slots) here.
     uint8 _pad_0210[0x30];
 };
 static_assert(sizeof(CWorldUIGarrison) == 0x240, "CWorldUIGarrison size");
+static_assert(offsetof(CWorldUIGarrison, m_pUnk01D0) == 0x1D0, "CWorldUIGarrison::m_pUnk01D0");
+static_assert(offsetof(CWorldUIGarrison, m_pUnk0200) == 0x200, "CWorldUIGarrison::m_pUnk0200");
 static_assert(offsetof(CWorldUIGarrison, m_pTable0208) == 0x208, "CWorldUIGarrison::m_pTable0208");
 
 }  // namespace sow
