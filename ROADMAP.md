@@ -20,11 +20,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
 | Address IDs | 2,512 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
-| Members named | 121 (117 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1); 27 fields of what 5 members point to, in views, and 4 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
+| Members named | 122 (118 by accessor rules: 27 named only through a leaf method, 3 through the field their method returns, 16 through the field their setter's method stores its argument in, an Is-predicate and its setter naming one subject, item 3.6; 4 hand-named with re-checked proofs); 168 table pointers (item 3.1); 27 fields of what 5 members point to, in views, and 4 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 35,889 functions owned on Steam, 35,120 on GOG; 310 objects built in place inside ClassDef classes' objects and 57 second tables (MEASURED); 51 member pointers and 156 inner objects of ClassDef classes with one candidate class, and 6 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,512 / 2,512 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 550 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 773 / 773 mutants killed |
+| Tests | 551 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 778 / 778 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -1340,7 +1340,7 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   field: 27 more members (98 by the accessor rule, 71 before); 39 cite a leaf, the other 12 getters
   joining the setter that already named their field. One field two accessors name differently stays unnamed
   (AISpawnVolume's +0x18C: `m_bEnabled` and `m_bIsEnabled`; a rule that reads Is-predicates
-  as their subject would name it). Steam and GOG agree.
+  as their subject would name it: done 2026-12-19, below). Steam and GOG agree.
 - **Done 2026-12-18: a getter names the field its method returns** (`sdkgen/retpaths.py`, `path`
   on each function in `arguments.json`, `derive.accessor_members`). What each method item 1.7
   names returns is read as loads from `this` through its own code and the calls it makes: a
@@ -1397,6 +1397,20 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   vector move, a conversion or a meet; branches not read; the Lua argument taken for the first
   parameter or passed converted; merged evidence; a setter taking a name another field has; a
   byte tested in a wider register over stale bits; a view field before the object's start.
+
+- **Done 2026-12-19: an Is-predicate and its setter name one subject** (`derive._subject`,
+  `derive._one_name`). Names that differ only by an Is-predicate's `Is` (followed by a capital:
+  Island keeps it) and, for a byte, by `b` or `n` (the prefix the name's words choose) name one
+  thing: the field keeps the Is form where the rules give one, so no name already published
+  changes, and one subject naming two fields names neither, as one name does. AISpawnVolume's
+  +0x18C, which `m_bIsEnabled` and `m_bEnabled` had left unnamed, is `m_bIsEnabled` (122 members
+  named, 118 by the accessor rules); ResurrectionTower's `m_bIsActive` and WorldCameraController's
+  `m_bIsEnabled` gain their setters' proofs, refused before. 5 new mutants.
+- **Measured 2026-12-19: bit flags have no case yet.** No handler of a method with a proven self,
+  and none of the 744 named methods, returns the truth of one bit (a `test` or `bt` of a single
+  bit, then a `setcc`): of the three single-bit tests in their straight-line code, two choose a
+  branch in Prop's size code and one in a Quest job's; the Is-predicates read whole bytes. The
+  rule waits for a case (deeper in the calls, or confirmed in game).
 
 ### 3.10 Static script functions (IN PROGRESS: step 1 DONE 2026-12-18; steps 2 and 3 need item 3.4's global classes)
 

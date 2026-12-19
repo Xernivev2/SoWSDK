@@ -606,7 +606,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 - WorldUIMapZoneInfoNode: WorldMapNavMarker (ClassDef parent: GameBase)
 - WorldUIRegionPoint: WorldMapNavMarker (ClassDef parent: GameBase)
 
-## Members named by accessor bindings (117)
+## Members named by accessor bindings (118)
 
 | Class | Offset | Member | Type | Proof |
 | --- | --- | --- | --- | --- |
@@ -619,6 +619,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AINodeBattle | 0x5BC | m_bCaptureAllowed | uint8 | lua:AINodeBattle.GetCaptureAllowed, lua:AINodeBattle.SetCaptureAllowed |
 | AINodeSet | 0x138 | m_bEnabled | uint8 | lua:AINodeSet.GetEnabled |
 | AISpawnCloset | 0x1F8 | m_nFortAssaultSide | uint64 | lua:AISpawnCloset.SetFortAssaultSide |
+| AISpawnVolume | 0x18C | m_bIsEnabled | uint8 | lua:AISpawnVolume.IsEnabled, lua:AISpawnVolume.SetEnabled |
 | AISpawnerAmbientBase | 0x170 | m_nAutoNodeTag | uint64 | lua:AISpawnerAmbientBase.SetAutoNodeTag |
 | AISpawnerAmbientLocation | 0x1C0 | m_nLocation | uint64 | lua:AISpawnerAmbientLocation.GetLocation, lua:AISpawnerAmbientLocation.SetLocation |
 | AISpawnerAmbientQuestJob | 0x1C0 | m_nJob | uint64 | lua:AISpawnerAmbientQuestJob.GetJob, lua:AISpawnerAmbientQuestJob.SetJob |
@@ -698,7 +699,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | Quest | 0x490 | m_bCanAwardItems | uint8 | lua:Quest.SetCanAwardItems |
 | Quest | 0x491 | m_nClearSimEventOnCleanup | uint8 | lua:Quest.SetClearSimEventOnCleanup |
 | ResurrectionPoint | 0x150 | m_bEnabled | uint8 | lua:ResurrectionPoint.GetEnabled |
-| ResurrectionTower | 0x130 | m_bIsActive | uint8 | lua:ResurrectionTower.IsActive |
+| ResurrectionTower | 0x130 | m_bIsActive | uint8 | lua:ResurrectionTower.IsActive, lua:ResurrectionTower.SetActive |
 | ScenarioOverrideVolume | 0x156 | m_bEnabled | uint8 | lua:ScenarioOverrideVolume.GetEnabled |
 | ScriptRelay | 0x168 | m_nLocked | uint8 | lua:ScriptRelay.SetLocked |
 | ScriptTimer | 0x134 | m_nIntervalMax | int32 | lua:ScriptTimer.GetIntervalMax |
@@ -722,7 +723,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | TriggerSpatialShape | 0x1D8 | m_nDebugDraw | uint8 | lua:TriggerSpatialShape.SetDebugDraw |
 | VolumeController | 0x138 | m_bEnabled | uint8 | lua:VolumeController.GetEnabled |
 | WorldActiveTag | 0x120 | m_nTagRecord | uint64 | lua:WorldActiveTag.GetTagRecord |
-| WorldCameraController | 0x138 | m_bIsEnabled | uint8 | lua:WorldCameraController.IsEnabled |
+| WorldCameraController | 0x138 | m_bIsEnabled | uint8 | lua:WorldCameraController.IsEnabled, lua:WorldCameraController.SetEnabled |
 | WorldCameraController | 0x139 | m_bAllowHints | uint8 | lua:WorldCameraController.SetAllowHints |
 | WorldNote | 0x140 | m_nTargetObject | uint64 | lua:WorldNote.SetTargetObject |
 | WorldNote | 0x158 | m_bEnabled | uint8 | lua:WorldNote.SetEnabled |
@@ -940,7 +941,7 @@ The class's constructor hands the member's address to a function that stores the
 | WorldUIStore | 0x1D8 | m_pUnk01D8 | 0x258 | 0x1f6f950 | 0x6b43f00 | 0x5bcdb0 | 0x4dccec |
 | WorldUIZoneMap | 0x2D0 | m_pUnk02D0 | 0x258 | none | 0x17fef44 | 0x1785f08 | 0x1d297ec |
 
-Refused (15):
+Refused (12):
 
 - AISpawnVolume:SetDirectionBackFront: 1 argument(s) and 0 result(s); a setter has 2 and 0
 - AISpawnVolume:SetDirectionFrontBack: 1 argument(s) and 0 result(s); a setter has 2 and 0
@@ -951,9 +952,6 @@ Refused (15):
 - AIStimulusEmitterPersistent::GetEnabled +0x140: its method returns whether a i64 field is nonzero, which is no flag byte
 - CCharacter:SetOverrideNavMarker: 3 argument(s) and 0 result(s); a setter has 2 and 0
 - NavMarker:SetOffset: 4 argument(s) and 0 result(s); a setter has 2 and 0
-- ResurrectionTower+0x130: its setters' methods name it ['m_bActive']; ['m_bIsActive'], from the other rules, stays
-- WorldCameraController+0x138: its setters' methods name it ['m_bEnabled']; ['m_bIsEnabled'], from the other rules, stays
-- AISpawnVolume+0x18C: ['m_bEnabled', 'm_bIsEnabled'] / ['uint8'] disagree
 - AISpawnerAmbientSet+0x244: ['m_nCount', 'm_nSpawnCount'] / ['uint16'] disagree
 - AISpawnerAmbientSet+0x2D8: ['m_nAutoNodeTag', 'm_nAutoNodeTagRecord'] / ['uint64'] disagree
 - BaseClass+0xf0: no class on its line owns the offset

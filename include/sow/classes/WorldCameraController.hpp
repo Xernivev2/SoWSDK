@@ -63,7 +63,7 @@ public:
     // +0x120 ptr/r:i64: Lua WorldCameraController:SetAllowHints, WorldCameraController:SetEnabled
     uint8 _pad_0120[0x18];
     uint8 m_bIsEnabled;                          // +0x138  derived
-    //     Lua WorldCameraController:IsEnabled: this field is the method's only effect on self (through the leaf method 0x1a2cd10).
+    //     Lua WorldCameraController:IsEnabled: this field is the method's only effect on self (through the leaf method 0x1a2cd10). Lua WorldCameraController:SetEnabled: its method 0x1a2d6a4 stores its argument in this field.
     uint8 m_bAllowHints;                         // +0x139  derived
     //     Lua WorldCameraController:SetAllowHints: its method 0x1a2d688 stores its argument in this field.
     uint8 _pad_013A[0x6];

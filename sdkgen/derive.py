@@ -21,6 +21,8 @@ Three products, each from data/<build>/bindings.json and classes.json alone:
 
 from __future__ import annotations
 
+import re
+
 from collections import defaultdict
 from typing import Dict, List, Optional, Set, Tuple
 
@@ -169,6 +171,30 @@ def _member_type(base: str, kinds: Set[str]) -> Optional[Tuple[str, str]]:
         flag = base.startswith(_FLAG_START) or base.endswith(_FLAG_END)
         return "uint8", ("b" if flag else "n")
     return {"i16": ("uint16", "n"), "i32": ("int32", "n"), "i64": ("uint64", "n")}.get(w)
+
+
+_NAME = re.compile(r"^m_([a-z]+)(Is(?=[A-Z]))?([A-Z]\w*)$")
+
+
+def _subject(name: str) -> str:
+    """What a member's name says, for telling whether two names name one thing (roadmap 3.6): its
+    words without an Is-predicate's `Is`, and a byte's `b` and `n` alike (the prefix the name's
+    words choose, `IsArmed` a flag's and `Armed` not): m_bIsEnabled and m_bEnabled, m_bIsArmed and
+    m_nArmed, are one subject, as IsEnabled reads the field SetEnabled stores. Island keeps its Is."""
+    m = _NAME.match(name)
+    if not m:
+        return name
+    return f"m_{'bn' if m.group(1) in ('b', 'n') else m.group(1)}{m.group(3)}"
+
+
+def _one_name(names: Set[str]) -> Optional[str]:
+    """The one name for a field the rules name: names of one subject are one, its Is form kept where
+    there is one (the predicate names it: no name the other rules give changes); None where they
+    disagree otherwise."""
+    if not names or len({_subject(n) for n in names}) != 1:
+        return None
+    forms = {n for n in names if _NAME.match(n) and _NAME.match(n).group(2)} or set(names)
+    return next(iter(forms)) if len(forms) == 1 else None
 
 
 def _proposal() -> Dict:
@@ -326,15 +352,17 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
             p["proof"].add(f"lua:{b['class']}.{b['member']}")
             p["by"]["stores"].add(f"lua:{b['class']}.{b['member']}")
             p["stores"].add(f["function"])
-    taken = {(owner, n) for (owner, _off), p in proposals.items() for n in p["names"]}
+    taken = {(owner, _subject(n)) for (owner, _off), p in proposals.items() for n in p["names"]}
     for key, sp in sorted(setters.items()):
         have = proposals.get(key)
-        if have is None and {(key[0], n) for n in sp["names"]} & taken:
+        if have is None and {(key[0], _subject(n)) for n in sp["names"]} & taken:
             refused.append(f"{key[0]}+0x{key[1]:X}: its setters' methods name it {sorted(sp['names'])}, a name the "
                            f"other rules give another field, which keeps it")
         elif have is None:
             proposals[key] = sp
-        elif (have["names"], have["types"]) == (sp["names"], sp["types"]):
+        elif have["types"] == sp["types"] and _one_name(have["names"]) is not None and \
+                _one_name(have["names"] | sp["names"]) == _one_name(have["names"]):
+            have["names"] |= sp["names"]                # one subject: the other rules' name stays
             have["proof"] |= sp["proof"]
             have["by"]["stores"] |= sp["by"]["stores"]
             have["stores"] |= sp["stores"]
@@ -344,17 +372,17 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
 
     by_name: Dict[Tuple[str, str], List[int]] = defaultdict(list)
     for (owner, off), p in proposals.items():
-        if len(p["names"]) == 1:
-            by_name[(owner, next(iter(p["names"])))].append(off)
+        if _one_name(p["names"]) is not None:
+            by_name[(owner, _subject(_one_name(p["names"])))].append(off)
 
     doc: Dict[str, Dict] = {"classes": {}}
     for (owner, off), p in sorted(proposals.items()):
-        if len(p["names"]) != 1 or len(p["types"]) != 1:
+        name = _one_name(p["names"])
+        if name is None or len(p["types"]) != 1:
             refused.append(f"{owner}+0x{off:X}: {sorted(p['names'])} / {sorted(p['types'])} disagree")
             continue
-        name = next(iter(p["names"]))
-        if len(by_name[(owner, name)]) != 1:
-            refused.append(f"{owner}.{name}: names {len(by_name[(owner, name)])} offsets")
+        if len(by_name[(owner, _subject(name))]) != 1:
+            refused.append(f"{owner}.{name}: names {len(by_name[(owner, _subject(name))])} offsets")
             continue
         proof = sorted(p["proof"])
         doc["classes"].setdefault(owner, {"members": []})["members"].append({

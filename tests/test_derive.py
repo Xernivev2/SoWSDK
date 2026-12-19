@@ -221,8 +221,9 @@ def test_a_setter_names_the_field_its_method_stores_its_argument_in():
 
 def test_a_setters_method_never_renames_a_field():
     """Where the other rules name a field, a setter's method adds its proof to that name or
-    nothing (IsActive names +0x50 m_bIsActive, SetActive's method stores there as m_bActive: the
-    getter's name stays); two setters naming one field two ways name neither."""
+    nothing: IsActive names +0x50 m_bIsActive and SetActive's method stores there as m_bActive,
+    one subject (roadmap 3.6), so its proof joins the getter's name, which stays; two setters naming
+    one field two ways name neither."""
     binds = [b("Leaf", "IsActive", fields={"0x50": ["r:i8"]}),
              b("Leaf", "SetActive", calls=["0x9"], args=2, results=0),
              b("Leaf", "GetLevel", fields={"0x54": ["r:i32"]}),
@@ -235,10 +236,9 @@ def test_a_setters_method_never_renames_a_field():
            _setter("SetWarmth", [["float", "fWarmth"]], ["0x58"], "f32", "0x540")]
     doc, refused = derive.accessor_members(CLASSES, binds, POLY, fns)
     got = {m["name"]: (m["offset"], m["proof"]) for m in doc["classes"]["Leaf"]["members"]}
-    assert got == {"m_bIsActive": ("0x50", ["lua:Leaf.IsActive"]),
+    assert got == {"m_bIsActive": ("0x50", ["lua:Leaf.IsActive", "lua:Leaf.SetActive"]),
                    "m_nLevel": ("0x54", ["lua:Leaf.GetLevel", "lua:Leaf.SetLevel"])}
-    assert "Leaf+0x50: its setters' methods name it ['m_bActive']; ['m_bIsActive'], from the other rules, stays" \
-        in refused
+    assert not any(r.startswith("Leaf+0x50") for r in refused)
     assert "Leaf+0x58: ['m_fHeat', 'm_fWarmth'] / ['float'] disagree" in refused
     # a setter's method naming another field with a name the other rules give one keeps away from it
     doc, refused = derive.accessor_members(
@@ -253,6 +253,38 @@ def test_a_setters_method_never_renames_a_field():
     level = next(m for m in doc["classes"]["Leaf"]["members"] if m["name"] == "m_nLevel")
     assert level["evidence"] == ("Lua Leaf:GetLevel: this field is the method's only effect on self. "
                                  "Lua Leaf:SetLevel: its method 0x520 stores its argument in this field.")
+
+
+def test_an_is_predicate_and_its_setter_name_one_subject():
+    """Roadmap 3.6: IsEnabled and SetEnabled touch one field and nothing else, names that agree up to
+    the predicate's `Is`: the field is m_bIsEnabled (AISpawnVolume's +0x18C, which the two names had
+    left unnamed). A setter's method naming the field m_bIsReady where the other rules name it
+    m_nReady renames nothing; one subject for two fields (IsArmed's m_bIsArmed at +0x54, SetArmed's
+    m_nArmed at +0x58: a byte's b and n alike) names neither; a word that only starts with Is
+    (Island) keeps it."""
+    doc, refused = derive.accessor_members(CLASSES, [
+        b("Leaf", "IsEnabled", fields={"0x50": ["r:i8"]}),
+        b("Leaf", "SetEnabled", fields={"0x50": ["w:i8"]}, args=2, results=0),
+        b("Leaf", "GetReady", fields={"0x5c": ["r:i8"]}),
+        b("Leaf", "SetIsReady", calls=["0x9"], args=2, results=0),
+        b("Leaf", "IsArmed", fields={"0x54": ["r:i8"]}),
+        b("Leaf", "SetArmed", fields={"0x58": ["w:i8"]}, args=2, results=0),
+        b("Leaf", "GetIsland", fields={"0x48": ["r:i32"]})], POLY,
+        [_setter("SetIsReady", [["bool", "bIsReady"]], ["0x5c"], "i8", "0x560")])
+    got = {m["name"]: (m["offset"], m["proof"]) for m in doc["classes"]["Leaf"]["members"]}
+    assert got == {"m_bIsEnabled": ("0x50", ["lua:Leaf.IsEnabled", "lua:Leaf.SetEnabled"]),
+                   "m_nReady": ("0x5C", ["lua:Leaf.GetReady"]), "m_nIsland": ("0x48", ["lua:Leaf.GetIsland"])}
+    assert "Leaf+0x5C: its setters' methods name it ['m_bIsReady']; ['m_nReady'], from the other rules, stays" \
+        in refused
+    assert "Leaf.m_bIsArmed: names 2 offsets" in refused and "Leaf.m_nArmed: names 2 offsets" in refused
+    # a setter's method naming another field after the subject the other rules give one keeps away
+    doc, refused = derive.accessor_members(CLASSES, [
+        b("Leaf", "IsCharged", fields={"0x54": ["r:i8"]}),
+        b("Leaf", "SetCharged", calls=["0x9"], args=2, results=0)], POLY,
+        [_setter("SetCharged", [["bool", "bCharged"]], ["0x58"], "i8", "0x570")])
+    assert [(m["name"], m["offset"]) for m in doc["classes"]["Leaf"]["members"]] == [("m_bIsCharged", "0x54")]
+    assert "Leaf+0x58: its setters' methods name it ['m_nCharged'], a name the other rules give another field, " \
+           "which keeps it" in refused
 
 
 def test_the_truth_of_a_wider_field_names_nothing():

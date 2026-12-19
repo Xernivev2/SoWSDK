@@ -108,6 +108,11 @@ virtual function is a breaking change.
   builder's table (`globalobj.table_of`). A code review found destructors counted as
   constructors, unread writes over the member, a crash on a third fill of a refused member and the
   Lua leads lost; each is fixed with its test. 34 new mutants: 773 in all.
+- Item 3.6: an Is-predicate and its setter name one subject. Names that differ only by the
+  predicate's `Is` (and, for a byte, by its `b` or `n` prefix) agree; the field keeps the Is form,
+  so no published name changes. AISpawnVolume's +0x18C, which `IsEnabled` and `SetEnabled` had
+  named two ways, is `m_bIsEnabled` (122 members named); ResurrectionTower's `m_bIsActive` and
+  WorldCameraController's `m_bIsEnabled` gain their setters' proofs. 5 new mutants: 778 in all.
 
 ## 0.2.0 (2026-12-18)
 

@@ -267,11 +267,13 @@ def test_the_fields_the_data_names_through_members():
 def test_a_setters_method_adds_its_proof_to_a_member():
     """Quest's m_nNavMarkerTarget (+0x468) is named by SetNavMarkerTarget alone: its binding only
     calls the method that stores its argument there, and the check counts what a binding's method
-    reaches (facts.add_method_reach); WorldCameraController's +0x138 keeps IsEnabled's name."""
+    reaches (facts.add_method_reach); WorldCameraController's +0x138 keeps IsEnabled's name, and
+    SetEnabled's method, which stores there, adds its proof (roadmap 3.6: one subject)."""
     with open(os.path.join(ROOT, "data", "steam-1.21", "derived.md"), encoding="utf-8") as f:
         text = f.read()
     assert "| Quest | 0x468 | m_nNavMarkerTarget | uint64 | lua:Quest.SetNavMarkerTarget |" in text
-    assert "| WorldCameraController | 0x138 | m_bIsEnabled | uint8 | lua:WorldCameraController.IsEnabled |" in text
+    assert "| WorldCameraController | 0x138 | m_bIsEnabled | uint8 | lua:WorldCameraController.IsEnabled, " \
+           "lua:WorldCameraController.SetEnabled |" in text
 
 
 def test_the_headers_declare_the_views():
