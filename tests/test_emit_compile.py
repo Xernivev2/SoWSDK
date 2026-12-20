@@ -220,7 +220,7 @@ def test_unknown_slot_warns_on_use(have_headers):
 
 # The named slots in the README status table, measured 2026-12-14. A new name
 # changes this number on purpose: the README's must change with it.
-NAMED_SLOTS = 56
+NAMED_SLOTS = 64
 
 _TABLE_CALL = re.compile(r"^\s*(?:call|jmp|rex_jmp)\s+QWORD PTR \[\w+(?:\+(\d+))?\]", re.M)
 
@@ -334,7 +334,7 @@ def test_each_argument_goes_where_the_engine_puts_it(have_headers):
         places = [str(int(w[5:-1], 16)) if w.startswith("[rsp+") else w for w in places]
         want[f"pass_{c}_{s:03X}"] = dict(zip(places, values))
         probes.append(f'extern "C" void pass_{c}_{s:03X}(sow::{c}* p) {{ p->{call}; }}')
-    assert len(probes) == 36                         # the named slots that take parameters
+    assert len(probes) == 38                         # the named slots that take parameters
     ok, asm = compile_asm(INCLUDE, "\n".join(['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"] + probes) + "\n")
     assert ok, asm[-3000:]
     bodies = dict(re.findall(r"^(\w+)\s+PROC\b.*?\n(.*?)^\1\s+ENDP", asm, re.M | re.S))

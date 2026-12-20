@@ -116,6 +116,41 @@ def slot_names(classes: Dict[str, Dict], plan: Dict[str, range],
             continue
         used[c].add(name)
         named[(c, slot)] = {"name": name, "evidence": sorted(set(evidence))}
+
+    # roadmap 1.6 (report A, measured 2026-12-20): a slot whose table holds, at that slot, the very
+    # function a named slot's line holds there, a function no table holds at another slot, has that
+    # name and that signature (the same code): BaseLayerClass's and BrushBase's 0x18 to 0x1B hold
+    # BaseClass's SetVisible, GetVisible, Remove and RemoveFromWorld. Nothing says the class
+    # inherits from the named slot's class (no constructor chain stores its table).
+    def slots_of(c: Dict) -> List[str]:
+        got = (c.get("vtable") or {}).get("slots")
+        return got if isinstance(got, list) else []
+    where: Dict[str, Set[int]] = defaultdict(set)
+    for c in classes.values():
+        for i, f in enumerate(slots_of(c)):
+            where[f].add(i)
+    held: Dict[Tuple[int, str], Set[Tuple[str, str]]] = defaultdict(set)
+    for (d, slot), v in named.items():
+        for x in [d] + _descendants(classes, d):
+            sl = slots_of(classes[x])
+            if slot < len(sl):
+                held[(slot, sl[slot])].add((d, v["name"]))
+    for c in sorted(classes, key=lambda n: order.get(n, 0)):
+        sl = slots_of(classes[c])
+        for slot in plan.get(c, range(0)):
+            if (c, slot) in named or slot >= len(sl):
+                continue
+            src = held.get((slot, sl[slot]))
+            if not src or len(src) != 1 or where[sl[slot]] != {slot}:
+                continue
+            (d, name), = src
+            line = [c] + _ancestors(classes, c) + _descendants(classes, c)
+            if any(name in used[x] for x in line) or name in line:
+                conflicts.append(f"{c} slot 0x{slot:X}: {name} (the function {d}'s slot holds) already names "
+                                 f"another slot on this line, or a class")
+                continue
+            used[c].add(name)
+            named[(c, slot)] = {"name": name, "evidence": named[(d, slot)]["evidence"], "same_as": d}
     return named, conflicts
 
 

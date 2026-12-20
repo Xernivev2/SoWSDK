@@ -87,12 +87,12 @@ def test_compare_catches_a_signature():
     """Each build's own data proves the named slots' signatures; a change on one shows."""
     from sdkgen.__main__ import _catalogs, signatures_differ
     cats = _catalogs()
-    assert signatures_differ(cats, "gog-1.21", "steam-1.21") == {"compared": 56, "differ": []}
+    assert signatures_differ(cats, "gog-1.21", "steam-1.21") == {"compared": 64, "differ": []}
     gog = copy.deepcopy(cats["gog-1.21"])
     row, = [r for r in gog["arguments"]["bindings"] if (r["class"], r["member"]) == ("GameBase", "GetVisible")]
     row["returns"][0]["c_type"] = "int32"
     assert signatures_differ(dict(cats, **{"gog-1.21": gog}), "gog-1.21", "steam-1.21")["differ"] == \
-        ["BaseClass slot 0x19"]
+        ["BaseClass slot 0x19", "BaseLayerClass slot 0x19", "BrushBase slot 0x19"]   # theirs is BaseClass's
     # what proves a return type is compared too: one of GetVisible's implementations returning 2
     from sdkgen import hierarchy, signatures
     gog = copy.deepcopy(cats["gog-1.21"])
@@ -101,7 +101,7 @@ def test_compare_catches_a_signature():
     f, = [f for f in signatures.implementations(tree, "BaseClass", 0x19) if own[f]["values"] == [["rax", "const:0", 1]]]
     own[f]["values"] = [["rax", "const:2", 1]]
     assert signatures_differ(dict(cats, **{"gog-1.21": gog}), "gog-1.21", "steam-1.21")["differ"] == \
-        ["BaseClass slot 0x19"]
+        ["BaseClass slot 0x19", "BaseLayerClass slot 0x19", "BrushBase slot 0x19"]   # theirs is BaseClass's
 
 
 def test_compare_catches_what_the_tables_decide():

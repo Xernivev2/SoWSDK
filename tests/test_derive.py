@@ -112,6 +112,23 @@ def test_two_names_for_one_slot_name_neither():
     assert named == {} and "Hop, Jump" in conflicts[0]
 
 
+def test_a_slot_holding_a_named_slots_function_has_its_name():
+    """Roadmap 1.6 (report A): a slot whose table holds, at that slot, the very function a named
+    slot's line holds there, a function no table holds at another slot, has that name and marks
+    where it comes from (BaseLayerClass's 0x18 is BaseClass's SetVisible); a function at two slots
+    (_purecall's kind) names nothing."""
+    classes = {
+        "Root": {"name": "Root", "parent": None, "children": [], "size": 0x20, "abstract": False,
+                 "vtable": {"slots": ["0x10", "0x11", "0x12", "0x11"]}},
+        "Twin": {"name": "Twin", "parent": None, "children": [], "size": 0x20, "abstract": False,
+                 "vtable": {"slots": ["0x20", "0x11", "0x12", "0x23"]}},
+    }
+    plan = plan_slots(classes, ["Root", "Twin"], {"Root": 4, "Twin": 4})
+    named, conflicts = derive.slot_names(classes, plan, [b("Root", "Jump", vslots=[2]), b("Root", "Hop", vslots=[1])])
+    assert named[("Twin", 2)] == {"name": "Jump", "evidence": ["Root:Jump"], "same_as": "Root"}
+    assert ("Twin", 1) not in named and conflicts == []          # 0x11 sits at slots 1 and 3
+
+
 def test_a_slot_call_with_field_work_names_nothing():
     plan = _plan({"Root": 4, "Mid": None, "Leaf": 9})
     named, _ = derive.slot_names(CLASSES, plan, [b("Leaf", "Jump", vslots=[5], fields={"0x48": ["r:i8"]})])

@@ -163,6 +163,11 @@ virtual function is a breaking change.
   slots whose return was unproven are now declared without `SOW_UNPROVEN_RESULT` (SetVisible,
   Remove, SetHidden, CCharacter's ShowHUD and SetMotionBlur among them): 45 signatures proven
   whole, 11 with proven parameters. 3 new mutants: 850 in all.
+- Item 1.6: 8 virtual functions named by the very function. A slot whose table holds, at that
+  slot, the function a named slot's line holds there (a function no table holds at another slot)
+  has that name and signature: BaseLayerClass's and BrushBase's 0x18 to 0x1B are BaseClass's
+  SetVisible, GetVisible, Remove and RemoveFromWorld, and their headers say so. 64 slots named, 51
+  signatures proven whole, 13 with proven parameters. 4 new mutants: 854 in all.
 
 ## 0.2.0 (2026-12-18)
 

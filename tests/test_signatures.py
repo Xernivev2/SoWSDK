@@ -386,7 +386,13 @@ def _data_signatures(build):
 def test_the_named_slots_signatures():
     sigs = _data_signatures("steam-1.21")
     by = {(c, g["name"]): g for (c, _s), g in sigs.items()}
-    assert collections.Counter(g["status"] for g in sigs.values()) == {"proven": 45, "result": 11}
+    assert collections.Counter(g["status"] for g in sigs.values()) == {"proven": 51, "result": 13}
+    # BaseLayerClass's and BrushBase's 0x18 to 0x1B hold BaseClass's functions: its signatures
+    g = by[("BaseLayerClass", "Remove")]
+    assert (g["status"], g["ret"], g["proofs"][-1]) == ("proven", "void", "the same function as BaseClass's slot "
+                                                       "0x1A, whose signature this is")
+    assert [by[("BrushBase", n)]["status"] for n in ("SetVisible", "GetVisible", "Remove", "RemoveFromWorld")] == \
+        ["proven", "proven", "proven", "result"]
     show = {k: (g["status"], g["ret"], g["params"]) for k, g in by.items()}
     assert show[("BaseClass", "SetVisible")] == ("proven", "void", [("bool", "bVisible")])
     assert show[("BaseClass", "GetVisible")] == ("proven", "bool", [])
@@ -405,11 +411,12 @@ def test_the_named_slots_signatures():
     void = sorted(k[1] for k, g in by.items() if g["ret_proof"] and "returns nothing" in g["ret_proof"])
     assert void == ["DebugEnter", "DebugExit", "SetDepthOfFieldToDefaults"]
     # one implementation returning nothing, none a value (measured 2026-12-20, alike on GOG): 29
-    one = sorted(k[1] for k, g in by.items() if g["ret_proof"] and "none a value" in g["ret_proof"])
+    one = sorted(k[1] for k, g in by.items() if g["ret_proof"] and "none a value" in g["ret_proof"]
+                 and k[0] not in ("BaseLayerClass", "BrushBase"))      # BaseClass's functions: theirs
     assert len(one) == 29 and {"SetVisible", "Remove", "SetHidden", "ShowHUD", "SetMotionBlur"} <= set(one)
     assert show[("TriggerSpatialBase", "DebugEnter")] == ("proven", "void", [("GameBase*", "pArg1")])
     bools = {k: g["ret_proof"] for k, g in by.items() if g["ret"] == "bool"}
-    assert sum(1 for p in bools.values() if p.endswith("returns 0 or 1")) == 7
+    assert sum(1 for p in bools.values() if p.endswith("returns 0 or 1")) == 9    # 7, and two roots' GetVisible
     assert sorted(k[1] for k, p in bools.items() if p == "its uses") == ["AttachObject", "HasTag"]
     with open(os.path.join(ROOT, "data", "steam-1.21", "derived.md"), encoding="utf-8") as f:
         rows = f.read().splitlines()
@@ -511,3 +518,13 @@ def test_what_each_slot_function_reads(steam_flow):
     assert fn["0x629200"] == ["r8", "r9", "rcx", "rdx", "xmm1", "xmm2", "xmm3"]           # the CWorldUI classes'
     npc = {c["name"]: c for c in classes}["NPC"]["vtable"]["slots"]
     assert fn[npc[0x6A]] == ["r8", "rcx", "rdx"]        # NPC's SetSpawnArea tests r8b
+
+
+def test_the_roots_holding_base_class_functions_say_so():
+    """BaseLayerClass's header declares BaseClass's functions at 0x18 to 0x1B by their names, saying
+    whose function each is (derive.slot_names' same_as), with BaseClass's signatures."""
+    with open(os.path.join(ROOT, "include", "sow", "classes", "BaseLayerClass.hpp"), encoding="utf-8") as f:
+        text = f.read()
+    assert "    virtual void SetVisible(bool bVisible);  // slot 0x18, BaseClass's function, Lua GameBase:SetVisible" in text
+    assert "    virtual void Remove();  // slot 0x1A, BaseClass's function, Lua CCharacter:Remove, GameStartPoint:Remove" \
+        in text

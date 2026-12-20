@@ -384,7 +384,8 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                 lines.append(f"    {slot_decl(i, v, None)}  // slot {_hx(i)}, {v['status']}"
                              + (f" ({v['by']})" if v.get("by") else "") + f": {v['evidence']}")
             elif v:
-                lines.append(f"    {slot_decl(i, v, sigs.get(i))}  // slot {_hx(i)}, Lua {_users(v['evidence'])}")
+                same = f"{v['same_as']}'s function, " if v.get("same_as") else ""
+                lines.append(f"    {slot_decl(i, v, sigs.get(i))}  // slot {_hx(i)}, {same}Lua {_users(v['evidence'])}")
             else:
                 note = notes.get(i)
                 tail = f"  // called by Lua {_users(users)}" if users else ""

@@ -792,7 +792,7 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   such a path; nothing else in `arguments.json` changed. 49 mutants for this item and two 1.1
   mutants re-pointed at the new declarations: 225 in all, all killed.
 
-### 1.6 Name more virtual functions (BLOCKED: the exe names no more; names come confirmed in game)
+### 1.6 Name more virtual functions (BLOCKED: the exe names no more but the 8 of 2026-12-20; names come confirmed in game)
 
 - **Goal:** more of the 429 virtual slots the headers declare get names, each with evidence
   (56 are named now, each by the one Lua method that calls exactly that slot).
@@ -806,7 +806,10 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   - Lua methods: the 56 are every binding whose whole effect on self is one call through its
     table. The 74 that make one direct call on self call non-virtual methods: none is a thin
     wrapper around a slot (`mov rax, [rcx]; jmp [rax + k]`), none sits in self's own table (a
-    devirtualized call). The 37 that call one slot besides other effects hand it none of the
+    devirtualized call; corrected 2026-12-20 by report A: since item 1.7's methods, CCharacter's Hide
+    and ForceSetHidden are such wrappers of slot 0x20, SetHidden's, and ClearPlayAsFactionMemberNPC
+    reaches self's own entry through a lone jmp, so their names conflict with SetHidden's and none
+    names a slot). The 37 that call one slot besides other effects hand it none of the
     method's arguments and return none of its results: shared notification slots (slot 0x3 after
     seven setters, 0x2A after three of LightBase's). The 12 calls through an argument's table are
     the userdata payload's slot 1, no class's.
@@ -825,6 +828,16 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   GUESS ones are comments beside the `Unk_` declaration; `derived.md` lists them all. CONTRIBUTING.md
   and a "Name a virtual function" issue form say how to add one. The item is blocked on names
   people confirm in game; each one that comes in is checked and declared on the next generation.
+- **Done 2026-12-20: 8 names by the very function** (`derive.slot_names`, `same_as`; from report
+  A of a reverse-engineering survey the same day). A slot whose table holds, at that slot, the
+  function a named slot's line holds there, a function no table holds at another slot (only one
+  function sits at two slots on either build: slots 56 and 83, `_purecall`'s kind), has that name,
+  and the named slot's signature, proven over its line (the same code): BaseLayerClass's and
+  BrushBase's 0x18 to 0x1B hold BaseClass's SetVisible, GetVisible, Remove and RemoveFromWorld (both
+  roots have BaseClass's size and 31 of its 32 table entries, all but the destructor, on both
+  builds). Nothing claims the inheritance itself: no constructor chain of theirs stores BaseClass's
+  table. The headers say whose function each is. 64 slots named (56 before), 51 signatures proven
+  whole, 13 with proven parameters, alike on both builds. 5 new mutants.
 
 ### 1.7 The non-virtual methods and functions Lua reaches (DONE 2026-12-18, `011f0e7`: the methods; the static functions are item 3.10)
 

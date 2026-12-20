@@ -2,7 +2,7 @@
 
 Everything here is recomputed by `python -m sdkgen headers` from data/ alone.
 
-## Virtual slots named (56)
+## Virtual slots named (64)
 
 | Class | Slot | Name | Lua binding |
 | --- | --- | --- | --- |
@@ -18,6 +18,14 @@ Everything here is recomputed by `python -m sdkgen headers` from data/ alone.
 | BaseClass | 0x19 | GetVisible | GameBase:GetVisible |
 | BaseClass | 0x1A | Remove | CCharacter:Remove, GameStartPoint:Remove |
 | BaseClass | 0x1B | RemoveFromWorld | GameBase:RemoveFromWorld |
+| BaseLayerClass | 0x18 | SetVisible | GameBase:SetVisible |
+| BaseLayerClass | 0x19 | GetVisible | GameBase:GetVisible |
+| BaseLayerClass | 0x1A | Remove | CCharacter:Remove, GameStartPoint:Remove |
+| BaseLayerClass | 0x1B | RemoveFromWorld | GameBase:RemoveFromWorld |
+| BrushBase | 0x18 | SetVisible | GameBase:SetVisible |
+| BrushBase | 0x19 | GetVisible | GameBase:GetVisible |
+| BrushBase | 0x1A | Remove | CCharacter:Remove, GameStartPoint:Remove |
+| BrushBase | 0x1B | RemoveFromWorld | GameBase:RemoveFromWorld |
 | CCharacter | 0x3A | IsAI | CCharacter:IsAI |
 | CCharacter | 0x3B | HasTag | CCharacter:HasTag |
 | CCharacter | 0x3F | SetMotionBlur | CCharacter:SetMotionBlur |
@@ -70,7 +78,7 @@ Not named, with reasons (0):
 
 None yet: names come in with their proof.
 
-## Signatures of the named slots (56: 45 proven, 11 with proven parameters and an unproven return type, 0 unproven)
+## Signatures of the named slots (64: 51 proven, 13 with proven parameters and an unproven return type, 0 unproven)
 
 | Class | Slot | Signature | Status | Proven by | Reasons |
 | --- | --- | --- | --- | --- | --- |
@@ -86,6 +94,14 @@ None yet: names come in with their proof.
 | BaseClass | 0x19 | `bool GetVisible()` | proven | result: its uses, and every implementation (4) returns 0 or 1 | - |
 | BaseClass | 0x1A | `void Remove()` | proven | result: 1 of its 3 implementations return nothing and none a value, which its overrides would share | - |
 | BaseClass | 0x1B | `void RemoveFromWorld()` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
+| BaseLayerClass | 0x18 | `void SetVisible(bool bVisible)` | proven | result: 2 of its 22 implementations return nothing and none a value, which its overrides would share; the same function as BaseClass's slot 0x18, whose signature this is | - |
+| BaseLayerClass | 0x19 | `bool GetVisible()` | proven | result: its uses, and every implementation (4) returns 0 or 1; the same function as BaseClass's slot 0x19, whose signature this is | - |
+| BaseLayerClass | 0x1A | `void Remove()` | proven | result: 1 of its 3 implementations return nothing and none a value, which its overrides would share; the same function as BaseClass's slot 0x1A, whose signature this is | - |
+| BaseLayerClass | 0x1B | `void RemoveFromWorld()` | result | the same function as BaseClass's slot 0x1B, whose signature this is | no binding uses the result; 0 of 2 implementations return nothing |
+| BrushBase | 0x18 | `void SetVisible(bool bVisible)` | proven | result: 2 of its 22 implementations return nothing and none a value, which its overrides would share; the same function as BaseClass's slot 0x18, whose signature this is | - |
+| BrushBase | 0x19 | `bool GetVisible()` | proven | result: its uses, and every implementation (4) returns 0 or 1; the same function as BaseClass's slot 0x19, whose signature this is | - |
+| BrushBase | 0x1A | `void Remove()` | proven | result: 1 of its 3 implementations return nothing and none a value, which its overrides would share; the same function as BaseClass's slot 0x1A, whose signature this is | - |
+| BrushBase | 0x1B | `void RemoveFromWorld()` | result | the same function as BaseClass's slot 0x1B, whose signature this is | no binding uses the result; 0 of 2 implementations return nothing |
 | CCharacter | 0x3A | `bool IsAI()` | proven | result: its uses, and every implementation (2) returns 0 or 1 | - |
 | CCharacter | 0x3B | `bool HasTag(const char* pszTag)` | proven | result: its uses | - |
 | CCharacter | 0x3F | `void SetMotionBlur(float fArg1, bool bArg2, int32 nArg3, float fArg4, float fArg5, float fArg6)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |

@@ -215,11 +215,19 @@ def signature(classes: Dict[str, Dict], decl: str, slot: int, name: str, evidenc
 
 
 def signatures(classes: Dict[str, Dict], named: Dict[Tuple[str, int], Dict], arguments: Optional[Dict]) -> Dict:
-    """(declaring class, slot) -> signature, for every named slot (empty without arguments.json)."""
+    """(declaring class, slot) -> signature, for every named slot (empty without arguments.json); a
+    slot named by the function another named slot's line holds there (derive's `same_as`) has that
+    slot's signature, proven over that line."""
     if not arguments:
         return {}
     rows = {f"{r['class']}:{r['member']}": r for r in arguments["bindings"]}
     reads = (arguments.get("slot_reads") or {}).get("functions", {})
     own = arguments.get("slot_returns") or {}
-    return {k: signature(classes, k[0], k[1], v["name"], v["evidence"], rows, reads, own)
-            for k, v in named.items()}
+    out = {k: signature(classes, k[0], k[1], v["name"], v["evidence"], rows, reads, own)
+           for k, v in named.items() if not v.get("same_as")}
+    for k, v in named.items():
+        if v.get("same_as"):                         # the source slot's function: its signature, its line proven
+            src = out[(v["same_as"], k[1])]
+            out[k] = dict(src, proofs=list(src["proofs"]) + [f"the same function as {v['same_as']}'s slot "
+                                                             f"0x{k[1]:X}, whose signature this is"])
+    return out
