@@ -27,8 +27,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+    void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

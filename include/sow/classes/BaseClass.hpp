@@ -47,9 +47,9 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_015();
     SOW_UNKNOWN_SLOT virtual void Unk_016();
     SOW_UNKNOWN_SLOT virtual void Unk_017();
-    SOW_UNPROVEN_RESULT virtual void SetVisible(bool bVisible);  // slot 0x18, Lua GameBase:SetVisible
+    virtual void SetVisible(bool bVisible);  // slot 0x18, Lua GameBase:SetVisible
     virtual bool GetVisible();  // slot 0x19, Lua GameBase:GetVisible
-    SOW_UNPROVEN_RESULT virtual void Remove();  // slot 0x1A, Lua CCharacter:Remove, GameStartPoint:Remove
+    virtual void Remove();  // slot 0x1A, Lua CCharacter:Remove, GameStartPoint:Remove
     SOW_UNPROVEN_RESULT virtual void RemoveFromWorld();  // slot 0x1B, Lua GameBase:RemoveFromWorld
     SOW_UNKNOWN_SLOT virtual void Unk_01C();
     SOW_UNKNOWN_SLOT virtual void Unk_01D();

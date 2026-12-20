@@ -22,7 +22,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_028() override;  // slot 0x28, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_043() override;  // slot 0x43, declared on WorldUIInteractable

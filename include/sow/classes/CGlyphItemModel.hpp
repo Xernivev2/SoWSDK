@@ -23,7 +23,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
     uint8 _pad_0120[0x470];
     void* m_pTable0590;                          // +0x590  derived  the table of an object built in place here

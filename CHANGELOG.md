@@ -157,6 +157,12 @@ virtual function is a breaking change.
   rules, 130 before); the 25 fields other rules already name keep their names and gain a
   `prop:Class.Property` proof, which facts checks as it checks a `lua:` one. No name changes. 31
   new mutants: 847 in all.
+- Item 3.11, step 1: a slot no binding uses the result of is `void` when one implementation
+  returns nothing on every path that returns and none returns a value (a function returning a
+  value writes it on every path that returns, and overrides share the type). 29 of the 40 named
+  slots whose return was unproven are now declared without `SOW_UNPROVEN_RESULT` (SetVisible,
+  Remove, SetHidden, CCharacter's ShowHUD and SetMotionBlur among them): 45 signatures proven
+  whole, 11 with proven parameters. 3 new mutants: 850 in all.
 
 ## 0.2.0 (2026-12-18)
 

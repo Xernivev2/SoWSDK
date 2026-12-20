@@ -15,7 +15,11 @@ read only matters then. The return type is the C type the binding's use of the r
 
 THE IMPLEMENTATIONS' SIDE (arguments.json's slot_returns: implreturns.py and callsites.py read
 each function's own code). A slot no binding uses the result of returns void when every
-implementation returns nothing (no path writes rax or xmm0). A bool result is also proven so when
+implementation returns nothing (no path writes rax or xmm0), and also when one does and none
+returns a value (measured 2026-12-20): a function returning a value writes it on every path that
+returns (MSVC refuses one that does not, C4716; implreturns calls one that never returns unknown),
+and the overrides of a slot share its return type; an implementation that cannot be read
+contradicts nothing, one returning a value leaves the slot undecided. A bool result is also proven so when
 every implementation returns 0 or 1 on every path (a setcc, or those constants): a byte the
 callers only test could otherwise be a uint8. A location the call site leaves written that
 implementations read is a parameter of the C type every one of them that reads it uses it as (its
@@ -188,8 +192,12 @@ def signature(classes: Dict[str, Dict], decl: str, slot: int, name: str, evidenc
     ret_proof = "its uses" if ret else None
     mine = [own.get(fn) for fn in impls]
     void = sum(1 for o in mine if o and o["kind"] == "void")
+    value = sum(1 for o in mine if o and o["kind"] == "value")
     if not used and own and impls and void == len(impls):
         ret, ret_proof = "void", f"every implementation ({len(impls)}) returns nothing"
+    elif not used and void and not value:
+        ret, ret_proof = "void", (f"{void} of its {len(impls)} implementations return nothing and none a value, "
+                                  f"which its overrides would share")
     elif ret == "bool" and own and impls and all(only_truth(o) for o in mine):
         ret_proof = f"its uses, and every implementation ({len(impls)}) returns 0 or 1"
     if reasons or not lists:

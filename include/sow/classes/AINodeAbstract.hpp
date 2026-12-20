@@ -28,12 +28,12 @@ public:
     // slots 0x23..0x41: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x24, Lua AINodeAbstract:SetEnabled
-    SOW_UNPROVEN_RESULT virtual void SetSmartObject(void* pSmartObject);  // slot 0x25, Lua AINodeAbstract:SetSmartObject
-    SOW_UNPROVEN_RESULT virtual void SetSmartObjectPicker(void* pSmartObjectPicker);  // slot 0x26, Lua AINodeAbstract:SetSmartObjectPicker
+    virtual void SetSmartObject(void* pSmartObject);  // slot 0x25, Lua AINodeAbstract:SetSmartObject
+    virtual void SetSmartObjectPicker(void* pSmartObjectPicker);  // slot 0x26, Lua AINodeAbstract:SetSmartObjectPicker
     SOW_UNKNOWN_SLOT virtual void Unk_027();  // called by Lua AINodeAbstract:IsUsable
-    SOW_UNPROVEN_RESULT virtual void ClearReactivationTimer();  // slot 0x28, Lua AINodeAbstract:ClearReactivationTimer
-    SOW_UNPROVEN_RESULT virtual void SetSelectionPriority(int32 nSelectionPriority);  // slot 0x29, Lua AINodeAbstract:SetSelectionPriority
-    SOW_UNPROVEN_RESULT virtual void ClearSelectionPriority();  // slot 0x2A, Lua AINodeAbstract:ClearSelectionPriority
+    virtual void ClearReactivationTimer();  // slot 0x28, Lua AINodeAbstract:ClearReactivationTimer
+    virtual void SetSelectionPriority(int32 nSelectionPriority);  // slot 0x29, Lua AINodeAbstract:SetSelectionPriority
+    virtual void ClearSelectionPriority();  // slot 0x2A, Lua AINodeAbstract:ClearSelectionPriority
     SOW_UNKNOWN_SLOT virtual void Unk_02B();
     SOW_UNKNOWN_SLOT virtual void Unk_02C();
     SOW_UNKNOWN_SLOT virtual void Unk_02D();

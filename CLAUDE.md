@@ -155,8 +155,9 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
 - Signatures (`sdkgen/signatures.py`): a call through a table follows the standard ABI, so only a
   location the call site wrote since the last call that changes it can carry a parameter; the
   Lua arguments are the parameters unless another such location is read by an implementation,
-  which then types it by its own uses. A slot no binding uses the result of is void when every
-  implementation writes no return register.
+  which then types it by its own uses. A slot no binding uses the result of is void when one
+  implementation writes no return register on a path that returns and none returns a value (C4716:
+  a value is written on every path that returns; overrides share the type; measured 2026-12-20).
 - Non-virtual methods (`sdkgen/functions.py`, measured 2026-12-18): a handler whose calls on self
   all go to one function that receives every Lua argument (and whose result it pushes) names it
   `Class::Member`; the same call-site rule completes its signature (argflow records `live` at

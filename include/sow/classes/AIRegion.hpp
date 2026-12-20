@@ -20,7 +20,7 @@ protected:
 public:
     // overrides: AIRegion's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNPROVEN_RESULT void Remove() override;  // slot 0x1A, declared on BaseClass
+    void Remove() override;  // slot 0x1A, declared on BaseClass
 
     uint8 _pad_0120[0x10];
 };

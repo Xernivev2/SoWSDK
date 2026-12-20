@@ -25,7 +25,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on WorldMapNavMarker
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on WorldUIInteractable

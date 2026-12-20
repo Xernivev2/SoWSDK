@@ -70,50 +70,50 @@ Not named, with reasons (0):
 
 None yet: names come in with their proof.
 
-## Signatures of the named slots (56: 16 proven, 40 with proven parameters and an unproven return type, 0 unproven)
+## Signatures of the named slots (56: 45 proven, 11 with proven parameters and an unproven return type, 0 unproven)
 
 | Class | Slot | Signature | Status | Proven by | Reasons |
 | --- | --- | --- | --- | --- | --- |
 | AINodeAbstract | 0x24 | `void SetEnabled(bool bEnabled)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
-| AINodeAbstract | 0x25 | `void SetSmartObject(void* pSmartObject)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| AINodeAbstract | 0x26 | `void SetSmartObjectPicker(void* pSmartObjectPicker)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| AINodeAbstract | 0x28 | `void ClearReactivationTimer()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| AINodeAbstract | 0x29 | `void SetSelectionPriority(int32 nSelectionPriority)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| AINodeAbstract | 0x2A | `void ClearSelectionPriority()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| AINodeAbstract | 0x25 | `void SetSmartObject(void* pSmartObject)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| AINodeAbstract | 0x26 | `void SetSmartObjectPicker(void* pSmartObjectPicker)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| AINodeAbstract | 0x28 | `void ClearReactivationTimer()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| AINodeAbstract | 0x29 | `void SetSelectionPriority(int32 nSelectionPriority)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| AINodeAbstract | 0x2A | `void ClearSelectionPriority()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | AINodeAbstract | 0x2F | `bool IsAvailable()` | proven | result: its uses, and every implementation (3) returns 0 or 1 | - |
 | AISpawnerAmbientBase | 0x2F | `void SetEnabled(bool bEnabled)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
-| BaseClass | 0x18 | `void SetVisible(bool bVisible)` | result | - | no binding uses the result; 2 of 22 implementations return nothing |
+| BaseClass | 0x18 | `void SetVisible(bool bVisible)` | proven | result: 2 of its 22 implementations return nothing and none a value, which its overrides would share | - |
 | BaseClass | 0x19 | `bool GetVisible()` | proven | result: its uses, and every implementation (4) returns 0 or 1 | - |
-| BaseClass | 0x1A | `void Remove()` | result | - | no binding uses the result; 1 of 3 implementations return nothing |
+| BaseClass | 0x1A | `void Remove()` | proven | result: 1 of its 3 implementations return nothing and none a value, which its overrides would share | - |
 | BaseClass | 0x1B | `void RemoveFromWorld()` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
 | CCharacter | 0x3A | `bool IsAI()` | proven | result: its uses, and every implementation (2) returns 0 or 1 | - |
 | CCharacter | 0x3B | `bool HasTag(const char* pszTag)` | proven | result: its uses | - |
-| CCharacter | 0x3F | `void SetMotionBlur(float fArg1, bool bArg2, int32 nArg3, float fArg4, float fArg5, float fArg6)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x40 | `void SetMotionBlurToDefaults(float fArg1)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x41 | `void SetDepthOfField(float fArg1, bool bArg2, float fArg3, float fArg4, float fArg5, float fArg6, float fArg7, float fArg8)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x3F | `void SetMotionBlur(float fArg1, bool bArg2, int32 nArg3, float fArg4, float fArg5, float fArg6)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x40 | `void SetMotionBlurToDefaults(float fArg1)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x41 | `void SetDepthOfField(float fArg1, bool bArg2, float fArg3, float fArg4, float fArg5, float fArg6, float fArg7, float fArg8)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
 | CCharacter | 0x42 | `void SetDepthOfFieldToDefaults(float fArg1)` | proven | result: every implementation (1) returns nothing | - |
 | CCharacter | 0x4F | `void ClearMount(void* pMount)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
-| CCharacter | 0x51 | `void AddBrand()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x52 | `void RemoveBrand()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x58 | `void ApplyCommandSet(const char* pszCommandSet)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x59 | `void ReleaseCommandSet(const char* pszCommandSet)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x5A | `void ShowHUD(bool bHUD)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x5B | `void CinematicHUD(bool bArg1)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x61 | `void TutorialGameplayShow(void* pArg1)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x62 | `void TutorialGameplayHide()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x63 | `void TutorialPausingShow(void* pArg1)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x64 | `void TutorialPausingHide()` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x65 | `void AllowInterrogationTarget(bool bInterrogationTarget)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x66 | `void IncrementDynamicChallenge(void* pArg1, void* pArg2, int32 nArg3)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x67 | `void SetCombatHintEnabled(void* pArg1, bool bArg2)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x68 | `void ResetCombatHint(void* pCombatHint)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x69 | `void ResetCombatHints(bool bArg1, bool bArg2)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x6A | `void SetSpawnArea(void* pArg1, bool bArg2)` | result | parameter 2 (r8, the constant 1 at CCharacter:SetSpawnArea): every implementation that reads it (1) uses it as bool | no binding uses the result; 1 of 2 implementations return nothing |
-| CCharacter | 0x6B | `void SetSpawnAlarmArea(void* pArg1, bool bArg2)` | result | parameter 2 (r8, the constant 1 at CCharacter:SetSpawnAlarmArea): every implementation that reads it (1) uses it as bool | no binding uses the result; 1 of 2 implementations return nothing |
+| CCharacter | 0x51 | `void AddBrand()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x52 | `void RemoveBrand()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x58 | `void ApplyCommandSet(const char* pszCommandSet)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x59 | `void ReleaseCommandSet(const char* pszCommandSet)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x5A | `void ShowHUD(bool bHUD)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x5B | `void CinematicHUD(bool bArg1)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x61 | `void TutorialGameplayShow(void* pArg1)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x62 | `void TutorialGameplayHide()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x63 | `void TutorialPausingShow(void* pArg1)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x64 | `void TutorialPausingHide()` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x65 | `void AllowInterrogationTarget(bool bInterrogationTarget)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x66 | `void IncrementDynamicChallenge(void* pArg1, void* pArg2, int32 nArg3)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x67 | `void SetCombatHintEnabled(void* pArg1, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x68 | `void ResetCombatHint(void* pCombatHint)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x69 | `void ResetCombatHints(bool bArg1, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| CCharacter | 0x6A | `void SetSpawnArea(void* pArg1, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share; parameter 2 (r8, the constant 1 at CCharacter:SetSpawnArea): every implementation that reads it (1) uses it as bool | - |
+| CCharacter | 0x6B | `void SetSpawnAlarmArea(void* pArg1, bool bArg2)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share; parameter 2 (r8, the constant 1 at CCharacter:SetSpawnAlarmArea): every implementation that reads it (1) uses it as bool | - |
 | CCharacter | 0x6D | `void TeleportToObject(GameBase* pArg1)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
 | CCharacter | 0x6E | `void TeleportToPoint(float fArg1, float fArg2, float fArg3)` | result | - | no binding uses the result; 0 of 2 implementations return nothing |
-| CCharacter | 0x84 | `void SetCheckpointRespawnObject(GameBase* pCheckpointRespawnObject)` | result | - | no binding uses the result; 1 of 2 implementations return nothing |
-| GameBase | 0x20 | `void SetHidden(bool bHidden)` | result | - | no binding uses the result; 1 of 16 implementations return nothing |
+| CCharacter | 0x84 | `void SetCheckpointRespawnObject(GameBase* pCheckpointRespawnObject)` | proven | result: 1 of its 2 implementations return nothing and none a value, which its overrides would share | - |
+| GameBase | 0x20 | `void SetHidden(bool bHidden)` | proven | result: 1 of its 16 implementations return nothing and none a value, which its overrides would share | - |
 | GameBase | 0x21 | `bool GetHidden()` | proven | result: its uses, and every implementation (3) returns 0 or 1 | - |
 | PhysicsTestCollect | 0x23 | `void SetEnabled(bool bEnabled)` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
 | PhysicsTestCollect | 0x24 | `bool GetEnabled()` | proven | result: its uses, and every implementation (1) returns 0 or 1 | - |

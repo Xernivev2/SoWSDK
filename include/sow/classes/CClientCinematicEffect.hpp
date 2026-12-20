@@ -19,7 +19,7 @@ protected:
 
 public:
     // overrides: CClientCinematicEffect's table holds its own function in these slots
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
     // not decided whether CClientCinematicEffect overrides: slots 0x10, 0x12, 0x16..0x17
     //   (no constructor or destructor stores a table for CClientCinematicEffectBase, and the tables below do not tell its functions from its children's)

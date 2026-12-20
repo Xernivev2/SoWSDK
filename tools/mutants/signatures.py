@@ -166,4 +166,17 @@ MUTANTS = [
     ("emit: a slot is declared without its parameters", "sdkgen/emit_cpp.py",
      '    params = ", ".join(f"{t} {n}" for t, n in sig["params"])', '    params = ""',
      ["tests/test_emit_compile.py", "-k", "each_argument_goes"], True, None),
+    # roadmap 3.11 step 1: one implementation returning nothing, none a value, decides the slot void
+    ("signatures: a slot is void only when every implementation returns nothing", "sdkgen/signatures.py",
+     '    elif not used and void and not value:',
+     '    elif False:',
+     [SG, "-k", "implementations_return or named_slots_signatures"], False, None),
+    ("signatures: one implementation returning nothing outweighs one returning a value", "sdkgen/signatures.py",
+     '    elif not used and void and not value:',
+     '    elif not used and void:',
+     [SG, "-k", "implementations_return"], False, None),
+    ("signatures: one implementation returning nothing outweighs a binding using the result", "sdkgen/signatures.py",
+     '    elif not used and void and not value:',
+     '    elif void and not value:',
+     [SG, "-k", "implementations_return"], False, None),
 ]

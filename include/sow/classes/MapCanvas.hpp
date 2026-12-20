@@ -23,8 +23,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+    void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
     uint8 _pad_0120[0x218];
     uint64 m_nCanvasSettingsOverride;            // +0x338  derived

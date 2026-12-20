@@ -216,8 +216,11 @@ def _own(kind="void", values=(), complete=True, params=None):
 
 def test_what_the_implementations_return():
     """No binding uses the result and every implementation returns nothing: void, proven (roadmap
-    1.5's limit). A bool its uses prove is also proven by every implementation returning 0 or 1 in
-    al on every path (1.4's limit): a uint8 used only as a truth value reads the same."""
+    1.5's limit); one returning nothing and none a value decides it too, the others not read or
+    unknown (a value is written on every path that returns, and overrides share the type). One
+    returning nothing beside one returning a value decides nothing. A bool its uses prove is also
+    proven by every implementation returning 0 or 1 in al on every path (1.4's limit): a uint8 used
+    only as a truth value reads the same."""
     void = _own()
     truth = _own("value", [("rax", "truth", 1), ("rax", "const:0", 4)])
     g = _sig(_row([{}]), own={"0x11": void, "0x31": void})
@@ -226,8 +229,11 @@ def test_what_the_implementations_return():
     g = _sig(_row([{}]), own={"0x11": void, "0x31": truth})
     assert (g["status"], g["ret"], g["ret_proof"]) == ("result", None, None)
     assert g["reasons"] == ["no binding uses the result", "1 of 2 implementations return nothing"]
-    g = _sig(_row([{}]), own={"0x11": void})                            # one not read: nothing proven
-    assert g["ret"] is None and g["reasons"][1] == "1 of 2 implementations return nothing"
+    one = "1 of its 2 implementations return nothing and none a value, which its overrides would share"
+    g = _sig(_row([{}]), own={"0x11": void})                            # one not read: the void one decides
+    assert (g["status"], g["ret"], g["ret_proof"], g["reasons"]) == ("proven", "void", one, [])
+    g = _sig(_row([{}]), own={"0x11": void, "0x31": _own("unknown", [("rax", "load", 8)], complete=False)})
+    assert (g["status"], g["ret"], g["ret_proof"]) == ("proven", "void", one)
     used = _row([{}]) | {"returns": [{"call": {"kind": "slot", "slot": 1}, "c_type": None}]}
     assert _sig(used, own={"0x11": void, "0x31": void})["ret"] is None   # a binding uses it: its uses decide
     g = _sig(_row([], ret="bool"), name="GetVisible", own={"0x11": truth, "0x31": truth})
@@ -249,7 +255,7 @@ def test_a_parameter_its_readers_type():
     reads = {"0x11": ["rcx", "rdx", "r8"], "0x31": ["rcx", "rdx"]}
     tested, other = _own("unknown", complete=False, params={"r8": "bool"}), _own()
     g = _sig(_row([{}], live=[const]), reads=reads, own={"0x11": tested, "0x31": other})
-    assert (g["status"], g["params"]) == ("result", [("bool", "bArg1"), ("bool", "bArg2")])
+    assert (g["status"], g["params"]) == ("proven", [("bool", "bArg1"), ("bool", "bArg2")])   # 0x31 returns nothing
     assert g["proofs"] == ["parameter 2 (r8, the constant 1 at Root:SetVisible): every implementation that "
                            "reads it (1) uses it as bool"]
     for live, own in (
@@ -380,9 +386,9 @@ def _data_signatures(build):
 def test_the_named_slots_signatures():
     sigs = _data_signatures("steam-1.21")
     by = {(c, g["name"]): g for (c, _s), g in sigs.items()}
-    assert collections.Counter(g["status"] for g in sigs.values()) == {"proven": 16, "result": 40}
+    assert collections.Counter(g["status"] for g in sigs.values()) == {"proven": 45, "result": 11}
     show = {k: (g["status"], g["ret"], g["params"]) for k, g in by.items()}
-    assert show[("BaseClass", "SetVisible")] == ("result", None, [("bool", "bVisible")])
+    assert show[("BaseClass", "SetVisible")] == ("proven", "void", [("bool", "bVisible")])
     assert show[("BaseClass", "GetVisible")] == ("proven", "bool", [])
     assert show[("CCharacter", "HasTag")] == ("proven", "bool", [("const char*", "pszTag")])
     assert show[("WorldModel", "AttachObject")] == ("proven", "bool", [("GameBase*", "pObject")])
@@ -392,12 +398,15 @@ def test_the_named_slots_signatures():
     # roadmap 1.5's limits, closed by the implementations' own code: the spawn areas' r8 is a bool
     # (NPC's implementation tests r8b); three slots return nothing; seven bools return only 0 or 1
     g = by[("CCharacter", "SetSpawnArea")]
-    assert (g["status"], g["params"]) == ("result", [("void*", "pArg1"), ("bool", "bArg2")])
+    assert (g["status"], g["params"]) == ("proven", [("void*", "pArg1"), ("bool", "bArg2")])
     assert g["proofs"] == ["parameter 2 (r8, the constant 1 at CCharacter:SetSpawnArea): every implementation "
                            "that reads it (1) uses it as bool"]
-    assert g["reasons"] == ["no binding uses the result", "1 of 2 implementations return nothing"]
+    assert (g["ret"], g["reasons"]) == ("void", [])
     void = sorted(k[1] for k, g in by.items() if g["ret_proof"] and "returns nothing" in g["ret_proof"])
     assert void == ["DebugEnter", "DebugExit", "SetDepthOfFieldToDefaults"]
+    # one implementation returning nothing, none a value (measured 2026-12-20, alike on GOG): 29
+    one = sorted(k[1] for k, g in by.items() if g["ret_proof"] and "none a value" in g["ret_proof"])
+    assert len(one) == 29 and {"SetVisible", "Remove", "SetHidden", "ShowHUD", "SetMotionBlur"} <= set(one)
     assert show[("TriggerSpatialBase", "DebugEnter")] == ("proven", "void", [("GameBase*", "pArg1")])
     bools = {k: g["ret_proof"] for k, g in by.items() if g["ret"] == "bool"}
     assert sum(1 for p in bools.values() if p.endswith("returns 0 or 1")) == 7

@@ -1652,6 +1652,42 @@ so these miss their C++ bases' members and slot names, and count their overrides
   tables under them; the build comparison holds both (0 of 443 differ); `derived.md` lists the
   bases. The Lua casts keep the ClassDef line, as the engine's checks walk it.
 
+### 3.11 What the code proves of the slots' signatures (IN PROGRESS: step 1 DONE 2026-12-20)
+
+From a reverse-engineering survey of 2026-12-20 (report F, measured on both builds): the headers
+declare 413 slots, 56 named, 3 root destructors and 354 `Unk_` slots on 39 classes, whose 1,437
+implementations' own code proves complete parameter lists for 181 / 179 (151 / 149 of them
+`()`), lower bounds for 90 more, 182 parameter positions (51 typed by their own uses), and 37
+void returns, the builds agreeing on every position, type and return.
+
+- **Step 1, done 2026-12-20: one implementation returning nothing decides the slot**
+  (`sdkgen/signatures.py`). A slot no binding uses the result of is void when an implementation
+  returns nothing on every path that returns (implreturns: a function that never returns is
+  unknown) and none returns a value: a function returning a value writes it on every path that
+  returns (MSVC refuses one that does not, C4716), and the overrides of a slot share its return
+  type; an implementation not read, or unknown, contradicts nothing, and one returning a value
+  beside it leaves the slot undecided (none does, of the 56 named and the 354 unnamed). 29 of the
+  40 named slots whose return was unproven are proven void (SetVisible, Remove, SetHidden,
+  CCharacter's ShowHUD, SetMotionBlur and the tutorial and combat-hint setters among them): 45
+  signatures proven whole (16 before), 11 with proven parameters, alike on both builds. 3 new
+  mutants.
+- **Step 2, the unnamed slots' parameters:** a walk over every table function (2,001 per build)
+  recording each parameter position some implementation reads before any path from the entry
+  writes it (definite: the union of writes), and whether any further position may be read (the
+  intersection; a callee seen to write a register drops it, `registers.clobbers`; a callee not read
+  whole leaves its unwritten registers possible), calls and jumps through `this`'s own table
+  resolved per holder class. Report F's traps: home slots spilled through a copy of rsp (a variadic
+  logger on GOG), registers whole-program optimization keeps across a call (a definite read needs
+  the callee read whole), struct returns through rdx, parameters every implementation ignores.
+- **Step 3, returns from the callers:** the calls through an object's own table in the slot
+  functions, the handlers and the named methods (followed 3 calls deep), typing a slot's result by
+  their uses (report F: `void*` 9, `bool` 4), and step 1's rule over the unnamed slots' own
+  implementations (96 void).
+- **Step 4, the headers:** a complete list with a proven return declared with it and a marker of
+  its own (name unknown, signature proven); a complete list alone declared `void` with
+  `SOW_UNPROVEN_RESULT`; a partial list left `SOW_UNKNOWN_SLOT`, with the proven lower bound as a
+  comment (calling it with too few arguments would hand an implementation garbage).
+
 ---
 
 ## Milestone 4: using it (1.0.0)

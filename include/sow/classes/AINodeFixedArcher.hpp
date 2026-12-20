@@ -23,8 +23,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
-    SOW_UNPROVEN_RESULT void SetSmartObject(void* pSmartObject) override;  // slot 0x25, declared on AINodeAbstract
-    SOW_UNPROVEN_RESULT void SetSmartObjectPicker(void* pSmartObjectPicker) override;  // slot 0x26, declared on AINodeAbstract
+    void SetSmartObject(void* pSmartObject) override;  // slot 0x25, declared on AINodeAbstract
+    void SetSmartObjectPicker(void* pSmartObjectPicker) override;  // slot 0x26, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AINodeAbstract

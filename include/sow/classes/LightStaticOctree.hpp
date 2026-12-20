@@ -22,8 +22,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
+    void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on LightBase
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on LightBase
     SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on LightBase

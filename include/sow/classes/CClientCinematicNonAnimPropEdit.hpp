@@ -21,7 +21,7 @@ public:
     // overrides: every class below CClientCinematicNonAnimPropEdit holds one function in these slots, other than its parent's (no constructor or destructor stores a table of its own)
     SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
     // slots 0x23..0x26: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();

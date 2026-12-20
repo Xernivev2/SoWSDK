@@ -136,20 +136,23 @@ def test_unproven_signature_warns_on_use(have_headers):
 
 
 def test_unproven_result_warns_on_use(have_headers):
-    """Parameters proven, return type not: a call warns, through GameBase's override of the slot
-    and through NPC, which inherits a declaration of it."""
+    """Parameters proven, return type not: a call warns, through NPC's override of the slot and
+    through GameBase, which inherits BaseClass's declaration of it (RemoveFromWorld: neither of its
+    implementations is read as returning nothing)."""
     for cls in ("GameBase", "NPC"):
         src = ('#include "sow/sow.hpp"\n'
-               f"void f(sow::{cls}* p) {{ p->SetVisible(true); }}\n"
+               f"void f(sow::{cls}* p) {{ p->RemoveFromWorld(); }}\n"
                "int main() { return 0; }\n")
         ok, out = compile_check(INCLUDE, src)
         assert not ok and "C4996" in out and "return type not proven" in out, cls
 
 
 def test_a_proven_signature_compiles_clean(have_headers):
-    """GetVisible is proven whole: a call needs no suppression, warnings as errors."""
+    """GetVisible is proven whole, and SetVisible since one of its implementations returns nothing
+    and none a value (roadmap 3.11): a call needs no suppression, warnings as errors."""
     src = ('#include "sow/sow.hpp"\n'
            "bool f(sow::GameBase* p) { return p->GetVisible(); }\n"
+           "void s(sow::NPC* p) { p->SetVisible(true); }\n"
            "bool g(sow::NPC* p) { return p->GetVisible(); }\n"
            "bool h(sow::CCharacter* p) { return p->HasTag(\"x\"); }\n"
            "int main() { return 0; }\n")

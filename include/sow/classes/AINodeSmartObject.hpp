@@ -21,7 +21,7 @@ public:
     // overrides: AINodeSmartObject's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
-    SOW_UNPROVEN_RESULT void ClearReactivationTimer() override;  // slot 0x28, declared on AINodeAbstract
+    void ClearReactivationTimer() override;  // slot 0x28, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AINodeAbstract
     bool IsAvailable() override;  // slot 0x2F, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AINodeAbstract

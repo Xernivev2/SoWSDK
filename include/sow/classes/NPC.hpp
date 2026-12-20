@@ -34,7 +34,7 @@ protected:
 
 public:
     // overrides: NPC's table holds its own function in these slots
-    SOW_UNPROVEN_RESULT void Remove() override;  // slot 0x1A, declared on BaseClass
+    void Remove() override;  // slot 0x1A, declared on BaseClass
     SOW_UNPROVEN_RESULT void RemoveFromWorld() override;  // slot 0x1B, declared on BaseClass
 
     // not decided whether NPC overrides: slots 0xC, 0x10..0x13, 0x15, 0x18, 0x20, 0x22..0x3A, 0x3C..0x41, 0x43..0x5B, 0x61..0x77, 0x79..0x80, 0x82..0x84

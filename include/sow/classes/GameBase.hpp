@@ -28,11 +28,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00F() override;  // slot 0xF, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
-    SOW_UNPROVEN_RESULT void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
+    void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     bool GetVisible() override;  // slot 0x19, declared on BaseClass
 
     // slots 0x20..0x22: first declared on this class
-    SOW_UNPROVEN_RESULT virtual void SetHidden(bool bHidden);  // slot 0x20, Lua GameBase:SetHidden
+    virtual void SetHidden(bool bHidden);  // slot 0x20, Lua GameBase:SetHidden
     virtual bool GetHidden();  // slot 0x21, Lua GameBase:GetHidden
     SOW_UNKNOWN_SLOT virtual void Unk_022();
 
