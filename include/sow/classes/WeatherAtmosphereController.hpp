@@ -25,8 +25,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x30];
+    uint8 _pad_0120[0x20];
+    uint64 m_nForecast;                          // +0x140  derived
+    //     Property Forecast: its class's reader 0x1c2b9e4 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Forecast"), default).
+    uint8 _pad_0148[0x8];
 };
 static_assert(sizeof(WeatherAtmosphereController) == 0x150, "WeatherAtmosphereController size");
+static_assert(offsetof(WeatherAtmosphereController, m_nForecast) == 0x140, "WeatherAtmosphereController::m_nForecast");
 
 }  // namespace sow

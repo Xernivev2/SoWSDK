@@ -27,8 +27,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
 
-    uint8 _pad_01C0[0x8];
+    uint64 m_nQuestPresetMember;                 // +0x1C0  derived
+    //     Property QuestPresetMember: its class's reader 0x1ac1e4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestPresetMember"), default).
 };
 static_assert(sizeof(AISpawnerAmbientQuestPreset) == 0x1C8, "AISpawnerAmbientQuestPreset size");
+static_assert(offsetof(AISpawnerAmbientQuestPreset, m_nQuestPresetMember) == 0x1C0, "AISpawnerAmbientQuestPreset::m_nQuestPresetMember");
 
 }  // namespace sow

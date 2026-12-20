@@ -36,7 +36,7 @@ public:
     }
 
     uint8 m_bEnabled;                            // +0x120  derived
-    //     Lua MapPath:GetEnabled: this field is the method's only effect on self.
+    //     Lua MapPath:GetEnabled: this field is the method's only effect on self. Property StartEnabled: its class's reader 0x182e898 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     // +0x130 r:i32: Lua MapPath:SetEnabled
     uint8 _pad_0121[0x17];
 };

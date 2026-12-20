@@ -88,14 +88,17 @@ public:
     uint8 m_bEnabled;                            // +0x16C  derived
     //     Lua SpecialFX:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b8549c).
     // +0x16D r:i8: Lua SpecialFX:SetEnabled
-    // +0x16E r:i8: Lua SpecialFX:SetEnabled, SpecialFX:Toggle
+    uint8 _pad_016D[0x1];
+    uint8 m_bFaceTarget;                         // +0x16E  derived
+    //     Property FaceTarget: its class's reader 0x72235c stores here the bool its object's property record holds for it, Get(record, Hash("FaceTarget"), default).
     // +0x16F r:i8: Lua SpecialFX:SetEnabled
-    uint8 _pad_016D[0xB];
+    uint8 _pad_016F[0x9];
 };
 static_assert(sizeof(SpecialFX) == 0x178, "SpecialFX size");
 static_assert(offsetof(SpecialFX, m_pTable0120) == 0x120, "SpecialFX::m_pTable0120");
 static_assert(offsetof(SpecialFX, m_pTable0140) == 0x140, "SpecialFX::m_pTable0140");
 static_assert(offsetof(SpecialFX, m_nTarget) == 0x160, "SpecialFX::m_nTarget");
 static_assert(offsetof(SpecialFX, m_bEnabled) == 0x16C, "SpecialFX::m_bEnabled");
+static_assert(offsetof(SpecialFX, m_bFaceTarget) == 0x16E, "SpecialFX::m_bFaceTarget");
 
 }  // namespace sow

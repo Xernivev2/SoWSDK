@@ -40,7 +40,7 @@ public:
     // +0x130 ptr/r:i64: Lua VolumeController:SetEnabled
     uint8 _pad_0120[0x18];
     uint8 m_bEnabled;                            // +0x138  derived
-    //     Lua VolumeController:GetEnabled: this field is the method's only effect on self.
+    //     Lua VolumeController:GetEnabled: this field is the method's only effect on self. Property StartEnabled: its class's reader 0x2b9758 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     // +0x13C r:i32: Lua VolumeController:SetEnabled
     // +0x140 r:i32: Lua VolumeController:SetEnabled
     uint8 _pad_0139[0xF];

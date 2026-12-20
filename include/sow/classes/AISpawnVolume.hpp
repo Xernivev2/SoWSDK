@@ -54,7 +54,7 @@ public:
     // +0x188 w:i32: Lua AISpawnVolume:SetDirectionBackFront, AISpawnVolume:SetDirectionFrontBack
     uint8 _pad_0120[0x6C];
     uint8 m_bIsEnabled;                          // +0x18C  derived
-    //     Lua AISpawnVolume:IsEnabled, AISpawnVolume:SetEnabled: this field is the method's only effect on self (through the leaf method 0x11674cc).
+    //     Lua AISpawnVolume:IsEnabled, AISpawnVolume:SetEnabled: this field is the method's only effect on self (through the leaf method 0x11674cc). Property Enabled: its class's reader 0x71aa24 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
     uint8 _pad_018D[0x3];
 };
 static_assert(sizeof(AISpawnVolume) == 0x190, "AISpawnVolume size");

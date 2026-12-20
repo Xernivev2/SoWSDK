@@ -34,7 +34,9 @@ public:
     SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04B() override;  // slot 0x4B, declared on AINodeUsableAbstract
 
-    uint8 _pad_0240[0x18];
+    float m_fReactivationTime;                   // +0x240  derived
+    //     Property ReactivationTime: its class's reader 0x3600c8 stores here the float its object's property record holds for it, Get(record, Hash("ReactivationTime"), default).
+    uint8 _pad_0244[0x14];
     void* m_pTable0258;                          // +0x258  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 13 more store 0x1daaa00 (unnamed, 2 slots) here.
     uint8 _pad_0260[0x28];
@@ -43,6 +45,7 @@ public:
     uint8 _pad_0290[0x20];
 };
 static_assert(sizeof(AINodeSmartObject) == 0x2B0, "AINodeSmartObject size");
+static_assert(offsetof(AINodeSmartObject, m_fReactivationTime) == 0x240, "AINodeSmartObject::m_fReactivationTime");
 static_assert(offsetof(AINodeSmartObject, m_pTable0258) == 0x258, "AINodeSmartObject::m_pTable0258");
 static_assert(offsetof(AINodeSmartObject, m_pTable0288) == 0x288, "AINodeSmartObject::m_pTable0288");
 

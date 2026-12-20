@@ -30,12 +30,22 @@ public:
     SOW_UNKNOWN_SLOT void Unk_04E() override;  // slot 0x4E, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_0240[0x8];
+    float m_fReachRadius;                        // +0x240  derived
+    //     Property ReachRadius: its class's reader 0x1acb1a4 stores here the float its object's property record holds for it, Get(record, Hash("ReachRadius"), default).
+    uint8 _pad_0244[0x4];
     void* m_pTable0248;                          // +0x248  derived  the table of an object built in place here
     //     The methods of AINodeGoto store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_0250[0x28];
+    uint8 _pad_0250[0x24];
+    uint8 m_bForceUsage;                         // +0x274  derived
+    //     Property ForceUsage: its class's reader 0x1acb28c stores here the bool its object's property record holds for it, Get(record, Hash("ForceUsage"), default).
+    uint8 m_bDiscardOnFailure;                   // +0x275  derived
+    //     Property DiscardOnFailure: its class's reader 0x1acb28c stores here the bool its object's property record holds for it, Get(record, Hash("DiscardOnFailure"), default).
+    uint8 _pad_0276[0x2];
 };
 static_assert(sizeof(AINodeGoto) == 0x278, "AINodeGoto size");
+static_assert(offsetof(AINodeGoto, m_fReachRadius) == 0x240, "AINodeGoto::m_fReachRadius");
 static_assert(offsetof(AINodeGoto, m_pTable0248) == 0x248, "AINodeGoto::m_pTable0248");
+static_assert(offsetof(AINodeGoto, m_bForceUsage) == 0x274, "AINodeGoto::m_bForceUsage");
+static_assert(offsetof(AINodeGoto, m_bDiscardOnFailure) == 0x275, "AINodeGoto::m_bDiscardOnFailure");
 
 }  // namespace sow

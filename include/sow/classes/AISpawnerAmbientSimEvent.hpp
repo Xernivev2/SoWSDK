@@ -32,9 +32,13 @@ public:
 
     void* m_pTable01C0;                          // +0x1C0  derived  the table of an object built in place here
     //     The methods of AISpawnerAmbientSimEvent store 0x1db5860 (unnamed, 2 slots) here.
-    uint8 _pad_01C8[0x28];
+    uint8 _pad_01C8[0x22];
+    uint8 m_bSimEventHenchmen;                   // +0x1EA  derived
+    //     Property SimEventHenchmen: its class's reader 0x1ac2cb0 stores here the bool its object's property record holds for it, Get(record, Hash("SimEventHenchmen"), default).
+    uint8 _pad_01EB[0x5];
 };
 static_assert(sizeof(AISpawnerAmbientSimEvent) == 0x1F0, "AISpawnerAmbientSimEvent size");
 static_assert(offsetof(AISpawnerAmbientSimEvent, m_pTable01C0) == 0x1C0, "AISpawnerAmbientSimEvent::m_pTable01C0");
+static_assert(offsetof(AISpawnerAmbientSimEvent, m_bSimEventHenchmen) == 0x1EA, "AISpawnerAmbientSimEvent::m_bSimEventHenchmen");
 
 }  // namespace sow

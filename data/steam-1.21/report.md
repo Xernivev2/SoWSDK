@@ -118,6 +118,11 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Objects along globals' paths the handlers hand to one class's methods (LEAD) | 4: a ClassDef class 3, RTTI 0, unnamed 1; 5 more handed to several classes' |
 | Objects built in place inside ClassDef classes' objects (a table their methods store at this + offset) | 625: one table 408, two or more 217 |
 | Second tables of ClassDef classes (a table no code stores at [x + 0], at this + offset) | 62 places in 55 classes |
+| Property machinery (roadmap 3.6): hash, descriptor lookup, cores by type | 0x423e70, 0x25180c, bool 0x1157114, float 0x115b43c, int 0x1169594, string 0x115a54c |
+| Key makers, record lookups, key statics, getters, functions handed the create struct | 19, 195, 3899, 6851, 78 |
+| Fields named by the property their class's reader fills them with | 174: bool 73, float 34, int 11, record 56 |
+| Property stores refused, by reason | 123: a value ... 68; the store at ... does not follow the getter on every path 38; ... stores over the field again 6; read from another record than the object's own (...) 4; the property fills 3 fields of the class 3; the property fills 2 fields of the class 2; only a subclass's method fills it (AINodeSmartObject) 1; only a subclass's method fills it (AtmosphereSpatialBlend) 1 |
+| CONTROL: getter calls whose key is not known; readers the walk cuts short (READER_BLOCKS) | 705; 0 |
 | Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | 744: proven 211, return type unproven 526, unproven 7; 116 handlers or names refused |
 | Free functions static Lua functions name, the one engine call each handler makes with every argument (item 3.10) | 23: proven 7, return type unproven 8, unproven 8; 211 handlers or names refused |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1689 |

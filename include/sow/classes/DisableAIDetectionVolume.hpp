@@ -21,8 +21,12 @@ public:
     // overrides: DisableAIDetectionVolume's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_0120[0x20];
+    uint8 _pad_0120[0x18];
+    uint8 m_bStartEnabled;                       // +0x138  derived
+    //     Property StartEnabled: its class's reader 0x1a45a3c stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
+    uint8 _pad_0139[0x7];
 };
 static_assert(sizeof(DisableAIDetectionVolume) == 0x140, "DisableAIDetectionVolume size");
+static_assert(offsetof(DisableAIDetectionVolume, m_bStartEnabled) == 0x138, "DisableAIDetectionVolume::m_bStartEnabled");
 
 }  // namespace sow

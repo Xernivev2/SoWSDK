@@ -24,12 +24,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on WorldMapNavMarker
 
-    uint8 _pad_0150[0x150];
+    uint8 _pad_0150[0x38];
+    uint64 m_nRegion;                            // +0x188  derived
+    //     Property Region: its class's reader 0x1a34e78 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Region"), default).
+    uint8 _pad_0190[0x110];
     void* m_pTable02A0;                          // +0x2A0  derived  the table of an object built in place here
     //     The methods of WorldUIRegionPoint store 0x1daaa20 (unnamed, 1 slot), 0x1dc0488 (unnamed, 2 slots), 0x1dc0718 (unnamed, 2 slots) here.
     uint8 _pad_02A8[0x280];
 };
 static_assert(sizeof(WorldUIRegionPoint) == 0x528, "WorldUIRegionPoint size");
+static_assert(offsetof(WorldUIRegionPoint, m_nRegion) == 0x188, "WorldUIRegionPoint::m_nRegion");
 static_assert(offsetof(WorldUIRegionPoint, m_pTable02A0) == 0x2A0, "WorldUIRegionPoint::m_pTable02A0");
 
 }  // namespace sow

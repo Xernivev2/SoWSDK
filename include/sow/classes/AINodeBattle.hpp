@@ -129,22 +129,29 @@ public:
         return reinterpret_cast<void (*)(AINodeBattle*, bool)>(at)(this, bPaused);
     }
 
+    float m_fReachRadius;                        // +0x240  derived
+    //     Property ReachRadius: its class's reader 0x4a62c4 stores here the float its object's property record holds for it, Get(record, Hash("ReachRadius"), default).
     // +0x2D8 ptr/r:i64: Lua AINodeBattle:SetPaused
     // +0x2E0 r:i64: Lua AINodeBattle:SetPaused
     // +0x328 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
     // +0x538 r:i32: Lua AINodeBattle:GetUserCount
     // +0x558 r:i32: Lua AINodeBattle:GetUserCount
     // +0x570 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
+    uint8 _pad_0244[0x334];
+    uint64 m_nSetupRecord;                       // +0x578  derived
+    //     Property SetupRecord: its class's reader 0x528d4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("SetupRecord"), default).
     // +0x580 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured (+1 more)
     // +0x590 r:f32: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
-    uint8 _pad_0240[0x354];
+    uint8 _pad_0580[0x14];
     float m_fCaptureAmount;                      // +0x594  derived
     //     Lua AINodeBattle:GetCaptureAmount: this field is the method's only effect on self.
     float m_fCaptureLimit;                       // +0x598  derived
     //     Lua AINodeBattle:GetCaptureLimit: this field is the method's only effect on self.
     int32 m_nCaptureNumber;                      // +0x59C  derived
-    //     Lua AINodeBattle:GetCaptureNumber: this field is the method's only effect on self. Lua AINodeBattle:SetCaptureNumber: its method 0x7c83e0 stores its argument in this field.
-    uint8 _pad_05A0[0x9];
+    //     Lua AINodeBattle:GetCaptureNumber: this field is the method's only effect on self. Lua AINodeBattle:SetCaptureNumber: its method 0x7c83e0 stores its argument in this field. Property CaptureNumber: its class's reader 0x528d4c stores here the int its object's property record holds for it, Get(record, Hash("CaptureNumber"), default).
+    uint64 m_nPresentationBannerTextRecord;      // +0x5A0  derived
+    //     Property PresentationBannerTextRecord: its class's reader 0x528d4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("PresentationBannerTextRecord"), default).
+    uint8 _pad_05A8[0x1];
     uint8 m_nPaused;                             // +0x5A9  derived
     //     Lua AINodeBattle:GetPaused: this field is the method's only effect on self (through the leaf method 0x1b88ce8).
     // +0x5AC w:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
@@ -156,9 +163,12 @@ public:
     uint8 _pad_05BD[0x3];
 };
 static_assert(sizeof(AINodeBattle) == 0x5C0, "AINodeBattle size");
+static_assert(offsetof(AINodeBattle, m_fReachRadius) == 0x240, "AINodeBattle::m_fReachRadius");
+static_assert(offsetof(AINodeBattle, m_nSetupRecord) == 0x578, "AINodeBattle::m_nSetupRecord");
 static_assert(offsetof(AINodeBattle, m_fCaptureAmount) == 0x594, "AINodeBattle::m_fCaptureAmount");
 static_assert(offsetof(AINodeBattle, m_fCaptureLimit) == 0x598, "AINodeBattle::m_fCaptureLimit");
 static_assert(offsetof(AINodeBattle, m_nCaptureNumber) == 0x59C, "AINodeBattle::m_nCaptureNumber");
+static_assert(offsetof(AINodeBattle, m_nPresentationBannerTextRecord) == 0x5A0, "AINodeBattle::m_nPresentationBannerTextRecord");
 static_assert(offsetof(AINodeBattle, m_nPaused) == 0x5A9, "AINodeBattle::m_nPaused");
 static_assert(offsetof(AINodeBattle, m_bCaptureAllowed) == 0x5BC, "AINodeBattle::m_bCaptureAllowed");
 

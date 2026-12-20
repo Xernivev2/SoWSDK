@@ -50,11 +50,14 @@ public:
     // +0x158 r:i64/w:i64: Lua WorldPuzzleDoor:StartPuzzle
     // +0x188 r:i8: Lua WorldPuzzleDoor:EndPuzzle
     // +0x18A r:i8/w:i8: Lua WorldPuzzleDoor:EndPuzzle
-    // +0x190 r:i64: Lua WorldPuzzleDoor:EndPuzzle, WorldPuzzleDoor:StartPuzzle
+    uint8 _pad_0128[0x68];
+    uint64 m_nConfig;                            // +0x190  derived
+    //     Property Config: its class's reader 0x1861694 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Config"), default).
     // +0x1B8 r:i64: Lua WorldPuzzleDoor:EndPuzzle, WorldPuzzleDoor:StartPuzzle
-    uint8 _pad_0128[0x98];
+    uint8 _pad_0198[0x28];
 };
 static_assert(sizeof(WorldPuzzleDoor) == 0x1C0, "WorldPuzzleDoor size");
 static_assert(offsetof(WorldPuzzleDoor, m_pTable0120) == 0x120, "WorldPuzzleDoor::m_pTable0120");
+static_assert(offsetof(WorldPuzzleDoor, m_nConfig) == 0x190, "WorldPuzzleDoor::m_nConfig");
 
 }  // namespace sow

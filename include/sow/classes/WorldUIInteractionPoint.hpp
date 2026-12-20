@@ -23,9 +23,16 @@ public:
 
     void* m_pTable01D0;                          // +0x1D0  derived  the table of an object built in place here
     //     The methods of WorldUIInteractionPoint store 0x1daa9a0 (unnamed, 2 slots), 0x1daa9b0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
-    uint8 _pad_01D8[0x38];
+    uint8 _pad_01D8[0x20];
+    uint64 m_nIncludedReplayType;                // +0x1F8  derived
+    //     Property IncludedReplayType: its class's reader 0x1a221f8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedReplayType"), default).
+    uint64 m_nExcludedReplayType;                // +0x200  derived
+    //     Property ExcludedReplayType: its class's reader 0x1a221f8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedReplayType"), default).
+    uint8 _pad_0208[0x8];
 };
 static_assert(sizeof(WorldUIInteractionPoint) == 0x210, "WorldUIInteractionPoint size");
 static_assert(offsetof(WorldUIInteractionPoint, m_pTable01D0) == 0x1D0, "WorldUIInteractionPoint::m_pTable01D0");
+static_assert(offsetof(WorldUIInteractionPoint, m_nIncludedReplayType) == 0x1F8, "WorldUIInteractionPoint::m_nIncludedReplayType");
+static_assert(offsetof(WorldUIInteractionPoint, m_nExcludedReplayType) == 0x200, "WorldUIInteractionPoint::m_nExcludedReplayType");
 
 }  // namespace sow

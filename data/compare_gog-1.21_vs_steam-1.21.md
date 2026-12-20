@@ -28,6 +28,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Script classes' None, read alike (references, each metatable's types, reads typed) | yes |
 | Member pointers and inner objects of ClassDef classes (roadmap 3.4), and the one class each holds, alike | yes |
 | Non-virtual methods and free functions Lua reaches, named and typed alike (roadmap 1.7, 3.10) | yes |
+| Fields named by the property their class's reader fills them with, alike (roadmap 3.6) | yes |
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 56  |
 | Address IDs both builds derive alike (roadmap 2.1) | 2512: ClassDef 443, Ctor 433, Dtor 433, VTable 436, methods 744, free functions 23 |

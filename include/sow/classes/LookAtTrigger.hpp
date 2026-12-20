@@ -62,17 +62,31 @@ public:
     uint8 _pad_0130[0x20];
     void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
     //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1f66fb0 (unnamed, 2 slots), 0x1faeb18 (unnamed, 2 slots) here.
-    // +0x1CC w:i8: Lua LookAtTrigger:LockLookAt
-    // +0x1CD w:i8: Lua LookAtTrigger:LockLookAway
-    uint8 _pad_0158[0x76];
+    uint8 _pad_0158[0x50];
+    float m_fLineOfSightRadius;                  // +0x1A8  derived
+    //     Property LineOfSightRadius: its class's reader 0x6db63e0 stores here the float its object's property record holds for it, Get(record, Hash("LineOfSightRadius"), default).
+    uint8 _pad_01AC[0x20];
+    uint8 m_bLookAtLocked;                       // +0x1CC  derived
+    //     Property LookAtLocked: its class's reader 0x6db63e0 stores here the bool its object's property record holds for it, Get(record, Hash("LookAtLocked"), default).
+    uint8 m_bLookAwayLocked;                     // +0x1CD  derived
+    //     Property LookAwayLocked: its class's reader 0x6db63e0 stores here the bool its object's property record holds for it, Get(record, Hash("LookAwayLocked"), default).
     uint8 m_bEnabled;                            // +0x1CE  derived
-    //     Lua LookAtTrigger:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85018). Lua LookAtTrigger:SetEnabled: its method 0x1a5c8c4 stores its argument in this field.
-    uint8 _pad_01CF[0x9];
+    //     Lua LookAtTrigger:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85018). Lua LookAtTrigger:SetEnabled: its method 0x1a5c8c4 stores its argument in this field. Property StartEnabled: its class's reader 0x6db63e0 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
+    uint8 m_bIgnoreWorldInVisionMode;            // +0x1CF  derived
+    //     Property IgnoreWorldInVisionMode: its class's reader 0x6db63e0 stores here the bool its object's property record holds for it, Get(record, Hash("IgnoreWorldInVisionMode"), default).
+    uint8 m_bUseMaxAngleOffset;                  // +0x1D0  derived
+    //     Property UseMaxAngleOffset: its class's reader 0x1a5c3a4 stores here the bool its object's property record holds for it, Get(record, Hash("UseMaxAngleOffset"), default).
+    uint8 _pad_01D1[0x7];
 };
 static_assert(sizeof(LookAtTrigger) == 0x1D8, "LookAtTrigger size");
 static_assert(offsetof(LookAtTrigger, m_pTable0120) == 0x120, "LookAtTrigger::m_pTable0120");
 static_assert(offsetof(LookAtTrigger, m_pTable0128) == 0x128, "LookAtTrigger::m_pTable0128");
 static_assert(offsetof(LookAtTrigger, m_pTable0150) == 0x150, "LookAtTrigger::m_pTable0150");
+static_assert(offsetof(LookAtTrigger, m_fLineOfSightRadius) == 0x1A8, "LookAtTrigger::m_fLineOfSightRadius");
+static_assert(offsetof(LookAtTrigger, m_bLookAtLocked) == 0x1CC, "LookAtTrigger::m_bLookAtLocked");
+static_assert(offsetof(LookAtTrigger, m_bLookAwayLocked) == 0x1CD, "LookAtTrigger::m_bLookAwayLocked");
 static_assert(offsetof(LookAtTrigger, m_bEnabled) == 0x1CE, "LookAtTrigger::m_bEnabled");
+static_assert(offsetof(LookAtTrigger, m_bIgnoreWorldInVisionMode) == 0x1CF, "LookAtTrigger::m_bIgnoreWorldInVisionMode");
+static_assert(offsetof(LookAtTrigger, m_bUseMaxAngleOffset) == 0x1D0, "LookAtTrigger::m_bUseMaxAngleOffset");
 
 }  // namespace sow

@@ -30,7 +30,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0x10];
+    uint8 _pad_02B0[0x8];
+    float m_fRadius;                             // +0x2B8  derived
+    //     Property Radius: its class's reader 0x1acbe7c stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
+    uint8 _pad_02BC[0x4];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeDetour store 0x1daa9e0 (unnamed, 2 slots) here.
     uint8 _pad_02C8[0x28];
@@ -39,6 +42,7 @@ public:
     uint8 _pad_02F8[0x28];
 };
 static_assert(sizeof(AINodeDetour) == 0x320, "AINodeDetour size");
+static_assert(offsetof(AINodeDetour, m_fRadius) == 0x2B8, "AINodeDetour::m_fRadius");
 static_assert(offsetof(AINodeDetour, m_pTable02C0) == 0x2C0, "AINodeDetour::m_pTable02C0");
 static_assert(offsetof(AINodeDetour, m_pTable02F0) == 0x2F0, "AINodeDetour::m_pTable02F0");
 

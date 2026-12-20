@@ -26,8 +26,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
 
-    uint8 _pad_01C0[0x8];
+    uint64 m_nSpawnSocialExcludeTypes;           // +0x1C0  derived
+    //     Property SpawnSocialExcludeTypes: its class's reader 0x1ac14ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("SpawnSocialExcludeTypes"), default).
 };
 static_assert(sizeof(AISpawnerAmbientSocial) == 0x1C8, "AISpawnerAmbientSocial size");
+static_assert(offsetof(AISpawnerAmbientSocial, m_nSpawnSocialExcludeTypes) == 0x1C0, "AISpawnerAmbientSocial::m_nSpawnSocialExcludeTypes");
 
 }  // namespace sow

@@ -52,12 +52,23 @@ public:
     uint8 _pad_01D0[0x38];
     void* m_pTable0208;                          // +0x208  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db09d8 (unnamed, 2 slots) here.
-    uint8 _pad_0210[0x30];
+    uint8 _pad_0210[0x23];
+    uint8 m_bFace;                               // +0x233  derived
+    //     Property Face: its class's reader 0x35f7b0 stores here the bool its object's property record holds for it, Get(record, Hash("Face"), default).
+    uint8 _pad_0234[0x4];
+    float m_fAutoNodePriority;                   // +0x238  derived
+    //     Property AutoNodePriority: its class's reader 0x35f7b0 stores here the float its object's property record holds for it, Get(record, Hash("AutoNodePriority"), default).
+    uint8 m_bAutoEngageOnly;                     // +0x23C  derived
+    //     Property AutoEngageOnly: its class's reader 0x35f7b0 stores here the bool its object's property record holds for it, Get(record, Hash("AutoEngageOnly"), default).
+    uint8 _pad_023D[0x3];
 };
 static_assert(sizeof(AINodeUsableAbstract) == 0x240, "AINodeUsableAbstract size");
 static_assert(offsetof(AINodeUsableAbstract, m_pTable0178) == 0x178, "AINodeUsableAbstract::m_pTable0178");
 static_assert(offsetof(AINodeUsableAbstract, m_pTable01A0) == 0x1A0, "AINodeUsableAbstract::m_pTable01A0");
 static_assert(offsetof(AINodeUsableAbstract, m_pTable01C8) == 0x1C8, "AINodeUsableAbstract::m_pTable01C8");
 static_assert(offsetof(AINodeUsableAbstract, m_pTable0208) == 0x208, "AINodeUsableAbstract::m_pTable0208");
+static_assert(offsetof(AINodeUsableAbstract, m_bFace) == 0x233, "AINodeUsableAbstract::m_bFace");
+static_assert(offsetof(AINodeUsableAbstract, m_fAutoNodePriority) == 0x238, "AINodeUsableAbstract::m_fAutoNodePriority");
+static_assert(offsetof(AINodeUsableAbstract, m_bAutoEngageOnly) == 0x23C, "AINodeUsableAbstract::m_bAutoEngageOnly");
 
 }  // namespace sow

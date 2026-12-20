@@ -68,11 +68,13 @@ public:
     void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
     //     The methods of CombatExplosion store 0x1daa5f8 (unnamed, 2 slots), 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
     // +0x168 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
-    // +0x170 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
-    uint8 _pad_0150[0x28];
+    uint8 _pad_0150[0x20];
+    uint64 m_nCombatSpecialAttack;               // +0x170  derived
+    //     Property CombatSpecialAttack: its class's reader 0x3da438 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("CombatSpecialAttack"), default).
 };
 static_assert(sizeof(CombatExplosion) == 0x178, "CombatExplosion size");
 static_assert(offsetof(CombatExplosion, m_pTable0120) == 0x120, "CombatExplosion::m_pTable0120");
 static_assert(offsetof(CombatExplosion, m_pTable0148) == 0x148, "CombatExplosion::m_pTable0148");
+static_assert(offsetof(CombatExplosion, m_nCombatSpecialAttack) == 0x170, "CombatExplosion::m_nCombatSpecialAttack");
 
 }  // namespace sow

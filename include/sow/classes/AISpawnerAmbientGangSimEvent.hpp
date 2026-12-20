@@ -41,8 +41,18 @@ public:
         return reinterpret_cast<int32 (*)(AISpawnerAmbientGangSimEvent*)>(at)(this);
     }
 
-    uint8 _pad_01C0[0x20];
+    uint64 m_nAIType;                            // +0x1C0  derived
+    //     Property AIType: its class's reader 0x6f013a0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default).
+    uint8 _pad_01C8[0x10];
+    uint8 m_bCanSpawnWithoutGangLeaderTrait;     // +0x1D8  derived
+    //     Property CanSpawnWithoutGangLeaderTrait: its class's reader 0x6f013a0 stores here the bool its object's property record holds for it, Get(record, Hash("CanSpawnWithoutGangLeaderTrait"), default).
+    uint8 m_bCanSpawnWithoutGangLeader;          // +0x1D9  derived
+    //     Property CanSpawnWithoutGangLeader: its class's reader 0x6f013a0 stores here the bool its object's property record holds for it, Get(record, Hash("CanSpawnWithoutGangLeader"), default).
+    uint8 _pad_01DA[0x6];
 };
 static_assert(sizeof(AISpawnerAmbientGangSimEvent) == 0x1E0, "AISpawnerAmbientGangSimEvent size");
+static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_nAIType) == 0x1C0, "AISpawnerAmbientGangSimEvent::m_nAIType");
+static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_bCanSpawnWithoutGangLeaderTrait) == 0x1D8, "AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutGangLeaderTrait");
+static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_bCanSpawnWithoutGangLeader) == 0x1D9, "AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutGangLeader");
 
 }  // namespace sow

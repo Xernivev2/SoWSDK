@@ -51,7 +51,7 @@ public:
     // +0x158 r:f64/w:f64: Lua ScriptRelay:Trigger
     uint8 _pad_0120[0x48];
     uint8 m_nLocked;                             // +0x168  derived
-    //     Lua ScriptRelay:SetLocked: its method 0x1a55aac stores its argument in this field.
+    //     Lua ScriptRelay:SetLocked: its method 0x1a55aac stores its argument in this field. Property Locked: its class's reader 0x735698 stores here the bool its object's property record holds for it, Get(record, Hash("Locked"), default).
     // +0x169 w:i16: Lua ScriptRelay:Trigger
     // +0x16A r:i8: Lua ScriptRelay:Trigger
     uint8 _pad_0169[0x7];

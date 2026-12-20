@@ -23,8 +23,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x130];
+    uint8 _pad_0120[0x12B];
+    uint8 m_bLoadScreen;                         // +0x24B  derived
+    //     Property LoadScreen: its class's reader 0x1d6f0a8 stores here the bool its object's property record holds for it, Get(record, Hash("LoadScreen"), default).
+    uint8 _pad_024C[0x4];
 };
 static_assert(sizeof(FrontEndWorldManager) == 0x250, "FrontEndWorldManager size");
+static_assert(offsetof(FrontEndWorldManager, m_bLoadScreen) == 0x24B, "FrontEndWorldManager::m_bLoadScreen");
 
 }  // namespace sow

@@ -68,15 +68,47 @@ public:
         return reinterpret_cast<void (*)(AISpawnerAmbientBase*)>(at)(this);
     }
 
-    // +0x168 w:i64: Lua AISpawnerAmbientBase:ResetPredicate, AISpawnerAmbientBase:SetPredicate
-    uint8 _pad_0120[0x50];
+    uint8 _pad_0120[0x38];
+    uint64 m_nArea;                              // +0x158  derived
+    //     Property Area: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Area"), default).
+    uint8 _pad_0160[0x8];
+    uint64 m_nPredicate;                         // +0x168  derived
+    //     Property Predicate: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Predicate"), default).
     uint64 m_nAutoNodeTag;                       // +0x170  derived
-    //     Lua AISpawnerAmbientBase:SetAutoNodeTag: this field is the method's only effect on self.
+    //     Lua AISpawnerAmbientBase:SetAutoNodeTag: this field is the method's only effect on self. Property AutoNodeTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default).
+    uint64 m_nFortAssaultSide;                   // +0x178  derived
+    //     Property FortAssaultSide: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultSide"), default).
+    uint64 m_nFortAssaultStage;                  // +0x180  derived
+    //     Property FortAssaultStage: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultStage"), default).
+    uint64 m_nFortAssaultTag;                    // +0x188  derived
+    //     Property FortAssaultTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default).
+    uint64 m_nFortAssaultStageList;              // +0x190  derived
+    //     Property FortAssaultStageList: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultStageList"), default).
+    uint64 m_nGruntInventoryTransform;           // +0x198  derived
+    //     Property GruntInventoryTransform: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GruntInventoryTransform"), default).
+    uint8 _pad_01A0[0x10];
+    uint8 m_bAddToPlayersObjectSet;              // +0x1B0  derived
+    //     Property AddToPlayersObjectSet: its class's reader 0x1684e8 stores here the bool its object's property record holds for it, Get(record, Hash("AddToPlayersObjectSet"), default).
     // +0x1B1 w:i8: Lua AISpawnerAmbientBase:SetPredicate
+    uint8 _pad_01B1[0x5];
+    uint8 m_bFortAssaultInitialSpawner;          // +0x1B6  derived
+    //     Property FortAssaultInitialSpawner: its class's reader 0x1684e8 stores here the bool its object's property record holds for it, Get(record, Hash("FortAssaultInitialSpawner"), default).
+    uint8 m_bFortAssaultCaptureSpawner;          // +0x1B7  derived
+    //     Property FortAssaultCaptureSpawner: its class's reader 0x1684e8 stores here the bool its object's property record holds for it, Get(record, Hash("FortAssaultCaptureSpawner"), default).
     // +0x1B8 w:i8: Lua AISpawnerAmbientBase:SetPredicate
-    uint8 _pad_0178[0x48];
+    uint8 _pad_01B8[0x8];
 };
 static_assert(sizeof(AISpawnerAmbientBase) == 0x1C0, "AISpawnerAmbientBase size");
+static_assert(offsetof(AISpawnerAmbientBase, m_nArea) == 0x158, "AISpawnerAmbientBase::m_nArea");
+static_assert(offsetof(AISpawnerAmbientBase, m_nPredicate) == 0x168, "AISpawnerAmbientBase::m_nPredicate");
 static_assert(offsetof(AISpawnerAmbientBase, m_nAutoNodeTag) == 0x170, "AISpawnerAmbientBase::m_nAutoNodeTag");
+static_assert(offsetof(AISpawnerAmbientBase, m_nFortAssaultSide) == 0x178, "AISpawnerAmbientBase::m_nFortAssaultSide");
+static_assert(offsetof(AISpawnerAmbientBase, m_nFortAssaultStage) == 0x180, "AISpawnerAmbientBase::m_nFortAssaultStage");
+static_assert(offsetof(AISpawnerAmbientBase, m_nFortAssaultTag) == 0x188, "AISpawnerAmbientBase::m_nFortAssaultTag");
+static_assert(offsetof(AISpawnerAmbientBase, m_nFortAssaultStageList) == 0x190, "AISpawnerAmbientBase::m_nFortAssaultStageList");
+static_assert(offsetof(AISpawnerAmbientBase, m_nGruntInventoryTransform) == 0x198, "AISpawnerAmbientBase::m_nGruntInventoryTransform");
+static_assert(offsetof(AISpawnerAmbientBase, m_bAddToPlayersObjectSet) == 0x1B0, "AISpawnerAmbientBase::m_bAddToPlayersObjectSet");
+static_assert(offsetof(AISpawnerAmbientBase, m_bFortAssaultInitialSpawner) == 0x1B6, "AISpawnerAmbientBase::m_bFortAssaultInitialSpawner");
+static_assert(offsetof(AISpawnerAmbientBase, m_bFortAssaultCaptureSpawner) == 0x1B7, "AISpawnerAmbientBase::m_bFortAssaultCaptureSpawner");
 
 }  // namespace sow

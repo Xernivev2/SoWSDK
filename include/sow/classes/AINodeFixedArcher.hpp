@@ -61,15 +61,23 @@ public:
     uint8 _pad_02C8[0x28];
     void* m_pTable02F0;                          // +0x2F0  derived  the table of an object built in place here
     //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_02F8[0x28];
+    uint8 _pad_02F8[0x20];
+    float m_fRadius;                             // +0x318  derived
+    //     Property Radius: its class's reader 0x48b9ec0 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
+    uint8 _pad_031C[0x4];
     void* m_pTable0320;                          // +0x320  derived  the table of an object built in place here
     //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
+    uint8 _pad_0328[0x27];
+    uint8 m_bIgnoreBoundaryFov;                  // +0x34F  derived
+    //     Property IgnoreBoundaryFov: its class's reader 0x528620 stores here the bool its object's property record holds for it, Get(record, Hash("IgnoreBoundaryFov"), default).
     // +0x388 r:i64/w:i64: Lua AINodeFixedArcher:SetSetupRecord
-    uint8 _pad_0328[0x70];
+    uint8 _pad_0350[0x48];
 };
 static_assert(sizeof(AINodeFixedArcher) == 0x398, "AINodeFixedArcher size");
 static_assert(offsetof(AINodeFixedArcher, m_pTable02C0) == 0x2C0, "AINodeFixedArcher::m_pTable02C0");
 static_assert(offsetof(AINodeFixedArcher, m_pTable02F0) == 0x2F0, "AINodeFixedArcher::m_pTable02F0");
+static_assert(offsetof(AINodeFixedArcher, m_fRadius) == 0x318, "AINodeFixedArcher::m_fRadius");
 static_assert(offsetof(AINodeFixedArcher, m_pTable0320) == 0x320, "AINodeFixedArcher::m_pTable0320");
+static_assert(offsetof(AINodeFixedArcher, m_bIgnoreBoundaryFov) == 0x34F, "AINodeFixedArcher::m_bIgnoreBoundaryFov");
 
 }  // namespace sow

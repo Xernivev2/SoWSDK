@@ -26,8 +26,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
 
-    uint8 _pad_01C0[0x10];
+    uint64 m_nRequiredRow;                       // +0x1C0  derived
+    //     Property RequiredRow: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequiredRow"), default).
+    uint64 m_nRequirePlayerFollower;             // +0x1C8  derived
+    //     Property RequirePlayerFollower: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequirePlayerFollower"), default).
 };
 static_assert(sizeof(AISpawnerAmbientRow) == 0x1D0, "AISpawnerAmbientRow size");
+static_assert(offsetof(AISpawnerAmbientRow, m_nRequiredRow) == 0x1C0, "AISpawnerAmbientRow::m_nRequiredRow");
+static_assert(offsetof(AISpawnerAmbientRow, m_nRequirePlayerFollower) == 0x1C8, "AISpawnerAmbientRow::m_nRequirePlayerFollower");
 
 }  // namespace sow

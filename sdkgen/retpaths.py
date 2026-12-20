@@ -58,6 +58,7 @@ class ReturnPaths:
     FlowGraph)."""
 
     ENTRY: Dict[str, tuple] = {"rcx": ("this",)}        # the state a walk starts from
+    BLOCKS = MAX_BLOCKS                                 # block visits one walk makes before it is cut short
 
     def _observe(self, insn, st: Dict, primary) -> Optional[tuple]:
         """What a walk notes of an instruction in the state before it (sdkgen/storepaths.py: the
@@ -70,6 +71,13 @@ class ReturnPaths:
         self._walked: Dict[int, Optional[Dict[str, list]]] = {}
         self._memo: Dict[Tuple[int, str, int], Optional[tuple]] = {}
         self._clobbers: Dict[Tuple[int, int], frozenset] = {}     # registers.clobbers, by (function, depth)
+
+    def _call_result(self, insn, t: int, st: Dict) -> Tuple[tuple, tuple]:
+        """What a direct call of t leaves in (rax, xmm0), from the state before it: its result,
+        ("ret", callee, the rcx it is given, register). sdkgen/propnames.py reads a property getter's
+        result here."""
+        given = st.get("rcx")
+        return ("ret", t, given, "rax"), ("ret", t, given, "xmm0")
 
     def _changed(self, t: Optional[int]) -> Optional[frozenset]:
         """The volatile registers a direct call of t is seen to change (registers.clobbers: MSVC
@@ -226,15 +234,14 @@ class ReturnPaths:
                 and not self.fg.local(ops[0].imm - self.base, primary)
             if m == "call" or tail:
                 t = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
-                given = st.get("rcx")
+                result = self._call_result(insn, t, st) if t is not None else None
                 changed = self._changed(t)
                 for v in VOLATILE:                       # what the callee leaves stays (rax and xmm0: its result)
                     if changed is None or v in ("rax", "xmm0") or v in changed:
                         st.pop(v, None)
                 st.pop("_flags", None)
-                if t is not None:
-                    st["rax"] = ("ret", t, given, "rax")
-                    st["xmm0"] = ("ret", t, given, "xmm0")
+                if result is not None:
+                    st["rax"], st["xmm0"] = result
                 if tail:
                     out.append((st.get("rax"), st.get("xmm0"), st.get("_cond", frozenset())))
                     return True, out, None, blk, noted
@@ -256,7 +263,7 @@ class ReturnPaths:
         primary = self.fg.primary(f)
         entry: Dict[int, Dict] = {f: dict(self.ENTRY)}
         work, done = [f], 0
-        while work and done < MAX_BLOCKS:
+        while work and done < self.BLOCKS:
             pos = work.pop()
             done += 1
             st = dict(entry[pos])

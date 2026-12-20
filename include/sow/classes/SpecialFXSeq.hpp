@@ -105,12 +105,14 @@ public:
     // +0x240 w:i32/w:i64: Lua SpecialFXSeq:QuickShutdown, SpecialFXSeq:SetEnabled, SpecialFXSeq:Shutdown
     // +0x244 w:i32: Lua SpecialFXSeq:SetEnabled
     // +0x24A r:i8/w:i8: Lua SpecialFXSeq:SetEnabled, SpecialFXSeq:Toggle
-    // +0x24B r:i8: Lua SpecialFXSeq:SetEnabled, SpecialFXSeq:Toggle
-    uint8 _pad_0128[0x124];
+    uint8 _pad_0128[0x123];
+    uint8 m_bOneTime;                            // +0x24B  derived
+    //     Property OneTime: its class's reader 0x3d8a8c stores here the bool its object's property record holds for it, Get(record, Hash("OneTime"), default).
     uint8 m_bEnabled;                            // +0x24C  derived
     //     Lua SpecialFXSeq:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b854a8).
-    // +0x24D r:i8: Lua SpecialFXSeq:SetEnabled, SpecialFXSeq:Shutdown
-    uint8 _pad_024D[0x3];
+    uint8 m_bFaceTarget;                         // +0x24D  derived
+    //     Property FaceTarget: its class's reader 0x3d8dbc stores here the bool its object's property record holds for it, Get(record, Hash("FaceTarget"), default).
+    uint8 _pad_024E[0x2];
     void* m_pTable0250;                          // +0x250  derived  the table of an object built in place here
     //     The methods of SpecialFXSeq store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
     // +0x278 r:i8: Lua SpecialFXSeq:SetEnabled
@@ -118,7 +120,9 @@ public:
 };
 static_assert(sizeof(SpecialFXSeq) == 0x280, "SpecialFXSeq size");
 static_assert(offsetof(SpecialFXSeq, m_pTable0120) == 0x120, "SpecialFXSeq::m_pTable0120");
+static_assert(offsetof(SpecialFXSeq, m_bOneTime) == 0x24B, "SpecialFXSeq::m_bOneTime");
 static_assert(offsetof(SpecialFXSeq, m_bEnabled) == 0x24C, "SpecialFXSeq::m_bEnabled");
+static_assert(offsetof(SpecialFXSeq, m_bFaceTarget) == 0x24D, "SpecialFXSeq::m_bFaceTarget");
 static_assert(offsetof(SpecialFXSeq, m_pTable0250) == 0x250, "SpecialFXSeq::m_pTable0250");
 
 }  // namespace sow

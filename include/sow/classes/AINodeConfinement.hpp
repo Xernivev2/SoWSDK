@@ -24,12 +24,19 @@ public:
     // slots 0x42..0x42: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_042();
 
-    uint8 _pad_0178[0x8];
+    float m_fRadius;                             // +0x178  derived
+    //     Property Radius: its class's reader 0x6bdf58 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
+    uint8 _pad_017C[0x4];
     void* m_pTable0180;                          // +0x180  derived  the table of an object built in place here
     //     The methods of AINodeConfinement store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_0188[0x28];
+    uint8 _pad_0188[0x20];
+    uint8 m_bConfineCombat;                      // +0x1A8  derived
+    //     Property ConfineCombat: its class's reader 0x5290e0 stores here the bool its object's property record holds for it, Get(record, Hash("ConfineCombat"), default).
+    uint8 _pad_01A9[0x7];
 };
 static_assert(sizeof(AINodeConfinement) == 0x1B0, "AINodeConfinement size");
+static_assert(offsetof(AINodeConfinement, m_fRadius) == 0x178, "AINodeConfinement::m_fRadius");
 static_assert(offsetof(AINodeConfinement, m_pTable0180) == 0x180, "AINodeConfinement::m_pTable0180");
+static_assert(offsetof(AINodeConfinement, m_bConfineCombat) == 0x1A8, "AINodeConfinement::m_bConfineCombat");
 
 }  // namespace sow

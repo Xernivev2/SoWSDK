@@ -60,12 +60,16 @@ public:
         return reinterpret_cast<void (*)(AINodeAttackFixedTarget*, GameBase*)>(at)(this, pTarget);
     }
 
-    uint8 _pad_02B0[0x18];
+    uint8 _pad_02B0[0x10];
+    float m_fRadius;                             // +0x2C0  derived
+    //     Property Radius: its class's reader 0x6f0c7a0 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
+    uint8 _pad_02C4[0x4];
     void* m_pTable02C8;                          // +0x2C8  derived  the table of an object built in place here
     //     The methods of AINodeAttackFixedTarget store 0x1daa9e0 (unnamed, 2 slots) here.
     uint8 _pad_02D0[0x38];
 };
 static_assert(sizeof(AINodeAttackFixedTarget) == 0x308, "AINodeAttackFixedTarget size");
+static_assert(offsetof(AINodeAttackFixedTarget, m_fRadius) == 0x2C0, "AINodeAttackFixedTarget::m_fRadius");
 static_assert(offsetof(AINodeAttackFixedTarget, m_pTable02C8) == 0x2C8, "AINodeAttackFixedTarget::m_pTable02C8");
 
 }  // namespace sow

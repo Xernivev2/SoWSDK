@@ -42,7 +42,7 @@ public:
     }
 
     uint64 m_nLocation;                          // +0x1C0  derived
-    //     Lua AISpawnerAmbientLocation:GetLocation, AISpawnerAmbientLocation:SetLocation: this field is the method's only effect on self (through the leaf method 0x1ac3e68).
+    //     Lua AISpawnerAmbientLocation:GetLocation, AISpawnerAmbientLocation:SetLocation: this field is the method's only effect on self (through the leaf method 0x1ac3e68). Property Location: its class's reader 0x1ac3dd0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Location"), default).
 };
 static_assert(sizeof(AISpawnerAmbientLocation) == 0x1C8, "AISpawnerAmbientLocation size");
 static_assert(offsetof(AISpawnerAmbientLocation, m_nLocation) == 0x1C0, "AISpawnerAmbientLocation::m_nLocation");

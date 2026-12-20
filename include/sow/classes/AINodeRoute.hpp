@@ -24,8 +24,16 @@ public:
     // slots 0x42..0x42: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_042();
 
-    uint8 _pad_0178[0x70];
+    uint8 _pad_0178[0x5C];
+    float m_fReachRadius;                        // +0x1D4  derived
+    //     Property ReachRadius: its class's reader 0x1ac9c7c stores here the float its object's property record holds for it, Get(record, Hash("ReachRadius"), default).
+    uint8 _pad_01D8[0x4];
+    int32 m_nCapacity;                           // +0x1DC  derived
+    //     Property Capacity: its class's reader 0x1ac9c7c stores here the int its object's property record holds for it, Get(record, Hash("Capacity"), default).
+    uint8 _pad_01E0[0x8];
 };
 static_assert(sizeof(AINodeRoute) == 0x1E8, "AINodeRoute size");
+static_assert(offsetof(AINodeRoute, m_fReachRadius) == 0x1D4, "AINodeRoute::m_fReachRadius");
+static_assert(offsetof(AINodeRoute, m_nCapacity) == 0x1DC, "AINodeRoute::m_nCapacity");
 
 }  // namespace sow

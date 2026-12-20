@@ -23,7 +23,7 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, derive, emit_ids, fills, inheritance, pointees, signatures
+from . import __version__, addresses, derive, emit_ids, fills, inheritance, pointees, propnames, signatures
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -150,9 +150,11 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
 
 
 def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
-                confirmed=None, recovered=None, bases=None, functions=None, views=None, filled=None) -> str:
+                confirmed=None, recovered=None, bases=None, functions=None, views=None, filled=None,
+                properties=None) -> str:
     views = views or {}
     filled = filled or []
+    properties = properties or {"rows": [], "refused": []}
     sigs = sigs or {}
     confirmed = confirmed or {}
     recovered = recovered or {}
@@ -260,6 +262,19 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
         lines.append(f"| {r['class']} | 0x{off:X} | {names.get((r['class'], off), '-')} | {r['size']} | "
                      f"{(r['rtti'] or r['table']) if r['table'] else 'none'} | {r['constructor']} | {r['filler']} | "
                      f"{r['builder']} |")
+    rows = properties["rows"]
+    lines += ["", f"## Fields named by the property their class's reader fills them with ({len(rows)})", "",
+              "The class's reader stores there, on every path on from the call, the value its object's property "
+              "record holds for the property: Get(record, Hash(\"Name\"), default), the name a literal in the exe "
+              "(roadmap 3.6, sdkgen/propnames.py). The member is the property's name where no other rule names the "
+              "field; where one does, its name stays.", "",
+              "| Class | Offset | Property | Type | Member | Reader | Store |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    for r in rows:
+        off = int(r["offset"], 16)
+        lines.append(f"| {r['class']} | 0x{off:X} | {r['property']} | {r['type']} | {names.get((r['class'], off), '-')} | "
+                     f"{r['reader']} | {r['store']} |")
+    lines += ["", f"Property stores refused ({len(properties['refused'])}):", ""]
+    lines += [f"- {x}" for x in properties["refused"]]
     lines += ["", f"Refused ({len(refused) + len(dropped)}):", ""]
     lines += [f"- {x}" for x in refused + dropped]
     return "\n".join(lines) + "\n"
@@ -346,9 +361,12 @@ def cmd_headers(args) -> int:
     classes, topo, totals, floors, plan, binds = slot_plan(cats, args.primary)
     poly = {n: len(plan[n]) > 0 for n in classes if classes[n]["parent"] is None}
     layout = Layout({n: {"parent": c["parent"], "size": c["size"]} for n, c in classes.items()}, poly)
-    # a proof's binding touches what it touches on self, or what its named method returns or stores
+    # a proof's binding touches what it touches on self, or what its named method returns or stores;
+    # a `prop:` proof cites a field its class's reader fills with the property (roadmap 3.6)
     index = add_method_reach(binding_index(binds), (((cats[args.primary].get("arguments") or {})
                                                      .get("functions") or {}).get("functions")))
+    props = ((cats[args.primary].get("arguments") or {}).get("properties") or {}).get("rows") or []
+    index.update(propnames.proof_index(props))
     curated, errors = check_facts(load_facts(FACTS), layout, index)
     if errors:
         print(f"{len(errors)} error(s) in {FACTS}; no headers written:")
@@ -356,7 +374,8 @@ def cmd_headers(args) -> int:
             print("  " + e)
         return 1
     acc_doc, refused = derive.accessor_members(
-        classes, binds, poly, (((cats[args.primary].get("arguments") or {}).get("functions") or {}).get("functions")))
+        classes, binds, poly, (((cats[args.primary].get("arguments") or {}).get("functions") or {}).get("functions")),
+        props)
     derived, derr = check_facts(acc_doc, layout, index, derived=True)
     refused += [f"check: {e}" for e in derr]
     members, dropped = _merge(curated, derived)
@@ -434,7 +453,8 @@ def cmd_headers(args) -> int:
                             {n: (c["classdef_parent"], c["parent"]) for n, c in classes.items()
                              if c.get("cpp_base")},
                             (cats[args.primary].get("arguments") or {}).get("functions"), views,
-                            filled.get(args.primary, [])))
+                            filled.get(args.primary, []),
+                            (cats[args.primary].get("arguments") or {}).get("properties")))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

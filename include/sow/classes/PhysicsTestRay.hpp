@@ -37,9 +37,29 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of PhysicsTestRay store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
-    uint8 _pad_0128[0xA0];
+    uint8 _pad_0128[0x70];
+    uint64 m_nIncludedCharacterTypeList;         // +0x198  derived
+    //     Property IncludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedCharacterTypeList"), default).
+    uint64 m_nExcludedCharacterTypeList;         // +0x1A0  derived
+    //     Property ExcludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedCharacterTypeList"), default).
+    uint8 m_bEnabled;                            // +0x1A8  derived
+    //     Property Enabled: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
+    uint8 m_bCollectAllObjectsOnPath;            // +0x1A9  derived
+    //     Property CollectAllObjectsOnPath: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("CollectAllObjectsOnPath"), default).
+    uint8 m_bUseScript;                          // +0x1AA  derived
+    //     Property UseScript: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("UseScript"), default).
+    uint8 _pad_01AB[0x1];
+    float m_fRayLength;                          // +0x1AC  derived
+    //     Property RayLength: its class's reader 0x6daa250 stores here the float its object's property record holds for it, Get(record, Hash("RayLength"), default).
+    uint8 _pad_01B0[0x18];
 };
 static_assert(sizeof(PhysicsTestRay) == 0x1C8, "PhysicsTestRay size");
 static_assert(offsetof(PhysicsTestRay, m_pTable0120) == 0x120, "PhysicsTestRay::m_pTable0120");
+static_assert(offsetof(PhysicsTestRay, m_nIncludedCharacterTypeList) == 0x198, "PhysicsTestRay::m_nIncludedCharacterTypeList");
+static_assert(offsetof(PhysicsTestRay, m_nExcludedCharacterTypeList) == 0x1A0, "PhysicsTestRay::m_nExcludedCharacterTypeList");
+static_assert(offsetof(PhysicsTestRay, m_bEnabled) == 0x1A8, "PhysicsTestRay::m_bEnabled");
+static_assert(offsetof(PhysicsTestRay, m_bCollectAllObjectsOnPath) == 0x1A9, "PhysicsTestRay::m_bCollectAllObjectsOnPath");
+static_assert(offsetof(PhysicsTestRay, m_bUseScript) == 0x1AA, "PhysicsTestRay::m_bUseScript");
+static_assert(offsetof(PhysicsTestRay, m_fRayLength) == 0x1AC, "PhysicsTestRay::m_fRayLength");
 
 }  // namespace sow

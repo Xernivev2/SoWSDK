@@ -469,7 +469,8 @@ def compare(a: Dict, b: Dict) -> Dict:
             ra = compare_arguments(a, b)
             out["arguments"] = ra
             out["agree"] = out["agree"] and not ra["differ"] and ra["globals_agree"] and ra["registry_agree"] \
-                and ra.get("members_agree", True) and ra.get("functions_agree", True)
+                and ra.get("members_agree", True) and ra.get("functions_agree", True) \
+                and ra.get("properties_agree", True)
     return out
 
 
@@ -507,7 +508,9 @@ def compare_md(r: Dict) -> str:
                   f"| Member pointers and inner objects of ClassDef classes (roadmap 3.4), and the one class each holds, alike | "
                   f"{'yes' if ra.get('members_agree', True) else 'no'} |",
                   f"| Non-virtual methods and free functions Lua reaches, named and typed alike (roadmap 1.7, 3.10) | "
-                  f"{'yes' if ra.get('functions_agree', True) else 'no'} |"]
+                  f"{'yes' if ra.get('functions_agree', True) else 'no'} |",
+                  f"| Fields named by the property their class's reader fills them with, alike (roadmap 3.6) | "
+                  f"{'yes' if ra.get('properties_agree', True) else 'no'} |"]
     ri = r.get("inheritance")
     if ri:
         lines += [f"| Classes whose overrides or undecided slots, or abstract floors, differ | "

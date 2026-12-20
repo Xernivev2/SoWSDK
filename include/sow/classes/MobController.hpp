@@ -86,10 +86,14 @@ public:
 
     // +0x120 r:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
     // +0x128 ptr/r:i64/w:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
+    uint8 _pad_0120[0x28];
+    uint64 m_nLocator;                           // +0x148  derived
+    //     Property Locator: its class's reader 0x7a4e48 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Locator"), default).
     // +0x150 r:i8/w:i8: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:DeactivateMob
     // +0x158 r:i64/w:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed
-    uint8 _pad_0120[0x40];
+    uint8 _pad_0150[0x10];
 };
 static_assert(sizeof(MobController) == 0x160, "MobController size");
+static_assert(offsetof(MobController, m_nLocator) == 0x148, "MobController::m_nLocator");
 
 }  // namespace sow

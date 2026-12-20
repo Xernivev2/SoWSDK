@@ -27,10 +27,14 @@ public:
     uint8 _pad_0128[0x8];
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of CombatTrapWorld store 0x1daa5f8 (unnamed, 2 slots), 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
-    uint8 _pad_0138[0x68];
+    uint8 _pad_0138[0x58];
+    uint64 m_nAreaOverride;                      // +0x190  derived
+    //     Property AreaOverride: its class's reader 0x696354 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AreaOverride"), default).
+    uint8 _pad_0198[0x8];
 };
 static_assert(sizeof(CombatTrapWorld) == 0x1A0, "CombatTrapWorld size");
 static_assert(offsetof(CombatTrapWorld, m_pTable0120) == 0x120, "CombatTrapWorld::m_pTable0120");
 static_assert(offsetof(CombatTrapWorld, m_pTable0130) == 0x130, "CombatTrapWorld::m_pTable0130");
+static_assert(offsetof(CombatTrapWorld, m_nAreaOverride) == 0x190, "CombatTrapWorld::m_nAreaOverride");
 
 }  // namespace sow

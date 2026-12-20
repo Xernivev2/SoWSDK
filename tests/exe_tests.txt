@@ -136,3 +136,4 @@ steam-1.21    tests/test_address_library.py::test_the_steam_exes_header
 gog-1.21      tests/test_address_library.py::test_the_gog_exes_header
 steam-1.21    tests/test_registration.py::test_the_steam_class_list
 gog-1.21      tests/test_registration.py::test_the_gog_class_list
+steam-1.21    tests/test_propnames.py::test_the_properties_of_the_steam_exe

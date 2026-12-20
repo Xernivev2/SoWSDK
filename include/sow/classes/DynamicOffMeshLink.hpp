@@ -44,13 +44,21 @@ public:
         return reinterpret_cast<void (*)(DynamicOffMeshLink*, bool)>(at)(this, bEnabled);
     }
 
+    uint8 _pad_0120[0x50];
+    uint64 m_nMovementType;                      // +0x170  derived
+    //     Property MovementType: its class's reader 0x6f0ef70 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("MovementType"), default).
     // +0x180 r:i32: Lua DynamicOffMeshLink:SetEnabled
-    uint8 _pad_0120[0x70];
+    uint8 _pad_0178[0x18];
     uint8 m_bEnabled;                            // +0x190  derived
-    //     Lua DynamicOffMeshLink:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1ad1848). Lua DynamicOffMeshLink:SetEnabled: its method 0x1ad240c stores its argument in this field.
-    uint8 _pad_0191[0x7];
+    //     Lua DynamicOffMeshLink:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1ad1848). Lua DynamicOffMeshLink:SetEnabled: its method 0x1ad240c stores its argument in this field. Property StartEnabled: its class's reader 0x6f0ef70 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
+    uint8 _pad_0191[0x1];
+    uint8 m_bAttachToNavMesh;                    // +0x192  derived
+    //     Property AttachToNavMesh: its class's reader 0x6f0ef70 stores here the bool its object's property record holds for it, Get(record, Hash("AttachToNavMesh"), default).
+    uint8 _pad_0193[0x5];
 };
 static_assert(sizeof(DynamicOffMeshLink) == 0x198, "DynamicOffMeshLink size");
+static_assert(offsetof(DynamicOffMeshLink, m_nMovementType) == 0x170, "DynamicOffMeshLink::m_nMovementType");
 static_assert(offsetof(DynamicOffMeshLink, m_bEnabled) == 0x190, "DynamicOffMeshLink::m_bEnabled");
+static_assert(offsetof(DynamicOffMeshLink, m_bAttachToNavMesh) == 0x192, "DynamicOffMeshLink::m_bAttachToNavMesh");
 
 }  // namespace sow

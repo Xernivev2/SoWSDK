@@ -43,13 +43,15 @@ public:
         return reinterpret_cast<void (*)(EventCounter*, int32)>(at)(this, nArg1);
     }
 
-    // +0x198 r:i32/w:i32: Lua EventCounter:EventDecrement, EventCounter:EventIncrement
-    uint8 _pad_0120[0x7C];
+    uint8 _pad_0120[0x78];
+    int32 m_nStartingValue;                      // +0x198  derived
+    //     Property StartingValue: its class's reader 0x1a5e674 stores here the int its object's property record holds for it, Get(record, Hash("StartingValue"), default).
     uint8 m_nLock;                               // +0x19C  derived
     //     Lua EventCounter:SetLock: this field is the method's only effect on self.
     uint8 _pad_019D[0x3];
 };
 static_assert(sizeof(EventCounter) == 0x1A0, "EventCounter size");
+static_assert(offsetof(EventCounter, m_nStartingValue) == 0x198, "EventCounter::m_nStartingValue");
 static_assert(offsetof(EventCounter, m_nLock) == 0x19C, "EventCounter::m_nLock");
 
 }  // namespace sow

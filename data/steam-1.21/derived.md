@@ -615,44 +615,130 @@ Each class's constructor and destructor store its C++ base's table; the header d
 - WorldUIMapZoneInfoNode: WorldMapNavMarker (ClassDef parent: GameBase)
 - WorldUIRegionPoint: WorldMapNavMarker (ClassDef parent: GameBase)
 
-## Members named by accessor bindings (130)
+## Members named by accessor bindings (278)
 
 | Class | Offset | Member | Type | Proof |
 | --- | --- | --- | --- | --- |
 | AINodeAbstract | 0x16C | m_bEnabled | uint8 | lua:AINodeAbstract.GetEnabled |
+| AINodeAnimate | 0x2B4 | m_bInteruptWithNewAnimate | uint8 | prop:AINodeAnimate.InteruptWithNewAnimate |
+| AINodeAnimate | 0x2B5 | m_bAnimateInPlace | uint8 | prop:AINodeAnimate.AnimateInPlace |
+| AINodeAnimatedAttack | 0x2B4 | m_bLockTarget | uint8 | prop:AINodeAnimatedAttack.LockTarget |
+| AINodeAnimatedAttack | 0x320 | m_fRadius | float | prop:AINodeAnimatedAttack.Radius |
+| AINodeAttackFixedTarget | 0x2C0 | m_fRadius | float | prop:AINodeAttackFixedTarget.Radius |
 | AINodeAttract | 0x2B0 | m_nMovementSpeed | int32 | lua:AINodeAttract.SetMovementSpeed |
+| AINodeAttract | 0x2B8 | m_fRadius | float | prop:AINodeAttract.Radius |
+| AINodeAttract | 0x2EC | m_nMaximumCount | int32 | prop:AINodeAttract.MaximumCount |
 | AINodeAttract | 0x2F0 | m_nAttractionPaused | uint8 | lua:AINodeAttract.GetAttractionPaused, lua:AINodeAttract.SetAttractionPaused |
+| AINodeBattle | 0x240 | m_fReachRadius | float | prop:AINodeBattle.ReachRadius |
+| AINodeBattle | 0x578 | m_nSetupRecord | uint64 | prop:AINodeBattle.SetupRecord |
 | AINodeBattle | 0x594 | m_fCaptureAmount | float | lua:AINodeBattle.GetCaptureAmount |
 | AINodeBattle | 0x598 | m_fCaptureLimit | float | lua:AINodeBattle.GetCaptureLimit |
-| AINodeBattle | 0x59C | m_nCaptureNumber | int32 | lua:AINodeBattle.GetCaptureNumber, lua:AINodeBattle.SetCaptureNumber |
+| AINodeBattle | 0x59C | m_nCaptureNumber | int32 | lua:AINodeBattle.GetCaptureNumber, lua:AINodeBattle.SetCaptureNumber, prop:AINodeBattle.CaptureNumber |
+| AINodeBattle | 0x5A0 | m_nPresentationBannerTextRecord | uint64 | prop:AINodeBattle.PresentationBannerTextRecord |
 | AINodeBattle | 0x5A9 | m_nPaused | uint8 | lua:AINodeBattle.GetPaused |
 | AINodeBattle | 0x5BC | m_bCaptureAllowed | uint8 | lua:AINodeBattle.GetCaptureAllowed, lua:AINodeBattle.SetCaptureAllowed |
+| AINodeConfinement | 0x178 | m_fRadius | float | prop:AINodeConfinement.Radius |
+| AINodeConfinement | 0x1A8 | m_bConfineCombat | uint8 | prop:AINodeConfinement.ConfineCombat |
+| AINodeDetour | 0x2B8 | m_fRadius | float | prop:AINodeDetour.Radius |
+| AINodeElevateTransientAlarm | 0x2B8 | m_fRadius | float | prop:AINodeElevateTransientAlarm.Radius |
+| AINodeFixedArcher | 0x318 | m_fRadius | float | prop:AINodeFixedArcher.Radius |
+| AINodeFixedArcher | 0x34F | m_bIgnoreBoundaryFov | uint8 | prop:AINodeFixedArcher.IgnoreBoundaryFov |
+| AINodeGather | 0x248 | m_fGatherRadius | float | prop:AINodeGather.GatherRadius |
+| AINodeGoto | 0x240 | m_fReachRadius | float | prop:AINodeGoto.ReachRadius |
+| AINodeGoto | 0x274 | m_bForceUsage | uint8 | prop:AINodeGoto.ForceUsage |
+| AINodeGoto | 0x275 | m_bDiscardOnFailure | uint8 | prop:AINodeGoto.DiscardOnFailure |
+| AINodeMenacePlace | 0x2B8 | m_fRadius | float | prop:AINodeMenacePlace.Radius |
+| AINodePatrol | 0x2C8 | m_fReachedRadius | float | prop:AINodePatrol.ReachedRadius |
 | AINodePatrol | 0x2DC | m_nMovementSpeed | int32 | lua:AINodePatrol.SetMovementSpeed |
+| AINodeRangedAttack | 0x2B4 | m_bLockTarget | uint8 | prop:AINodeRangedAttack.LockTarget |
+| AINodeRangedAttack | 0x320 | m_fRadius | float | prop:AINodeRangedAttack.Radius |
+| AINodeRangedAttack | 0x350 | m_fOnAcquireRadius | float | prop:AINodeRangedAttack.OnAcquireRadius |
+| AINodeRoute | 0x1D4 | m_fReachRadius | float | prop:AINodeRoute.ReachRadius |
+| AINodeRoute | 0x1DC | m_nCapacity | int32 | prop:AINodeRoute.Capacity |
 | AINodeSet | 0x138 | m_bEnabled | uint8 | lua:AINodeSet.GetEnabled, lua:AINodeSet.SetEnabled |
 | AINodeSet | 0x140 | m_nSmartObjectOverride | uint64 | lua:AINodeSet.SetSmartObjectOverride |
-| AISpawnCloset | 0x1F8 | m_nFortAssaultSide | uint64 | lua:AISpawnCloset.SetFortAssaultSide |
-| AISpawnVolume | 0x18C | m_bIsEnabled | uint8 | lua:AISpawnVolume.IsEnabled, lua:AISpawnVolume.SetEnabled |
-| AISpawnerAmbientBase | 0x170 | m_nAutoNodeTag | uint64 | lua:AISpawnerAmbientBase.SetAutoNodeTag |
-| AISpawnerAmbientLocation | 0x1C0 | m_nLocation | uint64 | lua:AISpawnerAmbientLocation.GetLocation, lua:AISpawnerAmbientLocation.SetLocation |
-| AISpawnerAmbientQuestJob | 0x1C0 | m_nJob | uint64 | lua:AISpawnerAmbientQuestJob.GetJob, lua:AISpawnerAmbientQuestJob.SetJob |
-| AISpawnerAmbientQuestJobNormal | 0x1C0 | m_nJob | uint64 | lua:AISpawnerAmbientQuestJobNormal.GetJob, lua:AISpawnerAmbientQuestJobNormal.SetJob |
+| AINodeSet | 0x150 | m_nAutoNodeTag | uint64 | prop:AINodeSet.AutoNodeTag |
+| AINodeSmartObject | 0x240 | m_fReactivationTime | float | prop:AINodeSmartObject.ReactivationTime |
+| AINodeUsableAbstract | 0x233 | m_bFace | uint8 | prop:AINodeUsableAbstract.Face |
+| AINodeUsableAbstract | 0x238 | m_fAutoNodePriority | float | prop:AINodeUsableAbstract.AutoNodePriority |
+| AINodeUsableAbstract | 0x23C | m_bAutoEngageOnly | uint8 | prop:AINodeUsableAbstract.AutoEngageOnly |
+| AISpawnCloset | 0x1B8 | m_nOpenAnimation | uint64 | prop:AISpawnCloset.OpenAnimation |
+| AISpawnCloset | 0x1C0 | m_nCloseAnimation | uint64 | prop:AISpawnCloset.CloseAnimation |
+| AISpawnCloset | 0x1F8 | m_nFortAssaultSide | uint64 | lua:AISpawnCloset.SetFortAssaultSide, prop:AISpawnCloset.FortAssaultSide |
+| AISpawnCloset | 0x200 | m_nFortAssaultTag | uint64 | prop:AISpawnCloset.FortAssaultTag |
+| AISpawnCloset | 0x230 | m_fTimeBetweenSpawns | float | prop:AISpawnCloset.TimeBetweenSpawns |
+| AISpawnCloset | 0x234 | m_fDoorCloseTime | float | prop:AISpawnCloset.DoorCloseTime |
+| AISpawnCloset | 0x248 | m_nMaxAIAtOnce | int32 | prop:AISpawnCloset.MaxAIAtOnce |
+| AISpawnCloset | 0x24C | m_bCanSpawnWithoutTemplate | uint8 | prop:AISpawnCloset.CanSpawnWithoutTemplate |
+| AISpawnVolume | 0x18C | m_bIsEnabled | uint8 | lua:AISpawnVolume.IsEnabled, lua:AISpawnVolume.SetEnabled, prop:AISpawnVolume.Enabled |
+| AISpawnerAmbientBase | 0x158 | m_nArea | uint64 | prop:AISpawnerAmbientBase.Area |
+| AISpawnerAmbientBase | 0x168 | m_nPredicate | uint64 | prop:AISpawnerAmbientBase.Predicate |
+| AISpawnerAmbientBase | 0x170 | m_nAutoNodeTag | uint64 | lua:AISpawnerAmbientBase.SetAutoNodeTag, prop:AISpawnerAmbientBase.AutoNodeTag |
+| AISpawnerAmbientBase | 0x178 | m_nFortAssaultSide | uint64 | prop:AISpawnerAmbientBase.FortAssaultSide |
+| AISpawnerAmbientBase | 0x180 | m_nFortAssaultStage | uint64 | prop:AISpawnerAmbientBase.FortAssaultStage |
+| AISpawnerAmbientBase | 0x188 | m_nFortAssaultTag | uint64 | prop:AISpawnerAmbientBase.FortAssaultTag |
+| AISpawnerAmbientBase | 0x190 | m_nFortAssaultStageList | uint64 | prop:AISpawnerAmbientBase.FortAssaultStageList |
+| AISpawnerAmbientBase | 0x198 | m_nGruntInventoryTransform | uint64 | prop:AISpawnerAmbientBase.GruntInventoryTransform |
+| AISpawnerAmbientBase | 0x1B0 | m_bAddToPlayersObjectSet | uint8 | prop:AISpawnerAmbientBase.AddToPlayersObjectSet |
+| AISpawnerAmbientBase | 0x1B6 | m_bFortAssaultInitialSpawner | uint8 | prop:AISpawnerAmbientBase.FortAssaultInitialSpawner |
+| AISpawnerAmbientBase | 0x1B7 | m_bFortAssaultCaptureSpawner | uint8 | prop:AISpawnerAmbientBase.FortAssaultCaptureSpawner |
+| AISpawnerAmbientBodyGuard | 0x1F8 | m_bCanSpawnBeforeBoss | uint8 | prop:AISpawnerAmbientBodyGuard.CanSpawnBeforeBoss |
+| AISpawnerAmbientGangMember | 0x1F8 | m_nAIType | uint64 | prop:AISpawnerAmbientGangMember.AIType |
+| AISpawnerAmbientGangMember | 0x200 | m_bCanSpawnWithoutGangLeaderTrait | uint8 | prop:AISpawnerAmbientGangMember.CanSpawnWithoutGangLeaderTrait |
+| AISpawnerAmbientGangMember | 0x201 | m_bCanSpawnBeforeGangLeader | uint8 | prop:AISpawnerAmbientGangMember.CanSpawnBeforeGangLeader |
+| AISpawnerAmbientGangSimEvent | 0x1C0 | m_nAIType | uint64 | prop:AISpawnerAmbientGangSimEvent.AIType |
+| AISpawnerAmbientGangSimEvent | 0x1D8 | m_bCanSpawnWithoutGangLeaderTrait | uint8 | prop:AISpawnerAmbientGangSimEvent.CanSpawnWithoutGangLeaderTrait |
+| AISpawnerAmbientGangSimEvent | 0x1D9 | m_bCanSpawnWithoutGangLeader | uint8 | prop:AISpawnerAmbientGangSimEvent.CanSpawnWithoutGangLeader |
+| AISpawnerAmbientLocation | 0x1C0 | m_nLocation | uint64 | lua:AISpawnerAmbientLocation.GetLocation, lua:AISpawnerAmbientLocation.SetLocation, prop:AISpawnerAmbientLocation.Location |
+| AISpawnerAmbientNemesis | 0x1D8 | m_nFaction | uint64 | prop:AISpawnerAmbientNemesis.Faction |
+| AISpawnerAmbientNemesis | 0x1E0 | m_bBranded | uint8 | prop:AISpawnerAmbientNemesis.Branded |
+| AISpawnerAmbientNormal | 0x1C0 | m_nAIType | uint64 | prop:AISpawnerAmbientNormal.AIType |
+| AISpawnerAmbientQuestJob | 0x1C0 | m_nJob | uint64 | lua:AISpawnerAmbientQuestJob.GetJob, lua:AISpawnerAmbientQuestJob.SetJob, prop:AISpawnerAmbientQuestJob.QuestJob |
+| AISpawnerAmbientQuestJob | 0x1C8 | m_nQuestJobGroup | uint64 | prop:AISpawnerAmbientQuestJob.QuestJobGroup |
+| AISpawnerAmbientQuestJob | 0x1D1 | m_bCanBeDead | uint8 | prop:AISpawnerAmbientQuestJob.CanBeDead |
+| AISpawnerAmbientQuestJobNormal | 0x1C0 | m_nJob | uint64 | lua:AISpawnerAmbientQuestJobNormal.GetJob, lua:AISpawnerAmbientQuestJobNormal.SetJob, prop:AISpawnerAmbientQuestJobNormal.QuestJob |
+| AISpawnerAmbientQuestJobNormal | 0x1C8 | m_nAIType | uint64 | prop:AISpawnerAmbientQuestJobNormal.AIType |
+| AISpawnerAmbientQuestPreset | 0x1C0 | m_nQuestPresetMember | uint64 | prop:AISpawnerAmbientQuestPreset.QuestPresetMember |
+| AISpawnerAmbientRow | 0x1C0 | m_nRequiredRow | uint64 | prop:AISpawnerAmbientRow.RequiredRow |
+| AISpawnerAmbientRow | 0x1C8 | m_nRequirePlayerFollower | uint64 | prop:AISpawnerAmbientRow.RequirePlayerFollower |
 | AISpawnerAmbientSet | 0x150 | m_fOptionalMinDistance | float | lua:AISpawnerAmbientSet.GetOptionalMinDistance |
 | AISpawnerAmbientSet | 0x154 | m_fOptionalMaxDistance | float | lua:AISpawnerAmbientSet.GetOptionalMaxDistance |
 | AISpawnerAmbientSet | 0x168 | m_nAreaRecord | uint64 | lua:AISpawnerAmbientSet.GetAreaRecord |
-| AISpawnerAmbientSet | 0x178 | m_nSpawnPredicate | uint64 | lua:AISpawnerAmbientSet.GetSpawnPredicate, lua:AISpawnerAmbientSet.SetSpawnPredicate |
-| AISpawnerAmbientSet | 0x188 | m_nRemovalRecord | uint64 | lua:AISpawnerAmbientSet.GetRemovalRecord, lua:AISpawnerAmbientSet.SetRemovalRecord |
-| AISpawnerAmbientSet | 0x1B8 | m_nScenarioSetup | uint64 | lua:AISpawnerAmbientSet.GetScenarioSetup |
+| AISpawnerAmbientSet | 0x178 | m_nSpawnPredicate | uint64 | lua:AISpawnerAmbientSet.GetSpawnPredicate, lua:AISpawnerAmbientSet.SetSpawnPredicate, prop:AISpawnerAmbientSet.Predicate |
+| AISpawnerAmbientSet | 0x188 | m_nRemovalRecord | uint64 | lua:AISpawnerAmbientSet.GetRemovalRecord, lua:AISpawnerAmbientSet.SetRemovalRecord, prop:AISpawnerAmbientSet.Removal |
+| AISpawnerAmbientSet | 0x1B8 | m_nScenarioSetup | uint64 | lua:AISpawnerAmbientSet.GetScenarioSetup, prop:AISpawnerAmbientSet.ScenarioSetup |
+| AISpawnerAmbientSet | 0x1C0 | m_nScenarioCategory | uint64 | prop:AISpawnerAmbientSet.ScenarioCategory |
+| AISpawnerAmbientSet | 0x254 | m_bTimeOfDay_DayOnly | uint8 | prop:AISpawnerAmbientSet.TimeOfDay_DayOnly |
 | AISpawnerAmbientSet | 0x256 | m_bEnabled | uint8 | lua:AISpawnerAmbientSet.GetEnabled |
-| AISpawnerAmbientSet | 0x25A | m_bDisableOnScenarioSpawn | uint8 | lua:AISpawnerAmbientSet.GetDisableOnScenarioSpawn, lua:AISpawnerAmbientSet.SetDisableOnScenarioSpawn |
-| AISpawnerAmbientSet | 0x25B | m_nPersistentScenario | uint8 | lua:AISpawnerAmbientSet.GetPersistentScenario, lua:AISpawnerAmbientSet.SetPersistentScenario |
+| AISpawnerAmbientSet | 0x25A | m_bDisableOnScenarioSpawn | uint8 | lua:AISpawnerAmbientSet.GetDisableOnScenarioSpawn, lua:AISpawnerAmbientSet.SetDisableOnScenarioSpawn, prop:AISpawnerAmbientSet.DisableOnScenarioSpawn |
+| AISpawnerAmbientSet | 0x25B | m_nPersistentScenario | uint8 | lua:AISpawnerAmbientSet.GetPersistentScenario, lua:AISpawnerAmbientSet.SetPersistentScenario, prop:AISpawnerAmbientSet.PersistentScenario |
+| AISpawnerAmbientSet | 0x25C | m_bRemainActive | uint8 | prop:AISpawnerAmbientSet.RemainActive |
+| AISpawnerAmbientSet | 0x25D | m_bEnableAutoNodes | uint8 | prop:AISpawnerAmbientSet.EnableAutoNodes |
+| AISpawnerAmbientSet | 0x260 | m_bCountAgainstRequiredSpawner1 | uint8 | prop:AISpawnerAmbientSet.CountAgainstRequiredSpawner1 |
+| AISpawnerAmbientSet | 0x261 | m_bNamedSpawnerRequired | uint8 | prop:AISpawnerAmbientSet.NamedSpawnerRequired |
+| AISpawnerAmbientSet | 0x263 | m_bUseSpawnClosets | uint8 | prop:AISpawnerAmbientSet.UseSpawnClosets |
 | AISpawnerAmbientSet | 0x264 | m_nForceNextScenario | uint8 | lua:AISpawnerAmbientSet.GetForceNextScenario, lua:AISpawnerAmbientSet.SetForceNextScenario |
-| AISpawnerVignetteSet | 0x310 | m_nGatherParams | uint64 | lua:AISpawnerVignetteSet.SetGatherParams |
+| AISpawnerAmbientSet | 0x270 | m_nHijackType | uint64 | prop:AISpawnerAmbientSet.HijackType |
+| AISpawnerAmbientSimEvent | 0x1EA | m_bSimEventHenchmen | uint8 | prop:AISpawnerAmbientSimEvent.SimEventHenchmen |
+| AISpawnerAmbientSocial | 0x1C0 | m_nSpawnSocialExcludeTypes | uint64 | prop:AISpawnerAmbientSocial.SpawnSocialExcludeTypes |
+| AISpawnerVignetteSet | 0x310 | m_nGatherParams | uint64 | lua:AISpawnerVignetteSet.SetGatherParams, prop:AISpawnerVignetteSet.GatherParams |
 | AlarmAreaListener | 0x130 | m_nAlarmAreaRecord | uint64 | lua:AlarmAreaListener.GetAlarmAreaRecord |
 | AreaListener | 0x130 | m_nAreaRecord | uint64 | lua:AreaListener.GetAreaRecord |
 | AreaListener | 0x138 | m_nAreaForAILocations | uint64 | lua:AreaListener.GetAreaForAILocations |
 | AtmosphereController | 0x120 | m_bEnabled | uint8 | lua:AtmosphereController.GetEnabled |
-| AvianMarker | 0x148 | m_bEnabled | uint8 | lua:AvianMarker.GetEnabled, lua:AvianMarker.SetEnabled |
+| AvianMarker | 0x148 | m_bEnabled | uint8 | lua:AvianMarker.GetEnabled, lua:AvianMarker.SetEnabled, prop:AvianMarker.StartEnabled |
+| AvianMarker | 0x14C | m_fActivationRadius | float | prop:AvianMarker.ActivationRadius |
+| AvianMarker | 0x15C | m_fActivationPercent | float | prop:AvianMarker.ActivationPercent |
+| AvianMarker | 0x160 | m_bUnique | uint8 | prop:AvianMarker.Unique |
+| AvianMarker | 0x161 | m_bAlwaysFlying | uint8 | prop:AvianMarker.AlwaysFlying |
+| AvianMarker | 0x162 | m_bEating | uint8 | prop:AvianMarker.Eating |
+| AvianMarker | 0x170 | m_fFearDistance | float | prop:AvianMarker.FearDistance |
+| AvianMarker | 0x178 | m_fFlightBottom | float | prop:AvianMarker.FlightBottom |
+| AvianMarker | 0x17C | m_fFlightTop | float | prop:AvianMarker.FlightTop |
+| AvianMarker | 0x180 | m_fFlightRadius | float | prop:AvianMarker.FlightRadius |
 | AvianMarker | 0x190 | m_nAvianRenderIDSetup | uint64 | lua:AvianMarker.SetAvianRenderIDSetup |
+| AvianMarker | 0x1A8 | m_bFlyOff | uint8 | prop:AvianMarker.FlyOff |
+| AvianMarker | 0x1AC | m_fFlyOffRange | float | prop:AvianMarker.FlyOffRange |
 | BaseClass | 0xCC | m_nGore | int32 | lua:GameBase.SetGore |
 | CCharacter | 0x20D8 | m_nActiveQuest | uint64 | lua:CCharacter.GetActiveQuest |
 | CCharacter | 0x23B8 | m_bIsPlayerFollower | uint8 | lua:CCharacter.GetIsPlayerFollower |
@@ -672,33 +758,59 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | CCharacter | 0x2C16 | m_bTargetable | uint8 | lua:CCharacter.SetTargetable |
 | CCharacter | 0x2C18 | m_bAllowEscapedNotice | uint8 | lua:CCharacter.SetAllowEscapedNotice |
 | CCharacter | 0x2C1E | m_bCanSummonOnSpawn | uint8 | lua:CCharacter.SetCanSummonOnSpawn |
+| CClientCinematicCamera | 0x148 | m_bDepthOfFieldEnabled | uint8 | prop:CClientCinematicCamera.DepthOfFieldEnabled |
 | CPlayerObj | 0x3882 | m_bSpectatorInvisible | uint8 | lua:CPlayerObj.SetSpectatorInvisible |
 | CPlayerObj | 0x3914 | m_nPlayerBeingTargeted | uint8 | lua:CPlayerObj.GetPlayerBeingTargeted |
 | Camera | 0x138 | m_fTargetFOV | float | lua:Camera.GetTargetFOV |
 | Camera | 0x150 | m_nTransitionOut | uint64 | lua:Camera.SetTransitionOut |
 | Camera | 0x278 | m_bEnabled | uint8 | lua:Camera.GetEnabled |
+| CinemaPlayer | 0x1A0 | m_nLocator | uint64 | prop:CinemaPlayer.Locator |
+| CombatExplosion | 0x170 | m_nCombatSpecialAttack | uint64 | prop:CombatExplosion.CombatSpecialAttack |
+| CombatProjectileEmitter | 0x150 | m_nDefaultItem | uint64 | prop:CombatProjectileEmitter.DefaultItem |
 | CombatProjectileEmitter | 0x158 | m_nItemOverride | uint64 | lua:CombatProjectileEmitter.SetItemOverride |
 | CombatProp | 0x4F8 | m_nDefaultState | uint64 | lua:CombatProp.SetDefaultState |
+| CombatTrapPlacement | 0x128 | m_nAlignment | uint64 | prop:CombatTrapPlacement.Alignment |
+| CombatTrapWorld | 0x190 | m_nAreaOverride | uint64 | prop:CombatTrapWorld.AreaOverride |
+| DEBUG_SimpleSpawner | 0x1C0 | m_nAIType | uint64 | prop:DEBUG_SimpleSpawner.AIType |
+| DisableAIDetectionVolume | 0x138 | m_bStartEnabled | uint8 | prop:DisableAIDetectionVolume.StartEnabled |
 | DynamicObjectGroup | 0x138 | m_nScriptID | uint64 | lua:DynamicObjectGroup.GetScriptID |
 | DynamicObjectGroupBrush | 0x1C8 | m_nAlignment | uint64 | lua:DynamicObjectGroupBrush.GetAlignment, lua:DynamicObjectGroupBrush.SetAlignment |
 | DynamicObjectGroupBrush | 0x1D8 | m_fMinHealth | float | lua:DynamicObjectGroupBrush.SetMinHealth |
 | DynamicObjectGroupBrush | 0x1E1 | m_bCanTakeDamage | uint8 | lua:DynamicObjectGroupBrush.SetCanTakeDamage |
-| DynamicOffMeshLink | 0x190 | m_bEnabled | uint8 | lua:DynamicOffMeshLink.GetEnabled, lua:DynamicOffMeshLink.SetEnabled |
+| DynamicOffMeshLink | 0x170 | m_nMovementType | uint64 | prop:DynamicOffMeshLink.MovementType |
+| DynamicOffMeshLink | 0x190 | m_bEnabled | uint8 | lua:DynamicOffMeshLink.GetEnabled, lua:DynamicOffMeshLink.SetEnabled, prop:DynamicOffMeshLink.StartEnabled |
+| DynamicOffMeshLink | 0x192 | m_bAttachToNavMesh | uint8 | prop:DynamicOffMeshLink.AttachToNavMesh |
+| EventCounter | 0x198 | m_nStartingValue | int32 | prop:EventCounter.StartingValue |
 | EventCounter | 0x19C | m_nLock | uint8 | lua:EventCounter.SetLock |
-| FireVolume | 0x1BC | m_bEnabled | uint8 | lua:FireVolume.GetEnabled, lua:FireVolume.SetEnabled |
+| FireVolume | 0x1BC | m_bEnabled | uint8 | lua:FireVolume.GetEnabled, lua:FireVolume.SetEnabled, prop:FireVolume.StartEnabled |
+| FrontEndWorldManager | 0x24B | m_bLoadScreen | uint8 | prop:FrontEndWorldManager.LoadScreen |
 | GameBase | 0xEA | m_nSolid | uint8 | lua:GameBase.GetSolid, lua:GameBase.SetSolid |
 | InventoryItemUI | 0x960 | m_nOverrideNavMarker | uint64 | lua:InventoryItemUI.SetOverrideNavMarker |
 | InventoryItemUI | 0x9AC | m_bScriptEnabled | uint8 | lua:InventoryItemUI.SetScriptEnabled |
 | InventoryItemUI | 0x9AD | m_bScriptNavMarkerEnabled | uint8 | lua:InventoryItemUI.SetScriptNavMarkerEnabled |
 | InventoryItemUI | 0x9AE | m_bLookAtEnabled | uint8 | lua:InventoryItemUI.SetLookAtEnabled |
 | InventoryItemUI | 0x9BB | m_nLocationRevealed | uint8 | lua:InventoryItemUI.GetLocationRevealed |
+| InventoryItemUISpawner | 0x178 | m_nItem | uint64 | prop:InventoryItemUISpawner.Item |
+| InventoryItemUISpawner | 0x180 | m_nAreaOverride | uint64 | prop:InventoryItemUISpawner.AreaOverride |
+| InventoryItemUISpawner | 0x194 | m_fRadius | float | prop:InventoryItemUISpawner.Radius |
+| InventoryItemUISpawner | 0x198 | m_fRespawnDelay | float | prop:InventoryItemUISpawner.RespawnDelay |
+| InventoryItemUISpawner | 0x1A5 | m_bSpawnOnNavMesh | uint8 | prop:InventoryItemUISpawner.SpawnOnNavMesh |
+| InventoryItemUISpawner | 0x1A6 | m_bRespawnWaitForBubbleReset | uint8 | prop:InventoryItemUISpawner.RespawnWaitForBubbleReset |
 | KeyFramer | 0x300 | m_bEnabled | uint8 | lua:KeyFramer.GetEnabled |
 | KeyFramer | 0x301 | m_nPause | uint8 | lua:KeyFramer.GetPause |
 | LightBase | 0x13B | m_nAlpha | uint8 | lua:LightBase.SetAlpha |
-| LightBase | 0x144 | m_fIntensity | float | lua:LightBase.GetIntensity |
-| LookAtTrigger | 0x1CE | m_bEnabled | uint8 | lua:LookAtTrigger.GetEnabled, lua:LookAtTrigger.SetEnabled |
+| LightBase | 0x140 | m_fLightRadius | float | prop:LightBase.LightRadius |
+| LightBase | 0x144 | m_fIntensity | float | lua:LightBase.GetIntensity, prop:LightBase.IntensityScale |
+| LookAtTrigger | 0x1A8 | m_fLineOfSightRadius | float | prop:LookAtTrigger.LineOfSightRadius |
+| LookAtTrigger | 0x1CC | m_bLookAtLocked | uint8 | prop:LookAtTrigger.LookAtLocked |
+| LookAtTrigger | 0x1CD | m_bLookAwayLocked | uint8 | prop:LookAtTrigger.LookAwayLocked |
+| LookAtTrigger | 0x1CE | m_bEnabled | uint8 | lua:LookAtTrigger.GetEnabled, lua:LookAtTrigger.SetEnabled, prop:LookAtTrigger.StartEnabled |
+| LookAtTrigger | 0x1CF | m_bIgnoreWorldInVisionMode | uint8 | prop:LookAtTrigger.IgnoreWorldInVisionMode |
+| LookAtTrigger | 0x1D0 | m_bUseMaxAngleOffset | uint8 | prop:LookAtTrigger.UseMaxAngleOffset |
 | MapCanvas | 0x338 | m_nCanvasSettingsOverride | uint64 | lua:MapCanvas.SetCanvasSettingsOverride |
-| MapPath | 0x120 | m_bEnabled | uint8 | lua:MapPath.GetEnabled |
+| MapCanvas | 0x341 | m_bInitiallyVisible | uint8 | prop:MapCanvas.InitiallyVisible |
+| MapPath | 0x120 | m_bEnabled | uint8 | lua:MapPath.GetEnabled, prop:MapPath.StartEnabled |
+| MobController | 0x148 | m_nLocator | uint64 | prop:MobController.Locator |
 | NPC | 0x2DD5 | m_nSenses | uint8 | lua:NPC.SetSenses |
 | NPC | 0x2DE0 | m_nMandatoryNodeTags | uint8 | lua:NPC.GetMandatoryNodeTags, lua:NPC.SetMandatoryNodeTags |
 | NPC | 0x2E77 | m_bCanFleeAlarmWave | uint8 | lua:NPC.SetCanFleeAlarmWave |
@@ -707,6 +819,14 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | NavMarker | 0x148 | m_bEnabled | uint8 | lua:NavMarker.GetEnabled |
 | NavMarker | 0x1D0 | m_nTargetObject | uint64 | lua:NavMarker.SetTargetObject |
 | NavMarker | 0x208 | m_nQuestRecord | uint64 | lua:NavMarker.GetQuestRecord, lua:NavMarker.SetQuestRecord |
+| PhysicsTestCollect | 0x128 | m_bEnabled | uint8 | prop:PhysicsTestCollect.Enabled |
+| PhysicsTestCollect | 0x12C | m_fRadius | float | prop:PhysicsTestCollect.Radius |
+| PhysicsTestRay | 0x198 | m_nIncludedCharacterTypeList | uint64 | prop:PhysicsTestRay.IncludedCharacterTypeList |
+| PhysicsTestRay | 0x1A0 | m_nExcludedCharacterTypeList | uint64 | prop:PhysicsTestRay.ExcludedCharacterTypeList |
+| PhysicsTestRay | 0x1A8 | m_bEnabled | uint8 | prop:PhysicsTestRay.Enabled |
+| PhysicsTestRay | 0x1A9 | m_bCollectAllObjectsOnPath | uint8 | prop:PhysicsTestRay.CollectAllObjectsOnPath |
+| PhysicsTestRay | 0x1AA | m_bUseScript | uint8 | prop:PhysicsTestRay.UseScript |
+| PhysicsTestRay | 0x1AC | m_fRayLength | float | prop:PhysicsTestRay.RayLength |
 | Quest | 0x258 | m_nQuestRecord | uint64 | lua:Quest.GetQuestRecord |
 | Quest | 0x260 | m_nQuestOverride | uint64 | lua:Quest.GetQuestOverride |
 | Quest | 0x268 | m_nAreaRecord | uint64 | lua:Quest.GetAreaRecord |
@@ -718,10 +838,15 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | Quest | 0x48F | m_bCanAwardPower | uint8 | lua:Quest.SetCanAwardPower |
 | Quest | 0x490 | m_bCanAwardItems | uint8 | lua:Quest.SetCanAwardItems |
 | Quest | 0x491 | m_nClearSimEventOnCleanup | uint8 | lua:Quest.SetClearSimEventOnCleanup |
+| RemoteScript | 0x130 | m_nActivationRecord | uint64 | prop:RemoteScript.ActivationRecord |
+| RemoteScript | 0x138 | m_nPriority | int32 | prop:RemoteScript.Priority |
+| ResurrectionPoint | 0x148 | m_nGlobalVarPredicate | uint64 | prop:ResurrectionPoint.GlobalVarPredicate |
 | ResurrectionPoint | 0x150 | m_bEnabled | uint8 | lua:ResurrectionPoint.GetEnabled |
 | ResurrectionTower | 0x130 | m_bIsActive | uint8 | lua:ResurrectionTower.IsActive, lua:ResurrectionTower.SetActive |
+| ScenarioOverrideVolume | 0x154 | m_nRank | int16 | prop:ScenarioOverrideVolume.Rank |
 | ScenarioOverrideVolume | 0x156 | m_bEnabled | uint8 | lua:ScenarioOverrideVolume.GetEnabled |
-| ScriptRelay | 0x168 | m_nLocked | uint8 | lua:ScriptRelay.SetLocked |
+| ScenarioOverrideVolume | 0x159 | m_bTriggerOnPlayer | uint8 | prop:ScenarioOverrideVolume.TriggerOnPlayer |
+| ScriptRelay | 0x168 | m_nLocked | uint8 | lua:ScriptRelay.SetLocked, prop:ScriptRelay.Locked |
 | ScriptTimer | 0x134 | m_nIntervalMax | int32 | lua:ScriptTimer.GetIntervalMax |
 | ScriptTimer | 0x140 | m_nTickLength | int32 | lua:ScriptTimer.GetTickLength |
 | ScriptTimer | 0x14B | m_bIsPositive | uint8 | lua:ScriptTimer.SetIsPositive |
@@ -729,26 +854,49 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | SeeingStone | 0x212 | m_bCanExit | uint8 | lua:SeeingStone.GetCanExit, lua:SeeingStone.SetCanExit |
 | SeeingStone | 0x214 | m_bEnabled | uint8 | lua:SeeingStone.GetEnabled |
 | ShadowVolume | 0x130 | m_bEnabled | uint8 | lua:ShadowVolume.GetEnabled, lua:ShadowVolume.SetEnabled |
-| SnowVolume | 0x120 | m_bEnabled | uint8 | lua:SnowVolume.GetEnabled, lua:SnowVolume.SetEnabled |
-| Sound | 0x178 | m_nOn | uint8 | lua:Sound.SetOn |
+| SnowVolume | 0x120 | m_bEnabled | uint8 | lua:SnowVolume.GetEnabled, lua:SnowVolume.SetEnabled, prop:SnowVolume.StartEnabled |
+| Sound | 0x130 | m_fOuterRadius | float | prop:Sound.OuterRadius |
+| Sound | 0x134 | m_bApplyOcclusion | uint8 | prop:Sound.ApplyOcclusion |
+| Sound | 0x135 | m_bNeedsPositionUpdates | uint8 | prop:Sound.NeedsPositionUpdates |
+| Sound | 0x136 | m_bNeedsFrequentUpdates | uint8 | prop:Sound.NeedsFrequentUpdates |
+| Sound | 0x178 | m_nOn | uint8 | lua:Sound.SetOn, prop:Sound.StartOn |
 | SpecialFX | 0x160 | m_nTarget | uint64 | lua:SpecialFX.SetTarget |
 | SpecialFX | 0x16C | m_bEnabled | uint8 | lua:SpecialFX.GetEnabled |
+| SpecialFX | 0x16E | m_bFaceTarget | uint8 | prop:SpecialFX.FaceTarget |
+| SpecialFXSeq | 0x24B | m_bOneTime | uint8 | prop:SpecialFXSeq.OneTime |
 | SpecialFXSeq | 0x24C | m_bEnabled | uint8 | lua:SpecialFXSeq.GetEnabled |
+| SpecialFXSeq | 0x24D | m_bFaceTarget | uint8 | prop:SpecialFXSeq.FaceTarget |
+| SpiderHabitatMarker | 0x19C | m_nSpawnChance | int32 | prop:SpiderHabitatMarker.SpawnChance |
+| SpiderHabitatMarker | 0x1A0 | m_nMinSpiders | int32 | prop:SpiderHabitatMarker.MinSpiders |
+| SpiderHabitatMarker | 0x1A4 | m_nMaxSpiders | int32 | prop:SpiderHabitatMarker.MaxSpiders |
 | SpiderHabitatMarker | 0x1B0 | m_nSpiderRenderIDSetup | uint64 | lua:SpiderHabitatMarker.SetSpiderRenderIDSetup |
-| SpiderHabitatMarker | 0x1E0 | m_bEnabled | uint8 | lua:SpiderHabitatMarker.GetEnabled, lua:SpiderHabitatMarker.SetEnabled |
+| SpiderHabitatMarker | 0x1E0 | m_bEnabled | uint8 | lua:SpiderHabitatMarker.GetEnabled, lua:SpiderHabitatMarker.SetEnabled, prop:SpiderHabitatMarker.StartEnabled |
+| SpiderSpawnMarker | 0x14C | m_bUseGroundHeight | uint8 | prop:SpiderSpawnMarker.UseGroundHeight |
+| StartupCommand | 0x130 | m_nPriority | int32 | prop:StartupCommand.Priority |
 | TeleportPoint | 0x140 | m_nRelativeObject | uint64 | lua:TeleportPoint.SetRelativeObject |
 | TriggerSpatialBase | 0x1A0 | m_fTriggeringObjectX | float | lua:TriggerSpatialBase.GetTriggeringObjectX |
 | TriggerSpatialBase | 0x1A4 | m_fTriggeringObjectY | float | lua:TriggerSpatialBase.GetTriggeringObjectY |
 | TriggerSpatialBase | 0x1A8 | m_fTriggeringObjectZ | float | lua:TriggerSpatialBase.GetTriggeringObjectZ |
+| TriggerSpatialBase | 0x1C0 | m_nIncludedCharacterTypeList | uint64 | prop:TriggerSpatialBase.IncludedCharacterTypeList |
+| TriggerSpatialBase | 0x1C8 | m_nExcludedCharacterTypeList | uint64 | prop:TriggerSpatialBase.ExcludedCharacterTypeList |
+| TriggerSpatialBase | 0x1D0 | m_bDisabled | uint8 | prop:TriggerSpatialBase.Disabled |
+| TriggerSpatialBase | 0x1D4 | m_bCheckMount | uint8 | prop:TriggerSpatialBase.CheckMount |
+| TriggerSpatialBase | 0x1D5 | m_bCheckRider | uint8 | prop:TriggerSpatialBase.CheckRider |
 | TriggerSpatialShape | 0x1D8 | m_nDebugDraw | uint8 | lua:TriggerSpatialShape.SetDebugDraw |
-| VolumeController | 0x138 | m_bEnabled | uint8 | lua:VolumeController.GetEnabled |
+| VolumeController | 0x138 | m_bEnabled | uint8 | lua:VolumeController.GetEnabled, prop:VolumeController.StartEnabled |
+| WeatherAtmosphereController | 0x140 | m_nForecast | uint64 | prop:WeatherAtmosphereController.Forecast |
 | WorldActiveTag | 0x120 | m_nTagRecord | uint64 | lua:WorldActiveTag.GetTagRecord |
 | WorldCameraController | 0x138 | m_bIsEnabled | uint8 | lua:WorldCameraController.IsEnabled, lua:WorldCameraController.SetEnabled |
 | WorldCameraController | 0x139 | m_bAllowHints | uint8 | lua:WorldCameraController.SetAllowHints |
+| WorldFocusPuzzle | 0x398 | m_bScriptActivated | uint8 | prop:WorldFocusPuzzle.ScriptActivated |
 | WorldModelBase | 0x121 | m_nAlphaScale | uint8 | lua:WorldModelBase.SetAlphaScale |
 | WorldNote | 0x140 | m_nTargetObject | uint64 | lua:WorldNote.SetTargetObject |
-| WorldNote | 0x158 | m_bEnabled | uint8 | lua:WorldNote.SetEnabled |
+| WorldNote | 0x158 | m_bEnabled | uint8 | lua:WorldNote.SetEnabled, prop:WorldNote.Enabled |
 | WorldPerspectivePuzzle | 0x405 | m_bIsSolved | uint8 | lua:WorldPerspectivePuzzle.IsSolved |
+| WorldPuzzleDoor | 0x190 | m_nConfig | uint64 | prop:WorldPuzzleDoor.Config |
+| WorldUIInteractionPoint | 0x1F8 | m_nIncludedReplayType | uint64 | prop:WorldUIInteractionPoint.IncludedReplayType |
+| WorldUIInteractionPoint | 0x200 | m_nExcludedReplayType | uint64 | prop:WorldUIInteractionPoint.ExcludedReplayType |
+| WorldUIRegionPoint | 0x188 | m_nRegion | uint64 | prop:WorldUIRegionPoint.Region |
 
 ## Table pointers the classes' methods store at this + offset (196)
 
@@ -989,6 +1137,313 @@ The class's constructor hands the member's address to a function that stores the
 | WorldUIMenuManager | 0x340 | m_pUnk0340 | 0x1000 | 0x1f74d30 | 0x19c1b70 | 0x19c199c | 0x182facc |
 | WorldUIStore | 0x1D8 | m_pUnk01D8 | 0x258 | 0x1f6f950 | 0x6b43f00 | 0x5bcdb0 | 0x4dccec |
 | WorldUIZoneMap | 0x2D0 | m_pUnk02D0 | 0x258 | none | 0x17fef44 | 0x1785f08 | 0x1d297ec |
+
+## Fields named by the property their class's reader fills them with (174)
+
+The class's reader stores there, on every path on from the call, the value its object's property record holds for the property: Get(record, Hash("Name"), default), the name a literal in the exe (roadmap 3.6, sdkgen/propnames.py). The member is the property's name where no other rule names the field; where one does, its name stays.
+
+| Class | Offset | Property | Type | Member | Reader | Store |
+| --- | --- | --- | --- | --- | --- | --- |
+| AINodeAnimate | 0x2B4 | InteruptWithNewAnimate | bool | m_bInteruptWithNewAnimate | 0x529194 | 0x5291e3 |
+| AINodeAnimate | 0x2B5 | AnimateInPlace | bool | m_bAnimateInPlace | 0x529194 | 0x5291fa |
+| AINodeAnimatedAttack | 0x2B4 | LockTarget | bool | m_bLockTarget | 0x1ad04a8 | 0x1ad04f7 |
+| AINodeAnimatedAttack | 0x320 | Radius | float | m_fRadius | 0x1ad0388 | 0x1ad03aa |
+| AINodeAttackFixedTarget | 0x2C0 | Radius | float | m_fRadius | 0x6f0c7a0 | 0x6f0c7c7 |
+| AINodeAttract | 0x2B8 | Radius | float | m_fRadius | 0x5d41c4 | 0x5d41e6 |
+| AINodeAttract | 0x2EC | MaximumCount | int | m_nMaximumCount | 0x5d41c4 | 0x5d4242 |
+| AINodeBattle | 0x240 | ReachRadius | float | m_fReachRadius | 0x4a62c4 | 0x4a6327 |
+| AINodeBattle | 0x578 | SetupRecord | record | m_nSetupRecord | 0x528d4c | 0x528d80 |
+| AINodeBattle | 0x59C | CaptureNumber | int | m_nCaptureNumber | 0x528d4c | 0x528dd4 |
+| AINodeBattle | 0x5A0 | PresentationBannerTextRecord | record | m_nPresentationBannerTextRecord | 0x528d4c | 0x528eaf |
+| AINodeConfinement | 0x178 | Radius | float | m_fRadius | 0x6bdf58 | 0x6bdf87 |
+| AINodeConfinement | 0x1A8 | ConfineCombat | bool | m_bConfineCombat | 0x5290e0 | 0x52912e |
+| AINodeDetour | 0x2B8 | Radius | float | m_fRadius | 0x1acbe7c | 0x1acbe9e |
+| AINodeElevateTransientAlarm | 0x2B8 | Radius | float | m_fRadius | 0x1ab79d0 | 0x1ab79f2 |
+| AINodeFixedArcher | 0x318 | Radius | float | m_fRadius | 0x48b9ec0 | 0x48b9ee7 |
+| AINodeFixedArcher | 0x34F | IgnoreBoundaryFov | bool | m_bIgnoreBoundaryFov | 0x528620 | 0x528704 |
+| AINodeGather | 0x248 | GatherRadius | float | m_fGatherRadius | 0x1acb758 | 0x1acb794 |
+| AINodeGoto | 0x240 | ReachRadius | float | m_fReachRadius | 0x1acb1a4 | 0x1acb1fa |
+| AINodeGoto | 0x274 | ForceUsage | bool | m_bForceUsage | 0x1acb28c | 0x1acb2db |
+| AINodeGoto | 0x275 | DiscardOnFailure | bool | m_bDiscardOnFailure | 0x1acb28c | 0x1acb2f2 |
+| AINodeMenacePlace | 0x2B8 | Radius | float | m_fRadius | 0x35c084 | 0x35c0a6 |
+| AINodePatrol | 0x2C8 | ReachedRadius | float | m_fReachedRadius | 0x1acabd4 | 0x1acac23 |
+| AINodeRangedAttack | 0x2B4 | LockTarget | bool | m_bLockTarget | 0x1acccd4 | 0x1accd23 |
+| AINodeRangedAttack | 0x320 | Radius | float | m_fRadius | 0x1accc14 | 0x1accc36 |
+| AINodeRangedAttack | 0x350 | OnAcquireRadius | float | m_fOnAcquireRadius | 0x1acccd4 | 0x1accd35 |
+| AINodeRoute | 0x1D4 | ReachRadius | float | m_fReachRadius | 0x1ac9c7c | 0x1ac9ce3 |
+| AINodeRoute | 0x1DC | Capacity | int | m_nCapacity | 0x1ac9c7c | 0x1ac9ccc |
+| AINodeSet | 0x150 | AutoNodeTag | record | m_nAutoNodeTag | 0x788b04 | 0x788b23 |
+| AINodeSmartObject | 0x240 | ReactivationTime | float | m_fReactivationTime | 0x3600c8 | 0x3600e9 |
+| AINodeUsableAbstract | 0x233 | Face | bool | m_bFace | 0x35f7b0 | 0x35f7fc |
+| AINodeUsableAbstract | 0x238 | AutoNodePriority | float | m_fAutoNodePriority | 0x35f7b0 | 0x35f81c |
+| AINodeUsableAbstract | 0x23C | AutoEngageOnly | bool | m_bAutoEngageOnly | 0x35f7b0 | 0x35f82e |
+| AISpawnCloset | 0x1B8 | OpenAnimation | record | m_nOpenAnimation | 0x1ab6c24 | 0x1ab6c7a |
+| AISpawnCloset | 0x1C0 | CloseAnimation | record | m_nCloseAnimation | 0x1ab6c24 | 0x1ab6c91 |
+| AISpawnCloset | 0x1F8 | FortAssaultSide | record | m_nFortAssaultSide | 0x1ab6c24 | 0x1ab6e21 |
+| AISpawnCloset | 0x200 | FortAssaultTag | record | m_nFortAssaultTag | 0x1ab6c24 | 0x1ab6e38 |
+| AISpawnCloset | 0x230 | TimeBetweenSpawns | float | m_fTimeBetweenSpawns | 0x1ab6a94 | 0x1ab6b76 |
+| AISpawnCloset | 0x234 | DoorCloseTime | float | m_fDoorCloseTime | 0x1ab6a94 | 0x1ab6b86 |
+| AISpawnCloset | 0x248 | MaxAIAtOnce | int | m_nMaxAIAtOnce | 0x1ab6a94 | 0x1ab6beb |
+| AISpawnCloset | 0x24C | CanSpawnWithoutTemplate | bool | m_bCanSpawnWithoutTemplate | 0x1ab6c24 | 0x1ab6e44 |
+| AISpawnVolume | 0x18C | Enabled | bool | m_bIsEnabled | 0x71aa24 | 0x71aa6e |
+| AISpawnerAmbientBase | 0x158 | Area | record | m_nArea | 0x1684e8 | 0x168626 |
+| AISpawnerAmbientBase | 0x168 | Predicate | record | m_nPredicate | 0x1684e8 | 0x16863d |
+| AISpawnerAmbientBase | 0x170 | AutoNodeTag | record | m_nAutoNodeTag | 0x1684e8 | 0x168654 |
+| AISpawnerAmbientBase | 0x178 | FortAssaultSide | record | m_nFortAssaultSide | 0x1684e8 | 0x16866b |
+| AISpawnerAmbientBase | 0x180 | FortAssaultStage | record | m_nFortAssaultStage | 0x1684e8 | 0x168682 |
+| AISpawnerAmbientBase | 0x188 | FortAssaultTag | record | m_nFortAssaultTag | 0x1684e8 | 0x1686b0 |
+| AISpawnerAmbientBase | 0x190 | FortAssaultStageList | record | m_nFortAssaultStageList | 0x1684e8 | 0x168699 |
+| AISpawnerAmbientBase | 0x198 | GruntInventoryTransform | record | m_nGruntInventoryTransform | 0x1684e8 | 0x1686e3 |
+| AISpawnerAmbientBase | 0x1B0 | AddToPlayersObjectSet | bool | m_bAddToPlayersObjectSet | 0x1684e8 | 0x16870c |
+| AISpawnerAmbientBase | 0x1B6 | FortAssaultInitialSpawner | bool | m_bFortAssaultInitialSpawner | 0x1684e8 | 0x1686bf |
+| AISpawnerAmbientBase | 0x1B7 | FortAssaultCaptureSpawner | bool | m_bFortAssaultCaptureSpawner | 0x1684e8 | 0x1686cd |
+| AISpawnerAmbientBodyGuard | 0x1F8 | CanSpawnBeforeBoss | bool | m_bCanSpawnBeforeBoss | 0x74a750 | 0x74a793 |
+| AISpawnerAmbientGangMember | 0x1F8 | AIType | record | m_nAIType | 0x1ac5684 | 0x1ac56d6 |
+| AISpawnerAmbientGangMember | 0x200 | CanSpawnWithoutGangLeaderTrait | bool | m_bCanSpawnWithoutGangLeaderTrait | 0x1ac5684 | 0x1ac56e5 |
+| AISpawnerAmbientGangMember | 0x201 | CanSpawnBeforeGangLeader | bool | m_bCanSpawnBeforeGangLeader | 0x1ac5684 | 0x1ac56f0 |
+| AISpawnerAmbientGangSimEvent | 0x1C0 | AIType | record | m_nAIType | 0x6f013a0 | 0x6f013c9 |
+| AISpawnerAmbientGangSimEvent | 0x1D8 | CanSpawnWithoutGangLeaderTrait | bool | m_bCanSpawnWithoutGangLeaderTrait | 0x6f013a0 | 0x6f013d8 |
+| AISpawnerAmbientGangSimEvent | 0x1D9 | CanSpawnWithoutGangLeader | bool | m_bCanSpawnWithoutGangLeader | 0x6f013a0 | 0x6f013e8 |
+| AISpawnerAmbientLocation | 0x1C0 | Location | record | m_nLocation | 0x1ac3dd0 | 0x1ac3e1f |
+| AISpawnerAmbientNemesis | 0x1D8 | Faction | record | m_nFaction | 0x1ac4534 | 0x1ac4586 |
+| AISpawnerAmbientNemesis | 0x1E0 | Branded | bool | m_bBranded | 0x1ac4534 | 0x1ac4592 |
+| AISpawnerAmbientNormal | 0x1C0 | AIType | record | m_nAIType | 0x6fbe88 | 0x6fbea5 |
+| AISpawnerAmbientQuestJob | 0x1C0 | QuestJob | record | m_nJob | 0x6fbb00 | 0x6fbb52 |
+| AISpawnerAmbientQuestJob | 0x1C8 | QuestJobGroup | record | m_nQuestJobGroup | 0x6fbb00 | 0x6fbb69 |
+| AISpawnerAmbientQuestJob | 0x1D1 | CanBeDead | bool | m_bCanBeDead | 0x6fbb00 | 0x6fbb83 |
+| AISpawnerAmbientQuestJobNormal | 0x1C0 | QuestJob | record | m_nJob | 0x6fbd84 | 0x6fbdbf |
+| AISpawnerAmbientQuestJobNormal | 0x1C8 | AIType | record | m_nAIType | 0x6fbd84 | 0x6fbda8 |
+| AISpawnerAmbientQuestPreset | 0x1C0 | QuestPresetMember | record | m_nQuestPresetMember | 0x1ac1e4c | 0x1ac1e9b |
+| AISpawnerAmbientRow | 0x1C0 | RequiredRow | record | m_nRequiredRow | 0x1ac1b24 | 0x1ac1b76 |
+| AISpawnerAmbientRow | 0x1C8 | RequirePlayerFollower | record | m_nRequirePlayerFollower | 0x1ac1b24 | 0x1ac1b8a |
+| AISpawnerAmbientSet | 0x178 | Predicate | record | m_nSpawnPredicate | 0x1abf984 | 0x1abfcc9 |
+| AISpawnerAmbientSet | 0x188 | Removal | record | m_nRemovalRecord | 0x1abf984 | 0x1abfce0 |
+| AISpawnerAmbientSet | 0x1B8 | ScenarioSetup | record | m_nScenarioSetup | 0x1abf984 | 0x1abfb18 |
+| AISpawnerAmbientSet | 0x1C0 | ScenarioCategory | record | m_nScenarioCategory | 0x1abf984 | 0x1abfb2f |
+| AISpawnerAmbientSet | 0x254 | TimeOfDay_DayOnly | bool | m_bTimeOfDay_DayOnly | 0x1abf984 | 0x1abfb97 |
+| AISpawnerAmbientSet | 0x25A | DisableOnScenarioSpawn | bool | m_bDisableOnScenarioSpawn | 0x1abf984 | 0x1abfcb2 |
+| AISpawnerAmbientSet | 0x25B | PersistentScenario | bool | m_nPersistentScenario | 0x1abf984 | 0x1abfcef |
+| AISpawnerAmbientSet | 0x25C | RemainActive | bool | m_bRemainActive | 0x1abf984 | 0x1abfcfb |
+| AISpawnerAmbientSet | 0x25D | EnableAutoNodes | bool | m_bEnableAutoNodes | 0x1abf984 | 0x1abfd69 |
+| AISpawnerAmbientSet | 0x260 | CountAgainstRequiredSpawner1 | bool | m_bCountAgainstRequiredSpawner1 | 0x1abee20 | 0x1abeef1 |
+| AISpawnerAmbientSet | 0x261 | NamedSpawnerRequired | bool | m_bNamedSpawnerRequired | 0x1abee20 | 0x1abeefd |
+| AISpawnerAmbientSet | 0x263 | UseSpawnClosets | bool | m_bUseSpawnClosets | 0x1abee20 | 0x1abf67f |
+| AISpawnerAmbientSet | 0x270 | HijackType | record | m_nHijackType | 0x1abf984 | 0x1abfd9a |
+| AISpawnerAmbientSet | 0x2D8 | AutoNodeTag | record | - | 0x1abf984 | 0x1abfd40 |
+| AISpawnerAmbientSimEvent | 0x1EA | SimEventHenchmen | bool | m_bSimEventHenchmen | 0x1ac2cb0 | 0x1ac2cf6 |
+| AISpawnerAmbientSocial | 0x1C0 | SpawnSocialExcludeTypes | record | m_nSpawnSocialExcludeTypes | 0x1ac14ac | 0x1ac14fb |
+| AISpawnerVignetteSet | 0x310 | GatherParams | record | m_nGatherParams | 0x1ab8a4c | 0x1ab8a9b |
+| AvianMarker | 0x148 | StartEnabled | bool | m_bEnabled | 0x1a41df4 | 0x1a41e79 |
+| AvianMarker | 0x14C | ActivationRadius | float | m_fActivationRadius | 0x1a41df4 | 0x1a41e84 |
+| AvianMarker | 0x15C | ActivationPercent | float | m_fActivationPercent | 0x1a41df4 | 0x1a41ee4 |
+| AvianMarker | 0x160 | Unique | bool | m_bUnique | 0x1a41df4 | 0x1a41ef4 |
+| AvianMarker | 0x161 | AlwaysFlying | bool | m_bAlwaysFlying | 0x1a41df4 | 0x1a41f02 |
+| AvianMarker | 0x162 | Eating | bool | m_bEating | 0x1a41df4 | 0x1a41f0d |
+| AvianMarker | 0x170 | FearDistance | float | m_fFearDistance | 0x1a41df4 | 0x1a41f3c |
+| AvianMarker | 0x178 | FlightBottom | float | m_fFlightBottom | 0x1a41df4 | 0x1a41f5b |
+| AvianMarker | 0x17C | FlightTop | float | m_fFlightTop | 0x1a41df4 | 0x1a41f6b |
+| AvianMarker | 0x180 | FlightRadius | float | m_fFlightRadius | 0x1a41df4 | 0x1a41f8f |
+| AvianMarker | 0x1A8 | FlyOff | bool | m_bFlyOff | 0x1a41c34 | 0x1a41d05 |
+| AvianMarker | 0x1AC | FlyOffRange | float | m_fFlyOffRange | 0x1a41c34 | 0x1a41d38 |
+| CClientCinematicCamera | 0x148 | DepthOfFieldEnabled | bool | m_bDepthOfFieldEnabled | 0x6ab7cb0 | 0x6ab7d82 |
+| CinemaPlayer | 0x1A0 | Locator | record | m_nLocator | 0x19ced2c | 0x19ced77 |
+| CombatExplosion | 0x170 | CombatSpecialAttack | record | m_nCombatSpecialAttack | 0x3da438 | 0x3da490 |
+| CombatProjectileEmitter | 0x150 | DefaultItem | record | m_nDefaultItem | 0x1a4ef3c | 0x1a4efd2 |
+| CombatTrapPlacement | 0x128 | Alignment | record | m_nAlignment | 0x1a4e464 | 0x1a4e4f5 |
+| CombatTrapWorld | 0x190 | AreaOverride | record | m_nAreaOverride | 0x696354 | 0x69659a |
+| DEBUG_SimpleSpawner | 0x1C0 | AIType | record | m_nAIType | 0x1ac1830 | 0x1ac184d |
+| DisableAIDetectionVolume | 0x138 | StartEnabled | bool | m_bStartEnabled | 0x1a45a3c | 0x1a45ad8 |
+| DynamicOffMeshLink | 0x170 | MovementType | record | m_nMovementType | 0x6f0ef70 | 0x6f0effb |
+| DynamicOffMeshLink | 0x190 | StartEnabled | bool | m_bEnabled | 0x6f0ef70 | 0x6f0efdf |
+| DynamicOffMeshLink | 0x192 | AttachToNavMesh | bool | m_bAttachToNavMesh | 0x6f0ef70 | 0x6f0efed |
+| EventCounter | 0x198 | StartingValue | int | m_nStartingValue | 0x1a5e674 | 0x1a5e75e |
+| FireVolume | 0x1BC | StartEnabled | bool | m_bEnabled | 0x5d5db4 | 0x5d5e1d |
+| FrontEndWorldManager | 0x24B | LoadScreen | bool | m_bLoadScreen | 0x1d6f0a8 | 0x1d6f0e5 |
+| InventoryItemUISpawner | 0x178 | Item | record | m_nItem | 0x1a43518 | 0x1a435a3 |
+| InventoryItemUISpawner | 0x180 | AreaOverride | record | m_nAreaOverride | 0x1a43518 | 0x1a43609 |
+| InventoryItemUISpawner | 0x194 | Radius | float | m_fRadius | 0x1a43518 | 0x1a4366c |
+| InventoryItemUISpawner | 0x198 | RespawnDelay | float | m_fRespawnDelay | 0x1a43518 | 0x1a436cc |
+| InventoryItemUISpawner | 0x1A5 | SpawnOnNavMesh | bool | m_bSpawnOnNavMesh | 0x1a43518 | 0x1a438e7 |
+| InventoryItemUISpawner | 0x1A6 | RespawnWaitForBubbleReset | bool | m_bRespawnWaitForBubbleReset | 0x1a43518 | 0x1a4372f |
+| LightBase | 0x140 | LightRadius | float | m_fLightRadius | 0x1bec5f0 | 0x1bec656 |
+| LightBase | 0x144 | IntensityScale | float | m_fIntensity | 0x1bec5f0 | 0x1bec616 |
+| LookAtTrigger | 0x1A8 | LineOfSightRadius | float | m_fLineOfSightRadius | 0x6db63e0 | 0x6db6622 |
+| LookAtTrigger | 0x1CC | LookAtLocked | bool | m_bLookAtLocked | 0x6db63e0 | 0x6db647a |
+| LookAtTrigger | 0x1CD | LookAwayLocked | bool | m_bLookAwayLocked | 0x6db63e0 | 0x6db64e6 |
+| LookAtTrigger | 0x1CE | StartEnabled | bool | m_bEnabled | 0x6db63e0 | 0x6db6552 |
+| LookAtTrigger | 0x1CF | IgnoreWorldInVisionMode | bool | m_bIgnoreWorldInVisionMode | 0x6db63e0 | 0x6db65be |
+| LookAtTrigger | 0x1D0 | UseMaxAngleOffset | bool | m_bUseMaxAngleOffset | 0x1a5c3a4 | 0x1a5c4b7 |
+| MapCanvas | 0x341 | InitiallyVisible | bool | m_bInitiallyVisible | 0x738854 | 0x7388a5 |
+| MapPath | 0x120 | StartEnabled | bool | m_bEnabled | 0x182e898 | 0x182e920 |
+| MobController | 0x148 | Locator | record | m_nLocator | 0x7a4e48 | 0x7a4e67 |
+| PhysicsTestCollect | 0x128 | Enabled | bool | m_bEnabled | 0x1a52f38 | 0x1a52fd5 |
+| PhysicsTestCollect | 0x12C | Radius | float | m_fRadius | 0x1a52f38 | 0x1a5307e |
+| PhysicsTestRay | 0x198 | IncludedCharacterTypeList | record | m_nIncludedCharacterTypeList | 0x1a53a0c | 0x1a53aac |
+| PhysicsTestRay | 0x1A0 | ExcludedCharacterTypeList | record | m_nExcludedCharacterTypeList | 0x1a53a0c | 0x1a53acb |
+| PhysicsTestRay | 0x1A8 | Enabled | bool | m_bEnabled | 0x6daa250 | 0x6daa27a |
+| PhysicsTestRay | 0x1A9 | CollectAllObjectsOnPath | bool | m_bCollectAllObjectsOnPath | 0x6daa250 | 0x6daa28c |
+| PhysicsTestRay | 0x1AA | UseScript | bool | m_bUseScript | 0x6daa250 | 0x6daa2b7 |
+| PhysicsTestRay | 0x1AC | RayLength | float | m_fRayLength | 0x6daa250 | 0x6daa29e |
+| RemoteScript | 0x130 | ActivationRecord | record | m_nActivationRecord | 0x60572c | 0x60575b |
+| RemoteScript | 0x138 | Priority | int | m_nPriority | 0x60572c | 0x605748 |
+| ResurrectionPoint | 0x148 | GlobalVarPredicate | record | m_nGlobalVarPredicate | 0x19ec0e4 | 0x19ec11b |
+| ScenarioOverrideVolume | 0x154 | Rank | int | m_nRank | 0x1ab54b4 | 0x1ab551e |
+| ScenarioOverrideVolume | 0x159 | TriggerOnPlayer | bool | m_bTriggerOnPlayer | 0x1ab54b4 | 0x1ab552d |
+| ScriptRelay | 0x168 | Locked | bool | m_nLocked | 0x735698 | 0x735704 |
+| SnowVolume | 0x120 | StartEnabled | bool | m_bEnabled | 0x1a55228 | 0x1a55251 |
+| Sound | 0x130 | OuterRadius | float | m_fOuterRadius | 0x782fb4 | 0x783015 |
+| Sound | 0x134 | ApplyOcclusion | bool | m_bApplyOcclusion | 0x782fb4 | 0x783025 |
+| Sound | 0x135 | NeedsPositionUpdates | bool | m_bNeedsPositionUpdates | 0x782fb4 | 0x783033 |
+| Sound | 0x136 | NeedsFrequentUpdates | bool | m_bNeedsFrequentUpdates | 0x782fb4 | 0x783041 |
+| Sound | 0x178 | StartOn | bool | m_nOn | 0x782fb4 | 0x78305d |
+| SpecialFX | 0x16E | FaceTarget | bool | m_bFaceTarget | 0x72235c | 0x722410 |
+| SpecialFXSeq | 0x24B | OneTime | bool | m_bOneTime | 0x3d8a8c | 0x3d8aef |
+| SpecialFXSeq | 0x24D | FaceTarget | bool | m_bFaceTarget | 0x3d8dbc | 0x3d8e3d |
+| SpiderHabitatMarker | 0x19C | SpawnChance | int | m_nSpawnChance | 0x1a36ce0 | 0x1a36dd4 |
+| SpiderHabitatMarker | 0x1A0 | MinSpiders | int | m_nMinSpiders | 0x1a36ce0 | 0x1a36dfe |
+| SpiderHabitatMarker | 0x1A4 | MaxSpiders | int | m_nMaxSpiders | 0x1a36ce0 | 0x1a36e28 |
+| SpiderHabitatMarker | 0x1E0 | StartEnabled | bool | m_bEnabled | 0x1a36ce0 | 0x1a36daa |
+| SpiderSpawnMarker | 0x14C | UseGroundHeight | bool | m_bUseGroundHeight | 0x1a37450 | 0x1a374e7 |
+| StartupCommand | 0x130 | Priority | int | m_nPriority | 0x6d1670 | 0x6d16c1 |
+| TriggerSpatialBase | 0x1C0 | IncludedCharacterTypeList | record | m_nIncludedCharacterTypeList | 0x3da8ac | 0x3da91f |
+| TriggerSpatialBase | 0x1C8 | ExcludedCharacterTypeList | record | m_nExcludedCharacterTypeList | 0x3da8ac | 0x3da936 |
+| TriggerSpatialBase | 0x1D0 | Disabled | bool | m_bDisabled | 0x768020 | 0x76807e |
+| TriggerSpatialBase | 0x1D4 | CheckMount | bool | m_bCheckMount | 0x3da8ac | 0x3da945 |
+| TriggerSpatialBase | 0x1D5 | CheckRider | bool | m_bCheckRider | 0x3da8ac | 0x3da950 |
+| VolumeController | 0x138 | StartEnabled | bool | m_bEnabled | 0x2b9758 | 0x2b98c5 |
+| WeatherAtmosphereController | 0x140 | Forecast | record | m_nForecast | 0x1c2b9e4 | 0x1c2ba54 |
+| WorldFocusPuzzle | 0x398 | ScriptActivated | bool | m_bScriptActivated | 0x1d73324 | 0x1d733a8 |
+| WorldNote | 0x158 | Enabled | bool | m_bEnabled | 0x795cc8 | 0x795d5c |
+| WorldPuzzleDoor | 0x190 | Config | record | m_nConfig | 0x1861694 | 0x18616e5 |
+| WorldUIInteractionPoint | 0x1F8 | IncludedReplayType | record | m_nIncludedReplayType | 0x1a221f8 | 0x1a22221 |
+| WorldUIInteractionPoint | 0x200 | ExcludedReplayType | record | m_nExcludedReplayType | 0x1a221f8 | 0x1a22238 |
+| WorldUIRegionPoint | 0x188 | Region | record | m_nRegion | 0x1a34e78 | 0x1a34ee8 |
+
+Property stores refused (123):
+
+- AINodeAbstract +0x16c: a value made from StartDisabled, not the property itself
+- AINodeAnimatedAttack +0x2b8 ThreatTargetType: the store at 0x1ad0530 does not follow the getter on every path
+- AINodeAttackFixedTarget +0x2b8 ThreatTargetType: the store at 0x1acf680 does not follow the getter on every path
+- AINodeBattle +0x368 SpecialOffensiveNodeTag: the store at 0x528e49 does not follow the getter on every path
+- AINodeBattle +0x3a0 SpecialDefensiveNodeTag: the store at 0x528e8d does not follow the getter on every path
+- AINodeBattle +0x588 JobListRecord: the store at 0x528dba does not follow the getter on every path
+- AINodeDetour +0x318: a value made from Detour, not the property itself
+- AINodeFixedArcher +0x350: a value made from BoundaryHorizFov, not the property itself
+- AINodeFixedArcher +0x354: a value made from BoundaryVertFov, not the property itself
+- AINodeFixedArcher +0x380 ThreatTargetType: the store at 0x5286df does not follow the getter on every path
+- AINodeFixedArcher +0x388 SetupRecord: the store at 0x5286a5 does not follow the getter on every path
+- AINodeRangedAttack +0x2b8 ThreatTargetType: the store at 0x1accd70 does not follow the getter on every path
+- AINodeSet +0x138: a value made from StartDisabled, not the property itself
+- AINodeSet +0x140 SmartObjectOverride: the store at 0x73e014 does not follow the getter on every path
+- AINodeSet +0x148 SmartObjectPickerOverride: the store at 0x73e04e does not follow the getter on every path
+- AINodeSmartObject +0x248 SmartObject: the store at 0x360170 does not follow the getter on every path
+- AINodeSmartObject +0x250 SmartObjectPicker: the store at 0x360136 does not follow the getter on every path
+- AINodeUsableAbstract +0x230 AllowOvershoot: only a subclass's method fills it (AINodeSmartObject)
+- AISpawnCloset +0x208 EntranceSmartObject: the store at 0x1ab6cc4 does not follow the getter on every path
+- AISpawnCloset +0x238: a value made from PlayerMinDistance, not the property itself
+- AISpawnCloset +0x23c: a value made from PlayerMaxDistance, not the property itself
+- AISpawnCloset +0x240: a value made from PlayerMinDistance_FortAssault, not the property itself
+- AISpawnCloset +0x244: a value made from PlayerMaxDistance_FortAssault, not the property itself
+- AISpawnVolume +0x168: a value made from SpawnVolumeRecord, not the property itself
+- AISpawnVolume +0x180: a value made from SpawnVolumeRecord, not the property itself
+- AISpawnerAmbientBase +0x1ad: a value made from MaxSimultaneousSpawned, not the property itself
+- AISpawnerAmbientBase +0x1b4 SnapSpawnerToNavMesh: the store at 0x1685e5 does not follow the getter on every path
+- AISpawnerAmbientQuestJob +0x1d0 Henchmen: 0x6fbb00 stores over the field again
+- AISpawnerAmbientSet +0x148: a value made from MinDistance, not the property itself
+- AISpawnerAmbientSet +0x14c: a value made from MaxDistance, not the property itself
+- AISpawnerAmbientSet +0x150: a value made from OptionalMinDistance, not the property itself
+- AISpawnerAmbientSet +0x154: a value made from OptionalMaxDistance, not the property itself
+- AISpawnerAmbientSet +0x190: a value made from DispatchConfig, not the property itself
+- AISpawnerAmbientSet +0x1c8 AutoShutdownDistance: read from another record than the object's own (0x1abee20)
+- AISpawnerAmbientSet +0x24f EnableDistance: the store at 0x1abf9e1 does not follow the getter on every path
+- AISpawnerAmbientSet +0x255 XZDistance: 0x1abf984 stores over the field again
+- AISpawnerAmbientSet +0x262 EnableHijack: the store at 0x1abfd79 does not follow the getter on every path
+- AtmosphereController +0x120 StartEnabled: only a subclass's method fills it (AtmosphereSpatialBlend)
+- AtmosphereLinear +0x190 WeatherContext: the store at 0x1c2fc42 does not follow the getter on every path
+- AtmosphereSpatialBlend +0x1a8 WeatherContext: the store at 0x1c2ea35 does not follow the getter on every path
+- AtmosphereVolume +0x158 WeatherContext: the store at 0x1c301f3 does not follow the getter on every path
+- AvianMarker +0x140: a value made from AvianDef, not the property itself
+- AvianMarker +0x150: a value made from ActivationRadius, not the property itself
+- AvianMarker +0x154 DeactivateRadius: 0x1a41df4 stores over the field again
+- AvianMarker +0x174: a value made from FearDistance, not the property itself
+- BaseClass +0xcc: a value made from CollisionProperty, not the property itself
+- BaseClass +0xcc: a value made from SurfaceOverride, not the property itself
+- CClientCinematicCamera +0x19c: a value made from FieldOfViewYDegrees, not the property itself
+- CClientCinematicSpotLight +0x148: a value made from FovX, not the property itself
+- CClientCinematicSpotLight +0x14c: a value made from FovY, not the property itself
+- CPlayerObj +0x2eb8 DisableDistance: read from another record than the object's own (0x2b3b74)
+- CPlayerObj +0x2ebc DisableIfSpotted: read from another record than the object's own (0x2b3b74)
+- CPlayerObj +0x2ebd RequireStealth: read from another record than the object's own (0x2b3b74)
+- Camera +0x130 FovY: the property fills 3 fields of the class
+- Camera +0x134 FovY: the property fills 3 fields of the class
+- Camera +0x138 FovY: the property fills 3 fields of the class
+- CombatAura +0x140 Aura: the store at 0x1a30747 does not follow the getter on every path
+- CombatProjectileEmitter +0x188: a value made from MinXOffset, not the property itself
+- CombatProjectileEmitter +0x18c: a value made from MinYOffset, not the property itself
+- CombatProjectileEmitter +0x190: a value made from MinZOffset, not the property itself
+- CombatProjectileEmitter +0x194: a value made from MaxXOffset, MinXOffset, not the property itself
+- CombatProjectileEmitter +0x198: a value made from MaxYOffset, MinYOffset, not the property itself
+- CombatProjectileEmitter +0x19c: a value made from MaxZOffset, MinZOffset, not the property itself
+- DynamicObjectGroup +0x138 ScriptID: the store at 0x5ad95d does not follow the getter on every path
+- DynamicObjectGroup +0x140 PlacementDOGID: the store at 0x5ad97d does not follow the getter on every path
+- DynamicObjectGroup +0x148 PlacementID: the store at 0x5ad99d does not follow the getter on every path
+- DynamicObjectGroup +0x150 VisGroup: the store at 0x5ad9bd does not follow the getter on every path
+- DynamicObjectGroup +0x158 Tag: the store at 0x5ad9dd does not follow the getter on every path
+- DynamicObjectGroupBrush +0x1a8 BrushSetupRecord: the store at 0x56ca1d does not follow the getter on every path
+- DynamicObjectGroupPlacement +0x130 PlacementID: the store at 0x1a4760d does not follow the getter on every path
+- DynamicOffMeshLink +0x178: a value made from MovementType, not the property itself
+- DynamicOffMeshLink +0x195: a value made from MovementType, not the property itself
+- FireProp +0x130: a value made from FirePropRecord, not the property itself
+- FireVolume +0x130: a value made from FireMaterialRecord, not the property itself
+- FireVolume +0x138: a value made from FireMaterialRecord, not the property itself
+- GameBase +0xeb: a value made from ShadowLOD, not the property itself
+- InventoryItemUISpawner +0x19c: a value made from SpawnCount, not the property itself
+- LightBase +0x138: a value made from IntensityScale, not the property itself
+- LightBase +0x13c: a value made from IntensityScale, not the property itself
+- LookAtTrigger +0x1c0: a value made from MaxAngleOffset, not the property itself
+- MapCanvas +0x330 Style: the store at 0x738893 does not follow the getter on every path
+- MapMarker +0x150 Config: the store at 0x1835f02 does not follow the getter on every path
+- MapPath +0x128 Style: the store at 0x182e8d3 does not follow the getter on every path
+- Movie +0x120: a value made from Movie, not the property itself
+- NavMarker +0x228 FOWUnlock: the store at 0x113a8cf does not follow the getter on every path
+- PhysicsTestCollect +0x120: a value made from LayerSetting, not the property itself
+- PhysicsTestCollect +0x124: a value made from LayerSetting, not the property itself
+- PhysicsTestCollect +0x130: a value made from ShapeType, not the property itself
+- PhysicsTestRay +0x1c0: a value made from LayerSetting, not the property itself
+- PortraitLocation +0x368 PortraitState: the store at 0x17e222b does not follow the getter on every path
+- Prop +0x128 Model: 0x6dafae0 stores over the field again
+- Prop +0x130 MoveToFloor: 0x6dafae0 stores over the field again
+- Quest +0x268 AreaOverrideRecord: the store at 0x19f7c17 does not follow the getter on every path
+- Quest +0x270 AlarmAreaOverrideRecord: the store at 0x19f7c33 does not follow the getter on every path
+- QuestTrigger +0x1c0: a value made from ActivationCombatProp, not the property itself
+- QuestTrigger +0x218: a value made from DOGActivateableState, not the property itself
+- QuestTrigger +0x220: a value made from DOGActiveState, not the property itself
+- QuestTrigger +0x228: a value made from DOGHiddenState, not the property itself
+- ResurrectionTower +0x170: a value made from Setup, not the property itself
+- ScaleAlpha +0x14c StartAlpha: the property fills 2 fields of the class
+- ScaleAlpha +0x150 StartAlpha: the property fills 2 fields of the class
+- ScenarioOverrideVolume +0x120: a value made from OverrideRecord, not the property itself
+- ScenarioOverrideVolume +0x15a: a value made from LocalEffect, not the property itself
+- ScenarioOverrideVolume +0x15b RemoveLocalAI: 0x1ab54b4 stores over the field again
+- SnowVolume +0x160: a value made from CellSize, not the property itself
+- Sound +0x120: a value made from AudioHookKey_On, not the property itself
+- Sound +0x128: a value made from AudioHookKey_Off, not the property itself
+- SpiderHabitatMarker +0x130: a value made from SpiderDef, not the property itself
+- SpiderNoSpawnMarker +0x12c: a value made from NoSpawnRadius, not the property itself
+- SpiderNoSpawnMarker +0x130: a value made from NoSpawnRadius, not the property itself
+- SpiderNoSpawnMarker +0x134: a value made from NoSpawnHeight, not the property itself
+- SpiderRegionMarker +0x12c: a value made from SpawnRadius, not the property itself
+- SpiderRegionMarker +0x130: a value made from SpawnRadius, not the property itself
+- SpiderRegionMarker +0x134: a value made from SpawnHeight, not the property itself
+- SpiderSpawnMarker +0x148: a value made from EmergeDistance, not the property itself
+- TravelPoint +0x588 TravelRecord: the store at 0x17b6b1e does not follow the getter on every path
+- UISceneCamera +0x1d8 PortraitState: the store at 0x1a22a9b does not follow the getter on every path
+- WeatherAreaFXController +0x130: a value made from AreaFX, not the property itself
+- WorldModelBase +0x120: a value made from StartHidden, not the property itself
+- WorldNote +0x154: a value made from Distance, not the property itself
+- WorldUIMapZoneInfoNode +0x168 ZoneInfoConfig: the store at 0x1a2ea7d does not follow the getter on every path
+- WorldUIRegionPoint +0x180: a value made from Region, not the property itself
+- WorldUIZoneMap +0x2c0 Region: the store at 0x180187b does not follow the getter on every path
 
 Refused (13):
 

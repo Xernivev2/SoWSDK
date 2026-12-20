@@ -45,15 +45,39 @@ public:
     uint8 _pad_0150[0x20];
     void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
     //     The methods of AISpawnCloset store 0x1dc9e98 (unnamed, 2 slots) here.
-    uint8 _pad_0178[0x80];
+    uint8 _pad_0178[0x40];
+    uint64 m_nOpenAnimation;                     // +0x1B8  derived
+    //     Property OpenAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("OpenAnimation"), default).
+    uint64 m_nCloseAnimation;                    // +0x1C0  derived
+    //     Property CloseAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("CloseAnimation"), default).
+    uint8 _pad_01C8[0x30];
     uint64 m_nFortAssaultSide;                   // +0x1F8  derived
-    //     Lua AISpawnCloset:SetFortAssaultSide: its method 0x1ab6e6c stores its argument in this field.
-    uint8 _pad_0200[0x50];
+    //     Lua AISpawnCloset:SetFortAssaultSide: its method 0x1ab6e6c stores its argument in this field. Property FortAssaultSide: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultSide"), default).
+    uint64 m_nFortAssaultTag;                    // +0x200  derived
+    //     Property FortAssaultTag: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default).
+    uint8 _pad_0208[0x28];
+    float m_fTimeBetweenSpawns;                  // +0x230  derived
+    //     Property TimeBetweenSpawns: its class's reader 0x1ab6a94 stores here the float its object's property record holds for it, Get(record, Hash("TimeBetweenSpawns"), default).
+    float m_fDoorCloseTime;                      // +0x234  derived
+    //     Property DoorCloseTime: its class's reader 0x1ab6a94 stores here the float its object's property record holds for it, Get(record, Hash("DoorCloseTime"), default).
+    uint8 _pad_0238[0x10];
+    int32 m_nMaxAIAtOnce;                        // +0x248  derived
+    //     Property MaxAIAtOnce: its class's reader 0x1ab6a94 stores here the int its object's property record holds for it, Get(record, Hash("MaxAIAtOnce"), default).
+    uint8 m_bCanSpawnWithoutTemplate;            // +0x24C  derived
+    //     Property CanSpawnWithoutTemplate: its class's reader 0x1ab6c24 stores here the bool its object's property record holds for it, Get(record, Hash("CanSpawnWithoutTemplate"), default).
+    uint8 _pad_024D[0x3];
 };
 static_assert(sizeof(AISpawnCloset) == 0x250, "AISpawnCloset size");
 static_assert(offsetof(AISpawnCloset, m_pTable0120) == 0x120, "AISpawnCloset::m_pTable0120");
 static_assert(offsetof(AISpawnCloset, m_pTable0148) == 0x148, "AISpawnCloset::m_pTable0148");
 static_assert(offsetof(AISpawnCloset, m_pTable0170) == 0x170, "AISpawnCloset::m_pTable0170");
+static_assert(offsetof(AISpawnCloset, m_nOpenAnimation) == 0x1B8, "AISpawnCloset::m_nOpenAnimation");
+static_assert(offsetof(AISpawnCloset, m_nCloseAnimation) == 0x1C0, "AISpawnCloset::m_nCloseAnimation");
 static_assert(offsetof(AISpawnCloset, m_nFortAssaultSide) == 0x1F8, "AISpawnCloset::m_nFortAssaultSide");
+static_assert(offsetof(AISpawnCloset, m_nFortAssaultTag) == 0x200, "AISpawnCloset::m_nFortAssaultTag");
+static_assert(offsetof(AISpawnCloset, m_fTimeBetweenSpawns) == 0x230, "AISpawnCloset::m_fTimeBetweenSpawns");
+static_assert(offsetof(AISpawnCloset, m_fDoorCloseTime) == 0x234, "AISpawnCloset::m_fDoorCloseTime");
+static_assert(offsetof(AISpawnCloset, m_nMaxAIAtOnce) == 0x248, "AISpawnCloset::m_nMaxAIAtOnce");
+static_assert(offsetof(AISpawnCloset, m_bCanSpawnWithoutTemplate) == 0x24C, "AISpawnCloset::m_bCanSpawnWithoutTemplate");
 
 }  // namespace sow

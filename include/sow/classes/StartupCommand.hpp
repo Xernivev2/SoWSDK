@@ -22,8 +22,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
-    uint8 _pad_0120[0x18];
+    uint8 _pad_0120[0x10];
+    int32 m_nPriority;                           // +0x130  derived
+    //     Property Priority: its class's reader 0x6d1670 stores here the int its object's property record holds for it, Get(record, Hash("Priority"), default).
+    uint8 _pad_0134[0x4];
 };
 static_assert(sizeof(StartupCommand) == 0x138, "StartupCommand size");
+static_assert(offsetof(StartupCommand, m_nPriority) == 0x130, "StartupCommand::m_nPriority");
 
 }  // namespace sow

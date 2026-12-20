@@ -21,8 +21,15 @@ public:
     // overrides: RemoteScript's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_0120[0x20];
+    uint8 _pad_0120[0x10];
+    uint64 m_nActivationRecord;                  // +0x130  derived
+    //     Property ActivationRecord: its class's reader 0x60572c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ActivationRecord"), default).
+    int32 m_nPriority;                           // +0x138  derived
+    //     Property Priority: its class's reader 0x60572c stores here the int its object's property record holds for it, Get(record, Hash("Priority"), default).
+    uint8 _pad_013C[0x4];
 };
 static_assert(sizeof(RemoteScript) == 0x140, "RemoteScript size");
+static_assert(offsetof(RemoteScript, m_nActivationRecord) == 0x130, "RemoteScript::m_nActivationRecord");
+static_assert(offsetof(RemoteScript, m_nPriority) == 0x138, "RemoteScript::m_nPriority");
 
 }  // namespace sow

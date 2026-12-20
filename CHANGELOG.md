@@ -146,6 +146,17 @@ virtual function is a breaking change.
   (+0x23A0) is withdrawn: its setter hands its argument on, in rdx, to code that forwards it to a
   call through a pointer, which the walk now sees, so the field is no longer proven to be where
   the argument goes. 23 new mutants: 816 in all.
+- Item 3.6: members named by the property their class's reader fills them with
+  (`sdkgen/propnames.py`, `properties` in `arguments.json`). A placed object's reader stores
+  `Get(record, Hash("Name"), default)` in its fields, the property's name a literal in the exe.
+  Where a method of the field's class stores the property's value itself on every path on from the
+  getter, nothing else is stored over the field, and the property fills that one field of the
+  class, the property names it: 174 fields on both builds, alike. 148 new members, among them
+  LookAtTrigger's `m_bLookAtLocked` and `m_fLineOfSightRadius`, LightBase's `m_fLightRadius` and
+  AINodeBattle's `m_nSetupRecord` and `m_nCaptureNumber` (278 named by the accessor and property
+  rules, 130 before); the 25 fields other rules already name keep their names and gain a
+  `prop:Class.Property` proof, which facts checks as it checks a `lua:` one. No name changes. 31
+  new mutants: 847 in all.
 
 ## 0.2.0 (2026-12-18)
 

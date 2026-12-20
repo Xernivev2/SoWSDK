@@ -33,10 +33,17 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_031();
 
     uint64 m_nJob;                               // +0x1C0  derived
-    //     Lua AISpawnerAmbientQuestJob:GetJob, AISpawnerAmbientQuestJob:SetJob: this field is the method's only effect on self.
-    uint8 _pad_01C8[0x10];
+    //     Lua AISpawnerAmbientQuestJob:GetJob, AISpawnerAmbientQuestJob:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default).
+    uint64 m_nQuestJobGroup;                     // +0x1C8  derived
+    //     Property QuestJobGroup: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJobGroup"), default).
+    uint8 _pad_01D0[0x1];
+    uint8 m_bCanBeDead;                          // +0x1D1  derived
+    //     Property CanBeDead: its class's reader 0x6fbb00 stores here the bool its object's property record holds for it, Get(record, Hash("CanBeDead"), default).
+    uint8 _pad_01D2[0x6];
 };
 static_assert(sizeof(AISpawnerAmbientQuestJob) == 0x1D8, "AISpawnerAmbientQuestJob size");
 static_assert(offsetof(AISpawnerAmbientQuestJob, m_nJob) == 0x1C0, "AISpawnerAmbientQuestJob::m_nJob");
+static_assert(offsetof(AISpawnerAmbientQuestJob, m_nQuestJobGroup) == 0x1C8, "AISpawnerAmbientQuestJob::m_nQuestJobGroup");
+static_assert(offsetof(AISpawnerAmbientQuestJob, m_bCanBeDead) == 0x1D1, "AISpawnerAmbientQuestJob::m_bCanBeDead");
 
 }  // namespace sow

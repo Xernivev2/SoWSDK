@@ -26,6 +26,8 @@ import re
 from collections import defaultdict
 from typing import Dict, List, Optional, Set, Tuple
 
+from .propnames import member_name
+
 
 def _ancestors(classes: Dict[str, Dict], name: str) -> List[str]:
     out, cur = [], classes[name]["parent"]
@@ -200,7 +202,8 @@ def _one_name(names: Set[str]) -> Optional[str]:
 def _proposal() -> Dict:
     """A field's proposal: its names, types and proofs, each proof under the rule that gives it."""
     return {"names": set(), "types": set(), "proof": set(), "leaf": set(), "returns": set(), "stores": set(),
-            "writes": set(), "by": {"effect": set(), "returns": set(), "stores": set(), "writes": set()}}
+            "writes": set(), "props": set(),
+            "by": {"effect": set(), "returns": set(), "stores": set(), "writes": set(), "props": set()}}
 
 
 def _evidence(p: Dict) -> str:
@@ -223,11 +226,16 @@ def _evidence(p: Dict) -> str:
     if p["by"]["writes"] - effect:
         parts.append(f"Lua {lua(p['by']['writes'] - effect)}: its method {', '.join(sorted(p['writes']))} writes this "
                      f"field and no other of its object, a value made from its argument.")
+    for prop, typ, reader in sorted(p["props"]):
+        what = ("what a lookup by name returns for the string" if typ == "record" else f"the {typ}")
+        parts.append(f"Property {prop}: its class's reader {reader} stores here {what} its object's property "
+                     f"record holds for it, Get(record, Hash(\"{prop}\"), default).")
     return " ".join(parts)
 
 
-def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
-                     has_vptr: Dict[str, bool], functions: Optional[List[Dict]] = None) -> Tuple[Dict, List[str]]:
+def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: Dict[str, bool],
+                     functions: Optional[List[Dict]] = None,
+                     properties: Optional[List[Dict]] = None) -> Tuple[Dict, List[str]]:
     """Members named by accessor bindings, as a facts document; and what was refused.
 
     The rule: a Get/Set/Is method OF AN OBJECT CLASS whose ENTIRE effect on
@@ -380,6 +388,7 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
         else:
             refused.append(f"{key[0]}+0x{key[1]:X}: its setters' methods name it {sorted(sp['names'])}; "
                            f"{sorted(have['names'])}, from the other rules, stays")
+    _property_members(classes, proposals, properties or [], refused)
 
     by_name: Dict[Tuple[str, str], List[int]] = defaultdict(list)
     for (owner, off), p in proposals.items():
@@ -402,6 +411,53 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict],
             "evidence": _evidence(p),
         })
     return doc, refused
+
+
+def _property_members(classes: Dict[str, Dict], proposals: Dict[Tuple[str, int], Dict], rows: List[Dict],
+                      refused: List[str]) -> None:
+    """Roadmap 3.6: a field its class's reader fills with a property of the object's record
+    (sdkgen/propnames.py, `properties` in arguments.json) is named by the property, m_ + its type's
+    prefix + the property verbatim, proof `prop:Class.Property`. It never renames a field the other
+    rules name: one of the same C type gets the property's proof (StartEnabled fills LookAtTrigger's
+    m_bEnabled), another keeps its name alone; nor takes a subject a field of the class's line has at
+    another offset (each of the AINode classes has a Radius of its own). Changes `proposals`."""
+    props: Dict[Tuple[str, int], Dict] = {}
+    for r in rows:
+        key = (r["class"], int(r["offset"], 16))
+        if r["class"] not in classes:
+            continue
+        proof = f"prop:{r['class']}.{r['property']}"
+        have = proposals.get(key)
+        if have is not None:
+            if have["types"] == {r["ctype"]}:
+                have["proof"].add(proof)
+                have["by"]["props"].add(proof)
+                have["props"].add((r["property"], r["type"], r["reader"]))
+            else:
+                refused.append(f"{key[0]}+0x{key[1]:X}: its reader fills it with the {r['type']} property "
+                               f"{r['property']} ({r['ctype']}); {sorted(have['names'])} "
+                               f"({', '.join(sorted(have['types']))}), from the other rules, stays")
+            continue
+        p = props.setdefault(key, _proposal())
+        p["names"].add(member_name(r))
+        p["types"].add(r["ctype"])
+        p["proof"].add(proof)
+        p["by"]["props"].add(proof)
+        p["props"].add((r["property"], r["type"], r["reader"]))
+    subjects: Dict[str, Dict[str, Set[int]]] = defaultdict(lambda: defaultdict(set))
+    for (c, off), p in list(proposals.items()) + list(props.items()):
+        for n in p["names"]:
+            subjects[c][_subject(n)].add(off)
+    for (c, off), p in sorted(props.items()):
+        subject = _subject(next(iter(p["names"])))
+        line = [c] + _ancestors(classes, c) + _descendants(classes, c)
+        clash = sorted((x, o) for x in line for o in subjects[x].get(subject, ()) if (x, o) != (c, off))
+        if len(p["names"]) != 1 or clash:
+            refused.append(f"{c}+0x{off:X}: its reader fills it with the property {sorted(p['names'])}, a name "
+                           + (", ".join(f"{x}+0x{o:X}" for x, o in clash) or "several properties give")
+                           + (" has" if clash else ""))
+            continue
+        proposals[(c, off)] = p
 
 
 def table_members(classes: Dict[str, Dict], rows: List[Dict],

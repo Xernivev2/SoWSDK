@@ -69,14 +69,16 @@ public:
     uint8 _pad_0120[0x1B];
     uint8 m_nAlpha;                              // +0x13B  derived
     //     Lua LightBase:SetAlpha: its method 0x7c0de0 stores its argument in this field.
-    // +0x140 r:f32/w:f32: Lua LightBase:SetRadius
-    uint8 _pad_013C[0x8];
+    uint8 _pad_013C[0x4];
+    float m_fLightRadius;                        // +0x140  derived
+    //     Property LightRadius: its class's reader 0x1bec5f0 stores here the float its object's property record holds for it, Get(record, Hash("LightRadius"), default).
     float m_fIntensity;                          // +0x144  derived
-    //     Lua LightBase:GetIntensity: this field is the method's only effect on self.
+    //     Lua LightBase:GetIntensity: this field is the method's only effect on self. Property IntensityScale: its class's reader 0x1bec5f0 stores here the float its object's property record holds for it, Get(record, Hash("IntensityScale"), default).
     uint8 _pad_0148[0x10];
 };
 static_assert(sizeof(LightBase) == 0x158, "LightBase size");
 static_assert(offsetof(LightBase, m_nAlpha) == 0x13B, "LightBase::m_nAlpha");
+static_assert(offsetof(LightBase, m_fLightRadius) == 0x140, "LightBase::m_fLightRadius");
 static_assert(offsetof(LightBase, m_fIntensity) == 0x144, "LightBase::m_fIntensity");
 
 }  // namespace sow

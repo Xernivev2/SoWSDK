@@ -34,14 +34,16 @@ public:
         return reinterpret_cast<bool (*)(ResurrectionPoint*)>(at)(this);
     }
 
-    // +0x148 r:i64: Lua ResurrectionPoint:GetEnabled
-    uint8 _pad_0120[0x30];
+    uint8 _pad_0120[0x28];
+    uint64 m_nGlobalVarPredicate;                // +0x148  derived
+    //     Property GlobalVarPredicate: its class's reader 0x19ec0e4 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GlobalVarPredicate"), default).
     uint8 m_bEnabled;                            // +0x150  derived
     //     Lua ResurrectionPoint:GetEnabled: the value its method 0x19ebe78 returns is this field, read in the method's code (a constant default aside).
     // +0x151 r:i8/w:i8: Lua ResurrectionPoint:GetEnabled
     uint8 _pad_0151[0x7];
 };
 static_assert(sizeof(ResurrectionPoint) == 0x158, "ResurrectionPoint size");
+static_assert(offsetof(ResurrectionPoint, m_nGlobalVarPredicate) == 0x148, "ResurrectionPoint::m_nGlobalVarPredicate");
 static_assert(offsetof(ResurrectionPoint, m_bEnabled) == 0x150, "ResurrectionPoint::m_bEnabled");
 
 }  // namespace sow

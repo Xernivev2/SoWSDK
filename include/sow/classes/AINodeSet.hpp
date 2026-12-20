@@ -77,10 +77,14 @@ public:
     uint64 m_nSmartObjectOverride;               // +0x140  derived
     //     Lua AINodeSet:SetSmartObjectOverride: its method 0x1ac882c writes this field and no other of its object, a value made from its argument.
     // +0x148 r:i64: Lua AINodeSet:SetSmartObjectPickerOverride
-    uint8 _pad_0148[0x30];
+    uint8 _pad_0148[0x8];
+    uint64 m_nAutoNodeTag;                       // +0x150  derived
+    //     Property AutoNodeTag: its class's reader 0x788b04 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default).
+    uint8 _pad_0158[0x20];
 };
 static_assert(sizeof(AINodeSet) == 0x178, "AINodeSet size");
 static_assert(offsetof(AINodeSet, m_bEnabled) == 0x138, "AINodeSet::m_bEnabled");
 static_assert(offsetof(AINodeSet, m_nSmartObjectOverride) == 0x140, "AINodeSet::m_nSmartObjectOverride");
+static_assert(offsetof(AINodeSet, m_nAutoNodeTag) == 0x150, "AINodeSet::m_nAutoNodeTag");
 
 }  // namespace sow

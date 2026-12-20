@@ -24,6 +24,7 @@ from .argflow import ArgFlow
 from .census import Census
 from .fills import base_of_classes, constructors, fill_of, fills_json, read_fills
 from .fills import neutral as fills_neutral
+from . import propnames
 from .functions import functions_json, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
 from .storepaths import StorePaths
@@ -212,6 +213,9 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "globals": read_globals(af, rows),
             "registry": reg,
             "members": read_members(af, classes, handed_of(rows)),
+            # roadmap 3.6: the fields classes' readers fill with a property of the object's record
+            "properties": propnames.read(reader, af.fg, classes,
+                                         base_of_classes({c["name"]: c for c in classes}), af.param_reads),
             "slot_reads": slot_reads(af, raw_bindings, classes),
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
             "functions": read_functions(af, raw_bindings, rows, classes, extra),
@@ -530,7 +534,8 @@ def report_lines(a: Dict) -> List[str]:
             + "".join(f"; {x['global']} ({x['constructor']})" for x in objects) + " |",
             f"| Globals caching a database record (its name) | {len(records)}"
             + "".join(f"; {x['global']} ({x['name']})" for x in records) + " |",
-        ] + member_lines(a.get("members")) + function_lines(a.get("functions")) + [
+        ] + member_lines(a.get("members")) + propnames.report_lines(a.get("properties")) \
+        + function_lines(a.get("functions")) + [
             f"| CONTROL: calls receiving more Lua arguments than the handler has besides self | "
             f"{len(a['control']['calls_over_bound'])} of {a['control']['calls_checked']} |",
             f"| CONTROL: handlers whose modelled stack at a return is not results - arguments | "
@@ -730,8 +735,14 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
         return sorted((f["name"], kind, f["ret"] or "", tuple(t for t, _n in f["params"]), f["status"])
                       for kind, key in (("method", "functions"), ("free", "statics")) for f in fs.get(key, []))
 
+    def properties_of(x: Dict) -> Optional[List[Tuple]]:
+        """The fields properties name (roadmap 3.6), with no addresses."""
+        p = x["arguments"].get("properties")
+        return None if p is None else propnames.neutral(p["rows"])
+
     return {"bindings": len(both), "differ": differ,
             "functions_agree": functions_of(a) == functions_of(b),
+            "properties_agree": properties_of(a) == properties_of(b),
             "globals_agree": globals_of(a) == globals_of(b),
             "registry_agree": registry_of(a) == registry_of(b),
             "members_agree": members_of(a) == members_of(b)}

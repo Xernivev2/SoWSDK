@@ -35,15 +35,25 @@ public:
         return reinterpret_cast<bool (*)(SpiderHabitatMarker*)>(at)(this);
     }
 
-    uint8 _pad_0120[0x90];
+    uint8 _pad_0120[0x7C];
+    int32 m_nSpawnChance;                        // +0x19C  derived
+    //     Property SpawnChance: its class's reader 0x1a36ce0 stores here the int its object's property record holds for it, Get(record, Hash("SpawnChance"), default).
+    int32 m_nMinSpiders;                         // +0x1A0  derived
+    //     Property MinSpiders: its class's reader 0x1a36ce0 stores here the int its object's property record holds for it, Get(record, Hash("MinSpiders"), default).
+    int32 m_nMaxSpiders;                         // +0x1A4  derived
+    //     Property MaxSpiders: its class's reader 0x1a36ce0 stores here the int its object's property record holds for it, Get(record, Hash("MaxSpiders"), default).
+    uint8 _pad_01A8[0x8];
     uint64 m_nSpiderRenderIDSetup;               // +0x1B0  derived
     //     Lua SpiderHabitatMarker:SetSpiderRenderIDSetup: this field is the method's only effect on self.
     uint8 _pad_01B8[0x28];
     uint8 m_bEnabled;                            // +0x1E0  derived
-    //     Lua SpiderHabitatMarker:GetEnabled, SpiderHabitatMarker:SetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85594).
+    //     Lua SpiderHabitatMarker:GetEnabled, SpiderHabitatMarker:SetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85594). Property StartEnabled: its class's reader 0x1a36ce0 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     uint8 _pad_01E1[0x37];
 };
 static_assert(sizeof(SpiderHabitatMarker) == 0x218, "SpiderHabitatMarker size");
+static_assert(offsetof(SpiderHabitatMarker, m_nSpawnChance) == 0x19C, "SpiderHabitatMarker::m_nSpawnChance");
+static_assert(offsetof(SpiderHabitatMarker, m_nMinSpiders) == 0x1A0, "SpiderHabitatMarker::m_nMinSpiders");
+static_assert(offsetof(SpiderHabitatMarker, m_nMaxSpiders) == 0x1A4, "SpiderHabitatMarker::m_nMaxSpiders");
 static_assert(offsetof(SpiderHabitatMarker, m_nSpiderRenderIDSetup) == 0x1B0, "SpiderHabitatMarker::m_nSpiderRenderIDSetup");
 static_assert(offsetof(SpiderHabitatMarker, m_bEnabled) == 0x1E0, "SpiderHabitatMarker::m_bEnabled");
 

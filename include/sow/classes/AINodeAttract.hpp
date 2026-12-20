@@ -90,10 +90,15 @@ public:
 
     int32 m_nMovementSpeed;                      // +0x2B0  derived
     //     Lua AINodeAttract:SetMovementSpeed: its method 0x1acef8c writes this field and no other of its object, a value made from its argument.
-    uint8 _pad_02B4[0xC];
+    uint8 _pad_02B4[0x4];
+    float m_fRadius;                             // +0x2B8  derived
+    //     Property Radius: its class's reader 0x5d41c4 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
+    uint8 _pad_02BC[0x4];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeAttract store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_02C8[0x28];
+    uint8 _pad_02C8[0x24];
+    int32 m_nMaximumCount;                       // +0x2EC  derived
+    //     Property MaximumCount: its class's reader 0x5d41c4 stores here the int its object's property record holds for it, Get(record, Hash("MaximumCount"), default).
     uint8 m_nAttractionPaused;                   // +0x2F0  derived
     //     Lua AINodeAttract:GetAttractionPaused, AINodeAttract:SetAttractionPaused: this field is the method's only effect on self (through the leaf method 0x1b84050).
     // +0x2F8 r:i64: Lua AINodeAttract:GetUserCount
@@ -104,7 +109,9 @@ public:
 };
 static_assert(sizeof(AINodeAttract) == 0x328, "AINodeAttract size");
 static_assert(offsetof(AINodeAttract, m_nMovementSpeed) == 0x2B0, "AINodeAttract::m_nMovementSpeed");
+static_assert(offsetof(AINodeAttract, m_fRadius) == 0x2B8, "AINodeAttract::m_fRadius");
 static_assert(offsetof(AINodeAttract, m_pTable02C0) == 0x2C0, "AINodeAttract::m_pTable02C0");
+static_assert(offsetof(AINodeAttract, m_nMaximumCount) == 0x2EC, "AINodeAttract::m_nMaximumCount");
 static_assert(offsetof(AINodeAttract, m_nAttractionPaused) == 0x2F0, "AINodeAttract::m_nAttractionPaused");
 
 }  // namespace sow

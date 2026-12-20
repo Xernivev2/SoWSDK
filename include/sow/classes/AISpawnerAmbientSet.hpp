@@ -238,13 +238,15 @@ public:
     //     Lua AISpawnerAmbientSet:GetAreaRecord: this field is the method's only effect on self.
     uint8 _pad_0170[0x8];
     uint64 m_nSpawnPredicate;                    // +0x178  derived
-    //     Lua AISpawnerAmbientSet:GetSpawnPredicate, AISpawnerAmbientSet:SetSpawnPredicate: this field is the method's only effect on self.
+    //     Lua AISpawnerAmbientSet:GetSpawnPredicate, AISpawnerAmbientSet:SetSpawnPredicate: this field is the method's only effect on self. Property Predicate: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Predicate"), default).
     uint8 _pad_0180[0x8];
     uint64 m_nRemovalRecord;                     // +0x188  derived
-    //     Lua AISpawnerAmbientSet:GetRemovalRecord, AISpawnerAmbientSet:SetRemovalRecord: this field is the method's only effect on self.
+    //     Lua AISpawnerAmbientSet:GetRemovalRecord, AISpawnerAmbientSet:SetRemovalRecord: this field is the method's only effect on self. Property Removal: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Removal"), default).
     uint8 _pad_0190[0x28];
     uint64 m_nScenarioSetup;                     // +0x1B8  derived
-    //     Lua AISpawnerAmbientSet:GetScenarioSetup: this field is the method's only effect on self.
+    //     Lua AISpawnerAmbientSet:GetScenarioSetup: this field is the method's only effect on self. Property ScenarioSetup: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ScenarioSetup"), default).
+    uint64 m_nScenarioCategory;                  // +0x1C0  derived
+    //     Property ScenarioCategory: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ScenarioCategory"), default).
     // +0x1C8 r:f32: Lua AISpawnerAmbientSet:SetEnabled
     // +0x1CC w:f32: Lua AISpawnerAmbientSet:SetInstanceCooldownTime
     // +0x238 w:i32: Lua AISpawnerAmbientSet:ForceScenarioShutdown
@@ -252,27 +254,44 @@ public:
     // +0x244 r:i16: Lua AISpawnerAmbientSet:GetCount, AISpawnerAmbientSet:GetSpawnCount
     // +0x248 r:i16/w:i16: Lua AISpawnerAmbientSet:SetAIToSpawn, AISpawnerAmbientSet:SetEnabled
     // +0x24A r:i16: Lua AISpawnerAmbientSet:SetEnabled
-    uint8 _pad_01C0[0x96];
+    uint8 _pad_01C8[0x8C];
+    uint8 m_bTimeOfDay_DayOnly;                  // +0x254  derived
+    //     Property TimeOfDay_DayOnly: its class's reader 0x1abf984 stores here the bool its object's property record holds for it, Get(record, Hash("TimeOfDay_DayOnly"), default).
+    uint8 _pad_0255[0x1];
     uint8 m_bEnabled;                            // +0x256  derived
     //     Lua AISpawnerAmbientSet:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1abbf98).
     // +0x257 r:i8/w:i8: Lua AISpawnerAmbientSet:SetEnabled
     // +0x259 r:i8: Lua AISpawnerAmbientSet:SetEnabled, AISpawnerVignetteSet:GatherAI
     uint8 _pad_0257[0x3];
     uint8 m_bDisableOnScenarioSpawn;             // +0x25A  derived
-    //     Lua AISpawnerAmbientSet:GetDisableOnScenarioSpawn, AISpawnerAmbientSet:SetDisableOnScenarioSpawn: this field is the method's only effect on self (through the leaf method 0x1b84a50).
+    //     Lua AISpawnerAmbientSet:GetDisableOnScenarioSpawn, AISpawnerAmbientSet:SetDisableOnScenarioSpawn: this field is the method's only effect on self (through the leaf method 0x1b84a50). Property DisableOnScenarioSpawn: its class's reader 0x1abf984 stores here the bool its object's property record holds for it, Get(record, Hash("DisableOnScenarioSpawn"), default).
     uint8 m_nPersistentScenario;                 // +0x25B  derived
-    //     Lua AISpawnerAmbientSet:GetPersistentScenario, AISpawnerAmbientSet:SetPersistentScenario: this field is the method's only effect on self (through the leaf method 0x1b88d64).
+    //     Lua AISpawnerAmbientSet:GetPersistentScenario, AISpawnerAmbientSet:SetPersistentScenario: this field is the method's only effect on self (through the leaf method 0x1b88d64). Property PersistentScenario: its class's reader 0x1abf984 stores here the bool its object's property record holds for it, Get(record, Hash("PersistentScenario"), default).
+    uint8 m_bRemainActive;                       // +0x25C  derived
+    //     Property RemainActive: its class's reader 0x1abf984 stores here the bool its object's property record holds for it, Get(record, Hash("RemainActive"), default).
+    uint8 m_bEnableAutoNodes;                    // +0x25D  derived
+    //     Property EnableAutoNodes: its class's reader 0x1abf984 stores here the bool its object's property record holds for it, Get(record, Hash("EnableAutoNodes"), default).
     // +0x25E w:i8: Lua AISpawnerAmbientSet:ForceScenarioShutdown
     // +0x25F r:i8/w:i8: Lua AISpawnerAmbientSet:SetEnabled
-    uint8 _pad_025C[0x8];
+    uint8 _pad_025E[0x2];
+    uint8 m_bCountAgainstRequiredSpawner1;       // +0x260  derived
+    //     Property CountAgainstRequiredSpawner1: its class's reader 0x1abee20 stores here the bool its object's property record holds for it, Get(record, Hash("CountAgainstRequiredSpawner1"), default).
+    uint8 m_bNamedSpawnerRequired;               // +0x261  derived
+    //     Property NamedSpawnerRequired: its class's reader 0x1abee20 stores here the bool its object's property record holds for it, Get(record, Hash("NamedSpawnerRequired"), default).
+    uint8 _pad_0262[0x1];
+    uint8 m_bUseSpawnClosets;                    // +0x263  derived
+    //     Property UseSpawnClosets: its class's reader 0x1abee20 stores here the bool its object's property record holds for it, Get(record, Hash("UseSpawnClosets"), default).
     uint8 m_nForceNextScenario;                  // +0x264  derived
     //     Lua AISpawnerAmbientSet:GetForceNextScenario, AISpawnerAmbientSet:SetForceNextScenario: this field is the method's only effect on self (through the leaf method 0x1aab7c4).
     // +0x266 r:i8: Lua AISpawnerAmbientSet:SetEnabled
     // +0x26A r:i8/w:i8: Lua AISpawnerAmbientSet:SetEnabled, AISpawnerAmbientSet:SetSpawnGroup
+    uint8 _pad_0265[0xB];
+    uint64 m_nHijackType;                        // +0x270  derived
+    //     Property HijackType: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("HijackType"), default).
     // +0x2A8 ptr/r:i64: Lua AISpawnerAmbientSet:HasScenarioCategory
     // +0x2B0 r:i64: Lua AISpawnerAmbientSet:HasScenarioCategory
     // +0x2D8 r:i64/w:i64: Lua AISpawnerAmbientSet:GetAutoNodeTagRecord, AISpawnerAmbientSet:SetAutoNodeTag
-    uint8 _pad_0265[0x9B];
+    uint8 _pad_0278[0x88];
 };
 static_assert(sizeof(AISpawnerAmbientSet) == 0x300, "AISpawnerAmbientSet size");
 static_assert(offsetof(AISpawnerAmbientSet, m_fOptionalMinDistance) == 0x150, "AISpawnerAmbientSet::m_fOptionalMinDistance");
@@ -281,9 +300,17 @@ static_assert(offsetof(AISpawnerAmbientSet, m_nAreaRecord) == 0x168, "AISpawnerA
 static_assert(offsetof(AISpawnerAmbientSet, m_nSpawnPredicate) == 0x178, "AISpawnerAmbientSet::m_nSpawnPredicate");
 static_assert(offsetof(AISpawnerAmbientSet, m_nRemovalRecord) == 0x188, "AISpawnerAmbientSet::m_nRemovalRecord");
 static_assert(offsetof(AISpawnerAmbientSet, m_nScenarioSetup) == 0x1B8, "AISpawnerAmbientSet::m_nScenarioSetup");
+static_assert(offsetof(AISpawnerAmbientSet, m_nScenarioCategory) == 0x1C0, "AISpawnerAmbientSet::m_nScenarioCategory");
+static_assert(offsetof(AISpawnerAmbientSet, m_bTimeOfDay_DayOnly) == 0x254, "AISpawnerAmbientSet::m_bTimeOfDay_DayOnly");
 static_assert(offsetof(AISpawnerAmbientSet, m_bEnabled) == 0x256, "AISpawnerAmbientSet::m_bEnabled");
 static_assert(offsetof(AISpawnerAmbientSet, m_bDisableOnScenarioSpawn) == 0x25A, "AISpawnerAmbientSet::m_bDisableOnScenarioSpawn");
 static_assert(offsetof(AISpawnerAmbientSet, m_nPersistentScenario) == 0x25B, "AISpawnerAmbientSet::m_nPersistentScenario");
+static_assert(offsetof(AISpawnerAmbientSet, m_bRemainActive) == 0x25C, "AISpawnerAmbientSet::m_bRemainActive");
+static_assert(offsetof(AISpawnerAmbientSet, m_bEnableAutoNodes) == 0x25D, "AISpawnerAmbientSet::m_bEnableAutoNodes");
+static_assert(offsetof(AISpawnerAmbientSet, m_bCountAgainstRequiredSpawner1) == 0x260, "AISpawnerAmbientSet::m_bCountAgainstRequiredSpawner1");
+static_assert(offsetof(AISpawnerAmbientSet, m_bNamedSpawnerRequired) == 0x261, "AISpawnerAmbientSet::m_bNamedSpawnerRequired");
+static_assert(offsetof(AISpawnerAmbientSet, m_bUseSpawnClosets) == 0x263, "AISpawnerAmbientSet::m_bUseSpawnClosets");
 static_assert(offsetof(AISpawnerAmbientSet, m_nForceNextScenario) == 0x264, "AISpawnerAmbientSet::m_nForceNextScenario");
+static_assert(offsetof(AISpawnerAmbientSet, m_nHijackType) == 0x270, "AISpawnerAmbientSet::m_nHijackType");
 
 }  // namespace sow

@@ -45,7 +45,7 @@ public:
     }
 
     uint8 m_bEnabled;                            // +0x120  derived
-    //     Lua SnowVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85420). Lua SnowVolume:SetEnabled: its method 0x1a556c4 stores its argument in this field.
+    //     Lua SnowVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85420). Lua SnowVolume:SetEnabled: its method 0x1a556c4 stores its argument in this field. Property StartEnabled: its class's reader 0x1a55228 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     // +0x158 ptr/r:i64: Lua SnowVolume:SetEnabled
     uint8 _pad_0121[0x57];
 };

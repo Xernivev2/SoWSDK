@@ -23,8 +23,29 @@ public:
     SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x88];
+    uint8 _pad_0120[0x58];
+    uint64 m_nItem;                              // +0x178  derived
+    //     Property Item: its class's reader 0x1a43518 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Item"), default).
+    uint64 m_nAreaOverride;                      // +0x180  derived
+    //     Property AreaOverride: its class's reader 0x1a43518 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AreaOverride"), default).
+    uint8 _pad_0188[0xC];
+    float m_fRadius;                             // +0x194  derived
+    //     Property Radius: its class's reader 0x1a43518 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
+    float m_fRespawnDelay;                       // +0x198  derived
+    //     Property RespawnDelay: its class's reader 0x1a43518 stores here the float its object's property record holds for it, Get(record, Hash("RespawnDelay"), default).
+    uint8 _pad_019C[0x9];
+    uint8 m_bSpawnOnNavMesh;                     // +0x1A5  derived
+    //     Property SpawnOnNavMesh: its class's reader 0x1a43518 stores here the bool its object's property record holds for it, Get(record, Hash("SpawnOnNavMesh"), default).
+    uint8 m_bRespawnWaitForBubbleReset;          // +0x1A6  derived
+    //     Property RespawnWaitForBubbleReset: its class's reader 0x1a43518 stores here the bool its object's property record holds for it, Get(record, Hash("RespawnWaitForBubbleReset"), default).
+    uint8 _pad_01A7[0x1];
 };
 static_assert(sizeof(InventoryItemUISpawner) == 0x1A8, "InventoryItemUISpawner size");
+static_assert(offsetof(InventoryItemUISpawner, m_nItem) == 0x178, "InventoryItemUISpawner::m_nItem");
+static_assert(offsetof(InventoryItemUISpawner, m_nAreaOverride) == 0x180, "InventoryItemUISpawner::m_nAreaOverride");
+static_assert(offsetof(InventoryItemUISpawner, m_fRadius) == 0x194, "InventoryItemUISpawner::m_fRadius");
+static_assert(offsetof(InventoryItemUISpawner, m_fRespawnDelay) == 0x198, "InventoryItemUISpawner::m_fRespawnDelay");
+static_assert(offsetof(InventoryItemUISpawner, m_bSpawnOnNavMesh) == 0x1A5, "InventoryItemUISpawner::m_bSpawnOnNavMesh");
+static_assert(offsetof(InventoryItemUISpawner, m_bRespawnWaitForBubbleReset) == 0x1A6, "InventoryItemUISpawner::m_bRespawnWaitForBubbleReset");
 
 }  // namespace sow

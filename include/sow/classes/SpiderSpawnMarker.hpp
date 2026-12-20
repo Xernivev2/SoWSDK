@@ -22,8 +22,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x38];
+    uint8 _pad_0120[0x2C];
+    uint8 m_bUseGroundHeight;                    // +0x14C  derived
+    //     Property UseGroundHeight: its class's reader 0x1a37450 stores here the bool its object's property record holds for it, Get(record, Hash("UseGroundHeight"), default).
+    uint8 _pad_014D[0xB];
 };
 static_assert(sizeof(SpiderSpawnMarker) == 0x158, "SpiderSpawnMarker size");
+static_assert(offsetof(SpiderSpawnMarker, m_bUseGroundHeight) == 0x14C, "SpiderSpawnMarker::m_bUseGroundHeight");
 
 }  // namespace sow

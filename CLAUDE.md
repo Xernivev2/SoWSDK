@@ -204,6 +204,20 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   what a method is handed or a call returns is another object. `written` gives the one field of
   its object a method writes, of a value made from a Lua argument: 27 methods; a setter names it
   where no stored argument names a field of `this` (8 members by it alone).
+- Properties (`sdkgen/propnames.py`, measured 2026-12-20): a reader stores
+  `Get(record, Hash("Name"), default)` in its object's fields, the record `[this + 0x50]` or
+  `[create struct + 0x198]`; the struct is rdx in slot 0xC and in the slots a class's creation
+  calls on `this` handing it on (slot 0x23 for the AINode classes; 78 functions). The machinery
+  by shape: the hash is the one called leaf with `imul r, r, 0x397` (the loop is inlined in
+  hundreds of functions that write memory), key makers `*rcx = Hash(rdx, 0)` (rcx kept in r10),
+  key statics by the literal hashed into them, cores by `and 0x3F; cmp N`, record lookups hashing
+  the string in rcx first. A call's key is read when the call is made (a frame slot's key is
+  stored after the `lea` of its address); a record's store is held to its string's getter. Each
+  store is filed under the class whose own part holds it; a field is named where a method of that
+  class stores the property's value itself on every path on from the getter, any other store of
+  the method's over it comes first, the property fills one field of the class and every store
+  over it, any class's, is the property's itself: 174 on both builds; never a rename (derive).
+  PREMISE: slot 0xC is handed the create struct, whose +0x198 is the object's record.
 - Views (`sdkgen/pointees.py`, measured 2026-12-18): a field of what a member points to is named
   by a getter whose whole effect on self is reading the member and that field (the value it
   pushes, typed by its uses), a setter storing its Lua argument there, or a getter whose method

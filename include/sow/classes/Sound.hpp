@@ -34,15 +34,28 @@ public:
         return reinterpret_cast<void (*)(Sound*, void*)>(at)(this, pArg1);
     }
 
-    uint8 _pad_0120[0x18];
+    uint8 _pad_0120[0x10];
+    float m_fOuterRadius;                        // +0x130  derived
+    //     Property OuterRadius: its class's reader 0x782fb4 stores here the float its object's property record holds for it, Get(record, Hash("OuterRadius"), default).
+    uint8 m_bApplyOcclusion;                     // +0x134  derived
+    //     Property ApplyOcclusion: its class's reader 0x782fb4 stores here the bool its object's property record holds for it, Get(record, Hash("ApplyOcclusion"), default).
+    uint8 m_bNeedsPositionUpdates;               // +0x135  derived
+    //     Property NeedsPositionUpdates: its class's reader 0x782fb4 stores here the bool its object's property record holds for it, Get(record, Hash("NeedsPositionUpdates"), default).
+    uint8 m_bNeedsFrequentUpdates;               // +0x136  derived
+    //     Property NeedsFrequentUpdates: its class's reader 0x782fb4 stores here the bool its object's property record holds for it, Get(record, Hash("NeedsFrequentUpdates"), default).
+    uint8 _pad_0137[0x1];
     void* m_pTable0138;                          // +0x138  derived  the table of an object built in place here
     //     The methods of Sound store 0x1dbbe48 (unnamed, 6 slots) here.
     uint8 _pad_0140[0x38];
     uint8 m_nOn;                                 // +0x178  derived
-    //     Lua Sound:SetOn: this field is the method's only effect on self.
+    //     Lua Sound:SetOn: this field is the method's only effect on self. Property StartOn: its class's reader 0x782fb4 stores here the bool its object's property record holds for it, Get(record, Hash("StartOn"), default).
     uint8 _pad_0179[0x7];
 };
 static_assert(sizeof(Sound) == 0x180, "Sound size");
+static_assert(offsetof(Sound, m_fOuterRadius) == 0x130, "Sound::m_fOuterRadius");
+static_assert(offsetof(Sound, m_bApplyOcclusion) == 0x134, "Sound::m_bApplyOcclusion");
+static_assert(offsetof(Sound, m_bNeedsPositionUpdates) == 0x135, "Sound::m_bNeedsPositionUpdates");
+static_assert(offsetof(Sound, m_bNeedsFrequentUpdates) == 0x136, "Sound::m_bNeedsFrequentUpdates");
 static_assert(offsetof(Sound, m_pTable0138) == 0x138, "Sound::m_pTable0138");
 static_assert(offsetof(Sound, m_nOn) == 0x178, "Sound::m_nOn");
 

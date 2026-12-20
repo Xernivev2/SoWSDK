@@ -28,10 +28,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
 
     uint64 m_nJob;                               // +0x1C0  derived
-    //     Lua AISpawnerAmbientQuestJobNormal:GetJob, AISpawnerAmbientQuestJobNormal:SetJob: this field is the method's only effect on self.
-    uint8 _pad_01C8[0x8];
+    //     Lua AISpawnerAmbientQuestJobNormal:GetJob, AISpawnerAmbientQuestJobNormal:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbd84 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default).
+    uint64 m_nAIType;                            // +0x1C8  derived
+    //     Property AIType: its class's reader 0x6fbd84 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default).
 };
 static_assert(sizeof(AISpawnerAmbientQuestJobNormal) == 0x1D0, "AISpawnerAmbientQuestJobNormal size");
 static_assert(offsetof(AISpawnerAmbientQuestJobNormal, m_nJob) == 0x1C0, "AISpawnerAmbientQuestJobNormal::m_nJob");
+static_assert(offsetof(AISpawnerAmbientQuestJobNormal, m_nAIType) == 0x1C8, "AISpawnerAmbientQuestJobNormal::m_nAIType");
 
 }  // namespace sow

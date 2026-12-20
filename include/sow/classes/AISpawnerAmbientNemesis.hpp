@@ -28,8 +28,15 @@ public:
     // slots 0x31..0x31: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_031();
 
-    uint8 _pad_01C0[0x28];
+    uint8 _pad_01C0[0x18];
+    uint64 m_nFaction;                           // +0x1D8  derived
+    //     Property Faction: its class's reader 0x1ac4534 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Faction"), default).
+    uint8 m_bBranded;                            // +0x1E0  derived
+    //     Property Branded: its class's reader 0x1ac4534 stores here the bool its object's property record holds for it, Get(record, Hash("Branded"), default).
+    uint8 _pad_01E1[0x7];
 };
 static_assert(sizeof(AISpawnerAmbientNemesis) == 0x1E8, "AISpawnerAmbientNemesis size");
+static_assert(offsetof(AISpawnerAmbientNemesis, m_nFaction) == 0x1D8, "AISpawnerAmbientNemesis::m_nFaction");
+static_assert(offsetof(AISpawnerAmbientNemesis, m_bBranded) == 0x1E0, "AISpawnerAmbientNemesis::m_bBranded");
 
 }  // namespace sow

@@ -28,8 +28,16 @@ public:
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x23, Lua PhysicsTestCollect:SetEnabled
     virtual bool GetEnabled();  // slot 0x24, Lua PhysicsTestCollect:GetEnabled
 
-    uint8 _pad_0120[0x18];
+    uint8 _pad_0120[0x8];
+    uint8 m_bEnabled;                            // +0x128  derived
+    //     Property Enabled: its class's reader 0x1a52f38 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
+    uint8 _pad_0129[0x3];
+    float m_fRadius;                             // +0x12C  derived
+    //     Property Radius: its class's reader 0x1a52f38 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
+    uint8 _pad_0130[0x8];
 };
 static_assert(sizeof(PhysicsTestCollect) == 0x138, "PhysicsTestCollect size");
+static_assert(offsetof(PhysicsTestCollect, m_bEnabled) == 0x128, "PhysicsTestCollect::m_bEnabled");
+static_assert(offsetof(PhysicsTestCollect, m_fRadius) == 0x12C, "PhysicsTestCollect::m_fRadius");
 
 }  // namespace sow

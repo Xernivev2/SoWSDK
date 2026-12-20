@@ -36,7 +36,7 @@ _SCALARS: Dict[str, Tuple[int, int, str]] = {
     "LTVector": (12, 4, "LTVector"), "LTRotation": (16, 4, "LTRotation"),
 }
 _TYPE = re.compile(r"^(?P<base>[A-Za-z0-9]+)(?::(?P<target>[A-Za-z_][A-Za-z0-9_]*))?(?:\[(?P<n>[0-9]+)\])?$")
-_PROOF = re.compile(r"^lua:(?P<cls>[A-Za-z_][A-Za-z0-9_]*)\.(?P<member>[A-Za-z_][A-Za-z0-9_]*)$")
+_PROOF = re.compile(r"^(?P<kind>lua|prop):(?P<cls>[A-Za-z_][A-Za-z0-9_]*)\.(?P<member>[A-Za-z_][A-Za-z0-9_]*)$")
 _NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
 VPTR_SIZE = 8
 
@@ -155,19 +155,23 @@ def add_method_reach(index: Dict[str, Dict], functions: Optional[List[Dict]]) ->
 def _check_proofs(m: Dict, cls: str, off: int, size: int, layout: Layout,
                   bindings: Optional[Dict[str, Dict]]) -> List[str]:
     """Each `lua:Class.Member` proof must be a binding whose self is `cls` (or a
-    subclass) and which touches a byte of the member. Checked, never trusted."""
+    subclass) and which touches a byte of the member; each `prop:Class.Property` a
+    field its class's reader fills with that property (sdkgen/propnames.py, in the
+    index as `prop:Class.Property`: propnames.proof_index), in `cls` or a subclass,
+    at a byte of the member. Checked, never trusted."""
     errs = []
     for p in m.get("proof") or []:
         pm = _PROOF.match(str(p))
         if not pm:
-            errs.append(f"proof {p!r} is not lua:Class.Member")
+            errs.append(f"proof {p!r} is not lua:Class.Member or prop:Class.Property")
             continue
         if bindings is None:
             errs.append(f"proof {p!r} cannot be checked: no bindings loaded")
             continue
-        b = bindings.get(f"{pm.group('cls')}.{pm.group('member')}")
+        lua = pm.group("kind") == "lua"
+        b = bindings.get(f"{pm.group('cls')}.{pm.group('member')}" if lua else str(p))
         if b is None:
-            errs.append(f"proof {p!r}: no such Lua binding")
+            errs.append(f"proof {p!r}: no such {'Lua binding' if lua else 'property a reader fills'}")
             continue
         s = b["self_class"]
         if not s or s not in layout.classes or cls not in layout.chain(s):

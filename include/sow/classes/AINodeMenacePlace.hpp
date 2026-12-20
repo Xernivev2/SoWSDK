@@ -26,12 +26,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0x10];
+    uint8 _pad_02B0[0x8];
+    float m_fRadius;                             // +0x2B8  derived
+    //     Property Radius: its class's reader 0x35c084 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
+    uint8 _pad_02BC[0x4];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeMenacePlace store 0x1daa9e0 (unnamed, 2 slots) here.
     uint8 _pad_02C8[0x20];
 };
 static_assert(sizeof(AINodeMenacePlace) == 0x2E8, "AINodeMenacePlace size");
+static_assert(offsetof(AINodeMenacePlace, m_fRadius) == 0x2B8, "AINodeMenacePlace::m_fRadius");
 static_assert(offsetof(AINodeMenacePlace, m_pTable02C0) == 0x2C0, "AINodeMenacePlace::m_pTable02C0");
 
 }  // namespace sow

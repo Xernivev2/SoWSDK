@@ -78,13 +78,16 @@ public:
     // +0x1C8 r:i32/w:i32: Lua WorldFocusPuzzle:Reset
     // +0x390 w:i32: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     // +0x394 w:f32: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    // +0x398 r:i8: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    uint8 _pad_01A0[0x208];
+    uint8 _pad_01A0[0x1F8];
+    uint8 m_bScriptActivated;                    // +0x398  derived
+    //     Property ScriptActivated: its class's reader 0x1d73324 stores here the bool its object's property record holds for it, Get(record, Hash("ScriptActivated"), default).
+    uint8 _pad_0399[0xF];
 };
 static_assert(sizeof(WorldFocusPuzzle) == 0x3A8, "WorldFocusPuzzle size");
 static_assert(offsetof(WorldFocusPuzzle, m_pTable0120) == 0x120, "WorldFocusPuzzle::m_pTable0120");
 static_assert(offsetof(WorldFocusPuzzle, m_pTable0128) == 0x128, "WorldFocusPuzzle::m_pTable0128");
 static_assert(offsetof(WorldFocusPuzzle, m_pTable0170) == 0x170, "WorldFocusPuzzle::m_pTable0170");
 static_assert(offsetof(WorldFocusPuzzle, m_pTable0198) == 0x198, "WorldFocusPuzzle::m_pTable0198");
+static_assert(offsetof(WorldFocusPuzzle, m_bScriptActivated) == 0x398, "WorldFocusPuzzle::m_bScriptActivated");
 
 }  // namespace sow

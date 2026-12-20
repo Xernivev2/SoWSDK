@@ -66,9 +66,19 @@ public:
     // +0x1E0 ptr/r:i64: Lua AISpawnerAmbientGangMember:GetGangSize
     // +0x1E8 w:i64: Lua AISpawnerAmbientGangMember:SetGangLeader
     // +0x1F0 r:i32/w:i32: Lua AISpawnerAmbientGangMember:GetGangSize, AISpawnerAmbientGangMember:SetGangLeader
-    uint8 _pad_01C8[0x40];
+    uint8 _pad_01C8[0x30];
+    uint64 m_nAIType;                            // +0x1F8  derived
+    //     Property AIType: its class's reader 0x1ac5684 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default).
+    uint8 m_bCanSpawnWithoutGangLeaderTrait;     // +0x200  derived
+    //     Property CanSpawnWithoutGangLeaderTrait: its class's reader 0x1ac5684 stores here the bool its object's property record holds for it, Get(record, Hash("CanSpawnWithoutGangLeaderTrait"), default).
+    uint8 m_bCanSpawnBeforeGangLeader;           // +0x201  derived
+    //     Property CanSpawnBeforeGangLeader: its class's reader 0x1ac5684 stores here the bool its object's property record holds for it, Get(record, Hash("CanSpawnBeforeGangLeader"), default).
+    uint8 _pad_0202[0x6];
 };
 static_assert(sizeof(AISpawnerAmbientGangMember) == 0x208, "AISpawnerAmbientGangMember size");
 static_assert(offsetof(AISpawnerAmbientGangMember, m_pTable01C0) == 0x1C0, "AISpawnerAmbientGangMember::m_pTable01C0");
+static_assert(offsetof(AISpawnerAmbientGangMember, m_nAIType) == 0x1F8, "AISpawnerAmbientGangMember::m_nAIType");
+static_assert(offsetof(AISpawnerAmbientGangMember, m_bCanSpawnWithoutGangLeaderTrait) == 0x200, "AISpawnerAmbientGangMember::m_bCanSpawnWithoutGangLeaderTrait");
+static_assert(offsetof(AISpawnerAmbientGangMember, m_bCanSpawnBeforeGangLeader) == 0x201, "AISpawnerAmbientGangMember::m_bCanSpawnBeforeGangLeader");
 
 }  // namespace sow

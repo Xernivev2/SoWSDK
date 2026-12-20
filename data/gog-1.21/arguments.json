@@ -22824,6 +22824,1719 @@
   ],
   "filled_refused": []
  },
+ "properties": {
+  "machinery": {
+   "hash": "0x4373a0",
+   "lookup": "0x10d754",
+   "key_makers": 19,
+   "record_lookups": 195,
+   "keys": 3894,
+   "cores": {
+    "bool": "0x118a33c",
+    "float": "0x1182d4c",
+    "int": "0x118f5f8",
+    "string": "0x119780c"
+   },
+   "getters": 6845,
+   "create": 78,
+   "walked": 3367,
+   "unkeyed": 711,
+   "cut": []
+  },
+  "rows": [
+   {
+    "class": "AINodeAnimate",
+    "offset": "0x2b4",
+    "property": "InteruptWithNewAnimate",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x45ba08",
+    "store": "0x45ba57"
+   },
+   {
+    "class": "AINodeAnimate",
+    "offset": "0x2b5",
+    "property": "AnimateInPlace",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x45ba08",
+    "store": "0x45ba6e"
+   },
+   {
+    "class": "AINodeAnimatedAttack",
+    "offset": "0x2b4",
+    "property": "LockTarget",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1aefa68",
+    "store": "0x1aefab7"
+   },
+   {
+    "class": "AINodeAnimatedAttack",
+    "offset": "0x320",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1aef948",
+    "store": "0x1aef96a"
+   },
+   {
+    "class": "AINodeAttackFixedTarget",
+    "offset": "0x2c0",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1aeead0",
+    "store": "0x1aeeaf7"
+   },
+   {
+    "class": "AINodeAttract",
+    "offset": "0x2b8",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x5c7aa4",
+    "store": "0x5c7ac6"
+   },
+   {
+    "class": "AINodeAttract",
+    "offset": "0x2ec",
+    "property": "MaximumCount",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x5c7aa4",
+    "store": "0x5c7b22"
+   },
+   {
+    "class": "AINodeBattle",
+    "offset": "0x240",
+    "property": "ReachRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x6408f8",
+    "store": "0x64095b"
+   },
+   {
+    "class": "AINodeBattle",
+    "offset": "0x578",
+    "property": "SetupRecord",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x45b5c0",
+    "store": "0x45b5f4"
+   },
+   {
+    "class": "AINodeBattle",
+    "offset": "0x59c",
+    "property": "CaptureNumber",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x45b5c0",
+    "store": "0x45b648"
+   },
+   {
+    "class": "AINodeBattle",
+    "offset": "0x5a0",
+    "property": "PresentationBannerTextRecord",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x45b5c0",
+    "store": "0x45b723"
+   },
+   {
+    "class": "AINodeConfinement",
+    "offset": "0x178",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x773c7c",
+    "store": "0x773cab"
+   },
+   {
+    "class": "AINodeConfinement",
+    "offset": "0x1a8",
+    "property": "ConfineCombat",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x45b954",
+    "store": "0x45b9a2"
+   },
+   {
+    "class": "AINodeDetour",
+    "offset": "0x2b8",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1aeb3fc",
+    "store": "0x1aeb41e"
+   },
+   {
+    "class": "AINodeElevateTransientAlarm",
+    "offset": "0x2b8",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1ad88e8",
+    "store": "0x1ad890a"
+   },
+   {
+    "class": "AINodeFixedArcher",
+    "offset": "0x318",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x413c68",
+    "store": "0x413c8f"
+   },
+   {
+    "class": "AINodeFixedArcher",
+    "offset": "0x34f",
+    "property": "IgnoreBoundaryFov",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x45ae78",
+    "store": "0x45af5c"
+   },
+   {
+    "class": "AINodeGather",
+    "offset": "0x248",
+    "property": "GatherRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1aeacd8",
+    "store": "0x1aead14"
+   },
+   {
+    "class": "AINodeGoto",
+    "offset": "0x240",
+    "property": "ReachRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1aea724",
+    "store": "0x1aea77a"
+   },
+   {
+    "class": "AINodeGoto",
+    "offset": "0x274",
+    "property": "ForceUsage",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1aea80c",
+    "store": "0x1aea85b"
+   },
+   {
+    "class": "AINodeGoto",
+    "offset": "0x275",
+    "property": "DiscardOnFailure",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1aea80c",
+    "store": "0x1aea872"
+   },
+   {
+    "class": "AINodeMenacePlace",
+    "offset": "0x2b8",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x414cc0",
+    "store": "0x414ce2"
+   },
+   {
+    "class": "AINodePatrol",
+    "offset": "0x2c8",
+    "property": "ReachedRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1aea154",
+    "store": "0x1aea1a3"
+   },
+   {
+    "class": "AINodeRangedAttack",
+    "offset": "0x2b4",
+    "property": "LockTarget",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1aec254",
+    "store": "0x1aec2a3"
+   },
+   {
+    "class": "AINodeRangedAttack",
+    "offset": "0x320",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1aec194",
+    "store": "0x1aec1b6"
+   },
+   {
+    "class": "AINodeRangedAttack",
+    "offset": "0x350",
+    "property": "OnAcquireRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1aec254",
+    "store": "0x1aec2b5"
+   },
+   {
+    "class": "AINodeRoute",
+    "offset": "0x1d4",
+    "property": "ReachRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1ae99a8",
+    "store": "0x1ae9a0f"
+   },
+   {
+    "class": "AINodeRoute",
+    "offset": "0x1dc",
+    "property": "Capacity",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x1ae99a8",
+    "store": "0x1ae99f8"
+   },
+   {
+    "class": "AINodeSet",
+    "offset": "0x150",
+    "property": "AutoNodeTag",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x781cec",
+    "store": "0x781d0b"
+   },
+   {
+    "class": "AINodeSmartObject",
+    "offset": "0x240",
+    "property": "ReactivationTime",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x418c08",
+    "store": "0x418c29"
+   },
+   {
+    "class": "AINodeUsableAbstract",
+    "offset": "0x233",
+    "property": "Face",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x4182fc",
+    "store": "0x418348"
+   },
+   {
+    "class": "AINodeUsableAbstract",
+    "offset": "0x238",
+    "property": "AutoNodePriority",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x4182fc",
+    "store": "0x418368"
+   },
+   {
+    "class": "AINodeUsableAbstract",
+    "offset": "0x23c",
+    "property": "AutoEngageOnly",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x4182fc",
+    "store": "0x41837a"
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x1b8",
+    "property": "OpenAnimation",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ad7b3c",
+    "store": "0x1ad7b92"
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x1c0",
+    "property": "CloseAnimation",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ad7b3c",
+    "store": "0x1ad7ba9"
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x1f8",
+    "property": "FortAssaultSide",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ad7b3c",
+    "store": "0x1ad7d39"
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x200",
+    "property": "FortAssaultTag",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ad7b3c",
+    "store": "0x1ad7d50"
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x230",
+    "property": "TimeBetweenSpawns",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1ad79ac",
+    "store": "0x1ad7a8e"
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x234",
+    "property": "DoorCloseTime",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1ad79ac",
+    "store": "0x1ad7a9e"
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x248",
+    "property": "MaxAIAtOnce",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x1ad79ac",
+    "store": "0x1ad7b03"
+   },
+   {
+    "class": "AISpawnCloset",
+    "offset": "0x24c",
+    "property": "CanSpawnWithoutTemplate",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ad7b3c",
+    "store": "0x1ad7d5c"
+   },
+   {
+    "class": "AISpawnVolume",
+    "offset": "0x18c",
+    "property": "Enabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x71e500",
+    "store": "0x71e54a"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x158",
+    "property": "Area",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x2c7fb0",
+    "store": "0x2c80ee"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x168",
+    "property": "Predicate",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x2c7fb0",
+    "store": "0x2c8105"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x170",
+    "property": "AutoNodeTag",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x2c7fb0",
+    "store": "0x2c811c"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x178",
+    "property": "FortAssaultSide",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x2c7fb0",
+    "store": "0x2c8133"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x180",
+    "property": "FortAssaultStage",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x2c7fb0",
+    "store": "0x2c814a"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x188",
+    "property": "FortAssaultTag",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x2c7fb0",
+    "store": "0x2c8178"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x190",
+    "property": "FortAssaultStageList",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x2c7fb0",
+    "store": "0x2c8161"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x198",
+    "property": "GruntInventoryTransform",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x2c7fb0",
+    "store": "0x2c81ab"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x1b0",
+    "property": "AddToPlayersObjectSet",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x2c7fb0",
+    "store": "0x2c81d4"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x1b6",
+    "property": "FortAssaultInitialSpawner",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x2c7fb0",
+    "store": "0x2c8187"
+   },
+   {
+    "class": "AISpawnerAmbientBase",
+    "offset": "0x1b7",
+    "property": "FortAssaultCaptureSpawner",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x2c7fb0",
+    "store": "0x2c8195"
+   },
+   {
+    "class": "AISpawnerAmbientBodyGuard",
+    "offset": "0x1f8",
+    "property": "CanSpawnBeforeBoss",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x747644",
+    "store": "0x747687"
+   },
+   {
+    "class": "AISpawnerAmbientGangMember",
+    "offset": "0x1f8",
+    "property": "AIType",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae65a8",
+    "store": "0x1ae65fa"
+   },
+   {
+    "class": "AISpawnerAmbientGangMember",
+    "offset": "0x200",
+    "property": "CanSpawnWithoutGangLeaderTrait",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae65a8",
+    "store": "0x1ae6609"
+   },
+   {
+    "class": "AISpawnerAmbientGangMember",
+    "offset": "0x201",
+    "property": "CanSpawnBeforeGangLeader",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae65a8",
+    "store": "0x1ae6614"
+   },
+   {
+    "class": "AISpawnerAmbientGangSimEvent",
+    "offset": "0x1c0",
+    "property": "AIType",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae5d94",
+    "store": "0x1ae5dbd"
+   },
+   {
+    "class": "AISpawnerAmbientGangSimEvent",
+    "offset": "0x1d8",
+    "property": "CanSpawnWithoutGangLeaderTrait",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae5d94",
+    "store": "0x1ae5dcc"
+   },
+   {
+    "class": "AISpawnerAmbientGangSimEvent",
+    "offset": "0x1d9",
+    "property": "CanSpawnWithoutGangLeader",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae5d94",
+    "store": "0x1ae5ddc"
+   },
+   {
+    "class": "AISpawnerAmbientLocation",
+    "offset": "0x1c0",
+    "property": "Location",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae4ce8",
+    "store": "0x1ae4d37"
+   },
+   {
+    "class": "AISpawnerAmbientNemesis",
+    "offset": "0x1d8",
+    "property": "Faction",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae5458",
+    "store": "0x1ae54aa"
+   },
+   {
+    "class": "AISpawnerAmbientNemesis",
+    "offset": "0x1e0",
+    "property": "Branded",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae5458",
+    "store": "0x1ae54b6"
+   },
+   {
+    "class": "AISpawnerAmbientNormal",
+    "offset": "0x1c0",
+    "property": "AIType",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x702f18",
+    "store": "0x702f35"
+   },
+   {
+    "class": "AISpawnerAmbientQuestJob",
+    "offset": "0x1c0",
+    "property": "QuestJob",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x702b90",
+    "store": "0x702be2"
+   },
+   {
+    "class": "AISpawnerAmbientQuestJob",
+    "offset": "0x1c8",
+    "property": "QuestJobGroup",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x702b90",
+    "store": "0x702bf9"
+   },
+   {
+    "class": "AISpawnerAmbientQuestJob",
+    "offset": "0x1d1",
+    "property": "CanBeDead",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x702b90",
+    "store": "0x702c13"
+   },
+   {
+    "class": "AISpawnerAmbientQuestJobNormal",
+    "offset": "0x1c0",
+    "property": "QuestJob",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x702e14",
+    "store": "0x702e4f"
+   },
+   {
+    "class": "AISpawnerAmbientQuestJobNormal",
+    "offset": "0x1c8",
+    "property": "AIType",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x702e14",
+    "store": "0x702e38"
+   },
+   {
+    "class": "AISpawnerAmbientQuestPreset",
+    "offset": "0x1c0",
+    "property": "QuestPresetMember",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae2d64",
+    "store": "0x1ae2db3"
+   },
+   {
+    "class": "AISpawnerAmbientRow",
+    "offset": "0x1c0",
+    "property": "RequiredRow",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae2a3c",
+    "store": "0x1ae2a8e"
+   },
+   {
+    "class": "AISpawnerAmbientRow",
+    "offset": "0x1c8",
+    "property": "RequirePlayerFollower",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae2a3c",
+    "store": "0x1ae2aa2"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x178",
+    "property": "Predicate",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0be1"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x188",
+    "property": "Removal",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0bf8"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x1b8",
+    "property": "ScenarioSetup",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0a30"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x1c0",
+    "property": "ScenarioCategory",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0a47"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x254",
+    "property": "TimeOfDay_DayOnly",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0aaf"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x25a",
+    "property": "DisableOnScenarioSpawn",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0bca"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x25b",
+    "property": "PersistentScenario",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0c07"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x25c",
+    "property": "RemainActive",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0c13"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x25d",
+    "property": "EnableAutoNodes",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0c81"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x260",
+    "property": "CountAgainstRequiredSpawner1",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1adfd38",
+    "store": "0x1adfe09"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x261",
+    "property": "NamedSpawnerRequired",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1adfd38",
+    "store": "0x1adfe15"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x263",
+    "property": "UseSpawnClosets",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1adfd38",
+    "store": "0x1ae0597"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x270",
+    "property": "HijackType",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0cb2"
+   },
+   {
+    "class": "AISpawnerAmbientSet",
+    "offset": "0x2d8",
+    "property": "AutoNodeTag",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae089c",
+    "store": "0x1ae0c58"
+   },
+   {
+    "class": "AISpawnerAmbientSimEvent",
+    "offset": "0x1ea",
+    "property": "SimEventHenchmen",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ae3bc8",
+    "store": "0x1ae3c0e"
+   },
+   {
+    "class": "AISpawnerAmbientSocial",
+    "offset": "0x1c0",
+    "property": "SpawnSocialExcludeTypes",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae23c4",
+    "store": "0x1ae2413"
+   },
+   {
+    "class": "AISpawnerVignetteSet",
+    "offset": "0x310",
+    "property": "GatherParams",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ad9964",
+    "store": "0x1ad99b3"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x148",
+    "property": "StartEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a6380c",
+    "store": "0x1a63891"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x14c",
+    "property": "ActivationRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a6380c",
+    "store": "0x1a6389c"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x15c",
+    "property": "ActivationPercent",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a6380c",
+    "store": "0x1a638fc"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x160",
+    "property": "Unique",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a6380c",
+    "store": "0x1a6390c"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x161",
+    "property": "AlwaysFlying",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a6380c",
+    "store": "0x1a6391a"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x162",
+    "property": "Eating",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a6380c",
+    "store": "0x1a63925"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x170",
+    "property": "FearDistance",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a6380c",
+    "store": "0x1a63954"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x178",
+    "property": "FlightBottom",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a6380c",
+    "store": "0x1a63973"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x17c",
+    "property": "FlightTop",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a6380c",
+    "store": "0x1a63983"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x180",
+    "property": "FlightRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a6380c",
+    "store": "0x1a639a7"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x1a8",
+    "property": "FlyOff",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a6364c",
+    "store": "0x1a6371d"
+   },
+   {
+    "class": "AvianMarker",
+    "offset": "0x1ac",
+    "property": "FlyOffRange",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a6364c",
+    "store": "0x1a63750"
+   },
+   {
+    "class": "CClientCinematicCamera",
+    "offset": "0x148",
+    "property": "DepthOfFieldEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x184de58",
+    "store": "0x184df2a"
+   },
+   {
+    "class": "CinemaPlayer",
+    "offset": "0x1a0",
+    "property": "Locator",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x19f24f4",
+    "store": "0x19f253f"
+   },
+   {
+    "class": "CombatExplosion",
+    "offset": "0x170",
+    "property": "CombatSpecialAttack",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x53c4bc",
+    "store": "0x53c514"
+   },
+   {
+    "class": "CombatProjectileEmitter",
+    "offset": "0x150",
+    "property": "DefaultItem",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a70920",
+    "store": "0x1a709b6"
+   },
+   {
+    "class": "CombatTrapPlacement",
+    "offset": "0x128",
+    "property": "Alignment",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a6fe48",
+    "store": "0x1a6fed9"
+   },
+   {
+    "class": "CombatTrapWorld",
+    "offset": "0x190",
+    "property": "AreaOverride",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x5d0d28",
+    "store": "0x5d0f6e"
+   },
+   {
+    "class": "DEBUG_SimpleSpawner",
+    "offset": "0x1c0",
+    "property": "AIType",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1ae2748",
+    "store": "0x1ae2765"
+   },
+   {
+    "class": "DisableAIDetectionVolume",
+    "offset": "0x138",
+    "property": "StartEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a67454",
+    "store": "0x1a674f0"
+   },
+   {
+    "class": "DynamicOffMeshLink",
+    "offset": "0x170",
+    "property": "MovementType",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1af14f0",
+    "store": "0x1af157b"
+   },
+   {
+    "class": "DynamicOffMeshLink",
+    "offset": "0x190",
+    "property": "StartEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1af14f0",
+    "store": "0x1af155f"
+   },
+   {
+    "class": "DynamicOffMeshLink",
+    "offset": "0x192",
+    "property": "AttachToNavMesh",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1af14f0",
+    "store": "0x1af156d"
+   },
+   {
+    "class": "EventCounter",
+    "offset": "0x198",
+    "property": "StartingValue",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x1a80058",
+    "store": "0x1a80142"
+   },
+   {
+    "class": "FireVolume",
+    "offset": "0x1bc",
+    "property": "StartEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1bfd64",
+    "store": "0x1bfdcd"
+   },
+   {
+    "class": "FrontEndWorldManager",
+    "offset": "0x24b",
+    "property": "LoadScreen",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1d88c28",
+    "store": "0x1d88c65"
+   },
+   {
+    "class": "InventoryItemUISpawner",
+    "offset": "0x178",
+    "property": "Item",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a64f30",
+    "store": "0x1a64fbb"
+   },
+   {
+    "class": "InventoryItemUISpawner",
+    "offset": "0x180",
+    "property": "AreaOverride",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a64f30",
+    "store": "0x1a65021"
+   },
+   {
+    "class": "InventoryItemUISpawner",
+    "offset": "0x194",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a64f30",
+    "store": "0x1a65084"
+   },
+   {
+    "class": "InventoryItemUISpawner",
+    "offset": "0x198",
+    "property": "RespawnDelay",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a64f30",
+    "store": "0x1a650e4"
+   },
+   {
+    "class": "InventoryItemUISpawner",
+    "offset": "0x1a5",
+    "property": "SpawnOnNavMesh",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a64f30",
+    "store": "0x1a652ff"
+   },
+   {
+    "class": "InventoryItemUISpawner",
+    "offset": "0x1a6",
+    "property": "RespawnWaitForBubbleReset",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a64f30",
+    "store": "0x1a65147"
+   },
+   {
+    "class": "LightBase",
+    "offset": "0x140",
+    "property": "LightRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1c09ea4",
+    "store": "0x1c09f0a"
+   },
+   {
+    "class": "LightBase",
+    "offset": "0x144",
+    "property": "IntensityScale",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1c09ea4",
+    "store": "0x1c09eca"
+   },
+   {
+    "class": "LookAtTrigger",
+    "offset": "0x1a8",
+    "property": "LineOfSightRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a7df64",
+    "store": "0x1a7e1a6"
+   },
+   {
+    "class": "LookAtTrigger",
+    "offset": "0x1cc",
+    "property": "LookAtLocked",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a7df64",
+    "store": "0x1a7dffe"
+   },
+   {
+    "class": "LookAtTrigger",
+    "offset": "0x1cd",
+    "property": "LookAwayLocked",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a7df64",
+    "store": "0x1a7e06a"
+   },
+   {
+    "class": "LookAtTrigger",
+    "offset": "0x1ce",
+    "property": "StartEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a7df64",
+    "store": "0x1a7e0d6"
+   },
+   {
+    "class": "LookAtTrigger",
+    "offset": "0x1cf",
+    "property": "IgnoreWorldInVisionMode",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a7df64",
+    "store": "0x1a7e142"
+   },
+   {
+    "class": "LookAtTrigger",
+    "offset": "0x1d0",
+    "property": "UseMaxAngleOffset",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a7dd88",
+    "store": "0x1a7de9b"
+   },
+   {
+    "class": "MapCanvas",
+    "offset": "0x341",
+    "property": "InitiallyVisible",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x43aa6c",
+    "store": "0x43aabd"
+   },
+   {
+    "class": "MapPath",
+    "offset": "0x120",
+    "property": "StartEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1857068",
+    "store": "0x18570f0"
+   },
+   {
+    "class": "MobController",
+    "offset": "0x148",
+    "property": "Locator",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x79e610",
+    "store": "0x79e62f"
+   },
+   {
+    "class": "PhysicsTestCollect",
+    "offset": "0x128",
+    "property": "Enabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a7491c",
+    "store": "0x1a749b9"
+   },
+   {
+    "class": "PhysicsTestCollect",
+    "offset": "0x12c",
+    "property": "Radius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a7491c",
+    "store": "0x1a74a62"
+   },
+   {
+    "class": "PhysicsTestRay",
+    "offset": "0x198",
+    "property": "IncludedCharacterTypeList",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a753f0",
+    "store": "0x1a75490"
+   },
+   {
+    "class": "PhysicsTestRay",
+    "offset": "0x1a0",
+    "property": "ExcludedCharacterTypeList",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a753f0",
+    "store": "0x1a754af"
+   },
+   {
+    "class": "PhysicsTestRay",
+    "offset": "0x1a8",
+    "property": "Enabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a75514",
+    "store": "0x1a7553e"
+   },
+   {
+    "class": "PhysicsTestRay",
+    "offset": "0x1a9",
+    "property": "CollectAllObjectsOnPath",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a75514",
+    "store": "0x1a75550"
+   },
+   {
+    "class": "PhysicsTestRay",
+    "offset": "0x1aa",
+    "property": "UseScript",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a75514",
+    "store": "0x1a7557b"
+   },
+   {
+    "class": "PhysicsTestRay",
+    "offset": "0x1ac",
+    "property": "RayLength",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x1a75514",
+    "store": "0x1a75562"
+   },
+   {
+    "class": "RemoteScript",
+    "offset": "0x130",
+    "property": "ActivationRecord",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x67b31c",
+    "store": "0x67b34b"
+   },
+   {
+    "class": "RemoteScript",
+    "offset": "0x138",
+    "property": "Priority",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x67b31c",
+    "store": "0x67b338"
+   },
+   {
+    "class": "ResurrectionPoint",
+    "offset": "0x148",
+    "property": "GlobalVarPredicate",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a0f3ec",
+    "store": "0x1a0f423"
+   },
+   {
+    "class": "ScenarioOverrideVolume",
+    "offset": "0x154",
+    "property": "Rank",
+    "type": "int",
+    "ctype": "int16",
+    "reader": "0x1ad63cc",
+    "store": "0x1ad6436"
+   },
+   {
+    "class": "ScenarioOverrideVolume",
+    "offset": "0x159",
+    "property": "TriggerOnPlayer",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1ad63cc",
+    "store": "0x1ad6445"
+   },
+   {
+    "class": "ScriptRelay",
+    "offset": "0x168",
+    "property": "Locked",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x732ec4",
+    "store": "0x732f30"
+   },
+   {
+    "class": "SnowVolume",
+    "offset": "0x120",
+    "property": "StartEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a76c0c",
+    "store": "0x1a76c35"
+   },
+   {
+    "class": "Sound",
+    "offset": "0x130",
+    "property": "OuterRadius",
+    "type": "float",
+    "ctype": "float",
+    "reader": "0x77c198",
+    "store": "0x77c1f9"
+   },
+   {
+    "class": "Sound",
+    "offset": "0x134",
+    "property": "ApplyOcclusion",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x77c198",
+    "store": "0x77c209"
+   },
+   {
+    "class": "Sound",
+    "offset": "0x135",
+    "property": "NeedsPositionUpdates",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x77c198",
+    "store": "0x77c217"
+   },
+   {
+    "class": "Sound",
+    "offset": "0x136",
+    "property": "NeedsFrequentUpdates",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x77c198",
+    "store": "0x77c225"
+   },
+   {
+    "class": "Sound",
+    "offset": "0x178",
+    "property": "StartOn",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x77c198",
+    "store": "0x77c241"
+   },
+   {
+    "class": "SpecialFX",
+    "offset": "0x16e",
+    "property": "FaceTarget",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x5f9efc",
+    "store": "0x5f9fb0"
+   },
+   {
+    "class": "SpecialFXSeq",
+    "offset": "0x24b",
+    "property": "OneTime",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x5f9a44",
+    "store": "0x5f9aa7"
+   },
+   {
+    "class": "SpecialFXSeq",
+    "offset": "0x24d",
+    "property": "FaceTarget",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x5f8c88",
+    "store": "0x5f8d09"
+   },
+   {
+    "class": "SpiderHabitatMarker",
+    "offset": "0x19c",
+    "property": "SpawnChance",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x1a588bc",
+    "store": "0x1a589b0"
+   },
+   {
+    "class": "SpiderHabitatMarker",
+    "offset": "0x1a0",
+    "property": "MinSpiders",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x1a588bc",
+    "store": "0x1a589da"
+   },
+   {
+    "class": "SpiderHabitatMarker",
+    "offset": "0x1a4",
+    "property": "MaxSpiders",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x1a588bc",
+    "store": "0x1a58a04"
+   },
+   {
+    "class": "SpiderHabitatMarker",
+    "offset": "0x1e0",
+    "property": "StartEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a588bc",
+    "store": "0x1a58986"
+   },
+   {
+    "class": "SpiderSpawnMarker",
+    "offset": "0x14c",
+    "property": "UseGroundHeight",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1a5902c",
+    "store": "0x1a590c3"
+   },
+   {
+    "class": "StartupCommand",
+    "offset": "0x130",
+    "property": "Priority",
+    "type": "int",
+    "ctype": "int32",
+    "reader": "0x6cfee4",
+    "store": "0x6cff35"
+   },
+   {
+    "class": "TriggerSpatialBase",
+    "offset": "0x1c0",
+    "property": "IncludedCharacterTypeList",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x53c930",
+    "store": "0x53c9a3"
+   },
+   {
+    "class": "TriggerSpatialBase",
+    "offset": "0x1c8",
+    "property": "ExcludedCharacterTypeList",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x53c930",
+    "store": "0x53c9ba"
+   },
+   {
+    "class": "TriggerSpatialBase",
+    "offset": "0x1d0",
+    "property": "Disabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x76288c",
+    "store": "0x7628ea"
+   },
+   {
+    "class": "TriggerSpatialBase",
+    "offset": "0x1d4",
+    "property": "CheckMount",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x53c930",
+    "store": "0x53c9c9"
+   },
+   {
+    "class": "TriggerSpatialBase",
+    "offset": "0x1d5",
+    "property": "CheckRider",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x53c930",
+    "store": "0x53c9d4"
+   },
+   {
+    "class": "VolumeController",
+    "offset": "0x138",
+    "property": "StartEnabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1bef48",
+    "store": "0x1bf0b5"
+   },
+   {
+    "class": "WeatherAtmosphereController",
+    "offset": "0x140",
+    "property": "Forecast",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1c46a14",
+    "store": "0x1c46a84"
+   },
+   {
+    "class": "WorldFocusPuzzle",
+    "offset": "0x398",
+    "property": "ScriptActivated",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x1d8cea4",
+    "store": "0x1d8cf28"
+   },
+   {
+    "class": "WorldNote",
+    "offset": "0x158",
+    "property": "Enabled",
+    "type": "bool",
+    "ctype": "uint8",
+    "reader": "0x79284c",
+    "store": "0x7928e0"
+   },
+   {
+    "class": "WorldPuzzleDoor",
+    "offset": "0x190",
+    "property": "Config",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x18892f0",
+    "store": "0x1889341"
+   },
+   {
+    "class": "WorldUIInteractionPoint",
+    "offset": "0x1f8",
+    "property": "IncludedReplayType",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a43f24",
+    "store": "0x1a43f4d"
+   },
+   {
+    "class": "WorldUIInteractionPoint",
+    "offset": "0x200",
+    "property": "ExcludedReplayType",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a43f24",
+    "store": "0x1a43f64"
+   },
+   {
+    "class": "WorldUIRegionPoint",
+    "offset": "0x188",
+    "property": "Region",
+    "type": "record",
+    "ctype": "uint64",
+    "reader": "0x1a56a54",
+    "store": "0x1a56ac4"
+   }
+  ],
+  "refused": [
+   "AINodeAbstract +0x16c: a value made from StartDisabled, not the property itself",
+   "AINodeAnimatedAttack +0x2b8 ThreatTargetType: the store at 0x1aefaf0 does not follow the getter on every path",
+   "AINodeAttackFixedTarget +0x2b8 ThreatTargetType: the store at 0x1aeec40 does not follow the getter on every path",
+   "AINodeBattle +0x368 SpecialOffensiveNodeTag: the store at 0x45b6bd does not follow the getter on every path",
+   "AINodeBattle +0x3a0 SpecialDefensiveNodeTag: the store at 0x45b701 does not follow the getter on every path",
+   "AINodeBattle +0x588 JobListRecord: the store at 0x45b62e does not follow the getter on every path",
+   "AINodeDetour +0x318: a value made from Detour, not the property itself",
+   "AINodeFixedArcher +0x350: a value made from BoundaryHorizFov, not the property itself",
+   "AINodeFixedArcher +0x354: a value made from BoundaryVertFov, not the property itself",
+   "AINodeFixedArcher +0x380 ThreatTargetType: the store at 0x45af37 does not follow the getter on every path",
+   "AINodeFixedArcher +0x388 SetupRecord: the store at 0x45aefd does not follow the getter on every path",
+   "AINodeRangedAttack +0x2b8 ThreatTargetType: the store at 0x1aec2f0 does not follow the getter on every path",
+   "AINodeSet +0x138: a value made from StartDisabled, not the property itself",
+   "AINodeSet +0x140 SmartObjectOverride: the store at 0x73a140 does not follow the getter on every path",
+   "AINodeSet +0x148 SmartObjectPickerOverride: the store at 0x73a17a does not follow the getter on every path",
+   "AINodeSmartObject +0x248 SmartObject: the store at 0x418cb0 does not follow the getter on every path",
+   "AINodeSmartObject +0x250 SmartObjectPicker: the store at 0x418c76 does not follow the getter on every path",
+   "AINodeUsableAbstract +0x230 AllowOvershoot: only a subclass's method fills it (AINodeSmartObject)",
+   "AISpawnCloset +0x208 EntranceSmartObject: the store at 0x1ad7bdc does not follow the getter on every path",
+   "AISpawnCloset +0x238: a value made from PlayerMinDistance, not the property itself",
+   "AISpawnCloset +0x23c: a value made from PlayerMaxDistance, not the property itself",
+   "AISpawnCloset +0x240: a value made from PlayerMinDistance_FortAssault, not the property itself",
+   "AISpawnCloset +0x244: a value made from PlayerMaxDistance_FortAssault, not the property itself",
+   "AISpawnVolume +0x168: a value made from SpawnVolumeRecord, not the property itself",
+   "AISpawnVolume +0x180: a value made from SpawnVolumeRecord, not the property itself",
+   "AISpawnerAmbientBase +0x1ad: a value made from MaxSimultaneousSpawned, not the property itself",
+   "AISpawnerAmbientBase +0x1b4 SnapSpawnerToNavMesh: the store at 0x2c80ad does not follow the getter on every path",
+   "AISpawnerAmbientQuestJob +0x1d0 Henchmen: 0x702b90 stores over the field again",
+   "AISpawnerAmbientSet +0x148: a value made from MinDistance, not the property itself",
+   "AISpawnerAmbientSet +0x14c: a value made from MaxDistance, not the property itself",
+   "AISpawnerAmbientSet +0x150: a value made from OptionalMinDistance, not the property itself",
+   "AISpawnerAmbientSet +0x154: a value made from OptionalMaxDistance, not the property itself",
+   "AISpawnerAmbientSet +0x190: a value made from DispatchConfig, not the property itself",
+   "AISpawnerAmbientSet +0x1c8 AutoShutdownDistance: read from another record than the object's own (0x1adfd38)",
+   "AISpawnerAmbientSet +0x24f EnableDistance: the store at 0x1ae08f9 does not follow the getter on every path",
+   "AISpawnerAmbientSet +0x255 XZDistance: 0x1ae089c stores over the field again",
+   "AISpawnerAmbientSet +0x262 EnableHijack: the store at 0x1ae0c91 does not follow the getter on every path",
+   "AtmosphereController +0x120 StartEnabled: only a subclass's method fills it (AtmosphereSpatialBlend)",
+   "AtmosphereLinear +0x190 WeatherContext: the store at 0x1c4ac72 does not follow the getter on every path",
+   "AtmosphereSpatialBlend +0x1a8 WeatherContext: the store at 0x1c49a65 does not follow the getter on every path",
+   "AtmosphereVolume +0x158 WeatherContext: the store at 0x1c4b223 does not follow the getter on every path",
+   "AvianMarker +0x140: a value made from AvianDef, not the property itself",
+   "AvianMarker +0x150: a value made from ActivationRadius, not the property itself",
+   "AvianMarker +0x154 DeactivateRadius: 0x1a6380c stores over the field again",
+   "AvianMarker +0x174: a value made from FearDistance, not the property itself",
+   "BaseClass +0xcc: a value made from CollisionProperty, not the property itself",
+   "BaseClass +0xcc: a value made from SurfaceOverride, not the property itself",
+   "CClientCinematicCamera +0x19c: a value made from FieldOfViewYDegrees, not the property itself",
+   "CClientCinematicSpotLight +0x148: a value made from FovX, not the property itself",
+   "CClientCinematicSpotLight +0x14c: a value made from FovY, not the property itself",
+   "CPlayerObj +0x2eb8 DisableDistance: read from another record than the object's own (0x494734)",
+   "CPlayerObj +0x2ebc DisableIfSpotted: read from another record than the object's own (0x494734)",
+   "CPlayerObj +0x2ebd RequireStealth: read from another record than the object's own (0x494734)",
+   "Camera +0x130 FovY: the property fills 3 fields of the class",
+   "Camera +0x134 FovY: the property fills 3 fields of the class",
+   "Camera +0x138 FovY: the property fills 3 fields of the class",
+   "CombatAura +0x140 Aura: the store at 0x1a52323 does not follow the getter on every path",
+   "CombatProjectileEmitter +0x188: a value made from MinXOffset, not the property itself",
+   "CombatProjectileEmitter +0x18c: a value made from MinYOffset, not the property itself",
+   "CombatProjectileEmitter +0x190: a value made from MinZOffset, not the property itself",
+   "CombatProjectileEmitter +0x194: a value made from MaxXOffset, MinXOffset, not the property itself",
+   "CombatProjectileEmitter +0x198: a value made from MaxYOffset, MinYOffset, not the property itself",
+   "CombatProjectileEmitter +0x19c: a value made from MaxZOffset, MinZOffset, not the property itself",
+   "DynamicObjectGroup +0x138 ScriptID: the store at 0x588dc1 does not follow the getter on every path",
+   "DynamicObjectGroup +0x140 PlacementDOGID: the store at 0x588de1 does not follow the getter on every path",
+   "DynamicObjectGroup +0x148 PlacementID: the store at 0x588e01 does not follow the getter on every path",
+   "DynamicObjectGroup +0x150 VisGroup: the store at 0x588e21 does not follow the getter on every path",
+   "DynamicObjectGroup +0x158 Tag: the store at 0x588e41 does not follow the getter on every path",
+   "DynamicObjectGroupBrush +0x1a8 BrushSetupRecord: the store at 0x4a8c2d does not follow the getter on every path",
+   "DynamicObjectGroupPlacement +0x130 PlacementID: the store at 0x1a68fe9 does not follow the getter on every path",
+   "DynamicOffMeshLink +0x178: a value made from MovementType, not the property itself",
+   "DynamicOffMeshLink +0x195: a value made from MovementType, not the property itself",
+   "FireProp +0x130: a value made from FirePropRecord, not the property itself",
+   "FireVolume +0x130: a value made from FireMaterialRecord, not the property itself",
+   "FireVolume +0x138: a value made from FireMaterialRecord, not the property itself",
+   "GameBase +0xeb: a value made from ShadowLOD, not the property itself",
+   "InventoryItemUISpawner +0x19c: a value made from SpawnCount, not the property itself",
+   "LightBase +0x138: a value made from IntensityScale, not the property itself",
+   "LightBase +0x13c: a value made from IntensityScale, not the property itself",
+   "LookAtTrigger +0x1c0: a value made from MaxAngleOffset, not the property itself",
+   "MapCanvas +0x330 Style: the store at 0x43aaab does not follow the getter on every path",
+   "MapMarker +0x150 Config: the store at 0x185e326 does not follow the getter on every path",
+   "MapPath +0x128 Style: the store at 0x18570a3 does not follow the getter on every path",
+   "Movie +0x120: a value made from Movie, not the property itself",
+   "NavMarker +0x228 FOWUnlock: the store at 0x1149b2d does not follow the getter on every path",
+   "PhysicsTestCollect +0x120: a value made from LayerSetting, not the property itself",
+   "PhysicsTestCollect +0x124: a value made from LayerSetting, not the property itself",
+   "PhysicsTestCollect +0x130: a value made from ShapeType, not the property itself",
+   "PhysicsTestRay +0x1c0: a value made from LayerSetting, not the property itself",
+   "PortraitLocation +0x368 PortraitState: the store at 0x180ac17 does not follow the getter on every path",
+   "Prop +0x128 Model: 0x1a789a4 stores over the field again",
+   "Prop +0x130 MoveToFloor: 0x1a789a4 stores over the field again",
+   "Quest +0x268 AreaOverrideRecord: the store at 0x1a19be7 does not follow the getter on every path",
+   "Quest +0x270 AlarmAreaOverrideRecord: the store at 0x1a19c03 does not follow the getter on every path",
+   "QuestTrigger +0x1c0: a value made from ActivationCombatProp, not the property itself",
+   "QuestTrigger +0x218: a value made from DOGActivateableState, not the property itself",
+   "QuestTrigger +0x220: a value made from DOGActiveState, not the property itself",
+   "QuestTrigger +0x228: a value made from DOGHiddenState, not the property itself",
+   "ResurrectionTower +0x170: a value made from Setup, not the property itself",
+   "ScaleAlpha +0x14c StartAlpha: the property fills 2 fields of the class",
+   "ScaleAlpha +0x150 StartAlpha: the property fills 2 fields of the class",
+   "ScenarioOverrideVolume +0x120: a value made from OverrideRecord, not the property itself",
+   "ScenarioOverrideVolume +0x15a: a value made from LocalEffect, not the property itself",
+   "ScenarioOverrideVolume +0x15b RemoveLocalAI: 0x1ad63cc stores over the field again",
+   "SnowVolume +0x160: a value made from CellSize, not the property itself",
+   "Sound +0x120: a value made from AudioHookKey_On, not the property itself",
+   "Sound +0x128: a value made from AudioHookKey_Off, not the property itself",
+   "SpiderHabitatMarker +0x130: a value made from SpiderDef, not the property itself",
+   "SpiderNoSpawnMarker +0x12c: a value made from NoSpawnRadius, not the property itself",
+   "SpiderNoSpawnMarker +0x130: a value made from NoSpawnRadius, not the property itself",
+   "SpiderNoSpawnMarker +0x134: a value made from NoSpawnHeight, not the property itself",
+   "SpiderRegionMarker +0x12c: a value made from SpawnRadius, not the property itself",
+   "SpiderRegionMarker +0x130: a value made from SpawnRadius, not the property itself",
+   "SpiderRegionMarker +0x134: a value made from SpawnHeight, not the property itself",
+   "SpiderSpawnMarker +0x148: a value made from EmergeDistance, not the property itself",
+   "TravelPoint +0x588 TravelRecord: the store at 0x17e1776 does not follow the getter on every path",
+   "UISceneCamera +0x1d8 PortraitState: the store at 0x1a447c7 does not follow the getter on every path",
+   "WeatherAreaFXController +0x130: a value made from AreaFX, not the property itself",
+   "WorldModelBase +0x120: a value made from StartHidden, not the property itself",
+   "WorldNote +0x154: a value made from Distance, not the property itself",
+   "WorldUIMapZoneInfoNode +0x168 ZoneInfoConfig: the store at 0x1a50659 does not follow the getter on every path",
+   "WorldUIRegionPoint +0x180: a value made from Region, not the property itself",
+   "WorldUIZoneMap +0x2c0 Region: the store at 0x182a187 does not follow the getter on every path"
+  ]
+ },
  "slot_reads": {
   "slots": [
    24,

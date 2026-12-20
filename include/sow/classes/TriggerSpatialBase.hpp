@@ -56,7 +56,19 @@ public:
     //     Lua TriggerSpatialBase:GetTriggeringObjectY: this field is the method's only effect on self.
     float m_fTriggeringObjectZ;                  // +0x1A8  derived
     //     Lua TriggerSpatialBase:GetTriggeringObjectZ: this field is the method's only effect on self.
-    uint8 _pad_01AC[0x2C];
+    uint8 _pad_01AC[0x14];
+    uint64 m_nIncludedCharacterTypeList;         // +0x1C0  derived
+    //     Property IncludedCharacterTypeList: its class's reader 0x3da8ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedCharacterTypeList"), default).
+    uint64 m_nExcludedCharacterTypeList;         // +0x1C8  derived
+    //     Property ExcludedCharacterTypeList: its class's reader 0x3da8ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedCharacterTypeList"), default).
+    uint8 m_bDisabled;                           // +0x1D0  derived
+    //     Property Disabled: its class's reader 0x768020 stores here the bool its object's property record holds for it, Get(record, Hash("Disabled"), default).
+    uint8 _pad_01D1[0x3];
+    uint8 m_bCheckMount;                         // +0x1D4  derived
+    //     Property CheckMount: its class's reader 0x3da8ac stores here the bool its object's property record holds for it, Get(record, Hash("CheckMount"), default).
+    uint8 m_bCheckRider;                         // +0x1D5  derived
+    //     Property CheckRider: its class's reader 0x3da8ac stores here the bool its object's property record holds for it, Get(record, Hash("CheckRider"), default).
+    uint8 _pad_01D6[0x2];
 };
 static_assert(sizeof(TriggerSpatialBase) == 0x1D8, "TriggerSpatialBase size");
 static_assert(offsetof(TriggerSpatialBase, m_pTable0120) == 0x120, "TriggerSpatialBase::m_pTable0120");
@@ -64,5 +76,10 @@ static_assert(offsetof(TriggerSpatialBase, m_pTable0178) == 0x178, "TriggerSpati
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectX) == 0x1A0, "TriggerSpatialBase::m_fTriggeringObjectX");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectY) == 0x1A4, "TriggerSpatialBase::m_fTriggeringObjectY");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectZ) == 0x1A8, "TriggerSpatialBase::m_fTriggeringObjectZ");
+static_assert(offsetof(TriggerSpatialBase, m_nIncludedCharacterTypeList) == 0x1C0, "TriggerSpatialBase::m_nIncludedCharacterTypeList");
+static_assert(offsetof(TriggerSpatialBase, m_nExcludedCharacterTypeList) == 0x1C8, "TriggerSpatialBase::m_nExcludedCharacterTypeList");
+static_assert(offsetof(TriggerSpatialBase, m_bDisabled) == 0x1D0, "TriggerSpatialBase::m_bDisabled");
+static_assert(offsetof(TriggerSpatialBase, m_bCheckMount) == 0x1D4, "TriggerSpatialBase::m_bCheckMount");
+static_assert(offsetof(TriggerSpatialBase, m_bCheckRider) == 0x1D5, "TriggerSpatialBase::m_bCheckRider");
 
 }  // namespace sow

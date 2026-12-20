@@ -74,7 +74,7 @@ public:
     // +0x150 w:f32/w:i32: Lua WorldNote:ClearTargetObject, WorldNote:SetTargetObject
     uint8 _pad_0148[0x10];
     uint8 m_bEnabled;                            // +0x158  derived
-    //     Lua WorldNote:SetEnabled: its method 0x795e44 stores its argument in this field.
+    //     Lua WorldNote:SetEnabled: its method 0x795e44 stores its argument in this field. Property Enabled: its class's reader 0x795cc8 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
     uint8 _pad_0159[0x107];
 };
 static_assert(sizeof(WorldNote) == 0x260, "WorldNote size");

@@ -44,11 +44,15 @@ public:
         return reinterpret_cast<void (*)(AINodePatrol*, const char*)>(at)(this, pszMovementSpeed);
     }
 
-    uint8 _pad_02B0[0x2C];
+    uint8 _pad_02B0[0x18];
+    float m_fReachedRadius;                      // +0x2C8  derived
+    //     Property ReachedRadius: its class's reader 0x1acabd4 stores here the float its object's property record holds for it, Get(record, Hash("ReachedRadius"), default).
+    uint8 _pad_02CC[0x10];
     int32 m_nMovementSpeed;                      // +0x2DC  derived
     //     Lua AINodePatrol:SetMovementSpeed: its method 0x1acacb8 writes this field and no other of its object, a value made from its argument.
 };
 static_assert(sizeof(AINodePatrol) == 0x2E0, "AINodePatrol size");
+static_assert(offsetof(AINodePatrol, m_fReachedRadius) == 0x2C8, "AINodePatrol::m_fReachedRadius");
 static_assert(offsetof(AINodePatrol, m_nMovementSpeed) == 0x2DC, "AINodePatrol::m_nMovementSpeed");
 
 }  // namespace sow

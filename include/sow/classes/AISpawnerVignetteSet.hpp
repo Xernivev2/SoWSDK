@@ -39,7 +39,7 @@ public:
 
     uint8 _pad_0300[0x10];
     uint64 m_nGatherParams;                      // +0x310  derived
-    //     Lua AISpawnerVignetteSet:SetGatherParams: this field is the method's only effect on self.
+    //     Lua AISpawnerVignetteSet:SetGatherParams: this field is the method's only effect on self. Property GatherParams: its class's reader 0x1ab8a4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GatherParams"), default).
     // +0x330 r:i32/w:i32: Lua AISpawnerVignetteSet:GatherAI
     uint8 _pad_0318[0x20];
 };

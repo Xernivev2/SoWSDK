@@ -29,9 +29,13 @@ public:
     uint8 _pad_0120[0x218];
     uint64 m_nCanvasSettingsOverride;            // +0x338  derived
     //     Lua MapCanvas:SetCanvasSettingsOverride: this field is the method's only effect on self.
-    uint8 _pad_0340[0x8];
+    uint8 _pad_0340[0x1];
+    uint8 m_bInitiallyVisible;                   // +0x341  derived
+    //     Property InitiallyVisible: its class's reader 0x738854 stores here the bool its object's property record holds for it, Get(record, Hash("InitiallyVisible"), default).
+    uint8 _pad_0342[0x6];
 };
 static_assert(sizeof(MapCanvas) == 0x348, "MapCanvas size");
 static_assert(offsetof(MapCanvas, m_nCanvasSettingsOverride) == 0x338, "MapCanvas::m_nCanvasSettingsOverride");
+static_assert(offsetof(MapCanvas, m_bInitiallyVisible) == 0x341, "MapCanvas::m_bInitiallyVisible");
 
 }  // namespace sow

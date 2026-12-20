@@ -71,16 +71,22 @@ public:
     // +0x120 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:SetEnabled
     // +0x138 ptr/r:i64: Lua ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory
     // +0x140 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory, ScenarioOverrideVolume:SetEnabled
-    uint8 _pad_0120[0x36];
+    uint8 _pad_0120[0x34];
+    int16 m_nRank;                               // +0x154  derived
+    //     Property Rank: its class's reader 0x1ab54b4 stores here the int its object's property record holds for it, Get(record, Hash("Rank"), default).
     uint8 m_bEnabled;                            // +0x156  derived
     //     Lua ScenarioOverrideVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b852c8).
     // +0x157 w:i8: Lua ScenarioOverrideVolume:SetEnabled
     // +0x158 r:i8: Lua ScenarioOverrideVolume:SetEnabled
-    // +0x159 r:i8: Lua ScenarioOverrideVolume:SetEnabled
+    uint8 _pad_0157[0x2];
+    uint8 m_bTriggerOnPlayer;                    // +0x159  derived
+    //     Property TriggerOnPlayer: its class's reader 0x1ab54b4 stores here the bool its object's property record holds for it, Get(record, Hash("TriggerOnPlayer"), default).
     // +0x15C r:i8: Lua ScenarioOverrideVolume:SetEnabled
-    uint8 _pad_0157[0x9];
+    uint8 _pad_015A[0x6];
 };
 static_assert(sizeof(ScenarioOverrideVolume) == 0x160, "ScenarioOverrideVolume size");
+static_assert(offsetof(ScenarioOverrideVolume, m_nRank) == 0x154, "ScenarioOverrideVolume::m_nRank");
 static_assert(offsetof(ScenarioOverrideVolume, m_bEnabled) == 0x156, "ScenarioOverrideVolume::m_bEnabled");
+static_assert(offsetof(ScenarioOverrideVolume, m_bTriggerOnPlayer) == 0x159, "ScenarioOverrideVolume::m_bTriggerOnPlayer");
 
 }  // namespace sow

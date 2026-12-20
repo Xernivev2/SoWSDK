@@ -1469,6 +1469,53 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   CCharacter's `m_nOverrideNavMarkerCharacterStates` (+0x23A0): its setter tail-jumps to
   `0x10AFB0`, which forwards rdx, still the argument, to a call through a pointer, so the walk no
   longer proves the field is where the argument goes. 23 new mutants.
+- **Done 2026-12-20: members named by the property their class's reader fills them with**
+  (`sdkgen/propnames.py`, `properties` in `arguments.json`; from a reverse-engineering survey of the
+  same day). A placed object reads its settings from its property record (`[this + 0x50]`, or
+  `[create struct + 0x198]` where a slot is handed the create struct) by the hash of each property's
+  name, a literal in the exe: `[this + off] = Get(record, Hash("Name"), default)`. The machinery is
+  found by shape on each build: the hash (the one leaf `imul r, r, 0x397` loop called, the loop
+  inlined in hundreds of other functions that write memory), 19 key makers (`*rcx = Hash(rdx, 0)`,
+  keeping rcx in r10 across the hash), 3,899 / 3,894 key statics (a static two literals fill is
+  none), the descriptor lookup and its four typed cores (`and 0x3F; cmp N`: bool, float, int,
+  string), 195 record lookups (the first call hashes the string handed in rcx), and the getters the
+  walk reads for what they return (thunks, wrappers, key providers, small functions calling one:
+  LightBase's reader calls 0x1BEBD1C, a provider then GetFloat). The slots handed the create struct
+  are proven by each class's creation: slot 0xC, walked with rdx the create struct, calls `[[this] +
+  0x118]` (slot 0x23) handing it on for the AINode classes: 78 functions on each build. A field is
+  named where a method its class introduces stores the property's value itself on every path on from
+  the getter, every other store over the field it makes comes before the getter, the property fills
+  one field of the class, and every store over the field is the property's, filed under the class
+  whose own part holds it (a subclass's reader storing another value there refuses its base's field;
+  one filling only a base's field, as AINodeSmartObject's does AINodeUsableAbstract's +0x230, names
+  nothing): 174 fields on both builds, alike, refusals alike but for addresses. derive never lets it
+  rename: 148 new members (278 by the accessor and property rules, 130 before); the other rules name
+  the other 26 fields, 25 of which keep their names and gain the property's proof (StartEnabled
+  fills LookAtTrigger's `m_bEnabled`), while AISpawnerAmbientSet's +0x2D8 stays unnamed, its getter
+  and setter naming it differently; `prop:Class.Property` proofs are checked against the rows
+  (facts). With argcallees' `param_reads`, a call's result is made from the properties its callee
+  reads, not from every register (AINodeBattle's +0x590 reads its setup record, not
+  PresentationBannerTextRecord, as report B found): 123 refusals. Traps measured on the way: a frame
+  slot's key is the one stored there when the core is called (LookAtTrigger stores it after the
+  `lea` of the slot's address); a store walked in two overlapping blocks is one store; a base
+  reader's stores are its own class's, not the derived reader's that calls it; a record's store is
+  held to its string's getter (a null or empty string skipping the lookup makes it conditional:
+  AINodeSet's SmartObjectOverride and 8 more report B's survey had named); a second value stored on
+  a path the getter is not on (ScenarioOverrideVolume +0x15B) or later (Prop +0x130: its creation
+  copies the create struct's +0x28 data over it) names nothing. Of the survey's 185 fields, 173 are
+  named alike, the other 12 refused as above or lost in the frame (below); one it missed is named,
+  DynamicOffMeshLink's `m_nMovementType` (a getter returning the record). 31 new mutants.
+- **Open, with method (property names):** fields read through a record another property names
+  (AINodeBattle's `[[this + 0x578] + ...]`, its SetupRecord's): type the record by the category
+  its lookup searches and name the field `SetupRecord.Field`; the properties filling what a member
+  points to (WorldCameraController's +0x120 view: BreakOnLook, UseOnce, Priority...; the NPC's
+  +0x2CE8 view, filled by spawners): the same walk over `[[this + a] + off]`; fields of an
+  abstract class with no table (AINodeAbstract's +0x16C): the inferred abstract tables
+  (`sdkgen/inheritance.py`) as the method's class; values the frame holds across a call handed an
+  address below them (InventoryItemUI +0x968 and +0x970, AISpawnerAmbientSet +0x1C8): the callee's
+  writes through what it is handed; key statics an inlined hash fills in a dynamic initializer
+  (shader constants in Steam's protected code) and the database schemas' 13,700 key accessors
+  (report B's second family): walk each initializer for the literal it hashes.
 
 ### 3.10 Static script functions (IN PROGRESS: step 1 DONE 2026-12-18; step 2 awaits the user's choice of names, measured 2026-12-19; step 3 needs its object's class)
 
