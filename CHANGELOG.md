@@ -168,6 +168,11 @@ virtual function is a breaking change.
   has that name and signature: BaseLayerClass's and BrushBase's 0x18 to 0x1B are BaseClass's
   SetVisible, GetVisible, Remove and RemoveFromWorld, and their headers say so. 64 slots named, 51
   signatures proven whole, 13 with proven parameters. 4 new mutants: 854 in all.
+- Item 3.11, step 2: what each function of the classes' tables reads of its parameters
+  (`sdkgen/slotparams.py`, `slot_params` in `arguments.json`): of the 346 unnamed slots, 177
+  parameter lists complete (147 of them `()`), 90 partial, 182 positions proven, alike on both
+  builds; the cross-build check holds every definite read. No header changes yet. 79 new mutants:
+  933 in all.
 
 ## 0.2.0 (2026-12-18)
 

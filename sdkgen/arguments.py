@@ -25,6 +25,7 @@ from .census import Census
 from .fills import base_of_classes, constructors, fill_of, fills_json, read_fills
 from .fills import neutral as fills_neutral
 from . import propnames
+from . import slotparams
 from .functions import functions_json, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
 from .storepaths import StorePaths
@@ -218,6 +219,8 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
                                          base_of_classes({c["name"]: c for c in classes}), af.param_reads),
             "slot_reads": slot_reads(af, raw_bindings, classes),
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
+            # roadmap 3.11: what every function of the classes' tables reads of its parameters
+            "slot_params": slotparams.read(af.r, af.fg, classes),
             "functions": read_functions(af, raw_bindings, rows, classes, extra),
             "bindings": rows}
 
@@ -740,9 +743,19 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
         p = x["arguments"].get("properties")
         return None if p is None else propnames.neutral(p["rows"])
 
+    def slot_params_differ() -> List[str]:
+        """What each build's table functions read of their parameters, per class and slot, where
+        the builds must agree (slotparams.compare); nothing to compare without them or the classes."""
+        pa, pb = a["arguments"].get("slot_params"), b["arguments"].get("slot_params")
+        if pa is None or pb is None or "classes" not in a or "classes" not in b:
+            return []
+        return slotparams.compare(pa, a["classes"], pb, b["classes"])
+
+    params_differ = slot_params_differ()
     return {"bindings": len(both), "differ": differ,
             "functions_agree": functions_of(a) == functions_of(b),
             "properties_agree": properties_of(a) == properties_of(b),
+            "slot_params_agree": not params_differ, "slot_params_differ": params_differ,
             "globals_agree": globals_of(a) == globals_of(b),
             "registry_agree": registry_of(a) == registry_of(b),
             "members_agree": members_of(a) == members_of(b)}

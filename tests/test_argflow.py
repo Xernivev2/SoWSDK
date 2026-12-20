@@ -1000,10 +1000,11 @@ def test_a_handler_hands_an_object_along_a_global_on(steam_flow):
 def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
     """Every binding's arguments go the same places on GOG, at its own addresses, the global both
     call through resolves alike, and the script classes' None reads the same (registry.py). GOG's
-    members and inner objects (methods.py, roadmap 3.4 step 2) and the fields properties name
-    (propnames.py, roadmap 3.6), read over the classes as the catalog gives them (classes.json: each
-    table's address, the three recovered ones included, each class's size and C++ base), are those
-    its data records, and read as Steam's data does."""
+    members and inner objects (methods.py, roadmap 3.4 step 2), the fields properties name
+    (propnames.py, roadmap 3.6) and what its table functions read of their parameters (slotparams.py,
+    roadmap 3.11), read over the classes as the catalog gives them (classes.json: each table's
+    address, the three recovered ones included, each class's size and C++ base), are those its data
+    records, and read as Steam's data does."""
     import json
     import os
     from sdkgen.arguments import read_globals
@@ -1023,5 +1024,9 @@ def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
         [(1, 0x10), (2, None), (3, 0x860), (17, 0x18), (30, None), (40, None)]
     assert gog["members"] == data["gog-1.21"]["members"]
     assert gog["properties"]["rows"] == data["gog-1.21"]["properties"]["rows"]
-    both = compare_arguments({"arguments": data["steam-1.21"]}, {"arguments": gog})
-    assert both["members_agree"] and both["properties_agree"]
+    assert gog["slot_params"] == data["gog-1.21"]["slot_params"]
+    with open(os.path.join(root, "data", "steam-1.21", "classes.json"), encoding="utf-8") as f:
+        steam_classes = json.load(f)["classes"]
+    both = compare_arguments({"arguments": data["steam-1.21"], "classes": steam_classes},
+                             {"arguments": gog, "classes": classes})
+    assert both["members_agree"] and both["properties_agree"] and both["slot_params_agree"]

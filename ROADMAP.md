@@ -1665,7 +1665,7 @@ so these miss their C++ bases' members and slot names, and count their overrides
   tables under them; the build comparison holds both (0 of 443 differ); `derived.md` lists the
   bases. The Lua casts keep the ClassDef line, as the engine's checks walk it.
 
-### 3.11 What the code proves of the slots' signatures (IN PROGRESS: step 1 DONE 2026-12-20)
+### 3.11 What the code proves of the slots' signatures (IN PROGRESS: steps 1 and 2 DONE 2026-12-20)
 
 From a reverse-engineering survey of 2026-12-20 (report F, measured on both builds): the headers
 declare 413 slots, 56 named, 3 root destructors and 354 `Unk_` slots on 39 classes, whose 1,437
@@ -1684,14 +1684,27 @@ void returns, the builds agreeing on every position, type and return.
   CCharacter's ShowHUD, SetMotionBlur and the tutorial and combat-hint setters among them): 45
   signatures proven whole (16 before), 11 with proven parameters, alike on both builds. 3 new
   mutants.
-- **Step 2, the unnamed slots' parameters:** a walk over every table function (2,001 per build)
-  recording each parameter position some implementation reads before any path from the entry
-  writes it (definite: the union of writes), and whether any further position may be read (the
-  intersection; a callee seen to write a register drops it, `registers.clobbers`; a callee not read
-  whole leaves its unwritten registers possible), calls and jumps through `this`'s own table
-  resolved per holder class. Report F's traps: home slots spilled through a copy of rsp (a variadic
-  logger on GOG), registers whole-program optimization keeps across a call (a definite read needs
-  the callee read whole), struct returns through rdx, parameters every implementation ignores.
+- **Step 2, done 2026-12-20: what each table function reads of its parameters**
+  (`sdkgen/slotparams.py`, `slot_params` in `arguments.json`). For each of the 2,001 functions of
+  the 433 tables, the parameter positions it surely reads (where no path from its entry has written
+  them: the union of the writes) and whether any further one may be read (the intersection), calls
+  and jumps through `this`'s own table resolved per holder class. A definite read across a call
+  needs the callee read whole (its may-write set); the possible side drops only what
+  `registers.clobbers` sees a callee write. Measured on both builds, alike: of the 346 unnamed slots
+  (report F's 354 less the 8 item 1.6 names by their function), 177 parameter lists complete (147 of
+  them `()`), 90 partial (11 with a gap), 79 with nothing proven, 182 positions, 3 proven only
+  through a kept register; on the 56 slots their bindings name, the implementations surely read 50
+  of the positions the bindings pass and nothing else. Report F's two GOG-only open slots close (its
+  reader stopped at depth 6; this walk goes 10 deep and depends on the function and depth alone, not
+  on the order functions are read in). Traps fixed on the way: blocks split at every jump target,
+  switch cases included (report F's reader let paths fall past one without meeting the jump's);
+  `kept` only where every path into the read crossed a call; a home slot's address holding no saved
+  parameter is a local's, not `va_start` (12 Steam slots stay open otherwise); `mov eax, size; call
+  __chkstk; sub rsp, rax` keeps the frame. The builds agree on every definite read of all 16,928
+  (class, slot) pairs; the possible reads, each build's upper bound on its own code, differ on 39
+  (GOG's AINode 0x1AD41A8 copies rdx into r9 where Steam's 0x1AB32AC does not; GOG's CPlayerObj 0x68
+  and 0x69 call its logger; the rest walks cut by depth), the 346 slots' verdicts alike. 79 new
+  mutants.
 - **Step 3, returns from the callers:** the calls through an object's own table in the slot
   functions, the handlers and the named methods (followed 3 calls deep), typing a slot's result by
   their uses (report F: `void*` 9, `bool` 4), and step 1's rule over the unnamed slots' own

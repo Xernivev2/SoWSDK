@@ -158,6 +158,14 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   which then types it by its own uses. A slot no binding uses the result of is void when one
   implementation writes no return register on a path that returns and none returns a value (C4716:
   a value is written on every path that returns; overrides share the type; measured 2026-12-20).
+- Slot parameters (`sdkgen/slotparams.py`, measured 2026-12-20): what each table function reads of
+  its parameters (`slot_params`): a position read where no path from the entry wrote it (the union)
+  is definite; one some path left unwritten (the intersection) possible. A call writes on the
+  definite side every register its callee, read whole, may write (a register it never writes keeps
+  the entry value: `kept`), on the possible side what `registers.clobbers` sees it write; a call
+  through `this`'s table passes on slot k's function's reads in each holder class's table. Home
+  slots through rsp or a copy of it; a home slot's address holding no saved parameter is a local's.
+  Depth 10, order-independent. Builds agree on every definite read.
 - Non-virtual methods (`sdkgen/functions.py`, measured 2026-12-18): a handler whose calls on self
   all go to one function that receives every Lua argument (and whose result it pushes) names it
   `Class::Member`; the same call-site rule completes its signature (argflow records `live` at
