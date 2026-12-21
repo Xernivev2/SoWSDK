@@ -27,9 +27,9 @@ def test_allows_a_normal_folder(tmp_path):
 def _cat(name):
     return {"build": {"name": name}, "classes": [
         {"name": "A", "parent": None, "size": 0x20, "flags": 1, "abstract": False,
-         "n_props": 0, "unknown30": 8, "vtable": {"slot_count": 4}},
+         "create_hook": 0, "unknown30": 8, "vtable": {"slot_count": 4}},
         {"name": "B", "parent": "A", "size": 0x40, "flags": 1, "abstract": False,
-         "n_props": 0, "unknown30": 8, "vtable": {"slot_count": 6}}]}
+         "create_hook": 0, "unknown30": 8, "vtable": {"slot_count": 6}}]}
 
 
 def test_compare_agrees_on_equal_builds():

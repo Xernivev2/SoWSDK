@@ -117,7 +117,7 @@ def test_the_header_says_whether_a_class_is_registered():
     from sdkgen.emit_cpp import class_header
 
     def header(registered):
-        c = {"name": "A", "size": 16, "abstract": False, "flags": 0, "n_props": 0, "unknown30": 8, "parent": None,
+        c = {"name": "A", "size": 16, "abstract": False, "flags": 0, "create_hook": 0, "unknown30": 8, "parent": None,
              "vtable": {"status": "resolved", "slot_count": 0}, "registered": registered}
         return class_header(c, None, range(0), None, [], {}, {}, {}, {}, [], None, [], [], [], {})
     assert "//   registered: entry 5 of the engine's class list" in header(5)

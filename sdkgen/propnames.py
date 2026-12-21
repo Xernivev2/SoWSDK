@@ -77,9 +77,10 @@ are named alike; the rule refuses 8 record fields whose lookup a null or empty s
 survey read the condition only between the lookup and the store), Prop +0x130 (its creation stores
 the create struct's +0x28 data over it later), and loses three the frame holds (below).
 
-PREMISES: the engine hands slot 0xC the create struct of the object it creates, whose +0x198 is the
-object's record, as [this + 0x50] is (the getters read both; BaseClass's own slot 0xC copies the
-struct's +0x30 into [this + 0xD4] and nothing else). A value the frame holds is lost at a call
+THE OBJECT'S RECORD (measured 2026-12-20): the engine's creation routine (Steam 0x1CD454 / GOG
+0x371638) calls slot 0xC with the create params in rdx (`call [[obj] + 0x60]`, Steam 0x1CD4A4 / GOG
+0x371688) and copies their +0x198 into the object's +0x50 (Steam 0x1CD4F0 / GOG 0x3716D4): the two
+are one record. PREMISES: a value the frame holds is lost at a call
 handed an address below it (storepaths' frame: InventoryItemUI +0x968 and +0x970, AISpawnerAmbientSet
 +0x1C8). A key static an inlined hash fills in a dynamic initializer is not read (shader constants
 such as k_vBloomTexCoordScale0 in Steam's protected code): a getter call with one names nothing, and

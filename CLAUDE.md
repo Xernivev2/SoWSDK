@@ -47,8 +47,9 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
 
 ## Engine facts the generator relies on (measured 2026-12-14)
 
-- `ClassDef` (0x38 bytes): name, parent, flags, constructor, destructor, nProps, size, +0x30 (4 on
-  abstract records, 8 on concrete, 16 on one). Abstract records are found through parent links.
+- `ClassDef` (0x38 bytes): name, parent, flags, constructor, destructor, a create-hook byte (+0x28:
+  the creation routine calls slot 0xD where it is 1), size, +0x30 (4 on abstract records, 8 on
+  concrete, 16 on one). Abstract records are found through parent links.
 - Constructors store their table at `[this+0]`; whole-program optimization lets code keep using
   `rcx` after a call, so the reader drops only `rax` at calls.
 - Lua handlers: `r8d` = argument count (self included), `r9d` = result count, the handler returns
@@ -226,7 +227,8 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   class stores the property's value itself on every path on from the getter, any other store of
   the method's over it comes first, the property fills one field of the class and every store
   over it, any class's, is the property's itself: 174 on both builds; never a rename (derive).
-  PREMISE: slot 0xC is handed the create struct, whose +0x198 is the object's record.
+  The creation routine (Steam 0x1CD454) hands slot 0xC the create struct and copies its +0x198
+  into the object's +0x50.
 - Views (`sdkgen/pointees.py`, measured 2026-12-18): a field of what a member points to is named
   by a getter whose whole effect on self is reading the member and that field (the value it
   pushes, typed by its uses), a setter storing its Lua argument there, or a getter whose method

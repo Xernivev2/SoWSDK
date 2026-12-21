@@ -11,7 +11,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | size differs | 0 of 443  |
 | flags differs | 0 of 443  |
 | abstract differs | 0 of 443  |
-| n_props differs | 0 of 443  |
+| create_hook differs | 0 of 443  |
 | unknown30 differs | 0 of 443  |
 | registered differs | 0 of 443  |
 | cpp_base differs | 0 of 443  |

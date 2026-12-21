@@ -173,6 +173,15 @@ virtual function is a breaking change.
   parameter lists complete (147 of them `()`), 90 partial, 182 positions proven, alike on both
   builds; the cross-build check holds every definite read. No header changes yet. 79 new mutants:
   933 in all.
+- Item 1.6: the engine's contracts for BaseClass's slots 0xC, 0x10, 0x12, 0x13 and 0x15, read in
+  both exes (the creation routine, the per-frame tick, the model-string-key event), with the names
+  the engine family's SDK gives them (OnPrecreate, OnObjectCreated, OnUpdate, OnModelStringKey,
+  OnAllObjectsCreated) as LEADs: comments beside the `Unk_` declarations, through
+  `facts/slots.json`. Breaking: `ClassDef`'s `uint32 m_nProps` at +0x28 is `uint8 m_bCreateHook`
+  and `uint8 _pad29[3]`: the creation routine tests that byte for 1 before calling slot 0xD (17
+  classes), no property count; `classes.json`'s `n_props` is `create_hook`. The property rule's
+  record premise is measured: the creation routine copies the create params' +0x198 into the
+  object's +0x50.
 
 ## 0.2.0 (2026-12-18)
 

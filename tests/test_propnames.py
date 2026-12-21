@@ -432,3 +432,37 @@ def test_the_properties_of_the_steam_exe(steam_flow):
               "Prop +0x130 MoveToFloor: 0x6dafae0 stores over the field again",
               "ScenarioOverrideVolume +0x15b RemoveLocalAI: 0x1ab54b4 stores over the field again"]:
         assert r in refused
+
+
+# -- the engine's creation routine (what the rule takes as the object's record) ----------------------
+def _creation(build, start):
+    """The creation routine's instructions, as text, straight from its start."""
+    from capstone import CS_ARCH_X86, CS_MODE_64, Cs
+    from sdkgen.builds import find_exe
+    from sdkgen.pe import PEImage
+    import pytest
+    path, why = find_exe(build)
+    if path is None:
+        pytest.skip(why)
+    pe = PEImage(path)
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    return [f"{i.mnemonic} {i.op_str}" for i in md.disasm(pe.read(start, 0x1C0), start)]
+
+
+def _creation_says(text):
+    """It keeps the create params in rdi, hands them to slot 0xC (`[[obj] + 0x60]`), copies their +0x198
+    (the property record) into the object's +0x50, and calls slot 0xD (`+ 0x68`) where ClassDef's byte
+    at +0x28 is 1 (ClassDef m_bCreateHook)."""
+    joined = " | ".join(text)
+    assert "mov rdi, rdx" in text
+    assert "mov rdx, rdi | mov rcx, rbx | call qword ptr [r8 + 0x60]" in joined
+    assert "mov rax, qword ptr [rdi + 0x198] | mov qword ptr [rbx + 0x50], rax" in joined
+    assert "cmp byte ptr [rax + 0x28], 1" in text and "call qword ptr [rax + 0x68]" in text
+
+
+def test_the_steam_creation_routine():
+    _creation_says(_creation("steam-1.21", 0x1CD454))
+
+
+def test_the_gog_creation_routine():
+    _creation_says(_creation("gog-1.21", 0x371638))

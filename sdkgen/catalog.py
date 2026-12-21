@@ -111,7 +111,7 @@ def scan_build(build: str, exe: str) -> Dict:
             "size": rec.size,
             "flags": rec.flags,
             "abstract": rec.abstract,
-            "n_props": rec.n_props,
+            "create_hook": rec.create_hook,
             "unknown30": rec.unknown30,
             "found_by": rec.found_by,
             "record_rva": _hex(rec.record_rva),
@@ -429,7 +429,7 @@ def compare(a: Dict, b: Dict) -> Dict:
     ca = {c["name"]: c for c in a["classes"]}
     cb = {c["name"]: c for c in b["classes"]}
     both = sorted(set(ca) & set(cb))
-    fields = ("parent", "size", "flags", "abstract", "n_props", "unknown30", "registered")
+    fields = ("parent", "size", "flags", "abstract", "create_hook", "unknown30", "registered")
     mism: Dict[str, List[str]] = {f: [] for f in fields + ("cpp_base", "slot_count", "destructor", "overrides")}
     slot_pairs = 0
     oa, ob = direct(view(ca)), direct(view(cb))

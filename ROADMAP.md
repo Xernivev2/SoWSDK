@@ -838,6 +838,20 @@ Both parts had to land before 1.5 writes parameter lists into the headers.
   builds). Nothing claims the inheritance itself: no constructor chain of theirs stores BaseClass's
   table. The headers say whose function each is. 64 slots named (56 before), 51 signatures proven
   whole, 13 with proven parameters, alike on both builds. 5 new mutants.
+- **Done 2026-12-20: the engine's contracts for five of BaseClass's slots, as LEADs** (report D of
+  the survey, read again in both exes). The creation routine (Steam 0x1CD454 / GOG 0x371638)
+  calls slot 0xC with the create params after `ClassDef::m_ConstructFn` (false destroys the
+  object), slot 0x10 on every object it set up, slot 0xD where `ClassDef`'s byte at +0x28 is 1;
+  the per-frame tick calls slot 0x12 when the +0xD0 countdown runs out; GameBase's 0x13 fires the
+  script event `GameBase.OnModelStringKey`; every caller of the creation routine calls slot 0x15
+  on what it made. The roles are MEASURED; the names the engine family's public SDK gives these
+  contracts (OnPrecreate, OnObjectCreated, OnUpdate, OnModelStringKey, OnAllObjectsCreated) are
+  LEADs, entered through `facts/slots.json` and written beside the `Unk_` declarations. The same
+  reading corrects `ClassDef`'s +0x28: no property count (LithTech's `m_nProps`) but a byte the
+  creation routine tests (`cmp byte [ClassDef + 0x28], 1`) before calling slot 0xD, 1 on 17
+  classes (the world models), now `m_bCreateHook` and three bytes of padding; and it shows the
+  creation routine copying the create params' +0x198 into the object's +0x50, the premise the
+  property rule (item 3.6) had stated, now measured and pinned by a test on each build.
 
 ### 1.7 The non-virtual methods and functions Lua reaches (DONE 2026-12-18, `011f0e7`: the methods; the static functions are item 3.10)
 

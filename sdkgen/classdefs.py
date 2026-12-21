@@ -9,7 +9,10 @@ Each game-object class has one static 0x38-byte record:
     +0x14  u32          (padding)
     +0x18  fn*          m_ConstructFn       null on an abstract class
     +0x20  fn*          m_DestructFn        null on an abstract class
-    +0x28  u32          m_nProps
+    +0x28  u8           m_bCreateHook       1 where the creation routine calls slot 0xD after the
+                                        engine set the object up (cmp byte [ClassDef + 0x28], 1:
+                                        Steam 0x1CD57F / GOG 0x371763); 0 on 426 records, 1 on 17
+    +0x29  u8[3]        (padding: 0 on every record, read as one u32 with the byte)
     +0x2C  i32          m_ClassObjectSize   the exact instance size
     +0x30  u64          m_Unknown30         8 on concrete records; 4 on the abstract ones read so far
 
@@ -48,7 +51,7 @@ class ClassDef:
     flags: int
     ctor_rva: Optional[int]
     dtor_rva: Optional[int]
-    n_props: int
+    create_hook: int
     size: int
     unknown30: int
     found_by: str
@@ -65,7 +68,7 @@ def _decode(pe: PEImage, rva: int, strict: bool) -> Optional[ClassDef]:
     if len(raw) != RECORD_SIZE:
         return None
     (name_p, parent_p, flags, _pad, ctor_p, dtor_p,
-     n_props, size, unk30) = struct.unpack("<QQIIQQIiQ", raw)
+     create_hook, size, unk30) = struct.unpack("<QQIIQQIiQ", raw)
 
     name_rva = pe.va_to_rva(name_p)
     if name_rva is None:
@@ -93,7 +96,7 @@ def _decode(pe: PEImage, rva: int, strict: bool) -> Optional[ClassDef]:
             return None
 
     return ClassDef(name=name, record_rva=rva, parent_rva=parent_rva, flags=flags,
-                    ctor_rva=ctor, dtor_rva=dtor, n_props=n_props, size=size,
+                    ctor_rva=ctor, dtor_rva=dtor, create_hook=create_hook, size=size,
                     unknown30=unk30, found_by="shape" if strict else "parent-closure")
 
 

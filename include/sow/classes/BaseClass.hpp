@@ -35,16 +35,16 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_009();  // called by Lua Camera:MoveTo, GameBase:CopyXForm, Prop:UpdateAnimDims
     SOW_UNKNOWN_SLOT virtual void Unk_00A();
     SOW_UNKNOWN_SLOT virtual void Unk_00B();  // called by Lua Camera:MoveTo, GameBase:CopyXForm, Prop:UpdateAnimDims
-    SOW_UNKNOWN_SLOT virtual void Unk_00C();
+    SOW_UNKNOWN_SLOT virtual void Unk_00C();  // LEAD: OnPrecreate - the creation routine (Steam 0x1CD454 / GOG 0x371638) calls it with the create params after ClassDef::m_ConstructFn; false destroys the object (MEASURED); the name is LithTech's for this contract
     SOW_UNKNOWN_SLOT virtual void Unk_00D();
     SOW_UNKNOWN_SLOT virtual void Unk_00E();
     SOW_UNKNOWN_SLOT virtual void Unk_00F();
-    SOW_UNKNOWN_SLOT virtual void Unk_010();
+    SOW_UNKNOWN_SLOT virtual void Unk_010();  // LEAD: OnObjectCreated - the creation routine calls it on every object once its transform, flags, name and class are set (MEASURED); the name is LithTech's for this contract
     SOW_UNKNOWN_SLOT virtual void Unk_011();
-    SOW_UNKNOWN_SLOT virtual void Unk_012();  // called by Lua ScriptRelay:Trigger
-    SOW_UNKNOWN_SLOT virtual void Unk_013();
+    SOW_UNKNOWN_SLOT virtual void Unk_012();  // called by Lua ScriptRelay:Trigger  // LEAD: OnUpdate - the per-frame tick calls it when the +0xD0 countdown SetNextUpdate writes runs out (MEASURED); the name is LithTech's for this contract
+    SOW_UNKNOWN_SLOT virtual void Unk_013();  // LEAD: OnModelStringKey - GameBase's fires the script event GameBase.OnModelStringKey on a SCRIPTEVENT key (MEASURED); the name is LithTech's for this contract
     SOW_UNKNOWN_SLOT virtual void Unk_014();
-    SOW_UNKNOWN_SLOT virtual void Unk_015();
+    SOW_UNKNOWN_SLOT virtual void Unk_015();  // LEAD: OnAllObjectsCreated - every caller of the creation routine calls it on what it made, the loaders after their batch (MEASURED); the name is LithTech's for this contract
     SOW_UNKNOWN_SLOT virtual void Unk_016();
     SOW_UNKNOWN_SLOT virtual void Unk_017();
     virtual void SetVisible(bool bVisible);  // slot 0x18, Lua GameBase:SetVisible

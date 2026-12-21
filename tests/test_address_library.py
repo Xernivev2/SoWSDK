@@ -134,7 +134,7 @@ def test_a_lookup_is_one_read():
 
 def _class(functions, line_virtuals=()):
     from sdkgen.emit_cpp import class_header
-    c = {"name": "A", "size": 16, "abstract": False, "flags": 0, "n_props": 0, "unknown30": 8, "parent": None,
+    c = {"name": "A", "size": 16, "abstract": False, "flags": 0, "create_hook": 0, "unknown30": 8, "parent": None,
          "vtable": {"status": "resolved", "slot_count": 0}}
     return class_header(c, None, range(0), None, [], {}, {}, {}, {}, [], None, [], [], [], {}, functions,
                         set(line_virtuals))

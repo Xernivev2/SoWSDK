@@ -59,7 +59,8 @@ struct ClassDef {
     uint32          _pad14;                 // +0x14
     void          (*m_ConstructFn)(void*);  // +0x18  null on an abstract class
     void          (*m_DestructFn)(void*);   // +0x20  null on an abstract class
-    uint32          m_nProps;               // +0x28
+    uint8           m_bCreateHook;          // +0x28  1: the creation routine calls slot 0xD
+    uint8           _pad29[3];              // +0x29
     int32           m_ClassObjectSize;      // +0x2C  exact instance size
     uint64          m_Unknown30;            // +0x30  8 on concrete classes, 4 on every
                                             //        abstract one, 16 on: CClientCinematicCrowd
