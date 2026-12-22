@@ -269,6 +269,13 @@ virtual function is a breaking change.
   lists its calls by the class of their object (`classes`, `objects`) instead of the function that reaches
   them (`functions`), and `slot_params` gains `object_calls`. FIXED: `Unk_029` of AtmosphereLinear and
   AtmosphereSpatialBlend lacked the parameter AtmosphereVolume's reads. 57 new mutants: 1,618 in all.
+- Item 3.15, step 1: the game's database, as the exe declares it (`sdkgen/startup.py`, `schemas.py`,
+  `data/<build>/schemas.json`): 3,137 types of record (`HUDWidget`, `BossInfo`) with 25,061 settings, each
+  with its name, type and default, the enum or the type of record it leads to, its bounds and its flags' names.
+  The exe's static initializers build them; the generator runs those on its emulator, as the C runtime does before
+  the game starts, and believes a run only where it depends on nothing that ran before. New header
+  `include/sow/enums.hpp`: the game's 400 enums with their 3,793 values, as `enum class`es of 32 bits
+  (`sow::EActions::Jump`). Both builds agree on every type, setting, enum and value. 82 new mutants: 1,700 in all.
 
 ## 0.2.0 (2026-12-18)
 

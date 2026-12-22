@@ -171,3 +171,14 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Places used of what they lead to | 12961 |
 | ... whose width is proven | 10902 |
 | Proofs of a class that do not agree | 0 |
+
+## The game database (schemas.json)
+
+| What | Count |
+| --- | --- |
+| Static initializers, their table at 0x1d93950 | 10689 |
+| ... whose run says what they leave | 4267 |
+| Record types | 3137, 148 of them without settings |
+| Rows of the types: each built, its hash its name's | 27701 |
+| ... that are settings, not the bounds of a group | 25061: bool 3528, float 2766, int 2029, string 3127, enum 622, text 3, vector2 891, vector3 297, vector4 30, record 9769, struct 1556, color curve 41, float curve 171, texture curve 8, int curve 18, vector curve 205 |
+| Enums | 400, 3793 values |

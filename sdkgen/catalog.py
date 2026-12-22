@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, fields, pointed
+from . import __version__, fields, pointed, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -155,6 +155,8 @@ def scan_build(build: str, exe: str) -> Dict:
     pointers, also = pointed.read(got, fields.functions_of(classes, methods))      # roadmap 3.14: and what the pointers lead to
     found = fields.read(got, classes, also)
     arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
+    # roadmap 3.15: the database's record types and enums, as the static initializers build them
+    declared = schemas.read(pe, startup.run(pe), int(arguments["properties"]["machinery"]["hash"], 16))
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
@@ -202,6 +204,7 @@ def scan_build(build: str, exe: str) -> Dict:
         "arguments": arguments,
         "fields": found,
         "pointers": pointers,
+        "schemas": declared,
     }
 
 
@@ -241,7 +244,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers")}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -266,6 +269,9 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
         if name in cat:
             with open(checked_output(os.path.join(folder, f"{name}.json")), "w", encoding="utf-8", newline="\n") as f:
                 f.write(fields.dump(cat[name], {"generator": cat["generator"], "build": cat["build"]}))
+    if "schemas" in cat:
+        with open(checked_output(os.path.join(folder, "schemas.json")), "w", encoding="utf-8", newline="\n") as f:
+            f.write(schemas.dump(cat["schemas"], {"generator": cat["generator"], "build": cat["build"]}))
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
         f.write(report_md(cat))
@@ -351,6 +357,8 @@ def report_md(cat: Dict) -> str:
         lines += fields.report_lines(cat["fields"])
     if cat.get("pointers"):
         lines += pointed.report_lines(cat["pointers"])
+    if cat.get("schemas"):
+        lines += schemas.report_lines(cat["schemas"])
     lines.append("")
     return "\n".join(lines)
 
@@ -497,6 +505,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if "pointers" in a and "pointers" in b:
         out["pointers"] = pointed.compare(a["pointers"], b["pointers"])
         out["agree"] = out["agree"] and not out["pointers"]["differ"] and not out["pointers"]["objects"]
+    if "schemas" in a and "schemas" in b:
+        out["schemas"] = schemas.compare(a["schemas"], b["schemas"])
+        out["agree"] = out["agree"] and not out["schemas"]["differ"]
     return out
 
 
@@ -569,6 +580,8 @@ def compare_md(r: Dict) -> str:
                   f"{len(rp['objects'])} {', '.join(rp['objects'][:8])} |",
                   f"| Fields of what they lead to, the builds against each other | {len(rp['differ'])} of "
                   f"{rp['alike'] + len(rp['fuller']) + len(rp['differ'])} {', '.join(rp['differ'][:8])} |"]
+    if r.get("schemas"):
+        lines += schemas.compare_lines(r["schemas"])
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

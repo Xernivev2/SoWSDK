@@ -25,10 +25,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 30 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
 | Fields declared by offset | 6,473 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 6,980 fields in 237 classes are proven so (3,385 pointers, 862 floats, 25 doubles, 409 integers, 147 flags, 2,152 of a proven width alone), and none of the 493 members already declared at one is contradicted (items 3.13, 3.14) |
 | What the pointers point to | 2,469 pointers lead to 1,474 kinds of object, 42 of them of a ClassDef class (131 pointers); 10,901 fields of them on both builds; 961 views declared, 76 shared by several members (item 3.14) |
+| The game's database | 3,137 types of record with 25,061 settings (11,325 of them links to other records), each with its name, type and default, and 400 enums with 3,793 values (`include/sow/enums.hpp`), as the exe declares them; every setting's hash is its name's (item 3.15) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 6,980 / 6,980 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 6,980 / 6,980 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 804 passing (125 read the Steam exe and 22 the GOG exe, so CI skips them); 1,618 / 1,618 mutants killed |
+| Tests | 847 passing (126 read the Steam exe and 23 the GOG exe, so CI skips them); 1,700 / 1,700 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -1326,23 +1327,42 @@ class. Continues item 3.4. `data/<build>/pointers.json` holds all of it, with ev
 - **A lead, for a person:** InventoryItemUI's +0x940 shows 8 of InventoryItemUISpawner's 9 fields; no code read
   so far shows the class.
 
-### 3.15 The game database's record types (NEXT; found 2026-12-22, LEAD until `sdkgen` reads it)
+### 3.15 The game database's record types (IN PROGRESS: step 1 DONE 2026-12-22)
 
-The game keeps its data in database records (`Get(record, "Name", default)`, item 3.10), and the exe declares what each
-type of record holds. A static table lists the types by name (`HUDWidget`, `BossInfo`), each with its settings; one
-constructor builds every setting from literals: its name, its type, its default, and for a link the type of record it
-leads to. A first probe reads 1,393 types and 25,831 settings on each build, 1,192 of the types whole, and every
-type's name and settings are the same on both.
+The game keeps its data in database records (`Get(record, "Name", default)`, item 3.6), and the exe declares what each
+type of record holds: `HUDWidget`, `BossInfo`, each with its settings, and each setting with its name, its type, its
+default, and for a link the type of record it leads to.
 
-1. **The types and their settings:** `data/<build>/schemas.json`, each setting held to the constructor call that builds
-   it, each type to its table entry; the numbers of the types named by what their getters return.
-2. **The getters:** some 4,700 small functions take their key from such a setting instead of from a name of their own,
-   so item 3.10 could not name what they return. With the settings read, it can.
-3. **Record pointers:** 289 pointers of the classes and views are handed to the database's getters as the record. Each
-   is of the type whose settings those getters read, and a member filled from a setting takes its name.
-4. **The headers:** the types and settings as C++, to read any record by name.
-
-The developers' descriptions beside the names stay out of the repository (red line 3).
+- **Step 1, done 2026-12-22: the types, their settings and the enums** (`data/<build>/schemas.json`,
+  `include/sow/enums.hpp`). None of it lies in the exe's data as such: the static initializers build it, one
+  constructor call a setting, before the game's own code starts. So `sdkgen/startup.py` finds the table of them the C
+  runtime calls (`_initterm`: 10,689 functions on Steam, 10,886 on GOG) and runs each on the
+  emulator, which now follows calls, vector registers and the imports an initializer needs. A run is believed only
+  where it ends and has read nothing another may have changed: 4,267 on Steam and 4,297 on GOG; the others are the
+  engine's and the C++ runtime's own objects, and of what they do nothing is taken. Then `sdkgen/schemas.py` reads the
+  memory they left:
+  - 3,137 types of record, 148 of them without settings; 27,701 rows, 2,640 of them the
+    bounds of a group and 25,061 settings: 9,769 record, 3,528 bool, 3,127 string, 2,766 float, 2,029 int, 1,556
+    struct, 891 vector2, 622 enum, 297 vector3, 205 vector curve, 171 float curve, 41 color curve, 30 vector4, 18 int
+    curve, 8 texture curve, 3 text. A type is taken whole or not at all: every row built, its hash its name's (the hash is
+    run in the exe's own code) and its index its place. 770 types are only ever held in place ("struct"): no setting of the
+    type "record" leads to one.
+  - 400 enums with 3,793 values, each value's hash its name's (`EActions`: 377 of them), declared as `enum class`
+    of 32 bits.
+  - Steam and GOG declare the same types, settings, defaults, enums and values: 0 differ. The first probe, which read the
+    constructor calls without running them, had found 1,192 of the types whole.
+  - Measured of the premise that no other code changes them: each of the instructions that write a type, a setting or an
+    enum by address, over the whole of both exes, is one that a believed run executed, or an inlined copy of the code that
+    builds an enum's values, writing the same ones.
+  - Not kept: the developers' descriptions of the types, settings, flags and groups (red line 3). 82 new mutants.
+- **Step 2, next: the getters.** Some 10,600 small functions each return one setting of the record they are handed (a
+  probe found them by running each on a made-up record). They take their key from the setting's declaration, not from a
+  name of their own, so item 3.6 could not name what they return. With the settings read, it can.
+- **Step 3: the record pointers.** 289 pointers of the classes and views are handed to the database's getters as the
+  record. Each is of the type whose settings those getters read, and a member filled from a setting takes its name.
+- **Step 4: the headers.** The types and their settings as C++, to read any record's setting by name without a call into
+  the game. The typed getters show how a record holds them (LEAD until a test holds it to both exes): 8-byte places from
+  `[record + 0x10]`, or from `[record + 0x18]` where the record overrides them.
 
 ---
 

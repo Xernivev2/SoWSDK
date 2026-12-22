@@ -23,8 +23,8 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, derive, diagnostics, emit_ids, emit_named, fields, fills, inheritance, pointed, pointees, propnames, \
-    signatures, slotproof
+from . import __version__, addresses, derive, diagnostics, emit_enums, emit_ids, emit_named, fields, fills, inheritance, \
+    pointed, pointees, propnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -66,6 +66,10 @@ def _catalogs() -> Dict[str, Dict]:
         if os.path.isfile(op):
             with open(op, encoding="utf-8") as f:
                 cat["pointers"] = json.load(f)
+        dp = os.path.join(os.path.dirname(p), "schemas.json")
+        if os.path.isfile(dp):
+            with open(dp, encoding="utf-8") as f:
+                cat["schemas"] = json.load(f)
         out[cat["build"]["name"]] = cat
     return out
 
@@ -521,6 +525,10 @@ def cmd_headers(args) -> int:
     _w(os.path.join(INCLUDE, "sow", "named_classes.hpp"),
        emit_named.named_hpp(cats, args.primary, BANNER.format(ver=__version__)))
     stats["named_classes"] = len(emit_named.named(cats, "classes")) + len(emit_named.named(cats, "singletons"))
+    # roadmap 3.15: the enums the database's settings hold values of
+    _w(os.path.join(INCLUDE, "sow", "enums.hpp"),
+       emit_enums.enums_hpp(cats, args.primary, BANNER.format(ver=__version__)))
+    stats["enums"] = len(emit_enums.agreed(cats))
     path = checked_output(os.path.join(DATA, args.primary, "derived.md"))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs, confirmed,

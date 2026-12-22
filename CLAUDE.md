@@ -362,6 +362,16 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   none reaching past the class that holds it. A loop that a constant counts (a compare of constants, or of two
   addresses a constant apart) does not end at its first link: a register following one is unknown after it.
   PREMISES: a loop whose bound is not known may run once; a field compared with 0 puts no neighbor in doubt.
+- Static initializers (`sdkgen/startup.py`, measured 2026-12-22): the C runtime calls `_initterm(first, last)` on a table of
+  10,689 (GOG 10,886) functions, each run by itself on `emulate.Program` (calls followed, vector registers of bytes or
+  None, TLS from the directory's template). A run counts where it ends and, of writable memory it had not written, read
+  only the TLS index and "once" marks it went on to set to an epoch (0x80000000 up); a byte two runs leave differently
+  is unknown. PREMISE: the runs not believed change nothing a believed one built (measured by address for `schemas`).
+- The database (`sdkgen/schemas.py`, measured 2026-12-22): a record type is 0x40 bytes `{settings*, count, name*, description*,
+  path*, parent*, function*, flags}`, a setting 0x48 `{name*, text*, default (16), hash (+0x20), type, count, flags, state,
+  index fn*, index}`, an enum 0x18 `{name*, values*, count}`, its values 0x10 `{name*, hash, value}`. A type is taken whole: each
+  hash its name's (`Classes` runs the exe's hash), each index its place. Type 3 with an enum holds a function and the value at
+  +8; group bounds are rows by flag bits 31 and 30. The developers' descriptions are never written to `data/`.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.
 - Class identity (`sdkgen/census.py`, measured 2026-12-16): a table some code stores at `[x + 0]`

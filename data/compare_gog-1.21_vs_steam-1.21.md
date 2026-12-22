@@ -40,6 +40,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | ... whose width one build alone proves | 0  |
 | Pointers that lead to another object, or one of another class (roadmap 3.14) | 0  |
 | Fields of what they lead to, the builds against each other | 0 of 10986  |
+| Record types and enums of the database that the exes declare otherwise (roadmap 3.15) | 0 of 3537 (27701 settings, 3793 values)  |
 | Address IDs both builds derive alike (roadmap 2.1) | 2668: ClassDef 443, Ctor 510, Dtor 433, Global 4, VTable 511, methods 744, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |

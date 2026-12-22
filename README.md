@@ -26,12 +26,13 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Members named | 292: 143 by accessor methods (Get/Set/Is/Has, an Is-predicate and its setter naming one subject; 88 the field that is the accessor's only effect on self, 32 of them through a leaf method that touches the field and nothing else; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes, of a value made from its argument; 6 the field a virtual accessor's implementations return or store; 4 the field their method's returned value is read from; 4 from what a setter's handler stores: three floats in a row, constants a family of setters shares, an argument beside cleared flags; 14 by two of these), 145 by the property their class's reader fills them with (`Get(record, Hash("LookAtLocked"), default)` stored there on every path, the name a literal in the exe; 174 fields in all, the 29 an accessor also names keeping its name with the property's proof; 4 are quoted by the game's own messages, `m_bCanSpawnWithoutTrait == false`, and have the source's name), 4 hand-named with checked proofs; 196 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there); and 35 fields of what 8 members point to, in views nested in their classes (CCharacter's `m_pCombat`: health, its maximum and its fraction, the dead flag, the XP level), with 7 pointers no one has named yet (`NPC::m_pUnk2CE8` among them); and 32 members their class's constructor fills through their address (NPC's 14 components among them), the 30 no other rule declares declared `m_pUnk<offset>` pointers that say what the constructor stores there: its size, whether it has a table, the function that builds it on each build |
 | Fields declared by offset (item 3.13) | 6,473 more in 237 classes, typed by what the classes' own functions, and all they hand the object to, do with them on both builds (memory reached through it: `m_pUnk02D0`; used by a float instruction: `m_fUnk02C4`), each with the instruction that shows it; 2,152 of the 6,980 fields so proven have a proven width and no proven kind (`m_Unk02B8`) |
 | What the pointers point to (item 3.14) | 120 pointers declared as pointers to their class (`CCharacter* m_pMount`, `Quest*`, `BaseClass*`), the class shown by a method of it called on the object, by a function that uses that class's own part, or by a class check; 9,831 fields of the objects behind 1,552 more pointers, in 961 views, 76 of them shared by several members (`CCharacterCombatView`, by 19) |
+| The game's database (item 3.15, step 1) | the 3,137 types of record the exe declares (`HUDWidget`, `BossInfo`, `QuestAlert`), with their 25,061 settings: the name, the type, the default, and for 11,325 of them the type of record they lead to, in `data/<build>/schemas.json`; and the game's 400 enums with their 3,793 values (`EActions::Jump`), in `include/sow/enums.hpp`; read by running the exe's static initializers on an emulator |
 | Non-virtual methods named (item 1.7) | 744, each the one function a Lua method's handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters (return type unproven: nothing uses the result, and at 452 none of the function's call sites in the exe reads it), 7 unproven (5 a Lua integer passed one byte wide); each class's header declares its 737 as members that call the running build's address (item 2.4) and lists the 7 unproven, with the proving Lua method and the Steam and GOG addresses |
 | Free functions named (item 3.10, step 1) | 23, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack (`System::GetPlayer`, `Math::GetRandomInt`): 7 signatures proven whole, 8 with proven parameters (return type unproven), 8 unproven; the 15 not unproven declared in `include/sow/script/<Class>.hpp` as calls through the running build's address; 47 more static functions call theirs on an object a global leads to and 8 are shaped as methods, named once item 3.4 names their classes |
 | Classes outside the engine's class table (item 3.12) | 73 the exe's own texts name (`CUIHUDCombat`, `CUIPauseMenuBaseLayer`, `CUIQuestCompleteLayer`), each with its exact size, table, slot count and constructor and no member yet, and 4 singletons (`CAvianMgr`, `CSpiderMgr`, `CClutterMgr`, `CNativeLifeMgr`) with the global that holds each, in `include/sow/named_classes.hpp` |
 | Address IDs (item 2.1) | 2,668 on each build in `data/<build>/addresses.json`, each a name (`ClassDef:NPC`, `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`, `System::GetPlayer`, `Global:CAvianMgr`), never an address; every one paired across the builds and held to its exe (a function's start, a table's first entry, a record's name) |
 | Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 436 engine classes' among them; which classes each of about 36,000 functions is a method of; 625 objects built in place inside engine classes' objects and 62 second tables (the tables their methods store there); as leads, 53 member pointers and 163 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
-| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' and 23 / 23 free functions' names and signatures, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 174 / 174 fields named by properties, 6,980 / 6,980 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object the pointers lead to, with 10,901 fields alike, every member's and object's candidate classes |
+| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' and 23 / 23 free functions' names and signatures, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 174 / 174 fields named by properties, 6,980 / 6,980 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object the pointers lead to, with 10,901 fields alike, 3,137 / 3,137 types of record and 400 / 400 enums of the database, every member's and object's candidate classes |
 
 Everything else is padding: bytes no function of the class is seen to use alone, with every offset
 that a script method touches listed beside it as a lead for the next name.
@@ -142,6 +143,9 @@ sow::BaseClass* ThePlayer() {
   method's call is; one whose signature is unproven is listed in a comment. A static function
   that calls its function on an object a global leads to calls a method of that object's class:
   it is named once its class is (item 3.4).
+- The game's enums are `enum class`es of 32 bits with the game's own names and values (`sow::EActions::Jump`).
+  A name C++ or a Windows header takes has an underscore after it, one that begins with a digit one before.
+  No member has an enum's type yet: a member that holds one may be narrower than 32 bits.
 - Each class declares again the slots it is proven to override (with `override`, so a declaration
   can never add a slot), and lists in a comment the slots no table decides. Slot 0 is the
   destructor. It is protected: the engine makes and destroys its objects, so `delete` on one does
@@ -196,11 +200,11 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,068 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** 1,274 deliberate bugs, at least one per rule; the tests must catch all of them. A mutant whose tests all skip counts as not run, never as caught.
+- **Mutation check.** 1,700 deliberate bugs, at least one per rule; the tests must catch all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check must hold. The 148 tests that read a game exe skip
+  tests must pass, and the mutation check must hold. The 149 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout
@@ -211,12 +215,13 @@ sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, h
                argcallees, argslots, registry, globalobj, flowgraph, returns, implreturns,
                callsites, census, methods, arguments, derive, destructor, signatures, slotparams,
                slotcalls, slotproof, slotaccess, imports, insns, registers, functions, retpaths,
-               storepaths, writepaths, propnames, pointees, fills, fields, pointed, diagnostics, registration,
-               addresses, facts, emit_cpp, emit_ids, emit_named, cppcheck, catalog
+               storepaths, writepaths, propnames, pointees, fills, fields, pointed, startup, schemas,
+               diagnostics, registration, addresses, facts, emit_cpp, emit_ids, emit_named, emit_enums,
+               cppcheck, catalog
 facts/         hand-named members and slot names with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, fields.json, pointers.json,
-               addresses.json, report.md, derived.md (every address is here)
-include/sow/   generated headers: core.hpp, sow.hpp, ids.hpp, address.hpp, named_classes.hpp,
+               schemas.json, addresses.json, report.md, derived.md (every address is here)
+include/sow/   generated headers: core.hpp, sow.hpp, ids.hpp, address.hpp, enums.hpp, named_classes.hpp,
                classes/<Class>.hpp, script/<Class>.hpp
 tests/         readers pinned to measured values, plus controls that must fail
 tools/         mutation_check.py (its mutants in mutants/, one module per roadmap part), check_skips.py

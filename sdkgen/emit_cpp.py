@@ -615,8 +615,8 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          unnamed: Optional[Dict[Tuple[str, int], Dict]] = None,
          moved: Optional[Dict[str, Dict[int, str]]] = None, shared: Optional[List[Dict]] = None) -> Dict[str, int]:
     """Write core.hpp, one header per class and the umbrella sow.hpp (with the address library,
-    sow/address.hpp, and the classes the exe's texts name, sow/named_classes.hpp, when `address`: the
-    caller writes them, emit_ids.py and emit_named.py). `slot_names` holds the names
+    sow/address.hpp, the classes the exe's texts name, sow/named_classes.hpp, and the enums, sow/enums.hpp,
+    when `address`: the caller writes them, emit_ids.py, emit_named.py and emit_enums.py). `slot_names` holds the names
     bindings prove and those people confirmed (with a "status"); `slot_notes` the LEAD and GUESS
     names, written as comments. `views`: what members point to (roadmap 3.4), per class; `statics`:
     the free functions static script functions name (roadmap 3.10), per script class, each written
@@ -683,6 +683,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
     if address:
         umbrella.append('#include "sow/address.hpp"          // the address library (roadmap 2)')
         umbrella.append('#include "sow/named_classes.hpp"    // C++ classes the exe\'s texts name (roadmap 3.12)')
+        umbrella.append('#include "sow/enums.hpp"            // the game\'s enums (roadmap 3.15)')
     umbrella += [f'#include "sow/classes/{n}.hpp"' for n in sorted(classes)]
     # a stale header would declare what is no longer proven: a class none of whose static functions names a free
     # function any more, a view several members no longer share

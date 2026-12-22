@@ -76,6 +76,7 @@ class PEImage:
         # data directory 3 = exception table (.pdata): RUNTIME_FUNCTION entries
         exc_rva, exc_size = struct.unpack_from("<II", d, opt + 112 + 3 * 8)
         self._exc = (exc_rva, exc_size)
+        self._tls = struct.unpack_from("<I", d, opt + 112 + 9 * 8)[0]          # data directory 9
         self._fn_begin: List[int] = []
         self._fn_end: List[int] = []
         self._fn_unwind: List[int] = []
@@ -140,6 +141,15 @@ class PEImage:
             return raw.decode("ascii")
         except UnicodeDecodeError:
             return None
+
+    def tls_template(self) -> bytes:
+        """The bytes each thread's storage starts from (the TLS directory's raw data)."""
+        first, last = (self.ptr_rva(self._tls), self.ptr_rva(self._tls + 8)) if self._tls else (None, None)
+        return self.read(first, last - first) if first and last and last > first else b""
+
+    def tls_index(self) -> Optional[int]:
+        """Where the loader writes the exe's TLS index (the TLS directory's address of it)."""
+        return self.ptr_rva(self._tls + 16) if self._tls else None
 
     # -- functions (.pdata) ----------------------------------------------
     def _load_functions(self) -> None:

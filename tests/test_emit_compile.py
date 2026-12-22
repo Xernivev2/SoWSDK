@@ -43,6 +43,25 @@ def test_generated_headers_compile(have_headers):
     assert ok, out[-3000:]
 
 
+BESIDE_WINDOWS = """#include <windows.h>
+#include "sow/enums.hpp"
+static_assert(sizeof(sow::EActions) == 4 && int(sow::EActions::Forward) == 1);
+"""
+
+
+def test_the_enums_compile_beside_windows(have_headers):
+    """No name of an enum's value is a macro of <windows.h>."""
+    ok, out = compile_check(INCLUDE, BESIDE_WINDOWS)
+    assert ok, out[-3000:]
+
+
+def test_control_an_enum_value_named_like_a_macro_fails(have_headers, tmp_path):
+    inc = str(tmp_path / "include")
+    shutil.copytree(INCLUDE, inc)
+    _edit(os.path.join(inc, "sow", "enums.hpp"), r" Reverse = 2,", " ERROR = 2,")
+    assert not compile_check(inc, BESIDE_WINDOWS)[0]
+
+
 def test_control_wrong_size_fails(have_headers, tmp_path):
     inc = str(tmp_path / "include")
     shutil.copytree(INCLUDE, inc)

@@ -12,15 +12,20 @@ instruction this module does not run, a branch or conditional move on a flag it
 does not keep, or a call (unless the caller asks to stop there) raises EmuError:
 the answer is then unknown, never guessed. Arithmetic keeps the zero, carry, sign
 and overflow flags; shifts and rotates drop them.
+
+`Program` runs a whole function with everything it calls, as the static initializers of the
+exe do before the game starts: it writes the image's memory too, and it reads of the image only
+what cannot change (a section the loader maps read-only) or what it wrote itself.
 """
 
 from __future__ import annotations
 
-from typing import Callable, Dict, Optional, Tuple
+from typing import Callable, Dict, FrozenSet, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
-from .insns import Decoder
+from . import imports
+from .insns import Decoder, Insn
 from .vtables import mnemonic
 
 M64 = (1 << 64) - 1
@@ -61,7 +66,7 @@ def _signed(v: int, size: int) -> int:
 
 
 class Emu:
-    def __init__(self, pe, md: Optional[Cs] = None):
+    def __init__(self, pe, md: Optional[Decoder] = None):
         self.pe = pe
         self.base = pe.image_base
         if md is None:
@@ -189,6 +194,17 @@ class Emu:
             self.flags = {"z": v == 0, "c": c, "s": bool(v >> (8 * size - 1) & 1), "o": o}
             if m not in ("cmp", "test"):
                 self.put(insn, ops[0], v)
+        elif m in ("adc", "sbb") and self.flags["c"] is not None:
+            a, b = self.get(insn, ops[0]), self.get(insn, ops[1]) & mask
+            v = a + b + self.flags["c"] if m == "adc" else a - b - self.flags["c"]
+            self.flags = {"z": not v & mask, "c": v > mask or v < 0, "s": bool(v >> (8 * size - 1) & 1), "o": None}
+            self.put(insn, ops[0], v & mask)
+        elif m == "not":                             # leaves the flags
+            self.put(insn, ops[0], ~self.get(insn, ops[0]) & mask)
+        elif m == "imul" and len(ops) > 1:
+            v = _signed(self.get(insn, ops[-2]), size) * _signed(self.get(insn, ops[-1]) & mask, size)
+            self.flags = {"z": None, "c": None, "s": None, "o": None}
+            self.put(insn, ops[0], v & mask)
         elif m in ("inc", "dec", "neg"):
             a = self.get(insn, ops[0])
             if m == "neg":
@@ -240,3 +256,171 @@ class Emu:
         if m == "int3":
             raise EmuError("int3")
         return nxt
+
+
+_STACK, _TEB, _TLS = 0x7FF000000000, 0x7FE000000000, 0x7FE000001000      # a Program's own memory, outside any image
+_WHOLE = ("movups", "movaps", "movupd", "movapd", "movdqu", "movdqa", "lddqu")
+_LOW = {"movss": 4, "movsd": 8, "movd": 4, "movq": 8}
+
+
+class Program(Emu):
+    """A function run to its return, its calls followed. Its stack is empty, its registers hold nothing it
+    should read, and a call of an import raises EmuError, save memset and those of QUIET, whose effect is
+    known. A vector register holds 16 bytes, each a number or None: a copy of memory nobody wrote (a
+    struct's padding) stays unknown, and only reading it as a number raises.
+
+    With `first`, the function runs as the first of the process: the image's writable memory holds what the
+    loader puts there, and every byte of it read before the run wrote it is kept in `assumed`, for the
+    caller to judge. The thread's storage is the TLS directory's template."""
+
+    WRITABLE = 0x80000000                            # IMAGE_SCN_MEM_WRITE
+    QUIET = {"EnterCriticalSection": None, "LeaveCriticalSection": None, "AcquireSRWLockExclusive": None,
+             "ReleaseSRWLockExclusive": None, "WakeAllConditionVariable": None, "_crt_atexit": 0,
+             "_register_onexit_function": 0, "_initialize_onexit_table": 0}      # -> what it returns
+
+    def __init__(self, pe, md: Optional[Decoder] = None, insns: Optional[Dict[int, Insn]] = None, first: bool = False,
+                 quiet: FrozenSet[int] = frozenset()):
+        super().__init__(pe, md)
+        self.insns = {} if insns is None else insns  # the decoded instructions, shared by the runs of one image
+        self.xmm: Dict[str, List[Optional[int]]] = {}
+        self.first, self.quiet = first, quiet        # quiet: functions that change nothing the run reads
+        self.assumed: Set[int] = set()               # rvas
+        if first:
+            block, data = _TLS + 0x100, pe.tls_template()
+            for slot in range(4):                    # the exe's block, whatever its index
+                self.give(_TLS + 8 * slot, 8, block)
+            self.mem.update((block + i, ch) for i, ch in enumerate(data))
+
+    def call(self, rva: int, limit: int = 1 << 20) -> None:
+        """Run the function at `rva` to the return that ends it."""
+        top = self.reg["rsp"] = _STACK
+        self.pc, insns = rva, self.insns
+        self.store(top, 8, 0)
+        for _ in range(limit):
+            insn = insns.get(self.pc)
+            if insn is None:
+                insn = next(self.md.disasm(self.pe.read(self.pc, 16), self.base + self.pc, 1), None)
+                if insn is None or not self.pe.is_exec(self.pc):
+                    raise EmuError(f"no code at {self.pc:#x}")
+                insns[self.pc] = insn
+            m = mnemonic(insn)
+            if m == "call":
+                to = self._target(insn)
+                if to is not None:
+                    self.reg["rsp"] -= 8
+                    self.store(self.reg["rsp"], 8, self.base + self.pc + insn.size)
+                self.pc = self.pc + insn.size if to is None else to
+                continue
+            if m == "jmp":
+                to = self._target(insn)
+                if to is not None:
+                    self.pc = to
+                    continue
+            elif m != "ret":
+                self.pc = self.step(insn, m)
+                continue
+            at = self.reg["rsp"]                     # a return, or an import jumped to that is done
+            if at == top:
+                return
+            self.pc = self.load(at, 8) - self.base
+            self.reg["rsp"] = at + 8
+        raise EmuError("too many instructions")
+
+    def _target(self, insn) -> Optional[int]:
+        """Where a call or an indirect jump goes, or None where it was an import and is done."""
+        op = insn.operands[0]
+        if op.type == X86_OP_IMM:
+            to = op.imm - self.base
+            return None if to in self.quiet else to
+        name = imports.name_of(self.pe, imports.slot_of(insn, insn.address - self.base))
+        if name is None:
+            return self.get(insn, op) - self.base
+        if name in self.QUIET:
+            if self.QUIET[name] is not None:
+                self.reg["rax"] = self.QUIET[name]
+            return None
+        if name != "memset" or self.reg["r8"] > 1 << 20:
+            raise EmuError(f"a call of the import {name}")
+        to = self.reg["rax"] = self.reg["rcx"]
+        self._keep(to, [self.reg["rdx"] & 0xFF] * self.reg["r8"])
+        return None
+
+    # -- memory --------------------------------------------------------------------------
+    def _bytes(self, addr: int, size: int) -> List[Optional[int]]:
+        """What lies at an address: what the code wrote, else the image's own bytes where they cannot
+        change, else None."""
+        got = [self.mem.get(addr + i) for i in range(size)]
+        if None in got:
+            rva = addr - self.base
+            s = self.pe.section_of(rva) if rva >= 0 else None
+            if s is not None and (self.first or not s.flags & self.WRITABLE):
+                own = self.pe.read(rva, size)
+                if s.flags & self.WRITABLE:
+                    self.assumed.update(rva + i for i, g in enumerate(got) if g is None)
+                got = [g if g is not None or i >= len(own) else own[i] for i, g in enumerate(got)]
+        return got
+
+    def _keep(self, addr: int, data: List[Optional[int]]) -> None:
+        for i, ch in enumerate(data):
+            if ch is None:
+                self.mem.pop(addr + i, None)
+                self.written.pop(addr + i, None)
+            else:
+                self.mem[addr + i] = self.written[addr + i] = ch
+
+    def load(self, addr: int, size: int) -> int:
+        got = self._bytes(addr, size)
+        if None in got:
+            raise EmuError(f"a read of memory not given: {addr:#x}")
+        return int.from_bytes(bytes(got), "little")
+
+    def _addr(self, insn, op) -> int:
+        if op.mem.segment:
+            if self.first and insn.reg_name(op.mem.segment) == "gs" and op.mem.disp == 0x58 \
+                    and not op.mem.base and not op.mem.index:      # the thread's array of TLS blocks
+                self.give(_TEB, 8, _TLS)
+                return _TEB
+            raise EmuError("a segment's memory")
+        if op.mem.base == X86_REG_RIP:
+            return insn.address + insn.size + op.mem.disp
+        return super()._addr(insn, op)
+
+    def get(self, insn, op) -> int:
+        if op.type == X86_OP_MEM:
+            return self.load(self._addr(insn, op), op.size)
+        return super().get(insn, op)
+
+    # -- vector registers ------------------------------------------------------------------
+    def _vector(self, insn, op, size: int) -> List[Optional[int]]:
+        """The low `size` bytes of an operand: memory, a vector register or a plain one."""
+        if op.type == X86_OP_MEM:
+            return self._bytes(self._addr(insn, op), size)
+        name = insn.reg_name(op.reg)
+        if name.startswith("xmm"):
+            return self.xmm.get(name, [None] * 16)[:size]
+        return list(self.get(insn, op).to_bytes(size, "little"))
+
+    def step(self, insn, m: str) -> int:
+        ops = insn.operands
+        if m in _WHOLE or m in _LOW and len(ops) == 2:
+            size = _LOW.get(m, 16)
+            v, to = self._vector(insn, ops[1], size), ops[0]
+            name = insn.reg_name(to.reg) if to.type == X86_OP_REG else None
+            if name is None:
+                self._keep(self._addr(insn, to), v)
+            elif name.startswith("xmm"):             # between registers movss and movsd keep the rest
+                part = m in ("movss", "movsd") and ops[1].type == X86_OP_REG
+                self.xmm[name] = v + (self._vector(insn, to, 16)[size:] if part else [0] * (16 - size))
+            elif None in v:
+                raise EmuError(f"{m} of bytes nobody wrote")
+            else:
+                self.put(insn, to, int.from_bytes(bytes(v), "little"))
+        elif m in ("xorps", "xorpd", "pxor") and ops[1].type == X86_OP_REG and ops[1].reg == ops[0].reg:
+            self.xmm[insn.reg_name(ops[0].reg)] = [0] * 16
+        elif m in ("and", "or") and ops[1].type == X86_OP_IMM and \
+                ops[1].imm & _mask(ops[0].size) == (0 if m == "and" else _mask(ops[0].size)):
+            self.flags = {"z": m == "and", "c": False, "s": m == "or", "o": False}
+            self.put(insn, ops[0], ops[1].imm)       # whatever it held
+        else:
+            return super().step(insn, m)
+        return self.pc + insn.size
