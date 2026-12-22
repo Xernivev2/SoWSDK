@@ -20,7 +20,11 @@ minutes more to free a test session's exe readings), and as an error otherwise.
 A mutant that names `needs` but is killed without that exe fails as well: its
 tests no longer need the exe, and the stale mark would hide a later skip.
 
-    python tools/mutation_check.py
+    python tools/mutation_check.py [--jobs N]
+
+N mutants run side by side, each in a copy of its own (default: half the processors). Those whose tests read
+an exe that is here run one at a time, beside the others: such tests may hold several GB. The report keeps the
+mutants' order. Every anchor is checked before the first run.
 
 Run it after changing a rule. The mutants live in tools/mutants/, one module
 per part of the roadmap: a new rule's mutant goes into its part's module. When a
@@ -30,13 +34,15 @@ does not match exactly once).
 
 from __future__ import annotations
 
+import argparse
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
-from typing import Dict, Optional, Set, Tuple
+from concurrent.futures import ThreadPoolExecutor
+from typing import Dict, List, Optional, Set, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -125,37 +131,70 @@ def _run(cwd, *args) -> Tuple[Optional[int], str]:
 WORD = {"killed": "killed", "survived": "SURVIVED", "not run": "not run", "error": "ERROR"}
 
 
-def main() -> int:
+def anchors(mutants, root: str = ROOT) -> List[str]:
+    """The mutants whose anchor their file does not hold exactly once."""
+    out = []
+    for label, rel, old, *_rest in mutants:
+        with open(os.path.join(root, rel), encoding="utf-8") as f:
+            n = f.read().count(old)
+        if n != 1:
+            out.append(f"{label}: its anchor is {n} times in {rel}")
+    return out
+
+
+def run_mutant(mutant, d: str, xml: str) -> Tuple[str, str]:
+    """(outcome, detail) of one mutant, in a copy of the repository made at d and removed after."""
+    _label, rel, old, new, tests, regen, _needs = mutant
+    try:
+        shutil.copytree(ROOT, d, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", ".git"))
+        _patch(os.path.join(d, rel), old, new)
+        if regen:
+            rc, out = _run(d, "-m", "sdkgen", "headers")
+            if rc != 0:                                  # failed, or stopped past the limit (None)
+                return "error", f"regenerating the headers failed ({rc}): {out.strip()[-300:]}"
+        rc, out = _run(d, "-m", "pytest", "-q", f"--junitxml={xml}", *tests)
+        c = junit_counts(xml)
+        outcome = classify(rc, c)
+        detail = (f"{c['failures'] + c['errors']} failed, {c['passed']} passed, "
+                  f"{c['skipped']} skipped") + (f" ({out}, its report counts)" if rc is None else "")
+        if outcome == "error":
+            detail += f" (pytest exit {rc}): {out.strip()[-300:]}"
+        return outcome, detail
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def run_all(mutants, available: Set[str], jobs: int, run=run_mutant):
+    """Yield (outcome, detail) of each mutant in order, `jobs` at a time; those that read an exe that is here
+    one at a time, beside the others."""
+    with tempfile.TemporaryDirectory(prefix="sowsdk_mut_", ignore_cleanup_errors=True) as tmp, \
+            ThreadPoolExecutor(1) as alone, ThreadPoolExecutor(max(1, jobs)) as beside:
+        runs = [(alone if m[6] in available else beside).submit(
+            run, m, os.path.join(tmp, f"m{i}"), os.path.join(tmp, f"m{i}.xml")) for i, m in enumerate(mutants)]
+        for r in runs:
+            yield r.result()
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="break each rule once; its tests must fail")
+    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) // 2), help="mutants run side by side")
+    jobs = ap.parse_args(argv).jobs
+    stale = anchors(MUTANTS)
+    if stale:
+        print("\n".join(stale))
+        return 1
     needed = sorted({m[6] for m in MUTANTS if m[6]})
     available = {b for b in needed if find_exe(b)[0] is not None}
     print("exe here: " + (", ".join(sorted(available)) or "none")
           + (f" (mutants need: {', '.join(needed)})" if needed else ""))
     tally: Dict[str, int] = {}
     failing = 0
-    with tempfile.TemporaryDirectory(prefix="sowsdk_mut_") as tmp:
-        for i, (label, rel, old, new, tests, regen, needs) in enumerate(MUTANTS):
-            d = os.path.join(tmp, f"m{i}")
-            shutil.copytree(ROOT, d, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", ".git"))
-            _patch(os.path.join(d, rel), old, new)
-            outcome, detail = "error", ""
-            if regen:
-                rc, out = _run(d, "-m", "sdkgen", "headers")
-                if rc != 0:                              # failed, or stopped past the limit (None)
-                    detail = f"regenerating the headers failed ({rc}): {out.strip()[-300:]}"
-            if not detail:
-                xml = os.path.join(tmp, f"m{i}.xml")
-                rc, out = _run(d, "-m", "pytest", "-q", f"--junitxml={xml}", *tests)
-                c = junit_counts(xml)
-                outcome = classify(rc, c)
-                detail = (f"{c['failures'] + c['errors']} failed, {c['passed']} passed, "
-                          f"{c['skipped']} skipped") + (f" ({out}, its report counts)" if rc is None else "")
-                if outcome == "error":
-                    detail += f" (pytest exit {rc}): {out.strip()[-300:]}"
-            ok, why = judge(outcome, needs, available)
-            tally[outcome] = tally.get(outcome, 0) + 1
-            failing += not ok
-            note = f" [{why}]" if ok and why else ("" if ok else f"  <- FAIL: {why}")
-            print(f"{WORD[outcome]:8} {label}: {detail}{note}")
+    for m, (outcome, detail) in zip(MUTANTS, run_all(MUTANTS, available, jobs)):
+        ok, why = judge(outcome, m[6], available)
+        tally[outcome] = tally.get(outcome, 0) + 1
+        failing += not ok
+        note = f" [{why}]" if ok and why else ("" if ok else f"  <- FAIL: {why}")
+        print(f"{WORD[outcome]:8} {m[0]}: {detail}{note}", flush=True)
     print(f"{len(MUTANTS)} mutants: " + ", ".join(f"{tally.get(k, 0)} {k}" for k in WORD)
           + f"; {failing} failing")
     return 1 if failing else 0

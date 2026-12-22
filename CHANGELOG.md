@@ -239,6 +239,8 @@ byte for byte what `sdkgen` produces, the version string aside.
 
 Headers:
 
+- Item 0.1: `tools/mutation_check.py --jobs N` runs N mutants side by side (default: half the processors),
+  those that read a game exe one at a time; CI runs 4 at once. 4 new mutants.
 - Signatures read their implementations' own code (closing roadmap 1.5's limits on them).
   SetDepthOfFieldToDefaults, DebugEnter and DebugExit return `void`, proven: every implementation
   writes no return register. 16 signatures are proven whole (was 13). SetSpawnArea and

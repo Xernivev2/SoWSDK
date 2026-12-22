@@ -7,6 +7,8 @@ tools/mutation_check.py tells a killed mutant from one whose tests skipped.
 
 import importlib.util
 import os
+import shutil
+import threading
 
 import pytest
 
@@ -144,6 +146,58 @@ def test_mutation_every_anchor_matches_once():
             text = f.read()
         assert text.count(old) == 1, f"{label}: its text occurs {text.count(old)} times in {rel}"
         assert old != new, f"{label}: the replacement changes nothing"
+
+
+def test_mutation_a_stale_anchor_is_named_before_any_run(tmp_path):
+    """An anchor its file holds twice, or not at all, is refused with its mutant's name."""
+    (tmp_path / "a.py").write_text("x = 1\ny = 1\n", encoding="utf-8")
+    rows = [(n, "a.py", old, "z", [], False, None) for n, old in (("one", "x = 1"), ("two", " = 1"), ("none", "q"))]
+    assert mutation.anchors(rows, str(tmp_path)) == ["two: its anchor is 2 times in a.py", "none: its anchor is 0 times in a.py"]
+
+
+def test_mutation_runs_side_by_side_in_order_and_exe_mutants_alone():
+    """Two mutants that wait for each other both end (they run at once), the results keep the mutants' order
+    though the first ends last, and no two that read an exe that is here ever run together."""
+    meet, last, busy, seen = threading.Barrier(2, timeout=5), threading.Event(), [], []
+
+    def run(m, _d, _xml):
+        if m[6]:
+            busy.append(m[0])
+            seen.append(len(busy))
+            last.wait(0.05)
+            busy.remove(m[0])
+        elif m[0] in ("a", "b"):
+            meet.wait()
+            if m[0] == "a":
+                assert last.wait(5)
+        else:
+            last.set()
+        return "killed", m[0]
+    rows = [(n, "", "", "", [], False, need) for n, need in
+            (("a", None), ("x", "steam-1.21"), ("b", None), ("y", "steam-1.21"), ("c", None), ("z", "steam-1.21"))]
+    assert [d for _o, d in mutation.run_all(rows, {"steam-1.21"}, 4, run)] == ["a", "x", "b", "y", "c", "z"]
+    assert seen == [1, 1, 1]
+
+
+def test_mutation_breaks_a_copy_and_removes_it(tmp_path, monkeypatch):
+    """One mutant end to end on a small repository: its test fails on the copy, the repository's own file
+    stays as it was, and the copy is gone afterwards; a mutant nothing guards survives."""
+    root = tmp_path / "repo"
+    root.mkdir()
+    shutil.copy(os.path.join(ROOT, "pytest.ini"), root)
+    (root / "rule.py").write_text("LIMIT = 5\nOTHER = 1\n", encoding="utf-8")
+    (root / "test_rule.py").write_text("import rule\ndef test_rule():\n    assert rule.LIMIT == 5\n", encoding="utf-8")
+    monkeypatch.setattr(mutation, "ROOT", str(root))
+
+    def run(old, new):
+        d = tmp_path / "copy"
+        got = mutation.run_mutant(("m", "rule.py", old, new, ["test_rule.py", "-p", "no:cacheprovider"], False, None),
+                                  str(d), str(tmp_path / "m.xml"))
+        assert not d.exists()
+        return got
+    assert run("LIMIT = 5", "LIMIT = 6") == ("killed", "1 failed, 0 passed, 0 skipped")
+    assert run("OTHER = 1", "OTHER = 2") == ("survived", "0 failed, 1 passed, 0 skipped")
+    assert (root / "rule.py").read_text(encoding="utf-8") == "LIMIT = 5\nOTHER = 1\n"
 
 
 def test_mutation_every_needs_names_a_known_build():
