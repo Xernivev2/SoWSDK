@@ -29,6 +29,8 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Fields named by the database (item 3.15, step 2) | 118 members of the classes and 124 fields of the views, each filled by one setting of the game's database and by nothing else but constants on both builds, with the setting's own name and type (`CombatProjectile::m_fMaxTurnSpeed`, `m_pRangedWeaponData`; `CCharacter::m_ePlaybackMethod`, an `ERagdollSequencePlaybackMethod`); 207 more say which setting fills them and keep their offset's name, for it fills another field of the object too |
 | The game's database (item 3.15, steps 1 and 2) | the 3,137 types of record the exe declares (`HUDWidget`, `BossInfo`, `QuestAlert`), with their 25,061 settings: the name, the type, the default, and for 11,325 of them the type of record they lead to, in `data/<build>/schemas.json`; and the game's 400 enums with their 3,793 values (`EActions::Jump`), in `include/sow/enums.hpp`; read by running the exe's static initializers on an emulator; and beside each setting the functions that return it, 10,603 on each build for 10,602 of the settings, found by running each on records made up |
 | The game's records as C++ (item 3.15, steps 3 and 4) | a struct for each of the 3,137 types in `include/sow/db/`, with a `Get` and a `Set` for every setting by its own name, 41,029 functions in all: a mod finds a loaded record by its name and type and reads or changes it (`sow::db::Find<sow::db::Inventory_RangedWeaponData>(name)`, then `SetMaxTurnSpeed(180.0f)`); held to the game's own code by running its getters and these structs on the same made-up records; 450 of the types are not in the game's own database but in those of the engine's animation blending, effects and tools, which the headers do not reach yet: finding a record of one does not compile; BUILT, NOT RUN in the game |
+| What class an object is (item 4.2) | `sow::Cast<sow::NPC>(object)`, by the object's class record and its parents, as the game's own casts ask; for the 7 classes whose C++ base is not their record's parent, by that base. All 374 classes of BaseClass's line asked of an object of each of the 443, in a program whose records are laid out as the exe's: every answer is the headers' own line of bases |
+| An example mod (item 4.2) | [examples/first_mod](examples/first_mod/README.md): a DLL that reads the build, the database, the player's position and health, and sets one setting if asked to; built by CMake and run by the tests in a program that stands in for each build of the game; BUILT, NOT RUN in the game |
 | Pointers to records (item 3.15, step 3) | 409 members of the classes and views declared as pointers to the struct of the record they lead to (`CombatProjectile::m_pRangedWeaponData`, a `db::Inventory_RangedWeaponData*`), 388 of them to 168 types and 21 to a `db::Record` of a type not known, `BaseClass::m_pUnk0050`, the record every object is made from, among them |
 | Non-virtual methods named (item 1.7) | 744, each the one function a Lua method's handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters (return type unproven: nothing uses the result, and at 452 none of the function's call sites in the exe reads it), 7 unproven (5 a Lua integer passed one byte wide); each class's header declares its 737 as members that call the running build's address (item 2.4) and lists the 7 unproven, with the proving Lua method and the Steam and GOG addresses |
 | Free functions named (item 3.10, step 1) | 23, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack (`System::GetPlayer`, `Math::GetRandomInt`): 7 signatures proven whole, 8 with proven parameters (return type unproven), 8 unproven; the 15 not unproven declared in `include/sow/script/<Class>.hpp` as calls through the running build's address; 47 more static functions call theirs on an object a global leads to and 8 are shaped as methods, named once item 3.4 names their classes |
@@ -87,8 +89,11 @@ bool StartSdk(const void* gameModule) {
     return sow::Init(gameModule);            // false on an unknown build: every address stays null
 }
 
-float HealthOfVisibleBoss(void* engineObject) {
-    auto* npc = static_cast<sow::NPC*>(engineObject);
+float HealthOfVisibleBoss(sow::BaseClass* engineObject) {
+    auto* npc = sow::Cast<sow::NPC>(engineObject);
+    if (npc == nullptr) {
+        return 0.0f;                         // an object of another class
+    }
     auto* combat = npc->m_pCombat;           // CCharacter +0x26A8: health, death, buffs
     bool visible = npc->GetVisible();        // slot 0x19, CCharacter's: signature proven, no warning
     bool boss = npc->HasScriptTag("Boss");   // GameBase's, non-virtual: called by its address
@@ -104,7 +109,11 @@ sow::BaseClass* ThePlayer() {
 }
 ```
 
+- [examples/first_mod](examples/first_mod/README.md) is a whole mod to start from: a DLL that says which build it runs in,
+  what the database holds and where the player is, and changes the player's speed if asked to.
 - Classes cannot be constructed or copied: they mirror engine objects.
+- `sow::Cast<sow::NPC>(object)` is the object as an `NPC*`, or null where it is none: it asks what the game's own casts
+  ask, the object's class record and its parents (`sow/cast.hpp`; `sow::IsA<T>`, `sow::ClassName`). A `static_cast` asks nothing.
 - A pointer to an object of a declared class has that class's type (`CCharacter* m_pMount`). One to an object of
   a class no header declares yet points to a view of it (`CCharacter::CombatView`): the fields the game's code
   uses, at their offsets, and nothing else, so it has no size and is used through the pointer only. A view
@@ -164,9 +173,9 @@ sow::BaseClass* ThePlayer() {
   }
   ```
 
-  A `Set` changes the loaded record, never the game's files, and returns false where the record has no such setting; a text, a
-  vector or a curve it is given is copied, and the copy never freed, so set one when it changes and not each frame. A
-  `Get` then returns the setting's default, as the game's own getters do. `db::Record::As<T>()` asks a record's type.
+  A `Set` changes the loaded record, never the game's files. Where the record has no such setting it returns false, and a
+  `Get` the setting's default, as the game's own getters do. A text, a vector or a curve that is set is copied, and the copy
+  never freed, so set one when it changes and not each frame. `db::Record::As<T>()` asks a record's type.
 - Each class declares again the slots it is proven to override (with `override`, so a declaration
   can never add a slot), and lists in a comment the slots no table decides. Slot 0 is the
   destructor. It is protected: the engine makes and destroys its objects, so `delete` on one does
@@ -221,11 +230,11 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,068 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** 1,953 deliberate bugs, at least one per rule; the tests must catch all of them. A mutant whose tests all skip counts as not run, never as caught.
+- **Mutation check.** 1,972 deliberate bugs, at least one per rule; the tests must catch all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check, shared out between four jobs, must hold. The 151 tests that read a game exe skip
+  tests must pass, and the mutation check, shared out between four jobs, must hold. The 157 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout
@@ -237,13 +246,14 @@ sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, h
                callsites, census, methods, arguments, derive, destructor, signatures, slotparams,
                slotcalls, slotproof, slotaccess, imports, insns, registers, functions, retpaths,
                storepaths, writepaths, propnames, pointees, fills, fields, pointed, startup, schemas,
-               getters, setnames, diagnostics, registration, addresses, facts, emit_cpp, emit_ids, emit_named, emit_enums,
-               cppcheck, catalog
+               getters, setnames, database, recordtypes, diagnostics, registration, addresses, facts,
+               emit_cpp, emit_ids, emit_named, emit_enums, emit_db, emit_cast, cppcheck, catalog
 facts/         hand-named members and slot names with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, fields.json, pointers.json,
-               schemas.json, addresses.json, report.md, derived.md (every address is here)
-include/sow/   generated headers: core.hpp, sow.hpp, ids.hpp, address.hpp, enums.hpp, named_classes.hpp,
-               classes/<Class>.hpp, script/<Class>.hpp
+               schemas.json, database.json, addresses.json, report.md, derived.md (every address is here)
+include/sow/   generated headers: core.hpp, sow.hpp, ids.hpp, address.hpp, enums.hpp, named_classes.hpp, cast.hpp,
+               classes/<Class>.hpp, views/<View>.hpp, script/<Class>.hpp, db/<Group>.hpp
+examples/      first_mod: a mod to start from
 tests/         readers pinned to measured values, plus controls that must fail
 tools/         mutation_check.py (its mutants in mutants/, one module per roadmap part), check_skips.py
 docs/          lua-internals.md: the engine's Lua taken apart, with both builds' addresses

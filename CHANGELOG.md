@@ -299,6 +299,11 @@ virtual function is a breaking change.
   were `void*` or had a view of it (145 such views are gone), and `MessageBox`, a value of an enum, is `MessageBox_` (it is a macro
   of `<windows.h>`). FIXED: two functions on each build listed as getters are none (they answer yes or no): 10,603.
   164 new mutants: 1,953 in all.
+- Item 4.2: a mod to start from, `examples/first_mod`: a DLL that logs the build, what the game's database holds and the player's
+  position and health, and sets the player's speed if asked to, with a guide. The tests build it with CMake and run it in a
+  program that stands in for each build of the game; not yet run in the game itself. New in the SDK: `sow::Cast<sow::NPC>(object)`,
+  `sow::IsA<T>` and `sow::ClassName` (`include/sow/cast.hpp`) ask what class an object is, as the game's own casts do.
+  19 new mutants: 1,972 in all.
 
 ## 0.2.0 (2026-12-18)
 

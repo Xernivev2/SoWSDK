@@ -400,7 +400,10 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   it); one handed to the game's search for a setting (`lookup` in `arguments.json`) is a `db::Record*`. 411. CONTROLS: at 78 both
   show a type and agree; no such object is used past 0x28 bytes.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
-  against one record: that record is `self`'s class.
+  against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
+  where it is not the record's parent (7 classes), so that what it returns is what the headers declare.
+- The example mod is tested without the game: `tests/stand_in_game.cpp` takes a known build's PE header and has a made-up
+  database, function and object at that build's addresses. What a mod does in the game is still the user's to confirm.
 - Class identity (`sdkgen/census.py`, measured 2026-12-16): a table some code stores at `[x + 0]`
   right after a `lea` of it (within 8 instructions of straight code) is a class's; RTTI names few
   (none of the ClassDef classes). Method ownership (`sdkgen/methods.py`, measured 2026-12-17): a

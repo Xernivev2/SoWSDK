@@ -31,7 +31,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,669 / 2,669 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums, 415 / 415 pointers to records |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 987 passing (130 read the Steam exe and 27 the GOG exe, so CI skips them); 1,953 / 1,953 mutants killed |
+| Tests | 997 passing (130 read the Steam exe and 27 the GOG exe, so CI skips them); 1,972 / 1,972 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -1311,10 +1311,24 @@ default, and for a link the type of record it leads to.
 The SDK does not load mods. Decide with the user which loader(s) to document, then write an
 integration guide: how a DLL gets in, which thread it starts on, and when the world exists.
 
-### 4.2 Example mod (TODO)
+### 4.2 Example mod (BUILT 2026-12-22; to be run in the game by the user)
 
-A minimal DLL (CMake and a Visual Studio project) that reads a character's position and health
-through the SDK. Built in CI; run in the game by the user (IN-GAME CONFIRMED on Steam and GOG).
+A minimal DLL that reads a character's position and health through the SDK. Built in CI; run in the game by the user
+(IN-GAME CONFIRMED on Steam and GOG).
+
+- `examples/first_mod`: one source file, a `CMakeLists.txt` (Visual Studio opens the folder as it is) and a guide. A thread
+  logs the build, what the database holds, the player's movement records, and the player's position and health; where a file
+  says a number, it sets the player's `BaseSpeedMultiplier`.
+- CHECKED without the game: `tests/stand_in_game.cpp` is a program whose PE header says it is a known build, with a database
+  made up byte by byte at the real global's address, a function at `System::GetPlayer`'s and an object with a class record. The
+  mod, built by CMake, is loaded into it, for Steam and for GOG: it waits for the database and for the player, says what lies
+  there, sets the one number and changes nothing else; it leaves an object that is no player alone, and does nothing in a
+  program that is no known build.
+- It needed one thing the SDK did not have: to ask what an object is. `sow::Cast<T>`, `IsA<T>`, `ClassName`
+  (`sdkgen/emit_cast.py`, `include/sow/cast.hpp`) walk the object's class record as the game's own casts do, but go from the 7
+  classes whose C++ base is not their record's parent to that base: the records alone would call a `CinematicFireStream`, whose
+  C++ base is another, a `CinematicObject`. Every class of BaseClass's line is asked of an object of every class.
+- 19 new mutants. **Left:** the user's log from the game, on each build.
 
 ### 4.3 Class reference site (TODO)
 

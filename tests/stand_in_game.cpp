@@ -1,0 +1,132 @@
+// SPDX-License-Identifier: MIT
+// A program a mod takes for the game (tests/test_example.py): its PE header says it is a build the SDK knows, and what a mod
+// reads of the game lies where that build has it. It holds nothing of the game: the database is made up by
+// tests/made_records.py, the player here.
+//
+//   stand_in_game <mod.dll> <its log> <TimeDateStamp> <SizeOfImage> <RVA of the database's global> <RVA of System::GetPlayer>
+//                 <RVA of CPlayerObj's record> <RVA of GameBase's> <a made-up database> <where it lies> <where to write it after>
+//
+// All numbers are hexadecimal. It loads the mod first and gives it what the game would later have, one thing at a time,
+// waiting each time for what the mod says of the last. 0 where it said all of it.
+
+#include <windows.h>
+
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <iterator>
+#include <string>
+
+static unsigned char g_aImage[0x7400000];         // the program reaches as far as the largest build does
+
+static unsigned char* g_pBase = nullptr;
+
+template <class T>
+static void Put(unsigned char* p, T Value) { std::memcpy(p, &Value, sizeof(T)); }
+
+// The place at an RVA, checked to lie in what nothing else of this program uses.
+static unsigned char* At(const char* pRva) {
+    unsigned char* p = g_pBase + std::strtoull(pRva, nullptr, 16);
+    if (p < g_aImage || p + 0x40 > g_aImage + sizeof(g_aImage)) {
+        std::printf("%s lies outside the made-up image\n", pRva);
+        std::exit(2);
+    }
+    return p;
+}
+
+static std::string Read(const char* pFile, std::ios::openmode nHow = std::ios::in) {
+    std::ifstream File(pFile, nHow);
+    return std::string(std::istreambuf_iterator<char>(File), {});
+}
+
+// Waits until the mod's log holds a line, and says whether it held it already.
+static bool Said(const char* pLog, const char* pLine) {
+    for (int i = 0; i < 600; ++i, Sleep(50)) {
+        if (Read(pLog).find(pLine) != std::string::npos) {
+            return i == 0;
+        }
+    }
+    std::printf("the mod never said \"%s\"\n%s", pLine, Read(pLog).c_str());
+    std::exit(3);
+}
+
+int main(int nArgs, char** a) {
+    if (nArgs != 12) {
+        return 1;
+    }
+    const char* const pLog = a[2];
+    g_pBase = reinterpret_cast<unsigned char*>(GetModuleHandleW(nullptr));
+    auto* pHeader = reinterpret_cast<IMAGE_NT_HEADERS64*>(g_pBase + reinterpret_cast<IMAGE_DOS_HEADER*>(g_pBase)->e_lfanew);
+    DWORD nOld = 0;
+    VirtualProtect(pHeader, sizeof(*pHeader), PAGE_READWRITE, &nOld);
+    pHeader->FileHeader.TimeDateStamp = std::strtoul(a[3], nullptr, 16);
+    pHeader->OptionalHeader.SizeOfImage = std::strtoul(a[4], nullptr, 16);
+    if (std::strcmp(a[5], "0") == 0) {            // no build the SDK knows
+        LoadLibraryA(a[1]);
+        Said(pLog, "does not know");
+        return 0;
+    }
+
+    // what System::GetPlayer is: mov rax, [s_pPlayer]; ret
+    static unsigned char* s_pPlayer = nullptr;
+    unsigned char* pCode = At(a[6]);
+    VirtualProtect(pCode, 16, PAGE_EXECUTE_READWRITE, &nOld);
+    Put<std::uint16_t>(pCode, 0xA148);
+    Put(pCode + 2, &s_pPlayer);
+    pCode[10] = 0xC3;
+
+    // the records of two classes, and an object of each: +0x78 leads to its class info, which leads to the record
+    static unsigned char s_aPlayer[0x4000], s_aOther[0x4000], s_aCombat[0x1000];
+    static unsigned char* s_apInfo[2] = {At(a[7]), At(a[8])};
+    Put(s_apInfo[0], "CPlayerObj");
+    Put(s_apInfo[0] + 8, s_apInfo[1]);
+    Put(s_apInfo[1], "GameBase");
+    Put(s_aPlayer + 0x78, &s_apInfo[0]);
+    Put(s_aOther + 0x78, &s_apInfo[1]);
+    const float afPos[3] = {10.5f, 20.25f, -3.0f};
+    std::memcpy(s_aPlayer + 0xAC, afPos, sizeof(afPos));
+    Put(s_aPlayer + 0x26A8, &s_aCombat[0]);
+    Put(s_aCombat + 0x428, 1000.0f);
+    Put(s_aCombat + 0x42C, 812.5f);
+
+    const std::string sMade = Read(a[9], std::ios::binary);
+    auto* pWanted = reinterpret_cast<void*>(static_cast<std::uintptr_t>(std::strtoull(a[10], nullptr, 16)));
+    auto* pMade = static_cast<char*>(VirtualAlloc(pWanted, sMade.size(), MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE));
+    if (pMade != pWanted) {
+        return 4;
+    }
+
+    if (LoadLibraryA(a[1]) == nullptr) {
+        std::printf("the mod does not load: %lu\n", GetLastError());
+        return 5;
+    }
+    Said(pLog, "build: ");
+    Sleep(1500);                                  // the mod asks once a second: it must find nothing, twice
+    static char s_aEmpty[0x100] = {};             // a database that is there, with nothing in it yet
+    Put(At(a[5]), &s_aEmpty[0]);
+    Sleep(1500);
+    if (Read(pLog).find("database: ") != std::string::npos) {
+        return 6;
+    }
+    std::memcpy(pMade, sMade.data(), sMade.size());
+    Put(At(a[5]), pMade);
+    if (Said(pLog, "player movement ")) {
+        return 7;
+    }
+    Sleep(1500);
+    if (Read(pLog).find("player at ") != std::string::npos || Read(pLog).find("no player") != std::string::npos) {
+        return 8;
+    }
+    s_pPlayer = s_aOther;
+    Said(pLog, "no player now, but GameBase");
+    s_pPlayer = nullptr;
+    Said(pLog, "no player now, but nothing");
+    s_pPlayer = s_aPlayer;
+    Said(pLog, "player at ");
+    Put(s_aPlayer + 0x26A8, nullptr);             // a player with no combat state
+    Said(pLog, "-3\n");
+    std::ofstream(a[11], std::ios::binary).write(pMade, static_cast<std::streamsize>(sMade.size()));
+    return 0;
+}

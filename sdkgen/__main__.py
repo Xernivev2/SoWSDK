@@ -23,7 +23,7 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, database, derive, diagnostics, emit_db, emit_enums, emit_ids, emit_named, fields, fills, inheritance, \
+from . import __version__, addresses, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, fields, fills, inheritance, \
     pointed, pointees, propnames, recordtypes, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
@@ -545,6 +545,8 @@ def cmd_headers(args) -> int:
     _w(os.path.join(INCLUDE, "sow", "named_classes.hpp"),
        emit_named.named_hpp(cats, args.primary, BANNER.format(ver=__version__)))
     stats["named_classes"] = len(emit_named.named(cats, "classes")) + len(emit_named.named(cats, "singletons"))
+    # roadmap 4.2: what class an object of the running game is
+    _w(os.path.join(INCLUDE, "sow", "cast.hpp"), emit_cast.cast_hpp(classes, BANNER.format(ver=__version__)))
     # roadmap 3.15: the enums the database's settings hold values of
     _w(os.path.join(INCLUDE, "sow", "enums.hpp"),
        emit_enums.enums_hpp(cats, args.primary, BANNER.format(ver=__version__)))

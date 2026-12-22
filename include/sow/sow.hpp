@@ -450,6 +450,7 @@
 #include "sow/classes/WorldUIStore.hpp"
 #include "sow/classes/WorldUIZoneMap.hpp"
 #include "sow/classes/WorldUIZoneMapFortPoint.hpp"
+#include "sow/cast.hpp"             // what class an object is (roadmap 4.2)
 #include "sow/script/CombatManager.hpp"
 #include "sow/script/DifficultyMgr.hpp"
 #include "sow/script/Engine.hpp"
