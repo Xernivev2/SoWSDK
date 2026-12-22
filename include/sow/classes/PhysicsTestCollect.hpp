@@ -30,7 +30,7 @@ public:
 
     uint8 _pad_0120[0x8];
     uint8 m_bEnabled;                            // +0x128  derived
-    //     Property Enabled: its class's reader 0x1a52f38 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
+    //     Lua PhysicsTestCollect:GetEnabled: calls slot 0x24 and does nothing else; its implementation 0x1a52e3c returns this field. Property Enabled: its class's reader 0x1a52f38 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
     uint8 _pad_0129[0x3];
     float m_fRadius;                             // +0x12C  derived
     //     Property Radius: its class's reader 0x1a52f38 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).

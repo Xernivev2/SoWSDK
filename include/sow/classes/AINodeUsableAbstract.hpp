@@ -29,7 +29,7 @@ public:
     SOW_UNNAMED_SLOT virtual void* Unk_046();  // slot 0x46, 7 implementations; returns void*: an implementation returns the address of a place in its object
     SOW_UNNAMED_SLOT virtual void* Unk_047();  // slot 0x47, 4 implementations; returns void*: an implementation returns the address of a place in its object
     SOW_UNKNOWN_SLOT virtual void Unk_048();  // slot 0x48, 2 implementations; parameters not known
-    SOW_UNNAMED_SLOT virtual void* Unk_049();  // slot 0x49, 10 implementations; returns void*: an implementation returns the address of a place in its object
+    SOW_UNNAMED_SLOT virtual void* Unk_049();  // slot 0x49, 10 implementations; returns void*: an implementation returns the address of a place in the image or its object
     SOW_UNKNOWN_SLOT virtual void Unk_04A();  // slot 0x4A, 6 implementations; takes at least rdx (void*); returns void: 4 of 6 implementations return nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_04B();  // slot 0x4B, 6 implementations; takes at least rdx (void*); returns void: 4 of 6 implementations return nothing, none a value
     SOW_UNNAMED_RESULT virtual void Unk_04C();  // slot 0x4C, 3 implementations

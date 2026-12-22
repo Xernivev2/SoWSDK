@@ -18,6 +18,7 @@ H = bytes.fromhex
                                                                    0x1380, 0x13C0)
 DIRTY, FLOAT, STRING, MEET = 0x1400, 0x1440, 0x1480, 0x14C0
 LEAF, LEAFW, KEEPS, KEEPW = 0x1500, 0x1540, 0x1580, 0x15C0
+BIT, SUM, THROUGH, PASSED, NEAR, GIVEN = 0x1600, 0x1640, 0x1680, 0x16C0, 0x1700, 0x1740
 
 
 def rel(op, at, target, n=4):
@@ -53,6 +54,16 @@ FUNCS = {
     STRING: H("488d7910" "31c0" "b904000000" "f348ab" "c3"),
     # test r8, r8; je l; mov eax, edx; jmp m; l: xor eax, eax; jmp m; m: mov [rcx+0x30], eax; ret
     MEET: H("4d85c0" "7404" "89d0" "eb04" "31c0" "eb00" "894130" "c3"),
+    # and dword [rcx+0x30], ~8; neg dl; sbb eax, eax; and eax, 8; or [rcx+0x30], eax; ret: one bit of
+    # a flags word (GameBase::SetGore)
+    BIT: H("836130f7" "f6da" "1bc0" "83e008" "094130" "c3"),
+    SUM: H("015130" "c3"),                                             # add [rcx+0x30], edx
+    # mov eax, [rcx+0x30]; and eax, ~8; or eax, edx; mov [rcx+0x30], eax: the same through a register
+    THROUGH: H("8b4130" "83e0f7" "09d0" "894130" "c3"),
+    # add edx, [rcx+0x70]; add rcx, 0x40; jmp ONE: what +0x70 held, stored back there by the callee
+    PASSED: H("035170" "4883c140") + rel(H("e9"), PASSED + 7, ONE),
+    NEAR: H("034134" "01d0" "894130" "c3"),                            # add eax, [rcx+0x34]; add eax, edx; mov [rcx+0x30], eax
+    GIVEN: H("4883c140") + rel(H("e9"), GIVEN + 4, SUM),               # add rcx, 0x40; jmp SUM
     LEAF: H("c3"),                                                     # ret: leaves every register
     LEAFW: H("4531d2" "c3"),                                           # xor r10d, r10d; ret
     # mov r10, rcx; call LEAF; mov [r10+0x30], edx; ret: this kept in r10 across a call that leaves it
@@ -121,6 +132,14 @@ def test_the_hand_assembled_code():
                               "xor eax, eax", f"jmp {BASE + MEET + 13:#x}", "mov dword ptr [rcx + 0x30], eax", "ret"]
     assert text(KEEPS, 13) == ["mov r10, rcx", f"call {BASE + LEAF:#x}", "mov dword ptr [r10 + 0x30], edx", "ret"]
     assert text(LEAFW, 4) == ["xor r10d, r10d", "ret"]
+    assert text(BIT, 15) == ["and dword ptr [rcx + 0x30], 0xfffffff7", "neg dl", "sbb eax, eax", "and eax, 8",
+                             "or dword ptr [rcx + 0x30], eax", "ret"]
+    assert text(SUM, 4) == ["add dword ptr [rcx + 0x30], edx", "ret"]
+    assert text(THROUGH, 12) == ["mov eax, dword ptr [rcx + 0x30]", "and eax, 0xfffffff7", "or eax, edx",
+                                 "mov dword ptr [rcx + 0x30], eax", "ret"]
+    assert text(PASSED, 12) == ["add edx, dword ptr [rcx + 0x70]", "add rcx, 0x40", f"jmp {BASE + ONE:#x}"]
+    assert text(NEAR, 9) == ["add eax, dword ptr [rcx + 0x34]", "add eax, edx", "mov dword ptr [rcx + 0x30], eax", "ret"]
+    assert text(GIVEN, 9) == ["add rcx, 0x40", f"jmp {BASE + SUM:#x}"]
 
 
 def test_what_a_method_writes_of_its_this():
@@ -168,4 +187,11 @@ def test_the_one_field_a_setter_writes():
     assert [one_field(wp.writes(f), "rdx") for f in (ONE, DERIVED, FLAG, CALLRES, CALLEE)] == \
         [(0x30, "i32"), (0x30, "i32"), (0x30, "i8"), (0x30, "i32"), (0x70, "i32")]
     assert [one_field(wp.writes(f), "rdx") for f in (CONST, TWO, MEMBER, BRANCH, ZERO, UNKNOWN, DIRTY)] == [None] * 7
+    # one bit of a word, or a sum, is not the field's value; what another field held is (NEAR)
+    assert [one_field(wp.writes(f), "rdx") for f in (BIT, SUM, THROUGH, PASSED, GIVEN)] == [None] * 5
+    assert one_field(wp.writes(NEAR), "rdx") == (0x30, "i32")
+    assert wp.writes(BIT) == [((0x30,), "i32", frozenset({"old"})), ((0x30,), "i32", frozenset({"old", "rdx"}))]
+    assert wp.writes(THROUGH) == [((0x30,), "i32", frozenset({"old", "rdx"}))]
+    assert wp.writes(PASSED) == wp.writes(GIVEN) == [((0x70,), "i32", frozenset({"old", "rdx"}))]
+    assert wp.writes(NEAR) == [((0x30,), "i32", frozenset({"rdx"}))]
     assert one_field(wp.writes(ONE), "r8") is None and one_field(wp.writes(FLOAT), "xmm1") == (0x30, "f32")

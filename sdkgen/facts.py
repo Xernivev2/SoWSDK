@@ -152,10 +152,28 @@ def add_method_reach(index: Dict[str, Dict], functions: Optional[List[Dict]]) ->
     return index
 
 
+def add_slot_reach(index: Dict[str, Dict], accessors: Optional[List[Dict]]) -> Dict[str, Dict]:
+    """A binding that only calls a slot reaches, on an object of each class whose table holds one of
+    that slot's implementations, what the implementation returns or stores there (roadmap 3.6:
+    sdkgen/slotaccess.py, `slot_accessors` in arguments.json): `through`, {class: offsets}. Changes
+    `index` and returns it."""
+    for a in accessors or []:
+        e = index.get(a["binding"].replace(":", "."))
+        if e is None:
+            continue
+        through = e.setdefault("through", {})
+        for i in a["implementations"]:
+            reach = {int(p["offsets"][0], 16) for p in [i.get("path"), i.get("written")] + (i.get("stored") or []) if p}
+            for c in i["classes"]:
+                through[c] = through.get(c, set()) | reach
+    return index
+
+
 def _check_proofs(m: Dict, cls: str, off: int, size: int, layout: Layout,
                   bindings: Optional[Dict[str, Dict]]) -> List[str]:
     """Each `lua:Class.Member` proof must be a binding whose self is `cls` (or a
-    subclass) and which touches a byte of the member; each `prop:Class.Property` a
+    subclass) and which touches a byte of the member, itself or, where it only calls
+    a slot, through the implementation a class with that member holds; each `prop:Class.Property` a
     field its class's reader fills with that property (sdkgen/propnames.py, in the
     index as `prop:Class.Property`: propnames.proof_index), in `cls` or a subclass,
     at a byte of the member. Checked, never trusted."""
@@ -174,6 +192,9 @@ def _check_proofs(m: Dict, cls: str, off: int, size: int, layout: Layout,
             errs.append(f"proof {p!r}: no such {'Lua binding' if lua else 'property a reader fills'}")
             continue
         s = b["self_class"]
+        if any(c in layout.classes and cls in layout.chain(c) and any(off <= o < off + size for o in offs)
+               for c, offs in (b.get("through") or {}).items()):
+            continue                                     # the slot's implementation in a class that has the member
         if not s or s not in layout.classes or cls not in layout.chain(s):
             errs.append(f"proof {p!r}: its self is {s or 'not an object'}, not {cls} or a subclass")
             continue

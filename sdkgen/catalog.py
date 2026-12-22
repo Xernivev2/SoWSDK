@@ -470,7 +470,8 @@ def compare(a: Dict, b: Dict) -> Dict:
             out["arguments"] = ra
             out["agree"] = out["agree"] and not ra["differ"] and ra["globals_agree"] and ra["registry_agree"] \
                 and ra.get("members_agree", True) and ra.get("functions_agree", True) \
-                and ra.get("properties_agree", True) and ra.get("slot_params_agree", True)
+                and ra.get("properties_agree", True) and ra.get("slot_params_agree", True) \
+                and ra.get("accessors_agree", True)
     return out
 
 
@@ -511,6 +512,8 @@ def compare_md(r: Dict) -> str:
                   f"{'yes' if ra.get('functions_agree', True) else 'no'} |",
                   f"| Fields named by the property their class's reader fills them with, alike (roadmap 3.6) | "
                   f"{'yes' if ra.get('properties_agree', True) else 'no'} |",
+                  f"| What the implementations of virtual accessors return and store, alike (roadmap 3.6) | "
+                  f"{'yes' if ra.get('accessors_agree', True) else 'no'} |",
                   f"| What each class's table functions read of their parameters, alike per class and slot "
                   f"(roadmap 3.11) | {'yes' if ra.get('slot_params_agree', True) else 'no'}"
                   + "".join(f"; {d}" for d in ra.get("slot_params_differ", [])[:8]) + " |"]

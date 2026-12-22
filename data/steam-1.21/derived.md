@@ -190,7 +190,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AINodeUsableAbstract | 0x46 | `void* Unk_046()` | proven | an implementation returns the address of a place in its object | whole: no implementation may read another |
 | AINodeUsableAbstract | 0x47 | `void* Unk_047()` | proven | an implementation returns the address of a place in its object | whole: no implementation may read another |
 | AINodeUsableAbstract | 0x48 | `void Unk_048(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| AINodeUsableAbstract | 0x49 | `void* Unk_049()` | proven | an implementation returns the address of a place in its object | whole: no implementation may read another |
+| AINodeUsableAbstract | 0x49 | `void* Unk_049()` | proven | an implementation returns the address of a place in the image or its object | whole: no implementation may read another |
 | AINodeUsableAbstract | 0x4A | `void Unk_04A(void* pArg1, ...)` | partial | 4 of 6 implementations return nothing, none a value | open: an implementation may read more |
 | AINodeUsableAbstract | 0x4B | `void Unk_04B(void* pArg1, ...)` | partial | 4 of 6 implementations return nothing, none a value | open: an implementation may read more |
 | AINodeUsableAbstract | 0x4C | `void Unk_04C()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -988,7 +988,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 - WorldUIMapZoneInfoNode: WorldMapNavMarker (ClassDef parent: GameBase)
 - WorldUIRegionPoint: WorldMapNavMarker (ClassDef parent: GameBase)
 
-## Members named by accessor bindings (278)
+## Members named by accessor bindings (288)
 
 | Class | Offset | Member | Type | Proof |
 | --- | --- | --- | --- | --- |
@@ -1043,9 +1043,10 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AISpawnCloset | 0x234 | m_fDoorCloseTime | float | prop:AISpawnCloset.DoorCloseTime |
 | AISpawnCloset | 0x248 | m_nMaxAIAtOnce | int32 | prop:AISpawnCloset.MaxAIAtOnce |
 | AISpawnCloset | 0x24C | m_bCanSpawnWithoutTemplate | uint8 | prop:AISpawnCloset.CanSpawnWithoutTemplate |
+| AISpawnVolume | 0x180 | m_nLayout | int32 | lua:AISpawnVolume.SetLayoutColumns, lua:AISpawnVolume.SetLayoutRows |
 | AISpawnVolume | 0x18C | m_bIsEnabled | uint8 | lua:AISpawnVolume.IsEnabled, lua:AISpawnVolume.SetEnabled, prop:AISpawnVolume.Enabled |
 | AISpawnerAmbientBase | 0x158 | m_nArea | uint64 | prop:AISpawnerAmbientBase.Area |
-| AISpawnerAmbientBase | 0x168 | m_nPredicate | uint64 | prop:AISpawnerAmbientBase.Predicate |
+| AISpawnerAmbientBase | 0x168 | m_nPredicate | uint64 | lua:AISpawnerAmbientBase.SetPredicate, prop:AISpawnerAmbientBase.Predicate |
 | AISpawnerAmbientBase | 0x170 | m_nAutoNodeTag | uint64 | lua:AISpawnerAmbientBase.SetAutoNodeTag, prop:AISpawnerAmbientBase.AutoNodeTag |
 | AISpawnerAmbientBase | 0x178 | m_nFortAssaultSide | uint64 | prop:AISpawnerAmbientBase.FortAssaultSide |
 | AISpawnerAmbientBase | 0x180 | m_nFortAssaultStage | uint64 | prop:AISpawnerAmbientBase.FortAssaultStage |
@@ -1081,6 +1082,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AISpawnerAmbientSet | 0x188 | m_nRemovalRecord | uint64 | lua:AISpawnerAmbientSet.GetRemovalRecord, lua:AISpawnerAmbientSet.SetRemovalRecord, prop:AISpawnerAmbientSet.Removal |
 | AISpawnerAmbientSet | 0x1B8 | m_nScenarioSetup | uint64 | lua:AISpawnerAmbientSet.GetScenarioSetup, prop:AISpawnerAmbientSet.ScenarioSetup |
 | AISpawnerAmbientSet | 0x1C0 | m_nScenarioCategory | uint64 | prop:AISpawnerAmbientSet.ScenarioCategory |
+| AISpawnerAmbientSet | 0x244 | m_nSpawnCount | uint16 | lua:AISpawnerAmbientSet.GetCount, lua:AISpawnerAmbientSet.GetSpawnCount |
 | AISpawnerAmbientSet | 0x254 | m_bTimeOfDay_DayOnly | uint8 | prop:AISpawnerAmbientSet.TimeOfDay_DayOnly |
 | AISpawnerAmbientSet | 0x256 | m_bEnabled | uint8 | lua:AISpawnerAmbientSet.GetEnabled |
 | AISpawnerAmbientSet | 0x25A | m_bDisableOnScenarioSpawn | uint8 | lua:AISpawnerAmbientSet.GetDisableOnScenarioSpawn, lua:AISpawnerAmbientSet.SetDisableOnScenarioSpawn, prop:AISpawnerAmbientSet.DisableOnScenarioSpawn |
@@ -1092,6 +1094,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AISpawnerAmbientSet | 0x263 | m_bUseSpawnClosets | uint8 | prop:AISpawnerAmbientSet.UseSpawnClosets |
 | AISpawnerAmbientSet | 0x264 | m_nForceNextScenario | uint8 | lua:AISpawnerAmbientSet.GetForceNextScenario, lua:AISpawnerAmbientSet.SetForceNextScenario |
 | AISpawnerAmbientSet | 0x270 | m_nHijackType | uint64 | prop:AISpawnerAmbientSet.HijackType |
+| AISpawnerAmbientSet | 0x2D8 | m_nAutoNodeTagRecord | uint64 | lua:AISpawnerAmbientSet.GetAutoNodeTagRecord, lua:AISpawnerAmbientSet.SetAutoNodeTag, prop:AISpawnerAmbientSet.AutoNodeTag |
 | AISpawnerAmbientSimEvent | 0x1EA | m_bSimEventHenchmen | uint8 | prop:AISpawnerAmbientSimEvent.SimEventHenchmen |
 | AISpawnerAmbientSocial | 0x1C0 | m_nSpawnSocialExcludeTypes | uint64 | prop:AISpawnerAmbientSocial.SpawnSocialExcludeTypes |
 | AISpawnerVignetteSet | 0x310 | m_nGatherParams | uint64 | lua:AISpawnerVignetteSet.SetGatherParams, prop:AISpawnerVignetteSet.GatherParams |
@@ -1112,7 +1115,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AvianMarker | 0x190 | m_nAvianRenderIDSetup | uint64 | lua:AvianMarker.SetAvianRenderIDSetup |
 | AvianMarker | 0x1A8 | m_bFlyOff | uint8 | prop:AvianMarker.FlyOff |
 | AvianMarker | 0x1AC | m_fFlyOffRange | float | prop:AvianMarker.FlyOffRange |
-| BaseClass | 0xCC | m_nGore | int32 | lua:GameBase.SetGore |
+| BaseClass | 0x40 | m_pName | ptr | lua:GameBase.GetName |
 | CCharacter | 0x20D8 | m_nActiveQuest | uint64 | lua:CCharacter.GetActiveQuest |
 | CCharacter | 0x23B8 | m_bIsPlayerFollower | uint8 | lua:CCharacter.GetIsPlayerFollower |
 | CCharacter | 0x24FD | m_bTraitCatalystEnabled | uint8 | lua:CCharacter.GetTraitCatalystEnabled, lua:CCharacter.SetTraitCatalystEnabled |
@@ -1120,18 +1123,22 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | CCharacter | 0x2500 | m_fMinHealth | float | lua:CCharacter.SetMinHealth |
 | CCharacter | 0x2578 | m_pMount | ptr | lua:CCharacter.GetMount |
 | CCharacter | 0x25A0 | m_pRider | ptr | lua:CCharacter.GetRider |
-| CCharacter | 0x26F0 | m_nSpawnArea | uint64 | lua:CCharacter.GetSpawnArea |
+| CCharacter | 0x26F0 | m_nSpawnArea | uint64 | lua:CCharacter.GetSpawnArea, lua:CCharacter.SetSpawnArea |
+| CCharacter | 0x26F8 | m_nSpawnAlarmArea | uint64 | lua:CCharacter.SetSpawnAlarmArea |
 | CCharacter | 0x2700 | m_bIsPlayer | uint8 | lua:CCharacter.IsPlayer |
 | CCharacter | 0x2708 | m_nFaction | uint64 | lua:CCharacter.GetFaction |
 | CCharacter | 0x2B08 | m_nObjectAttachedTo | uint64 | lua:CCharacter.GetObjectAttachedTo |
 | CCharacter | 0x2B20 | m_nCombatCharacterType | uint64 | lua:CCharacter.GetCombatCharacterType |
 | CCharacter | 0x2B28 | m_nPersonality | uint64 | lua:CCharacter.SetPersonality |
+| CCharacter | 0x2C04 | m_bHasBrand | uint8 | lua:CCharacter.HasBrand |
 | CCharacter | 0x2C0B | m_bIsVisionModeOn | uint8 | lua:CCharacter.IsVisionModeOn |
 | CCharacter | 0x2C0D | m_bIsGangMember | uint8 | lua:CCharacter.IsGangMember |
 | CCharacter | 0x2C16 | m_bTargetable | uint8 | lua:CCharacter.SetTargetable |
 | CCharacter | 0x2C18 | m_bAllowEscapedNotice | uint8 | lua:CCharacter.SetAllowEscapedNotice |
 | CCharacter | 0x2C1E | m_bCanSummonOnSpawn | uint8 | lua:CCharacter.SetCanSummonOnSpawn |
 | CClientCinematicCamera | 0x148 | m_bDepthOfFieldEnabled | uint8 | prop:CClientCinematicCamera.DepthOfFieldEnabled |
+| CClientKeyframer | 0x26C | m_vTargetOffset | LTVector | lua:CClientKeyframer.SetTargetOffset |
+| CPlayerObj | 0x2D90 | m_nCheckpointRespawnObject | uint64 | lua:CCharacter.SetCheckpointRespawnObject |
 | CPlayerObj | 0x3882 | m_bSpectatorInvisible | uint8 | lua:CPlayerObj.SetSpectatorInvisible |
 | CPlayerObj | 0x3914 | m_nPlayerBeingTargeted | uint8 | lua:CPlayerObj.GetPlayerBeingTargeted |
 | Camera | 0x138 | m_fTargetFOV | float | lua:Camera.GetTargetFOV |
@@ -1157,6 +1164,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | EventCounter | 0x19C | m_nLock | uint8 | lua:EventCounter.SetLock |
 | FireVolume | 0x1BC | m_bEnabled | uint8 | lua:FireVolume.GetEnabled, lua:FireVolume.SetEnabled, prop:FireVolume.StartEnabled |
 | FrontEndWorldManager | 0x24B | m_bLoadScreen | uint8 | prop:FrontEndWorldManager.LoadScreen |
+| GameBase | 0xE9 | m_bVisible | uint8 | lua:GameBase.GetVisible, lua:GameBase.SetVisible |
 | GameBase | 0xEA | m_nSolid | uint8 | lua:GameBase.GetSolid, lua:GameBase.SetSolid |
 | InventoryItemUI | 0x960 | m_nOverrideNavMarker | uint64 | lua:InventoryItemUI.SetOverrideNavMarker |
 | InventoryItemUI | 0x9AC | m_bScriptEnabled | uint8 | lua:InventoryItemUI.SetScriptEnabled |
@@ -1169,6 +1177,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | InventoryItemUISpawner | 0x198 | m_fRespawnDelay | float | prop:InventoryItemUISpawner.RespawnDelay |
 | InventoryItemUISpawner | 0x1A5 | m_bSpawnOnNavMesh | uint8 | prop:InventoryItemUISpawner.SpawnOnNavMesh |
 | InventoryItemUISpawner | 0x1A6 | m_bRespawnWaitForBubbleReset | uint8 | prop:InventoryItemUISpawner.RespawnWaitForBubbleReset |
+| KeyFramer | 0x294 | m_vTargetOffset | LTVector | lua:KeyFramer.SetTargetOffset |
 | KeyFramer | 0x300 | m_bEnabled | uint8 | lua:KeyFramer.GetEnabled |
 | KeyFramer | 0x301 | m_nPause | uint8 | lua:KeyFramer.GetPause |
 | LightBase | 0x13B | m_nAlpha | uint8 | lua:LightBase.SetAlpha |
@@ -1192,11 +1201,11 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | NavMarker | 0x148 | m_bEnabled | uint8 | lua:NavMarker.GetEnabled |
 | NavMarker | 0x1D0 | m_nTargetObject | uint64 | lua:NavMarker.SetTargetObject |
 | NavMarker | 0x208 | m_nQuestRecord | uint64 | lua:NavMarker.GetQuestRecord, lua:NavMarker.SetQuestRecord |
-| PhysicsTestCollect | 0x128 | m_bEnabled | uint8 | prop:PhysicsTestCollect.Enabled |
+| PhysicsTestCollect | 0x128 | m_bEnabled | uint8 | lua:PhysicsTestCollect.GetEnabled, prop:PhysicsTestCollect.Enabled |
 | PhysicsTestCollect | 0x12C | m_fRadius | float | prop:PhysicsTestCollect.Radius |
 | PhysicsTestRay | 0x198 | m_nIncludedCharacterTypeList | uint64 | prop:PhysicsTestRay.IncludedCharacterTypeList |
 | PhysicsTestRay | 0x1A0 | m_nExcludedCharacterTypeList | uint64 | prop:PhysicsTestRay.ExcludedCharacterTypeList |
-| PhysicsTestRay | 0x1A8 | m_bEnabled | uint8 | prop:PhysicsTestRay.Enabled |
+| PhysicsTestRay | 0x1A8 | m_bEnabled | uint8 | lua:PhysicsTestRay.GetEnabled, prop:PhysicsTestRay.Enabled |
 | PhysicsTestRay | 0x1A9 | m_bCollectAllObjectsOnPath | uint8 | prop:PhysicsTestRay.CollectAllObjectsOnPath |
 | PhysicsTestRay | 0x1AA | m_bUseScript | uint8 | prop:PhysicsTestRay.UseScript |
 | PhysicsTestRay | 0x1AC | m_fRayLength | float | prop:PhysicsTestRay.RayLength |
@@ -1266,6 +1275,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | WorldNote | 0x140 | m_nTargetObject | uint64 | lua:WorldNote.SetTargetObject |
 | WorldNote | 0x158 | m_bEnabled | uint8 | lua:WorldNote.SetEnabled, prop:WorldNote.Enabled |
 | WorldPerspectivePuzzle | 0x405 | m_bIsSolved | uint8 | lua:WorldPerspectivePuzzle.IsSolved |
+| WorldPuzzleDoor | 0x189 | m_bHidden | uint8 | lua:GameBase.SetHidden |
 | WorldPuzzleDoor | 0x190 | m_nConfig | uint64 | prop:WorldPuzzleDoor.Config |
 | WorldUIInteractionPoint | 0x1F8 | m_nIncludedReplayType | uint64 | prop:WorldUIInteractionPoint.IncludedReplayType |
 | WorldUIInteractionPoint | 0x200 | m_nExcludedReplayType | uint64 | prop:WorldUIInteractionPoint.ExcludedReplayType |
@@ -1602,7 +1612,7 @@ The class's reader stores there, on every path on from the call, the value its o
 | AISpawnerAmbientSet | 0x261 | NamedSpawnerRequired | bool | m_bNamedSpawnerRequired | 0x1abee20 | 0x1abeefd |
 | AISpawnerAmbientSet | 0x263 | UseSpawnClosets | bool | m_bUseSpawnClosets | 0x1abee20 | 0x1abf67f |
 | AISpawnerAmbientSet | 0x270 | HijackType | record | m_nHijackType | 0x1abf984 | 0x1abfd9a |
-| AISpawnerAmbientSet | 0x2D8 | AutoNodeTag | record | - | 0x1abf984 | 0x1abfd40 |
+| AISpawnerAmbientSet | 0x2D8 | AutoNodeTag | record | m_nAutoNodeTagRecord | 0x1abf984 | 0x1abfd40 |
 | AISpawnerAmbientSimEvent | 0x1EA | SimEventHenchmen | bool | m_bSimEventHenchmen | 0x1ac2cb0 | 0x1ac2cf6 |
 | AISpawnerAmbientSocial | 0x1C0 | SpawnSocialExcludeTypes | record | m_nSpawnSocialExcludeTypes | 0x1ac14ac | 0x1ac14fb |
 | AISpawnerVignetteSet | 0x310 | GatherParams | record | m_nGatherParams | 0x1ab8a4c | 0x1ab8a9b |
@@ -1818,18 +1828,20 @@ Property stores refused (123):
 - WorldUIRegionPoint +0x180: a value made from Region, not the property itself
 - WorldUIZoneMap +0x2c0 Region: the store at 0x180187b does not follow the getter on every path
 
-Refused (13):
+Refused (15):
 
-- AISpawnVolume:SetDirectionBackFront: 1 argument(s) and 0 result(s); a setter has 2 and 0
-- AISpawnVolume:SetDirectionFrontBack: 1 argument(s) and 0 result(s); a setter has 2 and 0
-- AISpawnVolume:SetDirectionLeftRight: 1 argument(s) and 0 result(s); a setter has 2 and 0
-- AISpawnVolume:SetDirectionRightLeft: 1 argument(s) and 0 result(s); a setter has 2 and 0
-- AISpawnVolume:SetLayoutColumns: 1 argument(s) and 0 result(s); a setter has 2 and 0
-- AISpawnVolume:SetLayoutRows: 1 argument(s) and 0 result(s); a setter has 2 and 0
 - AIStimulusEmitterPersistent::GetEnabled +0x140: its method returns whether a i64 field is nonzero, which is no flag byte
-- AISpawnerAmbientSet:SetAIToSpawn: 3 argument(s) and 0 result(s); a setter has 2 and 0
+- CCharacter::HasAmbientQuest +0x20b0: its method returns whether a i64 field is nonzero, which is no flag byte
+- NPC::HasAnyNodeTags +0x2de8: its method returns whether a i32 field is nonzero, which is no flag byte
 - CCharacter+0x2500: its setters' methods name it ['m_fMinHealthPct']; ['m_fMinHealth'], from the other rules, stays
-- AISpawnerAmbientSet+0x244: ['m_nCount', 'm_nSpawnCount'] / ['uint16'] disagree
-- AISpawnerAmbientSet+0x2D8: ['m_nAutoNodeTag', 'm_nAutoNodeTagRecord'] / ['uint64'] disagree
+- CCharacter+0x2C13: the implementations of GameBase:GetVisible name it ['m_bVisible'], a name GameBase+0xE9 has on its line
+- FactionMemberProp+0x428: the implementations of GameBase:GetVisible, GameBase:SetVisible name it ['m_bVisible'], and those of another setter put a value there (m_bnHidden)
+- InventoryItemUI+0x9AC: the implementations of GameBase:SetVisible name it ['m_bVisible']; ['m_bScriptEnabled'], from the other rules, stays
+- LightBase+0x121: the implementations of GameBase:SetHidden name it ['m_bHidden'], and those of another setter put a value there (m_bnVisible)
+- MapCanvas+0x341: the implementations of GameBase:SetVisible name it ['m_bVisible']; ['m_bInitiallyVisible'], from the other rules, stays
+- SpecialFX+0x170: the implementations of GameBase:SetHidden name it ['m_bHidden'], and those of another setter put a value there (m_bnVisible)
+- SpecialFXSeq+0x279: the implementations of GameBase:SetHidden name it ['m_bHidden'], and those of another setter put a value there (m_bnVisible)
+- AISpawnVolume.m_nDirection: names 2 offsets
+- AISpawnVolume.m_nDirection: names 2 offsets
 - BaseClass+0xf0: no class on its line owns the offset
 - NPC::IsInfighting +0x2ce8 -> +0xa60: its method returns whether a i64 field is nonzero, which is no flag byte

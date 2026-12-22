@@ -25,7 +25,7 @@ from .census import Census
 from .fills import base_of_classes, constructors, fill_of, fills_json, read_fills
 from .fills import neutral as fills_neutral
 from . import propnames
-from . import slotcalls, slotparams
+from . import slotaccess, slotcalls, slotparams
 from .functions import functions_json, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
 from .storepaths import StorePaths
@@ -203,7 +203,8 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
     rows = [to_json(b, af.binding(b), names, extra) for b in sorted(raw_bindings, key=lambda b: (b.cls, b.member))]
     reg = Registry(af).read()                       # the classes' None, as registrations store it
     reg["reads"] = type_reads(rows, reg, names)
-    functions = read_functions(af, raw_bindings, rows, classes, extra)
+    readings = MethodPaths(af, classes, extra)
+    functions = read_functions(af, raw_bindings, rows, classes, extra, readings)
     counts = collections.Counter(a["status"] for r in rows for a in r["args"].values())
     targets = collections.Counter(f["target"]["kind"] for r in rows for f in r["flows"])
     return {"counts": dict(sorted(counts.items())),
@@ -225,17 +226,51 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "functions": functions,
             # and what the callers through an object's own table do with each slot's result
             "slot_calls": slotcalls.read(af.r, af.fg, extra.calls, classes, functions["functions"]),
+            # roadmap 3.6: the fields the implementations of a script class's virtual accessors read or store
+            "slot_accessors": slotaccess.read(rows, [BindingReader.to_json(b) for b in raw_bindings],
+                                              view({c["name"]: c for c in classes}), readings.path, readings.stored,
+                                              readings.written, readings.into),
             "bindings": rows}
 
 
-def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Dict], extra: "CallerAndCallee") -> Dict:
+class MethodPaths:
+    """What a method returns, stores and writes of its object (retpaths, storepaths, writepaths), read
+    once for the named methods and for the implementations of virtual accessors."""
+
+    def __init__(self, af: ArgFlow, classes: List[Dict], extra: "CallerAndCallee"):
+        self.own = Returns(af.r, af.fg, this_impls(classes), block=extra.rets._block)
+        self.rp = ReturnPaths(af.r, af.fg)
+        self.sp, self.spt = StorePaths(af.r, af.fg), StorePaths(af.r, af.fg, truths=True)
+        self.wp = WritePaths(af.r, af.fg, af.param_reads)
+
+    def path(self, f: int, read: Set[str]) -> Optional[Dict]:
+        return returned_path(self.rp, f, {r for r, _k, _w in self.own.of(f)["values"]}, read)
+
+    def stored(self, f: int, lua_regs: Dict[int, str], bools: Set[int]) -> Optional[Dict]:
+        return stored_paths(self.sp, f, lua_regs, bools, self.spt)
+
+    def written(self, f: int, lua_regs: Dict[int, str]) -> Optional[Dict]:
+        return written_field(self.wp, f, lua_regs)
+
+    def into(self, f: int, reg: str, is_bool: bool) -> List[Dict]:
+        """The fields of its object f is known to put its parameter `reg` in: stored whole (a bool's
+        truth too), or in a write of a value made from it."""
+        kept = (self.spt if is_bool else self.sp).stores(f) or {}
+        at = {(p[0], kind) for p, kind in kept.get(reg) or () if len(p) == 1}
+        at |= {(p[0], kind) for p, kind, made in self.wp.writes(f) or () if len(p) == 1 and reg in made}
+        return [{"offsets": [f"{o:#x}"], "kind": k} for o, k in sorted(at)]
+
+
+def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Dict], extra: "CallerAndCallee",
+                   readings: Optional[MethodPaths] = None) -> Dict:
     """The non-virtual methods Lua reaches, named and typed (roadmap 1.7: functions.py), each
     function's own code read for what it may read of its parameters (af.param_reads), what it
     returns (implreturns, a call through this's table reaching this_impls) and the C type it uses
     each parameter register as (own_param_types); a result its handler does not use, typed by its
     other call sites in the exe (returns.unused_result)."""
     selfs = {f"{b.cls}:{b.member}": b.self_class for b in raw_bindings}
-    own = Returns(af.r, af.fg, this_impls(classes), block=extra.rets._block)
+    readings = readings or MethodPaths(af, classes, extra)
+    own = readings.own
 
     def reads(f: int) -> Optional[List]:
         got = af.param_reads(f)
@@ -251,22 +286,10 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
         return unused_type({r for r, _k, _w in own.of(f)["values"]},
                            lambda reg: returns.unused_result(("call", f"{f:#x}"), reg, extra))
 
-    rp = ReturnPaths(af.r, af.fg)
-    sp, spt = StorePaths(af.r, af.fg), StorePaths(af.r, af.fg, truths=True)
-    wp = WritePaths(af.r, af.fg, af.param_reads)
-
-    def path(f: int, read: Set[str]) -> Optional[Dict]:
-        return returned_path(rp, f, {r for r, _k, _w in own.of(f)["values"]}, read)
-
-    def stored(f: int, lua_regs: Dict[int, str], bools: Set[int]) -> Optional[Dict]:
-        return stored_paths(sp, f, lua_regs, bools, spt)
-
-    def written(f: int, lua_regs: Dict[int, str]) -> Optional[Dict]:
-        return written_field(wp, f, lua_regs)
-
     # roadmap 3.10: what each static handler calls besides keeping the Lua stack
     engine = {f"{b.cls}:{b.member}": engine_calls(af, b.handler) for b in raw_bindings if not b.self_class}
-    return functions_json(rows, selfs, reads, own.of, uses, start, unused, path, stored, engine, written)
+    return functions_json(rows, selfs, reads, own.of, uses, start, unused, readings.path, readings.stored, engine,
+                          readings.written)
 
 
 # what a Lua helper is classified as (luahelpers.classify); a function any handler calls with the
@@ -743,12 +766,14 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
                       + [("filled",) + x for x in fills_neutral(m.get("filled", []))], key=repr)
 
     def functions_of(x: Dict) -> Optional[List[Tuple]]:
-        """Each function named, by name, with its signature and status (no addresses): the methods
-        and the free functions static script functions name (roadmap 3.10)."""
+        """Each function named, by name, with its signature and status, and the fields of its object it
+        returns, stores an argument in or writes (no addresses): the methods and the free functions
+        static script functions name (roadmap 3.10)."""
         fs = x["arguments"].get("functions")
         if fs is None:
             return None
-        return sorted((f["name"], kind, f["ret"] or "", tuple(t for t, _n in f["params"]), f["status"])
+        return sorted((f["name"], kind, f["ret"] or "", tuple(t for t, _n in f["params"]), f["status"],
+                       repr([f.get(k) for k in ("path", "stored", "written")]))
                       for kind, key in (("method", "functions"), ("free", "statics")) for f in fs.get(key, []))
 
     def properties_of(x: Dict) -> Optional[List[Tuple]]:
@@ -764,10 +789,16 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
             return []
         return slotparams.compare(pa, a["classes"], pb, b["classes"])
 
+    def accessors_of(x: Dict) -> Optional[List[Tuple]]:
+        """What the implementations of virtual accessors read and store (roadmap 3.6), no addresses."""
+        rows = x["arguments"].get("slot_accessors")
+        return None if rows is None else slotaccess.neutral(rows)
+
     params_differ = slot_params_differ()
     return {"bindings": len(both), "differ": differ,
             "functions_agree": functions_of(a) == functions_of(b),
             "properties_agree": properties_of(a) == properties_of(b),
+            "accessors_agree": accessors_of(a) == accessors_of(b),
             "slot_params_agree": not params_differ, "slot_params_differ": params_differ,
             "globals_agree": globals_of(a) == globals_of(b),
             "registry_agree": registry_of(a) == registry_of(b),

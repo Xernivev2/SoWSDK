@@ -1017,7 +1017,12 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x598": [
+     3212836864
+    ]
+   }
   },
   {
    "class": "AINodeBattle",
@@ -1336,7 +1341,12 @@
      "r:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x5ac": [
+     0
+    ]
+   }
   },
   {
    "class": "AINodeBattle",
@@ -1450,7 +1460,12 @@
      "r:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x5ac": [
+     1
+    ]
+   }
   },
   {
    "class": "AINodeBattle",
@@ -1569,7 +1584,12 @@
      "r:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x5ac": [
+     1
+    ]
+   }
   },
   {
    "class": "AINodeBattle",
@@ -3197,7 +3217,12 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x17c": [
+     0
+    ]
+   }
   },
   {
    "class": "AISpawnVolume",
@@ -3240,7 +3265,12 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x188": [
+     1
+    ]
+   }
   },
   {
    "class": "AISpawnVolume",
@@ -3263,7 +3293,12 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x188": [
+     0
+    ]
+   }
   },
   {
    "class": "AISpawnVolume",
@@ -3286,7 +3321,12 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x184": [
+     0
+    ]
+   }
   },
   {
    "class": "AISpawnVolume",
@@ -3309,7 +3349,12 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x184": [
+     1
+    ]
+   }
   },
   {
    "class": "AISpawnVolume",
@@ -3356,7 +3401,12 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x180": [
+     1
+    ]
+   }
   },
   {
    "class": "AISpawnVolume",
@@ -3379,7 +3429,12 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x180": [
+     0
+    ]
+   }
   },
   {
    "class": "AISpawnerAmbientBase",
@@ -3604,7 +3659,15 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x1b1": [
+     0
+    ],
+    "0x1b8": [
+     0
+    ]
+   }
   },
   {
    "class": "AISpawnerAmbientBodyGuard",
@@ -4445,7 +4508,18 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x238": [
+     0
+    ],
+    "0x23c": [
+     0
+    ],
+    "0x25e": [
+     0
+    ]
+   }
   },
   {
    "class": "AISpawnerAmbientSet",
@@ -5705,7 +5779,12 @@
      "0x130",
      "0x0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x26a": [
+     0
+    ]
+   }
   },
   {
    "class": "AISpawnerAmbientSet",
@@ -5825,7 +5904,12 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x330": [
+     0
+    ]
+   }
   },
   {
    "class": "AISpawnerVignetteSet",
@@ -6917,7 +7001,12 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x190": [
+     0
+    ]
+   }
   },
   {
    "class": "AvianMarker",
@@ -7834,7 +7923,12 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x2b40": [
+     0
+    ]
+   }
   },
   {
    "class": "CCharacter",
@@ -9572,7 +9666,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x225c": [
+     1
+    ]
+   }
   },
   {
    "class": "CCharacter",
@@ -13467,7 +13566,16 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x3881": [
+     1
+    ],
+    "0x3884": [
+     0,
+     1
+    ]
+   }
   },
   {
    "class": "CPlayerObj",
@@ -13701,6 +13809,23 @@
     "0x11831a0": "r:0xe1",
     "0x118c05c": "r:0x23b8",
     "0x118c0d0": "r:0x2c04"
+   },
+   "constants": {
+    "0x2338": [
+     0
+    ],
+    "0x2708": [
+     0
+    ],
+    "0x2ec8": [
+     0
+    ],
+    "0x2ed8": [
+     0
+    ],
+    "0x384c": [
+     1
+    ]
    }
   },
   {
@@ -14096,6 +14221,14 @@
     "0x11831a0": "r:0xe1",
     "0x118c05c": "r:0x23b8",
     "0x118c0d0": "r:0x2c04"
+   },
+   "constants": {
+    "0x225a": [
+     1
+    ],
+    "0x384c": [
+     1
+    ]
    }
   },
   {
@@ -14293,6 +14426,14 @@
     "0x11831a0": "r:0xe1",
     "0x118c05c": "r:0x23b8",
     "0x118c0d0": "r:0x2c04"
+   },
+   "constants": {
+    "0x225a": [
+     1
+    ],
+    "0x384c": [
+     1
+    ]
    }
   },
   {
@@ -14551,6 +14692,14 @@
     "0x11831a0": "r:0xe1",
     "0x118c05c": "r:0x23b8",
     "0x118c0d0": "r:0x2c04"
+   },
+   "constants": {
+    "0x225a": [
+     1
+    ],
+    "0x384c": [
+     1
+    ]
    }
   },
   {
@@ -15023,7 +15172,13 @@
      "0x58",
      "0x0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x278": [
+     0,
+     1
+    ]
+   }
   },
   {
    "class": "Camera",
@@ -15089,7 +15244,15 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0xd0": [
+     0
+    ],
+    "0x278": [
+     0
+    ]
+   }
   },
   {
    "class": "Camera",
@@ -15497,7 +15660,12 @@
      "0x170",
      "0x252"
     ]
-   ]
+   ],
+   "constants": {
+    "0x198": [
+     1065353216
+    ]
+   }
   },
   {
    "class": "CinemaPlayer",
@@ -15541,7 +15709,12 @@
      "0x58",
      "0x0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x198": [
+     1065353216
+    ]
+   }
   },
   {
    "class": "CinemaPlayer",
@@ -15610,7 +15783,15 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x1a9": [
+     0
+    ],
+    "0x1aa": [
+     0
+    ]
+   }
   },
   {
    "class": "CombatExplosion",
@@ -16703,7 +16884,12 @@
      "0x178",
      "0x98"
     ]
-   ]
+   ],
+   "constants": {
+    "0x181": [
+     1
+    ]
+   }
   },
   {
    "class": "ConstraintBase",
@@ -19851,7 +20037,18 @@
      "0x1b8",
      "0x98"
     ]
-   ]
+   ],
+   "constants": {
+    "0x238": [
+     0
+    ],
+    "0x23d": [
+     0
+    ],
+    "0x23e": [
+     0
+    ]
+   }
   },
   {
    "class": "FireProp",
@@ -20914,7 +21111,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0xe8": [
+     1
+    ]
+   }
   },
   {
    "class": "GameBase",
@@ -21367,7 +21569,12 @@
      "0x918",
      "0x68"
     ]
-   ]
+   ],
+   "constants": {
+    "0x9b9": [
+     1
+    ]
+   }
   },
   {
    "class": "InventoryItemUI",
@@ -21571,7 +21778,15 @@
      "0x918",
      "0x120"
     ]
-   ]
+   ],
+   "constants": {
+    "0xe8": [
+     1
+    ],
+    "0x9b0": [
+     0
+    ]
+   }
   },
   {
    "class": "InventoryItemUI",
@@ -23619,7 +23834,12 @@
      "0x120",
      "0x0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x120": [
+     0
+    ]
+   }
   },
   {
    "class": "MapMarkerUtilities",
@@ -23961,7 +24181,12 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x150": [
+     1
+    ]
+   }
   },
   {
    "class": "MobController",
@@ -24005,7 +24230,12 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x150": [
+     1
+    ]
+   }
   },
   {
    "class": "MobController",
@@ -24152,7 +24382,15 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0xd0": [
+     0
+    ],
+    "0x150": [
+     0
+    ]
+   }
   },
   {
    "class": "MobController",
@@ -24312,7 +24550,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x128": [
+     1
+    ]
+   }
   },
   {
    "class": "Movie",
@@ -24420,7 +24663,12 @@
      "0x2ce8",
      "0xbc8"
     ]
-   ]
+   ],
+   "constants": {
+    "0x2ddd": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -24636,7 +24884,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -24711,7 +24964,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -24787,7 +25045,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -24863,7 +25126,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -24940,7 +25208,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -25015,7 +25288,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -25159,7 +25437,12 @@
      "0x2cf8",
      "0x43c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -25273,7 +25556,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -25348,7 +25636,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -25424,7 +25717,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -25500,7 +25798,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -25577,7 +25880,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -25652,7 +25960,12 @@
      "0x2ce8",
      "0xd8c"
     ]
-   ]
+   ],
+   "constants": {
+    "0x225d": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -26384,7 +26697,12 @@
      "0x2ce8",
      "0xcb8"
     ]
-   ]
+   ],
+   "constants": {
+    "0x2e75": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -26526,7 +26844,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x2e7b": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -26807,7 +27130,15 @@
      "0x2ce8",
      "0xaf0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x2ddd": [
+     0
+    ],
+    "0x2ee0": [
+     0
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -28788,7 +29119,12 @@
      "0x26a8",
      "0x4a0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x2e75": [
+     0
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -28834,7 +29170,12 @@
      "0x2ce8",
      "0xcb8"
     ]
-   ]
+   ],
+   "constants": {
+    "0x2e75": [
+     1
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -29924,7 +30265,12 @@
      "0x2ce8",
      "0x788"
     ]
-   ]
+   ],
+   "constants": {
+    "0x2e82": [
+     0
+    ]
+   }
   },
   {
    "class": "NPC",
@@ -31159,7 +31505,15 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x540": [
+     0
+    ],
+    "0x544": [
+     0
+    ]
+   }
   },
   {
    "class": "ParticleSurface",
@@ -31834,7 +32188,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x3d0": [
+     0
+    ]
+   }
   },
   {
    "class": "Prop",
@@ -31866,7 +32225,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x3d0": [
+     1
+    ]
+   }
   },
   {
    "class": "Prop",
@@ -32130,7 +32494,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x48a": [
+     1
+    ]
+   }
   },
   {
    "class": "Quest",
@@ -32358,7 +32727,12 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x438": [
+     0
+    ]
+   }
   },
   {
    "class": "Quest",
@@ -32685,7 +33059,12 @@
      "0x190",
      "0x21"
     ]
-   ]
+   ],
+   "constants": {
+    "0x2d0": [
+     0
+    ]
+   }
   },
   {
    "class": "Quest",
@@ -32822,7 +33201,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x48b": [
+     1
+    ]
+   }
   },
   {
    "class": "Quest",
@@ -34719,7 +35103,12 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x438": [
+     0
+    ]
+   }
   },
   {
    "class": "Quest",
@@ -34754,7 +35143,12 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x438": [
+     0
+    ]
+   }
   },
   {
    "class": "Quest",
@@ -35136,7 +35530,12 @@
      "0x218",
      "0x88"
     ]
-   ]
+   ],
+   "constants": {
+    "0x487": [
+     1
+    ]
+   }
   },
   {
    "class": "Quest",
@@ -35218,7 +35617,15 @@
      "w:i32"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x2d8": [
+     0
+    ],
+    "0x2dc": [
+     0
+    ]
+   }
   },
   {
    "class": "Quest",
@@ -35278,7 +35685,12 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x250": [
+     0
+    ]
+   }
   },
   {
    "class": "QuestRelay",
@@ -38959,7 +39371,12 @@
      "0x58",
      "0x0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x154": [
+     0
+    ]
+   }
   },
   {
    "class": "ScaleAlpha",
@@ -39018,7 +39435,12 @@
      "0x58",
      "0x0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x154": [
+     0
+    ]
+   }
   },
   {
    "class": "ScenarioOverrideVolume",
@@ -39633,7 +40055,12 @@
      "0x58",
      "0x0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x169": [
+     1
+    ]
+   }
   },
   {
    "class": "ScriptTimer",
@@ -39858,7 +40285,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0xd0": [
+     0
+    ]
+   }
   },
   {
    "class": "ScriptTimer",
@@ -39896,7 +40328,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0xd0": [
+     0
+    ]
+   }
   },
   {
    "class": "ScriptTimer",
@@ -40874,7 +41311,12 @@
      "0x58",
      "0x0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x16a": [
+     1
+    ]
+   }
   },
   {
    "class": "SpecialFX",
@@ -40939,7 +41381,12 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x16a": [
+     1
+    ]
+   }
   },
   {
    "class": "SpecialFXSeq",
@@ -41194,7 +41641,21 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0xd0": [
+     0
+    ],
+    "0x240": [
+     0
+    ],
+    "0x244": [
+     0
+    ],
+    "0x24a": [
+     1
+    ]
+   }
   },
   {
    "class": "SpecialFXSeq",
@@ -41305,7 +41766,12 @@
      "w:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x24a": [
+     1
+    ]
+   }
   },
   {
    "class": "SpiderHabitatMarker",
@@ -41362,7 +41828,12 @@
      "w:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x1b0": [
+     0
+    ]
+   }
   },
   {
    "class": "SpiderHabitatMarker",
@@ -45014,7 +45485,15 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x1c8": [
+     0
+    ],
+    "0x390": [
+     1056964608
+    ]
+   }
   },
   {
    "class": "WorldFocusPuzzle",
@@ -45079,7 +45558,12 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x390": [
+     1056964608
+    ]
+   }
   },
   {
    "class": "WorldFocusPuzzle",
@@ -45166,7 +45650,12 @@
      "r:i8"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x390": [
+     1056964608
+    ]
+   }
   },
   {
    "class": "WorldModel",
@@ -45890,7 +46379,12 @@
      "0x58",
      "0x0"
     ]
-   ]
+   ],
+   "constants": {
+    "0x404": [
+     1
+    ]
+   }
   },
   {
    "class": "WorldPuzzleDoor",
@@ -45978,7 +46472,12 @@
      "r:i64"
     ]
    },
-   "paths": []
+   "paths": [],
+   "constants": {
+    "0x18a": [
+     0
+    ]
+   }
   },
   {
    "class": "WorldPuzzleDoor",

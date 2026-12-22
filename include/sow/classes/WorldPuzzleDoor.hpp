@@ -49,8 +49,11 @@ public:
     // +0x150 w:i64: Lua WorldPuzzleDoor:StartPuzzle
     // +0x158 r:i64/w:i64: Lua WorldPuzzleDoor:StartPuzzle
     // +0x188 r:i8: Lua WorldPuzzleDoor:EndPuzzle
+    uint8 _pad_0128[0x61];
+    uint8 m_bHidden;                             // +0x189  derived
+    //     Lua GameBase:SetHidden: calls slot 0x20 and does nothing else; its implementation 0x6b247a0 stores its argument in this field.
     // +0x18A r:i8/w:i8: Lua WorldPuzzleDoor:EndPuzzle
-    uint8 _pad_0128[0x68];
+    uint8 _pad_018A[0x6];
     uint64 m_nConfig;                            // +0x190  derived
     //     Property Config: its class's reader 0x1861694 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Config"), default).
     // +0x1B8 r:i64: Lua WorldPuzzleDoor:EndPuzzle, WorldPuzzleDoor:StartPuzzle
@@ -58,6 +61,7 @@ public:
 };
 static_assert(sizeof(WorldPuzzleDoor) == 0x1C0, "WorldPuzzleDoor size");
 static_assert(offsetof(WorldPuzzleDoor, m_pTable0120) == 0x120, "WorldPuzzleDoor::m_pTable0120");
+static_assert(offsetof(WorldPuzzleDoor, m_bHidden) == 0x189, "WorldPuzzleDoor::m_bHidden");
 static_assert(offsetof(WorldPuzzleDoor, m_nConfig) == 0x190, "WorldPuzzleDoor::m_nConfig");
 
 }  // namespace sow

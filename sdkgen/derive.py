@@ -170,7 +170,7 @@ def slot_users(classes: Dict[str, Dict], plan: Dict[str, range],
 
 
 _ACCESSOR = (("GetIs", "Is", "get"), ("SetIs", "Is", "set"), ("Get", "", "get"),
-             ("Set", "", "set"), ("Is", "Is", "get"))
+             ("Set", "", "set"), ("Is", "Is", "get"), ("Has", "Has", "get"))
 _FLAG_START = ("Is", "Can", "Has", "Allow", "Should", "Use", "Enable", "Disable")
 _FLAG_END = ("Enabled", "Disabled", "Visible", "Invisible", "Allowed", "Active", "Hidden", "able")
 
@@ -234,10 +234,51 @@ def _one_name(names: Set[str]) -> Optional[str]:
     return next(iter(forms)) if len(forms) == 1 else None
 
 
+def _words(text: str) -> List[str]:
+    """A CamelCase name's words: SpawnCount is Spawn, Count."""
+    return re.findall(r"[A-Z]+(?![a-z])|[A-Z][a-z]*|[0-9]+", text)
+
+
+def _fuller_name(p: Dict) -> Optional[str]:
+    """The longer of two names of one field where its words begin or end with all of the other's
+    (AISpawnerAmbientSet's GetCount and GetSpawnCount, both of +0x244): the shorter says less of the same
+    thing. Only where both accessors read or store the field itself (`whole`): one that converts it
+    (SetMinHealthPct beside SetMinHealth) speaks of another value."""
+    if len(p["names"]) != 2 or not p["names"] <= p["whole"]:
+        return None
+    short, full = sorted(p["names"], key=len)
+    a, b = _NAME.match(short), _NAME.match(full)
+    if not a or not b or a.group(1, 2) != b.group(1, 2):
+        return None
+    wa, wb = _words(a.group(3)), _words(b.group(3))
+    return full if len(wa) < len(wb) and wa in (wb[:len(wa)], wb[-len(wa):]) else None
+
+
+def _field_name(p: Dict) -> Optional[str]:
+    """The name a field's proposal gives it, or None where its names disagree."""
+    return _one_name(p["names"]) or _fuller_name(p)
+
+
+NUMBER = frozenset({"zext", "sext", "i2f", "f2i"})      # a number's own conversions between C and Lua
+
+
+def _takes_whole(row: Optional[Dict], off_hex: str, kind: str) -> bool:
+    """Whether a handler that touches one field of self pushes the field itself, or stores its argument
+    itself there (arguments.json's row; a number's conversion to and from Lua's float aside)."""
+    if not row:
+        return False
+    here = {"kind": "field", "owner": "self", "offset": off_hex}
+    if kind == "get":
+        values = [p.get("value") or {} for r in row.get("results") or [] for p in r["pushes"]]
+        return bool(values) and all(v.get("field") == here and set(v["conv"]) <= NUMBER for v in values)
+    stored = [f["params"] for f in row.get("flows") or [] if f["target"] == here]
+    return bool(stored) and all(len(ps) == 1 and set(ps[0]["conv"]) <= NUMBER and not ps[0]["through"] for ps in stored)
+
+
 def _proposal() -> Dict:
     """A field's proposal: its names, types and proofs, each proof under the rule that gives it."""
     return {"names": set(), "types": set(), "proof": set(), "leaf": set(), "returns": set(), "stores": set(),
-            "writes": set(), "props": set(),
+            "writes": set(), "props": set(), "whole": set(), "family": {}, "vector": set(), "flow": set(), "slots": set(),
             "by": {"effect": set(), "returns": set(), "stores": set(), "writes": set(), "props": set()}}
 
 
@@ -252,6 +293,13 @@ def _evidence(p: Dict) -> str:
         parts.append(f"Lua {lua(effect)}: this field is the method's only effect on self"
                      + (f" (through the leaf method{'s' if len(p['leaf']) > 1 else ''} "
                         f"{', '.join(sorted(p['leaf']))})." if p["leaf"] else "."))
+    if p["family"]:
+        parts.append(f"Lua {', '.join(f'{k} ({v})' for k, v in sorted(p['family'].items()))}: each stores its own "
+                     f"constant in this field, its only effect on self; the name is the words they share.")
+    if p["vector"]:
+        parts.append(f"Lua {lua(p['vector'])}: stores its three float arguments here, in order, and does nothing else.")
+    if p["flow"]:
+        parts.append(f"Lua {lua(p['flow'])}: stores its argument in this field, and only constants in others.")
     if p["by"]["returns"] - effect:
         parts.append(f"Lua {lua(p['by']['returns'] - effect)}: the value its method {', '.join(sorted(p['returns']))} "
                      f"returns is this field, read in the method's code (a constant default aside).")
@@ -261,6 +309,15 @@ def _evidence(p: Dict) -> str:
     if p["by"]["writes"] - effect:
         parts.append(f"Lua {lua(p['by']['writes'] - effect)}: its method {', '.join(sorted(p['writes']))} writes this "
                      f"field and no other of its object, a value made from its argument.")
+    for how, text in (("returns", "returns this field"), ("stores", "stores its argument in this field"),
+                      ("writes", "writes this field and no other of its object, a value made from its argument")):
+        mine: Dict[Tuple[str, int], Set[str]] = defaultdict(set)
+        for name, slot, fn, h in p["slots"]:
+            if h == how:
+                mine[(name, slot)].add(fn)
+        for (name, slot), fns in sorted(mine.items()):
+            parts.append(f"Lua {name}: calls slot 0x{slot:X} and does nothing else; its implementation"
+                         f"{'s' * (len(fns) > 1)} {', '.join(sorted(fns))} {text if len(fns) == 1 else 'each ' + text}.")
     for prop, typ, reader in sorted(p["props"]):
         what = ("what a lookup by name returns for the string" if typ == "record" else f"the {typ}")
         parts.append(f"Property {prop}: its class's reader {reader} stores here {what} its object's property "
@@ -269,8 +326,9 @@ def _evidence(p: Dict) -> str:
 
 
 def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: Dict[str, bool],
-                     functions: Optional[List[Dict]] = None,
-                     properties: Optional[List[Dict]] = None) -> Tuple[Dict, List[str]]:
+                     functions: Optional[List[Dict]] = None, properties: Optional[List[Dict]] = None,
+                     rows: Optional[List[Dict]] = None,
+                     slot_accessors: Optional[List[Dict]] = None) -> Tuple[Dict, List[str]]:
     """Members named by accessor bindings, as a facts document; and what was refused.
 
     The rule: a Get/Set/Is method OF AN OBJECT CLASS whose ENTIRE effect on
@@ -284,12 +342,16 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: D
     m_bRevengeCameraEnabled. Two names for one offset, or one name for two
     offsets, names neither. (Engine:IsObjectOfType(obj, type) reads one field
     of its argument and is no accessor: Engine is not an object class.)
+    `rows`: arguments.json's bindings, where each handler's arguments and results go;
+    `slot_accessors`: what the implementations of virtual accessors read and store (slotaccess).
     """
     proposals: Dict[Tuple[str, int], Dict] = {}
     refused: List[str] = []
+    row_of = {f"{r['class']}:{r['member']}": r for r in rows or []}
+    family = _constant_families(classes, bindings, has_vptr, proposals, refused)
     for b in bindings:
         s = b.get("self_class")
-        if not s or b["class"] not in classes:
+        if not s or b["class"] not in classes or f"{b['class']}:{b['member']}" in family:
             continue
         if b["vslots"] or b["paths"] or len(b["fields"]) != 1:
             continue
@@ -325,6 +387,9 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: D
         p["proof"].add(f"lua:{b['class']}.{b['member']}")
         p["by"]["effect"].add(f"lua:{b['class']}.{b['member']}")
         p["leaf"].update(b["calls"])
+        if not b["calls"] and _takes_whole(row_of.get(f"{b['class']}:{b['member']}"), off_hex, kind):
+            p["whole"].add(name)
+    _vector_setters(classes, bindings, has_vptr, row_of, proposals)
 
     # roadmap 3.6: a getter whose method's returned value is one field of self (retpaths, the
     # `path` arguments.json gives a named function) names that field, whatever else it touches
@@ -405,6 +470,7 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: D
             p["proof"].add(f"lua:{b['class']}.{b['member']}")
             p["by"][how].add(f"lua:{b['class']}.{b['member']}")
             p[how].add(f["function"])
+    _flow_setters(classes, bindings, has_vptr, row_of, setters)
     taken = {(owner, _subject(n)) for (owner, _off), p in proposals.items() for n in p["names"]}
     for key, sp in sorted(setters.items()):
         have = proposals.get(key)
@@ -417,6 +483,7 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: D
                 _one_name(have["names"] | sp["names"]) == _one_name(have["names"]):
             have["names"] |= sp["names"]                # one subject: the other rules' name stays
             have["proof"] |= sp["proof"]
+            have["flow"] |= sp["flow"]
             for how in ("stores", "writes"):
                 have["by"][how] |= sp["by"][how]
                 have[how] |= sp[how]
@@ -424,15 +491,16 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: D
             refused.append(f"{key[0]}+0x{key[1]:X}: its setters' methods name it {sorted(sp['names'])}; "
                            f"{sorted(have['names'])}, from the other rules, stays")
     _property_members(classes, proposals, properties or [], refused)
+    _slot_accessors(classes, has_vptr, proposals, slot_accessors or [], refused)
 
     by_name: Dict[Tuple[str, str], List[int]] = defaultdict(list)
     for (owner, off), p in proposals.items():
-        if _one_name(p["names"]) is not None:
-            by_name[(owner, _subject(_one_name(p["names"])))].append(off)
+        if _field_name(p) is not None:
+            by_name[(owner, _subject(_field_name(p)))].append(off)
 
     doc: Dict[str, Dict] = {"classes": {}}
     for (owner, off), p in sorted(proposals.items()):
-        name = _one_name(p["names"])
+        name = _field_name(p)
         if name is None or len(p["types"]) != 1:
             refused.append(f"{owner}+0x{off:X}: {sorted(p['names'])} / {sorted(p['types'])} disagree")
             continue
@@ -446,6 +514,117 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: D
             "evidence": _evidence(p),
         })
     return doc, refused
+
+
+def _constant_families(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: Dict[str, bool],
+                       proposals: Dict[Tuple[str, int], Dict], refused: List[str]) -> Set[str]:
+    """Setters without an argument, each storing its own constant in one field as its whole effect on
+    self, name the field by the whole words they all begin with: AISpawnVolume's SetLayoutColumns stores 1
+    at +0x180 and SetLayoutRows 0, so it is m_nLayout. Two or more, constants all different, the stem
+    shorter than every name. Two fields of one stem (SetDirectionRightLeft's and SetDirectionBackFront's)
+    are refused with every other name of two fields. Returns the setters that name one."""
+    named: Set[str] = set()
+    families: Dict[Tuple[str, int, str], Dict[str, int]] = defaultdict(dict)
+    for b in bindings:
+        s = b.get("self_class")
+        if not s or b["class"] not in classes or (b["lua_args"], b["lua_results"]) != (1, 0) \
+                or b["calls"] or b["vslots"] or b["paths"] or len(b["fields"]) != 1 \
+                or not re.match(r"Set[A-Z]", b["member"]):
+            continue
+        (off_hex, kinds), = b["fields"].items()
+        stored = (b.get("constants") or {}).get(off_hex) or []
+        owner = owner_of_field(classes, s, int(off_hex, 16), has_vptr)
+        if owner is not None and len(kinds) == 1 and kinds[0].startswith("w:") and len(stored) == 1:
+            families[(owner, int(off_hex, 16), kinds[0])][f"{b['class']}:{b['member']}"] = stored[0]
+    for (owner, off, kind), family in sorted(families.items()):
+        names = [_words(k.split(":")[1][3:]) for k in family]
+        stem: List[str] = []
+        for group in zip(*names):
+            if len(set(group)) != 1:
+                break
+            stem.append(group[0])
+        if not stem or any(len(w) == len(stem) for w in names):
+            continue                                     # one setter alone shares its whole name with itself
+        if len(set(family.values())) != len(family):
+            refused.append(f"{owner}+0x{off:X}: {sorted(family)} store one constant, so no value of it is theirs")
+            continue
+        typ = _member_type("".join(stem), {kind})
+        if typ is None:
+            continue
+        p = proposals.setdefault((owner, off), _proposal())
+        p["names"].add(f"m_{typ[1]}{''.join(stem)}")
+        p["types"].add(typ[0])
+        p["proof"] |= {f"lua:{k.replace(':', '.')}" for k in family}
+        p["family"].update(family)
+        named |= set(family)
+    return named
+
+
+def _vector_setters(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: Dict[str, bool],
+                    rows: Dict[str, Dict], proposals: Dict[Tuple[str, int], Dict]) -> None:
+    """A setter whose whole effect on self is storing its three float arguments, whole and in order, at
+    three consecutive floats names an LTVector there (KeyFramer::SetTargetOffset, +0x294)."""
+    for b in bindings:
+        s, acc = b.get("self_class"), _accessor(b["member"])
+        if not s or b["class"] not in classes or not acc or acc[1] != "set" or b["calls"] or b["vslots"] \
+                or b["paths"] or (b["lua_args"], b["lua_results"]) != (4, 0) or len(b["fields"]) != 3:
+            continue
+        at: Dict[int, int] = {}
+        for f in (rows.get(f"{b['class']}:{b['member']}") or {}).get("flows") or []:
+            off = _whole_store(f)
+            if off is None or f["params"][0]["c_type"] != "float" or f["params"][0]["arg"] in at:
+                at = {}
+                break
+            at[f["params"][0]["arg"]] = off
+        if sorted(at) != [2, 3, 4] or (at[3], at[4]) != (at[2] + 4, at[2] + 8) \
+                or any(kinds != ["w:f32"] for kinds in b["fields"].values()):
+            continue
+        owner = owner_of_field(classes, s, at[2], has_vptr)
+        if owner is None or owner_of_field(classes, s, at[4], has_vptr) != owner:
+            continue
+        p = proposals.setdefault((owner, at[2]), _proposal())
+        p["names"].add(f"m_v{acc[0]}")
+        p["types"].add("LTVector")
+        p["proof"].add(f"lua:{b['class']}.{b['member']}")
+        p["vector"].add(f"lua:{b['class']}.{b['member']}")
+
+
+def _whole_store(flow: Dict) -> Optional[int]:
+    """The field of self one argument is stored in unchanged by a flow of arguments.json; None for any
+    other flow."""
+    t, ps = flow["target"], flow["params"]
+    if t.get("kind") != "field" or t.get("owner") != "self" or len(ps) != 1 or ps[0]["conv"] or ps[0]["through"]:
+        return None
+    return int(t["offset"], 16)
+
+
+def _flow_setters(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: Dict[str, bool],
+                  rows: Dict[str, Dict], setters: Dict[Tuple[str, int], Dict]) -> None:
+    """A setter whose handler stores its argument whole in one field of self and only constants in others,
+    reading none and calling nothing on self, names that field (AISpawnerAmbientBase::SetPredicate stores
+    it at +0x168 and clears two flags). It joins the methods' setters: it never renames."""
+    for b in bindings:
+        s, acc = b.get("self_class"), _accessor(b["member"])
+        if not s or b["class"] not in classes or not acc or acc[1] != "set" or b["calls"] or b["vslots"] \
+                or b["paths"] or (b["lua_args"], b["lua_results"]) != (2, 0) or len(b["fields"]) < 2:
+            continue
+        flows = (rows.get(f"{b['class']}:{b['member']}") or {}).get("flows") or []
+        off = _whole_store(flows[0]) if len(flows) == 1 else None
+        if off is None or flows[0]["params"][0]["arg"] != 2:
+            continue
+        mine = b["fields"].get(f"{off:#x}") or []
+        others = {k: v for k, v in b["fields"].items() if k != f"{off:#x}"}
+        if any(not k.startswith("w:") for kinds in b["fields"].values() for k in kinds) \
+                or any(k not in (b.get("constants") or {}) for k in others):
+            continue
+        typ, owner = _member_type(acc[0], set(mine)), owner_of_field(classes, s, off, has_vptr)
+        if typ is None or owner is None:
+            continue
+        p = setters.setdefault((owner, off), _proposal())
+        p["names"].add(f"m_{typ[1]}{acc[0]}")
+        p["types"].add(typ[0])
+        p["proof"].add(f"lua:{b['class']}.{b['member']}")
+        p["flow"].add(f"lua:{b['class']}.{b['member']}")
 
 
 def _property_members(classes: Dict[str, Dict], proposals: Dict[Tuple[str, int], Dict], rows: List[Dict],
@@ -492,6 +671,92 @@ def _property_members(classes: Dict[str, Dict], proposals: Dict[Tuple[str, int],
                            + (", ".join(f"{x}+0x{o:X}" for x, o in clash) or "several properties give")
                            + (" has" if clash else ""))
             continue
+        proposals[(c, off)] = p
+
+
+def _slot_accessors(classes: Dict[str, Dict], has_vptr: Dict[str, bool], proposals: Dict[Tuple[str, int], Dict],
+                    accessors: List[Dict], refused: List[str]) -> None:
+    """Roadmap 3.6: an accessor that only calls a slot names the field that slot's implementations
+    return, or store its argument in (sdkgen/slotaccess.py, `slot_accessors` in arguments.json), in
+    each class's own bytes: GameBase:GetVisible's slot returns the byte at GameBase's +0xE9. The last
+    of the rules: it adds its proof to a field another rule names alike and names only fields none
+    names. Three more guards: a field two subjects' setters are known to put their values in is no
+    one's (LightBase's SetHidden and SetVisible both store theirs at +0x121); a value written that is
+    only made from a bool may be its opposite (FactionMemberProp's SetHidden writes `h == 0` at
+    +0x428) and names nothing; and a subject is named once per inheritance line, at the class nearest
+    the root, as slots are (CCharacter keeps a visible byte of its own at +0x2C13, which a second
+    m_bVisible would hide GameBase's behind). Changes `proposals`."""
+    found: Dict[Tuple[str, int], Dict] = {}
+    put: Dict[Tuple[str, int], Set[str]] = defaultdict(set)      # field -> the subjects whose setters put a value there
+
+    def field(base: str, kind: str, place: Dict, held: List[str], ptr: bool):
+        """((owner, offset), (type, prefix)) of a place in the object of each class that holds the
+        implementation, or None where they do not agree on whose it is."""
+        off, width = int(place["offsets"][0], 16), _WIDTHS.get(place["kind"], place["kind"])
+        typ = _member_type(base, {f"{kind}:{width}"} | ({"ptr"} if ptr and width == "i64" else set()))
+        owners = {owner_of_field(classes, c, off, has_vptr) for c in held if c in classes}
+        if typ is None or len(owners) != 1 or None in owners:
+            return None
+        return (owners.pop(), off), typ
+
+    for a in accessors:
+        cls, member = a["binding"].split(":")
+        acc = _accessor(member)
+        if not acc or acc[1] != a["kind"] or cls not in classes:
+            continue
+        for i in a["implementations"]:
+            for place in i.get("into") or []:
+                got = field(acc[0], "w", place, i["classes"], False)
+                if got is not None:
+                    put[got[0]].add(_subject(f"m_{got[1][1]}{acc[0]}"))
+            if a["kind"] == "get":
+                place, how = i.get("path"), "returns"
+                if place is not None and place["truth"] and _WIDTHS.get(place["kind"], place["kind"]) != "i8":
+                    place = None                         # whether a wider field is nonzero is no flag byte
+            else:
+                place, how = next((p for p in i.get("stored") or [] if len(p["offsets"]) == 1), None), "stores"
+                if place is None and a["c_type"] != "bool":
+                    place, how = i.get("written"), "writes"
+            if place is None or len(place["offsets"]) != 1:
+                continue
+            got = field(acc[0], "r" if how == "returns" else "w", place, i["classes"],
+                        how == "returns" and (a["c_type"] or "").endswith("*"))
+            if got is None:
+                continue
+            p = found.setdefault(got[0], _proposal())
+            p["names"].add(f"m_{got[1][1]}{acc[0]}")
+            p["types"].add(got[1][0])
+            p["proof"].add(f"lua:{cls}.{member}")
+            p["slots"].add((a["binding"], a["slot"], i["function"], how))
+
+    subjects: Dict[str, Dict[str, Set[int]]] = defaultdict(lambda: defaultdict(set))
+    for (c, off), p in proposals.items():
+        for n in p["names"]:
+            subjects[c][_subject(n)].add(off)
+    for (c, off), p in sorted(found.items(), key=lambda kv: (len(_ancestors(classes, kv[0][0])), kv[0])):
+        said = f"{c}+0x{off:X}: the implementations of {', '.join(sorted({s[0] for s in p['slots']}))} name it " \
+               f"{sorted(p['names'])}"
+        have = proposals.get((c, off))
+        mine = {_subject(n) for n in p["names"]}
+        if len(mine | put[(c, off)]) != 1 or len(p["types"]) != 1:
+            others = sorted(put[(c, off)] - mine)
+            refused.append(said + (f", and those of another setter put a value there ({', '.join(others)})" if others
+                                   else ", which disagree"))
+            continue
+        if have is not None:
+            if have["types"] == p["types"] and {_subject(n) for n in have["names"]} == mine:
+                have["proof"] |= p["proof"]
+                have["slots"] |= p["slots"]
+            else:
+                refused.append(said + f"; {sorted(have['names'])}, from the other rules, stays")
+            continue
+        subject, = mine
+        line = [c] + _ancestors(classes, c) + _descendants(classes, c)
+        clash = sorted((x, o) for x in line for o in subjects[x].get(subject, ()))
+        if clash:
+            refused.append(said + ", a name " + ", ".join(f"{x}+0x{o:X}" for x, o in clash) + " has on its line")
+            continue
+        subjects[c][subject].add(off)
         proposals[(c, off)] = p
 
 

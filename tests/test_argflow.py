@@ -1029,4 +1029,5 @@ def test_steam_and_gog_agree(gog_table, steam_flow, steam_rows, steam_registry):
         steam_classes = json.load(f)["classes"]
     both = compare_arguments({"arguments": data["steam-1.21"], "classes": steam_classes},
                              {"arguments": gog, "classes": classes})
-    assert both["members_agree"] and both["properties_agree"] and both["slot_params_agree"]
+    assert both["members_agree"] and both["properties_agree"] and both["slot_params_agree"] and both["accessors_agree"]
+    assert gog["slot_accessors"] == data["gog-1.21"]["slot_accessors"]

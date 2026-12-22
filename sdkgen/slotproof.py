@@ -230,8 +230,10 @@ def return_type(mine: List[Optional[Dict]], uses: Dict[str, List]) -> Tuple[Opti
     for _r, k, _w in values:
         if _r == "xmm0" and k in FLOATS:
             got[FLOATS[k]] = f"an implementation returns a {k} in xmm0"
-        if _r == "rax" and k in POINTERS:
-            got["void*"] = f"an implementation returns the address of a place in {'its object' if k == 'member' else 'the image'}"
+    places = sorted({k for r, k, _w in values if r == "rax" and k in POINTERS})
+    if places:
+        got["void*"] = "an implementation returns the address of a place in " + \
+            " or ".join({"member": "its object", "static": "the image"}[k] for k in reversed(places))
     if whole and all(r == "rax" and k in ("truth", "const:0", "const:1") for r, k, _w in every) \
             and any(w == 1 for _r, _k, w in values):
         got["bool"] = f"every implementation ({len(mine)}) returns 0 or 1, in al"

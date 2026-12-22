@@ -73,7 +73,7 @@ public:
     //     Property Area: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Area"), default).
     uint8 _pad_0160[0x8];
     uint64 m_nPredicate;                         // +0x168  derived
-    //     Property Predicate: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Predicate"), default).
+    //     Lua AISpawnerAmbientBase:SetPredicate: stores its argument in this field, and only constants in others. Property Predicate: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Predicate"), default).
     uint64 m_nAutoNodeTag;                       // +0x170  derived
     //     Lua AISpawnerAmbientBase:SetAutoNodeTag: this field is the method's only effect on self. Property AutoNodeTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default).
     uint64 m_nFortAssaultSide;                   // +0x178  derived

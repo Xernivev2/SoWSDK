@@ -23,6 +23,9 @@ NOTFLAG = 0x1F80                                             # 1 where the byte 
 STALE, WIDENED = 0x1FC0, 0x2000                              # a byte tested in a wider register
 STALEFLAGS = 0x2040                                          # flags another instruction wrote since
 RKEEP, RLEAF, RKEEPW, RLEAFW = 0x2080, 0x20C0, 0x2100, 0x2140   # a register a callee leaves
+# a cmov's choice between a field and a constant (GameBase::GetName)
+CHOSEN, CHOSENREG, KEPTREG, INVERTED, OTHERFIELD, NOCONST, HALFCHOSEN, LATEFLAGS, NULLNAME, IMAGE = (
+    0x2180, 0x21C0, 0x2200, 0x2240, 0x2280, 0x22C0, 0x2300, 0x2340, 0x2380, 0x23C0)
 ZEROS = 0x3000                                     # 16 zero bytes in the image: a constant 0.0
 
 
@@ -111,6 +114,26 @@ FUNCS = {
     RKEEP: H("4989ca") + rel(H("e8"), RKEEP + 3, RLEAF) + H("418b4210" "c3"),
     RLEAF: H("c3"),
     RKEEPW: H("4989ca") + rel(H("e8"), RKEEPW + 3, RLEAFW) + H("418b4210" "c3"),
+    # cmp qword [rcx+0x40], 0; lea rax, [rip+ZEROS]; cmovne rax, [rcx+0x40]; ret: the field, or the
+    # address of an empty string in the image where it is null
+    CHOSEN: H("4883794000") + rel(H("488d05"), CHOSEN + 5, ZEROS) + H("480f454140" "c3"),
+    # mov rdx, [rcx+0x40]; test rdx, rdx; lea rax, [rip+ZEROS]; cmovne rax, rdx; ret
+    CHOSENREG: H("488b5140" "4885d2") + rel(H("488d05"), CHOSENREG + 7, ZEROS) + H("480f45c2" "c3"),
+    # mov rax, [rcx+0x40]; test rax, rax; lea rdx, [rip+ZEROS]; cmove rax, rdx; ret
+    KEPTREG: H("488b4140" "4885c0") + rel(H("488d15"), KEPTREG + 7, ZEROS) + H("480f44c2" "c3"),
+    # CHOSEN with cmove: the constant wherever the field is not null
+    INVERTED: H("4883794000") + rel(H("488d05"), INVERTED + 5, ZEROS) + H("480f444140" "c3"),
+    # CHOSEN with cmovne rax, [rcx+0x48]: another field than the one tested
+    OTHERFIELD: H("4883794000") + rel(H("488d05"), OTHERFIELD + 5, ZEROS) + H("480f454148" "c3"),
+    # cmp qword [rcx+0x40], 0; mov rax, rdx; cmovne rax, [rcx+0x40]; ret: the other value is a parameter
+    NOCONST: H("4883794000" "4889d0" "480f454140" "c3"),
+    # cmp dword [rcx+0x40], 0; lea rax, [rip+ZEROS]; cmovne rax, [rcx+0x40]; ret: half the field tested
+    HALFCHOSEN: H("83794000") + rel(H("488d05"), HALFCHOSEN + 4, ZEROS) + H("480f454140" "c3"),
+    # cmp qword [rcx+0x40], 0; lea rax, [rip+ZEROS]; add rcx, 8; cmovne rax, [rcx+0x38]; ret: the add's flags
+    LATEFLAGS: H("4883794000") + rel(H("488d05"), LATEFLAGS + 5, ZEROS) + H("4883c108" "480f454138" "c3"),
+    # CHOSEN by a branch: cmp qword [rcx+0x40], 0; je n; mov rax, [rcx+0x40]; ret; n: lea rax, [rip+ZEROS]; ret
+    NULLNAME: H("4883794000" "7405" "488b4140" "c3") + rel(H("488d05"), NULLNAME + 12, ZEROS) + H("c3"),
+    IMAGE: rel(H("488d05"), IMAGE, ZEROS) + H("c3"),                   # lea rax, [rip+ZEROS]; ret
     RLEAFW: H("4531d2" "c3"),                                         # xor r10d, r10d; ret
 }
 
@@ -214,6 +237,19 @@ def test_the_hand_assembled_code():
     assert text(WIDENED, 0x11)[:3] == ["movzx eax, byte ptr [rcx + 0x10]", "test eax, eax",
                                        f"jne {BASE + WIDENED + 0xB:#x}"]
     assert text(STALEFLAGS, 15) == ["cmp byte ptr [rcx + 0x16c], 0", "add rcx, 8", "setne al", "ret"]
+    empty = f"lea rax, [rip + {ZEROS - CHOSEN - 12:#x}]"
+    assert text(CHOSEN, 18) == ["cmp qword ptr [rcx + 0x40], 0", empty, "cmovne rax, qword ptr [rcx + 0x40]", "ret"]
+    assert text(CHOSENREG, 19) == ["mov rdx, qword ptr [rcx + 0x40]", "test rdx, rdx",
+                                   f"lea rax, [rip + {ZEROS - CHOSENREG - 14:#x}]", "cmovne rax, rdx", "ret"]
+    assert text(KEPTREG, 19) == ["mov rax, qword ptr [rcx + 0x40]", "test rax, rax",
+                                 f"lea rdx, [rip + {ZEROS - KEPTREG - 14:#x}]", "cmove rax, rdx", "ret"]
+    assert text(INVERTED, 18)[2] == "cmove rax, qword ptr [rcx + 0x40]"
+    assert text(OTHERFIELD, 18)[2] == "cmovne rax, qword ptr [rcx + 0x48]"
+    assert text(NOCONST, 14) == ["cmp qword ptr [rcx + 0x40], 0", "mov rax, rdx", "cmovne rax, qword ptr [rcx + 0x40]", "ret"]
+    assert text(HALFCHOSEN, 17)[0] == "cmp dword ptr [rcx + 0x40], 0"
+    assert text(LATEFLAGS, 22)[2:] == ["add rcx, 8", "cmovne rax, qword ptr [rcx + 0x38]", "ret"]
+    assert text(NULLNAME, 20) == ["cmp qword ptr [rcx + 0x40], 0", f"je {BASE + NULLNAME + 12:#x}",
+                                  "mov rax, qword ptr [rcx + 0x40]", "ret", f"lea rax, [rip + {ZEROS - NULLNAME - 19:#x}]", "ret"]
     assert text(RKEEP, 13) == ["mov r10, rcx", f"call {BASE + RLEAF:#x}", "mov eax, dword ptr [r10 + 0x10]", "ret"]
 
 
@@ -232,6 +268,17 @@ def test_what_a_function_returns_from_this():
     assert path_of(rp.of(FIVE)) == ((0x10,), "i32", False, None)
     assert path_of(rp.of(ZERO)) == ((0x10,), "i32", False, None)
     assert path_of(rp.of(INNER)) == ((0x14,), "i32", False, None)
+
+
+def test_a_field_or_a_constant_chosen_by_a_cmov():
+    """GameBase::GetName returns its member, or the address of an empty string where that is null: the
+    field with a constant default, whichever way the cmov is written; nothing where it is chosen the other
+    way round, by a test of another field, of half of it or of flags written since, or against a value
+    that is no constant. A branch's address in the image is such a default too."""
+    rp, _md, _read = _image()
+    name = ((0x40,), "i64", False, None)
+    assert [path_of(rp.of(f)) for f in (CHOSEN, CHOSENREG, KEPTREG, NULLNAME)] == [name] * 4
+    assert [rp.of(f) for f in (INVERTED, OTHERFIELD, NOCONST, HALFCHOSEN, LATEFLAGS, IMAGE)] == [None] * 6
 
 
 def test_the_register_its_handlers_read_decides():

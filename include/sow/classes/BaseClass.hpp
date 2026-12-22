@@ -56,10 +56,12 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_01E();  // slot 0x1E, 3 implementations; one function with BaseLayerClass's, BrushBase's; takes at least rdx (type not proven), r8 (void*)
     SOW_UNKNOWN_SLOT virtual void Unk_01F();  // slot 0x1F, 3 implementations; one function with BaseLayerClass's, BrushBase's; takes at least rdx (type not proven)
 
-    // +0x40 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured (+43 more)
+    uint8 _pad_0008[0x38];
+    void* m_pName;                               // +0x40  derived
+    //     Lua GameBase:GetName: the value its method 0x1152388 returns is this field, read in the method's code (a constant default aside).
     // +0x50 r:i64: Lua AINodeAbstract:GetNodeSet, AISpawnerAmbientBase:ResetPredicate, AISpawnerAmbientSet:GetMaxDistance, AIStimulusEmitterEvent:Activate (+22 more)
     // +0x58 ptr/r:i64: Lua AINodeAbstract:GetNodeSet, CClientKeyframer:ClearTargetObject, CClientKeyframer:SetTargetObject, Camera:SetEnabled (+27 more)
-    uint8 _pad_0008[0x70];
+    uint8 _pad_0048[0x30];
     void* m_pClassInfo;                          // +0x78  MEASURED  first qword: the object's ClassDef
     //     All 133 Lua Cast methods read it. The type test behind CCharacter's cast (0x274A58) takes [[obj+0x78]] as the object's ClassDef and walks m_ParentClass up to CCharacter's record.
     // +0x90 ptr/r:i64: Lua Camera:MoveTo, GameBase:CopyXForm, Prop:UpdateAnimDims
@@ -69,18 +71,16 @@ public:
     //     Three floats read by GameBase:GetDistanceToObject, GameBase:CopyXForm and Camera:MoveTo.
     // LEAD: +0xC8 float m_fScale - A float read and written by Prop:UpdateAnimDims and the character-model overrides; that it is the object's scale is not yet proven by a binding.
     // +0xC8 r:f32/w:f32: Lua CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC, NPC:AnimateClear (+2 more)
-    uint8 _pad_00B8[0x14];
-    int32 m_nGore;                               // +0xCC  derived
-    //     Lua GameBase:SetGore: its method 0x1823d68 writes this field and no other of its object, a value made from its argument.
+    // +0xCC r:i32/r:i8/w:i32: Lua DynamicObjectGroupBrush:SetPhysicallySimulated, GameBase:SetGore, GameBase:SetSolid, InventoryItemUI:Respawn (+4 more)
     // +0xD0 w:f32/w:i32: Lua Camera:SetEnabled, Camera:Skip, CinemaPlayer:Play, CinemaPlayer:PreRenderPrepComplete (+28 more)
     // +0xDF r:i8/w:i8: Lua CPlayerObj:SetSpectatorInvisible, GameBase:SetCastsShadow, InventoryItemUI:Respawn
     // +0xE1 r:i8: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+2 more)
     // +0xE2 r:i8/w:i8: Lua Camera:MoveTo, DynamicObjectGroupBrush:SetPhysicallySimulated, GameBase:CopyXForm, GameBase:SetSolid (+5 more)
-    uint8 _pad_00D0[0x18];
+    uint8 _pad_00B8[0x30];
 };
 static_assert(sizeof(BaseClass) == 0xE8, "BaseClass size");
+static_assert(offsetof(BaseClass, m_pName) == 0x40, "BaseClass::m_pName");
 static_assert(offsetof(BaseClass, m_pClassInfo) == 0x78, "BaseClass::m_pClassInfo");
 static_assert(offsetof(BaseClass, m_vPos) == 0xAC, "BaseClass::m_vPos");
-static_assert(offsetof(BaseClass, m_nGore) == 0xCC, "BaseClass::m_nGore");
 
 }  // namespace sow

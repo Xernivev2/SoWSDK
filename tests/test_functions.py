@@ -607,17 +607,17 @@ def test_the_data_names_and_types_the_functions():
             ["CClientCinematicModel::AttachCinemaArmor"]
     unread = [sum(1 for f in got["functions"] for w in f["reasons"] if "none of its" in w) for got in (steam, gog)]
     assert unread == [452, 453]
-    # roadmap 3.6: the methods whose returned value is a field of this (47), one through a member (12)
+    # roadmap 3.6: the methods whose returned value is a field of this (48), one through a member (12)
     # or one further in (4), read in the register their handlers read, null checks and truths by
     # branches read (every branch on the way to a 1 read); none whose result no handler uses has
     # one. 58 store a Lua argument at one field of each object it reaches and nowhere they cannot
     # follow it (measured 2026-12-19: 34 fields of this, 23 through a member, 2 further in), a
     # bool's truth being the bool and a register a callee leaves kept across its call; 3 store it
-    # in two objects. 27 write one field of their object, of a value made from a Lua argument
+    # in two objects. 25 write one field of their object, of a value made from a Lua argument
     # (writepaths), alike on both builds
     for got in (steam, gog):
         depths = collections.Counter(len(f["path"]["offsets"]) for f in got["functions"] if f.get("path"))
-        assert dict(depths) == {1: 47, 2: 13, 3: 4}
+        assert dict(depths) == {1: 48, 2: 13, 3: 4}
         assert [f["name"] for f in got["functions"] if f.get("path") and len(f["path"]["offsets"]) == 2] == [
             "CCharacter::GetHealth", "CCharacter::GetHealthMax", "CCharacter::GetHealthPct", "CCharacter::GetXPLevel",
             "CCharacter::IsDead", "DynamicObjectGroup::GetStateRecord", "NPC::IsDispatched", "NPC::IsInfighting",
@@ -627,7 +627,7 @@ def test_the_data_names_and_types_the_functions():
         kept = collections.Counter(len(p["offsets"]) for f in got["functions"]
                                    for p in (f.get("stored") or {}).get("2") or [])
         assert (dict(kept), sum(1 for f in got["functions"] if f.get("stored"))) == ({1: 34, 2: 23, 3: 2}, 58)
-        assert sum(1 for f in got["functions"] if f.get("written")) == 27
+        assert sum(1 for f in got["functions"] if f.get("written")) == 25
         assert [f["name"] for f in got["functions"] if len((f.get("stored") or {}).get("2") or []) > 1] == [
             "NavMarker::SetQuestRecord", "WorldCameraController::SetAllowHints", "WorldCameraController::SetEnabled"]
         assert [f["name"] for f in got["functions"] if f.get("path") and f["ret"] is None] == []

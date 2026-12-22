@@ -49,15 +49,18 @@ public:
     // +0x150 r:f32: Lua AISpawnVolume:Reset
     // +0x170 w:f32: Lua AISpawnVolume:Reset
     // +0x17C w:i32: Lua AISpawnVolume:Reset
-    // +0x180 w:i32: Lua AISpawnVolume:SetLayoutColumns, AISpawnVolume:SetLayoutRows
+    uint8 _pad_0120[0x60];
+    int32 m_nLayout;                             // +0x180  derived
+    //     Lua AISpawnVolume:SetLayoutColumns (1), AISpawnVolume:SetLayoutRows (0): each stores its own constant in this field, its only effect on self; the name is the words they share.
     // +0x184 w:i32: Lua AISpawnVolume:SetDirectionLeftRight, AISpawnVolume:SetDirectionRightLeft
     // +0x188 w:i32: Lua AISpawnVolume:SetDirectionBackFront, AISpawnVolume:SetDirectionFrontBack
-    uint8 _pad_0120[0x6C];
+    uint8 _pad_0184[0x8];
     uint8 m_bIsEnabled;                          // +0x18C  derived
     //     Lua AISpawnVolume:IsEnabled, AISpawnVolume:SetEnabled: this field is the method's only effect on self (through the leaf method 0x11674cc). Property Enabled: its class's reader 0x71aa24 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
     uint8 _pad_018D[0x3];
 };
 static_assert(sizeof(AISpawnVolume) == 0x190, "AISpawnVolume size");
+static_assert(offsetof(AISpawnVolume, m_nLayout) == 0x180, "AISpawnVolume::m_nLayout");
 static_assert(offsetof(AISpawnVolume, m_bIsEnabled) == 0x18C, "AISpawnVolume::m_bIsEnabled");
 
 }  // namespace sow

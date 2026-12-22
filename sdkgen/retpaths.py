@@ -16,7 +16,10 @@ through calls (a callee's own result, its `this` replaced by what the call gave 
 `DEPTH` calls down. A path that returns a constant (an immediate, `xor`, or a constant read from
 the image) beside one value is a default, as a null check's (CCharacter::GetHealth returns 1.0
 where its member is null, 0x72DD30's cold path), and leaves that value: the field is what the
-function returns wherever it returns one. A register a 64-bit `test r, r` (or `cmp r, 0`) finds
+function returns wherever it returns one; an address in the image is such a constant too, and a cmov chooses
+as a branch does: after a compare of the whole field with zero, `cmovne r, [field]` over a constant in
+r (GameBase::GetName, an empty string where its member is null), or `cmove r, constant` over the field
+in r, is the field. A register a 64-bit `test r, r` (or `cmp r, 0`) finds
 zero is the constant 0 on the branch that says so, while it still holds what was tested
 (CCharacter::GetXPLevel returns its member itself where that is null). A field's TRUTH is also
 returned by branches: a jz or jnz after a compare of a field with zero (nothing since wrote the
@@ -48,6 +51,7 @@ LOADS = {"mov": "i", "movzx": "z", "movsx": "s", "movsxd": "s", "movss": "f", "m
          "movd": "i", "movq": "i"}
 CONVERTS = ("cvttss2si", "cvtss2si", "cvttsd2si", "cvtsd2si", "cvtss2sd", "cvtsd2ss", "cvtsi2ss", "cvtsi2sd")
 ZERO = ("xor", "xorps", "xorpd", "pxor", "sub")
+CONSTANTS = ("imm", "const", "static")  # an immediate, a constant read from the image, an address in it
 # instructions that leave the flags as a test set them (a jz after them still reads the test)
 FLAGS_KEPT = ("mov", "movzx", "movsx", "movsxd", "movss", "movsd", "movaps", "movups", "movd", "movq", "lea",
               "push", "pop", "nop")
@@ -91,11 +95,28 @@ class ReturnPaths:
         if op.mem.index or not op.mem.base:
             return None
         b = st.get(_norm(insn.reg_name(op.mem.base)))
-        if b is None or b[0] in ("imm", "const", "truth", "conv"):
+        if b is None or b[0] in CONSTANTS or b[0] in ("truth", "conv"):
             return None
         if b[0] == "addr":
             return b[1], b[2] + op.mem.disp
         return b, op.mem.disp
+
+    def _chosen(self, m: str, insn, st: Dict) -> Optional[tuple]:
+        """The field a cmovne or cmove leaves in its register wherever that field is nonzero, a constant
+        being left where it is zero: the flags hold a compare of the whole field with zero (`_test`).
+        None for any other choice."""
+        dst, src = insn.operands
+        kept = st.get(_norm(insn.reg_name(dst.reg)))
+        moved = None
+        if src.type == X86_OP_REG:
+            moved = st.get(_norm(insn.reg_name(src.reg)))
+        elif src.type == X86_OP_MEM:
+            a = self._address(st, insn, src)
+            moved = ("load", a[0], a[1], f"i{src.size * 8}") if a else None
+        nonzero, zero = (moved, kept) if m == "cmovne" else (kept, moved)
+        if nonzero is None or nonzero != st.get("_test") or zero is None or zero[0] not in CONSTANTS:
+            return None
+        return nonzero
 
     def _step(self, insn, st: Dict) -> None:
         m, ops = mnemonic(insn), insn.operands
@@ -189,7 +210,17 @@ class ReturnPaths:
                 kind = "f" if m in ("movss", "movsd") else LOADS[m]
                 st[d] = ("load", a[0], a[1], f"{kind}{src.size * 8}")
                 return
+            if m in ("cmovne", "cmove"):
+                v = self._chosen(m, insn, st)
+                if v is not None:
+                    st[d] = v
+                else:
+                    st.pop(d, None)
+                return
             if m == "lea" and src.type == X86_OP_MEM:
+                if src.mem.base and _norm(insn.reg_name(src.mem.base)) == "rip" and not src.mem.index:
+                    st[d] = ("static", insn.address - self.base + insn.size + src.mem.disp)
+                    return
                 a = self._address(st, insn, src)
                 if a is not None:
                     st[d] = ("addr", a[0], a[1])
@@ -404,7 +435,7 @@ class ReturnPaths:
         if w is not None and w[reg]:
             vals = [self._resolve(v, depth) for v in w[reg]]
             if None not in vals:
-                real = {v for v in vals if v[0] not in ("imm", "const")}
+                real = {v for v in vals if v[0] not in CONSTANTS}
                 if len(real) == 1:
                     got = real.pop()
                 elif not real and reg == "rax":

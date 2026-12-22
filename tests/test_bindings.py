@@ -118,3 +118,47 @@ def test_a_leaf_method_that_only_touches_one_field():
         0x10: "r:0x16c", 0x30: "r:0x140", 0x40: "w:0x1c0",
         0x50: None, 0x60: None, 0x70: None, 0x80: None, 0x90: None, 0xA0: None, 0xB0: None, 0xC0: None}
 
+
+def test_the_constants_a_handler_stores(steam_bindings):
+    """AISpawnVolume's SetLayoutColumns stores 1 at +0x180 and SetLayoutRows 0 (roadmap 3.6); a setter
+    that stores its argument, and a getter, store none."""
+    by = steam_bindings[0]
+    assert by[("AISpawnVolume", "SetLayoutColumns")].consts == {0x180: {1}}
+    assert by[("AISpawnVolume", "SetLayoutRows")].consts == {0x180: {0}}
+    assert BindingReader.to_json(by[("AISpawnVolume", "SetLayoutColumns")])["constants"] == {"0x180": [1]}
+    predicate = by[("AISpawnerAmbientBase", "SetPredicate")]
+    assert predicate.consts[0x168] == {None}
+    assert "0x168" not in BindingReader.to_json(predicate)["constants"]
+    assert "constants" not in BindingReader.to_json(by[("CCharacter", "GetHealth")])
+
+
+STORES = {                                                  # hand-assembled writes to rcx's object (no exe)
+    0x10: ("c6413001" "c3", {0x30: {1}}),                   # mov byte [rcx + 0x30], 1
+    0x20: ("48c74130ffffffff" "c3", {0x30: {0xFFFFFFFFFFFFFFFF}}),    # mov qword [rcx + 0x30], -1
+    0x30: ("83613000" "c3", {0x30: {0}}),                   # and dword [rcx + 0x30], 0
+    0x40: ("836130f7" "c3", {0x30: {None}}),                # and dword [rcx + 0x30], ~8: the rest stays
+    0x50: ("83493001" "c3", {0x30: {None}}),                # or dword [rcx + 0x30], 1
+    0x60: ("895130" "c3", {0x30: {None}}),                  # mov [rcx + 0x30], edx
+    0x70: ("c6413001" "885130" "c3", {0x30: {1, None}}),    # both
+    0x80: ("80793001" "c3", {}),                            # cmp byte [rcx + 0x30], 1: a read
+}
+
+
+def test_what_constants_a_write_stores():
+    """The constant each write of self's field stores, or None for any other value; a field is listed
+    with its constants only where every write of it stores one."""
+    import types
+    from collections import defaultdict
+    from capstone import CS_ARCH_X86, CS_MODE_64, Cs
+    from sdkgen.bindings import SELF, Binding
+    md = Cs(CS_ARCH_X86, CS_MODE_64)
+    md.detail = True
+    r = BindingReader.__new__(BindingReader)
+    r.pe = types.SimpleNamespace(image_base=0x140000000)
+    for a, (code, want) in STORES.items():
+        ev = {"calls": [], "vslots": [], "fields": defaultdict(set), "consts": defaultdict(set), "paths": set(), "events": 0}
+        for insn in md.disasm(bytes.fromhex(code), 0x140000000 + a):
+            r._data_insn(insn, {"rcx": SELF}, ev)
+        assert dict(ev["consts"]) == want, hex(a)
+    b = Binding("A", "SetX", 0x10, 0x10, consts={0x30: {1}, 0x40: {None}, 0x50: {0, None}, 0x60: {2, 0}})
+    assert BindingReader.to_json(b)["constants"] == {"0x30": [1], "0x60": [0, 2]}

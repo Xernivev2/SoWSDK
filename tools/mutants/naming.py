@@ -59,7 +59,7 @@ MUTANTS = [
      '            if m == "setne" and f is not None:', '            if f is not None:',
      [RP, "-k", "returns_from_this"], False, None),
     ("retpaths: a constant on another path is a second value", "sdkgen/retpaths.py",
-     '                real = {v for v in vals if v[0] not in ("imm", "const")}',
+     '                real = {v for v in vals if v[0] not in CONSTANTS}',
      '                real = set(vals)',
      [RP, "-k", "returns_from_this"], False, None),
     ("retpaths: a constant read from the image is not known", "sdkgen/retpaths.py",

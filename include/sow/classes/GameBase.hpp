@@ -145,8 +145,9 @@ public:
     }
 
     // +0xE8 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn
-    // +0xE9 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn
-    uint8 _pad_00E8[0x2];
+    uint8 _pad_00E8[0x1];
+    uint8 m_bVisible;                            // +0xE9  derived
+    //     Lua GameBase:GetVisible: calls slot 0x19 and does nothing else; its implementation 0x4df13c returns this field. Lua GameBase:SetVisible: calls slot 0x18 and does nothing else; its implementations 0x10c5d0, 0x31e9ac each stores its argument in this field.
     uint8 m_nSolid;                              // +0xEA  derived
     //     Lua GameBase:GetSolid: this field is the method's only effect on self (through the leaf method 0x1823c84). Lua GameBase:SetSolid: its method 0x741084 stores its argument in this field.
     // +0xEB r:i8/w:i8: Lua GameBase:SetCastsShadow, InventoryItemUI:Respawn
@@ -158,6 +159,7 @@ public:
     uint8 _pad_00F8[0x28];
 };
 static_assert(sizeof(GameBase) == 0x120, "GameBase size");
+static_assert(offsetof(GameBase, m_bVisible) == 0xE9, "GameBase::m_bVisible");
 static_assert(offsetof(GameBase, m_nSolid) == 0xEA, "GameBase::m_nSolid");
 static_assert(offsetof(GameBase, m_pTable00F0) == 0xF0, "GameBase::m_pTable00F0");
 

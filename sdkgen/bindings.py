@@ -80,6 +80,17 @@ class Binding:
     events: int = 0                                          # total self events (thinness test)
     l_fetches: List[int] = field(default_factory=list)       # helpers called on the Lua state, in order
     leaf: Dict[int, str] = field(default_factory=dict)       # call -> "r:0x16c" / "w:0x1c0" (leaf_access)
+    consts: Dict[int, Set[Optional[int]]] = field(default_factory=dict)   # off -> what each write stores: a constant, or None
+
+
+def _constant_store(m: str, ops) -> Optional[int]:
+    """The constant an instruction stores in its memory operand (`mov [m], 1`; `and [m], 0`), as the
+    unsigned number its bytes are; None for any other write."""
+    if len(ops) != 2 or ops[1].type != X86_OP_IMM or m not in ("mov", "and"):
+        return None
+    if m == "and" and ops[1].imm != 0:
+        return None
+    return ops[1].imm & ((1 << (8 * ops[0].size)) - 1)
 
 
 class BindingReader:
@@ -313,7 +324,7 @@ class BindingReader:
         key = (fn, depth)
         if key in self._trace_cache:
             return self._trace_cache[key]
-        ev = {"calls": [], "vslots": [], "fields": defaultdict(set), "paths": set(), "events": 0}
+        ev = {"calls": [], "vslots": [], "fields": defaultdict(set), "consts": defaultdict(set), "paths": set(), "events": 0}
         self._trace_cache[key] = ev               # recursion guard
         self._walk(fn, {"rcx": SELF}, depth, ev)
         return ev
@@ -376,6 +387,8 @@ class BindingReader:
                 ev["vslots"].extend(sub["vslots"])
                 for off, kinds in sub["fields"].items():
                     ev["fields"][off] |= kinds
+                for off, values in sub["consts"].items():
+                    ev["consts"][off] |= values
                 ev["paths"] |= sub["paths"]
                 ev["events"] += sub["events"]
 
@@ -392,6 +405,8 @@ class BindingReader:
             rw = "w" if (i == 0 and len(ops) > 1 and m not in _READ_ONLY) else "r"
             if bv == SELF and op.mem.disp != 0:
                 ev["fields"][op.mem.disp].add(f"{rw}:{kind}")
+                if rw == "w":
+                    ev["consts"][op.mem.disp].add(_constant_store(m, ops))
                 ev["events"] += 1
             elif isinstance(bv, tuple) and bv[0] == "f":
                 ev["fields"][bv[1]].add("ptr")
@@ -449,7 +464,7 @@ class BindingReader:
         work = [(b.handler, {"rcx": L_STATE})]
         seen: Set[int] = set()
         n = 0
-        ev = {"calls": [], "vslots": [], "fields": defaultdict(set), "paths": set(), "events": 0}
+        ev = {"calls": [], "vslots": [], "fields": defaultdict(set), "consts": defaultdict(set), "paths": set(), "events": 0}
         while work and n < MAX_FN_INSNS:
             start, st = work.pop()
             if start in seen:
@@ -526,6 +541,7 @@ class BindingReader:
         b.leaf = {c: got for c in set(b.calls) if (got := self.leaf_access(c)) is not None}
         b.vslots = sorted(set(ev["vslots"]))
         b.fields = {k: set(v) for k, v in ev["fields"].items()}
+        b.consts = {k: set(v) for k, v in ev["consts"].items()}
         b.paths = set(ev["paths"])
         b.events = ev["events"]
 
@@ -553,6 +569,7 @@ class BindingReader:
             if b.self_class and b.cls in self.table and not self._related(b.cls, b.self_class):
                 # a cast unrelated to the method's own class is an object argument
                 b.self_class, b.calls, b.vslots, b.fields, b.paths, b.events = None, [], [], {}, set(), 0
+                b.consts = {}
                 dropped += 1
         casts = Counter((hex(b.cast), b.self_class) for b in out if b.self_class)
         meta = {"arg_check_helpers": {hex(k): round(v, 3) for k, v in helpers.items()},
@@ -577,6 +594,9 @@ class BindingReader:
             "fields": {f"{k:#x}": sorted(v) for k, v in sorted(b.fields.items())},
             "paths": [[f"{a:#x}", f"{c:#x}"] for a, c in sorted(b.paths)],
             **({"leaf": {f"{c:#x}": v for c, v in sorted(b.leaf.items())}} if b.leaf else {}),
+            # the fields every write of which stores a constant, and those constants
+            **({"constants": {f"{k:#x}": sorted(v) for k, v in sorted(b.consts.items()) if None not in v}}
+               if any(None not in v for v in b.consts.values()) else {}),
         }
 
     def leaf_access(self, fn: int) -> Optional[str]:

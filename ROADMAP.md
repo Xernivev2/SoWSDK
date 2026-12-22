@@ -20,7 +20,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
 | Address IDs | 2,512 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
-| Members named | 134 (130 by accessor rules: 86 the accessor's only effect on self, 31 of them through a leaf method; 20 the field their setter's method stores its argument in; 8 the one field their setter's method writes; 3 the field their method returns; 13 by two of these; an Is-predicate and its setter naming one subject, item 3.6; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
+| Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,512 / 2,512 address IDs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
@@ -1532,6 +1532,47 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   copies the create struct's +0x28 data over it) names nothing. Of the survey's 185 fields, 173 are
   named alike, the other 12 refused as above or lost in the frame (below); one it missed is named,
   DynamicOffMeshLink's `m_nMovementType` (a getter returning the record). 31 new mutants.
+- **Done 2026-12-21: seven more accessor rules** (from a survey of the 337 accessors that named
+  nothing, each sorted by what blocks it). On both builds, alike: 143 members by the accessor rules
+  (130 before, 3 of the new ones named by a property until now), no name changed, one withdrawn
+  (below).
+  - `Has` is a predicate like `Is`: CCharacter's `m_bHasBrand` (+0x2C04).
+  - Of two names of one field, the one whose words begin or end with all of the other's says more:
+    AISpawnerAmbientSet's `m_nSpawnCount` (GetCount and GetSpawnCount) and `m_nAutoNodeTagRecord`.
+    Only where both accessors read or store the field itself (`derive._takes_whole`): SetMinHealthPct
+    converts the field SetMinHealth stores.
+  - Setters without an argument that each store their own constant in one field name it by the words
+    they share: AISpawnVolume's `m_nLayout` (SetLayoutColumns stores 1, SetLayoutRows 0). The binding
+    reader records what constants each write stores (`constants` in `bindings.json`). `Direction`,
+    which names two fields so, is refused.
+  - Three float arguments stored at three consecutive floats are an `LTVector`: KeyFramer's and
+    CClientKeyframer's `m_vTargetOffset`.
+  - A handler that stores its argument in one field and only constants in others names the one:
+    AISpawnerAmbientBase's `m_nPredicate` gains SetPredicate's proof.
+  - `cmovne r, [field]` after a compare of that field with zero, over a constant, returns the field with
+    a default, as a branch does (retpaths): BaseClass's `m_pName` (+0x40), where GameBase::GetName
+    returns an empty string for null.
+  - A virtual accessor names the field its slot's implementations return or store
+    (`sdkgen/slotaccess.py`, `slot_accessors` in `arguments.json`: 39 accessors that only call a slot,
+    101 implementations, each read as a named method is): GameBase's `m_bVisible` (+0xE9),
+    CCharacter's `m_nSpawnAlarmArea`, CPlayerObj's `m_nCheckpointRespawnObject`, WorldPuzzleDoor's
+    `m_bHidden`; three fields gain a proof. It is the last of the rules and never renames; a field two
+    subjects' setters put their values in is no one's (LightBase, SpecialFX and SpecialFXSeq store both
+    SetHidden's and SetVisible's bool in one byte); a value only made from a bool names nothing (it
+    may be its opposite: FactionMemberProp's SetHidden writes `h == 0`); a subject is named once per
+    inheritance line (CCharacter's own visible byte, +0x2C13). A proof whose self is an ancestor holds
+    where the class that has the member holds the implementation (`facts.add_slot_reach`).
+  - Withdrawn: BaseClass's `m_nGore` (+0xCC, named 2026-12-19). GameBase::SetGore sets bit 3 of a flags
+    word there (`and [m], ~8; or [m], eax`), which SetSolid and others use too: the word is not the
+    gore. A write that keeps part of what its field held (an and, or or add in place, or a value made
+    from the field's own) now names nothing (`writepaths.OLD`). Every other name of that rule was read
+    again: each is stored whole.
+  - The build comparison now holds each named method's returned, stored and written fields, and the
+    virtual accessors' (it compared signatures alone): all alike.
+- **Open, with method (accessors):** single bits as named flags (SetGore's bit 3, AISpawnerAmbientBase
+  SetEnabled's bit 2 of +0x1A0): record the mask a write in place changes and the bit a getter tests,
+  and declare a flag constant beside the word; views inside views (CCharacter::GetCurrentCombatState,
+  NPC::GetLeader and two more reach a third object): let a view's member point to another view.
 - **Open, with method (property names):** fields read through a record another property names
   (AINodeBattle's `[[this + 0x578] + ...]`, its SetupRecord's): type the record by the category
   its lookup searches and name the field `SetupRecord.Field`; the properties filling what a member

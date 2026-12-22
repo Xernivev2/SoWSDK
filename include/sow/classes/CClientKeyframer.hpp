@@ -111,15 +111,16 @@ public:
     //     The methods of CClientKeyframer store 0x200cc40 (unnamed, 3 slots) here.
     // +0x238 r:i64: Lua CClientKeyframer:SetEnabled
     // +0x240 r:i64: Lua CClientKeyframer:SetEnabled
-    // +0x26C w:f32: Lua CClientKeyframer:SetTargetOffset
-    // +0x270 w:f32: Lua CClientKeyframer:SetTargetOffset
-    // +0x274 w:f32: Lua CClientKeyframer:SetTargetOffset
+    uint8 _pad_0178[0xF4];
+    LTVector m_vTargetOffset;                    // +0x26C  derived
+    //     Lua CClientKeyframer:SetTargetOffset: stores its three float arguments here, in order, and does nothing else.
     // +0x2B8 ptr/r:i64: Lua CClientKeyframer:SetEnabled
-    uint8 _pad_0178[0x180];
+    uint8 _pad_0278[0x80];
 };
 static_assert(sizeof(CClientKeyframer) == 0x2F8, "CClientKeyframer size");
 static_assert(offsetof(CClientKeyframer, m_pTable0120) == 0x120, "CClientKeyframer::m_pTable0120");
 static_assert(offsetof(CClientKeyframer, m_pTable0148) == 0x148, "CClientKeyframer::m_pTable0148");
 static_assert(offsetof(CClientKeyframer, m_pTable0170) == 0x170, "CClientKeyframer::m_pTable0170");
+static_assert(offsetof(CClientKeyframer, m_vTargetOffset) == 0x26C, "CClientKeyframer::m_vTargetOffset");
 
 }  // namespace sow

@@ -197,7 +197,9 @@ public:
     }
 
     // +0x2D68 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation
-    // +0x2D90 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation
+    uint8 _pad_2C60[0x130];
+    uint64 m_nCheckpointRespawnObject;           // +0x2D90  derived
+    //     Lua CCharacter:SetCheckpointRespawnObject: calls slot 0x84 and does nothing else; its implementation 0x19bf79c stores its argument in this field.
     // +0x2EC0 r:i64: Lua CPlayerObj:Script_SetCharacterModelOverride
     // +0x2EC8 r:i64/w:i64: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride
     // +0x2ED8 r:i64/w:i64: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
@@ -212,7 +214,7 @@ public:
     // +0x384C w:i8: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
     // +0x3880 r:i8: Lua CPlayerObj:ActivateAchievement, CPlayerObj:AllowMovement, CPlayerObj:BaitTypeActivated, CPlayerObj:IncrementProfileDataInteger (+1 more)
     // +0x3881 w:i8: Lua CPlayerObj:AllowMovement
-    uint8 _pad_2C60[0xC22];
+    uint8 _pad_2D98[0xAEA];
     uint8 m_bSpectatorInvisible;                 // +0x3882  derived
     //     Lua CPlayerObj:SetSpectatorInvisible: its method 0x19bfd6c stores its argument in this field.
     // +0x3884 r:i8/w:i8: Lua CPlayerObj:AllowMovement
@@ -222,6 +224,7 @@ public:
     uint8 _pad_3915[0x66B];
 };
 static_assert(sizeof(CPlayerObj) == 0x3F80, "CPlayerObj size");
+static_assert(offsetof(CPlayerObj, m_nCheckpointRespawnObject) == 0x2D90, "CPlayerObj::m_nCheckpointRespawnObject");
 static_assert(offsetof(CPlayerObj, m_bSpectatorInvisible) == 0x3882, "CPlayerObj::m_bSpectatorInvisible");
 static_assert(offsetof(CPlayerObj, m_nPlayerBeingTargeted) == 0x3914, "CPlayerObj::m_nPlayerBeingTargeted");
 

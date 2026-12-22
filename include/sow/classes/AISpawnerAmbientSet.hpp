@@ -251,10 +251,12 @@ public:
     // +0x1CC w:f32: Lua AISpawnerAmbientSet:SetInstanceCooldownTime
     // +0x238 w:i32: Lua AISpawnerAmbientSet:ForceScenarioShutdown
     // +0x23C w:i32: Lua AISpawnerAmbientSet:ForceScenarioShutdown
-    // +0x244 r:i16: Lua AISpawnerAmbientSet:GetCount, AISpawnerAmbientSet:GetSpawnCount
+    uint8 _pad_01C8[0x7C];
+    uint16 m_nSpawnCount;                        // +0x244  derived
+    //     Lua AISpawnerAmbientSet:GetCount, AISpawnerAmbientSet:GetSpawnCount: this field is the method's only effect on self.
     // +0x248 r:i16/w:i16: Lua AISpawnerAmbientSet:SetAIToSpawn, AISpawnerAmbientSet:SetEnabled
     // +0x24A r:i16: Lua AISpawnerAmbientSet:SetEnabled
-    uint8 _pad_01C8[0x8C];
+    uint8 _pad_0246[0xE];
     uint8 m_bTimeOfDay_DayOnly;                  // +0x254  derived
     //     Property TimeOfDay_DayOnly: its class's reader 0x1abf984 stores here the bool its object's property record holds for it, Get(record, Hash("TimeOfDay_DayOnly"), default).
     uint8 _pad_0255[0x1];
@@ -290,8 +292,10 @@ public:
     //     Property HijackType: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("HijackType"), default).
     // +0x2A8 ptr/r:i64: Lua AISpawnerAmbientSet:HasScenarioCategory
     // +0x2B0 r:i64: Lua AISpawnerAmbientSet:HasScenarioCategory
-    // +0x2D8 r:i64/w:i64: Lua AISpawnerAmbientSet:GetAutoNodeTagRecord, AISpawnerAmbientSet:SetAutoNodeTag
-    uint8 _pad_0278[0x88];
+    uint8 _pad_0278[0x60];
+    uint64 m_nAutoNodeTagRecord;                 // +0x2D8  derived
+    //     Lua AISpawnerAmbientSet:GetAutoNodeTagRecord, AISpawnerAmbientSet:SetAutoNodeTag: this field is the method's only effect on self. Property AutoNodeTag: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default).
+    uint8 _pad_02E0[0x20];
 };
 static_assert(sizeof(AISpawnerAmbientSet) == 0x300, "AISpawnerAmbientSet size");
 static_assert(offsetof(AISpawnerAmbientSet, m_fOptionalMinDistance) == 0x150, "AISpawnerAmbientSet::m_fOptionalMinDistance");
@@ -301,6 +305,7 @@ static_assert(offsetof(AISpawnerAmbientSet, m_nSpawnPredicate) == 0x178, "AISpaw
 static_assert(offsetof(AISpawnerAmbientSet, m_nRemovalRecord) == 0x188, "AISpawnerAmbientSet::m_nRemovalRecord");
 static_assert(offsetof(AISpawnerAmbientSet, m_nScenarioSetup) == 0x1B8, "AISpawnerAmbientSet::m_nScenarioSetup");
 static_assert(offsetof(AISpawnerAmbientSet, m_nScenarioCategory) == 0x1C0, "AISpawnerAmbientSet::m_nScenarioCategory");
+static_assert(offsetof(AISpawnerAmbientSet, m_nSpawnCount) == 0x244, "AISpawnerAmbientSet::m_nSpawnCount");
 static_assert(offsetof(AISpawnerAmbientSet, m_bTimeOfDay_DayOnly) == 0x254, "AISpawnerAmbientSet::m_bTimeOfDay_DayOnly");
 static_assert(offsetof(AISpawnerAmbientSet, m_bEnabled) == 0x256, "AISpawnerAmbientSet::m_bEnabled");
 static_assert(offsetof(AISpawnerAmbientSet, m_bDisableOnScenarioSpawn) == 0x25A, "AISpawnerAmbientSet::m_bDisableOnScenarioSpawn");
@@ -312,5 +317,6 @@ static_assert(offsetof(AISpawnerAmbientSet, m_bNamedSpawnerRequired) == 0x261, "
 static_assert(offsetof(AISpawnerAmbientSet, m_bUseSpawnClosets) == 0x263, "AISpawnerAmbientSet::m_bUseSpawnClosets");
 static_assert(offsetof(AISpawnerAmbientSet, m_nForceNextScenario) == 0x264, "AISpawnerAmbientSet::m_nForceNextScenario");
 static_assert(offsetof(AISpawnerAmbientSet, m_nHijackType) == 0x270, "AISpawnerAmbientSet::m_nHijackType");
+static_assert(offsetof(AISpawnerAmbientSet, m_nAutoNodeTagRecord) == 0x2D8, "AISpawnerAmbientSet::m_nAutoNodeTagRecord");
 
 }  // namespace sow

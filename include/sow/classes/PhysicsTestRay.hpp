@@ -43,7 +43,7 @@ public:
     uint64 m_nExcludedCharacterTypeList;         // +0x1A0  derived
     //     Property ExcludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedCharacterTypeList"), default).
     uint8 m_bEnabled;                            // +0x1A8  derived
-    //     Property Enabled: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
+    //     Lua PhysicsTestRay:GetEnabled: calls slot 0x24 and does nothing else; its implementation 0x1a534d4 returns this field. Property Enabled: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
     uint8 m_bCollectAllObjectsOnPath;            // +0x1A9  derived
     //     Property CollectAllObjectsOnPath: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("CollectAllObjectsOnPath"), default).
     uint8 m_bUseScript;                          // +0x1AA  derived

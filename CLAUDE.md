@@ -195,7 +195,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   finds zero is 0 on that branch, and a field's truth is also returned by branches (1 only where
   the one field tested is nonzero, null checks of its pointers aside, 0 elsewhere, with some 0;
   a branch it does not read makes the conditions not known; meeting paths keep the conditions
-  all have); returns come from each block's final state; 63 of the 744 methods return one. A getter names the field of `this` its method returns, or the flag byte
+  all have); returns come from each block's final state; 65 of the 744 methods return one. A getter names the field of `this` its method returns, or the flag byte
   whose truth it returns (a wider field's truth names nothing).
 - Stored paths (`sdkgen/storepaths.py`, measured 2026-12-18; truths 2026-12-19): where a method
   stores each argument register's entry value (whole, widened or its low part; a register copy of
@@ -221,8 +221,19 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   a callee handed `this` in rcx is followed, and `this` handed any other way, a write through a
   pointer the walk does not know, an indexed or string write through `this`: not known. PREMISE:
   what a method is handed or a call returns is another object. `written` gives the one field of
-  its object a method writes, of a value made from a Lua argument: 27 methods; a setter names it
-  where no stored argument names a field of `this` (8 members by it alone).
+  its object a method writes, of a value made from a Lua argument: 25 methods; a setter names it
+  where no stored argument names a field of `this` (7 members by it alone).
+- More accessor rules (measured 2026-12-21, `sdkgen/derive.py`): the fuller of two names of one field
+  (whole words, both accessors touching the field itself: `_takes_whole`); constant setters by the
+  words they share (`constants` in `bindings.json`); three floats in a row are an `LTVector`; an
+  argument stored beside constants. A write that keeps part of what its field held (in place, or
+  through a register: `writepaths.OLD`) is no value of it: SetGore sets bit 3 of the flags at +0xCC.
+  A `cmovne` over a constant returns its field with a default (GetName), an address in the image being
+  a constant (`static`). Virtual accessors (`sdkgen/slotaccess.py`, `slot_accessors`): each
+  implementation of the one slot an accessor calls is read as a method; the last rule, never a rename;
+  a field two subjects' setters put values in is no one's, a value made from a bool may be its
+  opposite, a subject is named once per inheritance line; the proof reaches the member through the
+  classes that hold the implementation (`facts.add_slot_reach`).
 - Properties (`sdkgen/propnames.py`, measured 2026-12-20): a reader stores
   `Get(record, Hash("Name"), default)` in its object's fields, the record `[this + 0x50]` or
   `[create struct + 0x198]`; the struct is rdx in slot 0xC and in the slots a class's creation

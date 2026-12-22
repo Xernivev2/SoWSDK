@@ -48,6 +48,8 @@ def test_the_return_one_implementation_proves():
     for kind, where in (("member", "its object"), ("static", "the image")):
         got = sp.return_type([_ret("value", ("rax", kind, 8)), _ret("value", ("rax", "const:0", 4)), UNKNOWN], {})
         assert got == ("void*", f"an implementation returns the address of a place in {where}")
+    both = [_ret("value", ("rax", "static", 8)), _ret("value", ("rax", "member", 8))]
+    assert sp.return_type(both, {}) == ("void*", "an implementation returns the address of a place in the image or its object")
     assert sp.return_type([_ret("value", ("rax", "addr", 8))], {})[0] is None      # arithmetic, for all it says
     assert sp.return_type([_ret("unknown", ("rax", "member", 8))], {})[0] is None  # it may return nothing
 

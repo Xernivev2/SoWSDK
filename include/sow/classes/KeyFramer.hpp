@@ -154,12 +154,12 @@ public:
     //     The methods of KeyFramer store 0x1faecd0 (unnamed, 3 slots) here.
     // +0x260 r:i64: Lua KeyFramer:SetEnabled
     // +0x268 r:i64: Lua KeyFramer:SetEnabled
-    // +0x294 w:f32: Lua KeyFramer:SetTargetOffset
-    // +0x298 w:f32: Lua KeyFramer:SetTargetOffset
-    // +0x29C w:f32: Lua KeyFramer:SetTargetOffset
+    uint8 _pad_01A0[0xF4];
+    LTVector m_vTargetOffset;                    // +0x294  derived
+    //     Lua KeyFramer:SetTargetOffset: stores its three float arguments here, in order, and does nothing else.
     // +0x2E0 ptr/r:i64: Lua KeyFramer:SetEnabled
     // +0x2FC r:i8: Lua KeyFramer:GetForward
-    uint8 _pad_01A0[0x160];
+    uint8 _pad_02A0[0x60];
     uint8 m_bEnabled;                            // +0x300  derived
     //     Lua KeyFramer:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1a5d3cc).
     uint8 m_nPause;                              // +0x301  derived
@@ -171,6 +171,7 @@ static_assert(offsetof(KeyFramer, m_pTable0120) == 0x120, "KeyFramer::m_pTable01
 static_assert(offsetof(KeyFramer, m_pTable0148) == 0x148, "KeyFramer::m_pTable0148");
 static_assert(offsetof(KeyFramer, m_pTable0170) == 0x170, "KeyFramer::m_pTable0170");
 static_assert(offsetof(KeyFramer, m_pTable0198) == 0x198, "KeyFramer::m_pTable0198");
+static_assert(offsetof(KeyFramer, m_vTargetOffset) == 0x294, "KeyFramer::m_vTargetOffset");
 static_assert(offsetof(KeyFramer, m_bEnabled) == 0x300, "KeyFramer::m_bEnabled");
 static_assert(offsetof(KeyFramer, m_nPause) == 0x301, "KeyFramer::m_nPause");
 

@@ -30,7 +30,7 @@ from .builds import KNOWN, REPO_ROOT, identify, local_paths
 from .catalog import compare, compare_md, scan_build, write_catalog
 from .cppcheck import check_umbrella
 from .emit_cpp import BANNER, _users, _w, emit, plan_slots
-from .facts import (COMMENT_ONLY, Layout, Member, add_method_reach, binding_index, check as check_facts,
+from .facts import (COMMENT_ONLY, Layout, Member, add_method_reach, add_slot_reach, binding_index, check as check_facts,
                     check_slots, load as load_facts)
 from .guard import checked_output
 
@@ -397,6 +397,8 @@ def cmd_headers(args) -> int:
                                                      .get("functions") or {}).get("functions")))
     props = ((cats[args.primary].get("arguments") or {}).get("properties") or {}).get("rows") or []
     index.update(propnames.proof_index(props))
+    virtuals = (cats[args.primary].get("arguments") or {}).get("slot_accessors") or []
+    add_slot_reach(index, virtuals)
     curated, errors = check_facts(load_facts(FACTS), layout, index)
     if errors:
         print(f"{len(errors)} error(s) in {FACTS}; no headers written:")
@@ -405,7 +407,7 @@ def cmd_headers(args) -> int:
         return 1
     acc_doc, refused = derive.accessor_members(
         classes, binds, poly, (((cats[args.primary].get("arguments") or {}).get("functions") or {}).get("functions")),
-        props)
+        props, (cats[args.primary].get("arguments") or {}).get("bindings"), virtuals)
     derived, derr = check_facts(acc_doc, layout, index, derived=True)
     refused += [f"check: {e}" for e in derr]
     members, dropped = _merge(curated, derived)

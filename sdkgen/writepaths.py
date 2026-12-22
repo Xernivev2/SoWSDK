@@ -13,7 +13,10 @@ from what the parameters its callee reads are (`reads`: argcallees.Callees.param
 stack positions), and from the frame where it reads a frame address it is handed; a call whose
 reads are not known (through a pointer, or no `reads`) makes its result from nothing, so that no
 value is said to be made from an argument it may not be. A zeroing `xor r, r` reads nothing; a branch the argument chooses makes nothing of it (a constant
-stored on one is no value made from it). Paths that meet keep what any of them made a value from.
+stored on one is no value made from it). Paths that meet keep what any of them made a value from. A
+value is made from the fields of `this` it is loaded from too (("at", path)), so that a write that
+keeps part of what its field held is told from one that sets it: GameBase::SetGore sets bit 3 of the
+flags at +0xCC (`and [m], ~8; or [m], eax`), which are not the gore; its value is made from `OLD`.
 
 A WRITE is any instruction storing into memory: at a path from `this` (`this` itself, a member's
 object through loads, or an object inside either) it is noted with its path, its width and what its
@@ -28,8 +31,8 @@ in rcx writes what its callee writes, through its own `this`, at most DEPTH call
 made from what the call handed the callee's parameters it is made from. A callee handed only other
 objects writes nothing of `this`.
 
-THE RESULT: [(path offsets from this, kind, the parameter registers the value is made from)] for a
-function, or None where its writes are not known; the kind as storepaths gives it (i8 to i64 as wide
+THE RESULT: [(path offsets from this, kind, the parameter registers the value is made from, and OLD
+where it is made from what the field held)] for a function, or None where its writes are not known; the kind as storepaths gives it (i8 to i64 as wide
 as written, f32 and f64 for movss and movsd).
 """
 
@@ -45,6 +48,7 @@ from .vtables import _norm, mnemonic
 
 Write = Tuple[Tuple[int, ...], str, FrozenSet[str]]
 NONE: FrozenSet[str] = frozenset()
+OLD = "old"             # what a written field held before: part of it is kept, or added to
 VOLATILE_REGS = ("rax", "rcx", "rdx", "r8", "r9", "r10", "r11",
                  "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5")
 STRINGS = ("stosb", "stosw", "stosd", "stosq", "movsb", "movsw", "movsq")   # and rep-prefixed ones, string movsd
@@ -94,6 +98,11 @@ class WritePaths(StorePaths):
                 at = self._frame(insn, op, st)
                 if at is not None:
                     out |= st.get(_key(("frame", at)), NONE)
+                    continue
+                a = self._address(st, insn, op)
+                path = _chain(a[0]) if a is not None else None
+                if path is not None:                     # a field of this, or of what its members hold
+                    out.add(("at", path + (a[1],)))
         return frozenset(out)
 
     def _step(self, insn, st: Dict) -> None:
@@ -170,7 +179,7 @@ class WritePaths(StorePaths):
         if op.mem.base == X86_REG_RIP and not op.mem.index:
             return []                                    # a global
         b = st.get(base)
-        if b is not None and b[0] in ("const", "sp") and not op.mem.index:
+        if b is not None and b[0] in ("const", "static", "sp") and not op.mem.index:
             return []                                    # a global's address in a register; the frame
         if op.mem.index or _string(m, ops):
             if b is None or _into_this(b) or _chain(b) == ():
@@ -182,6 +191,8 @@ class WritePaths(StorePaths):
         path = _chain(a[0])
         if path is None:
             return []                                    # another object: an argument's, a call's result
+        if op.access & 1:                                # and, or, add...: part of what it held stays
+            made |= {OLD}
         return [("write", path + (a[1],), {"movss": "f32", "movsd": "f64"}.get(m, f"i{op.size * 8}"), made)]
 
     def _call(self, insn, ops, st: Dict) -> list:
@@ -245,7 +256,7 @@ class WritePaths(StorePaths):
             if item[0] == "unknown":
                 return None
             if item[0] == "write":
-                out.add((item[1], item[2], item[3]))
+                out.add((item[1], item[2], _kept_old(item[1], item[3])))
             elif item[0] == "call":
                 _k, t, at, handed = item
                 sub = self.writes(t, depth - 1) if t is not None and depth > 0 else None
@@ -255,20 +266,28 @@ class WritePaths(StorePaths):
                     joined = _join(at, path)
                     if joined is None:
                         return None
-                    out.add((joined, kind, frozenset().union(*(handed.get(r, NONE) for r in made))))
+                    made = frozenset().union(*(handed.get(r, NONE) if r != OLD else {OLD} for r in made))
+                    out.add((joined, kind, _kept_old(joined, made)))
         got = sorted(out, key=lambda x: (x[0], x[1], sorted(x[2])))
         self._writes[key] = got
         return got
 
 
+def _kept_old(path: Tuple[int, ...], made: FrozenSet) -> FrozenSet[str]:
+    """What a value written at `path` is made from, the fields it is loaded from told by one word: OLD
+    where one of them is the field written."""
+    return frozenset(r for r in made if isinstance(r, str)) | ({OLD} if ("at", path) in made else NONE)
+
+
 def one_field(writes: Optional[List[Write]], reg: str) -> Optional[Tuple[int, str]]:
     """(offset, kind) of the one field of `this` a method writes, where every write it makes to
     `this` is that field, as one kind (writes into objects its members point to aside), and one of
-    them stores a value made from parameter `reg`; None otherwise."""
+    them stores a value made from parameter `reg`; None otherwise, and where any keeps part of what the
+    field held (one bit of a flags word is not the word, a sum not what was added)."""
     if not writes:
         return None
     own = {(p[0], kind) for p, kind, _m in writes if len(p) == 1}
-    if len(own) != 1:
+    if len(own) != 1 or any(len(p) == 1 and OLD in made for p, _k, made in writes):
         return None
     (off, kind), = own
     if not any(len(p) == 1 and reg in made for p, _k, made in writes):

@@ -192,6 +192,19 @@ virtual function is a breaking change.
   `slot_returns` covers every table function. 61 new mutants: 994 in all.
   **Breaking:** an override or a call written against `void Unk_XXX()` of one of these 177 no longer
   matches its declaration.
+- Item 3.6: seven more accessor rules. 11 new members on both builds, alike: BaseClass's `m_pName`,
+  GameBase's `m_bVisible`, CCharacter's `m_bHasBrand` and `m_nSpawnAlarmArea`, CPlayerObj's
+  `m_nCheckpointRespawnObject`, WorldPuzzleDoor's `m_bHidden`, KeyFramer's and CClientKeyframer's
+  `m_vTargetOffset` (an `LTVector`), AISpawnVolume's `m_nLayout`, AISpawnerAmbientSet's `m_nSpawnCount`
+  and `m_nAutoNodeTagRecord`; 292 named members in all. A virtual accessor names the field its slot's
+  implementations return or store (`sdkgen/slotaccess.py`, `slot_accessors` in `arguments.json`);
+  `Has` reads as `Is` does; the fuller of two names of one field; constant setters by the words they
+  share (`constants` in `bindings.json`); three floats in a row; an argument stored beside cleared
+  flags; a `cmovne`'s constant default. The build comparison holds the fields each method returns,
+  stores and writes.
+  **Breaking, a correction:** BaseClass's `m_nGore` (+0xCC) is withdrawn. GameBase::SetGore sets one
+  bit of a flags word other methods use too, so the name was wrong; a write that keeps part of what
+  its field held names nothing now.
 
 ## 0.2.0 (2026-12-18)
 

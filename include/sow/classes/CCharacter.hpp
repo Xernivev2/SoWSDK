@@ -1238,9 +1238,9 @@ public:
     //     166 Lua methods go through it. GetHealth returns the float at [m_pCombat+0x42C]; IsAlive tests the byte at [m_pCombat+0x4A0].
     uint8 _pad_26B0[0x40];
     uint64 m_nSpawnArea;                         // +0x26F0  derived
-    //     Lua CCharacter:GetSpawnArea: this field is the method's only effect on self.
-    // +0x26F8 r:i64: Lua NPC:RaiseAlarm, NPC:RaiseAlarmNode
-    uint8 _pad_26F8[0x8];
+    //     Lua CCharacter:GetSpawnArea: this field is the method's only effect on self. Lua CCharacter:SetSpawnArea: calls slot 0x6A and does nothing else; its implementation 0x35dc78 writes this field and no other of its object, a value made from its argument.
+    uint64 m_nSpawnAlarmArea;                    // +0x26F8  derived
+    //     Lua CCharacter:SetSpawnAlarmArea: calls slot 0x6B and does nothing else; its implementation 0x35dc38 writes this field and no other of its object, a value made from its argument.
     uint8 m_bIsPlayer;                           // +0x2700  derived
     //     Lua CCharacter:IsPlayer: this field is the method's only effect on self (through the leaf method 0x1156ae4).
     uint8 _pad_2701[0x7];
@@ -1265,8 +1265,10 @@ public:
     // +0x2B98 r:i64/w:i64: Lua CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower, CCharacter:SetOverrideNavMarker (+2 more)
     // +0x2BC0 r:f32: Lua CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC, NPC:AnimateClear (+1 more)
     // +0x2BF8 r:i32: Lua CCharacter:ClearPerceptionTargetType, CCharacter:SetPerceptionTargetType, NPC:AnimateClear, NPC:MonitorCharacter (+2 more)
-    // +0x2C04 r:i8: Lua CCharacter:HasBrand, CCharacter:SetFactionMemberNavmarkerVisible, CCharacter:SetGruntTrait, CCharacter:SetIsPlayerFollower (+5 more)
-    uint8 _pad_2B30[0xDB];
+    uint8 _pad_2B30[0xD4];
+    uint8 m_bHasBrand;                           // +0x2C04  derived
+    //     Lua CCharacter:HasBrand: this field is the method's only effect on self (through the leaf method 0x114a24c).
+    uint8 _pad_2C05[0x6];
     uint8 m_bIsVisionModeOn;                     // +0x2C0B  derived
     //     Lua CCharacter:IsVisionModeOn: this field is the method's only effect on self (through the leaf method 0x1154010).
     uint8 _pad_2C0C[0x1];
@@ -1301,11 +1303,13 @@ static_assert(offsetof(CCharacter, m_pMount) == 0x2578, "CCharacter::m_pMount");
 static_assert(offsetof(CCharacter, m_pRider) == 0x25A0, "CCharacter::m_pRider");
 static_assert(offsetof(CCharacter, m_pCombat) == 0x26A8, "CCharacter::m_pCombat");
 static_assert(offsetof(CCharacter, m_nSpawnArea) == 0x26F0, "CCharacter::m_nSpawnArea");
+static_assert(offsetof(CCharacter, m_nSpawnAlarmArea) == 0x26F8, "CCharacter::m_nSpawnAlarmArea");
 static_assert(offsetof(CCharacter, m_bIsPlayer) == 0x2700, "CCharacter::m_bIsPlayer");
 static_assert(offsetof(CCharacter, m_nFaction) == 0x2708, "CCharacter::m_nFaction");
 static_assert(offsetof(CCharacter, m_nObjectAttachedTo) == 0x2B08, "CCharacter::m_nObjectAttachedTo");
 static_assert(offsetof(CCharacter, m_nCombatCharacterType) == 0x2B20, "CCharacter::m_nCombatCharacterType");
 static_assert(offsetof(CCharacter, m_nPersonality) == 0x2B28, "CCharacter::m_nPersonality");
+static_assert(offsetof(CCharacter, m_bHasBrand) == 0x2C04, "CCharacter::m_bHasBrand");
 static_assert(offsetof(CCharacter, m_bIsVisionModeOn) == 0x2C0B, "CCharacter::m_bIsVisionModeOn");
 static_assert(offsetof(CCharacter, m_bIsGangMember) == 0x2C0D, "CCharacter::m_bIsGangMember");
 static_assert(offsetof(CCharacter, m_bTargetable) == 0x2C16, "CCharacter::m_bTargetable");
