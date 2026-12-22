@@ -414,6 +414,13 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   a loaded bool handed to `G(object, n, value)` is the bit G sets for 1 and clears for 0. A bit saved under one name and loaded under
   another is no one's. An enum names flags where three bits or more have its names, none contradicts and no other enum fits as well. A
   function that names every value of one enum makes its operand that enum's. An answer that picks no place names the function (`asks`).
+- Who works on the saved objects (`sdkgen/savedwork.py`, measured 2026-12-22): from the ways in, the save functions, what they hand an object on
+  to and the callers of a GETTER (at most 0x200 bytes, one value returned on every path, null aside). A LINK: a pointer the save code does not
+  follow leads to the object whose address alone is stored there, or that a function it is handed to is otherwise handed alone and reads a named
+  place of, past its start. THE LOOKUP (Steam 0x18D93C, GOG 0x1F9FD0): a captain's KEY is `{its faction's record, its number in the faction's
+  pool at +8}` (several factions may share a pool); the function is proven by running it on made-up factions; a place whose address it is handed is a key. PREMISE: a register a
+  callee does not read is no parameter. CONTROL: 136 named places decided by their uses alone, none otherwise than it is saved.
+  The category the loading code looks a record up in is no proof of what it is (`AmbushMgr`'s chances: the game looks in the wrong one).
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

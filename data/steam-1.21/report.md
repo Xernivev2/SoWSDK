@@ -221,3 +221,38 @@ The game's database lies at `[0x2a68368]` once loaded. 6 modules list the record
 | SimEvent | 0x1befd6c, 0x1bf05d8 | 13 |
 | Socket | 0x1bfbbdc | 2 |
 | SocketMgr | 0x1c683a4 | 0 |
+
+## The code that works on the saved objects (roadmap 3.16)
+
+5836 functions work on one, 106 of them return one. 913 places touched, 831 with a proven width.
+
+- a FactionMember is looked up by its key by 0x18d93c: a FactionMgr in, a record at +0x0 of the key and a number at +0x8
+- key: AISpawnerAmbientGangSimEvent+0x1c8
+- key: AISpawnerAmbientNemesis+0x1c0
+- key: CCharacter+0x2708
+- key: InventoryItemUI+0x8c0
+- key: Faction+0x160
+- key: FactionMember+0x2c8
+- key: Participant+0x28
+- key: Relationship+0x50
+- key: Relationship+0x60
+- Faction+0x18 holds its object's own address
+- Faction+0x20 leads to FactionPool
+- Faction+0x88 leads to FactionMember
+- FactionMember+0x4f0 leads to SimEvent
+- GauntletMgr+0x18 holds its object's own address
+- NemesisGearUnlock+0x18 leads to Equipment
+- QuestData+0x18 holds its object's own address
+- FactionMember+0x48 leads to CCharacter
+- Inventory+0x38 leads to InventoryItem
+- CCharacter+0x2348 leads to Inventory
+- CPlayerObj+0x2ec8 leads to SMCStorage
+- CWorldUICharacter+0x768 leads to Inventory
+- CombatProp+0x3f8 leads to Inventory
+- FactionMemberProp+0x3a0 leads to FactionMember
+- FactionMemberProp+0x3d8 leads to Inventory
+- InventoryItem+0x180 leads to Inventory
+- PortraitLocation+0x148 leads to SMCStorage
+- PortraitLocation+0x1a0 leads to FactionMemberInventory
+- Quest+0x210 leads to SimEvent
+- WorldUIMenuManager+0x428 leads to SimEvent

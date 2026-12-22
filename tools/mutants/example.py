@@ -28,6 +28,7 @@ MUTANTS = [(f"cast: {label}", EC, old, new, [*_CAST, select], regenerate, None) 
     ("a game without captains has some", "    if (pMgr == nullptr) {", "    if (false) {", _GAME),
     ("every place holds a captain", "            if (pMember == nullptr) {", "            if (false) {", _GAME),
     ("every captain has a tribe", "pMember->m_pTribe != nullptr ? pMember->m_pTribe->RecordName() : nullptr;", "pMember->m_pTribe->RecordName();", _GAME),
-    ("a name ends with a zero", "std::string_view(pMember->m_szName, strnlen(pMember->m_szName, sizeof(pMember->m_szName)))", "pMember->m_szName", _GAME),
+    ("a name ends with a zero", "    return {pMember->m_szName, strnlen(pMember->m_szName, sizeof(pMember->m_szName))};", "    return pMember->m_szName;", _GAME),
+    ("no one serves a captain", "sow::saved::GetBoss(pMember)", "nullptr", _GAME),
     ("any build will do", "    if (!sow::Init(GetModuleHandleW(nullptr))) {", "    if (!sow::Init(GetModuleHandleW(nullptr)) && false) {", "no_known_build"),
 ]]

@@ -66,7 +66,7 @@ MUTANTS = [(f"picks: {label}", PK, old, new, [*_PICKS, select], False, None) for
             return said + ": "''', "test_flags"),
     ("another name of a flag is not told", 'for b in f["bits"] if b["other"]]', "for b in []]", "test_flags"),
     ("flags without an enum have functions", '''after += flag_functions(f, called) if f["enum"] else []''', '''after += flag_functions({**f, "enum": f["enum"] or "int32"}, called)''', "test_flags"),
-    ("flags are eight bytes wide", 'return f["width"] if f["is"] in ("value", "flags") else', 'return 8 if f["is"] == "flags" else f["width"] if f["is"] == "value" else', "test_flags"),
+    ("flags are eight bytes wide", 'return f["width"] if f["is"] in ("value", "flags", "used") else', 'return 8 if f["is"] == "flags" else f["width"] if f["is"] in ("value", "used") else', "test_flags"),
     ("an enum's value is a number", '        return r["enum"], "e"', '        return "uint32", "n"', "value_of_an_enum"),
     ("a question is not told", 'for b, t in a[\'function\'].items())}, given the object" for a in o["asks"]]', 'for b, t in a[\'function\'].items())}, given the object" for a in []]', "save_code_asks"),
 ]] + [(f"saved.hpp: {label}", ES, old, new, [*_WRITTEN, "mod_walks_the_lists"], True, None) for label, old, new in [

@@ -32,7 +32,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 187 / 187 named values, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums, 415 / 415 pointers to records |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 1,103 passing (132 read the Steam exe and 29 the GOG exe, so CI skips them); 2,145 / 2,145 mutants killed |
+| Tests | 1,192 passing (133 read the Steam exe and 30 the GOG exe, so CI skips them); 2,244 / 2,244 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -1308,7 +1308,7 @@ default, and for a link the type of record it leads to.
   (`AI/Factions`), whose type only the game's data files say. Whether an object's own record (`BaseClass +0x50`) has a
   category is not known. To be confirmed in the game: that the shipped records are laid out so, and what a `Set` does.
 
-### 3.16 The objects the game saves (steps 1 and 2 DONE 2026-12-22)
+### 3.16 The objects the game saves (steps 1 to 3 DONE 2026-12-22)
 
 The Nemesis System's captains, their factions, events and gear, and the state of the quests are no classes of the engine's
 table (item 3.12 found no text that names them either). But the game saves them, and a save file is a tree of named entries: the code that
@@ -1349,9 +1349,32 @@ writes one hands each value over with its name (`"XPLevel"`), and each object wi
     `ESMCBodyType`. In all 228 named values; 103 of the values that are no flags are saved and loaded, all at one place.
   - Three functions of a captain, named by what their answer is saved as: `RowNumber`, `MaxRewardXPLevel`, `CanSave` (a comment gives their
     addresses).
-- **Step 3, next: from a character to its captain.** The function that takes a `CCharacter` to its `FactionMember` (Steam `0x1E6474`).
-- **Left.** The type of a record that a getter shows, as at item 3.15's step 3. Three lists of `FactionPool` whose elements link to one
-  another. Lists the save code hands on through a copy (`FactionMember`'s `Marker`, `Picker` and `RewardSetup`, `QuestMgr`'s
+- **Step 3, done 2026-12-22: from a character to its captain, and a captain's other places** (`sdkgen/savedwork.py`,
+  `data/<build>/savedwork.json`).
+  - Who works on the objects: the functions a global, a list or another object leads to one, whatever they hand it on to, and the callers of
+    the 106 (GOG 107) small functions that return one. 5,836 functions on Steam, 5,846 on GOG, each walked once.
+  - THE LOOKUP: the game keeps a captain not by its address but by a KEY, its faction's record and its number in that faction's pool. The
+    function that finds one (Steam `0x18D93C`, GOG `0x1F9FD0`) was found by its shape and proven by running it on made-up factions: each
+    captain for its own key, none for a number or a faction there is not. Every place whose address it is handed holds a key, 9 on
+    both builds: `GetFactionMember(pNpc)`, of what two spawners will spawn and of an item's screen; `GetBoss(pMember)`, `GetSource` and
+    `GetOther` of a `Relationship`. The functions of the header do what the game's does, on its lists; they call nothing of the game.
+  - 573 more fields: what the code does with the places no save code names (561, called by their offsets, 190 of them of no proven kind),
+    7 pointers from one object to another, 2 to an object of a class (`FactionMember +0x48` leads to its `CCharacter`), and 41 pointers to
+    records now have the record's type (`db::Faction_Tribe* m_pTribe`). 6 of the 573 have the name of the setting that fills them.
+  - CONTROLS: of the 228 named values the uses alone decide 136, none otherwise than it is saved; 831 places alike on both builds, none
+    against another. A compiled program finds captains and bosses laid out by hand; the example mod says whom each captain serves.
+  - AUDIT (a second reading of both exes): the 20 pointers, the lookup, the 9 keys, the 41 types and 55 fields drawn at random are right.
+    It found one false comment, published since step 1: `AmbushMgr`'s chances are records of `Faction/Ambush/Chance`, but the game's own
+    loading code looks them up in `Faction/Definition` (LEAD: so their use counts are not loaded back). The comments now say where a
+    record is looked up as it is loaded, not that it is one of that category. Three pointers hold their own object's address and say so.
+  - LEADS of the audit: `Faction +0x160` is the interrogation subject; the game's telemetry (Steam `0x50C138`, GOG `0x5595FC`; `0x1C0481C`) prints
+    fields of a captain by name (`created_at` +0x460, `state_id` +0x468, `current_bodyguards`); a reference is `{table, next, prev, its own
+    address, target}`, 0x28 bytes, and `Inventory` has 10 at +0x18 and 15 at +0x1A8; `Inventory` has 0x7B8 bytes, `SMCStorage` 0x1C0,
+    `FactionMemberInventory` 0x100; keys at `FactionMember +0x298`, `+0x3B0`; `FactionMgr +0x20`, `+0x28` lead to queued `SimEvent`s.
+- **Step 4, next: the same objects from the classes' side.** 11 members of the classes lead to one (`CCharacter +0x2348` to an `Inventory`,
+  `FactionMemberProp +0x3A0` to a `FactionMember`), known in `savedwork.json` (`held`) and not yet declared so; the four keys in classes'
+  objects have no names there. The Lua functions that reach a captain through its character may name more of its places.
+- **Left.** Three lists of `FactionPool` whose elements link to one another. Lists the save code hands on through a copy (`FactionMember`'s `Marker`, `Picker` and `RewardSetup`, `QuestMgr`'s
   `QuestRelatedItems`). The code that loads eight of the objects is written out in place, hash and all, and is not read.
 
 ---
@@ -1370,7 +1393,7 @@ A minimal DLL that reads a character's position and health through the SDK. Buil
 
 - `examples/first_mod`: one source file, a `CMakeLists.txt` (Visual Studio opens the folder as it is) and a guide. A thread
   logs the build, what the database holds, the player's movement records, and the player's position and health; where a file
-  says a number, it sets the player's `BaseSpeedMultiplier`. Since item 3.16 it also logs every captain with their level and tribe.
+  says a number, it sets the player's `BaseSpeedMultiplier`. Since item 3.16 it also logs every captain with their level, their tribe and whom they serve.
 - CHECKED without the game: `tests/stand_in_game.cpp` is a program whose PE header says it is a known build, with a database
   made up byte by byte at the real global's address, a function at `System::GetPlayer`'s and an object with a class record. The
   mod, built by CMake, is loaded into it, for Steam and for GOG: it waits for the database and for the player, says what lies

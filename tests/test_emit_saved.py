@@ -8,7 +8,7 @@ import re
 
 import pytest
 
-from sdkgen import emit_saved
+from sdkgen import emit_saved, fields
 from sdkgen.cppcheck import compile_check, compile_run, find_vcvars
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -60,7 +60,7 @@ def test_values_by_kind_and_width():
         "    int8 m_nRow;  // +0x6; saved, Steam 0x1, GOG 0x1", "    uint8 _pad_0007[0x1];", "    int32 m_nLoss;  // +0x8; saved, Steam 0x1, GOG 0x1",
         "    uint8 m_bDead;  // +0xC; saved, Steam 0x1, GOG 0x1", "    uint8 _pad_000D[0x3];", "    float m_fHealth;  // +0x10; saved, Steam 0x1, GOG 0x1",
         "    uint8 _pad_0014[0x4];", "    uint64 m_nSeed;  // +0x18; saved, Steam 0x1, GOG 0x1",
-        "    db::Record* m_pTribe;  // +0x20; a record of World/Tribes; saved, Steam 0x1, GOG 0x1",
+        "    db::Record* m_pTribe;  // +0x20; looked up in World/Tribes as it is loaded; saved, Steam 0x1, GOG 0x1",
         "    const char* m_szTitle;  // +0x28; saved, Steam 0x1, GOG 0x1", "    char m_szName[0x20];  // +0x30; saved, Steam 0x1, GOG 0x1",
         "    uint8 m_bNew;  // +0x50; loaded, Steam 0x1, GOG 0x1"]
 
@@ -74,10 +74,10 @@ def test_lists():
     assert struct("World", ORC, one("World", listed(0, "Item", ROW, "array", 0x18), listed(0x18, "Orc", {"is": "pointer", "name": "Orc", "to": {"object": "Orc"}}),
                                     listed(0x30, "Id", {"is": "value", "name": "Id", "kind": "uint", "width": 4, "where": "0x1"}, stride=4),
                                     listed(0x48, "Tribe", {"is": "value", "name": "Tribe", "kind": "record", "width": 8, "category": ["T"], "where": "0x1"}))) == [
-        "    struct ItemEntry {", "        db::Record* m_pKind;  // +0x0; a record of A/B or C; saved, Steam 0x1, GOG 0x1",
+        "    struct ItemEntry {", "        db::Record* m_pKind;  // +0x0; looked up in A/B or C as it is loaded; saved, Steam 0x1, GOG 0x1",
         "        uint32 m_nCount;  // +0x8; saved, Steam 0x1, GOG 0x1", "        uint8 _pad_000C[0xC];", "    };",
         "    Array<ItemEntry> m_aItem;  // +0x0", "    uint8 _pad_0010[0x8];", "    Range<Orc*> m_aOrc;  // +0x18", "    uint8 _pad_0028[0x8];",
-        "    Range<uint32> m_aId;  // +0x30", "    uint8 _pad_0040[0x8];", "    Range<db::Record*> m_aTribe;  // +0x48; records of T"]
+        "    Range<uint32> m_aId;  // +0x30", "    uint8 _pad_0040[0x8];", "    Range<db::Record*> m_aTribe;  // +0x48; looked up in T as they are loaded"]
     held = text(ORC, one("World", listed(0, "Orc", {"is": "object", "name": "Orc", "object": "Orc"}, stride=0x20)))
     assert "// Orc, 0x20 bytes; in the save code of" in held and "    uint8 _pad_000C[0x14];\n};" in held and 'static_assert(sizeof(Orc) == 0x20, "Orc");' in held
     assert "// World, its size is not known; in the save code of Steam 0x10; GOG 0x10" in held
@@ -213,13 +213,127 @@ def test_the_way_in():
            "    return static_cast<World*>(detail::Follow(ids::Saved::World, {0x68, 0x8}));\n}" in whole and whole.count("return static_cast<World*>(detail::Follow(") == 1
 
 
+# -- what the code that works on them shows (savedwork.py) -------------------------------------------------
+POINTER, NUMBER, FLOAT, SHOWN = ("pointer", 8), ("unsigned", 4), ("float", 4), ("load", 4)
+
+
+def used(uses, more=()):
+    """savedwork.proven's rows where both builds show these: {an object: {an offset: a use, as (what, its width)}}."""
+    rows = fields.agreed({b: {"classes": {n: fields.to_json({off: {use: (0x7, 0x8)} for off, use in by.items()}) for n, by in uses.items()}}
+                          for b in ("steam-1.21", "gog-1.21")})
+    for (n, off), what in dict(more).items():
+        rows[n][off].update(what)
+    return rows
+
+
+def worked(*objects, name="Orc", rows=(), records=(), links=(), behind=(), keys=(), find=None):
+    """(the header, the lines of one struct) where savedwork.proven gives these."""
+    by = {"steam-1.21": "0x7", "gog-1.21": "0x8"}
+    record = {"type": "Orc/Tribe", "struct": "Orc_Tribe", "how": "a getter of its settings is handed it", "at": by, "setting": None}
+    work = {"rows": rows if any("width" in r for by in dict(rows).values() for r in by.values()) else used(dict(rows)), "records": {at: record for at in records}, "links": [{"at": a, "to": to, "by": by, **({"own": True} if own else {})} for a, to, *own in links],
+            "behind": [{"at": a, "is": c, "by": {b: [["method", x, 0]] for b, x in by.items()}} for a, c in behind],
+            "keys": [{"in": n, "is": is_, "at": at, "by": by} for n, is_, at in keys], "lookup": find}
+    whole = emit_saved.saved_hpp({b: {"objects": copy.deepcopy(list(objects))} for b in by}, "// test\n", work)[0]
+    return whole, re.search(rf"^struct {name} \{{\n(.*?)^\}};", whole, re.S | re.M)[1].split("\n")[:-1]
+
+
+SAID = "saved, Steam 0x1, GOG 0x1"
+
+
+def test_the_gaps_are_filled():
+    """By a place's width and kind; not over a named field's bytes, a text's room included, nor where one begins."""
+    _whole, got = worked(one("Orc", value(8, "Level", "uint", 4), value(0x10, "Name", "text", 1), value(0x30, "Rank", "int", 2)), rows={"Orc": {
+        0: POINTER, 8: NUMBER, 0xA: ("load", 2), 0xC: FLOAT, 0x20: SHOWN, 0x34: ("signed", 4)}})
+    assert [x.partition(";  //")[0].strip() for x in got] == [
+        "void* m_pUnk0000", "uint32 m_nLevel", "float m_fUnk000C", "char m_szName[0x20]", "uint16 m_nRank", "uint8 _pad_0032[0x2];", "int32 m_nUnk0034"]
+
+
+def test_a_link_types_a_pointer():
+    """By the object it leads to, whose name it takes where no other of the object's does; one to its own kind has its offset's."""
+    objects = one("Orc", value(8, "Level", "uint", 4)), one("Lair", value(0, "Depth", "uint", 4)), one("Pit", value(0, "Depth", "uint", 4))
+    rows = {"Orc": {at: POINTER for at in (0x10, 0x18, 0x20, 0x28, 0x30)}}
+    whole, got = worked(*objects, rows=rows, links=[("Orc+0x10", "Lair"), ("Orc+0x18", "Pit"), ("Orc+0x20", "Pit"), ("Orc+0x28", "Orc")],
+                        behind=[("Orc+0x30", "NPC")])
+    assert got[3:] == ["    Lair* m_pLair;  // +0x10; it leads to a Lair, as shown at Steam 0x7, GOG 0x8",
+                       "    Pit* m_pUnk0018;  // +0x18; it leads to a Pit, as shown at Steam 0x7, GOG 0x8",
+                       "    Pit* m_pUnk0020;  // +0x20; it leads to a Pit, as shown at Steam 0x7, GOG 0x8",
+                       "    Orc* m_pUnk0028;  // +0x28; it leads to an Orc, as shown at Steam 0x7, GOG 0x8",
+                       "    NPC* m_pUnk0030;  // +0x30; it leads to a NPC, as shown at Steam 0x7, GOG 0x8"]
+    own = [("Orc+0x28", "Orc", True)]
+    assert worked(*objects, rows=rows, links=own)[1][6] == "    Orc* m_pUnk0028;  // +0x28; the Orc's own address, as shown at Steam 0x7, GOG 0x8"
+    assert "namespace sow {\n\nclass NPC;\n\n}  // namespace sow" in whole and "class Lair;" not in whole
+    called = worked(one("Orc", {"at": 8, "is": "pointer", "name": "Lair", "to": {}}), objects[1], rows=rows, links=[("Orc+0x10", "Lair")])[1]
+    assert called[1:3] == ["    void* m_pLair;  // +0x8", "    Lair* m_pUnk0010;  // +0x10; it leads to a Lair, as shown at Steam 0x7, GOG 0x8"]
+
+
+def test_a_record_of_a_known_type():
+    """One the save code names, in the object, in a list or an element of one, and one it does not."""
+    said = "it leads to a Orc (Tribe) record: a getter of its settings is handed it, Steam 0x7, GOG 0x8"
+    _whole, got = worked(one("Orc", value(0, "Tribe", "record", 8), listed(8, "Kin", {"is": "value", "kind": "record", "width": 8}),
+                             listed(0x18, "Item", copy.deepcopy(ROW), "array", 0x18)),
+                         rows=used({"Orc": {0x28: POINTER}}, {("Orc", 0x28): {"record": {"type": "Orc/Tribe", "struct": "Orc_Tribe", "how": "it is", "at": {}, "setting": None}}}),
+                         records=[("Orc", 0), ("Orc[0x8]", 0), ("Orc[0x18]", 0)])
+    assert got[1].startswith("        db::Orc_Tribe* m_pKind;") and f"    db::Orc_Tribe* m_pTribe;  // +0x0; {said}; {SAID}" in got
+    assert any(x.startswith("    Range<db::Orc_Tribe*> m_aKin;") for x in got) and got[-1].startswith("    db::Orc_Tribe* m_pUnk0028;")
+
+
+def test_an_element_s_gaps_are_filled():
+    """An element, up to its size, and what an unnamed struct behind a pointer holds."""
+    _whole, got = worked(one("Orc", listed(0, "Item", copy.deepcopy(ROW), "array", 0x18), pointer(0x10, "Den", fields=[value(8, "Age", "uint", 4)])),
+                         rows={"Orc[0x0]": {0x10: FLOAT}, "Orc[0x10]": {0: NUMBER}})
+    assert "        float m_fUnk0010;  // +0x10; " in "\n".join(got) and "        uint32 m_nUnk0000;  // +0x0; " in "\n".join(got)
+
+
+def test_what_an_object_held_in_place_shows_takes_its_room():
+    """Its own places come first: the holder's gaps begin where they end."""
+    _whole, got = worked(one("Orc", {"at": 0, "is": "object", "name": "Pit", "object": "Pit"}), one("Pit", value(0, "Depth", "uint", 4)),
+                         rows={"Orc": {8: SHOWN, 0x10: NUMBER}, "Pit": {8: NUMBER}})
+    assert [x.partition(";  //")[0].strip() for x in got] == ["Pit m_Pit", "uint8 _pad_000C[0x4];", "uint32 m_nUnk0010"]
+
+
+FIND = {"function": {"steam-1.21": "0x70", "gog-1.21": "0x80"}, "of": "Mgr", "to": "Orc", "path": [8, 0x10, 0x18, 0], "key": 1, "record": 0, "number": 8}
+CLANS = [one("Mgr", listed(8, "Clan", {"is": "struct", "fields": [value(0, "ClanRecord", "record", 8), {"at": 8, "is": "object", "name": "Clan", "object": "Clan"}]},
+                           "array", 0x20), ways=[("0x100", [8])]), one("Clan", value(0, "Size", "uint", 4)),
+         one("Den", listed(0x18, "Orc", pointer(0, "Orc", object="Orc"))),
+         one("Orc", value(0x28, "BossID", "uint", 4), value(0x48, "Level", "uint", 4)), one("Raid", value(8, "FactionID", "uint", 4))]
+
+
+def clans(keys, name="Orc"):
+    return worked(*CLANS, name=name, rows={"Clan": {8: POINTER}}, records=[("Mgr[0x8]", 0)], links=[("Clan+0x8", "Den")], keys=keys, find=FIND)
+
+
+def test_a_key_s_two_places():
+    """The faction's record takes the number's name, where that is one of a captain; a key nothing names has two offsets."""
+    _whole, got = clans([("Orc", "object", "0x20"), ("Orc", "object", "0x38")])
+    why = "a captain's {}: with +0x{:X} a key the game finds one by, Steam 0x7, GOG 0x8"
+    assert [x for x in got if "a key" in x] == [
+        f"    db::Orc_Tribe* m_pBossFactionRecord;  // +0x20; {why.format('faction', 0x28)}",
+        f"    db::Orc_Tribe* m_pUnk0038;  // +0x38; {why.format('faction', 0x40)}",
+        f"    uint32 m_nUnk0040;  // +0x40; {why.format("number in its faction's pool", 0x38)}"]
+    assert "m_pFactionRecord;" in "\n".join(clans([("Raid", "object", "0x0")], "Raid")[1])
+
+
+def test_the_functions_that_find_one():
+    """By the two; by an object of a class or one here that holds them, called as the save code calls the number; none without a name."""
+    whole, _got = clans([("NPC", "class", "0x700"), ("Orc", "object", "0x20"), ("Orc", "object", "0x38"), ("Raid", "object", "0x0")])
+    assert "inline Orc* GetOrc(const db::Record* pFaction, uint32 nFactionID) noexcept {" in whole and "(Steam 0x70, GOG 0x80)" in whole
+    assert re.findall(r"^inline Orc\* (.*)$", whole, re.M)[1:] == [
+        "GetOrc(const NPC* p) noexcept { return detail::ByKey(p, 0x700); }", "GetBoss(const Orc* p) noexcept { return detail::ByKey(p, 0x20); }",
+        "GetOrc(const Raid* p) noexcept { return detail::ByKey(p, 0x0); }"]
+    assert "class NPC;" in whole and "ByKey" not in worked(*CLANS)[0]
+
+
 GAME = r"""
 #include <cstdio>
 #include "sow/sow.hpp"
+#include "sow/db/Faction.hpp"
 using namespace sow;
 using namespace sow::saved;
 int main() {
-    if (GetFactionMgr() != nullptr) { return 1; }                          // before sow::Init
+    alignas(8) static uint8 aBytes[3][0x28]{};                             // three records: nothing of them is read
+    const db::Record* aRecord[3];
+    for (uint32 i = 0; i < 3; ++i) { aRecord[i] = reinterpret_cast<const db::Record*>(aBytes[i]); }
+    if (GetFactionMgr() != nullptr || GetFactionMember(aRecord[0], 0) != nullptr) { return 1; }      // before sow::Init
     static uint8 aRoot[0x8000];
     static FactionMgr Mgr{};
     static FactionMgr::FactionPoolEntry aPools[2]{};
@@ -254,6 +368,31 @@ int main() {
     static SMCStorage Looks{};
     *reinterpret_cast<int32*>(&Looks) = 5;
     if (Looks.m_eBodyType != ESMCBodyType::Olog_Base) { return 8; }
+
+    // the captains by their keys: the second of two factions is Ratbag's and has the second pool
+    static FactionMgr::FactionEntry aFactions[3]{};                        // the third has no record
+    auto* pFirst = reinterpret_cast<db::Faction_Definition*>(aBytes[0]);
+    auto* pSecond = reinterpret_cast<db::Faction_Definition*>(aBytes[1]);
+    if (GetFactionMember(aRecord[1], 0) != nullptr) { return 9; }        // no factions yet
+    Mgr.m_aFaction = {aFactions, 3};
+    aFactions[0].m_pFactionRecord = pFirst;
+    aFactions[1].m_pFactionRecord = pSecond;
+    if (GetFactionMember(aRecord[1], 0) != nullptr) { return 10; }       // nor a pool
+    aFactions[0].m_Faction.m_pFactionPool = &aPools[0].m_FactionPool;
+    aFactions[1].m_Faction.m_pFactionPool = &aPools[1].m_FactionPool;
+    aFactions[2].m_Faction.m_pFactionPool = &aPools[1].m_FactionPool;
+    if (GetFactionMember(aRecord[1], 0) != &aMembers[2] || GetFactionMember(aRecord[0], 1) != &aMembers[1]) { return 11; }
+    if (GetFactionMember(aRecord[1], 1) != nullptr || GetFactionMember(aRecord[0], 0xFFFFFFFF) != nullptr) { return 12; }
+    if (GetFactionMember(aRecord[2], 0) != nullptr || GetFactionMember(static_cast<const db::Record*>(nullptr), 0) != nullptr) { return 13; }
+    aMembers[0].m_nBossID = 0xFFFFFFFF;
+    aMembers[1].m_pBossFactionRecord = pSecond;                            // serves Ratbag, who serves no one
+    if (GetBoss(&aMembers[1]) != &aMembers[2] || GetBoss(&aMembers[0]) != nullptr || GetBoss(&aMembers[2]) != nullptr) { return 14; }
+    if (GetBoss(nullptr) != nullptr) { return 15; }
+    static uint8 aNpc[0x4000];                                             // a character of the game's: its key is at @KEY@
+    *reinterpret_cast<const void**>(aNpc + @KEY@) = aRecord[0];
+    *reinterpret_cast<uint32*>(aNpc + @KEY@ + 8) = 1;
+    const auto* pNpc = reinterpret_cast<const NPC*>(aNpc);
+    if (GetFactionMember(pNpc) != &aMembers[1]) { return 16; }
     return 0;
 }
 """
@@ -263,8 +402,10 @@ int main() {
 def test_a_mod_walks_the_lists():
     """The header itself, over a manager, two pools and three captains laid out here."""
     with open(os.path.join(INCLUDE, "sow", "saved.hpp"), encoding="utf-8") as f:
-        at = re.search(r"ids::Saved::FactionMgr, \{(0x[0-9A-F]+)\}\)", f.read())[1]
-    ok, out = compile_run(INCLUDE, GAME.replace("@AT@", at))
+        whole = f.read()
+    at = re.search(r"ids::Saved::FactionMgr, \{(0x[0-9A-F]+)\}\)", whole)[1]
+    key = re.search(r"GetFactionMember\(const CCharacter\* p\) noexcept \{ return detail::ByKey\(p, (0x[0-9A-F]+)\)", whole)[1]
+    ok, out = compile_run(INCLUDE, GAME.replace("@AT@", at).replace("@KEY@", key))
     assert ok, out[-2000:]
 
 

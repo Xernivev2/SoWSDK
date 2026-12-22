@@ -205,6 +205,11 @@ class Emu:
             v = _signed(self.get(insn, ops[-2]), size) * _signed(self.get(insn, ops[-1]) & mask, size)
             self.flags = {"z": None, "c": None, "s": None, "o": None}
             self.put(insn, ops[0], v & mask)
+        elif m in ("imul", "mul") and size >= 4:     # rdx:rax: rax by the operand
+            a, b = self.reg["rax"] & mask, self.get(insn, ops[0])
+            v = _signed(a, size) * _signed(b, size) if m == "imul" else a * b
+            self.flags = {"z": None, "c": None, "s": None, "o": None}
+            self.reg["rax"], self.reg["rdx"] = v & mask, v >> 8 * size & mask
         elif m == "cdq":                             # edx: the sign of eax
             self.reg["rdx"] = _mask(4) if self.reg["rax"] >> 31 & 1 else 0
         elif m == "cdqe":                            # rax: eax, its sign kept

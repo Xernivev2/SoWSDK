@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, database, fields, getters, pointed, saved, schemas, startup
+from . import __version__, database, fields, getters, pointed, saved, savedwork, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -156,12 +156,15 @@ def scan_build(build: str, exe: str) -> Dict:
     getters.attach(record_types, getters.honest(pe, started.memory, record_types, declared["enums"], asked, quiet))
     # roadmap 3.13: every field the classes' own functions touch through `this`
     methods = arguments["functions"]["functions"]
+    loads, takes, uses_of = getters.returns(record_types), getters.record_types(record_types), fields.functions_of(classes, methods)
     got = fields.places_of(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, methods,
-                           tables_of(Census(pe, classdef_tables(classes))), getters.returns(record_types),
-                           getters.record_types(record_types))
-    pointers, also = pointed.read(got, fields.functions_of(classes, methods))      # roadmap 3.14: and what the pointers lead to
+                           tables_of(Census(pe, classdef_tables(classes))), loads, takes)
+    pointers, also = pointed.read(got, uses_of)      # roadmap 3.14: and what the pointers lead to
     found = fields.read(got, classes, also)
     arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
+    # roadmap 3.16: the objects the game saves, and what the code that works on them says of their other places
+    keeps = saved.read(reader, held["categories"], declared["enums"])
+    works = savedwork.document(savedwork.worked(reader, keeps, held["categories"], declared["enums"], loads), got, uses_of, takes)
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
@@ -211,7 +214,8 @@ def scan_build(build: str, exe: str) -> Dict:
         "pointers": pointers,
         "schemas": declared,
         "database": held,
-        "saved": saved.read(reader, held["categories"], declared["enums"]),        # roadmap 3.16: the objects the game saves
+        "saved": keeps,
+        "savedwork": works,
     }
 
 
@@ -251,7 +255,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas", "database", "saved")}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas", "database", "saved", "savedwork")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -285,6 +289,9 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     if "saved" in cat:
         with open(checked_output(os.path.join(folder, "saved.json")), "w", encoding="utf-8", newline="\n") as f:
             f.write(saved.dump(cat["saved"], {"generator": cat["generator"], "build": cat["build"]}))
+    if "savedwork" in cat:
+        with open(checked_output(os.path.join(folder, "savedwork.json")), "w", encoding="utf-8", newline="\n") as f:
+            f.write(savedwork.dump(cat["savedwork"], {"generator": cat["generator"], "build": cat["build"]}))
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
         f.write(report_md(cat))
@@ -376,6 +383,8 @@ def report_md(cat: Dict) -> str:
         lines += database.report_lines(cat["database"], cat["schemas"]["types"])
     if cat.get("saved"):
         lines += saved.report_lines(cat["saved"])
+    if cat.get("savedwork"):
+        lines += savedwork.report_lines(cat["savedwork"])
     lines.append("")
     return "\n".join(lines)
 
@@ -531,6 +540,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if "saved" in a and "saved" in b:
         out["saved"] = saved.compare_line(a["saved"], b["saved"])
         out["agree"] = out["agree"] and not saved.agreed({"a": a["saved"], "b": b["saved"]})[1]
+    if "savedwork" in a and "savedwork" in b:
+        out["savedwork"] = savedwork.compare(a["savedwork"], b["savedwork"])
+        out["agree"] = out["agree"] and not out["savedwork"]["differ"]
     return out
 
 
@@ -609,6 +621,8 @@ def compare_md(r: Dict) -> str:
         lines.append(r["database"])
     if r.get("saved"):
         lines.append(r["saved"])
+    if r.get("savedwork"):
+        lines.append(savedwork.compare_line(r["savedwork"]))
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

@@ -6,7 +6,8 @@ Each object `saved` reads on every build alike becomes a struct in `sow::saved`,
 names the game saves them by, a list one that a range-for walks, elements that lie in the object a C++ array. An element of
 either is a struct `<Name>Entry` of the exact size the game steps by, what a pointer of no object's leads to a `<Name>Data`. An object's size is known only
 where a list holds it in place: the others say so, and a mod reaches them by pointer. A record is a `db::Record*`,
-with the category the game looks it up in: `Is<T>()` and the getters of sow/db/ read it. Flags are one number, whose bits
+with the category the game looks it up in: `Is<T>()` and the getters of sow/db/ read it. What the code that works on an object shows of its other places (savedwork.py)
+fills the gaps, a captain's key gets the functions that look one up. Flags are one number, whose bits
 `HasFlag` and `SetFlag` read and write by the names of the exe's enum. A function the save code asks of an object is named
 with its address in a comment.
 
@@ -15,9 +16,13 @@ The four objects a global leads to have a function each: `sow::saved::GetFaction
 
 from __future__ import annotations
 
+import copy
 import re
 from typing import Dict, List, Optional, Set, Tuple
 
+from .facts import parse_type
+from .fields import declare
+from .recordtypes import said as leads_to
 from .saved import agreed
 from .savefile import BOOL, ENUM, FLOAT, INT, RECORD, TEXT, UINT, WORD
 
@@ -43,6 +48,15 @@ HEAD = r"""
 //             }
 //         }
 //     }
+//
+// Who a character is, and who a captain's boss is, is asked by the key the game itself looks captains up by:
+//
+//     sow::saved::FactionMember* pMember = sow::saved::GetFactionMember(pNpc);        // null for one the game does not remember
+//     sow::saved::FactionMember* pBoss = sow::saved::GetBoss(pMember);
+//
+// A member that no save code names is called after its offset (`m_pUnk0048`), and its comment says what the code that works
+// on the object does with it. A pointer to a record has the record's type: include that type's header (sow/db/Faction.hpp
+// for a db::Faction_Tribe) to read it.
 //
 // Read them on the game's own thread: it changes the lists while it runs. An object's size is not known unless its
 // comment gives it, so reach one by pointer and never copy or allocate it.
@@ -101,7 +115,7 @@ def scalar(r: Dict) -> Tuple[str, str]:
     """(a value's C++ type, its member's prefix)."""
     kind, width = r["kind"], r["width"]
     if kind == RECORD:
-        return "db::Record*", "p"
+        return f"db::{r['record']['struct'] if 'record' in r else 'Record'}*", "p"
     if kind == TEXT:
         return "const char*", "sz"
     if kind == FLOAT:
@@ -130,15 +144,102 @@ def flag_functions(f: Dict, called: str) -> List[str]:
 class Writer:
     """The structs of the objects, one after what it holds in place."""
 
-    def __init__(self, objects: List[Dict], builds: List[str]):
-        self.objects, self.builds = {o["name"]: o for o in objects}, builds
+    def __init__(self, objects: List[Dict], builds: List[str], work: Optional[Dict] = None):
+        """`work`: savedwork.proven's, what the code that works on the objects shows of their other places."""
+        self.objects, self.builds = {o["name"]: copy.deepcopy(o) for o in objects}, builds
+        self.work = work or {"rows": {}, "records": {}, "links": [], "behind": [], "keys": [], "lookup": None}
+        self.links = {r["at"]: r for r in self.work["links"]}
+        self.behind = {r["at"]: r for r in self.work["behind"]}
+        self.keys = [r for r in self.work["keys"] if r["is"] == "object"]
+        self.called: Dict[Tuple[str, int], str] = {}    # {(a struct, an offset): the member there}
+        self.structs: Dict[Tuple[str, int], str] = {}   # {(a struct, a list's offset): its elements'}
         self.sizes: Dict[str, int] = {}                 # an object a list holds in place: how far apart they lie
         self.asserts: List[str] = []
         for o in objects:
             self._sizes(o["fields"])
         self.done: List[str] = []
         self.lines: List[str] = []
+        self._whole: Set[str] = set()
+        for name in sorted(self.objects):
+            self._complete(name)
 
+    # -- the places that have no name ------------------------------------------------------------------------------
+    def _complete(self, name: str) -> None:
+        """Give an object the fields its workers show in the gaps, after those of what it holds in place."""
+        if name not in self._whole:
+            self._whole.add(name)
+            for other in sorted(self.held(self.objects[name]["fields"])):
+                self._complete(other)
+            self.objects[name]["fields"] = self._with_used(self.objects[name]["fields"], name)
+
+    def _with_used(self, rows: List[Dict], key: str) -> List[Dict]:
+        """A struct's fields and those the code uses besides; `key`: what savedwork.json files its places under."""
+        for f in rows:
+            of = f["of"] if f["is"] == "list" else f
+            for r in [f, of] if of is not f else [f]:
+                record = self.work["records"].get((key, f["at"]) if r is f else (f"{key}[0x{f['at']:x}]", 0))
+                if r["is"] == "value" and r["kind"] == RECORD and record is not None and record["type"]:
+                    r["record"] = record
+            if f["is"] == "list" and of["is"] == "struct":
+                of["fields"] = self._with_used(of["fields"], f"{key}[0x{f['at']:x}]")
+            elif of["is"] == "pointer" and "fields" in of["to"]:
+                of["to"]["fields"] = self._with_used(of["to"]["fields"], f"{key}[0x{f['at']:x}]" + ("[0x0]" if of is not f else ""))
+        used = self.work["rows"].get(key, {})
+        pairs = {int(k["at"], 16): k for k in self.keys if k["in"] == key}
+        find = self.work["lookup"]
+        keyed = {at + find[part]: (part, at, k) for at, k in pairs.items() for part in ("record", "number")}
+        taken = [(f["at"], f["at"] + self._covers(f, rows[i + 1]["at"] if i + 1 < len(rows) else None)) for i, f in enumerate(rows)]
+        names = {member(_called(f), _prefix(f), f["at"]) for f in rows}
+        more = []
+        for at in sorted(set(used) | set(keyed)):
+            if not any(lo <= at < hi for lo, hi in taken):
+                more.append(self._used(key, at, used.get(at), names | {f["called"] for f in more}, rows, keyed.get(at)))
+        return sorted(rows + more, key=lambda f: f["at"])
+
+    def _covers(self, f: Dict, after: Optional[int]) -> int:
+        """The bytes from a field's start that are its own; a text's reach up to the next field that has a name."""
+        if f["is"] == "value" and f["kind"] == TEXT and f["width"] == 1:
+            return after - f["at"] if after is not None else 1
+        return self.least(f["object"]) if f["is"] == "object" else f["stride"] * f["count"] if f["is"] == "row" else \
+            LIST if f["is"] == "list" else self.wide(f)
+
+    def _used(self, key: str, at: int, row: Optional[Dict], names: Set[str], rows: List[Dict], keyed: Optional[Tuple]) -> Dict:
+        """The field at a place no save code names: {"at", "is": "used", "called", "type", "count", "width", "align", "why"}."""
+        place, own = f"{key}+0x{at:x}", key.partition("[")[0]
+        if keyed is not None:
+            part, start, k = keyed
+            other = start + self.work["lookup"]["number" if part == "record" else "record"]
+            stem = next((f["name"][:-2] for f in rows if f["at"] == other and f.get("name", "").endswith("ID")), None) if part == "record" else None
+            called = f"m_p{stem if stem != 'Faction' else ''}FactionRecord" if stem else f"m_{'p' if part == 'record' else 'n'}Unk{at:04X}"
+            what = "faction" if part == "record" else "number in its faction's pool"
+            why = f"a captain's {what}: with +0x{other:X} a key the game finds one by, {self._where(k['by'])}"
+            return {"at": at, "is": "used", "called": called, "type": f"db::{self._faction_type()}*" if part == "record" else "uint32", "count": None,
+                    "width": 8 if part == "record" else 4, "align": 8 if part == "record" else 4, "why": why}
+        if place in self.links or place in self.behind:
+            shown = self.links.get(place) or self.behind[place]
+            to = shown["to"] if "to" in shown else shown["is"]
+            called = f"m_p{to}"
+            if "is" in shown or to == own or called in names or sum(r["to"] == to and r["at"].startswith(key + "+") for r in self.links.values()) > 1:
+                called = f"m_pUnk{at:04X}"
+            by = {b: x if isinstance(x, str) else x[0][1] for b, x in shown["by"].items()}
+            return {"at": at, "is": "used", "called": called, "type": f"{to}*", "count": None, "width": 8, "align": 8,
+                    "why": (f"the {to}'s own address" if shown.get("own") else f"it leads to {_a(to)}") + f", as shown at {self._where(by)}"}
+        typ, called, why = declare(at, row, names)
+        cpp, count, size, align, _to = parse_type(typ, ())
+        return {"at": at, "is": "used", "called": called, "type": cpp, "count": count, "width": size, "align": align, "why": why}
+
+    def _where(self, by: Dict[str, str]) -> str:
+        return ", ".join(f"{_label(b)} {by[b]}" for b in self.builds)
+
+    def _faction_type(self) -> str:
+        """The struct of a faction's record: that of the records the lookup compares a key's with."""
+        find = self.work["lookup"]
+        factions = next(f for f in self.objects[find["of"]]["fields"] if f["at"] == find["path"][0])
+        at = next(f["at"] for f in factions["of"]["fields"] if f["is"] == "value" and f["kind"] == RECORD)
+        record = self.work["records"].get((f"{find['of']}[0x{factions['at']:x}]", at))
+        return record["struct"] if record is not None else "Record"
+
+    # -- the structs -------------------------------------------------------------------------------------------------
     def _sizes(self, fields: List[Dict]) -> None:
         for f in fields:
             of = f["of"] if f["is"] in LISTS else None
@@ -175,7 +276,7 @@ class Writer:
         inner: List[str] = []
         body: List[str] = []
         kinds: Dict[str, Tuple[List[Dict], Optional[int]]] = {}
-        taken = [member(_called(f), _prefix(f), f["at"]) for f in fields]
+        taken = [f["called"] if f["is"] == "used" else member(_called(f), _prefix(f), f["at"]) for f in fields]
         cursor, after = 0, []
 
         def of_struct(called: Optional[str], at: int, suffix: str, rows: List[Dict], whole: Optional[int]) -> str:
@@ -183,6 +284,7 @@ class Writer:
             n = f"{spelled(called) if called else f'Unk{at:04X}'}{suffix}"
             if n in kinds and [_bare(x) for x in kinds[n][0]] != [_bare(x) for x in rows]:
                 n = f"{n}{at:04X}"
+            self.structs[path, at] = f"{path}::{n}"
             if n not in kinds:
                 kinds[n] = rows, whole
                 inner.extend(self.struct(n, f"{path}::{n}", rows, whole, pad + "    "))
@@ -201,7 +303,7 @@ class Writer:
                 of_struct(f.get("name") or called, at, "Entry" if stride else "Data", to["fields"], None) + "*"
 
         for i, f in enumerate(fields):
-            at, called = f["at"], member(_called(f), _prefix(f), f["at"])
+            at, called = f["at"], taken[i]
             if taken.count(called) > 1:
                 called += f"{at:04X}"
             if at < cursor:
@@ -213,6 +315,9 @@ class Writer:
                 each = [(scalar(x), x) for x in f["of"]]
                 body += ["union {"] + [f"    {t} {member(x['name'], p, at)};{self.note(x, at)}" for (t, p), x in each] + ["};"]
                 called, cursor = member(f["of"][0]["name"], each[0][0][1], at), at + max(x["width"] for _t, x in each)
+            elif f["is"] == "used":
+                body.append(f"{f['type']} {called}{f'[{f_count}]' if (f_count := f['count']) else ''};  // +0x{at:X}; {f['why']}")
+                cursor = at + f["width"]
             elif f["is"] == "flags":
                 body.append(f"{WHOLE[f['width']]} {called};{self.flags_note(f, at)}")
                 cursor = at + f["width"]
@@ -231,6 +336,7 @@ class Writer:
                 last = i + 1 == len(fields) and not size
                 body.append(f"{typed(f, at, f.get('name'), None)} {called};{self.note(f, at, 8 if last else room)}")
                 cursor = at + (f["width"] if f["is"] == "value" else 8 if f["is"] == "pointer" else self.least(f["object"]))
+            self.called[path, at] = called
             self.asserts.append(f'static_assert(offsetof({path}, {called}) == 0x{at:X}, "{path}::{called}");')
         if size is not None:
             if cursor > size:
@@ -252,14 +358,14 @@ class Writer:
     @staticmethod
     def wide(f: Dict) -> int:
         """The bytes of a value, a union's widest, or of a list's pointer."""
-        return f["width"] if f["is"] in ("value", "flags") else max(x["width"] for x in f["of"]) if f["is"] == "union" else 8
+        return f["width"] if f["is"] in ("value", "flags", "used") else max(x["width"] for x in f["of"]) if f["is"] == "union" else 8
 
     def aligned(self, name: str) -> int:
         """What an object's address is a multiple of: what the widest thing in it is."""
         return self._widest(self.objects[name]["fields"])
 
     def _widest(self, fields: List[Dict]) -> int:
-        return max(self.aligned(f["object"]) if f["is"] == "object" else self._widest(f["of"].get("fields") or [f["of"]]) if f["is"] == "row"
+        return max(self.aligned(f["object"]) if f["is"] == "object" else f["align"] if f["is"] == "used" else self._widest(f["of"].get("fields") or [f["of"]]) if f["is"] == "row"
                    else self.wide(f) for f in fields)
 
     def note(self, f: Dict, at: int, room: int = 8) -> str:
@@ -267,9 +373,11 @@ class Writer:
         the next field."""
         said = [f"+0x{at:X}"]
         if f.get("category"):
-            said.append(f"a record of {' or '.join(f['category'])}")
+            said.append(f"looked up in {' or '.join(f['category'])} as it is loaded")
         if f.get("is") == "list" and f["of"].get("category"):
-            said.append(f"records of {' or '.join(f['of']['category'])}")
+            said.append(f"looked up in {' or '.join(f['of']['category'])} as they are loaded")
+        if "record" in f or f.get("is") == "list" and "record" in f["of"]:
+            said.append(leads_to(f["record"] if "record" in f else f["of"]["record"]))
         if "where" in f:
             low = f["kind"] in (INT, UINT) and f["width"] < 4 and room > f["width"] and not f.get("signed")     # widened with zeros
             said.append(("saved" if f.get("saved", True) else "loaded") + (f" (its low {8 * f['width']} bits: it may be wider)" if low else "")
@@ -289,6 +397,57 @@ class Writer:
         return said + f"; {f['enum']} names them" + (f" (saved otherwise: {', '.join(others)})" if others else "")
 
 
+    # -- a captain by its key -------------------------------------------------------------------------------------------
+    def lookup(self) -> List[str]:
+        """The functions that find a captain by its key, as the game's own does: by the faction's record and the captain's number, and by each
+        place that holds the two."""
+        find = self.work["lookup"]
+        if find is None:
+            return []
+        of, to, (first, inside, second, _last) = find["of"], find["to"], find["path"]
+        entry = self.structs[of, first]
+        rows = next(f["of"]["fields"] for f in self.objects[of]["fields"] if f["at"] == first)
+        record = next(f["at"] for f in rows if f["is"] == "value" and f["kind"] == RECORD)
+        held = next(f for f in rows if f["is"] == "object" and f["at"] <= inside < f["at"] + self.least(f["object"]))
+        pool = next(f for f in self.objects[held["object"]]["fields"] if f["at"] == inside - held["at"])
+        lines = [f"// The {to} of a faction by its number there, as the game's own lookup finds it ({self._where(find['function'])}). The number is",
+                 "// that in the faction's pool, which several factions may share. Null for a number no one has (0xFFFFFFFF says none), and for a",
+                 "// record that is no faction the game keeps a list of (handed one of another category, the game's own stops the game).",
+                 f"inline {to}* Get{to}(const db::Record* pFaction, uint32 nFactionID) noexcept {{",
+                 f"    const {of}* pMgr = Get{of}();",
+                 "    if (pMgr == nullptr || pFaction == nullptr) {", "        return nullptr;", "    }",
+                 f"    for (const {entry}& Entry : pMgr->{self.called[of, first]}) {{",
+                 f"        if (static_cast<const void*>(Entry.{self.called[entry, record]}) == pFaction) {{",
+                 f"            const {pool['type']} pPool = Entry.{self.called[entry, held['at']]}.{pool['called']};",
+                 f"            return pPool != nullptr && nFactionID < pPool->{self.called[pool['type'][:-1], second]}.size() ? "
+                 f"pPool->{self.called[pool['type'][:-1], second]}[nFactionID] : nullptr;",
+                 "        }", "    }", "    return nullptr;", "}", "", "}  // namespace sow::saved", "", "namespace sow::detail {", "",
+                 "// The one whose key, the faction's record and the number, lies at an offset of an object.",
+                 f"inline saved::{to}* ByKey(const void* pObject, uint32 nAt) noexcept {{",
+                 "    if (pObject == nullptr) {", "        return nullptr;", "    }",
+                 "    const auto* p = static_cast<const uint8*>(pObject) + nAt;",
+                 f"    return saved::Get{to}(*reinterpret_cast<const db::Record* const*>(p + 0x{find['record']:X}), "
+                 f"*reinterpret_cast<const uint32*>(p + 0x{find['number']:X}));", "}", "", "}  // namespace sow::detail", "", "namespace sow::saved {"]
+        for k in self.work["keys"]:
+            at, stem = int(k["at"], 16), to
+            if k["is"] == "object":
+                number = next((f.get("name") for f in self.objects.get(k["in"], {"fields": []})["fields"] if f["at"] == at + find["number"]), None)
+                if not number or not number.endswith("ID"):     # what the save code calls it says which captain it is
+                    continue
+                stem = stem if number == "FactionID" else number[:-2]
+            lines += ["", f"// The {to} whose key {_a(k['in'])} holds at +0x{at:X} ({self._where(k['by'])}); null where it names none.",
+                      f"inline {to}* Get{stem}(const {k['in']}* p) noexcept {{ return detail::ByKey(p, 0x{at:X}); }}"]
+        return lines + [""]
+
+    def classes(self) -> List[str]:
+        """The engine's classes that the header names."""
+        return sorted({r["is"] for r in self.behind.values()} | {k["in"] for k in self.work["keys"] if k["is"] == "class"})
+
+
+def _a(name: str) -> str:
+    return f"{'an' if name[0] in 'AEIOU' else 'a'} {name}"
+
+
 def _called(f: Dict) -> Optional[str]:
     return flags_of(f) if f["is"] == "flags" else f.get("name")
 
@@ -305,17 +464,18 @@ def _prefix(f: Dict) -> str:
 def _bare(f):
     """A field without the addresses that show it."""
     if isinstance(f, dict):
-        return {k: _bare(v) for k, v in f.items() if k != "where"}
+        return {k: v["struct"] if k == "record" else _bare(v) for k, v in f.items() if k not in ("where", "why")}
     return [_bare(x) for x in f] if isinstance(f, list) else f
 
 
-def saved_hpp(docs: Dict[str, Dict], banner: str) -> Tuple[str, int]:
-    """(include/sow/saved.hpp, how many objects it has). `docs`: {build: saved.json}, the primary one first."""
+def saved_hpp(docs: Dict[str, Dict], banner: str, work: Optional[Dict] = None) -> Tuple[str, int]:
+    """(include/sow/saved.hpp, how many objects it has). `docs`: {build: saved.json}, the primary one first; `work`: savedwork.proven's."""
     objects, _differ = agreed(docs)
-    w = Writer(objects, list(docs))
+    w = Writer(objects, list(docs), work)
     for name in sorted(w.objects):
         w.write(name)
-    lines = [banner.rstrip("\n"), "#pragma once", HEAD.rstrip("\n"), ""]
+    classes = ["namespace sow {", "", *(f"class {c};" for c in w.classes()), "", "}  // namespace sow", "", ""] if w.classes() else []
+    lines = [banner.rstrip("\n"), "#pragma once", HEAD.rstrip("\n").replace("namespace sow::saved {", "\n".join(classes) + "namespace sow::saved {"), ""]
     lines += [f"struct {name};" for name in sorted(w.objects)] + w.lines
     lines.append("")
     for o in objects:
@@ -325,5 +485,5 @@ def saved_hpp(docs: Dict[str, Dict], banner: str) -> Tuple[str, int]:
             lines += [f"// The game's {o['name']}, null before the game has made it (or sow::Init); the global {at}.",
                       f"inline {o['name']}* Get{o['name']}() noexcept {{",
                       f"    return static_cast<{o['name']}*>(detail::Follow(ids::{ID}::{o['name']}, {{{path}}}));", "}", ""]
-    lines += w.asserts + ["", "}  // namespace sow::saved", ""]
+    lines += w.lookup() + w.asserts + ["", "}  // namespace sow::saved", ""]
     return "\n".join(lines), len(objects)

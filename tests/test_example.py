@@ -95,7 +95,7 @@ def test_the_mod_in_a_stand_in_for_the_game(played, made, build, speed):
     assert sorted(log[2:4]) == [full, none]
     captains = next(i for i, ln in enumerate(log) if "captain" in ln)
     assert log[captains:] == (["no captains", "done", ""] if speed == "9" else
-                              ["captain Ratbag: level 12, tribe Machine, the player's", f"captain {'x' * 32}: level 16843013, tribe none, dead",
+                              [f"captain Ratbag: level 12, tribe Machine, serves {'x' * 32}, the player's", f"captain {'x' * 32}: level 16843013, tribe none, dead",
                                "captains: 2 in 2 pools", "done", ""])
     rest = [ln for i, ln in enumerate(log[4:captains]) if i == 0 or ln != log[4 + i - 1]]       # it looks once a second
     assert rest == ["no player now, but GameBase", "no player now, but nothing", "player at 10.5, 20.25, -3, health 812.5 of 1000", "player at 10.5, 20.25, -3"]

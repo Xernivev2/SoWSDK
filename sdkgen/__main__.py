@@ -24,7 +24,7 @@ import sys
 from typing import Dict, List, Optional, Tuple
 
 from . import __version__, addresses, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, inheritance, \
-    pointed, pointees, propnames, recordtypes, setnames, signatures, slotproof
+    pointed, pointees, propnames, recordtypes, savedwork, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -78,6 +78,10 @@ def _catalogs() -> Dict[str, Dict]:
         if os.path.isfile(sp):
             with open(sp, encoding="utf-8") as f:
                 cat["saved"] = json.load(f)
+        wp = os.path.join(os.path.dirname(p), "savedwork.json")
+        if os.path.isfile(wp):
+            with open(wp, encoding="utf-8") as f:
+                cat["savedwork"] = json.load(f)
         out[cat["build"]["name"]] = cat
     return out
 
@@ -489,12 +493,13 @@ def cmd_headers(args) -> int:
     objects = pointed.together(odocs) if odocs else {}
     size = {n: c["size"] for n, c in classes.items()}
     behind = setnames.mark({n: o["fields"] for n, o in objects.items()}, odocs, declared) if declared else {}
+    searches = {b: c["arguments"]["properties"]["machinery"]["lookup"] for b, c in cats.items()} if declared else {}
     records, rrefused, rboth = recordtypes.mark(
         {**found_fields, **{n: pointed.past(o, size) for n, o in objects.items()}},
         {b: {**fdocs[b]["classes"], **odocs[b]["classes"]} for b in cats}, {n: o["pointers"] for n, o in objects.items()},
         set(found) | {at for o in objects.values() if o["is"] for at in o["pointers"]}, setnames.declared(declared),
         recordtypes.Types(declared[args.primary]["types"]),
-        {b: c["arguments"]["properties"]["machinery"]["lookup"] for b, c in cats.items()}) if declared and fdocs and odocs else ({}, [], 0)
+        searches) if declared and fdocs and odocs else ({}, [], 0)
     recordtypes.annotate(records, members)
     udoc = fields.members_doc(found_fields, lambda c, lo, hi: lo < layout.own_range(c)[0]
                               or any(x.offset < hi and lo < x.end for x in members.get(c, [])),
@@ -552,8 +557,11 @@ def cmd_headers(args) -> int:
     # roadmap 4.2: what class an object of the running game is
     _w(os.path.join(INCLUDE, "sow", "cast.hpp"), emit_cast.cast_hpp(classes, BANNER.format(ver=__version__)))
     # roadmap 3.16: the objects the game saves
+    first = sorted(cats, key=lambda b: b != args.primary)
     objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(
-        {b: cats[b].get("saved", {"objects": []}) for b in sorted(cats, key=lambda b: b != args.primary)}, BANNER.format(ver=__version__))
+        {b: cats[b].get("saved", {"objects": []}) for b in first}, BANNER.format(ver=__version__), savedwork.proven(
+            {b: cats[b]["savedwork"] for b in first}, cats[args.primary]["saved"], declared, searches) if declared and all(
+            "savedwork" in c for c in cats.values()) else None)
     _w(os.path.join(INCLUDE, "sow", "saved.hpp"), objects_hpp)
     # roadmap 3.15: the enums the database's settings hold values of
     _w(os.path.join(INCLUDE, "sow", "enums.hpp"),

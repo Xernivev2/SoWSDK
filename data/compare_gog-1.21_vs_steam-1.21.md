@@ -44,6 +44,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Functions that return one setting (each build's own) | 10603 and 10603 |
 | The database's modules, the types they list and its kept categories (roadmap 3.15) | alike: 6 modules, 3151 types, 1260 categories |
 | Objects the game saves, by the names its save code gives them (roadmap 3.16) | 26 alike, 228 named values, 0 differ |
+| What the code that works on the saved objects shows (roadmap 3.16) | 831 places alike, 0 on one build only, 29 pointers and keys alike, 0 differ |
 | Address IDs both builds derive alike (roadmap 2.1) | 2673: ClassDef 443, Ctor 510, Dtor 433, Global 5, Saved 4, VTable 511, methods 744, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |

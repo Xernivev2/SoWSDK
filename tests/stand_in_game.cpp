@@ -93,8 +93,9 @@ int main(int nArgs, char** a) {
     Put(s_aCombat + 0x42C, 812.5f);
 
     // the captains: the global leads to an object that has their manager at +0x6C68, the manager to two pools of 0xC0 bytes;
-    // the first has two captains, and a place with none between them
-    static unsigned char s_aRoot[0x7000], s_aMgr[0x300], s_aPools[2 * 0xC0], s_aCaptains[2][0x600], s_aTribe[0x28];
+    // the first has two captains, and a place with none between them. They are of the second of its two factions (0x290 bytes
+    // each), whose record is the first bytes of s_aFaction; the second captain, the third in its list, is the first one's boss
+    static unsigned char s_aRoot[0x7000], s_aMgr[0x300], s_aPools[2 * 0xC0], s_aCaptains[2][0x600], s_aTribe[0x28], s_aFactions[2 * 0x290], s_aFaction[0x28];
     static unsigned char* s_apCaptains[3] = {s_aCaptains[0], nullptr, s_aCaptains[1]};
     s_aTribe[1] = 2;                              // a record that has a name
     Put(s_aTribe + 0x20, "Machine");
@@ -109,6 +110,14 @@ int main(int nArgs, char** a) {
     Put(s_aPools + 8 + 0x20, &s_apCaptains[3]);
     Put(s_aMgr + 0x68, &s_aPools[0]);
     Put(s_aMgr + 0x70, 2);
+    Put(s_aMgr + 0x98, &s_aFactions[0]);
+    Put(s_aMgr + 0xA0, 2);
+    Put(s_aFactions + 0x290, &s_aFaction[0]);
+    Put(s_aFactions + 0x290 + 0x28, &s_aPools[8]);
+    Put(s_aCaptains[0] + 0x2C8, &s_aFaction[0]);
+    Put(s_aCaptains[0] + 0x2D0, 2);
+    Put(s_aCaptains[1] + 0x2C8, &s_aFaction[0]);
+    Put(s_aCaptains[1] + 0x2D0, 0xFFFFFFFF);         // serves no one
     Put(s_aRoot + 0x6C68, &s_aMgr[0]);
     if (std::strcmp(a[12], "0") != 0) {
         Put(At(a[12]), &s_aRoot[0]);

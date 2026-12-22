@@ -156,6 +156,13 @@ def test_the_arithmetic_an_initializer_uses():
     assert number(p, DATA + 8) == 0xFFFFFFFC and number(p, DATA + 12) == 0xFFFFFFFF
 
 
+def test_a_wide_multiplication():
+    """rdx:rax = rax by the operand, signed or not, of 4 bytes and of 8: how a division by a constant begins."""
+    p = go({"main": ["48C7C0FEFFFFFF", "48C7C103000000", "48F7E9", ("488905", DATA), ("488915", DATA + 8),          # -2 * 3: imul rcx
+                     "B8FFFFFFFF", "B902000000", "F7E1", ("8905", DATA + 16), ("8915", DATA + 20), RET]})           # 0xFFFFFFFF * 2: mul ecx
+    assert bytes(left(p, DATA, 16)) == struct.pack("<qq", -6, -1) and bytes(left(p, DATA + 16, 8)) == struct.pack("<II", 0xFFFFFFFE, 1)
+
+
 # -- the initializers --------------------------------------------------------------------------
 NAMES = b"\0\0_initterm\0" + bytes(4) + b"\0\0_initterm_e\0" + bytes(2)
 TABLE, TLS = CONST + 0x40, CONST + 0x20

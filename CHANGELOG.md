@@ -318,6 +318,15 @@ virtual function is a breaking change.
   59 new mutants: 2,139 in all.
 - The checks on GitHub name the mutant that fails where anyone may read it, and one test no longer depends on what the heap
   holds. 6 new mutants: 2,145 in all.
+- Item 3.16, step 3: from a character to its captain, and what the code does with a captain's other places. A captain is kept by a KEY, its
+  faction's record and its number there: `GetFactionMember(pNpc)` finds the one a `CCharacter` is, `GetBoss` whom a captain serves, `GetSource`
+  and `GetOther` the two of a `Relationship`, as the game's own lookup does, which was run on made-up factions to prove it. 573 more
+  fields in `sow/saved.hpp`, 7 pointers from one object to another (`FactionPool* m_pFactionPool`), 2 to an object of a class.
+  CHANGED: 41 pointers to records have the record's type (`db::Faction_Tribe* m_pTribe`, once `db::Record*`): include `sow/db/Faction.hpp` to
+  read one. The example mod says whom each captain serves. The emulator multiplies into two registers. 99 new mutants: 2,244 in all.
+- Correction (found by an audit of both exes): a record's comment in `sow/saved.hpp` said "a record of X", X being the category the loading code
+  looks it up in. For `AmbushMgr::ChanceEntry::m_pAmbushChanceRecord` that is not what it is (a record of `Faction/Ambush/Chance`): the game's
+  own code looks in the wrong category. The comments now say "looked up in X as it is loaded". No name, type or offset changed.
 
 ## 0.2.0 (2026-12-18)
 

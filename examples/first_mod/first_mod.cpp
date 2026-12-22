@@ -7,7 +7,7 @@
 //   1. which build of the game this is (sow::Init);
 //   2. once the game has loaded its database, how much it holds, and the player's movement records;
 //   3. the player's position and health, once there is a player;
-//   4. the captains of the Nemesis System, with their level and their tribe.
+//   4. the captains of the Nemesis System, with their level, their tribe and whom they serve.
 //
 // It changes the game only where a file first_mod.txt lies beside the DLL: the number in it (0.5 to 3) becomes the
 // BaseSpeedMultiplier of the player's movement records. That changes what the game has loaded, not its files: it is gone
@@ -15,6 +15,7 @@
 
 #include "sow/sow.hpp"
 #include "sow/db/Client.hpp"
+#include "sow/db/Faction.hpp"
 
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -106,6 +107,11 @@ void Player(std::ofstream& Log) {
     }
 }
 
+// A captain's name lies in the object, in a place it may fill to the last byte.
+std::string_view NameOf(const sow::saved::FactionMember* pMember) {
+    return {pMember->m_szName, strnlen(pMember->m_szName, sizeof(pMember->m_szName))};
+}
+
 void Captains(std::ofstream& Log) {
     // Everyone the game remembers and saves lies in one of its pools. As with the player, this is a look from outside: the
     // game changes these lists as it runs.
@@ -122,9 +128,11 @@ void Captains(std::ofstream& Log) {
             }
             ++nCaptains;
             const char* pTribe = pMember->m_pTribe != nullptr ? pMember->m_pTribe->RecordName() : nullptr;
-            Log << "captain " << std::string_view(pMember->m_szName, strnlen(pMember->m_szName, sizeof(pMember->m_szName)))
-                << ": level " << pMember->m_nXPLevel << ", tribe " << (pTribe != nullptr ? pTribe : "none")
-                << (pMember->HasFlag(sow::EFactionMemberFlags::IsDead) ? ", dead" : "")
+            Log << "captain " << NameOf(pMember) << ": level " << pMember->m_nXPLevel << ", tribe " << (pTribe != nullptr ? pTribe : "none");
+            if (const sow::saved::FactionMember* pBoss = sow::saved::GetBoss(pMember)) {     // found as the game itself finds one
+                Log << ", serves " << NameOf(pBoss);
+            }
+            Log << (pMember->HasFlag(sow::EFactionMemberFlags::IsDead) ? ", dead" : "")
                 << (pMember->HasFlag(sow::EFactionMemberFlags::PlayerFollower) ? ", the player's" : "") << std::endl;
         }
     }

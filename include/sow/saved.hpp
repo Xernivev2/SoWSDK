@@ -21,6 +21,15 @@
 //         }
 //     }
 //
+// Who a character is, and who a captain's boss is, is asked by the key the game itself looks captains up by:
+//
+//     sow::saved::FactionMember* pMember = sow::saved::GetFactionMember(pNpc);        // null for one the game does not remember
+//     sow::saved::FactionMember* pBoss = sow::saved::GetBoss(pMember);
+//
+// A member that no save code names is called after its offset (`m_pUnk0048`), and its comment says what the code that works
+// on the object does with it. A pointer to a record has the record's type: include that type's header (sow/db/Faction.hpp
+// for a db::Faction_Tribe) to read it.
+//
 // Read them on the game's own thread: it changes the lists while it runs. An object's size is not known unless its
 // comment gives it, so reach one by pointer and never copy or allocate it.
 namespace sow::detail {
@@ -36,6 +45,16 @@ inline void* Follow(uint32 id, std::initializer_list<uint32> aOffset) noexcept {
 }
 
 }  // namespace sow::detail
+
+namespace sow {
+
+class AISpawnerAmbientGangSimEvent;
+class AISpawnerAmbientNemesis;
+class CCharacter;
+class InventoryItem;
+class InventoryItemUI;
+
+}  // namespace sow
 
 namespace sow::saved {
 
@@ -93,38 +112,84 @@ struct SocketMgr;
 // AmbushMgr, its size is not known; in the save code of Steam 0x1c5e8c4, 0x1c5eda0; GOG 0x1c797d0, 0x1c79c78
 struct AmbushMgr {
     struct ChanceEntry {
-        db::Record* m_pAmbushChanceRecord;  // +0x0; a record of Faction/Definition; saved, Steam 0x1c5ee0b, GOG 0x1c79ce3
-        uint8 _pad_0008[0x20];
+        db::Record* m_pAmbushChanceRecord;  // +0x0; looked up in Faction/Definition as it is loaded; saved, Steam 0x1c5ee0b, GOG 0x1c79ce3
+        void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x4eaf78, GOG 0x2c3914
+        uint32 m_nUnk0010;  // +0x10; used as an integer, Steam 0x4eac25, GOG 0x2c3c5d
+        uint32 m_nUnk0014;  // +0x14; used as an integer, Steam 0x10f0478, GOG 0x10f2abc
+        uint32 m_nUnk0018;  // +0x18; used as an integer, Steam 0x4eac25, GOG 0x2c3c5d
+        uint8 _pad_001C[0xC];
         uint32 m_nUseCount;  // +0x28; saved, Steam 0x1c5ee1e, GOG 0x1c79cf6
         uint8 _pad_002C[0x4];
     };
-    uint8 _pad_0000[0x38];
+    void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x6dda12, GOG 0x10d4992
+    uint8 _pad_0008[0x8];
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x1c5c86b, GOG 0x1c7780f
+    void* m_pUnk0018;  // +0x18; memory is reached through it, Steam 0x1c5c876, GOG 0x1c7781a
+    uint8 _pad_0020[0x8];
+    void* m_pUnk0028;  // +0x28; memory is reached through it, Steam 0xff3d63, GOG 0x10262e3
+    void* m_pUnk0030;  // +0x30; memory is reached through it, Steam 0x1c5f537, GOG 0x1c7a49b
     Array<ChanceEntry> m_aChance;  // +0x38
+    uint64 m_Unk0048;  // +0x48; kind not proven: compared with zero, Steam 0x1c5db83, GOG 0xe8804b
+    void* m_pUnk0050;  // +0x50; memory is reached through it, Steam 0x2db4f8, GOG 0x3afbe4
+    uint8 _pad_0058[0x2C8];
+    void* m_pUnk0320;  // +0x320; memory is reached through it, Steam 0x1e2af8, GOG 0x181b90
+    void* m_pUnk0328;  // +0x328; memory is reached through it, Steam 0x1c5ca4d, GOG 0x1c779f1
+    uint32 m_nUnk0330;  // +0x330; used as an unsigned number, Steam 0x1c5ca3c, GOG 0x1c779e0
+    uint8 m_bUnk0334;  // +0x334; set to 1, Steam 0x1c5cadc, GOG 0x1c77a80
+    uint8 _pad_0335[0x3];
+    void* m_pUnk0338;  // +0x338; memory is reached through it, Steam 0x6ddd9b, GOG 0x10d4a31
+    void* m_pUnk0340;  // +0x340; memory is reached through it, Steam 0x6ddf39, GOG 0x5a485d
+    uint32 m_nUnk0348;  // +0x348; used as an unsigned number, Steam 0x6ddf28, GOG 0x5a484c
+    uint8 m_bUnk034C;  // +0x34C; set to 1, Steam 0x6ddfc3, GOG 0x5a48e7
+    uint8 _pad_034D[0x3];
+    uint64 m_Unk0350;  // +0x350; kind not proven: compared, Steam 0x6dde94, GOG 0x7bce60
+    uint64 m_Unk0358;  // +0x358; kind not proven: compared, Steam 0x6dde94, GOG 0x7bce60
+    uint8 _pad_0360[0x8];
+    uint8 m_Unk0368;  // +0x368; kind not proven: compared with zero, Steam 0x5733db, GOG 0x5bc533
+    uint8 m_Unk0369;  // +0x369; kind not proven: compared with zero, Steam 0x10fe042, GOG 0x1140978
+    uint8 m_Unk036A;  // +0x36A; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk036B;  // +0x36B; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint32 m_nUnk036C;  // +0x36C; used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
+    uint32 m_nUnk0370;  // +0x370; used as an unsigned number, Steam 0xff40d0, GOG 0x1026650
+    uint32 m_nUnk0374;  // +0x374; used as an unsigned number, Steam 0x309ea9, GOG 0x131a5d
+    uint32 m_nUnk0378;  // +0x378; used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
 };
 
 // Equipment, its size is not known; in the save code of Steam 0x1bf3474, 0x1bf3dc4; GOG 0x1c10d28, 0x1c11678
 struct Equipment {
     struct AffixEntry {
-        db::Record* m_pAffix;  // +0x0; a record of Inventory/Affix/Definition; saved, Steam 0x1bf3f11, GOG 0x1c117c5
+        db::Record* m_pAffix;  // +0x0; looked up in Inventory/Affix/Definition as it is loaded; saved, Steam 0x1bf3f11, GOG 0x1c117c5
     };
-    uint8 _pad_0000[0x20];
+    void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x4f2671, GOG 0x51e089
+    void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x1c7e53, GOG 0x31fe67
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x1c7e5e, GOG 0x31fe72
+    void* m_pUnk0018;  // +0x18; an address is stored in it, Steam 0x1c7dce, GOG 0x31fde2
     uint32 m_nID;  // +0x20; saved, Steam 0x1bf3df0, GOG 0x1c116a4
     uint32 m_nLvl;  // +0x24; saved as "iLvl", Steam 0x1bf3e03, GOG 0x1c116b7
     uint8 m_nUpg;  // +0x28; saved (its low 8 bits: it may be wider) as "iUpg", Steam 0x1bf3e17, GOG 0x1c116cb
-    uint8 _pad_0029[0xF];
-    db::Record* m_pItem;  // +0x38; a record of Inventory/Items; saved, Steam 0x1bf3e2a, GOG 0x1c116de
-    db::Record* m_pWeaponData;  // +0x40; a record of Inventory/EquippedWeaponData; saved, Steam 0x1bf3e3d, GOG 0x1c116f1
-    db::Record* m_pArmorData;  // +0x48; a record of Inventory/ArmorData; saved, Steam 0x1bf3e50, GOG 0x1c11704
+    uint8 _pad_0029[0x3];
+    EInventorySlot m_eItemSlot;  // +0x2C; the setting Inventory.EquippedItemData.ItemSlot fills it, a value of EInventorySlot, Steam 0x1bf35b8, GOG 0x1c10e6c; only moved: written, Steam 0x1bf35b8, GOG 0x1c10e6c
+    EInventoryArmorSlot m_eArmorSlot;  // +0x30; the setting Inventory.ArmorData.ArmorSlot fills it, a value of EInventoryArmorSlot, Steam 0x1bf35d3, GOG 0x1c10e87; only moved: read, Steam 0x61baf8, GOG 0x60ff28
+    uint8 _pad_0034[0x4];
+    db::Inventory_Item* m_pItem;  // +0x38; looked up in Inventory/Items as it is loaded; it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; saved, Steam 0x1bf3e2a, GOG 0x1c116de
+    db::Inventory_EquippedItemData* m_pWeaponData;  // +0x40; looked up in Inventory/EquippedWeaponData as it is loaded; it leads to a Inventory.EquippedItemData record: a getter of its settings is handed it, Steam 0x649dd8, GOG 0x63ad40; saved, Steam 0x1bf3e3d, GOG 0x1c116f1
+    db::Inventory_ArmorData* m_pArmorData;  // +0x48; looked up in Inventory/ArmorData as it is loaded; it leads to a Inventory.ArmorData record: a getter of its settings is handed it, Steam 0x4c5cd8, GOG 0x2eb5e0; saved, Steam 0x1bf3e50, GOG 0x1c11704
     uint8 _pad_0050[0x10];
     Range<Socket*> m_aSocket;  // +0x60
-    uint8 _pad_0070[0x8];
+    uint8 _pad_0070[0x4];
+    uint8 m_Unk0074;  // +0x74; kind not proven: compared with zero, Steam 0x114d7f8, GOG 0x118c1a8
+    uint8 _pad_0075[0x3];
     Range<AffixEntry*> m_aAffix0078;  // +0x78
-    uint8 _pad_0088[0x8];
+    uint32 m_nUnk0088;  // +0x88; used as an unsigned number, Steam 0x401b3d, GOG 0x2222f9
+    uint8 m_Unk008C;  // +0x8C; kind not proven: compared with zero, Steam 0x401bbf, GOG 0x22237b
+    uint8 _pad_008D[0x3];
     Range<AffixEntry*> m_aAffix0090;  // +0x90
-    uint8 _pad_00A0[0x10];
+    uint8 _pad_00A0[0x4];
+    uint8 m_Unk00A4;  // +0xA4; kind not proven: compared with zero, Steam 0x114d844, GOG 0x118c1f4
+    uint8 _pad_00A5[0xB];
     NemesisGearName* m_pNemesisGearName;  // +0xB0
     NemesisGearUnlock* m_pNemesisGearUnlock;  // +0xB8
-    uint8 _pad_00C0[0x8];
+    void* m_pUnk00C0;  // +0xC0; memory is reached through it, Steam 0x1c7f05, GOG 0x31ff19
     uint64 m_nGUID64A;  // +0xC8; saved, Steam 0x1bf3e66, GOG 0x1c1171a
     uint64 m_nGUID64B;  // +0xD0; saved, Steam 0x1bf3e7c, GOG 0x1c11730
     char m_szUnpackSlug[0x20];  // +0xD8; saved, Steam 0x1bf3e92, GOG 0x1c11746
@@ -134,17 +199,136 @@ struct Equipment {
 
 // Faction, its size is not known; in the save code of Steam 0x1c24a64, 0x1c24fc8, 0x1c2749c, 0x1c276d0, 0x1c277d0; GOG 0x1c3fb38, 0x1c4009c, 0x1c424d4, 0x1c42708, 0x1c42808
 struct Faction {
-    uint8 _pad_0000[0x40];
+    void* m_pUnk0000;  // +0x0; an address is stored in it, Steam 0x1c17d17, GOG 0x1c32d37
+    void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0xf661aa, GOG 0xf8855a
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0xf661b5, GOG 0xf88565
+    Faction* m_pUnk0018;  // +0x18; the Faction's own address, as shown at Steam 0x1c17cfc, GOG 0x1c32d1c
+    FactionPool* m_pFactionPool;  // +0x20; it leads to a FactionPool, as shown at Steam 0x18dde4, GOG 0x1fa478
+    void* m_pUnk0028;  // +0x28; memory is reached through it, Steam 0xfd4072, GOG 0x1006372
+    void* m_pUnk0030;  // +0x30; memory is reached through it, Steam 0xfd40ab, GOG 0x10063ab
+    uint64 m_Unk0038;  // +0x38; kind not proven: compared with zero, Steam 0x4f1b12, GOG 0x51d52a
     FortUpgrades* m_pFortUpgrades;  // +0x40
-    uint8 _pad_0048[0x48];
+    uint64 m_Unk0048;  // +0x48; kind not proven: compared with zero, Steam 0x1c1a727, GOG 0x1c35747
+    uint64 m_Unk0050;  // +0x50; kind not proven: compared with zero, Steam 0x1c1a6df, GOG 0x1c356ff
+    uint64 m_Unk0058;  // +0x58; kind not proven: compared with zero, Steam 0x1e0c5e, GOG 0x40aa61
+    void* m_pUnk0060;  // +0x60; memory is reached through it, Steam 0x34f6fc, GOG 0x75d770
+    void* m_pUnk0068;  // +0x68; an address is stored in it, Steam 0x1b366f, GOG 0x16d9ef
+    void* m_pUnk0070;  // +0x70; memory is reached through it, Steam 0x1b368d, GOG 0x16da0d
+    void* m_pUnk0078;  // +0x78; memory is reached through it, Steam 0x1b3698, GOG 0x16da18
+    void* m_pUnk0080;  // +0x80; an address is stored in it, Steam 0x1b3666, GOG 0x16d9e6
+    FactionMember* m_pFactionMember;  // +0x88; it leads to a FactionMember, as shown at Steam 0x597f00, GOG 0x5a0c20
     Range<SimEvent*> m_aSimEvent;  // +0x90
-    uint8 _pad_00A0[0x13C];
+    uint32 m_nUnk00A0;  // +0xA0; used as an unsigned number, Steam 0x7dc778, GOG 0x5aefcc
+    uint8 m_bUnk00A4;  // +0xA4; set to 1, Steam 0x1146052, GOG 0x113fd56
+    uint8 _pad_00A5[0x3];
+    void* m_pUnk00A8;  // +0xA8; memory is reached through it, Steam 0x592781, GOG 0x4118e5
+    uint32 m_nUnk00B0;  // +0xB0; used as an unsigned number, Steam 0x592768, GOG 0x411c22
+    uint8 _pad_00B4[0x4];
+    uint64 m_Unk00B8;  // +0xB8; kind not proven: compared with zero, Steam 0x592751, GOG 0x411c0b
+    void* m_pUnk00C0;  // +0xC0; memory is reached through it, Steam 0xfd3ebe, GOG 0x10061be
+    void* m_pUnk00C8;  // +0xC8; memory is reached through it, Steam 0xfdc0c0, GOG 0x100e3c0
+    uint32 m_nUnk00D0;  // +0xD0; used as an unsigned number, Steam 0xfdc0b0, GOG 0x100e3b0
+    uint8 m_bUnk00D4;  // +0xD4; set to 1, Steam 0xfdc1eb, GOG 0x100e4eb
+    uint8 _pad_00D5[0x3];
+    db::Faction_Definition* m_pUnk00D8;  // +0xD8; it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x1e5088, GOG 0x17f3c0; memory is reached through it, Steam 0xf6b39f, GOG 0xf8d7ef
+    void* m_pUnk00E0;  // +0xE0; memory is reached through it, Steam 0x111627f, GOG 0x11404fb
+    void* m_pUnk00E8;  // +0xE8; memory is reached through it, Steam 0x1c165a5, GOG 0x1c315c5
+    uint32 m_nUnk00F0;  // +0xF0; used as an unsigned number, Steam 0x1c16598, GOG 0x1c315b8
+    uint8 m_bUnk00F4;  // +0xF4; set to 1, Steam 0x1c1665b, GOG 0x1c3167b
+    uint8 _pad_00F5[0x3];
+    void* m_pUnk00F8;  // +0xF8; memory is reached through it, Steam 0x4f7d28, GOG 0x4107f2
+    void* m_pUnk0100;  // +0x100; memory is reached through it, Steam 0x1c24052, GOG 0x1c3f126
+    uint32 m_nUnk0108;  // +0x108; used as an unsigned number, Steam 0x1c167ea, GOG 0x1c3180a
+    uint8 m_bUnk010C;  // +0x10C; set to 1, Steam 0x1c16898, GOG 0x1c318b8
+    uint8 _pad_010D[0x3];
+    void* m_pUnk0110;  // +0x110; memory is reached through it, Steam 0x2afa9d, GOG 0x490679
+    void* m_pUnk0118;  // +0x118; memory is reached through it, Steam 0x1c271cf, GOG 0x1c42207
+    uint32 m_nUnk0120;  // +0x120; used as an unsigned number, Steam 0x1c26c81, GOG 0x1c41cb9
+    uint8 m_Unk0124;  // +0x124; kind not proven: compared with zero, Steam 0x1c1c3b2, GOG 0x1c3726e
+    uint8 _pad_0125[0x3];
+    uint64 m_Unk0128;  // +0x128; kind not proven: used as an integer, Steam 0x596fda, GOG 0x411f62
+    uint64 m_Unk0130;  // +0x130; kind not proven: compared with zero, Steam 0x1c164b7, GOG 0x1c314d7
+    uint32 m_nUnk0138;  // +0x138; used as an unsigned number, Steam 0x1c164b2, GOG 0x1c314d2
+    uint8 m_bUnk013C;  // +0x13C; set to 1, Steam 0x1c16534, GOG 0x1c31554
+    uint8 _pad_013D[0x3];
+    void* m_pUnk0140;  // +0x140; memory is reached through it, Steam 0x741347, GOG 0x740357
+    void* m_pUnk0148;  // +0x148; memory is reached through it, Steam 0x170929, GOG 0x498795
+    void* m_pUnk0150;  // +0x150; an address is stored in it, Steam 0xfcebba, GOG 0xffd38a
+    uint8 _pad_0158[0x8];
+    db::Faction_Definition* m_pUnk0160;  // +0x160; a captain's faction: with +0x168 a key the game finds one by, Steam 0x170794, GOG 0x17c0d4
+    uint32 m_nUnk0168;  // +0x168; a captain's number in its faction's pool: with +0x160 a key the game finds one by, Steam 0x170794, GOG 0x17c0d4
+    uint8 _pad_016C[0x4];
+    void* m_pUnk0170;  // +0x170; memory is reached through it, Steam 0x19e057, GOG 0x113fa73
+    void* m_pUnk0178;  // +0x178; memory is reached through it, Steam 0x19e051, GOG 0x57c0aa
+    uint32 m_nUnk0180;  // +0x180; used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
+    uint8 m_bUnk0184;  // +0x184; set to 1, Steam 0x59d732, GOG 0x57c11e
+    uint8 _pad_0185[0x3];
+    void* m_pUnk0188;  // +0x188; memory is reached through it, Steam 0x1e4ad8, GOG 0x17fda8
+    void* m_pUnk0190;  // +0x190; memory is reached through it, Steam 0x1c168f9, GOG 0x1c31919
+    uint32 m_nUnk0198;  // +0x198; used as an unsigned number, Steam 0x1c168e8, GOG 0x1c31908
+    uint8 m_bUnk019C;  // +0x19C; set to 1, Steam 0x1c16988, GOG 0x1c319a8
+    uint8 _pad_019D[0x3];
+    void* m_pUnk01A0;  // +0x1A0; memory is reached through it, Steam 0x6262f1, GOG 0x73f941
+    void* m_pUnk01A8;  // +0x1A8; memory is reached through it, Steam 0x6f3912, GOG 0x6f94f2
+    uint32 m_nUnk01B0;  // +0x1B0; used as an unsigned number, Steam 0x6f3905, GOG 0x6f94e5
+    uint8 m_bUnk01B4;  // +0x1B4; set to 1, Steam 0x6f3986, GOG 0x6f9566
+    uint8 _pad_01B5[0x3];
+    db::Faction_MoneywallUI* m_pUI;  // +0x1B8; the setting FactionMoneywallSetupEntry.UI fills it, a record of type Faction.MoneywallUI, Steam 0x759367, GOG 0x7559b3; it leads to a Faction.MoneywallUI record: a getter of its settings is handed it, Steam 0x4fa934, GOG 0x5568e8; memory is reached through it, Steam 0x1c288d0, GOG 0x1c43900
+    uint8 m_bUnk01C0;  // +0x1C0; set to 1, Steam 0x75936e, GOG 0x7559ba
+    uint8 _pad_01C1[0x7];
+    db::GameData_Variable* m_pBoolGlobalVarToSet;  // +0x1C8; the setting FactionMoneywallSetupEntry.BoolGlobalVarToSet fills it, a record of type GameData.Variable, Steam 0x759318, GOG 0x755964; it leads to a GameData.Variable (GameDataVariable) record: a getter of its settings is handed it, Steam 0x1dfd58, GOG 0x409b54; an address is stored in it, Steam 0x759318, GOG 0x755964
+    uint32 m_Unk01D0;  // +0x1D0; kind not proven: compared, Steam 0xfe2bd0, GOG 0x1014dc0
+    float m_fUnk01D4;  // +0x1D4; a float instruction uses it, Steam 0xfe2c1d, GOG 0x1014e0d
+    uint32 m_nUnk01D8;  // +0x1D8; used as an unsigned number, Steam 0x75933e, GOG 0x75598a
     uint32 m_nNextSimEventID;  // +0x1DC; saved, Steam 0x1c274e2, GOG 0x1c4251a
     uint32 m_nTimeOutSimEventCount;  // +0x1E0; saved, Steam 0x1c274f8, GOG 0x1c42530
-    uint8 _pad_01E4[0x7];
+    uint8 m_Unk01E4;  // +0x1E4; only moved: set to 0, Steam 0xfdfc37, GOG 0x1011d37
+    uint8 m_Unk01E5;  // +0x1E5; only moved: set to 0, Steam 0xfdf2a7, GOG 0x10113a7
+    uint8 m_Unk01E6;  // +0x1E6; kind not proven: compared with zero, Steam 0x2afa03, GOG 0x4905df
+    uint8 m_bUnk01E7;  // +0x1E7; set to 1, Steam 0x596970, GOG 0x268d17
+    uint8 m_bUnk01E8;  // +0x1E8; set to 1, Steam 0x59ad59, GOG 0x268d10
+    uint8 _pad_01E9[0x1];
+    uint8 m_Unk01EA;  // +0x1EA; kind not proven: compared with zero, Steam 0x1c23a1e, GOG 0x1c3eaf2
     uint8 m_bHasInitialized;  // +0x1EB; saved, Steam 0x1c274cc, GOG 0x1c42504
-    uint8 _pad_01EC[0x74];
+    uint8 m_bUnk01EC;  // +0x1EC; set to 1, Steam 0x59697d, GOG 0x4112e1
+    uint8 m_Unk01ED;  // +0x1ED; kind not proven: compared, Steam 0xfe235b, GOG 0x101454b
+    uint8 m_Unk01EE;  // +0x1EE; kind not proven: compared, Steam 0x1e378f, GOG 0x18193f
+    uint8 m_Unk01EF;  // +0x1EF; kind not proven: compared, Steam 0x1e3797, GOG 0x181947
+    uint8 m_Unk01F0;  // +0x1F0; kind not proven: compared, Steam 0x1e37cf, GOG 0x18197f
+    uint8 m_Unk01F1;  // +0x1F1; kind not proven: compared, Steam 0x1e37d7, GOG 0x181987
+    uint8 _pad_01F2[0x6];
+    uint64 m_Unk01F8;  // +0x1F8; kind not proven: compared with zero, Steam 0x597ac4, GOG 0x411fec
+    uint8 _pad_0200[0x4];
+    uint32 m_nUnk0204;  // +0x204; used as an unsigned number, Steam 0x309ea9, GOG 0x131a5d
+    uint8 m_Unk0208;  // +0x208; kind not proven: compared, Steam 0x1c2447f, GOG 0x1c3f553
+    uint8 _pad_0209[0x3];
+    float m_fUnk020C;  // +0x20C; a float instruction uses it, Steam 0x1c23ae1, GOG 0x1c3ebb5
+    float m_fUnk0210;  // +0x210; a float instruction uses it, Steam 0xfe2c12, GOG 0x1014e02
+    uint8 m_Unk0214;  // +0x214; kind not proven: compared, Steam 0x1b5cd52, GOG 0x1b7b276
+    uint8 m_Unk0215;  // +0x215; kind not proven: compared with zero, Steam 0xfdfdd0, GOG 0x1b7acbc
+    uint8 m_nUnk0216;  // +0x216; masked, Steam 0xfdff20, GOG 0x1c36c1f
+    uint8 m_Unk0217;  // +0x217; kind not proven: compared, Steam 0xfe238b, GOG 0x101457b
+    uint8 m_bUnk0218;  // +0x218; set to 1, Steam 0x1c27c37, GOG 0x1c42c6f
+    uint8 m_Unk0219;  // +0x219; kind not proven: compared with zero, Steam 0x59621a, GOG 0x410d89
+    uint8 m_Unk021A;  // +0x21A; kind not proven: compared, Steam 0xfe2373, GOG 0x1014563
+    uint8 m_Unk021B;  // +0x21B; kind not proven: compared with zero, Steam 0x1c1b5d8, GOG 0x1c36498
+    uint8 m_Unk021C;  // +0x21C; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_bUnk021D;  // +0x21D; set to 1, Steam 0x1c1e9c8, GOG 0x1c398e0
+    uint8 m_Unk021E;  // +0x21E; kind not proven: compared with zero, Steam 0x573c94, GOG 0x5bc2e0
+    uint8 _pad_021F[0x31];
+    uint32 m_Unk0250;  // +0x250; kind not proven: compared with zero, Steam 0x1b5c4d9, GOG 0x1b7a9fd
+    uint8 _pad_0254[0x4];
+    uint64 m_Unk0258;  // +0x258; kind not proven: compared with zero, Steam 0x4f50ed, GOG 0x35372d
     uint8 m_bOverlordIsPlayerFollower;  // +0x260; saved, Steam 0x1c27513, GOG 0x1c4254b
+    uint8 _pad_0261[0x7];
+    void* m_pUnk0268;  // +0x268; memory is reached through it, Steam 0xfd6d59, GOG 0x1009059
+    uint64 m_Unk0270;  // +0x270; kind not proven: compared, Steam 0xfd6a34, GOG 0x1008d34
+    uint8 _pad_0278[0x4];
+    uint8 m_Unk027C;  // +0x27C; kind not proven: compared with zero, Steam 0x320f1c, GOG 0x443a94
+    uint8 _pad_027D[0x3];
+    uint8 m_Unk0280;  // +0x280; kind not proven: compared with zero, Steam 0xfd6a20, GOG 0x1008d20
+    uint8 _pad_0281[0x1];
+    uint8 m_bUnk0282;  // +0x282; set to 1, Steam 0x596969, GOG 0x40fd2e
 };
 
 // FactionMemberInventory, its size is not known; in the save code of Steam 0x1c116c8; GOG 0x1c2edd8
@@ -159,8 +343,14 @@ struct FactionMemberInventory {
     FactionMemberInventoryEquipment* m_aEquipment0000[10];  // +0x0
     FactionMemberInventoryEquipment* m_aEquipment0050[15];  // +0x50
     Range<FlairColorEntry*> m_aFlairColor;  // +0xC8
-    uint8 _pad_00D8[0x8];
-    Range<db::Record*> m_aNonEquipmentItem;  // +0xE0
+    uint32 m_nUnk00D8;  // +0xD8; used as an unsigned number, Steam 0x19a619, GOG 0x46273d
+    uint8 m_Unk00DC;  // +0xDC; kind not proven: compared with zero, Steam 0x19a69b, GOG 0x4627bf
+    uint8 _pad_00DD[0x3];
+    Range<db::Inventory_Item*> m_aNonEquipmentItem;  // +0xE0; it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8
+    uint32 m_nUnk00F0;  // +0xF0; used as an unsigned number, Steam 0x2ebc1e, GOG 0x49a2ba
+    uint8 m_Unk00F4;  // +0xF4; kind not proven: compared with zero, Steam 0x2ebc89, GOG 0x49a325
+    uint8 _pad_00F5[0x3];
+    uint64 m_Unk00F8;  // +0xF8; kind not proven: compared with zero, Steam 0x2eb71b, GOG 0x499db7
 };
 
 // FactionMember, its size is not known; in the save code of Steam 0x1bc159c, 0x1bc20b0, 0x1bc45a8; GOG 0x1bdf784, 0x1be0298, 0x1be2640
@@ -174,75 +364,160 @@ struct FactionMember {
             int32 m_nCount;  // +0x8; saved, Steam 0x1c66e65, GOG 0x1c81d45
             uint8 m_bCanRemove;  // +0xC; saved, Steam 0x1c66e95, GOG 0x1c81d75
             uint8 m_bCanAdd;  // +0xD; saved, Steam 0x1c66e7d, GOG 0x1c81d5d
-            uint8 _pad_000E[0x2];
+            uint8 m_Unk000E;  // +0xE; only moved: written, Steam 0x1c66302, GOG 0x1c811e2
+            uint8 _pad_000F[0x1];
         };
         Range<SimEventTagEntry> m_aSimEventTag;  // +0x0
+        uint32 m_nUnk0010;  // +0x10; used as an unsigned number, Steam 0x1c662d9, GOG 0x1c811b9
+        uint8 m_Unk0014;  // +0x14; kind not proven: compared with zero, Steam 0x1c66368, GOG 0x1c81248
     };
     struct EventHistoryEntry {
         db::Record* m_pFactionEvent;  // +0x0; saved, Steam 0x1bc4ef8, GOG 0x1be2f90
-        uint8 _pad_0008[0x8];
+        uint16 m_Unk0008;  // +0x8; only moved: written, Steam 0x1bb6eec, GOG 0x1bd5204
+        uint8 _pad_000A[0x6];
     };
-    uint8 _pad_0000[0x50];
+    void* m_pUnk0000;  // +0x0; an address is stored in it, Steam 0x1bb69f5, GOG 0x1bd4d0d
+    void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x1c7eb3, GOG 0x31fec7
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x1c7ebe, GOG 0x31fed2
+    void* m_pUnk0018;  // +0x18; memory is reached through it, Steam 0x61b5f7, GOG 0x6dd67b
+    void* m_pUnk0020;  // +0x20; memory is reached through it, Steam 0x61b602, GOG 0x6dd686
+    void* m_pUnk0028;  // +0x28; an address is stored in it, Steam 0x1bb6d22, GOG 0x1bd503a
+    void* m_pUnk0030;  // +0x30; memory is reached through it, Steam 0x18d82a, GOG 0x1f9ebe
+    void* m_pUnk0038;  // +0x38; memory is reached through it, Steam 0x3f52de, GOG 0x2dc0a6
+    uint8 _pad_0040[0x8];
+    CCharacter* m_pUnk0048;  // +0x48; it leads to a CCharacter, as shown at Steam 0x102f0c, GOG 0x135a60
     FactionMemberInventory m_Inventory;  // +0x50
-    uint8 _pad_0140[0x10];
     void* m_pPIS;  // +0x150
     SimEventTagData* m_pSimEventTag;  // +0x158
-    uint8 _pad_0160[0x8];
+    uint64 m_Unk0160;  // +0x160; kind not proven: compared with zero, Steam 0x11459a9, GOG 0x117d063
     uint64 m_nRandomSeed;  // +0x168; saved, Steam 0x1bc4729, GOG 0x1be27c1
     uint32 m_nNameStringIDHash;  // +0x170; saved, Steam 0x1bc461b, GOG 0x1be26b3
     uint32 m_nFactionID;  // +0x174; saved, Steam 0x1bc4673, GOG 0x1be270b
-    db::Record* m_pFactionRecord;  // +0x178; a record of Faction/Definition; saved, Steam 0x1bc4647, GOG 0x1be26df
-    db::Record* m_pInitialFaction;  // +0x180; a record of Faction/Definition; saved, Steam 0x1bc465d, GOG 0x1be26f5
-    db::Record* m_pCombatTree;  // +0x188; a record of Combat/Tree; saved, Steam 0x1bc46bb, GOG 0x1be2753
-    db::Record* m_pPreSetRecord;  // +0x190; a record of Faction/PresetMembers; saved, Steam 0x1bc4605, GOG 0x1be269d
-    uint8 _pad_0198[0x30];
-    Range<db::Record*> m_aPendingRewardOnSpawn;  // +0x1C8
-    uint8 _pad_01D8[0x68];
+    db::Faction_Definition* m_pFactionRecord;  // +0x178; looked up in Faction/Definition as it is loaded; it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x17f3c0; saved, Steam 0x1bc4647, GOG 0x1be26df
+    db::Record* m_pInitialFaction;  // +0x180; looked up in Faction/Definition as it is loaded; saved, Steam 0x1bc465d, GOG 0x1be26f5
+    db::Combat_Tree* m_pCombatTree;  // +0x188; looked up in Combat/Tree as it is loaded; it leads to a Combat.Tree record: a getter of its settings is handed it, Steam 0x11980c, GOG 0x17b740; saved, Steam 0x1bc46bb, GOG 0x1be2753
+    db::AI_NameEvent* m_pPreSetRecord;  // +0x190; looked up in Faction/PresetMembers as it is loaded; it leads to a AI.NameEvent record: a getter of its settings is handed it, Steam 0x4aa180, GOG 0x7a1274; saved, Steam 0x1bc4605, GOG 0x1be269d
+    void* m_pUnk0198;  // +0x198; memory is reached through it, Steam 0x1c71ef, GOG 0x26dd0e
+    void* m_pUnk01A0;  // +0x1A0; memory is reached through it, Steam 0x73ba16, GOG 0x7385ca
+    uint32 m_nUnk01A8;  // +0x1A8; used as an unsigned number, Steam 0x73ba09, GOG 0x7385bd
+    uint8 m_bUnk01AC;  // +0x1AC; set to 1, Steam 0x73ba8a, GOG 0x73863e
+    uint8 _pad_01AD[0x3];
+    void* m_pUnk01B0;  // +0x1B0; memory is reached through it, Steam 0x106cef, GOG 0x26e22a
+    void* m_pUnk01B8;  // +0x1B8; memory is reached through it, Steam 0x73ba16, GOG 0x7385ca
+    uint32 m_nUnk01C0;  // +0x1C0; used as an unsigned number, Steam 0x73ba09, GOG 0x7385bd
+    uint8 m_bUnk01C4;  // +0x1C4; set to 1, Steam 0x73ba8a, GOG 0x73863e
+    uint8 _pad_01C5[0x3];
+    Range<db::Faction_Reward*> m_aPendingRewardOnSpawn;  // +0x1C8; it leads to a Faction.Reward record: a getter of its settings is handed it, Steam 0x34fdb0, GOG 0x26ff48
+    uint32 m_nUnk01D8;  // +0x1D8; used as an unsigned number, Steam 0x73ba09, GOG 0x7385bd
+    uint8 m_bUnk01DC;  // +0x1DC; set to 1, Steam 0x73ba8a, GOG 0x73863e
+    uint8 _pad_01DD[0x3];
+    void* m_pUnk01E0;  // +0x1E0; memory is reached through it, Steam 0x351e1c, GOG 0x26f170
+    void* m_pUnk01E8;  // +0x1E8; memory is reached through it, Steam 0x7cd10a, GOG 0x76e886
+    uint32 m_nUnk01F0;  // +0x1F0; used as an unsigned number, Steam 0x7cd0f9, GOG 0x76e875
+    uint8 m_bUnk01F4;  // +0x1F4; set to 1, Steam 0x11446a4, GOG 0x1172062
+    uint8 _pad_01F5[0x3];
+    void* m_pUnk01F8;  // +0x1F8; memory is reached through it, Steam 0x19e057, GOG 0x2737aa
+    void* m_pUnk0200;  // +0x200; memory is reached through it, Steam 0x19e051, GOG 0x57c0aa
+    uint32 m_nUnk0208;  // +0x208; used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
+    uint8 m_bUnk020C;  // +0x20C; set to 1, Steam 0x59d732, GOG 0x57c11e
+    uint8 _pad_020D[0x3];
+    uint64 m_Unk0210;  // +0x210; kind not proven: used as an integer, Steam 0x2f2bdf, GOG 0x2f6f47
+    uint64 m_Unk0218;  // +0x218; kind not proven: compared with zero, Steam 0x2f2bff, GOG 0x2f6f67
+    uint32 m_nUnk0220;  // +0x220; used as an unsigned number, Steam 0x2f2bf6, GOG 0x2f6f5e
+    uint8 m_bUnk0224;  // +0x224; set to 1, Steam 0x10c7f23, GOG 0x10f5825
+    uint8 _pad_0225[0x3];
+    void* m_pUnk0228;  // +0x228; memory is reached through it, Steam 0x2ebbf0, GOG 0x26dbb1
+    uint64 m_Unk0230;  // +0x230; kind not proven: compared, Steam 0x6dbd7c, GOG 0x26dbac
+    uint32 m_nUnk0238;  // +0x238; used as an unsigned number, Steam 0x2ebc1e, GOG 0x49a2ba
+    uint8 m_Unk023C;  // +0x23C; kind not proven: compared with zero, Steam 0x2ebc89, GOG 0x49a325
+    uint8 _pad_023D[0x3];
     Range<Relationship*> m_aRelationship;  // +0x240
-    uint8 _pad_0250[0x20];
-    db::Record* m_pPersonality;  // +0x270; a record of Faction/Personalities; saved, Steam 0x1bc473f, GOG 0x1be27d7
-    db::Record* m_pCharacterModel;  // +0x278; a record of Character/Models; saved, Steam 0x1bc46d1, GOG 0x1be2769
-    db::Record* m_pPickerLevelRemap;  // +0x280; a record of Faction/Traits/PickerLevelRemap; saved, Steam 0x1bc4d8f, GOG 0x1be2e27
-    db::Record* m_pRevengeType;  // +0x288; a record of Faction/RevengeType; saved, Steam 0x1bc4b23, GOG 0x1be2bbb
-    db::Record* m_pPurpose;  // +0x290; a record of Faction/Purpose/Definitions; saved, Steam 0x1bc4b39, GOG 0x1be2bd1
-    uint8 _pad_0298[0x10];
-    db::Record* m_pLastDeathCharacterType;  // +0x2A8; a record of Combat/CharacterType; saved, Steam 0x1bc4fef, GOG 0x1be3087
-    db::Record* m_pLastDeathAttack;  // +0x2B0; a record of Combat/Attack; saved, Steam 0x1bc5002, GOG 0x1be309a
+    uint32 m_nUnk0250;  // +0x250; used as an unsigned number, Steam 0x1bb2948, GOG 0x1bd0cac
+    uint8 m_bUnk0254;  // +0x254; set to 1, Steam 0x1bb29cc, GOG 0x1bd0d30
+    uint8 _pad_0255[0x3];
+    uint64 m_Unk0258;  // +0x258; kind not proven: compared with zero, Steam 0x1bb6c7b, GOG 0x1bd4f93
+    void* m_pUnk0260;  // +0x260; memory is reached through it, Steam 0x4f2395, GOG 0x51ddad
+    db::Faction_Row* m_pUnk0268;  // +0x268; it leads to a Faction.Row record: a getter of its settings is handed it, Steam 0x1e4f54, GOG 0x17f28c; memory is reached through it, Steam 0xf884d5, GOG 0xfacc65
+    db::Record* m_pPersonality;  // +0x270; looked up in Faction/Personalities as it is loaded; saved, Steam 0x1bc473f, GOG 0x1be27d7
+    db::Character_Models* m_pCharacterModel;  // +0x278; looked up in Character/Models as it is loaded; it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x3fa6a8, GOG 0x5a18b0; saved, Steam 0x1bc46d1, GOG 0x1be2769
+    db::Record* m_pPickerLevelRemap;  // +0x280; looked up in Faction/Traits/PickerLevelRemap as it is loaded; saved, Steam 0x1bc4d8f, GOG 0x1be2e27
+    db::Record* m_pRevengeType;  // +0x288; looked up in Faction/RevengeType as it is loaded; saved, Steam 0x1bc4b23, GOG 0x1be2bbb
+    db::Faction_Purpose* m_pPurpose;  // +0x290; looked up in Faction/Purpose/Definitions as it is loaded; it leads to a Faction.Purpose record: a getter of its settings is handed it, Steam 0x1bbdd78, GOG 0x1bdbfdc; saved, Steam 0x1bc4b39, GOG 0x1be2bd1
+    uint64 m_Unk0298;  // +0x298; kind not proven: compared, Steam 0x16e258, GOG 0x556250
+    uint32 m_Unk02A0;  // +0x2A0; kind not proven: compared, Steam 0x16e264, GOG 0x55625c
+    uint8 _pad_02A4[0x4];
+    db::Combat_CharacterType* m_pLastDeathCharacterType;  // +0x2A8; looked up in Combat/CharacterType as it is loaded; it leads to a Combat.CharacterType record: the setting Combat.Tree.CharacterType is stored in it, Steam 0x6dcf2b, GOG 0x7d0bc3; saved, Steam 0x1bc4fef, GOG 0x1be3087
+    db::Record* m_pLastDeathAttack;  // +0x2B0; looked up in Combat/Attack as it is loaded; saved, Steam 0x1bc5002, GOG 0x1be309a
     uint8 m_bExitNavMesh;  // +0x2B8; saved, Steam 0x1bc503f, GOG 0x1be30d7
     uint8 m_bLastDeathPlayerKiller;  // +0x2B9; saved, Steam 0x1bc501a, GOG 0x1be30b2
     uint8 _pad_02BA[0x6];
-    db::Record* m_pLastDeathType;  // +0x2C0; a record of Faction/Resurrection; saved, Steam 0x1bc49e8, GOG 0x1be2a80
-    uint8 _pad_02C8[0x8];
+    db::Record* m_pLastDeathType;  // +0x2C0; looked up in Faction/Resurrection as it is loaded; saved, Steam 0x1bc49e8, GOG 0x1be2a80
+    db::Faction_Definition* m_pBossFactionRecord;  // +0x2C8; a captain's faction: with +0x2D0 a key the game finds one by, Steam 0x170794, GOG 0x17c0d4
     uint32 m_nBossID;  // +0x2D0; saved, Steam 0x1bc4d0b, GOG 0x1be2da3
     uint8 _pad_02D4[0x4];
     SMCStorage* m_pSMCStorage;  // +0x2D8
     HierarchyMenuOverrides* m_pHierarchyMenuOverrides;  // +0x2E0
-    uint8 _pad_02E8[0x18];
+    void* m_pUnk02E8;  // +0x2E8; memory is reached through it, Steam 0x1bc6c11, GOG 0x1be4ca9
+    void* m_pUnk02F0;  // +0x2F0; memory is reached through it, Steam 0x1bb277e, GOG 0x1bd0ae2
+    uint32 m_nUnk02F8;  // +0x2F8; used as an unsigned number, Steam 0x1bb2771, GOG 0x1bd0ad5
+    uint8 m_bUnk02FC;  // +0x2FC; set to 1, Steam 0x1bb27de, GOG 0x1bd0b42
+    uint8 _pad_02FD[0x3];
     Range<EventHistoryEntry> m_aEventHistory;  // +0x300
-    uint8 _pad_0310[0x8];
-    db::Record* m_pRole;  // +0x318; a record of Faction/Roles/Definitions; saved, Steam 0x1bc46e7, GOG 0x1be277f
-    db::Record* m_pPreviousRole;  // +0x320; a record of Faction/Roles/Definitions; saved, Steam 0x1bc46fd, GOG 0x1be2795
-    db::Record* m_pTribe;  // +0x328; a record of Faction/Tribes/Definitions; saved, Steam 0x1bc4713, GOG 0x1be27ab
-    db::Record* m_pLocation;  // +0x330; a record of AI/SpawnAmbient/Locations; saved, Steam 0x1bc47f9, GOG 0x1be2891
-    db::Record* m_pLocationArea;  // +0x338; a record of AI/SpawnAmbient/Areas; saved, Steam 0x1bc480f, GOG 0x1be28a7
-    uint8 _pad_0340[0x8];
-    db::Record* m_pResurrectionScarType;  // +0x348; a record of Combat/Scar/Type; saved, Steam 0x1bc4980, GOG 0x1be2a18
-    db::Record* m_pBuilderInstance;  // +0x350; a record of Faction/FactionMemberBuilderInstance; saved, Steam 0x1bc45ef, GOG 0x1be2687
+    uint32 m_nUnk0310;  // +0x310; used as an unsigned number, Steam 0x1bc4256, GOG 0x1be2396
+    uint8 m_Unk0314;  // +0x314; kind not proven: compared with zero, Steam 0x1bb8ece, GOG 0x1bd7132
+    uint8 _pad_0315[0x3];
+    db::Faction_Role* m_pRole;  // +0x318; looked up in Faction/Roles/Definitions as it is loaded; it leads to a Faction.Role record: a getter of its settings is handed it, Steam 0x4721c8, GOG 0x23a858; saved, Steam 0x1bc46e7, GOG 0x1be277f
+    db::Faction_Role* m_pPreviousRole;  // +0x320; looked up in Faction/Roles/Definitions as it is loaded; it leads to a Faction.Role record: a getter of its settings is handed it, Steam 0x4721c8, GOG 0x23a858; saved, Steam 0x1bc46fd, GOG 0x1be2795
+    db::Faction_Tribe* m_pTribe;  // +0x328; looked up in Faction/Tribes/Definitions as it is loaded; it leads to a Faction.Tribe record: a getter of its settings is handed it, Steam 0x4b2408, GOG 0x599c60; saved, Steam 0x1bc4713, GOG 0x1be27ab
+    db::AI_SpawnAmbientLocation* m_pLocation;  // +0x330; looked up in AI/SpawnAmbient/Locations as it is loaded; it leads to a AI.SpawnAmbientLocation record: a getter of its settings is handed it, Steam 0x4fa2ac, GOG 0x555fec; saved, Steam 0x1bc47f9, GOG 0x1be2891
+    db::Record* m_pLocationArea;  // +0x338; looked up in AI/SpawnAmbient/Areas as it is loaded; saved, Steam 0x1bc480f, GOG 0x1be28a7
+    uint64 m_Unk0340;  // +0x340; kind not proven: compared with zero, Steam 0x35644a, GOG 0x611b6e
+    db::Record* m_pResurrectionScarType;  // +0x348; looked up in Combat/Scar/Type as it is loaded; saved, Steam 0x1bc4980, GOG 0x1be2a18
+    db::Record* m_pBuilderInstance;  // +0x350; looked up in Faction/FactionMemberBuilderInstance as it is loaded; saved, Steam 0x1bc45ef, GOG 0x1be2687
     Range<db::Record*> m_aExtraScarType;  // +0x358
-    uint8 _pad_0368[0x8];
-    db::Record* m_pAppliedScarType;  // +0x370; a record of Combat/Scar/Type; saved, Steam 0x1bc49d2, GOG 0x1be2a6a
-    uint8 _pad_0378[0x28];
-    db::Record* m_pInitialBuilderRecord;  // +0x3A0; a record of Faction/FactionMemberBuilder; saved, Steam 0x1bc476c, GOG 0x1be2804
-    uint8 _pad_03A8[0xF0];
+    uint32 m_nUnk0368;  // +0x368; used as an unsigned number, Steam 0x2ebc1e, GOG 0x49a2ba
+    uint8 m_Unk036C;  // +0x36C; kind not proven: compared with zero, Steam 0x2ebc89, GOG 0x49a325
+    uint8 _pad_036D[0x3];
+    db::Record* m_pAppliedScarType;  // +0x370; looked up in Combat/Scar/Type as it is loaded; saved, Steam 0x1bc49d2, GOG 0x1be2a6a
+    uint64 m_Unk0378;  // +0x378; kind not proven: compared with zero, Steam 0x356766, GOG 0x546883
+    uint8 _pad_0380[0x8];
+    uint64 m_Unk0388;  // +0x388; kind not proven: compared with zero, Steam 0x35525c, GOG 0x60e714
+    uint64 m_Unk0390;  // +0x390; kind not proven: compared with zero, Steam 0x4b24a3, GOG 0x51c790
+    uint64 m_Unk0398;  // +0x398; kind not proven: compared with zero, Steam 0x626ef5, GOG 0x5b0799
+    db::Record* m_pInitialBuilderRecord;  // +0x3A0; looked up in Faction/FactionMemberBuilder as it is loaded; saved, Steam 0x1bc476c, GOG 0x1be2804
+    uint32 m_nUnk03A8;  // +0x3A8; used as an unsigned number, Steam 0x309ea9, GOG 0x131a5d
+    uint8 _pad_03AC[0x4];
+    uint64 m_Unk03B0;  // +0x3B0; kind not proven: compared with zero, Steam 0x1bb6a9f, GOG 0x1bd4db7
+    void* m_pUnk03B8;  // +0x3B8; memory is reached through it, Steam 0x1139543, GOG 0x1146971
+    void* m_pUnk03C0;  // +0x3C0; memory is reached through it, GOG 0xf9ed8a
+    uint32 m_nUnk03C8;  // +0x3C8; used as an unsigned number, Steam 0x76593a, GOG 0x5e2326
+    uint8 m_bUnk03CC;  // +0x3CC; set to 1, Steam 0x76599c, GOG 0x5e2388
+    uint8 _pad_03CD[0x3];
+    uint8 m_Unk03D0;  // +0x3D0; kind not proven: compared with zero, Steam 0xf6462c, GOG 0xf869dc
+    uint8 _pad_03D1[0x2F];
+    uint8 m_Unk0400;  // +0x400; kind not proven: compared, Steam 0x188c87, GOG 0x1f51a7
+    uint8 _pad_0401[0x5F];
+    uint64 m_Unk0460;  // +0x460; kind not proven: compared, Steam 0x50c2e7, GOG 0x5597ab
+    uint32 m_Unk0468;  // +0x468; kind not proven: compared with zero, Steam 0x7161a0, GOG 0x753320
+    uint32 m_Unk046C;  // +0x46C; only moved: read, Steam 0x594883, GOG 0x557d17
+    uint32 m_nUnk0470;  // +0x470; used as an integer, Steam 0xe6362, GOG 0x19c575
+    uint8 m_Unk0474;  // +0x474; kind not proven: set to 1, Steam 0x35129f, GOG 0x26aeb1
+    uint8 _pad_0475[0x1];
+    uint8 m_Unk0476;  // +0x476; kind not proven: compared, Steam 0xfcb3bc, GOG 0xff08dc
+    uint8 _pad_0477[0x21];
     char m_szName[0x20];  // +0x498; saved, Steam 0x1bc4631, GOG 0x1be26c9
     uint32 m_nXPLevel;  // +0x4B8; saved, Steam 0x1bc479d, GOG 0x1be2835
     uint32 m_nLockedXPLevel;  // +0x4BC; saved, Steam 0x1bc47cd, GOG 0x1be2865
     uint32 m_nTraitLevel;  // +0x4C0; saved, Steam 0x1bc47e3, GOG 0x1be287b
     uint32 m_nPlayerKills;  // +0x4C4; saved, Steam 0x1bc4856, GOG 0x1be28ee
     uint32 m_nPlayerFleeCount;  // +0x4C8; saved, Steam 0x1bc4c5d, GOG 0x1be2cf5
-    uint8 _pad_04CC[0x24];
+    uint8 _pad_04CC[0x4];
+    void* m_pUnk04D0;  // +0x4D0; an address is stored in it, Steam 0x1bb6b5b, GOG 0x1bd4e73
+    void* m_pUnk04D8;  // +0x4D8; memory is reached through it, Steam 0x40d971, GOG 0x40e6bb
+    void* m_pUnk04E0;  // +0x4E0; memory is reached through it, Steam 0x40d97c, GOG 0x40e6c6
+    uint8 _pad_04E8[0x8];
     SimEvent* m_pSimEvent;  // +0x4F0
-    uint8 _pad_04F8[0x4];
+    uint32 m_Unk04F8;  // +0x4F8; kind not proven: compared, Steam 0x766f54, GOG 0x76189c
     uint32 m_nPurposeStringIDHash;  // +0x4FC; saved, Steam 0x1bc4b4f, GOG 0x1be2be7
     uint32 m_nResurrectionCount;  // +0x500; saved, Steam 0x1bc4a81, GOG 0x1be2b19
     uint8 _pad_0504[0x4];
@@ -250,11 +525,14 @@ struct FactionMember {
     uint8 _pad_0510[0x2];
     uint16 m_nPurposeTimeOut;  // +0x512; saved, Steam 0x1bc4a4c, GOG 0x1be2ae4
     uint16 m_nCurEncounterIndex;  // +0x514; saved, Steam 0x1bc4a1e, GOG 0x1be2ab6
-    uint16 m_nPrevEncounterIndex;  // +0x516; saved (its low 16 bits: it may be wider), Steam 0x1bc4a35, GOG 0x1be2acd
-    uint8 _pad_0518[0x2];
+    uint16 m_nPrevEncounterIndex;  // +0x516; saved, Steam 0x1bc4a35, GOG 0x1be2acd
+    uint16 m_nUnk0518;  // +0x518; used as an unsigned number, Steam 0x595ef6, GOG 0x558d2e
     uint8 m_nIntelDataLevel;  // +0x51A; saved, Steam 0x1bc4826, GOG 0x1be28be
-    uint8 m_nColumnNumber;  // +0x51B; saved (its low 8 bits: it may be wider), Steam 0x1bc46a5, GOG 0x1be273d
-    uint8 _pad_051C[0x4];
+    uint8 m_nColumnNumber;  // +0x51B; saved, Steam 0x1bc46a5, GOG 0x1be273d
+    uint8 m_Unk051C;  // +0x51C; kind not proven: set to 1, Steam 0x35258d, GOG 0x272321
+    uint8 m_Unk051D;  // +0x51D; only moved: set to 0, Steam 0x61cf12, GOG 0x5afa26
+    uint8 m_Unk051E;  // +0x51E; kind not proven: compared with zero, Steam 0x1bf02af, GOG 0x1c0db63
+    uint8 m_Unk051F;  // +0x51F; kind not proven: compared, Steam 0x61b645, GOG 0x6dd6c9
     uint8 m_nInitializationType;  // +0x520; saved (its low 8 bits: it may be wider), Steam 0x1bc4756, GOG 0x1be27ee
 
     bool HasFlag(EFactionMemberFlags eFlag) const noexcept { return (m_nFactionMemberFlags >> static_cast<int32>(eFlag) & 1) != 0; }
@@ -269,69 +547,190 @@ struct FactionMember {
 struct FactionMemberInventoryEquipment {
     Equipment m_Equipment;  // +0x0
     uint8 m_nSource;  // +0x100; saved (its low 8 bits: it may be wider), Steam 0x1c1161e, GOG 0x1c2ed2e
+    uint8 _pad_0101[0x7];
+    void* m_pUnk0108;  // +0x108; memory is reached through it, Steam 0x1c7cc0, GOG 0x22155d
 };
 
 // FactionPool, its size is not known; in the save code of Steam 0x1bd4e64; GOG 0x1bf2e58
 struct FactionPool {
     struct AreaEntry {
-        db::Record* m_pAreaRecord;  // +0x0; a record of AI/SpawnAmbient/Areas; saved, Steam 0x1bd4fa8, GOG 0x1bf2f9c
-        uint8 _pad_0008[0x8];
+        db::Record* m_pAreaRecord;  // +0x0; looked up in AI/SpawnAmbient/Areas as it is loaded; saved, Steam 0x1bd4fa8, GOG 0x1bf2f9c
+        uint8 m_Unk0008;  // +0x8; kind not proven: compared, Steam 0x6f547a, GOG 0x6fb786
+        uint8 _pad_0009[0x7];
     };
-    uint8 _pad_0000[0x18];
+    void* m_pUnk0000;  // +0x0; an address is stored in it, Steam 0xf682e0, GOG 0xf8a690
+    void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x1c7eb3, GOG 0x31fec7
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x1c7ebe, GOG 0x31fed2
     Range<FactionMember*> m_aFactionMember;  // +0x18
-    uint8 _pad_0028[0x50];
+    uint32 m_nUnk0028;  // +0x28; used as an unsigned number, Steam 0x1bd4bf1, GOG 0x1bf2be5
+    uint8 m_Unk002C;  // +0x2C; kind not proven: compared with zero, Steam 0xf68327, GOG 0xf8a6d7
+    uint8 _pad_002D[0x3];
+    void* m_pUnk0030;  // +0x30; memory is reached through it, Steam 0xf683aa, GOG 0xf8a75a
+    void* m_pUnk0038;  // +0x38; memory is reached through it, Steam 0xf683b4, GOG 0xf8a764
+    void* m_pUnk0040;  // +0x40; an address is stored in it, Steam 0x1bd1dae, GOG 0x1befdaa
+    void* m_pUnk0048;  // +0x48; memory is reached through it, Steam 0xf683c4, GOG 0xf8a774
+    void* m_pUnk0050;  // +0x50; memory is reached through it, Steam 0xf683cf, GOG 0xf8a77f
+    void* m_pUnk0058;  // +0x58; an address is stored in it, Steam 0xf992fa, GOG 0xfbd99a
+    void* m_pUnk0060;  // +0x60; memory is reached through it, Steam 0xf683e0, GOG 0xf8a790
+    void* m_pUnk0068;  // +0x68; memory is reached through it, Steam 0xf683eb, GOG 0xf8a79b
+    void* m_pUnk0070;  // +0x70; an address is stored in it, Steam 0xf992fa, GOG 0xfbd99a
     Array<AreaEntry> m_aArea;  // +0x78
+    uint8 _pad_0088[0x8];
+    void* m_pUnk0090;  // +0x90; memory is reached through it, Steam 0x1bd4d95, GOG 0x1bf2d89
+    uint32 m_nUnk0098;  // +0x98; used as an unsigned number, Steam 0x78ad42, GOG 0x7c9416
+    uint8 _pad_009C[0x4];
+    uint64 m_Unk00A0;  // +0xA0; kind not proven: compared with zero, Steam 0x78ad2b, GOG 0x7c93ff
+    uint8 _pad_00A8[0x8];
+    int32 m_nMaxMembersToTrack;  // +0xB0; the setting Faction.Pool.MaxMembersToTrack fills it, Steam 0x1bd35e4, GOG 0x1bf15e0; only moved: written, Steam 0x1bd35e4, GOG 0x1bf15e0
+    uint8 m_Unk00B4;  // +0xB4; only moved: written, Steam 0xf9a313, GOG 0xfbec43
 };
 
 // FactionMgr, its size is not known; in the save code of Steam 0x1b5d254, 0x1b5ea0c; GOG 0x1b7b778, 0x1b7cf34
 struct FactionMgr {
     struct FactionPoolEntry {
-        db::Record* m_pPoolRecord;  // +0x0; a record of Faction/Pool; saved, Steam 0x1b5eae3, GOG 0x1b7d00b
+        db::Faction_Pool* m_pPoolRecord;  // +0x0; looked up in Faction/Pool as it is loaded; it leads to a Faction.Pool record: a getter of its settings is handed it, Steam 0x1bd2c4c, GOG 0x1bf0c48; saved, Steam 0x1b5eae3, GOG 0x1b7d00b
         FactionPool m_FactionPool;  // +0x8
-        uint8 _pad_0090[0x30];
     };
     struct FactionEntry {
-        db::Record* m_pFactionRecord;  // +0x0; a record of Faction/Definition; saved, Steam 0x1b5ea92, GOG 0x1b7cfba
+        db::Faction_Definition* m_pFactionRecord;  // +0x0; looked up in Faction/Definition as it is loaded; it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x556294; saved, Steam 0x1b5ea92, GOG 0x1b7cfba
         Faction m_Faction;  // +0x8
-        uint8 _pad_0270[0x20];
     };
     struct FactionRoleEntry {
-        db::Record* m_pRole;  // +0x0; a record of Faction/Roles/Definitions; saved, Steam 0x1b5eb39, GOG 0x1b7d061
+        db::Record* m_pRole;  // +0x0; looked up in Faction/Roles/Definitions as it is loaded; saved, Steam 0x1b5eb39, GOG 0x1b7d061
         uint32 m_nNumUses;  // +0x8; saved, Steam 0x1b5eb4c, GOG 0x1b7d074
         float m_fWeightAdjustment;  // +0xC; saved, Steam 0x1b5eb60, GOG 0x1b7d088
     };
-    uint8 _pad_0000[0x30];
+    void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x1b5b9a7, GOG 0x1b79ea3
+    void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x1b5d5fc, GOG 0x1b7bb27
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0xf64cd0, GOG 0xf87080
+    uint64 m_Unk0018;  // +0x18; kind not proven: used as an integer, Steam 0x1b5f506, GOG 0x1b7da36
+    void* m_pUnk0020;  // +0x20; memory is reached through it, Steam 0x189121c, GOG 0x18b738c
+    void* m_pUnk0028;  // +0x28; memory is reached through it, Steam 0x18911cd, GOG 0x18b733d
     AmbushMgr* m_pAmbushMgr;  // +0x30
-    uint8 _pad_0038[0x8];
+    void* m_pUnk0038;  // +0x38; memory is reached through it, Steam 0x188f65c, GOG 0x18b5814
     GauntletMgr* m_pGauntletMgr;  // +0x40
     MonumentMgr* m_pMonumentMgr;  // +0x48
-    uint8 _pad_0050[0x18];
+    void* m_pUnk0050;  // +0x50; memory is reached through it, Steam 0x10a2d66, GOG 0x1165336
+    uint8 _pad_0058[0x8];
+    uint64 m_Unk0060;  // +0x60; kind not proven: compared, Steam 0x1e2d96, GOG 0x180fde
     Array<FactionPoolEntry> m_aFactionPool;  // +0x68
-    uint8 _pad_0078[0x20];
+    uint64 m_Unk0078;  // +0x78; kind not proven: compared with zero, Steam 0x5768f7, GOG 0x5a717f
+    void* m_pUnk0080;  // +0x80; memory is reached through it, Steam 0xf630f6, GOG 0xf85576
+    uint32 m_nUnk0088;  // +0x88; used as an unsigned number, Steam 0x622236, GOG 0x5a8fb6
+    uint8 _pad_008C[0x4];
+    uint64 m_Unk0090;  // +0x90; kind not proven: compared with zero, Steam 0x62221f, GOG 0x5a8f9f
     Array<FactionEntry> m_aFaction;  // +0x98
-    uint8 _pad_00A8[0x8];
+    uint64 m_Unk00A8;  // +0xA8; kind not proven: compared with zero, Steam 0x18de17, GOG 0x17fe67
     Array<FactionRoleEntry> m_aFactionRole;  // +0xB0
-    uint8 _pad_00C0[0x158];
+    uint64 m_Unk00C0;  // +0xC0; kind not proven: compared with zero, Steam 0x1b5c19f, GOG 0x1b7a6c3
+    void* m_pUnk00C8;  // +0xC8; memory is reached through it, Steam 0xf65220, GOG 0xf875d0
+    uint32 m_nUnk00D0;  // +0xD0; used as an unsigned number, Steam 0x1b5ac29, GOG 0x1b79125
+    uint8 _pad_00D4[0x4];
+    uint64 m_Unk00D8;  // +0xD8; kind not proven: compared with zero, Steam 0x1b5ac0a, GOG 0x1b79106
+    void* m_pUnk00E0;  // +0xE0; memory is reached through it, Steam 0xf65ba8, GOG 0xf87f58
+    uint32 m_nUnk00E8;  // +0xE8; used as an unsigned number, Steam 0x7cd1c2, GOG 0x76e93e
+    uint8 _pad_00EC[0x4];
+    uint64 m_Unk00F0;  // +0xF0; kind not proven: compared with zero, Steam 0x7cd1ab, GOG 0x76e927
+    void* m_pUnk00F8;  // +0xF8; memory is reached through it, Steam 0xf65caf, GOG 0xf8805f
+    uint32 m_nUnk0100;  // +0x100; used as an unsigned number, Steam 0xf8847a, GOG 0xfacc0a
+    uint8 _pad_0104[0x4];
+    uint64 m_Unk0108;  // +0x108; kind not proven: compared with zero, Steam 0xf883e1, GOG 0xfacb71
+    uint64 m_Unk0110;  // +0x110; kind not proven: compared, Steam 0x51ca3b, GOG 0x357323
+    uint64 m_Unk0118;  // +0x118; kind not proven: compared with zero, Steam 0x115971c, GOG 0x1188454
+    uint32 m_nUnk0120;  // +0x120; used as an unsigned number, Steam 0x1159717, GOG 0x118844f
+    uint8 m_bUnk0124;  // +0x124; set to 1, Steam 0x11597a0, GOG 0x11884d8
+    uint8 _pad_0125[0x3];
+    void* m_pUnk0128;  // +0x128; memory is reached through it, Steam 0x77b5fb, GOG 0x77386b
+    uint32 m_nUnk0130;  // +0x130; used as an unsigned number, Steam 0x7bba96, GOG 0x7b7aba
+    uint8 _pad_0134[0x4];
+    uint64 m_Unk0138;  // +0x138; kind not proven: compared with zero, Steam 0x7bba7f, GOG 0x7b7aa3
+    uint64 m_Unk0140;  // +0x140; kind not proven: compared, Steam 0x1e34de, GOG 0x18168e
+    void* m_pUnk0148;  // +0x148; memory is reached through it, Steam 0x10a2ea9, GOG 0x10d4705
+    uint8 _pad_0150[0x8];
+    uint64 m_Unk0158;  // +0x158; kind not proven: compared, Steam 0x16e258, GOG 0x556250
+    uint32 m_Unk0160;  // +0x160; kind not proven: compared, Steam 0x16e264, GOG 0x55625c
+    uint8 _pad_0164[0x4];
+    uint64 m_Unk0168;  // +0x168; kind not proven: compared, Steam 0x1e2e2c, GOG 0x181074
+    void* m_pUnk0170;  // +0x170; memory is reached through it, Steam 0x1b587de, GOG 0x1b76cae
+    uint32 m_nUnk0178;  // +0x178; used as an unsigned number, Steam 0x1b587d1, GOG 0x1b76ca1
+    uint8 m_bUnk017C;  // +0x17C; set to 1, Steam 0x1b58851, GOG 0x1b76d21
+    uint8 _pad_017D[0x3];
+    uint64 m_Unk0180;  // +0x180; kind not proven: used as an integer, Steam 0x73ba02, GOG 0x7385b6
+    void* m_pUnk0188;  // +0x188; memory is reached through it, Steam 0x73ba16, GOG 0x7385ca
+    uint32 m_nUnk0190;  // +0x190; used as an unsigned number, Steam 0x73ba09, GOG 0x7385bd
+    uint8 m_bUnk0194;  // +0x194; set to 1, Steam 0x73ba8a, GOG 0x73863e
+    uint8 _pad_0195[0x3];
+    void* m_pUnk0198;  // +0x198; memory is reached through it, Steam 0xf63cb8, GOG 0xf86068
+    void* m_pUnk01A0;  // +0x1A0; memory is reached through it, Steam 0xf63cef, GOG 0xf8609f
+    uint32 m_nUnk01A8;  // +0x1A8; used as an unsigned number, Steam 0xf63ce2, GOG 0xf86092
+    uint8 m_Unk01AC;  // +0x1AC; kind not proven: compared with zero, Steam 0x6e359d, GOG 0x6e2b19
+    uint8 _pad_01AD[0x3];
+    db::Region_Region* m_pUnk01B0;  // +0x1B0; it leads to a Region.Region record: a getter of its settings is handed it, Steam 0x1e453c, GOG 0x180094; memory is reached through it, Steam 0xe232bf, GOG 0xe0f26f
+    db::Faction_Definition* m_pUnk01B8;  // +0x1B8; it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x17f3c0; memory is reached through it, Steam 0xcfe3c1, GOG 0xcd93d1
+    uint8 _pad_01C0[0x30];
+    void* m_pUnk01F0;  // +0x1F0; memory is reached through it, Steam 0xcf784b, GOG 0xcd283b
+    void* m_pUnk01F8;  // +0x1F8; memory is reached through it, Steam 0xcf7c1f, GOG 0xcd2c0f
+    uint32 m_nUnk0200;  // +0x200; used as an unsigned number, Steam 0xcf7c0e, GOG 0xcd2bfe
+    uint8 m_bUnk0204;  // +0x204; set to 1, Steam 0xcf7e0d, GOG 0xcd2dfd
+    uint8 _pad_0205[0x3];
+    uint8 m_Unk0208;  // +0x208; kind not proven: compared with zero, Steam 0xcf77eb, GOG 0xcd27db
+    uint8 _pad_0209[0x7];
+    uint64 m_Unk0210;  // +0x210; kind not proven: compared, Steam 0x1b5ed9f, GOG 0x1b7d2c7
     uint16 m_nTimeStamp;  // +0x218; saved (its low 16 bits: it may be wider), Steam 0x1b5ea38, GOG 0x1b7cf60
     uint8 _pad_021A[0x2];
     uint32 m_nResurrected;  // +0x21C; saved, Steam 0x1b5ea4e, GOG 0x1b7cf76
+    uint32 m_nUnk0220;  // +0x220; used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
+    uint8 _pad_0224[0x4];
+    uint64 m_Unk0228;  // +0x228; kind not proven: compared with zero, Steam 0x4f1b12, GOG 0x51d52a
+    uint8 m_Unk0230;  // +0x230; kind not proven: compared with zero, Steam 0x51ca82, GOG 0x35736a
+    uint8 _pad_0231[0x1];
+    uint8 m_bUnk0232;  // +0x232; set to 1, Steam 0x1b8329a, GOG 0x1ba1802
+    uint8 m_Unk0233;  // +0x233; only moved: written, Steam 0x4f7a2e, GOG 0x63491e
+    uint8 _pad_0234[0x4];
+    void* m_pUnk0238;  // +0x238; memory is reached through it, Steam 0xf6b98f, GOG 0xf8dddf
+    void* m_pUnk0240;  // +0x240; memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
+    uint32 m_nUnk0248;  // +0x248; used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
+    uint8 m_bUnk024C;  // +0x24C; set to 1, Steam 0x59d732, GOG 0x57c11e
+    uint8 _pad_024D[0x3];
+    uint64 m_Unk0250;  // +0x250; kind not proven: compared with zero, Steam 0x1b5d4d1, GOG 0x1b7b9f5
+    void* m_pUnk0258;  // +0x258; memory is reached through it, Steam 0x1dd16c, GOG 0x406f34
+    uint64 m_Unk0260;  // +0x260; kind not proven: compared with zero, Steam 0x1b588bb, GOG 0x1b76d8b
+    uint32 m_nUnk0268;  // +0x268; used as an unsigned number, Steam 0x1b588b6, GOG 0x1b76d86
+    uint8 m_bUnk026C;  // +0x26C; set to 1, Steam 0x1b58942, GOG 0x1b76e12
+    uint8 _pad_026D[0x3];
+    uint64 m_Unk0270;  // +0x270; kind not proven: compared with zero, Steam 0x1e3869, GOG 0x181a19
+    uint8 _pad_0278[0x8];
+    uint8 m_Unk0280;  // +0x280; kind not proven: compared with zero, Steam 0x1dd109, GOG 0x406ed1
+    uint8 m_Unk0281;  // +0x281; kind not proven: compared, Steam 0xfa05da, GOG 0xfc4e3a
+    uint8 _pad_0282[0x2];
+    uint32 m_Unk0284;  // +0x284; only moved: read, Steam 0xfa05d0, GOG 0xfc4e30
+    uint8 m_Unk0288;  // +0x288; kind not proven: compared, Steam 0xfd8c9a, GOG 0x100af9a
+    uint8 _pad_0289[0x3];
+    uint32 m_Unk028C;  // +0x28C; only moved: read, Steam 0xfd8c90, GOG 0x100af90
 };
 
 // FortUpgrades, its size is not known; in the save code of Steam 0x1bf6e00, 0x1bf72b8; GOG 0x1c14ae0
 struct FortUpgrades {
     struct FortEquipmentEntry {
         uint8 _pad_0000[0x8];
-        db::Record* m_pFortEquipment;  // +0x8; saved, Steam 0x1bf7321, GOG 0x1c14b49
+        db::Faction_FortUpgradeDefinition* m_pFortEquipment;  // +0x8; it leads to a Faction.FortUpgradeDefinition record: a getter of its settings is handed it, Steam 0x107b78, GOG 0x54fcf0; saved, Steam 0x1bf7321, GOG 0x1c14b49
     };
     Array<FortEquipmentEntry> m_aFortEquipment;  // +0x0
-    uint8 _pad_0010[0x8];
-    Range<db::Record*> m_aFortUpgrade;  // +0x18
+    uint64 m_Unk0010;  // +0x10; kind not proven: compared with zero, Steam 0x107a87, GOG 0x273863
+    Range<db::Faction_FortUpgradeDefinition*> m_aFortUpgrade;  // +0x18; it leads to a Faction.FortUpgradeDefinition record: a getter of its settings is handed it, Steam 0x107b78, GOG 0x54fcf0
+    uint32 m_nUnk0028;  // +0x28; used as an unsigned number, Steam 0x73ba09, GOG 0x7385bd
+    uint8 m_bUnk002C;  // +0x2C; set to 1, Steam 0x73ba8a, GOG 0x73863e
+    uint8 _pad_002D[0x3];
+    void* m_pUnk0030;  // +0x30; memory is reached through it, Steam 0x1bf7117, GOG 0x1c1493f
+    void* m_pUnk0038;  // +0x38; memory is reached through it, Steam 0x73ba16, GOG 0x7385ca
+    uint32 m_nUnk0040;  // +0x40; used as an unsigned number, Steam 0x73ba09, GOG 0x7385bd
+    uint8 m_bUnk0044;  // +0x44; set to 1, Steam 0x73ba8a, GOG 0x73863e
 };
 
 // GameDataVars, its size is not known; in the save code of Steam 0x1b47344; GOG 0x1b65ebc
 struct GameDataVars {
     struct VariableEntry {
-        db::Record* m_pVariableRecord;  // +0x0; a record of GameData/Variables; saved, Steam 0x1b473a9, GOG 0x1b65f21
+        db::GameData_Variable* m_pVariableRecord;  // +0x0; looked up in GameData/Variables as it is loaded; it leads to a GameData.Variable (GameDataVariable) record: a getter of its settings is handed it, Steam 0x1dfd58, GOG 0x409b54; saved, Steam 0x1b473a9, GOG 0x1b65f21
         union {
             uint8 m_bBool;  // +0x8; saved, Steam 0x1b473fc, GOG 0x1b65f74
             float m_fFloat;  // +0x8; saved, Steam 0x1b473d6, GOG 0x1b65f4e
@@ -340,31 +739,54 @@ struct GameDataVars {
         uint8 _pad_000C[0xC];
     };
     Array<VariableEntry> m_aVariable;  // +0x0
+    uint64 m_Unk0010;  // +0x10; kind not proven: compared with zero, Steam 0x1e155f, GOG 0x268bb3
+    void* m_pUnk0018;  // +0x18; memory is reached through it, Steam 0x59aa19, GOG 0x2696a1
 };
 
 // GauntletMgr, its size is not known; in the save code of Steam 0x1a824e4, 0x1a825ec; GOG 0x1aa3ebc, 0x1aa3fb0
 struct GauntletMgr {
     struct GauntletTierEntry {
-        db::Record* m_pTierRecord;  // +0x0; a record of Faction/SimEvent/GauntletTier; saved, Steam 0x1a82653, GOG 0x1aa4017
+        db::Record* m_pTierRecord;  // +0x0; looked up in Faction/SimEvent/GauntletTier as it is loaded; saved, Steam 0x1a82653, GOG 0x1aa4017
         uint32 m_nNumCompletes;  // +0x8; saved, Steam 0x1a82666, GOG 0x1aa402a
         uint8 _pad_000C[0x4];
     };
-    uint8 _pad_0000[0x48];
+    uint8 _pad_0000[0x8];
+    void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x10fe10a, GOG 0x1140938
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x10fe115, GOG 0x1140943
+    GauntletMgr* m_pUnk0018;  // +0x18; the GauntletMgr's own address, as shown at Steam 0x573c40, GOG 0x5bc4e0
+    uint64 m_Unk0020;  // +0x20; kind not proven: compared with zero, Steam 0x10fe0f8, GOG 0x1140926
+    void* m_pUnk0028;  // +0x28; memory is reached through it, Steam 0x10a2f7c, GOG 0x10d47f2
+    void* m_pUnk0030;  // +0x30; memory is reached through it, Steam 0x1a82713, GOG 0xf3c684
+    uint32 m_nUnk0038;  // +0x38; used as an unsigned number, Steam 0x1a81e62, GOG 0x1aa383a
+    uint8 m_bUnk003C;  // +0x3C; set to 1, Steam 0x1a81f02, GOG 0x1aa38da
+    uint8 _pad_003D[0x3];
+    uint32 m_nUnk0040;  // +0x40; used as an unsigned number, Steam 0x309ea9, GOG 0x131a5d
+    uint8 _pad_0044[0x4];
     Array<GauntletTierEntry> m_aGauntletTier;  // +0x48
+    uint8 _pad_0058[0x10];
+    void* m_pUnk0068;  // +0x68; memory is reached through it, Steam 0x1a81cbf, GOG 0x1aa37c7
+    void* m_pUnk0070;  // +0x70; memory is reached through it, Steam 0x1a81cca, GOG 0x1aa37d2
+    uint8 _pad_0078[0x8];
+    uint64 m_Unk0080;  // +0x80; kind not proven: compared with zero, Steam 0x10fe0dc, GOG 0x114090a
+    uint8 _pad_0088[0x20];
+    uint64 m_Unk00A8;  // +0xA8; kind not proven: compared, Steam 0x573b99, GOG 0x5bc439
+    uint8 m_bUnk00B0;  // +0xB0; set to 1, Steam 0x59ace7, GOG 0x268cb3
+    uint8 m_Unk00B1;  // +0xB1; kind not proven: compared, Steam 0x573bbe, GOG 0x5bc45e
 };
 
 // HierarchyMenuOverrides, its size is not known; in the save code of Steam 0x1c67c60, 0x1c67d58; GOG 0x1c82b2c, 0x1c82c24
 struct HierarchyMenuOverrides {
     SMCStorage* m_pSMCStorage;  // +0x0
     FactionMemberInventory* m_pInventory;  // +0x8
-    db::Record* m_pRole;  // +0x10; a record of Faction/Roles/Definitions; saved, Steam 0x1c67dbc, GOG 0x1c82c88
+    db::Record* m_pRole;  // +0x10; looked up in Faction/Roles/Definitions as it is loaded; saved, Steam 0x1c67dbc, GOG 0x1c82c88
     uint8 m_bPlayerFollower;  // +0x18; saved, Steam 0x1c67de2, GOG 0x1c82cae
 };
 
 // Inventory, its size is not known; in the save code of Steam 0xf939b0, 0x1bcd7e4; GOG 0xfb7fb0, 0x1beb8ac
 struct Inventory {
     struct SequenceEntry {
-        uint8 _pad_0000[0x10];
+        void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x1bc8787, GOG 0x1be681f
+        void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x1bc8792, GOG 0x1be682a
         db::Record* m_pItemSequence;  // +0x10; saved, Steam 0xf94bac, GOG 0xfb91ac
     };
     struct CombinedEntry {
@@ -375,33 +797,84 @@ struct Inventory {
         Range<Equipment*> m_aEquipment;  // +0x0
         uint8 _pad_0010[0x8];
     };
-    uint8 _pad_0000[0x458];
+    uint8 _pad_0000[0x10];
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x4f3c78, GOG 0x51f6a8
+    uint8 _pad_0018[0x8];
+    void* m_pUnk0020;  // +0x20; memory is reached through it, Steam 0xf90711, GOG 0xfb4d11
+    void* m_pUnk0028;  // +0x28; memory is reached through it, Steam 0xf9071c, GOG 0xfb4d1c
+    uint8 _pad_0030[0x8];
+    InventoryItem* m_pUnk0038;  // +0x38; it leads to an InventoryItem, as shown at Steam 0x1bdf3cc, GOG 0x1bfd3d8
+    uint8 _pad_0040[0x170];
+    void* m_pUnk01B0;  // +0x1B0; memory is reached through it, Steam 0xf906a1, GOG 0xfb4ca1
+    void* m_pUnk01B8;  // +0x1B8; memory is reached through it, Steam 0xf906ac, GOG 0xfb4cac
+    uint8 _pad_01C0[0x8];
+    void* m_pUnk01C8;  // +0x1C8; memory is reached through it, Steam 0x7b871d, GOG 0x7b396d
+    uint8 _pad_01D0[0x230];
+    uint8 m_Unk0400;  // +0x400; only moved: read, Steam 0x4002b3, GOG 0x220b4b
+    uint8 _pad_0401[0x7];
+    uint64 m_Unk0408;  // +0x408; kind not proven: used as an integer, Steam 0x6f38fe, GOG 0x6f94de
+    void* m_pUnk0410;  // +0x410; memory is reached through it, Steam 0x6f3912, GOG 0x6f94f2
+    uint32 m_nUnk0418;  // +0x418; used as an unsigned number, Steam 0x6f3905, GOG 0x6f94e5
+    uint8 m_bUnk041C;  // +0x41C; set to 1, Steam 0x6f3986, GOG 0x6f9566
+    uint8 _pad_041D[0x23];
+    void* m_pUnk0440;  // +0x440; memory is reached through it, Steam 0x10c387, GOG 0x171f6e
+    uint64 m_Unk0448;  // +0x448; kind not proven: compared with zero, Steam 0x4f4747, GOG 0x1a2733
+    uint64 m_Unk0450;  // +0x450; kind not proven: compared with zero, Steam 0xf91356, GOG 0xfb5956
     SocketMgr* m_pSocketMgr;  // +0x458
     Range<SequenceEntry*> m_aSequence;  // +0x460
-    uint8 _pad_0470[0x8];
+    uint32 m_nUnk0470;  // +0x470; used as an unsigned number, Steam 0x1bc727d, GOG 0x1be5315
+    uint8 m_Unk0474;  // +0x474; kind not proven: compared with zero, Steam 0x1bc72fa, GOG 0x1be5392
+    uint8 _pad_0475[0x3];
     Range<CombinedEntry*> m_aCombined;  // +0x478
-    uint8 _pad_0488[0x48];
+    uint32 m_nUnk0488;  // +0x488; used as an unsigned number, Steam 0x1bc7191, GOG 0x1be5229
+    uint8 m_Unk048C;  // +0x48C; kind not proven: compared with zero, Steam 0x1bc720e, GOG 0x1be52a6
+    uint8 _pad_048D[0x3];
+    void* m_pUnk0490;  // +0x490; memory is reached through it, Steam 0xcf6c1d, GOG 0xcd1c0d
+    uint64 m_Unk0498;  // +0x498; kind not proven: compared with zero, Steam 0x7cef87, GOG 0x7cb35f
+    uint64 m_Unk04A0;  // +0x4A0; kind not proven: compared with zero, Steam 0x7df453, GOG 0x7db6fb
+    void* m_pUnk04A8;  // +0x4A8; memory is reached through it, Steam 0x4f48ff, GOG 0x61a4df
+    uint64 m_Unk04B0;  // +0x4B0; kind not proven: compared with zero, Steam 0x1bc88d7, GOG 0x1be696f
+    uint64 m_Unk04B8;  // +0x4B8; kind not proven: compared with zero, Steam 0x1bc8907, GOG 0x1be699f
+    uint64 m_Unk04C0;  // +0x4C0; kind not proven: compared with zero, Steam 0xcf233b, GOG 0xccd32b
+    uint64 m_Unk04C8;  // +0x4C8; kind not proven: compared with zero, Steam 0x1c1e94, GOG 0x173538
     EquipmentEntry m_aEquipment04D0[10];  // +0x4D0
     EquipmentEntry m_aEquipment05C0[15];  // +0x5C0
-    uint8 _pad_0728[0x8];
-    db::Record* m_pCharacterModel;  // +0x730; a record of Character/Models; saved, Steam 0xf94159, GOG 0xfb8759
-    uint8 _pad_0738[0x8];
+    uint32 m_nUnk0728;  // +0x728; used as an unsigned number, Steam 0x11f2ac, GOG 0x329a3c
+    uint8 _pad_072C[0x4];
+    db::Character_Models* m_pCharacterModel;  // +0x730; looked up in Character/Models as it is loaded; it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x16679c, GOG 0x197d0c; saved, Steam 0xf94159, GOG 0xfb8759
+    db::Inventory_SkillSetup* m_pUnk0738;  // +0x738; it leads to a Inventory.SkillSetup record: a getter of its settings is handed it, Steam 0x7cd6dc, GOG 0x7c97cc; memory is reached through it, Steam 0xcf58c3, GOG 0xcd08b3
     Range<Item*> m_aItem;  // +0x740
-    uint8 _pad_0750[0x8];
+    uint32 m_nUnk0750;  // +0x750; used as an unsigned number, Steam 0x1bfd8c, GOG 0x171430
+    uint8 m_Unk0754;  // +0x754; kind not proven: compared with zero, Steam 0x1bfe0f, GOG 0x1714b3
+    uint8 _pad_0755[0x3];
     uint32 m_nNextEquipmentID;  // +0x758; saved, Steam 0xf94220, GOG 0xfb8820
     uint8 _pad_075C[0x4];
     uint64 m_nRandomSeed;  // +0x760; loaded, Steam 0x1bcd82e, GOG 0x1beb8f6
-    uint8 _pad_0768[0x10];
+    uint32 m_Unk0768;  // +0x768; only moved: read, Steam 0x1bcb6bf, GOG 0x1be9757
+    uint8 m_bUnk076C;  // +0x76C; set to 1, Steam 0x1c188f, GOG 0x172f33
+    uint8 m_Unk076D;  // +0x76D; kind not proven: compared with zero, Steam 0x59cffe, GOG 0x6193fe
+    uint8 m_Unk076E;  // +0x76E; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk076F;  // +0x76F; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk0770;  // +0x770; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk0771;  // +0x771; kind not proven: set to 1, Steam 0x1bccf74, GOG 0x1beb00c
+    uint8 _pad_0772[0x6];
     Range<db::Record*> m_aAppliedLoadout;  // +0x778
+    uint32 m_nUnk0788;  // +0x788; used as an unsigned number, Steam 0x2ebc1e, GOG 0x49a2ba
+    uint8 m_Unk078C;  // +0x78C; kind not proven: compared with zero, Steam 0x2ebc89, GOG 0x49a325
 };
 
 // Item, its size is not known; in the save code of Steam 0x1c687c8; GOG 0x1c83694
 struct Item {
     db::Record* m_pItemRecord;  // +0x0; saved, Steam 0x1c687ea, GOG 0x1c836b6
     Range<uint32> m_aEquipmentIds;  // +0x8
-    uint8 _pad_0018[0x8];
+    uint8 _pad_0018[0x4];
+    uint8 m_Unk001C;  // +0x1C; kind not proven: compared with zero, Steam 0x19acec, GOG 0x462e60
+    uint8 _pad_001D[0x3];
     uint32 m_nQuantity;  // +0x20; saved, Steam 0x1c687fd, GOG 0x1c836c9
-    uint8 _pad_0024[0x8];
+    uint32 m_Unk0024;  // +0x24; kind not proven: compared with zero, Steam 0x1bfed5, GOG 0x171579
+    uint8 _pad_0028[0x1];
+    uint8 m_Unk0029;  // +0x29; kind not proven: compared, Steam 0x17de057, GOG 0x1806a43
+    uint8 _pad_002A[0x2];
     uint32 m_nInteracted;  // +0x2C; saved, Steam 0x1c68810, GOG 0x1c836dc
 };
 
@@ -413,23 +886,26 @@ struct LootTags {
         uint32 m_nIndex;  // +0xC; saved, Steam 0x1c3c365, GOG 0x1c57395
     };
     Range<FactionLootTagEntry> m_aFactionLootTag;  // +0x0
+    uint8 _pad_0010[0x4];
+    uint8 m_Unk0014;  // +0x14; kind not proven: compared with zero, Steam 0x647f50, GOG 0x60d7b0
 };
 
 // MonumentMgr, its size is not known; in the save code of Steam 0x1c5fc8c, 0x1c5fd50; GOG 0x1c7ab54, 0x1c7ac04
 struct MonumentMgr {
     struct MonumentEntry {
-        db::Record* m_pRecord;  // +0x0; a record of Faction/Monuments; saved, Steam 0x1c5fdb6, GOG 0x1c7ac6a
+        db::Record* m_pRecord;  // +0x0; looked up in Faction/Monuments as it is loaded; saved, Steam 0x1c5fdb6, GOG 0x1c7ac6a
         uint8 m_bIsAlive;  // +0x8; saved, Steam 0x1c5fdce, GOG 0x1c7ac82
         uint8 _pad_0009[0x7];
     };
     Array<MonumentEntry> m_aMonument;  // +0x0
+    uint64 m_Unk0010;  // +0x10; kind not proven: compared with zero, Steam 0x78f7de, GOG 0x79f472
 };
 
 // NemesisGearName, its size is not known; in the save code of Steam 0x1c019f8, 0x1c0267c; GOG 0x1c1f1e0, 0x1c1fe64
 struct NemesisGearName {
-    db::Record* m_pGearRecord;  // +0x0; a record of Faction/Loot/NemesisGear; saved, Steam 0x1c02699, GOG 0x1c1fe81
-    db::Record* m_pDescOverride;  // +0x8; a record of Faction/Loot/NemesisGearDescription; saved, Steam 0x1c026ac, GOG 0x1c1fe94
-    db::Record* m_pRole;  // +0x10; a record of Faction/Roles/Definitions; saved, Steam 0x1c026bf, GOG 0x1c1fea7
+    db::Record* m_pGearRecord;  // +0x0; looked up in Faction/Loot/NemesisGear as it is loaded; saved, Steam 0x1c02699, GOG 0x1c1fe81
+    db::Record* m_pDescOverride;  // +0x8; looked up in Faction/Loot/NemesisGearDescription as it is loaded; saved, Steam 0x1c026ac, GOG 0x1c1fe94
+    db::Record* m_pRole;  // +0x10; looked up in Faction/Roles/Definitions as it is loaded; saved, Steam 0x1c026bf, GOG 0x1c1fea7
     uint32 m_nNameHash;  // +0x18; saved, Steam 0x1c026d2, GOG 0x1c1feba
     uint32 m_nRarityHash;  // +0x1C; saved, Steam 0x1c026ef, GOG 0x1c1fed7
 };
@@ -437,28 +913,29 @@ struct NemesisGearName {
 // NemesisGearUnlock, its size is not known; in the save code of Steam 0x1c01c88, 0x1c02808; GOG 0x1c1f470, 0x1c1fff0
 struct NemesisGearUnlock {
     struct ChallengeEvalData {
-        uint8 _pad_0000[0x28];
+        void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x11180ae, GOG 0x11498ae
+        uint8 _pad_0008[0x20];
         db::Record* m_pChallengeEval;  // +0x28; saved, Steam 0x1c0289e, GOG 0x1c20086
         uint32 m_nProgress;  // +0x30; saved, Steam 0x1c028b1, GOG 0x1c20099
     };
-    uint8 _pad_0000[0x8];
+    void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x1c7ef9, GOG 0x10e0afd
     ChallengeEvalData* m_pChallengeEval;  // +0x8
     LootTags* m_pLootTags;  // +0x10
-    uint8 _pad_0018[0x8];
-    db::Record* m_pGearRecord;  // +0x20; a record of Faction/Loot/NemesisGear; saved, Steam 0x1c02830, GOG 0x1c20018
-    db::Record* m_pTierRecord;  // +0x28; a record of Faction/Loot/NemesisGearUpgradeTier; saved, Steam 0x1c02843, GOG 0x1c2002b
-    db::Record* m_pArtRecord;  // +0x30; a record of Faction/Loot/NemesisGearArt; saved, Steam 0x1c02856, GOG 0x1c2003e
+    Equipment* m_pEquipment;  // +0x18; it leads to an Equipment, as shown at Steam 0x1c01c88, GOG 0x1c1f470
+    db::Record* m_pGearRecord;  // +0x20; looked up in Faction/Loot/NemesisGear as it is loaded; saved, Steam 0x1c02830, GOG 0x1c20018
+    db::Record* m_pTierRecord;  // +0x28; looked up in Faction/Loot/NemesisGearUpgradeTier as it is loaded; saved, Steam 0x1c02843, GOG 0x1c2002b
+    db::Record* m_pArtRecord;  // +0x30; looked up in Faction/Loot/NemesisGearArt as it is loaded; saved, Steam 0x1c02856, GOG 0x1c2003e
     uint8 m_bIsNew;  // +0x38; saved, Steam 0x1c02869, GOG 0x1c20051
 };
 
 // Participant, 0x40 bytes; in the save code of Steam 0x1bf0fec, 0x1bf1114; GOG 0x1c0e8a0, 0x1c0e9c8
 struct Participant {
-    db::Record* m_pParticipant;  // +0x0; a record of Faction/Events/SimEventParticipant; saved, Steam 0x1bf115d, GOG 0x1c0ea11
-    db::Record* m_pJob;  // +0x8; a record of Quest/Jobs/Definition; saved, Steam 0x1bf1137, GOG 0x1c0e9eb
-    uint8 _pad_0010[0x8];
-    db::Record* m_pReward;  // +0x18; a record of Faction/Rewards/Definitions; saved, Steam 0x1bf1170, GOG 0x1c0ea24
-    db::Record* m_pFortUpgrade;  // +0x20; a record of Faction/FortUpgrade/Definitions; saved, Steam 0x1bf119c, GOG 0x1c0ea50
-    db::Record* m_pFaction;  // +0x28; a record of Faction/Definition; saved, Steam 0x1bf11b4, GOG 0x1c0ea68
+    db::Faction_SimEventParticipant* m_pParticipant;  // +0x0; looked up in Faction/Events/SimEventParticipant as it is loaded; it leads to a Faction.SimEventParticipant record: a getter of its settings is handed it, Steam 0x79d6e0, GOG 0x797a70; saved, Steam 0x1bf115d, GOG 0x1c0ea11
+    db::Quest_Job* m_pJob;  // +0x8; looked up in Quest/Jobs/Definition as it is loaded; it leads to a Quest.Job record: a getter of its settings is handed it, Steam 0x4fc628, GOG 0x5a96ac; saved, Steam 0x1bf1137, GOG 0x1c0e9eb
+    uint64 m_Unk0010;  // +0x10; kind not proven: compared, Steam 0x620ece, GOG 0x5ad8a6
+    db::Faction_Reward* m_pReward;  // +0x18; looked up in Faction/Rewards/Definitions as it is loaded; it leads to a Faction.Reward record: a getter of its settings is handed it, Steam 0x34fdb0, GOG 0x26ff48; saved, Steam 0x1bf1170, GOG 0x1c0ea24
+    db::Record* m_pFortUpgrade;  // +0x20; looked up in Faction/FortUpgrade/Definitions as it is loaded; saved, Steam 0x1bf119c, GOG 0x1c0ea50
+    db::Faction_Definition* m_pFaction;  // +0x28; looked up in Faction/Definition as it is loaded; it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x556294; saved, Steam 0x1bf11b4, GOG 0x1c0ea68
     uint32 m_nFactionID;  // +0x30; saved, Steam 0x1bf11c7, GOG 0x1c0ea7b
     uint8 _pad_0034[0x4];
     uint8 m_nRow;  // +0x38; saved, Steam 0x1bf11da, GOG 0x1c0ea8e
@@ -469,9 +946,13 @@ struct Participant {
 
 // QuestData, its size is not known; in the save code of Steam 0x1b56104, 0x1b57be4; GOG 0x1b746e8, 0x1b762a4
 struct QuestData {
-    uint8 _pad_0000[0x2C];
-    uint8 m_nNumCompletes;  // +0x2C; saved (its low 8 bits: it may be wider), Steam 0x1b57c08, GOG 0x1b762c8
-    uint8 _pad_002D[0x1];
+    void* m_pUnk0000;  // +0x0; an address is stored in it, Steam 0x1b5309a, GOG 0x1b7176e
+    void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x1b530a5, GOG 0x1b71779
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x1b530b0, GOG 0x1b71784
+    uint8 _pad_0018[0x10];
+    EQuestActivationType m_eActivationType;  // +0x28; the setting Quest.Type.ActivationType fills it, a value of EQuestActivationType, Steam 0x1b55aed, GOG 0x1b740fd; only moved: written, Steam 0x1b55aed, GOG 0x1b740fd
+    uint8 m_nNumCompletes;  // +0x2C; saved, Steam 0x1b57c08, GOG 0x1b762c8
+    uint8 m_Unk002D;  // +0x2D; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_bPresented;  // +0x2E; saved, Steam 0x1b57c36, GOG 0x1b762f6
     uint8 m_bNewOnMap;  // +0x2F; saved, Steam 0x1b57c4c, GOG 0x1b7630c
     uint8 m_bAvailable;  // +0x30; saved, Steam 0x1b57c20, GOG 0x1b762e0
@@ -486,19 +967,18 @@ struct QuestData {
 // QuestMgr, its size is not known; in the save code of Steam 0x1b55e5c, 0x1b57940; GOG 0x1b7448c, 0x1b75fe4
 struct QuestMgr {
     struct QuestDataEntry {
-        db::Record* m_pRecord;  // +0x0; a record of Quest/Quests; saved, Steam 0x1b579c5, GOG 0x1b76085
+        db::Quest_Quest* m_pRecord;  // +0x0; looked up in Quest/Quests as it is loaded; it leads to a Quest.Quest record: a getter of its settings is handed it, Steam 0x16d2cc, GOG 0x49f690; saved, Steam 0x1b579c5, GOG 0x1b76085
         QuestData m_QuestData;  // +0x8
-        uint8 _pad_003F[0x1];
     };
     struct LimitGroupEntry {
-        db::Record* m_pRecord;  // +0x0; a record of Quest/LimitGroups; saved, Steam 0x1b57a7c, GOG 0x1b7613c
+        db::Record* m_pRecord;  // +0x0; looked up in Quest/LimitGroups as it is loaded; saved, Steam 0x1b57a7c, GOG 0x1b7613c
         uint32 m_nCompletedCount;  // +0x8; saved, Steam 0x1b57a8f, GOG 0x1b7614f
         uint32 m_nActiveCount;  // +0xC; saved, Steam 0x1b57aa2, GOG 0x1b76162
         uint32 m_nAvailableCount;  // +0x10; saved, Steam 0x1b57ab4, GOG 0x1b76174
         uint32 m_nAssignedCount;  // +0x14; saved, Steam 0x1b57ac7, GOG 0x1b76187
     };
     struct UIProgressGroupEntry {
-        db::Record* m_pRecord;  // +0x0; a record of Quest/UIProgressGroups; saved, Steam 0x1b57a17, GOG 0x1b760d7
+        db::Record* m_pRecord;  // +0x0; looked up in Quest/UIProgressGroups as it is loaded; saved, Steam 0x1b57a17, GOG 0x1b760d7
         uint32 m_nCompletedCount;  // +0x8; saved, Steam 0x1b57a2a, GOG 0x1b760ea
         uint8 _pad_000C[0x4];
     };
@@ -509,25 +989,222 @@ struct QuestMgr {
     };
     uint8 _pad_0000[0x18];
     Array<QuestDataEntry> m_aQuestData;  // +0x18
-    uint8 _pad_0028[0x8];
+    uint64 m_Unk0028;  // +0x28; kind not proven: compared with zero, Steam 0x18985b, GOG 0x1f5d7b
     Array<LimitGroupEntry> m_aLimitGroup;  // +0x30
-    uint8 _pad_0040[0x20];
+    uint64 m_Unk0040;  // +0x40; kind not proven: compared with zero, Steam 0x625a2b, GOG 0x59769f
+    void* m_pUnk0048;  // +0x48; memory is reached through it, Steam 0x59882e, GOG 0x269ee2
+    uint32 m_nUnk0050;  // +0x50; used as an unsigned number, Steam 0x59722d, GOG 0x26a0dd
+    uint8 _pad_0054[0x4];
+    uint64 m_Unk0058;  // +0x58; kind not proven: compared with zero, Steam 0x597216, GOG 0x26a0c6
     Array<UIProgressGroupEntry> m_aUIProgressGroup;  // +0x60
-    uint8 _pad_0070[0x20];
+    uint64 m_Unk0070;  // +0x70; kind not proven: compared with zero, Steam 0x1b54b97, GOG 0x1b731c3
+    void* m_pUnk0078;  // +0x78; memory is reached through it, Steam 0x623210, GOG 0x6188f1
+    uint32 m_nUnk0080;  // +0x80; used as an unsigned number, Steam 0x1b54aae, GOG 0x1b730da
+    uint8 _pad_0084[0x4];
+    uint64 m_Unk0088;  // +0x88; kind not proven: compared with zero, Steam 0x1b54a8f, GOG 0x1b730bb
     Array<ScoreEntry> m_aScore;  // +0x90
-    uint8 _pad_00A0[0x8];
+    uint64 m_Unk00A0;  // +0xA0; kind not proven: compared with zero, Steam 0x6eda46, GOG 0x6f3026
     Range<db::Record*> m_aRecentQuests;  // +0xA8
-    uint8 _pad_00B8[0x38];
-    db::Record* m_pLastQuest;  // +0xF0; a record of Quest/Quests; saved, Steam 0x1b5796f, GOG 0x1b7602f
+    uint8 _pad_00B8[0x8];
+    void* m_pUnk00C0;  // +0xC0; memory is reached through it, Steam 0x42c530, GOG 0x639ae8
+    void* m_pUnk00C8;  // +0xC8; memory is reached through it, Steam 0x7543fa, GOG 0x752b8a
+    uint32 m_nUnk00D0;  // +0xD0; used as an unsigned number, Steam 0x7543ed, GOG 0x752b7d
+    uint8 m_bUnk00D4;  // +0xD4; set to 1, Steam 0x754476, GOG 0x752c06
+    uint8 _pad_00D5[0x3];
+    void* m_pUnk00D8;  // +0xD8; memory is reached through it, Steam 0x1dcd15, GOG 0x10ed138
+    void* m_pUnk00E0;  // +0xE0; memory is reached through it, Steam 0x10ec476, GOG 0x3cb18a
+    uint32 m_nUnk00E8;  // +0xE8; used as an unsigned number, Steam 0x16cfb9, GOG 0x49d6c1
+    uint8 _pad_00EC[0x4];
+    db::Record* m_pLastQuest;  // +0xF0; looked up in Quest/Quests as it is loaded; saved, Steam 0x1b5796f, GOG 0x1b7602f
     uint32 m_nLastQuestNumRetries;  // +0xF8; saved, Steam 0x1b57985, GOG 0x1b76045
+    uint8 _pad_00FC[0x4];
+    uint64 m_Unk0100;  // +0x100; kind not proven: compared, Steam 0x1b549d0, GOG 0x1b72ffc
+    uint64 m_Unk0108;  // +0x108; kind not proven: compared with zero, Steam 0x19f6bdd, GOG 0x1a18bad
+    db::Quest_Quest* m_pUnk0110;  // +0x110; it leads to a Quest.Quest record: a getter of its settings is handed it, Steam 0x1b55110, GOG 0x1b73704; memory is reached through it, Steam 0xe829ab, GOG 0xe720bb
+    uint64 m_Unk0118;  // +0x118; kind not proven: compared, Steam 0x62581b, GOG 0x597577
+    uint64 m_Unk0120;  // +0x120; kind not proven: compared with zero, Steam 0x1b57178, GOG 0x1b757fc
+    void* m_pUnk0128;  // +0x128; memory is reached through it, Steam 0x1b57004, GOG 0x1b75688
+    void* m_pUnk0130;  // +0x130; memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
+    uint32 m_nUnk0138;  // +0x138; used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
+    uint8 m_bUnk013C;  // +0x13C; set to 1, Steam 0x59d732, GOG 0x57c11e
+    uint8 _pad_013D[0x3];
+    void* m_pUnk0140;  // +0x140; memory is reached through it, Steam 0x1b56fd7, GOG 0x1b7565b
+    void* m_pUnk0148;  // +0x148; memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
+    uint32 m_nUnk0150;  // +0x150; used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
+    uint8 m_bUnk0154;  // +0x154; set to 1, Steam 0x59d732, GOG 0x57c11e
+    uint8 _pad_0155[0x3];
+    void* m_pUnk0158;  // +0x158; memory is reached through it, Steam 0x1b56c47, GOG 0x1b752bf
+    void* m_pUnk0160;  // +0x160; memory is reached through it, Steam 0x1b52ff3, GOG 0x1b716c7
+    uint32 m_nUnk0168;  // +0x168; used as an unsigned number, Steam 0x1b52fe5, GOG 0x1b716b9
+    uint8 m_bUnk016C;  // +0x16C; set to 1, Steam 0x1b53069, GOG 0x1b7173d
+    uint8 _pad_016D[0x3];
+    void* m_pUnk0170;  // +0x170; memory is reached through it, Steam 0x1b56c9a, GOG 0x1b75312
+    void* m_pUnk0178;  // +0x178; memory is reached through it, Steam 0x1b52e53, GOG 0x1b71527
+    uint32 m_nUnk0180;  // +0x180; used as an unsigned number, Steam 0x1b52e45, GOG 0x1b71519
+    uint8 m_bUnk0184;  // +0x184; set to 1, Steam 0x1b52ec9, GOG 0x1b7159d
+    uint8 _pad_0185[0x3];
+    void* m_pUnk0188;  // +0x188; memory is reached through it, Steam 0x1b56cdd, GOG 0x1b75355
+    void* m_pUnk0190;  // +0x190; memory is reached through it, Steam 0x1b52f23, GOG 0x1b715f7
+    uint32 m_nUnk0198;  // +0x198; used as an unsigned number, Steam 0x1b52f15, GOG 0x1b715e9
+    uint8 m_bUnk019C;  // +0x19C; set to 1, Steam 0x1b52f99, GOG 0x1b7166d
+    uint8 _pad_019D[0x3];
+    uint8 m_Unk01A0;  // +0x1A0; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 _pad_01A1[0x7];
+    void* m_pUnk01A8;  // +0x1A8; memory is reached through it, Steam 0x4b1a98, GOG 0xda1535
+    void* m_pUnk01B0;  // +0x1B0; memory is reached through it, Steam 0xdbb877, GOG 0xda1637
+    uint32 m_nUnk01B8;  // +0x1B8; used as an unsigned number, Steam 0x4b10da, GOG 0xda19b3
+    uint8 m_Unk01BC;  // +0x1BC; kind not proven: compared with zero, Steam 0x4b1127; compared, GOG 0xda1b6f
+    uint8 _pad_01BD[0x3];
+    void* m_pUnk01C0;  // +0x1C0; memory is reached through it, Steam 0x625784, GOG 0xda1939
+    uint64 m_Unk01C8;  // +0x1C8; kind not proven: compared, Steam 0x1755a8, GOG 0xda190d
+    uint8 _pad_01D0[0x8];
+    void* m_pUnk01D8;  // +0x1D8; memory is reached through it, Steam 0x625732, GOG 0xda1737
+    uint64 m_Unk01E0;  // +0x1E0; kind not proven: compared, Steam 0x1755a8, GOG 0xda1708
+    uint8 _pad_01E8[0x8];
+    uint32 m_nUnk01F0;  // +0x1F0; used as an unsigned number, Steam 0x176316, GOG 0xda1568
+    uint8 _pad_01F4[0x4];
+    uint64 m_Unk01F8;  // +0x1F8; kind not proven: compared, Steam 0xfd4047, GOG 0x1006347
+    uint64 m_Unk0200;  // +0x200; kind not proven: compared, Steam 0xfd4047, GOG 0x1006347
+    uint8 _pad_0208[0x40];
+    void* m_pUnk0248;  // +0x248; memory is reached through it, Steam 0xea0005, GOG 0xe9cfd5
+    void* m_pUnk0250;  // +0x250; memory is reached through it, Steam 0xea00f7, GOG 0xe9d0c7
+    uint32 m_nUnk0258;  // +0x258; used as an unsigned number, Steam 0xea0473, GOG 0xe9d443
+    uint8 m_Unk025C;  // +0x25C; kind not proven: compared, Steam 0xea062f, GOG 0xe9d5ff
+    uint8 _pad_025D[0x3];
+    void* m_pUnk0260;  // +0x260; memory is reached through it, Steam 0xea03f9, GOG 0xe9d3c9
+    uint64 m_Unk0268;  // +0x268; kind not proven: compared, Steam 0xea03cd, GOG 0xe9d39d
+    uint8 _pad_0270[0x8];
+    void* m_pUnk0278;  // +0x278; memory is reached through it, Steam 0xea01f7, GOG 0xe9d1c7
+    uint64 m_Unk0280;  // +0x280; kind not proven: compared, Steam 0xea01c8, GOG 0xe9d198
+    uint8 _pad_0288[0x8];
+    uint32 m_nUnk0290;  // +0x290; used as an unsigned number, Steam 0xea0022, GOG 0xe9cff2
+    uint8 _pad_0294[0x4];
+    uint64 m_Unk0298;  // +0x298; kind not proven: compared, Steam 0xfd4057, GOG 0x1006357
+    uint64 m_Unk02A0;  // +0x2A0; kind not proven: compared, Steam 0xfd4057, GOG 0x1006357
+    uint8 _pad_02A8[0xE0];
+    void* m_pUnk0388;  // +0x388; memory is reached through it, Steam 0xea1749, GOG 0xe9b0d9
+    void* m_pUnk0390;  // +0x390; memory is reached through it, Steam 0xea1837, GOG 0xe9b1c7
+    uint32 m_nUnk0398;  // +0x398; used as an unsigned number, Steam 0xea1bb3, GOG 0xe9b543
+    uint8 m_Unk039C;  // +0x39C; kind not proven: compared, Steam 0xea1d6f, GOG 0xe9b6ff
+    uint8 _pad_039D[0x3];
+    void* m_pUnk03A0;  // +0x3A0; memory is reached through it, Steam 0xea1b39, GOG 0xe9b4c9
+    uint64 m_Unk03A8;  // +0x3A8; kind not proven: compared, Steam 0xea1b0d, GOG 0xe9b49d
+    uint8 _pad_03B0[0x8];
+    void* m_pUnk03B8;  // +0x3B8; memory is reached through it, Steam 0xea1936, GOG 0xe9b2c6
+    uint64 m_Unk03C0;  // +0x3C0; kind not proven: compared, Steam 0xea1900, GOG 0xe9b290
+    uint8 _pad_03C8[0x8];
+    uint32 m_nUnk03D0;  // +0x3D0; used as an unsigned number, Steam 0xea1769, GOG 0xe9b0f9
+    uint8 _pad_03D4[0x4];
+    void* m_pUnk03D8;  // +0x3D8; memory is reached through it, Steam 0x171b06, GOG 0x59910c
+    void* m_pUnk03E0;  // +0x3E0; memory is reached through it, Steam 0xea08b7, GOG 0xe6cd97
+    uint32 m_nUnk03E8;  // +0x3E8; used as an unsigned number, Steam 0x4b10da, GOG 0xe6d116
+    uint8 m_Unk03EC;  // +0x3EC; kind not proven: compared with zero, Steam 0x4b1127; compared, GOG 0xe6d2cf
+    uint8 _pad_03ED[0x3];
+    void* m_pUnk03F0;  // +0x3F0; memory is reached through it, Steam 0x171bcb, GOG 0xe6d09c
+    uint64 m_Unk03F8;  // +0x3F8; kind not proven: compared, Steam 0x1755a8, GOG 0xe6d073
+    uint8 _pad_0400[0x8];
+    void* m_pUnk0408;  // +0x408; memory is reached through it, Steam 0x171b79, GOG 0xe6ce8d
+    uint64 m_Unk0410;  // +0x410; kind not proven: compared with zero, Steam 0x10ed22e, GOG 0x11469ee
+    uint32 m_nUnk0418;  // +0x418; used as an unsigned number, Steam 0x4b10da, GOG 0x5e389a
+    uint8 m_bUnk041C;  // +0x41C; set to 1, Steam 0x4b113c, GOG 0x5e38fc
+    uint8 _pad_041D[0x3];
+    uint32 m_nUnk0420;  // +0x420; used as an unsigned number, Steam 0x176316, GOG 0xe6cce3
+    uint8 _pad_0424[0x4];
+    void* m_pUnk0428;  // +0x428; memory is reached through it, Steam 0x4b1a98, GOG 0x59910c
+    void* m_pUnk0430;  // +0x430; memory is reached through it, GOG 0xe944e7
+    uint32 m_nUnk0438;  // +0x438; used as an unsigned number, Steam 0x4b10da, GOG 0xe94863
+    uint8 m_Unk043C;  // +0x43C; kind not proven: compared with zero, Steam 0x4b1127, GOG 0xff236e
+    uint8 _pad_043D[0x3];
+    void* m_pUnk0440;  // +0x440; memory is reached through it, Steam 0x4f9a47, GOG 0xe947e9
+    uint64 m_Unk0448;  // +0x448; kind not proven: compared, Steam 0x1755a8, GOG 0xe947bd
+    uint8 _pad_0450[0x8];
+    void* m_pUnk0458;  // +0x458; memory is reached through it, Steam 0x4f99f5, GOG 0xe945e6
+    uint64 m_Unk0460;  // +0x460; kind not proven: compared with zero, Steam 0x10ed22e, GOG 0x11469ee
+    uint32 m_nUnk0468;  // +0x468; used as an unsigned number, Steam 0x4b10da, GOG 0x5e389a
+    uint8 m_bUnk046C;  // +0x46C; set to 1, Steam 0x4b113c, GOG 0x5e38fc
+    uint8 _pad_046D[0x3];
+    uint32 m_nUnk0470;  // +0x470; used as an unsigned number, Steam 0x176316, GOG 0xe9440c
+    uint8 _pad_0474[0x4];
+    void* m_pUnk0478;  // +0x478; memory is reached through it, Steam 0x4b1a98, GOG 0x59910c
+    void* m_pUnk0480;  // +0x480; memory is reached through it, Steam 0xd571af, GOG 0xd38c3f
+    uint32 m_nUnk0488;  // +0x488; used as an unsigned number, Steam 0x4b10da, GOG 0xd38fb6
+    uint8 m_bUnk048C;  // +0x48C; set to 1, Steam 0x4b113c, GOG 0xd391e8
+    uint8 _pad_048D[0x3];
+    void* m_pUnk0490;  // +0x490; memory is reached through it, Steam 0xd574b9, GOG 0xd38f49
+    uint64 m_Unk0498;  // +0x498; kind not proven: compared, Steam 0x1755a8, GOG 0xd38f1d
+    uint8 _pad_04A0[0x8];
+    void* m_pUnk04A8;  // +0x4A8; memory is reached through it, Steam 0xd572a9, GOG 0xd38d39
+    uint64 m_Unk04B0;  // +0x4B0; kind not proven: compared with zero, Steam 0x10ed22e, GOG 0x11469ee
+    uint32 m_nUnk04B8;  // +0x4B8; used as an unsigned number, Steam 0x4b10da, GOG 0x5e389a
+    uint8 m_bUnk04BC;  // +0x4BC; set to 1, Steam 0x4b113c, GOG 0x5e38fc
+    uint8 _pad_04BD[0x3];
+    uint32 m_nUnk04C0;  // +0x4C0; used as an unsigned number, Steam 0x176316, GOG 0xd38b6b
+    uint8 _pad_04C4[0x4];
+    void* m_pUnk04C8;  // +0x4C8; memory is reached through it, Steam 0x4b1a98, GOG 0x59910c
+    void* m_pUnk04D0;  // +0x4D0; memory is reached through it, GOG 0xea1e87
+    uint32 m_nUnk04D8;  // +0x4D8; used as an unsigned number, Steam 0x4b10da, GOG 0xea2203
+    uint8 m_Unk04DC;  // +0x4DC; kind not proven: compared with zero, Steam 0x4b1127; compared, GOG 0xea23bf
+    uint8 _pad_04DD[0x3];
+    void* m_pUnk04E0;  // +0x4E0; memory is reached through it, Steam 0x5985c7, GOG 0xea2189
+    uint64 m_Unk04E8;  // +0x4E8; kind not proven: compared, Steam 0x1755a8, GOG 0xea215d
+    uint8 _pad_04F0[0x8];
+    void* m_pUnk04F8;  // +0x4F8; memory is reached through it, Steam 0x598575, GOG 0xea1f86
+    uint64 m_Unk0500;  // +0x500; kind not proven: compared with zero, Steam 0x10ed22e, GOG 0x11469ee
+    uint32 m_nUnk0508;  // +0x508; used as an unsigned number, Steam 0x4b10da, GOG 0x5e389a
+    uint8 m_bUnk050C;  // +0x50C; set to 1, Steam 0x4b113c, GOG 0x5e38fc
+    uint8 _pad_050D[0x3];
+    uint32 m_nUnk0510;  // +0x510; used as an unsigned number, Steam 0x176316, GOG 0xea1db9
+    uint8 _pad_0514[0x4];
+    void* m_pUnk0518;  // +0x518; memory is reached through it, Steam 0x1b578a4, GOG 0x1b75f48
+    uint32 m_nUnk0520;  // +0x520; used as an unsigned number, Steam 0x5979fe, GOG 0x6c8a2a
+    uint8 _pad_0524[0x4];
+    uint64 m_Unk0528;  // +0x528; kind not proven: compared with zero, Steam 0x5979e7, GOG 0x6c8a13
+    void* m_pUnk0530;  // +0x530; memory is reached through it, Steam 0x4a866a, GOG 0xe92c45
+    void* m_pUnk0538;  // +0x538; memory is reached through it, GOG 0xe92d37
+    uint32 m_nUnk0540;  // +0x540; used as an unsigned number, Steam 0x4b10da, GOG 0xe930b3
+    uint8 m_Unk0544;  // +0x544; kind not proven: compared with zero, Steam 0x4b1127; compared, GOG 0xe9326f
+    uint8 _pad_0545[0x3];
+    void* m_pUnk0548;  // +0x548; memory is reached through it, Steam 0x4a872c, GOG 0xe93039
+    uint64 m_Unk0550;  // +0x550; kind not proven: compared, Steam 0x1755a8, GOG 0xe9300d
+    uint8 _pad_0558[0x8];
+    void* m_pUnk0560;  // +0x560; memory is reached through it, Steam 0x4a86da, GOG 0xe92e37
+    uint64 m_Unk0568;  // +0x568; kind not proven: compared, Steam 0x1755a8, GOG 0xe92e08
+    uint8 _pad_0570[0x8];
+    uint32 m_nUnk0578;  // +0x578; used as an unsigned number, Steam 0x176316, GOG 0xe92c62
+    uint8 _pad_057C[0x4];
+    uint64 m_Unk0580;  // +0x580; kind not proven: compared with zero, Steam 0x5b7d4c, GOG 0x350830
+    uint32 m_Unk0588;  // +0x588; only moved: read, Steam 0x6dd4c9, GOG 0x5a3ef5
+    uint32 m_Unk058C;  // +0x58C; only moved: read, Steam 0x6dd4d8, GOG 0x5a3f04
+    uint8 m_Unk0590;  // +0x590; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk0591;  // +0x591; kind not proven: compared, Steam 0x52d3b1, GOG 0x3cc6a9
+    uint8 m_Unk0592;  // +0x592; kind not proven: compared, Steam 0x49896f, GOG 0x70b88f
+    uint8 m_Unk0593;  // +0x593; kind not proven: compared with zero, Steam 0x758679, GOG 0x717f59
+    uint8 m_Unk0594;  // +0x594; only moved: written, Steam 0x7d4417, GOG 0x63f23b
+    uint8 m_Unk0595;  // +0x595; kind not proven: compared with zero, Steam 0x10e82ca, GOG 0x10d8f34
+    uint8 m_Unk0596;  // +0x596; only moved: written, Steam 0x7d43f3, GOG 0x63f217
+    uint8 m_Unk0597;  // +0x597; kind not proven: compared with zero, Steam 0x1ac3996, GOG 0x1ae48ae
+    uint8 m_Unk0598;  // +0x598; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk0599;  // +0x599; kind not proven: compared, Steam 0xdd66c2, GOG 0xdbe502
+    uint8 _pad_059A[0x6];
+    void* m_pUnk05A0;  // +0x5A0; memory is reached through it, Steam 0x3dead7, GOG 0x1b422a
 };
 
 // Relationship, its size is not known; in the save code of Steam 0x1c047c8; GOG 0x1c21ecc
 struct Relationship {
-    db::Record* m_pRecord;  // +0x0; saved, Steam 0x1c047e5, GOG 0x1c21ee9
-    uint8 _pad_0008[0x50];
+    db::Faction_Relationship* m_pRecord;  // +0x0; it leads to a Faction.Relationship record: a getter of its settings is handed it, Steam 0x1c0400c, GOG 0x1c21710; saved, Steam 0x1c047e5, GOG 0x1c21ee9
+    uint64 m_Unk0008;  // +0x8; kind not proven: compared, Steam 0x1bb7b94, GOG 0x1bd5df0
+    uint32 m_nUnk0010;  // +0x10; used as an integer, Steam 0xf7cff9, GOG 0xfa2139
+    uint8 _pad_0014[0x4];
+    uint64 m_Unk0018;  // +0x18; kind not proven: compared with zero, Steam 0xf7d023, GOG 0xfa2163
+    uint8 _pad_0020[0x10];
+    uint32 m_nUnk0030;  // +0x30; used as an integer, Steam 0xf7d532, GOG 0xfa2672
+    uint8 _pad_0034[0x4];
+    uint64 m_Unk0038;  // +0x38; kind not proven: compared with zero, Steam 0xf7d553, GOG 0xfa2693
+    uint8 _pad_0040[0x10];
+    db::Faction_Definition* m_pSourceFactionRecord;  // +0x50; a captain's faction: with +0x58 a key the game finds one by, Steam 0x170794, GOG 0x17c0d4
     uint32 m_nSourceID;  // +0x58; saved, Steam 0x1c047f8, GOG 0x1c21efc
-    uint8 _pad_005C[0xC];
+    uint8 _pad_005C[0x4];
+    db::Faction_Definition* m_pOtherFactionRecord;  // +0x60; a captain's faction: with +0x68 a key the game finds one by, Steam 0x170794, GOG 0x17c0d4
     uint32 m_nOtherID;  // +0x68; saved, Steam 0x1c04815, GOG 0x1c21f19
 };
 
@@ -535,33 +1212,38 @@ struct Relationship {
 struct SMCStorage {
     struct AppearanceTagEntry {
         db::Record* m_pAppearanceTag;  // +0x0; saved, Steam 0x1c67a58, GOG 0x1c82924
-        uint8 _pad_0008[0x8];
+        uint32 m_nUnk0008;  // +0x8; used as an integer, Steam 0x2ea1f9, GOG 0x2ea78d
+        uint8 _pad_000C[0x4];
     };
     ESMCBodyType m_eBodyType;  // +0x0; saved, Steam 0x1c67aa3, GOG 0x1c8296f
     uint8 _pad_0004[0x4];
     Range<AppearanceTagEntry> m_aAppearanceTag;  // +0x8
-    uint8 _pad_0018[0x8];
-    db::Record* m_pBaseModel;  // +0x20; a record of Model; saved, Steam 0x1c0646c, GOG 0x1c23bb4
-    db::Record* m_pBodyModel;  // +0x28; a record of Model/SimpleModelPieces; saved, Steam 0x1c0649e, GOG 0x1c23be6
-    db::Record* m_pHeadModel;  // +0x30; a record of Model/SimpleModelPieces; saved, Steam 0x1c064dc, GOG 0x1c23c24
-    db::Record* m_pHairModel;  // +0x38; a record of Model/SimpleModelPieces; saved, Steam 0x1c064fb, GOG 0x1c23c43
-    db::Record* m_pAccessoryModel1;  // +0x40; a record of Model/SimpleModelPieces; saved, Steam 0x1c065f3, GOG 0x1c23d3b
-    db::Record* m_pAccessoryModel2;  // +0x48; a record of Model/SimpleModelPieces; saved, Steam 0x1c06612, GOG 0x1c23d5a
-    db::Record* m_pBodyFlairModel;  // +0x50; a record of Model/SimpleModelPieces; saved, Steam 0x1c064bd, GOG 0x1c23c05
-    db::Record* m_pBodyScarModel;  // +0x58; a record of Model/SimpleModelPieces; saved, Steam 0x1c0666f, GOG 0x1c23db7
-    db::Record* m_pHelmetModel;  // +0x60; a record of Model/SimpleModelPieces; saved, Steam 0x1c0651a, GOG 0x1c23c62
-    db::Record* m_pArmorShoulder;  // +0x68; a record of Model/SimpleModelPieces; saved, Steam 0x1c06539, GOG 0x1c23c81
-    db::Record* m_pArmorChest;  // +0x70; a record of Model/SimpleModelPieces; saved, Steam 0x1c06558, GOG 0x1c23ca0
-    db::Record* m_pArmorArms;  // +0x78; a record of Model/SimpleModelPieces; saved, Steam 0x1c06577, GOG 0x1c23cbf
-    db::Record* m_pArmorPants;  // +0x80; a record of Model/SimpleModelPieces; saved, Steam 0x1c06596, GOG 0x1c23cde
-    db::Record* m_pArmorLegs;  // +0x88; a record of Model/SimpleModelPieces; saved, Steam 0x1c065b5, GOG 0x1c23cfd
-    db::Record* m_pLowLOD;  // +0x90; a record of Model/SimpleModelPieces; saved, Steam 0x1c065d4, GOG 0x1c23d1c
-    db::Record* m_pHeadScarModel;  // +0x98; a record of Model/SimpleModelPieces; saved, Steam 0x1c06631, GOG 0x1c23d79
-    db::Record* m_pHeadAccessory1;  // +0xA0; a record of Model/SimpleModelPieces; saved, Steam 0x1c06650, GOG 0x1c23d98
+    uint32 m_nUnk0018;  // +0x18; used as an unsigned number, Steam 0x2e9fa1, GOG 0x2ea7f9
+    uint8 m_Unk001C;  // +0x1C; kind not proven: compared with zero, Steam 0x2ea026, GOG 0x2ea87e
+    uint8 _pad_001D[0x3];
+    db::Record* m_pBaseModel;  // +0x20; looked up in Model as it is loaded; saved, Steam 0x1c0646c, GOG 0x1c23bb4
+    db::Record* m_pBodyModel;  // +0x28; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c0649e, GOG 0x1c23be6
+    db::Record* m_pHeadModel;  // +0x30; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c064dc, GOG 0x1c23c24
+    db::Record* m_pHairModel;  // +0x38; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c064fb, GOG 0x1c23c43
+    db::Record* m_pAccessoryModel1;  // +0x40; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c065f3, GOG 0x1c23d3b
+    db::Record* m_pAccessoryModel2;  // +0x48; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c06612, GOG 0x1c23d5a
+    db::Record* m_pBodyFlairModel;  // +0x50; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c064bd, GOG 0x1c23c05
+    db::Record* m_pBodyScarModel;  // +0x58; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c0666f, GOG 0x1c23db7
+    db::Record* m_pHelmetModel;  // +0x60; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c0651a, GOG 0x1c23c62
+    db::Record* m_pArmorShoulder;  // +0x68; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c06539, GOG 0x1c23c81
+    db::Record* m_pArmorChest;  // +0x70; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c06558, GOG 0x1c23ca0
+    db::Record* m_pArmorArms;  // +0x78; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c06577, GOG 0x1c23cbf
+    db::Record* m_pArmorPants;  // +0x80; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c06596, GOG 0x1c23cde
+    db::Record* m_pArmorLegs;  // +0x88; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c065b5, GOG 0x1c23cfd
+    db::Record* m_pLowLOD;  // +0x90; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c065d4, GOG 0x1c23d1c
+    db::Record* m_pHeadScarModel;  // +0x98; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c06631, GOG 0x1c23d79
+    db::Record* m_pHeadAccessory1;  // +0xA0; looked up in Model/SimpleModelPieces as it is loaded; saved, Steam 0x1c06650, GOG 0x1c23d98
     uint8 _pad_00A8[0xB0];
     Range<db::Record*> m_aMaterialOverride;  // +0x158
-    uint8 _pad_0168[0x8];
-    db::Record* m_pHeadSimpleModel;  // +0x170; a record of Model/SimpleModelHeads; saved, Steam 0x1c06482, GOG 0x1c23bca
+    uint32 m_nUnk0168;  // +0x168; used as an unsigned number, Steam 0x2ebc1e, GOG 0x49a2ba
+    uint8 m_Unk016C;  // +0x16C; kind not proven: compared with zero, Steam 0x2ebc89, GOG 0x49a325
+    uint8 _pad_016D[0x3];
+    db::Model_SimpleModelHead* m_pHeadSimpleModel;  // +0x170; looked up in Model/SimpleModelHeads as it is loaded; it leads to a Model.SimpleModelHead record: a getter of its settings is handed it, Steam 0x2ee000, GOG 0x49c630; saved, Steam 0x1c06482, GOG 0x1c23bca
     uint32 m_nSkinTint;  // +0x178; saved, Steam 0x1c06685, GOG 0x1c23dcd
     uint32 m_nEyeColor;  // +0x17C; saved, Steam 0x1c0669b, GOG 0x1c23de3
     uint32 m_nHairColor;  // +0x180; saved, Steam 0x1c066b1, GOG 0x1c23df9
@@ -581,31 +1263,40 @@ struct SMCStorage {
 
 // SimEvent, its size is not known; in the save code of Steam 0x1befd6c, 0x1bf05d8; GOG 0x1c0d620, 0x1c0de8c
 struct SimEvent {
-    uint8 _pad_0000[0x18];
+    void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x61dadb, GOG 0x5aa9b3
+    void* m_pUnk0008;  // +0x8; an address is stored in it, Steam 0x596e8c, GOG 0x410ee8
+    void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x40e744, GOG 0x40e700
     Range<Participant> m_aParticipant;  // +0x18
-    uint8 _pad_0028[0x8];
+    uint32 m_nUnk0028;  // +0x28; used as an unsigned number, Steam 0x61d856, GOG 0x5a9f9e
+    uint8 m_Unk002C;  // +0x2C; kind not proven: compared with zero, Steam 0x61d8b1, GOG 0x5a9ff9
+    uint8 _pad_002D[0x3];
     uint64 m_nGUID_Part_1;  // +0x30; saved, Steam 0x1bf06dd, GOG 0x1c0df91
     uint64 m_nGUID_Part_2;  // +0x38; saved, Steam 0x1bf06f0, GOG 0x1c0dfa4
-    db::Record* m_pFaction;  // +0x40; a record of Faction/Definition; saved, Steam 0x1bf0616, GOG 0x1c0deca
-    db::Record* m_pSimEvent;  // +0x48; a record of Faction/Events/SimEvent; saved, Steam 0x1bf0629, GOG 0x1c0dedd
-    db::Record* m_pQuest;  // +0x50; a record of Quest/Quests; saved, Steam 0x1bf063c, GOG 0x1c0def0
-    db::Record* m_pQuestOverride;  // +0x58; a record of Quest/Quests; saved, Steam 0x1bf064f, GOG 0x1c0df03
-    db::Record* m_pSimEventGenerationType;  // +0x60; a record of Faction/Events/SimEventGenerationType; saved, Steam 0x1bf0678, GOG 0x1c0df2c
-    db::Record* m_pSubjectTraitPicker;  // +0x68; a record of Faction/Traits/Picker; saved, Steam 0x1bf068b, GOG 0x1c0df3f
-    db::Record* m_pSubjectTrait;  // +0x70; a record of Faction/Traits/Definitions; saved, Steam 0x1bf069e, GOG 0x1c0df52
+    db::Faction_Definition* m_pFaction;  // +0x40; looked up in Faction/Definition as it is loaded; it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x1e5088, GOG 0x17f3c0; saved, Steam 0x1bf0616, GOG 0x1c0deca
+    db::Faction_SimEvent* m_pSimEvent;  // +0x48; looked up in Faction/Events/SimEvent as it is loaded; it leads to a Faction.SimEvent record: a getter of its settings is handed it, Steam 0x4fa9d4, GOG 0x410394; saved, Steam 0x1bf0629, GOG 0x1c0dedd
+    db::Record* m_pQuest;  // +0x50; looked up in Quest/Quests as it is loaded; saved, Steam 0x1bf063c, GOG 0x1c0def0
+    db::Quest_Quest* m_pQuestOverride;  // +0x58; looked up in Quest/Quests as it is loaded; it leads to a Quest.Quest record: a getter of its settings is handed it, Steam 0x16d2cc, GOG 0x49f690; saved, Steam 0x1bf064f, GOG 0x1c0df03
+    db::Record* m_pSimEventGenerationType;  // +0x60; looked up in Faction/Events/SimEventGenerationType as it is loaded; saved, Steam 0x1bf0678, GOG 0x1c0df2c
+    db::Record* m_pSubjectTraitPicker;  // +0x68; looked up in Faction/Traits/Picker as it is loaded; saved, Steam 0x1bf068b, GOG 0x1c0df3f
+    db::Record* m_pSubjectTrait;  // +0x70; looked up in Faction/Traits/Definitions as it is loaded; saved, Steam 0x1bf069e, GOG 0x1c0df52
     uint8 _pad_0078[0x8];
-    db::Record* m_pSequenceGroup;  // +0x80; a record of Faction/SimEvent/SequenceGroup; saved, Steam 0x1bf06b4, GOG 0x1c0df68
-    db::Record* m_pSequenceItem;  // +0x88; a record of Faction/SimEvent/SequenceItem; saved, Steam 0x1bf06ca, GOG 0x1c0df7e
+    db::Record* m_pSequenceGroup;  // +0x80; looked up in Faction/SimEvent/SequenceGroup as it is loaded; saved, Steam 0x1bf06b4, GOG 0x1c0df68
+    db::Record* m_pSequenceItem;  // +0x88; looked up in Faction/SimEvent/SequenceItem as it is loaded; saved, Steam 0x1bf06ca, GOG 0x1c0df7e
     uint8 _pad_0090[0x4];
     uint32 m_nSimEventID;  // +0x94; saved, Steam 0x1bf0603, GOG 0x1c0deb7
     uint32 m_nLifeSpanTimeStamp;  // +0x98; saved, Steam 0x1bf0665, GOG 0x1c0df19
+    uint8 m_Unk009C;  // +0x9C; kind not proven: compared with zero, Steam 0x1bb9bfc, GOG 0x1bd7e60
+    uint8 m_bUnk009D;  // +0x9D; set to 1, Steam 0x622ba6, GOG 0x5aed92
 };
 
 // Socket, its size is not known; in the save code of Steam 0x1bfbbdc; GOG 0x1c19404
 struct Socket {
-    uint8 _pad_0000[0x18];
+    void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x1bf2194, GOG 0x1c0fa48
+    uint8 _pad_0008[0x10];
     db::Record* m_pSocketedItem;  // +0x18; saved, Steam 0x1bfbc17, GOG 0x1c1943f
     db::Record* m_pSocketType;  // +0x20; saved, Steam 0x1bfbbfa, GOG 0x1c19422
+    void* m_pUnk0028;  // +0x28; memory is reached through it, Steam 0x1bfbc7f, GOG 0x1c194a7
+    uint64 m_Unk0030;  // +0x30; kind not proven: compared, Steam 0x1bfbc7a, GOG 0x1c194a2
 };
 
 // SocketMgr, its size is not known; in the save code of Steam 0x1c683a4; GOG 0x1c83270
@@ -615,6 +1306,7 @@ struct SocketMgr {
         Socket* m_pSocket;  // +0x8
     };
     Array<SocketEntry> m_aSocket;  // +0x0
+    uint64 m_Unk0010;  // +0x10; kind not proven: compared with zero, Steam 0x1c6815f, GOG 0x1c8302b
 };
 
 // The game's FactionMgr, null before the game has made it (or sow::Init); the global Steam 0x26ffaa8, GOG 0x26ff1c0.
@@ -637,49 +1329,266 @@ inline QuestMgr* GetQuestMgr() noexcept {
     return static_cast<QuestMgr*>(detail::Follow(ids::Saved::QuestMgr, {0x6C60}));
 }
 
+// The FactionMember of a faction by its number there, as the game's own lookup finds it (Steam 0x18d93c, GOG 0x1f9fd0). The number is
+// that in the faction's pool, which several factions may share. Null for a number no one has (0xFFFFFFFF says none), and for a
+// record that is no faction the game keeps a list of (handed one of another category, the game's own stops the game).
+inline FactionMember* GetFactionMember(const db::Record* pFaction, uint32 nFactionID) noexcept {
+    const FactionMgr* pMgr = GetFactionMgr();
+    if (pMgr == nullptr || pFaction == nullptr) {
+        return nullptr;
+    }
+    for (const FactionMgr::FactionEntry& Entry : pMgr->m_aFaction) {
+        if (static_cast<const void*>(Entry.m_pFactionRecord) == pFaction) {
+            const FactionPool* pPool = Entry.m_Faction.m_pFactionPool;
+            return pPool != nullptr && nFactionID < pPool->m_aFactionMember.size() ? pPool->m_aFactionMember[nFactionID] : nullptr;
+        }
+    }
+    return nullptr;
+}
+
+}  // namespace sow::saved
+
+namespace sow::detail {
+
+// The one whose key, the faction's record and the number, lies at an offset of an object.
+inline saved::FactionMember* ByKey(const void* pObject, uint32 nAt) noexcept {
+    if (pObject == nullptr) {
+        return nullptr;
+    }
+    const auto* p = static_cast<const uint8*>(pObject) + nAt;
+    return saved::GetFactionMember(*reinterpret_cast<const db::Record* const*>(p + 0x0), *reinterpret_cast<const uint32*>(p + 0x8));
+}
+
+}  // namespace sow::detail
+
+namespace sow::saved {
+
+// The FactionMember whose key an AISpawnerAmbientGangSimEvent holds at +0x1C8 (Steam 0x1ac4a18, GOG 0x1ae593c); null where it names none.
+inline FactionMember* GetFactionMember(const AISpawnerAmbientGangSimEvent* p) noexcept { return detail::ByKey(p, 0x1C8); }
+
+// The FactionMember whose key an AISpawnerAmbientNemesis holds at +0x1C0 (Steam 0x1ac42a0, GOG 0x1ae51b8); null where it names none.
+inline FactionMember* GetFactionMember(const AISpawnerAmbientNemesis* p) noexcept { return detail::ByKey(p, 0x1C0); }
+
+// The FactionMember whose key a CCharacter holds at +0x2708 (Steam 0x102f0c, GOG 0x1340f8); null where it names none.
+inline FactionMember* GetFactionMember(const CCharacter* p) noexcept { return detail::ByKey(p, 0x2708); }
+
+// The FactionMember whose key a FactionMember holds at +0x2C8 (Steam 0x170794, GOG 0x17c0d4); null where it names none.
+inline FactionMember* GetBoss(const FactionMember* p) noexcept { return detail::ByKey(p, 0x2C8); }
+
+// The FactionMember whose key an InventoryItemUI holds at +0x8C0 (Steam 0x59cacc, GOG 0x618eec); null where it names none.
+inline FactionMember* GetFactionMember(const InventoryItemUI* p) noexcept { return detail::ByKey(p, 0x8C0); }
+
+// The FactionMember whose key a Participant holds at +0x28 (Steam 0x170794, GOG 0x17c0d4); null where it names none.
+inline FactionMember* GetFactionMember(const Participant* p) noexcept { return detail::ByKey(p, 0x28); }
+
+// The FactionMember whose key a Relationship holds at +0x50 (Steam 0x170794, GOG 0x17c0d4); null where it names none.
+inline FactionMember* GetSource(const Relationship* p) noexcept { return detail::ByKey(p, 0x50); }
+
+// The FactionMember whose key a Relationship holds at +0x60 (Steam 0x170794, GOG 0x17c0d4); null where it names none.
+inline FactionMember* GetOther(const Relationship* p) noexcept { return detail::ByKey(p, 0x60); }
+
+static_assert(offsetof(AmbushMgr, m_pUnk0000) == 0x0, "AmbushMgr::m_pUnk0000");
+static_assert(offsetof(AmbushMgr, m_pUnk0010) == 0x10, "AmbushMgr::m_pUnk0010");
+static_assert(offsetof(AmbushMgr, m_pUnk0018) == 0x18, "AmbushMgr::m_pUnk0018");
+static_assert(offsetof(AmbushMgr, m_pUnk0028) == 0x28, "AmbushMgr::m_pUnk0028");
+static_assert(offsetof(AmbushMgr, m_pUnk0030) == 0x30, "AmbushMgr::m_pUnk0030");
 static_assert(offsetof(AmbushMgr::ChanceEntry, m_pAmbushChanceRecord) == 0x0, "AmbushMgr::ChanceEntry::m_pAmbushChanceRecord");
+static_assert(offsetof(AmbushMgr::ChanceEntry, m_pUnk0008) == 0x8, "AmbushMgr::ChanceEntry::m_pUnk0008");
+static_assert(offsetof(AmbushMgr::ChanceEntry, m_nUnk0010) == 0x10, "AmbushMgr::ChanceEntry::m_nUnk0010");
+static_assert(offsetof(AmbushMgr::ChanceEntry, m_nUnk0014) == 0x14, "AmbushMgr::ChanceEntry::m_nUnk0014");
+static_assert(offsetof(AmbushMgr::ChanceEntry, m_nUnk0018) == 0x18, "AmbushMgr::ChanceEntry::m_nUnk0018");
 static_assert(offsetof(AmbushMgr::ChanceEntry, m_nUseCount) == 0x28, "AmbushMgr::ChanceEntry::m_nUseCount");
 static_assert(sizeof(AmbushMgr::ChanceEntry) == 0x30, "AmbushMgr::ChanceEntry");
 static_assert(offsetof(AmbushMgr, m_aChance) == 0x38, "AmbushMgr::m_aChance");
+static_assert(offsetof(AmbushMgr, m_Unk0048) == 0x48, "AmbushMgr::m_Unk0048");
+static_assert(offsetof(AmbushMgr, m_pUnk0050) == 0x50, "AmbushMgr::m_pUnk0050");
+static_assert(offsetof(AmbushMgr, m_pUnk0320) == 0x320, "AmbushMgr::m_pUnk0320");
+static_assert(offsetof(AmbushMgr, m_pUnk0328) == 0x328, "AmbushMgr::m_pUnk0328");
+static_assert(offsetof(AmbushMgr, m_nUnk0330) == 0x330, "AmbushMgr::m_nUnk0330");
+static_assert(offsetof(AmbushMgr, m_bUnk0334) == 0x334, "AmbushMgr::m_bUnk0334");
+static_assert(offsetof(AmbushMgr, m_pUnk0338) == 0x338, "AmbushMgr::m_pUnk0338");
+static_assert(offsetof(AmbushMgr, m_pUnk0340) == 0x340, "AmbushMgr::m_pUnk0340");
+static_assert(offsetof(AmbushMgr, m_nUnk0348) == 0x348, "AmbushMgr::m_nUnk0348");
+static_assert(offsetof(AmbushMgr, m_bUnk034C) == 0x34C, "AmbushMgr::m_bUnk034C");
+static_assert(offsetof(AmbushMgr, m_Unk0350) == 0x350, "AmbushMgr::m_Unk0350");
+static_assert(offsetof(AmbushMgr, m_Unk0358) == 0x358, "AmbushMgr::m_Unk0358");
+static_assert(offsetof(AmbushMgr, m_Unk0368) == 0x368, "AmbushMgr::m_Unk0368");
+static_assert(offsetof(AmbushMgr, m_Unk0369) == 0x369, "AmbushMgr::m_Unk0369");
+static_assert(offsetof(AmbushMgr, m_Unk036A) == 0x36A, "AmbushMgr::m_Unk036A");
+static_assert(offsetof(AmbushMgr, m_Unk036B) == 0x36B, "AmbushMgr::m_Unk036B");
+static_assert(offsetof(AmbushMgr, m_nUnk036C) == 0x36C, "AmbushMgr::m_nUnk036C");
+static_assert(offsetof(AmbushMgr, m_nUnk0370) == 0x370, "AmbushMgr::m_nUnk0370");
+static_assert(offsetof(AmbushMgr, m_nUnk0374) == 0x374, "AmbushMgr::m_nUnk0374");
+static_assert(offsetof(AmbushMgr, m_nUnk0378) == 0x378, "AmbushMgr::m_nUnk0378");
+static_assert(offsetof(Equipment, m_pUnk0000) == 0x0, "Equipment::m_pUnk0000");
+static_assert(offsetof(Equipment, m_pUnk0008) == 0x8, "Equipment::m_pUnk0008");
+static_assert(offsetof(Equipment, m_pUnk0010) == 0x10, "Equipment::m_pUnk0010");
+static_assert(offsetof(Equipment, m_pUnk0018) == 0x18, "Equipment::m_pUnk0018");
 static_assert(offsetof(Equipment, m_nID) == 0x20, "Equipment::m_nID");
 static_assert(offsetof(Equipment, m_nLvl) == 0x24, "Equipment::m_nLvl");
 static_assert(offsetof(Equipment, m_nUpg) == 0x28, "Equipment::m_nUpg");
+static_assert(offsetof(Equipment, m_eItemSlot) == 0x2C, "Equipment::m_eItemSlot");
+static_assert(offsetof(Equipment, m_eArmorSlot) == 0x30, "Equipment::m_eArmorSlot");
 static_assert(offsetof(Equipment, m_pItem) == 0x38, "Equipment::m_pItem");
 static_assert(offsetof(Equipment, m_pWeaponData) == 0x40, "Equipment::m_pWeaponData");
 static_assert(offsetof(Equipment, m_pArmorData) == 0x48, "Equipment::m_pArmorData");
 static_assert(offsetof(Equipment, m_aSocket) == 0x60, "Equipment::m_aSocket");
+static_assert(offsetof(Equipment, m_Unk0074) == 0x74, "Equipment::m_Unk0074");
 static_assert(offsetof(Equipment::AffixEntry, m_pAffix) == 0x0, "Equipment::AffixEntry::m_pAffix");
 static_assert(offsetof(Equipment, m_aAffix0078) == 0x78, "Equipment::m_aAffix0078");
+static_assert(offsetof(Equipment, m_nUnk0088) == 0x88, "Equipment::m_nUnk0088");
+static_assert(offsetof(Equipment, m_Unk008C) == 0x8C, "Equipment::m_Unk008C");
 static_assert(offsetof(Equipment, m_aAffix0090) == 0x90, "Equipment::m_aAffix0090");
+static_assert(offsetof(Equipment, m_Unk00A4) == 0xA4, "Equipment::m_Unk00A4");
 static_assert(offsetof(Equipment, m_pNemesisGearName) == 0xB0, "Equipment::m_pNemesisGearName");
 static_assert(offsetof(Equipment, m_pNemesisGearUnlock) == 0xB8, "Equipment::m_pNemesisGearUnlock");
+static_assert(offsetof(Equipment, m_pUnk00C0) == 0xC0, "Equipment::m_pUnk00C0");
 static_assert(offsetof(Equipment, m_nGUID64A) == 0xC8, "Equipment::m_nGUID64A");
 static_assert(offsetof(Equipment, m_nGUID64B) == 0xD0, "Equipment::m_nGUID64B");
 static_assert(offsetof(Equipment, m_szUnpackSlug) == 0xD8, "Equipment::m_szUnpackSlug");
 static_assert(offsetof(Equipment, m_nNgUpgLvl) == 0xF8, "Equipment::m_nNgUpgLvl");
 static_assert(offsetof(Equipment, m_bIsNemesisGear) == 0xF9, "Equipment::m_bIsNemesisGear");
+static_assert(offsetof(Faction, m_pUnk0000) == 0x0, "Faction::m_pUnk0000");
+static_assert(offsetof(Faction, m_pUnk0008) == 0x8, "Faction::m_pUnk0008");
+static_assert(offsetof(Faction, m_pUnk0010) == 0x10, "Faction::m_pUnk0010");
+static_assert(offsetof(Faction, m_pUnk0018) == 0x18, "Faction::m_pUnk0018");
+static_assert(offsetof(Faction, m_pFactionPool) == 0x20, "Faction::m_pFactionPool");
+static_assert(offsetof(Faction, m_pUnk0028) == 0x28, "Faction::m_pUnk0028");
+static_assert(offsetof(Faction, m_pUnk0030) == 0x30, "Faction::m_pUnk0030");
+static_assert(offsetof(Faction, m_Unk0038) == 0x38, "Faction::m_Unk0038");
 static_assert(offsetof(Faction, m_pFortUpgrades) == 0x40, "Faction::m_pFortUpgrades");
+static_assert(offsetof(Faction, m_Unk0048) == 0x48, "Faction::m_Unk0048");
+static_assert(offsetof(Faction, m_Unk0050) == 0x50, "Faction::m_Unk0050");
+static_assert(offsetof(Faction, m_Unk0058) == 0x58, "Faction::m_Unk0058");
+static_assert(offsetof(Faction, m_pUnk0060) == 0x60, "Faction::m_pUnk0060");
+static_assert(offsetof(Faction, m_pUnk0068) == 0x68, "Faction::m_pUnk0068");
+static_assert(offsetof(Faction, m_pUnk0070) == 0x70, "Faction::m_pUnk0070");
+static_assert(offsetof(Faction, m_pUnk0078) == 0x78, "Faction::m_pUnk0078");
+static_assert(offsetof(Faction, m_pUnk0080) == 0x80, "Faction::m_pUnk0080");
+static_assert(offsetof(Faction, m_pFactionMember) == 0x88, "Faction::m_pFactionMember");
 static_assert(offsetof(Faction, m_aSimEvent) == 0x90, "Faction::m_aSimEvent");
+static_assert(offsetof(Faction, m_nUnk00A0) == 0xA0, "Faction::m_nUnk00A0");
+static_assert(offsetof(Faction, m_bUnk00A4) == 0xA4, "Faction::m_bUnk00A4");
+static_assert(offsetof(Faction, m_pUnk00A8) == 0xA8, "Faction::m_pUnk00A8");
+static_assert(offsetof(Faction, m_nUnk00B0) == 0xB0, "Faction::m_nUnk00B0");
+static_assert(offsetof(Faction, m_Unk00B8) == 0xB8, "Faction::m_Unk00B8");
+static_assert(offsetof(Faction, m_pUnk00C0) == 0xC0, "Faction::m_pUnk00C0");
+static_assert(offsetof(Faction, m_pUnk00C8) == 0xC8, "Faction::m_pUnk00C8");
+static_assert(offsetof(Faction, m_nUnk00D0) == 0xD0, "Faction::m_nUnk00D0");
+static_assert(offsetof(Faction, m_bUnk00D4) == 0xD4, "Faction::m_bUnk00D4");
+static_assert(offsetof(Faction, m_pUnk00D8) == 0xD8, "Faction::m_pUnk00D8");
+static_assert(offsetof(Faction, m_pUnk00E0) == 0xE0, "Faction::m_pUnk00E0");
+static_assert(offsetof(Faction, m_pUnk00E8) == 0xE8, "Faction::m_pUnk00E8");
+static_assert(offsetof(Faction, m_nUnk00F0) == 0xF0, "Faction::m_nUnk00F0");
+static_assert(offsetof(Faction, m_bUnk00F4) == 0xF4, "Faction::m_bUnk00F4");
+static_assert(offsetof(Faction, m_pUnk00F8) == 0xF8, "Faction::m_pUnk00F8");
+static_assert(offsetof(Faction, m_pUnk0100) == 0x100, "Faction::m_pUnk0100");
+static_assert(offsetof(Faction, m_nUnk0108) == 0x108, "Faction::m_nUnk0108");
+static_assert(offsetof(Faction, m_bUnk010C) == 0x10C, "Faction::m_bUnk010C");
+static_assert(offsetof(Faction, m_pUnk0110) == 0x110, "Faction::m_pUnk0110");
+static_assert(offsetof(Faction, m_pUnk0118) == 0x118, "Faction::m_pUnk0118");
+static_assert(offsetof(Faction, m_nUnk0120) == 0x120, "Faction::m_nUnk0120");
+static_assert(offsetof(Faction, m_Unk0124) == 0x124, "Faction::m_Unk0124");
+static_assert(offsetof(Faction, m_Unk0128) == 0x128, "Faction::m_Unk0128");
+static_assert(offsetof(Faction, m_Unk0130) == 0x130, "Faction::m_Unk0130");
+static_assert(offsetof(Faction, m_nUnk0138) == 0x138, "Faction::m_nUnk0138");
+static_assert(offsetof(Faction, m_bUnk013C) == 0x13C, "Faction::m_bUnk013C");
+static_assert(offsetof(Faction, m_pUnk0140) == 0x140, "Faction::m_pUnk0140");
+static_assert(offsetof(Faction, m_pUnk0148) == 0x148, "Faction::m_pUnk0148");
+static_assert(offsetof(Faction, m_pUnk0150) == 0x150, "Faction::m_pUnk0150");
+static_assert(offsetof(Faction, m_pUnk0160) == 0x160, "Faction::m_pUnk0160");
+static_assert(offsetof(Faction, m_nUnk0168) == 0x168, "Faction::m_nUnk0168");
+static_assert(offsetof(Faction, m_pUnk0170) == 0x170, "Faction::m_pUnk0170");
+static_assert(offsetof(Faction, m_pUnk0178) == 0x178, "Faction::m_pUnk0178");
+static_assert(offsetof(Faction, m_nUnk0180) == 0x180, "Faction::m_nUnk0180");
+static_assert(offsetof(Faction, m_bUnk0184) == 0x184, "Faction::m_bUnk0184");
+static_assert(offsetof(Faction, m_pUnk0188) == 0x188, "Faction::m_pUnk0188");
+static_assert(offsetof(Faction, m_pUnk0190) == 0x190, "Faction::m_pUnk0190");
+static_assert(offsetof(Faction, m_nUnk0198) == 0x198, "Faction::m_nUnk0198");
+static_assert(offsetof(Faction, m_bUnk019C) == 0x19C, "Faction::m_bUnk019C");
+static_assert(offsetof(Faction, m_pUnk01A0) == 0x1A0, "Faction::m_pUnk01A0");
+static_assert(offsetof(Faction, m_pUnk01A8) == 0x1A8, "Faction::m_pUnk01A8");
+static_assert(offsetof(Faction, m_nUnk01B0) == 0x1B0, "Faction::m_nUnk01B0");
+static_assert(offsetof(Faction, m_bUnk01B4) == 0x1B4, "Faction::m_bUnk01B4");
+static_assert(offsetof(Faction, m_pUI) == 0x1B8, "Faction::m_pUI");
+static_assert(offsetof(Faction, m_bUnk01C0) == 0x1C0, "Faction::m_bUnk01C0");
+static_assert(offsetof(Faction, m_pBoolGlobalVarToSet) == 0x1C8, "Faction::m_pBoolGlobalVarToSet");
+static_assert(offsetof(Faction, m_Unk01D0) == 0x1D0, "Faction::m_Unk01D0");
+static_assert(offsetof(Faction, m_fUnk01D4) == 0x1D4, "Faction::m_fUnk01D4");
+static_assert(offsetof(Faction, m_nUnk01D8) == 0x1D8, "Faction::m_nUnk01D8");
 static_assert(offsetof(Faction, m_nNextSimEventID) == 0x1DC, "Faction::m_nNextSimEventID");
 static_assert(offsetof(Faction, m_nTimeOutSimEventCount) == 0x1E0, "Faction::m_nTimeOutSimEventCount");
+static_assert(offsetof(Faction, m_Unk01E4) == 0x1E4, "Faction::m_Unk01E4");
+static_assert(offsetof(Faction, m_Unk01E5) == 0x1E5, "Faction::m_Unk01E5");
+static_assert(offsetof(Faction, m_Unk01E6) == 0x1E6, "Faction::m_Unk01E6");
+static_assert(offsetof(Faction, m_bUnk01E7) == 0x1E7, "Faction::m_bUnk01E7");
+static_assert(offsetof(Faction, m_bUnk01E8) == 0x1E8, "Faction::m_bUnk01E8");
+static_assert(offsetof(Faction, m_Unk01EA) == 0x1EA, "Faction::m_Unk01EA");
 static_assert(offsetof(Faction, m_bHasInitialized) == 0x1EB, "Faction::m_bHasInitialized");
+static_assert(offsetof(Faction, m_bUnk01EC) == 0x1EC, "Faction::m_bUnk01EC");
+static_assert(offsetof(Faction, m_Unk01ED) == 0x1ED, "Faction::m_Unk01ED");
+static_assert(offsetof(Faction, m_Unk01EE) == 0x1EE, "Faction::m_Unk01EE");
+static_assert(offsetof(Faction, m_Unk01EF) == 0x1EF, "Faction::m_Unk01EF");
+static_assert(offsetof(Faction, m_Unk01F0) == 0x1F0, "Faction::m_Unk01F0");
+static_assert(offsetof(Faction, m_Unk01F1) == 0x1F1, "Faction::m_Unk01F1");
+static_assert(offsetof(Faction, m_Unk01F8) == 0x1F8, "Faction::m_Unk01F8");
+static_assert(offsetof(Faction, m_nUnk0204) == 0x204, "Faction::m_nUnk0204");
+static_assert(offsetof(Faction, m_Unk0208) == 0x208, "Faction::m_Unk0208");
+static_assert(offsetof(Faction, m_fUnk020C) == 0x20C, "Faction::m_fUnk020C");
+static_assert(offsetof(Faction, m_fUnk0210) == 0x210, "Faction::m_fUnk0210");
+static_assert(offsetof(Faction, m_Unk0214) == 0x214, "Faction::m_Unk0214");
+static_assert(offsetof(Faction, m_Unk0215) == 0x215, "Faction::m_Unk0215");
+static_assert(offsetof(Faction, m_nUnk0216) == 0x216, "Faction::m_nUnk0216");
+static_assert(offsetof(Faction, m_Unk0217) == 0x217, "Faction::m_Unk0217");
+static_assert(offsetof(Faction, m_bUnk0218) == 0x218, "Faction::m_bUnk0218");
+static_assert(offsetof(Faction, m_Unk0219) == 0x219, "Faction::m_Unk0219");
+static_assert(offsetof(Faction, m_Unk021A) == 0x21A, "Faction::m_Unk021A");
+static_assert(offsetof(Faction, m_Unk021B) == 0x21B, "Faction::m_Unk021B");
+static_assert(offsetof(Faction, m_Unk021C) == 0x21C, "Faction::m_Unk021C");
+static_assert(offsetof(Faction, m_bUnk021D) == 0x21D, "Faction::m_bUnk021D");
+static_assert(offsetof(Faction, m_Unk021E) == 0x21E, "Faction::m_Unk021E");
+static_assert(offsetof(Faction, m_Unk0250) == 0x250, "Faction::m_Unk0250");
+static_assert(offsetof(Faction, m_Unk0258) == 0x258, "Faction::m_Unk0258");
 static_assert(offsetof(Faction, m_bOverlordIsPlayerFollower) == 0x260, "Faction::m_bOverlordIsPlayerFollower");
+static_assert(offsetof(Faction, m_pUnk0268) == 0x268, "Faction::m_pUnk0268");
+static_assert(offsetof(Faction, m_Unk0270) == 0x270, "Faction::m_Unk0270");
+static_assert(offsetof(Faction, m_Unk027C) == 0x27C, "Faction::m_Unk027C");
+static_assert(offsetof(Faction, m_Unk0280) == 0x280, "Faction::m_Unk0280");
+static_assert(offsetof(Faction, m_bUnk0282) == 0x282, "Faction::m_bUnk0282");
 static_assert(offsetof(FactionMemberInventory, m_aEquipment0000) == 0x0, "FactionMemberInventory::m_aEquipment0000");
 static_assert(offsetof(FactionMemberInventory, m_aEquipment0050) == 0x50, "FactionMemberInventory::m_aEquipment0050");
 static_assert(offsetof(FactionMemberInventory::FlairColorEntry, m_nSource) == 0x0, "FactionMemberInventory::FlairColorEntry::m_nSource");
 static_assert(offsetof(FactionMemberInventory::FlairColorEntry, m_nType) == 0x4, "FactionMemberInventory::FlairColorEntry::m_nType");
 static_assert(offsetof(FactionMemberInventory::FlairColorEntry, m_nValue) == 0x8, "FactionMemberInventory::FlairColorEntry::m_nValue");
 static_assert(offsetof(FactionMemberInventory, m_aFlairColor) == 0xC8, "FactionMemberInventory::m_aFlairColor");
+static_assert(offsetof(FactionMemberInventory, m_nUnk00D8) == 0xD8, "FactionMemberInventory::m_nUnk00D8");
+static_assert(offsetof(FactionMemberInventory, m_Unk00DC) == 0xDC, "FactionMemberInventory::m_Unk00DC");
 static_assert(offsetof(FactionMemberInventory, m_aNonEquipmentItem) == 0xE0, "FactionMemberInventory::m_aNonEquipmentItem");
+static_assert(offsetof(FactionMemberInventory, m_nUnk00F0) == 0xF0, "FactionMemberInventory::m_nUnk00F0");
+static_assert(offsetof(FactionMemberInventory, m_Unk00F4) == 0xF4, "FactionMemberInventory::m_Unk00F4");
+static_assert(offsetof(FactionMemberInventory, m_Unk00F8) == 0xF8, "FactionMemberInventory::m_Unk00F8");
+static_assert(offsetof(FactionMember, m_pUnk0000) == 0x0, "FactionMember::m_pUnk0000");
+static_assert(offsetof(FactionMember, m_pUnk0008) == 0x8, "FactionMember::m_pUnk0008");
+static_assert(offsetof(FactionMember, m_pUnk0010) == 0x10, "FactionMember::m_pUnk0010");
+static_assert(offsetof(FactionMember, m_pUnk0018) == 0x18, "FactionMember::m_pUnk0018");
+static_assert(offsetof(FactionMember, m_pUnk0020) == 0x20, "FactionMember::m_pUnk0020");
+static_assert(offsetof(FactionMember, m_pUnk0028) == 0x28, "FactionMember::m_pUnk0028");
+static_assert(offsetof(FactionMember, m_pUnk0030) == 0x30, "FactionMember::m_pUnk0030");
+static_assert(offsetof(FactionMember, m_pUnk0038) == 0x38, "FactionMember::m_pUnk0038");
+static_assert(offsetof(FactionMember, m_pUnk0048) == 0x48, "FactionMember::m_pUnk0048");
 static_assert(offsetof(FactionMember, m_Inventory) == 0x50, "FactionMember::m_Inventory");
 static_assert(offsetof(FactionMember, m_pPIS) == 0x150, "FactionMember::m_pPIS");
 static_assert(offsetof(FactionMember::SimEventTagData::SimEventTagEntry, m_pTag) == 0x0, "FactionMember::SimEventTagData::SimEventTagEntry::m_pTag");
 static_assert(offsetof(FactionMember::SimEventTagData::SimEventTagEntry, m_nCount) == 0x8, "FactionMember::SimEventTagData::SimEventTagEntry::m_nCount");
 static_assert(offsetof(FactionMember::SimEventTagData::SimEventTagEntry, m_bCanRemove) == 0xC, "FactionMember::SimEventTagData::SimEventTagEntry::m_bCanRemove");
 static_assert(offsetof(FactionMember::SimEventTagData::SimEventTagEntry, m_bCanAdd) == 0xD, "FactionMember::SimEventTagData::SimEventTagEntry::m_bCanAdd");
+static_assert(offsetof(FactionMember::SimEventTagData::SimEventTagEntry, m_Unk000E) == 0xE, "FactionMember::SimEventTagData::SimEventTagEntry::m_Unk000E");
 static_assert(sizeof(FactionMember::SimEventTagData::SimEventTagEntry) == 0x10, "FactionMember::SimEventTagData::SimEventTagEntry");
 static_assert(offsetof(FactionMember::SimEventTagData, m_aSimEventTag) == 0x0, "FactionMember::SimEventTagData::m_aSimEventTag");
+static_assert(offsetof(FactionMember::SimEventTagData, m_nUnk0010) == 0x10, "FactionMember::SimEventTagData::m_nUnk0010");
+static_assert(offsetof(FactionMember::SimEventTagData, m_Unk0014) == 0x14, "FactionMember::SimEventTagData::m_Unk0014");
 static_assert(offsetof(FactionMember, m_pSimEventTag) == 0x158, "FactionMember::m_pSimEventTag");
+static_assert(offsetof(FactionMember, m_Unk0160) == 0x160, "FactionMember::m_Unk0160");
 static_assert(offsetof(FactionMember, m_nRandomSeed) == 0x168, "FactionMember::m_nRandomSeed");
 static_assert(offsetof(FactionMember, m_nNameStringIDHash) == 0x170, "FactionMember::m_nNameStringIDHash");
 static_assert(offsetof(FactionMember, m_nFactionID) == 0x174, "FactionMember::m_nFactionID");
@@ -687,133 +1596,375 @@ static_assert(offsetof(FactionMember, m_pFactionRecord) == 0x178, "FactionMember
 static_assert(offsetof(FactionMember, m_pInitialFaction) == 0x180, "FactionMember::m_pInitialFaction");
 static_assert(offsetof(FactionMember, m_pCombatTree) == 0x188, "FactionMember::m_pCombatTree");
 static_assert(offsetof(FactionMember, m_pPreSetRecord) == 0x190, "FactionMember::m_pPreSetRecord");
+static_assert(offsetof(FactionMember, m_pUnk0198) == 0x198, "FactionMember::m_pUnk0198");
+static_assert(offsetof(FactionMember, m_pUnk01A0) == 0x1A0, "FactionMember::m_pUnk01A0");
+static_assert(offsetof(FactionMember, m_nUnk01A8) == 0x1A8, "FactionMember::m_nUnk01A8");
+static_assert(offsetof(FactionMember, m_bUnk01AC) == 0x1AC, "FactionMember::m_bUnk01AC");
+static_assert(offsetof(FactionMember, m_pUnk01B0) == 0x1B0, "FactionMember::m_pUnk01B0");
+static_assert(offsetof(FactionMember, m_pUnk01B8) == 0x1B8, "FactionMember::m_pUnk01B8");
+static_assert(offsetof(FactionMember, m_nUnk01C0) == 0x1C0, "FactionMember::m_nUnk01C0");
+static_assert(offsetof(FactionMember, m_bUnk01C4) == 0x1C4, "FactionMember::m_bUnk01C4");
 static_assert(offsetof(FactionMember, m_aPendingRewardOnSpawn) == 0x1C8, "FactionMember::m_aPendingRewardOnSpawn");
+static_assert(offsetof(FactionMember, m_nUnk01D8) == 0x1D8, "FactionMember::m_nUnk01D8");
+static_assert(offsetof(FactionMember, m_bUnk01DC) == 0x1DC, "FactionMember::m_bUnk01DC");
+static_assert(offsetof(FactionMember, m_pUnk01E0) == 0x1E0, "FactionMember::m_pUnk01E0");
+static_assert(offsetof(FactionMember, m_pUnk01E8) == 0x1E8, "FactionMember::m_pUnk01E8");
+static_assert(offsetof(FactionMember, m_nUnk01F0) == 0x1F0, "FactionMember::m_nUnk01F0");
+static_assert(offsetof(FactionMember, m_bUnk01F4) == 0x1F4, "FactionMember::m_bUnk01F4");
+static_assert(offsetof(FactionMember, m_pUnk01F8) == 0x1F8, "FactionMember::m_pUnk01F8");
+static_assert(offsetof(FactionMember, m_pUnk0200) == 0x200, "FactionMember::m_pUnk0200");
+static_assert(offsetof(FactionMember, m_nUnk0208) == 0x208, "FactionMember::m_nUnk0208");
+static_assert(offsetof(FactionMember, m_bUnk020C) == 0x20C, "FactionMember::m_bUnk020C");
+static_assert(offsetof(FactionMember, m_Unk0210) == 0x210, "FactionMember::m_Unk0210");
+static_assert(offsetof(FactionMember, m_Unk0218) == 0x218, "FactionMember::m_Unk0218");
+static_assert(offsetof(FactionMember, m_nUnk0220) == 0x220, "FactionMember::m_nUnk0220");
+static_assert(offsetof(FactionMember, m_bUnk0224) == 0x224, "FactionMember::m_bUnk0224");
+static_assert(offsetof(FactionMember, m_pUnk0228) == 0x228, "FactionMember::m_pUnk0228");
+static_assert(offsetof(FactionMember, m_Unk0230) == 0x230, "FactionMember::m_Unk0230");
+static_assert(offsetof(FactionMember, m_nUnk0238) == 0x238, "FactionMember::m_nUnk0238");
+static_assert(offsetof(FactionMember, m_Unk023C) == 0x23C, "FactionMember::m_Unk023C");
 static_assert(offsetof(FactionMember, m_aRelationship) == 0x240, "FactionMember::m_aRelationship");
+static_assert(offsetof(FactionMember, m_nUnk0250) == 0x250, "FactionMember::m_nUnk0250");
+static_assert(offsetof(FactionMember, m_bUnk0254) == 0x254, "FactionMember::m_bUnk0254");
+static_assert(offsetof(FactionMember, m_Unk0258) == 0x258, "FactionMember::m_Unk0258");
+static_assert(offsetof(FactionMember, m_pUnk0260) == 0x260, "FactionMember::m_pUnk0260");
+static_assert(offsetof(FactionMember, m_pUnk0268) == 0x268, "FactionMember::m_pUnk0268");
 static_assert(offsetof(FactionMember, m_pPersonality) == 0x270, "FactionMember::m_pPersonality");
 static_assert(offsetof(FactionMember, m_pCharacterModel) == 0x278, "FactionMember::m_pCharacterModel");
 static_assert(offsetof(FactionMember, m_pPickerLevelRemap) == 0x280, "FactionMember::m_pPickerLevelRemap");
 static_assert(offsetof(FactionMember, m_pRevengeType) == 0x288, "FactionMember::m_pRevengeType");
 static_assert(offsetof(FactionMember, m_pPurpose) == 0x290, "FactionMember::m_pPurpose");
+static_assert(offsetof(FactionMember, m_Unk0298) == 0x298, "FactionMember::m_Unk0298");
+static_assert(offsetof(FactionMember, m_Unk02A0) == 0x2A0, "FactionMember::m_Unk02A0");
 static_assert(offsetof(FactionMember, m_pLastDeathCharacterType) == 0x2A8, "FactionMember::m_pLastDeathCharacterType");
 static_assert(offsetof(FactionMember, m_pLastDeathAttack) == 0x2B0, "FactionMember::m_pLastDeathAttack");
 static_assert(offsetof(FactionMember, m_bExitNavMesh) == 0x2B8, "FactionMember::m_bExitNavMesh");
 static_assert(offsetof(FactionMember, m_bLastDeathPlayerKiller) == 0x2B9, "FactionMember::m_bLastDeathPlayerKiller");
 static_assert(offsetof(FactionMember, m_pLastDeathType) == 0x2C0, "FactionMember::m_pLastDeathType");
+static_assert(offsetof(FactionMember, m_pBossFactionRecord) == 0x2C8, "FactionMember::m_pBossFactionRecord");
 static_assert(offsetof(FactionMember, m_nBossID) == 0x2D0, "FactionMember::m_nBossID");
 static_assert(offsetof(FactionMember, m_pSMCStorage) == 0x2D8, "FactionMember::m_pSMCStorage");
 static_assert(offsetof(FactionMember, m_pHierarchyMenuOverrides) == 0x2E0, "FactionMember::m_pHierarchyMenuOverrides");
+static_assert(offsetof(FactionMember, m_pUnk02E8) == 0x2E8, "FactionMember::m_pUnk02E8");
+static_assert(offsetof(FactionMember, m_pUnk02F0) == 0x2F0, "FactionMember::m_pUnk02F0");
+static_assert(offsetof(FactionMember, m_nUnk02F8) == 0x2F8, "FactionMember::m_nUnk02F8");
+static_assert(offsetof(FactionMember, m_bUnk02FC) == 0x2FC, "FactionMember::m_bUnk02FC");
 static_assert(offsetof(FactionMember::EventHistoryEntry, m_pFactionEvent) == 0x0, "FactionMember::EventHistoryEntry::m_pFactionEvent");
+static_assert(offsetof(FactionMember::EventHistoryEntry, m_Unk0008) == 0x8, "FactionMember::EventHistoryEntry::m_Unk0008");
 static_assert(sizeof(FactionMember::EventHistoryEntry) == 0x10, "FactionMember::EventHistoryEntry");
 static_assert(offsetof(FactionMember, m_aEventHistory) == 0x300, "FactionMember::m_aEventHistory");
+static_assert(offsetof(FactionMember, m_nUnk0310) == 0x310, "FactionMember::m_nUnk0310");
+static_assert(offsetof(FactionMember, m_Unk0314) == 0x314, "FactionMember::m_Unk0314");
 static_assert(offsetof(FactionMember, m_pRole) == 0x318, "FactionMember::m_pRole");
 static_assert(offsetof(FactionMember, m_pPreviousRole) == 0x320, "FactionMember::m_pPreviousRole");
 static_assert(offsetof(FactionMember, m_pTribe) == 0x328, "FactionMember::m_pTribe");
 static_assert(offsetof(FactionMember, m_pLocation) == 0x330, "FactionMember::m_pLocation");
 static_assert(offsetof(FactionMember, m_pLocationArea) == 0x338, "FactionMember::m_pLocationArea");
+static_assert(offsetof(FactionMember, m_Unk0340) == 0x340, "FactionMember::m_Unk0340");
 static_assert(offsetof(FactionMember, m_pResurrectionScarType) == 0x348, "FactionMember::m_pResurrectionScarType");
 static_assert(offsetof(FactionMember, m_pBuilderInstance) == 0x350, "FactionMember::m_pBuilderInstance");
 static_assert(offsetof(FactionMember, m_aExtraScarType) == 0x358, "FactionMember::m_aExtraScarType");
+static_assert(offsetof(FactionMember, m_nUnk0368) == 0x368, "FactionMember::m_nUnk0368");
+static_assert(offsetof(FactionMember, m_Unk036C) == 0x36C, "FactionMember::m_Unk036C");
 static_assert(offsetof(FactionMember, m_pAppliedScarType) == 0x370, "FactionMember::m_pAppliedScarType");
+static_assert(offsetof(FactionMember, m_Unk0378) == 0x378, "FactionMember::m_Unk0378");
+static_assert(offsetof(FactionMember, m_Unk0388) == 0x388, "FactionMember::m_Unk0388");
+static_assert(offsetof(FactionMember, m_Unk0390) == 0x390, "FactionMember::m_Unk0390");
+static_assert(offsetof(FactionMember, m_Unk0398) == 0x398, "FactionMember::m_Unk0398");
 static_assert(offsetof(FactionMember, m_pInitialBuilderRecord) == 0x3A0, "FactionMember::m_pInitialBuilderRecord");
+static_assert(offsetof(FactionMember, m_nUnk03A8) == 0x3A8, "FactionMember::m_nUnk03A8");
+static_assert(offsetof(FactionMember, m_Unk03B0) == 0x3B0, "FactionMember::m_Unk03B0");
+static_assert(offsetof(FactionMember, m_pUnk03B8) == 0x3B8, "FactionMember::m_pUnk03B8");
+static_assert(offsetof(FactionMember, m_pUnk03C0) == 0x3C0, "FactionMember::m_pUnk03C0");
+static_assert(offsetof(FactionMember, m_nUnk03C8) == 0x3C8, "FactionMember::m_nUnk03C8");
+static_assert(offsetof(FactionMember, m_bUnk03CC) == 0x3CC, "FactionMember::m_bUnk03CC");
+static_assert(offsetof(FactionMember, m_Unk03D0) == 0x3D0, "FactionMember::m_Unk03D0");
+static_assert(offsetof(FactionMember, m_Unk0400) == 0x400, "FactionMember::m_Unk0400");
+static_assert(offsetof(FactionMember, m_Unk0460) == 0x460, "FactionMember::m_Unk0460");
+static_assert(offsetof(FactionMember, m_Unk0468) == 0x468, "FactionMember::m_Unk0468");
+static_assert(offsetof(FactionMember, m_Unk046C) == 0x46C, "FactionMember::m_Unk046C");
+static_assert(offsetof(FactionMember, m_nUnk0470) == 0x470, "FactionMember::m_nUnk0470");
+static_assert(offsetof(FactionMember, m_Unk0474) == 0x474, "FactionMember::m_Unk0474");
+static_assert(offsetof(FactionMember, m_Unk0476) == 0x476, "FactionMember::m_Unk0476");
 static_assert(offsetof(FactionMember, m_szName) == 0x498, "FactionMember::m_szName");
 static_assert(offsetof(FactionMember, m_nXPLevel) == 0x4B8, "FactionMember::m_nXPLevel");
 static_assert(offsetof(FactionMember, m_nLockedXPLevel) == 0x4BC, "FactionMember::m_nLockedXPLevel");
 static_assert(offsetof(FactionMember, m_nTraitLevel) == 0x4C0, "FactionMember::m_nTraitLevel");
 static_assert(offsetof(FactionMember, m_nPlayerKills) == 0x4C4, "FactionMember::m_nPlayerKills");
 static_assert(offsetof(FactionMember, m_nPlayerFleeCount) == 0x4C8, "FactionMember::m_nPlayerFleeCount");
+static_assert(offsetof(FactionMember, m_pUnk04D0) == 0x4D0, "FactionMember::m_pUnk04D0");
+static_assert(offsetof(FactionMember, m_pUnk04D8) == 0x4D8, "FactionMember::m_pUnk04D8");
+static_assert(offsetof(FactionMember, m_pUnk04E0) == 0x4E0, "FactionMember::m_pUnk04E0");
 static_assert(offsetof(FactionMember, m_pSimEvent) == 0x4F0, "FactionMember::m_pSimEvent");
+static_assert(offsetof(FactionMember, m_Unk04F8) == 0x4F8, "FactionMember::m_Unk04F8");
 static_assert(offsetof(FactionMember, m_nPurposeStringIDHash) == 0x4FC, "FactionMember::m_nPurposeStringIDHash");
 static_assert(offsetof(FactionMember, m_nResurrectionCount) == 0x500, "FactionMember::m_nResurrectionCount");
 static_assert(offsetof(FactionMember, m_nFactionMemberFlags) == 0x508, "FactionMember::m_nFactionMemberFlags");
 static_assert(offsetof(FactionMember, m_nPurposeTimeOut) == 0x512, "FactionMember::m_nPurposeTimeOut");
 static_assert(offsetof(FactionMember, m_nCurEncounterIndex) == 0x514, "FactionMember::m_nCurEncounterIndex");
 static_assert(offsetof(FactionMember, m_nPrevEncounterIndex) == 0x516, "FactionMember::m_nPrevEncounterIndex");
+static_assert(offsetof(FactionMember, m_nUnk0518) == 0x518, "FactionMember::m_nUnk0518");
 static_assert(offsetof(FactionMember, m_nIntelDataLevel) == 0x51A, "FactionMember::m_nIntelDataLevel");
 static_assert(offsetof(FactionMember, m_nColumnNumber) == 0x51B, "FactionMember::m_nColumnNumber");
+static_assert(offsetof(FactionMember, m_Unk051C) == 0x51C, "FactionMember::m_Unk051C");
+static_assert(offsetof(FactionMember, m_Unk051D) == 0x51D, "FactionMember::m_Unk051D");
+static_assert(offsetof(FactionMember, m_Unk051E) == 0x51E, "FactionMember::m_Unk051E");
+static_assert(offsetof(FactionMember, m_Unk051F) == 0x51F, "FactionMember::m_Unk051F");
 static_assert(offsetof(FactionMember, m_nInitializationType) == 0x520, "FactionMember::m_nInitializationType");
 static_assert(offsetof(FactionMemberInventoryEquipment, m_Equipment) == 0x0, "FactionMemberInventoryEquipment::m_Equipment");
 static_assert(offsetof(FactionMemberInventoryEquipment, m_nSource) == 0x100, "FactionMemberInventoryEquipment::m_nSource");
+static_assert(offsetof(FactionMemberInventoryEquipment, m_pUnk0108) == 0x108, "FactionMemberInventoryEquipment::m_pUnk0108");
+static_assert(offsetof(FactionPool, m_pUnk0000) == 0x0, "FactionPool::m_pUnk0000");
+static_assert(offsetof(FactionPool, m_pUnk0008) == 0x8, "FactionPool::m_pUnk0008");
+static_assert(offsetof(FactionPool, m_pUnk0010) == 0x10, "FactionPool::m_pUnk0010");
 static_assert(offsetof(FactionPool, m_aFactionMember) == 0x18, "FactionPool::m_aFactionMember");
+static_assert(offsetof(FactionPool, m_nUnk0028) == 0x28, "FactionPool::m_nUnk0028");
+static_assert(offsetof(FactionPool, m_Unk002C) == 0x2C, "FactionPool::m_Unk002C");
+static_assert(offsetof(FactionPool, m_pUnk0030) == 0x30, "FactionPool::m_pUnk0030");
+static_assert(offsetof(FactionPool, m_pUnk0038) == 0x38, "FactionPool::m_pUnk0038");
+static_assert(offsetof(FactionPool, m_pUnk0040) == 0x40, "FactionPool::m_pUnk0040");
+static_assert(offsetof(FactionPool, m_pUnk0048) == 0x48, "FactionPool::m_pUnk0048");
+static_assert(offsetof(FactionPool, m_pUnk0050) == 0x50, "FactionPool::m_pUnk0050");
+static_assert(offsetof(FactionPool, m_pUnk0058) == 0x58, "FactionPool::m_pUnk0058");
+static_assert(offsetof(FactionPool, m_pUnk0060) == 0x60, "FactionPool::m_pUnk0060");
+static_assert(offsetof(FactionPool, m_pUnk0068) == 0x68, "FactionPool::m_pUnk0068");
+static_assert(offsetof(FactionPool, m_pUnk0070) == 0x70, "FactionPool::m_pUnk0070");
 static_assert(offsetof(FactionPool::AreaEntry, m_pAreaRecord) == 0x0, "FactionPool::AreaEntry::m_pAreaRecord");
+static_assert(offsetof(FactionPool::AreaEntry, m_Unk0008) == 0x8, "FactionPool::AreaEntry::m_Unk0008");
 static_assert(sizeof(FactionPool::AreaEntry) == 0x10, "FactionPool::AreaEntry");
 static_assert(offsetof(FactionPool, m_aArea) == 0x78, "FactionPool::m_aArea");
+static_assert(offsetof(FactionPool, m_pUnk0090) == 0x90, "FactionPool::m_pUnk0090");
+static_assert(offsetof(FactionPool, m_nUnk0098) == 0x98, "FactionPool::m_nUnk0098");
+static_assert(offsetof(FactionPool, m_Unk00A0) == 0xA0, "FactionPool::m_Unk00A0");
+static_assert(offsetof(FactionPool, m_nMaxMembersToTrack) == 0xB0, "FactionPool::m_nMaxMembersToTrack");
+static_assert(offsetof(FactionPool, m_Unk00B4) == 0xB4, "FactionPool::m_Unk00B4");
+static_assert(offsetof(FactionMgr, m_pUnk0000) == 0x0, "FactionMgr::m_pUnk0000");
+static_assert(offsetof(FactionMgr, m_pUnk0008) == 0x8, "FactionMgr::m_pUnk0008");
+static_assert(offsetof(FactionMgr, m_pUnk0010) == 0x10, "FactionMgr::m_pUnk0010");
+static_assert(offsetof(FactionMgr, m_Unk0018) == 0x18, "FactionMgr::m_Unk0018");
+static_assert(offsetof(FactionMgr, m_pUnk0020) == 0x20, "FactionMgr::m_pUnk0020");
+static_assert(offsetof(FactionMgr, m_pUnk0028) == 0x28, "FactionMgr::m_pUnk0028");
 static_assert(offsetof(FactionMgr, m_pAmbushMgr) == 0x30, "FactionMgr::m_pAmbushMgr");
+static_assert(offsetof(FactionMgr, m_pUnk0038) == 0x38, "FactionMgr::m_pUnk0038");
 static_assert(offsetof(FactionMgr, m_pGauntletMgr) == 0x40, "FactionMgr::m_pGauntletMgr");
 static_assert(offsetof(FactionMgr, m_pMonumentMgr) == 0x48, "FactionMgr::m_pMonumentMgr");
+static_assert(offsetof(FactionMgr, m_pUnk0050) == 0x50, "FactionMgr::m_pUnk0050");
+static_assert(offsetof(FactionMgr, m_Unk0060) == 0x60, "FactionMgr::m_Unk0060");
 static_assert(offsetof(FactionMgr::FactionPoolEntry, m_pPoolRecord) == 0x0, "FactionMgr::FactionPoolEntry::m_pPoolRecord");
 static_assert(offsetof(FactionMgr::FactionPoolEntry, m_FactionPool) == 0x8, "FactionMgr::FactionPoolEntry::m_FactionPool");
 static_assert(sizeof(FactionMgr::FactionPoolEntry) == 0xC0, "FactionMgr::FactionPoolEntry");
 static_assert(offsetof(FactionMgr, m_aFactionPool) == 0x68, "FactionMgr::m_aFactionPool");
+static_assert(offsetof(FactionMgr, m_Unk0078) == 0x78, "FactionMgr::m_Unk0078");
+static_assert(offsetof(FactionMgr, m_pUnk0080) == 0x80, "FactionMgr::m_pUnk0080");
+static_assert(offsetof(FactionMgr, m_nUnk0088) == 0x88, "FactionMgr::m_nUnk0088");
+static_assert(offsetof(FactionMgr, m_Unk0090) == 0x90, "FactionMgr::m_Unk0090");
 static_assert(offsetof(FactionMgr::FactionEntry, m_pFactionRecord) == 0x0, "FactionMgr::FactionEntry::m_pFactionRecord");
 static_assert(offsetof(FactionMgr::FactionEntry, m_Faction) == 0x8, "FactionMgr::FactionEntry::m_Faction");
 static_assert(sizeof(FactionMgr::FactionEntry) == 0x290, "FactionMgr::FactionEntry");
 static_assert(offsetof(FactionMgr, m_aFaction) == 0x98, "FactionMgr::m_aFaction");
+static_assert(offsetof(FactionMgr, m_Unk00A8) == 0xA8, "FactionMgr::m_Unk00A8");
 static_assert(offsetof(FactionMgr::FactionRoleEntry, m_pRole) == 0x0, "FactionMgr::FactionRoleEntry::m_pRole");
 static_assert(offsetof(FactionMgr::FactionRoleEntry, m_nNumUses) == 0x8, "FactionMgr::FactionRoleEntry::m_nNumUses");
 static_assert(offsetof(FactionMgr::FactionRoleEntry, m_fWeightAdjustment) == 0xC, "FactionMgr::FactionRoleEntry::m_fWeightAdjustment");
 static_assert(sizeof(FactionMgr::FactionRoleEntry) == 0x10, "FactionMgr::FactionRoleEntry");
 static_assert(offsetof(FactionMgr, m_aFactionRole) == 0xB0, "FactionMgr::m_aFactionRole");
+static_assert(offsetof(FactionMgr, m_Unk00C0) == 0xC0, "FactionMgr::m_Unk00C0");
+static_assert(offsetof(FactionMgr, m_pUnk00C8) == 0xC8, "FactionMgr::m_pUnk00C8");
+static_assert(offsetof(FactionMgr, m_nUnk00D0) == 0xD0, "FactionMgr::m_nUnk00D0");
+static_assert(offsetof(FactionMgr, m_Unk00D8) == 0xD8, "FactionMgr::m_Unk00D8");
+static_assert(offsetof(FactionMgr, m_pUnk00E0) == 0xE0, "FactionMgr::m_pUnk00E0");
+static_assert(offsetof(FactionMgr, m_nUnk00E8) == 0xE8, "FactionMgr::m_nUnk00E8");
+static_assert(offsetof(FactionMgr, m_Unk00F0) == 0xF0, "FactionMgr::m_Unk00F0");
+static_assert(offsetof(FactionMgr, m_pUnk00F8) == 0xF8, "FactionMgr::m_pUnk00F8");
+static_assert(offsetof(FactionMgr, m_nUnk0100) == 0x100, "FactionMgr::m_nUnk0100");
+static_assert(offsetof(FactionMgr, m_Unk0108) == 0x108, "FactionMgr::m_Unk0108");
+static_assert(offsetof(FactionMgr, m_Unk0110) == 0x110, "FactionMgr::m_Unk0110");
+static_assert(offsetof(FactionMgr, m_Unk0118) == 0x118, "FactionMgr::m_Unk0118");
+static_assert(offsetof(FactionMgr, m_nUnk0120) == 0x120, "FactionMgr::m_nUnk0120");
+static_assert(offsetof(FactionMgr, m_bUnk0124) == 0x124, "FactionMgr::m_bUnk0124");
+static_assert(offsetof(FactionMgr, m_pUnk0128) == 0x128, "FactionMgr::m_pUnk0128");
+static_assert(offsetof(FactionMgr, m_nUnk0130) == 0x130, "FactionMgr::m_nUnk0130");
+static_assert(offsetof(FactionMgr, m_Unk0138) == 0x138, "FactionMgr::m_Unk0138");
+static_assert(offsetof(FactionMgr, m_Unk0140) == 0x140, "FactionMgr::m_Unk0140");
+static_assert(offsetof(FactionMgr, m_pUnk0148) == 0x148, "FactionMgr::m_pUnk0148");
+static_assert(offsetof(FactionMgr, m_Unk0158) == 0x158, "FactionMgr::m_Unk0158");
+static_assert(offsetof(FactionMgr, m_Unk0160) == 0x160, "FactionMgr::m_Unk0160");
+static_assert(offsetof(FactionMgr, m_Unk0168) == 0x168, "FactionMgr::m_Unk0168");
+static_assert(offsetof(FactionMgr, m_pUnk0170) == 0x170, "FactionMgr::m_pUnk0170");
+static_assert(offsetof(FactionMgr, m_nUnk0178) == 0x178, "FactionMgr::m_nUnk0178");
+static_assert(offsetof(FactionMgr, m_bUnk017C) == 0x17C, "FactionMgr::m_bUnk017C");
+static_assert(offsetof(FactionMgr, m_Unk0180) == 0x180, "FactionMgr::m_Unk0180");
+static_assert(offsetof(FactionMgr, m_pUnk0188) == 0x188, "FactionMgr::m_pUnk0188");
+static_assert(offsetof(FactionMgr, m_nUnk0190) == 0x190, "FactionMgr::m_nUnk0190");
+static_assert(offsetof(FactionMgr, m_bUnk0194) == 0x194, "FactionMgr::m_bUnk0194");
+static_assert(offsetof(FactionMgr, m_pUnk0198) == 0x198, "FactionMgr::m_pUnk0198");
+static_assert(offsetof(FactionMgr, m_pUnk01A0) == 0x1A0, "FactionMgr::m_pUnk01A0");
+static_assert(offsetof(FactionMgr, m_nUnk01A8) == 0x1A8, "FactionMgr::m_nUnk01A8");
+static_assert(offsetof(FactionMgr, m_Unk01AC) == 0x1AC, "FactionMgr::m_Unk01AC");
+static_assert(offsetof(FactionMgr, m_pUnk01B0) == 0x1B0, "FactionMgr::m_pUnk01B0");
+static_assert(offsetof(FactionMgr, m_pUnk01B8) == 0x1B8, "FactionMgr::m_pUnk01B8");
+static_assert(offsetof(FactionMgr, m_pUnk01F0) == 0x1F0, "FactionMgr::m_pUnk01F0");
+static_assert(offsetof(FactionMgr, m_pUnk01F8) == 0x1F8, "FactionMgr::m_pUnk01F8");
+static_assert(offsetof(FactionMgr, m_nUnk0200) == 0x200, "FactionMgr::m_nUnk0200");
+static_assert(offsetof(FactionMgr, m_bUnk0204) == 0x204, "FactionMgr::m_bUnk0204");
+static_assert(offsetof(FactionMgr, m_Unk0208) == 0x208, "FactionMgr::m_Unk0208");
+static_assert(offsetof(FactionMgr, m_Unk0210) == 0x210, "FactionMgr::m_Unk0210");
 static_assert(offsetof(FactionMgr, m_nTimeStamp) == 0x218, "FactionMgr::m_nTimeStamp");
 static_assert(offsetof(FactionMgr, m_nResurrected) == 0x21C, "FactionMgr::m_nResurrected");
+static_assert(offsetof(FactionMgr, m_nUnk0220) == 0x220, "FactionMgr::m_nUnk0220");
+static_assert(offsetof(FactionMgr, m_Unk0228) == 0x228, "FactionMgr::m_Unk0228");
+static_assert(offsetof(FactionMgr, m_Unk0230) == 0x230, "FactionMgr::m_Unk0230");
+static_assert(offsetof(FactionMgr, m_bUnk0232) == 0x232, "FactionMgr::m_bUnk0232");
+static_assert(offsetof(FactionMgr, m_Unk0233) == 0x233, "FactionMgr::m_Unk0233");
+static_assert(offsetof(FactionMgr, m_pUnk0238) == 0x238, "FactionMgr::m_pUnk0238");
+static_assert(offsetof(FactionMgr, m_pUnk0240) == 0x240, "FactionMgr::m_pUnk0240");
+static_assert(offsetof(FactionMgr, m_nUnk0248) == 0x248, "FactionMgr::m_nUnk0248");
+static_assert(offsetof(FactionMgr, m_bUnk024C) == 0x24C, "FactionMgr::m_bUnk024C");
+static_assert(offsetof(FactionMgr, m_Unk0250) == 0x250, "FactionMgr::m_Unk0250");
+static_assert(offsetof(FactionMgr, m_pUnk0258) == 0x258, "FactionMgr::m_pUnk0258");
+static_assert(offsetof(FactionMgr, m_Unk0260) == 0x260, "FactionMgr::m_Unk0260");
+static_assert(offsetof(FactionMgr, m_nUnk0268) == 0x268, "FactionMgr::m_nUnk0268");
+static_assert(offsetof(FactionMgr, m_bUnk026C) == 0x26C, "FactionMgr::m_bUnk026C");
+static_assert(offsetof(FactionMgr, m_Unk0270) == 0x270, "FactionMgr::m_Unk0270");
+static_assert(offsetof(FactionMgr, m_Unk0280) == 0x280, "FactionMgr::m_Unk0280");
+static_assert(offsetof(FactionMgr, m_Unk0281) == 0x281, "FactionMgr::m_Unk0281");
+static_assert(offsetof(FactionMgr, m_Unk0284) == 0x284, "FactionMgr::m_Unk0284");
+static_assert(offsetof(FactionMgr, m_Unk0288) == 0x288, "FactionMgr::m_Unk0288");
+static_assert(offsetof(FactionMgr, m_Unk028C) == 0x28C, "FactionMgr::m_Unk028C");
 static_assert(offsetof(FortUpgrades::FortEquipmentEntry, m_pFortEquipment) == 0x8, "FortUpgrades::FortEquipmentEntry::m_pFortEquipment");
 static_assert(sizeof(FortUpgrades::FortEquipmentEntry) == 0x10, "FortUpgrades::FortEquipmentEntry");
 static_assert(offsetof(FortUpgrades, m_aFortEquipment) == 0x0, "FortUpgrades::m_aFortEquipment");
+static_assert(offsetof(FortUpgrades, m_Unk0010) == 0x10, "FortUpgrades::m_Unk0010");
 static_assert(offsetof(FortUpgrades, m_aFortUpgrade) == 0x18, "FortUpgrades::m_aFortUpgrade");
+static_assert(offsetof(FortUpgrades, m_nUnk0028) == 0x28, "FortUpgrades::m_nUnk0028");
+static_assert(offsetof(FortUpgrades, m_bUnk002C) == 0x2C, "FortUpgrades::m_bUnk002C");
+static_assert(offsetof(FortUpgrades, m_pUnk0030) == 0x30, "FortUpgrades::m_pUnk0030");
+static_assert(offsetof(FortUpgrades, m_pUnk0038) == 0x38, "FortUpgrades::m_pUnk0038");
+static_assert(offsetof(FortUpgrades, m_nUnk0040) == 0x40, "FortUpgrades::m_nUnk0040");
+static_assert(offsetof(FortUpgrades, m_bUnk0044) == 0x44, "FortUpgrades::m_bUnk0044");
 static_assert(offsetof(GameDataVars::VariableEntry, m_pVariableRecord) == 0x0, "GameDataVars::VariableEntry::m_pVariableRecord");
 static_assert(offsetof(GameDataVars::VariableEntry, m_bBool) == 0x8, "GameDataVars::VariableEntry::m_bBool");
 static_assert(sizeof(GameDataVars::VariableEntry) == 0x18, "GameDataVars::VariableEntry");
 static_assert(offsetof(GameDataVars, m_aVariable) == 0x0, "GameDataVars::m_aVariable");
+static_assert(offsetof(GameDataVars, m_Unk0010) == 0x10, "GameDataVars::m_Unk0010");
+static_assert(offsetof(GameDataVars, m_pUnk0018) == 0x18, "GameDataVars::m_pUnk0018");
+static_assert(offsetof(GauntletMgr, m_pUnk0008) == 0x8, "GauntletMgr::m_pUnk0008");
+static_assert(offsetof(GauntletMgr, m_pUnk0010) == 0x10, "GauntletMgr::m_pUnk0010");
+static_assert(offsetof(GauntletMgr, m_pUnk0018) == 0x18, "GauntletMgr::m_pUnk0018");
+static_assert(offsetof(GauntletMgr, m_Unk0020) == 0x20, "GauntletMgr::m_Unk0020");
+static_assert(offsetof(GauntletMgr, m_pUnk0028) == 0x28, "GauntletMgr::m_pUnk0028");
+static_assert(offsetof(GauntletMgr, m_pUnk0030) == 0x30, "GauntletMgr::m_pUnk0030");
+static_assert(offsetof(GauntletMgr, m_nUnk0038) == 0x38, "GauntletMgr::m_nUnk0038");
+static_assert(offsetof(GauntletMgr, m_bUnk003C) == 0x3C, "GauntletMgr::m_bUnk003C");
+static_assert(offsetof(GauntletMgr, m_nUnk0040) == 0x40, "GauntletMgr::m_nUnk0040");
 static_assert(offsetof(GauntletMgr::GauntletTierEntry, m_pTierRecord) == 0x0, "GauntletMgr::GauntletTierEntry::m_pTierRecord");
 static_assert(offsetof(GauntletMgr::GauntletTierEntry, m_nNumCompletes) == 0x8, "GauntletMgr::GauntletTierEntry::m_nNumCompletes");
 static_assert(sizeof(GauntletMgr::GauntletTierEntry) == 0x10, "GauntletMgr::GauntletTierEntry");
 static_assert(offsetof(GauntletMgr, m_aGauntletTier) == 0x48, "GauntletMgr::m_aGauntletTier");
+static_assert(offsetof(GauntletMgr, m_pUnk0068) == 0x68, "GauntletMgr::m_pUnk0068");
+static_assert(offsetof(GauntletMgr, m_pUnk0070) == 0x70, "GauntletMgr::m_pUnk0070");
+static_assert(offsetof(GauntletMgr, m_Unk0080) == 0x80, "GauntletMgr::m_Unk0080");
+static_assert(offsetof(GauntletMgr, m_Unk00A8) == 0xA8, "GauntletMgr::m_Unk00A8");
+static_assert(offsetof(GauntletMgr, m_bUnk00B0) == 0xB0, "GauntletMgr::m_bUnk00B0");
+static_assert(offsetof(GauntletMgr, m_Unk00B1) == 0xB1, "GauntletMgr::m_Unk00B1");
 static_assert(offsetof(HierarchyMenuOverrides, m_pSMCStorage) == 0x0, "HierarchyMenuOverrides::m_pSMCStorage");
 static_assert(offsetof(HierarchyMenuOverrides, m_pInventory) == 0x8, "HierarchyMenuOverrides::m_pInventory");
 static_assert(offsetof(HierarchyMenuOverrides, m_pRole) == 0x10, "HierarchyMenuOverrides::m_pRole");
 static_assert(offsetof(HierarchyMenuOverrides, m_bPlayerFollower) == 0x18, "HierarchyMenuOverrides::m_bPlayerFollower");
+static_assert(offsetof(Inventory, m_pUnk0010) == 0x10, "Inventory::m_pUnk0010");
+static_assert(offsetof(Inventory, m_pUnk0020) == 0x20, "Inventory::m_pUnk0020");
+static_assert(offsetof(Inventory, m_pUnk0028) == 0x28, "Inventory::m_pUnk0028");
+static_assert(offsetof(Inventory, m_pUnk0038) == 0x38, "Inventory::m_pUnk0038");
+static_assert(offsetof(Inventory, m_pUnk01B0) == 0x1B0, "Inventory::m_pUnk01B0");
+static_assert(offsetof(Inventory, m_pUnk01B8) == 0x1B8, "Inventory::m_pUnk01B8");
+static_assert(offsetof(Inventory, m_pUnk01C8) == 0x1C8, "Inventory::m_pUnk01C8");
+static_assert(offsetof(Inventory, m_Unk0400) == 0x400, "Inventory::m_Unk0400");
+static_assert(offsetof(Inventory, m_Unk0408) == 0x408, "Inventory::m_Unk0408");
+static_assert(offsetof(Inventory, m_pUnk0410) == 0x410, "Inventory::m_pUnk0410");
+static_assert(offsetof(Inventory, m_nUnk0418) == 0x418, "Inventory::m_nUnk0418");
+static_assert(offsetof(Inventory, m_bUnk041C) == 0x41C, "Inventory::m_bUnk041C");
+static_assert(offsetof(Inventory, m_pUnk0440) == 0x440, "Inventory::m_pUnk0440");
+static_assert(offsetof(Inventory, m_Unk0448) == 0x448, "Inventory::m_Unk0448");
+static_assert(offsetof(Inventory, m_Unk0450) == 0x450, "Inventory::m_Unk0450");
 static_assert(offsetof(Inventory, m_pSocketMgr) == 0x458, "Inventory::m_pSocketMgr");
+static_assert(offsetof(Inventory::SequenceEntry, m_pUnk0000) == 0x0, "Inventory::SequenceEntry::m_pUnk0000");
+static_assert(offsetof(Inventory::SequenceEntry, m_pUnk0008) == 0x8, "Inventory::SequenceEntry::m_pUnk0008");
 static_assert(offsetof(Inventory::SequenceEntry, m_pItemSequence) == 0x10, "Inventory::SequenceEntry::m_pItemSequence");
 static_assert(offsetof(Inventory, m_aSequence) == 0x460, "Inventory::m_aSequence");
+static_assert(offsetof(Inventory, m_nUnk0470) == 0x470, "Inventory::m_nUnk0470");
+static_assert(offsetof(Inventory, m_Unk0474) == 0x474, "Inventory::m_Unk0474");
 static_assert(offsetof(Inventory::CombinedEntry, m_pCombineData) == 0x0, "Inventory::CombinedEntry::m_pCombineData");
 static_assert(offsetof(Inventory::CombinedEntry, m_nCombineCount) == 0x8, "Inventory::CombinedEntry::m_nCombineCount");
 static_assert(offsetof(Inventory, m_aCombined) == 0x478, "Inventory::m_aCombined");
+static_assert(offsetof(Inventory, m_nUnk0488) == 0x488, "Inventory::m_nUnk0488");
+static_assert(offsetof(Inventory, m_Unk048C) == 0x48C, "Inventory::m_Unk048C");
+static_assert(offsetof(Inventory, m_pUnk0490) == 0x490, "Inventory::m_pUnk0490");
+static_assert(offsetof(Inventory, m_Unk0498) == 0x498, "Inventory::m_Unk0498");
+static_assert(offsetof(Inventory, m_Unk04A0) == 0x4A0, "Inventory::m_Unk04A0");
+static_assert(offsetof(Inventory, m_pUnk04A8) == 0x4A8, "Inventory::m_pUnk04A8");
+static_assert(offsetof(Inventory, m_Unk04B0) == 0x4B0, "Inventory::m_Unk04B0");
+static_assert(offsetof(Inventory, m_Unk04B8) == 0x4B8, "Inventory::m_Unk04B8");
+static_assert(offsetof(Inventory, m_Unk04C0) == 0x4C0, "Inventory::m_Unk04C0");
+static_assert(offsetof(Inventory, m_Unk04C8) == 0x4C8, "Inventory::m_Unk04C8");
 static_assert(offsetof(Inventory::EquipmentEntry, m_aEquipment) == 0x0, "Inventory::EquipmentEntry::m_aEquipment");
 static_assert(sizeof(Inventory::EquipmentEntry) == 0x18, "Inventory::EquipmentEntry");
 static_assert(offsetof(Inventory, m_aEquipment04D0) == 0x4D0, "Inventory::m_aEquipment04D0");
 static_assert(offsetof(Inventory, m_aEquipment05C0) == 0x5C0, "Inventory::m_aEquipment05C0");
+static_assert(offsetof(Inventory, m_nUnk0728) == 0x728, "Inventory::m_nUnk0728");
 static_assert(offsetof(Inventory, m_pCharacterModel) == 0x730, "Inventory::m_pCharacterModel");
+static_assert(offsetof(Inventory, m_pUnk0738) == 0x738, "Inventory::m_pUnk0738");
 static_assert(offsetof(Inventory, m_aItem) == 0x740, "Inventory::m_aItem");
+static_assert(offsetof(Inventory, m_nUnk0750) == 0x750, "Inventory::m_nUnk0750");
+static_assert(offsetof(Inventory, m_Unk0754) == 0x754, "Inventory::m_Unk0754");
 static_assert(offsetof(Inventory, m_nNextEquipmentID) == 0x758, "Inventory::m_nNextEquipmentID");
 static_assert(offsetof(Inventory, m_nRandomSeed) == 0x760, "Inventory::m_nRandomSeed");
+static_assert(offsetof(Inventory, m_Unk0768) == 0x768, "Inventory::m_Unk0768");
+static_assert(offsetof(Inventory, m_bUnk076C) == 0x76C, "Inventory::m_bUnk076C");
+static_assert(offsetof(Inventory, m_Unk076D) == 0x76D, "Inventory::m_Unk076D");
+static_assert(offsetof(Inventory, m_Unk076E) == 0x76E, "Inventory::m_Unk076E");
+static_assert(offsetof(Inventory, m_Unk076F) == 0x76F, "Inventory::m_Unk076F");
+static_assert(offsetof(Inventory, m_Unk0770) == 0x770, "Inventory::m_Unk0770");
+static_assert(offsetof(Inventory, m_Unk0771) == 0x771, "Inventory::m_Unk0771");
 static_assert(offsetof(Inventory, m_aAppliedLoadout) == 0x778, "Inventory::m_aAppliedLoadout");
+static_assert(offsetof(Inventory, m_nUnk0788) == 0x788, "Inventory::m_nUnk0788");
+static_assert(offsetof(Inventory, m_Unk078C) == 0x78C, "Inventory::m_Unk078C");
 static_assert(offsetof(Item, m_pItemRecord) == 0x0, "Item::m_pItemRecord");
 static_assert(offsetof(Item, m_aEquipmentIds) == 0x8, "Item::m_aEquipmentIds");
+static_assert(offsetof(Item, m_Unk001C) == 0x1C, "Item::m_Unk001C");
 static_assert(offsetof(Item, m_nQuantity) == 0x20, "Item::m_nQuantity");
+static_assert(offsetof(Item, m_Unk0024) == 0x24, "Item::m_Unk0024");
+static_assert(offsetof(Item, m_Unk0029) == 0x29, "Item::m_Unk0029");
 static_assert(offsetof(Item, m_nInteracted) == 0x2C, "Item::m_nInteracted");
 static_assert(offsetof(LootTags::FactionLootTagEntry, m_pTag) == 0x0, "LootTags::FactionLootTagEntry::m_pTag");
 static_assert(offsetof(LootTags::FactionLootTagEntry, m_fWeight) == 0x8, "LootTags::FactionLootTagEntry::m_fWeight");
 static_assert(offsetof(LootTags::FactionLootTagEntry, m_nIndex) == 0xC, "LootTags::FactionLootTagEntry::m_nIndex");
 static_assert(sizeof(LootTags::FactionLootTagEntry) == 0x10, "LootTags::FactionLootTagEntry");
 static_assert(offsetof(LootTags, m_aFactionLootTag) == 0x0, "LootTags::m_aFactionLootTag");
+static_assert(offsetof(LootTags, m_Unk0014) == 0x14, "LootTags::m_Unk0014");
 static_assert(offsetof(MonumentMgr::MonumentEntry, m_pRecord) == 0x0, "MonumentMgr::MonumentEntry::m_pRecord");
 static_assert(offsetof(MonumentMgr::MonumentEntry, m_bIsAlive) == 0x8, "MonumentMgr::MonumentEntry::m_bIsAlive");
 static_assert(sizeof(MonumentMgr::MonumentEntry) == 0x10, "MonumentMgr::MonumentEntry");
 static_assert(offsetof(MonumentMgr, m_aMonument) == 0x0, "MonumentMgr::m_aMonument");
+static_assert(offsetof(MonumentMgr, m_Unk0010) == 0x10, "MonumentMgr::m_Unk0010");
 static_assert(offsetof(NemesisGearName, m_pGearRecord) == 0x0, "NemesisGearName::m_pGearRecord");
 static_assert(offsetof(NemesisGearName, m_pDescOverride) == 0x8, "NemesisGearName::m_pDescOverride");
 static_assert(offsetof(NemesisGearName, m_pRole) == 0x10, "NemesisGearName::m_pRole");
 static_assert(offsetof(NemesisGearName, m_nNameHash) == 0x18, "NemesisGearName::m_nNameHash");
 static_assert(offsetof(NemesisGearName, m_nRarityHash) == 0x1C, "NemesisGearName::m_nRarityHash");
+static_assert(offsetof(NemesisGearUnlock, m_pUnk0000) == 0x0, "NemesisGearUnlock::m_pUnk0000");
+static_assert(offsetof(NemesisGearUnlock::ChallengeEvalData, m_pUnk0000) == 0x0, "NemesisGearUnlock::ChallengeEvalData::m_pUnk0000");
 static_assert(offsetof(NemesisGearUnlock::ChallengeEvalData, m_pChallengeEval) == 0x28, "NemesisGearUnlock::ChallengeEvalData::m_pChallengeEval");
 static_assert(offsetof(NemesisGearUnlock::ChallengeEvalData, m_nProgress) == 0x30, "NemesisGearUnlock::ChallengeEvalData::m_nProgress");
 static_assert(offsetof(NemesisGearUnlock, m_pChallengeEval) == 0x8, "NemesisGearUnlock::m_pChallengeEval");
 static_assert(offsetof(NemesisGearUnlock, m_pLootTags) == 0x10, "NemesisGearUnlock::m_pLootTags");
+static_assert(offsetof(NemesisGearUnlock, m_pEquipment) == 0x18, "NemesisGearUnlock::m_pEquipment");
 static_assert(offsetof(NemesisGearUnlock, m_pGearRecord) == 0x20, "NemesisGearUnlock::m_pGearRecord");
 static_assert(offsetof(NemesisGearUnlock, m_pTierRecord) == 0x28, "NemesisGearUnlock::m_pTierRecord");
 static_assert(offsetof(NemesisGearUnlock, m_pArtRecord) == 0x30, "NemesisGearUnlock::m_pArtRecord");
 static_assert(offsetof(NemesisGearUnlock, m_bIsNew) == 0x38, "NemesisGearUnlock::m_bIsNew");
 static_assert(offsetof(Participant, m_pParticipant) == 0x0, "Participant::m_pParticipant");
 static_assert(offsetof(Participant, m_pJob) == 0x8, "Participant::m_pJob");
+static_assert(offsetof(Participant, m_Unk0010) == 0x10, "Participant::m_Unk0010");
 static_assert(offsetof(Participant, m_pReward) == 0x18, "Participant::m_pReward");
 static_assert(offsetof(Participant, m_pFortUpgrade) == 0x20, "Participant::m_pFortUpgrade");
 static_assert(offsetof(Participant, m_pFaction) == 0x28, "Participant::m_pFaction");
@@ -822,7 +1973,12 @@ static_assert(offsetof(Participant, m_nRow) == 0x38, "Participant::m_nRow");
 static_assert(offsetof(Participant, m_nColumn) == 0x39, "Participant::m_nColumn");
 static_assert(offsetof(Participant, m_nFlags) == 0x3A, "Participant::m_nFlags");
 static_assert(sizeof(Participant) == 0x40, "Participant");
+static_assert(offsetof(QuestData, m_pUnk0000) == 0x0, "QuestData::m_pUnk0000");
+static_assert(offsetof(QuestData, m_pUnk0008) == 0x8, "QuestData::m_pUnk0008");
+static_assert(offsetof(QuestData, m_pUnk0010) == 0x10, "QuestData::m_pUnk0010");
+static_assert(offsetof(QuestData, m_eActivationType) == 0x28, "QuestData::m_eActivationType");
 static_assert(offsetof(QuestData, m_nNumCompletes) == 0x2C, "QuestData::m_nNumCompletes");
+static_assert(offsetof(QuestData, m_Unk002D) == 0x2D, "QuestData::m_Unk002D");
 static_assert(offsetof(QuestData, m_bPresented) == 0x2E, "QuestData::m_bPresented");
 static_assert(offsetof(QuestData, m_bNewOnMap) == 0x2F, "QuestData::m_bNewOnMap");
 static_assert(offsetof(QuestData, m_bAvailable) == 0x30, "QuestData::m_bAvailable");
@@ -836,6 +1992,7 @@ static_assert(offsetof(QuestMgr::QuestDataEntry, m_pRecord) == 0x0, "QuestMgr::Q
 static_assert(offsetof(QuestMgr::QuestDataEntry, m_QuestData) == 0x8, "QuestMgr::QuestDataEntry::m_QuestData");
 static_assert(sizeof(QuestMgr::QuestDataEntry) == 0x40, "QuestMgr::QuestDataEntry");
 static_assert(offsetof(QuestMgr, m_aQuestData) == 0x18, "QuestMgr::m_aQuestData");
+static_assert(offsetof(QuestMgr, m_Unk0028) == 0x28, "QuestMgr::m_Unk0028");
 static_assert(offsetof(QuestMgr::LimitGroupEntry, m_pRecord) == 0x0, "QuestMgr::LimitGroupEntry::m_pRecord");
 static_assert(offsetof(QuestMgr::LimitGroupEntry, m_nCompletedCount) == 0x8, "QuestMgr::LimitGroupEntry::m_nCompletedCount");
 static_assert(offsetof(QuestMgr::LimitGroupEntry, m_nActiveCount) == 0xC, "QuestMgr::LimitGroupEntry::m_nActiveCount");
@@ -843,24 +2000,177 @@ static_assert(offsetof(QuestMgr::LimitGroupEntry, m_nAvailableCount) == 0x10, "Q
 static_assert(offsetof(QuestMgr::LimitGroupEntry, m_nAssignedCount) == 0x14, "QuestMgr::LimitGroupEntry::m_nAssignedCount");
 static_assert(sizeof(QuestMgr::LimitGroupEntry) == 0x18, "QuestMgr::LimitGroupEntry");
 static_assert(offsetof(QuestMgr, m_aLimitGroup) == 0x30, "QuestMgr::m_aLimitGroup");
+static_assert(offsetof(QuestMgr, m_Unk0040) == 0x40, "QuestMgr::m_Unk0040");
+static_assert(offsetof(QuestMgr, m_pUnk0048) == 0x48, "QuestMgr::m_pUnk0048");
+static_assert(offsetof(QuestMgr, m_nUnk0050) == 0x50, "QuestMgr::m_nUnk0050");
+static_assert(offsetof(QuestMgr, m_Unk0058) == 0x58, "QuestMgr::m_Unk0058");
 static_assert(offsetof(QuestMgr::UIProgressGroupEntry, m_pRecord) == 0x0, "QuestMgr::UIProgressGroupEntry::m_pRecord");
 static_assert(offsetof(QuestMgr::UIProgressGroupEntry, m_nCompletedCount) == 0x8, "QuestMgr::UIProgressGroupEntry::m_nCompletedCount");
 static_assert(sizeof(QuestMgr::UIProgressGroupEntry) == 0x10, "QuestMgr::UIProgressGroupEntry");
 static_assert(offsetof(QuestMgr, m_aUIProgressGroup) == 0x60, "QuestMgr::m_aUIProgressGroup");
+static_assert(offsetof(QuestMgr, m_Unk0070) == 0x70, "QuestMgr::m_Unk0070");
+static_assert(offsetof(QuestMgr, m_pUnk0078) == 0x78, "QuestMgr::m_pUnk0078");
+static_assert(offsetof(QuestMgr, m_nUnk0080) == 0x80, "QuestMgr::m_nUnk0080");
+static_assert(offsetof(QuestMgr, m_Unk0088) == 0x88, "QuestMgr::m_Unk0088");
 static_assert(offsetof(QuestMgr::ScoreEntry, m_pRecord) == 0x0, "QuestMgr::ScoreEntry::m_pRecord");
 static_assert(offsetof(QuestMgr::ScoreEntry, m_nBestScore) == 0x8, "QuestMgr::ScoreEntry::m_nBestScore");
 static_assert(sizeof(QuestMgr::ScoreEntry) == 0x10, "QuestMgr::ScoreEntry");
 static_assert(offsetof(QuestMgr, m_aScore) == 0x90, "QuestMgr::m_aScore");
+static_assert(offsetof(QuestMgr, m_Unk00A0) == 0xA0, "QuestMgr::m_Unk00A0");
 static_assert(offsetof(QuestMgr, m_aRecentQuests) == 0xA8, "QuestMgr::m_aRecentQuests");
+static_assert(offsetof(QuestMgr, m_pUnk00C0) == 0xC0, "QuestMgr::m_pUnk00C0");
+static_assert(offsetof(QuestMgr, m_pUnk00C8) == 0xC8, "QuestMgr::m_pUnk00C8");
+static_assert(offsetof(QuestMgr, m_nUnk00D0) == 0xD0, "QuestMgr::m_nUnk00D0");
+static_assert(offsetof(QuestMgr, m_bUnk00D4) == 0xD4, "QuestMgr::m_bUnk00D4");
+static_assert(offsetof(QuestMgr, m_pUnk00D8) == 0xD8, "QuestMgr::m_pUnk00D8");
+static_assert(offsetof(QuestMgr, m_pUnk00E0) == 0xE0, "QuestMgr::m_pUnk00E0");
+static_assert(offsetof(QuestMgr, m_nUnk00E8) == 0xE8, "QuestMgr::m_nUnk00E8");
 static_assert(offsetof(QuestMgr, m_pLastQuest) == 0xF0, "QuestMgr::m_pLastQuest");
 static_assert(offsetof(QuestMgr, m_nLastQuestNumRetries) == 0xF8, "QuestMgr::m_nLastQuestNumRetries");
+static_assert(offsetof(QuestMgr, m_Unk0100) == 0x100, "QuestMgr::m_Unk0100");
+static_assert(offsetof(QuestMgr, m_Unk0108) == 0x108, "QuestMgr::m_Unk0108");
+static_assert(offsetof(QuestMgr, m_pUnk0110) == 0x110, "QuestMgr::m_pUnk0110");
+static_assert(offsetof(QuestMgr, m_Unk0118) == 0x118, "QuestMgr::m_Unk0118");
+static_assert(offsetof(QuestMgr, m_Unk0120) == 0x120, "QuestMgr::m_Unk0120");
+static_assert(offsetof(QuestMgr, m_pUnk0128) == 0x128, "QuestMgr::m_pUnk0128");
+static_assert(offsetof(QuestMgr, m_pUnk0130) == 0x130, "QuestMgr::m_pUnk0130");
+static_assert(offsetof(QuestMgr, m_nUnk0138) == 0x138, "QuestMgr::m_nUnk0138");
+static_assert(offsetof(QuestMgr, m_bUnk013C) == 0x13C, "QuestMgr::m_bUnk013C");
+static_assert(offsetof(QuestMgr, m_pUnk0140) == 0x140, "QuestMgr::m_pUnk0140");
+static_assert(offsetof(QuestMgr, m_pUnk0148) == 0x148, "QuestMgr::m_pUnk0148");
+static_assert(offsetof(QuestMgr, m_nUnk0150) == 0x150, "QuestMgr::m_nUnk0150");
+static_assert(offsetof(QuestMgr, m_bUnk0154) == 0x154, "QuestMgr::m_bUnk0154");
+static_assert(offsetof(QuestMgr, m_pUnk0158) == 0x158, "QuestMgr::m_pUnk0158");
+static_assert(offsetof(QuestMgr, m_pUnk0160) == 0x160, "QuestMgr::m_pUnk0160");
+static_assert(offsetof(QuestMgr, m_nUnk0168) == 0x168, "QuestMgr::m_nUnk0168");
+static_assert(offsetof(QuestMgr, m_bUnk016C) == 0x16C, "QuestMgr::m_bUnk016C");
+static_assert(offsetof(QuestMgr, m_pUnk0170) == 0x170, "QuestMgr::m_pUnk0170");
+static_assert(offsetof(QuestMgr, m_pUnk0178) == 0x178, "QuestMgr::m_pUnk0178");
+static_assert(offsetof(QuestMgr, m_nUnk0180) == 0x180, "QuestMgr::m_nUnk0180");
+static_assert(offsetof(QuestMgr, m_bUnk0184) == 0x184, "QuestMgr::m_bUnk0184");
+static_assert(offsetof(QuestMgr, m_pUnk0188) == 0x188, "QuestMgr::m_pUnk0188");
+static_assert(offsetof(QuestMgr, m_pUnk0190) == 0x190, "QuestMgr::m_pUnk0190");
+static_assert(offsetof(QuestMgr, m_nUnk0198) == 0x198, "QuestMgr::m_nUnk0198");
+static_assert(offsetof(QuestMgr, m_bUnk019C) == 0x19C, "QuestMgr::m_bUnk019C");
+static_assert(offsetof(QuestMgr, m_Unk01A0) == 0x1A0, "QuestMgr::m_Unk01A0");
+static_assert(offsetof(QuestMgr, m_pUnk01A8) == 0x1A8, "QuestMgr::m_pUnk01A8");
+static_assert(offsetof(QuestMgr, m_pUnk01B0) == 0x1B0, "QuestMgr::m_pUnk01B0");
+static_assert(offsetof(QuestMgr, m_nUnk01B8) == 0x1B8, "QuestMgr::m_nUnk01B8");
+static_assert(offsetof(QuestMgr, m_Unk01BC) == 0x1BC, "QuestMgr::m_Unk01BC");
+static_assert(offsetof(QuestMgr, m_pUnk01C0) == 0x1C0, "QuestMgr::m_pUnk01C0");
+static_assert(offsetof(QuestMgr, m_Unk01C8) == 0x1C8, "QuestMgr::m_Unk01C8");
+static_assert(offsetof(QuestMgr, m_pUnk01D8) == 0x1D8, "QuestMgr::m_pUnk01D8");
+static_assert(offsetof(QuestMgr, m_Unk01E0) == 0x1E0, "QuestMgr::m_Unk01E0");
+static_assert(offsetof(QuestMgr, m_nUnk01F0) == 0x1F0, "QuestMgr::m_nUnk01F0");
+static_assert(offsetof(QuestMgr, m_Unk01F8) == 0x1F8, "QuestMgr::m_Unk01F8");
+static_assert(offsetof(QuestMgr, m_Unk0200) == 0x200, "QuestMgr::m_Unk0200");
+static_assert(offsetof(QuestMgr, m_pUnk0248) == 0x248, "QuestMgr::m_pUnk0248");
+static_assert(offsetof(QuestMgr, m_pUnk0250) == 0x250, "QuestMgr::m_pUnk0250");
+static_assert(offsetof(QuestMgr, m_nUnk0258) == 0x258, "QuestMgr::m_nUnk0258");
+static_assert(offsetof(QuestMgr, m_Unk025C) == 0x25C, "QuestMgr::m_Unk025C");
+static_assert(offsetof(QuestMgr, m_pUnk0260) == 0x260, "QuestMgr::m_pUnk0260");
+static_assert(offsetof(QuestMgr, m_Unk0268) == 0x268, "QuestMgr::m_Unk0268");
+static_assert(offsetof(QuestMgr, m_pUnk0278) == 0x278, "QuestMgr::m_pUnk0278");
+static_assert(offsetof(QuestMgr, m_Unk0280) == 0x280, "QuestMgr::m_Unk0280");
+static_assert(offsetof(QuestMgr, m_nUnk0290) == 0x290, "QuestMgr::m_nUnk0290");
+static_assert(offsetof(QuestMgr, m_Unk0298) == 0x298, "QuestMgr::m_Unk0298");
+static_assert(offsetof(QuestMgr, m_Unk02A0) == 0x2A0, "QuestMgr::m_Unk02A0");
+static_assert(offsetof(QuestMgr, m_pUnk0388) == 0x388, "QuestMgr::m_pUnk0388");
+static_assert(offsetof(QuestMgr, m_pUnk0390) == 0x390, "QuestMgr::m_pUnk0390");
+static_assert(offsetof(QuestMgr, m_nUnk0398) == 0x398, "QuestMgr::m_nUnk0398");
+static_assert(offsetof(QuestMgr, m_Unk039C) == 0x39C, "QuestMgr::m_Unk039C");
+static_assert(offsetof(QuestMgr, m_pUnk03A0) == 0x3A0, "QuestMgr::m_pUnk03A0");
+static_assert(offsetof(QuestMgr, m_Unk03A8) == 0x3A8, "QuestMgr::m_Unk03A8");
+static_assert(offsetof(QuestMgr, m_pUnk03B8) == 0x3B8, "QuestMgr::m_pUnk03B8");
+static_assert(offsetof(QuestMgr, m_Unk03C0) == 0x3C0, "QuestMgr::m_Unk03C0");
+static_assert(offsetof(QuestMgr, m_nUnk03D0) == 0x3D0, "QuestMgr::m_nUnk03D0");
+static_assert(offsetof(QuestMgr, m_pUnk03D8) == 0x3D8, "QuestMgr::m_pUnk03D8");
+static_assert(offsetof(QuestMgr, m_pUnk03E0) == 0x3E0, "QuestMgr::m_pUnk03E0");
+static_assert(offsetof(QuestMgr, m_nUnk03E8) == 0x3E8, "QuestMgr::m_nUnk03E8");
+static_assert(offsetof(QuestMgr, m_Unk03EC) == 0x3EC, "QuestMgr::m_Unk03EC");
+static_assert(offsetof(QuestMgr, m_pUnk03F0) == 0x3F0, "QuestMgr::m_pUnk03F0");
+static_assert(offsetof(QuestMgr, m_Unk03F8) == 0x3F8, "QuestMgr::m_Unk03F8");
+static_assert(offsetof(QuestMgr, m_pUnk0408) == 0x408, "QuestMgr::m_pUnk0408");
+static_assert(offsetof(QuestMgr, m_Unk0410) == 0x410, "QuestMgr::m_Unk0410");
+static_assert(offsetof(QuestMgr, m_nUnk0418) == 0x418, "QuestMgr::m_nUnk0418");
+static_assert(offsetof(QuestMgr, m_bUnk041C) == 0x41C, "QuestMgr::m_bUnk041C");
+static_assert(offsetof(QuestMgr, m_nUnk0420) == 0x420, "QuestMgr::m_nUnk0420");
+static_assert(offsetof(QuestMgr, m_pUnk0428) == 0x428, "QuestMgr::m_pUnk0428");
+static_assert(offsetof(QuestMgr, m_pUnk0430) == 0x430, "QuestMgr::m_pUnk0430");
+static_assert(offsetof(QuestMgr, m_nUnk0438) == 0x438, "QuestMgr::m_nUnk0438");
+static_assert(offsetof(QuestMgr, m_Unk043C) == 0x43C, "QuestMgr::m_Unk043C");
+static_assert(offsetof(QuestMgr, m_pUnk0440) == 0x440, "QuestMgr::m_pUnk0440");
+static_assert(offsetof(QuestMgr, m_Unk0448) == 0x448, "QuestMgr::m_Unk0448");
+static_assert(offsetof(QuestMgr, m_pUnk0458) == 0x458, "QuestMgr::m_pUnk0458");
+static_assert(offsetof(QuestMgr, m_Unk0460) == 0x460, "QuestMgr::m_Unk0460");
+static_assert(offsetof(QuestMgr, m_nUnk0468) == 0x468, "QuestMgr::m_nUnk0468");
+static_assert(offsetof(QuestMgr, m_bUnk046C) == 0x46C, "QuestMgr::m_bUnk046C");
+static_assert(offsetof(QuestMgr, m_nUnk0470) == 0x470, "QuestMgr::m_nUnk0470");
+static_assert(offsetof(QuestMgr, m_pUnk0478) == 0x478, "QuestMgr::m_pUnk0478");
+static_assert(offsetof(QuestMgr, m_pUnk0480) == 0x480, "QuestMgr::m_pUnk0480");
+static_assert(offsetof(QuestMgr, m_nUnk0488) == 0x488, "QuestMgr::m_nUnk0488");
+static_assert(offsetof(QuestMgr, m_bUnk048C) == 0x48C, "QuestMgr::m_bUnk048C");
+static_assert(offsetof(QuestMgr, m_pUnk0490) == 0x490, "QuestMgr::m_pUnk0490");
+static_assert(offsetof(QuestMgr, m_Unk0498) == 0x498, "QuestMgr::m_Unk0498");
+static_assert(offsetof(QuestMgr, m_pUnk04A8) == 0x4A8, "QuestMgr::m_pUnk04A8");
+static_assert(offsetof(QuestMgr, m_Unk04B0) == 0x4B0, "QuestMgr::m_Unk04B0");
+static_assert(offsetof(QuestMgr, m_nUnk04B8) == 0x4B8, "QuestMgr::m_nUnk04B8");
+static_assert(offsetof(QuestMgr, m_bUnk04BC) == 0x4BC, "QuestMgr::m_bUnk04BC");
+static_assert(offsetof(QuestMgr, m_nUnk04C0) == 0x4C0, "QuestMgr::m_nUnk04C0");
+static_assert(offsetof(QuestMgr, m_pUnk04C8) == 0x4C8, "QuestMgr::m_pUnk04C8");
+static_assert(offsetof(QuestMgr, m_pUnk04D0) == 0x4D0, "QuestMgr::m_pUnk04D0");
+static_assert(offsetof(QuestMgr, m_nUnk04D8) == 0x4D8, "QuestMgr::m_nUnk04D8");
+static_assert(offsetof(QuestMgr, m_Unk04DC) == 0x4DC, "QuestMgr::m_Unk04DC");
+static_assert(offsetof(QuestMgr, m_pUnk04E0) == 0x4E0, "QuestMgr::m_pUnk04E0");
+static_assert(offsetof(QuestMgr, m_Unk04E8) == 0x4E8, "QuestMgr::m_Unk04E8");
+static_assert(offsetof(QuestMgr, m_pUnk04F8) == 0x4F8, "QuestMgr::m_pUnk04F8");
+static_assert(offsetof(QuestMgr, m_Unk0500) == 0x500, "QuestMgr::m_Unk0500");
+static_assert(offsetof(QuestMgr, m_nUnk0508) == 0x508, "QuestMgr::m_nUnk0508");
+static_assert(offsetof(QuestMgr, m_bUnk050C) == 0x50C, "QuestMgr::m_bUnk050C");
+static_assert(offsetof(QuestMgr, m_nUnk0510) == 0x510, "QuestMgr::m_nUnk0510");
+static_assert(offsetof(QuestMgr, m_pUnk0518) == 0x518, "QuestMgr::m_pUnk0518");
+static_assert(offsetof(QuestMgr, m_nUnk0520) == 0x520, "QuestMgr::m_nUnk0520");
+static_assert(offsetof(QuestMgr, m_Unk0528) == 0x528, "QuestMgr::m_Unk0528");
+static_assert(offsetof(QuestMgr, m_pUnk0530) == 0x530, "QuestMgr::m_pUnk0530");
+static_assert(offsetof(QuestMgr, m_pUnk0538) == 0x538, "QuestMgr::m_pUnk0538");
+static_assert(offsetof(QuestMgr, m_nUnk0540) == 0x540, "QuestMgr::m_nUnk0540");
+static_assert(offsetof(QuestMgr, m_Unk0544) == 0x544, "QuestMgr::m_Unk0544");
+static_assert(offsetof(QuestMgr, m_pUnk0548) == 0x548, "QuestMgr::m_pUnk0548");
+static_assert(offsetof(QuestMgr, m_Unk0550) == 0x550, "QuestMgr::m_Unk0550");
+static_assert(offsetof(QuestMgr, m_pUnk0560) == 0x560, "QuestMgr::m_pUnk0560");
+static_assert(offsetof(QuestMgr, m_Unk0568) == 0x568, "QuestMgr::m_Unk0568");
+static_assert(offsetof(QuestMgr, m_nUnk0578) == 0x578, "QuestMgr::m_nUnk0578");
+static_assert(offsetof(QuestMgr, m_Unk0580) == 0x580, "QuestMgr::m_Unk0580");
+static_assert(offsetof(QuestMgr, m_Unk0588) == 0x588, "QuestMgr::m_Unk0588");
+static_assert(offsetof(QuestMgr, m_Unk058C) == 0x58C, "QuestMgr::m_Unk058C");
+static_assert(offsetof(QuestMgr, m_Unk0590) == 0x590, "QuestMgr::m_Unk0590");
+static_assert(offsetof(QuestMgr, m_Unk0591) == 0x591, "QuestMgr::m_Unk0591");
+static_assert(offsetof(QuestMgr, m_Unk0592) == 0x592, "QuestMgr::m_Unk0592");
+static_assert(offsetof(QuestMgr, m_Unk0593) == 0x593, "QuestMgr::m_Unk0593");
+static_assert(offsetof(QuestMgr, m_Unk0594) == 0x594, "QuestMgr::m_Unk0594");
+static_assert(offsetof(QuestMgr, m_Unk0595) == 0x595, "QuestMgr::m_Unk0595");
+static_assert(offsetof(QuestMgr, m_Unk0596) == 0x596, "QuestMgr::m_Unk0596");
+static_assert(offsetof(QuestMgr, m_Unk0597) == 0x597, "QuestMgr::m_Unk0597");
+static_assert(offsetof(QuestMgr, m_Unk0598) == 0x598, "QuestMgr::m_Unk0598");
+static_assert(offsetof(QuestMgr, m_Unk0599) == 0x599, "QuestMgr::m_Unk0599");
+static_assert(offsetof(QuestMgr, m_pUnk05A0) == 0x5A0, "QuestMgr::m_pUnk05A0");
 static_assert(offsetof(Relationship, m_pRecord) == 0x0, "Relationship::m_pRecord");
+static_assert(offsetof(Relationship, m_Unk0008) == 0x8, "Relationship::m_Unk0008");
+static_assert(offsetof(Relationship, m_nUnk0010) == 0x10, "Relationship::m_nUnk0010");
+static_assert(offsetof(Relationship, m_Unk0018) == 0x18, "Relationship::m_Unk0018");
+static_assert(offsetof(Relationship, m_nUnk0030) == 0x30, "Relationship::m_nUnk0030");
+static_assert(offsetof(Relationship, m_Unk0038) == 0x38, "Relationship::m_Unk0038");
+static_assert(offsetof(Relationship, m_pSourceFactionRecord) == 0x50, "Relationship::m_pSourceFactionRecord");
 static_assert(offsetof(Relationship, m_nSourceID) == 0x58, "Relationship::m_nSourceID");
+static_assert(offsetof(Relationship, m_pOtherFactionRecord) == 0x60, "Relationship::m_pOtherFactionRecord");
 static_assert(offsetof(Relationship, m_nOtherID) == 0x68, "Relationship::m_nOtherID");
 static_assert(offsetof(SMCStorage, m_eBodyType) == 0x0, "SMCStorage::m_eBodyType");
 static_assert(offsetof(SMCStorage::AppearanceTagEntry, m_pAppearanceTag) == 0x0, "SMCStorage::AppearanceTagEntry::m_pAppearanceTag");
+static_assert(offsetof(SMCStorage::AppearanceTagEntry, m_nUnk0008) == 0x8, "SMCStorage::AppearanceTagEntry::m_nUnk0008");
 static_assert(sizeof(SMCStorage::AppearanceTagEntry) == 0x10, "SMCStorage::AppearanceTagEntry");
 static_assert(offsetof(SMCStorage, m_aAppearanceTag) == 0x8, "SMCStorage::m_aAppearanceTag");
+static_assert(offsetof(SMCStorage, m_nUnk0018) == 0x18, "SMCStorage::m_nUnk0018");
+static_assert(offsetof(SMCStorage, m_Unk001C) == 0x1C, "SMCStorage::m_Unk001C");
 static_assert(offsetof(SMCStorage, m_pBaseModel) == 0x20, "SMCStorage::m_pBaseModel");
 static_assert(offsetof(SMCStorage, m_pBodyModel) == 0x28, "SMCStorage::m_pBodyModel");
 static_assert(offsetof(SMCStorage, m_pHeadModel) == 0x30, "SMCStorage::m_pHeadModel");
@@ -879,6 +2189,8 @@ static_assert(offsetof(SMCStorage, m_pLowLOD) == 0x90, "SMCStorage::m_pLowLOD");
 static_assert(offsetof(SMCStorage, m_pHeadScarModel) == 0x98, "SMCStorage::m_pHeadScarModel");
 static_assert(offsetof(SMCStorage, m_pHeadAccessory1) == 0xA0, "SMCStorage::m_pHeadAccessory1");
 static_assert(offsetof(SMCStorage, m_aMaterialOverride) == 0x158, "SMCStorage::m_aMaterialOverride");
+static_assert(offsetof(SMCStorage, m_nUnk0168) == 0x168, "SMCStorage::m_nUnk0168");
+static_assert(offsetof(SMCStorage, m_Unk016C) == 0x16C, "SMCStorage::m_Unk016C");
 static_assert(offsetof(SMCStorage, m_pHeadSimpleModel) == 0x170, "SMCStorage::m_pHeadSimpleModel");
 static_assert(offsetof(SMCStorage, m_nSkinTint) == 0x178, "SMCStorage::m_nSkinTint");
 static_assert(offsetof(SMCStorage, m_nEyeColor) == 0x17C, "SMCStorage::m_nEyeColor");
@@ -895,7 +2207,12 @@ static_assert(offsetof(SMCStorage, m_nFactionLeatherColor) == 0x1A4, "SMCStorage
 static_assert(offsetof(SMCStorage, m_nFactionClothColor) == 0x1A8, "SMCStorage::m_nFactionClothColor");
 static_assert(offsetof(SMCStorage, m_nFactionBoneColor) == 0x1AC, "SMCStorage::m_nFactionBoneColor");
 static_assert(offsetof(SMCStorage, m_nFactionTrimColor) == 0x1B0, "SMCStorage::m_nFactionTrimColor");
+static_assert(offsetof(SimEvent, m_pUnk0000) == 0x0, "SimEvent::m_pUnk0000");
+static_assert(offsetof(SimEvent, m_pUnk0008) == 0x8, "SimEvent::m_pUnk0008");
+static_assert(offsetof(SimEvent, m_pUnk0010) == 0x10, "SimEvent::m_pUnk0010");
 static_assert(offsetof(SimEvent, m_aParticipant) == 0x18, "SimEvent::m_aParticipant");
+static_assert(offsetof(SimEvent, m_nUnk0028) == 0x28, "SimEvent::m_nUnk0028");
+static_assert(offsetof(SimEvent, m_Unk002C) == 0x2C, "SimEvent::m_Unk002C");
 static_assert(offsetof(SimEvent, m_nGUID_Part_1) == 0x30, "SimEvent::m_nGUID_Part_1");
 static_assert(offsetof(SimEvent, m_nGUID_Part_2) == 0x38, "SimEvent::m_nGUID_Part_2");
 static_assert(offsetof(SimEvent, m_pFaction) == 0x40, "SimEvent::m_pFaction");
@@ -909,10 +2226,16 @@ static_assert(offsetof(SimEvent, m_pSequenceGroup) == 0x80, "SimEvent::m_pSequen
 static_assert(offsetof(SimEvent, m_pSequenceItem) == 0x88, "SimEvent::m_pSequenceItem");
 static_assert(offsetof(SimEvent, m_nSimEventID) == 0x94, "SimEvent::m_nSimEventID");
 static_assert(offsetof(SimEvent, m_nLifeSpanTimeStamp) == 0x98, "SimEvent::m_nLifeSpanTimeStamp");
+static_assert(offsetof(SimEvent, m_Unk009C) == 0x9C, "SimEvent::m_Unk009C");
+static_assert(offsetof(SimEvent, m_bUnk009D) == 0x9D, "SimEvent::m_bUnk009D");
+static_assert(offsetof(Socket, m_pUnk0000) == 0x0, "Socket::m_pUnk0000");
 static_assert(offsetof(Socket, m_pSocketedItem) == 0x18, "Socket::m_pSocketedItem");
 static_assert(offsetof(Socket, m_pSocketType) == 0x20, "Socket::m_pSocketType");
+static_assert(offsetof(Socket, m_pUnk0028) == 0x28, "Socket::m_pUnk0028");
+static_assert(offsetof(Socket, m_Unk0030) == 0x30, "Socket::m_Unk0030");
 static_assert(offsetof(SocketMgr::SocketEntry, m_pSocket) == 0x8, "SocketMgr::SocketEntry::m_pSocket");
 static_assert(sizeof(SocketMgr::SocketEntry) == 0x10, "SocketMgr::SocketEntry");
 static_assert(offsetof(SocketMgr, m_aSocket) == 0x0, "SocketMgr::m_aSocket");
+static_assert(offsetof(SocketMgr, m_Unk0010) == 0x10, "SocketMgr::m_Unk0010");
 
 }  // namespace sow::saved
