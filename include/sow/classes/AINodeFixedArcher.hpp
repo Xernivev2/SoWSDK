@@ -5,6 +5,8 @@
 
 #include "sow/classes/AINodeSmartObject.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AINodeAnimatedAttackUnk02D0View.hpp"
+#include "sow/views/AINodeBattleUnk0268View.hpp"
 
 namespace sow {
 
@@ -61,24 +63,24 @@ public:
     uint8 _pad_02BC[0x4];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    AINodeAnimatedAttackUnk02D0View* m_pUnk02C8; // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
     void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
     void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x6be1fe, GOG 0x4136a6
-    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x25c913, GOG 0x118853
+    AINodeBattleUnk0268View* m_pUnk02E0;         // +0x2E0  memory is reached through it, Steam 0x25c913, GOG 0x118853
     float m_fUnk02E8;                            // +0x2E8  a float instruction uses it, Steam 0x25c2b5, GOG 0x1181f5
     uint8 _pad_02EC[0x4];
     void* m_pTable02F0;                          // +0x2F0  derived  the table of an object built in place here
     //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    void* m_pUnk02F8;                            // +0x2F8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    AINodeAnimatedAttackUnk02D0View* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
     void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
     void* m_pUnk0308;                            // +0x308  an address is stored in it, Steam 0x6be210, GOG 0x4136b8
-    void* m_pUnk0310;                            // +0x310  memory is reached through it, Steam 0x25c913, GOG 0x118853
+    AINodeBattleUnk0268View* m_pUnk0310;         // +0x310  memory is reached through it, Steam 0x25c913, GOG 0x118853
     float m_fRadius;                             // +0x318  derived
     //     Property Radius: its class's reader 0x48b9ec0 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_031C[0x4];
     void* m_pTable0320;                          // +0x320  derived  the table of an object built in place here
     //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    AINodeAnimatedAttackUnk02D0View* m_pUnk0328; // +0x328  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
     void* m_pUnk0330;                            // +0x330  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
     void* m_pUnk0338;                            // +0x338  an address is stored in it, Steam 0x6be234, GOG 0x4136dc
     uint64 m_Unk0340;                            // +0x340  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
@@ -102,7 +104,15 @@ public:
     float m_fUnk037C;                            // +0x37C  a float instruction uses it, Steam 0x257bcd, GOG 0x113b0d
     // +0x380  8 bytes moved at once, one field or several: read, Steam 0x4a3f8e, GOG 0x54b7b6
     uint8 _pad_0380[0x8];
-    void* m_pUnk0388;                            // +0x388  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    struct Unk0388View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    Unk0388View* m_pUnk0388;                     // +0x388  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x388 r:i64/w:i64: Lua AINodeFixedArcher:SetSetupRecord
     uint8 _pad_0390[0x8];
 };
@@ -144,5 +154,10 @@ static_assert(offsetof(AINodeFixedArcher, m_fUnk0374) == 0x374, "AINodeFixedArch
 static_assert(offsetof(AINodeFixedArcher, m_fUnk0378) == 0x378, "AINodeFixedArcher::m_fUnk0378");
 static_assert(offsetof(AINodeFixedArcher, m_fUnk037C) == 0x37C, "AINodeFixedArcher::m_fUnk037C");
 static_assert(offsetof(AINodeFixedArcher, m_pUnk0388) == 0x388, "AINodeFixedArcher::m_pUnk0388");
+static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_nUnk0000) == 0x0, "AINodeFixedArcher::Unk0388View::m_nUnk0000");
+static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_pUnk0008) == 0x8, "AINodeFixedArcher::Unk0388View::m_pUnk0008");
+static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_pUnk0010) == 0x10, "AINodeFixedArcher::Unk0388View::m_pUnk0010");
+static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_pUnk0018) == 0x18, "AINodeFixedArcher::Unk0388View::m_pUnk0018");
+static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_Unk0020) == 0x20, "AINodeFixedArcher::Unk0388View::m_Unk0020");
 
 }  // namespace sow

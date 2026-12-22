@@ -8,6 +8,8 @@
 
 namespace sow {
 
+class LightBase;
+
 // LightController
 //   size 0x208 (520 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -53,10 +55,14 @@ public:
     }
 
     uint8 _pad_0120[0x8];
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a49802, GOG 0x1a6b1de
+    struct Unk0128View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1a49802, GOG 0x1a6b1de
+    };
+    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1a49802, GOG 0x1a6b1de
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1c35d8a, GOG 0x1c50dba
     uint8 _pad_0138[0x8];
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x16dab8, GOG 0x4f44c4
+    LightBase* m_pUnk0140;                       // +0x140  memory is reached through it, Steam 0x16dab8, GOG 0x4f44c4; a LightBase: its method is called on it, Steam 0x16dab8, GOG 0x4f44c4
     float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x1c35dbd, GOG 0x1c50ded
     float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1c35db3, GOG 0x1c50de3
     float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x1c35db8, GOG 0x1c50de8
@@ -73,5 +79,6 @@ static_assert(offsetof(LightController, m_fUnk014C) == 0x14C, "LightController::
 static_assert(offsetof(LightController, m_fUnk0150) == 0x150, "LightController::m_fUnk0150");
 static_assert(offsetof(LightController, m_nUnk0200) == 0x200, "LightController::m_nUnk0200");
 static_assert(offsetof(LightController, m_nUnk0204) == 0x204, "LightController::m_nUnk0204");
+static_assert(offsetof(LightController::Unk0128View, m_pUnk0008) == 0x8, "LightController::Unk0128View::m_pUnk0008");
 
 }  // namespace sow

@@ -28,7 +28,13 @@ public:
     float m_fUnk0144;                            // +0x144  a float instruction uses it, Steam 0x1824fc0, GOG 0x184d6a8
     uint8 m_bDepthOfFieldEnabled;                // +0x148  derived
     //     Property DepthOfFieldEnabled: its class's reader 0x6ab7cb0 stores here the bool its object's property record holds for it, Get(record, Hash("DepthOfFieldEnabled"), default).
-    uint8 _pad_0149[0x1B];
+    uint8 _pad_0149[0x3];
+    uint32 m_Unk014C;                            // +0x14C  only moved: written, Steam 0x1825a59, GOG 0x184e141
+    uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x1825a65, GOG 0x184e14d
+    uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x1825a71, GOG 0x184e159
+    uint32 m_Unk0158;                            // +0x158  only moved: written, Steam 0x1825a7d, GOG 0x184e165
+    uint32 m_Unk015C;                            // +0x15C  only moved: written, Steam 0x1825a89, GOG 0x184e171
+    uint32 m_Unk0160;                            // +0x160  only moved: written, Steam 0x1825a95, GOG 0x184e17d
     uint32 m_Unk0164;                            // +0x164  only moved: written, Steam 0x300c0e, GOG 0x201d5e
     uint32 m_Unk0168;                            // +0x168  only moved: written, Steam 0x300c19, GOG 0x201d69
     uint32 m_Unk016C;                            // +0x16C  only moved: written, Steam 0x300c22, GOG 0x201d72
@@ -67,6 +73,12 @@ static_assert(sizeof(CClientCinematicCamera) == 0x1F8, "CClientCinematicCamera s
 static_assert(offsetof(CClientCinematicCamera, m_fUnk0140) == 0x140, "CClientCinematicCamera::m_fUnk0140");
 static_assert(offsetof(CClientCinematicCamera, m_fUnk0144) == 0x144, "CClientCinematicCamera::m_fUnk0144");
 static_assert(offsetof(CClientCinematicCamera, m_bDepthOfFieldEnabled) == 0x148, "CClientCinematicCamera::m_bDepthOfFieldEnabled");
+static_assert(offsetof(CClientCinematicCamera, m_Unk014C) == 0x14C, "CClientCinematicCamera::m_Unk014C");
+static_assert(offsetof(CClientCinematicCamera, m_Unk0150) == 0x150, "CClientCinematicCamera::m_Unk0150");
+static_assert(offsetof(CClientCinematicCamera, m_Unk0154) == 0x154, "CClientCinematicCamera::m_Unk0154");
+static_assert(offsetof(CClientCinematicCamera, m_Unk0158) == 0x158, "CClientCinematicCamera::m_Unk0158");
+static_assert(offsetof(CClientCinematicCamera, m_Unk015C) == 0x15C, "CClientCinematicCamera::m_Unk015C");
+static_assert(offsetof(CClientCinematicCamera, m_Unk0160) == 0x160, "CClientCinematicCamera::m_Unk0160");
 static_assert(offsetof(CClientCinematicCamera, m_Unk0164) == 0x164, "CClientCinematicCamera::m_Unk0164");
 static_assert(offsetof(CClientCinematicCamera, m_Unk0168) == 0x168, "CClientCinematicCamera::m_Unk0168");
 static_assert(offsetof(CClientCinematicCamera, m_Unk016C) == 0x16C, "CClientCinematicCamera::m_Unk016C");

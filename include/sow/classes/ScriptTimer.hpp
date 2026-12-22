@@ -91,7 +91,11 @@ public:
         return reinterpret_cast<void (*)(ScriptTimer*)>(at)(this);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x79228c, GOG 0x78cc1c
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x7a3e40, GOG 0x79d1d4
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x79228c, GOG 0x78cc1c
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x792297, GOG 0x78cc27
     uint32 m_nUnk0130;                           // +0x130  masked, Steam 0x1a29fb6, GOG 0x1a4bb92
     // +0x130 r:i32/w:i64: Lua ScriptTimer:AddTime, ScriptTimer:SetTickLength, ScriptTimer:Stop
@@ -127,5 +131,6 @@ static_assert(offsetof(ScriptTimer, m_nUnk0148) == 0x148, "ScriptTimer::m_nUnk01
 static_assert(offsetof(ScriptTimer, m_Unk0149) == 0x149, "ScriptTimer::m_Unk0149");
 static_assert(offsetof(ScriptTimer, m_Unk014A) == 0x14A, "ScriptTimer::m_Unk014A");
 static_assert(offsetof(ScriptTimer, m_bIsPositive) == 0x14B, "ScriptTimer::m_bIsPositive");
+static_assert(offsetof(ScriptTimer::Unk0120View, m_pUnk0008) == 0x8, "ScriptTimer::Unk0120View::m_pUnk0008");
 
 }  // namespace sow

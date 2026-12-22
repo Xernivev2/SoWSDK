@@ -46,14 +46,20 @@ public:
 
     uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x1aaded6, GOG 0x1acedfa
     uint8 _pad_02B4[0x4];
-    void* m_pUnk02B8;                            // +0x2B8  memory is reached through it, Steam 0x1ae80b1, GOG 0x1b07669
-    uint8 m_bUnk02C0;                            // +0x2C0  set to a test's result, Steam 0x1acae0c, GOG 0x1aea38c
+    struct Unk02B8View : ObjectView {
+        uint8 _pad_0000[0xAC];
+        float m_fUnk00AC;                        // +0xAC  a float instruction uses it, Steam 0x1ae80b1, GOG 0x1b07669
+        float m_fUnk00B0;                        // +0xB0  a float instruction uses it, Steam 0x1ae80bb, GOG 0x1b07673
+        float m_fUnk00B4;                        // +0xB4  a float instruction uses it, Steam 0x1ae80c7, GOG 0x1b0767f
+    };
+    Unk02B8View* m_pUnk02B8;                     // +0x2B8  memory is reached through it, Steam 0x1ae80b1, GOG 0x1b07669
+    uint8 m_Unk02C0;                             // +0x2C0  kind not proven: set to a test's result, Steam 0x1acae0c, GOG 0x1aea38c
     uint8 _pad_02C1[0x3];
     float m_fUnk02C4;                            // +0x2C4  a float instruction uses it, Steam 0x1acab7e, GOG 0x1aea112
     float m_fReachedRadius;                      // +0x2C8  derived
     //     Property ReachedRadius: its class's reader 0x1acabd4 stores here the float its object's property record holds for it, Get(record, Hash("ReachedRadius"), default).
     uint8 _pad_02CC[0x4];
-    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x2f2dd1, GOG 0x4175d6
+    AINodePatrol* m_pUnk02D0;                    // +0x2D0  memory is reached through it, Steam 0x2f2dd1, GOG 0x4175d6; an AINodePatrol: a function it is handed to uses that class's own part, Steam 0xf3b120, GOG 0xf55b60
     uint8 m_Unk02D8;                             // +0x2D8  kind not proven: compared with zero, Steam 0x1aca954, GOG 0x1ae9ee8
     uint8 _pad_02D9[0x3];
     int32 m_nMovementSpeed;                      // +0x2DC  derived
@@ -62,11 +68,14 @@ public:
 static_assert(sizeof(AINodePatrol) == 0x2E0, "AINodePatrol size");
 static_assert(offsetof(AINodePatrol, m_nUnk02B0) == 0x2B0, "AINodePatrol::m_nUnk02B0");
 static_assert(offsetof(AINodePatrol, m_pUnk02B8) == 0x2B8, "AINodePatrol::m_pUnk02B8");
-static_assert(offsetof(AINodePatrol, m_bUnk02C0) == 0x2C0, "AINodePatrol::m_bUnk02C0");
+static_assert(offsetof(AINodePatrol, m_Unk02C0) == 0x2C0, "AINodePatrol::m_Unk02C0");
 static_assert(offsetof(AINodePatrol, m_fUnk02C4) == 0x2C4, "AINodePatrol::m_fUnk02C4");
 static_assert(offsetof(AINodePatrol, m_fReachedRadius) == 0x2C8, "AINodePatrol::m_fReachedRadius");
 static_assert(offsetof(AINodePatrol, m_pUnk02D0) == 0x2D0, "AINodePatrol::m_pUnk02D0");
 static_assert(offsetof(AINodePatrol, m_Unk02D8) == 0x2D8, "AINodePatrol::m_Unk02D8");
 static_assert(offsetof(AINodePatrol, m_nMovementSpeed) == 0x2DC, "AINodePatrol::m_nMovementSpeed");
+static_assert(offsetof(AINodePatrol::Unk02B8View, m_fUnk00AC) == 0xAC, "AINodePatrol::Unk02B8View::m_fUnk00AC");
+static_assert(offsetof(AINodePatrol::Unk02B8View, m_fUnk00B0) == 0xB0, "AINodePatrol::Unk02B8View::m_fUnk00B0");
+static_assert(offsetof(AINodePatrol::Unk02B8View, m_fUnk00B4) == 0xB4, "AINodePatrol::Unk02B8View::m_fUnk00B4");
 
 }  // namespace sow

@@ -24,11 +24,22 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x96090];
+        void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
     uint64 m_Unk0128;                            // +0x128  kind not proven: compared with zero, Steam 0x2b8d64, GOG 0x1bf884
     // +0x130  8 bytes moved at once, one field or several: written, Steam 0x1c2b949, GOG 0x1c46979
     uint8 _pad_0130[0x8];
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1a5b29, GOG 0x10d756
+    struct Unk0138View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x30e6db, GOG 0x178c98
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
+    };
+    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x1a5b29, GOG 0x10d756
     uint8 _pad_0140[0x8];
     uint8 m_Unk0148;                             // +0x148  kind not proven: compared, Steam 0x705202, GOG 0x70cd36
     uint8 _pad_0149[0x3];
@@ -40,5 +51,10 @@ static_assert(offsetof(WeatherAreaFXController, m_Unk0128) == 0x128, "WeatherAre
 static_assert(offsetof(WeatherAreaFXController, m_pUnk0138) == 0x138, "WeatherAreaFXController::m_pUnk0138");
 static_assert(offsetof(WeatherAreaFXController, m_Unk0148) == 0x148, "WeatherAreaFXController::m_Unk0148");
 static_assert(offsetof(WeatherAreaFXController, m_nUnk014C) == 0x14C, "WeatherAreaFXController::m_nUnk014C");
+static_assert(offsetof(WeatherAreaFXController::Unk0120View, m_pUnk96090) == 0x96090, "WeatherAreaFXController::Unk0120View::m_pUnk96090");
+static_assert(offsetof(WeatherAreaFXController::Unk0138View, m_nUnk0000) == 0x0, "WeatherAreaFXController::Unk0138View::m_nUnk0000");
+static_assert(offsetof(WeatherAreaFXController::Unk0138View, m_pUnk0008) == 0x8, "WeatherAreaFXController::Unk0138View::m_pUnk0008");
+static_assert(offsetof(WeatherAreaFXController::Unk0138View, m_pUnk0010) == 0x10, "WeatherAreaFXController::Unk0138View::m_pUnk0010");
+static_assert(offsetof(WeatherAreaFXController::Unk0138View, m_pUnk0018) == 0x18, "WeatherAreaFXController::Unk0138View::m_pUnk0018");
 
 }  // namespace sow

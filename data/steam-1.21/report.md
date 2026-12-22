@@ -148,16 +148,26 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 19038 |
+| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 20612 |
 | CONTROL: functions reaching outside their class's exact size, left out | 6: 0x4d6ac0 (433 classes, at -0x10, -0x8); 0x7f3f50 (1 class, at 0x12b); 0x81a06c (433 classes, at -0x10, -0x8); 0x81a514 (433 classes, at -0x10, -0x8); 0x1877600 (1 class, at 0x12a, 0x138); 0x187792c (1 class, at 0x128, 0x129) |
 | Functions cut (longer than the walk reads) | 0 |
-| Places touched | 7926 in 238 classes |
-| ... whose width is proven | 6575: 3301 pointers, 715 floats, 25 doubles, 137 flags, 389 integers, 2008 of a kind not proven |
-| ... undecided: only set to constants, or copied with what lies beside it | 1114 |
-| ... undecided: 8 bytes moved at once: one field or several | 171 |
-| ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 51 |
+| Places touched | 8091 in 238 classes |
+| ... whose width is proven | 6980: 3385 pointers, 860 floats, 25 doubles, 148 flags, 409 integers, 2153 of a kind not proven |
+| ... undecided: only set to constants, or copied with what lies beside it | 875 |
+| ... undecided: 8 bytes moved at once: one field or several | 170 |
+| ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 52 |
 | ... undecided: an array begins there | 4 |
 | ... undecided: only one byte masked: a field of its own or a part of a wider one | 4 |
 | ... undecided: 4 bytes moved at once: one field or several | 3 |
-| ... undecided: used at 4 and at 8 bytes | 3 |
+| ... undecided: used at 4 and at 8 bytes | 2 |
 | ... undecided: used at 1 and at 4 bytes | 1 |
+
+## What the classes' pointers point to
+
+| What | Count |
+| --- | --- |
+| Pointers followed | 2470, to 1475 kinds of object |
+| ... to an object of a ClassDef class | 131 |
+| Places used of what they lead to | 12961 |
+| ... whose width is proven | 10902 |
+| Proofs of a class that do not agree | 0 |

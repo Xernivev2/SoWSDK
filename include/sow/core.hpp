@@ -63,6 +63,15 @@ static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 // it is in the comment beside it.
 #define SOW_UNKNOWN_SLOT [[deprecated("sow: slot position from the engine's table; name and signature unknown")]]
 
+// An object of a class no header declares yet, as the engine's code uses it: a view derives from this and
+// has what is known of the object at its offsets, but not its size, so it cannot be made or copied. Use it through
+// the pointer that leads to it.
+struct ObjectView {
+    explicit ObjectView() = delete;
+    ObjectView(const ObjectView&) = delete;
+    ObjectView& operator=(const ObjectView&) = delete;
+};
+
 // The engine's per-class descriptor (LithTech's ClassDef): one static record
 // per game-object class. data/<build>/classes.json lists every record.
 struct ClassDef {

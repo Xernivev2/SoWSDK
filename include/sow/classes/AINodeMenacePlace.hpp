@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/AINodeSmartObject.hpp"
+#include "sow/views/AINodeAnimatedAttackUnk02D0View.hpp"
 
 namespace sow {
 
@@ -33,7 +34,7 @@ public:
     uint8 _pad_02BC[0x4];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeMenacePlace store 0x1daa9e0 (unnamed, 2 slots) here.
-    void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    AINodeAnimatedAttackUnk02D0View* m_pUnk02C8; // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
     void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
     void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x2bfbef, GOG 0x520c13
     uint64 m_Unk02E0;                            // +0x2E0  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa

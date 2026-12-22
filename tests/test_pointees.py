@@ -207,8 +207,7 @@ def test_a_view_is_declared_in_its_class():
     text = class_header(leaf, mid, range(0), None, [combat], {}, {}, {}, views={0x48: view})
     body = text[text.index("struct CombatView"):text.index("CombatView* m_pCombat;")]
     assert [x.strip() for x in body.splitlines()] == [
-        "struct CombatView {", "CombatView() = delete;", "CombatView(const CombatView&) = delete;",
-        "CombatView& operator=(const CombatView&) = delete;", "// +0x50: Lua Leaf:AddScar",
+        "struct CombatView : ObjectView {", "// +0x50: Lua Leaf:AddScar",
         "uint8 _pad_0000[0x42C];", "float m_fHealth;                         // +0x42C  derived",
         "//     Lua Leaf:GetHealth: why.", "// +0x4A0: Lua Leaf:IsAlive", "};", ""]
     assert "    CombatView* m_pCombat;                       // +0x48  MEASURED" in text
@@ -283,32 +282,33 @@ def test_the_fields_the_data_names_through_members():
 
 
 def test_a_setters_method_adds_its_proof_to_a_member():
-    """Quest's m_nNavMarkerTarget (+0x468) is named by SetNavMarkerTarget alone: its binding only
+    """Quest's m_pNavMarkerTarget (+0x468) is named by SetNavMarkerTarget alone: its binding only
     calls the method that stores its argument there, and the check counts what a binding's method
     reaches (facts.add_method_reach); WorldCameraController's +0x138 keeps IsEnabled's name, and
     SetEnabled's method, which stores there, adds its proof (roadmap 3.6: one subject)."""
     with open(os.path.join(ROOT, "data", "steam-1.21", "derived.md"), encoding="utf-8") as f:
         text = f.read()
-    assert "| Quest | 0x468 | m_nNavMarkerTarget | uint64 | lua:Quest.SetNavMarkerTarget |" in text
+    assert "| Quest | 0x468 | m_pNavMarkerTarget | ptr:BaseClass | lua:Quest.SetNavMarkerTarget |" in text
     assert "| WorldCameraController | 0x138 | m_bIsEnabled | uint8 | lua:WorldCameraController.IsEnabled, " \
            "lua:WorldCameraController.SetEnabled |" in text
 
 
 def test_the_headers_declare_the_views():
-    """CCharacter's m_pCombat points to its view, whose health lands at +0x42C; NPC declares the
-    pointer at +0x2CE8 no one has named, and its view, saying the view's accessors reach it (NPC's
-    constructor also fills it: fills.py would declare it, without that); QuestRelay's +0x140, which
-    only this rule declares, likewise."""
-    def read(name):
-        with open(os.path.join(ROOT, "include", "sow", "classes", f"{name}.hpp"), encoding="utf-8") as f:
+    """CCharacter's m_pCombat points to its view, whose health lands at +0x42C, and which 18 other members share
+    (roadmap 3.14); NPC declares the pointer at +0x2CE8 no one has named, and its view, saying the view's accessors
+    reach it (NPC's constructor also fills it: fills.py would declare it, without that); QuestRelay's +0x140, which
+    only this rule declares, leads to a Quest."""
+    def read(name, folder="classes"):
+        with open(os.path.join(ROOT, "include", "sow", folder, f"{name}.hpp"), encoding="utf-8") as f:
             return f.read()
-    character, npc, relay = read("CCharacter"), read("NPC"), read("QuestRelay")
-    assert "    CombatView* m_pCombat;                       // +0x26A8  MEASURED" in character
-    assert 'static_assert(offsetof(CCharacter::CombatView, m_fHealth) == 0x42C, ' \
-           '"CCharacter::CombatView::m_fHealth");' in character
+    character, npc, relay, combat = read("CCharacter"), read("NPC"), read("QuestRelay"), read("CCharacterCombatView", "views")
+    assert "    using CombatView = CCharacterCombatView;\n" in character and '#include "sow/views/CCharacterCombatView.hpp"\n' in character
+    assert "    CCharacterCombatView* m_pCombat;             // +0x26A8  MEASURED" in character
+    assert 'static_assert(offsetof(CCharacterCombatView, m_fHealth) == 0x42C, "CCharacterCombatView::m_fHealth");' in combat
+    assert "// What 19 members point to (roadmap 3.14):\n" in combat and "SpiderObject::m_pUnk08E0" in combat
     assert "    Unk2CE8View* m_pUnk2CE8;                     // +0x2CE8  derived" in npc
     assert ": a pointer they read and reach the fields of its view through." in \
         npc[npc.index("Unk2CE8View* m_pUnk2CE8;"):].split("\n", 2)[1]
-    assert "    Unk0140View* m_pUnk0140;                     // +0x140  derived" in relay
+    assert "    Quest* m_pUnk0140;                           // +0x140  derived" in relay
     assert 'static_assert(offsetof(NPC::Unk2CE8View, m_bPathfindingVIP) == 0xFF0, ' \
            '"NPC::Unk2CE8View::m_bPathfindingVIP");' in npc

@@ -85,14 +85,15 @@ def of_object(v: Optional[Tuple]) -> bool:
 class Walk:
     """One function's own part. uses: {(root, path, guards): {(use, width): address}}, the path empty for a use
     of the parameter's own value; calls: {(function, the value in each parameter register, guards)}; checks: the
-    objects whose class it asks, {(root, path, moved)}; returns: [(rax, guards)] at each ret; `cut`: longer than
-    BUDGET."""
-    __slots__ = ("uses", "calls", "checks", "returns", "cut")
+    objects whose class it asks, {(root, path, moved): the ClassDef records it asks for}; images: {(root, path, guards): the addresses in the image
+    stored there}, a class's table among them; returns: [(rax, guards)] at each ret; `cut`: longer than BUDGET."""
+    __slots__ = ("uses", "calls", "checks", "images", "returns", "cut")
 
     def __init__(self):
         self.uses: Dict[Tuple, Dict[Tuple[str, int], int]] = {}
         self.calls: Dict[Tuple, int] = {}
-        self.checks: Set[Tuple] = set()
+        self.checks: Dict[Tuple, Set[int]] = {}
+        self.images: Dict[Tuple, Set[int]] = {}
         self.returns: List[Tuple] = []
         self.cut = False
 
@@ -100,6 +101,12 @@ class Walk:
         """A use of the value v itself, at its place."""
         have = self.uses.setdefault((v[0], v[1], about(guards | v[4], v[0], v[1][:-1])), {})
         have[(kind, width)] = min(at, have.get((kind, width), at))
+
+    def asks(self, guards: Iterable[Tuple]):
+        """The objects guards ask for their class."""
+        for g in guards:
+            if g[0] == IS:
+                self.checks.setdefault(g[1], set()).add(g[2])
 
 
 def about(guards: Iterable[Tuple], root: int, path: Tuple) -> FrozenSet:
@@ -187,7 +194,7 @@ class ObjWalks:
     def helper(self, fn: int) -> Optional[Tuple]:
         """What a class check's helper returns: a value of its own parameters' that is nonzero under guards only
         ((TRUTH, guards) for its 1); None for any other function. One that calls anything is taken for none, which keeps
-        a walk from starting others: measured, no helper of either exe calls another."""
+        a walk from starting others: of what a cast built on a check returns (Steam 0x767160 on 0x76717C), nothing is known."""
         if fn not in self._helpers:
             self._helpers[fn] = None                    # one that calls itself is none
             if self.pe.is_exec(fn) and self._small(fn):
@@ -279,17 +286,20 @@ class ObjWalks:
         hold stays known. A loop's edge leads back to a block already read, and takes nothing away: what the
         first pass does is done. After the loop a register it changes holds what no one pass says, a constant bound
         deciding how many there are: the walk is made again without those until it finds no more. One that follows a link
-        from object to object may end at any of them, the first too, and stays."""
+        from object to object may end at any of them, the first too, and stays, unless the way out is one that constants
+        decide (`_counts`: three links on is no field of the first). PREMISE: a bound the walk does not know may be one."""
         prim = self.fg.primary(fn)
         nodes, order = self._graph(fn, prim)
         changed: Dict[int, Set] = {}                    # by a loop's first block, what it changes
+        links: Dict[int, Set] = {}                      # ... and what follows a link in it
         bodies: Dict[int, Set[int]] = {}
         while True:
-            out, more = self._pass(fn, prim, nodes, order, changed, bodies)
+            out, more = self._pass(fn, prim, nodes, order, changed, links, bodies)
             if not more:
                 return out
 
-    def _pass(self, fn: int, prim, nodes, order: List[int], changed: Dict[int, Set], bodies: Dict[int, Set[int]]) -> Tuple[Walk, bool]:
+    def _pass(self, fn: int, prim, nodes, order: List[int], changed: Dict[int, Set], links: Dict[int, Set],
+              bodies: Dict[int, Set[int]]) -> Tuple[Walk, bool]:
         """(one walk over fn's blocks, whether a loop was seen to change more than was known)."""
         out, more = Walk(), False
         out.cut = not nodes
@@ -318,8 +328,10 @@ class ObjWalks:
                 elif m == "ret":
                     out.returns.append((vals.get("rax"), guards))
                 elif not m.startswith("j"):
-                    flags = self._flags(insn, m, ops, vals, out)
+                    flags, counts = self._flags(insn, m, ops, vals, out), self._counts(insn, m, ops, vals)
                     self._step(insn, m, ops, vals)
+                    if counts:
+                        vals["counted"] = num(1)
                     if flags is not None:
                         vals["rflags"] = flags
             for s in succ:
@@ -331,15 +343,16 @@ class ObjWalks:
                     if s not in bodies or pos not in bodies[s]:
                         bodies.setdefault(s, {s}).update(self._body(nodes, s, pos))
                         more = True
-                    new = {k for k, v in states[s][0].items() if v[:4] != (y := brings.get(k, (None,)))[:4]
-                           and not (of_object(v) and of_object(y) and v[1] != y[1])} - changed.setdefault(s, set())
-                    if new:
-                        changed[s] |= new
-                        more = True
+                    for k, v in states[s][0].items():
+                        y = brings.get(k, (None,))
+                        if v[:4] != y[:4]:
+                            found = (links if of_object(v) and of_object(y) and v[1] != y[1] else changed).setdefault(s, set())
+                            more = more or k not in found
+                            found.add(k)
                     continue
                 for h, body in bodies.items():
                     if pos in body and s not in body:
-                        for k in changed.get(h, ()):
+                        for k in changed.get(h, set()) | (links.get(h, set()) if "counted" in vals else set()):
                             brings.pop(k, None)
                 have = states.get(s)
                 states[s] = (brings, known) if have is None else meet(*have, brings, known)
@@ -376,7 +389,7 @@ class ObjWalks:
         given = tuple(vals.get(r) if of_object(vals.get(r)) else None for r in PARAMS)
         if isinstance(h[0], tuple):
             held = carried(h[0][1], given)
-            rec.checks.update(g[1] for g in held if g[0] == IS)
+            rec.asks(held)
             return ((TRUTH, held), (), 0, 8, NONE) if held else None
         v = given[h[0]]
         return v[:2] + (v[2] + h[2], 8, v[4] | carried(h[4], given)) if v is not None and not h[1] else None
@@ -394,8 +407,7 @@ class ObjWalks:
                 for x, y in ((a, b), (b, a)):
                     if of_object(x) and not x[2] and x[3] == 8 and y[0] == IMAGE and y[2] in self.records:
                         guard = of_class(x[0], x[1], y[2])
-                        if guard[0] == IS:
-                            rec.checks.add(guard[1])
+                        rec.asks({guard})
                         return "rflags", frozenset({guard}), NONE
                     if of_object(x) and not x[2] and x[3] == 8 and y[0] == IMAGE and x[1]:
                         path, entry = (x[1][:-2], x[1][-1]) if len(x[1]) > 1 and x[1][-2] == 0 and self.pe.is_exec(y[2]) else (x[1][:-1], None)
@@ -414,6 +426,16 @@ class ObjWalks:
         if isinstance(a[0], tuple) and a[0][0] == TRUTH and by == 0:
             return "rflags", NONE, a[0][1]
         return None
+
+    def _counts(self, insn, m, ops, vals: Dict) -> bool:
+        """Whether the flags an instruction leaves are the same however the object is: of two constants, of two addresses
+        in one object, or of a local the walk keeps no number for."""
+        if m not in ("cmp", "test", "sub", "add", "dec", "inc", "and") or not ops:
+            return False
+        if any((slot := self._place(insn, op, vals)) is not None and not of_object(vals.get(slot)) for op in ops):
+            return True
+        a, b = (self._held(insn, op, vals) for op in (ops + ops[:1])[:2])
+        return a is not None and b is not None and a[:2] == b[:2] and (a[0] == NUM or m in ("cmp", "sub") and not isinstance(a[0], tuple))
 
     def _held(self, insn, op, vals: Dict) -> Optional[Tuple]:
         """The value of an operand a compare reads."""
@@ -478,9 +500,11 @@ class ObjWalks:
                 continue                                # either register may hold the address
             rec.use(v, guards, "pointer", 8, at)
             if len(v[1]) < DEEP:
-                rec.use(step(v, op.mem.disp, 0), guards,
-                        "array" if op.mem.index or row else self._memory_use(insn, m, ops, i, after, vals),
-                        8 if m in DOUBLE else op.size, at)
+                place = step(v, op.mem.disp, 0)
+                use = "array" if op.mem.index or row else self._memory_use(insn, m, ops, i, after, vals)
+                rec.use(place, guards, use, 8 if m in DOUBLE else op.size, at)
+                if use == "address" and (what := vals[self._reg(insn, ops[1].reg)])[0] == IMAGE:
+                    rec.images.setdefault((v[0], place[1], about(guards | v[4], v[0], v[1])), set()).add(what[2])
         held: Dict[Tuple, Tuple[Set[str], int]] = {}
         for op in ops:
             for r, inside in ([(op.reg, False)] if op.type == X86_OP_REG else
@@ -642,7 +666,10 @@ class ObjWalks:
         except Exception:  # noqa: BLE001
             written = ()
         for r in written:
-            vals.pop(self._reg(insn, r), None)
+            name = self._reg(insn, r)
+            vals.pop(name, None)
+            if name == "rflags":
+                vals.pop("counted", None)
         if new is not None:
             vals[dst] = new
 
@@ -773,6 +800,24 @@ def in_doubt(p: Tuple, compared: Iterable[Tuple]) -> bool:
     return any(t[:-1] == p[:-1] and 0 < abs(t[-1] - p[-1]) <= NEAR for t in compared)
 
 
+class Reached:
+    """What a function and all it calls do with one object, by the class it has there: places {(class, path):
+    {(use, width): (function, address)}}; past {(function, class): the offsets outside the class's object the function
+    reaches, or below the address inside it that it is handed}; asked {(class, path): the ClassDef records the object
+    behind the pointer there is asked for}; handed {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it
+    came; images {(class, path): the addresses in the image stored there}; whole {(function, parameter, class): the last
+    offset of it the function itself uses}, for each parameter given the object itself."""
+    __slots__ = ("places", "past", "asked", "handed", "images", "whole")
+
+    def __init__(self):
+        self.places: Dict[Tuple, Dict] = {}
+        self.past: Dict[Tuple, List[int]] = {}
+        self.asked: Dict[Tuple, Set[int]] = {}
+        self.handed: Dict[Tuple, Set[Tuple[int, int]]] = {}
+        self.images: Dict[Tuple, Set[int]] = {}
+        self.whole: Dict[Tuple, int] = {}
+
+
 class Reach:
     """Every place of an object that a function and all it calls reach. `narrow(cls, guards)`: the class an object
     of class cls or one below it has where the guards on it hold, None where none can (objclass.py)."""
@@ -797,13 +842,9 @@ class Reach:
         cls = self.narrow(cls, mine) if mine else cls
         return cls is not None, cls
 
-    def read(self, fn: int, cls, size) -> Tuple[Dict[Tuple, Dict], Dict[Tuple, List[int]], Set[Tuple]]:
-        """({(class, path): {(use, width): (function, address)}}, {(function, class): the offsets outside
-        the class's object it reaches, or below the address inside it that it is handed}, {(class, path)} of pointers whose object is asked for its class) for an object of the
-        class cls fn runs on (size(class): its exact size)."""
-        out: Dict[Tuple, Dict] = {}
-        past: Dict[Tuple, List[int]] = {}
-        asked: Set[Tuple] = set()
+    def read(self, fn: int, cls, size) -> Reached:
+        """What fn does with an object of the class cls it runs on (size(class): its exact size)."""
+        out = Reached()
         first = (fn, (((), 0, 8), None, None, None), cls, NONE)
         seen, layer = {first}, [first]
         for n in range(self.depth):
@@ -813,9 +854,12 @@ class Reach:
                 if not self.walks.pe.is_exec(f):
                     continue
                 w = self.walks.walk(f)
-                rows = []
+                low = {root: place[0] for root, place, _g in w.uses if place and place[0] < 0 and b[root] is not None}
+                below = {(top, off) for root, off in low.items() if not b[root][0]}
+                there = tuple(None if i in low and v[0] else v for i, v in enumerate(b))    # a block's header, not the object's
+                rows, whole = [], {}
                 for (root, place, guards), uses in w.uses.items():
-                    p = placed(root, place, b)
+                    p = placed(root, place, there if place else b)
                     if p == () and not place and b[root][0] and ("pointer", 8) in uses:
                         p, uses = b[root][0], {("pointer", 8): uses["pointer", 8]}      # an address the field's leads to
                     if p:
@@ -823,20 +867,23 @@ class Reach:
                         if runs:
                             doubt = "?" if in_doubt(p, under | tested(guards, b)) else ""
                             rows.append((p, mine, None if place else b[root][2], uses, doubt))
-                for root, path, moved in w.checks:
-                    p = placed(root, path, b) if not moved else None
+                            if place and mine == top and b[root] == ((), 0, 8) and p[0] >= 0:
+                                whole[root] = max(p[0], whole.get(root, 0))
+                for (root, path, moved), records in w.checks.items():
+                    p = placed(root, path, there) if not moved else None
                     if p and 0 <= p[0] < size(top):
-                        asked.add((top, p))
-                below = {(top, place[0]) for root, place, _g in w.uses if place and place[0] < 0 and f != fn
-                         and b[root] is not None and not b[root][0]}        # a block's header, not the object's
+                        out.asked.setdefault((top, p), set()).update(records)
                 over = below | {(mine, p[0]) for p, mine, _w, uses, _d in rows if len(p) == 1
                                 and (p[0] < 0 or p[0] + min(n for _u, n in uses) > size(mine))}
                 for mine, off in sorted(over):
-                    have = past.setdefault((f, mine), [])
+                    have = out.past.setdefault((f, mine), [])
                     if off not in have:
                         have.append(off)
                 if any(mine == top for mine, _off in over) and f != fn:
                     continue                            # called on an object cast down in a way not read
+                for root, last in whole.items():
+                    if last < size(top):
+                        out.whole[f, root, top] = max(last, out.whole.get((f, root, top), 0))
                 for p, mine, width, uses, doubt in rows:
                     if (mine, p[0]) in over:
                         continue
@@ -846,17 +893,25 @@ class Reach:
                             use = "address" if v is not None and not v[0] else "store"
                         if width is not None and n != width:
                             continue                    # read wider or narrower than what was handed on
-                        have = out.setdefault((mine, p), {})
+                        have = out.places.setdefault((mine, p), {})
                         have[(use + doubt, n)] = min((f, at), have.get((use + doubt, n), (f, at)))
+                for (root, place, guards), addresses in w.images.items():
+                    p = placed(root, place, there)
+                    runs, mine = self._class_under(top, guards, b) if p else (False, None)
+                    if runs and (mine, p[0]) not in over:
+                        out.images.setdefault((mine, p), set()).update(addresses)
                 for t, given, guards in w.calls:
                     runs, mine = self._class_under(top, guards, b)
                     if not runs:
                         continue
                     if t == f:                          # an address it moved is the next one of a row
                         given = tuple(g if g is None or g[1] or not g[2] else None for g in given)
-                    k = (t, tuple(bound(g, b) for g in given), mine, under | tested(guards, b))
+                    k = (t, tuple(bound(g, there) for g in given), mine, under | tested(guards, b))
+                    for i, v in enumerate(k[1]):
+                        if v is not None and v[0] and not v[1] and v[2] == 8:
+                            out.handed.setdefault((mine, v[0]), set()).add((t, i))
                     if any(k[1]) and k not in seen:
                         seen.add(k)
                         nxt.append(k)
             layer = nxt
-        return out, past, asked
+        return out

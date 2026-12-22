@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
@@ -28,8 +29,8 @@ public:
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x159021, GOG 0x18e45d
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of WeatherFXController store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    AnimatedCameraRigUnk0358View* m_pUnk0138;    // +0x138  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
     void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x1c2a81a, GOG 0x1c4584a
     void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x18d91a, GOG 0x1f9fae
     uint64 m_Unk0158;                            // +0x158  kind not proven: compared with zero, Steam 0x1c2be76, GOG 0x1c46ea6

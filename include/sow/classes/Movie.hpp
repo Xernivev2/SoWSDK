@@ -43,7 +43,15 @@ public:
         return reinterpret_cast<void (*)(Movie*)>(at)(this);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    struct Unk0120View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x120 r:i64: Lua Movie:Cache, Movie:Play
     uint8 m_Unk0128;                             // +0x128  kind not proven: compared, Steam 0x1a13593, GOG 0x1a352d3
     // +0x128 w:i8: Lua Movie:Play
@@ -52,5 +60,10 @@ public:
 static_assert(sizeof(Movie) == 0x130, "Movie size");
 static_assert(offsetof(Movie, m_pUnk0120) == 0x120, "Movie::m_pUnk0120");
 static_assert(offsetof(Movie, m_Unk0128) == 0x128, "Movie::m_Unk0128");
+static_assert(offsetof(Movie::Unk0120View, m_nUnk0000) == 0x0, "Movie::Unk0120View::m_nUnk0000");
+static_assert(offsetof(Movie::Unk0120View, m_pUnk0008) == 0x8, "Movie::Unk0120View::m_pUnk0008");
+static_assert(offsetof(Movie::Unk0120View, m_pUnk0010) == 0x10, "Movie::Unk0120View::m_pUnk0010");
+static_assert(offsetof(Movie::Unk0120View, m_pUnk0018) == 0x18, "Movie::Unk0120View::m_pUnk0018");
+static_assert(offsetof(Movie::Unk0120View, m_Unk0020) == 0x20, "Movie::Unk0120View::m_Unk0020");
 
 }  // namespace sow

@@ -26,10 +26,18 @@ public:
     SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
 
-    void* m_pSpawnSocialExcludeTypes;            // +0x1C0  derived
+    struct SpawnSocialExcludeTypesView : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        // +0x10: 8 bytes moved at once, one field or several: read, Steam 0x2775e0, GOG 0x2b1620
+    };
+    SpawnSocialExcludeTypesView* m_pSpawnSocialExcludeTypes; // +0x1C0  derived
     //     Property SpawnSocialExcludeTypes: its class's reader 0x1ac14ac stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("SpawnSocialExcludeTypes"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
 };
 static_assert(sizeof(AISpawnerAmbientSocial) == 0x1C8, "AISpawnerAmbientSocial size");
 static_assert(offsetof(AISpawnerAmbientSocial, m_pSpawnSocialExcludeTypes) == 0x1C0, "AISpawnerAmbientSocial::m_pSpawnSocialExcludeTypes");
+static_assert(offsetof(AISpawnerAmbientSocial::SpawnSocialExcludeTypesView, m_nUnk0000) == 0x0, "AISpawnerAmbientSocial::SpawnSocialExcludeTypesView::m_nUnk0000");
+static_assert(offsetof(AISpawnerAmbientSocial::SpawnSocialExcludeTypesView, m_pUnk0008) == 0x8, "AISpawnerAmbientSocial::SpawnSocialExcludeTypesView::m_pUnk0008");
 
 }  // namespace sow

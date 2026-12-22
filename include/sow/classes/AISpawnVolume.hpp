@@ -64,7 +64,14 @@ public:
     uint32 m_Unk015C;                            // +0x15C  only moved: written, Steam 0x71ab3e, GOG 0x71e61a
     uint32 m_Unk0160;                            // +0x160  only moved: written, Steam 0x71ab4a, GOG 0x71e626
     uint8 _pad_0164[0x4];
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0168View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x30e6db, GOG 0x178c98
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
+    };
+    Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x71ac15, GOG 0x71e6f1
     // +0x170 w:f32: Lua AISpawnVolume:Reset
     float m_fUnk0174;                            // +0x174  a float instruction uses it, Steam 0x71ab0d, GOG 0x71e5e9
@@ -104,5 +111,9 @@ static_assert(offsetof(AISpawnVolume, m_nLayout) == 0x180, "AISpawnVolume::m_nLa
 static_assert(offsetof(AISpawnVolume, m_Unk0184) == 0x184, "AISpawnVolume::m_Unk0184");
 static_assert(offsetof(AISpawnVolume, m_Unk0188) == 0x188, "AISpawnVolume::m_Unk0188");
 static_assert(offsetof(AISpawnVolume, m_bIsEnabled) == 0x18C, "AISpawnVolume::m_bIsEnabled");
+static_assert(offsetof(AISpawnVolume::Unk0168View, m_nUnk0000) == 0x0, "AISpawnVolume::Unk0168View::m_nUnk0000");
+static_assert(offsetof(AISpawnVolume::Unk0168View, m_pUnk0008) == 0x8, "AISpawnVolume::Unk0168View::m_pUnk0008");
+static_assert(offsetof(AISpawnVolume::Unk0168View, m_pUnk0010) == 0x10, "AISpawnVolume::Unk0168View::m_pUnk0010");
+static_assert(offsetof(AISpawnVolume::Unk0168View, m_pUnk0018) == 0x18, "AISpawnVolume::Unk0168View::m_pUnk0018");
 
 }  // namespace sow

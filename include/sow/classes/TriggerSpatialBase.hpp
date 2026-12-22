@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/CCharacterUnk24D0View.hpp"
 
 namespace sow {
 
@@ -49,8 +50,8 @@ public:
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x3d9d38, GOG 0x4b7c74
     uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x3d9f39, GOG 0x4b7db5
     uint8 _pad_0134[0x4];
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint8 _pad_0140[0x8];
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x3f38af, GOG 0x37d397
+    uint64 m_Unk0140;                            // +0x140  kind not proven: used as an integer, Steam 0xefa80d, GOG 0xf0efdd
     void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1a52ad2, GOG 0x1a744b6
     uint32 m_nUnk0158;                           // +0x158  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
@@ -63,10 +64,10 @@ public:
     uint8 _pad_0175[0x3];
     void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
     //     The methods of TriggerSpatialBase store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x655b06, GOG 0x4b7a8a
+    CCharacterUnk24D0View* m_pUnk0180;           // +0x180  memory is reached through it, Steam 0x655b06, GOG 0x4b7a8a
     void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x655b11, GOG 0x4b7a95
     void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x655aae, GOG 0x4b7a32
-    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x274a5f, GOG 0x22066f
+    BaseClass* m_pUnk0198;                       // +0x198  memory is reached through it, Steam 0x274a5f, GOG 0x22066f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     float m_fTriggeringObjectX;                  // +0x1A0  derived
     //     Lua TriggerSpatialBase:GetTriggeringObjectX: this field is the method's only effect on self.
     float m_fTriggeringObjectY;                  // +0x1A4  derived
@@ -93,6 +94,7 @@ static_assert(offsetof(TriggerSpatialBase, m_pTable0120) == 0x120, "TriggerSpati
 static_assert(offsetof(TriggerSpatialBase, m_pUnk0128) == 0x128, "TriggerSpatialBase::m_pUnk0128");
 static_assert(offsetof(TriggerSpatialBase, m_nUnk0130) == 0x130, "TriggerSpatialBase::m_nUnk0130");
 static_assert(offsetof(TriggerSpatialBase, m_pUnk0138) == 0x138, "TriggerSpatialBase::m_pUnk0138");
+static_assert(offsetof(TriggerSpatialBase, m_Unk0140) == 0x140, "TriggerSpatialBase::m_Unk0140");
 static_assert(offsetof(TriggerSpatialBase, m_pUnk0148) == 0x148, "TriggerSpatialBase::m_pUnk0148");
 static_assert(offsetof(TriggerSpatialBase, m_pUnk0150) == 0x150, "TriggerSpatialBase::m_pUnk0150");
 static_assert(offsetof(TriggerSpatialBase, m_nUnk0158) == 0x158, "TriggerSpatialBase::m_nUnk0158");

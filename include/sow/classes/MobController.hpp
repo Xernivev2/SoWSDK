@@ -91,7 +91,28 @@ public:
     uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x180ab4d, GOG 0x1833441
     uint8 m_bUnk0134;                            // +0x134  set to 1, Steam 0x180abcd, GOG 0x18334c1
     uint8 _pad_0135[0x3];
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x110661, GOG 0x16ee80
+    struct Unk0138View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x180b5ee, GOG 0x1833d16
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x180b5f8, GOG 0x1833d20
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x180b603, GOG 0x1833d2b
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x3ae158, GOG 0x3dd108
+        float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x3ae15c, GOG 0x3dd10c
+        float m_fUnk002C;                        // +0x2C  a float instruction uses it, Steam 0x3ae168, GOG 0x3dd118
+        float m_fUnk0030;                        // +0x30  a float instruction uses it, Steam 0x3ae175, GOG 0x3dd125
+        uint8 _pad_0034[0x14];
+        float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x180e3bd, GOG 0x1836ae5
+        uint8 _pad_004C[0x4];
+        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x1be295, GOG 0x16ee8d
+        void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x2544d6, GOG 0x110416
+        void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+        uint8 _pad_0070[0x8];
+        void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x180df3a, GOG 0x1836662
+        uint32 m_nUnk0080;                       // +0x80  used as an unsigned number, Steam 0x180e065, GOG 0x183678d
+        uint32 m_Unk0084;                        // +0x84  only moved: read, Steam 0x180df57, GOG 0x183667f
+    };
+    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x110661, GOG 0x16ee80
     uint32 m_nUnk0140;                           // +0x140  used as an unsigned number, Steam 0x180dc28, GOG 0x1836350
     uint8 _pad_0144[0x4];
     uint64 m_nLocator;                           // +0x148  derived
@@ -111,5 +132,20 @@ static_assert(offsetof(MobController, m_pUnk0138) == 0x138, "MobController::m_pU
 static_assert(offsetof(MobController, m_nUnk0140) == 0x140, "MobController::m_nUnk0140");
 static_assert(offsetof(MobController, m_nLocator) == 0x148, "MobController::m_nLocator");
 static_assert(offsetof(MobController, m_bUnk0150) == 0x150, "MobController::m_bUnk0150");
+static_assert(offsetof(MobController::Unk0138View, m_pUnk0000) == 0x0, "MobController::Unk0138View::m_pUnk0000");
+static_assert(offsetof(MobController::Unk0138View, m_pUnk0008) == 0x8, "MobController::Unk0138View::m_pUnk0008");
+static_assert(offsetof(MobController::Unk0138View, m_pUnk0010) == 0x10, "MobController::Unk0138View::m_pUnk0010");
+static_assert(offsetof(MobController::Unk0138View, m_pUnk0020) == 0x20, "MobController::Unk0138View::m_pUnk0020");
+static_assert(offsetof(MobController::Unk0138View, m_fUnk0028) == 0x28, "MobController::Unk0138View::m_fUnk0028");
+static_assert(offsetof(MobController::Unk0138View, m_fUnk002C) == 0x2C, "MobController::Unk0138View::m_fUnk002C");
+static_assert(offsetof(MobController::Unk0138View, m_fUnk0030) == 0x30, "MobController::Unk0138View::m_fUnk0030");
+static_assert(offsetof(MobController::Unk0138View, m_fUnk0048) == 0x48, "MobController::Unk0138View::m_fUnk0048");
+static_assert(offsetof(MobController::Unk0138View, m_pUnk0050) == 0x50, "MobController::Unk0138View::m_pUnk0050");
+static_assert(offsetof(MobController::Unk0138View, m_pUnk0058) == 0x58, "MobController::Unk0138View::m_pUnk0058");
+static_assert(offsetof(MobController::Unk0138View, m_pUnk0060) == 0x60, "MobController::Unk0138View::m_pUnk0060");
+static_assert(offsetof(MobController::Unk0138View, m_pUnk0068) == 0x68, "MobController::Unk0138View::m_pUnk0068");
+static_assert(offsetof(MobController::Unk0138View, m_pUnk0078) == 0x78, "MobController::Unk0138View::m_pUnk0078");
+static_assert(offsetof(MobController::Unk0138View, m_nUnk0080) == 0x80, "MobController::Unk0138View::m_nUnk0080");
+static_assert(offsetof(MobController::Unk0138View, m_Unk0084) == 0x84, "MobController::Unk0138View::m_Unk0084");
 
 }  // namespace sow

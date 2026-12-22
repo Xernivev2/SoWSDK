@@ -34,7 +34,14 @@ public:
     uint8 m_Unk022C;                             // +0x22C  kind not proven: compared with zero, Steam 0x423e73, GOG 0x4373a3
     uint8 m_Unk022D;                             // +0x22D  kind not proven: compared with zero, Steam 0x423e9a, GOG 0x4373ca
     uint8 _pad_022E[0x102];
-    void* m_pUnk0330;                            // +0x330  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0330View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+    };
+    Unk0330View* m_pUnk0330;                     // +0x330  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_nCanvasSettingsOverride;            // +0x338  derived
     //     Lua MapCanvas:SetCanvasSettingsOverride: this field is the method's only effect on self.
     uint8 _pad_0340[0x1];
@@ -54,5 +61,9 @@ static_assert(offsetof(MapCanvas, m_pUnk0330) == 0x330, "MapCanvas::m_pUnk0330")
 static_assert(offsetof(MapCanvas, m_nCanvasSettingsOverride) == 0x338, "MapCanvas::m_nCanvasSettingsOverride");
 static_assert(offsetof(MapCanvas, m_bInitiallyVisible) == 0x341, "MapCanvas::m_bInitiallyVisible");
 static_assert(offsetof(MapCanvas, m_Unk0342) == 0x342, "MapCanvas::m_Unk0342");
+static_assert(offsetof(MapCanvas::Unk0330View, m_nUnk0000) == 0x0, "MapCanvas::Unk0330View::m_nUnk0000");
+static_assert(offsetof(MapCanvas::Unk0330View, m_pUnk0008) == 0x8, "MapCanvas::Unk0330View::m_pUnk0008");
+static_assert(offsetof(MapCanvas::Unk0330View, m_pUnk0010) == 0x10, "MapCanvas::Unk0330View::m_pUnk0010");
+static_assert(offsetof(MapCanvas::Unk0330View, m_pUnk0018) == 0x18, "MapCanvas::Unk0330View::m_pUnk0018");
 
 }  // namespace sow

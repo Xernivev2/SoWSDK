@@ -24,18 +24,19 @@ public:
     SOW_UNNAMED_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    uint8 m_Unk0140;                             // +0x140  only moved: set to 0, Steam 0x1d76ba6, GOG 0x1d90726
+    uint8 m_bUnk0140;                            // +0x140  set to 1, Steam 0x1d77187, GOG 0x1d90d07
     uint8 _pad_0141[0x7];
     void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk0150;                            // +0x150  kind not proven: compared, Steam 0x1d76ee4, GOG 0x1d90a64
-    uint8 _pad_0158[0x4];
-    uint8 m_Unk015C;                             // +0x15C  kind not proven: compared with zero, Steam 0x19d12b0, GOG 0x19f4a78
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1133090, GOG 0x11699cc
+    uint32 m_nUnk0158;                           // +0x158  used as an unsigned number, Steam 0x73bc1c, GOG 0x7387f0
+    uint8 m_bUnk015C;                            // +0x15C  set to 1, Steam 0x73bca2, GOG 0x738876
     uint8 _pad_015D[0x3];
 };
 static_assert(sizeof(CinematicFireStream) == 0x160, "CinematicFireStream size");
-static_assert(offsetof(CinematicFireStream, m_Unk0140) == 0x140, "CinematicFireStream::m_Unk0140");
+static_assert(offsetof(CinematicFireStream, m_bUnk0140) == 0x140, "CinematicFireStream::m_bUnk0140");
 static_assert(offsetof(CinematicFireStream, m_pUnk0148) == 0x148, "CinematicFireStream::m_pUnk0148");
-static_assert(offsetof(CinematicFireStream, m_Unk0150) == 0x150, "CinematicFireStream::m_Unk0150");
-static_assert(offsetof(CinematicFireStream, m_Unk015C) == 0x15C, "CinematicFireStream::m_Unk015C");
+static_assert(offsetof(CinematicFireStream, m_pUnk0150) == 0x150, "CinematicFireStream::m_pUnk0150");
+static_assert(offsetof(CinematicFireStream, m_nUnk0158) == 0x158, "CinematicFireStream::m_nUnk0158");
+static_assert(offsetof(CinematicFireStream, m_bUnk015C) == 0x15C, "CinematicFireStream::m_bUnk015C");
 
 }  // namespace sow

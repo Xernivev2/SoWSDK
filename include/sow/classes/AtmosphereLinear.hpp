@@ -4,6 +4,8 @@
 #pragma once
 
 #include "sow/classes/AtmosphereController.hpp"
+#include "sow/views/AtmosphereLinearUnk0148View.hpp"
+#include "sow/views/AtmosphereLinearUnk0160View.hpp"
 
 namespace sow {
 
@@ -35,20 +37,28 @@ public:
     SOW_UNNAMED_SLOT virtual float Unk_02B();  // slot 0x2B, 1 implementation; returns float: an implementation returns a float in xmm0
     SOW_UNNAMED_RESULT virtual void Unk_02C();  // slot 0x2C, 1 implementation
 
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x176968a, GOG 0x1794972
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x5c3d40, GOG 0x5932f0
+    struct Unk0130View : ObjectView {
+        uint8 _pad_0000[0x96090];
+        void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x176968a, GOG 0x1794972
+    struct Unk0138View : ObjectView {
+        uint8 _pad_0000[0x30];
+        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x1c2fa1d, GOG 0x1c4aa4d
+    };
+    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x5c3d40, GOG 0x5932f0
     void* m_pTable0140;                          // +0x140  derived  the table of an object built in place here
     //     The methods of AtmosphereLinear store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here.
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x7aca5f, GOG 0x7a743f
+    AtmosphereLinearUnk0148View* m_pUnk0148;     // +0x148  memory is reached through it, Steam 0x7aca5f, GOG 0x7a743f
     void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x7aca6a, GOG 0x7a744a
     void* m_pUnk0158;                            // +0x158  an address is stored in it, Steam 0x6f9ab30, GOG 0x1c4a750
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x1c2f69a, GOG 0x1c4a6ca
+    AtmosphereLinearUnk0160View* m_pUnk0160;     // +0x160  memory is reached through it, Steam 0x1c2f69a, GOG 0x1c4a6ca
     void* m_pTable0168;                          // +0x168  derived  the table of an object built in place here
     //     The methods of AtmosphereLinear store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here.
-    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x7aca5f, GOG 0x7a743f
+    AtmosphereLinearUnk0148View* m_pUnk0170;     // +0x170  memory is reached through it, Steam 0x7aca5f, GOG 0x7a743f
     void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x7aca6a, GOG 0x7a744a
     void* m_pUnk0180;                            // +0x180  an address is stored in it, Steam 0x6f9ab43, GOG 0x1c4a763
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x1c2f6b2, GOG 0x1c4a6e2
+    AtmosphereLinearUnk0160View* m_pUnk0188;     // +0x188  memory is reached through it, Steam 0x1c2f6b2, GOG 0x1c4a6e2
     // +0x190  8 bytes moved at once, one field or several: read, Steam 0x7f8ab0, GOG 0x7f4830
     uint8 _pad_0190[0x8];
 };
@@ -65,5 +75,7 @@ static_assert(offsetof(AtmosphereLinear, m_pUnk0170) == 0x170, "AtmosphereLinear
 static_assert(offsetof(AtmosphereLinear, m_pUnk0178) == 0x178, "AtmosphereLinear::m_pUnk0178");
 static_assert(offsetof(AtmosphereLinear, m_pUnk0180) == 0x180, "AtmosphereLinear::m_pUnk0180");
 static_assert(offsetof(AtmosphereLinear, m_pUnk0188) == 0x188, "AtmosphereLinear::m_pUnk0188");
+static_assert(offsetof(AtmosphereLinear::Unk0130View, m_pUnk96090) == 0x96090, "AtmosphereLinear::Unk0130View::m_pUnk96090");
+static_assert(offsetof(AtmosphereLinear::Unk0138View, m_pUnk0030) == 0x30, "AtmosphereLinear::Unk0138View::m_pUnk0030");
 
 }  // namespace sow

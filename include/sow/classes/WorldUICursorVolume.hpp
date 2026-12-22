@@ -21,11 +21,16 @@ public:
     // overrides: WorldUICursorVolume's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x96090];
+        void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
     uint64 m_Unk0128;                            // +0x128  kind not proven: compared with zero, Steam 0x2b8d64, GOG 0x1bf884
 };
 static_assert(sizeof(WorldUICursorVolume) == 0x130, "WorldUICursorVolume size");
 static_assert(offsetof(WorldUICursorVolume, m_pUnk0120) == 0x120, "WorldUICursorVolume::m_pUnk0120");
 static_assert(offsetof(WorldUICursorVolume, m_Unk0128) == 0x128, "WorldUICursorVolume::m_Unk0128");
+static_assert(offsetof(WorldUICursorVolume::Unk0120View, m_pUnk96090) == 0x96090, "WorldUICursorVolume::Unk0120View::m_pUnk96090");
 
 }  // namespace sow

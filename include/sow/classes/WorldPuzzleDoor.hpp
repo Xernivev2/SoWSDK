@@ -5,8 +5,13 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
+#include "sow/views/AvianObjectUnk04B8View.hpp"
+#include "sow/views/CCharacterCombatView.hpp"
 
 namespace sow {
+
+class BaseClass;
 
 // WorldPuzzleDoor
 //   size 0x1C0 (448 bytes), concrete, ClassDef flags 0x0
@@ -46,34 +51,50 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of WorldPuzzleDoor store 0x1f78a88 (second, 43 slots) here.
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1860eec, GOG 0x1888b48
+    struct Unk0128View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1861721, GOG 0x188937d
+    };
+    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1860eec, GOG 0x1888b48
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1860ef7, GOG 0x1888b53
     void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1860e18, GOG 0x1888a74
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x182bc24, GOG 0x1854408
+    struct Unk0140View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x182bc24, GOG 0x1854408
+    };
+    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x182bc24, GOG 0x1854408
     void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x1860e87, GOG 0x1888ae3
-    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x18618c5, GOG 0x1889521
+    WorldPuzzleDoor* m_pUnk0150;                 // +0x150  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a WorldPuzzleDoor: its method is called on it, Steam 0x1861160, GOG 0x1888dbc
     // +0x150 w:i64: Lua WorldPuzzleDoor:StartPuzzle
     uint64 m_Unk0158;                            // +0x158  kind not proven: compared with zero, Steam 0x186188d, GOG 0x18894e9
     // +0x158 r:i64/w:i64: Lua WorldPuzzleDoor:StartPuzzle
     void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x18d325, GOG 0x1f98d9
+    AvianObjectUnk04B8View* m_pUnk0168;          // +0x168  memory is reached through it, Steam 0x18d325, GOG 0x1f98d9
     void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x18d330, GOG 0x1f98e4
     void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x2e2126, GOG 0x32d0ca
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x1093a6, GOG 0x18937b
+    CCharacterCombatView* m_pUnk0180;            // +0x180  memory is reached through it, Steam 0x1093a6, GOG 0x18937b
     uint8 m_Unk0188;                             // +0x188  kind not proven: compared with zero, Steam 0x1861236, GOG 0x1888e92
     // +0x188 r:i8: Lua WorldPuzzleDoor:EndPuzzle
     uint8 m_bHidden;                             // +0x189  derived
     //     Lua GameBase:SetHidden: calls slot 0x20 and does nothing else; its implementation 0x6b247a0 stores its argument in this field.
-    uint8 m_Unk018A;                             // +0x18A  kind not proven: compared with zero, Steam 0x186117a, GOG 0x1888dd6
+    uint8 m_bUnk018A;                            // +0x18A  set to 1, Steam 0x18617b7, GOG 0x1889413
     // +0x18A r:i8/w:i8: Lua WorldPuzzleDoor:EndPuzzle
     uint8 _pad_018B[0x5];
-    void* m_pConfig;                             // +0x190  derived
+    struct ConfigView : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x6];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    ConfigView* m_pConfig;                       // +0x190  derived
     //     Property Config: its class's reader 0x1861694 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Config"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x10d756.
-    void* m_pUnk0198;                            // +0x198  an address is stored in it, Steam 0x191577, GOG 0x174abf
-    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
-    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk0198;                            // +0x198  an address is stored in it, Steam 0x10ce9c, GOG 0x174abf
+    AnimatedCameraRigUnk0358View* m_pUnk01A0;    // +0x1A0  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
     void* m_pUnk01B0;                            // +0x1B0  an address is stored in it, Steam 0x1c3412, GOG 0x174ab6
-    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+    BaseClass* m_pUnk01B8;                       // +0x1B8  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x1B8 r:i64: Lua WorldPuzzleDoor:EndPuzzle, WorldPuzzleDoor:StartPuzzle
 };
 static_assert(sizeof(WorldPuzzleDoor) == 0x1C0, "WorldPuzzleDoor size");
@@ -92,12 +113,19 @@ static_assert(offsetof(WorldPuzzleDoor, m_pUnk0178) == 0x178, "WorldPuzzleDoor::
 static_assert(offsetof(WorldPuzzleDoor, m_pUnk0180) == 0x180, "WorldPuzzleDoor::m_pUnk0180");
 static_assert(offsetof(WorldPuzzleDoor, m_Unk0188) == 0x188, "WorldPuzzleDoor::m_Unk0188");
 static_assert(offsetof(WorldPuzzleDoor, m_bHidden) == 0x189, "WorldPuzzleDoor::m_bHidden");
-static_assert(offsetof(WorldPuzzleDoor, m_Unk018A) == 0x18A, "WorldPuzzleDoor::m_Unk018A");
+static_assert(offsetof(WorldPuzzleDoor, m_bUnk018A) == 0x18A, "WorldPuzzleDoor::m_bUnk018A");
 static_assert(offsetof(WorldPuzzleDoor, m_pConfig) == 0x190, "WorldPuzzleDoor::m_pConfig");
 static_assert(offsetof(WorldPuzzleDoor, m_pUnk0198) == 0x198, "WorldPuzzleDoor::m_pUnk0198");
 static_assert(offsetof(WorldPuzzleDoor, m_pUnk01A0) == 0x1A0, "WorldPuzzleDoor::m_pUnk01A0");
 static_assert(offsetof(WorldPuzzleDoor, m_pUnk01A8) == 0x1A8, "WorldPuzzleDoor::m_pUnk01A8");
 static_assert(offsetof(WorldPuzzleDoor, m_pUnk01B0) == 0x1B0, "WorldPuzzleDoor::m_pUnk01B0");
 static_assert(offsetof(WorldPuzzleDoor, m_pUnk01B8) == 0x1B8, "WorldPuzzleDoor::m_pUnk01B8");
+static_assert(offsetof(WorldPuzzleDoor::Unk0128View, m_pUnk0008) == 0x8, "WorldPuzzleDoor::Unk0128View::m_pUnk0008");
+static_assert(offsetof(WorldPuzzleDoor::Unk0140View, m_pUnk0008) == 0x8, "WorldPuzzleDoor::Unk0140View::m_pUnk0008");
+static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_nUnk0000) == 0x0, "WorldPuzzleDoor::ConfigView::m_nUnk0000");
+static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_nUnk0001) == 0x1, "WorldPuzzleDoor::ConfigView::m_nUnk0001");
+static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_pUnk0008) == 0x8, "WorldPuzzleDoor::ConfigView::m_pUnk0008");
+static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_pUnk0010) == 0x10, "WorldPuzzleDoor::ConfigView::m_pUnk0010");
+static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_pUnk0018) == 0x18, "WorldPuzzleDoor::ConfigView::m_pUnk0018");
 
 }  // namespace sow

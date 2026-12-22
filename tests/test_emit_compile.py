@@ -12,6 +12,7 @@ import struct
 
 import pytest
 
+from sdkgen import cppcheck
 from sdkgen.cppcheck import check_umbrella, compile_asm, compile_check, find_vcvars
 from sdkgen.emit_cpp import emit
 from sdkgen.facts import Layout, check
@@ -55,8 +56,8 @@ def test_control_shifted_member_fails(have_headers, tmp_path):
     """8 bytes of padding put in before m_pCombat move it off +0x26A8."""
     inc = str(tmp_path / "include")
     shutil.copytree(INCLUDE, inc)
-    _edit(os.path.join(inc, "sow", "classes", "CCharacter.hpp"), r"    // What m_pCombat points to",
-          "    uint8 _pad_test[8];\n    // What m_pCombat points to")
+    _edit(os.path.join(inc, "sow", "classes", "CCharacter.hpp"), r"    CCharacterCombatView\* m_pCombat;",
+          "    uint8 _pad_test[8];\n    CCharacterCombatView* m_pCombat;")
     ok, out = check_umbrella(inc)
     assert not ok and "CCharacter::m_pCombat" in out
 
@@ -76,21 +77,23 @@ def test_a_views_fields_land_where_the_engine_reads_them(have_headers):
 
 
 def test_control_a_shifted_view_field_fails(have_headers, tmp_path):
-    """Four more bytes of padding in m_pCombat's view move its fields off their offsets."""
+    """Four bytes put in before the health in m_pCombat's view move its fields off their offsets."""
     inc = str(tmp_path / "include")
     shutil.copytree(INCLUDE, inc)
-    _edit(os.path.join(inc, "sow", "classes", "CCharacter.hpp"), r"_pad_0000\[0x428\]", "_pad_0000[0x42C]")
+    _edit(os.path.join(inc, "sow", "views", "CCharacterCombatView.hpp"), r"    float m_fHealthMax;", "    float m_fTest;\n    float m_fHealthMax;")
     ok, out = check_umbrella(inc)
-    assert not ok and "CCharacter::CombatView::m_fHealthMax" in out
+    assert not ok and "CCharacterCombatView::m_fHealthMax" in out
 
 
-def test_a_view_cannot_be_made(have_headers):
-    """A view has no size: it cannot be made or copied, only used through the member (C2280)."""
-    for body in ("sow::CCharacter::CombatView v;", "void g(sow::CCharacter::CombatView* p) { auto v = *p; }"):
+def test_a_view_cannot_be_made(have_headers, monkeypatch):
+    """A view has no size: it cannot be made, by braces neither (C2512; in C++17, where a struct with a deleted constructor
+    is still an aggregate, too), nor copied, only used through the member (C2280)."""
+    monkeypatch.setattr(cppcheck, "FLAGS", [f.replace("c++20", "c++17") for f in cppcheck.FLAGS])
+    for body in ("sow::CCharacter::CombatView v;", "sow::CCharacter::CombatView v{};", "sow::NPC::Unk2CE8View v{};", "void g(sow::CCharacter::CombatView* p) { auto v = *p; }"):
         ok, out = compile_check(INCLUDE, '#include "sow/sow.hpp"\n'
                                          + (f"void f() {{ {body} }}\n" if "void g" not in body else body + "\n")
                                          + "int main() { return 0; }\n")
-        assert not ok and "C2280" in out, body
+        assert not ok and ("C2280" in out or "{}" in body and "C2512" in out), body
 
 
 def test_virtual_slot_lands_where_the_table_says(have_headers):

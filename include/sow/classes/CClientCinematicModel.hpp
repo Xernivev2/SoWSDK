@@ -5,6 +5,8 @@
 
 #include "sow/classes/CClientCinematicVisibleBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/CCharacterUnk22C8View.hpp"
+#include "sow/views/CCharacterUnk22E0View.hpp"
 
 namespace sow {
 
@@ -115,37 +117,195 @@ public:
         return reinterpret_cast<void (*)(CClientCinematicModel*)>(at)(this);
     }
 
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1d62add, GOG 0x1d7c65d
+    struct Unk0140View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1d678fc, GOG 0x1d8147c
+    };
+    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x1d62add, GOG 0x1d7c65d
     void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x1d62aef, GOG 0x1d7c66f
-    uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x300c0e, GOG 0x201d5e
-    uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x300c19, GOG 0x201d69
-    uint32 m_Unk0158;                            // +0x158  only moved: written, Steam 0x300c22, GOG 0x201d72
-    uint32 m_Unk015C;                            // +0x15C  only moved: written, Steam 0x300c29, GOG 0x201d79
-    uint8 _pad_0160[0xC];
+    float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x2577b2, GOG 0x1136f2
+    float m_fUnk0154;                            // +0x154  a float instruction uses it, Steam 0x2577b7, GOG 0x1136f7
+    float m_fUnk0158;                            // +0x158  a float instruction uses it, Steam 0x2577bd, GOG 0x1136fd
+    float m_fUnk015C;                            // +0x15C  a float instruction uses it, Steam 0x257693, GOG 0x1135d3
+    float m_fUnk0160;                            // +0x160  a float instruction uses it, Steam 0x2576a8, GOG 0x1135e8
+    float m_fUnk0164;                            // +0x164  a float instruction uses it, Steam 0x2576a2, GOG 0x1135e2
+    float m_fUnk0168;                            // +0x168  a float instruction uses it, Steam 0x257699, GOG 0x1135d9
     uint32 m_Unk016C;                            // +0x16C  kind not proven: compared, Steam 0x1d68547, GOG 0x1d820c7
-    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x18077a8, GOG 0x183009c
+    struct Unk0170View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1d6890e, GOG 0x1d8248e
+        uint8 _pad_0008[0x8];
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1d67e6a, GOG 0x1d819ea
+        uint8 _pad_0018[0x18];
+        uint8 m_bUnk0030;                        // +0x30  set to a test's result, Steam 0x1d68448, GOG 0x1d81fc8
+        uint8 _pad_0031[0x3];
+        float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x18077b3, GOG 0x18300a7
+        float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x18077ae, GOG 0x18300a2
+    };
+    Unk0170View* m_pUnk0170;                     // +0x170  memory is reached through it, Steam 0x18077a8, GOG 0x183009c
     uint8 _pad_0178[0xB0];
-    void* m_pUnk0228;                            // +0x228  memory is reached through it, Steam 0x1d6851f, GOG 0x1d8209f
+    struct Unk0228View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1d6890e, GOG 0x1d8248e
+        uint8 _pad_0008[0x8];
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1d67e84, GOG 0x1d81a04
+        uint8 _pad_0018[0x18];
+        uint8 m_bUnk0030;                        // +0x30  set to a test's result, Steam 0x1d6846e, GOG 0x1d81fee
+        uint8 _pad_0031[0x3];
+        float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x1d68464, GOG 0x1d81fe4
+        float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x1d68469, GOG 0x1d81fe9
+    };
+    Unk0228View* m_pUnk0228;                     // +0x228  memory is reached through it, Steam 0x1d67e7b, GOG 0x1d819fb
     uint8 _pad_0230[0xB0];
-    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x1025a4, GOG 0x10d5f8
+    struct Unk02E0View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1cbf44, GOG 0x2ec70e
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+        void* m_pUnk0018;                        // +0x18  an address is stored in it, Steam 0x4dcb31, GOG 0x2ec719
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1c7eb3, GOG 0x2ecac7
+        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1c7ebe, GOG 0x2ecad2
+        uint8 _pad_0030[0x9];
+        uint8 m_Unk0039;                         // +0x39  kind not proven: compared with zero, Steam 0x4c8d68, GOG 0x1628b0
+        uint8 m_Unk003A;                         // +0x3A  kind not proven: compared with zero, Steam 0x4c8d7c, GOG 0x1628c4
+        uint8 _pad_003B[0x2];
+        uint8 m_Unk003D;                         // +0x3D  kind not proven: set to 1, Steam 0x4c8d58, GOG 0x1628a0
+        uint8 _pad_003E[0x3];
+        uint8 m_Unk0041;                         // +0x41  kind not proven: compared, Steam 0x4c8e6f, GOG 0x1629b7
+        uint8 _pad_0042[0x36];
+        void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x4c5ea2, GOG 0x170c0e
+        void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x4c5eb4, GOG 0x5509d0
+        uint32 m_nUnk0088;                       // +0x88  used as an unsigned number, Steam 0x115e495, GOG 0x11984d5
+        uint8 m_bUnk008C;                        // +0x8C  set to 1, Steam 0x115e512, GOG 0x1198552
+        uint8 _pad_008D[0x13];
+        void* m_pUnk00A0;                        // +0xA0  memory is reached through it, Steam 0x4c5ea2, GOG 0x170c0e
+        void* m_pUnk00A8;                        // +0xA8  memory is reached through it, Steam 0x4c5eb4, GOG 0x5509d0
+        uint32 m_nUnk00B0;                       // +0xB0  used as an unsigned number, Steam 0x115e495, GOG 0x11984d5
+        uint8 m_bUnk00B4;                        // +0xB4  set to 1, Steam 0x115e512, GOG 0x1198552
+        uint8 _pad_00B5[0x13];
+        void* m_pUnk00C8;                        // +0xC8  memory is reached through it, Steam 0x2516be, GOG 0x10d606
+        void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x317ebd, GOG 0x2baf59
+        void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+        void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x1bf53a, GOG 0x207f82
+        void* m_pUnk00E8;                        // +0xE8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+        void* m_pUnk00F0;                        // +0xF0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+        void* m_pUnk00F8;                        // +0xF8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+        void* m_pUnk0100;                        // +0x100  memory is reached through it, Steam 0x1bd63d, GOG 0x170bf6
+        void* m_pUnk0108;                        // +0x108  memory is reached through it, Steam 0x4c5ef1, GOG 0x170bf6
+        uint8 _pad_0110[0xB0];
+        void* m_pUnk01C0;                        // +0x1C0  memory is reached through it, Steam 0x1094c20, GOG 0x16206c
+        void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x1a9f14, GOG 0x10ea7f
+        void* m_pUnk01D0;                        // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+        uint64 m_Unk01D8;                        // +0x1D8  kind not proven: used as an integer, Steam 0x115ee05, GOG 0x118ada9
+        uint8 _pad_01E0[0x4];
+        uint8 m_Unk01E4;                         // +0x1E4  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
+        uint8 _pad_01E5[0x3];
+        void* m_pUnk01E8;                        // +0x1E8  an address is stored in it, Steam 0x4dd29f, GOG 0x21318b
+        void* m_pUnk01F0;                        // +0x1F0  memory is reached through it, Steam 0x4dd2a9, GOG 0x213195
+        void* m_pUnk01F8;                        // +0x1F8  memory is reached through it, Steam 0x4dd2b4, GOG 0x2131a0
+        uint8 _pad_0200[0x10];
+        void* m_pUnk0210;                        // +0x210  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
+        uint64 m_Unk0218;                        // +0x218  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
+        uint8 _pad_0220[0x4];
+        uint8 m_Unk0224;                         // +0x224  kind not proven: compared with zero, Steam 0x115edd3, GOG 0x118ae0f
+        uint8 _pad_0225[0x13];
+        void* m_pUnk0238;                        // +0x238  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+        void* m_pUnk0240;                        // +0x240  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
+        void* m_pUnk0248;                        // +0x248  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
+        uint8 _pad_0250[0x8];
+        void* m_pUnk0258;                        // +0x258  memory is reached through it, Steam 0x1025b0, GOG 0x19da97
+        void* m_pUnk0260;                        // +0x260  memory is reached through it, Steam 0x1d629cc, GOG 0x1d7c54c
+        void* m_pUnk0268;                        // +0x268  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+        uint8 _pad_0270[0x8];
+        void* m_pUnk0278;                        // +0x278  memory is reached through it, Steam 0x1752ad, GOG 0x1e1969
+        uint32 m_nUnk0280;                       // +0x280  used as an unsigned number, Steam 0x1d6808a, GOG 0x1d81c0a
+        uint32 m_nUnk0284;                       // +0x284  used as an unsigned number, Steam 0x1d680d1, GOG 0x1d81c51
+    };
+    Unk02E0View* m_pUnk02E0;                     // +0x2E0  memory is reached through it, Steam 0x1025a4, GOG 0x10d5f8
     // +0x2E0 ptr/r:i64: Lua CClientCinematicModel:AttachCinemaArmor, CClientCinematicModel:AttachCinemaWeapon
-    void* m_pUnk02E8;                            // +0x2E8  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
-    void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk02E8View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4c8fba, GOG 0x162e2a
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+        uint32 m_Unk0050;                        // +0x50  only moved: read, Steam 0x57a5f6, GOG 0x59bba2
+        uint32 m_nUnk0054;                       // +0x54  masked, Steam 0x57a555, GOG 0x59bb01
+        uint32 m_nUnk0058;                       // +0x58  masked, Steam 0x57a559, GOG 0x59bb05
+        uint32 m_nUnk005C;                       // +0x5C  masked, Steam 0x57a55d, GOG 0x59bb09
+        uint32 m_nUnk0060;                       // +0x60  masked, Steam 0x57a561, GOG 0x59bb0d
+        uint32 m_Unk0064;                        // +0x64  only moved: read, Steam 0x57a5e0, GOG 0x59bb8c
+        uint32 m_nUnk0068;                       // +0x68  masked, Steam 0x57a565, GOG 0x59bb11
+        uint32 m_nUnk006C;                       // +0x6C  masked, Steam 0x57a569, GOG 0x59bb15
+        uint32 m_nUnk0070;                       // +0x70  masked, Steam 0x57a56d, GOG 0x59bb19
+        uint32 m_nUnk0074;                       // +0x74  masked, Steam 0x57a571, GOG 0x59bb1d
+        uint32 m_Unk0078;                        // +0x78  only moved: read, Steam 0x57a65a, GOG 0x59bc06
+        uint32 m_nUnk007C;                       // +0x7C  masked, Steam 0x57a5a2, GOG 0x59bb4e
+        uint32 m_nUnk0080;                       // +0x80  masked, Steam 0x57a5a6, GOG 0x59bb52
+        uint8 _pad_0084[0x8];
+        uint32 m_Unk008C;                        // +0x8C  only moved: read, Steam 0x57a628, GOG 0x59bbd4
+        uint32 m_nUnk0090;                       // +0x90  masked, Steam 0x57a5bb, GOG 0x59bb67
+        uint32 m_nUnk0094;                       // +0x94  masked, Steam 0x57a5c2, GOG 0x59bb6e
+        uint8 _pad_0098[0x4];
+        uint32 m_nUnk009C;                       // +0x9C  masked, Steam 0x57a5d0, GOG 0x59bb7c
+        uint32 m_Unk00A0;                        // +0xA0  only moved: read, Steam 0x57a6c3, GOG 0x59bc6f
+        uint8 m_Unk00A4;                         // +0xA4  kind not proven: combined with another value, Steam 0x57a6c1, GOG 0x59bc6d
+        uint8 _pad_00A5[0x3];
+        uint8 m_Unk00A8;                         // +0xA8  kind not proven: combined with another value, Steam 0x57a6ca, GOG 0x59bc76
+        uint8 _pad_00A9[0xB];
+        uint32 m_Unk00B4;                        // +0xB4  only moved: read, Steam 0x57a690, GOG 0x59bc3c
+        uint8 m_Unk00B8;                         // +0xB8  kind not proven: combined with another value, Steam 0x57a697, GOG 0x59bc43
+        uint8 _pad_00B9[0xF];
+        void* m_pUnk00C8;                        // +0xC8  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        uint8 m_Unk00D0;                         // +0xD0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    };
+    Unk02E8View* m_pUnk02E8;                     // +0x2E8  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
+    struct Unk02F0View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+        uint64 m_Unk0008;                        // +0x8  kind not proven: used as an integer, Steam 0x7c44ed, GOG 0x7bfc51
+        uint8 _pad_0010[0x4];
+        uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x7c44fc, GOG 0x7bfc60
+    };
+    Unk02F0View* m_pUnk02F0;                     // +0x2F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pTable02F8;                          // +0x2F8  derived  the table of an object built in place here
     //     The methods of CClientCinematicModel store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here.
-    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x3f5389, GOG 0x2e0999
+    CCharacterUnk22C8View* m_pUnk0300;           // +0x300  memory is reached through it, Steam 0x3f5389, GOG 0x2e0999
     void* m_pUnk0308;                            // +0x308  memory is reached through it, Steam 0x3f5394, GOG 0x2e09a4
     void* m_pUnk0310;                            // +0x310  an address is stored in it, Steam 0x1d623b2, GOG 0x1d7bf32
-    void* m_pUnk0318;                            // +0x318  memory is reached through it, Steam 0x172c54, GOG 0x1f2512
-    void* m_pUnk0320;                            // +0x320  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x3ff8f1, GOG 0x42be89
+    CCharacterUnk22E0View* m_pUnk0318;           // +0x318  memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    struct Unk0320View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x76b1b8, GOG 0x765a2c
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x76b1c2, GOG 0x765a36
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x76b1cd, GOG 0x765a41
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
+    };
+    Unk0320View* m_pUnk0320;                     // +0x320  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk0328View : ObjectView {
+        // code reads below this address too (it lies in an object, or past an array's last element): -0x28, -0x20, -0x18, -0x8
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x6c65ff, GOG 0x6c7a17
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x3ff902, GOG 0x42be9a
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x3ff8f8, GOG 0x42be90
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x6c6602, GOG 0x6c7a1a
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x3ff906, GOG 0x42be9e
+    };
+    Unk0328View* m_pUnk0328;                     // +0x328  memory is reached through it, Steam 0x3ff8f1, GOG 0x42be89
     // +0x328 r:i64: Lua CClientCinematicModel:DetachCinemaWeapons
     uint32 m_nUnk0330;                           // +0x330  used as an unsigned number, Steam 0x19b1d1a, GOG 0x19d621a
     uint8 m_bUnk0334;                            // +0x334  set to 1, Steam 0x19b1da3, GOG 0x19d62a3
     // +0x338  8 bytes moved at once, one field or several: read, Steam 0x1a74632, GOG 0x1a9628e
     // +0x348  8 bytes moved at once, one field or several: read, Steam 0x1a74616, GOG 0x1a96272
     uint8 _pad_0335[0x1B];
-    void* m_pUnk0350;                            // +0x350  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0350View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+    };
+    Unk0350View* m_pUnk0350;                     // +0x350  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x350 r:i64: Lua CClientCinematicModel:ApplySeverAction
     uint8 _pad_0358[0x1];
     uint8 m_Unk0359;                             // +0x359  kind not proven: compared with zero, Steam 0x72728ce, GOG 0x1d81691
@@ -155,10 +315,13 @@ public:
 static_assert(sizeof(CClientCinematicModel) == 0x360, "CClientCinematicModel size");
 static_assert(offsetof(CClientCinematicModel, m_pUnk0140) == 0x140, "CClientCinematicModel::m_pUnk0140");
 static_assert(offsetof(CClientCinematicModel, m_pUnk0148) == 0x148, "CClientCinematicModel::m_pUnk0148");
-static_assert(offsetof(CClientCinematicModel, m_Unk0150) == 0x150, "CClientCinematicModel::m_Unk0150");
-static_assert(offsetof(CClientCinematicModel, m_Unk0154) == 0x154, "CClientCinematicModel::m_Unk0154");
-static_assert(offsetof(CClientCinematicModel, m_Unk0158) == 0x158, "CClientCinematicModel::m_Unk0158");
-static_assert(offsetof(CClientCinematicModel, m_Unk015C) == 0x15C, "CClientCinematicModel::m_Unk015C");
+static_assert(offsetof(CClientCinematicModel, m_fUnk0150) == 0x150, "CClientCinematicModel::m_fUnk0150");
+static_assert(offsetof(CClientCinematicModel, m_fUnk0154) == 0x154, "CClientCinematicModel::m_fUnk0154");
+static_assert(offsetof(CClientCinematicModel, m_fUnk0158) == 0x158, "CClientCinematicModel::m_fUnk0158");
+static_assert(offsetof(CClientCinematicModel, m_fUnk015C) == 0x15C, "CClientCinematicModel::m_fUnk015C");
+static_assert(offsetof(CClientCinematicModel, m_fUnk0160) == 0x160, "CClientCinematicModel::m_fUnk0160");
+static_assert(offsetof(CClientCinematicModel, m_fUnk0164) == 0x164, "CClientCinematicModel::m_fUnk0164");
+static_assert(offsetof(CClientCinematicModel, m_fUnk0168) == 0x168, "CClientCinematicModel::m_fUnk0168");
 static_assert(offsetof(CClientCinematicModel, m_Unk016C) == 0x16C, "CClientCinematicModel::m_Unk016C");
 static_assert(offsetof(CClientCinematicModel, m_pUnk0170) == 0x170, "CClientCinematicModel::m_pUnk0170");
 static_assert(offsetof(CClientCinematicModel, m_pUnk0228) == 0x228, "CClientCinematicModel::m_pUnk0228");
@@ -177,5 +340,110 @@ static_assert(offsetof(CClientCinematicModel, m_bUnk0334) == 0x334, "CClientCine
 static_assert(offsetof(CClientCinematicModel, m_pUnk0350) == 0x350, "CClientCinematicModel::m_pUnk0350");
 static_assert(offsetof(CClientCinematicModel, m_Unk0359) == 0x359, "CClientCinematicModel::m_Unk0359");
 static_assert(offsetof(CClientCinematicModel, m_nUnk035C) == 0x35C, "CClientCinematicModel::m_nUnk035C");
+static_assert(offsetof(CClientCinematicModel::Unk0140View, m_pUnk0008) == 0x8, "CClientCinematicModel::Unk0140View::m_pUnk0008");
+static_assert(offsetof(CClientCinematicModel::Unk0170View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk0170View::m_pUnk0000");
+static_assert(offsetof(CClientCinematicModel::Unk0170View, m_pUnk0010) == 0x10, "CClientCinematicModel::Unk0170View::m_pUnk0010");
+static_assert(offsetof(CClientCinematicModel::Unk0170View, m_bUnk0030) == 0x30, "CClientCinematicModel::Unk0170View::m_bUnk0030");
+static_assert(offsetof(CClientCinematicModel::Unk0170View, m_fUnk0034) == 0x34, "CClientCinematicModel::Unk0170View::m_fUnk0034");
+static_assert(offsetof(CClientCinematicModel::Unk0170View, m_fUnk0038) == 0x38, "CClientCinematicModel::Unk0170View::m_fUnk0038");
+static_assert(offsetof(CClientCinematicModel::Unk0228View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk0228View::m_pUnk0000");
+static_assert(offsetof(CClientCinematicModel::Unk0228View, m_pUnk0010) == 0x10, "CClientCinematicModel::Unk0228View::m_pUnk0010");
+static_assert(offsetof(CClientCinematicModel::Unk0228View, m_bUnk0030) == 0x30, "CClientCinematicModel::Unk0228View::m_bUnk0030");
+static_assert(offsetof(CClientCinematicModel::Unk0228View, m_fUnk0034) == 0x34, "CClientCinematicModel::Unk0228View::m_fUnk0034");
+static_assert(offsetof(CClientCinematicModel::Unk0228View, m_fUnk0038) == 0x38, "CClientCinematicModel::Unk0228View::m_fUnk0038");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk02E0View::m_pUnk0000");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0008) == 0x8, "CClientCinematicModel::Unk02E0View::m_pUnk0008");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0010) == 0x10, "CClientCinematicModel::Unk02E0View::m_pUnk0010");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0018) == 0x18, "CClientCinematicModel::Unk02E0View::m_pUnk0018");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0020) == 0x20, "CClientCinematicModel::Unk02E0View::m_pUnk0020");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0028) == 0x28, "CClientCinematicModel::Unk02E0View::m_pUnk0028");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_Unk0039) == 0x39, "CClientCinematicModel::Unk02E0View::m_Unk0039");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_Unk003A) == 0x3A, "CClientCinematicModel::Unk02E0View::m_Unk003A");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_Unk003D) == 0x3D, "CClientCinematicModel::Unk02E0View::m_Unk003D");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_Unk0041) == 0x41, "CClientCinematicModel::Unk02E0View::m_Unk0041");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0078) == 0x78, "CClientCinematicModel::Unk02E0View::m_pUnk0078");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0080) == 0x80, "CClientCinematicModel::Unk02E0View::m_pUnk0080");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_nUnk0088) == 0x88, "CClientCinematicModel::Unk02E0View::m_nUnk0088");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_bUnk008C) == 0x8C, "CClientCinematicModel::Unk02E0View::m_bUnk008C");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk00A0) == 0xA0, "CClientCinematicModel::Unk02E0View::m_pUnk00A0");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk00A8) == 0xA8, "CClientCinematicModel::Unk02E0View::m_pUnk00A8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_nUnk00B0) == 0xB0, "CClientCinematicModel::Unk02E0View::m_nUnk00B0");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_bUnk00B4) == 0xB4, "CClientCinematicModel::Unk02E0View::m_bUnk00B4");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk00C8) == 0xC8, "CClientCinematicModel::Unk02E0View::m_pUnk00C8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk00D0) == 0xD0, "CClientCinematicModel::Unk02E0View::m_pUnk00D0");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk00D8) == 0xD8, "CClientCinematicModel::Unk02E0View::m_pUnk00D8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk00E0) == 0xE0, "CClientCinematicModel::Unk02E0View::m_pUnk00E0");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk00E8) == 0xE8, "CClientCinematicModel::Unk02E0View::m_pUnk00E8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk00F0) == 0xF0, "CClientCinematicModel::Unk02E0View::m_pUnk00F0");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk00F8) == 0xF8, "CClientCinematicModel::Unk02E0View::m_pUnk00F8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0100) == 0x100, "CClientCinematicModel::Unk02E0View::m_pUnk0100");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0108) == 0x108, "CClientCinematicModel::Unk02E0View::m_pUnk0108");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01C0) == 0x1C0, "CClientCinematicModel::Unk02E0View::m_pUnk01C0");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01C8) == 0x1C8, "CClientCinematicModel::Unk02E0View::m_pUnk01C8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01D0) == 0x1D0, "CClientCinematicModel::Unk02E0View::m_pUnk01D0");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_Unk01D8) == 0x1D8, "CClientCinematicModel::Unk02E0View::m_Unk01D8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_Unk01E4) == 0x1E4, "CClientCinematicModel::Unk02E0View::m_Unk01E4");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01E8) == 0x1E8, "CClientCinematicModel::Unk02E0View::m_pUnk01E8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01F0) == 0x1F0, "CClientCinematicModel::Unk02E0View::m_pUnk01F0");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01F8) == 0x1F8, "CClientCinematicModel::Unk02E0View::m_pUnk01F8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0210) == 0x210, "CClientCinematicModel::Unk02E0View::m_pUnk0210");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_Unk0218) == 0x218, "CClientCinematicModel::Unk02E0View::m_Unk0218");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_Unk0224) == 0x224, "CClientCinematicModel::Unk02E0View::m_Unk0224");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0238) == 0x238, "CClientCinematicModel::Unk02E0View::m_pUnk0238");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0240) == 0x240, "CClientCinematicModel::Unk02E0View::m_pUnk0240");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0248) == 0x248, "CClientCinematicModel::Unk02E0View::m_pUnk0248");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0258) == 0x258, "CClientCinematicModel::Unk02E0View::m_pUnk0258");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0260) == 0x260, "CClientCinematicModel::Unk02E0View::m_pUnk0260");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0268) == 0x268, "CClientCinematicModel::Unk02E0View::m_pUnk0268");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0278) == 0x278, "CClientCinematicModel::Unk02E0View::m_pUnk0278");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_nUnk0280) == 0x280, "CClientCinematicModel::Unk02E0View::m_nUnk0280");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_nUnk0284) == 0x284, "CClientCinematicModel::Unk02E0View::m_nUnk0284");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk02E8View::m_pUnk0000");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0008) == 0x8, "CClientCinematicModel::Unk02E8View::m_pUnk0008");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0010) == 0x10, "CClientCinematicModel::Unk02E8View::m_pUnk0010");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0018) == 0x18, "CClientCinematicModel::Unk02E8View::m_pUnk0018");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0020) == 0x20, "CClientCinematicModel::Unk02E8View::m_pUnk0020");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0028) == 0x28, "CClientCinematicModel::Unk02E8View::m_pUnk0028");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0030) == 0x30, "CClientCinematicModel::Unk02E8View::m_pUnk0030");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0038) == 0x38, "CClientCinematicModel::Unk02E8View::m_pUnk0038");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0040) == 0x40, "CClientCinematicModel::Unk02E8View::m_pUnk0040");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk0048) == 0x48, "CClientCinematicModel::Unk02E8View::m_pUnk0048");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk0050) == 0x50, "CClientCinematicModel::Unk02E8View::m_Unk0050");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk0054) == 0x54, "CClientCinematicModel::Unk02E8View::m_nUnk0054");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk0058) == 0x58, "CClientCinematicModel::Unk02E8View::m_nUnk0058");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk005C) == 0x5C, "CClientCinematicModel::Unk02E8View::m_nUnk005C");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk0060) == 0x60, "CClientCinematicModel::Unk02E8View::m_nUnk0060");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk0064) == 0x64, "CClientCinematicModel::Unk02E8View::m_Unk0064");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk0068) == 0x68, "CClientCinematicModel::Unk02E8View::m_nUnk0068");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk006C) == 0x6C, "CClientCinematicModel::Unk02E8View::m_nUnk006C");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk0070) == 0x70, "CClientCinematicModel::Unk02E8View::m_nUnk0070");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk0074) == 0x74, "CClientCinematicModel::Unk02E8View::m_nUnk0074");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk0078) == 0x78, "CClientCinematicModel::Unk02E8View::m_Unk0078");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk007C) == 0x7C, "CClientCinematicModel::Unk02E8View::m_nUnk007C");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk0080) == 0x80, "CClientCinematicModel::Unk02E8View::m_nUnk0080");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk008C) == 0x8C, "CClientCinematicModel::Unk02E8View::m_Unk008C");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk0090) == 0x90, "CClientCinematicModel::Unk02E8View::m_nUnk0090");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk0094) == 0x94, "CClientCinematicModel::Unk02E8View::m_nUnk0094");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_nUnk009C) == 0x9C, "CClientCinematicModel::Unk02E8View::m_nUnk009C");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00A0) == 0xA0, "CClientCinematicModel::Unk02E8View::m_Unk00A0");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00A4) == 0xA4, "CClientCinematicModel::Unk02E8View::m_Unk00A4");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00A8) == 0xA8, "CClientCinematicModel::Unk02E8View::m_Unk00A8");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00B4) == 0xB4, "CClientCinematicModel::Unk02E8View::m_Unk00B4");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00B8) == 0xB8, "CClientCinematicModel::Unk02E8View::m_Unk00B8");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk00C8) == 0xC8, "CClientCinematicModel::Unk02E8View::m_pUnk00C8");
+static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00D0) == 0xD0, "CClientCinematicModel::Unk02E8View::m_Unk00D0");
+static_assert(offsetof(CClientCinematicModel::Unk02F0View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk02F0View::m_pUnk0000");
+static_assert(offsetof(CClientCinematicModel::Unk02F0View, m_Unk0008) == 0x8, "CClientCinematicModel::Unk02F0View::m_Unk0008");
+static_assert(offsetof(CClientCinematicModel::Unk02F0View, m_Unk0014) == 0x14, "CClientCinematicModel::Unk02F0View::m_Unk0014");
+static_assert(offsetof(CClientCinematicModel::Unk0320View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk0320View::m_pUnk0000");
+static_assert(offsetof(CClientCinematicModel::Unk0320View, m_pUnk0008) == 0x8, "CClientCinematicModel::Unk0320View::m_pUnk0008");
+static_assert(offsetof(CClientCinematicModel::Unk0320View, m_pUnk0010) == 0x10, "CClientCinematicModel::Unk0320View::m_pUnk0010");
+static_assert(offsetof(CClientCinematicModel::Unk0320View, m_pUnk0020) == 0x20, "CClientCinematicModel::Unk0320View::m_pUnk0020");
+static_assert(offsetof(CClientCinematicModel::Unk0328View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk0328View::m_pUnk0000");
+static_assert(offsetof(CClientCinematicModel::Unk0328View, m_pUnk0008) == 0x8, "CClientCinematicModel::Unk0328View::m_pUnk0008");
+static_assert(offsetof(CClientCinematicModel::Unk0350View, m_nUnk0000) == 0x0, "CClientCinematicModel::Unk0350View::m_nUnk0000");
+static_assert(offsetof(CClientCinematicModel::Unk0350View, m_pUnk0008) == 0x8, "CClientCinematicModel::Unk0350View::m_pUnk0008");
+static_assert(offsetof(CClientCinematicModel::Unk0350View, m_pUnk0010) == 0x10, "CClientCinematicModel::Unk0350View::m_pUnk0010");
+static_assert(offsetof(CClientCinematicModel::Unk0350View, m_pUnk0018) == 0x18, "CClientCinematicModel::Unk0350View::m_pUnk0018");
 
 }  // namespace sow

@@ -23,7 +23,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     uint8 m_Unk0128;                             // +0x128  kind not proven: set to 1, Steam 0x1a4d4c0, GOG 0x1a6eea4
     uint8 m_Unk0129;                             // +0x129  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_012A[0x6];
@@ -32,5 +38,7 @@ static_assert(sizeof(CombatTeleportPoint) == 0x130, "CombatTeleportPoint size");
 static_assert(offsetof(CombatTeleportPoint, m_pUnk0120) == 0x120, "CombatTeleportPoint::m_pUnk0120");
 static_assert(offsetof(CombatTeleportPoint, m_Unk0128) == 0x128, "CombatTeleportPoint::m_Unk0128");
 static_assert(offsetof(CombatTeleportPoint, m_Unk0129) == 0x129, "CombatTeleportPoint::m_Unk0129");
+static_assert(offsetof(CombatTeleportPoint::Unk0120View, m_nUnk0001) == 0x1, "CombatTeleportPoint::Unk0120View::m_nUnk0001");
+static_assert(offsetof(CombatTeleportPoint::Unk0120View, m_pUnk0018) == 0x18, "CombatTeleportPoint::Unk0120View::m_pUnk0018");
 
 }  // namespace sow

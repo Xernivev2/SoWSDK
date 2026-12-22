@@ -109,15 +109,18 @@ class Census:
         return self._vt, self._lea
 
     def slot_count(self, addr: int) -> int:
-        """How many code addresses a table at `addr` holds (TABLE's walk): 0 where `addr` is code,
-        outside the image, or holds none. A table no code stores at [x + 0] is one a class only
-        stores at an offset: its second table (multiple inheritance, roadmap 3.1)."""
+        """How many code addresses a table at `addr` holds (slots)."""
+        return len(self.slots(addr))
+
+    def slots(self, addr: int) -> List[int]:
+        """The code addresses a table at `addr` holds (TABLE's walk): none where `addr` is code or
+        outside the image. A table no code stores at [x + 0] is one a class only stores at an
+        offset: its second table (multiple inheritance, roadmap 3.1)."""
         sec = self.pe.section_of(addr)
         if sec is None or sec.executable:
-            return 0
+            return []
         vt, lea = self._reader()
-        slots, _end = vt.walk(addr, lea)
-        return len(slots)
+        return vt.walk(addr, lea)[0]
 
     def rtti(self, table: int, names: Dict[int, str]) -> Optional[str]:
         """The RTTI name of the class whose table this is: the locator the qword before it points at."""

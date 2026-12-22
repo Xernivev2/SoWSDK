@@ -5,6 +5,8 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AvianObjectUnk04B8View.hpp"
+#include "sow/views/CCharacterCombatView.hpp"
 
 namespace sow {
 
@@ -66,18 +68,34 @@ public:
     //     The methods of SeeingStone store 0x200b700 (unnamed, 3 slots) here.
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1d5e06f, GOG 0x1d77bef
     void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1d5e07b, GOG 0x1d77bfb
-    uint8 _pad_0140[0x8];
+    SeeingStone* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a SeeingStone: a function it is handed to uses that class's own part, Steam 0x1d60dd0, GOG 0x1d7a950
     uint64 m_Unk0148;                            // +0x148  kind not proven: compared, Steam 0x1d5eb3f, GOG 0x1d786bf
     void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
     //     The methods of SeeingStone store 0x200b718 (unnamed, 3 slots) here.
     void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1d5e09f, GOG 0x1d77c1f
     void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x1d5e0ab, GOG 0x1d77c2b
-    uint8 _pad_0168[0x8];
+    struct Unk0168View : ObjectView {
+        uint8 _pad_0000[0x213];
+        uint8 m_bUnk0213;                        // +0x213  set to 1, Steam 0x1d602fc, GOG 0x1d79e7c
+    };
+    Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x1d602f4, GOG 0x1d79e74
     uint64 m_Unk0170;                            // +0x170  kind not proven: compared, Steam 0x1d5eb73, GOG 0x1d786f3
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0178View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x178c98
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+    };
+    Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     float m_fUnk0180;                            // +0x180  a float instruction uses it, Steam 0x1d861d4, GOG 0x1d9f578
     uint8 _pad_0184[0x4];
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk0188View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1d5de06, GOG 0x1d77986
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1d5de11, GOG 0x1d77991
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1d5de1c, GOG 0x1d7799c
+    };
+    Unk0188View* m_pUnk0188;                     // +0x188  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk0190;                            // +0x190  kind not proven: used as an integer, Steam 0x1d5e149, GOG 0x1d77cc9
     uint8 _pad_0198[0x4];
     uint8 m_Unk019C;                             // +0x19C  kind not proven: compared with zero, Steam 0x1d5e162, GOG 0x1d77ce2
@@ -85,14 +103,21 @@ public:
     void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint32 m_nUnk01A8;                           // +0x1A8  used as an unsigned number, Steam 0x1d60009, GOG 0x1d79b89
     uint8 _pad_01AC[0x4];
-    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    struct Unk01B0View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x178c98
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
+    };
+    Unk01B0View* m_pUnk01B0;                     // +0x1B0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled
     void* m_pTable01B8;                          // +0x1B8  derived  the table of an object built in place here
     //     The methods of SeeingStone store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
+    AvianObjectUnk04B8View* m_pUnk01C0;          // +0x1C0  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
     void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
     void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x1d5df2a, GOG 0x1d77aaa
-    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    CCharacterCombatView* m_pUnk01D8;            // +0x1D8  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x1D8 r:i64: Lua SeeingStone:SetEnabled
     void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     uint32 m_Unk01E8;                            // +0x1E8  kind not proven: compared with zero, Steam 0x1d60dea, GOG 0x1d7a96a
@@ -105,7 +130,7 @@ public:
     float m_fUnk0204;                            // +0x204  a float instruction uses it, Steam 0x1d5edd2, GOG 0x1d78952
     int32 m_nUnk0208;                            // +0x208  used as a signed number, Steam 0x1d609ea, GOG 0x1d7a56a
     int32 m_nUnk020C;                            // +0x20C  used as a signed number, Steam 0x1d609f3, GOG 0x1d7a573
-    uint8 m_Unk0210;                             // +0x210  kind not proven: compared, Steam 0x1d6035c, GOG 0x1d79edc
+    uint8 m_Unk0210;                             // +0x210  kind not proven: compared with zero, Steam 0x1d5e8ef, GOG 0x1d7846f
     uint8 m_bIsPlayerOwned;                      // +0x211  derived
     //     Lua SeeingStone:IsPlayerOwned: this field is the method's only effect on self (through the leaf method 0x1170df4).
     uint8 m_bCanExit;                            // +0x212  derived
@@ -120,10 +145,12 @@ static_assert(offsetof(SeeingStone, m_pTable0120) == 0x120, "SeeingStone::m_pTab
 static_assert(offsetof(SeeingStone, m_pTable0128) == 0x128, "SeeingStone::m_pTable0128");
 static_assert(offsetof(SeeingStone, m_pUnk0130) == 0x130, "SeeingStone::m_pUnk0130");
 static_assert(offsetof(SeeingStone, m_pUnk0138) == 0x138, "SeeingStone::m_pUnk0138");
+static_assert(offsetof(SeeingStone, m_pUnk0140) == 0x140, "SeeingStone::m_pUnk0140");
 static_assert(offsetof(SeeingStone, m_Unk0148) == 0x148, "SeeingStone::m_Unk0148");
 static_assert(offsetof(SeeingStone, m_pTable0150) == 0x150, "SeeingStone::m_pTable0150");
 static_assert(offsetof(SeeingStone, m_pUnk0158) == 0x158, "SeeingStone::m_pUnk0158");
 static_assert(offsetof(SeeingStone, m_pUnk0160) == 0x160, "SeeingStone::m_pUnk0160");
+static_assert(offsetof(SeeingStone, m_pUnk0168) == 0x168, "SeeingStone::m_pUnk0168");
 static_assert(offsetof(SeeingStone, m_Unk0170) == 0x170, "SeeingStone::m_Unk0170");
 static_assert(offsetof(SeeingStone, m_pUnk0178) == 0x178, "SeeingStone::m_pUnk0178");
 static_assert(offsetof(SeeingStone, m_fUnk0180) == 0x180, "SeeingStone::m_fUnk0180");
@@ -154,5 +181,17 @@ static_assert(offsetof(SeeingStone, m_bIsPlayerOwned) == 0x211, "SeeingStone::m_
 static_assert(offsetof(SeeingStone, m_bCanExit) == 0x212, "SeeingStone::m_bCanExit");
 static_assert(offsetof(SeeingStone, m_Unk0213) == 0x213, "SeeingStone::m_Unk0213");
 static_assert(offsetof(SeeingStone, m_bEnabled) == 0x214, "SeeingStone::m_bEnabled");
+static_assert(offsetof(SeeingStone::Unk0168View, m_bUnk0213) == 0x213, "SeeingStone::Unk0168View::m_bUnk0213");
+static_assert(offsetof(SeeingStone::Unk0178View, m_nUnk0000) == 0x0, "SeeingStone::Unk0178View::m_nUnk0000");
+static_assert(offsetof(SeeingStone::Unk0178View, m_pUnk0008) == 0x8, "SeeingStone::Unk0178View::m_pUnk0008");
+static_assert(offsetof(SeeingStone::Unk0178View, m_pUnk0010) == 0x10, "SeeingStone::Unk0178View::m_pUnk0010");
+static_assert(offsetof(SeeingStone::Unk0178View, m_pUnk0018) == 0x18, "SeeingStone::Unk0178View::m_pUnk0018");
+static_assert(offsetof(SeeingStone::Unk0188View, m_pUnk0000) == 0x0, "SeeingStone::Unk0188View::m_pUnk0000");
+static_assert(offsetof(SeeingStone::Unk0188View, m_pUnk0008) == 0x8, "SeeingStone::Unk0188View::m_pUnk0008");
+static_assert(offsetof(SeeingStone::Unk0188View, m_pUnk0010) == 0x10, "SeeingStone::Unk0188View::m_pUnk0010");
+static_assert(offsetof(SeeingStone::Unk01B0View, m_nUnk0000) == 0x0, "SeeingStone::Unk01B0View::m_nUnk0000");
+static_assert(offsetof(SeeingStone::Unk01B0View, m_pUnk0008) == 0x8, "SeeingStone::Unk01B0View::m_pUnk0008");
+static_assert(offsetof(SeeingStone::Unk01B0View, m_pUnk0010) == 0x10, "SeeingStone::Unk01B0View::m_pUnk0010");
+static_assert(offsetof(SeeingStone::Unk01B0View, m_pUnk0018) == 0x18, "SeeingStone::Unk01B0View::m_pUnk0018");
 
 }  // namespace sow

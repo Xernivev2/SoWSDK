@@ -26,9 +26,38 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 3 implementations; takes at least rdx (type not proven), r8 (void*), r9 (type not proven), s5 (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 3 implementations; parameters not known
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x10];
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4ee18a, GOG 0x692952
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x1a9dd8, GOG 0x28b26c
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared, Steam 0x1a9d20, GOG 0x28b1b4
+        uint8 _pad_0028[0x10];
+        uint64 m_Unk0038;                        // +0x38  kind not proven: compared with zero, Steam 0x15a040, GOG 0x5f6668
+        uint8 _pad_0040[0x8];
+        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x1a9da7, GOG 0x28b23b
+        uint8 _pad_0050[0x8];
+        uint32 m_nUnk0058;                       // +0x58  masked, Steam 0x1a9d2d, GOG 0x28b1c1
+        uint8 _pad_005C[0x74];
+        void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x15a059, GOG 0x5f6681
+        uint8 _pad_00D8[0x140];
+        void* m_pUnk0218;                        // +0x218  memory is reached through it, Steam 0x15a06f, GOG 0x5f6697
+        uint8 _pad_0220[0x3C];
+        uint32 m_nUnk025C;                       // +0x25C  used as an integer, Steam 0x1a9d4b, GOG 0x28b1df
+        uint64 m_Unk0260;                        // +0x260  kind not proven: compared with zero, Steam 0x1a9d3b, GOG 0x28b1cf
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
 };
 static_assert(sizeof(EffectPreviewer) == 0x128, "EffectPreviewer size");
 static_assert(offsetof(EffectPreviewer, m_pUnk0120) == 0x120, "EffectPreviewer::m_pUnk0120");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_pUnk0010) == 0x10, "EffectPreviewer::Unk0120View::m_pUnk0010");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_pUnk0018) == 0x18, "EffectPreviewer::Unk0120View::m_pUnk0018");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_Unk0020) == 0x20, "EffectPreviewer::Unk0120View::m_Unk0020");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_Unk0038) == 0x38, "EffectPreviewer::Unk0120View::m_Unk0038");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_pUnk0048) == 0x48, "EffectPreviewer::Unk0120View::m_pUnk0048");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_nUnk0058) == 0x58, "EffectPreviewer::Unk0120View::m_nUnk0058");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_pUnk00D0) == 0xD0, "EffectPreviewer::Unk0120View::m_pUnk00D0");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_pUnk0218) == 0x218, "EffectPreviewer::Unk0120View::m_pUnk0218");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_nUnk025C) == 0x25C, "EffectPreviewer::Unk0120View::m_nUnk025C");
+static_assert(offsetof(EffectPreviewer::Unk0120View, m_Unk0260) == 0x260, "EffectPreviewer::Unk0120View::m_Unk0260");
 
 }  // namespace sow

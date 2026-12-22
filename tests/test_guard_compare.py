@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from sdkgen.catalog import compare
+from sdkgen.catalog import compare, compare_md
 from sdkgen.guard import GameFolderWrite, checked_output
 
 
@@ -66,6 +66,20 @@ def test_compare_catches_a_field_decided_two_ways():
     assert compare(cat("x", 8, "pointer"), cat("y", 8))["agree"]
     r = compare(cat("x", 8), cat("y", 4))
     assert not r["agree"] and r["fields"]["differ"] == ["A+0x8"]
+
+
+def test_compare_catches_a_pointer_to_another_object():
+    """Two builds whose pointers lead to objects of two classes disagree, and so do two that prove another width of a
+    field there (roadmap 3.14)."""
+    def cat(name, cls=None, width=4):
+        use = ["load", width, "0x1", "0x2"]
+        return dict(_cat(name), pointers={"objects": {"A+0x8": {"pointers": ["A+0x8"], "is": cls, "by": []}}, "classes": {
+            "A+0x8": [{"offset": "0x10", "width": width, "kind": None, "signed": None, "uses": [use]}]}})
+    assert compare(cat("x", "B"), cat("y", "B"))["agree"]
+    r = compare(cat("x", "B"), cat("y"))
+    assert not r["agree"] and r["pointers"]["objects"] == ["A+0x8"] and "(roadmap 3.14) | 1 A+0x8 |" in compare_md(r)
+    r = compare(cat("x"), cat("y", width=2))
+    assert not r["agree"] and r["pointers"]["differ"] == ["A+0x8+0x10"] and "each other | 1 of 1 A+0x8+0x10 |" in compare_md(r)
 
 
 def test_compare_catches_destructors_and_overrides():

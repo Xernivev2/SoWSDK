@@ -5,6 +5,7 @@
 
 #include "sow/classes/AISpawnerAmbientBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AISpawnerAmbientBodyGuardUnk01C8View.hpp"
 
 namespace sow {
 
@@ -53,7 +54,7 @@ public:
 
     void* m_pTable01C0;                          // +0x1C0  derived  the table of an object built in place here
     //     The methods of AISpawnerAmbientBodyGuard store 0x1daa840 (unnamed, 2 slots) here.
-    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x167657, GOG 0x19c933
+    AISpawnerAmbientBodyGuardUnk01C8View* m_pUnk01C8; // +0x1C8  memory is reached through it, Steam 0x167657, GOG 0x19c933
     void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x167662, GOG 0x19c93e
     void* m_pUnk01D8;                            // +0x1D8  an address is stored in it, Steam 0x6f17e3, GOG 0x6f648f
     uint64 m_Unk01E0;                            // +0x1E0  kind not proven: compared, Steam 0x16763e, GOG 0x19c91a

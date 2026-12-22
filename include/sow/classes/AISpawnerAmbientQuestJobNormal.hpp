@@ -29,11 +29,20 @@ public:
 
     uint64 m_nJob;                               // +0x1C0  derived
     //     Lua AISpawnerAmbientQuestJobNormal:GetJob, AISpawnerAmbientQuestJobNormal:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbd84 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default).
-    void* m_pAIType;                             // +0x1C8  derived
+    struct AITypeView : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
+    };
+    AITypeView* m_pAIType;                       // +0x1C8  derived
     //     Property AIType: its class's reader 0x6fbd84 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x1b3e17, GOG 0x10d756.
 };
 static_assert(sizeof(AISpawnerAmbientQuestJobNormal) == 0x1D0, "AISpawnerAmbientQuestJobNormal size");
 static_assert(offsetof(AISpawnerAmbientQuestJobNormal, m_nJob) == 0x1C0, "AISpawnerAmbientQuestJobNormal::m_nJob");
 static_assert(offsetof(AISpawnerAmbientQuestJobNormal, m_pAIType) == 0x1C8, "AISpawnerAmbientQuestJobNormal::m_pAIType");
+static_assert(offsetof(AISpawnerAmbientQuestJobNormal::AITypeView, m_nUnk0000) == 0x0, "AISpawnerAmbientQuestJobNormal::AITypeView::m_nUnk0000");
+static_assert(offsetof(AISpawnerAmbientQuestJobNormal::AITypeView, m_pUnk0008) == 0x8, "AISpawnerAmbientQuestJobNormal::AITypeView::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientQuestJobNormal::AITypeView, m_pUnk0010) == 0x10, "AISpawnerAmbientQuestJobNormal::AITypeView::m_pUnk0010");
 
 }  // namespace sow

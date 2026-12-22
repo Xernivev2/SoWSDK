@@ -26,7 +26,39 @@ public:
 
     uint8 m_Unk0128;                             // +0x128  kind not proven: compared with zero, Steam 0x1bfaed, GOG 0x170855
     uint8 _pad_0129[0x107];
-    void* m_pUnk0230;                            // +0x230  memory is reached through it, Steam 0x1bb329, GOG 0x1869fa
+    struct Unk0230View : ObjectView {
+        uint8 _pad_0000[0x78];
+        void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x651627, GOG 0x166233
+        uint64 m_Unk0080;                        // +0x80  kind not proven: used as an integer, Steam 0x1bb330, GOG 0x375a40
+        uint8 _pad_0088[0x138];
+        uint32 m_nUnk01C0;                       // +0x1C0  used as an integer, Steam 0x1bb346, GOG 0x375a56
+        // +0x18290: 8 bytes moved at once, one field or several: read, Steam 0x5db61b, GOG 0x186a87
+        uint8 _pad_01C4[0x180D4];
+        void* m_pUnk18298;                       // +0x18298  memory is reached through it, Steam 0x5db59e, GOG 0x186a0a
+        void* m_pUnk182A0;                       // +0x182A0  memory is reached through it, Steam 0x18d905, GOG 0x186ac5
+        uint32 m_nUnk182A8;                      // +0x182A8  used as an integer, Steam 0x5db667, GOG 0x186ad3
+        // +0x182B0: 8 bytes moved at once, one field or several: read, Steam 0x43076c, GOG 0x528bd8
+        uint8 _pad_182AC[0xC];
+        void* m_pUnk182B8;                       // +0x182B8  memory is reached through it, Steam 0x430717, GOG 0x528b83
+        void* m_pUnk182C0;                       // +0x182C0  memory is reached through it, Steam 0x18d905, GOG 0x165c74
+        uint32 m_nUnk182C8;                      // +0x182C8  used as an integer, Steam 0x4307b8, GOG 0x528c24
+        // +0x182D0: 8 bytes moved at once, one field or several: read, Steam 0x1779238, GOG 0x17a447c
+        uint8 _pad_182CC[0xC];
+        void* m_pUnk182D8;                       // +0x182D8  memory is reached through it, Steam 0x10e155a, GOG 0x112e290
+        void* m_pUnk182E0;                       // +0x182E0  memory is reached through it, Steam 0x18d905, GOG 0x165c74
+        uint32 m_nUnk182E8;                      // +0x182E8  used as an integer, Steam 0x1779284, GOG 0x17a44c8
+        // +0x182F0: 8 bytes moved at once, one field or several: read, Steam 0x66bab3, GOG 0x66122b
+        uint8 _pad_182EC[0xC];
+        void* m_pUnk182F8;                       // +0x182F8  memory is reached through it, Steam 0x66ba36, GOG 0x6611ae
+        void* m_pUnk18300;                       // +0x18300  memory is reached through it, Steam 0x1aa4b3, GOG 0x28b7b3
+        uint32 m_nUnk18308;                      // +0x18308  used as an integer, Steam 0x66baff, GOG 0x661277
+        // +0x18310: 8 bytes moved at once, one field or several: read, Steam 0x4123c2, GOG 0x528672
+        uint8 _pad_1830C[0xC];
+        void* m_pUnk18318;                       // +0x18318  memory is reached through it, Steam 0x4122e8, GOG 0x528598
+        void* m_pUnk18320;                       // +0x18320  memory is reached through it, Steam 0x412402, GOG 0x5286b2
+        uint32 m_nUnk18328;                      // +0x18328  used as an integer, Steam 0x412414, GOG 0x5286c4
+    };
+    Unk0230View* m_pUnk0230;                     // +0x230  memory is reached through it, Steam 0x1bb329, GOG 0x1869fa
     uint8 m_Unk0238;                             // +0x238  kind not proven: compared with zero, Steam 0x1c81af9, GOG 0x1c9c7d1
     uint8 _pad_0239[0x1F];
 };
@@ -34,5 +66,23 @@ static_assert(sizeof(HostEffectPreviewer) == 0x258, "HostEffectPreviewer size");
 static_assert(offsetof(HostEffectPreviewer, m_Unk0128) == 0x128, "HostEffectPreviewer::m_Unk0128");
 static_assert(offsetof(HostEffectPreviewer, m_pUnk0230) == 0x230, "HostEffectPreviewer::m_pUnk0230");
 static_assert(offsetof(HostEffectPreviewer, m_Unk0238) == 0x238, "HostEffectPreviewer::m_Unk0238");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk0078) == 0x78, "HostEffectPreviewer::Unk0230View::m_pUnk0078");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_Unk0080) == 0x80, "HostEffectPreviewer::Unk0230View::m_Unk0080");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_nUnk01C0) == 0x1C0, "HostEffectPreviewer::Unk0230View::m_nUnk01C0");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk18298) == 0x18298, "HostEffectPreviewer::Unk0230View::m_pUnk18298");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk182A0) == 0x182A0, "HostEffectPreviewer::Unk0230View::m_pUnk182A0");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_nUnk182A8) == 0x182A8, "HostEffectPreviewer::Unk0230View::m_nUnk182A8");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk182B8) == 0x182B8, "HostEffectPreviewer::Unk0230View::m_pUnk182B8");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk182C0) == 0x182C0, "HostEffectPreviewer::Unk0230View::m_pUnk182C0");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_nUnk182C8) == 0x182C8, "HostEffectPreviewer::Unk0230View::m_nUnk182C8");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk182D8) == 0x182D8, "HostEffectPreviewer::Unk0230View::m_pUnk182D8");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk182E0) == 0x182E0, "HostEffectPreviewer::Unk0230View::m_pUnk182E0");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_nUnk182E8) == 0x182E8, "HostEffectPreviewer::Unk0230View::m_nUnk182E8");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk182F8) == 0x182F8, "HostEffectPreviewer::Unk0230View::m_pUnk182F8");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk18300) == 0x18300, "HostEffectPreviewer::Unk0230View::m_pUnk18300");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_nUnk18308) == 0x18308, "HostEffectPreviewer::Unk0230View::m_nUnk18308");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk18318) == 0x18318, "HostEffectPreviewer::Unk0230View::m_pUnk18318");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk18320) == 0x18320, "HostEffectPreviewer::Unk0230View::m_pUnk18320");
+static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_nUnk18328) == 0x18328, "HostEffectPreviewer::Unk0230View::m_nUnk18328");
 
 }  // namespace sow

@@ -22,7 +22,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x6d1638, GOG 0x6cfeac
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x116ab5c, GOG 0x11a1b44
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x6d1638, GOG 0x6cfeac
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x6d1643, GOG 0x6cfeb7
     int32 m_nPriority;                           // +0x130  derived
     //     Property Priority: its class's reader 0x6d1670 stores here the int its object's property record holds for it, Get(record, Hash("Priority"), default).
@@ -32,5 +36,6 @@ static_assert(sizeof(StartupCommand) == 0x138, "StartupCommand size");
 static_assert(offsetof(StartupCommand, m_pUnk0120) == 0x120, "StartupCommand::m_pUnk0120");
 static_assert(offsetof(StartupCommand, m_pUnk0128) == 0x128, "StartupCommand::m_pUnk0128");
 static_assert(offsetof(StartupCommand, m_nPriority) == 0x130, "StartupCommand::m_nPriority");
+static_assert(offsetof(StartupCommand::Unk0120View, m_pUnk0008) == 0x8, "StartupCommand::Unk0120View::m_pUnk0008");
 
 }  // namespace sow

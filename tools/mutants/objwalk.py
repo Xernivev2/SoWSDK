@@ -112,10 +112,18 @@ m("a long walk is not cut", "        out.cut = not nodes\n", "", "too_long")
 _AL = "after_a_loop"
 m("a loop's register holds after it what the first pass left", "                            brings.pop(k, None)\n", "                            pass\n", _AL)
 m("a loop is read once", "            if not more:\n                return out\n", "            return out\n", _AL)
-m("a loop changes what it does not", "if v[:4] != (y := brings.get(k, (None,)))[:4]\n", "if (y := brings.get(k, (None,))) is not None\n", f"{_AL} or takes_nothing_away")
-m("a register that follows a link is lost after the loop", "and not (of_object(v) and of_object(y) and v[1] != y[1])}", "}", _AL)
-m("an address a loop moves on is what it was", "and not (of_object(v) and of_object(y) and v[1] != y[1])}", "and not (of_object(v) and of_object(y))}", _AL)
-m("a loop is the block it ends with", "changed.setdefault(s, set())\n", "changed.setdefault(pos, set())\n", _AL)
+m("a loop changes what it does not", "                        if v[:4] != y[:4]:\n", "                        if True:\n", f"{_AL} or takes_nothing_away")
+m("a register that follows a link is lost after the loop", "(links if of_object(v) and of_object(y) and v[1] != y[1] else changed)", "changed", _AL)
+m("an address a loop moves on is what it was", "(links if of_object(v) and of_object(y) and v[1] != y[1] else changed)", "(links if of_object(v) and of_object(y) else changed)", _AL)
+m("a loop is the block it ends with", " else changed).setdefault(s, set())\n", " else changed).setdefault(pos, set())\n", _AL)
+_CT = "constants_count"
+m("a loop constants count may end at its first link", ' | (links.get(h, set()) if "counted" in vals else set()):', ":", _CT)
+m("a loop ends at its first link by no compare", '(links.get(h, set()) if "counted" in vals else set())', "links.get(h, set())", f"{_CT} or {_AL}")
+m("a constant counted down counts nothing", "(a[0] == NUM or m in", "(m in", _CT)
+m("two addresses a constant apart count nothing", '(a[0] == NUM or m in ("cmp", "sub") and not isinstance(a[0], tuple))', "a[0] == NUM", _CT)
+m("what the object holds counted down is a constant", 'or m in ("cmp", "sub") and not isinstance(a[0], tuple))', "or not isinstance(a[0], tuple))", _CT)
+m("a local counted down counts nothing", "        if any((slot := self._place(insn, op, vals)) is not None and not of_object(vals.get(slot)) for op in ops):\n            return True\n", "", _CT)
+m("a compare of the object after one of constants is one", '                vals.pop("counted", None)\n', "                pass\n", _CT)
 
 # what code asks of an object
 _G = "class_check_guards"
@@ -126,8 +134,9 @@ m("a helper that returns the object is none", "                        elif of_o
 m("a helper handed the ClassDef is none", "if path[-2:] == (CLASS_INFO, 0):", "if len(path) == 2 and path[-2:] == (CLASS_INFO, 0) and root == 0 and False:", _G)
 m("a guard holds where only one way has it", "    g, out = ga & gb, {}\n", "    g, out = ga | gb, {}\n", _G)
 m("a guard holds of any object", "if g[0] != DEF and g[1][0] == root and g[1][1] == path[:len(g[1][1])])", "if g[0] != DEF)", _G)
-m("a checked object is not told", '                        if guard[0] == IS:\n                            rec.checks.add(guard[1])\n', "", _G)
-m("a helper's checked object is not told", "            rec.checks.update(g[1] for g in held if g[0] == IS)\n", "", _G)
+m("a checked object is not told", "                        rec.asks({guard})\n", "", _G)
+m("a helper's checked object is not told", "            rec.asks(held)\n", "", _G)
+m("every guard asks an object for its class", "            if g[0] == IS:\n                self.checks", "            if True:\n                self.checks", _G)
 _N = "virtual_function_answers"
 m("a virtual function's number is not known", "return (SLOT, this[:3], op.mem.disp), (), 0, 4, NONE", "return None", _N)
 m("a number compared leads both ways", "return \"rflags\", frozenset({said + (True,)}), frozenset({said + (False,)})", "return \"rflags\", frozenset({said + (True,)}), NONE", _N)
@@ -184,6 +193,10 @@ m("a place past the end is the class's", "                    if (mine, p[0]) in
 m("a field ending past the object is its own", "p[0] + min(n for _u, n in uses) > size(mine)", "p[0] >= size(mine)", _L)
 m("a place before the object is its own", "(p[0] < 0 or p[0] + min", "(p[0] + min", _L)
 m("a place below an address handed on is the object's", "                over = below | {", "                over = {", _L)
+_HD = "reads_a_blocks_header"
+m("what free reads past a block's header is the object's", "p = placed(root, place, there if place else b)", "p = placed(root, place, b)", _HD)
+m("what free is handed is handed on as the object", "tuple(bound(g, there) for g in given), mine", "tuple(bound(g, b) for g in given), mine", _HD)
+m("a value free is handed is no pointer", "p = placed(root, place, there if place else b)", "p = placed(root, place, there)", _HD)
 
 # which classes
 _K = "classes_an_object_can_be"
@@ -203,8 +216,8 @@ _D = "stands_under_a_guard"
 m("a guard no class meets stops nothing", "return cls is not None, cls\n", "return True, cls\n", _D)
 m("a guard on another object is not weighed", "                return False, cls\n", "                pass\n", _D)
 m("what another object is not stops the code", "elif g[0] != SAYS or g[4]:", "else:", _D)
-m("a callee runs on the class above the guard", "k = (t, tuple(bound(g, b) for g in given), mine, ", "k = (t, tuple(bound(g, b) for g in given), top, ", _D)
-m("a pointer asked for its class is not told", "                        asked.add((top, p))\n", "                        pass\n", _D)
+m("a callee runs on the class above the guard", "k = (t, tuple(bound(g, there) for g in given), mine, ", "k = (t, tuple(bound(g, there) for g in given), top, ", _D)
+m("a pointer asked for its class is not told", "                        out.asked.setdefault((top, p), set()).update(records)\n", "                        pass\n", _D)
 
 # whose field
 _W, FD = "whose_field", "sdkgen/fields.py"

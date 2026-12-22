@@ -237,6 +237,22 @@ virtual function is a breaking change.
   `m_nDefaultState`, DynamicObjectGroup's `m_nScriptID`, and Quest's `m_nQuestOverride` and `m_nQuestRecord`.
   ScriptTimer's `m_nIntervalMax` and `m_nTickLength` are `uint32`. A `m_Unk` name goes away when the field gets a
   name: do not build on it.
+- Item 3.14, steps 1 to 3: what the pointers point to (`sdkgen/pointed.py`, `inner.py`,
+  `data/<build>/pointers.json`). 120 member pointers have the class of what they lead to: `CCharacter* m_pMount`
+  and `m_pRider`, NavMarker's `BaseClass* m_pTargetObject`, QuestRelay's `Quest*`, CCharacter's `CPlayerObj*`.
+  Each says what shows the class: a method of it called on the object, a function that uses that class's own
+  part, or a class check. 1,552 more point to a view with the fields the game's code uses there, 9,831 fields in
+  961 views; 76 views belong to several members, which one table shows to be one type, and are declared once in
+  `include/sow/views/`. 405 more fields of the classes themselves are declared, used by the functions of the
+  objects they hold or through a typed pointer, and 97 fields get a kind. Both builds agree on every object and
+  class, and no field is decided two ways. 156 new mutants: 1,575 in all. **Breaking:** pointers that were
+  `void*` have a class's or a view's type. `CCharacter::CombatView` is another name for `CCharacterCombatView`,
+  which 19 members point to; the view `QuestRelay::Unk0140View` is gone (its pointer is a `Quest*`). Seven
+  members are renamed by what the pointers show: Quest's `m_nAreaRecord`, `m_nFailureReason`,
+  `m_nDistanceFailureReason`, `m_nPlayerDeathFailureReason` and `m_nNavMarkerTarget`, and
+  DynamicObjectGroupBrush's `m_nAlignment`, are `m_p...`; Quest's `m_nClearSimEventOnCleanup` is
+  `m_bClearSimEventOnCleanup`. Release 0.2.0 had six of them (not `m_nNavMarkerTarget`). Seven fields declared
+  as flags take a value no one knows and are `m_Unk`.
 - Item 0.4: a scan of one build takes 4 GB of memory and under 10 minutes; it took some 47 GB and
   27 minutes. `sdkgen/insns.py` keeps the fields of an instruction the generator reads, not
   capstone's whole record of it, and every one is held to capstone's by a test. The data is the same.

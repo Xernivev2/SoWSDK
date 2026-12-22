@@ -27,17 +27,60 @@ public:
     //     The methods of CComplexAnimVisualization store 0x1ffb5d8 (unnamed, 3 slots) here.
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1c84163, GOG 0x1c9edfb
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1c8416f, GOG 0x1c9ee07
-    uint8 _pad_0138[0x8];
+    struct Unk0138View : ObjectView {
+        uint8 _pad_0000[0x150];
+        void* m_pUnk0150;                        // +0x150  memory is reached through it, Steam 0x1c8405f, GOG 0x1c9ecf7
+        void* m_pUnk0158;                        // +0x158  memory is reached through it, Steam 0x1c8406a, GOG 0x1c9ed02
+        uint8 _pad_0160[0x8];
+        uint64 m_Unk0168;                        // +0x168  kind not proven: compared, Steam 0x1c8404e, GOG 0x1c9ece6
+        float m_fUnk0170;                        // +0x170  a float instruction uses it, Steam 0x1c844de, GOG 0x1c9f176
+        uint8 _pad_0174[0x4];
+        void* m_pUnk0178;                        // +0x178  memory is reached through it, Steam 0x10ce9c, GOG 0x28eaac
+        void* m_pUnk0180;                        // +0x180  memory is reached through it, Steam 0x18d76c, GOG 0x18734f
+        uint32 m_nUnk0188;                       // +0x188  used as an unsigned number, Steam 0x43de72, GOG 0x187332
+        uint8 m_bUnk018C;                        // +0x18C  set to 1, Steam 0x10e27cf, GOG 0x10d540d
+        uint8 _pad_018D[0x1AB];
+        void* m_pUnk0338;                        // +0x338  memory is reached through it, Steam 0x1043ff, GOG 0x10d756
+    };
+    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x43de51, GOG 0x187311
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared, Steam 0x1c843ff, GOG 0x1c9f097
     void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
     //     The methods of CComplexAnimVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb5f0 (unnamed, 2 slots), 0x1ffb600 (unnamed, 2 slots) here.
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1c841eb, GOG 0x1c9ee83
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1c841f6, GOG 0x1c9ee8e
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
     void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1c840fc, GOG 0x1c9ed94
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x1be88a4, GOG 0x1c06158
+    struct Unk0168View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1c847a5, GOG 0x1c9f43d
+        uint8 _pad_0008[0xE0];
+        void* m_pUnk00E8;                        // +0xE8  memory is reached through it, Steam 0x1c54360, GOG 0x1c6f344
+        void* m_pUnk00F0;                        // +0xF0  memory is reached through it, Steam 0x1be88b2, GOG 0x1c06166
+        float m_fUnk00F8;                        // +0xF8  a float instruction uses it, Steam 0x1c543d3, GOG 0x1c6f3b7
+        float m_fUnk00FC;                        // +0xFC  a float instruction uses it, Steam 0x1c54618, GOG 0x1c6f5fc
+        float m_fUnk0100;                        // +0x100  a float instruction uses it, Steam 0x1c54627, GOG 0x1c6f60b
+        float m_fUnk0104;                        // +0x104  a float instruction uses it, Steam 0x1c54622, GOG 0x1c6f606
+        void* m_pUnk0108;                        // +0x108  memory is reached through it, Steam 0x1c53ea8, GOG 0x1c6ee8c
+        float m_fUnk0110;                        // +0x110  a float instruction uses it, Steam 0x1c545fa, GOG 0x1c6f5de
+        float m_fUnk0114;                        // +0x114  a float instruction uses it, Steam 0x1c54604, GOG 0x1c6f5e8
+        float m_fUnk0118;                        // +0x118  a float instruction uses it, Steam 0x1c5460e, GOG 0x1c6f5f2
+        uint8 _pad_011C[0x4];
+        void* m_pUnk0120;                        // +0x120  memory is reached through it, Steam 0x1c53ea8, GOG 0x1c6ee8c
+        float m_fUnk0128;                        // +0x128  a float instruction uses it, Steam 0x1c543d9, GOG 0x1c6f3bd
+        uint8 m_Unk012C;                         // +0x12C  kind not proven: compared with zero, Steam 0x1c54bea, GOG 0x1c6fbce
+        uint8 _pad_012D[0x13];
+        void* m_pUnk0140;                        // +0x140  memory is reached through it, Steam 0x1c543a3, GOG 0x1c6f387
+        uint32 m_nUnk0148;                       // +0x148  used as an integer, Steam 0x1c543a6, GOG 0x1c6f38a
+    };
+    Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x1be88a4, GOG 0x1c06158
     float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x1c84c42, GOG 0x1c9f8da
     uint8 _pad_0174[0x4];
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x10ce9c, GOG 0x28eaac
+    struct Unk0178View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x10ce9c, GOG 0x28eaac
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10cea6, GOG 0x28eab6
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x10ceb1, GOG 0x28eac1
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1c841b0, GOG 0x1c9ee48
+    };
+    Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0x10ce9c, GOG 0x28eaac
     uint64 m_Unk0180;                            // +0x180  kind not proven: compared, Steam 0x1c8419e, GOG 0x1c9ee36
     uint8 _pad_0188[0x4];
     uint8 m_Unk018C;                             // +0x18C  kind not proven: compared with zero, Steam 0x5eafe3, GOG 0x5c7747
@@ -53,6 +96,7 @@ static_assert(sizeof(CComplexAnimVisualization) == 0x340, "CComplexAnimVisualiza
 static_assert(offsetof(CComplexAnimVisualization, m_pTable0120) == 0x120, "CComplexAnimVisualization::m_pTable0120");
 static_assert(offsetof(CComplexAnimVisualization, m_pUnk0128) == 0x128, "CComplexAnimVisualization::m_pUnk0128");
 static_assert(offsetof(CComplexAnimVisualization, m_pUnk0130) == 0x130, "CComplexAnimVisualization::m_pUnk0130");
+static_assert(offsetof(CComplexAnimVisualization, m_pUnk0138) == 0x138, "CComplexAnimVisualization::m_pUnk0138");
 static_assert(offsetof(CComplexAnimVisualization, m_Unk0140) == 0x140, "CComplexAnimVisualization::m_Unk0140");
 static_assert(offsetof(CComplexAnimVisualization, m_pTable0148) == 0x148, "CComplexAnimVisualization::m_pTable0148");
 static_assert(offsetof(CComplexAnimVisualization, m_pUnk0150) == 0x150, "CComplexAnimVisualization::m_pUnk0150");
@@ -66,5 +110,34 @@ static_assert(offsetof(CComplexAnimVisualization, m_Unk018C) == 0x18C, "CComplex
 static_assert(offsetof(CComplexAnimVisualization, m_Unk01D8) == 0x1D8, "CComplexAnimVisualization::m_Unk01D8");
 static_assert(offsetof(CComplexAnimVisualization, m_Unk02F8) == 0x2F8, "CComplexAnimVisualization::m_Unk02F8");
 static_assert(offsetof(CComplexAnimVisualization, m_Unk0320) == 0x320, "CComplexAnimVisualization::m_Unk0320");
+static_assert(offsetof(CComplexAnimVisualization::Unk0138View, m_pUnk0150) == 0x150, "CComplexAnimVisualization::Unk0138View::m_pUnk0150");
+static_assert(offsetof(CComplexAnimVisualization::Unk0138View, m_pUnk0158) == 0x158, "CComplexAnimVisualization::Unk0138View::m_pUnk0158");
+static_assert(offsetof(CComplexAnimVisualization::Unk0138View, m_Unk0168) == 0x168, "CComplexAnimVisualization::Unk0138View::m_Unk0168");
+static_assert(offsetof(CComplexAnimVisualization::Unk0138View, m_fUnk0170) == 0x170, "CComplexAnimVisualization::Unk0138View::m_fUnk0170");
+static_assert(offsetof(CComplexAnimVisualization::Unk0138View, m_pUnk0178) == 0x178, "CComplexAnimVisualization::Unk0138View::m_pUnk0178");
+static_assert(offsetof(CComplexAnimVisualization::Unk0138View, m_pUnk0180) == 0x180, "CComplexAnimVisualization::Unk0138View::m_pUnk0180");
+static_assert(offsetof(CComplexAnimVisualization::Unk0138View, m_nUnk0188) == 0x188, "CComplexAnimVisualization::Unk0138View::m_nUnk0188");
+static_assert(offsetof(CComplexAnimVisualization::Unk0138View, m_bUnk018C) == 0x18C, "CComplexAnimVisualization::Unk0138View::m_bUnk018C");
+static_assert(offsetof(CComplexAnimVisualization::Unk0138View, m_pUnk0338) == 0x338, "CComplexAnimVisualization::Unk0138View::m_pUnk0338");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_pUnk0000) == 0x0, "CComplexAnimVisualization::Unk0168View::m_pUnk0000");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_pUnk00E8) == 0xE8, "CComplexAnimVisualization::Unk0168View::m_pUnk00E8");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_pUnk00F0) == 0xF0, "CComplexAnimVisualization::Unk0168View::m_pUnk00F0");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_fUnk00F8) == 0xF8, "CComplexAnimVisualization::Unk0168View::m_fUnk00F8");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_fUnk00FC) == 0xFC, "CComplexAnimVisualization::Unk0168View::m_fUnk00FC");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_fUnk0100) == 0x100, "CComplexAnimVisualization::Unk0168View::m_fUnk0100");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_fUnk0104) == 0x104, "CComplexAnimVisualization::Unk0168View::m_fUnk0104");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_pUnk0108) == 0x108, "CComplexAnimVisualization::Unk0168View::m_pUnk0108");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_fUnk0110) == 0x110, "CComplexAnimVisualization::Unk0168View::m_fUnk0110");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_fUnk0114) == 0x114, "CComplexAnimVisualization::Unk0168View::m_fUnk0114");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_fUnk0118) == 0x118, "CComplexAnimVisualization::Unk0168View::m_fUnk0118");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_pUnk0120) == 0x120, "CComplexAnimVisualization::Unk0168View::m_pUnk0120");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_fUnk0128) == 0x128, "CComplexAnimVisualization::Unk0168View::m_fUnk0128");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_Unk012C) == 0x12C, "CComplexAnimVisualization::Unk0168View::m_Unk012C");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_pUnk0140) == 0x140, "CComplexAnimVisualization::Unk0168View::m_pUnk0140");
+static_assert(offsetof(CComplexAnimVisualization::Unk0168View, m_nUnk0148) == 0x148, "CComplexAnimVisualization::Unk0168View::m_nUnk0148");
+static_assert(offsetof(CComplexAnimVisualization::Unk0178View, m_pUnk0000) == 0x0, "CComplexAnimVisualization::Unk0178View::m_pUnk0000");
+static_assert(offsetof(CComplexAnimVisualization::Unk0178View, m_pUnk0008) == 0x8, "CComplexAnimVisualization::Unk0178View::m_pUnk0008");
+static_assert(offsetof(CComplexAnimVisualization::Unk0178View, m_pUnk0010) == 0x10, "CComplexAnimVisualization::Unk0178View::m_pUnk0010");
+static_assert(offsetof(CComplexAnimVisualization::Unk0178View, m_pUnk0020) == 0x20, "CComplexAnimVisualization::Unk0178View::m_pUnk0020");
 
 }  // namespace sow

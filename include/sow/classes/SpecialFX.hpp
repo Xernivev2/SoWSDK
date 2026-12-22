@@ -5,9 +5,11 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
+class BaseClass;
 class GameBase;
 
 // SpecialFX
@@ -77,14 +79,38 @@ public:
     //     The methods of SpecialFX store 0x1dc13a0 (second, 7 slots) here.
     uint64 m_Unk0128;                            // +0x128  kind not proven: compared with zero, Steam 0x655744, GOG 0x4b76c8
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1119c22, GOG 0x11269c8
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x10d315, GOG 0x28b1b0
+    struct Unk0138View : ObjectView {
+        uint8 _pad_0000[0x10];
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4ee18a, GOG 0x692952
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x10d35d, GOG 0x28b26c
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared, Steam 0x10d334, GOG 0x28b1b4
+        uint8 _pad_0028[0x10];
+        uint64 m_Unk0038;                        // +0x38  kind not proven: compared with zero, Steam 0x15a040, GOG 0x5f6668
+        uint8 _pad_0040[0x8];
+        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x10d34e, GOG 0x28b23b
+        uint8 _pad_0050[0x8];
+        uint32 m_nUnk0058;                       // +0x58  used as an unsigned number, Steam 0x10dc3b, GOG 0x42cfb3
+        uint8 _pad_005C[0x1C];
+        uint8 m_Unk0078;                         // +0x78  kind not proven: set to 1, Steam 0x1d283cc, GOG 0x119fd0c
+        uint8 _pad_0079[0xB];
+        uint32 m_Unk0084;                        // +0x84  only moved: read, Steam 0x1b1f7d1, GOG 0x1b3e929
+        uint8 _pad_0088[0x48];
+        void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x15a059, GOG 0x5f6681
+        uint8 _pad_00D8[0x140];
+        void* m_pUnk0218;                        // +0x218  memory is reached through it, Steam 0x15a06f, GOG 0x5f6697
+        uint8 _pad_0220[0x3C];
+        uint32 m_nUnk025C;                       // +0x25C  used as an integer, Steam 0x1a9d4b, GOG 0x28b1df
+        void* m_pUnk0260;                        // +0x260  memory is reached through it, Steam 0x1aa9d6, GOG 0x28bcd6
+        uint32 m_nUnk0268;                       // +0x268  used as an integer, Steam 0x10dc20, GOG 0x42cf98
+    };
+    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x10d315, GOG 0x28b1b0
     void* m_pTable0140;                          // +0x140  derived  the table of an object built in place here
     //     The methods of SpecialFX store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    AnimatedCameraRigUnk0358View* m_pUnk0148;    // +0x148  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
     void* m_pUnk0158;                            // +0x158  an address is stored in it, Steam 0x6558d0, GOG 0x4b7854
-    void* m_pTarget;                             // +0x160  derived
-    //     Lua SpecialFX:SetTarget: its method 0x1b1fb08 stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x1b1f7dc, GOG 0x1b3e934.
+    BaseClass* m_pTarget;                        // +0x160  derived
+    //     Lua SpecialFX:SetTarget: its method 0x1b1fb08 stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x1b1f7dc, GOG 0x1b3e934. It points to a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18.
     uint16 m_Unk0168;                            // +0x168  only moved: read, Steam 0x3d980a, GOG 0x5f96d6
     // +0x168 r:i16: Lua SpecialFX:SetEnabled
     uint8 m_bUnk016A;                            // +0x16A  set to 1, Steam 0x722471, GOG 0x5fa011
@@ -120,5 +146,18 @@ static_assert(offsetof(SpecialFX, m_Unk016D) == 0x16D, "SpecialFX::m_Unk016D");
 static_assert(offsetof(SpecialFX, m_bFaceTarget) == 0x16E, "SpecialFX::m_bFaceTarget");
 static_assert(offsetof(SpecialFX, m_Unk016F) == 0x16F, "SpecialFX::m_Unk016F");
 static_assert(offsetof(SpecialFX, m_Unk0170) == 0x170, "SpecialFX::m_Unk0170");
+static_assert(offsetof(SpecialFX::Unk0138View, m_pUnk0010) == 0x10, "SpecialFX::Unk0138View::m_pUnk0010");
+static_assert(offsetof(SpecialFX::Unk0138View, m_pUnk0018) == 0x18, "SpecialFX::Unk0138View::m_pUnk0018");
+static_assert(offsetof(SpecialFX::Unk0138View, m_Unk0020) == 0x20, "SpecialFX::Unk0138View::m_Unk0020");
+static_assert(offsetof(SpecialFX::Unk0138View, m_Unk0038) == 0x38, "SpecialFX::Unk0138View::m_Unk0038");
+static_assert(offsetof(SpecialFX::Unk0138View, m_pUnk0048) == 0x48, "SpecialFX::Unk0138View::m_pUnk0048");
+static_assert(offsetof(SpecialFX::Unk0138View, m_nUnk0058) == 0x58, "SpecialFX::Unk0138View::m_nUnk0058");
+static_assert(offsetof(SpecialFX::Unk0138View, m_Unk0078) == 0x78, "SpecialFX::Unk0138View::m_Unk0078");
+static_assert(offsetof(SpecialFX::Unk0138View, m_Unk0084) == 0x84, "SpecialFX::Unk0138View::m_Unk0084");
+static_assert(offsetof(SpecialFX::Unk0138View, m_pUnk00D0) == 0xD0, "SpecialFX::Unk0138View::m_pUnk00D0");
+static_assert(offsetof(SpecialFX::Unk0138View, m_pUnk0218) == 0x218, "SpecialFX::Unk0138View::m_pUnk0218");
+static_assert(offsetof(SpecialFX::Unk0138View, m_nUnk025C) == 0x25C, "SpecialFX::Unk0138View::m_nUnk025C");
+static_assert(offsetof(SpecialFX::Unk0138View, m_pUnk0260) == 0x260, "SpecialFX::Unk0138View::m_pUnk0260");
+static_assert(offsetof(SpecialFX::Unk0138View, m_nUnk0268) == 0x268, "SpecialFX::Unk0138View::m_nUnk0268");
 
 }  // namespace sow

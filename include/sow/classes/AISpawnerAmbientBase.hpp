@@ -68,32 +68,84 @@ public:
         return reinterpret_cast<void (*)(AISpawnerAmbientBase*)>(at)(this);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1681a7, GOG 0x19e383
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1681a7, GOG 0x19e383
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1681a7, GOG 0x19e383
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1ac7a4f, GOG 0x1ae773b
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x35dbbc, GOG 0x4167f8
     uint32 m_Unk0138;                            // +0x138  kind not proven: compared with zero, Steam 0x35dbac, GOG 0x4167e8
     uint8 _pad_013C[0x4];
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk0140View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0xef677, GOG 0x1ee640
+    };
+    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk0148View : ObjectView {
+        // code reads below this address too (it lies in an object, or past an array's last element): -0x28, -0x20, -0x18, -0x8
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x65926f, GOG 0x5a5a57
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x6592b2, GOG 0x5a5a9a
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x65925c, GOG 0x5a5a44
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x659272, GOG 0x5a5a5a
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x6592b6, GOG 0x5a5a9e
+    };
+    Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint32 m_nUnk0150;                           // +0x150  used as an unsigned number, Steam 0x65917d, GOG 0x5a5965
     uint8 m_bUnk0154;                            // +0x154  set to 1, Steam 0x6591f9, GOG 0x5a59e1
     uint8 _pad_0155[0x3];
-    void* m_pArea;                               // +0x158  derived
+    struct AreaView : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    AreaView* m_pArea;                           // +0x158  derived
     //     Property Area: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Area"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x11fc11, GOG 0x10d756
+    struct Unk0160View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+    };
+    Unk0160View* m_pUnk0160;                     // +0x160  memory is reached through it, Steam 0x11fc11, GOG 0x10d756
     uint64 m_nPredicate;                         // +0x168  derived
     //     Lua AISpawnerAmbientBase:SetPredicate: stores its argument in this field, and only constants in others. Property Predicate: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Predicate"), default).
     uint64 m_nAutoNodeTag;                       // +0x170  derived
     //     Lua AISpawnerAmbientBase:SetAutoNodeTag: this field is the method's only effect on self. Property AutoNodeTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default).
-    void* m_pFortAssaultSide;                    // +0x178  derived
+    struct FortAssaultSideView : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    FortAssaultSideView* m_pFortAssaultSide;     // +0x178  derived
     //     Property FortAssaultSide: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultSide"), default). Its type by its uses: memory is reached through it, Steam 0x167f24, GOG 0x18bb50.
     uint64 m_nFortAssaultStage;                  // +0x180  derived
     //     Property FortAssaultStage: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultStage"), default).
-    void* m_pFortAssaultTag;                     // +0x188  derived
+    struct FortAssaultTagView : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    FortAssaultTagView* m_pFortAssaultTag;       // +0x188  derived
     //     Property FortAssaultTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
     uint64 m_nFortAssaultStageList;              // +0x190  derived
     //     Property FortAssaultStageList: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultStageList"), default).
-    void* m_pGruntInventoryTransform;            // +0x198  derived
+    struct GruntInventoryTransformView : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+    };
+    GruntInventoryTransformView* m_pGruntInventoryTransform; // +0x198  derived
     //     Property GruntInventoryTransform: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GruntInventoryTransform"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
     uint8 m_nUnk01A0;                            // +0x1A0  used as an unsigned number, Steam 0x1682b9, GOG 0x2c7f15
     uint8 _pad_01A1[0x3];
@@ -155,5 +207,27 @@ static_assert(offsetof(AISpawnerAmbientBase, m_Unk01B5) == 0x1B5, "AISpawnerAmbi
 static_assert(offsetof(AISpawnerAmbientBase, m_bFortAssaultInitialSpawner) == 0x1B6, "AISpawnerAmbientBase::m_bFortAssaultInitialSpawner");
 static_assert(offsetof(AISpawnerAmbientBase, m_bFortAssaultCaptureSpawner) == 0x1B7, "AISpawnerAmbientBase::m_bFortAssaultCaptureSpawner");
 static_assert(offsetof(AISpawnerAmbientBase, m_Unk01B8) == 0x1B8, "AISpawnerAmbientBase::m_Unk01B8");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0120View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0120View::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0140View, m_pUnk0000) == 0x0, "AISpawnerAmbientBase::Unk0140View::m_pUnk0000");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0140View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0140View::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0140View, m_pUnk0010) == 0x10, "AISpawnerAmbientBase::Unk0140View::m_pUnk0010");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0140View, m_pUnk0020) == 0x20, "AISpawnerAmbientBase::Unk0140View::m_pUnk0020");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0148View, m_pUnk0000) == 0x0, "AISpawnerAmbientBase::Unk0148View::m_pUnk0000");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0148View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0148View::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientBase::AreaView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::AreaView::m_nUnk0001");
+static_assert(offsetof(AISpawnerAmbientBase::AreaView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::AreaView::m_pUnk0018");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0160View, m_nUnk0000) == 0x0, "AISpawnerAmbientBase::Unk0160View::m_nUnk0000");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0160View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0160View::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0160View, m_pUnk0010) == 0x10, "AISpawnerAmbientBase::Unk0160View::m_pUnk0010");
+static_assert(offsetof(AISpawnerAmbientBase::Unk0160View, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::Unk0160View::m_pUnk0018");
+static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::FortAssaultSideView::m_nUnk0001");
+static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::FortAssaultSideView::m_pUnk0018");
+static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_Unk0020) == 0x20, "AISpawnerAmbientBase::FortAssaultSideView::m_Unk0020");
+static_assert(offsetof(AISpawnerAmbientBase::FortAssaultTagView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::FortAssaultTagView::m_nUnk0001");
+static_assert(offsetof(AISpawnerAmbientBase::FortAssaultTagView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::FortAssaultTagView::m_pUnk0018");
+static_assert(offsetof(AISpawnerAmbientBase::GruntInventoryTransformView, m_nUnk0000) == 0x0, "AISpawnerAmbientBase::GruntInventoryTransformView::m_nUnk0000");
+static_assert(offsetof(AISpawnerAmbientBase::GruntInventoryTransformView, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::GruntInventoryTransformView::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientBase::GruntInventoryTransformView, m_pUnk0010) == 0x10, "AISpawnerAmbientBase::GruntInventoryTransformView::m_pUnk0010");
+static_assert(offsetof(AISpawnerAmbientBase::GruntInventoryTransformView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::GruntInventoryTransformView::m_pUnk0018");
 
 }  // namespace sow

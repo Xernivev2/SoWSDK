@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/CPlayerObjUnk38C0View.hpp"
 
 namespace sow {
 
@@ -34,13 +35,27 @@ public:
         return reinterpret_cast<void (*)(CombatTrapPlacement*)>(at)(this);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    void* m_pAlignment;                          // +0x128  derived
+    struct Unk0120View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
+        uint8 _pad_0002[0x6];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct AlignmentView : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    AlignmentView* m_pAlignment;                 // +0x128  derived
     //     Property Alignment: its class's reader 0x1a4e464 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Alignment"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of CombatTrapPlacement store 0x1daaa20 (unnamed, 1 slot), 0x1dbd688 (unnamed, 2 slots), 0x1dbd698 (unnamed, 2 slots) here.
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x19b7e4b, GOG 0x19dbd9b
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x19b7e56, GOG 0x19dbda6
+    CPlayerObjUnk38C0View* m_pUnk0138;           // +0x138  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
     void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x1a4e34e, GOG 0x1a6fd32
     uint64 m_Unk0150;                            // +0x150  kind not proven: compared with zero, Steam 0x1a4e2d6, GOG 0x1a6fcba
     // +0x150 r:i64: Lua CombatTrapPlacement:CreateTrapInstance
@@ -53,5 +68,12 @@ static_assert(offsetof(CombatTrapPlacement, m_pUnk0138) == 0x138, "CombatTrapPla
 static_assert(offsetof(CombatTrapPlacement, m_pUnk0140) == 0x140, "CombatTrapPlacement::m_pUnk0140");
 static_assert(offsetof(CombatTrapPlacement, m_pUnk0148) == 0x148, "CombatTrapPlacement::m_pUnk0148");
 static_assert(offsetof(CombatTrapPlacement, m_Unk0150) == 0x150, "CombatTrapPlacement::m_Unk0150");
+static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_nUnk0000) == 0x0, "CombatTrapPlacement::Unk0120View::m_nUnk0000");
+static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_nUnk0001) == 0x1, "CombatTrapPlacement::Unk0120View::m_nUnk0001");
+static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_pUnk0008) == 0x8, "CombatTrapPlacement::Unk0120View::m_pUnk0008");
+static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_pUnk0010) == 0x10, "CombatTrapPlacement::Unk0120View::m_pUnk0010");
+static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_pUnk0018) == 0x18, "CombatTrapPlacement::Unk0120View::m_pUnk0018");
+static_assert(offsetof(CombatTrapPlacement::AlignmentView, m_nUnk0001) == 0x1, "CombatTrapPlacement::AlignmentView::m_nUnk0001");
+static_assert(offsetof(CombatTrapPlacement::AlignmentView, m_pUnk0018) == 0x18, "CombatTrapPlacement::AlignmentView::m_pUnk0018");
 
 }  // namespace sow

@@ -41,10 +41,18 @@ public:
         return reinterpret_cast<void (*)(AISpawnerAmbientLocation*, void*)>(at)(this, pLocation);
     }
 
-    void* m_pLocation;                           // +0x1C0  derived
+    struct LocationView : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    LocationView* m_pLocation;                   // +0x1C0  derived
     //     Lua AISpawnerAmbientLocation:GetLocation, AISpawnerAmbientLocation:SetLocation: this field is the method's only effect on self (through the leaf method 0x1ac3e68). Property Location: its class's reader 0x1ac3dd0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Location"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
 };
 static_assert(sizeof(AISpawnerAmbientLocation) == 0x1C8, "AISpawnerAmbientLocation size");
 static_assert(offsetof(AISpawnerAmbientLocation, m_pLocation) == 0x1C0, "AISpawnerAmbientLocation::m_pLocation");
+static_assert(offsetof(AISpawnerAmbientLocation::LocationView, m_nUnk0001) == 0x1, "AISpawnerAmbientLocation::LocationView::m_nUnk0001");
+static_assert(offsetof(AISpawnerAmbientLocation::LocationView, m_pUnk0018) == 0x18, "AISpawnerAmbientLocation::LocationView::m_pUnk0018");
 
 }  // namespace sow

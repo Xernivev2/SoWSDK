@@ -22,7 +22,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1c82422, GOG 0x1c9d112
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1c82422, GOG 0x1c9d112
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1c82422, GOG 0x1c9d112
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1c8248f, GOG 0x1c9d17f
     uint8 _pad_0130[0x78];
     void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
@@ -40,5 +44,6 @@ static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01B0) == 0x1B0, "CShaderTr
 static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01B8) == 0x1B8, "CShaderTreeEditGeometry::m_pUnk01B8");
 static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01C0) == 0x1C0, "CShaderTreeEditGeometry::m_pUnk01C0");
 static_assert(offsetof(CShaderTreeEditGeometry, m_nUnk01C8) == 0x1C8, "CShaderTreeEditGeometry::m_nUnk01C8");
+static_assert(offsetof(CShaderTreeEditGeometry::Unk0120View, m_pUnk0008) == 0x8, "CShaderTreeEditGeometry::Unk0120View::m_pUnk0008");
 
 }  // namespace sow

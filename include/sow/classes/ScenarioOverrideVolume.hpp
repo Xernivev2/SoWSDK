@@ -68,13 +68,47 @@ public:
         return reinterpret_cast<void (*)(ScenarioOverrideVolume*, bool)>(at)(this, bEnabled);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    struct Unk0120View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0xf3ab97, GOG 0xf51ba7
+        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x18bdb5, GOG 0x1f82d5
+        uint8 _pad_0002[0x6];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0xf3abaf, GOG 0xf51bbf
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0xf3a992, GOG 0xf519a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0xf3abf6, GOG 0xf51c06
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     // +0x120 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:SetEnabled
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x2f9df2, GOG 0x13b822
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk0128View : ObjectView {
+        uint8 _pad_0000[0x96090];
+        void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
+    };
+    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    struct Unk0130View : ObjectView {
+        uint64 m_Unk0000;                        // +0x0  kind not proven: used as an integer, Steam 0x2f9df6, GOG 0x13b826
+        uint64 m_Unk0008;                        // +0x8  kind not proven: used as an integer, Steam 0x2f9df6, GOG 0x13b826
+        uint8 _pad_0010[0x14];
+        uint8 m_Unk0024;                         // +0x24  kind not proven: compared with zero, Steam 0x10c87d9, GOG 0x10cf925
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x2f9df2, GOG 0x13b822
+    struct Unk0138View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5ee824, GOG 0x7a4f50
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5ee82e, GOG 0x7a4f5a
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x5ee839, GOG 0x7a4f65
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+    };
+    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     // +0x138 ptr/r:i64: Lua ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk0140View : ObjectView {
+        // code reads below this address too (it lies in an object, or past an array's last element): -0x28, -0x20, -0x18, -0x8
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5ee7eb, GOG 0x5c6527
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5ee90e, GOG 0x5c656a
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x5ee7d8, GOG 0x5c6514
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x5ee7ee, GOG 0x5c652a
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x5ee912, GOG 0x5c656e
+    };
+    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     // +0x140 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory, ScenarioOverrideVolume:SetEnabled
     uint32 m_nUnk0148;                           // +0x148  used as an unsigned number, Steam 0x5ef71a, GOG 0x5c79c6
     uint8 m_bUnk014C;                            // +0x14C  set to 1, Steam 0x111095b, GOG 0x1141e91
@@ -111,5 +145,21 @@ static_assert(offsetof(ScenarioOverrideVolume, m_bTriggerOnPlayer) == 0x159, "Sc
 static_assert(offsetof(ScenarioOverrideVolume, m_Unk015A) == 0x15A, "ScenarioOverrideVolume::m_Unk015A");
 static_assert(offsetof(ScenarioOverrideVolume, m_Unk015B) == 0x15B, "ScenarioOverrideVolume::m_Unk015B");
 static_assert(offsetof(ScenarioOverrideVolume, m_Unk015C) == 0x15C, "ScenarioOverrideVolume::m_Unk015C");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_nUnk0000) == 0x0, "ScenarioOverrideVolume::Unk0120View::m_nUnk0000");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_nUnk0001) == 0x1, "ScenarioOverrideVolume::Unk0120View::m_nUnk0001");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_pUnk0008) == 0x8, "ScenarioOverrideVolume::Unk0120View::m_pUnk0008");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_pUnk0010) == 0x10, "ScenarioOverrideVolume::Unk0120View::m_pUnk0010");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_pUnk0018) == 0x18, "ScenarioOverrideVolume::Unk0120View::m_pUnk0018");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0120View, m_Unk0020) == 0x20, "ScenarioOverrideVolume::Unk0120View::m_Unk0020");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0128View, m_pUnk96090) == 0x96090, "ScenarioOverrideVolume::Unk0128View::m_pUnk96090");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0130View, m_Unk0000) == 0x0, "ScenarioOverrideVolume::Unk0130View::m_Unk0000");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0130View, m_Unk0008) == 0x8, "ScenarioOverrideVolume::Unk0130View::m_Unk0008");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0130View, m_Unk0024) == 0x24, "ScenarioOverrideVolume::Unk0130View::m_Unk0024");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0138View, m_pUnk0000) == 0x0, "ScenarioOverrideVolume::Unk0138View::m_pUnk0000");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0138View, m_pUnk0008) == 0x8, "ScenarioOverrideVolume::Unk0138View::m_pUnk0008");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0138View, m_pUnk0010) == 0x10, "ScenarioOverrideVolume::Unk0138View::m_pUnk0010");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0138View, m_pUnk0020) == 0x20, "ScenarioOverrideVolume::Unk0138View::m_pUnk0020");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0140View, m_pUnk0000) == 0x0, "ScenarioOverrideVolume::Unk0140View::m_pUnk0000");
+static_assert(offsetof(ScenarioOverrideVolume::Unk0140View, m_pUnk0008) == 0x8, "ScenarioOverrideVolume::Unk0140View::m_pUnk0008");
 
 }  // namespace sow

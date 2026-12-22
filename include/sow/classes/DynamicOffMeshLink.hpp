@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/DynamicOffMeshLinkUnk0128View.hpp"
 
 namespace sow {
 
@@ -45,18 +46,32 @@ public:
     }
 
     void* m_pUnk0120;                            // +0x120  an address is stored in it, Steam 0x49c82b, GOG 0x423a0b
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x49c835, GOG 0x423a15
+    DynamicOffMeshLinkUnk0128View* m_pUnk0128;   // +0x128  memory is reached through it, Steam 0x49c835, GOG 0x423a15
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x49c840, GOG 0x423a20
     void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x49c9ca, GOG 0x423baa
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
+    DynamicOffMeshLink* m_pUnk0140;              // +0x140  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512; a DynamicOffMeshLink: a function it is handed to uses that class's own part, Steam 0x1ad1bf8, GOG 0x1af11b8
     void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x49c82b, GOG 0x423a0b
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x49c835, GOG 0x423a15
+    DynamicOffMeshLinkUnk0128View* m_pUnk0150;   // +0x150  memory is reached through it, Steam 0x49c835, GOG 0x423a15
     void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x49c840, GOG 0x423a20
     void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x49c9ca, GOG 0x423baa
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x1ad12cb, GOG 0x1af088b
-    void* m_pMovementType;                       // +0x170  derived
+    DynamicOffMeshLink* m_pUnk0168;              // +0x168  memory is reached through it, Steam 0x1ad12cb, GOG 0x1af088b; a DynamicOffMeshLink: a function it is handed to uses that class's own part, Steam 0x1ad1bf8, GOG 0x1af11b8
+    struct MovementTypeView : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
+    };
+    MovementTypeView* m_pMovementType;           // +0x170  derived
     //     Property MovementType: its class's reader 0x6f0ef70 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("MovementType"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0178View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x27877f, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+    };
+    Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint32 m_nUnk0180;                           // +0x180  used as an unsigned number, Steam 0x71a4c1, GOG 0x71dced
     // +0x180 r:i32: Lua DynamicOffMeshLink:SetEnabled
     uint32 m_Unk0184;                            // +0x184  only moved: written, Steam 0x6f0efbc, GOG 0x1af153c
@@ -92,5 +107,13 @@ static_assert(offsetof(DynamicOffMeshLink, m_bEnabled) == 0x190, "DynamicOffMesh
 static_assert(offsetof(DynamicOffMeshLink, m_Unk0191) == 0x191, "DynamicOffMeshLink::m_Unk0191");
 static_assert(offsetof(DynamicOffMeshLink, m_bAttachToNavMesh) == 0x192, "DynamicOffMeshLink::m_bAttachToNavMesh");
 static_assert(offsetof(DynamicOffMeshLink, m_Unk0195) == 0x195, "DynamicOffMeshLink::m_Unk0195");
+static_assert(offsetof(DynamicOffMeshLink::MovementTypeView, m_nUnk0000) == 0x0, "DynamicOffMeshLink::MovementTypeView::m_nUnk0000");
+static_assert(offsetof(DynamicOffMeshLink::MovementTypeView, m_pUnk0008) == 0x8, "DynamicOffMeshLink::MovementTypeView::m_pUnk0008");
+static_assert(offsetof(DynamicOffMeshLink::MovementTypeView, m_pUnk0010) == 0x10, "DynamicOffMeshLink::MovementTypeView::m_pUnk0010");
+static_assert(offsetof(DynamicOffMeshLink::MovementTypeView, m_pUnk0018) == 0x18, "DynamicOffMeshLink::MovementTypeView::m_pUnk0018");
+static_assert(offsetof(DynamicOffMeshLink::Unk0178View, m_nUnk0000) == 0x0, "DynamicOffMeshLink::Unk0178View::m_nUnk0000");
+static_assert(offsetof(DynamicOffMeshLink::Unk0178View, m_pUnk0008) == 0x8, "DynamicOffMeshLink::Unk0178View::m_pUnk0008");
+static_assert(offsetof(DynamicOffMeshLink::Unk0178View, m_pUnk0010) == 0x10, "DynamicOffMeshLink::Unk0178View::m_pUnk0010");
+static_assert(offsetof(DynamicOffMeshLink::Unk0178View, m_pUnk0018) == 0x18, "DynamicOffMeshLink::Unk0178View::m_pUnk0018");
 
 }  // namespace sow

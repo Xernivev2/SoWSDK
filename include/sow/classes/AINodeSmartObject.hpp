@@ -4,8 +4,11 @@
 #pragma once
 
 #include "sow/classes/AINodeUsableAbstract.hpp"
+#include "sow/views/AINodeSmartObjectUnk0290View.hpp"
 
 namespace sow {
+
+class NavMarker;
 
 // AINodeSmartObject
 //   size 0x2B0 (688 bytes), abstract (no constructor), ClassDef flags 0x1
@@ -37,22 +40,53 @@ public:
     float m_fReactivationTime;                   // +0x240  derived
     //     Property ReactivationTime: its class's reader 0x3600c8 stores here the float its object's property record holds for it, Get(record, Hash("ReactivationTime"), default).
     uint8 _pad_0244[0x4];
-    void* m_pUnk0248;                            // +0x248  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-    void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    struct Unk0248View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    Unk0248View* m_pUnk0248;                     // +0x248  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    struct Unk0250View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    Unk0250View* m_pUnk0250;                     // +0x250  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     void* m_pTable0258;                          // +0x258  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 13 more store 0x1daaa00 (unnamed, 2 slots) here.
-    void* m_pUnk0260;                            // +0x260  memory is reached through it, Steam 0x19168d, GOG 0x1fdd0d
+    struct Unk0260View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x445692, GOG 0x621716
+    };
+    Unk0260View* m_pUnk0260;                     // +0x260  memory is reached through it, Steam 0x19168d, GOG 0x1fdd0d
     void* m_pUnk0268;                            // +0x268  memory is reached through it, Steam 0x191698, GOG 0x1fdd18
     void* m_pUnk0270;                            // +0x270  an address is stored in it, Steam 0x2bff4c, GOG 0x520f70
-    void* m_pUnk0278;                            // +0x278  memory is reached through it, Steam 0x111e660, GOG 0x115c53a
+    struct Unk0278View : ObjectView {
+        uint8 _pad_0000[0xAC];
+        float m_fUnk00AC;                        // +0xAC  a float instruction uses it, Steam 0x1ae80b1, GOG 0x1b07669
+        float m_fUnk00B0;                        // +0xB0  a float instruction uses it, Steam 0x1ae80bb, GOG 0x1b07673
+        float m_fUnk00B4;                        // +0xB4  a float instruction uses it, Steam 0x1ae80c7, GOG 0x1b0767f
+        uint8 _pad_00B8[0xE0];
+        void* m_pUnk0198;                        // +0x198  memory is reached through it, Steam 0x111e670, GOG 0x115c54a
+        uint8 _pad_01A0[0x50];
+        void* m_pUnk01F0;                        // +0x1F0  memory is reached through it, Steam 0x1acd176, GOG 0x1aec6f6
+        void* m_pUnk01F8;                        // +0x1F8  memory is reached through it, Steam 0x1acd18d, GOG 0x1aec70d
+    };
+    Unk0278View* m_pUnk0278;                     // +0x278  memory is reached through it, Steam 0x111e660, GOG 0x115c53a
     uint8 m_Unk0280;                             // +0x280  kind not proven: compared with zero, Steam 0x120128, GOG 0x139be0
     uint8 _pad_0281[0x7];
     void* m_pTable0288;                          // +0x288  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 13 more store 0x1db0718 (unnamed, 2 slots) here.
-    void* m_pUnk0290;                            // +0x290  memory is reached through it, Steam 0x697c61, GOG 0x71a825
-    void* m_pUnk0298;                            // +0x298  memory is reached through it, Steam 0x697c6c, GOG 0x71a830
+    AINodeSmartObjectUnk0290View* m_pUnk0290;    // +0x290  memory is reached through it, Steam 0x697bfe, GOG 0x71a7c2
+    void* m_pUnk0298;                            // +0x298  memory is reached through it, Steam 0x697c09, GOG 0x71a7cd
     void* m_pUnk02A0;                            // +0x2A0  an address is stored in it, Steam 0x2bff70, GOG 0x520f94
-    void* m_pUnk02A8;                            // +0x2A8  memory is reached through it, Steam 0x109ed6, GOG 0x166067
+    NavMarker* m_pUnk02A8;                       // +0x2A8  memory is reached through it, Steam 0x109ed6, GOG 0x166067; a NavMarker: its method is called on it, Steam 0x1162dbc, GOG 0x1188328
 };
 static_assert(sizeof(AINodeSmartObject) == 0x2B0, "AINodeSmartObject size");
 static_assert(offsetof(AINodeSmartObject, m_fReactivationTime) == 0x240, "AINodeSmartObject::m_fReactivationTime");
@@ -69,5 +103,22 @@ static_assert(offsetof(AINodeSmartObject, m_pUnk0290) == 0x290, "AINodeSmartObje
 static_assert(offsetof(AINodeSmartObject, m_pUnk0298) == 0x298, "AINodeSmartObject::m_pUnk0298");
 static_assert(offsetof(AINodeSmartObject, m_pUnk02A0) == 0x2A0, "AINodeSmartObject::m_pUnk02A0");
 static_assert(offsetof(AINodeSmartObject, m_pUnk02A8) == 0x2A8, "AINodeSmartObject::m_pUnk02A8");
+static_assert(offsetof(AINodeSmartObject::Unk0248View, m_nUnk0000) == 0x0, "AINodeSmartObject::Unk0248View::m_nUnk0000");
+static_assert(offsetof(AINodeSmartObject::Unk0248View, m_pUnk0008) == 0x8, "AINodeSmartObject::Unk0248View::m_pUnk0008");
+static_assert(offsetof(AINodeSmartObject::Unk0248View, m_pUnk0010) == 0x10, "AINodeSmartObject::Unk0248View::m_pUnk0010");
+static_assert(offsetof(AINodeSmartObject::Unk0248View, m_pUnk0018) == 0x18, "AINodeSmartObject::Unk0248View::m_pUnk0018");
+static_assert(offsetof(AINodeSmartObject::Unk0248View, m_Unk0020) == 0x20, "AINodeSmartObject::Unk0248View::m_Unk0020");
+static_assert(offsetof(AINodeSmartObject::Unk0250View, m_nUnk0000) == 0x0, "AINodeSmartObject::Unk0250View::m_nUnk0000");
+static_assert(offsetof(AINodeSmartObject::Unk0250View, m_pUnk0008) == 0x8, "AINodeSmartObject::Unk0250View::m_pUnk0008");
+static_assert(offsetof(AINodeSmartObject::Unk0250View, m_pUnk0010) == 0x10, "AINodeSmartObject::Unk0250View::m_pUnk0010");
+static_assert(offsetof(AINodeSmartObject::Unk0250View, m_pUnk0018) == 0x18, "AINodeSmartObject::Unk0250View::m_pUnk0018");
+static_assert(offsetof(AINodeSmartObject::Unk0250View, m_Unk0020) == 0x20, "AINodeSmartObject::Unk0250View::m_Unk0020");
+static_assert(offsetof(AINodeSmartObject::Unk0260View, m_pUnk0008) == 0x8, "AINodeSmartObject::Unk0260View::m_pUnk0008");
+static_assert(offsetof(AINodeSmartObject::Unk0278View, m_fUnk00AC) == 0xAC, "AINodeSmartObject::Unk0278View::m_fUnk00AC");
+static_assert(offsetof(AINodeSmartObject::Unk0278View, m_fUnk00B0) == 0xB0, "AINodeSmartObject::Unk0278View::m_fUnk00B0");
+static_assert(offsetof(AINodeSmartObject::Unk0278View, m_fUnk00B4) == 0xB4, "AINodeSmartObject::Unk0278View::m_fUnk00B4");
+static_assert(offsetof(AINodeSmartObject::Unk0278View, m_pUnk0198) == 0x198, "AINodeSmartObject::Unk0278View::m_pUnk0198");
+static_assert(offsetof(AINodeSmartObject::Unk0278View, m_pUnk01F0) == 0x1F0, "AINodeSmartObject::Unk0278View::m_pUnk01F0");
+static_assert(offsetof(AINodeSmartObject::Unk0278View, m_pUnk01F8) == 0x1F8, "AINodeSmartObject::Unk0278View::m_pUnk01F8");
 
 }  // namespace sow

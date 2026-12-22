@@ -7,6 +7,9 @@
 
 namespace sow {
 
+class WorldCamera;
+class WorldCameraController;
+
 // WorldCameraInfluencePoint
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -21,8 +24,8 @@ public:
     // overrides: WorldCameraInfluencePoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a2bd39, GOG 0x1a4d915
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x2b1a48, GOG 0x230e01
+    WorldCameraController* m_pUnk0120;           // +0x120  memory is reached through it, Steam 0x1a2bd39, GOG 0x1a4d915; a WorldCameraController: a function it is handed to uses that class's own part, Steam 0x1a2d9d0, GOG 0x1a4f5ac
+    WorldCamera* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x2b1a48, GOG 0x230e01; a WorldCamera: a function it is handed to uses that class's own part, Steam 0x1a2d6cc, GOG 0x1a4f2a8
 };
 static_assert(sizeof(WorldCameraInfluencePoint) == 0x130, "WorldCameraInfluencePoint size");
 static_assert(offsetof(WorldCameraInfluencePoint, m_pUnk0120) == 0x120, "WorldCameraInfluencePoint::m_pUnk0120");

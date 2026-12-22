@@ -29,9 +29,40 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_028();  // slot 0x28, 1 implementation; parameters not known
     SOW_UNNAMED_SLOT virtual bool Unk_029();  // slot 0x29, 1 implementation; returns bool: a caller's use
 
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
+    struct Unk0140View : ObjectView {
+        uint8 _pad_0000[0x10];
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4ee18a, GOG 0x692952
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x10dc99, GOG 0x28b26c
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared, Steam 0x10dc66, GOG 0x28b1b4
+        uint8 _pad_0028[0x10];
+        uint64 m_Unk0038;                        // +0x38  kind not proven: compared with zero, Steam 0x15a040, GOG 0x5f6668
+        uint8 _pad_0040[0x8];
+        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x10dc88, GOG 0x28b23b
+        uint8 _pad_0050[0x8];
+        uint32 m_nUnk0058;                       // +0x58  used as an unsigned number, Steam 0x10dc3b, GOG 0x42cfb3
+        uint8 _pad_005C[0x74];
+        void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x15a059, GOG 0x5f6681
+        uint8 _pad_00D8[0x140];
+        void* m_pUnk0218;                        // +0x218  memory is reached through it, Steam 0x15a06f, GOG 0x5f6697
+        uint8 _pad_0220[0x3C];
+        uint32 m_nUnk025C;                       // +0x25C  used as an integer, Steam 0x1a9d4b, GOG 0x28b1df
+        uint64 m_Unk0260;                        // +0x260  kind not proven: compared with zero, Steam 0x1a9d3b, GOG 0x28b1cf
+        uint32 m_nUnk0268;                       // +0x268  used as an integer, Steam 0x10dc20, GOG 0x42cf98
+    };
+    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
 };
 static_assert(sizeof(CClientCinematicEffect) == 0x148, "CClientCinematicEffect size");
 static_assert(offsetof(CClientCinematicEffect, m_pUnk0140) == 0x140, "CClientCinematicEffect::m_pUnk0140");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_pUnk0010) == 0x10, "CClientCinematicEffect::Unk0140View::m_pUnk0010");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_pUnk0018) == 0x18, "CClientCinematicEffect::Unk0140View::m_pUnk0018");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_Unk0020) == 0x20, "CClientCinematicEffect::Unk0140View::m_Unk0020");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_Unk0038) == 0x38, "CClientCinematicEffect::Unk0140View::m_Unk0038");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_pUnk0048) == 0x48, "CClientCinematicEffect::Unk0140View::m_pUnk0048");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_nUnk0058) == 0x58, "CClientCinematicEffect::Unk0140View::m_nUnk0058");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_pUnk00D0) == 0xD0, "CClientCinematicEffect::Unk0140View::m_pUnk00D0");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_pUnk0218) == 0x218, "CClientCinematicEffect::Unk0140View::m_pUnk0218");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_nUnk025C) == 0x25C, "CClientCinematicEffect::Unk0140View::m_nUnk025C");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_Unk0260) == 0x260, "CClientCinematicEffect::Unk0140View::m_Unk0260");
+static_assert(offsetof(CClientCinematicEffect::Unk0140View, m_nUnk0268) == 0x268, "CClientCinematicEffect::Unk0140View::m_nUnk0268");
 
 }  // namespace sow

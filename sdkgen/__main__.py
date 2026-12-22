@@ -23,7 +23,8 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, derive, diagnostics, emit_ids, emit_named, fields, fills, inheritance, pointees, propnames, signatures, slotproof
+from . import __version__, addresses, derive, diagnostics, emit_ids, emit_named, fields, fills, inheritance, pointed, pointees, propnames, \
+    signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -61,6 +62,10 @@ def _catalogs() -> Dict[str, Dict]:
         if os.path.isfile(fp):
             with open(fp, encoding="utf-8") as f:
                 cat["fields"] = json.load(f)
+        op = os.path.join(os.path.dirname(p), "pointers.json")
+        if os.path.isfile(op):
+            with open(op, encoding="utf-8") as f:
+                cat["pointers"] = json.load(f)
         out[cat["build"]["name"]] = cat
     return out
 
@@ -157,7 +162,8 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
 
 def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
                 confirmed=None, recovered=None, bases=None, functions=None, views=None, filled=None,
-                properties=None, unnamed=None, texts=None, found_fields=None, retyped=None) -> str:
+                properties=None, unnamed=None, texts=None, found_fields=None, retyped=None,
+                pointer_lines=None) -> str:
     views = views or {}
     filled = filled or []
     properties = properties or {"rows": [], "refused": []}
@@ -298,7 +304,7 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
     lines += ["", f"Property stores refused ({len(properties['refused'])}):", ""]
     lines += [f"- {x}" for x in properties["refused"]]
     lines += diagnostics.derived_lines(texts)
-    lines += fields.derived_lines(found_fields or {}, members, retyped or [])
+    lines += fields.derived_lines(found_fields or {}, members, retyped or []) + (pointer_lines or [])
     lines += ["", f"Refused ({len(refused) + len(dropped)}):", ""]
     lines += [f"- {x}" for x in refused + dropped]
     return "\n".join(lines) + "\n"
@@ -469,8 +475,16 @@ def cmd_headers(args) -> int:
             m.source = "fields"
     members, udropped = _merge(members, fields_read)
     dropped += udropped
+    # roadmap 3.4 and 3.14: what the pointers lead to, a class or a view
     views, vrefused = pointees.views(found, members, pointees.touched(classes, binds, poly))
     refused += vrefused
+    odocs = {b: c["pointers"] for b, c in cats.items()} if all("pointers" in c for c in cats.values()) else {}
+    objects = pointed.together(odocs) if odocs else {}
+    named_views, size = views, {n: c["size"] for n, c in classes.items()}
+    of_class = pointed.give_classes(objects, members, size)
+    carried, crefused = pointed.carry_names(objects, members, named_views, layout.owner_of)
+    refused += crefused
+    views, shared = pointed.views(objects, members, named_views, size)
     slot_names, conflicts = derive.slot_names(classes, plan, binds)
     slot_users = derive.slot_users(classes, plan, binds)
     field_ev = derive.field_evidence(classes, binds, poly)
@@ -492,7 +506,7 @@ def cmd_headers(args) -> int:
     stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes,
                  functions_by_class(cats, args.primary), address=True, views=views,
                  statics=functions_by_class(cats, args.primary, "statics"), unnamed=unnamed,
-                 moved=fields.leads(fdocs) if fdocs else None)
+                 moved=fields.leads(fdocs) if fdocs else None, shared=shared)
     for build, cat in sorted(cats.items()):              # roadmap 2.1: every build's IDs
         with open(checked_output(os.path.join(DATA, build, "addresses.json")), "w", encoding="utf-8",
                   newline="\n") as f:
@@ -512,10 +526,10 @@ def cmd_headers(args) -> int:
                              if c["vtable"].get("status") == "recovered"},
                             {n: (c["classdef_parent"], c["parent"]) for n, c in classes.items()
                              if c.get("cpp_base")},
-                            (cats[args.primary].get("arguments") or {}).get("functions"), views,
+                            (cats[args.primary].get("arguments") or {}).get("functions"), named_views,
                             filled.get(args.primary, []),
                             (cats[args.primary].get("arguments") or {}).get("properties"), unnamed, texts,
-                            found_fields, retyped))
+                            found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

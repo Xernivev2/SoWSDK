@@ -25,10 +25,22 @@ public:
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on WorldMapNavMarker
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on WorldMapNavMarker
 
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1a2e144, GOG 0x1a4fd20
+    struct Unk0150View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1a2eaf3, GOG 0x1a506cf
+    };
+    Unk0150View* m_pUnk0150;                     // +0x150  memory is reached through it, Steam 0x1a2e144, GOG 0x1a4fd20
     void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1a2e14f, GOG 0x1a4fd2b
     void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x6d26b5f, GOG 0x1a4fe4b
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0168View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
+        uint8 _pad_0002[0x6];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x27877f, GOG 0x2b5697
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
+    };
+    Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint32 m_Unk0170;                            // +0x170  only moved: written, Steam 0x1a2eab1, GOG 0x1a5068d
     uint32 m_Unk0174;                            // +0x174  only moved: written, Steam 0x1a2eabd, GOG 0x1a50699
     uint32 m_Unk0178;                            // +0x178  only moved: written, Steam 0x1a2eac9, GOG 0x1a506a5
@@ -48,5 +60,11 @@ static_assert(offsetof(WorldUIMapZoneInfoNode, m_Unk0174) == 0x174, "WorldUIMapZ
 static_assert(offsetof(WorldUIMapZoneInfoNode, m_Unk0178) == 0x178, "WorldUIMapZoneInfoNode::m_Unk0178");
 static_assert(offsetof(WorldUIMapZoneInfoNode, m_nUnk0188) == 0x188, "WorldUIMapZoneInfoNode::m_nUnk0188");
 static_assert(offsetof(WorldUIMapZoneInfoNode, m_Unk01A4) == 0x1A4, "WorldUIMapZoneInfoNode::m_Unk01A4");
+static_assert(offsetof(WorldUIMapZoneInfoNode::Unk0150View, m_pUnk0008) == 0x8, "WorldUIMapZoneInfoNode::Unk0150View::m_pUnk0008");
+static_assert(offsetof(WorldUIMapZoneInfoNode::Unk0168View, m_nUnk0000) == 0x0, "WorldUIMapZoneInfoNode::Unk0168View::m_nUnk0000");
+static_assert(offsetof(WorldUIMapZoneInfoNode::Unk0168View, m_nUnk0001) == 0x1, "WorldUIMapZoneInfoNode::Unk0168View::m_nUnk0001");
+static_assert(offsetof(WorldUIMapZoneInfoNode::Unk0168View, m_pUnk0008) == 0x8, "WorldUIMapZoneInfoNode::Unk0168View::m_pUnk0008");
+static_assert(offsetof(WorldUIMapZoneInfoNode::Unk0168View, m_pUnk0010) == 0x10, "WorldUIMapZoneInfoNode::Unk0168View::m_pUnk0010");
+static_assert(offsetof(WorldUIMapZoneInfoNode::Unk0168View, m_pUnk0018) == 0x18, "WorldUIMapZoneInfoNode::Unk0168View::m_pUnk0018");
 
 }  // namespace sow

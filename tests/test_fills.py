@@ -8,6 +8,7 @@ Steam exe."""
 import collections
 import json
 import os
+import re
 
 from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
@@ -215,25 +216,24 @@ def test_the_builds_compare_the_filled_members():
 def test_the_headers_declare_the_filled_members():
     """NPC's header declares the members its constructor fills that no other rule declares as
     m_pUnk<offset> pointers, each saying what the constructor stores there on both builds, Steam
-    first, and keeping the Lua methods that reach it; those views hang from (m_pUnk2CE8, and since
-    2026-12-19 m_pUnk2CF0: SetPerceptionOverride's method stores its argument at its +0xA8) say so
+    first, and keeping the Lua methods that reach it; those views hang from (roadmap 3.14: most) say so
     too. CinemaPlayer's +0x170 is declared the same way."""
     def header(n):
         with open(os.path.join(ROOT, "include", "sow", "classes", f"{n}.hpp"), encoding="utf-8") as f:
             return f.read()
     text = header("NPC")
     for off in (0x2C70, 0x2C78, 0x2CD8, 0x2CE0, 0x2CF8, 0x2D00, 0x2D08, 0x2D10, 0x2D18, 0x2D20, 0x2D28, 0x2D30):
-        assert f"void* m_pUnk{off:04X};" in text, hex(off)
+        assert re.search(rf"^    (void|\w*Unk{off:04X}View)\* m_pUnk{off:04X};", text, re.M), hex(off)
     assert "static_assert(offsetof(NPC, m_pUnk2C78) == 0x2C78" in text
     assert "NPC's constructor stores in it a new 0x188-byte object (built by Steam 0x455448, Gog " in text
     assert "NPC's constructor stores in it a new 0x530-byte object with a table (built by Steam 0x4e5e50, Gog " in text
-    d08 = text[text.index("void* m_pUnk2D08;"):].split("\n", 2)[1]
+    d08 = text[text.index("* m_pUnk2D08;"):].split("\n", 2)[1]
     assert "Lua NPC:ApplyMoraleModifier" in d08 and "reach it (" in d08
     view = text[text.index("Unk2CE8View* m_pUnk2CE8;"):].split("\n", 2)[1]
     assert "NPC's constructor stores in it a new 0xff8-byte object (built by Steam 0x45f354, Gog " in view
     view = text[text.index("Unk2CF0View* m_pUnk2CF0;"):].split("\n", 2)[1]
     assert "NPC's constructor stores in it a new 0x1c8-byte object (built by Steam " in view
-    assert "void* m_pUnk0170;" in header("CinemaPlayer")
+    assert "* m_pUnk0170;" in header("CinemaPlayer")
 
 
 # -- the committed data ------------------------------------------------------------------------

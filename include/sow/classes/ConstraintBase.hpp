@@ -5,8 +5,11 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
+
+class BaseClass;
 
 // ConstraintBase
 //   size 0x188 (392 bytes), concrete, ClassDef flags 0x1
@@ -46,17 +49,17 @@ public:
     // +0x128 r:i64: Lua ConstraintBase:Reset
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x18d279, GOG 0x1f982d
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x18d284, GOG 0x1f9838
+    AnimatedCameraRigUnk0358View* m_pUnk0138;    // +0x138  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
     void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x1a60d9b, GOG 0x1a8277f
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x274ce2, GOG 0x2af07e
+    BaseClass* m_pUnk0150;                       // +0x150  memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x150 ptr/r:i64: Lua ConstraintBase:Reset
     void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
     //     The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x18d279, GOG 0x1f982d
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x18d284, GOG 0x1f9838
+    AnimatedCameraRigUnk0358View* m_pUnk0160;    // +0x160  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
     void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x1a60db0, GOG 0x1a82794
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x274ce2, GOG 0x2af07e
+    BaseClass* m_pUnk0178;                       // +0x178  memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x178 ptr/r:i64: Lua ConstraintBase:Reset
     uint8 m_Unk0180;                             // +0x180  kind not proven: compared with zero, Steam 0x1a6155a, GOG 0x1a82e9d
     // +0x180 r:i8: Lua ConstraintBase:Reset

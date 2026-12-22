@@ -5,8 +5,13 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
+#include "sow/views/AvianObjectUnk04B8View.hpp"
+#include "sow/views/CCharacterCombatView.hpp"
 
 namespace sow {
+
+class BaseClass;
 
 // CombatProjectileEmitter
 //   size 0x1A0 (416 bytes), concrete, ClassDef flags 0x0
@@ -39,10 +44,10 @@ public:
     //     The methods of CombatProjectileEmitter store 0x1fac298 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of CombatProjectileEmitter store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
+    AvianObjectUnk04B8View* m_pUnk0130;          // +0x130  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
     void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
     void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1a4e748, GOG 0x1a7012c
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    CCharacterCombatView* m_pUnk0148;            // +0x148  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x148 r:i64: Lua CombatProjectileEmitter:FireProjectile
     uint64 m_nDefaultItem;                       // +0x150  derived
     //     Property DefaultItem: its class's reader 0x1a4ef3c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("DefaultItem"), default).
@@ -50,10 +55,10 @@ public:
     //     Lua CombatProjectileEmitter:SetItemOverride: this field is the method's only effect on self.
     void* m_pTable0160;                          // +0x160  derived  the table of an object built in place here
     //     The methods of CombatProjectileEmitter store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
-    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    AnimatedCameraRigUnk0358View* m_pUnk0168;    // +0x168  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
     void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x1a4e773, GOG 0x1a70157
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x182110, GOG 0x1ee640
+    BaseClass* m_pUnk0180;                       // +0x180  memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x180 r:i64: Lua CombatProjectileEmitter:FireProjectile
     float m_fUnk0188;                            // +0x188  a float instruction uses it, Steam 0x6d9bfa0, GOG 0x1a708a2
     // +0x188 r:f64: Lua CombatProjectileEmitter:FireProjectile

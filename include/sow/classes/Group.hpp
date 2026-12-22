@@ -64,9 +64,23 @@ public:
     // address not every build has, or a name a virtual along this class's line has:
     //   void GetFilteredGroup(void* pArg1, void* pArg2, uint64 nArg3); (unproven)  Lua Group:GetFilteredGroup; Steam 0x1c03258, Gog 0x1c2095c
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
+    struct Unk0120View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x10ce9c, GOG 0x28eaac
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10cea6, GOG 0x28eab6
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x10ceb1, GOG 0x28eac1
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
     // +0x120 ptr/r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1154d7, GOG 0x1f9e00
+    struct Unk0128View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1154d7, GOG 0x1f9e13
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x18d76c, GOG 0x1f9e00
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x18d782, GOG 0x1f9e16
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x18d91a, GOG 0x1f9fae
+    };
+    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1154d7, GOG 0x1f9e00
     // +0x128 r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)
     uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x1154be, GOG 0x5c77c6
     uint8 m_bUnk0134;                            // +0x134  set to 1, Steam 0x11555d, GOG 0x5c7865
@@ -84,5 +98,11 @@ static_assert(offsetof(Group, m_bUnk0134) == 0x134, "Group::m_bUnk0134");
 static_assert(offsetof(Group, m_bUnk0138) == 0x138, "Group::m_bUnk0138");
 static_assert(offsetof(Group, m_bUnk0139) == 0x139, "Group::m_bUnk0139");
 static_assert(offsetof(Group, m_Unk013A) == 0x13A, "Group::m_Unk013A");
+static_assert(offsetof(Group::Unk0120View, m_pUnk0000) == 0x0, "Group::Unk0120View::m_pUnk0000");
+static_assert(offsetof(Group::Unk0120View, m_pUnk0008) == 0x8, "Group::Unk0120View::m_pUnk0008");
+static_assert(offsetof(Group::Unk0120View, m_pUnk0010) == 0x10, "Group::Unk0120View::m_pUnk0010");
+static_assert(offsetof(Group::Unk0120View, m_pUnk0020) == 0x20, "Group::Unk0120View::m_pUnk0020");
+static_assert(offsetof(Group::Unk0128View, m_pUnk0000) == 0x0, "Group::Unk0128View::m_pUnk0000");
+static_assert(offsetof(Group::Unk0128View, m_pUnk0008) == 0x8, "Group::Unk0128View::m_pUnk0008");
 
 }  // namespace sow

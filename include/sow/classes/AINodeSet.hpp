@@ -68,7 +68,14 @@ public:
         return reinterpret_cast<void (*)(AINodeSet*, void*)>(at)(this, pSmartObjectPickerOverride);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1916b3, GOG 0x1fdd33
+    struct Unk0120View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1916b3, GOG 0x1fdd33
     // +0x120 ptr/r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
     uint64 m_Unk0128;                            // +0x128  kind not proven: compared, Steam 0x35a442, GOG 0x4cc052
     // +0x128 r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
@@ -94,5 +101,9 @@ static_assert(offsetof(AINodeSet, m_bEnabled) == 0x138, "AINodeSet::m_bEnabled")
 static_assert(offsetof(AINodeSet, m_nSmartObjectOverride) == 0x140, "AINodeSet::m_nSmartObjectOverride");
 static_assert(offsetof(AINodeSet, m_Unk0148) == 0x148, "AINodeSet::m_Unk0148");
 static_assert(offsetof(AINodeSet, m_nAutoNodeTag) == 0x150, "AINodeSet::m_nAutoNodeTag");
+static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0000) == 0x0, "AINodeSet::Unk0120View::m_pUnk0000");
+static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0008) == 0x8, "AINodeSet::Unk0120View::m_pUnk0008");
+static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0010) == 0x10, "AINodeSet::Unk0120View::m_pUnk0010");
+static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0020) == 0x20, "AINodeSet::Unk0120View::m_pUnk0020");
 
 }  // namespace sow

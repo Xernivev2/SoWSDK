@@ -43,20 +43,28 @@ public:
     // +0x124 r:i32: Lua StreamingStamp:UseAlternateStampGeom
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of StreamingStamp store 0x1daaa20 (unnamed, 1 slot), 0x1fa9cf0 (unnamed, 2 slots), 0x1fa9d40 (unnamed, 2 slots) here.
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1a49852, GOG 0x1a6b22e
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1c2ca42, GOG 0x1c47a72
+    struct Unk0130View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1a49852, GOG 0x1a6b22e
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
     void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1c2caa1, GOG 0x1c47ad1
     void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x10a2913, GOG 0x1112f0f
     // +0x148 ptr/r:i64: Lua StreamingStamp:UseAlternateStampGeom
     uint8 m_Unk0150;                             // +0x150  kind not proven: compared with zero, Steam 0x10a290c, GOG 0x1112f08
     // +0x150 r:i8/w:i8: Lua StreamingStamp:UseAlternateStampGeom
-    uint8 _pad_0151[0x1];
+    uint8 m_bUnk0151;                            // +0x151  set to 1, Steam 0x1c3b88d, GOG 0x1c568bd
     uint8 m_Unk0152;                             // +0x152  kind not proven: compared, Steam 0x1de75e, GOG 0x40859a
     // +0x152 w:i16/w:i8: Lua StreamingStamp:UseAlternateStampGeom
     uint8 m_Unk0153;                             // +0x153  kind not proven: compared, Steam 0x1de76c, GOG 0x4085a8
     // +0x153 w:i8: Lua StreamingStamp:UseAlternateStampGeom
     uint8 _pad_0154[0x4];
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    struct Unk0158View : ObjectView {
+        uint8 _pad_0000[0x96090];
+        void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
+    };
+    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
     uint64 m_Unk0160;                            // +0x160  kind not proven: compared with zero, Steam 0x2b8d64, GOG 0x1bf884
     uint32 m_nUnk0168;                           // +0x168  used as an integer, Steam 0x1dca8e, GOG 0x406b8a
     // +0x168 r:i32: Lua StreamingStamp:UseAlternateStampGeom
@@ -71,7 +79,23 @@ public:
     float m_fUnk018C;                            // +0x18C  a float instruction uses it, Steam 0x3047b0, GOG 0x2059b0
     float m_fUnk0190;                            // +0x190  a float instruction uses it, Steam 0x3047bd, GOG 0x2059bd
     uint8 _pad_0194[0x4];
-    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x2545e4, GOG 0x110524
+    struct Unk0198View : ObjectView {
+        uint32 m_nUnk0000;                       // +0x0  used as an integer, Steam 0x2545f1, GOG 0x110531
+        uint8 _pad_0004[0x4];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x2ba1a4, GOG 0x1bfc80
+        uint32 m_nUnk0010;                       // +0x10  used as an integer, Steam 0x2ba1ab, GOG 0x1bfc87
+        uint8 _pad_0014[0x4];
+        uint8 m_Unk0018;                         // +0x18  kind not proven: compared, Steam 0x1c2d03c, GOG 0x1c4806c
+        uint8 _pad_0019[0x3];
+        float m_fUnk001C;                        // +0x1C  a float instruction uses it, Steam 0x3ae15c, GOG 0x3dd10c
+        float m_fUnk0020;                        // +0x20  a float instruction uses it, Steam 0x3ae168, GOG 0x3dd118
+        float m_fUnk0024;                        // +0x24  a float instruction uses it, Steam 0x3ae175, GOG 0x3dd125
+        float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x30479c, GOG 0x20599c
+        float m_fUnk002C;                        // +0x2C  a float instruction uses it, Steam 0x3047a8, GOG 0x2059a8
+        float m_fUnk0030;                        // +0x30  a float instruction uses it, Steam 0x3047b5, GOG 0x2059b5
+        float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x3047c2, GOG 0x2059c2
+    };
+    Unk0198View* m_pUnk0198;                     // +0x198  memory is reached through it, Steam 0x2545e4, GOG 0x110524
     uint32 m_nUnk01A0;                           // +0x1A0  used as an unsigned number, Steam 0x1c2cd65, GOG 0x1c47d95
     uint8 _pad_01A4[0x4];
 };
@@ -84,6 +108,7 @@ static_assert(offsetof(StreamingStamp, m_pUnk0138) == 0x138, "StreamingStamp::m_
 static_assert(offsetof(StreamingStamp, m_pUnk0140) == 0x140, "StreamingStamp::m_pUnk0140");
 static_assert(offsetof(StreamingStamp, m_pUnk0148) == 0x148, "StreamingStamp::m_pUnk0148");
 static_assert(offsetof(StreamingStamp, m_Unk0150) == 0x150, "StreamingStamp::m_Unk0150");
+static_assert(offsetof(StreamingStamp, m_bUnk0151) == 0x151, "StreamingStamp::m_bUnk0151");
 static_assert(offsetof(StreamingStamp, m_Unk0152) == 0x152, "StreamingStamp::m_Unk0152");
 static_assert(offsetof(StreamingStamp, m_Unk0153) == 0x153, "StreamingStamp::m_Unk0153");
 static_assert(offsetof(StreamingStamp, m_pUnk0158) == 0x158, "StreamingStamp::m_pUnk0158");
@@ -99,5 +124,18 @@ static_assert(offsetof(StreamingStamp, m_fUnk018C) == 0x18C, "StreamingStamp::m_
 static_assert(offsetof(StreamingStamp, m_fUnk0190) == 0x190, "StreamingStamp::m_fUnk0190");
 static_assert(offsetof(StreamingStamp, m_pUnk0198) == 0x198, "StreamingStamp::m_pUnk0198");
 static_assert(offsetof(StreamingStamp, m_nUnk01A0) == 0x1A0, "StreamingStamp::m_nUnk01A0");
+static_assert(offsetof(StreamingStamp::Unk0130View, m_pUnk0008) == 0x8, "StreamingStamp::Unk0130View::m_pUnk0008");
+static_assert(offsetof(StreamingStamp::Unk0158View, m_pUnk96090) == 0x96090, "StreamingStamp::Unk0158View::m_pUnk96090");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_nUnk0000) == 0x0, "StreamingStamp::Unk0198View::m_nUnk0000");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_pUnk0008) == 0x8, "StreamingStamp::Unk0198View::m_pUnk0008");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_nUnk0010) == 0x10, "StreamingStamp::Unk0198View::m_nUnk0010");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_Unk0018) == 0x18, "StreamingStamp::Unk0198View::m_Unk0018");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_fUnk001C) == 0x1C, "StreamingStamp::Unk0198View::m_fUnk001C");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_fUnk0020) == 0x20, "StreamingStamp::Unk0198View::m_fUnk0020");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_fUnk0024) == 0x24, "StreamingStamp::Unk0198View::m_fUnk0024");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_fUnk0028) == 0x28, "StreamingStamp::Unk0198View::m_fUnk0028");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_fUnk002C) == 0x2C, "StreamingStamp::Unk0198View::m_fUnk002C");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_fUnk0030) == 0x30, "StreamingStamp::Unk0198View::m_fUnk0030");
+static_assert(offsetof(StreamingStamp::Unk0198View, m_fUnk0034) == 0x34, "StreamingStamp::Unk0198View::m_fUnk0034");
 
 }  // namespace sow

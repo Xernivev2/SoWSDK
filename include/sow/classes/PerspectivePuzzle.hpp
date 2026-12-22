@@ -21,12 +21,16 @@ public:
     // overrides: PerspectivePuzzle's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x185f3f4, GOG 0x1887050
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x185f3f4, GOG 0x1887050
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x185f3f4, GOG 0x1887050
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x185f57a, GOG 0x18871d6
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of PerspectivePuzzle store 0x1da95e8 (unnamed, 2 slots), 0x1da95f8 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x185f5a0, GOG 0x18871fc
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x185f5ab, GOG 0x1887207
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
     void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x185f3ab, GOG 0x1887007
     // +0x158  8 bytes moved at once, one field or several: written, Steam 0x1860911, GOG 0x188856d
     uint8 _pad_0150[0x10];
@@ -41,5 +45,6 @@ static_assert(offsetof(PerspectivePuzzle, m_pUnk0138) == 0x138, "PerspectivePuzz
 static_assert(offsetof(PerspectivePuzzle, m_pUnk0140) == 0x140, "PerspectivePuzzle::m_pUnk0140");
 static_assert(offsetof(PerspectivePuzzle, m_pUnk0148) == 0x148, "PerspectivePuzzle::m_pUnk0148");
 static_assert(offsetof(PerspectivePuzzle, m_Unk0160) == 0x160, "PerspectivePuzzle::m_Unk0160");
+static_assert(offsetof(PerspectivePuzzle::Unk0120View, m_pUnk0008) == 0x8, "PerspectivePuzzle::Unk0120View::m_pUnk0008");
 
 }  // namespace sow

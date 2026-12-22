@@ -34,14 +34,24 @@ public:
         return reinterpret_cast<bool (*)(ResurrectionPoint*)>(at)(this);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x19ebb3c, GOG 0x1a0ee44
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x19ebc04, GOG 0x1a0ef0c
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x19ebb3c, GOG 0x1a0ee44
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x19ebb47, GOG 0x1a0ee4f
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x6f3912, GOG 0x6f94f2
     uint32 m_nUnk0140;                           // +0x140  used as an unsigned number, Steam 0x6f3905, GOG 0x6f94e5
     uint8 m_bUnk0144;                            // +0x144  set to 1, Steam 0x6f3986, GOG 0x6f9566
     uint8 _pad_0145[0x3];
-    void* m_pGlobalVarPredicate;                 // +0x148  derived
+    struct GlobalVarPredicateView : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
+    };
+    GlobalVarPredicateView* m_pGlobalVarPredicate; // +0x148  derived
     //     Property GlobalVarPredicate: its class's reader 0x19ec0e4 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GlobalVarPredicate"), default). Its type by its uses: memory is reached through it, Steam 0x1e12d7, GOG 0x10d756.
     uint8 m_bEnabled;                            // +0x150  derived
     //     Lua ResurrectionPoint:GetEnabled: the value its method 0x19ebe78 returns is this field, read in the method's code (a constant default aside).
@@ -59,5 +69,9 @@ static_assert(offsetof(ResurrectionPoint, m_bUnk0144) == 0x144, "ResurrectionPoi
 static_assert(offsetof(ResurrectionPoint, m_pGlobalVarPredicate) == 0x148, "ResurrectionPoint::m_pGlobalVarPredicate");
 static_assert(offsetof(ResurrectionPoint, m_bEnabled) == 0x150, "ResurrectionPoint::m_bEnabled");
 static_assert(offsetof(ResurrectionPoint, m_Unk0151) == 0x151, "ResurrectionPoint::m_Unk0151");
+static_assert(offsetof(ResurrectionPoint::Unk0120View, m_pUnk0008) == 0x8, "ResurrectionPoint::Unk0120View::m_pUnk0008");
+static_assert(offsetof(ResurrectionPoint::GlobalVarPredicateView, m_nUnk0000) == 0x0, "ResurrectionPoint::GlobalVarPredicateView::m_nUnk0000");
+static_assert(offsetof(ResurrectionPoint::GlobalVarPredicateView, m_pUnk0008) == 0x8, "ResurrectionPoint::GlobalVarPredicateView::m_pUnk0008");
+static_assert(offsetof(ResurrectionPoint::GlobalVarPredicateView, m_pUnk0010) == 0x10, "ResurrectionPoint::GlobalVarPredicateView::m_pUnk0010");
 
 }  // namespace sow

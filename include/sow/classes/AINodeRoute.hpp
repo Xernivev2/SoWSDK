@@ -24,20 +24,62 @@ public:
     // slots 0x42..0x42: first declared on this class
     SOW_UNNAMED_SLOT virtual bool Unk_042();  // slot 0x42, 1 implementation; returns bool: every implementation (1) returns 0 or 1, in al
 
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0xf40da8, GOG 0xf5cb08
+    struct Unk0178View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0xf40da8, GOG 0xf5cb08
+    };
+    Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0xf40da8, GOG 0xf5cb08
     void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x1ac9383, GOG 0x1ae90af
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x191683, GOG 0x1fdd03
-    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x44563c, GOG 0x6216c0
+    struct Unk0188View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x191683, GOG 0x1fdd03
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x19168d, GOG 0x1fdd0d
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x191698, GOG 0x1fdd18
+    };
+    Unk0188View* m_pUnk0188;                     // +0x188  memory is reached through it, Steam 0x191683, GOG 0x1fdd03
+    struct Unk0190View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x44564f, GOG 0x6216d3
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x445692, GOG 0x621716
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x44563c, GOG 0x6216c0
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x445652, GOG 0x6216d6
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x445696, GOG 0x62171a
+    };
+    Unk0190View* m_pUnk0190;                     // +0x190  memory is reached through it, Steam 0x44563c, GOG 0x6216c0
     uint32 m_nUnk0198;                           // +0x198  used as an unsigned number, Steam 0x4a5c15, GOG 0x620e51
     uint8 m_bUnk019C;                            // +0x19C  set to 1, Steam 0x4a5c91, GOG 0x620ecd
     uint8 _pad_019D[0x3];
-    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x1fdd33
-    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1aa15f1, GOG 0x1ac253d
+    struct Unk01A0View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1ac9a0f, GOG 0x1ae973b
+    };
+    Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x1fdd33
+    struct Unk01A8View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1ac922f, GOG 0x1ae8f5b
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1aa1602, GOG 0x1ac254e
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1aa15f8, GOG 0x1ac2544
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1ac9232, GOG 0x1ae8f5e
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1aa1606, GOG 0x1ac2552
+    };
+    Unk01A8View* m_pUnk01A8;                     // +0x1A8  memory is reached through it, Steam 0x1aa15f1, GOG 0x1ac253d
     uint32 m_nUnk01B0;                           // +0x1B0  used as an unsigned number, Steam 0x1ac90ad, GOG 0x1ae8dd9
     uint8 m_bUnk01B4;                            // +0x1B4  set to 1, Steam 0x1ac9129, GOG 0x1ae8e55
     uint8 _pad_01B5[0x3];
-    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x4d6af5, GOG 0x1fdd33
-    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1aa15f1, GOG 0x1ac253d
+    struct Unk01B8View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
+    };
+    Unk01B8View* m_pUnk01B8;                     // +0x1B8  memory is reached through it, Steam 0x4d6af5, GOG 0x1fdd33
+    struct Unk01C0View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1ac922f, GOG 0x1ae8f5b
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1aa1602, GOG 0x1ac254e
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1aa15f8, GOG 0x1ac2544
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1ac9232, GOG 0x1ae8f5e
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1aa1606, GOG 0x1ac2552
+    };
+    Unk01C0View* m_pUnk01C0;                     // +0x1C0  memory is reached through it, Steam 0x1aa15f1, GOG 0x1ac253d
     uint32 m_nUnk01C8;                           // +0x1C8  used as an unsigned number, Steam 0x1ac90ad, GOG 0x1ae8dd9
     uint8 m_bUnk01CC;                            // +0x1CC  set to 1, Steam 0x1ac9129, GOG 0x1ae8e55
     uint8 _pad_01CD[0x3];
@@ -70,5 +112,22 @@ static_assert(offsetof(AINodeRoute, m_Unk01D0) == 0x1D0, "AINodeRoute::m_Unk01D0
 static_assert(offsetof(AINodeRoute, m_fReachRadius) == 0x1D4, "AINodeRoute::m_fReachRadius");
 static_assert(offsetof(AINodeRoute, m_nCapacity) == 0x1DC, "AINodeRoute::m_nCapacity");
 static_assert(offsetof(AINodeRoute, m_nUnk01E0) == 0x1E0, "AINodeRoute::m_nUnk01E0");
+static_assert(offsetof(AINodeRoute::Unk0178View, m_pUnk0008) == 0x8, "AINodeRoute::Unk0178View::m_pUnk0008");
+static_assert(offsetof(AINodeRoute::Unk0188View, m_pUnk0000) == 0x0, "AINodeRoute::Unk0188View::m_pUnk0000");
+static_assert(offsetof(AINodeRoute::Unk0188View, m_pUnk0008) == 0x8, "AINodeRoute::Unk0188View::m_pUnk0008");
+static_assert(offsetof(AINodeRoute::Unk0188View, m_pUnk0010) == 0x10, "AINodeRoute::Unk0188View::m_pUnk0010");
+static_assert(offsetof(AINodeRoute::Unk0190View, m_pUnk0000) == 0x0, "AINodeRoute::Unk0190View::m_pUnk0000");
+static_assert(offsetof(AINodeRoute::Unk0190View, m_pUnk0008) == 0x8, "AINodeRoute::Unk0190View::m_pUnk0008");
+static_assert(offsetof(AINodeRoute::Unk01A0View, m_pUnk0000) == 0x0, "AINodeRoute::Unk01A0View::m_pUnk0000");
+static_assert(offsetof(AINodeRoute::Unk01A0View, m_pUnk0008) == 0x8, "AINodeRoute::Unk01A0View::m_pUnk0008");
+static_assert(offsetof(AINodeRoute::Unk01A0View, m_pUnk0010) == 0x10, "AINodeRoute::Unk01A0View::m_pUnk0010");
+static_assert(offsetof(AINodeRoute::Unk01A0View, m_pUnk0020) == 0x20, "AINodeRoute::Unk01A0View::m_pUnk0020");
+static_assert(offsetof(AINodeRoute::Unk01A8View, m_pUnk0000) == 0x0, "AINodeRoute::Unk01A8View::m_pUnk0000");
+static_assert(offsetof(AINodeRoute::Unk01A8View, m_pUnk0008) == 0x8, "AINodeRoute::Unk01A8View::m_pUnk0008");
+static_assert(offsetof(AINodeRoute::Unk01B8View, m_pUnk0000) == 0x0, "AINodeRoute::Unk01B8View::m_pUnk0000");
+static_assert(offsetof(AINodeRoute::Unk01B8View, m_pUnk0008) == 0x8, "AINodeRoute::Unk01B8View::m_pUnk0008");
+static_assert(offsetof(AINodeRoute::Unk01B8View, m_pUnk0010) == 0x10, "AINodeRoute::Unk01B8View::m_pUnk0010");
+static_assert(offsetof(AINodeRoute::Unk01C0View, m_pUnk0000) == 0x0, "AINodeRoute::Unk01C0View::m_pUnk0000");
+static_assert(offsetof(AINodeRoute::Unk01C0View, m_pUnk0008) == 0x8, "AINodeRoute::Unk01C0View::m_pUnk0008");
 
 }  // namespace sow

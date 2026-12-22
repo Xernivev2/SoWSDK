@@ -22,7 +22,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a588b1, GOG 0x1a7a295
     uint8 m_nUnk0128;                            // +0x128  used as an unsigned number, Steam 0x1a58c1e, GOG 0x1a7a602
     uint8 m_nUnk0129;                            // +0x129  used as an unsigned number, Steam 0x6db54d5, GOG 0x1a7b192
     uint8 _pad_012A[0x6];

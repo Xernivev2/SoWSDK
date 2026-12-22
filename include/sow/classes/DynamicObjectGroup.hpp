@@ -5,8 +5,14 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/CombatPropUnk04C0View.hpp"
+#include "sow/views/DynamicObjectGroupUnk0170View.hpp"
+#include "sow/views/DynamicObjectGroupUnk0188View.hpp"
+#include "sow/views/DynamicObjectGroupUnk01B0View.hpp"
 
 namespace sow {
+
+class QuestTrigger;
 
 // DynamicObjectGroup
 //   size 0x238 (568 bytes), concrete, ClassDef flags 0x0
@@ -53,66 +59,115 @@ public:
         return reinterpret_cast<void (*)(DynamicObjectGroup*, bool)>(at)(this, bDOGVisible);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x5bce53, GOG 0x5affd3
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x11632c8, GOG 0x1199718
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x5bce53, GOG 0x5affd3
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x5bce5e, GOG 0x5affde
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    struct Unk0130View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x6];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     // +0x130 r:i64: Lua DynamicObjectGroup:Script_SetState
-    void* m_pScriptID;                           // +0x138  derived
+    struct ScriptIDView : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    ScriptIDView* m_pScriptID;                   // +0x138  derived
     //     Lua DynamicObjectGroup:GetScriptID: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared with zero, Steam 0x5ada3b, GOG 0x112575f
     uint64 m_Unk0148;                            // +0x148  kind not proven: compared with zero, Steam 0x5ada31, GOG 0x112574e
     // +0x150  8 bytes moved at once, one field or several: written, Steam 0x5ad9bd, GOG 0x588e21
     uint8 _pad_0150[0x8];
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    struct Unk0158View : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     uint64 m_Unk0160;                            // +0x160  kind not proven: compared with zero, Steam 0x5b0290, GOG 0x4ab420
     // +0x160 w:i64: Lua DynamicObjectGroup:Script_SetState
     void* m_pTable0168;                          // +0x168  derived  the table of an object built in place here
     //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc20 (unnamed, 2 slots), 0x1dbcc30 (unnamed, 2 slots) here.
-    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x5b01aa, GOG 0x4a9ef5
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x5b1e80, GOG 0x4a9f00
+    DynamicObjectGroupUnk0170View* m_pUnk0170;   // +0x170  memory is reached through it, Steam 0x5b00ae, GOG 0x4a9ef5
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x5b00b9, GOG 0x4a9f00
     void* m_pUnk0180;                            // +0x180  an address is stored in it, Steam 0x5bd408, GOG 0x4a93c4
-    // What m_pUnk0188 points to (roadmap 3.4): the fields Lua methods reach through it,
-    // named by their accessors. Its class is not declared yet, so this view has no size
-    // and cannot be made or copied: use it through the pointer only.
-    struct Unk0188View {
-        Unk0188View() = delete;
-        Unk0188View(const Unk0188View&) = delete;
-        Unk0188View& operator=(const Unk0188View&) = delete;
-        uint8 _pad_0000[0x180];
-        void* m_pStateRecord;                    // +0x180  derived
-        //     Lua DynamicObjectGroup:GetStateRecord: the value its method 0x5ae10c returns is this field.
-    };
-    Unk0188View* m_pUnk0188;                     // +0x188  derived
+    using Unk0188View = DynamicObjectGroupUnk0188View;
+    DynamicObjectGroupUnk0188View* m_pUnk0188;   // +0x188  derived
     //     Lua DynamicObjectGroup:GetStateRecord: a pointer they read and reach the fields of its view through.
-    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x4d6af5, GOG 0x4ab234
+    struct Unk0190View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5b00a4, GOG 0x4ab234
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5b00ae, GOG 0x4ab23e
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x5b00b9, GOG 0x4ab249
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x5aeb9d, GOG 0x4ab32c
+    };
+    Unk0190View* m_pUnk0190;                     // +0x190  memory is reached through it, Steam 0x4d6af5, GOG 0x4ab234
     // +0x190 ptr/r:i64: Lua DynamicObjectGroup:Script_SetState
-    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x5b0104, GOG 0x4ab294
+    struct Unk0198View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5b0117, GOG 0x4ab2a7
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5b01aa, GOG 0x4ab33a
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x5b0104, GOG 0x4ab294
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x5b011a, GOG 0x4ab2aa
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x5b01ae, GOG 0x4ab33e
+    };
+    Unk0198View* m_pUnk0198;                     // +0x198  memory is reached through it, Steam 0x5b0104, GOG 0x4ab294
     // +0x198 r:i64: Lua DynamicObjectGroup:Script_SetState
     uint32 m_nUnk01A0;                           // +0x1A0  used as an unsigned number, Steam 0x5aff96, GOG 0x4ab126
     uint8 m_bUnk01A4;                            // +0x1A4  set to 1, Steam 0x5b0023, GOG 0x4ab1b3
     uint8 _pad_01A5[0x3];
     void* m_pTable01A8;                          // +0x1A8  derived  the table of an object built in place here
     //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc00 (unnamed, 2 slots), 0x1dbcc10 (unnamed, 2 slots) here.
-    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x5afceb, GOG 0x4aae7b
+    DynamicObjectGroupUnk01B0View* m_pUnk01B0;   // +0x1B0  memory is reached through it, Steam 0x5afceb, GOG 0x4aae7b
     void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x5afcf6, GOG 0x4aae86
     void* m_pUnk01C0;                            // +0x1C0  an address is stored in it, Steam 0x5bd448, GOG 0x4a9404
-    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
+    DynamicObjectGroup* m_pUnk01C8;              // +0x1C8  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512; a DynamicObjectGroup: its method is called on it, Steam 0x5adf0c, GOG 0x589370
     // +0x1C8 ptr/r:i64: Lua DynamicObjectGroup:Script_SetState
     void* m_pTable01D0;                          // +0x1D0  derived  the table of an object built in place here
     //     The methods of DynamicObjectGroup store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
-    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x5bceaf, GOG 0x5b002f
+    CombatPropUnk04C0View* m_pUnk01D8;           // +0x1D8  memory is reached through it, Steam 0x5bc216, GOG 0x5afbe2
     void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x5bceba, GOG 0x5b003a
     void* m_pUnk01E8;                            // +0x1E8  an address is stored in it, Steam 0x5bd46c, GOG 0x4a9428
-    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x5bc208, GOG 0x5afbd4
-    void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x4d6af5, GOG 0x4aaee0
+    QuestTrigger* m_pUnk01F0;                    // +0x1F0  memory is reached through it, Steam 0x5bc208, GOG 0x5afbd4; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
+    struct Unk01F8View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5afd50, GOG 0x4aaee0
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5afd5a, GOG 0x4aaeea
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x5afd65, GOG 0x4aaef5
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
+    };
+    Unk01F8View* m_pUnk01F8;                     // +0x1F8  memory is reached through it, Steam 0x4d6af5, GOG 0x4aaee0
     // +0x1F8 ptr/r:i64: Lua DynamicObjectGroup:Script_SetState
     uint64 m_Unk0200;                            // +0x200  kind not proven: compared, Steam 0x5ae3b8, GOG 0x589830
     // +0x200 r:i64: Lua DynamicObjectGroup:Script_SetState
     uint8 _pad_0208[0x4];
     uint8 m_Unk020C;                             // +0x20C  kind not proven: compared with zero, Steam 0x11637c7, GOG 0x119a703
     uint8 _pad_020D[0x3];
-    void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x5ad29d, GOG 0x4a9cdd
+    struct Unk0210View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19fd0cc, GOG 0x1a1f0cc
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x19fd0d6, GOG 0x1a1f0d6
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x19fd0e1, GOG 0x1a1f0e1
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x5ad2a0, GOG 0x4a9ce0
+    };
+    Unk0210View* m_pUnk0210;                     // +0x210  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk0218View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19fc983, GOG 0x1a1e983
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5ad2ae, GOG 0x4a9cee
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x5ad2a4, GOG 0x4a9ce4
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x19fc986, GOG 0x1a1e986
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x5ad2b2, GOG 0x4a9cf2
+    };
+    Unk0218View* m_pUnk0218;                     // +0x218  memory is reached through it, Steam 0x5ad29d, GOG 0x4a9cdd
     uint32 m_nUnk0220;                           // +0x220  used as an unsigned number, Steam 0x19fc7a7, GOG 0x1a1e7a7
     uint8 m_bUnk0224;                            // +0x224  set to 1, Steam 0x19fc85a, GOG 0x1a1e85a
     uint8 _pad_0225[0x3];
@@ -122,7 +177,7 @@ public:
     uint8 m_Unk022D;                             // +0x22D  only moved: set to 0, Steam 0x5ada4f, GOG 0x1125777
     uint8 m_Unk022E;                             // +0x22E  only moved: written, Steam 0x5adaa9, GOG 0x588f0d
     uint8 m_Unk022F;                             // +0x22F  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-    uint8 m_Unk0230;                             // +0x230  only moved: written, Steam 0x5ada97, GOG 0x588efb
+    uint8 m_Unk0230;                             // +0x230  kind not proven: compared with zero, Steam 0x5ae3eb, GOG 0x589863
     uint8 m_nUnk0231;                            // +0x231  masked, Steam 0x2afe9e, GOG 0x490a7a
     // +0x231 r:i8: Lua DynamicObjectGroup:Script_SetState
     uint8 m_Unk0232;                             // +0x232  kind not proven: compared with zero, Steam 0x5b029a, GOG 0x4ab42a
@@ -171,6 +226,31 @@ static_assert(offsetof(DynamicObjectGroup, m_Unk022F) == 0x22F, "DynamicObjectGr
 static_assert(offsetof(DynamicObjectGroup, m_Unk0230) == 0x230, "DynamicObjectGroup::m_Unk0230");
 static_assert(offsetof(DynamicObjectGroup, m_nUnk0231) == 0x231, "DynamicObjectGroup::m_nUnk0231");
 static_assert(offsetof(DynamicObjectGroup, m_Unk0232) == 0x232, "DynamicObjectGroup::m_Unk0232");
-static_assert(offsetof(DynamicObjectGroup::Unk0188View, m_pStateRecord) == 0x180, "DynamicObjectGroup::Unk0188View::m_pStateRecord");
+static_assert(offsetof(DynamicObjectGroup::Unk0120View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk0120View::m_pUnk0008");
+static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_nUnk0000) == 0x0, "DynamicObjectGroup::Unk0130View::m_nUnk0000");
+static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_nUnk0001) == 0x1, "DynamicObjectGroup::Unk0130View::m_nUnk0001");
+static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk0130View::m_pUnk0008");
+static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_pUnk0010) == 0x10, "DynamicObjectGroup::Unk0130View::m_pUnk0010");
+static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_pUnk0018) == 0x18, "DynamicObjectGroup::Unk0130View::m_pUnk0018");
+static_assert(offsetof(DynamicObjectGroup::ScriptIDView, m_nUnk0001) == 0x1, "DynamicObjectGroup::ScriptIDView::m_nUnk0001");
+static_assert(offsetof(DynamicObjectGroup::ScriptIDView, m_pUnk0018) == 0x18, "DynamicObjectGroup::ScriptIDView::m_pUnk0018");
+static_assert(offsetof(DynamicObjectGroup::Unk0158View, m_nUnk0001) == 0x1, "DynamicObjectGroup::Unk0158View::m_nUnk0001");
+static_assert(offsetof(DynamicObjectGroup::Unk0158View, m_pUnk0018) == 0x18, "DynamicObjectGroup::Unk0158View::m_pUnk0018");
+static_assert(offsetof(DynamicObjectGroup::Unk0190View, m_pUnk0000) == 0x0, "DynamicObjectGroup::Unk0190View::m_pUnk0000");
+static_assert(offsetof(DynamicObjectGroup::Unk0190View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk0190View::m_pUnk0008");
+static_assert(offsetof(DynamicObjectGroup::Unk0190View, m_pUnk0010) == 0x10, "DynamicObjectGroup::Unk0190View::m_pUnk0010");
+static_assert(offsetof(DynamicObjectGroup::Unk0190View, m_pUnk0020) == 0x20, "DynamicObjectGroup::Unk0190View::m_pUnk0020");
+static_assert(offsetof(DynamicObjectGroup::Unk0198View, m_pUnk0000) == 0x0, "DynamicObjectGroup::Unk0198View::m_pUnk0000");
+static_assert(offsetof(DynamicObjectGroup::Unk0198View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk0198View::m_pUnk0008");
+static_assert(offsetof(DynamicObjectGroup::Unk01F8View, m_pUnk0000) == 0x0, "DynamicObjectGroup::Unk01F8View::m_pUnk0000");
+static_assert(offsetof(DynamicObjectGroup::Unk01F8View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk01F8View::m_pUnk0008");
+static_assert(offsetof(DynamicObjectGroup::Unk01F8View, m_pUnk0010) == 0x10, "DynamicObjectGroup::Unk01F8View::m_pUnk0010");
+static_assert(offsetof(DynamicObjectGroup::Unk01F8View, m_pUnk0020) == 0x20, "DynamicObjectGroup::Unk01F8View::m_pUnk0020");
+static_assert(offsetof(DynamicObjectGroup::Unk0210View, m_pUnk0000) == 0x0, "DynamicObjectGroup::Unk0210View::m_pUnk0000");
+static_assert(offsetof(DynamicObjectGroup::Unk0210View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk0210View::m_pUnk0008");
+static_assert(offsetof(DynamicObjectGroup::Unk0210View, m_pUnk0010) == 0x10, "DynamicObjectGroup::Unk0210View::m_pUnk0010");
+static_assert(offsetof(DynamicObjectGroup::Unk0210View, m_pUnk0020) == 0x20, "DynamicObjectGroup::Unk0210View::m_pUnk0020");
+static_assert(offsetof(DynamicObjectGroup::Unk0218View, m_pUnk0000) == 0x0, "DynamicObjectGroup::Unk0218View::m_pUnk0000");
+static_assert(offsetof(DynamicObjectGroup::Unk0218View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk0218View::m_pUnk0008");
 
 }  // namespace sow

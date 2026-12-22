@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/WorldUIInteractable.hpp"
+#include "sow/views/WorldMapUnk04B0View.hpp"
 
 namespace sow {
 
@@ -23,8 +24,8 @@ public:
 
     void* m_pTable01D0;                          // +0x1D0  derived  the table of an object built in place here
     //     The methods of WorldUIInteractionPoint store 0x1daa9a0 (unnamed, 2 slots), 0x1daa9b0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
-    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x1a21f12, GOG 0x1a43c32
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x1a21f1d, GOG 0x1a43c3d
+    WorldMapUnk04B0View* m_pUnk01D8;             // +0x1D8  memory is reached through it, Steam 0x18c6fe, GOG 0x1f8cb2
+    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x18c709, GOG 0x1f8cbd
     void* m_pUnk01E8;                            // +0x1E8  an address is stored in it, Steam 0x1a21fe9, GOG 0x1a43d09
     uint8 _pad_01F0[0x8];
     uint64 m_nIncludedReplayType;                // +0x1F8  derived

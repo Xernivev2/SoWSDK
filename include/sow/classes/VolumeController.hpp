@@ -36,10 +36,34 @@ public:
         return reinterpret_cast<void (*)(VolumeController*, bool)>(at)(this, bEnabled);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1163393, GOG 0x119463f
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x96090];
+        void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    struct Unk0128View : ObjectView {
+        uint8 _pad_0000[0x18];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x116339e, GOG 0x1194656
+    };
+    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1163393, GOG 0x119463f
     // +0x128 r:i64: Lua VolumeController:SetEnabled
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x2545e4, GOG 0x110524
+    struct Unk0130View : ObjectView {
+        uint32 m_nUnk0000;                       // +0x0  used as an integer, Steam 0x2545f1, GOG 0x110531
+        uint8 _pad_0004[0x4];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x2ba1a4, GOG 0x1bfc80
+        uint32 m_nUnk0010;                       // +0x10  used as an integer, Steam 0x2ba1ab, GOG 0x1bfc87
+        uint8 _pad_0014[0x4];
+        uint8 m_Unk0018;                         // +0x18  kind not proven: compared, Steam 0x5b21f3, GOG 0x4accc7
+        uint8 _pad_0019[0x3];
+        float m_fUnk001C;                        // +0x1C  a float instruction uses it, Steam 0x3ae15c, GOG 0x3dd10c
+        float m_fUnk0020;                        // +0x20  a float instruction uses it, Steam 0x3ae168, GOG 0x3dd118
+        float m_fUnk0024;                        // +0x24  a float instruction uses it, Steam 0x3ae175, GOG 0x3dd125
+        float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x30479c, GOG 0x20599c
+        float m_fUnk002C;                        // +0x2C  a float instruction uses it, Steam 0x3047a8, GOG 0x2059a8
+        float m_fUnk0030;                        // +0x30  a float instruction uses it, Steam 0x3047b5, GOG 0x2059b5
+        float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x3047c2, GOG 0x2059c2
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x2545e4, GOG 0x110524
     // +0x130 ptr/r:i64: Lua VolumeController:SetEnabled
     uint8 m_bEnabled;                            // +0x138  derived
     //     Lua VolumeController:GetEnabled: this field is the method's only effect on self. Property StartEnabled: its class's reader 0x2b9758 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
@@ -59,5 +83,18 @@ static_assert(offsetof(VolumeController, m_bEnabled) == 0x138, "VolumeController
 static_assert(offsetof(VolumeController, m_bUnk0139) == 0x139, "VolumeController::m_bUnk0139");
 static_assert(offsetof(VolumeController, m_Unk013C) == 0x13C, "VolumeController::m_Unk013C");
 static_assert(offsetof(VolumeController, m_Unk0140) == 0x140, "VolumeController::m_Unk0140");
+static_assert(offsetof(VolumeController::Unk0120View, m_pUnk96090) == 0x96090, "VolumeController::Unk0120View::m_pUnk96090");
+static_assert(offsetof(VolumeController::Unk0128View, m_pUnk0018) == 0x18, "VolumeController::Unk0128View::m_pUnk0018");
+static_assert(offsetof(VolumeController::Unk0130View, m_nUnk0000) == 0x0, "VolumeController::Unk0130View::m_nUnk0000");
+static_assert(offsetof(VolumeController::Unk0130View, m_pUnk0008) == 0x8, "VolumeController::Unk0130View::m_pUnk0008");
+static_assert(offsetof(VolumeController::Unk0130View, m_nUnk0010) == 0x10, "VolumeController::Unk0130View::m_nUnk0010");
+static_assert(offsetof(VolumeController::Unk0130View, m_Unk0018) == 0x18, "VolumeController::Unk0130View::m_Unk0018");
+static_assert(offsetof(VolumeController::Unk0130View, m_fUnk001C) == 0x1C, "VolumeController::Unk0130View::m_fUnk001C");
+static_assert(offsetof(VolumeController::Unk0130View, m_fUnk0020) == 0x20, "VolumeController::Unk0130View::m_fUnk0020");
+static_assert(offsetof(VolumeController::Unk0130View, m_fUnk0024) == 0x24, "VolumeController::Unk0130View::m_fUnk0024");
+static_assert(offsetof(VolumeController::Unk0130View, m_fUnk0028) == 0x28, "VolumeController::Unk0130View::m_fUnk0028");
+static_assert(offsetof(VolumeController::Unk0130View, m_fUnk002C) == 0x2C, "VolumeController::Unk0130View::m_fUnk002C");
+static_assert(offsetof(VolumeController::Unk0130View, m_fUnk0030) == 0x30, "VolumeController::Unk0130View::m_fUnk0030");
+static_assert(offsetof(VolumeController::Unk0130View, m_fUnk0034) == 0x34, "VolumeController::Unk0130View::m_fUnk0034");
 
 }  // namespace sow

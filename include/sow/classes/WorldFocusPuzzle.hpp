@@ -5,8 +5,13 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AvianObjectUnk04B8View.hpp"
+#include "sow/views/CCharacterCombatView.hpp"
+#include "sow/views/CombatPropUnk04C0View.hpp"
 
 namespace sow {
+
+class QuestTrigger;
 
 // WorldFocusPuzzle
 //   size 0x3A8 (936 bytes), concrete, ClassDef flags 0x0
@@ -63,32 +68,50 @@ public:
     //     The methods of WorldFocusPuzzle store 0x200d158 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of WorldFocusPuzzle store 0x200d2b0 (unnamed, 3 slots) here.
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x115f21c, GOG 0x1189e14
+    struct Unk0130View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x115f21c, GOG 0x1189e14
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x115f21c, GOG 0x1189e14
     void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1d7145f, GOG 0x1d8afdf
-    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1d73121, GOG 0x1d8cca1
+    WorldFocusPuzzle* m_pUnk0140;                // +0x140  memory is reached through it, Steam 0x11cda6, GOG 0x1f98c4; a WorldFocusPuzzle: a function it is handed to uses that class's own part, Steam 0x1d71668, GOG 0x1d8b1e8
     // +0x140 w:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     uint64 m_Unk0148;                            // +0x148  kind not proven: compared with zero, Steam 0x1d730ed, GOG 0x1d8cc6d
     // +0x148 r:i64/w:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     uint32 m_nUnk0150;                           // +0x150  used as an integer, Steam 0x1d73456, GOG 0x1d8cfd6
     // +0x150 r:i32/w:i32: Lua WorldFocusPuzzle:GetEnabled, WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     uint8 _pad_0154[0x4];
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0158View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x178c98
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+    };
+    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0160[0x8];
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    struct Unk0168View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x178c98
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
+    };
+    Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x168 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
     //     The methods of WorldFocusPuzzle store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
+    AvianObjectUnk04B8View* m_pUnk0178;          // +0x178  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
     void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
     void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x1d71385, GOG 0x1d8af05
-    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    CCharacterCombatView* m_pUnk0190;            // +0x190  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x190 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     void* m_pTable0198;                          // +0x198  derived  the table of an object built in place here
     //     The methods of WorldFocusPuzzle store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
-    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x1d7153a, GOG 0x1d8b0ba
-    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1d71545, GOG 0x1d8b0c5
+    CombatPropUnk04C0View* m_pUnk01A0;           // +0x1A0  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
     void* m_pUnk01B0;                            // +0x1B0  an address is stored in it, Steam 0x1d713a9, GOG 0x1d8af29
-    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x1a07c96, GOG 0x1a29a3e
+    QuestTrigger* m_pUnk01B8;                    // +0x1B8  memory is reached through it, Steam 0x1a07c96, GOG 0x1a29a3e; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     // +0x1B8 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     uint32 m_Unk01C8;                            // +0x1C8  kind not proven: compared with zero, Steam 0x1d73606, GOG 0x1d8d186
@@ -187,5 +210,14 @@ static_assert(offsetof(WorldFocusPuzzle, m_bScriptActivated) == 0x398, "WorldFoc
 static_assert(offsetof(WorldFocusPuzzle, m_Unk0399) == 0x399, "WorldFocusPuzzle::m_Unk0399");
 static_assert(offsetof(WorldFocusPuzzle, m_fUnk039C) == 0x39C, "WorldFocusPuzzle::m_fUnk039C");
 static_assert(offsetof(WorldFocusPuzzle, m_fUnk03A0) == 0x3A0, "WorldFocusPuzzle::m_fUnk03A0");
+static_assert(offsetof(WorldFocusPuzzle::Unk0130View, m_pUnk0008) == 0x8, "WorldFocusPuzzle::Unk0130View::m_pUnk0008");
+static_assert(offsetof(WorldFocusPuzzle::Unk0158View, m_nUnk0000) == 0x0, "WorldFocusPuzzle::Unk0158View::m_nUnk0000");
+static_assert(offsetof(WorldFocusPuzzle::Unk0158View, m_pUnk0008) == 0x8, "WorldFocusPuzzle::Unk0158View::m_pUnk0008");
+static_assert(offsetof(WorldFocusPuzzle::Unk0158View, m_pUnk0010) == 0x10, "WorldFocusPuzzle::Unk0158View::m_pUnk0010");
+static_assert(offsetof(WorldFocusPuzzle::Unk0158View, m_pUnk0018) == 0x18, "WorldFocusPuzzle::Unk0158View::m_pUnk0018");
+static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_nUnk0000) == 0x0, "WorldFocusPuzzle::Unk0168View::m_nUnk0000");
+static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_pUnk0008) == 0x8, "WorldFocusPuzzle::Unk0168View::m_pUnk0008");
+static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_pUnk0010) == 0x10, "WorldFocusPuzzle::Unk0168View::m_pUnk0010");
+static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_pUnk0018) == 0x18, "WorldFocusPuzzle::Unk0168View::m_pUnk0018");
 
 }  // namespace sow

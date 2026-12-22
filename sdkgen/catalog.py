@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, fields
+from . import __version__, fields, pointed
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -21,11 +21,13 @@ from .abstract import has_table, read_chains, recover
 from .destructor import DestructorReader
 from .flowgraph import FlowGraph
 from .guard import checked_output
-from .arguments import compare_arguments, read_arguments, report_lines as arguments_md
+from .arguments import classdef_tables, compare_arguments, read_arguments, report_lines as arguments_md
+from .census import Census
 from .luahelpers import HelperReader, classify_helpers, compare_by_handler
 from .pe import PEImage
 from .registration import class_list
 from .hierarchy import find_bases, unlisted, view
+from .inner import tables_of
 from .inheritance import direct
 from .vtables import VTableReader, read_vtables
 
@@ -147,7 +149,11 @@ def scan_build(build: str, exe: str) -> Dict:
     helpers = classify_helpers(reader, bindings)
     arguments = read_arguments(reader, raw_bindings, classes)
     # roadmap 3.13: every field the classes' own functions touch through `this`
-    found = fields.read(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, arguments["functions"]["functions"])
+    methods = arguments["functions"]["functions"]
+    got = fields.places_of(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, methods,
+                           tables_of(Census(pe, classdef_tables(classes))))
+    pointers, also = pointed.read(got, fields.functions_of(classes, methods))      # roadmap 3.14: and what the pointers lead to
+    found = fields.read(got, classes, also)
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
@@ -194,6 +200,7 @@ def scan_build(build: str, exe: str) -> Dict:
         "lua_helpers": helpers,
         "arguments": arguments,
         "fields": found,
+        "pointers": pointers,
     }
 
 
@@ -233,7 +240,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields")}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -254,9 +261,10 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
             json.dump({"generator": cat["generator"], "build": cat["build"],
                        **cat["arguments"]}, f, indent=1)
             f.write("\n")
-    if "fields" in cat:
-        with open(checked_output(os.path.join(folder, "fields.json")), "w", encoding="utf-8", newline="\n") as f:
-            f.write(fields.dump(cat["fields"], {"generator": cat["generator"], "build": cat["build"]}))
+    for name in ("fields", "pointers"):
+        if name in cat:
+            with open(checked_output(os.path.join(folder, f"{name}.json")), "w", encoding="utf-8", newline="\n") as f:
+                f.write(fields.dump(cat[name], {"generator": cat["generator"], "build": cat["build"]}))
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
         f.write(report_md(cat))
@@ -340,6 +348,8 @@ def report_md(cat: Dict) -> str:
         lines += arguments_md(cat["arguments"])
     if cat.get("fields"):
         lines += fields.report_lines(cat["fields"])
+    if cat.get("pointers"):
+        lines += pointed.report_lines(cat["pointers"])
     lines.append("")
     return "\n".join(lines)
 
@@ -483,6 +493,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if "fields" in a and "fields" in b:
         out["fields"] = fields.compare(a["fields"], b["fields"])
         out["agree"] = out["agree"] and not out["fields"]["differ"]
+    if "pointers" in a and "pointers" in b:
+        out["pointers"] = pointed.compare(a["pointers"], b["pointers"])
+        out["agree"] = out["agree"] and not out["pointers"]["differ"] and not out["pointers"]["objects"]
     return out
 
 
@@ -549,6 +562,12 @@ def compare_md(r: Dict) -> str:
                   f"3.13) | {len(rf['differ'])} of {n} {', '.join(rf['differ'][:8])} |",
                   f"| ... one build showing more of the kind than the other | {len(rf['fuller'])} {', '.join(rf['fuller'][:8])} |",
                   f"| ... whose width one build alone proves | {len(rf['one'])} {', '.join(rf['one'][:8])} |"]
+    rp = r.get("pointers")
+    if rp:
+        lines += [f"| Pointers that lead to another object, or one of another class (roadmap 3.14) | "
+                  f"{len(rp['objects'])} {', '.join(rp['objects'][:8])} |",
+                  f"| Fields of what they lead to, the builds against each other | {len(rp['differ'])} of "
+                  f"{rp['alike'] + len(rp['fuller']) + len(rp['differ'])} {', '.join(rp['differ'][:8])} |"]
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

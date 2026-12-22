@@ -4,8 +4,34 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/AINodeUsableAbstractUnk0180View.hpp"
+#include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0200View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0208View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0220View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
+#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
+#include "sow/views/AvianObjectUnk03C8View.hpp"
+#include "sow/views/AvianObjectUnk04B8View.hpp"
+#include "sow/views/CCharacterCombatView.hpp"
+#include "sow/views/CCharacterUnk0588View.hpp"
 
 namespace sow {
+
+class BaseClass;
 
 // SpiderObject
 //   size 0x970 (2416 bytes), concrete, ClassDef flags 0x1
@@ -29,66 +55,149 @@ public:
     //     The methods of SpiderObject store 0x1fa4718 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of SpiderObject store 0x1fa4870 (unnamed, 38 slots) here.
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x24816c, GOG 0x10439c
+    struct Unk0130View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x248179, GOG 0x1043a9
+        uint32 m_Unk0010;                        // +0x10  kind not proven: compared, Steam 0x301982, GOG 0x202ad2
+        uint8 _pad_0014[0xC];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x3f2281, GOG 0x37b941
+        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x301976, GOG 0x202ac6
+        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x30189c, GOG 0x2029ec
+        float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x24f1c0, GOG 0x10b020
+        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x24f1c8, GOG 0x10b028
+        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x24f1d2, GOG 0x10b032
+        float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x24f1c4, GOG 0x10b024
+        float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x24f1cd, GOG 0x10b02d
+        float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x24f1d7, GOG 0x10b037
+        uint8 _pad_0050[0x8];
+        uint8 m_Unk0058;                         // +0x58  kind not proven: compared with zero, Steam 0x2ff97f, GOG 0x200acf
+        uint8 m_bUnk0059;                        // +0x59  set to 1, Steam 0x301920, GOG 0x202a70
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x24816c, GOG 0x10439c
     uint8 _pad_0138[0x68];
     void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk01A8;                            // +0x1A8  kind not proven: used as an integer, Steam 0x1158c90, GOG 0x118e7dc
     uint8 _pad_01B0[0x4];
     uint8 m_Unk01B4;                             // +0x1B4  kind not proven: compared with zero, Steam 0x1158ca7, GOG 0x118e7f3
-    uint8 _pad_01B5[0x73];
+    uint8 _pad_01B5[0x1F];
+    uint32 m_Unk01D4;                            // +0x1D4  only moved: written, Steam 0x300c0e, GOG 0x201d5e
+    uint32 m_Unk01D8;                            // +0x1D8  only moved: written, Steam 0x300c19, GOG 0x201d69
+    uint32 m_Unk01DC;                            // +0x1DC  only moved: read, Steam 0x7fd97b, GOG 0x7f96bb
+    uint32 m_Unk01E0;                            // +0x1E0  only moved: written, Steam 0x300c29, GOG 0x201d79
+    uint8 _pad_01E4[0xC];
+    uint32 m_Unk01F0;                            // +0x1F0  only moved: written, Steam 0x24f132, GOG 0x10af92
+    uint32 m_Unk01F4;                            // +0x1F4  only moved: written, Steam 0x24f137, GOG 0x10af97
+    uint32 m_Unk01F8;                            // +0x1F8  only moved: written, Steam 0x24f13d, GOG 0x10af9d
+    uint32 m_Unk01FC;                            // +0x1FC  only moved: written, Steam 0x24f143, GOG 0x10afa3
+    uint32 m_Unk0200;                            // +0x200  only moved: written, Steam 0x24f149, GOG 0x10afa9
+    uint32 m_Unk0204;                            // +0x204  only moved: written, Steam 0x24f14f, GOG 0x10afaf
+    uint32 m_Unk0208;                            // +0x208  only moved: written, Steam 0x24f155, GOG 0x10afb5
+    uint32 m_Unk020C;                            // +0x20C  only moved: written, Steam 0x2ff91e, GOG 0x200a6e
+    uint32 m_Unk0210;                            // +0x210  only moved: written, Steam 0x2ff923, GOG 0x200a73
+    uint32 m_Unk0214;                            // +0x214  only moved: written, Steam 0x2ff92d, GOG 0x200a7d
+    uint32 m_Unk0218;                            // +0x218  only moved: written, Steam 0x2ff939, GOG 0x200a89
+    uint8 _pad_021C[0xC];
     uint32 m_Unk0228;                            // +0x228  only moved: written, Steam 0x300c0e, GOG 0x201d5e
     uint32 m_Unk022C;                            // +0x22C  only moved: written, Steam 0x300c19, GOG 0x201d69
     uint32 m_Unk0230;                            // +0x230  only moved: written, Steam 0x300c22, GOG 0x201d72
     uint32 m_Unk0234;                            // +0x234  only moved: written, Steam 0x300c29, GOG 0x201d79
-    uint8 _pad_0238[0xA8];
-    void* m_pUnk02E0;                            // +0x2E0  an address is stored in it, Steam 0x3f51cb, GOG 0x162eff
-    void* m_pUnk02E8;                            // +0x2E8  memory is reached through it, Steam 0x4c9099, GOG 0x162f09
-    void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x4c90a4, GOG 0x162f14
+    uint8 _pad_0238[0x14];
+    uint32 m_Unk024C;                            // +0x24C  only moved: read, Steam 0x2ff8d5, GOG 0x200a25
+    uint8 _pad_0250[0xC];
+    float m_fUnk025C;                            // +0x25C  a float instruction uses it, Steam 0x2ffa26, GOG 0x200b76
+    float m_fUnk0260;                            // +0x260  a float instruction uses it, Steam 0x2ffa2e, GOG 0x200b7e
+    float m_fUnk0264;                            // +0x264  a float instruction uses it, Steam 0x2ffa36, GOG 0x200b86
+    uint8 _pad_0268[0xC];
+    float m_fUnk0274;                            // +0x274  a float instruction uses it, Steam 0x2ff8f4, GOG 0x200a44
+    float m_fUnk0278;                            // +0x278  a float instruction uses it, Steam 0x2ff90a, GOG 0x200a5a
+    float m_fUnk027C;                            // +0x27C  a float instruction uses it, Steam 0x2ff902, GOG 0x200a52
+    uint8 _pad_0280[0x2C];
+    uint32 m_Unk02AC;                            // +0x2AC  only moved: read, Steam 0x4dc9930, GOG 0x7f4250
+    uint8 _pad_02B0[0x24];
+    float m_fUnk02D4;                            // +0x2D4  a float instruction uses it, Steam 0x2ffc81, GOG 0x200dd1
+    float m_fUnk02D8;                            // +0x2D8  a float instruction uses it, Steam 0x2ffc8d, GOG 0x200ddd
+    float m_fUnk02DC;                            // +0x2DC  a float instruction uses it, Steam 0x2ffcb2, GOG 0x200e02
+    void* m_pUnk02E0;                            // +0x2E0  an address is stored in it, Steam 0x3f51cb, GOG 0x162e50
+    CCharacterUnk0588View* m_pUnk02E8;           // +0x2E8  memory is reached through it, Steam 0x4c8fea, GOG 0x162e5a
+    void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x4c8ff5, GOG 0x162e65
     void* m_pUnk02F8;                            // +0x2F8  an address is stored in it, Steam 0x3f51c2, GOG 0x2dc2c2
-    uint8 _pad_0300[0x8C];
+    uint8 _pad_0300[0x8];
+    uint32 m_Unk0308;                            // +0x308  only moved: read, Steam 0x2ffbda, GOG 0x200d2a
+    uint8 _pad_030C[0x80];
     uint8 m_Unk038C;                             // +0x38C  only moved: set to 0, Steam 0x3f4669, GOG 0x37e0e9
-    uint8 _pad_038D[0x33];
-    void* m_pUnk03C0;                            // +0x3C0  an address is stored in it, Steam 0x191577, GOG 0x174abf
-    void* m_pUnk03C8;                            // +0x3C8  memory is reached through it, Steam 0x191581, GOG 0x1fdc01
-    void* m_pUnk03D0;                            // +0x3D0  memory is reached through it, Steam 0x19158c, GOG 0x1fdc0c
+    uint8 _pad_038D[0x14];
+    uint8 m_Unk03A1;                             // +0x3A1  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 _pad_03A2[0xB];
+    uint8 m_Unk03AD;                             // +0x3AD  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 _pad_03AE[0xE];
+    uint32 m_Unk03BC;                            // +0x3BC  only moved: written, Steam 0x2ffb93, GOG 0x200ce3
+    void* m_pUnk03C0;                            // +0x3C0  an address is stored in it, Steam 0x10ce9c, GOG 0x174abf
+    AnimatedCameraRigUnk0358View* m_pUnk03C8;    // +0x3C8  memory is reached through it, Steam 0x10cea6, GOG 0x1fdc01
+    void* m_pUnk03D0;                            // +0x3D0  memory is reached through it, Steam 0x10ceb1, GOG 0x1fdc0c
     void* m_pUnk03D8;                            // +0x3D8  an address is stored in it, Steam 0x1c3412, GOG 0x174ab6
+    // +0x3F8  8 bytes moved at once, one field or several: written, Steam 0x2ffb85, GOG 0x200cd5
     uint8 _pad_03E0[0x20];
     void* m_pUnk0400;                            // +0x400  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
-    void* m_pUnk0408;                            // +0x408  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
+    AvianObjectUnk04B8View* m_pUnk0408;          // +0x408  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
     void* m_pUnk0410;                            // +0x410  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
     void* m_pUnk0418;                            // +0x418  an address is stored in it, Steam 0x2e2102, GOG 0x32d0a6
-    uint64 m_Unk0420;                            // +0x420  kind not proven: compared with zero, Steam 0x18d310, GOG 0x1f98c4
-    uint8 _pad_0428[0x4];
-    uint8 m_Unk042C;                             // +0x42C  kind not proven: set to 1, Steam 0x3f46e2, GOG 0x37e162
+    CCharacterCombatView* m_pUnk0420;            // +0x420  memory is reached through it, Steam 0x190e86, GOG 0x1fd506
+    uint8 _pad_0428[0x2];
+    uint8 m_Unk042A;                             // +0x42A  kind not proven: set to 1, Steam 0x7f3860, GOG 0x7ef620
+    uint8 m_Unk042B;                             // +0x42B  kind not proven: set to 1, Steam 0x7f3850, GOG 0x7ef610
+    uint8 m_Unk042C;                             // +0x42C  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_042D[0x33];
     uint8 m_Unk0460;                             // +0x460  only moved: set to 0, Steam 0x3f4a0a, GOG 0x37e48a
-    uint8 _pad_0461[0x8E];
+    uint8 _pad_0461[0x3F];
+    uint32 m_Unk04A0;                            // +0x4A0  only moved: read, Steam 0xf803b, GOG 0x586747
+    uint32 m_Unk04A4;                            // +0x4A4  only moved: written, Steam 0xf804b, GOG 0x586757
+    float m_fUnk04A8;                            // +0x4A8  a float instruction uses it, Steam 0xf8067, GOG 0x586773
+    uint32 m_Unk04AC;                            // +0x4AC  only moved: read, Steam 0xf8051, GOG 0x58675d
+    uint32 m_Unk04B0;                            // +0x4B0  only moved: written, Steam 0xf8057, GOG 0x586763
+    float m_fUnk04B4;                            // +0x4B4  a float instruction uses it, Steam 0xf806f, GOG 0x58677b
+    float m_fUnk04B8;                            // +0x4B8  a float instruction uses it, Steam 0xf8077, GOG 0x586783
+    uint8 _pad_04BC[0x4];
+    uint8 m_Unk04C0;                             // +0x4C0  only moved: written, Steam 0xf8061, GOG 0x58676d
+    uint8 m_Unk04C1;                             // +0x4C1  kind not proven: set to 1, Steam 0xf8084, GOG 0x586790
+    uint8 _pad_04C2[0x2D];
     uint8 m_Unk04EF;                             // +0x4EF  only moved: set to 0, Steam 0x3f4744, GOG 0x37e1c4
     uint8 _pad_04F0[0x40];
-    void* m_pUnk0530;                            // +0x530  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    struct Unk0530View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x3235a7
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
+    };
+    Unk0530View* m_pUnk0530;                     // +0x530  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     void* m_pUnk0538;                            // +0x538  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
     void* m_pUnk0540;                            // +0x540  an address is stored in it, Steam 0x1cbf44, GOG 0x2ec70e
-    void* m_pUnk0548;                            // +0x548  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+    AnimatedCameraAnchorUnk0130View* m_pUnk0548; // +0x548  memory is reached through it, Steam 0x176305, GOG 0x1e2859
     void* m_pUnk0550;                            // +0x550  an address is stored in it, Steam 0x4dcb31, GOG 0x2ec719
     void* m_pUnk0558;                            // +0x558  memory is reached through it, Steam 0x1c7eb3, GOG 0x2ecac7
-    void* m_pUnk0560;                            // +0x560  memory is reached through it, Steam 0x1c7ebe, GOG 0x21eb48
-    void* m_pUnk0568;                            // +0x568  memory is reached through it, Steam 0x111096, GOG 0x2f0be2
-    uint8 m_Unk0570;                             // +0x570  kind not proven: compared, Steam 0x4c6ef3, GOG 0x2ed45f
+    AnimatedCameraAnchorUnk0148View* m_pUnk0560; // +0x560  memory is reached through it, Steam 0x1c7ebe, GOG 0x21eb48
+    AnimatedCameraAnchorUnk0150View* m_pUnk0568; // +0x568  memory is reached through it, Steam 0x111096, GOG 0x170c78
+    uint8 m_Unk0570;                             // +0x570  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk0571;                             // +0x571  kind not proven: compared with zero, Steam 0x4c8d68, GOG 0x1628b0
     uint8 m_Unk0572;                             // +0x572  kind not proven: compared with zero, Steam 0x4c8d7c, GOG 0x1628c4
     uint8 _pad_0573[0x2];
     uint8 m_Unk0575;                             // +0x575  kind not proven: set to 1, Steam 0x4c8d58, GOG 0x1628a0
     uint8 _pad_0576[0x2];
-    uint8 m_Unk0578;                             // +0x578  only moved: read, Steam 0x110c21, GOG 0x2f076d
+    uint8 m_Unk0578;                             // +0x578  only moved: read, Steam 0x110c21, GOG 0x17119d
     uint8 m_Unk0579;                             // +0x579  kind not proven: compared, Steam 0x4c8e6f, GOG 0x1629b7
     uint8 m_Unk057A;                             // +0x57A  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk057B;                             // +0x57B  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_057C[0x4];
     uint8 m_Unk0580;                             // +0x580  only moved: set to 0, Steam 0x4dcd45, GOG 0x2ec92d
-    uint8 _pad_0581[0x17];
-    void* m_pUnk0598;                            // +0x598  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
-    // +0x5A0  8 bytes moved at once, one field or several: written, Steam 0x110b75, GOG 0x2f06c1
-    uint8 _pad_05A0[0xC];
+    uint8 _pad_0581[0x3];
+    float m_fUnk0584;                            // +0x584  a float instruction uses it, Steam 0x111741, GOG 0x2f128d
+    float m_fUnk0588;                            // +0x588  a float instruction uses it, Steam 0x111752, GOG 0x2f129e
+    float m_fUnk058C;                            // +0x58C  a float instruction uses it, Steam 0x111757, GOG 0x2f12a3
+    uint16 m_Unk0590;                            // +0x590  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
+    uint8 _pad_0592[0x6];
+    BaseClass* m_pUnk0598;                       // +0x598  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
+    AnimatedCameraAnchorUnk0188View* m_pUnk05A0; // +0x5A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    uint8 _pad_05A8[0x4];
     uint8 m_Unk05AC;                             // +0x5AC  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_05AD[0x3];
     void* m_pUnk05B0;                            // +0x5B0  memory is reached through it, Steam 0x4c708e, GOG 0x170c0e
@@ -101,58 +210,100 @@ public:
     uint8 _pad_05E8[0x4];
     uint8 m_Unk05EC;                             // +0x5EC  kind not proven: compared with zero, Steam 0x4dd688, GOG 0x2ecb4c
     uint8 _pad_05ED[0x13];
-    void* m_pUnk0600;                            // +0x600  memory is reached through it, Steam 0x11069b, GOG 0x10d606
-    void* m_pUnk0608;                            // +0x608  memory is reached through it, Steam 0x317ebd, GOG 0x2baf59
-    void* m_pUnk0610;                            // +0x610  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0618;                            // +0x618  memory is reached through it, Steam 0x1bf53a, GOG 0x207f82
-    void* m_pUnk0620;                            // +0x620  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    AnimatedCameraAnchorUnk01E8View* m_pUnk0600; // +0x600  memory is reached through it, Steam 0x110619, GOG 0x10d606
+    AnimatedCameraAnchorUnk01F0View* m_pUnk0608; // +0x608  memory is reached through it, Steam 0x151aa3, GOG 0x279300
+    AnimatedCameraAnchorUnk01F8View* m_pUnk0610; // +0x610  memory is reached through it, Steam 0x258790, GOG 0x1146d0
+    AnimatedCameraAnchorUnk0200View* m_pUnk0618; // +0x618  memory is reached through it, Steam 0x1bf53a, GOG 0x171284
+    AnimatedCameraAnchorUnk0208View* m_pUnk0620; // +0x620  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0628;                            // +0x628  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0630;                            // +0x630  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0638;                            // +0x638  memory is reached through it, Steam 0x110c4f, GOG 0x1703e9
-    void* m_pUnk0640;                            // +0x640  memory is reached through it, Steam 0x115e571, GOG 0x118ae99
+    AnimatedCameraAnchorUnk0220View* m_pUnk0638; // +0x638  memory is reached through it, Steam 0x110c4f, GOG 0x17009a
+    AnimatedCameraAnchorUnk0228View* m_pUnk0640; // +0x640  memory is reached through it, Steam 0x111940, GOG 0x1711f4
     uint8 _pad_0648[0xB0];
-    void* m_pUnk06F8;                            // +0x6F8  memory is reached through it, Steam 0x110b31, GOG 0x1e1c5a
-    void* m_pUnk0700;                            // +0x700  memory is reached through it, Steam 0x1a9f14, GOG 0x10ea7f
+    AnimatedCameraAnchorUnk02E0View* m_pUnk06F8; // +0x6F8  memory is reached through it, Steam 0x110b31, GOG 0x10ce44
+    AnimatedCameraAnchorUnk02E8View* m_pUnk0700; // +0x700  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk0708;                            // +0x708  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk0710;                            // +0x710  kind not proven: used as an integer, Steam 0x115ee05, GOG 0x118ada9
     uint8 _pad_0718[0x4];
     uint8 m_Unk071C;                             // +0x71C  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_071D[0x3];
-    void* m_pUnk0720;                            // +0x720  an address is stored in it, Steam 0x4dce63, GOG 0x21318b
-    void* m_pUnk0728;                            // +0x728  memory is reached through it, Steam 0x4dd2a9, GOG 0x213195
-    void* m_pUnk0730;                            // +0x730  memory is reached through it, Steam 0x4dd2b4, GOG 0x2131a0
+    void* m_pUnk0720;                            // +0x720  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
+    AnimatedCameraAnchorUnk0310View* m_pUnk0728; // +0x728  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
+    void* m_pUnk0730;                            // +0x730  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
     void* m_pUnk0738;                            // +0x738  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
     uint8 _pad_0740[0x8];
-    void* m_pUnk0748;                            // +0x748  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
+    AnimatedCameraAnchorUnk0330View* m_pUnk0748; // +0x748  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0750;                            // +0x750  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0758[0x4];
     uint8 m_Unk075C;                             // +0x75C  kind not proven: compared with zero, Steam 0x115edd3, GOG 0x118ae0f
+    // +0x760  8 bytes moved at once, one field or several: read, Steam 0x1117d3, GOG 0x2f131f
     uint8 _pad_075D[0x13];
     void* m_pUnk0770;                            // +0x770  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
-    void* m_pUnk0778;                            // +0x778  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
-    void* m_pUnk0780;                            // +0x780  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
+    AnimatedCameraAnchorUnk0360View* m_pUnk0778; // +0x778  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
+    AnimatedCameraAnchorUnk0368View* m_pUnk0780; // +0x780  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
     uint8 _pad_0788[0x8];
     float m_fUnk0790;                            // +0x790  a float instruction uses it, Steam 0x1a3b4a9, GOG 0x1a5d085
     uint8 _pad_0794[0x4];
-    void* m_pUnk0798;                            // +0x798  memory is reached through it, Steam 0x1a36667, GOG 0x1a58243
-    void* m_pUnk07A0;                            // +0x7A0  memory is reached through it, Steam 0x1a3c7ae, GOG 0x1a5e38a
-    void* m_pUnk07A8;                            // +0x7A8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0798View : ObjectView {
+        uint8 _pad_0000[0x138];
+        void* m_pUnk0138;                        // +0x138  memory is reached through it, Steam 0x1a366a1, GOG 0x1a5827d
+        uint64 m_Unk0140;                        // +0x140  kind not proven: used as an integer, Steam 0x1a36671, GOG 0x1a5824d
+        uint8 _pad_0148[0x8];
+        void* m_pUnk0150;                        // +0x150  memory is reached through it, Steam 0x1a366e3, GOG 0x1a582bf
+        uint64 m_Unk0158;                        // +0x158  kind not proven: used as an integer, Steam 0x1a366cd, GOG 0x1a582a9
+        uint8 _pad_0160[0x40];
+        uint32 m_Unk01A0;                        // +0x1A0  kind not proven: compared, Steam 0x426823, GOG 0x45de27
+        uint32 m_nUnk01A4;                       // +0x1A4  used as an integer, Steam 0x42682b, GOG 0x45de2f
+        uint64 m_Unk01A8;                        // +0x1A8  kind not proven: compared with zero, Steam 0x1a3b7e5, GOG 0x1a5d3c1
+        uint64 m_Unk01B0;                        // +0x1B0  kind not proven: compared with zero, Steam 0x1a3b7d9, GOG 0x1a5d3b5
+        uint8 _pad_01B8[0x4];
+        uint32 m_Unk01BC;                        // +0x1BC  only moved: read, Steam 0x1a3c284, GOG 0x1a5de60
+        uint8 _pad_01C0[0x8];
+        void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x1a3b12c, GOG 0x1a5cd08
+        uint64 m_Unk01D0;                        // +0x1D0  kind not proven: used as an integer, Steam 0x1a3b115, GOG 0x1a5ccf1
+        uint8 _pad_01D8[0x10];
+        uint8 m_Unk01E8;                         // +0x1E8  only moved: read, Steam 0x1a3b81f, GOG 0x1a5d3fb
+        uint8 _pad_01E9[0x3];
+        uint32 m_Unk01EC;                        // +0x1EC  only moved: written, Steam 0x1a3816a, GOG 0x1a59d46
+        uint8 _pad_01F0[0x8];
+        void* m_pUnk01F8;                        // +0x1F8  memory is reached through it, Steam 0x1a38118, GOG 0x1a59cf4
+        void* m_pUnk0200;                        // +0x200  memory is reached through it, Steam 0x1a3812d, GOG 0x1a59d09
+    };
+    Unk0798View* m_pUnk0798;                     // +0x798  memory is reached through it, Steam 0x1a36667, GOG 0x1a58243
+    struct Unk07A0View : ObjectView {
+        uint8 _pad_0000[0x13C];
+        uint32 m_Unk013C;                        // +0x13C  only moved: read, Steam 0x1a3c7ae, GOG 0x1a5e38a
+        uint32 m_Unk0140;                        // +0x140  only moved: read, Steam 0x1a3c7ba, GOG 0x1a5e396
+        uint32 m_Unk0144;                        // +0x144  only moved: read, Steam 0x1a3c7c6, GOG 0x1a5e3a2
+        uint8 _pad_0148[0x4];
+        uint8 m_Unk014C;                         // +0x14C  kind not proven: compared with zero, Steam 0x1a3c9a3, GOG 0x1a5e57f
+    };
+    Unk07A0View* m_pUnk07A0;                     // +0x7A0  memory is reached through it, Steam 0x1a3c7ae, GOG 0x1a5e38a
+    struct Unk07A8View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+    };
+    Unk07A8View* m_pUnk07A8;                     // +0x7A8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     void* m_pTable07B0;                          // +0x7B0  derived  the table of an object built in place here
     //     The methods of SpiderObject store 0x1dbbe48 (unnamed, 6 slots) here.
     uint32 m_Unk07B8;                            // +0x7B8  kind not proven: compared, Steam 0x36e2c1, GOG 0x12c891
     uint32 m_nUnk07BC;                           // +0x7BC  masked, Steam 0x36e2ca, GOG 0x12c89a
-    uint8 m_Unk07C0;                             // +0x7C0  kind not proven: compared, Steam 0x36e297, GOG 0x12c867
+    uint8 m_Unk07C0;                             // +0x7C0  kind not proven: compared with zero, Steam 0x2cf3bf, GOG 0x35a0cf
     uint8 m_Unk07C1;                             // +0x7C1  kind not proven: set to 1, Steam 0x2ceb2e, GOG 0x35983e
     uint8 _pad_07C2[0x6];
-    void* m_pUnk07C8;                            // +0x7C8  an address is stored in it, Steam 0x1a3b71d, GOG 0x1a5d2f9
+    AvianObjectUnk03C8View* m_pUnk07C8;          // +0x7C8  memory is reached through it, Steam 0x3703e0, GOG 0x12e9b0
     float m_fUnk07D0;                            // +0x7D0  a float instruction uses it, Steam 0x1a3b97f, GOG 0x1a5d55b
     float m_fUnk07D4;                            // +0x7D4  a float instruction uses it, Steam 0x1a3b963, GOG 0x1a5d53f
     float m_fUnk07D8;                            // +0x7D8  a float instruction uses it, Steam 0x1a3b971, GOG 0x1a5d54d
     float m_fUnk07DC;                            // +0x7DC  a float instruction uses it, Steam 0x1a3b987, GOG 0x1a5d563
     float m_fUnk07E0;                            // +0x7E0  a float instruction uses it, Steam 0x1a3b99d, GOG 0x1a5d579
     float m_fUnk07E4;                            // +0x7E4  a float instruction uses it, Steam 0x1a3b995, GOG 0x1a5d571
-    uint8 m_Unk07E8;                             // +0x7E8  only moved: set to 0, Steam 0x1a3b724, GOG 0x1a5d300
-    uint8 _pad_07E9[0x7];
+    uint8 m_Unk07E8;                             // +0x7E8  only moved: read, Steam 0x1869084, GOG 0x1890ba8
+    uint8 m_Unk07E9;                             // +0x7E9  only moved: read, Steam 0x111f3db, GOG 0x1155ef3
+    uint8 _pad_07EA[0x6];
     uint32 m_nUnk07F0;                           // +0x7F0  used as an unsigned number, Steam 0x1a38510, GOG 0x1a5a0ec
     float m_fUnk07F4;                            // +0x7F4  a float instruction uses it, Steam 0x1a3af89, GOG 0x1a5cb65
     float m_fUnk07F8;                            // +0x7F8  a float instruction uses it, Steam 0x1a3aebe, GOG 0x1a5ca9a
@@ -208,29 +359,51 @@ public:
     uint32 m_Unk08BC;                            // +0x8BC  only moved: read, Steam 0x1a3cb06, GOG 0x1a5e6e2
     void* m_pTable08C0;                          // +0x8C0  derived  the table of an object built in place here
     //     The methods of SpiderObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    void* m_pUnk08C8;                            // +0x8C8  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
+    AvianObjectUnk04B8View* m_pUnk08C8;          // +0x8C8  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
     void* m_pUnk08D0;                            // +0x8D0  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
     void* m_pUnk08D8;                            // +0x8D8  an address is stored in it, Steam 0x1a37fe6, GOG 0x1a59bc2
-    void* m_pUnk08E0;                            // +0x8E0  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    CCharacterCombatView* m_pUnk08E0;            // +0x8E0  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     uint8 _pad_08E8[0x8];
-    void* m_pUnk08F0;                            // +0x8F0  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+    struct Unk08F0View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1a38761, GOG 0x1a5a33d
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x17630f, GOG 0x1e2863
+        uint32 m_nUnk0010;                       // +0x10  used as an unsigned number, Steam 0x176316, GOG 0x1e286a
+    };
+    Unk08F0View* m_pUnk08F0;                     // +0x8F0  memory is reached through it, Steam 0x176305, GOG 0x1e2859
     uint8 m_bUnk08F8;                            // +0x8F8  set to 1, Steam 0x1a385c6, GOG 0x1a5a1a2
     uint8 m_bUnk08F9;                            // +0x8F9  set to 1, Steam 0x1a3c9ac, GOG 0x1a5e588
-    uint8 m_Unk08FA;                             // +0x8FA  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk08FA;                             // +0x8FA  kind not proven: compared with zero, Steam 0x6d59563, GOG 0x1a5c8f6
     uint8 m_bUnk08FB;                            // +0x8FB  set to 1, Steam 0x1a3af4c, GOG 0x1a5cb28
     uint8 m_Unk08FC;                             // +0x8FC  kind not proven: compared with zero, Steam 0x1a3ca9c, GOG 0x1a5e678
     uint8 m_Unk08FD;                             // +0x8FD  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_08FE[0x12];
     void* m_pTable0910;                          // +0x910  derived  the table of an object built in place here
     //     The methods of SpiderObject store 0x1daaa20 (unnamed, 1 slot), 0x1db1080 (unnamed, 2 slots), 0x1db1090 (unnamed, 2 slots) here.
-    void* m_pUnk0918;                            // +0x918  memory is reached through it, Steam 0x2f2de2, GOG 0x2f714a
-    void* m_pUnk0920;                            // +0x920  memory is reached through it, Steam 0x37eb0e, GOG 0x54c438
+    AINodeUsableAbstractUnk0180View* m_pUnk0918; // +0x918  memory is reached through it, Steam 0x2f2c4a, GOG 0x2f6fb2
+    void* m_pUnk0920;                            // +0x920  memory is reached through it, Steam 0x2f2c55, GOG 0x2f6fbd
     void* m_pUnk0928;                            // +0x928  an address is stored in it, Steam 0x1a3804e, GOG 0x1a59c2a
-    void* m_pUnk0930;                            // +0x930  memory is reached through it, Steam 0x1a38e22, GOG 0x1a5a9fe
+    AINodeUsableAbstractUnk0198View* m_pUnk0930; // +0x930  memory is reached through it, Steam 0x1a38e22, GOG 0x1a5a9fe; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
     uint32 m_nUnk0938;                           // +0x938  used as an integer, Steam 0x1a3b871, GOG 0x1a5d44d
     uint8 _pad_093C[0x4];
-    void* m_pUnk0940;                            // +0x940  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-    void* m_pUnk0948;                            // +0x948  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    struct Unk0940View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x27877f, GOG 0x2b5697
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    Unk0940View* m_pUnk0940;                     // +0x940  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    struct Unk0948View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x6];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    Unk0948View* m_pUnk0948;                     // +0x948  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     void* m_pUnk0950;                            // +0x950  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0958;                            // +0x958  memory is reached through it, Steam 0x1a37dff, GOG 0x1a599db
     uint32 m_nUnk0960;                           // +0x960  used as an unsigned number, Steam 0x1a37df1, GOG 0x1a599cd
@@ -244,15 +417,45 @@ static_assert(offsetof(SpiderObject, m_pUnk0130) == 0x130, "SpiderObject::m_pUnk
 static_assert(offsetof(SpiderObject, m_pUnk01A0) == 0x1A0, "SpiderObject::m_pUnk01A0");
 static_assert(offsetof(SpiderObject, m_Unk01A8) == 0x1A8, "SpiderObject::m_Unk01A8");
 static_assert(offsetof(SpiderObject, m_Unk01B4) == 0x1B4, "SpiderObject::m_Unk01B4");
+static_assert(offsetof(SpiderObject, m_Unk01D4) == 0x1D4, "SpiderObject::m_Unk01D4");
+static_assert(offsetof(SpiderObject, m_Unk01D8) == 0x1D8, "SpiderObject::m_Unk01D8");
+static_assert(offsetof(SpiderObject, m_Unk01DC) == 0x1DC, "SpiderObject::m_Unk01DC");
+static_assert(offsetof(SpiderObject, m_Unk01E0) == 0x1E0, "SpiderObject::m_Unk01E0");
+static_assert(offsetof(SpiderObject, m_Unk01F0) == 0x1F0, "SpiderObject::m_Unk01F0");
+static_assert(offsetof(SpiderObject, m_Unk01F4) == 0x1F4, "SpiderObject::m_Unk01F4");
+static_assert(offsetof(SpiderObject, m_Unk01F8) == 0x1F8, "SpiderObject::m_Unk01F8");
+static_assert(offsetof(SpiderObject, m_Unk01FC) == 0x1FC, "SpiderObject::m_Unk01FC");
+static_assert(offsetof(SpiderObject, m_Unk0200) == 0x200, "SpiderObject::m_Unk0200");
+static_assert(offsetof(SpiderObject, m_Unk0204) == 0x204, "SpiderObject::m_Unk0204");
+static_assert(offsetof(SpiderObject, m_Unk0208) == 0x208, "SpiderObject::m_Unk0208");
+static_assert(offsetof(SpiderObject, m_Unk020C) == 0x20C, "SpiderObject::m_Unk020C");
+static_assert(offsetof(SpiderObject, m_Unk0210) == 0x210, "SpiderObject::m_Unk0210");
+static_assert(offsetof(SpiderObject, m_Unk0214) == 0x214, "SpiderObject::m_Unk0214");
+static_assert(offsetof(SpiderObject, m_Unk0218) == 0x218, "SpiderObject::m_Unk0218");
 static_assert(offsetof(SpiderObject, m_Unk0228) == 0x228, "SpiderObject::m_Unk0228");
 static_assert(offsetof(SpiderObject, m_Unk022C) == 0x22C, "SpiderObject::m_Unk022C");
 static_assert(offsetof(SpiderObject, m_Unk0230) == 0x230, "SpiderObject::m_Unk0230");
 static_assert(offsetof(SpiderObject, m_Unk0234) == 0x234, "SpiderObject::m_Unk0234");
+static_assert(offsetof(SpiderObject, m_Unk024C) == 0x24C, "SpiderObject::m_Unk024C");
+static_assert(offsetof(SpiderObject, m_fUnk025C) == 0x25C, "SpiderObject::m_fUnk025C");
+static_assert(offsetof(SpiderObject, m_fUnk0260) == 0x260, "SpiderObject::m_fUnk0260");
+static_assert(offsetof(SpiderObject, m_fUnk0264) == 0x264, "SpiderObject::m_fUnk0264");
+static_assert(offsetof(SpiderObject, m_fUnk0274) == 0x274, "SpiderObject::m_fUnk0274");
+static_assert(offsetof(SpiderObject, m_fUnk0278) == 0x278, "SpiderObject::m_fUnk0278");
+static_assert(offsetof(SpiderObject, m_fUnk027C) == 0x27C, "SpiderObject::m_fUnk027C");
+static_assert(offsetof(SpiderObject, m_Unk02AC) == 0x2AC, "SpiderObject::m_Unk02AC");
+static_assert(offsetof(SpiderObject, m_fUnk02D4) == 0x2D4, "SpiderObject::m_fUnk02D4");
+static_assert(offsetof(SpiderObject, m_fUnk02D8) == 0x2D8, "SpiderObject::m_fUnk02D8");
+static_assert(offsetof(SpiderObject, m_fUnk02DC) == 0x2DC, "SpiderObject::m_fUnk02DC");
 static_assert(offsetof(SpiderObject, m_pUnk02E0) == 0x2E0, "SpiderObject::m_pUnk02E0");
 static_assert(offsetof(SpiderObject, m_pUnk02E8) == 0x2E8, "SpiderObject::m_pUnk02E8");
 static_assert(offsetof(SpiderObject, m_pUnk02F0) == 0x2F0, "SpiderObject::m_pUnk02F0");
 static_assert(offsetof(SpiderObject, m_pUnk02F8) == 0x2F8, "SpiderObject::m_pUnk02F8");
+static_assert(offsetof(SpiderObject, m_Unk0308) == 0x308, "SpiderObject::m_Unk0308");
 static_assert(offsetof(SpiderObject, m_Unk038C) == 0x38C, "SpiderObject::m_Unk038C");
+static_assert(offsetof(SpiderObject, m_Unk03A1) == 0x3A1, "SpiderObject::m_Unk03A1");
+static_assert(offsetof(SpiderObject, m_Unk03AD) == 0x3AD, "SpiderObject::m_Unk03AD");
+static_assert(offsetof(SpiderObject, m_Unk03BC) == 0x3BC, "SpiderObject::m_Unk03BC");
 static_assert(offsetof(SpiderObject, m_pUnk03C0) == 0x3C0, "SpiderObject::m_pUnk03C0");
 static_assert(offsetof(SpiderObject, m_pUnk03C8) == 0x3C8, "SpiderObject::m_pUnk03C8");
 static_assert(offsetof(SpiderObject, m_pUnk03D0) == 0x3D0, "SpiderObject::m_pUnk03D0");
@@ -261,9 +464,20 @@ static_assert(offsetof(SpiderObject, m_pUnk0400) == 0x400, "SpiderObject::m_pUnk
 static_assert(offsetof(SpiderObject, m_pUnk0408) == 0x408, "SpiderObject::m_pUnk0408");
 static_assert(offsetof(SpiderObject, m_pUnk0410) == 0x410, "SpiderObject::m_pUnk0410");
 static_assert(offsetof(SpiderObject, m_pUnk0418) == 0x418, "SpiderObject::m_pUnk0418");
-static_assert(offsetof(SpiderObject, m_Unk0420) == 0x420, "SpiderObject::m_Unk0420");
+static_assert(offsetof(SpiderObject, m_pUnk0420) == 0x420, "SpiderObject::m_pUnk0420");
+static_assert(offsetof(SpiderObject, m_Unk042A) == 0x42A, "SpiderObject::m_Unk042A");
+static_assert(offsetof(SpiderObject, m_Unk042B) == 0x42B, "SpiderObject::m_Unk042B");
 static_assert(offsetof(SpiderObject, m_Unk042C) == 0x42C, "SpiderObject::m_Unk042C");
 static_assert(offsetof(SpiderObject, m_Unk0460) == 0x460, "SpiderObject::m_Unk0460");
+static_assert(offsetof(SpiderObject, m_Unk04A0) == 0x4A0, "SpiderObject::m_Unk04A0");
+static_assert(offsetof(SpiderObject, m_Unk04A4) == 0x4A4, "SpiderObject::m_Unk04A4");
+static_assert(offsetof(SpiderObject, m_fUnk04A8) == 0x4A8, "SpiderObject::m_fUnk04A8");
+static_assert(offsetof(SpiderObject, m_Unk04AC) == 0x4AC, "SpiderObject::m_Unk04AC");
+static_assert(offsetof(SpiderObject, m_Unk04B0) == 0x4B0, "SpiderObject::m_Unk04B0");
+static_assert(offsetof(SpiderObject, m_fUnk04B4) == 0x4B4, "SpiderObject::m_fUnk04B4");
+static_assert(offsetof(SpiderObject, m_fUnk04B8) == 0x4B8, "SpiderObject::m_fUnk04B8");
+static_assert(offsetof(SpiderObject, m_Unk04C0) == 0x4C0, "SpiderObject::m_Unk04C0");
+static_assert(offsetof(SpiderObject, m_Unk04C1) == 0x4C1, "SpiderObject::m_Unk04C1");
 static_assert(offsetof(SpiderObject, m_Unk04EF) == 0x4EF, "SpiderObject::m_Unk04EF");
 static_assert(offsetof(SpiderObject, m_pUnk0530) == 0x530, "SpiderObject::m_pUnk0530");
 static_assert(offsetof(SpiderObject, m_pUnk0538) == 0x538, "SpiderObject::m_pUnk0538");
@@ -282,7 +496,12 @@ static_assert(offsetof(SpiderObject, m_Unk0579) == 0x579, "SpiderObject::m_Unk05
 static_assert(offsetof(SpiderObject, m_Unk057A) == 0x57A, "SpiderObject::m_Unk057A");
 static_assert(offsetof(SpiderObject, m_Unk057B) == 0x57B, "SpiderObject::m_Unk057B");
 static_assert(offsetof(SpiderObject, m_Unk0580) == 0x580, "SpiderObject::m_Unk0580");
+static_assert(offsetof(SpiderObject, m_fUnk0584) == 0x584, "SpiderObject::m_fUnk0584");
+static_assert(offsetof(SpiderObject, m_fUnk0588) == 0x588, "SpiderObject::m_fUnk0588");
+static_assert(offsetof(SpiderObject, m_fUnk058C) == 0x58C, "SpiderObject::m_fUnk058C");
+static_assert(offsetof(SpiderObject, m_Unk0590) == 0x590, "SpiderObject::m_Unk0590");
 static_assert(offsetof(SpiderObject, m_pUnk0598) == 0x598, "SpiderObject::m_pUnk0598");
+static_assert(offsetof(SpiderObject, m_pUnk05A0) == 0x5A0, "SpiderObject::m_pUnk05A0");
 static_assert(offsetof(SpiderObject, m_Unk05AC) == 0x5AC, "SpiderObject::m_Unk05AC");
 static_assert(offsetof(SpiderObject, m_pUnk05B0) == 0x5B0, "SpiderObject::m_pUnk05B0");
 static_assert(offsetof(SpiderObject, m_pUnk05B8) == 0x5B8, "SpiderObject::m_pUnk05B8");
@@ -331,6 +550,7 @@ static_assert(offsetof(SpiderObject, m_fUnk07DC) == 0x7DC, "SpiderObject::m_fUnk
 static_assert(offsetof(SpiderObject, m_fUnk07E0) == 0x7E0, "SpiderObject::m_fUnk07E0");
 static_assert(offsetof(SpiderObject, m_fUnk07E4) == 0x7E4, "SpiderObject::m_fUnk07E4");
 static_assert(offsetof(SpiderObject, m_Unk07E8) == 0x7E8, "SpiderObject::m_Unk07E8");
+static_assert(offsetof(SpiderObject, m_Unk07E9) == 0x7E9, "SpiderObject::m_Unk07E9");
 static_assert(offsetof(SpiderObject, m_nUnk07F0) == 0x7F0, "SpiderObject::m_nUnk07F0");
 static_assert(offsetof(SpiderObject, m_fUnk07F4) == 0x7F4, "SpiderObject::m_fUnk07F4");
 static_assert(offsetof(SpiderObject, m_fUnk07F8) == 0x7F8, "SpiderObject::m_fUnk07F8");
@@ -398,5 +618,59 @@ static_assert(offsetof(SpiderObject, m_pUnk0950) == 0x950, "SpiderObject::m_pUnk
 static_assert(offsetof(SpiderObject, m_pUnk0958) == 0x958, "SpiderObject::m_pUnk0958");
 static_assert(offsetof(SpiderObject, m_nUnk0960) == 0x960, "SpiderObject::m_nUnk0960");
 static_assert(offsetof(SpiderObject, m_bUnk0964) == 0x964, "SpiderObject::m_bUnk0964");
+static_assert(offsetof(SpiderObject::Unk0130View, m_pUnk0008) == 0x8, "SpiderObject::Unk0130View::m_pUnk0008");
+static_assert(offsetof(SpiderObject::Unk0130View, m_Unk0010) == 0x10, "SpiderObject::Unk0130View::m_Unk0010");
+static_assert(offsetof(SpiderObject::Unk0130View, m_pUnk0020) == 0x20, "SpiderObject::Unk0130View::m_pUnk0020");
+static_assert(offsetof(SpiderObject::Unk0130View, m_pUnk0028) == 0x28, "SpiderObject::Unk0130View::m_pUnk0028");
+static_assert(offsetof(SpiderObject::Unk0130View, m_pUnk0030) == 0x30, "SpiderObject::Unk0130View::m_pUnk0030");
+static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk0038) == 0x38, "SpiderObject::Unk0130View::m_fUnk0038");
+static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk003C) == 0x3C, "SpiderObject::Unk0130View::m_fUnk003C");
+static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk0040) == 0x40, "SpiderObject::Unk0130View::m_fUnk0040");
+static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk0044) == 0x44, "SpiderObject::Unk0130View::m_fUnk0044");
+static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk0048) == 0x48, "SpiderObject::Unk0130View::m_fUnk0048");
+static_assert(offsetof(SpiderObject::Unk0130View, m_fUnk004C) == 0x4C, "SpiderObject::Unk0130View::m_fUnk004C");
+static_assert(offsetof(SpiderObject::Unk0130View, m_Unk0058) == 0x58, "SpiderObject::Unk0130View::m_Unk0058");
+static_assert(offsetof(SpiderObject::Unk0130View, m_bUnk0059) == 0x59, "SpiderObject::Unk0130View::m_bUnk0059");
+static_assert(offsetof(SpiderObject::Unk0530View, m_nUnk0000) == 0x0, "SpiderObject::Unk0530View::m_nUnk0000");
+static_assert(offsetof(SpiderObject::Unk0530View, m_pUnk0008) == 0x8, "SpiderObject::Unk0530View::m_pUnk0008");
+static_assert(offsetof(SpiderObject::Unk0530View, m_pUnk0010) == 0x10, "SpiderObject::Unk0530View::m_pUnk0010");
+static_assert(offsetof(SpiderObject::Unk0530View, m_pUnk0018) == 0x18, "SpiderObject::Unk0530View::m_pUnk0018");
+static_assert(offsetof(SpiderObject::Unk0798View, m_pUnk0138) == 0x138, "SpiderObject::Unk0798View::m_pUnk0138");
+static_assert(offsetof(SpiderObject::Unk0798View, m_Unk0140) == 0x140, "SpiderObject::Unk0798View::m_Unk0140");
+static_assert(offsetof(SpiderObject::Unk0798View, m_pUnk0150) == 0x150, "SpiderObject::Unk0798View::m_pUnk0150");
+static_assert(offsetof(SpiderObject::Unk0798View, m_Unk0158) == 0x158, "SpiderObject::Unk0798View::m_Unk0158");
+static_assert(offsetof(SpiderObject::Unk0798View, m_Unk01A0) == 0x1A0, "SpiderObject::Unk0798View::m_Unk01A0");
+static_assert(offsetof(SpiderObject::Unk0798View, m_nUnk01A4) == 0x1A4, "SpiderObject::Unk0798View::m_nUnk01A4");
+static_assert(offsetof(SpiderObject::Unk0798View, m_Unk01A8) == 0x1A8, "SpiderObject::Unk0798View::m_Unk01A8");
+static_assert(offsetof(SpiderObject::Unk0798View, m_Unk01B0) == 0x1B0, "SpiderObject::Unk0798View::m_Unk01B0");
+static_assert(offsetof(SpiderObject::Unk0798View, m_Unk01BC) == 0x1BC, "SpiderObject::Unk0798View::m_Unk01BC");
+static_assert(offsetof(SpiderObject::Unk0798View, m_pUnk01C8) == 0x1C8, "SpiderObject::Unk0798View::m_pUnk01C8");
+static_assert(offsetof(SpiderObject::Unk0798View, m_Unk01D0) == 0x1D0, "SpiderObject::Unk0798View::m_Unk01D0");
+static_assert(offsetof(SpiderObject::Unk0798View, m_Unk01E8) == 0x1E8, "SpiderObject::Unk0798View::m_Unk01E8");
+static_assert(offsetof(SpiderObject::Unk0798View, m_Unk01EC) == 0x1EC, "SpiderObject::Unk0798View::m_Unk01EC");
+static_assert(offsetof(SpiderObject::Unk0798View, m_pUnk01F8) == 0x1F8, "SpiderObject::Unk0798View::m_pUnk01F8");
+static_assert(offsetof(SpiderObject::Unk0798View, m_pUnk0200) == 0x200, "SpiderObject::Unk0798View::m_pUnk0200");
+static_assert(offsetof(SpiderObject::Unk07A0View, m_Unk013C) == 0x13C, "SpiderObject::Unk07A0View::m_Unk013C");
+static_assert(offsetof(SpiderObject::Unk07A0View, m_Unk0140) == 0x140, "SpiderObject::Unk07A0View::m_Unk0140");
+static_assert(offsetof(SpiderObject::Unk07A0View, m_Unk0144) == 0x144, "SpiderObject::Unk07A0View::m_Unk0144");
+static_assert(offsetof(SpiderObject::Unk07A0View, m_Unk014C) == 0x14C, "SpiderObject::Unk07A0View::m_Unk014C");
+static_assert(offsetof(SpiderObject::Unk07A8View, m_nUnk0000) == 0x0, "SpiderObject::Unk07A8View::m_nUnk0000");
+static_assert(offsetof(SpiderObject::Unk07A8View, m_pUnk0008) == 0x8, "SpiderObject::Unk07A8View::m_pUnk0008");
+static_assert(offsetof(SpiderObject::Unk07A8View, m_pUnk0010) == 0x10, "SpiderObject::Unk07A8View::m_pUnk0010");
+static_assert(offsetof(SpiderObject::Unk07A8View, m_pUnk0018) == 0x18, "SpiderObject::Unk07A8View::m_pUnk0018");
+static_assert(offsetof(SpiderObject::Unk08F0View, m_pUnk0000) == 0x0, "SpiderObject::Unk08F0View::m_pUnk0000");
+static_assert(offsetof(SpiderObject::Unk08F0View, m_pUnk0008) == 0x8, "SpiderObject::Unk08F0View::m_pUnk0008");
+static_assert(offsetof(SpiderObject::Unk08F0View, m_nUnk0010) == 0x10, "SpiderObject::Unk08F0View::m_nUnk0010");
+static_assert(offsetof(SpiderObject::Unk0940View, m_nUnk0000) == 0x0, "SpiderObject::Unk0940View::m_nUnk0000");
+static_assert(offsetof(SpiderObject::Unk0940View, m_pUnk0008) == 0x8, "SpiderObject::Unk0940View::m_pUnk0008");
+static_assert(offsetof(SpiderObject::Unk0940View, m_pUnk0010) == 0x10, "SpiderObject::Unk0940View::m_pUnk0010");
+static_assert(offsetof(SpiderObject::Unk0940View, m_pUnk0018) == 0x18, "SpiderObject::Unk0940View::m_pUnk0018");
+static_assert(offsetof(SpiderObject::Unk0940View, m_Unk0020) == 0x20, "SpiderObject::Unk0940View::m_Unk0020");
+static_assert(offsetof(SpiderObject::Unk0948View, m_nUnk0000) == 0x0, "SpiderObject::Unk0948View::m_nUnk0000");
+static_assert(offsetof(SpiderObject::Unk0948View, m_nUnk0001) == 0x1, "SpiderObject::Unk0948View::m_nUnk0001");
+static_assert(offsetof(SpiderObject::Unk0948View, m_pUnk0008) == 0x8, "SpiderObject::Unk0948View::m_pUnk0008");
+static_assert(offsetof(SpiderObject::Unk0948View, m_pUnk0010) == 0x10, "SpiderObject::Unk0948View::m_pUnk0010");
+static_assert(offsetof(SpiderObject::Unk0948View, m_pUnk0018) == 0x18, "SpiderObject::Unk0948View::m_pUnk0018");
+static_assert(offsetof(SpiderObject::Unk0948View, m_Unk0020) == 0x20, "SpiderObject::Unk0948View::m_Unk0020");
 
 }  // namespace sow

@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/CCharacterUnk1EA0View.hpp"
 
 namespace sow {
 
@@ -51,7 +52,7 @@ public:
     double m_dUnk0128;                           // +0x128  a double instruction uses it, Steam 0x18cba1, GOG 0x1f9155
     double m_dUnk0130;                           // +0x130  a double instruction uses it, Steam 0x7aa959, GOG 0x453861
     void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0xfd17a, GOG 0x2dd06a
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0xff0c7, GOG 0x1e2859
+    CCharacterUnk1EA0View* m_pUnk0140;           // +0x140  memory is reached through it, Steam 0xff0c7, GOG 0x1e2859
     uint8 m_Unk0148;                             // +0x148  kind not proven: compared with zero, Steam 0xff5c4, GOG 0x4538ec
     uint8 m_Unk0149;                             // +0x149  kind not proven: compared, Steam 0x18cb82, GOG 0x1f9136
     // +0x150 w:f64: Lua ScriptRelay:Trigger

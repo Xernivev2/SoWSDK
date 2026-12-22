@@ -24,13 +24,14 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Virtual signatures | the 64 named slots: 51 proven whole (33 of their returns `void` because an implementation returns nothing and none a value), 13 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,068; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 436 tables read) |
 | Unnamed virtual functions' signatures (item 3.11) | of the 346 unnamed slots, 88 with the parameters and the return type the game's code proves, 99 more with the parameters (declared `void`), 159 open, what is known of each in a comment; from what each of the 2,001 table functions reads and returns and what 265 calls through an object's own table pass and use, alike on both builds; held blind to the 64 named slots, no type or parameter it proves is wrong and 3 of 43 lists are short (a parameter no implementation reads leaves no trace) |
 | Members named | 292: 143 by accessor methods (Get/Set/Is/Has, an Is-predicate and its setter naming one subject; 88 the field that is the accessor's only effect on self, 32 of them through a leaf method that touches the field and nothing else; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes, of a value made from its argument; 6 the field a virtual accessor's implementations return or store; 4 the field their method's returned value is read from; 4 from what a setter's handler stores: three floats in a row, constants a family of setters shares, an argument beside cleared flags; 14 by two of these), 145 by the property their class's reader fills them with (`Get(record, Hash("LookAtLocked"), default)` stored there on every path, the name a literal in the exe; 174 fields in all, the 29 an accessor also names keeping its name with the property's proof; 4 are quoted by the game's own messages, `m_bCanSpawnWithoutTrait == false`, and have the source's name), 4 hand-named with checked proofs; 196 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there); and 35 fields of what 8 members point to, in views nested in their classes (CCharacter's `m_pCombat`: health, its maximum and its fraction, the dead flag, the XP level), with 7 pointers no one has named yet (`NPC::m_pUnk2CE8` among them); and 32 members their class's constructor fills through their address (NPC's 14 components among them), the 30 no other rule declares declared `m_pUnk<offset>` pointers that say what the constructor stores there: its size, whether it has a table, the function that builds it on each build |
-| Fields declared by offset (item 3.13) | 6,075 more in 237 classes, typed by what the classes' own functions, and all they hand the object to, do with them on both builds (memory reached through it: `m_pUnk02D0`; used by a float instruction: `m_fUnk02C4`), each with the instruction that shows it; 2,009 of the 6,575 fields so proven have a proven width and no proven kind (`m_Unk02B8`) |
+| Fields declared by offset (item 3.13) | 6,473 more in 237 classes, typed by what the classes' own functions, and all they hand the object to, do with them on both builds (memory reached through it: `m_pUnk02D0`; used by a float instruction: `m_fUnk02C4`), each with the instruction that shows it; 2,152 of the 6,980 fields so proven have a proven width and no proven kind (`m_Unk02B8`) |
+| What the pointers point to (item 3.14) | 120 pointers declared as pointers to their class (`CCharacter* m_pMount`, `Quest*`, `BaseClass*`), the class shown by a method of it called on the object, by a function that uses that class's own part, or by a class check; 9,831 fields of the objects behind 1,552 more pointers, in 961 views, 76 of them shared by several members (`CCharacterCombatView`, by 19) |
 | Non-virtual methods named (item 1.7) | 744, each the one function a Lua method's handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters (return type unproven: nothing uses the result, and at 452 none of the function's call sites in the exe reads it), 7 unproven (5 a Lua integer passed one byte wide); each class's header declares its 737 as members that call the running build's address (item 2.4) and lists the 7 unproven, with the proving Lua method and the Steam and GOG addresses |
 | Free functions named (item 3.10, step 1) | 23, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack (`System::GetPlayer`, `Math::GetRandomInt`): 7 signatures proven whole, 8 with proven parameters (return type unproven), 8 unproven; the 15 not unproven declared in `include/sow/script/<Class>.hpp` as calls through the running build's address; 47 more static functions call theirs on an object a global leads to and 8 are shaped as methods, named once item 3.4 names their classes |
 | Classes outside the engine's class table (item 3.12) | 73 the exe's own texts name (`CUIHUDCombat`, `CUIPauseMenuBaseLayer`, `CUIQuestCompleteLayer`), each with its exact size, table, slot count and constructor and no member yet, and 4 singletons (`CAvianMgr`, `CSpiderMgr`, `CClutterMgr`, `CNativeLifeMgr`) with the global that holds each, in `include/sow/named_classes.hpp` |
 | Address IDs (item 2.1) | 2,668 on each build in `data/<build>/addresses.json`, each a name (`ClassDef:NPC`, `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`, `System::GetPlayer`, `Global:CAvianMgr`), never an address; every one paired across the builds and held to its exe (a function's start, a table's first entry, a record's name) |
 | Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 436 engine classes' among them; which classes each of about 36,000 functions is a method of; 625 objects built in place inside engine classes' objects and 62 second tables (the tables their methods store there); as leads, 53 member pointers and 163 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
-| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' and 23 / 23 free functions' names and signatures, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 174 / 174 fields named by properties, 3,395 / 3,395 fields' widths, kinds and signs, every member's and object's candidate classes |
+| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' and 23 / 23 free functions' names and signatures, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 174 / 174 fields named by properties, 6,980 / 6,980 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object the pointers lead to, with 10,901 fields alike, every member's and object's candidate classes |
 
 Everything else is padding: bytes no function of the class is seen to use alone, with every offset
 that a script method touches listed beside it as a lead for the next name.
@@ -100,9 +101,12 @@ sow::BaseClass* ThePlayer() {
 ```
 
 - Classes cannot be constructed or copied: they mirror engine objects.
-- A member pointer whose fields Lua methods reach is a pointer to a view of what it points to
-  (`CCharacter::CombatView`): those fields at their offsets and nothing else, so it has no size and
-  is used through the pointer only. A pointer no one has named yet is `m_pUnk` and its offset.
+- A pointer to an object of a declared class has that class's type (`CCharacter* m_pMount`). One to an object of
+  a class no header declares yet points to a view of it (`CCharacter::CombatView`): the fields the game's code
+  uses, at their offsets, and nothing else, so it has no size and is used through the pointer only. A view
+  several members share is declared once, in `include/sow/views/`; one that derives from a class
+  (`WorldMapUnk05F8View : BaseClass`) is an object of a class below it. A pointer no one has named yet is
+  `m_pUnk` and its offset.
 - A field no one has named has its offset for a name and its kind for a prefix: `m_pUnk02D0`,
   `m_fUnk02C4`, `m_bUnk0020`, `m_nUnk0014`. `m_Unk02B8` has a proven width and no proven kind: its
   `uint64` may be a pointer or a handle. Such a name goes when the field gets its own.
@@ -207,10 +211,10 @@ sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, h
                argcallees, argslots, registry, globalobj, flowgraph, returns, implreturns,
                callsites, census, methods, arguments, derive, destructor, signatures, slotparams,
                slotcalls, slotproof, slotaccess, imports, insns, registers, functions, retpaths,
-               storepaths, writepaths, propnames, pointees, fills, fields, diagnostics, registration,
+               storepaths, writepaths, propnames, pointees, fills, fields, pointed, diagnostics, registration,
                addresses, facts, emit_cpp, emit_ids, emit_named, cppcheck, catalog
 facts/         hand-named members and slot names with their proofs (the only hand-edited input)
-data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, fields.json,
+data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, fields.json, pointers.json,
                addresses.json, report.md, derived.md (every address is here)
 include/sow/   generated headers: core.hpp, sow.hpp, ids.hpp, address.hpp, named_classes.hpp,
                classes/<Class>.hpp, script/<Class>.hpp
@@ -242,8 +246,8 @@ The plan for each is in [ROADMAP.md](ROADMAP.md).
   CinematicMaterialController, is built on a C++ base no ClassDef record names. Below them, 294
   slots in 13 classes are undecided: no table tells whether the class or its base overrides them.
   Each header lists them.
-- 2,009 fields have a proven width and no proven kind, and what most member pointers point to is not
-  known (items 3.4, 3.13 and 3.14).
+- 2,152 fields have a proven width and no proven kind, and the classes of most objects behind member pointers
+  have no name: a view says what is known of them (items 3.4, 3.13 and 3.14).
 - The Microsoft Store build is not supported: its exe cannot be read from disk.
 
 ## Legal

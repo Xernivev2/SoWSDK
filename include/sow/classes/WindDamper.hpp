@@ -23,22 +23,31 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of WindDamper store 0x1fb0170 (second, 2 slots) here.
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x152366, GOG 0x1e286a
-    float m_fUnk0130;                            // +0x130  a float instruction uses it, Steam 0x6dcd135, GOG 0x1a84565
-    float m_fUnk0134;                            // +0x134  a float instruction uses it, Steam 0x6dcd145, GOG 0x1a84572
-    float m_fUnk0138;                            // +0x138  a float instruction uses it, Steam 0x6dcd14d, GOG 0x1a8457a
-    uint32 m_Unk013C;                            // +0x13C  only moved: written, Steam 0x6dcd1a0, GOG 0x1a845ca
-    uint32 m_Unk0140;                            // +0x140  only moved: written, Steam 0x6dcd1a9, GOG 0x1a845d3
-    uint32 m_Unk0144;                            // +0x144  only moved: written, Steam 0x6dcd1b9, GOG 0x1a845e0
-    uint32 m_Unk0148;                            // +0x148  only moved: written, Steam 0x6dcd1cd, GOG 0x1a845f1
-    uint32 m_Unk014C;                            // +0x14C  only moved: written, Steam 0x6dcd1d6, GOG 0x1a845fa
-    uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x6dcd1e6, GOG 0x1a84607
-    uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x6dcd200, GOG 0x1a84621
-    uint32 m_Unk0158;                            // +0x158  only moved: written, Steam 0x6dcd209, GOG 0x1a8462a
-    uint32 m_Unk015C;                            // +0x15C  only moved: written, Steam 0x6dcd219, GOG 0x1a8463a
-    float m_fUnk0160;                            // +0x160  a float instruction uses it, Steam 0x6dcd227, GOG 0x1a84648
-    float m_fUnk0164;                            // +0x164  a float instruction uses it, Steam 0x6dcd230, GOG 0x1a84651
-    float m_fUnk0168;                            // +0x168  a float instruction uses it, Steam 0x6dcd238, GOG 0x1a84659
+    struct Unk0128View : ObjectView {
+        uint8 _pad_0000[0x20];
+        uint32 m_nUnk0020;                       // +0x20  used as an unsigned number, Steam 0x176316, GOG 0x1e286a
+        uint32 m_nUnk0024;                       // +0x24  used as an unsigned number, Steam 0x152cd3, GOG 0x574f03
+        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x152cc8, GOG 0x574ef8
+        uint8 _pad_0030[0x8];
+        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x15237f, GOG 0x5745a3
+        void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x15238b, GOG 0x5745af
+    };
+    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x152366, GOG 0x1e286a
+    float m_fUnk0130;                            // +0x130  a float instruction uses it, Steam 0x1a62ab5, GOG 0x1a84349
+    float m_fUnk0134;                            // +0x134  a float instruction uses it, Steam 0x1a62ab0, GOG 0x1a84344
+    float m_fUnk0138;                            // +0x138  a float instruction uses it, Steam 0x1a62aba, GOG 0x1a8434e
+    float m_fUnk013C;                            // +0x13C  a float instruction uses it, Steam 0x1a62ad2, GOG 0x1a84366
+    float m_fUnk0140;                            // +0x140  a float instruction uses it, Steam 0x1a62aca, GOG 0x1a8435e
+    float m_fUnk0144;                            // +0x144  a float instruction uses it, Steam 0x1a62ada, GOG 0x1a8436e
+    float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x1a62b08, GOG 0x1a8439c
+    float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1a62b00, GOG 0x1a84394
+    float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x1a62b0d, GOG 0x1a843a1
+    float m_fUnk0154;                            // +0x154  a float instruction uses it, Steam 0x1a62b32, GOG 0x1a843c6
+    float m_fUnk0158;                            // +0x158  a float instruction uses it, Steam 0x1a62b2d, GOG 0x1a843c1
+    float m_fUnk015C;                            // +0x15C  a float instruction uses it, Steam 0x1a62b37, GOG 0x1a843cb
+    float m_fUnk0160;                            // +0x160  a float instruction uses it, Steam 0x1a62af0, GOG 0x1a84384
+    float m_fUnk0164;                            // +0x164  a float instruction uses it, Steam 0x1a62b23, GOG 0x1a843b7
+    float m_fUnk0168;                            // +0x168  a float instruction uses it, Steam 0x1a62b49, GOG 0x1a843dd
     uint8 _pad_016C[0x4];
 };
 static_assert(sizeof(WindDamper) == 0x170, "WindDamper size");
@@ -47,17 +56,22 @@ static_assert(offsetof(WindDamper, m_pUnk0128) == 0x128, "WindDamper::m_pUnk0128
 static_assert(offsetof(WindDamper, m_fUnk0130) == 0x130, "WindDamper::m_fUnk0130");
 static_assert(offsetof(WindDamper, m_fUnk0134) == 0x134, "WindDamper::m_fUnk0134");
 static_assert(offsetof(WindDamper, m_fUnk0138) == 0x138, "WindDamper::m_fUnk0138");
-static_assert(offsetof(WindDamper, m_Unk013C) == 0x13C, "WindDamper::m_Unk013C");
-static_assert(offsetof(WindDamper, m_Unk0140) == 0x140, "WindDamper::m_Unk0140");
-static_assert(offsetof(WindDamper, m_Unk0144) == 0x144, "WindDamper::m_Unk0144");
-static_assert(offsetof(WindDamper, m_Unk0148) == 0x148, "WindDamper::m_Unk0148");
-static_assert(offsetof(WindDamper, m_Unk014C) == 0x14C, "WindDamper::m_Unk014C");
-static_assert(offsetof(WindDamper, m_Unk0150) == 0x150, "WindDamper::m_Unk0150");
-static_assert(offsetof(WindDamper, m_Unk0154) == 0x154, "WindDamper::m_Unk0154");
-static_assert(offsetof(WindDamper, m_Unk0158) == 0x158, "WindDamper::m_Unk0158");
-static_assert(offsetof(WindDamper, m_Unk015C) == 0x15C, "WindDamper::m_Unk015C");
+static_assert(offsetof(WindDamper, m_fUnk013C) == 0x13C, "WindDamper::m_fUnk013C");
+static_assert(offsetof(WindDamper, m_fUnk0140) == 0x140, "WindDamper::m_fUnk0140");
+static_assert(offsetof(WindDamper, m_fUnk0144) == 0x144, "WindDamper::m_fUnk0144");
+static_assert(offsetof(WindDamper, m_fUnk0148) == 0x148, "WindDamper::m_fUnk0148");
+static_assert(offsetof(WindDamper, m_fUnk014C) == 0x14C, "WindDamper::m_fUnk014C");
+static_assert(offsetof(WindDamper, m_fUnk0150) == 0x150, "WindDamper::m_fUnk0150");
+static_assert(offsetof(WindDamper, m_fUnk0154) == 0x154, "WindDamper::m_fUnk0154");
+static_assert(offsetof(WindDamper, m_fUnk0158) == 0x158, "WindDamper::m_fUnk0158");
+static_assert(offsetof(WindDamper, m_fUnk015C) == 0x15C, "WindDamper::m_fUnk015C");
 static_assert(offsetof(WindDamper, m_fUnk0160) == 0x160, "WindDamper::m_fUnk0160");
 static_assert(offsetof(WindDamper, m_fUnk0164) == 0x164, "WindDamper::m_fUnk0164");
 static_assert(offsetof(WindDamper, m_fUnk0168) == 0x168, "WindDamper::m_fUnk0168");
+static_assert(offsetof(WindDamper::Unk0128View, m_nUnk0020) == 0x20, "WindDamper::Unk0128View::m_nUnk0020");
+static_assert(offsetof(WindDamper::Unk0128View, m_nUnk0024) == 0x24, "WindDamper::Unk0128View::m_nUnk0024");
+static_assert(offsetof(WindDamper::Unk0128View, m_pUnk0028) == 0x28, "WindDamper::Unk0128View::m_pUnk0028");
+static_assert(offsetof(WindDamper::Unk0128View, m_pUnk0038) == 0x38, "WindDamper::Unk0128View::m_pUnk0038");
+static_assert(offsetof(WindDamper::Unk0128View, m_pUnk0040) == 0x40, "WindDamper::Unk0128View::m_pUnk0040");
 
 }  // namespace sow

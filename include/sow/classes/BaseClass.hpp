@@ -57,7 +57,12 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_01F();  // slot 0x1F, 3 implementations; one function with BaseLayerClass's, BrushBase's; takes at least rdx (type not proven)
 
     void* m_pUnk0008;                            // +0x8  memory is reached through it, Steam 0x1c7eb3, GOG 0x18fbf5
-    void* m_pUnk0010;                            // +0x10  memory is reached through it, Steam 0x15dffc, GOG 0x18fbc1
+    struct Unk0010View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18d824, GOG 0x1bad84
+        uint8 _pad_0008[0x8];
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x18d264, GOG 0x18fbcd
+    };
+    Unk0010View* m_pUnk0010;                     // +0x10  memory is reached through it, Steam 0x15dffc, GOG 0x18fbc1
     void* m_pUnk0018;                            // +0x18  memory is reached through it, Steam 0x4dd028, GOG 0x18fa34
     void* m_pUnk0020;                            // +0x20  memory is reached through it, Steam 0x4dd033, GOG 0x18fa3f
     void* m_pUnk0028;                            // +0x28  memory is reached through it, Steam 0x4dd044, GOG 0x18fa50
@@ -66,23 +71,65 @@ public:
     uint8 _pad_003C[0x4];
     void* m_pName;                               // +0x40  derived
     //     Lua GameBase:GetName: the value its method 0x1152388 returns is this field, read in the method's code (a constant default aside).
-    void* m_pUnk0048;                            // +0x48  memory is reached through it, Steam 0x10ef899, GOG 0x10d5a5f
-    void* m_pUnk0050;                            // +0x50  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0048View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10ef8a7, GOG 0x10d5a6d
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x300c08, GOG 0x201d58
+    };
+    Unk0048View* m_pUnk0048;                     // +0x48  memory is reached through it, Steam 0x10ef899, GOG 0x10d5a5f
+    struct Unk0050View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
+        uint8 _pad_0002[0x6];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0xd27b2e, GOG 0xd0345e
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
+    };
+    Unk0050View* m_pUnk0050;                     // +0x50  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x50 r:i64: Lua AINodeAbstract:GetNodeSet, AISpawnerAmbientBase:ResetPredicate, AISpawnerAmbientSet:GetMaxDistance, AIStimulusEmitterEvent:Activate (+22 more)
-    void* m_pUnk0058;                            // +0x58  memory is reached through it, Steam 0x15ae70, GOG 0x1bb7ed
+    struct Unk0058View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1cd68b, GOG 0x1bb7f3
+        uint8 _pad_0008[0x8];
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x15ae78, GOG 0x5f74a8
+    };
+    Unk0058View* m_pUnk0058;                     // +0x58  memory is reached through it, Steam 0x15ae70, GOG 0x1bb7ed
     // +0x58 ptr/r:i64: Lua AINodeAbstract:GetNodeSet, CClientKeyframer:ClearTargetObject, CClientKeyframer:SetTargetObject, Camera:SetEnabled (+27 more)
-    void* m_pUnk0060;                            // +0x60  memory is reached through it, Steam 0x10ef9d, GOG 0x13b7bd
+    struct Unk0060View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x59ab7f, GOG 0x268e4f
+    };
+    Unk0060View* m_pUnk0060;                     // +0x60  memory is reached through it, Steam 0x10ef9d, GOG 0x13b7bd
     void* m_pUnk0068;                            // +0x68  memory is reached through it, Steam 0x10efa8, GOG 0x13b7c8
     void* m_pUnk0070;                            // +0x70  an address is stored in it, Steam 0x4dd39d, GOG 0x213289
     void* m_pClassInfo;                          // +0x78  MEASURED  first qword: the object's ClassDef
     //     All 133 Lua Cast methods read it. The type test behind CCharacter's cast (0x274A58) takes [[obj+0x78]] as the object's ClassDef and walks m_ParentClass up to CCharacter's record.
     void* m_pUnk0080;                            // +0x80  memory is reached through it, Steam 0x4dd16e, GOG 0x18fb7a
-    void* m_pUnk0088;                            // +0x88  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+    struct Unk0088View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x17630f, GOG 0x1e2863
+        uint32 m_nUnk0008;                       // +0x8  used as an unsigned number, Steam 0x176316, GOG 0x1e286a
+    };
+    Unk0088View* m_pUnk0088;                     // +0x88  memory is reached through it, Steam 0x176305, GOG 0x1e2859
     void* m_pUnk0090;                            // +0x90  memory is reached through it, Steam 0x1bface, GOG 0x170836
     // +0x90 ptr/r:i64: Lua Camera:MoveTo, GameBase:CopyXForm, Prop:UpdateAnimDims
-    void* m_pUnk0098;                            // +0x98  memory is reached through it, Steam 0x1cd62b, GOG 0x133820
+    struct Unk0098View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1cd639, GOG 0x133823
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5b1c3a, GOG 0x4a9f42
+        uint64 m_Unk0010;                        // +0x10  kind not proven: compared, Steam 0x5b1c2a, GOG 0x4a9f32
+        uint8 _pad_0018[0x58];
+        void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x52bb8c, GOG 0x1bb5c4
+    };
+    Unk0098View* m_pUnk0098;                     // +0x98  memory is reached through it, Steam 0x1cd62b, GOG 0x113967
     // +0x98 ptr/r:i64: Lua CPlayerObj:SetSpectatorInvisible, Camera:MoveTo, DynamicObjectGroupBrush:SetPhysicallySimulated, GameBase:CopyXForm (+8 more)
-    void* m_pUnk00A0;                            // +0xA0  memory is reached through it, Steam 0x252f47, GOG 0x10ee8f
+    struct Unk00A0View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x25430f, GOG 0x11024f
+        uint32 m_nUnk0008;                       // +0x8  used as an integer, Steam 0x2545f1, GOG 0x110531
+        uint8 _pad_000C[0x4];
+        uint64 m_Unk0010;                        // +0x10  kind not proven: used as an integer, Steam 0x252f54, GOG 0x10ee9c
+        uint32 m_nUnk0018;                       // +0x18  used as an integer, Steam 0x252f50, GOG 0x10ee98
+        uint8 _pad_001C[0x4];
+        uint32 m_nUnk0020;                       // +0x20  used as an unsigned number, Steam 0x252f47, GOG 0x10ee8f
+    };
+    Unk00A0View* m_pUnk00A0;                     // +0xA0  memory is reached through it, Steam 0x252f47, GOG 0x10ee8f
     uint32 m_nUnk00A8;                           // +0xA8  used as an unsigned number, Steam 0x252f47, GOG 0x10ee8f
     LTVector m_vPos;                             // +0xAC  MEASURED  world position
     //     Three floats read by GameBase:GetDistanceToObject, GameBase:CopyXForm and Camera:MoveTo.
@@ -147,5 +194,28 @@ static_assert(offsetof(BaseClass, m_Unk00DF) == 0xDF, "BaseClass::m_Unk00DF");
 static_assert(offsetof(BaseClass, m_nUnk00E0) == 0xE0, "BaseClass::m_nUnk00E0");
 static_assert(offsetof(BaseClass, m_Unk00E1) == 0xE1, "BaseClass::m_Unk00E1");
 static_assert(offsetof(BaseClass, m_nUnk00E2) == 0xE2, "BaseClass::m_nUnk00E2");
+static_assert(offsetof(BaseClass::Unk0010View, m_pUnk0000) == 0x0, "BaseClass::Unk0010View::m_pUnk0000");
+static_assert(offsetof(BaseClass::Unk0010View, m_pUnk0010) == 0x10, "BaseClass::Unk0010View::m_pUnk0010");
+static_assert(offsetof(BaseClass::Unk0048View, m_pUnk0008) == 0x8, "BaseClass::Unk0048View::m_pUnk0008");
+static_assert(offsetof(BaseClass::Unk0048View, m_pUnk0010) == 0x10, "BaseClass::Unk0048View::m_pUnk0010");
+static_assert(offsetof(BaseClass::Unk0050View, m_nUnk0000) == 0x0, "BaseClass::Unk0050View::m_nUnk0000");
+static_assert(offsetof(BaseClass::Unk0050View, m_nUnk0001) == 0x1, "BaseClass::Unk0050View::m_nUnk0001");
+static_assert(offsetof(BaseClass::Unk0050View, m_pUnk0008) == 0x8, "BaseClass::Unk0050View::m_pUnk0008");
+static_assert(offsetof(BaseClass::Unk0050View, m_pUnk0010) == 0x10, "BaseClass::Unk0050View::m_pUnk0010");
+static_assert(offsetof(BaseClass::Unk0050View, m_pUnk0018) == 0x18, "BaseClass::Unk0050View::m_pUnk0018");
+static_assert(offsetof(BaseClass::Unk0058View, m_pUnk0000) == 0x0, "BaseClass::Unk0058View::m_pUnk0000");
+static_assert(offsetof(BaseClass::Unk0058View, m_pUnk0010) == 0x10, "BaseClass::Unk0058View::m_pUnk0010");
+static_assert(offsetof(BaseClass::Unk0060View, m_pUnk0008) == 0x8, "BaseClass::Unk0060View::m_pUnk0008");
+static_assert(offsetof(BaseClass::Unk0088View, m_pUnk0000) == 0x0, "BaseClass::Unk0088View::m_pUnk0000");
+static_assert(offsetof(BaseClass::Unk0088View, m_nUnk0008) == 0x8, "BaseClass::Unk0088View::m_nUnk0008");
+static_assert(offsetof(BaseClass::Unk0098View, m_pUnk0000) == 0x0, "BaseClass::Unk0098View::m_pUnk0000");
+static_assert(offsetof(BaseClass::Unk0098View, m_pUnk0008) == 0x8, "BaseClass::Unk0098View::m_pUnk0008");
+static_assert(offsetof(BaseClass::Unk0098View, m_Unk0010) == 0x10, "BaseClass::Unk0098View::m_Unk0010");
+static_assert(offsetof(BaseClass::Unk0098View, m_pUnk0070) == 0x70, "BaseClass::Unk0098View::m_pUnk0070");
+static_assert(offsetof(BaseClass::Unk00A0View, m_pUnk0000) == 0x0, "BaseClass::Unk00A0View::m_pUnk0000");
+static_assert(offsetof(BaseClass::Unk00A0View, m_nUnk0008) == 0x8, "BaseClass::Unk00A0View::m_nUnk0008");
+static_assert(offsetof(BaseClass::Unk00A0View, m_Unk0010) == 0x10, "BaseClass::Unk00A0View::m_Unk0010");
+static_assert(offsetof(BaseClass::Unk00A0View, m_nUnk0018) == 0x18, "BaseClass::Unk00A0View::m_nUnk0018");
+static_assert(offsetof(BaseClass::Unk00A0View, m_nUnk0020) == 0x20, "BaseClass::Unk00A0View::m_nUnk0020");
 
 }  // namespace sow

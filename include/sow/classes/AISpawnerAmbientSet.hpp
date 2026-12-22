@@ -226,7 +226,11 @@ public:
         return reinterpret_cast<void (*)(AISpawnerAmbientSet*, int32, GameBase*)>(at)(this, nArg1, pArg2);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a91492, GOG 0x1ab2c2a
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1a91492, GOG 0x1ab2c2a
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1a91492, GOG 0x1ab2c2a
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1ab9309, GOG 0x1ada221
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     // +0x130 ptr/r:i64: Lua AISpawnerAmbientSet:GetAIToSpawn, AISpawnerAmbientSet:GetEnableReplenish, AISpawnerAmbientSet:GetEnableRestock, AISpawnerAmbientSet:GetRestockThreshold (+11 more)
@@ -241,9 +245,25 @@ public:
     //     Lua AISpawnerAmbientSet:GetOptionalMinDistance: this field is the method's only effect on self.
     float m_fOptionalMaxDistance;                // +0x154  derived
     //     Lua AISpawnerAmbientSet:GetOptionalMaxDistance: this field is the method's only effect on self.
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x1aba2fd, GOG 0x1adb215
-    void* m_pAreaRecord;                         // +0x168  derived
+    struct Unk0158View : ObjectView {
+        uint8 _pad_0000[0x96090];
+        void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
+    };
+    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    struct Unk0160View : ObjectView {
+        uint64 m_Unk0000;                        // +0x0  kind not proven: used as an integer, Steam 0x1aba301, GOG 0x1adb219
+        uint64 m_Unk0008;                        // +0x8  kind not proven: used as an integer, Steam 0x1aba301, GOG 0x1adb219
+    };
+    Unk0160View* m_pUnk0160;                     // +0x160  memory is reached through it, Steam 0x1aba2fd, GOG 0x1adb215
+    struct AreaRecordView : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    AreaRecordView* m_pAreaRecord;               // +0x168  derived
     //     Lua AISpawnerAmbientSet:GetAreaRecord: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x11fc11, GOG 0x10d756.
     uint8 _pad_0170[0x8];
     uint64 m_nSpawnPredicate;                    // +0x178  derived
@@ -259,20 +279,50 @@ public:
     uint8 _pad_01A8[0x4];
     uint8 m_Unk01AC;                             // +0x1AC  kind not proven: compared with zero, Steam 0x1ab9ac4, GOG 0x1ada9dc
     uint8 _pad_01AD[0x3];
-    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x1e12d7, GOG 0x10d756
-    void* m_pScenarioSetup;                      // +0x1B8  derived
+    struct Unk01B0View : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 _pad_0001[0x7];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
+    };
+    Unk01B0View* m_pUnk01B0;                     // +0x1B0  memory is reached through it, Steam 0x1e12d7, GOG 0x10d756
+    struct ScenarioSetupView : ObjectView {
+        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x6];
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    ScenarioSetupView* m_pScenarioSetup;         // +0x1B8  derived
     //     Lua AISpawnerAmbientSet:GetScenarioSetup: this field is the method's only effect on self. Property ScenarioSetup: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ScenarioSetup"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x10d756.
-    void* m_pScenarioCategory;                   // +0x1C0  derived
+    struct ScenarioCategoryView : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    ScenarioCategoryView* m_pScenarioCategory;   // +0x1C0  derived
     //     Property ScenarioCategory: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ScenarioCategory"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
     float m_fUnk01C8;                            // +0x1C8  a float instruction uses it, Steam 0x5eca7d, GOG 0x18b821
     // +0x1C8 r:f32: Lua AISpawnerAmbientSet:SetEnabled
     float m_fUnk01CC;                            // +0x1CC  a float instruction uses it, Steam 0x5eb815, GOG 0x5c4a55
     // +0x1CC w:f32: Lua AISpawnerAmbientSet:SetInstanceCooldownTime
-    void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x1aa9e33, GOG 0x1acad57
-    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x1aa8fd3, GOG 0x1ac9ef7
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x1aa8fde, GOG 0x1ac9f02
+    void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x1188718, GOG 0x11cf514
+    struct Unk01D8View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1aac08e, GOG 0x1accfb2
+    };
+    Unk01D8View* m_pUnk01D8;                     // +0x1D8  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
+    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
     void* m_pUnk01E8;                            // +0x1E8  an address is stored in it, Steam 0x1aa9e2a, GOG 0x1acad4e
-    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x1ac0d19, GOG 0x1ae1c31
+    struct Unk01F0View : ObjectView {
+        uint8 _pad_0000[0x154];
+        uint16 m_nUnk0154;                       // +0x154  used as an unsigned number, Steam 0x1ac0d20, GOG 0x1ae1c38
+    };
+    Unk01F0View* m_pUnk01F0;                     // +0x1F0  memory is reached through it, Steam 0x1ac0d19, GOG 0x1ae1c31
     void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk0200;                            // +0x200  kind not proven: used as an integer, Steam 0x198e6c, GOG 0x21c3ec
     uint8 _pad_0208[0x4];
@@ -341,7 +391,11 @@ public:
     uint8 m_Unk026A;                             // +0x26A  kind not proven: compared, Steam 0x5ec8a9, GOG 0x18b64d
     // +0x26A r:i8/w:i8: Lua AISpawnerAmbientSet:SetEnabled, AISpawnerAmbientSet:SetSpawnGroup
     uint8 _pad_026B[0x5];
-    void* m_pHijackType;                         // +0x270  derived
+    struct HijackTypeView : ObjectView {
+        uint8 _pad_0000[0x20];
+        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
+    };
+    HijackTypeView* m_pHijackType;               // +0x270  derived
     //     Property HijackType: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("HijackType"), default). Its type by its uses: memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5.
     void* m_pUnk0278;                            // +0x278  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0280;                            // +0x280  memory is reached through it, Steam 0x4a507e, GOG 0x54a696
@@ -367,8 +421,23 @@ public:
     uint8 _pad_02D5[0x3];
     uint64 m_nAutoNodeTagRecord;                 // +0x2D8  derived
     //     Lua AISpawnerAmbientSet:GetAutoNodeTagRecord, AISpawnerAmbientSet:SetAutoNodeTag: this field is the method's only effect on self. Property AutoNodeTag: its class's reader 0x1abf984 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default).
-    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk02E8;                            // +0x2E8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk02E0View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x6cbea8, GOG 0x54d2b8
+    };
+    Unk02E0View* m_pUnk02E0;                     // +0x2E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk02E8View : ObjectView {
+        // code reads below this address too (it lies in an object, or past an array's last element): -0x28, -0x20, -0x18, -0x8
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x6cbe73, GOG 0x54d283
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x6cbeb6, GOG 0x54d2c6
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x6cbe60, GOG 0x54d270
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x6cbe76, GOG 0x54d286
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x6cbeba, GOG 0x54d2ca
+    };
+    Unk02E8View* m_pUnk02E8;                     // +0x2E8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint32 m_nUnk02F0;                           // +0x2F0  used as an unsigned number, Steam 0x6cbd35, GOG 0x54d145
     uint8 m_bUnk02F4;                            // +0x2F4  set to 1, Steam 0x6cbdb1, GOG 0x54d1c1
     uint8 _pad_02F5[0xB];
@@ -462,5 +531,35 @@ static_assert(offsetof(AISpawnerAmbientSet, m_pUnk02E0) == 0x2E0, "AISpawnerAmbi
 static_assert(offsetof(AISpawnerAmbientSet, m_pUnk02E8) == 0x2E8, "AISpawnerAmbientSet::m_pUnk02E8");
 static_assert(offsetof(AISpawnerAmbientSet, m_nUnk02F0) == 0x2F0, "AISpawnerAmbientSet::m_nUnk02F0");
 static_assert(offsetof(AISpawnerAmbientSet, m_bUnk02F4) == 0x2F4, "AISpawnerAmbientSet::m_bUnk02F4");
+static_assert(offsetof(AISpawnerAmbientSet::Unk0120View, m_pUnk0008) == 0x8, "AISpawnerAmbientSet::Unk0120View::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientSet::Unk0158View, m_pUnk96090) == 0x96090, "AISpawnerAmbientSet::Unk0158View::m_pUnk96090");
+static_assert(offsetof(AISpawnerAmbientSet::Unk0160View, m_Unk0000) == 0x0, "AISpawnerAmbientSet::Unk0160View::m_Unk0000");
+static_assert(offsetof(AISpawnerAmbientSet::Unk0160View, m_Unk0008) == 0x8, "AISpawnerAmbientSet::Unk0160View::m_Unk0008");
+static_assert(offsetof(AISpawnerAmbientSet::AreaRecordView, m_nUnk0000) == 0x0, "AISpawnerAmbientSet::AreaRecordView::m_nUnk0000");
+static_assert(offsetof(AISpawnerAmbientSet::AreaRecordView, m_pUnk0008) == 0x8, "AISpawnerAmbientSet::AreaRecordView::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientSet::AreaRecordView, m_pUnk0010) == 0x10, "AISpawnerAmbientSet::AreaRecordView::m_pUnk0010");
+static_assert(offsetof(AISpawnerAmbientSet::AreaRecordView, m_pUnk0018) == 0x18, "AISpawnerAmbientSet::AreaRecordView::m_pUnk0018");
+static_assert(offsetof(AISpawnerAmbientSet::AreaRecordView, m_Unk0020) == 0x20, "AISpawnerAmbientSet::AreaRecordView::m_Unk0020");
+static_assert(offsetof(AISpawnerAmbientSet::Unk01B0View, m_nUnk0000) == 0x0, "AISpawnerAmbientSet::Unk01B0View::m_nUnk0000");
+static_assert(offsetof(AISpawnerAmbientSet::Unk01B0View, m_pUnk0008) == 0x8, "AISpawnerAmbientSet::Unk01B0View::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientSet::Unk01B0View, m_pUnk0010) == 0x10, "AISpawnerAmbientSet::Unk01B0View::m_pUnk0010");
+static_assert(offsetof(AISpawnerAmbientSet::ScenarioSetupView, m_nUnk0000) == 0x0, "AISpawnerAmbientSet::ScenarioSetupView::m_nUnk0000");
+static_assert(offsetof(AISpawnerAmbientSet::ScenarioSetupView, m_nUnk0001) == 0x1, "AISpawnerAmbientSet::ScenarioSetupView::m_nUnk0001");
+static_assert(offsetof(AISpawnerAmbientSet::ScenarioSetupView, m_pUnk0008) == 0x8, "AISpawnerAmbientSet::ScenarioSetupView::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientSet::ScenarioSetupView, m_pUnk0010) == 0x10, "AISpawnerAmbientSet::ScenarioSetupView::m_pUnk0010");
+static_assert(offsetof(AISpawnerAmbientSet::ScenarioSetupView, m_pUnk0018) == 0x18, "AISpawnerAmbientSet::ScenarioSetupView::m_pUnk0018");
+static_assert(offsetof(AISpawnerAmbientSet::ScenarioSetupView, m_Unk0020) == 0x20, "AISpawnerAmbientSet::ScenarioSetupView::m_Unk0020");
+static_assert(offsetof(AISpawnerAmbientSet::ScenarioCategoryView, m_nUnk0001) == 0x1, "AISpawnerAmbientSet::ScenarioCategoryView::m_nUnk0001");
+static_assert(offsetof(AISpawnerAmbientSet::ScenarioCategoryView, m_pUnk0018) == 0x18, "AISpawnerAmbientSet::ScenarioCategoryView::m_pUnk0018");
+static_assert(offsetof(AISpawnerAmbientSet::ScenarioCategoryView, m_Unk0020) == 0x20, "AISpawnerAmbientSet::ScenarioCategoryView::m_Unk0020");
+static_assert(offsetof(AISpawnerAmbientSet::Unk01D8View, m_pUnk0008) == 0x8, "AISpawnerAmbientSet::Unk01D8View::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientSet::Unk01F0View, m_nUnk0154) == 0x154, "AISpawnerAmbientSet::Unk01F0View::m_nUnk0154");
+static_assert(offsetof(AISpawnerAmbientSet::HijackTypeView, m_Unk0020) == 0x20, "AISpawnerAmbientSet::HijackTypeView::m_Unk0020");
+static_assert(offsetof(AISpawnerAmbientSet::Unk02E0View, m_pUnk0000) == 0x0, "AISpawnerAmbientSet::Unk02E0View::m_pUnk0000");
+static_assert(offsetof(AISpawnerAmbientSet::Unk02E0View, m_pUnk0008) == 0x8, "AISpawnerAmbientSet::Unk02E0View::m_pUnk0008");
+static_assert(offsetof(AISpawnerAmbientSet::Unk02E0View, m_pUnk0010) == 0x10, "AISpawnerAmbientSet::Unk02E0View::m_pUnk0010");
+static_assert(offsetof(AISpawnerAmbientSet::Unk02E0View, m_pUnk0020) == 0x20, "AISpawnerAmbientSet::Unk02E0View::m_pUnk0020");
+static_assert(offsetof(AISpawnerAmbientSet::Unk02E8View, m_pUnk0000) == 0x0, "AISpawnerAmbientSet::Unk02E8View::m_pUnk0000");
+static_assert(offsetof(AISpawnerAmbientSet::Unk02E8View, m_pUnk0008) == 0x8, "AISpawnerAmbientSet::Unk02E8View::m_pUnk0008");
 
 }  // namespace sow

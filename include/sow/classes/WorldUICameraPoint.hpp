@@ -21,7 +21,11 @@ public:
     // overrides: WorldUICameraPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a46ca0, GOG 0x1a6867c
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1a46d28, GOG 0x1a68704
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1a46ca0, GOG 0x1a6867c
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a46cab, GOG 0x1a68687
     // +0x130  8 bytes moved at once, one field or several: written, Steam 0x1a46dff, GOG 0x1a687db
     uint8 _pad_0130[0x8];
@@ -29,5 +33,6 @@ public:
 static_assert(sizeof(WorldUICameraPoint) == 0x138, "WorldUICameraPoint size");
 static_assert(offsetof(WorldUICameraPoint, m_pUnk0120) == 0x120, "WorldUICameraPoint::m_pUnk0120");
 static_assert(offsetof(WorldUICameraPoint, m_pUnk0128) == 0x128, "WorldUICameraPoint::m_pUnk0128");
+static_assert(offsetof(WorldUICameraPoint::Unk0120View, m_pUnk0008) == 0x8, "WorldUICameraPoint::Unk0120View::m_pUnk0008");
 
 }  // namespace sow

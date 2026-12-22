@@ -24,8 +24,18 @@ public:
 
     uint32 m_nUnk0120;                           // +0x120  used as an unsigned number, Steam 0x1d77e63, GOG 0x1d911f3
     uint8 _pad_0124[0x4];
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1d772f7, GOG 0x1d90e77
+    struct Unk0128View : ObjectView {
+        uint8 _pad_0000[0x4];
+        uint32 m_nUnk0004;                       // +0x4  used as an unsigned number, Steam 0x1d77e63, GOG 0x1d911f3
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    };
+    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    struct Unk0130View : ObjectView {
+        uint32 m_Unk0000;                        // +0x0  only moved: written, Steam 0x1d772f7, GOG 0x1d90e77
+        uint32 m_Unk0004;                        // +0x4  only moved: written, Steam 0x1d772fa, GOG 0x1d90e7a
+        // +0x8: 8 bytes moved at once, one field or several: written, Steam 0x1d772fe, GOG 0x1d90e7e
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1d772f7, GOG 0x1d90e77
     uint32 m_nUnk0138;                           // +0x138  used as an unsigned number, Steam 0x1d772df, GOG 0x1d90e5f
     uint8 m_Unk013C;                             // +0x13C  kind not proven: compared with zero, Steam 0x1d7736b, GOG 0x1d90eeb
     uint8 _pad_013D[0x3];
@@ -36,5 +46,9 @@ static_assert(offsetof(CinematicDemoUI, m_pUnk0128) == 0x128, "CinematicDemoUI::
 static_assert(offsetof(CinematicDemoUI, m_pUnk0130) == 0x130, "CinematicDemoUI::m_pUnk0130");
 static_assert(offsetof(CinematicDemoUI, m_nUnk0138) == 0x138, "CinematicDemoUI::m_nUnk0138");
 static_assert(offsetof(CinematicDemoUI, m_Unk013C) == 0x13C, "CinematicDemoUI::m_Unk013C");
+static_assert(offsetof(CinematicDemoUI::Unk0128View, m_nUnk0004) == 0x4, "CinematicDemoUI::Unk0128View::m_nUnk0004");
+static_assert(offsetof(CinematicDemoUI::Unk0128View, m_pUnk0008) == 0x8, "CinematicDemoUI::Unk0128View::m_pUnk0008");
+static_assert(offsetof(CinematicDemoUI::Unk0130View, m_Unk0000) == 0x0, "CinematicDemoUI::Unk0130View::m_Unk0000");
+static_assert(offsetof(CinematicDemoUI::Unk0130View, m_Unk0004) == 0x4, "CinematicDemoUI::Unk0130View::m_Unk0004");
 
 }  // namespace sow

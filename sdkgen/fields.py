@@ -69,8 +69,9 @@ import json
 import re
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
+from .inner import Inner
 from .objclass import ObjectClasses
-from .objwalk import ObjWalks, Reach
+from .objwalk import CLASS_INFO, ObjWalks, Reach
 from .vtables import own_blocks
 
 KINDS = {"pointer": "pointer", "address": "pointer", "float": "float", "double": "double", "floats": "floats", "signed": "integer",
@@ -116,8 +117,8 @@ def type_of(uses: Iterable[Tuple[str, int]], width: int) -> Optional[Dict]:
     if len(kinds) > 1:
         return None
     kind = kinds.pop() if kinds else None
-    if kind is None and width == 1 and ("truth" in names or "one" in names and names & {"zero", "clear"} and "store" not in names) \
-            and names <= {"truth", "one", "zero", "joined"} | WEAK:
+    if kind is None and width == 1 and ("truth" in names or "one" in names and names & {"zero", "clear"}) \
+            and names <= {"truth", "one", "zero", "joined"} | WEAK - {"store"}:       # a value no one knows may be any
         kind = "flag"
     signs = names & {"signed", "unsigned"}
     return {"kind": kind, "signed": (signs == {"signed"}) if kind == "integer" and len(signs) == 1 else None}
@@ -126,7 +127,7 @@ def type_of(uses: Iterable[Tuple[str, int]], width: int) -> Optional[Dict]:
 def _against(row: Dict, doubt: Iterable[Tuple[str, int]]) -> Optional[str]:
     """What the uses in doubt say against a place's width or kind, as its reason, or None."""
     real = {(u, w) for u, w in doubt if u not in WEAK and u != "array"}
-    other = {w for u, w in real if w > row["width"] or w < row["width"] and u != "bits" and (u, w) != ("zero", 1)}
+    other = {w for u, w in real if w > row["width"] or w < row["width"] and row["kind"] != "pointer" and u != "bits" and (u, w) != ("zero", 1)}
     if other:
         return "used at " + " and at ".join(str(w) for w in sorted({row["width"], max(other)})) + " bytes"
     kinds = {KINDS[u] for u, w in real if u in KINDS and (row["width"] != 8 or KINDS[u] != "integer")} - {row["kind"]}
@@ -197,9 +198,14 @@ def functions_of(classes: List[Dict], methods: List[Dict]) -> Dict[int, Set[str]
     return out
 
 
-def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict]) -> Dict:
-    """{"places": {class: {path: {(use, width): (function, address)}}}, "past": {function: {class: offsets}},
-    "asked": {(class, path of a pointer whose object is asked for its class)}, "walks": the walks}."""
+def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots) -> Dict:
+    """What the classes' own functions do with their objects, by (class, path): {"places": {class: {path: {(use, width):
+    (function, address)}}}, "past": {function: {class: offsets}}, "asked": the pointers whose object is asked for its
+    class, "handed": {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it came,
+    "needs": {(function, parameter): the classes whose own part it uses of an object it is given}, "held": {(class, offset): the tables of the object in place there}, "tables": every place a table is
+    stored, "spilled": the places of such objects past their class's end (inner.py; slots(address): a table's functions),
+    "lua": {a function no table, constructor or destructor gives a class, only the Lua method it is named by: the
+    classes whose own part it, and what it calls, uses of its object}, "walks": the walks}."""
     from .arguments import base_of_classes
     blocks = own_blocks(reader)
     known = ObjectClasses(classes, base_of_classes({c["name"]: c for c in classes}), blocks)
@@ -207,32 +213,76 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict]) -> Dic
     reach = Reach(walks, known.narrow)
     places: Dict[str, Dict[Tuple, Dict]] = collections.defaultdict(dict)
     past: Dict[int, Dict[str, List[int]]] = collections.defaultdict(dict)
-    asked: Set[Tuple[str, Tuple]] = set()
+    asked: Dict[Tuple[str, Tuple], Set[int]] = {}
+    handed: Dict[Tuple[str, Tuple], Set] = {}
+    images: Dict[Tuple[str, Tuple], Set[int]] = {}
+    needs: Dict[Tuple[int, int], Dict[str, int]] = {}
+    tabled, lua = functions_of(classes, []), {}
+
+    def add(cls: str, p: Tuple, uses: Dict):
+        have = places[known.owner(cls, p[0])].setdefault(p, {})
+        for use, where in uses.items():
+            have[use] = min(where, have.get(use, where))
     for f, names in sorted(functions_of(classes, methods).items()):
         top = known.common(names)
         tops = [top] if top is not None else sorted({known.line(n)[-1] for n in names})
         least = min(known.size[t] for t in tops)
         for t in tops:
-            got, over, ask = reach.read(f, t, lambda c: known.size[c] if len(tops) == 1 else min(known.size[c], least))
-            for (g, cls), offs in over.items():
+            got = reach.read(f, t, lambda c: known.size[c] if len(tops) == 1 else min(known.size[c], least))
+            for (g, cls), offs in got.past.items():
                 past[g][cls] = sorted(set(offs) | set(past[g].get(cls, [])))
-            asked |= {(known.owner(cls, p[0]), p) for cls, p in ask}
-            for (cls, p), uses in got.items():
-                have = places[known.owner(cls, p[0])].setdefault(p, {})
-                for use, where in uses.items():
-                    have[use] = min(where, have.get(use, where))
-    return {"places": places, "past": past, "asked": asked, "walks": walks.walks}
+            for into, those_ in ((asked, got.asked), (handed, got.handed)):
+                for (cls, p), those in those_.items():
+                    into.setdefault((known.owner(cls, p[0]), p), set()).update(those)
+            for (g, i, cls), last in got.whole.items():
+                need = needs.setdefault((g, i), {})
+                part = known.owner(cls, last)
+                need[part] = max(last, need.get(part, 0))
+            for k, those in got.images.items():
+                images.setdefault(k, set()).update(those)
+            for (cls, p), uses in got.places.items():
+                add(cls, p, uses)
+            if f not in tabled:
+                lua.setdefault(f, set()).update(known.owner(t, p[0]) for (cls, p) in got.places
+                                                if cls == t and (known.base(t) or p[0] >= CLASS_INFO))
+    inner = Inner(walks, slots)
+    held, spilled = inner.held(images), []
+    for (cls, off), tables in sorted(held.items()):
+        for got in map(inner.read, sorted(tables)):
+            def at(p: Tuple, width: int = 1) -> Optional[Tuple]:
+                return (off + p[0],) + p[1:] if 0 <= off + p[0] <= known.size[cls] - width else None
+            for p, uses in got["places"].items():
+                q = at(p, min(w for _u, w in uses) if len(p) == 1 else 8)
+                if q is None:
+                    spilled.append((cls, off, p))
+                else:
+                    add(cls, q, uses)
+            for into, name in ((asked, "asked"), (handed, "handed")):
+                for p, those in got[name].items():
+                    if at(p):
+                        into.setdefault((known.owner(cls, at(p)[0]), at(p)), set()).update(those)
+    return {"places": places, "past": past, "asked": asked, "handed": handed, "needs": needs, "held": held, "tables": inner.tables,
+            "lua": lua, "inner": inner, "spilled": spilled,
+            "known": known, "walks": walks.walks}
 
 
-def read(reader, fg, ends, classes: List[Dict], methods: List[Dict]) -> Dict:
-    """fields.json: {"classes": {class: [a field]}, "functions": how many were read, "past": those that reach outside
-    their class's object, left out, with an offset and how many classes' objects they are handed}."""
-    got = places_of(reader, fg, ends, classes, methods)
+def read(got: Dict, classes: List[Dict], also: Dict[str, Dict[int, Dict]]) -> Dict:
+    """fields.json from places_of's result and what is done through pointers to the classes' objects (also, pointed.py):
+    {"classes": {class: [a field]}, "functions": how many were read, "past": those that reach outside
+    their class's object, left out, with an offset and how many classes' objects they are handed, "in_place": how many
+    objects in place were read through their tables, "spilled": what lies past their class's end}."""
+    def every(cls: str) -> Dict[int, Dict]:
+        out = {p[0]: dict(u) for p, u in got["places"].get(cls, {}).items() if len(p) == 1}
+        for off, uses in also.get(cls, {}).items():
+            have = out.setdefault(off, {})
+            for use, where in uses.items():
+                have[use] = min(where, have.get(use, where))
+        return out
     return {"functions": len(got["walks"]), "cut": sorted(f"{f:#x}" for f, w in got["walks"].items() if w.cut),
             "past": {f"{f:#x}": {"offsets": sorted({f"{o:#x}" for v in by.values() for o in v}), "classes": len(by)}
                      for f, by in sorted(got["past"].items())},
-            "classes": {c["name"]: to_json({p[0]: u for p, u in got["places"][c["name"]].items() if len(p) == 1})
-                        for c in classes if c["name"] in got["places"]}}
+            "in_place": len(got["held"]), "spilled": sorted(f"{c}+{o:#x}" for c, o, _p in got["spilled"]),
+            "classes": {c["name"]: to_json(every(c["name"])) for c in classes if c["name"] in got["places"]}}
 
 
 def to_json(places: Dict[int, Dict]) -> List[Dict]:
@@ -360,6 +410,12 @@ def said(row: Dict) -> str:
     return "; ".join(f"{word}, {', '.join(where)}" for word, where in at.items())
 
 
+def evidence(row: Dict) -> str:
+    """The comment on a field no one named."""
+    return ("" if row["kind"] else "only moved: " if all(u in WEAK for u, _at in row["uses"].values())
+            else "kind not proven: ") + said(row)
+
+
 def members_doc(rows: Dict[str, Dict[int, Dict]], taken) -> Dict:
     """The facts document of the fields no member covers (taken(class, offset, end): one does)."""
     doc: Dict[str, Dict] = {"classes": {}}
@@ -369,8 +425,7 @@ def members_doc(rows: Dict[str, Dict[int, Dict]], taken) -> Dict:
             if not taken(cls, off, off + r["width"]):
                 doc["classes"].setdefault(cls, {"members": []})["members"].append(
                     {"offset": f"0x{off:X}", "name": f"{prefix}{off:04X}", "type": typ, "status": "MEASURED",
-                     "evidence": ("" if r["kind"] else "only moved: " if all(u in WEAK for u, _at in r["uses"].values())
-                                  else "kind not proven: ") + said(r)})
+                     "evidence": evidence(r)})
     return doc
 
 

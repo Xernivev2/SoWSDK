@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AvianObjectUnk03C8View.hpp"
 
 namespace sow {
 
@@ -50,13 +51,18 @@ public:
     //     The methods of Sound store 0x1dbbe48 (unnamed, 6 slots) here.
     uint32 m_Unk0140;                            // +0x140  kind not proven: compared, Steam 0x36e2c1, GOG 0x12c891
     uint32 m_nUnk0144;                           // +0x144  masked, Steam 0x36e2ca, GOG 0x12c89a
-    uint8 m_Unk0148;                             // +0x148  kind not proven: compared, Steam 0x36e297, GOG 0x12c867
+    uint8 m_Unk0148;                             // +0x148  kind not proven: compared with zero, Steam 0x2cf3bf, GOG 0x35a0cf
     uint8 m_Unk0149;                             // +0x149  kind not proven: set to 1, Steam 0x2ceb2e, GOG 0x35983e
     uint8 _pad_014A[0x6];
-    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x78307b, GOG 0x77c25f
-    uint8 _pad_0158[0x18];
-    uint8 m_Unk0170;                             // +0x170  only moved: written, Steam 0x783069, GOG 0x77c24d
-    uint8 m_Unk0171;                             // +0x171  only moved: written, Steam 0x783075, GOG 0x77c259
+    AvianObjectUnk03C8View* m_pUnk0150;          // +0x150  memory is reached through it, Steam 0x3703e0, GOG 0x12e9b0
+    uint32 m_Unk0158;                            // +0x158  only moved: read, Steam 0x111f3b2, GOG 0x1155eca
+    uint32 m_Unk015C;                            // +0x15C  only moved: read, Steam 0x111f3b8, GOG 0x1155ed0
+    uint32 m_Unk0160;                            // +0x160  only moved: read, Steam 0x111f3bf, GOG 0x1155ed7
+    uint32 m_Unk0164;                            // +0x164  only moved: read, Steam 0x111f3c6, GOG 0x1155ede
+    uint32 m_Unk0168;                            // +0x168  only moved: read, Steam 0x111f3cd, GOG 0x1155ee5
+    uint32 m_Unk016C;                            // +0x16C  only moved: read, Steam 0x111f3d4, GOG 0x1155eec
+    uint8 m_Unk0170;                             // +0x170  only moved: read, Steam 0x1869084, GOG 0x1890ba8
+    uint8 m_Unk0171;                             // +0x171  only moved: read, Steam 0x111f3db, GOG 0x1155ef3
     uint8 _pad_0172[0x6];
     uint8 m_nOn;                                 // +0x178  derived
     //     Lua Sound:SetOn: this field is the method's only effect on self. Property StartOn: its class's reader 0x782fb4 stores here the bool its object's property record holds for it, Get(record, Hash("StartOn"), default).
@@ -73,6 +79,12 @@ static_assert(offsetof(Sound, m_nUnk0144) == 0x144, "Sound::m_nUnk0144");
 static_assert(offsetof(Sound, m_Unk0148) == 0x148, "Sound::m_Unk0148");
 static_assert(offsetof(Sound, m_Unk0149) == 0x149, "Sound::m_Unk0149");
 static_assert(offsetof(Sound, m_pUnk0150) == 0x150, "Sound::m_pUnk0150");
+static_assert(offsetof(Sound, m_Unk0158) == 0x158, "Sound::m_Unk0158");
+static_assert(offsetof(Sound, m_Unk015C) == 0x15C, "Sound::m_Unk015C");
+static_assert(offsetof(Sound, m_Unk0160) == 0x160, "Sound::m_Unk0160");
+static_assert(offsetof(Sound, m_Unk0164) == 0x164, "Sound::m_Unk0164");
+static_assert(offsetof(Sound, m_Unk0168) == 0x168, "Sound::m_Unk0168");
+static_assert(offsetof(Sound, m_Unk016C) == 0x16C, "Sound::m_Unk016C");
 static_assert(offsetof(Sound, m_Unk0170) == 0x170, "Sound::m_Unk0170");
 static_assert(offsetof(Sound, m_Unk0171) == 0x171, "Sound::m_Unk0171");
 static_assert(offsetof(Sound, m_nOn) == 0x178, "Sound::m_nOn");

@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/AISpawnerAmbientSimEventUnk01C8View.hpp"
 
 namespace sow {
 
@@ -24,12 +25,16 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of FactionSimEventGauntlet store 0x1daaa20 (unnamed, 1 slot), 0x1db5860 (unnamed, 2 slots), 0x1db5870 (unnamed, 2 slots) here.
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a6191d, GOG 0x1a83301
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1a61928, GOG 0x1a8330c
+    AISpawnerAmbientSimEventUnk01C8View* m_pUnk0128; // +0x128  memory is reached through it, Steam 0x7d7a86, GOG 0x7d44ae
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x7d7a91, GOG 0x7d44b9
     void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x6dc9b84, GOG 0x1a833b8
     uint8 _pad_0140[0x8];
     void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x1a618f7, GOG 0x1a832db
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    struct Unk0150View : ObjectView {
+        uint8 _pad_0000[0x96090];
+        void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
+    };
+    Unk0150View* m_pUnk0150;                     // +0x150  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
     uint64 m_Unk0158;                            // +0x158  kind not proven: compared with zero, Steam 0x2b8d64, GOG 0x1bf884
     // +0x160  8 bytes moved at once, one field or several: written, Steam 0x1a61cb4, GOG 0x1a83698
     uint8 _pad_0160[0x10];
@@ -42,5 +47,6 @@ static_assert(offsetof(FactionSimEventGauntlet, m_pUnk0138) == 0x138, "FactionSi
 static_assert(offsetof(FactionSimEventGauntlet, m_pUnk0148) == 0x148, "FactionSimEventGauntlet::m_pUnk0148");
 static_assert(offsetof(FactionSimEventGauntlet, m_pUnk0150) == 0x150, "FactionSimEventGauntlet::m_pUnk0150");
 static_assert(offsetof(FactionSimEventGauntlet, m_Unk0158) == 0x158, "FactionSimEventGauntlet::m_Unk0158");
+static_assert(offsetof(FactionSimEventGauntlet::Unk0150View, m_pUnk96090) == 0x96090, "FactionSimEventGauntlet::Unk0150View::m_pUnk96090");
 
 }  // namespace sow

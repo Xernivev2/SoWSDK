@@ -5,6 +5,8 @@
 
 #include "sow/classes/BaseClass.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 
 namespace sow {
 
@@ -157,10 +159,10 @@ public:
     uint8 _pad_00ED[0x3];
     void* m_pTable00F0;                          // +0xF0  derived  the table of an object built in place here
     //     The methods of AINavMeshDynamicNavMeshPiece, AINavMeshObstacle, AINodeAnimate and 299 more store 0x1daaa20 (unnamed, 1 slot), 0x1db7120 (unnamed, 2 slots), 0x1db7130 (unnamed, 2 slots) here.
-    void* m_pUnk00F8;                            // +0xF8  memory is reached through it, Steam 0x4dc707, GOG 0x18f934
+    AnimatedCameraAnchorUnk0310View* m_pUnk00F8; // +0xF8  memory is reached through it, Steam 0x4dc707, GOG 0x18f934
     void* m_pUnk0100;                            // +0x100  memory is reached through it, Steam 0x4dc712, GOG 0x18f93f
     void* m_pUnk0108;                            // +0x108  an address is stored in it, Steam 0x4dd254, GOG 0x213140
-    void* m_pUnk0110;                            // +0x110  memory is reached through it, Steam 0x1acbb8, GOG 0x1660fc
+    CCharacterUnk05C8View* m_pUnk0110;           // +0x110  memory is reached through it, Steam 0x1acbb8, GOG 0x1660fc
     // +0x110 r:i64: Lua GameBase:SetPinRigidBody
     uint32 m_Unk0118;                            // +0x118  only moved: written, Steam 0x5e841e, GOG 0x4fd10a
     uint8 _pad_011C[0x4];

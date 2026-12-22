@@ -4,6 +4,8 @@
 #pragma once
 
 #include "sow/classes/WorldModelBase.hpp"
+#include "sow/views/CCharacterUnk1AD8View.hpp"
+#include "sow/views/CCharacterUnk1AE0View.hpp"
 
 namespace sow {
 
@@ -36,8 +38,8 @@ public:
     //     The methods of WorldModel store 0x1dc7330 (second, 7 slots) here.
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of WorldModel store 0x1dc7490 (unnamed, 1 slot) here.
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x18048c, GOG 0x1338cc
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x300c08, GOG 0x201d58
+    CCharacterUnk1AD8View* m_pUnk0138;           // +0x138  memory is reached through it, Steam 0x18048c, GOG 0x1338cc
+    CCharacterUnk1AE0View* m_pUnk0140;           // +0x140  memory is reached through it, Steam 0x300c08, GOG 0x201d58
     uint32 m_nUnk0148;                           // +0x148  used as an unsigned number, Steam 0x19b1c03, GOG 0x19d6103
     uint8 m_bUnk014C;                            // +0x14C  set to 1, Steam 0x19b1cb0, GOG 0x19d61b0
     uint8 _pad_014D[0x3];

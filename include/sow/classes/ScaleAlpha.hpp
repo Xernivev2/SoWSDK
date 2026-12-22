@@ -5,8 +5,11 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
+
+class BaseClass;
 
 // ScaleAlpha
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x0
@@ -46,10 +49,10 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of ScaleAlpha store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x18d279, GOG 0x1f982d
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x18d284, GOG 0x1f9838
+    AnimatedCameraRigUnk0358View* m_pUnk0128;    // +0x128  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
     void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1a55c63, GOG 0x1a77647
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x747c6f, GOG 0x744abb
+    BaseClass* m_pUnk0140;                       // +0x140  memory is reached through it, Steam 0x747c6f, GOG 0x744abb; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     uint32 m_Unk0148;                            // +0x148  kind not proven: compared with zero, Steam 0x1a55bc9, GOG 0x1a775ad
     // +0x148 r:i32/w:i32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1a55c0a, GOG 0x1a775ee

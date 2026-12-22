@@ -16,8 +16,8 @@ BASE = 0x140000000
 (MEMORY, STORES, COMPARES, VALUES, VALUES2, THIS, HELPER, OTHER, CLOBBER, TAIL, MEETS, ORNULL, ZEROED, CAST,
  DEEPER, FATAL, DIES, LOOPS, JOINS, HANDS, TAKES, LEADS, ROW, PUSHES, HOME, ASKS, ISKIND, ASKIND, DEFKIND,
  USESIS, SAID, SWITCH, GUESS, SEVEN, FIVE, ZERO, BLOCKS, GIVES, NODES, WHOSE, KEEPS, KEPT, THIN, PASS, TAGGED,
- NEXT, ROOM, AFTER, ABOVE, MINUS, LESS, UNLESS, YES, NO, NEGBYTE, ASKSBYTE, SHIFTS,
- EITHER, TABLE) = range(0x1000, 0x1000 + 59 * 0x100, 0x100)
+ NEXT, ROOM, AFTER, ABOVE, MINUS, LESS, UNLESS, YES, NO, NEGBYTE, ASKSBYTE, SHIFTS, EITHER, COUNTS, ENDS, TABLE,
+ FREES, LAST, SECOND, UNMADE, STARTS, HEADER) = range(0x1000, 0x1000 + 67 * 0x100, 0x100)
 RECORDS = 0x9000                                # a ClassDef record the functions compare with
 
 # each function's instructions, assembled by ml64: (bytes, text); TABLE is a jump table's
@@ -225,7 +225,7 @@ CODE = {
     SWITCH: [("53", "push rbx"), ("4883ec20", "sub rsp, 0x20"), ("488bd9", "mov rbx, rcx"),
         ("488b01", "mov rax, qword ptr [rcx]"), ("ff5008", "call qword ptr [rax + 8]"), ("83c0fb", "add eax, -5"),
         ("83f802", "cmp eax, 2"), ("771f", "ja 0x2f35"), ("488d15e3d0ffff", "lea rdx, [rip - 0x2f1d]"),
-        ("4898", "cdqe"), ("8b8c82004a0000", "mov ecx, dword ptr [rdx + rax*4 + 0x4a00]"), ("4803ca", "add rcx, rdx"),
+        ("4898", "cdqe"), ("8b8c82004c0000", "mov ecx, dword ptr [rdx + rax*4 + 0x4c00]"), ("4803ca", "add rcx, rdx"),
         ("ffe1", "jmp rcx"), ("895330", "mov dword ptr [rbx + 0x30], edx"), ("eb08", "jmp 0x2f38"),
         ("895334", "mov dword ptr [rbx + 0x34], edx"), ("eb03", "jmp 0x2f38"),
         ("895338", "mov dword ptr [rbx + 0x38], edx"), ("4883c420", "add rsp, 0x20"), ("5b", "pop rbx"), ("c3", "ret")],
@@ -233,7 +233,7 @@ CODE = {
         ("4c8b4808", "mov r9, qword ptr [rax + 8]"), ("4d3bc8", "cmp r9, r8"), ("7503", "jne 0x3016"),
         ("895130", "mov dword ptr [rcx + 0x30], edx"), ("4c394010", "cmp qword ptr [rax + 0x10], r8"),
         ("7503", "jne 0x301f"), ("895134", "mov dword ptr [rcx + 0x34], edx"),
-        ("4c8d05da190000", "lea r8, [rip + 0x19da]"), ("493bc0", "cmp rax, r8"), ("7503", "jne 0x302e"),
+        ("4c8d05da1b0000", "lea r8, [rip + 0x1bda]"), ("493bc0", "cmp rax, r8"), ("7503", "jne 0x302e"),
         ("895138", "mov dword ptr [rcx + 0x38], edx"), ("c3", "ret")],
     SEVEN: [("b807000000", "mov eax, 7"), ("c3", "ret")],
     FIVE: [("b805000000", "mov eax, 5"), ("c3", "ret")],
@@ -299,7 +299,28 @@ CODE = {
         ("448b4134", "mov r8d, dword ptr [rcx + 0x34]"), ("83794002", "cmp dword ptr [rcx + 0x40], 2"),
         ("7505", "jne 0x4921"), ("448b4144", "mov r8d, dword ptr [rcx + 0x44]"), ("c3", "ret"),
         ("448b4148", "mov r8d, dword ptr [rcx + 0x48]"), ("c3", "ret")],
+    COUNTS: [("b803000000", "mov eax, 3"), ("488b4908", "mov rcx, qword ptr [rcx + 8]"), ("ffc8", "dec eax"),
+        ("75f8", "jne 0x4a05"), ("448b5120", "mov r10d, dword ptr [rcx + 0x20]"),
+        ("c744240803000000", "mov dword ptr [rsp + 8], 3"), ("488b5208", "mov rdx, qword ptr [rdx + 8]"),
+        ("ff4c2408", "dec dword ptr [rsp + 8]"), ("75f6", "jne 0x4a19"),
+        ("448b5220", "mov r10d, dword ptr [rdx + 0x20]"), ("498d4140", "lea rax, [r9 + 0x40]"),
+        ("4d8d5958", "lea r11, [r9 + 0x58]"), ("4d8b4008", "mov r8, qword ptr [r8 + 8]"), ("4883c008", "add rax, 8"),
+        ("493bc3", "cmp rax, r11"), ("75f3", "jne 0x4a2f"), ("458b5020", "mov r10d, dword ptr [r8 + 0x20]"),
+        ("c3", "ret")],
+    ENDS: [("b803000000", "mov eax, 3"), ("ffc8", "dec eax"), ("488b4908", "mov rcx, qword ptr [rcx + 8]"),
+        ("83791000", "cmp dword ptr [rcx + 0x10], 0"), ("7402", "je 0x4b13"), ("ebf2", "jmp 0x4b05"),
+        ("448b5120", "mov r10d, dword ptr [rcx + 0x20]"), ("418b4110", "mov eax, dword ptr [r9 + 0x10]"),
+        ("488b5208", "mov rdx, qword ptr [rdx + 8]"), ("ffc8", "dec eax"), ("75f8", "jne 0x4b1b"),
+        ("448b5220", "mov r10d, dword ptr [rdx + 0x20]"), ("b803000000", "mov eax, 3"),
+        ("4d8b4008", "mov r8, qword ptr [r8 + 8]"), ("4d85c0", "test r8, r8"), ("7404", "je 0x4b39"),
+        ("ffc8", "dec eax"), ("75f3", "jne 0x4b2c"), ("458b5124", "mov r10d, dword ptr [r9 + 0x24]"), ("c3", "ret")],
     TABLE: [("2b2f0000302f00002b2f0000", "")],
+    FREES: [("488b4908", "mov rcx, qword ptr [rcx + 8]"), ("e9f7040000", "jmp 0x5200")],
+    LAST: [("488b4108", "mov rax, qword ptr [rcx + 8]"), ("8b50fc", "mov edx, dword ptr [rax - 4]"), ("c3", "ret")],
+    SECOND: [("4883e908", "sub rcx, 8"), ("e9f7000000", "jmp 0x5000")],
+    UNMADE: [("488d05f9e0ffff", "lea rax, [rip - 0x1f07]"), ("488901", "mov qword ptr [rcx], rax"), ("48894108", "mov qword ptr [rcx + 8], rax"), ("c3", "ret")],
+    STARTS: [("488d05f9dfffff", "lea rax, [rip - 0x2007]"), ("488901", "mov qword ptr [rcx], rax"), ("c3", "ret")],
+    HEADER: [("488b41f8", "mov rax, qword ptr [rcx - 8]"), ("48894120", "mov qword ptr [rcx + 0x20], rax"), ("e9f3cbffff", "jmp 0x1e00")],
 }
 
 
@@ -325,7 +346,7 @@ def _reader():
         f = max((f for f in CODE if f <= rva), default=None)
         return (f, ends[f]) if f is not None and rva < ends[f] else None
     pe = types.SimpleNamespace(image_base=BASE, function_of=function_of, is_exec=lambda f: f in CODE and f != TABLE,
-                               section_of=lambda rva: types.SimpleNamespace(executable=0x1000 <= rva < TABLE),
+                               section_of=lambda rva: types.SimpleNamespace(executable=0x1000 <= rva and rva & ~0xFF != TABLE),
                                read=lambda rva, n: bytes(code[rva - 0x1000:rva - 0x1000 + n]))
     return types.SimpleNamespace(pe=pe, _block=block, entries=set(CODE), sites={})
 
@@ -478,6 +499,14 @@ def test_after_a_loop(walks):
     assert {k for k in _uses(walks.walk(ABOVE)) if k and ":" not in k} == {"8", "10", "c"}
 
 
+def test_after_a_loop_that_constants_count(walks):
+    """Three links on is no field of the first object: a loop left by a compare of constants, of a local, or of two
+    addresses a constant apart, may not end at its first pass. One left by what the object holds may, though a constant
+    counts its passes too."""
+    assert {k for k in _uses(walks.walk(COUNTS)) if k[-1:] != ":"} == {"", "8", "rdx:8", "r8:8"}
+    assert {k for k in _uses(walks.walk(ENDS)) if k[-1:] != ":"} == {"", "8", "8>10", "8>20", "r9:10", "rdx:8", "rdx:8>20", "r8:8", "r9:24"}
+
+
 def test_a_walk_too_long_is_cut(monkeypatch):
     monkeypatch.setattr(objwalk, "BUDGET", 10)
     r = _reader()
@@ -495,7 +524,10 @@ def test_a_class_check_guards_what_follows_it(walks):
     assert _uses(walks.walk(USESIS), True) == {k: {kind} for k in ("", "30", "38", "3c")}
     assert "34" in _uses(walks.walk(USESIS)) and "28" in _uses(walks.walk(USESIS))
     assert [g for t, _given, g in walks.walk(USESIS).calls if t == HELPER] == [{(IS, (0, (), 0), RECORDS)}]
-    assert walks.walk(ASKS).checks == {(0, (), 0)} and walks.walk(USESIS).checks == {(0, (), 0), (0, (8,), 0)}
+    asks = objwalk.Walk()
+    asks.asks([(SAYS, (0, (), 0), 8, frozenset({5}), True), (IS, (0, (8,), 0), RECORDS)])
+    assert asks.checks == {(0, (8,), 0): {RECORDS}}, "a number it answers is no class asked for"
+    assert walks.walk(ASKS).checks == {(0, (), 0): {RECORDS}} and set(walks.walk(USESIS).checks) == {(0, (), 0), (0, (8,), 0)}
     assert [walks.helper(f) is None for f in (ISKIND, ASKIND, DEFKIND, HELPER, SEVEN, USESIS)] == [False] * 3 + [True] * 3
 
 
@@ -536,8 +568,8 @@ def test_a_guess_at_a_table_guards(walks):
 def _read(walks, fn, size=0x100, narrow=lambda c, _guards: c, **kw):
     """{(class, place): {"use width"}}, the functions past their class's end, the pointers asked for their class."""
     r = Reach(walks, narrow, **kw)
-    out, past, asked = r.read(fn, "C", size if callable(size) else lambda _c: size)
-    return {(c, _place(0, p)): {f"{u} {w}" for u, w in uses} for (c, p), uses in out.items()}, past, asked
+    got = r.read(fn, "C", size if callable(size) else lambda _c: size)
+    return {(c, _place(0, p)): {f"{u} {w}" for u, w in uses} for (c, p), uses in got.places.items()}, got.past, set(got.asked)
 
 
 def test_what_a_callee_does_is_done_to_the_object(walks):
@@ -605,6 +637,17 @@ def test_a_function_that_leaves_the_object(walks):
     assert {p for _c, p in out} == {"20"} and past == {(BLOCKS, "C"): [-8]}
     out, past, _asked = _read(walks, GIVES)
     assert {p for _c, p in out} == {"8"} and past == {(BLOCKS, "C"): [-8]}, "below the address inside the object it is handed"
+    out, past, _asked = _read(walks, SECOND)
+    assert out == {} and past == {(UNMADE, "C"): [-8]}, "handed the whole object from a second base's place in it"
+
+
+def test_a_function_that_reads_a_blocks_header(walks):
+    """The allocator's free, handed a field's value, reads the block's header before it: what it does there and past it,
+    and what it hands it to does, is no field of the object's, but the field is a pointer all the same. The class's own code reads an array's last
+    element before the end the field points to."""
+    out, past, _asked = _read(walks, FREES)
+    assert {p: u for (_c, p), u in out.items()} == {"8": {"load 8", "pointer 8"}} and past == {}
+    assert {p for _c, p in _read(walks, LAST)[0]} == {"8", "8>-4"}
 
 
 def _class(name, parent, size, slots, record):
@@ -648,8 +691,8 @@ def test_what_stands_under_a_guard_is_its_classes(walks, known):
     for one that says what it is not; the pointer is told apart as asked for its class."""
     def read(fn, cls):
         r = Reach(walks, known.narrow)
-        out, past, asked = r.read(fn, cls, known.size.get)
-        return {(c, _place(0, p)) for c, p in out}, past, asked
+        got = r.read(fn, cls, known.size.get)
+        return {(c, _place(0, p)) for c, p in got.places}, got.past, got.asked
     got, past, _asked = read(USESIS, "Base")
     assert got >= {("Kind", "30"), ("Base", "34"), ("Kind", "38"), ("Kind", "3c"), ("Base", "28")} and ("Base", "30") not in got
     assert ("Kind", "80") in got and ("Base", "80") not in got and past == {}, "called on the class the guard says"
@@ -658,7 +701,7 @@ def test_what_stands_under_a_guard_is_its_classes(walks, known):
     got, _past, _asked = read(SAID, "Base")
     assert got >= {("Kind", "30"), ("Base", "34"), ("Kind", "3c")}
     got, _past, asked = read(WHOSE, "Base")
-    assert {p for _c, p in got if p.startswith("8>3")} == {"8>34", "8>38"} and asked == {("Base", (8,))}
+    assert {p for _c, p in got if p.startswith("8>3")} == {"8>34", "8>38"} and asked == {("Base", (8,)): {RECORDS}}
 
 
 # -- whose field a place is ----------------------------------------------------------------------------
@@ -676,7 +719,7 @@ def test_whose_field_a_place_is(walks, monkeypatch):
         CAST: {"Mid", "Leaf"}, STORES: {"Leaf"}, MEETS: {"Other", "Third"}, HELPER: {"Mid"}, JOINS: {"Small", "Large"}}
     monkeypatch.setattr(fields, "own_blocks", lambda _r: walks._block)
     r = _reader()
-    got = fields.read(r, FlowGraph(r), lambda t: t == DIES, classes, methods)
+    got = fields.read(fields.places_of(r, FlowGraph(r), lambda t: t == DIES, classes, methods, lambda _t: []), classes, {})
     at = {c: [f["offset"] for f in fs] for c, fs in got["classes"].items()}
     assert at == {"Root": ["0x8", "0x9", "0xa", "0xc"], "Leaf": ["0x40", "0x50", "0x52", "0x53", "0x54", "0x55", "0x56", "0x58", "0x5c", "0x5e",
                                                                  "0x60", "0x70"],

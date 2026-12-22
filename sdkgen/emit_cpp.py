@@ -122,6 +122,15 @@ static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 // it is in the comment beside it.
 #define SOW_UNKNOWN_SLOT [[deprecated("sow: slot position from the engine's table; name and signature unknown")]]
 
+// An object of a class no header declares yet, as the engine's code uses it: a view derives from this and
+// has what is known of the object at its offsets, but not its size, so it cannot be made or copied. Use it through
+// the pointer that leads to it.
+struct ObjectView {{
+    explicit ObjectView() = delete;
+    ObjectView(const ObjectView&) = delete;
+    ObjectView& operator=(const ObjectView&) = delete;
+}};
+
 // The engine's per-class descriptor (LithTech's ClassDef): one static record
 // per game-object class. data/<build>/classes.json lists every record.
 struct ClassDef {{
@@ -216,33 +225,57 @@ def script_header(cls: str, statics: List[Dict]) -> str:
     return "\n".join(lines)
 
 
-def view_lines(m: Member, v: Dict) -> List[str]:
-    """The view of what member m points to (roadmap 3.4, sdkgen/pointees.py): a struct with the
-    fields Lua methods reach through it at their offsets, padding between them, and every other
-    offset reached through the member as a comment; no size, and no way to make or copy one."""
-    n = v["name"]
-    out = _comment_block([f"What {m.name} points to (roadmap 3.4): the fields Lua methods reach through it,",
-                          "named by their accessors. Its class is not declared yet, so this view has no size",
-                          "and cannot be made or copied: use it through the pointer only."])
-    out += [f"    struct {n} {{", f"        {n}() = delete;", f"        {n}(const {n}&) = delete;",
-            f"        {n}& operator=(const {n}&) = delete;"]
-    named = v["fields"]
+def view_lines(v: Dict, indent: str = "    ") -> List[str]:
+    """The view of an object no declared class is (roadmap 3.4 and 3.14, sdkgen/pointees.py and pointed.py): a struct
+    with what is known of it at its offsets, padding between them, and a comment for every other offset known to
+    be reached; no size, and no way to make or copy one."""
+    out = [f"{indent}struct {v['name']} : {v.get('base') or 'ObjectView'} {{"]
+    inner = indent + "    "
+    if v.get("base"):
+        out.append(f"{inner}// of a class below {v['base']} that nothing names, or of several: what lies past its end")
+    if v.get("below"):
+        out.extend(_comment_block(["code reads below this address too (it lies in an object, or past an array's last element): "
+                                   + ", ".join(f"-{_hx(-k)}" for k in v["below"])], inner))
+    notes: Dict[int, List[str]] = {}
+    for off, users in (v.get("touched") or {}).items():
+        notes.setdefault(off, []).append(f"Lua {_users(users)}")
+    for off, text in (v.get("moved") or {}).items():
+        notes.setdefault(off, []).append(text)
+    known = v["fields"]
 
     def note(lo: int, hi: Optional[int]) -> None:
-        for off in sorted(o for o in v.get("touched") or {} if lo <= o and (hi is None or o < hi)
-                          and not any(f.offset <= o < f.end for f in named)):
-            out.extend(_comment_block([f"+{_hx(off)}: Lua {_users(v['touched'][off])}"], "        "))
-    cursor = 0
-    for f in named:
+        for off in sorted(o for o in notes if lo <= o and (hi is None or o < hi)
+                          and not any(f.offset <= o < f.end for f in known)):
+            out.extend(_comment_block([f"+{_hx(off)}: {'; '.join(notes[off])}"], inner))
+    cursor = v.get("from") or 0
+    for f in known:
         note(cursor, f.offset)
         if f.offset > cursor:
-            out.append(f"        uint8 _pad_{cursor:04X}[{_hx(f.offset - cursor)}];")
-        out.append(f"        {_member_decl(f):<40} // +{_hx(f.offset)}  derived")
-        out.extend(_comment_block([f"    {f.evidence}"], "        "))
+            out.append(f"{inner}uint8 _pad_{cursor:04X}[{_hx(f.offset - cursor)}];")
+        if f.source == "fields":                        # one line: no one named it
+            out.append(f"{inner}{_member_decl(f):<40} // +{_hx(f.offset)}  {f.evidence}")
+        else:
+            out.append(f"{inner}{_member_decl(f):<40} // +{_hx(f.offset)}  derived")
+            out.extend(_comment_block([f"    {f.evidence}"], inner))
         cursor = f.end
     note(cursor, None)
-    out.append("    };")
-    return out
+    return out + [f"{indent}}};"]
+
+
+def view_asserts(scope: str, v: Dict) -> List[str]:
+    """The compiler's check of each field's offset in a view, named from `scope` (`NPC::` for one nested in NPC)."""
+    n = f"{scope}{v['name']}"
+    return [f'static_assert(offsetof({n}, {f.name}) == {_hx(f.offset)}, "{n}::{f.name}");' for f in v["fields"]]
+
+
+def view_header(v: Dict) -> str:
+    """sow/views/<name>.hpp: the view of an object that members of several classes, or several members, point to."""
+    lines = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
+             f'#include "sow/classes/{v["base"]}.hpp"' if v.get("base") else '#include "sow/core.hpp"', "", "namespace sow {", ""]
+    ps = v["pointers"]
+    lines += _comment_block([f"What {len(ps)} members point to (roadmap 3.14):"]
+                            + ["  " + ", ".join(ps[i:i + 4]) + ("," if i + 4 < len(ps) else "") for i in range(0, len(ps), 4)], indent="")
+    return "\n".join(lines + view_lines(v, "") + view_asserts("", v) + ["", "}  // namespace sow", ""])
 
 
 MARKERS = {"proven": "", "result": "SOW_UNPROVEN_RESULT ", "unproven": "SOW_UNPROVEN_SIGNATURE "}
@@ -347,6 +380,9 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     lines.append(f'#include "sow/classes/{parent["name"]}.hpp"' if parent else '#include "sow/core.hpp"')
     if calls:
         lines.append('#include "sow/address.hpp"')
+    line = {parent["name"] if parent else None, None}
+    lines += [f'#include "sow/classes/{n}.hpp"' for n in sorted({v.get("base") for v in views.values()} - line)]
+    lines += [f'#include "sow/views/{n}.hpp"' for n in sorted({v["name"] for v in views.values() if v.get("shared")})]
     lines += ["", "namespace sow {", ""]
 
     used = [sg for sg in sigs.values()] + [sg for *_x, sg in overridden if sg] + calls
@@ -499,17 +535,19 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
 
     for m in published:
         pad_to(m.offset)
+        v = views.get(m.offset) if m.type == "ptr" else None
+        if v and not v.get("shared"):
+            lines.extend(view_lines(v))
+        elif v and v.get("alias"):
+            lines.append(f"    using {v['alias']} = {v['name']};")
+        decl = f"{v['name']}* {m.name};" if v else _member_decl(m)
         if m.source == "fields":                        # one line: no one named it (roadmap 3.13)
-            lines.append(f"    {_member_decl(m):<44} // +{_hx(m.offset)}  {m.evidence}")
+            lines.append(f"    {decl:<44} // +{_hx(m.offset)}  {m.evidence}")
             leads(m.offset, m.end)
             cursor = m.end
             continue
         tail = f"  {m.note}" if m.note else ""
         how = "derived" if m.derived else m.status
-        v = views.get(m.offset) if m.type == "ptr" else None
-        if v:
-            lines.extend(view_lines(m, v))
-        decl = f"{v['name']}* {m.name};" if v else _member_decl(m)
         lines.append(f"    {decl:<44} // +{_hx(m.offset)}  {how}{tail}")
         lines.extend(_comment_block([f"    {m.evidence}"]))
         cursor = m.end
@@ -521,9 +559,8 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
         lines.append(f'static_assert(offsetof({name}, {m.name}) == {_hx(m.offset)}, "{name}::{m.name}");')
     for m in published:
         v = views.get(m.offset) if m.type == "ptr" else None
-        for f in (v or {}).get("fields", []):
-            lines.append(f'static_assert(offsetof({name}::{v["name"]}, {f.name}) == {_hx(f.offset)}, '
-                         f'"{name}::{v["name"]}::{f.name}");')
+        if v:
+            lines += view_asserts(f"{name}::", v)
     lines += ["", "}  // namespace sow", ""]
     return "\n".join(lines)
 
@@ -576,7 +613,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          views: Optional[Dict[str, Dict[int, Dict]]] = None,
          statics: Optional[Dict[str, List[Dict]]] = None,
          unnamed: Optional[Dict[Tuple[str, int], Dict]] = None,
-         moved: Optional[Dict[str, Dict[int, str]]] = None) -> Dict[str, int]:
+         moved: Optional[Dict[str, Dict[int, str]]] = None, shared: Optional[List[Dict]] = None) -> Dict[str, int]:
     """Write core.hpp, one header per class and the umbrella sow.hpp (with the address library,
     sow/address.hpp, and the classes the exe's texts name, sow/named_classes.hpp, when `address`: the
     caller writes them, emit_ids.py and emit_named.py). `slot_names` holds the names
@@ -584,7 +621,9 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
     names, written as comments. `views`: what members point to (roadmap 3.4), per class; `statics`:
     the free functions static script functions name (roadmap 3.10), per script class, each written
     to sow/script/<class>.hpp. `unnamed`: what the code proves of the slots without a name (3.11).
-    `moved`: per class, a comment for each place that is only moved (3.13)."""
+    `moved`: per class, a comment for each place that is only moved (3.13). `shared`: the views several members
+    point to, each in a header of its own, sow/views/<name>.hpp (3.14)."""
+    shared = shared or []
     views = views or {}
     moved = moved or {}
     unnamed = unnamed or {}
@@ -645,18 +684,23 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
         umbrella.append('#include "sow/address.hpp"          // the address library (roadmap 2)')
         umbrella.append('#include "sow/named_classes.hpp"    // C++ classes the exe\'s texts name (roadmap 3.12)')
     umbrella += [f'#include "sow/classes/{n}.hpp"' for n in sorted(classes)]
-    # a class none of whose static functions names a free function any more: its stale header
-    # would declare what is no longer proven
-    script_dir = os.path.join(sow_dir, "script")
-    if os.path.isdir(script_dir):
-        for name in sorted(os.listdir(script_dir)):
-            if name.endswith(".hpp") and name[:-4] not in statics:
-                os.remove(checked_output(os.path.join(script_dir, name)))
+    # a stale header would declare what is no longer proven: a class none of whose static functions names a free
+    # function any more, a view several members no longer share
+    script_dir, view_dir = os.path.join(sow_dir, "script"), os.path.join(sow_dir, "views")
+    for where, keep in ((script_dir, set(statics)), (view_dir, {v["name"] for v in shared})):
+        for name in sorted(os.listdir(where)) if os.path.isdir(where) else ():
+            if name.endswith(".hpp") and name[:-4] not in keep:
+                os.remove(checked_output(os.path.join(where, name)))
+    for v in shared:
+        _w(os.path.join(view_dir, f"{v['name']}.hpp"), view_header(v))
     for cls, fs in sorted(statics.items()):
         _w(os.path.join(script_dir, f"{cls}.hpp"), script_header(cls, fs))
         umbrella.append(f'#include "sow/script/{cls}.hpp"')
     _w(os.path.join(sow_dir, "sow.hpp"), "\n".join(umbrella) + "\n")
     pub = [m for ms in members.values() for m in ms if m.published]
+    lead = [v for n, vs in views.items() for off, v in vs.items()
+            if any(m.offset == off and m.published and m.type == "ptr" for m in members.get(n, []))]
+    every = [v for v in lead if not v.get("shared")] + shared
     return {"classes": len(topo),
             "virtuals_declared": sum(len(r) for r in plan.values()),
             "virtuals_named": sum(1 for (c, s) in slot_names if s in plan.get(c, range(0))),
@@ -684,8 +728,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "statics_listed": sum(len(v) for v in statics.values()),
             "statics_declared": sum(1 for v in statics.values() for f in v
                                     if f["status"] in ("proven", "result") and f.get("everywhere", True)),
-            "views": sum(1 for n, vs in views.items() for off, v in vs.items()
-                         if any(m.offset == off and m.published and m.type == "ptr" for m in members.get(n, []))),
-            "view_fields": sum(len(v["fields"]) for n, vs in views.items() for off, v in vs.items()
-                               if any(m.offset == off and m.published and m.type == "ptr"
-                                      for m in members.get(n, [])))}
+            "members_of_a_class": sum(1 for m in pub if m.points_to),
+            "views": len(every), "views_shared": len(shared), "view_pointers": len(lead),
+            "view_fields_named": sum(1 for v in every for f in v["fields"] if f.source != "fields"),
+            "view_fields": sum(1 for v in every for f in v["fields"] if f.source == "fields")}

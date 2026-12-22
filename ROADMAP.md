@@ -23,11 +23,12 @@ goal, its method, what it produces and the measurable checks that close it.
 | Classes outside the ClassDef line | 73 the exe's own texts name, with their size, table, slot count and constructor, and 4 singletons with the global that holds each (2 of them with a size), declared in `include/sow/named_classes.hpp`; 11 texts refused (item 3.12) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
 | Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 30 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
-| Fields declared by offset | 6,075 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 6,575 fields in 237 classes are proven so (3,301 pointers, 715 floats, 25 doubles, 389 integers, 136 flags, 2,009 of a proven width alone), and none of the 486 members already declared at one is contradicted (item 3.13) |
+| Fields declared by offset | 6,473 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 6,980 fields in 237 classes are proven so (3,385 pointers, 862 floats, 25 doubles, 409 integers, 147 flags, 2,152 of a proven width alone), and none of the 493 members already declared at one is contradicted (items 3.13, 3.14) |
+| What the pointers point to | 2,469 pointers lead to 1,474 kinds of object, 42 of them of a ClassDef class (131 pointers); 10,901 fields of them on both builds; 961 views declared, 76 shared by several members (item 3.14) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 3,395 / 3,395 fields' widths, kinds and signs |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 6,980 / 6,980 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 756 passing (126 read the Steam exe and 22 the GOG exe, so CI skips them); 1,439 / 1,439 mutants killed |
+| Tests | 789 passing (126 read the Steam exe and 22 the GOG exe, so CI skips them); 1,575 / 1,575 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -1225,20 +1226,62 @@ each; the headers declare what both builds prove.
   built in place are read as their owner's; the rule for unions costs some 44 fields that are no union's part, until
   those types are told by their shape (item 3.14, step 4); what the pointers lead to (item 3.14).
 
-### 3.14 What the pointers point to (TODO)
+### 3.14 What the pointers point to (IN PROGRESS: steps 1 to 3 DONE 2026-12-22)
 
-The walk of item 3.13 follows a value read from the object one step further: 19,453 places at an offset of what some
-2,485 of its pointers lead to, and the pointers whose object is asked for its class. Continues item 3.4.
+The walk of item 3.13 follows a value read from the object one step further: what is done at each offset of what
+a pointer leads to, which functions the pointer is handed to, and whether the object there is asked for its
+class. Continues item 3.4. `data/<build>/pointers.json` holds all of it, with every use.
 
-1. **Classes for the objects behind the pointers.** A pointer handed to the same functions as another, or set to what
-   one constructor builds, points to the same class: name the shared classes (CCharacter's `m_pCombat` leads where
-   AvianObject's +0x4D0, CombatProp's +0x3E8 and SpiderObject's +0x8E0 do) and declare their fields once.
-2. **`BaseClass*`** (or the class the check names) for a pointer whose object is asked for its class.
-3. **The objects built in place and their classes** (item 3.4's 180 tables and 24 filled classes).
+1. **One kind of object behind several pointers (DONE 2026-12-22).** Objects built in place that store the same
+   table are of one class, so the pointers at one offset of theirs have one type, whoever holds them
+   (CCharacter's `m_pCombat` lies in one, and 18 other members are the same). A place's own table is the one
+   stored at the fewest places, its bases' being stored wherever it is. 2,469 pointers lead to 1,474 kinds of
+   object, with 10,901 fields on both builds. The headers declare a view of each (961, with 9,831 fields no one
+   named), the 76 several members share once, in `include/sow/views/`.
+2. **The class of the object (DONE 2026-12-22).** 42 kinds, 131 pointers, 120 of them declared as pointers to
+   the class: `CCharacter* m_pMount`, `Quest*`, `CPlayerObj*`, `BaseClass*`. Shown by a method only that class
+   and those below it have, called on the pointer; by a function that uses the class's own part of what it is
+   given there, and is given objects of no other class, none too small for it; or by a class check. Proofs that
+   lie on no one line, and one whose own fields the uses speak against, show none (0 of either). What is done
+   through such a pointer is done to the class: its fields hear of it. An object used past the class's end is of
+   a class below it: its view derives from the class.
+3. **The objects built in place (DONE 2026-12-22).** Their tables' functions run on them, so what those do with
+   their `this` is done to the object they lie in, at their offset (`sdkgen/inner.py`): 1,058 places. Several
+   tables at one place are a class's and its bases', which code ties together (a destructor stores its base's,
+   or both hold one function), or none is read. With step 2 this adds 405 fields to item 3.13's 6,575, and gives
+   97 a kind they had none of.
 4. **The library types in place:** MSVC's `std::string` (0x20 bytes, a capacity of 15 or more at +0x18), the script
    variant (16 bytes, its tag at +8), and database records by the getters they are handed to. The rule for unions of item
    3.13 then doubts only what lies in one of them.
 5. **Kinds from what is stored:** a parameter's or another field's value, a call's result, a float's constant.
+6. **Sizes and tables of the objects a constructor fills a pointer with** (item 3.4's 32): the view's own size,
+   and the functions of its table.
+
+- **Controls, both builds.** The 813 fields that the 42 typed kinds show and the class's own functions show too
+  are the same, every one. What the 1,058 objects in place show of themselves lies within the exact size of the
+  class that holds them, which the walk does not use. No pointer or class differs between the builds, and no
+  field is decided two ways; of one object only the Steam build shows anything.
+- **Kept from item 3.13's last audit:** a loop that a constant counts does not end at its first link, so what is
+  read after it is no field of the first object; a byte that also takes a value no one knows is no flag (7
+  fewer).
+- **An independent audit** (given the finished work and asked to break it; it read each deciding instruction
+  itself) found the 43 typed objects, 45 of 45 groups, 147 of 147 class fields and the 5 carried names right,
+  and three published statements wrong, all by one cause: the allocator's free and copy read the block's header
+  before the address they are handed. A callee that reads below an address a field leads to now says nothing of
+  what lies there, only that the field is a pointer: 751 of the 856 places "before the object" were that header,
+  and one field's evidence (CPlayerObj's +0x2FA0, at +0x880). The audit's other holes, shown on synthetic code,
+  are closed too: a function also handed an object too small for it proves no class; a method only Lua names
+  proves one only where it uses that class's own part (Lua's DynamicObjectGroup methods reach none of it, so one
+  object behind two pointers lost its class); the tables at one place must be tied by code (all 2,685 pairs are,
+  adjusting entries of second bases followed); the place a table is stored at leads to no object; a name that
+  holds the pointer's own (`m_fMountHealth` through `m_pMount`) is not carried to the class. Three premises are
+  written down in `sdkgen/pointed.py`.
+- **Leads the audit left for step 5:** nine typed objects are of a class below the one shown
+  (DynamicObjectGroup's +0x188 is a DynamicObjectGroupState, AINodeUsableAbstract's three characters are NPCs),
+  and 14 pointers hold their own object: what is stored into them, after a cast or as `this`, says so.
+- 156 new mutants (1,575 in all).
+- **A lead, for a person:** InventoryItemUI's +0x940 shows 8 of InventoryItemUISpawner's 9 fields; no code read
+  so far shows the class.
 
 ---
 

@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AIStimulusEmitterPersistentUnk0128View.hpp"
 
 namespace sow {
 
@@ -45,7 +46,7 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of AIStimulusEmitterPersistent store 0x1db5390 (unnamed, 2 slots) here.
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x43fead, GOG 0x189385
+    AIStimulusEmitterPersistentUnk0128View* m_pUnk0128; // +0x128  memory is reached through it, Steam 0x43fead, GOG 0x189385
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x43feb8, GOG 0x189390
     void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1ab6ecc, GOG 0x1ad7de4
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared with zero, Steam 0x43e254, GOG 0x187714

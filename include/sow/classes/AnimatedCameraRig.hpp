@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/CClientModelBase.hpp"
+#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
@@ -26,8 +27,8 @@ public:
     uint8 _pad_0348[0x8];
     void* m_pTable0350;                          // +0x350  derived  the table of an object built in place here
     //     The methods of AnimatedCameraRig store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    void* m_pUnk0358;                            // +0x358  memory is reached through it, Steam 0x18690e7, GOG 0x1890c0b
-    void* m_pUnk0360;                            // +0x360  memory is reached through it, Steam 0x18690f2, GOG 0x1890c16
+    AnimatedCameraRigUnk0358View* m_pUnk0358;    // +0x358  memory is reached through it, Steam 0x10cea6, GOG 0x28eab6
+    void* m_pUnk0360;                            // +0x360  memory is reached through it, Steam 0x10ceb1, GOG 0x28eac1
     void* m_pUnk0368;                            // +0x368  an address is stored in it, Steam 0x6b2cb4d, GOG 0x1890d41
     uint8 _pad_0370[0x8];
     uint64 m_Unk0378;                            // +0x378  kind not proven: compared, Steam 0x17a420e, GOG 0x17cee5e

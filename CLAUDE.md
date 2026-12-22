@@ -338,6 +338,24 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   doubt ("pointer?"), it proves nothing. A register a loop changes is not known after it, but where it follows a
   link (from a widget to its parent). A callee that reaches below the address it is handed reads a block's header (the allocator's three). A field
   takes both builds' uses together and must be used on both: 6,575 in 237 classes, 0 differ.
+- Pointers (`sdkgen/pointed.py`, `pointers.json`, measured 2026-12-22): the field walk one step further, at what
+  a field points to. A place's own table is, of those stored there, the one stored at the fewest places; places
+  with one own table hold one class, so their pointers at one offset have one type (2,469 pointers, 1,474 kinds
+  of object). Its class is shown by a METHOD called on it, by a function that USES the class's own part
+  (elsewhere handed that object, reaching past the class's base) or by a class check (ASKED); BaseClass's only
+  from +0x78 on: below it lies a C++ base other classes may share. Classes on no one line, or fields that
+  differ, show none; nor does a function handed an object too small for it (`past`), or a method only Lua names
+  that uses nothing of the class's own part (`lua`). A callee that reads below the address it is handed (the
+  allocator's free: a block's header) says of that place only that a pointer to it lies in the field. What is
+  done through a typed pointer is done to the class (`also`); an object used past its class's end is of a class
+  below it, and its view derives from the class.
+- Objects in place (`sdkgen/inner.py`, measured 2026-12-22): the functions of the tables stored at a place of a
+  class run on the object there, so their uses of `this` are the class's, at that offset. Several tables at one
+  place are one class's and its bases': each is stored wherever the one below it is, and code ties them
+  (`Inner.one_line`, second bases' adjusting entries followed); where two are not, none is read. 1,058 places,
+  none reaching past the class that holds it. A loop that a constant counts (a compare of constants, or of two
+  addresses a constant apart) does not end at its first link: a register following one is unknown after it.
+  PREMISES: a loop whose bound is not known may run once; a field compared with 0 puts no neighbor in doubt.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.
 - Class identity (`sdkgen/census.py`, measured 2026-12-16): a table some code stores at `[x + 0]`

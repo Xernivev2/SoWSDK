@@ -22,11 +22,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1c81d10, GOG 0x1c9c9e8
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1c81d10, GOG 0x1c9c9e8
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1c81d10, GOG 0x1c9c9e8
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1c81d92, GOG 0x1c9ca6a
 };
 static_assert(sizeof(CShaderTreeEditGlobalOptions) == 0x130, "CShaderTreeEditGlobalOptions size");
 static_assert(offsetof(CShaderTreeEditGlobalOptions, m_pUnk0120) == 0x120, "CShaderTreeEditGlobalOptions::m_pUnk0120");
 static_assert(offsetof(CShaderTreeEditGlobalOptions, m_pUnk0128) == 0x128, "CShaderTreeEditGlobalOptions::m_pUnk0128");
+static_assert(offsetof(CShaderTreeEditGlobalOptions::Unk0120View, m_pUnk0008) == 0x8, "CShaderTreeEditGlobalOptions::Unk0120View::m_pUnk0008");
 
 }  // namespace sow

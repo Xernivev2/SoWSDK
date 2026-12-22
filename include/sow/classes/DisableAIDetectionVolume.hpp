@@ -23,8 +23,16 @@ public:
 
     uint32 m_Unk0120;                            // +0x120  only moved: read, Steam 0x1a45b7b, GOG 0x1a67593
     uint8 _pad_0124[0x4];
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1163393, GOG 0x119463f
+    struct Unk0128View : ObjectView {
+        uint8 _pad_0000[0x96090];
+        void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
+    };
+    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    struct Unk0130View : ObjectView {
+        uint8 _pad_0000[0x18];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x116339e, GOG 0x1194656
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1163393, GOG 0x119463f
     uint8 m_bStartEnabled;                       // +0x138  derived
     //     Property StartEnabled: its class's reader 0x1a45a3c stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     uint8 m_Unk0139;                             // +0x139  only moved: written, Steam 0x1a45bc4, GOG 0x1a675dc
@@ -36,5 +44,7 @@ static_assert(offsetof(DisableAIDetectionVolume, m_pUnk0128) == 0x128, "DisableA
 static_assert(offsetof(DisableAIDetectionVolume, m_pUnk0130) == 0x130, "DisableAIDetectionVolume::m_pUnk0130");
 static_assert(offsetof(DisableAIDetectionVolume, m_bStartEnabled) == 0x138, "DisableAIDetectionVolume::m_bStartEnabled");
 static_assert(offsetof(DisableAIDetectionVolume, m_Unk0139) == 0x139, "DisableAIDetectionVolume::m_Unk0139");
+static_assert(offsetof(DisableAIDetectionVolume::Unk0128View, m_pUnk96090) == 0x96090, "DisableAIDetectionVolume::Unk0128View::m_pUnk96090");
+static_assert(offsetof(DisableAIDetectionVolume::Unk0130View, m_pUnk0018) == 0x18, "DisableAIDetectionVolume::Unk0130View::m_pUnk0018");
 
 }  // namespace sow

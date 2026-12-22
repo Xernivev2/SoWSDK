@@ -22,9 +22,19 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a302a1, GOG 0x1a51e7d
+    struct Unk0120View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1a30953, GOG 0x1a5252f
+    };
+    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1a302a1, GOG 0x1a51e7d
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a302ac, GOG 0x1a51e88
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    struct Unk0130View : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     uint8 m_Unk0138;                             // +0x138  kind not proven: compared, Steam 0x1a3068e, GOG 0x1a5226a
     // +0x140  8 bytes moved at once, one field or several: written, Steam 0x1a30747, GOG 0x1a52323
     uint8 _pad_0139[0xF];
@@ -75,5 +85,8 @@ static_assert(offsetof(CombatAura, m_nUnk01A0) == 0x1A0, "CombatAura::m_nUnk01A0
 static_assert(offsetof(CombatAura, m_bUnk01A4) == 0x1A4, "CombatAura::m_bUnk01A4");
 static_assert(offsetof(CombatAura, m_Unk01A8) == 0x1A8, "CombatAura::m_Unk01A8");
 static_assert(offsetof(CombatAura, m_Unk01A9) == 0x1A9, "CombatAura::m_Unk01A9");
+static_assert(offsetof(CombatAura::Unk0120View, m_pUnk0008) == 0x8, "CombatAura::Unk0120View::m_pUnk0008");
+static_assert(offsetof(CombatAura::Unk0130View, m_nUnk0001) == 0x1, "CombatAura::Unk0130View::m_nUnk0001");
+static_assert(offsetof(CombatAura::Unk0130View, m_pUnk0018) == 0x18, "CombatAura::Unk0130View::m_pUnk0018");
 
 }  // namespace sow

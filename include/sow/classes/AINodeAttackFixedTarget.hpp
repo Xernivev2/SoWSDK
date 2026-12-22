@@ -5,6 +5,7 @@
 
 #include "sow/classes/AINodeSmartObject.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AINodeAnimatedAttackUnk02D0View.hpp"
 
 namespace sow {
 
@@ -68,12 +69,27 @@ public:
     uint8 _pad_02C4[0x4];
     void* m_pTable02C8;                          // +0x2C8  derived  the table of an object built in place here
     //     The methods of AINodeAttackFixedTarget store 0x1daa9e0 (unnamed, 2 slots) here.
-    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    AINodeAnimatedAttackUnk02D0View* m_pUnk02D0; // +0x2D0  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
     void* m_pUnk02D8;                            // +0x2D8  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
     void* m_pUnk02E0;                            // +0x2E0  an address is stored in it, Steam 0x1acf061, GOG 0x1aee621
     uint64 m_Unk02E8;                            // +0x2E8  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
-    void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
-    void* m_pUnk02F8;                            // +0x2F8  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e00
+    struct Unk02F0View : ObjectView {
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x10ce9c, GOG 0x28eaac
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10cea6, GOG 0x28eab6
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x10ceb1, GOG 0x28eac1
+        uint8 _pad_0018[0x8];
+        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+    };
+    Unk02F0View* m_pUnk02F0;                     // +0x2F0  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
+    struct Unk02F8View : ObjectView {
+        // code reads below this address too (it lies in an object, or past an array's last element): -0x28, -0x20, -0x18, -0x8
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1100eb, GOG 0x1f9e13
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
+        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x18d76c, GOG 0x1f9e00
+        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x18d782, GOG 0x1f9e16
+        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x18d91a, GOG 0x1f9fae
+    };
+    Unk02F8View* m_pUnk02F8;                     // +0x2F8  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e00
     uint32 m_nUnk0300;                           // +0x300  used as an unsigned number, Steam 0x1100d2, GOG 0x42fac2
     uint8 m_bUnk0304;                            // +0x304  set to 1, Steam 0x11016d, GOG 0x42fb5d
     uint8 _pad_0305[0x3];
@@ -90,5 +106,11 @@ static_assert(offsetof(AINodeAttackFixedTarget, m_pUnk02F0) == 0x2F0, "AINodeAtt
 static_assert(offsetof(AINodeAttackFixedTarget, m_pUnk02F8) == 0x2F8, "AINodeAttackFixedTarget::m_pUnk02F8");
 static_assert(offsetof(AINodeAttackFixedTarget, m_nUnk0300) == 0x300, "AINodeAttackFixedTarget::m_nUnk0300");
 static_assert(offsetof(AINodeAttackFixedTarget, m_bUnk0304) == 0x304, "AINodeAttackFixedTarget::m_bUnk0304");
+static_assert(offsetof(AINodeAttackFixedTarget::Unk02F0View, m_pUnk0000) == 0x0, "AINodeAttackFixedTarget::Unk02F0View::m_pUnk0000");
+static_assert(offsetof(AINodeAttackFixedTarget::Unk02F0View, m_pUnk0008) == 0x8, "AINodeAttackFixedTarget::Unk02F0View::m_pUnk0008");
+static_assert(offsetof(AINodeAttackFixedTarget::Unk02F0View, m_pUnk0010) == 0x10, "AINodeAttackFixedTarget::Unk02F0View::m_pUnk0010");
+static_assert(offsetof(AINodeAttackFixedTarget::Unk02F0View, m_pUnk0020) == 0x20, "AINodeAttackFixedTarget::Unk02F0View::m_pUnk0020");
+static_assert(offsetof(AINodeAttackFixedTarget::Unk02F8View, m_pUnk0000) == 0x0, "AINodeAttackFixedTarget::Unk02F8View::m_pUnk0000");
+static_assert(offsetof(AINodeAttackFixedTarget::Unk02F8View, m_pUnk0008) == 0x8, "AINodeAttackFixedTarget::Unk02F8View::m_pUnk0008");
 
 }  // namespace sow

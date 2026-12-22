@@ -68,7 +68,11 @@ public:
     uint8 m_Unk0120;                             // +0x120  kind not proven: compared with zero, Steam 0x1a64cae, GOG 0x1a86542
     uint8 m_Unk0121;                             // +0x121  kind not proven: compared, Steam 0x10aecd, GOG 0x4f4361
     uint8 _pad_0122[0x6];
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x7836dc, GOG 0x77c748
+    struct Unk0128View : ObjectView {
+        uint8 _pad_0000[0x8];
+        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1bebb23, GOG 0x1c093d7
+    };
+    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x7836dc, GOG 0x77c748
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x7836e7, GOG 0x77c753
     // +0x138 r:i32/w:i32: Lua LightBase:SetAlpha, LightBase:SetColor
     // +0x138  4 bytes moved at once, one field or several: read, Steam 0x16da97, GOG 0x4f43eb
@@ -104,5 +108,6 @@ static_assert(offsetof(LightBase, m_fIntensity) == 0x144, "LightBase::m_fIntensi
 static_assert(offsetof(LightBase, m_Unk014C) == 0x14C, "LightBase::m_Unk014C");
 static_assert(offsetof(LightBase, m_Unk014D) == 0x14D, "LightBase::m_Unk014D");
 static_assert(offsetof(LightBase, m_Unk0150) == 0x150, "LightBase::m_Unk0150");
+static_assert(offsetof(LightBase::Unk0128View, m_pUnk0008) == 0x8, "LightBase::Unk0128View::m_pUnk0008");
 
 }  // namespace sow

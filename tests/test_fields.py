@@ -96,10 +96,10 @@ def test_what_a_flag_is():
     """A byte set to a test's result, or to 1 and to 0 or asked whether it is 0, and never taken for a number: it may be
     flipped, or combined with another. One only ever set to 1, or to something not known too, may be any number, and
     one that a constant sets to another is none: a wider constant's byte that is neither 0 nor 1, wherever it begins."""
-    assert _decide(x8="truth 1, store 1, zero 1, joined 1", x9="truth 1, integer 1", xA="clear 1, load 1", xB="truth 1, equal 1",
+    assert _decide(x8="truth 1, load 1, zero 1, joined 1", x7="truth 1, store 1, zero 1", x9="truth 1, integer 1", xA="clear 1, load 1", xB="truth 1, equal 1",
                    xC="truth 1, constant 1", xD="joined 1, load 1", xE="one 1, zero 1", xF="one 1, clear 1, load 1", x10="one 1",
                    x11="one 1, store 1, load 1", x12="one 1, clear 1, equal 1", x13="one 1, clear 1, store 1") == {
-        "x8": "1 flag", "x9": "1 integer", "xA": "1 None", "xB": "1 None", "xC": "1 None", "xD": "1 None", "xE": "1 flag",
+        "x7": "1 None", "x8": "1 flag", "x9": "1 integer", "xA": "1 None", "xB": "1 None", "xC": "1 None", "xD": "1 None", "xE": "1 flag",
         "xF": "1 flag", "x10": "1 None", "x11": "1 None", "x12": "1 None", "x13": "1 None"}
     assert _decide(x8="one 1, clear 1, ones 2", x9="truth 1", x10="constant@01 2, one 1, clear 1", x11="truth 1", x12="truth 1",
                    x18="constant@23? 4", x19="truth 1", x1B="truth 1", x24="constant@0 8, one 1, clear 1", x25="truth 1") == {
@@ -113,8 +113,9 @@ def test_a_use_in_doubt_proves_nothing():
     assert _decide(x8="pointer? 8, load 8, store 8", x10="pointer? 8, equal 8, load? 8", x18="pointer 8, integer? 8, zero? 8",
                    x20="pointer 8, float? 4", x28="load 4, store 4, pointer? 8", x30="load? 4", x34="float 4, signed? 4",
                    x38="float? 4", x40="load 8, store? 8", x48="load 4, load? 8", x50="array? 4", x58="signed 4, unsigned? 4",
-                   x60="load 4, float? 4", x68="signed 4, truth? 1", x70="signed 4, bits? 1, zero? 1", x78="store 1, equal? 2") == {
-        "x8": DOUBT, "x10": "8 None", "x18": "8 pointer", "x20": "used at 4 and at 8 bytes", "x28": "used at 4 and at 8 bytes",
+                   x60="load 4, float? 4", x68="signed 4, truth? 1", x70="signed 4, bits? 1, zero? 1", x78="store 1, equal? 2",
+                   x80="pointer 8, equal? 4, bits? 4") == {
+        "x8": DOUBT, "x10": "8 None", "x18": "8 pointer", "x20": "used as float and as pointer", "x80": "8 pointer", "x28": "used at 4 and at 8 bytes",
         "x30": DOUBT, "x34": "used as float and as integer", "x38": DOUBT, "x40": MOVED, "x48": "4 None", "x50": DOUBT,
         "x58": "4 integer", "x60": "4 None", "x68": "used at 1 and at 4 bytes", "x70": "4 integer signed",
         "x78": "used at 1 and at 2 bytes"}
@@ -144,7 +145,7 @@ def _doc(**classes):
             signed = {"+-": True, "+": False, ".": None}[sign]
             u = "signed" if signed else "unsigned" if signed is False else use[kind]
             rows.append({"offset": "0x" + off, "width": int(w), "kind": None if kind == "None" else kind, "signed": signed,
-                         "uses": [[u, int(w), "0x1", at], ["store", int(w), "0x1", "0x99"]]})
+                         "uses": [[u, int(w), "0x1", at], ["store" if int(w) > 1 else "clear", int(w), "0x1", "0x99"]]})
         out[c] = rows
     return {"classes": out}
 
@@ -250,15 +251,16 @@ def _committed(build):
 
 
 def test_the_fields_of_both_builds():
-    """Measured 2026-12-22: 6,575 fields in 237 classes, none decided two ways and none on one build alone: 6,574 alike on
-    each, and one whose sign GOG shows and Steam does not. The control of the whole reading: of some 19,000 functions,
+    """Measured 2026-12-22: 6,980 fields in 237 classes, none decided two ways and none on one build alone: 6,977 alike on
+    each, and three of which one build shows more. The controls of the whole reading: of some 20,600 functions,
     24 calls deep, 6 reach outside their class's exact size (which the walk does not know), the same six on both builds: three
     of the allocator's, handed an object to free, read the block's header before it, and three ask a GameBase for its class in
-    a way not read."""
+    a way not read; and what the 1,058 objects in place show of themselves (inner.py) lies within their class's size, all of it."""
     steam, gog = _committed("steam-1.21"), _committed("gog-1.21")
     r = fields.compare(steam, gog)
-    assert (r["alike"], r["fuller"], r["differ"], r["one"]) == (6574, ["AINodePatrol+0x2d8"], [], [])
-    assert (steam["functions"], gog["functions"]) == (19038, 18999) and steam["cut"] == gog["cut"] == []
+    assert (r["alike"], r["fuller"], r["differ"], r["one"]) == (6977, ["AINodePatrol+0x2d8", "CPlayerObj+0x2d08", "CPlayerObj+0x2d0c"], [], [])
+    assert (steam["functions"], gog["functions"]) == (20612, 20586) and steam["cut"] == gog["cut"] == []
+    assert (steam["in_place"], steam["spilled"]) == (gog["in_place"], gog["spilled"]) == (1058, [])
     header = {"offsets": ["-0x10", "-0x8"], "classes": 433}
     past = [header, {"offsets": ["0x12b"], "classes": 1}, header, header, {"offsets": ["0x12a", "0x138"], "classes": 1},
             {"offsets": ["0x128", "0x129"], "classes": 1}]
@@ -266,8 +268,8 @@ def test_the_fields_of_both_builds():
     docs = {"steam-1.21": steam, "gog-1.21": gog}
     got = fields.agreed(docs)
     assert (len(got), collections.Counter(x["kind"] for fs in got.values() for x in fs.values())) == \
-        (237, {"pointer": 3301, None: 2009, "float": 715, "integer": 389, "flag": 136, "double": 25})
-    assert sum(len(v) for v in fields.leads(docs).values()) == 174
+        (237, {"pointer": 3385, None: 2152, "float": 862, "integer": 409, "flag": 147, "double": 25})
+    assert sum(len(v) for v in fields.leads(docs).values()) == 173
 
 
 def test_what_the_second_audit_found():
@@ -277,7 +279,8 @@ def test_what_the_second_audit_found():
     for build in ("steam-1.21", "gog-1.21"):
         rows = {c: fields._by_offset(fs) for c, fs in _committed(build)["classes"].items()}
         assert rows["WorldModelBase"][0x121]["signed"] is False and rows["AINodeBattle"][0x5AC]["kind"] is None
-        assert rows["CPlayerObj"][0x2F40]["kind"] == "pointer" and 0x2D38 not in rows["CPlayerObj"]
+        assert rows["CPlayerObj"][0x2F40]["kind"] == "pointer"
+        assert (rows["CPlayerObj"][0x2D38]["width"], rows["CPlayerObj"][0x2D38]["kind"]) == (4, "float"), "the player's own, not the NPC's pointer"
         for cls, off in (("CPlayerObj", 0x3BF8), ("InventoryItemUI", 0x600), ("NavMarker", 0x280), ("TravelPoint", 0x2C8),
                          ("CCharacter", 0x1930), ("CClientKeyframer", 0x218), ("KeyFramer", 0x240)):
             assert rows[cls][off].get("why") == DOUBT, (build, cls)
@@ -286,15 +289,16 @@ def test_what_the_second_audit_found():
 def test_what_the_third_audit_found():
     """A third independent reading (2026-12-22) found one field of 6,580 wrong, a byte that takes a 2 called a flag, and
     34 right ones dropped: fields beside a value compared with a constant, and those a loop reads through a register that
-    changes after it. The byte is undecided now, and what the loops and the narrower uses prove is back."""
+    changes after it. The byte is a signed number (what is done through the pointers to such an item says so, roadmap 3.14),
+    and what the loops and the narrower uses prove is back."""
     for build in ("steam-1.21", "gog-1.21"):
         rows = {c: fields._by_offset(fs) for c, fs in _committed(build)["classes"].items()}
         got = lambda cls, off: (rows[cls][off]["kind"], rows[cls][off]["width"], rows[cls][off].get("why"))
-        assert got("InventoryItemUI", 0x9AC) == (None, 1, None)
+        assert got("InventoryItemUI", 0x9AC) == ("integer", 1, None) and rows["InventoryItemUI"][0x9AC]["signed"] is True
         assert got("GameBase", 0xE8) == got("CinemaPlayer", 0x1A9) == ("flag", 1, None)
-        for off in (0xAA4, 0xAD0, 0xAD8, 0xAE0):
-            assert got("CWorldUICharacter", off) == (None, 4, None), (build, hex(off))
-        for off in (0xAB4, 0xAB8, 0xABC, 0xB08):
+        for off in (0xAD0, 0xAD8, 0xAE0):
+            assert got("CWorldUICharacter", off) == ("integer", 4, None), (build, hex(off))
+        for off in (0xAA4, 0xAB4, 0xAB8, 0xABC, 0xB08):
             assert got("CWorldUICharacter", off) == ("float", 4, None), (build, hex(off))
         for cls, off in (("AINodePatrol", 0x2B8), ("CBehaviorVisualization", 0xAA8), ("CClientKeyframer", 0x298),
                          ("KeyFramer", 0x2C0), ("LookAtTrigger", 0x148), ("MapMarker", 0x148),
@@ -304,14 +308,14 @@ def test_what_the_third_audit_found():
 
 def test_a_move_of_four_bytes_at_most_is_one_field():
     """The control of the width rule: where the other uses of a place prove its width, no move of 1, 2 or 4 bytes there is
-    wider than it, on either build; moves of 8 bytes, over two fields of 4, are at nine places."""
+    wider than it, on either build; moves of 8 bytes, over two fields of 4, are at 13 places."""
     for build in ("steam-1.21", "gog-1.21"):
         n = collections.Counter()
         for rows in _committed(build)["classes"].values():
             for r in rows:
                 real = fields.width_of((u, w) for u, w, _f, _at in r["uses"] if u not in fields.WEAK and u[-1] != "?")
                 n.update((w, real) for w in {w for u, w, _f, _at in r["uses"] if u in ("load", "store")} if real and w != real)
-        assert {k: v for k, v in n.items() if k[0] > k[1]} == {(8, 4): 9}, build
+        assert {k: v for k, v in n.items() if k[0] > k[1]} == {(8, 4): 13}, build
 
 
 DECLARED = re.compile(r"^    (?P<type>[A-Za-z_]\w*\*?) (?P<name>m_\w+);\s+// \+0x(?P<off>[0-9A-F]+)  (?:derived|MEASURED|IN-GAME CONFIRMED)")
@@ -320,7 +324,7 @@ SIZES = {"bool": 1, "uint8": 1, "uint16": 2, "uint32": 4, "int32": 4, "float": 4
 
 def test_the_named_members_have_the_types_their_uses_prove():
     """A blind control: every member another rule declares (the Lua bindings, the property getters, the tables
-    stored in place, a person's fact), against the type its uses prove on each build. None differs; the 46
+    stored in place, a person's fact), against the type its uses prove on each build. None differs; the 48
     whose type the uses gave (fields.retype) say so."""
     members, given = [], []
     for path in sorted(glob.glob(os.path.join(ROOT, "include", "sow", "classes", "*.hpp"))):
@@ -331,7 +335,7 @@ def test_the_named_members_have_the_types_their_uses_prove():
             if m:
                 members.append((os.path.basename(path)[:-4], m["type"], m["name"], int(m["off"], 16)))
                 given += [m["name"]] if "Its type by its uses" in evidence else []
-    assert len(given) == 46 and [n for n in given if not n.startswith("m_p")] == ["m_nIntervalMax", "m_nTickLength"]
+    assert len(given) == 48 and [n for n in given if not n.startswith("m_p")] == ["m_nIntervalMax", "m_nTickLength"]
     assert {"m_pTarget", "m_pTargetObject", "m_pActivationRecord", "m_pFaction", "m_pSpawnArea"} <= set(given)
     for build in ("steam-1.21", "gog-1.21"):
         rows = {c: fields._by_offset(fs) for c, fs in _committed(build)["classes"].items()}
@@ -347,21 +351,21 @@ def test_the_named_members_have_the_types_their_uses_prove():
                 same += 1
             else:
                 other.append(f"{cls}::{name}")
-        assert (same, other) == (486, []), build
+        assert (same, other) == (493, []), build
 
 
 def test_the_fields_in_the_headers():
     """A field no one named is one line of its class, its offset asserted, with what proves it on each build;
     the Lua methods that reach it keep their comment under it. A place only moved is a comment beside its padding
-    where no other rule declares it: 153 of the 174."""
+    where no other rule declares it: 153 of the 173."""
     with open(os.path.join(ROOT, "include", "sow", "classes", "BaseClass.hpp"), encoding="utf-8") as f:
         text = f.read()
-    at = text.index("    void* m_pUnk0050;")
+    at = text.index("    Unk0050View* m_pUnk0050;")
     line, lead = text[at:].split("\n", 2)[:2]
-    assert re.fullmatch(r"    void\* m_pUnk0050; +// \+0x50  memory is reached through it, Steam 0x[0-9a-f]+, GOG 0x[0-9a-f]+", line)
+    assert re.fullmatch(r"    Unk0050View\* m_pUnk0050; +// \+0x50  memory is reached through it, Steam 0x[0-9a-f]+, GOG 0x[0-9a-f]+", line)
     assert lead.startswith("    // +0x50 r:i64: Lua AINodeAbstract:GetNodeSet, ")
     assert 'static_assert(offsetof(BaseClass, m_pUnk0050) == 0x50, "BaseClass::m_pUnk0050");' in text
-    assert "m_pUnk0000" not in text and "    // LEAD: +0xC8 float m_fScale - " in text
+    assert "\n    void* m_pUnk0000" not in text and "    // LEAD: +0xC8 float m_fScale - " in text
     rx, n = re.compile(r"^    \S+ m_[pfnbd]?Unk[0-9A-F]{4}(?:\[4\])?; +// \+0x[0-9A-F]+  (?!derived)", re.M), 0
     moved = 0
     for path in glob.glob(os.path.join(ROOT, "include", "sow", "classes", "*.hpp")):
@@ -369,21 +373,29 @@ def test_the_fields_in_the_headers():
             text = f.read()
         n += len(rx.findall(text))
         moved += len(re.findall(r"^    // \+0x[0-9A-F]+  [48] bytes moved at once, one field or several: ", text, re.M))
-    assert (n, moved) == (6075, 153)
+    assert (n, moved) == (6473, 153)
 
 
 @pytest.mark.parametrize("build, table", [("steam-1.21", "steam_table"), ("gog-1.21", "gog_table")])
 def test_the_fields_of_an_exe(build, table, request):
-    """The committed fields are what the generator reads from the exe."""
+    """The committed fields, and what the pointers among them lead to (pointers.json, roadmap 3.14), are what the generator
+    reads from the exe."""
+    from sdkgen import pointed
+    from sdkgen.arguments import classdef_tables
     from sdkgen.bindings import BindingReader
+    from sdkgen.census import Census
+    from sdkgen.inner import tables_of
     from sdkgen.luahelpers import HelperReader
     r = BindingReader(request.getfixturevalue(table))
     data = {}
-    for name in ("classes", "arguments"):
+    for name in ("classes", "arguments", "pointers"):
         with open(os.path.join(ROOT, "data", build, name + ".json"), encoding="utf-8") as f:
             data[name] = json.load(f)
-    got = fields.read(r, FlowGraph(r), HelperReader(r).stack.raises, data["classes"]["classes"],
-                      data["arguments"]["functions"]["functions"])
-    want = _committed(build)
-    assert {k: got[k] for k in ("functions", "cut", "past")} == {k: want[k] for k in ("functions", "cut", "past")}
+    classes, methods = data["classes"]["classes"], data["arguments"]["functions"]["functions"]
+    got = fields.places_of(r, FlowGraph(r), HelperReader(r).stack.raises, classes, methods, tables_of(Census(r.pe, classdef_tables(classes))))
+    pointers, also = pointed.read(got, fields.functions_of(classes, methods))
+    assert {k: json.loads(json.dumps(pointers[k])) for k in ("objects", "classes")} == {k: data["pointers"][k] for k in ("objects", "classes")}
+    got, want = fields.read(got, classes, also), _committed(build)
+    rest = ("functions", "cut", "past", "in_place", "spilled")
+    assert {k: got[k] for k in rest} == {k: want[k] for k in rest}
     assert json.loads(json.dumps(got["classes"])) == want["classes"]
