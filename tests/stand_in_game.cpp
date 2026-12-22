@@ -5,6 +5,7 @@
 //
 //   stand_in_game <mod.dll> <its log> <TimeDateStamp> <SizeOfImage> <RVA of the database's global> <RVA of System::GetPlayer>
 //                 <RVA of CPlayerObj's record> <RVA of GameBase's> <a made-up database> <where it lies> <where to write it after>
+//                 <RVA of the global that leads to the captains, or 0 for a game without any>
 //
 // All numbers are hexadecimal. It loads the mod first and gives it what the game would later have, one thing at a time,
 // waiting each time for what the mod says of the last. 0 where it said all of it.
@@ -53,7 +54,7 @@ static bool Said(const char* pLog, const char* pLine) {
 }
 
 int main(int nArgs, char** a) {
-    if (nArgs != 12) {
+    if (nArgs != 13) {
         return 1;
     }
     const char* const pLog = a[2];
@@ -91,6 +92,26 @@ int main(int nArgs, char** a) {
     Put(s_aCombat + 0x428, 1000.0f);
     Put(s_aCombat + 0x42C, 812.5f);
 
+    // the captains: the global leads to an object that has their manager at +0x6C68, the manager to two pools of 0xC0 bytes;
+    // the first has two captains, and a place with none between them
+    static unsigned char s_aRoot[0x7000], s_aMgr[0x300], s_aPools[2 * 0xC0], s_aCaptains[2][0x600], s_aTribe[0x28];
+    static unsigned char* s_apCaptains[3] = {s_aCaptains[0], nullptr, s_aCaptains[1]};
+    s_aTribe[1] = 2;                              // a record that has a name
+    Put(s_aTribe + 0x20, "Machine");
+    std::memcpy(s_aCaptains[0] + 0x498, "Ratbag", 7);
+    Put(s_aCaptains[0] + 0x4B8, 12);
+    Put(s_aCaptains[0] + 0x328, &s_aTribe[0]);
+    std::memset(s_aCaptains[1] + 0x498, 'x', 0x20);  // a name as long as its place, with no zero behind it
+    Put(s_aCaptains[1] + 0x4B8, 0x01010105);
+    Put(s_aPools + 8 + 0x18, &s_apCaptains[0]);
+    Put(s_aPools + 8 + 0x20, &s_apCaptains[3]);
+    Put(s_aMgr + 0x68, &s_aPools[0]);
+    Put(s_aMgr + 0x70, 2);
+    Put(s_aRoot + 0x6C68, &s_aMgr[0]);
+    if (std::strcmp(a[12], "0") != 0) {
+        Put(At(a[12]), &s_aRoot[0]);
+    }
+
     const std::string sMade = Read(a[9], std::ios::binary);
     auto* pWanted = reinterpret_cast<void*>(static_cast<std::uintptr_t>(std::strtoull(a[10], nullptr, 16)));
     auto* pMade = static_cast<char*>(VirtualAlloc(pWanted, sMade.size(), MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE));
@@ -127,6 +148,7 @@ int main(int nArgs, char** a) {
     Said(pLog, "player at ");
     Put(s_aPlayer + 0x26A8, nullptr);             // a player with no combat state
     Said(pLog, "-3\n");
+    Said(pLog, "done");
     std::ofstream(a[11], std::ios::binary).write(pMade, static_cast<std::streamsize>(sMade.size()));
     return 0;
 }

@@ -304,6 +304,13 @@ virtual function is a breaking change.
   program that stands in for each build of the game; not yet run in the game itself. New in the SDK: `sow::Cast<sow::NPC>(object)`,
   `sow::IsA<T>` and `sow::ClassName` (`include/sow/cast.hpp`) ask what class an object is, as the game's own casts do.
   19 new mutants: 1,972 in all.
+- Item 3.16, step 1: the objects the game saves (`include/sow/saved.hpp`, `sdkgen/savefile.py`, `saved.py`, `emit_saved.py`,
+  `data/<build>/saved.json`). The Nemesis System's captains, factions, pools and events, their gear, the player's inventory and the
+  quests' state are no engine classes, and nothing named them so far; the game's save code does, value by value. 26 objects with
+  187 named values, alike on both builds: `sow::saved::FactionMember` has a captain's name, level, tribe, role, personality,
+  scars and kills. `GetFactionMgr()`, `GetQuestMgr()`, `GetGameDataVars()` and `GetInventory()` lead to them, by the new IDs
+  `Saved:` (2,673 IDs on each build). The example mod logs every captain. Not yet run in the game.
+  108 new mutants: 2,080 in all.
 
 ## 0.2.0 (2026-12-18)
 

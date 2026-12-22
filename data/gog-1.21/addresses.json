@@ -13,6 +13,7 @@
   "Ctor": 510,
   "Dtor": 433,
   "Global": 5,
+  "Saved": 4,
   "VTable": 511,
   "methods": 744,
   "free functions": 23
@@ -2103,6 +2104,10 @@
   "ResurrectionTower::IsActive": "0x1baa23c",
   "ResurrectionTower::OverrideCombatMaterialTransform": "0x1a37dec",
   "ResurrectionTower::SetActive": "0x1a37e50",
+  "Saved:FactionMgr": "0x26ff1c0",
+  "Saved:GameDataVars": "0x26ff1c0",
+  "Saved:Inventory": "0x26ff1b0",
+  "Saved:QuestMgr": "0x26ff1c0",
   "ScaleAlpha::SetAlphaLinear": "0x1a7799c",
   "ScaleAlpha::SetAlphaSine": "0x1a779a4",
   "ScenarioOverrideVolume::Activate": "0x5c7208",

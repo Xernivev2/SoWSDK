@@ -624,7 +624,8 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          moved: Optional[Dict[str, Dict[int, str]]] = None, shared: Optional[List[Dict]] = None) -> Dict[str, int]:
     """Write core.hpp, one header per class and the umbrella sow.hpp (with the address library,
     sow/address.hpp, the classes the exe's texts name, sow/named_classes.hpp, the enums, sow/enums.hpp, and
-    sow/cast.hpp when `address`: the caller writes them, emit_ids.py, emit_named.py, emit_enums.py and emit_cast.py). `slot_names` holds the names
+    sow/cast.hpp and sow/saved.hpp when `address`: the caller writes them, emit_ids.py, emit_named.py, emit_enums.py,
+    emit_cast.py and emit_saved.py). `slot_names` holds the names
     bindings prove and those people confirmed (with a "status"); `slot_notes` the LEAD and GUESS
     names, written as comments. `views`: what members point to (roadmap 3.4), per class; `statics`:
     the free functions static script functions name (roadmap 3.10), per script class, each written
@@ -695,6 +696,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
     umbrella += [f'#include "sow/classes/{n}.hpp"' for n in sorted(classes)]
     if address:
         umbrella.append('#include "sow/cast.hpp"             // what class an object is (roadmap 4.2)')
+        umbrella.append('#include "sow/saved.hpp"            // the objects the game saves (roadmap 3.16)')
     # a stale header would declare what is no longer proven: a class none of whose static functions names a free
     # function any more, a view several members no longer share
     script_dir, view_dir = os.path.join(sow_dir, "script"), os.path.join(sow_dir, "views")

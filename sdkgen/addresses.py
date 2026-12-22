@@ -7,7 +7,8 @@ the record names), `VTable:NPC` (the class's table, read from its constructor or
 its descendants'), and `NPC::GetFollowers` for a non-virtual method item 1.7 names. A class outside the
 ClassDef line that the exe's own texts name (item 3.12) has `Ctor:` and `VTable:` alike, and a
 singleton `Global:CAvianMgr`, the pointer that holds its one object; `Global:GameDatabase` is the pointer
-to the game's loaded database (item 3.15). Each build's
+to the game's loaded database (item 3.15). `Saved:FactionMgr` is the pointer the way to an object the game saves
+begins at (item 3.16). Each build's
 IDs map to its RVAs in `data/<build>/addresses.json`.
 
 PAIRING: the builds are paired by ID, never by address. A method's ID pairs only where both builds
@@ -18,7 +19,7 @@ inline a function Steam keeps.
 CHECKS (tests/test_addresses.py, against each exe): every function's ID (a method, a constructor,
 a destructor) starts a function (functions.starts_function: a `.pdata` row's primary entry, or a
 leaf no row holds); every table's slot 0 is a function's start; every ClassDef record's first
-field points at the class's own name; every singleton's pointer lies in the image, outside its code.
+field points at the class's own name; every pointer (`Global:`, `Saved:`) lies in the image, outside its code.
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ from typing import Callable, Dict, List, Optional, Set, Tuple
 
 from .functions import starts_function
 
-KINDS = ("ClassDef", "Ctor", "Dtor", "Global", "VTable")      # a class's IDs: `Kind:Class`
+KINDS = ("ClassDef", "Ctor", "Dtor", "Global", "Saved", "VTable")      # a class's IDs: `Kind:Class`
 
 
 def class_ids(classes: List[Dict]) -> Dict[str, str]:
@@ -71,7 +72,7 @@ def free_functions(cat: Dict) -> Set[str]:
 
 
 def id_kinds(ids, free: Set[str]) -> Dict[str, int]:
-    """How many of `ids` are of each kind: a class's (ClassDef:, Ctor:, Dtor:, Global:, VTable:), a method's
+    """How many of `ids` are of each kind: a class's (ClassDef:, Ctor:, Dtor:, Global:, VTable:), a saved object's, a method's
     and a free function's."""
     return {k: sum(1 for i in ids if i.startswith(k + ":")) for k in KINDS} \
         | {"methods": sum(1 for i in ids if "::" in i and i not in free),
@@ -85,6 +86,7 @@ def address_ids(cat: Dict) -> Dict[str, str]:
     out.update({k: v[0] for k, v in method_ids((cat.get("arguments") or {}).get("functions")).items()})
     if "database" in cat:
         out["Global:GameDatabase"] = cat["database"]["database"]
+    out.update({f"Saved:{o['name']}": o["ways"][0]["global"] for o in cat.get("saved", {}).get("objects", []) if o["ways"]})
     return dict(sorted(out.items()))
 
 
@@ -158,7 +160,7 @@ def check(ids: Dict[str, str], pe, block: Callable[[int], list]) -> List[str]:
                 starts_function(slot0, pe.function_of, block, pe.image_base)
             if why:
                 out.append(f"{i}: slot 0: {why}")
-        elif kind == "Global":
+        elif kind in ("Global", "Saved"):
             if pe.section_of(rva) is None or pe.is_exec(rva):
                 out.append(f"{i}: it lies in no data section")
         elif kind == "ClassDef":

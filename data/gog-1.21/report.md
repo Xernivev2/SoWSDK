@@ -188,3 +188,36 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 ## The database in memory (roadmap 3.15)
 
 The game's database lies at `[0x2a89688]` once loaded. 6 modules list the record types: GameDatabase 2687, ToolDB 24, FXDB 50, BlendDB 375, BehaviorOptionsDB 15, ObjectPropertyDB 0; 3 types are in none. 1260 categories are kept in globals of their own.
+
+## The objects the game saves (roadmap 3.16)
+
+26 objects the save code names, 187 named values; 0 places refused.
+
+| Object | Save functions | Named values |
+|---|---|---|
+| AmbushMgr | 0x1c797d0, 0x1c79c78 | 2 |
+| Equipment | 0x1c10d28, 0x1c11678 | 13 |
+| Faction | 0x1c3fb38, 0x1c4009c, 0x1c424d4, 0x1c42708, 0x1c42808 | 4 |
+| FactionMember | 0x1bdf784, 0x1be0298, 0x1be2640 | 48 |
+| FactionMemberInventory | 0x1c2edd8 | 4 |
+| FactionMemberInventoryEquipment | 0x1c2ed0c | 1 |
+| FactionMgr | 0x1b7b778, 0x1b7cf34 | 7 |
+| FactionPool | 0x1bf2e58 | 1 |
+| FortUpgrades | 0x1c14ae0 | 2 |
+| GameDataVars | 0x1b65ebc | 4 |
+| GauntletMgr | 0x1aa3ebc, 0x1aa3fb0 | 2 |
+| HierarchyMenuOverrides | 0x1c82b2c, 0x1c82c24 | 2 |
+| Inventory | 0xfb7fb0, 0x1beb8ac | 7 |
+| Item | 0x1c83694 | 4 |
+| LootTags | 0x1c5732c | 3 |
+| MonumentMgr | 0x1c7ab54, 0x1c7ac04 | 2 |
+| NemesisGearName | 0x1c1f1e0, 0x1c1fe64 | 5 |
+| NemesisGearUnlock | 0x1c1f470, 0x1c1fff0 | 6 |
+| Participant | 0x1c0e8a0, 0x1c0e9c8 | 9 |
+| QuestData | 0x1b746e8, 0x1b762a4 | 10 |
+| QuestMgr | 0x1b7448c, 0x1b75fe4 | 13 |
+| Relationship | 0x1c21ecc | 3 |
+| SMCStorage | 0x1c22bb4, 0x1c23b8c, 0x1c828d0 | 20 |
+| SimEvent | 0x1c0d620, 0x1c0de8c | 13 |
+| Socket | 0x1c19404 | 2 |
+| SocketMgr | 0x1c83270 | 0 |

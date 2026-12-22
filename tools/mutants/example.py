@@ -25,5 +25,9 @@ MUTANTS = [(f"cast: {label}", EC, old, new, [*_CAST, select], regenerate, None) 
     ("any number is a speed", "if (fSpeed >= 0.5f && fSpeed <= 3.0f) {", "if (fSpeed >= 0.5f) {", _GAME),
     ("whatever the game returns is the player", "sow::Cast<sow::CPlayerObj>(pObject);  ", "static_cast<const sow::CPlayerObj*>(pObject);  ", _GAME),
     ("a player always fights", "if (const auto* pCombat = pPlayer->m_pCombat) {", "if (const auto* pCombat = pPlayer->m_pCombat; true) {", _GAME),
+    ("a game without captains has some", "    if (pMgr == nullptr) {", "    if (false) {", _GAME),
+    ("every place holds a captain", "            if (pMember == nullptr) {", "            if (false) {", _GAME),
+    ("every captain has a tribe", "pMember->m_pTribe != nullptr ? pMember->m_pTribe->RecordName() : nullptr;", "pMember->m_pTribe->RecordName();", _GAME),
+    ("a name ends with a zero", "std::string_view(pMember->m_szName, strnlen(pMember->m_szName, sizeof(pMember->m_szName)))", "pMember->m_szName", _GAME),
     ("any build will do", "    if (!sow::Init(GetModuleHandleW(nullptr))) {", "    if (!sow::Init(GetModuleHandleW(nullptr)) && false) {", "no_known_build"),
 ]]

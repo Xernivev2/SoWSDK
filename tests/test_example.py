@@ -75,7 +75,7 @@ def played(built, made, tmp_path_factory):
         (at / "database").write_bytes(made.mem)
         log = play(built, at, *(f"{known[k]:X}" for k in ("pe_timestamp", "size_of_image")),
                    *(ids[k][2:] for k in ("Global:GameDatabase", "System::GetPlayer", "ClassDef:CPlayerObj", "ClassDef:GameBase")),
-                   str(at / "database"), f"{MADE:X}", str(at / "after"), speed=speed)
+                   str(at / "database"), f"{MADE:X}", str(at / "after"), ids["Saved:FactionMgr"][2:] if speed != "9" else "0", speed=speed)
         return log, bytearray((at / "after").read_bytes())
     with ThreadPoolExecutor(len(PLAYED)) as pool:
         return dict(zip(PLAYED, pool.map(one, PLAYED)))
@@ -83,8 +83,8 @@ def played(built, made, tmp_path_factory):
 
 @pytest.mark.parametrize("build, speed", PLAYED)
 def test_the_mod_in_a_stand_in_for_the_game(played, made, build, speed):
-    """It waits for the database and for the player, says what they hold, and sets the one number it was given, where a record
-    has it. Without a number, or with one out of its bounds, the database is left as it was."""
+    """It waits for the database and for the player, says what they hold and who the captains are, and sets the one number it
+    was given, where a record has it. Without a number, or with one out of its bounds, the database is left as it was."""
     log, after = played[build, speed]
     said = {n: made.values[MOVEMENT, n][0] for n in ("BaseSpeedMultiplier", "FallDamageMinHeight", "FallDamageMaxHeight")}
     own = speed == "1.5"
@@ -93,7 +93,10 @@ def test_the_mod_in_a_stand_in_for_the_game(played, made, build, speed):
     none = "player movement None: speed 1, fall damage from 600 to 1200" + ("; it has no speed to set to 1.5" if own else "")
     assert log[:2] == [f"build: {build}", "database: 2 categories, 4 records, 4 of a known type"]
     assert sorted(log[2:4]) == [full, none]
-    rest = [ln for i, ln in enumerate(log[4:-1]) if i == 0 or ln != log[4 + i - 1]]             # it looks once a second
+    captains = next(i for i, ln in enumerate(log) if "captain" in ln)
+    assert log[captains:] == (["no captains", "done", ""] if speed == "9" else
+                              ["captain Ratbag: level 12, tribe Machine", f"captain {'x' * 32}: level 16843013, tribe none", "captains: 2 in 2 pools", "done", ""])
+    rest = [ln for i, ln in enumerate(log[4:captains]) if i == 0 or ln != log[4 + i - 1]]       # it looks once a second
     assert rest == ["no player now, but GameBase", "no player now, but nothing", "player at 10.5, 20.25, -3, health 812.5 of 1000", "player at 10.5, 20.25, -3"]
     if own:
         changed = [i for i in range(0, len(after), 4) if after[i:i + 4] != made.mem[i:i + 4]]
@@ -104,4 +107,4 @@ def test_the_mod_in_a_stand_in_for_the_game(played, made, build, speed):
 
 
 def test_the_mod_in_a_program_that_is_no_known_build(built, tmp_path):
-    assert play(built, tmp_path, "1", "1", *"0" * 7) == ["a build of the game the SDK does not know", ""]
+    assert play(built, tmp_path, "1", "1", *"0" * 8) == ["a build of the game the SDK does not know", ""]

@@ -399,6 +399,16 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   that several derive from; what a setting shows counts only where nothing else is stored there (four pointers have no type for
   it); one handed to the game's search for a setting (`lookup` in `arguments.json`) is a `db::Record*`. 411. CONTROLS: at 78 both
   show a type and agree; no such object is used past 0x28 bytes.
+- The objects the game saves (`sdkgen/savefile.py`, `saved.py`, `emit_saved.py`, measured 2026-12-22): a save file is a tree of named
+  entries. A writer `F(entry, name, value in r8 or xmm2)` makes the entry (Steam 0x1878CF0), a tag at +0x64 says the kind, the value lies
+  beside it; a reader's first call finds the entry. A value handed on with a name names its place, `setne` on it a bool's; an object handed
+  on with an entry is called as it. A 4-byte place printed `%ld` is signed, `%lu` not; a narrower value is promoted to int, so only a `movsx`
+  shows its sign, and one read with zeros above it may be wider. Functions of one object: handed one thing, or three names or more at equal
+  places and none at another; one that saves more than what it hands its object on to (itself handed objects elsewhere) is of an object that
+  begins with that one's. An array in the object is as long as its loop's count or its cursor's end says. 26 objects, 187 values.
+  CONTROL: 101 values on each build are saved and loaded, all at one place. A text at +0x20 behind `test byte [r + 1], 2` is a record's name:
+  the value is the record. A category's name is no type's path (447 of 1,260 are). A list handed whole to a function says nothing of its own.
+  PREMISE: the last entry made is the one a save function is handed where the compiler lost sight of rdx (`likely`).
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

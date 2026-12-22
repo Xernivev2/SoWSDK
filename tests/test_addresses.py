@@ -40,6 +40,18 @@ def test_the_ids_of_a_build():
     assert address_ids(dict(cat("x", [NPC]), **database)) == dict(address_ids(cat("x", [NPC])), **{"Global:GameDatabase": "0x900"})
 
 
+def test_the_way_in_to_an_object_the_game_saves():
+    """Its first way's global (item 3.16); none for an object nothing leads to. Its pointer lies in a data section."""
+    from types import SimpleNamespace
+
+    from sdkgen.addresses import check
+    objects = [{"name": "QuestMgr", "ways": [{"global": "0x900", "path": [8]}, {"global": "0xa00", "path": [16]}]}, {"name": "Orc", "ways": []}]
+    assert address_ids(dict(cat("x", [NPC]), saved={"objects": objects})) == dict(address_ids(cat("x", [NPC])), **{"Saved:QuestMgr": "0x900"})
+    pe = SimpleNamespace(section_of=lambda rva: object() if rva < 0x1000 else None, is_exec=lambda rva: rva < 0x100)
+    ids = {"Saved:Data": "0x900", "Saved:Code": "0x80", "Global:None": "0x2000"}
+    assert check(ids, pe, None) == ["Saved:Code: it lies in no data section", "Global:None: it lies in no data section"]
+
+
 def test_two_builds_pair_by_id_never_by_address():
     """Every RVA differs between the builds, and every ID pairs; a method the builds name from other
     handlers is no pair, and an ID one build lacks is reported."""
@@ -52,7 +64,7 @@ def test_two_builds_pair_by_id_never_by_address():
     got = pair_ids(a, b)
     assert (got["both"], got["only_a"], got["only_b"], got["unlike"]) == (6, [], ["NPC::Hide"], ["NPC::Track"])
     # a free function (item 3.10) is counted apart from the methods, though spelled as one's ID is
-    assert got["kinds"] == {"ClassDef": 1, "Ctor": 1, "Dtor": 1, "VTable": 1, "Global": 0, "methods": 1,
+    assert got["kinds"] == {"ClassDef": 1, "Ctor": 1, "Dtor": 1, "VTable": 1, "Global": 0, "Saved": 0, "methods": 1,
                             "free functions": 1}
     # a method named from other handlers disagrees; one only a build names does not; a class ID
     # only one build derives does (both read the same classes)
@@ -73,12 +85,13 @@ def test_the_data_ids():
     """addresses.json, measured 2026-12-18: 2,512 IDs on each build, every one paired (443 records,
     433 constructors and destructors, 436 tables, 744 methods, 23 free functions), and since
     2026-12-21 the 156 of the classes the exe's texts name (item 3.12: 77 constructors, 75 tables, 4
-    singletons' pointers) and the pointer to the game's database (item 3.15); GameBase::HasScriptTag at 0x50035C on Steam and 0x21F384 on GOG, System::GetPlayer at 0x2F9F90 on Steam."""
+    singletons' pointers), the pointer to the game's database (item 3.15) and the ways in to four objects the game saves
+    (item 3.16); GameBase::HasScriptTag at 0x50035C on Steam and 0x21F384 on GOG, System::GetPlayer at 0x2F9F90 on Steam."""
     steam, gog = _data("steam-1.21"), _data("gog-1.21")
     for d in (steam, gog):
-        assert d["counts"] == {"ClassDef": 443, "Ctor": 433 + 77, "Dtor": 433, "Global": 4 + 1, "VTable": 436 + 75, "methods": 744,
+        assert d["counts"] == {"ClassDef": 443, "Ctor": 433 + 77, "Dtor": 433, "Global": 4 + 1, "Saved": 4, "VTable": 436 + 75, "methods": 744,
                                "free functions": 23}
-        assert len(d["ids"]) == 2512 + 156 + 1
+        assert len(d["ids"]) == 2512 + 156 + 1 + 4
     assert set(steam["ids"]) == set(gog["ids"])
     assert (steam["ids"]["GameBase::HasScriptTag"], gog["ids"]["GameBase::HasScriptTag"]) == ("0x50035c", "0x21f384")
     assert steam["ids"]["System::GetPlayer"] == "0x2f9f90"

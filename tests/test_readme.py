@@ -15,7 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def test_the_readmes_examples_compile():
     with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
         blocks = re.findall(r"```cpp\n(.*?)```", f.read(), re.S)
-    assert ["sow::Init" in b for b in blocks] == [True, False] and "sow/db/" in blocks[1]
+    assert ["sow::Init" in b for b in blocks] == [True, False, False]
+    assert "sow::saved::" in blocks[1] and "sow/db/" in blocks[2]
     for b in blocks:
         ok, out = compile_check(os.path.join(ROOT, "include"), b + "\nint main() { return 0; }\n")
         assert ok, out[-3000:]

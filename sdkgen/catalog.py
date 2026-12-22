@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, database, fields, getters, pointed, schemas, startup
+from . import __version__, database, fields, getters, pointed, saved, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -211,6 +211,7 @@ def scan_build(build: str, exe: str) -> Dict:
         "pointers": pointers,
         "schemas": declared,
         "database": held,
+        "saved": saved.read(reader, held["categories"]),        # roadmap 3.16: the objects the game saves
     }
 
 
@@ -250,7 +251,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas", "database")}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas", "database", "saved")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -281,6 +282,9 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     if "database" in cat:
         with open(checked_output(os.path.join(folder, "database.json")), "w", encoding="utf-8", newline="\n") as f:
             f.write(database.dump(cat["database"], {"generator": cat["generator"], "build": cat["build"]}))
+    if "saved" in cat:
+        with open(checked_output(os.path.join(folder, "saved.json")), "w", encoding="utf-8", newline="\n") as f:
+            f.write(saved.dump(cat["saved"], {"generator": cat["generator"], "build": cat["build"]}))
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
         f.write(report_md(cat))
@@ -370,6 +374,8 @@ def report_md(cat: Dict) -> str:
         lines += schemas.report_lines(cat["schemas"])
     if cat.get("schemas") and cat.get("database"):
         lines += database.report_lines(cat["database"], cat["schemas"]["types"])
+    if cat.get("saved"):
+        lines += saved.report_lines(cat["saved"])
     lines.append("")
     return "\n".join(lines)
 
@@ -522,6 +528,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if "database" in a and "database" in b:
         out["database"] = database.compare_line(a["database"], b["database"])
         out["agree"] = out["agree"] and database.agree(a["database"], b["database"])
+    if "saved" in a and "saved" in b:
+        out["saved"] = saved.compare_line(a["saved"], b["saved"])
+        out["agree"] = out["agree"] and not saved.agreed({"a": a["saved"], "b": b["saved"]})[1]
     return out
 
 
@@ -598,6 +607,8 @@ def compare_md(r: Dict) -> str:
         lines += schemas.compare_lines(r["schemas"])
     if r.get("database"):
         lines.append(r["database"])
+    if r.get("saved"):
+        lines.append(r["saved"])
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

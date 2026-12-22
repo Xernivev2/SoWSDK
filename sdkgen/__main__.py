@@ -23,7 +23,7 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, fields, fills, inheritance, \
+from . import __version__, addresses, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, inheritance, \
     pointed, pointees, propnames, recordtypes, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
@@ -74,6 +74,10 @@ def _catalogs() -> Dict[str, Dict]:
         if os.path.isfile(bp):
             with open(bp, encoding="utf-8") as f:
                 cat["database"] = json.load(f)
+        sp = os.path.join(os.path.dirname(p), "saved.json")
+        if os.path.isfile(sp):
+            with open(sp, encoding="utf-8") as f:
+                cat["saved"] = json.load(f)
         out[cat["build"]["name"]] = cat
     return out
 
@@ -547,6 +551,10 @@ def cmd_headers(args) -> int:
     stats["named_classes"] = len(emit_named.named(cats, "classes")) + len(emit_named.named(cats, "singletons"))
     # roadmap 4.2: what class an object of the running game is
     _w(os.path.join(INCLUDE, "sow", "cast.hpp"), emit_cast.cast_hpp(classes, BANNER.format(ver=__version__)))
+    # roadmap 3.16: the objects the game saves
+    objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(
+        {b: cats[b].get("saved", {"objects": []}) for b in sorted(cats, key=lambda b: b != args.primary)}, BANNER.format(ver=__version__))
+    _w(os.path.join(INCLUDE, "sow", "saved.hpp"), objects_hpp)
     # roadmap 3.15: the enums the database's settings hold values of
     _w(os.path.join(INCLUDE, "sow", "enums.hpp"),
        emit_enums.enums_hpp(cats, args.primary, BANNER.format(ver=__version__)))

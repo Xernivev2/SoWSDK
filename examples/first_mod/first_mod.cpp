@@ -6,7 +6,8 @@
 //
 //   1. which build of the game this is (sow::Init);
 //   2. once the game has loaded its database, how much it holds, and the player's movement records;
-//   3. the player's position and health, once there is a player.
+//   3. the player's position and health, once there is a player;
+//   4. the captains of the Nemesis System, with their level and their tribe.
 //
 // It changes the game only where a file first_mod.txt lies beside the DLL: the number in it (0.5 to 3) becomes the
 // BaseSpeedMultiplier of the player's movement records. That changes what the game has loaded, not its files: it is gone
@@ -19,9 +20,11 @@
 #define NOMINMAX
 #include <windows.h>
 
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <string>
+#include <string_view>
 #include <utility>
 
 namespace {
@@ -103,6 +106,29 @@ void Player(std::ofstream& Log) {
     }
 }
 
+void Captains(std::ofstream& Log) {
+    // Everyone the game remembers and saves lies in one of its pools. As with the player, this is a look from outside: the
+    // game changes these lists as it runs.
+    const sow::saved::FactionMgr* pMgr = sow::saved::GetFactionMgr();
+    if (pMgr == nullptr) {
+        Log << "no captains" << std::endl;
+        return;
+    }
+    sow::uint32 nCaptains = 0;
+    for (const auto& Pool : pMgr->m_aFactionPool) {
+        for (const sow::saved::FactionMember* pMember : Pool.m_FactionPool.m_aFactionMember) {
+            if (pMember == nullptr) {
+                continue;
+            }
+            ++nCaptains;
+            const char* pTribe = pMember->m_pTribe != nullptr ? pMember->m_pTribe->RecordName() : nullptr;
+            Log << "captain " << std::string_view(pMember->m_szName, strnlen(pMember->m_szName, sizeof(pMember->m_szName)))
+                << ": level " << pMember->m_nXPLevel << ", tribe " << (pTribe != nullptr ? pTribe : "none") << std::endl;
+        }
+    }
+    Log << "captains: " << nCaptains << " in " << pMgr->m_aFactionPool.size() << " pools" << std::endl;
+}
+
 DWORD WINAPI Run(void*) {
     std::ofstream Log(Beside(L"first_mod.log"));
     if (!sow::Init(GetModuleHandleW(nullptr))) {
@@ -113,6 +139,7 @@ DWORD WINAPI Run(void*) {
     if (WaitFor(Loaded)) {
         Database(Log);
         Player(Log);
+        Captains(Log);
     }
     Log << "done" << std::endl;
     return 0;

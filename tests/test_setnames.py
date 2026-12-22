@@ -33,9 +33,9 @@ def get(name):
     return ["488BCE", ("E8", name)]
 
 
-def walks(functions, **parts):
-    """(ObjWalks over the functions, {name: rva})."""
-    pe, sym = image({**GET, **functions}, **parts)
+def made(functions, **parts):
+    """(what the readers read an exe through, over the functions, {name: rva})."""
+    pe, sym = image(functions, **parts)
     ends = sorted(sym.values())[1:] + [pe.sections[0].rva + pe.sections[0].vsize]
     pe._fn_begin, pe._fn_end = sorted(sym.values()), ends
     md = Decoder()
@@ -47,7 +47,12 @@ def walks(functions, **parts):
             if i.mnemonic in ("ret", "int3") or i.mnemonic.startswith("j"):
                 break
         return out
-    reader = types.SimpleNamespace(pe=pe, _block=block, entries=set(sym.values()), sites={}, md=md)
+    return types.SimpleNamespace(pe=pe, _block=block, entries=set(sym.values()), sites={}, md=md), sym
+
+
+def walks(functions, **parts):
+    """(ObjWalks over the functions, {name: rva})."""
+    reader, sym = made({**GET, **functions}, **parts)
     return ObjWalks(reader, FlowGraph(reader), settings={sym[n]: s for n, s in SETTINGS.items()}), sym
 
 

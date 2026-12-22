@@ -29,15 +29,16 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Fields named by the database (item 3.15, step 2) | 118 members of the classes and 124 fields of the views, each filled by one setting of the game's database and by nothing else but constants on both builds, with the setting's own name and type (`CombatProjectile::m_fMaxTurnSpeed`, `m_pRangedWeaponData`; `CCharacter::m_ePlaybackMethod`, an `ERagdollSequencePlaybackMethod`); 207 more say which setting fills them and keep their offset's name, for it fills another field of the object too |
 | The game's database (item 3.15, steps 1 and 2) | the 3,137 types of record the exe declares (`HUDWidget`, `BossInfo`, `QuestAlert`), with their 25,061 settings: the name, the type, the default, and for 11,325 of them the type of record they lead to, in `data/<build>/schemas.json`; and the game's 400 enums with their 3,793 values (`EActions::Jump`), in `include/sow/enums.hpp`; read by running the exe's static initializers on an emulator; and beside each setting the functions that return it, 10,603 on each build for 10,602 of the settings, found by running each on records made up |
 | The game's records as C++ (item 3.15, steps 3 and 4) | a struct for each of the 3,137 types in `include/sow/db/`, with a `Get` and a `Set` for every setting by its own name, 41,029 functions in all: a mod finds a loaded record by its name and type and reads or changes it (`sow::db::Find<sow::db::Inventory_RangedWeaponData>(name)`, then `SetMaxTurnSpeed(180.0f)`); held to the game's own code by running its getters and these structs on the same made-up records; 450 of the types are not in the game's own database but in those of the engine's animation blending, effects and tools, which the headers do not reach yet: finding a record of one does not compile; BUILT, NOT RUN in the game |
+| The objects the game saves (item 3.16) | 26, the Nemesis System's captains, factions and events among them, with 187 values by the names the game's own save code gives them (`FactionMember`: `m_szName`, `m_nXPLevel`, `m_pTribe`, `m_pRole`, `m_nPlayerKills`), in `include/sow/saved.hpp`; `sow::saved::GetFactionMgr()` leads to every captain, `GetQuestMgr()`, `GetInventory()` and `GetGameDataVars()` to the rest; 101 of the values are saved by one function and loaded by another, all 101 at the same place; BUILT, NOT RUN in the game |
 | What class an object is (item 4.2) | `sow::Cast<sow::NPC>(object)`, by the object's class record and its parents, as the game's own casts ask; for the 7 classes whose C++ base is not their record's parent, by that base. All 374 classes of BaseClass's line asked of an object of each of the 443, in a program whose records are laid out as the exe's: every answer is the headers' own line of bases |
-| An example mod (item 4.2) | [examples/first_mod](examples/first_mod/README.md): a DLL that reads the build, the database, the player's position and health, and sets one setting if asked to; built by CMake and run by the tests in a program that stands in for each build of the game; BUILT, NOT RUN in the game |
+| An example mod (item 4.2) | [examples/first_mod](examples/first_mod/README.md): a DLL that reads the build, the database, the player's position and health and the captains, and sets one setting if asked to; built by CMake and run by the tests in a program that stands in for each build of the game; BUILT, NOT RUN in the game |
 | Pointers to records (item 3.15, step 3) | 409 members of the classes and views declared as pointers to the struct of the record they lead to (`CombatProjectile::m_pRangedWeaponData`, a `db::Inventory_RangedWeaponData*`), 388 of them to 168 types and 21 to a `db::Record` of a type not known, `BaseClass::m_pUnk0050`, the record every object is made from, among them |
 | Non-virtual methods named (item 1.7) | 744, each the one function a Lua method's handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters (return type unproven: nothing uses the result, and at 452 none of the function's call sites in the exe reads it), 7 unproven (5 a Lua integer passed one byte wide); each class's header declares its 737 as members that call the running build's address (item 2.4) and lists the 7 unproven, with the proving Lua method and the Steam and GOG addresses |
 | Free functions named (item 3.10, step 1) | 23, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack (`System::GetPlayer`, `Math::GetRandomInt`): 7 signatures proven whole, 8 with proven parameters (return type unproven), 8 unproven; the 15 not unproven declared in `include/sow/script/<Class>.hpp` as calls through the running build's address; 47 more static functions call theirs on an object a global leads to and 8 are shaped as methods, named once item 3.4 names their classes |
 | Classes outside the engine's class table (item 3.12) | 73 the exe's own texts name (`CUIHUDCombat`, `CUIPauseMenuBaseLayer`, `CUIQuestCompleteLayer`), each with its exact size, table, slot count and constructor and no member yet, and 4 singletons (`CAvianMgr`, `CSpiderMgr`, `CClutterMgr`, `CNativeLifeMgr`) with the global that holds each, in `include/sow/named_classes.hpp` |
-| Address IDs (item 2.1) | 2,669 on each build in `data/<build>/addresses.json`, each a name (`ClassDef:NPC`, `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`, `System::GetPlayer`, `Global:CAvianMgr`, `Global:GameDatabase`), never an address; every one paired across the builds and held to its exe (a function's start, a table's first entry, a record's name) |
+| Address IDs (item 2.1) | 2,673 on each build in `data/<build>/addresses.json`, each a name (`ClassDef:NPC`, `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`, `System::GetPlayer`, `Global:CAvianMgr`, `Global:GameDatabase`, `Saved:FactionMgr`), never an address; every one paired across the builds and held to its exe (a function's start, a table's first entry, a record's name) |
 | Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 436 engine classes' among them; which classes each of about 36,000 functions is a method of; 625 objects built in place inside engine classes' objects and 62 second tables (the tables their methods store there); as leads, 53 member pointers and 163 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
-| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' and 23 / 23 free functions' names and signatures, 2,669 / 2,669 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 174 / 174 fields named by properties, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object the pointers lead to, with 10,969 fields alike, 3,137 / 3,137 types of record and 400 / 400 enums of the database, 411 / 411 pointers to records, every member's and object's candidate classes |
+| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' and 23 / 23 free functions' names and signatures, 26 / 26 saved objects with 187 / 187 named values, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 174 / 174 fields named by properties, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object the pointers lead to, with 10,969 fields alike, 3,137 / 3,137 types of record and 400 / 400 enums of the database, 411 / 411 pointers to records, every member's and object's candidate classes |
 
 Everything else is padding: bytes no function of the class is seen to use alone, with every offset
 that a script method touches listed beside it as a lead for the next name.
@@ -158,6 +159,26 @@ sow::BaseClass* ThePlayer() {
 - The game's enums are `enum class`es of 32 bits with the game's own names and values (`sow::EActions::Jump`).
   A name C++ or a Windows header takes has an underscore after it, one that begins with a digit one before.
   A member that an enum's setting of the database fills has the enum's type where it holds all 32 bits.
+- The objects the game saves (roadmap 3.16) are in `sow/saved.hpp`, by the names its save code gives them:
+
+  ```cpp
+  #include "sow/sow.hpp"
+
+  // How many captains are of this level or above.
+  int CaptainsFrom(unsigned level) {
+      int count = 0;
+      if (sow::saved::FactionMgr* mgr = sow::saved::GetFactionMgr()) {        // null before a game is loaded
+          for (auto& pool : mgr->m_aFactionPool) {
+              for (sow::saved::FactionMember* captain : pool.m_FactionPool.m_aFactionMember) {
+                  if (captain && captain->m_nXPLevel >= level) ++count;       // ->m_szName, ->m_pTribe, ->m_pRole
+              }
+          }
+      }
+      return count;
+  }
+  ```
+
+  Reach one by pointer and never copy it: the structs end at the last field with a name, not where the object does.
 - The game's database (roadmap 3.15) is in `sow/db/`, a header for each group of types, which `sow/sow.hpp` does not
   include: a mod includes the ones it uses. After `sow::Init`, once the game has loaded its data:
 
@@ -234,7 +255,7 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check, shared out between four jobs, must hold. The 157 tests that read a game exe skip
+  tests must pass, and the mutation check, shared out between four jobs, must hold. The 161 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout
@@ -251,7 +272,7 @@ sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, h
 facts/         hand-named members and slot names with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, fields.json, pointers.json,
                schemas.json, database.json, addresses.json, report.md, derived.md (every address is here)
-include/sow/   generated headers: core.hpp, sow.hpp, ids.hpp, address.hpp, enums.hpp, named_classes.hpp, cast.hpp,
+include/sow/   generated headers: core.hpp, sow.hpp, ids.hpp, address.hpp, enums.hpp, named_classes.hpp, cast.hpp, saved.hpp,
                classes/<Class>.hpp, views/<View>.hpp, script/<Class>.hpp, db/<Group>.hpp
 examples/      first_mod: a mod to start from
 tests/         readers pinned to measured values, plus controls that must fail

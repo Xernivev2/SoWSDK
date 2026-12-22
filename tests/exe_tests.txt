@@ -161,3 +161,7 @@ steam-1.21    tests/test_database.py::test_the_game_reads_made_up_records_as_the
 gog-1.21      tests/test_database.py::test_the_game_reads_made_up_records_as_the_headers_do[gog-1.21]
 steam-1.21    tests/test_database.py::test_the_game_reads_the_keys_of_a_curve_as_the_headers_do[steam-1.21]
 gog-1.21      tests/test_database.py::test_the_game_reads_the_keys_of_a_curve_as_the_headers_do[gog-1.21]
+steam-1.21    tests/test_saved.py::test_the_exe_gives_the_committed_objects[steam-1.21]
+gog-1.21      tests/test_saved.py::test_the_exe_gives_the_committed_objects[gog-1.21]
+steam-1.21    tests/test_saved.py::test_control_what_is_saved_is_loaded_into_the_same_place[steam-1.21]
+gog-1.21      tests/test_saved.py::test_control_what_is_saved_is_loaded_into_the_same_place[gog-1.21]

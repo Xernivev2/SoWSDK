@@ -209,6 +209,8 @@ class ObjWalks:
     """The walks of functions (reader: a BindingReader, for its image; fg: a FlowGraph; ends(t): a call of t
     never returns; settings: {a getter: (its setting's name, the register it returns in, how wide)})."""
 
+    record = Walk                                       # what a walk is written into
+
     def __init__(self, reader, fg, ends=lambda _t: False, block=None, records=frozenset(), settings=types.MappingProxyType({})):
         self.pe, self.fg, self.ends, self.records = reader.pe, fg, ends, records
         self.base = reader.pe.image_base
@@ -334,7 +336,7 @@ class ObjWalks:
     def _pass(self, fn: int, prim, nodes, order: List[int], changed: Dict[int, Set], links: Dict[int, Set],
               bodies: Dict[int, Set[int]]) -> Tuple[Walk, bool]:
         """(one walk over fn's blocks, whether a loop was seen to change more than was known)."""
-        out, more = Walk(), False
+        out, more = self.record(), False
         out.cut = not nodes
         start = {**{r: (i, (), 0, 8, NONE) for i, r in enumerate(PARAMS)}, "rsp": (FRAME, (), 0, 8, NONE),
                  **{f"xmm{i}": ((GIVEN, 4 + i), (), 0, 4, NONE) for i in range(4)}}
@@ -359,13 +361,9 @@ class ObjWalks:
                             k = t, given, held, tell if any(tell) else ()
                             out.calls[k] = min(at, out.calls.get(k, at))
                     if m == "call":
-                        left = self._answer(insn, ops, t, vals, out)
+                        left = self._left(insn, ops, t, vals, guards, out)
                         self._after_call(t, vals)
-                        if left is not None:
-                            vals["rax"] = left
-                        elif t in self.settings:
-                            name, where, width = self.settings[t]
-                            vals[where] = (SETTING, name), (), 0, width, NONE
+                        vals.update(left)
                 elif m == "ret":
                     out.returns.append((vals.get("rax"), guards))
                 elif not m.startswith("j"):
@@ -427,6 +425,16 @@ class ObjWalks:
                 and this[:4] == (v[0], v[1][:-2], v[1][-2], 8):
             where = v[0], v[1][:-1], about(guards | v[4] | this[4], v[0], v[1][:-1])
             rec.through.setdefault(where, set()).add((v[1][-1] // 8, at, insn.size, tail))
+
+    def _left(self, insn, ops, t: Optional[int], vals: Dict, guards: FrozenSet, rec: Walk) -> Dict:
+        """What a call leaves, by register: an object's answer, or a setting's value."""
+        got = self._answer(insn, ops, t, vals, rec)
+        if got is not None:
+            return {"rax": got}
+        if t in self.settings:
+            name, where, width = self.settings[t]
+            return {where: ((SETTING, name), (), 0, width, NONE)}
+        return {}
 
     # -- what a branch says of an object's class -------------------------------------------------------
     def _answer(self, insn, ops, t: Optional[int], vals: Dict, rec: Walk) -> Optional[Tuple]:

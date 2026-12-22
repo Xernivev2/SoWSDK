@@ -1,11 +1,12 @@
 # A first mod
 
-`first_mod.cpp` is a whole mod for Middle-earth: Shadow of War, some 130 lines with its comments: a DLL that
+`first_mod.cpp` is a whole mod for Middle-earth: Shadow of War, some 160 lines with its comments: a DLL that
 
 - finds out which build of the game it is in (Steam or GOG, version 1.21);
 - waits until the game has loaded its database, and writes down how much it holds and what the player's movement
   records say;
 - waits until there is a player, and writes down where they are and how much health they have, once a second, ten times;
+- writes down the captains the Nemesis System knows, with their level and tribe;
 - sets the player's speed in the loaded database, but only if you ask it to.
 
 It writes to `first_mod.log`, beside the DLL. It hooks nothing, and changes no file of the game.
@@ -34,6 +35,8 @@ build: steam-1.21
 database: ... categories, ... records, ... of a known type
 player movement ...: speed ..., fall damage from ... to ...
 player at ..., ..., ..., health ... of ...
+captain ...: level ..., tribe ...
+captains: ... in ... pools
 done
 ```
 
@@ -53,6 +56,8 @@ made-up database at the addresses of the real one (`tests/test_example.py`). If 
   Each `Get` and `Set` is named as the game's developers named the setting.
 - `sow::db::Find<T>("Name")` gives one record, `sow::db::ForEach<T>` all of a type. The log can tell you the names: write
   each record's `RecordName()`.
+- What the game remembers and saves is in `include/sow/saved.hpp`: a captain's role, personality, scars, events and gear,
+  the state of the quests, what the player carries.
 - `sow::Cast<sow::NPC>(object)` tells what an object is before you read its members.
 - A Get, a Set and a read of a member are plain memory accesses from the mod's own thread. That does for a first look;
   a mod that changes the game as it runs should do so on the game's thread, from a function of the game it hooks.
