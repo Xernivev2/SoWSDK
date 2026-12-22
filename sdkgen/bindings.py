@@ -39,10 +39,10 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from .classdefs import ClassTable
+from .insns import Decoder
 from .vtables import BLOCK_CAP, _norm, mnemonic
 
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{1,63}$")
@@ -97,8 +97,7 @@ class BindingReader:
     def __init__(self, table: ClassTable):
         self.table = table
         self.pe = table.pe
-        self.md = Cs(CS_ARCH_X86, CS_MODE_64)
-        self.md.detail = True
+        self.md = Decoder()
         self._blocks: Dict[int, list] = {}
         self._cast_cache: Dict[int, Optional[str]] = {}
         self._trace_cache: Dict[tuple, dict] = {}

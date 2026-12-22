@@ -216,6 +216,11 @@ virtual function is a breaking change.
   AISpawnerAmbientGangMember (+0x200) and AISpawnerAmbientGangSimEvent (+0x1D8), the source's name
   (no release had the old one).
 
+- Item 0.4: a scan of one build takes 4 GB of memory and under 10 minutes; it took some 47 GB and
+  27 minutes. `sdkgen/insns.py` keeps the fields of an instruction the generator reads, not
+  capstone's whole record of it, and every one is held to capstone's by a test. The data is the same.
+  21 new mutants: 1,186 in all.
+
 ## 0.2.0 (2026-12-18)
 
 Milestone 1, signatures, is complete. The 56 named virtual functions carry the signatures their

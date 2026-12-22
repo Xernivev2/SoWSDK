@@ -79,7 +79,7 @@ of C's table: what (C, f) reads is f's own reads and those of the slot functions
 C's table, each register passed on where it still holds its entry value: the least fixpoint over
 every class and function in its table. A slot C's table does not have leaves the call a pointer's.
 
-MEASURED (2026-12-20, both builds alike, 2,001 functions of 433 tables, about 190 s and 6 GB each):
+MEASURED (2026-12-20, both builds alike, 2,001 functions of 433 tables, about 40 s and 0.4 GB each):
 of the 346 unnamed slots, 177 lists complete (147 of them `()`), 90 partial (11 with a gap), 79 with
 nothing proven, 182 positions in all, 3 proven only through a kept register (report F's counts on
 Steam over its 354, less the 8 item 1.6 names by their function: 4 `()`, 4 with nothing proven). On

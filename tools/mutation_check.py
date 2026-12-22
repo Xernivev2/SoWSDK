@@ -47,8 +47,8 @@ from sdkgen.builds import find_exe  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # tools/, for the mutants package
 from mutants import MUTANTS  # noqa: E402
 
-# seconds one mutant's tests may run: those reading both exes through test_steam_and_gog_agree run
-# about 26 minutes, then free some 40 GB of readings as the interpreter exits (measured 2026-12-19)
+# seconds one mutant's tests may run: those reading both exes through test_steam_and_gog_agree took
+# 26 minutes and some 40 GB before insns.py (2026-12-19), and run far under this since
 TIMEOUT = 3600
 
 

@@ -18,9 +18,9 @@ from __future__ import annotations
 
 from typing import Callable, Dict, Optional, Tuple
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
+from .insns import Decoder
 from .vtables import mnemonic
 
 M64 = (1 << 64) - 1
@@ -65,8 +65,7 @@ class Emu:
         self.pe = pe
         self.base = pe.image_base
         if md is None:
-            md = Cs(CS_ARCH_X86, CS_MODE_64)
-            md.detail = True
+            md = Decoder()
         self.md = md
         self.reg: Dict[str, int] = {full: 0 for full, size in REGS.values() if size == 8}
         self.mem: Dict[int, int] = {}

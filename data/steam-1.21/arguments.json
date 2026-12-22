@@ -90093,7 +90093,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "AINodeAttackFixedTarget:GetTargets"
@@ -90139,7 +90139,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "AINodeAttract:GetApproachers"
@@ -90216,7 +90216,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "AINodeAttract:GetUsers"
@@ -90589,7 +90589,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "AINodeSet:GetNodes"
@@ -90994,7 +90994,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "AISpawnerAmbientSet:GetAISpawned"
@@ -91245,7 +91245,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "AISpawnerAmbientSet:GetSpawnerList"
@@ -91515,7 +91515,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "AISpawnerVignetteSet:GatherAI"
@@ -92488,7 +92488,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "CCharacter:GetAIWithinDistance"
@@ -95853,7 +95853,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "DOGTagOverrideVolume:GetDOGs"
@@ -95881,7 +95881,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "DOGTagOverrideVolume:GetDOGsWithTag"
@@ -96688,7 +96688,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "Group:GetFilteredGroup"
@@ -96720,7 +96720,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "Group:GetFilteredObjectsWithTag"
@@ -96744,7 +96744,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "Group:GetGroup"
@@ -96772,7 +96772,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "Group:GetObjectsWithTag"
@@ -99079,7 +99079,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "NPC:GetFollowers"
@@ -105357,7 +105357,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "ScenarioOverrideVolume:GetSets"
@@ -105385,7 +105385,7 @@
     ],
     "ret_proof": null,
     "proofs": [
-     "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+     "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     ],
     "evidence": [
      "ScenarioOverrideVolume:GetSetsFromCategory"
@@ -117639,6 +117639,2629 @@
    }
   }
  },
+ "slot_accessors": [
+  {
+   "binding": "AINodeAbstract:IsAvailable",
+   "self_class": "AINodeAbstract",
+   "slot": 47,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x35b760",
+     "classes": [
+      "AINodeAnimate",
+      "AINodeAnimatedAttack",
+      "AINodeAttackFixedTarget",
+      "AINodeAttract",
+      "AINodeDetour",
+      "AINodeElevateTransientAlarm",
+      "AINodeFixedArcher",
+      "AINodeFlee",
+      "AINodeMenacePlace",
+      "AINodePatrol",
+      "AINodeRangedAttack",
+      "AINodeRetreat",
+      "AINodeRoad",
+      "AINodeSearch",
+      "AINodeSpawnCloset"
+     ]
+    },
+    {
+     "function": "0x35b784",
+     "classes": [
+      "AINodeBattle",
+      "AINodeGather",
+      "AINodeGoto"
+     ]
+    },
+    {
+     "function": "0x1ac9ac4",
+     "classes": [
+      "AINodeConfinement",
+      "AINodeRoute"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "AINodeAbstract:SetEnabled",
+   "self_class": "AINodeAbstract",
+   "slot": 36,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x35a484",
+     "classes": [
+      "AINodeAnimate",
+      "AINodeAnimatedAttack",
+      "AINodeAttackFixedTarget",
+      "AINodeBattle",
+      "AINodeConfinement",
+      "AINodeDetour",
+      "AINodeElevateTransientAlarm",
+      "AINodeFixedArcher",
+      "AINodeFlee",
+      "AINodeGather",
+      "AINodeGoto",
+      "AINodeMenacePlace",
+      "AINodePatrol",
+      "AINodeRangedAttack",
+      "AINodeRetreat",
+      "AINodeRoad",
+      "AINodeRoute",
+      "AINodeSearch",
+      "AINodeSpawnCloset"
+     ]
+    },
+    {
+     "function": "0x5d428c",
+     "classes": [
+      "AINodeAttract"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "AINodeAbstract:SetSelectionPriority",
+   "self_class": "AINodeAbstract",
+   "slot": 41,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "int32",
+   "implementations": [
+    {
+     "function": "0x7f6ae0",
+     "classes": [
+      "AINodeConfinement",
+      "AINodeRoute"
+     ]
+    },
+    {
+     "function": "0x1acd228",
+     "classes": [
+      "AINodeAnimate",
+      "AINodeAnimatedAttack",
+      "AINodeAttackFixedTarget",
+      "AINodeAttract",
+      "AINodeBattle",
+      "AINodeDetour",
+      "AINodeElevateTransientAlarm",
+      "AINodeFixedArcher",
+      "AINodeFlee",
+      "AINodeGather",
+      "AINodeGoto",
+      "AINodeMenacePlace",
+      "AINodePatrol",
+      "AINodeRangedAttack",
+      "AINodeRetreat",
+      "AINodeRoad",
+      "AINodeSearch",
+      "AINodeSpawnCloset"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "AINodeAbstract:SetSmartObject",
+   "self_class": "AINodeAbstract",
+   "slot": 37,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "void*",
+   "implementations": [
+    {
+     "function": "0x7f64f0",
+     "classes": [
+      "AINodeFixedArcher"
+     ]
+    },
+    {
+     "function": "0x1ad0e38",
+     "classes": [
+      "AINodeAnimate",
+      "AINodeAnimatedAttack",
+      "AINodeAttackFixedTarget",
+      "AINodeAttract",
+      "AINodeBattle",
+      "AINodeConfinement",
+      "AINodeDetour",
+      "AINodeElevateTransientAlarm",
+      "AINodeFlee",
+      "AINodeGather",
+      "AINodeGoto",
+      "AINodeMenacePlace",
+      "AINodePatrol",
+      "AINodeRangedAttack",
+      "AINodeRetreat",
+      "AINodeRoad",
+      "AINodeRoute",
+      "AINodeSearch",
+      "AINodeSpawnCloset"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "AINodeAbstract:SetSmartObjectPicker",
+   "self_class": "AINodeAbstract",
+   "slot": 38,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "void*",
+   "implementations": [
+    {
+     "function": "0x7f6500",
+     "classes": [
+      "AINodeFixedArcher"
+     ]
+    },
+    {
+     "function": "0x1ad0e64",
+     "classes": [
+      "AINodeAnimate",
+      "AINodeAnimatedAttack",
+      "AINodeAttackFixedTarget",
+      "AINodeAttract",
+      "AINodeBattle",
+      "AINodeConfinement",
+      "AINodeDetour",
+      "AINodeElevateTransientAlarm",
+      "AINodeFlee",
+      "AINodeGather",
+      "AINodeGoto",
+      "AINodeMenacePlace",
+      "AINodePatrol",
+      "AINodeRangedAttack",
+      "AINodeRetreat",
+      "AINodeRoad",
+      "AINodeRoute",
+      "AINodeSearch",
+      "AINodeSpawnCloset"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "AISpawnerAmbientBase:SetEnabled",
+   "self_class": "AISpawnerAmbientBase",
+   "slot": 47,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x1682b0",
+     "classes": [
+      "AISpawnerAmbientBase",
+      "AISpawnerAmbientBodyGuard",
+      "AISpawnerAmbientGangMember",
+      "AISpawnerAmbientGangSimEvent",
+      "AISpawnerAmbientHijack",
+      "AISpawnerAmbientLocation",
+      "AISpawnerAmbientNemesis",
+      "AISpawnerAmbientNormal",
+      "AISpawnerAmbientQuestJob",
+      "AISpawnerAmbientQuestJobNormal",
+      "AISpawnerAmbientQuestPreset",
+      "AISpawnerAmbientRow",
+      "AISpawnerAmbientSimEvent",
+      "AISpawnerAmbientSocial"
+     ]
+    },
+    {
+     "function": "0x1ac1860",
+     "classes": [
+      "DEBUG_SimpleSpawner"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:AllowInterrogationTarget",
+   "self_class": "CCharacter",
+   "slot": 101,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x7f5120",
+     "classes": [
+      "CPlayerObj"
+     ]
+    },
+    {
+     "function": "0x7f5fa0",
+     "classes": [
+      "NPC"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:ApplyCommandSet",
+   "self_class": "CCharacter",
+   "slot": 88,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "const char*",
+   "implementations": [
+    {
+     "function": "0x7f5fb0",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x19bb2cc",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:CinematicHUD",
+   "self_class": "CCharacter",
+   "slot": 91,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x7f5fc0",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x19bb350",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:ClearMount",
+   "self_class": "CCharacter",
+   "slot": 79,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "void*",
+   "implementations": [
+    {
+     "function": "0xf6338",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0xf6370",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:IsAI",
+   "self_class": "CCharacter",
+   "slot": 58,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x173160",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x659e70",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:ReleaseCommandSet",
+   "self_class": "CCharacter",
+   "slot": 89,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "const char*",
+   "implementations": [
+    {
+     "function": "0x7f60f0",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x19bef58",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:ResetCombatHint",
+   "self_class": "CCharacter",
+   "slot": 104,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "void*",
+   "implementations": [
+    {
+     "function": "0x7f6110",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x6c85660",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:SetCheckpointRespawnObject",
+   "self_class": "CCharacter",
+   "slot": 132,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "GameBase*",
+   "implementations": [
+    {
+     "function": "0x7f6130",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x19bf79c",
+     "classes": [
+      "CPlayerObj"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0x2d90"
+       ],
+       "kind": "i64"
+      }
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0x2d78"
+       ],
+       "kind": "i64"
+      },
+      {
+       "offsets": [
+        "0x2d80"
+       ],
+       "kind": "i64"
+      },
+      {
+       "offsets": [
+        "0x2d90"
+       ],
+       "kind": "i64"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:SetDepthOfFieldToDefaults",
+   "self_class": "CCharacter",
+   "slot": 66,
+   "kind": "set",
+   "register": "xmm1",
+   "c_type": "float",
+   "implementations": [
+    {
+     "function": "0x7f5290",
+     "classes": [
+      "CPlayerObj",
+      "NPC"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:SetMotionBlurToDefaults",
+   "self_class": "CCharacter",
+   "slot": 64,
+   "kind": "set",
+   "register": "xmm1",
+   "c_type": "float",
+   "implementations": [
+    {
+     "function": "0x7f6170",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x19bf9fc",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:SetSpawnAlarmArea",
+   "self_class": "CCharacter",
+   "slot": 107,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "void*",
+   "implementations": [
+    {
+     "function": "0x35dc38",
+     "classes": [
+      "NPC"
+     ],
+     "written": {
+      "offsets": [
+       "0x26f8"
+      ],
+      "kind": "i64"
+     },
+     "into": [
+      {
+       "offsets": [
+        "0x26f8"
+       ],
+       "kind": "i64"
+      }
+     ]
+    },
+    {
+     "function": "0x7f52c0",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:SetSpawnArea",
+   "self_class": "CCharacter",
+   "slot": 106,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "void*",
+   "implementations": [
+    {
+     "function": "0x35dc78",
+     "classes": [
+      "NPC"
+     ],
+     "written": {
+      "offsets": [
+       "0x26f0"
+      ],
+      "kind": "i64"
+     },
+     "into": [
+      {
+       "offsets": [
+        "0x26f0"
+       ],
+       "kind": "i64"
+      }
+     ]
+    },
+    {
+     "function": "0x7f52d0",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:ShowHUD",
+   "self_class": "CCharacter",
+   "slot": 90,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x7f6190",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x19bfffc",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:TeleportToObject",
+   "self_class": "CCharacter",
+   "slot": 109,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "GameBase*",
+   "implementations": [
+    {
+     "function": "0x658b5c",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x658c30",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:TutorialGameplayShow",
+   "self_class": "CCharacter",
+   "slot": 97,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "void*",
+   "implementations": [
+    {
+     "function": "0x7f61b0",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x19c09b4",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "CCharacter:TutorialPausingShow",
+   "self_class": "CCharacter",
+   "slot": 99,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "void*",
+   "implementations": [
+    {
+     "function": "0x7f61d0",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x19c09cc",
+     "classes": [
+      "CPlayerObj"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "GameBase:GetHidden",
+   "self_class": "GameBase",
+   "slot": 33,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x2fb5f0",
+     "classes": [
+      "AINavMeshDynamicNavMeshPiece",
+      "AINavMeshObstacle",
+      "AINodeAnimate",
+      "AINodeAnimatedAttack",
+      "AINodeAttackFixedTarget",
+      "AINodeAttract",
+      "AINodeBattle",
+      "AINodeConfinement",
+      "AINodeDetour",
+      "AINodeElevateTransientAlarm",
+      "AINodeFixedArcher",
+      "AINodeFlee",
+      "AINodeGather",
+      "AINodeGoto",
+      "AINodeMenacePlace",
+      "AINodePatrol",
+      "AINodeRangedAttack",
+      "AINodeRetreat",
+      "AINodeRoad",
+      "AINodeRoute",
+      "AINodeSearch",
+      "AINodeSet",
+      "AINodeSpawnCloset",
+      "AIRegion",
+      "AISpawnCloset",
+      "AISpawnVolume",
+      "AISpawnerAmbientBase",
+      "AISpawnerAmbientBodyGuard",
+      "AISpawnerAmbientGangMember",
+      "AISpawnerAmbientGangSimEvent",
+      "AISpawnerAmbientHijack",
+      "AISpawnerAmbientLocation",
+      "AISpawnerAmbientNemesis",
+      "AISpawnerAmbientNormal",
+      "AISpawnerAmbientQuestJob",
+      "AISpawnerAmbientQuestJobNormal",
+      "AISpawnerAmbientQuestPreset",
+      "AISpawnerAmbientRow",
+      "AISpawnerAmbientSet",
+      "AISpawnerAmbientSimEvent",
+      "AISpawnerAmbientSocial",
+      "AISpawnerVignetteSet",
+      "AIStimulusEmitterEvent",
+      "AIStimulusEmitterPersistent",
+      "AlarmAreaListener",
+      "AnimatedCameraAnchor",
+      "AreaListener",
+      "ArenaCameraDirector",
+      "AssetList",
+      "AtmosphereComponent",
+      "AtmosphereLinear",
+      "AtmosphereSpatialBlend",
+      "AtmosphereVolume",
+      "AvianMarker",
+      "AvianObject",
+      "AvianOrbitMarker",
+      "CAnimatedExtra",
+      "CBehaviorVisualization",
+      "CCharacterVisualization",
+      "CCinematicDefinition",
+      "CClientCinematicCamera",
+      "CClientCinematicCrowd",
+      "CClientCinematicDirLight",
+      "CClientCinematicDirector",
+      "CClientCinematicEffect",
+      "CClientCinematicEffectSeq",
+      "CClientCinematicLightBase",
+      "CClientCinematicModel",
+      "CClientCinematicMovementBase",
+      "CClientCinematicPointLight",
+      "CClientCinematicSound",
+      "CClientCinematicSpotLight",
+      "CClientCinematicVisibleBase",
+      "CClientCinematicWorldModel",
+      "CClientKeyframer",
+      "CComplexAnimVisualization",
+      "CGlyphItemModel",
+      "CGridVisualization",
+      "CParameterVisualization",
+      "CPlayerObj",
+      "CShaderTreeEditGeometry",
+      "CShaderTreeEditGlobalOptions",
+      "CWorldUICharacter",
+      "CWorldUICollectible",
+      "CWorldUIFactionMember",
+      "CWorldUIGarrison",
+      "CWorldUIMount",
+      "CWorldUIPlayer",
+      "CWorldUIProductDisplay",
+      "CWorldUIStash",
+      "CWorldUIVendor",
+      "Camera",
+      "CameraPoint",
+      "CharacterProp",
+      "CharacterRangedHitBox",
+      "CharacterSeverModel",
+      "CinemaPlayer",
+      "Cinematic",
+      "CinematicCamera",
+      "CinematicCrowd",
+      "CinematicDemoUI",
+      "CinematicDirLight",
+      "CinematicDirector",
+      "CinematicEditorBase",
+      "CinematicEffect",
+      "CinematicEffectSeq",
+      "CinematicFireStream",
+      "CinematicGroup",
+      "CinematicLightBase",
+      "CinematicMaterialController",
+      "CinematicMic",
+      "CinematicModel",
+      "CinematicObject",
+      "CinematicPointLight",
+      "CinematicSound",
+      "CinematicSpotLight",
+      "CinematicVertexAnim",
+      "CinematicVisibleBase",
+      "CinematicWorldModel",
+      "ClientCinematic",
+      "ClutterObject",
+      "ColorGradingComponent",
+      "CombatAura",
+      "CombatCompanionModelInstance",
+      "CombatExplosion",
+      "CombatListener",
+      "CombatProjectile",
+      "CombatProjectileEmitter",
+      "CombatTeleportPoint",
+      "CombatTrapPlacement",
+      "CombatTrapWorld",
+      "ConstraintBase",
+      "ConstraintHinge",
+      "ConstraintLimitedHinge",
+      "ConstraintPoint",
+      "ConstraintPrismatic",
+      "ConstraintRagdoll",
+      "ConstraintStiffSpring",
+      "ConstraintWheel",
+      "DEBUG_SimpleSpawner",
+      "DOGTagOverrideVolume",
+      "DebugScript",
+      "DecalLightDirectional",
+      "DisableAIDetectionVolume",
+      "DynamicObjectGroup",
+      "DynamicObjectGroupBrush",
+      "DynamicObjectGroupPlacement",
+      "DynamicObjectGroupState",
+      "DynamicOffMeshLink",
+      "EffectPreviewer",
+      "EventCounter",
+      "FactionEventListener",
+      "FactionSimEventGauntlet",
+      "FireProp",
+      "FireStreamEffectPreviewer",
+      "FireVolume",
+      "Fog",
+      "FogSettingsComponent",
+      "FrontEndWorldManager",
+      "GameBase",
+      "GameData",
+      "GameModeChangeTrigger",
+      "GameStartPoint",
+      "GrapplePerch",
+      "GrappleTarget",
+      "Group",
+      "HDRProperties",
+      "HDRSettingsComponent",
+      "HeightmapPlacement",
+      "HostEffectPreviewer",
+      "InventoryItem",
+      "InventoryItemUI",
+      "InventoryItemUISpawner",
+      "InventoryModel",
+      "InventoryModelProjectile",
+      "InventoryShield",
+      "KeyFramer",
+      "LightBase",
+      "LightController",
+      "LightCube",
+      "LightDirectional",
+      "LightDirectionalShadow",
+      "LightPoint",
+      "LightSpot",
+      "LightStaticOctree",
+      "LightStaticVolume",
+      "LookAtTrigger",
+      "MapCanvas",
+      "MapMarker",
+      "MapPath",
+      "MapRegion",
+      "MemoryReporter",
+      "MobController",
+      "MobPoint",
+      "MotionBlurProperties",
+      "Movie",
+      "NPC",
+      "NativeLifeMarker",
+      "NavMarker",
+      "NavMeshOptions",
+      "ObjectRemover",
+      "OutdoorLightComponent",
+      "OutdoorShadowComponent",
+      "ParticleSurface",
+      "PersistentWorldSections",
+      "PerspectivePuzzle",
+      "PerspectivePuzzleMgr",
+      "PhysicsCollisionSystem",
+      "PhysicsImpulseDirectional",
+      "PhysicsImpulseRadial",
+      "PhysicsTestCollect",
+      "PhysicsTestRay",
+      "PortraitLocation",
+      "ProjectedMeshDecal",
+      "Prop",
+      "Quest",
+      "QuestRelay",
+      "QuestTrigger",
+      "RainObject",
+      "RainSettingsComponent",
+      "RemoteScript",
+      "ResurrectionPoint",
+      "ResurrectionTower",
+      "ScaleAlpha",
+      "ScenarioOverrideVolume",
+      "ScreenEffectComponent",
+      "ScriptObject",
+      "ScriptRelay",
+      "ScriptTimer",
+      "SeeingStone",
+      "ShadowVolume",
+      "SkyCamera",
+      "SkyShadowComponent",
+      "SnowVolume",
+      "Sound",
+      "SpecialFX",
+      "SpecialFXSeq",
+      "SpecialFXStatic",
+      "SpiderHabitatMarker",
+      "SpiderNoSpawnMarker",
+      "SpiderObject",
+      "SpiderRegionMarker",
+      "SpiderSpawnMarker",
+      "StartupCommand",
+      "StreamingStamp",
+      "StreamingStampController",
+      "TeleportPoint",
+      "TravelPoint",
+      "TriggerSpatialBase",
+      "TriggerSpatialDims",
+      "TriggerSpatialShape",
+      "UIEffectPreviewer",
+      "UISceneCamera",
+      "VegetationDisplacer",
+      "VegetationLandscape",
+      "VegetationPlacement",
+      "VegetationPlacementOverridable",
+      "VegetationPlanter",
+      "VolumeController",
+      "WeatherAreaFXController",
+      "WeatherAtmosphereController",
+      "WeatherCameraFXController",
+      "WeatherFXController",
+      "WeatherLightBaseController",
+      "WeatherStaticFXController",
+      "WindDamper",
+      "WindSettingsComponent",
+      "WorldActiveTag",
+      "WorldActiveTagMgrScript",
+      "WorldCamera",
+      "WorldCameraController",
+      "WorldCameraFocusPoint",
+      "WorldCameraInfluencePoint",
+      "WorldFocusPuzzle",
+      "WorldMap",
+      "WorldMapNavMarker",
+      "WorldModel",
+      "WorldModelBase",
+      "WorldModelBlocker",
+      "WorldModelBlockerTemplate",
+      "WorldModelSkyShadow",
+      "WorldNote",
+      "WorldPerspectivePuzzle",
+      "WorldPuzzleDoor",
+      "WorldUICameraPoint",
+      "WorldUICursorVolume",
+      "WorldUIFactionHierarchy",
+      "WorldUIFort",
+      "WorldUIFortPiece",
+      "WorldUIInteractable",
+      "WorldUIInteractionPoint",
+      "WorldUIMapPointOfInterest",
+      "WorldUIMapZoneInfoNode",
+      "WorldUIMenuManager",
+      "WorldUIRegionPoint",
+      "WorldUIStore",
+      "WorldUIZoneMap"
+     ]
+    },
+    {
+     "function": "0x7e04d4",
+     "classes": [
+      "CombatProp"
+     ]
+    },
+    {
+     "function": "0x1a4bdf0",
+     "classes": [
+      "FactionMemberProp"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "GameBase:GetVisible",
+   "self_class": "GameBase",
+   "slot": 25,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x1a5ae8",
+     "classes": [
+      "CPlayerObj",
+      "NPC"
+     ],
+     "path": {
+      "offsets": [
+       "0x2c13"
+      ],
+      "kind": "i8",
+      "truth": true,
+      "conv": null
+     }
+    },
+    {
+     "function": "0x4df13c",
+     "classes": [
+      "AINavMeshDynamicNavMeshPiece",
+      "AINavMeshObstacle",
+      "AINodeAnimate",
+      "AINodeAnimatedAttack",
+      "AINodeAttackFixedTarget",
+      "AINodeAttract",
+      "AINodeBattle",
+      "AINodeConfinement",
+      "AINodeDetour",
+      "AINodeElevateTransientAlarm",
+      "AINodeFixedArcher",
+      "AINodeFlee",
+      "AINodeGather",
+      "AINodeGoto",
+      "AINodeMenacePlace",
+      "AINodePatrol",
+      "AINodeRangedAttack",
+      "AINodeRetreat",
+      "AINodeRoad",
+      "AINodeRoute",
+      "AINodeSearch",
+      "AINodeSet",
+      "AINodeSpawnCloset",
+      "AIRegion",
+      "AISpawnCloset",
+      "AISpawnVolume",
+      "AISpawnerAmbientBase",
+      "AISpawnerAmbientBodyGuard",
+      "AISpawnerAmbientGangMember",
+      "AISpawnerAmbientGangSimEvent",
+      "AISpawnerAmbientHijack",
+      "AISpawnerAmbientLocation",
+      "AISpawnerAmbientNemesis",
+      "AISpawnerAmbientNormal",
+      "AISpawnerAmbientQuestJob",
+      "AISpawnerAmbientQuestJobNormal",
+      "AISpawnerAmbientQuestPreset",
+      "AISpawnerAmbientRow",
+      "AISpawnerAmbientSet",
+      "AISpawnerAmbientSimEvent",
+      "AISpawnerAmbientSocial",
+      "AISpawnerVignetteSet",
+      "AIStimulusEmitterEvent",
+      "AIStimulusEmitterPersistent",
+      "AlarmAreaListener",
+      "AnimatedCameraAnchor",
+      "AreaListener",
+      "ArenaCameraDirector",
+      "AssetList",
+      "AtmosphereComponent",
+      "AtmosphereLinear",
+      "AtmosphereSpatialBlend",
+      "AtmosphereVolume",
+      "AvianMarker",
+      "AvianObject",
+      "AvianOrbitMarker",
+      "CAnimatedExtra",
+      "CBehaviorVisualization",
+      "CCharacterVisualization",
+      "CCinematicDefinition",
+      "CClientCinematicCamera",
+      "CClientCinematicCrowd",
+      "CClientCinematicDirLight",
+      "CClientCinematicDirector",
+      "CClientCinematicEffect",
+      "CClientCinematicEffectSeq",
+      "CClientCinematicLightBase",
+      "CClientCinematicModel",
+      "CClientCinematicMovementBase",
+      "CClientCinematicPointLight",
+      "CClientCinematicSound",
+      "CClientCinematicSpotLight",
+      "CClientCinematicVisibleBase",
+      "CClientCinematicWorldModel",
+      "CClientKeyframer",
+      "CComplexAnimVisualization",
+      "CGlyphItemModel",
+      "CGridVisualization",
+      "CParameterVisualization",
+      "CShaderTreeEditGeometry",
+      "CShaderTreeEditGlobalOptions",
+      "CWorldUICharacter",
+      "CWorldUICollectible",
+      "CWorldUIFactionMember",
+      "CWorldUIGarrison",
+      "CWorldUIMount",
+      "CWorldUIPlayer",
+      "CWorldUIProductDisplay",
+      "CWorldUIStash",
+      "CWorldUIVendor",
+      "Camera",
+      "CameraPoint",
+      "CharacterProp",
+      "CharacterRangedHitBox",
+      "CharacterSeverModel",
+      "CinemaPlayer",
+      "Cinematic",
+      "CinematicCamera",
+      "CinematicCrowd",
+      "CinematicDemoUI",
+      "CinematicDirLight",
+      "CinematicDirector",
+      "CinematicEditorBase",
+      "CinematicEffect",
+      "CinematicEffectSeq",
+      "CinematicFireStream",
+      "CinematicGroup",
+      "CinematicLightBase",
+      "CinematicMaterialController",
+      "CinematicMic",
+      "CinematicModel",
+      "CinematicObject",
+      "CinematicPointLight",
+      "CinematicSound",
+      "CinematicSpotLight",
+      "CinematicVertexAnim",
+      "CinematicVisibleBase",
+      "CinematicWorldModel",
+      "ClientCinematic",
+      "ClutterObject",
+      "ColorGradingComponent",
+      "CombatAura",
+      "CombatCompanionModelInstance",
+      "CombatExplosion",
+      "CombatListener",
+      "CombatProjectile",
+      "CombatProjectileEmitter",
+      "CombatProp",
+      "CombatTeleportPoint",
+      "CombatTrapPlacement",
+      "CombatTrapWorld",
+      "ConstraintBase",
+      "ConstraintHinge",
+      "ConstraintLimitedHinge",
+      "ConstraintPoint",
+      "ConstraintPrismatic",
+      "ConstraintRagdoll",
+      "ConstraintStiffSpring",
+      "ConstraintWheel",
+      "DEBUG_SimpleSpawner",
+      "DOGTagOverrideVolume",
+      "DebugScript",
+      "DecalLightDirectional",
+      "DisableAIDetectionVolume",
+      "DynamicObjectGroup",
+      "DynamicObjectGroupBrush",
+      "DynamicObjectGroupPlacement",
+      "DynamicObjectGroupState",
+      "DynamicOffMeshLink",
+      "EffectPreviewer",
+      "EventCounter",
+      "FactionEventListener",
+      "FactionSimEventGauntlet",
+      "FireProp",
+      "FireStreamEffectPreviewer",
+      "FireVolume",
+      "Fog",
+      "FogSettingsComponent",
+      "FrontEndWorldManager",
+      "GameBase",
+      "GameData",
+      "GameModeChangeTrigger",
+      "GameStartPoint",
+      "GrapplePerch",
+      "GrappleTarget",
+      "Group",
+      "HDRProperties",
+      "HDRSettingsComponent",
+      "HeightmapPlacement",
+      "HostEffectPreviewer",
+      "InventoryItem",
+      "InventoryItemUI",
+      "InventoryItemUISpawner",
+      "InventoryModel",
+      "InventoryModelProjectile",
+      "InventoryShield",
+      "KeyFramer",
+      "LightBase",
+      "LightController",
+      "LightCube",
+      "LightDirectional",
+      "LightDirectionalShadow",
+      "LightPoint",
+      "LightSpot",
+      "LightStaticOctree",
+      "LightStaticVolume",
+      "LookAtTrigger",
+      "MapCanvas",
+      "MapMarker",
+      "MapPath",
+      "MapRegion",
+      "MemoryReporter",
+      "MobController",
+      "MobPoint",
+      "MotionBlurProperties",
+      "Movie",
+      "NativeLifeMarker",
+      "NavMarker",
+      "NavMeshOptions",
+      "ObjectRemover",
+      "OutdoorLightComponent",
+      "OutdoorShadowComponent",
+      "ParticleSurface",
+      "PersistentWorldSections",
+      "PerspectivePuzzle",
+      "PerspectivePuzzleMgr",
+      "PhysicsCollisionSystem",
+      "PhysicsImpulseDirectional",
+      "PhysicsImpulseRadial",
+      "PhysicsTestCollect",
+      "PhysicsTestRay",
+      "PortraitLocation",
+      "ProjectedMeshDecal",
+      "Prop",
+      "Quest",
+      "QuestRelay",
+      "QuestTrigger",
+      "RainObject",
+      "RainSettingsComponent",
+      "RemoteScript",
+      "ResurrectionPoint",
+      "ResurrectionTower",
+      "ScaleAlpha",
+      "ScenarioOverrideVolume",
+      "ScreenEffectComponent",
+      "ScriptObject",
+      "ScriptRelay",
+      "ScriptTimer",
+      "SeeingStone",
+      "ShadowVolume",
+      "SkyCamera",
+      "SkyShadowComponent",
+      "SnowVolume",
+      "Sound",
+      "SpecialFX",
+      "SpecialFXSeq",
+      "SpecialFXStatic",
+      "SpiderHabitatMarker",
+      "SpiderNoSpawnMarker",
+      "SpiderObject",
+      "SpiderRegionMarker",
+      "SpiderSpawnMarker",
+      "StartupCommand",
+      "StreamingStamp",
+      "StreamingStampController",
+      "TeleportPoint",
+      "TravelPoint",
+      "TriggerSpatialBase",
+      "TriggerSpatialDims",
+      "TriggerSpatialShape",
+      "UIEffectPreviewer",
+      "UISceneCamera",
+      "VegetationDisplacer",
+      "VegetationLandscape",
+      "VegetationPlacement",
+      "VegetationPlacementOverridable",
+      "VegetationPlanter",
+      "VolumeController",
+      "WeatherAreaFXController",
+      "WeatherAtmosphereController",
+      "WeatherCameraFXController",
+      "WeatherFXController",
+      "WeatherLightBaseController",
+      "WeatherStaticFXController",
+      "WindDamper",
+      "WindSettingsComponent",
+      "WorldActiveTag",
+      "WorldActiveTagMgrScript",
+      "WorldCamera",
+      "WorldCameraController",
+      "WorldCameraFocusPoint",
+      "WorldCameraInfluencePoint",
+      "WorldFocusPuzzle",
+      "WorldMap",
+      "WorldMapNavMarker",
+      "WorldModel",
+      "WorldModelBase",
+      "WorldModelBlocker",
+      "WorldModelBlockerTemplate",
+      "WorldModelSkyShadow",
+      "WorldNote",
+      "WorldPerspectivePuzzle",
+      "WorldPuzzleDoor",
+      "WorldUICameraPoint",
+      "WorldUICursorVolume",
+      "WorldUIFactionHierarchy",
+      "WorldUIFort",
+      "WorldUIFortPiece",
+      "WorldUIInteractable",
+      "WorldUIInteractionPoint",
+      "WorldUIMapPointOfInterest",
+      "WorldUIMapZoneInfoNode",
+      "WorldUIMenuManager",
+      "WorldUIRegionPoint",
+      "WorldUIStore",
+      "WorldUIZoneMap"
+     ],
+     "path": {
+      "offsets": [
+       "0xe9"
+      ],
+      "kind": "i8",
+      "truth": true,
+      "conv": null
+     }
+    },
+    {
+     "function": "0x1154b8c",
+     "classes": [
+      "FactionMemberProp"
+     ],
+     "path": {
+      "offsets": [
+       "0x428"
+      ],
+      "kind": "i8",
+      "truth": true,
+      "conv": null
+     }
+    }
+   ]
+  },
+  {
+   "binding": "GameBase:SetHidden",
+   "self_class": "GameBase",
+   "slot": 32,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0xf10c4",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x10c604",
+     "classes": [
+      "AINodeAnimate",
+      "AINodeAnimatedAttack",
+      "AINodeAttackFixedTarget",
+      "AINodeAttract",
+      "AINodeBattle",
+      "AINodeConfinement",
+      "AINodeDetour",
+      "AINodeElevateTransientAlarm",
+      "AINodeFixedArcher",
+      "AINodeFlee",
+      "AINodeGather",
+      "AINodeGoto",
+      "AINodeMenacePlace",
+      "AINodePatrol",
+      "AINodeRangedAttack",
+      "AINodeRetreat",
+      "AINodeRoad",
+      "AINodeRoute",
+      "AINodeSearch",
+      "AINodeSet",
+      "AINodeSpawnCloset",
+      "AIRegion",
+      "AISpawnCloset",
+      "AISpawnVolume",
+      "AISpawnerAmbientBase",
+      "AISpawnerAmbientBodyGuard",
+      "AISpawnerAmbientGangMember",
+      "AISpawnerAmbientGangSimEvent",
+      "AISpawnerAmbientHijack",
+      "AISpawnerAmbientLocation",
+      "AISpawnerAmbientNemesis",
+      "AISpawnerAmbientNormal",
+      "AISpawnerAmbientQuestJob",
+      "AISpawnerAmbientQuestJobNormal",
+      "AISpawnerAmbientQuestPreset",
+      "AISpawnerAmbientRow",
+      "AISpawnerAmbientSet",
+      "AISpawnerAmbientSimEvent",
+      "AISpawnerAmbientSocial",
+      "AISpawnerVignetteSet",
+      "AIStimulusEmitterEvent",
+      "AIStimulusEmitterPersistent",
+      "AlarmAreaListener",
+      "AnimatedCameraAnchor",
+      "AreaListener",
+      "ArenaCameraDirector",
+      "AssetList",
+      "AtmosphereComponent",
+      "AtmosphereLinear",
+      "AtmosphereSpatialBlend",
+      "AtmosphereVolume",
+      "AvianMarker",
+      "AvianObject",
+      "AvianOrbitMarker",
+      "CAnimatedExtra",
+      "CBehaviorVisualization",
+      "CCharacterVisualization",
+      "CCinematicDefinition",
+      "CClientCinematicCamera",
+      "CClientCinematicCrowd",
+      "CClientCinematicDirLight",
+      "CClientCinematicDirector",
+      "CClientCinematicEffect",
+      "CClientCinematicEffectSeq",
+      "CClientCinematicLightBase",
+      "CClientCinematicModel",
+      "CClientCinematicMovementBase",
+      "CClientCinematicPointLight",
+      "CClientCinematicSound",
+      "CClientCinematicSpotLight",
+      "CClientCinematicVisibleBase",
+      "CClientCinematicWorldModel",
+      "CClientKeyframer",
+      "CComplexAnimVisualization",
+      "CGlyphItemModel",
+      "CGridVisualization",
+      "CParameterVisualization",
+      "CShaderTreeEditGeometry",
+      "CShaderTreeEditGlobalOptions",
+      "CWorldUICharacter",
+      "CWorldUICollectible",
+      "CWorldUIFactionMember",
+      "CWorldUIGarrison",
+      "CWorldUIMount",
+      "CWorldUIPlayer",
+      "CWorldUIProductDisplay",
+      "CWorldUIStash",
+      "CWorldUIVendor",
+      "Camera",
+      "CameraPoint",
+      "CharacterRangedHitBox",
+      "CharacterSeverModel",
+      "CinemaPlayer",
+      "Cinematic",
+      "CinematicCamera",
+      "CinematicCrowd",
+      "CinematicDemoUI",
+      "CinematicDirLight",
+      "CinematicDirector",
+      "CinematicEditorBase",
+      "CinematicEffect",
+      "CinematicEffectSeq",
+      "CinematicFireStream",
+      "CinematicGroup",
+      "CinematicLightBase",
+      "CinematicMaterialController",
+      "CinematicMic",
+      "CinematicModel",
+      "CinematicObject",
+      "CinematicPointLight",
+      "CinematicSound",
+      "CinematicSpotLight",
+      "CinematicVertexAnim",
+      "CinematicVisibleBase",
+      "CinematicWorldModel",
+      "ClientCinematic",
+      "ClutterObject",
+      "ColorGradingComponent",
+      "CombatAura",
+      "CombatCompanionModelInstance",
+      "CombatExplosion",
+      "CombatListener",
+      "CombatProjectile",
+      "CombatProjectileEmitter",
+      "CombatTeleportPoint",
+      "CombatTrapPlacement",
+      "CombatTrapWorld",
+      "ConstraintBase",
+      "ConstraintHinge",
+      "ConstraintLimitedHinge",
+      "ConstraintPoint",
+      "ConstraintPrismatic",
+      "ConstraintRagdoll",
+      "ConstraintStiffSpring",
+      "ConstraintWheel",
+      "DEBUG_SimpleSpawner",
+      "DOGTagOverrideVolume",
+      "DebugScript",
+      "DisableAIDetectionVolume",
+      "DynamicObjectGroup",
+      "DynamicObjectGroupBrush",
+      "DynamicObjectGroupPlacement",
+      "DynamicObjectGroupState",
+      "DynamicOffMeshLink",
+      "EffectPreviewer",
+      "EventCounter",
+      "FactionEventListener",
+      "FactionSimEventGauntlet",
+      "FireStreamEffectPreviewer",
+      "FireVolume",
+      "Fog",
+      "FogSettingsComponent",
+      "FrontEndWorldManager",
+      "GameBase",
+      "GameData",
+      "GameModeChangeTrigger",
+      "GameStartPoint",
+      "GrapplePerch",
+      "GrappleTarget",
+      "Group",
+      "HDRProperties",
+      "HDRSettingsComponent",
+      "HeightmapPlacement",
+      "HostEffectPreviewer",
+      "InventoryItem",
+      "InventoryItemUISpawner",
+      "InventoryModel",
+      "InventoryModelProjectile",
+      "InventoryShield",
+      "KeyFramer",
+      "LightController",
+      "LookAtTrigger",
+      "MapMarker",
+      "MapPath",
+      "MapRegion",
+      "MemoryReporter",
+      "MobController",
+      "MobPoint",
+      "MotionBlurProperties",
+      "Movie",
+      "NativeLifeMarker",
+      "NavMarker",
+      "NavMeshOptions",
+      "ObjectRemover",
+      "OutdoorLightComponent",
+      "OutdoorShadowComponent",
+      "PersistentWorldSections",
+      "PerspectivePuzzle",
+      "PerspectivePuzzleMgr",
+      "PhysicsCollisionSystem",
+      "PhysicsImpulseDirectional",
+      "PhysicsImpulseRadial",
+      "PhysicsTestCollect",
+      "PhysicsTestRay",
+      "PortraitLocation",
+      "ProjectedMeshDecal",
+      "Quest",
+      "QuestRelay",
+      "QuestTrigger",
+      "RainObject",
+      "RainSettingsComponent",
+      "RemoteScript",
+      "ResurrectionPoint",
+      "ResurrectionTower",
+      "ScaleAlpha",
+      "ScenarioOverrideVolume",
+      "ScreenEffectComponent",
+      "ScriptObject",
+      "ScriptRelay",
+      "ScriptTimer",
+      "SeeingStone",
+      "ShadowVolume",
+      "SkyCamera",
+      "SkyShadowComponent",
+      "SnowVolume",
+      "Sound",
+      "SpecialFXStatic",
+      "SpiderHabitatMarker",
+      "SpiderNoSpawnMarker",
+      "SpiderObject",
+      "SpiderRegionMarker",
+      "SpiderSpawnMarker",
+      "StartupCommand",
+      "StreamingStamp",
+      "StreamingStampController",
+      "TeleportPoint",
+      "TravelPoint",
+      "TriggerSpatialBase",
+      "TriggerSpatialDims",
+      "TriggerSpatialShape",
+      "UIEffectPreviewer",
+      "UISceneCamera",
+      "VegetationDisplacer",
+      "VegetationLandscape",
+      "VegetationPlacement",
+      "VegetationPlacementOverridable",
+      "VegetationPlanter",
+      "VolumeController",
+      "WeatherAreaFXController",
+      "WeatherAtmosphereController",
+      "WeatherCameraFXController",
+      "WeatherFXController",
+      "WeatherLightBaseController",
+      "WeatherStaticFXController",
+      "WindDamper",
+      "WindSettingsComponent",
+      "WorldActiveTag",
+      "WorldActiveTagMgrScript",
+      "WorldCamera",
+      "WorldCameraController",
+      "WorldCameraFocusPoint",
+      "WorldCameraInfluencePoint",
+      "WorldFocusPuzzle",
+      "WorldMap",
+      "WorldMapNavMarker",
+      "WorldModelSkyShadow",
+      "WorldNote",
+      "WorldPerspectivePuzzle",
+      "WorldUICameraPoint",
+      "WorldUICursorVolume",
+      "WorldUIFactionHierarchy",
+      "WorldUIFort",
+      "WorldUIFortPiece",
+      "WorldUIInteractable",
+      "WorldUIInteractionPoint",
+      "WorldUIMapPointOfInterest",
+      "WorldUIMapZoneInfoNode",
+      "WorldUIMenuManager",
+      "WorldUIRegionPoint",
+      "WorldUIStore",
+      "WorldUIZoneMap"
+     ]
+    },
+    {
+     "function": "0x31ec00",
+     "classes": [
+      "MapCanvas"
+     ]
+    },
+    {
+     "function": "0x56ddec",
+     "classes": [
+      "CombatProp"
+     ]
+    },
+    {
+     "function": "0x5b2274",
+     "classes": [
+      "AINavMeshObstacle"
+     ]
+    },
+    {
+     "function": "0x754798",
+     "classes": [
+      "AINavMeshDynamicNavMeshPiece"
+     ]
+    },
+    {
+     "function": "0x7afe34",
+     "classes": [
+      "FireProp",
+      "ParticleSurface",
+      "WorldModel",
+      "WorldModelBase",
+      "WorldModelBlocker",
+      "WorldModelBlockerTemplate"
+     ]
+    },
+    {
+     "function": "0x7e01b8",
+     "classes": [
+      "CharacterProp",
+      "Prop"
+     ]
+    },
+    {
+     "function": "0x7f5e70",
+     "classes": [
+      "LightStaticOctree"
+     ]
+    },
+    {
+     "function": "0x19bf91c",
+     "classes": [
+      "CPlayerObj"
+     ]
+    },
+    {
+     "function": "0x1a0864c",
+     "classes": [
+      "InventoryItemUI"
+     ]
+    },
+    {
+     "function": "0x1a4d384",
+     "classes": [
+      "FactionMemberProp"
+     ],
+     "written": {
+      "offsets": [
+       "0x428"
+      ],
+      "kind": "i8"
+     },
+     "into": [
+      {
+       "offsets": [
+        "0x428"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1a64c5c",
+     "classes": [
+      "DecalLightDirectional",
+      "LightBase",
+      "LightCube",
+      "LightDirectional",
+      "LightDirectionalShadow",
+      "LightPoint",
+      "LightSpot",
+      "LightStaticVolume"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0x121"
+       ],
+       "kind": "i8"
+      }
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0x121"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1b1fae4",
+     "classes": [
+      "SpecialFX"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0x170"
+       ],
+       "kind": "i8"
+      }
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0x170"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1b20424",
+     "classes": [
+      "SpecialFXSeq"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0x279"
+       ],
+       "kind": "i8"
+      }
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0x279"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x6b247a0",
+     "classes": [
+      "WorldPuzzleDoor"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0x189"
+       ],
+       "kind": "i8"
+      }
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0x189"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "GameBase:SetVisible",
+   "self_class": "GameBase",
+   "slot": 24,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x10af28",
+     "classes": [
+      "NPC"
+     ]
+    },
+    {
+     "function": "0x10c5d0",
+     "classes": [
+      "AINavMeshDynamicNavMeshPiece",
+      "AINavMeshObstacle",
+      "AINodeAnimate",
+      "AINodeAnimatedAttack",
+      "AINodeAttackFixedTarget",
+      "AINodeAttract",
+      "AINodeBattle",
+      "AINodeConfinement",
+      "AINodeDetour",
+      "AINodeElevateTransientAlarm",
+      "AINodeFixedArcher",
+      "AINodeFlee",
+      "AINodeGather",
+      "AINodeGoto",
+      "AINodeMenacePlace",
+      "AINodePatrol",
+      "AINodeRangedAttack",
+      "AINodeRetreat",
+      "AINodeRoad",
+      "AINodeRoute",
+      "AINodeSearch",
+      "AINodeSet",
+      "AINodeSpawnCloset",
+      "AIRegion",
+      "AISpawnCloset",
+      "AISpawnVolume",
+      "AISpawnerAmbientBase",
+      "AISpawnerAmbientBodyGuard",
+      "AISpawnerAmbientGangMember",
+      "AISpawnerAmbientGangSimEvent",
+      "AISpawnerAmbientHijack",
+      "AISpawnerAmbientLocation",
+      "AISpawnerAmbientNemesis",
+      "AISpawnerAmbientNormal",
+      "AISpawnerAmbientQuestJob",
+      "AISpawnerAmbientQuestJobNormal",
+      "AISpawnerAmbientQuestPreset",
+      "AISpawnerAmbientRow",
+      "AISpawnerAmbientSet",
+      "AISpawnerAmbientSimEvent",
+      "AISpawnerAmbientSocial",
+      "AISpawnerVignetteSet",
+      "AIStimulusEmitterEvent",
+      "AIStimulusEmitterPersistent",
+      "AlarmAreaListener",
+      "AnimatedCameraAnchor",
+      "AreaListener",
+      "ArenaCameraDirector",
+      "AssetList",
+      "AtmosphereComponent",
+      "AtmosphereLinear",
+      "AtmosphereSpatialBlend",
+      "AtmosphereVolume",
+      "AvianMarker",
+      "AvianObject",
+      "AvianOrbitMarker",
+      "CAnimatedExtra",
+      "CBehaviorVisualization",
+      "CCharacterVisualization",
+      "CCinematicDefinition",
+      "CClientKeyframer",
+      "CComplexAnimVisualization",
+      "CGridVisualization",
+      "CParameterVisualization",
+      "CShaderTreeEditGeometry",
+      "CShaderTreeEditGlobalOptions",
+      "CWorldUICollectible",
+      "Camera",
+      "CameraPoint",
+      "CharacterRangedHitBox",
+      "CharacterSeverModel",
+      "CinemaPlayer",
+      "Cinematic",
+      "CinematicCamera",
+      "CinematicCrowd",
+      "CinematicDemoUI",
+      "CinematicDirLight",
+      "CinematicDirector",
+      "CinematicEditorBase",
+      "CinematicEffect",
+      "CinematicEffectSeq",
+      "CinematicGroup",
+      "CinematicLightBase",
+      "CinematicMic",
+      "CinematicModel",
+      "CinematicObject",
+      "CinematicPointLight",
+      "CinematicSound",
+      "CinematicSpotLight",
+      "CinematicVertexAnim",
+      "CinematicVisibleBase",
+      "CinematicWorldModel",
+      "ClientCinematic",
+      "ClutterObject",
+      "ColorGradingComponent",
+      "CombatAura",
+      "CombatExplosion",
+      "CombatListener",
+      "CombatProjectile",
+      "CombatProjectileEmitter",
+      "CombatProp",
+      "CombatTeleportPoint",
+      "CombatTrapPlacement",
+      "CombatTrapWorld",
+      "ConstraintBase",
+      "ConstraintHinge",
+      "ConstraintLimitedHinge",
+      "ConstraintPoint",
+      "ConstraintPrismatic",
+      "ConstraintRagdoll",
+      "ConstraintStiffSpring",
+      "ConstraintWheel",
+      "DEBUG_SimpleSpawner",
+      "DOGTagOverrideVolume",
+      "DebugScript",
+      "DisableAIDetectionVolume",
+      "DynamicObjectGroup",
+      "DynamicObjectGroupBrush",
+      "DynamicObjectGroupPlacement",
+      "DynamicObjectGroupState",
+      "DynamicOffMeshLink",
+      "EffectPreviewer",
+      "EventCounter",
+      "FactionEventListener",
+      "FactionSimEventGauntlet",
+      "FireProp",
+      "FireStreamEffectPreviewer",
+      "FireVolume",
+      "Fog",
+      "FogSettingsComponent",
+      "FrontEndWorldManager",
+      "GameBase",
+      "GameData",
+      "GameModeChangeTrigger",
+      "GameStartPoint",
+      "GrapplePerch",
+      "GrappleTarget",
+      "Group",
+      "HDRProperties",
+      "HDRSettingsComponent",
+      "HeightmapPlacement",
+      "HostEffectPreviewer",
+      "InventoryItem",
+      "InventoryItemUISpawner",
+      "InventoryModel",
+      "InventoryModelProjectile",
+      "InventoryShield",
+      "KeyFramer",
+      "LightController",
+      "LookAtTrigger",
+      "MapMarker",
+      "MapPath",
+      "MapRegion",
+      "MemoryReporter",
+      "MobController",
+      "MobPoint",
+      "MotionBlurProperties",
+      "Movie",
+      "NativeLifeMarker",
+      "NavMarker",
+      "NavMeshOptions",
+      "ObjectRemover",
+      "OutdoorLightComponent",
+      "OutdoorShadowComponent",
+      "ParticleSurface",
+      "PersistentWorldSections",
+      "PerspectivePuzzle",
+      "PerspectivePuzzleMgr",
+      "PhysicsCollisionSystem",
+      "PhysicsImpulseDirectional",
+      "PhysicsImpulseRadial",
+      "PhysicsTestCollect",
+      "PhysicsTestRay",
+      "PortraitLocation",
+      "ProjectedMeshDecal",
+      "Quest",
+      "QuestRelay",
+      "QuestTrigger",
+      "RainObject",
+      "RainSettingsComponent",
+      "RemoteScript",
+      "ResurrectionPoint",
+      "ResurrectionTower",
+      "ScaleAlpha",
+      "ScenarioOverrideVolume",
+      "ScreenEffectComponent",
+      "ScriptObject",
+      "ScriptRelay",
+      "ScriptTimer",
+      "SeeingStone",
+      "ShadowVolume",
+      "SkyCamera",
+      "SkyShadowComponent",
+      "SnowVolume",
+      "Sound",
+      "SpecialFXStatic",
+      "SpiderHabitatMarker",
+      "SpiderNoSpawnMarker",
+      "SpiderObject",
+      "SpiderRegionMarker",
+      "SpiderSpawnMarker",
+      "StartupCommand",
+      "StreamingStamp",
+      "StreamingStampController",
+      "TeleportPoint",
+      "TravelPoint",
+      "TriggerSpatialBase",
+      "TriggerSpatialDims",
+      "TriggerSpatialShape",
+      "UIEffectPreviewer",
+      "UISceneCamera",
+      "VegetationDisplacer",
+      "VegetationLandscape",
+      "VegetationPlacement",
+      "VegetationPlacementOverridable",
+      "VegetationPlanter",
+      "VolumeController",
+      "WeatherAreaFXController",
+      "WeatherAtmosphereController",
+      "WeatherCameraFXController",
+      "WeatherFXController",
+      "WeatherLightBaseController",
+      "WeatherStaticFXController",
+      "WindDamper",
+      "WindSettingsComponent",
+      "WorldActiveTag",
+      "WorldActiveTagMgrScript",
+      "WorldCamera",
+      "WorldCameraController",
+      "WorldCameraFocusPoint",
+      "WorldCameraInfluencePoint",
+      "WorldFocusPuzzle",
+      "WorldMap",
+      "WorldMapNavMarker",
+      "WorldModel",
+      "WorldModelBase",
+      "WorldModelBlocker",
+      "WorldModelBlockerTemplate",
+      "WorldModelSkyShadow",
+      "WorldNote",
+      "WorldPerspectivePuzzle",
+      "WorldPuzzleDoor",
+      "WorldUICameraPoint",
+      "WorldUICursorVolume",
+      "WorldUIFactionHierarchy",
+      "WorldUIFort",
+      "WorldUIFortPiece",
+      "WorldUIInteractable",
+      "WorldUIInteractionPoint",
+      "WorldUIMapPointOfInterest",
+      "WorldUIMapZoneInfoNode",
+      "WorldUIMenuManager",
+      "WorldUIRegionPoint",
+      "WorldUIStore",
+      "WorldUIZoneMap"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      }
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x31e9ac",
+     "classes": [
+      "CharacterProp",
+      "Prop"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      }
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x31ebf4",
+     "classes": [
+      "MapCanvas"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0x341"
+       ],
+       "kind": "i8"
+      }
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0x341"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x58f394",
+     "classes": [
+      "CombatCompanionModelInstance"
+     ]
+    },
+    {
+     "function": "0x629200",
+     "classes": [
+      "CWorldUICharacter",
+      "CWorldUIFactionMember",
+      "CWorldUIMount",
+      "CWorldUIPlayer",
+      "CWorldUIVendor"
+     ]
+    },
+    {
+     "function": "0x7f5e80",
+     "classes": [
+      "LightStaticOctree"
+     ]
+    },
+    {
+     "function": "0x187792c",
+     "classes": [
+      "CClientCinematicCamera",
+      "CClientCinematicCrowd",
+      "CClientCinematicDirector",
+      "CClientCinematicEffectSeq",
+      "CClientCinematicMovementBase",
+      "CClientCinematicSound",
+      "CClientCinematicVisibleBase",
+      "CClientCinematicWorldModel",
+      "CinematicFireStream",
+      "CinematicMaterialController"
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      },
+      {
+       "offsets": [
+        "0x128"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x187ddc8",
+     "classes": [
+      "CWorldUIStash"
+     ]
+    },
+    {
+     "function": "0x187e8d8",
+     "classes": [
+      "CWorldUIGarrison"
+     ]
+    },
+    {
+     "function": "0x1886928",
+     "classes": [
+      "CWorldUIProductDisplay"
+     ]
+    },
+    {
+     "function": "0x19bffac",
+     "classes": [
+      "CPlayerObj"
+     ]
+    },
+    {
+     "function": "0x1a087dc",
+     "classes": [
+      "InventoryItemUI"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0x9ac"
+       ],
+       "kind": "i8"
+      }
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0x9ac"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1a4d3c0",
+     "classes": [
+      "FactionMemberProp"
+     ],
+     "stored": [
+      {
+       "offsets": [
+        "0x428"
+       ],
+       "kind": "i8"
+      }
+     ],
+     "written": {
+      "offsets": [
+       "0x428"
+      ],
+      "kind": "i8"
+     },
+     "into": [
+      {
+       "offsets": [
+        "0x428"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1a64ca4",
+     "classes": [
+      "DecalLightDirectional",
+      "LightBase",
+      "LightCube",
+      "LightDirectional",
+      "LightDirectionalShadow",
+      "LightPoint",
+      "LightSpot",
+      "LightStaticVolume"
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      },
+      {
+       "offsets": [
+        "0x121"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1b1fb14",
+     "classes": [
+      "SpecialFX"
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      },
+      {
+       "offsets": [
+        "0x170"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1b20448",
+     "classes": [
+      "SpecialFXSeq"
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      },
+      {
+       "offsets": [
+        "0x279"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1d684b0",
+     "classes": [
+      "CClientCinematicModel"
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      },
+      {
+       "offsets": [
+        "0x128"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1d6bcb8",
+     "classes": [
+      "CClientCinematicDirLight",
+      "CClientCinematicLightBase",
+      "CClientCinematicPointLight",
+      "CClientCinematicSpotLight"
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      },
+      {
+       "offsets": [
+        "0x128"
+       ],
+       "kind": "i8"
+      }
+     ]
+    },
+    {
+     "function": "0x1d6e768",
+     "classes": [
+      "CGlyphItemModel"
+     ]
+    },
+    {
+     "function": "0x727dc80",
+     "classes": [
+      "CClientCinematicEffect"
+     ],
+     "into": [
+      {
+       "offsets": [
+        "0xe9"
+       ],
+       "kind": "i8"
+      },
+      {
+       "offsets": [
+        "0x128"
+       ],
+       "kind": "i8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "PhysicsTestCollect:GetEnabled",
+   "self_class": "PhysicsTestCollect",
+   "slot": 36,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x1a52e3c",
+     "classes": [
+      "PhysicsTestCollect"
+     ],
+     "path": {
+      "offsets": [
+       "0x128"
+      ],
+      "kind": "i8",
+      "truth": true,
+      "conv": null
+     }
+    }
+   ]
+  },
+  {
+   "binding": "PhysicsTestCollect:SetEnabled",
+   "self_class": "PhysicsTestCollect",
+   "slot": 35,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x1a5320c",
+     "classes": [
+      "PhysicsTestCollect"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "PhysicsTestRay:GetEnabled",
+   "self_class": "PhysicsTestRay",
+   "slot": 36,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x1a534d4",
+     "classes": [
+      "PhysicsTestRay"
+     ],
+     "path": {
+      "offsets": [
+       "0x1a8"
+      ],
+      "kind": "i8",
+      "truth": true,
+      "conv": null
+     }
+    }
+   ]
+  },
+  {
+   "binding": "PhysicsTestRay:GetTriggeringCharacter",
+   "self_class": "PhysicsTestRay",
+   "slot": 40,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "BaseClass*",
+   "implementations": [
+    {
+     "function": "0x1a53970",
+     "classes": [
+      "PhysicsTestRay"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "PhysicsTestRay:GetTriggeringObject",
+   "self_class": "PhysicsTestRay",
+   "slot": 39,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "BaseClass*",
+   "implementations": [
+    {
+     "function": "0x1a5397c",
+     "classes": [
+      "PhysicsTestRay"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "PhysicsTestRay:SetEnabled",
+   "self_class": "PhysicsTestRay",
+   "slot": 35,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x1a53fa4",
+     "classes": [
+      "PhysicsTestRay"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "TriggerSpatialBase:DebugEnter",
+   "self_class": "TriggerSpatialBase",
+   "slot": 39,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "GameBase*",
+   "implementations": [
+    {
+     "function": "0x7f5d50",
+     "classes": [
+      "TriggerSpatialBase",
+      "TriggerSpatialDims",
+      "TriggerSpatialShape"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "TriggerSpatialBase:DebugExit",
+   "self_class": "TriggerSpatialBase",
+   "slot": 40,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "GameBase*",
+   "implementations": [
+    {
+     "function": "0x7f5d60",
+     "classes": [
+      "TriggerSpatialBase",
+      "TriggerSpatialDims",
+      "TriggerSpatialShape"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "TriggerSpatialBase:GetEnabled",
+   "self_class": "TriggerSpatialBase",
+   "slot": 38,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x3daf9c",
+     "classes": [
+      "TriggerSpatialBase",
+      "TriggerSpatialDims",
+      "TriggerSpatialShape"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "TriggerSpatialBase:GetTriggeringCharacter",
+   "self_class": "TriggerSpatialBase",
+   "slot": 36,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "BaseClass*",
+   "implementations": [
+    {
+     "function": "0x1a52cc4",
+     "classes": [
+      "TriggerSpatialBase",
+      "TriggerSpatialDims",
+      "TriggerSpatialShape"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "TriggerSpatialBase:GetTriggeringObject",
+   "self_class": "TriggerSpatialBase",
+   "slot": 35,
+   "kind": "get",
+   "register": "rax",
+   "c_type": "BaseClass*",
+   "implementations": [
+    {
+     "function": "0x1a52cd0",
+     "classes": [
+      "TriggerSpatialBase",
+      "TriggerSpatialDims",
+      "TriggerSpatialShape"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "TriggerSpatialBase:SetEnabled",
+   "self_class": "TriggerSpatialBase",
+   "slot": 37,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "bool",
+   "implementations": [
+    {
+     "function": "0x3d9cc8",
+     "classes": [
+      "TriggerSpatialBase",
+      "TriggerSpatialDims"
+     ]
+    },
+    {
+     "function": "0x48ab0c0",
+     "classes": [
+      "TriggerSpatialShape"
+     ]
+    }
+   ]
+  },
+  {
+   "binding": "WorldModel:DetachObject",
+   "self_class": "WorldModel",
+   "slot": 36,
+   "kind": "set",
+   "register": "rdx",
+   "c_type": "GameBase*",
+   "implementations": [
+    {
+     "function": "0x1a2aed4",
+     "classes": [
+      "WorldModel"
+     ]
+    }
+   ]
+  }
+ ],
  "bindings": [
   {
    "class": "AINavMeshObstacle",
@@ -270116,2629 +272739,6 @@
    "premise": [],
    "lost": [],
    "handed": []
-  }
- ],
- "slot_accessors": [
-  {
-   "binding": "AINodeAbstract:IsAvailable",
-   "self_class": "AINodeAbstract",
-   "slot": 47,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x35b760",
-     "classes": [
-      "AINodeAnimate",
-      "AINodeAnimatedAttack",
-      "AINodeAttackFixedTarget",
-      "AINodeAttract",
-      "AINodeDetour",
-      "AINodeElevateTransientAlarm",
-      "AINodeFixedArcher",
-      "AINodeFlee",
-      "AINodeMenacePlace",
-      "AINodePatrol",
-      "AINodeRangedAttack",
-      "AINodeRetreat",
-      "AINodeRoad",
-      "AINodeSearch",
-      "AINodeSpawnCloset"
-     ]
-    },
-    {
-     "function": "0x35b784",
-     "classes": [
-      "AINodeBattle",
-      "AINodeGather",
-      "AINodeGoto"
-     ]
-    },
-    {
-     "function": "0x1ac9ac4",
-     "classes": [
-      "AINodeConfinement",
-      "AINodeRoute"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "AINodeAbstract:SetEnabled",
-   "self_class": "AINodeAbstract",
-   "slot": 36,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x35a484",
-     "classes": [
-      "AINodeAnimate",
-      "AINodeAnimatedAttack",
-      "AINodeAttackFixedTarget",
-      "AINodeBattle",
-      "AINodeConfinement",
-      "AINodeDetour",
-      "AINodeElevateTransientAlarm",
-      "AINodeFixedArcher",
-      "AINodeFlee",
-      "AINodeGather",
-      "AINodeGoto",
-      "AINodeMenacePlace",
-      "AINodePatrol",
-      "AINodeRangedAttack",
-      "AINodeRetreat",
-      "AINodeRoad",
-      "AINodeRoute",
-      "AINodeSearch",
-      "AINodeSpawnCloset"
-     ]
-    },
-    {
-     "function": "0x5d428c",
-     "classes": [
-      "AINodeAttract"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "AINodeAbstract:SetSelectionPriority",
-   "self_class": "AINodeAbstract",
-   "slot": 41,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "int32",
-   "implementations": [
-    {
-     "function": "0x7f6ae0",
-     "classes": [
-      "AINodeConfinement",
-      "AINodeRoute"
-     ]
-    },
-    {
-     "function": "0x1acd228",
-     "classes": [
-      "AINodeAnimate",
-      "AINodeAnimatedAttack",
-      "AINodeAttackFixedTarget",
-      "AINodeAttract",
-      "AINodeBattle",
-      "AINodeDetour",
-      "AINodeElevateTransientAlarm",
-      "AINodeFixedArcher",
-      "AINodeFlee",
-      "AINodeGather",
-      "AINodeGoto",
-      "AINodeMenacePlace",
-      "AINodePatrol",
-      "AINodeRangedAttack",
-      "AINodeRetreat",
-      "AINodeRoad",
-      "AINodeSearch",
-      "AINodeSpawnCloset"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "AINodeAbstract:SetSmartObject",
-   "self_class": "AINodeAbstract",
-   "slot": 37,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "void*",
-   "implementations": [
-    {
-     "function": "0x7f64f0",
-     "classes": [
-      "AINodeFixedArcher"
-     ]
-    },
-    {
-     "function": "0x1ad0e38",
-     "classes": [
-      "AINodeAnimate",
-      "AINodeAnimatedAttack",
-      "AINodeAttackFixedTarget",
-      "AINodeAttract",
-      "AINodeBattle",
-      "AINodeConfinement",
-      "AINodeDetour",
-      "AINodeElevateTransientAlarm",
-      "AINodeFlee",
-      "AINodeGather",
-      "AINodeGoto",
-      "AINodeMenacePlace",
-      "AINodePatrol",
-      "AINodeRangedAttack",
-      "AINodeRetreat",
-      "AINodeRoad",
-      "AINodeRoute",
-      "AINodeSearch",
-      "AINodeSpawnCloset"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "AINodeAbstract:SetSmartObjectPicker",
-   "self_class": "AINodeAbstract",
-   "slot": 38,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "void*",
-   "implementations": [
-    {
-     "function": "0x7f6500",
-     "classes": [
-      "AINodeFixedArcher"
-     ]
-    },
-    {
-     "function": "0x1ad0e64",
-     "classes": [
-      "AINodeAnimate",
-      "AINodeAnimatedAttack",
-      "AINodeAttackFixedTarget",
-      "AINodeAttract",
-      "AINodeBattle",
-      "AINodeConfinement",
-      "AINodeDetour",
-      "AINodeElevateTransientAlarm",
-      "AINodeFlee",
-      "AINodeGather",
-      "AINodeGoto",
-      "AINodeMenacePlace",
-      "AINodePatrol",
-      "AINodeRangedAttack",
-      "AINodeRetreat",
-      "AINodeRoad",
-      "AINodeRoute",
-      "AINodeSearch",
-      "AINodeSpawnCloset"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "AISpawnerAmbientBase:SetEnabled",
-   "self_class": "AISpawnerAmbientBase",
-   "slot": 47,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x1682b0",
-     "classes": [
-      "AISpawnerAmbientBase",
-      "AISpawnerAmbientBodyGuard",
-      "AISpawnerAmbientGangMember",
-      "AISpawnerAmbientGangSimEvent",
-      "AISpawnerAmbientHijack",
-      "AISpawnerAmbientLocation",
-      "AISpawnerAmbientNemesis",
-      "AISpawnerAmbientNormal",
-      "AISpawnerAmbientQuestJob",
-      "AISpawnerAmbientQuestJobNormal",
-      "AISpawnerAmbientQuestPreset",
-      "AISpawnerAmbientRow",
-      "AISpawnerAmbientSimEvent",
-      "AISpawnerAmbientSocial"
-     ]
-    },
-    {
-     "function": "0x1ac1860",
-     "classes": [
-      "DEBUG_SimpleSpawner"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:AllowInterrogationTarget",
-   "self_class": "CCharacter",
-   "slot": 101,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x7f5120",
-     "classes": [
-      "CPlayerObj"
-     ]
-    },
-    {
-     "function": "0x7f5fa0",
-     "classes": [
-      "NPC"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:ApplyCommandSet",
-   "self_class": "CCharacter",
-   "slot": 88,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "const char*",
-   "implementations": [
-    {
-     "function": "0x7f5fb0",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x19bb2cc",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:CinematicHUD",
-   "self_class": "CCharacter",
-   "slot": 91,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x7f5fc0",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x19bb350",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:ClearMount",
-   "self_class": "CCharacter",
-   "slot": 79,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "void*",
-   "implementations": [
-    {
-     "function": "0xf6338",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0xf6370",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:IsAI",
-   "self_class": "CCharacter",
-   "slot": 58,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x173160",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x659e70",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:ReleaseCommandSet",
-   "self_class": "CCharacter",
-   "slot": 89,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "const char*",
-   "implementations": [
-    {
-     "function": "0x7f60f0",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x19bef58",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:ResetCombatHint",
-   "self_class": "CCharacter",
-   "slot": 104,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "void*",
-   "implementations": [
-    {
-     "function": "0x7f6110",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x6c85660",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:SetCheckpointRespawnObject",
-   "self_class": "CCharacter",
-   "slot": 132,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "GameBase*",
-   "implementations": [
-    {
-     "function": "0x7f6130",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x19bf79c",
-     "classes": [
-      "CPlayerObj"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0x2d90"
-       ],
-       "kind": "i64"
-      }
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0x2d78"
-       ],
-       "kind": "i64"
-      },
-      {
-       "offsets": [
-        "0x2d80"
-       ],
-       "kind": "i64"
-      },
-      {
-       "offsets": [
-        "0x2d90"
-       ],
-       "kind": "i64"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:SetDepthOfFieldToDefaults",
-   "self_class": "CCharacter",
-   "slot": 66,
-   "kind": "set",
-   "register": "xmm1",
-   "c_type": "float",
-   "implementations": [
-    {
-     "function": "0x7f5290",
-     "classes": [
-      "CPlayerObj",
-      "NPC"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:SetMotionBlurToDefaults",
-   "self_class": "CCharacter",
-   "slot": 64,
-   "kind": "set",
-   "register": "xmm1",
-   "c_type": "float",
-   "implementations": [
-    {
-     "function": "0x7f6170",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x19bf9fc",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:SetSpawnAlarmArea",
-   "self_class": "CCharacter",
-   "slot": 107,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "void*",
-   "implementations": [
-    {
-     "function": "0x35dc38",
-     "classes": [
-      "NPC"
-     ],
-     "written": {
-      "offsets": [
-       "0x26f8"
-      ],
-      "kind": "i64"
-     },
-     "into": [
-      {
-       "offsets": [
-        "0x26f8"
-       ],
-       "kind": "i64"
-      }
-     ]
-    },
-    {
-     "function": "0x7f52c0",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:SetSpawnArea",
-   "self_class": "CCharacter",
-   "slot": 106,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "void*",
-   "implementations": [
-    {
-     "function": "0x35dc78",
-     "classes": [
-      "NPC"
-     ],
-     "written": {
-      "offsets": [
-       "0x26f0"
-      ],
-      "kind": "i64"
-     },
-     "into": [
-      {
-       "offsets": [
-        "0x26f0"
-       ],
-       "kind": "i64"
-      }
-     ]
-    },
-    {
-     "function": "0x7f52d0",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:ShowHUD",
-   "self_class": "CCharacter",
-   "slot": 90,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x7f6190",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x19bfffc",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:TeleportToObject",
-   "self_class": "CCharacter",
-   "slot": 109,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "GameBase*",
-   "implementations": [
-    {
-     "function": "0x658b5c",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x658c30",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:TutorialGameplayShow",
-   "self_class": "CCharacter",
-   "slot": 97,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "void*",
-   "implementations": [
-    {
-     "function": "0x7f61b0",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x19c09b4",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "CCharacter:TutorialPausingShow",
-   "self_class": "CCharacter",
-   "slot": 99,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "void*",
-   "implementations": [
-    {
-     "function": "0x7f61d0",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x19c09cc",
-     "classes": [
-      "CPlayerObj"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "GameBase:GetHidden",
-   "self_class": "GameBase",
-   "slot": 33,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x2fb5f0",
-     "classes": [
-      "AINavMeshDynamicNavMeshPiece",
-      "AINavMeshObstacle",
-      "AINodeAnimate",
-      "AINodeAnimatedAttack",
-      "AINodeAttackFixedTarget",
-      "AINodeAttract",
-      "AINodeBattle",
-      "AINodeConfinement",
-      "AINodeDetour",
-      "AINodeElevateTransientAlarm",
-      "AINodeFixedArcher",
-      "AINodeFlee",
-      "AINodeGather",
-      "AINodeGoto",
-      "AINodeMenacePlace",
-      "AINodePatrol",
-      "AINodeRangedAttack",
-      "AINodeRetreat",
-      "AINodeRoad",
-      "AINodeRoute",
-      "AINodeSearch",
-      "AINodeSet",
-      "AINodeSpawnCloset",
-      "AIRegion",
-      "AISpawnCloset",
-      "AISpawnVolume",
-      "AISpawnerAmbientBase",
-      "AISpawnerAmbientBodyGuard",
-      "AISpawnerAmbientGangMember",
-      "AISpawnerAmbientGangSimEvent",
-      "AISpawnerAmbientHijack",
-      "AISpawnerAmbientLocation",
-      "AISpawnerAmbientNemesis",
-      "AISpawnerAmbientNormal",
-      "AISpawnerAmbientQuestJob",
-      "AISpawnerAmbientQuestJobNormal",
-      "AISpawnerAmbientQuestPreset",
-      "AISpawnerAmbientRow",
-      "AISpawnerAmbientSet",
-      "AISpawnerAmbientSimEvent",
-      "AISpawnerAmbientSocial",
-      "AISpawnerVignetteSet",
-      "AIStimulusEmitterEvent",
-      "AIStimulusEmitterPersistent",
-      "AlarmAreaListener",
-      "AnimatedCameraAnchor",
-      "AreaListener",
-      "ArenaCameraDirector",
-      "AssetList",
-      "AtmosphereComponent",
-      "AtmosphereLinear",
-      "AtmosphereSpatialBlend",
-      "AtmosphereVolume",
-      "AvianMarker",
-      "AvianObject",
-      "AvianOrbitMarker",
-      "CAnimatedExtra",
-      "CBehaviorVisualization",
-      "CCharacterVisualization",
-      "CCinematicDefinition",
-      "CClientCinematicCamera",
-      "CClientCinematicCrowd",
-      "CClientCinematicDirLight",
-      "CClientCinematicDirector",
-      "CClientCinematicEffect",
-      "CClientCinematicEffectSeq",
-      "CClientCinematicLightBase",
-      "CClientCinematicModel",
-      "CClientCinematicMovementBase",
-      "CClientCinematicPointLight",
-      "CClientCinematicSound",
-      "CClientCinematicSpotLight",
-      "CClientCinematicVisibleBase",
-      "CClientCinematicWorldModel",
-      "CClientKeyframer",
-      "CComplexAnimVisualization",
-      "CGlyphItemModel",
-      "CGridVisualization",
-      "CParameterVisualization",
-      "CPlayerObj",
-      "CShaderTreeEditGeometry",
-      "CShaderTreeEditGlobalOptions",
-      "CWorldUICharacter",
-      "CWorldUICollectible",
-      "CWorldUIFactionMember",
-      "CWorldUIGarrison",
-      "CWorldUIMount",
-      "CWorldUIPlayer",
-      "CWorldUIProductDisplay",
-      "CWorldUIStash",
-      "CWorldUIVendor",
-      "Camera",
-      "CameraPoint",
-      "CharacterProp",
-      "CharacterRangedHitBox",
-      "CharacterSeverModel",
-      "CinemaPlayer",
-      "Cinematic",
-      "CinematicCamera",
-      "CinematicCrowd",
-      "CinematicDemoUI",
-      "CinematicDirLight",
-      "CinematicDirector",
-      "CinematicEditorBase",
-      "CinematicEffect",
-      "CinematicEffectSeq",
-      "CinematicFireStream",
-      "CinematicGroup",
-      "CinematicLightBase",
-      "CinematicMaterialController",
-      "CinematicMic",
-      "CinematicModel",
-      "CinematicObject",
-      "CinematicPointLight",
-      "CinematicSound",
-      "CinematicSpotLight",
-      "CinematicVertexAnim",
-      "CinematicVisibleBase",
-      "CinematicWorldModel",
-      "ClientCinematic",
-      "ClutterObject",
-      "ColorGradingComponent",
-      "CombatAura",
-      "CombatCompanionModelInstance",
-      "CombatExplosion",
-      "CombatListener",
-      "CombatProjectile",
-      "CombatProjectileEmitter",
-      "CombatTeleportPoint",
-      "CombatTrapPlacement",
-      "CombatTrapWorld",
-      "ConstraintBase",
-      "ConstraintHinge",
-      "ConstraintLimitedHinge",
-      "ConstraintPoint",
-      "ConstraintPrismatic",
-      "ConstraintRagdoll",
-      "ConstraintStiffSpring",
-      "ConstraintWheel",
-      "DEBUG_SimpleSpawner",
-      "DOGTagOverrideVolume",
-      "DebugScript",
-      "DecalLightDirectional",
-      "DisableAIDetectionVolume",
-      "DynamicObjectGroup",
-      "DynamicObjectGroupBrush",
-      "DynamicObjectGroupPlacement",
-      "DynamicObjectGroupState",
-      "DynamicOffMeshLink",
-      "EffectPreviewer",
-      "EventCounter",
-      "FactionEventListener",
-      "FactionSimEventGauntlet",
-      "FireProp",
-      "FireStreamEffectPreviewer",
-      "FireVolume",
-      "Fog",
-      "FogSettingsComponent",
-      "FrontEndWorldManager",
-      "GameBase",
-      "GameData",
-      "GameModeChangeTrigger",
-      "GameStartPoint",
-      "GrapplePerch",
-      "GrappleTarget",
-      "Group",
-      "HDRProperties",
-      "HDRSettingsComponent",
-      "HeightmapPlacement",
-      "HostEffectPreviewer",
-      "InventoryItem",
-      "InventoryItemUI",
-      "InventoryItemUISpawner",
-      "InventoryModel",
-      "InventoryModelProjectile",
-      "InventoryShield",
-      "KeyFramer",
-      "LightBase",
-      "LightController",
-      "LightCube",
-      "LightDirectional",
-      "LightDirectionalShadow",
-      "LightPoint",
-      "LightSpot",
-      "LightStaticOctree",
-      "LightStaticVolume",
-      "LookAtTrigger",
-      "MapCanvas",
-      "MapMarker",
-      "MapPath",
-      "MapRegion",
-      "MemoryReporter",
-      "MobController",
-      "MobPoint",
-      "MotionBlurProperties",
-      "Movie",
-      "NPC",
-      "NativeLifeMarker",
-      "NavMarker",
-      "NavMeshOptions",
-      "ObjectRemover",
-      "OutdoorLightComponent",
-      "OutdoorShadowComponent",
-      "ParticleSurface",
-      "PersistentWorldSections",
-      "PerspectivePuzzle",
-      "PerspectivePuzzleMgr",
-      "PhysicsCollisionSystem",
-      "PhysicsImpulseDirectional",
-      "PhysicsImpulseRadial",
-      "PhysicsTestCollect",
-      "PhysicsTestRay",
-      "PortraitLocation",
-      "ProjectedMeshDecal",
-      "Prop",
-      "Quest",
-      "QuestRelay",
-      "QuestTrigger",
-      "RainObject",
-      "RainSettingsComponent",
-      "RemoteScript",
-      "ResurrectionPoint",
-      "ResurrectionTower",
-      "ScaleAlpha",
-      "ScenarioOverrideVolume",
-      "ScreenEffectComponent",
-      "ScriptObject",
-      "ScriptRelay",
-      "ScriptTimer",
-      "SeeingStone",
-      "ShadowVolume",
-      "SkyCamera",
-      "SkyShadowComponent",
-      "SnowVolume",
-      "Sound",
-      "SpecialFX",
-      "SpecialFXSeq",
-      "SpecialFXStatic",
-      "SpiderHabitatMarker",
-      "SpiderNoSpawnMarker",
-      "SpiderObject",
-      "SpiderRegionMarker",
-      "SpiderSpawnMarker",
-      "StartupCommand",
-      "StreamingStamp",
-      "StreamingStampController",
-      "TeleportPoint",
-      "TravelPoint",
-      "TriggerSpatialBase",
-      "TriggerSpatialDims",
-      "TriggerSpatialShape",
-      "UIEffectPreviewer",
-      "UISceneCamera",
-      "VegetationDisplacer",
-      "VegetationLandscape",
-      "VegetationPlacement",
-      "VegetationPlacementOverridable",
-      "VegetationPlanter",
-      "VolumeController",
-      "WeatherAreaFXController",
-      "WeatherAtmosphereController",
-      "WeatherCameraFXController",
-      "WeatherFXController",
-      "WeatherLightBaseController",
-      "WeatherStaticFXController",
-      "WindDamper",
-      "WindSettingsComponent",
-      "WorldActiveTag",
-      "WorldActiveTagMgrScript",
-      "WorldCamera",
-      "WorldCameraController",
-      "WorldCameraFocusPoint",
-      "WorldCameraInfluencePoint",
-      "WorldFocusPuzzle",
-      "WorldMap",
-      "WorldMapNavMarker",
-      "WorldModel",
-      "WorldModelBase",
-      "WorldModelBlocker",
-      "WorldModelBlockerTemplate",
-      "WorldModelSkyShadow",
-      "WorldNote",
-      "WorldPerspectivePuzzle",
-      "WorldPuzzleDoor",
-      "WorldUICameraPoint",
-      "WorldUICursorVolume",
-      "WorldUIFactionHierarchy",
-      "WorldUIFort",
-      "WorldUIFortPiece",
-      "WorldUIInteractable",
-      "WorldUIInteractionPoint",
-      "WorldUIMapPointOfInterest",
-      "WorldUIMapZoneInfoNode",
-      "WorldUIMenuManager",
-      "WorldUIRegionPoint",
-      "WorldUIStore",
-      "WorldUIZoneMap"
-     ]
-    },
-    {
-     "function": "0x7e04d4",
-     "classes": [
-      "CombatProp"
-     ]
-    },
-    {
-     "function": "0x1a4bdf0",
-     "classes": [
-      "FactionMemberProp"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "GameBase:GetVisible",
-   "self_class": "GameBase",
-   "slot": 25,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x1a5ae8",
-     "classes": [
-      "CPlayerObj",
-      "NPC"
-     ],
-     "path": {
-      "offsets": [
-       "0x2c13"
-      ],
-      "kind": "i8",
-      "truth": true,
-      "conv": null
-     }
-    },
-    {
-     "function": "0x4df13c",
-     "classes": [
-      "AINavMeshDynamicNavMeshPiece",
-      "AINavMeshObstacle",
-      "AINodeAnimate",
-      "AINodeAnimatedAttack",
-      "AINodeAttackFixedTarget",
-      "AINodeAttract",
-      "AINodeBattle",
-      "AINodeConfinement",
-      "AINodeDetour",
-      "AINodeElevateTransientAlarm",
-      "AINodeFixedArcher",
-      "AINodeFlee",
-      "AINodeGather",
-      "AINodeGoto",
-      "AINodeMenacePlace",
-      "AINodePatrol",
-      "AINodeRangedAttack",
-      "AINodeRetreat",
-      "AINodeRoad",
-      "AINodeRoute",
-      "AINodeSearch",
-      "AINodeSet",
-      "AINodeSpawnCloset",
-      "AIRegion",
-      "AISpawnCloset",
-      "AISpawnVolume",
-      "AISpawnerAmbientBase",
-      "AISpawnerAmbientBodyGuard",
-      "AISpawnerAmbientGangMember",
-      "AISpawnerAmbientGangSimEvent",
-      "AISpawnerAmbientHijack",
-      "AISpawnerAmbientLocation",
-      "AISpawnerAmbientNemesis",
-      "AISpawnerAmbientNormal",
-      "AISpawnerAmbientQuestJob",
-      "AISpawnerAmbientQuestJobNormal",
-      "AISpawnerAmbientQuestPreset",
-      "AISpawnerAmbientRow",
-      "AISpawnerAmbientSet",
-      "AISpawnerAmbientSimEvent",
-      "AISpawnerAmbientSocial",
-      "AISpawnerVignetteSet",
-      "AIStimulusEmitterEvent",
-      "AIStimulusEmitterPersistent",
-      "AlarmAreaListener",
-      "AnimatedCameraAnchor",
-      "AreaListener",
-      "ArenaCameraDirector",
-      "AssetList",
-      "AtmosphereComponent",
-      "AtmosphereLinear",
-      "AtmosphereSpatialBlend",
-      "AtmosphereVolume",
-      "AvianMarker",
-      "AvianObject",
-      "AvianOrbitMarker",
-      "CAnimatedExtra",
-      "CBehaviorVisualization",
-      "CCharacterVisualization",
-      "CCinematicDefinition",
-      "CClientCinematicCamera",
-      "CClientCinematicCrowd",
-      "CClientCinematicDirLight",
-      "CClientCinematicDirector",
-      "CClientCinematicEffect",
-      "CClientCinematicEffectSeq",
-      "CClientCinematicLightBase",
-      "CClientCinematicModel",
-      "CClientCinematicMovementBase",
-      "CClientCinematicPointLight",
-      "CClientCinematicSound",
-      "CClientCinematicSpotLight",
-      "CClientCinematicVisibleBase",
-      "CClientCinematicWorldModel",
-      "CClientKeyframer",
-      "CComplexAnimVisualization",
-      "CGlyphItemModel",
-      "CGridVisualization",
-      "CParameterVisualization",
-      "CShaderTreeEditGeometry",
-      "CShaderTreeEditGlobalOptions",
-      "CWorldUICharacter",
-      "CWorldUICollectible",
-      "CWorldUIFactionMember",
-      "CWorldUIGarrison",
-      "CWorldUIMount",
-      "CWorldUIPlayer",
-      "CWorldUIProductDisplay",
-      "CWorldUIStash",
-      "CWorldUIVendor",
-      "Camera",
-      "CameraPoint",
-      "CharacterProp",
-      "CharacterRangedHitBox",
-      "CharacterSeverModel",
-      "CinemaPlayer",
-      "Cinematic",
-      "CinematicCamera",
-      "CinematicCrowd",
-      "CinematicDemoUI",
-      "CinematicDirLight",
-      "CinematicDirector",
-      "CinematicEditorBase",
-      "CinematicEffect",
-      "CinematicEffectSeq",
-      "CinematicFireStream",
-      "CinematicGroup",
-      "CinematicLightBase",
-      "CinematicMaterialController",
-      "CinematicMic",
-      "CinematicModel",
-      "CinematicObject",
-      "CinematicPointLight",
-      "CinematicSound",
-      "CinematicSpotLight",
-      "CinematicVertexAnim",
-      "CinematicVisibleBase",
-      "CinematicWorldModel",
-      "ClientCinematic",
-      "ClutterObject",
-      "ColorGradingComponent",
-      "CombatAura",
-      "CombatCompanionModelInstance",
-      "CombatExplosion",
-      "CombatListener",
-      "CombatProjectile",
-      "CombatProjectileEmitter",
-      "CombatProp",
-      "CombatTeleportPoint",
-      "CombatTrapPlacement",
-      "CombatTrapWorld",
-      "ConstraintBase",
-      "ConstraintHinge",
-      "ConstraintLimitedHinge",
-      "ConstraintPoint",
-      "ConstraintPrismatic",
-      "ConstraintRagdoll",
-      "ConstraintStiffSpring",
-      "ConstraintWheel",
-      "DEBUG_SimpleSpawner",
-      "DOGTagOverrideVolume",
-      "DebugScript",
-      "DecalLightDirectional",
-      "DisableAIDetectionVolume",
-      "DynamicObjectGroup",
-      "DynamicObjectGroupBrush",
-      "DynamicObjectGroupPlacement",
-      "DynamicObjectGroupState",
-      "DynamicOffMeshLink",
-      "EffectPreviewer",
-      "EventCounter",
-      "FactionEventListener",
-      "FactionSimEventGauntlet",
-      "FireProp",
-      "FireStreamEffectPreviewer",
-      "FireVolume",
-      "Fog",
-      "FogSettingsComponent",
-      "FrontEndWorldManager",
-      "GameBase",
-      "GameData",
-      "GameModeChangeTrigger",
-      "GameStartPoint",
-      "GrapplePerch",
-      "GrappleTarget",
-      "Group",
-      "HDRProperties",
-      "HDRSettingsComponent",
-      "HeightmapPlacement",
-      "HostEffectPreviewer",
-      "InventoryItem",
-      "InventoryItemUI",
-      "InventoryItemUISpawner",
-      "InventoryModel",
-      "InventoryModelProjectile",
-      "InventoryShield",
-      "KeyFramer",
-      "LightBase",
-      "LightController",
-      "LightCube",
-      "LightDirectional",
-      "LightDirectionalShadow",
-      "LightPoint",
-      "LightSpot",
-      "LightStaticOctree",
-      "LightStaticVolume",
-      "LookAtTrigger",
-      "MapCanvas",
-      "MapMarker",
-      "MapPath",
-      "MapRegion",
-      "MemoryReporter",
-      "MobController",
-      "MobPoint",
-      "MotionBlurProperties",
-      "Movie",
-      "NativeLifeMarker",
-      "NavMarker",
-      "NavMeshOptions",
-      "ObjectRemover",
-      "OutdoorLightComponent",
-      "OutdoorShadowComponent",
-      "ParticleSurface",
-      "PersistentWorldSections",
-      "PerspectivePuzzle",
-      "PerspectivePuzzleMgr",
-      "PhysicsCollisionSystem",
-      "PhysicsImpulseDirectional",
-      "PhysicsImpulseRadial",
-      "PhysicsTestCollect",
-      "PhysicsTestRay",
-      "PortraitLocation",
-      "ProjectedMeshDecal",
-      "Prop",
-      "Quest",
-      "QuestRelay",
-      "QuestTrigger",
-      "RainObject",
-      "RainSettingsComponent",
-      "RemoteScript",
-      "ResurrectionPoint",
-      "ResurrectionTower",
-      "ScaleAlpha",
-      "ScenarioOverrideVolume",
-      "ScreenEffectComponent",
-      "ScriptObject",
-      "ScriptRelay",
-      "ScriptTimer",
-      "SeeingStone",
-      "ShadowVolume",
-      "SkyCamera",
-      "SkyShadowComponent",
-      "SnowVolume",
-      "Sound",
-      "SpecialFX",
-      "SpecialFXSeq",
-      "SpecialFXStatic",
-      "SpiderHabitatMarker",
-      "SpiderNoSpawnMarker",
-      "SpiderObject",
-      "SpiderRegionMarker",
-      "SpiderSpawnMarker",
-      "StartupCommand",
-      "StreamingStamp",
-      "StreamingStampController",
-      "TeleportPoint",
-      "TravelPoint",
-      "TriggerSpatialBase",
-      "TriggerSpatialDims",
-      "TriggerSpatialShape",
-      "UIEffectPreviewer",
-      "UISceneCamera",
-      "VegetationDisplacer",
-      "VegetationLandscape",
-      "VegetationPlacement",
-      "VegetationPlacementOverridable",
-      "VegetationPlanter",
-      "VolumeController",
-      "WeatherAreaFXController",
-      "WeatherAtmosphereController",
-      "WeatherCameraFXController",
-      "WeatherFXController",
-      "WeatherLightBaseController",
-      "WeatherStaticFXController",
-      "WindDamper",
-      "WindSettingsComponent",
-      "WorldActiveTag",
-      "WorldActiveTagMgrScript",
-      "WorldCamera",
-      "WorldCameraController",
-      "WorldCameraFocusPoint",
-      "WorldCameraInfluencePoint",
-      "WorldFocusPuzzle",
-      "WorldMap",
-      "WorldMapNavMarker",
-      "WorldModel",
-      "WorldModelBase",
-      "WorldModelBlocker",
-      "WorldModelBlockerTemplate",
-      "WorldModelSkyShadow",
-      "WorldNote",
-      "WorldPerspectivePuzzle",
-      "WorldPuzzleDoor",
-      "WorldUICameraPoint",
-      "WorldUICursorVolume",
-      "WorldUIFactionHierarchy",
-      "WorldUIFort",
-      "WorldUIFortPiece",
-      "WorldUIInteractable",
-      "WorldUIInteractionPoint",
-      "WorldUIMapPointOfInterest",
-      "WorldUIMapZoneInfoNode",
-      "WorldUIMenuManager",
-      "WorldUIRegionPoint",
-      "WorldUIStore",
-      "WorldUIZoneMap"
-     ],
-     "path": {
-      "offsets": [
-       "0xe9"
-      ],
-      "kind": "i8",
-      "truth": true,
-      "conv": null
-     }
-    },
-    {
-     "function": "0x1154b8c",
-     "classes": [
-      "FactionMemberProp"
-     ],
-     "path": {
-      "offsets": [
-       "0x428"
-      ],
-      "kind": "i8",
-      "truth": true,
-      "conv": null
-     }
-    }
-   ]
-  },
-  {
-   "binding": "GameBase:SetHidden",
-   "self_class": "GameBase",
-   "slot": 32,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0xf10c4",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x10c604",
-     "classes": [
-      "AINodeAnimate",
-      "AINodeAnimatedAttack",
-      "AINodeAttackFixedTarget",
-      "AINodeAttract",
-      "AINodeBattle",
-      "AINodeConfinement",
-      "AINodeDetour",
-      "AINodeElevateTransientAlarm",
-      "AINodeFixedArcher",
-      "AINodeFlee",
-      "AINodeGather",
-      "AINodeGoto",
-      "AINodeMenacePlace",
-      "AINodePatrol",
-      "AINodeRangedAttack",
-      "AINodeRetreat",
-      "AINodeRoad",
-      "AINodeRoute",
-      "AINodeSearch",
-      "AINodeSet",
-      "AINodeSpawnCloset",
-      "AIRegion",
-      "AISpawnCloset",
-      "AISpawnVolume",
-      "AISpawnerAmbientBase",
-      "AISpawnerAmbientBodyGuard",
-      "AISpawnerAmbientGangMember",
-      "AISpawnerAmbientGangSimEvent",
-      "AISpawnerAmbientHijack",
-      "AISpawnerAmbientLocation",
-      "AISpawnerAmbientNemesis",
-      "AISpawnerAmbientNormal",
-      "AISpawnerAmbientQuestJob",
-      "AISpawnerAmbientQuestJobNormal",
-      "AISpawnerAmbientQuestPreset",
-      "AISpawnerAmbientRow",
-      "AISpawnerAmbientSet",
-      "AISpawnerAmbientSimEvent",
-      "AISpawnerAmbientSocial",
-      "AISpawnerVignetteSet",
-      "AIStimulusEmitterEvent",
-      "AIStimulusEmitterPersistent",
-      "AlarmAreaListener",
-      "AnimatedCameraAnchor",
-      "AreaListener",
-      "ArenaCameraDirector",
-      "AssetList",
-      "AtmosphereComponent",
-      "AtmosphereLinear",
-      "AtmosphereSpatialBlend",
-      "AtmosphereVolume",
-      "AvianMarker",
-      "AvianObject",
-      "AvianOrbitMarker",
-      "CAnimatedExtra",
-      "CBehaviorVisualization",
-      "CCharacterVisualization",
-      "CCinematicDefinition",
-      "CClientCinematicCamera",
-      "CClientCinematicCrowd",
-      "CClientCinematicDirLight",
-      "CClientCinematicDirector",
-      "CClientCinematicEffect",
-      "CClientCinematicEffectSeq",
-      "CClientCinematicLightBase",
-      "CClientCinematicModel",
-      "CClientCinematicMovementBase",
-      "CClientCinematicPointLight",
-      "CClientCinematicSound",
-      "CClientCinematicSpotLight",
-      "CClientCinematicVisibleBase",
-      "CClientCinematicWorldModel",
-      "CClientKeyframer",
-      "CComplexAnimVisualization",
-      "CGlyphItemModel",
-      "CGridVisualization",
-      "CParameterVisualization",
-      "CShaderTreeEditGeometry",
-      "CShaderTreeEditGlobalOptions",
-      "CWorldUICharacter",
-      "CWorldUICollectible",
-      "CWorldUIFactionMember",
-      "CWorldUIGarrison",
-      "CWorldUIMount",
-      "CWorldUIPlayer",
-      "CWorldUIProductDisplay",
-      "CWorldUIStash",
-      "CWorldUIVendor",
-      "Camera",
-      "CameraPoint",
-      "CharacterRangedHitBox",
-      "CharacterSeverModel",
-      "CinemaPlayer",
-      "Cinematic",
-      "CinematicCamera",
-      "CinematicCrowd",
-      "CinematicDemoUI",
-      "CinematicDirLight",
-      "CinematicDirector",
-      "CinematicEditorBase",
-      "CinematicEffect",
-      "CinematicEffectSeq",
-      "CinematicFireStream",
-      "CinematicGroup",
-      "CinematicLightBase",
-      "CinematicMaterialController",
-      "CinematicMic",
-      "CinematicModel",
-      "CinematicObject",
-      "CinematicPointLight",
-      "CinematicSound",
-      "CinematicSpotLight",
-      "CinematicVertexAnim",
-      "CinematicVisibleBase",
-      "CinematicWorldModel",
-      "ClientCinematic",
-      "ClutterObject",
-      "ColorGradingComponent",
-      "CombatAura",
-      "CombatCompanionModelInstance",
-      "CombatExplosion",
-      "CombatListener",
-      "CombatProjectile",
-      "CombatProjectileEmitter",
-      "CombatTeleportPoint",
-      "CombatTrapPlacement",
-      "CombatTrapWorld",
-      "ConstraintBase",
-      "ConstraintHinge",
-      "ConstraintLimitedHinge",
-      "ConstraintPoint",
-      "ConstraintPrismatic",
-      "ConstraintRagdoll",
-      "ConstraintStiffSpring",
-      "ConstraintWheel",
-      "DEBUG_SimpleSpawner",
-      "DOGTagOverrideVolume",
-      "DebugScript",
-      "DisableAIDetectionVolume",
-      "DynamicObjectGroup",
-      "DynamicObjectGroupBrush",
-      "DynamicObjectGroupPlacement",
-      "DynamicObjectGroupState",
-      "DynamicOffMeshLink",
-      "EffectPreviewer",
-      "EventCounter",
-      "FactionEventListener",
-      "FactionSimEventGauntlet",
-      "FireStreamEffectPreviewer",
-      "FireVolume",
-      "Fog",
-      "FogSettingsComponent",
-      "FrontEndWorldManager",
-      "GameBase",
-      "GameData",
-      "GameModeChangeTrigger",
-      "GameStartPoint",
-      "GrapplePerch",
-      "GrappleTarget",
-      "Group",
-      "HDRProperties",
-      "HDRSettingsComponent",
-      "HeightmapPlacement",
-      "HostEffectPreviewer",
-      "InventoryItem",
-      "InventoryItemUISpawner",
-      "InventoryModel",
-      "InventoryModelProjectile",
-      "InventoryShield",
-      "KeyFramer",
-      "LightController",
-      "LookAtTrigger",
-      "MapMarker",
-      "MapPath",
-      "MapRegion",
-      "MemoryReporter",
-      "MobController",
-      "MobPoint",
-      "MotionBlurProperties",
-      "Movie",
-      "NativeLifeMarker",
-      "NavMarker",
-      "NavMeshOptions",
-      "ObjectRemover",
-      "OutdoorLightComponent",
-      "OutdoorShadowComponent",
-      "PersistentWorldSections",
-      "PerspectivePuzzle",
-      "PerspectivePuzzleMgr",
-      "PhysicsCollisionSystem",
-      "PhysicsImpulseDirectional",
-      "PhysicsImpulseRadial",
-      "PhysicsTestCollect",
-      "PhysicsTestRay",
-      "PortraitLocation",
-      "ProjectedMeshDecal",
-      "Quest",
-      "QuestRelay",
-      "QuestTrigger",
-      "RainObject",
-      "RainSettingsComponent",
-      "RemoteScript",
-      "ResurrectionPoint",
-      "ResurrectionTower",
-      "ScaleAlpha",
-      "ScenarioOverrideVolume",
-      "ScreenEffectComponent",
-      "ScriptObject",
-      "ScriptRelay",
-      "ScriptTimer",
-      "SeeingStone",
-      "ShadowVolume",
-      "SkyCamera",
-      "SkyShadowComponent",
-      "SnowVolume",
-      "Sound",
-      "SpecialFXStatic",
-      "SpiderHabitatMarker",
-      "SpiderNoSpawnMarker",
-      "SpiderObject",
-      "SpiderRegionMarker",
-      "SpiderSpawnMarker",
-      "StartupCommand",
-      "StreamingStamp",
-      "StreamingStampController",
-      "TeleportPoint",
-      "TravelPoint",
-      "TriggerSpatialBase",
-      "TriggerSpatialDims",
-      "TriggerSpatialShape",
-      "UIEffectPreviewer",
-      "UISceneCamera",
-      "VegetationDisplacer",
-      "VegetationLandscape",
-      "VegetationPlacement",
-      "VegetationPlacementOverridable",
-      "VegetationPlanter",
-      "VolumeController",
-      "WeatherAreaFXController",
-      "WeatherAtmosphereController",
-      "WeatherCameraFXController",
-      "WeatherFXController",
-      "WeatherLightBaseController",
-      "WeatherStaticFXController",
-      "WindDamper",
-      "WindSettingsComponent",
-      "WorldActiveTag",
-      "WorldActiveTagMgrScript",
-      "WorldCamera",
-      "WorldCameraController",
-      "WorldCameraFocusPoint",
-      "WorldCameraInfluencePoint",
-      "WorldFocusPuzzle",
-      "WorldMap",
-      "WorldMapNavMarker",
-      "WorldModelSkyShadow",
-      "WorldNote",
-      "WorldPerspectivePuzzle",
-      "WorldUICameraPoint",
-      "WorldUICursorVolume",
-      "WorldUIFactionHierarchy",
-      "WorldUIFort",
-      "WorldUIFortPiece",
-      "WorldUIInteractable",
-      "WorldUIInteractionPoint",
-      "WorldUIMapPointOfInterest",
-      "WorldUIMapZoneInfoNode",
-      "WorldUIMenuManager",
-      "WorldUIRegionPoint",
-      "WorldUIStore",
-      "WorldUIZoneMap"
-     ]
-    },
-    {
-     "function": "0x31ec00",
-     "classes": [
-      "MapCanvas"
-     ]
-    },
-    {
-     "function": "0x56ddec",
-     "classes": [
-      "CombatProp"
-     ]
-    },
-    {
-     "function": "0x5b2274",
-     "classes": [
-      "AINavMeshObstacle"
-     ]
-    },
-    {
-     "function": "0x754798",
-     "classes": [
-      "AINavMeshDynamicNavMeshPiece"
-     ]
-    },
-    {
-     "function": "0x7afe34",
-     "classes": [
-      "FireProp",
-      "ParticleSurface",
-      "WorldModel",
-      "WorldModelBase",
-      "WorldModelBlocker",
-      "WorldModelBlockerTemplate"
-     ]
-    },
-    {
-     "function": "0x7e01b8",
-     "classes": [
-      "CharacterProp",
-      "Prop"
-     ]
-    },
-    {
-     "function": "0x7f5e70",
-     "classes": [
-      "LightStaticOctree"
-     ]
-    },
-    {
-     "function": "0x19bf91c",
-     "classes": [
-      "CPlayerObj"
-     ]
-    },
-    {
-     "function": "0x1a0864c",
-     "classes": [
-      "InventoryItemUI"
-     ]
-    },
-    {
-     "function": "0x1a4d384",
-     "classes": [
-      "FactionMemberProp"
-     ],
-     "written": {
-      "offsets": [
-       "0x428"
-      ],
-      "kind": "i8"
-     },
-     "into": [
-      {
-       "offsets": [
-        "0x428"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1a64c5c",
-     "classes": [
-      "DecalLightDirectional",
-      "LightBase",
-      "LightCube",
-      "LightDirectional",
-      "LightDirectionalShadow",
-      "LightPoint",
-      "LightSpot",
-      "LightStaticVolume"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0x121"
-       ],
-       "kind": "i8"
-      }
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0x121"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1b1fae4",
-     "classes": [
-      "SpecialFX"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0x170"
-       ],
-       "kind": "i8"
-      }
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0x170"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1b20424",
-     "classes": [
-      "SpecialFXSeq"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0x279"
-       ],
-       "kind": "i8"
-      }
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0x279"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x6b247a0",
-     "classes": [
-      "WorldPuzzleDoor"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0x189"
-       ],
-       "kind": "i8"
-      }
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0x189"
-       ],
-       "kind": "i8"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "GameBase:SetVisible",
-   "self_class": "GameBase",
-   "slot": 24,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x10af28",
-     "classes": [
-      "NPC"
-     ]
-    },
-    {
-     "function": "0x10c5d0",
-     "classes": [
-      "AINavMeshDynamicNavMeshPiece",
-      "AINavMeshObstacle",
-      "AINodeAnimate",
-      "AINodeAnimatedAttack",
-      "AINodeAttackFixedTarget",
-      "AINodeAttract",
-      "AINodeBattle",
-      "AINodeConfinement",
-      "AINodeDetour",
-      "AINodeElevateTransientAlarm",
-      "AINodeFixedArcher",
-      "AINodeFlee",
-      "AINodeGather",
-      "AINodeGoto",
-      "AINodeMenacePlace",
-      "AINodePatrol",
-      "AINodeRangedAttack",
-      "AINodeRetreat",
-      "AINodeRoad",
-      "AINodeRoute",
-      "AINodeSearch",
-      "AINodeSet",
-      "AINodeSpawnCloset",
-      "AIRegion",
-      "AISpawnCloset",
-      "AISpawnVolume",
-      "AISpawnerAmbientBase",
-      "AISpawnerAmbientBodyGuard",
-      "AISpawnerAmbientGangMember",
-      "AISpawnerAmbientGangSimEvent",
-      "AISpawnerAmbientHijack",
-      "AISpawnerAmbientLocation",
-      "AISpawnerAmbientNemesis",
-      "AISpawnerAmbientNormal",
-      "AISpawnerAmbientQuestJob",
-      "AISpawnerAmbientQuestJobNormal",
-      "AISpawnerAmbientQuestPreset",
-      "AISpawnerAmbientRow",
-      "AISpawnerAmbientSet",
-      "AISpawnerAmbientSimEvent",
-      "AISpawnerAmbientSocial",
-      "AISpawnerVignetteSet",
-      "AIStimulusEmitterEvent",
-      "AIStimulusEmitterPersistent",
-      "AlarmAreaListener",
-      "AnimatedCameraAnchor",
-      "AreaListener",
-      "ArenaCameraDirector",
-      "AssetList",
-      "AtmosphereComponent",
-      "AtmosphereLinear",
-      "AtmosphereSpatialBlend",
-      "AtmosphereVolume",
-      "AvianMarker",
-      "AvianObject",
-      "AvianOrbitMarker",
-      "CAnimatedExtra",
-      "CBehaviorVisualization",
-      "CCharacterVisualization",
-      "CCinematicDefinition",
-      "CClientKeyframer",
-      "CComplexAnimVisualization",
-      "CGridVisualization",
-      "CParameterVisualization",
-      "CShaderTreeEditGeometry",
-      "CShaderTreeEditGlobalOptions",
-      "CWorldUICollectible",
-      "Camera",
-      "CameraPoint",
-      "CharacterRangedHitBox",
-      "CharacterSeverModel",
-      "CinemaPlayer",
-      "Cinematic",
-      "CinematicCamera",
-      "CinematicCrowd",
-      "CinematicDemoUI",
-      "CinematicDirLight",
-      "CinematicDirector",
-      "CinematicEditorBase",
-      "CinematicEffect",
-      "CinematicEffectSeq",
-      "CinematicGroup",
-      "CinematicLightBase",
-      "CinematicMic",
-      "CinematicModel",
-      "CinematicObject",
-      "CinematicPointLight",
-      "CinematicSound",
-      "CinematicSpotLight",
-      "CinematicVertexAnim",
-      "CinematicVisibleBase",
-      "CinematicWorldModel",
-      "ClientCinematic",
-      "ClutterObject",
-      "ColorGradingComponent",
-      "CombatAura",
-      "CombatExplosion",
-      "CombatListener",
-      "CombatProjectile",
-      "CombatProjectileEmitter",
-      "CombatProp",
-      "CombatTeleportPoint",
-      "CombatTrapPlacement",
-      "CombatTrapWorld",
-      "ConstraintBase",
-      "ConstraintHinge",
-      "ConstraintLimitedHinge",
-      "ConstraintPoint",
-      "ConstraintPrismatic",
-      "ConstraintRagdoll",
-      "ConstraintStiffSpring",
-      "ConstraintWheel",
-      "DEBUG_SimpleSpawner",
-      "DOGTagOverrideVolume",
-      "DebugScript",
-      "DisableAIDetectionVolume",
-      "DynamicObjectGroup",
-      "DynamicObjectGroupBrush",
-      "DynamicObjectGroupPlacement",
-      "DynamicObjectGroupState",
-      "DynamicOffMeshLink",
-      "EffectPreviewer",
-      "EventCounter",
-      "FactionEventListener",
-      "FactionSimEventGauntlet",
-      "FireProp",
-      "FireStreamEffectPreviewer",
-      "FireVolume",
-      "Fog",
-      "FogSettingsComponent",
-      "FrontEndWorldManager",
-      "GameBase",
-      "GameData",
-      "GameModeChangeTrigger",
-      "GameStartPoint",
-      "GrapplePerch",
-      "GrappleTarget",
-      "Group",
-      "HDRProperties",
-      "HDRSettingsComponent",
-      "HeightmapPlacement",
-      "HostEffectPreviewer",
-      "InventoryItem",
-      "InventoryItemUISpawner",
-      "InventoryModel",
-      "InventoryModelProjectile",
-      "InventoryShield",
-      "KeyFramer",
-      "LightController",
-      "LookAtTrigger",
-      "MapMarker",
-      "MapPath",
-      "MapRegion",
-      "MemoryReporter",
-      "MobController",
-      "MobPoint",
-      "MotionBlurProperties",
-      "Movie",
-      "NativeLifeMarker",
-      "NavMarker",
-      "NavMeshOptions",
-      "ObjectRemover",
-      "OutdoorLightComponent",
-      "OutdoorShadowComponent",
-      "ParticleSurface",
-      "PersistentWorldSections",
-      "PerspectivePuzzle",
-      "PerspectivePuzzleMgr",
-      "PhysicsCollisionSystem",
-      "PhysicsImpulseDirectional",
-      "PhysicsImpulseRadial",
-      "PhysicsTestCollect",
-      "PhysicsTestRay",
-      "PortraitLocation",
-      "ProjectedMeshDecal",
-      "Quest",
-      "QuestRelay",
-      "QuestTrigger",
-      "RainObject",
-      "RainSettingsComponent",
-      "RemoteScript",
-      "ResurrectionPoint",
-      "ResurrectionTower",
-      "ScaleAlpha",
-      "ScenarioOverrideVolume",
-      "ScreenEffectComponent",
-      "ScriptObject",
-      "ScriptRelay",
-      "ScriptTimer",
-      "SeeingStone",
-      "ShadowVolume",
-      "SkyCamera",
-      "SkyShadowComponent",
-      "SnowVolume",
-      "Sound",
-      "SpecialFXStatic",
-      "SpiderHabitatMarker",
-      "SpiderNoSpawnMarker",
-      "SpiderObject",
-      "SpiderRegionMarker",
-      "SpiderSpawnMarker",
-      "StartupCommand",
-      "StreamingStamp",
-      "StreamingStampController",
-      "TeleportPoint",
-      "TravelPoint",
-      "TriggerSpatialBase",
-      "TriggerSpatialDims",
-      "TriggerSpatialShape",
-      "UIEffectPreviewer",
-      "UISceneCamera",
-      "VegetationDisplacer",
-      "VegetationLandscape",
-      "VegetationPlacement",
-      "VegetationPlacementOverridable",
-      "VegetationPlanter",
-      "VolumeController",
-      "WeatherAreaFXController",
-      "WeatherAtmosphereController",
-      "WeatherCameraFXController",
-      "WeatherFXController",
-      "WeatherLightBaseController",
-      "WeatherStaticFXController",
-      "WindDamper",
-      "WindSettingsComponent",
-      "WorldActiveTag",
-      "WorldActiveTagMgrScript",
-      "WorldCamera",
-      "WorldCameraController",
-      "WorldCameraFocusPoint",
-      "WorldCameraInfluencePoint",
-      "WorldFocusPuzzle",
-      "WorldMap",
-      "WorldMapNavMarker",
-      "WorldModel",
-      "WorldModelBase",
-      "WorldModelBlocker",
-      "WorldModelBlockerTemplate",
-      "WorldModelSkyShadow",
-      "WorldNote",
-      "WorldPerspectivePuzzle",
-      "WorldPuzzleDoor",
-      "WorldUICameraPoint",
-      "WorldUICursorVolume",
-      "WorldUIFactionHierarchy",
-      "WorldUIFort",
-      "WorldUIFortPiece",
-      "WorldUIInteractable",
-      "WorldUIInteractionPoint",
-      "WorldUIMapPointOfInterest",
-      "WorldUIMapZoneInfoNode",
-      "WorldUIMenuManager",
-      "WorldUIRegionPoint",
-      "WorldUIStore",
-      "WorldUIZoneMap"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      }
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x31e9ac",
-     "classes": [
-      "CharacterProp",
-      "Prop"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      }
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x31ebf4",
-     "classes": [
-      "MapCanvas"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0x341"
-       ],
-       "kind": "i8"
-      }
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0x341"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x58f394",
-     "classes": [
-      "CombatCompanionModelInstance"
-     ]
-    },
-    {
-     "function": "0x629200",
-     "classes": [
-      "CWorldUICharacter",
-      "CWorldUIFactionMember",
-      "CWorldUIMount",
-      "CWorldUIPlayer",
-      "CWorldUIVendor"
-     ]
-    },
-    {
-     "function": "0x7f5e80",
-     "classes": [
-      "LightStaticOctree"
-     ]
-    },
-    {
-     "function": "0x187792c",
-     "classes": [
-      "CClientCinematicCamera",
-      "CClientCinematicCrowd",
-      "CClientCinematicDirector",
-      "CClientCinematicEffectSeq",
-      "CClientCinematicMovementBase",
-      "CClientCinematicSound",
-      "CClientCinematicVisibleBase",
-      "CClientCinematicWorldModel",
-      "CinematicFireStream",
-      "CinematicMaterialController"
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      },
-      {
-       "offsets": [
-        "0x128"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x187ddc8",
-     "classes": [
-      "CWorldUIStash"
-     ]
-    },
-    {
-     "function": "0x187e8d8",
-     "classes": [
-      "CWorldUIGarrison"
-     ]
-    },
-    {
-     "function": "0x1886928",
-     "classes": [
-      "CWorldUIProductDisplay"
-     ]
-    },
-    {
-     "function": "0x19bffac",
-     "classes": [
-      "CPlayerObj"
-     ]
-    },
-    {
-     "function": "0x1a087dc",
-     "classes": [
-      "InventoryItemUI"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0x9ac"
-       ],
-       "kind": "i8"
-      }
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0x9ac"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1a4d3c0",
-     "classes": [
-      "FactionMemberProp"
-     ],
-     "stored": [
-      {
-       "offsets": [
-        "0x428"
-       ],
-       "kind": "i8"
-      }
-     ],
-     "written": {
-      "offsets": [
-       "0x428"
-      ],
-      "kind": "i8"
-     },
-     "into": [
-      {
-       "offsets": [
-        "0x428"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1a64ca4",
-     "classes": [
-      "DecalLightDirectional",
-      "LightBase",
-      "LightCube",
-      "LightDirectional",
-      "LightDirectionalShadow",
-      "LightPoint",
-      "LightSpot",
-      "LightStaticVolume"
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      },
-      {
-       "offsets": [
-        "0x121"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1b1fb14",
-     "classes": [
-      "SpecialFX"
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      },
-      {
-       "offsets": [
-        "0x170"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1b20448",
-     "classes": [
-      "SpecialFXSeq"
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      },
-      {
-       "offsets": [
-        "0x279"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1d684b0",
-     "classes": [
-      "CClientCinematicModel"
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      },
-      {
-       "offsets": [
-        "0x128"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1d6bcb8",
-     "classes": [
-      "CClientCinematicDirLight",
-      "CClientCinematicLightBase",
-      "CClientCinematicPointLight",
-      "CClientCinematicSpotLight"
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      },
-      {
-       "offsets": [
-        "0x128"
-       ],
-       "kind": "i8"
-      }
-     ]
-    },
-    {
-     "function": "0x1d6e768",
-     "classes": [
-      "CGlyphItemModel"
-     ]
-    },
-    {
-     "function": "0x727dc80",
-     "classes": [
-      "CClientCinematicEffect"
-     ],
-     "into": [
-      {
-       "offsets": [
-        "0xe9"
-       ],
-       "kind": "i8"
-      },
-      {
-       "offsets": [
-        "0x128"
-       ],
-       "kind": "i8"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "PhysicsTestCollect:GetEnabled",
-   "self_class": "PhysicsTestCollect",
-   "slot": 36,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x1a52e3c",
-     "classes": [
-      "PhysicsTestCollect"
-     ],
-     "path": {
-      "offsets": [
-       "0x128"
-      ],
-      "kind": "i8",
-      "truth": true,
-      "conv": null
-     }
-    }
-   ]
-  },
-  {
-   "binding": "PhysicsTestCollect:SetEnabled",
-   "self_class": "PhysicsTestCollect",
-   "slot": 35,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x1a5320c",
-     "classes": [
-      "PhysicsTestCollect"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "PhysicsTestRay:GetEnabled",
-   "self_class": "PhysicsTestRay",
-   "slot": 36,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x1a534d4",
-     "classes": [
-      "PhysicsTestRay"
-     ],
-     "path": {
-      "offsets": [
-       "0x1a8"
-      ],
-      "kind": "i8",
-      "truth": true,
-      "conv": null
-     }
-    }
-   ]
-  },
-  {
-   "binding": "PhysicsTestRay:GetTriggeringCharacter",
-   "self_class": "PhysicsTestRay",
-   "slot": 40,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "BaseClass*",
-   "implementations": [
-    {
-     "function": "0x1a53970",
-     "classes": [
-      "PhysicsTestRay"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "PhysicsTestRay:GetTriggeringObject",
-   "self_class": "PhysicsTestRay",
-   "slot": 39,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "BaseClass*",
-   "implementations": [
-    {
-     "function": "0x1a5397c",
-     "classes": [
-      "PhysicsTestRay"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "PhysicsTestRay:SetEnabled",
-   "self_class": "PhysicsTestRay",
-   "slot": 35,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x1a53fa4",
-     "classes": [
-      "PhysicsTestRay"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "TriggerSpatialBase:DebugEnter",
-   "self_class": "TriggerSpatialBase",
-   "slot": 39,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "GameBase*",
-   "implementations": [
-    {
-     "function": "0x7f5d50",
-     "classes": [
-      "TriggerSpatialBase",
-      "TriggerSpatialDims",
-      "TriggerSpatialShape"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "TriggerSpatialBase:DebugExit",
-   "self_class": "TriggerSpatialBase",
-   "slot": 40,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "GameBase*",
-   "implementations": [
-    {
-     "function": "0x7f5d60",
-     "classes": [
-      "TriggerSpatialBase",
-      "TriggerSpatialDims",
-      "TriggerSpatialShape"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "TriggerSpatialBase:GetEnabled",
-   "self_class": "TriggerSpatialBase",
-   "slot": 38,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x3daf9c",
-     "classes": [
-      "TriggerSpatialBase",
-      "TriggerSpatialDims",
-      "TriggerSpatialShape"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "TriggerSpatialBase:GetTriggeringCharacter",
-   "self_class": "TriggerSpatialBase",
-   "slot": 36,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "BaseClass*",
-   "implementations": [
-    {
-     "function": "0x1a52cc4",
-     "classes": [
-      "TriggerSpatialBase",
-      "TriggerSpatialDims",
-      "TriggerSpatialShape"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "TriggerSpatialBase:GetTriggeringObject",
-   "self_class": "TriggerSpatialBase",
-   "slot": 35,
-   "kind": "get",
-   "register": "rax",
-   "c_type": "BaseClass*",
-   "implementations": [
-    {
-     "function": "0x1a52cd0",
-     "classes": [
-      "TriggerSpatialBase",
-      "TriggerSpatialDims",
-      "TriggerSpatialShape"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "TriggerSpatialBase:SetEnabled",
-   "self_class": "TriggerSpatialBase",
-   "slot": 37,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "bool",
-   "implementations": [
-    {
-     "function": "0x3d9cc8",
-     "classes": [
-      "TriggerSpatialBase",
-      "TriggerSpatialDims"
-     ]
-    },
-    {
-     "function": "0x48ab0c0",
-     "classes": [
-      "TriggerSpatialShape"
-     ]
-    }
-   ]
-  },
-  {
-   "binding": "WorldModel:DetachObject",
-   "self_class": "WorldModel",
-   "slot": 36,
-   "kind": "set",
-   "register": "rdx",
-   "c_type": "GameBase*",
-   "implementations": [
-    {
-     "function": "0x1a2aed4",
-     "classes": [
-      "WorldModel"
-     ]
-    }
-   ]
   }
  ]
 }

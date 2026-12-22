@@ -592,8 +592,8 @@ def test_the_data_names_and_types_the_functions():
     signature and status; 116 handlers refused (114 whose first Lua argument is the colon call's
     receiver, the classes' Cast functions among them, and 2 that hand a Lua argument to another
     call). 27 have a parameter beyond the Lua arguments, typed: 18 the address of the list the
-    Lua method pushes (a pointer by the call site's value), 8 bools and 1 pointer by the
-    functions' own code; 7 are unproven (5 pass an int32 Lua argument one byte wide). Of the 526
+    Lua method pushes (17 used as a pointer by the function's own code, 1 a pointer by the call
+    site's value), 8 bools and 1 pointer by the functions' own code; 7 are unproven (5 pass an int32 Lua argument one byte wide). Of the 526
     whose result nothing uses, the other call sites in the exe type one (AttachCinemaArmor: a
     bool by its 9 sites); at 452 on Steam (453 on GOG) none of them reads it."""
     steam, gog = _data_functions("steam-1.21"), _data_functions("gog-1.21")
@@ -602,7 +602,8 @@ def test_the_data_names_and_types_the_functions():
         assert (len(got["functions"]), st["proven"], st["result"], st["unproven"], len(got["refused"])) == \
             (744, 211, 526, 7, 116)
         assert sum(1 for f in got["functions"] if f["proofs"]) == 27
-        assert sum(1 for f in got["functions"] for p in f["proofs"] if p.endswith("the list the Lua method pushes")) == 18
+        lists = [p for f in got["functions"] for p in f["proofs"] if "the address of the list the Lua method pushes" in p]
+        assert (len(lists), sum(1 for p in lists if p.endswith("its code uses it as void*"))) == (18, 17)
         assert [f["name"] for f in got["functions"] if (f["ret_proof"] or "").endswith("call sites in the exe")] == \
             ["CClientCinematicModel::AttachCinemaArmor"]
     unread = [sum(1 for f in got["functions"] for w in f["reasons"] if "none of its" in w) for got in (steam, gog)]
@@ -745,7 +746,7 @@ def test_lists_of_the_steam_exe(steam_flow, steam_table, steam_vtables):
     names = ["AINodeAttract:GetUsers", "NPC:GetFollowers"]
     got = read_functions(steam_flow.af, [steam_flow.by[n] for n in names], [steam_flow.flow(n) for n in names],
                          argflow_classes(steam_table, steam_vtables), steam_flow.side)
-    filled = "parameter 1 (rdx): the call site passes the address of the list the Lua method pushes"
+    filled = "parameter 1 (rdx, the address of the list the Lua method pushes): its code uses it as void*"
     assert [(f["name"], f["function"], f["params"], f["status"], f["proofs"]) for f in got["functions"]] == [
         ("AINodeAttract::GetUsers", "0x1acec0c", [("void*", "pArg1")], "result", [filled]),
         ("NPC::GetFollowers", "0x1a8c900", [("void*", "pArg1"), ("void*", "pArg2")], "result", [filled])]

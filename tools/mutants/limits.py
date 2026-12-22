@@ -258,7 +258,7 @@ MUTANTS = [
      "                    st.pop(d, None)",
      [AF, "-k", "cannot_be_said_to_hold"], False, None),
     ("globals: a place no decoding reaches blocks, whatever its bytes read as", "sdkgen/globalobj.py",
-     "                    if self.may_write(rva + p, g):", "                    if True:",
+     "                if self.may_write(place, g):", "                if True:",
      [AF, "-k", "cannot_be_said_to_hold"], False, None),
     ("globals: a reading that stores counts for nothing", "sdkgen/globalobj.py",
      '            if m == "lea" or m in READ_MODIFY_WRITE or any(', '            if m == "lea" or False and any(',

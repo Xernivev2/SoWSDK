@@ -17,9 +17,9 @@ from __future__ import annotations
 
 from typing import Dict, Optional
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from capstone.x86 import X86_OP_IMM, X86_OP_REG
 
+from .insns import Decoder
 from .vtables import _norm, mnemonic
 
 LIMIT = 400                    # instructions walked in one function, over all its paths
@@ -32,8 +32,7 @@ class DestructorReader:
 
     def __init__(self, pe):
         self.pe = pe
-        self.md = Cs(CS_ARCH_X86, CS_MODE_64)
-        self.md.detail = True
+        self.md = Decoder()
         self.base = pe.image_base
 
     def _insn(self, a: int):

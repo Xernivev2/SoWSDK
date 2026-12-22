@@ -41,10 +41,11 @@ classes.json has no table for them. What the code writes into the global says wh
 
 from __future__ import annotations
 
+import array
 import bisect
 import re
 import struct
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
 from capstone import CS_AC_WRITE
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
@@ -67,6 +68,21 @@ TRIED_ENTRIES = 4        # entries before a place a confirming descent starts fr
 PADDED = 0x400           # how far back the int3 padding before a pointer-reached function is sought
 
 
+class PlacesByTarget:
+    """Which places of the code reach which targets, from every (place, target): built once, so that
+    asking for one target does not read the whole code again."""
+    BIAS = 1 << 33                                       # a target read from junk bytes may lie before the image
+
+    def __init__(self, pairs: Iterable[Tuple[int, int]]):
+        self._keys = array.array("Q", sorted((t + self.BIAS) << 30 | p for p, t in pairs))
+
+    def between(self, lo: int, hi: int) -> List[int]:
+        """The places whose target lies in [lo, hi], in the order of the code."""
+        a = bisect.bisect_left(self._keys, (lo + self.BIAS) << 30)
+        b = bisect.bisect_left(self._keys, (hi + 1 + self.BIAS) << 30)
+        return sorted(k & 0x3FFFFFFF for k in self._keys[a:b])
+
+
 class GlobalObjects:
     """The object behind each global pointer a walk calls through, resolved once per global."""
 
@@ -84,6 +100,8 @@ class GlobalObjects:
         self._vt: Optional[VTableReader] = None
         self._got: Dict[int, Dict] = {}
         self._ptrs: Optional[List[int]] = None            # code addresses stored in data
+        self._jumps: Optional[PlacesByTarget] = None      # every jmp rel32 and jcc rel32
+        self._rips: Optional[PlacesByTarget] = None       # every ModRM of [rip + disp32], by what no immediate gives
         self._clobbers: Dict[Tuple[int, int], frozenset] = {}   # registers.clobbers, by (function, depth)
 
     # -- references --------------------------------------------------------------------------
@@ -91,21 +109,20 @@ class GlobalObjects:
         """({address: instruction} whose rip-relative operand is g, disp32 places none confirms)."""
         found: Dict[int, object] = {}
         unconfirmed: List[int] = []
-        for rva, raw in self._code:
-            want = {g - rva - 5 - k for k in IMM_LENGTHS}       # ModRM place + disp32 = g - 5 - imm
+        if self._rips is None:
             unpack = struct.unpack_from
-            for m in _MODRM_RIP.finditer(raw, 0, max(0, len(raw) - 5)):
-                p = m.start()
-                if p + unpack("<i", raw, p + 1)[0] not in want:
-                    continue
-                insn = self._decoded_at(rva + p + 1)
-                if insn is None:
-                    if self.may_write(rva + p, g):
-                        unconfirmed.append(rva + p)
-                    # else: whatever instruction holds the place reads g, or none references it
-                elif self._rip_target(insn) == g:
-                    found[insn.address - self.base] = insn
-                # else: an instruction whose immediate is longer than this place assumed; not g
+            self._rips = PlacesByTarget(
+                (rva + m.start(), rva + m.start() + 5 + unpack("<i", raw, m.start() + 1)[0])
+                for rva, raw in self._code for m in _MODRM_RIP.finditer(raw, 0, max(0, len(raw) - 5)))
+        for place in sorted(p for k in IMM_LENGTHS for p in self._rips.between(g - k, g - k)):
+            insn = self._decoded_at(place + 1)
+            if insn is None:
+                if self.may_write(place, g):
+                    unconfirmed.append(place)
+                # else: whatever instruction holds the place reads g, or none references it
+            elif self._rip_target(insn) == g:
+                found[insn.address - self.base] = insn
+            # else: an instruction whose immediate is longer than this place assumed; not g
         return found, unconfirmed
 
     def may_write(self, place: int, g: int) -> bool:
@@ -213,15 +230,11 @@ class GlobalObjects:
 
     def _jump_sources(self, lo: int, hi: int) -> List[int]:
         """Every jmp rel32 / jcc rel32 whose target lies in [lo, hi]."""
-        out = []
-        for rva, raw in self._code:
-            for m in _JUMP32.finditer(raw, 0, max(0, len(raw) - 6)):
-                p = m.start()
-                n = len(m.group())
-                t = rva + p + n + 4 + struct.unpack_from("<i", raw, p + n)[0]
-                if lo <= t <= hi:
-                    out.append(rva + p)
-        return out
+        if self._jumps is None:
+            self._jumps = PlacesByTarget(
+                (rva + m.start(), rva + m.end() + 4 + struct.unpack_from("<i", raw, m.end())[0])
+                for rva, raw in self._code for m in _JUMP32.finditer(raw, 0, max(0, len(raw) - 6)))
+        return self._jumps.between(lo, hi)
 
     def _descent(self, entry: int) -> Dict[int, object]:
         """Every instruction reachable from `entry` by its jumps (calls not followed): near it, in

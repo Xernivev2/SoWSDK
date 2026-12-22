@@ -35,10 +35,10 @@ import struct
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from .classdefs import ClassTable
+from .insns import Decoder
 from .pe import PEImage
 
 MAX_DEPTH = 3
@@ -47,8 +47,8 @@ MAX_DEPTH = 3
 # block any walk meets is 1,083 instructions on both builds (Steam 0x505627, GOG 0x2345b7), so no
 # real block is cut; tests/test_argflow.py pins that block.
 BLOCK_CAP = 4096
-# A decoded instruction holds about 5 KB. The argument walk keeps every block it reads (some
-# 100,000, 7 GB, read again and again); a pass over other functions' code (callsites.py,
+# The argument walk keeps every block it reads (some 100,000, read again and again; insns.py makes an
+# instruction small enough for that); a pass over other functions' code (callsites.py,
 # implreturns.py: some 470,000 more blocks, each read once or twice) keeps at most this many of its
 # own, the least recently used dropped first. Decoding is deterministic, so a dropped block is
 # decoded again when next asked for.
@@ -135,8 +135,7 @@ class VTable:
 class VTableReader:
     def __init__(self, pe: PEImage):
         self.pe = pe
-        self.md = Cs(CS_ARCH_X86, CS_MODE_64)
-        self.md.detail = True
+        self.md = Decoder()
         self._lea_targets: Optional[Set[int]] = None
         self._dtors: Dict[int, bool] = {}
         self._dtor_reader = None

@@ -123,6 +123,10 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Fields named by the property their class's reader fills them with | 174: bool 73, float 34, int 11, record 56 |
 | Property stores refused, by reason | 123: a value ... 68; the store at ... does not follow the getter on every path 38; ... stores over the field again 6; read from another record than the object's own (...) 4; the property fills 3 fields of the class 3; the property fills 2 fields of the class 2; only a subclass's method fills it (AINodeSmartObject) 1; only a subclass's method fills it (AtmosphereSpatialBlend) 1 |
 | CONTROL: getter calls whose key is not known; readers the walk cuts short (READER_BLOCKS) | 705; 0 |
+| C++ classes outside the ClassDef line their constructors' own texts name (roadmap 3.12) | 73: 62 allocated at the size their destructor frees; 11 texts refused |
+| CONTROL: texts X::Method whose function lies in a named table: in X's | 9; in another's 0 |
+| Members a printed condition quotes | 4: AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutGangLeader, AISpawnerAmbientGangMember::m_bCanSpawnBeforeGangLeader, AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutTrait, AISpawnerAmbientGangMember::m_bCanSpawnWithoutTrait; 0 refused |
+| Singletons their messages name (global, getters read) | 4: CAvianMgr 0x2a86878, 4; CClutterMgr 0x2a86840, 3; CNativeLifeMgr 0x2a86848, 1; CSpiderMgr 0x2a86870, 12; 0 refused |
 | Non-virtual methods Lua reaches, named by the one call each handler makes on self (item 1.7) | 744: proven 211, return type unproven 526, unproven 7; 116 handlers or names refused |
 | Free functions static Lua functions name, the one engine call each handler makes with every argument (item 3.10) | 23: proven 7, return type unproven 8, unproven 8; 211 handlers or names refused |
 | CONTROL: calls receiving more Lua arguments than the handler has besides self | 0 of 1689 |

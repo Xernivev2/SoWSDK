@@ -146,3 +146,5 @@ steam-1.21    tests/test_slotcalls.py::test_the_slot_calls_of_the_steam_exe
 steam-1.21    tests/test_slotaccess.py::test_the_virtual_accessors_of_the_steam_exe
 steam-1.21    tests/test_diagnostics.py::test_the_exes_texts[steam-1.21]
 gog-1.21      tests/test_diagnostics.py::test_the_exes_texts[gog-1.21]
+steam-1.21    tests/test_insns.py::test_the_exes_code_decodes_alike[steam-1.21]
+gog-1.21      tests/test_insns.py::test_the_exes_code_decodes_alike[gog-1.21]

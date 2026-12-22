@@ -49,6 +49,7 @@ type (`tag`, `lua_type`) and the names (`metatables`), when no store is unresolv
 from __future__ import annotations
 
 import collections
+import re
 import struct
 import types
 from typing import Dict, FrozenSet, List, Optional, Set, Tuple
@@ -83,6 +84,9 @@ def key_strings(pe) -> List[int]:
     return out
 
 
+_RIP_LEA = re.compile(rb"[\x48\x4C]\x8D[\x05\x0D\x15\x1D\x25\x2D\x35\x3D]")      # no two overlap
+
+
 def key_references(reader) -> Dict[int, List[int]]:
     """function entry -> the sites of `lea r64, [rip + key]` in it (rip-relative leas, decoded)."""
     pe = reader.pe
@@ -92,9 +96,8 @@ def key_references(reader) -> Dict[int, List[int]]:
         if not pe.is_exec(sec.rva):
             continue
         data = pe.section_raw(sec)
-        for o in range(len(data) - 7):
-            if data[o] not in (0x48, 0x4C) or data[o + 1] != 0x8D or (data[o + 2] & 0xC7) != 0x05:
-                continue
+        for m in _RIP_LEA.finditer(data, 0, max(0, len(data) - 5)):
+            o = m.start()
             t = sec.rva + o + 7 + struct.unpack_from("<i", data, o + 3)[0]
             if t not in keys:
                 continue

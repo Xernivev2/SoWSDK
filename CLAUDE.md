@@ -303,8 +303,14 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   returns nothing leaves both registers, one that returns in rax leaves xmm0). A direct call's
   result is also typed at the function's other call sites in the exe (`sdkgen/callsites.py`),
   read as wide as the widest site reads it. Both read other functions' code through block caches
-  of their own (`vtables.own_blocks`, at most `BLOCK_CACHE` blocks): a decoded instruction holds
-  about 5 KB, and the walk's own cache already holds 7 GB on Steam.
+  of their own (`vtables.own_blocks`, at most `BLOCK_CACHE` blocks).
+- Decoding (`sdkgen/insns.py`, measured 2026-12-21): every reader decodes through `Decoder`, never
+  through `capstone.Cs`: capstone's instruction holds about 5 KB and reads each field through ctypes
+  (a scan took some 47 GB), an `Insn` holds the fields the generator reads, shared by every
+  instruction of the same bytes. A field the generator starts to read is added to `Insn` and to
+  `tests/test_insns.py`, which holds every field to capstone's over random bytes and both exes. A
+  search over the whole code by target is asked of an index built once
+  (`globalobj.PlacesByTarget`), never by a new pass.
 - Compares (`argvalues.compare_use`): `test r, r` and `cmp r, 0` ask whether a value is zero, any
   other compare reads the value (no bool); the first branch after it, with nothing between that
   sets the flags, reads it signed or unsigned, but a value widened with movzx or movsx and then

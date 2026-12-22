@@ -15,15 +15,19 @@ HostEffectPreviewer): compiled in, never registered, so the class system cannot 
 
 from __future__ import annotations
 
+import re
 import struct
 from typing import Dict, List, Optional, Tuple
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from capstone.x86 import X86_OP_MEM, X86_OP_REG
 
+from .insns import Decoder
 from .vtables import _norm
 
 STORE_WINDOW = 6        # instructions from the lea in which the store must come
+
+
+_RIP_LOAD = re.compile(rb"[\x48\x4C][\x8D\x8B][\x05\x0D\x15\x1D\x25\x2D\x35\x3D]")      # no two overlap
 
 
 def rip_references(pe, targets) -> Dict[int, List[Tuple[int, str]]]:
@@ -35,11 +39,11 @@ def rip_references(pe, targets) -> Dict[int, List[Tuple[int, str]]]:
         if not sec.executable or not sec.raw_size:
             continue
         raw = pe.section_raw(sec)
-        for i in range(len(raw) - 7):
-            if raw[i] in (0x48, 0x4C) and raw[i + 1] in (0x8D, 0x8B) and (raw[i + 2] & 0xC7) == 0x05:
-                t = sec.rva + i + 7 + struct.unpack_from("<i", raw, i + 3)[0]
-                if t in want:
-                    out.setdefault(t, []).append((sec.rva + i, "lea" if raw[i + 1] == 0x8D else "mov"))
+        for m in _RIP_LOAD.finditer(raw, 0, max(0, len(raw) - 5)):
+            i = m.start()
+            t = sec.rva + i + 7 + struct.unpack_from("<i", raw, i + 3)[0]
+            if t in want:
+                out.setdefault(t, []).append((sec.rva + i, "lea" if raw[i + 1] == 0x8D else "mov"))
     return out
 
 
@@ -88,8 +92,7 @@ def stored_into(pe, site: int, md) -> Optional[int]:
 def class_list(pe, records: Dict[int, str]) -> Dict:
     """The class list: its RVA, its entries, each registered record's index (`index`: name ->
     position), and the records left out, with whether anything refers to them."""
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     refs = rip_references(pe, records)
     slots: Dict[int, int] = {}                           # slot -> record
     for rec, sites in refs.items():

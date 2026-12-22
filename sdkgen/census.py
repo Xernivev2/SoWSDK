@@ -27,9 +27,9 @@ import re
 import struct
 from typing import Dict, Iterable, List, Optional
 
-from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from capstone.x86 import X86_OP_MEM, X86_OP_REG
 
+from .insns import Decoder
 from .vtables import VTableReader, mnemonic
 
 WINDOW = 8              # instructions after the lea in which the store must come
@@ -54,8 +54,7 @@ def rtti_names(pe) -> Dict[int, str]:
 
 def stored_tables(pe, targets: Iterable[int]) -> Dict[int, List[int]]:
     """{table: [the lea sites of its stores at [x + 0]]} (see STORE), among `targets`."""
-    md = Cs(CS_ARCH_X86, CS_MODE_64)
-    md.detail = True
+    md = Decoder()
     wanted = set(targets)
     base = pe.image_base
     entries = sorted(pe.function_entries())
