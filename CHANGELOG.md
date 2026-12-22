@@ -257,6 +257,18 @@ virtual function is a breaking change.
   27 minutes. `sdkgen/insns.py` keeps the fields of an instruction the generator reads, not
   capstone's whole record of it, and every one is held to capstone's by a test. The data is the same.
   21 new mutants: 1,186 in all.
+- Item 3.11, step 7: 41 more of the virtual functions without a name can be called with proven parameters,
+  on both builds alike: 228 of 327 now (114 with their return type too, 88 before), 99 open. The generator
+  reads the calls the game makes on every object whose class it knows (1,212, 265 before), what each passes
+  and does with the result, and holds a function that passes its parameters on to such a call to what the
+  slot called takes. A parameter on the stack no longer needs a proven type to be declared (its place there
+  is the same for any). BREAKING: `Unk_085` to `Unk_088` are declared by CCharacter, no longer by NPC and
+  CPlayerObj each, `Unk_027` to `Unk_029` by CClientCinematicEffectBase, no longer by CClientCinematicEffect
+  and EffectSeq, and `Unk_024` to `Unk_029` by AtmosphereController, no longer by its three children: a call
+  on any of them still compiles, a pointer to a member of it is the base's. `slot_calls` in `arguments.json`
+  lists its calls by the class of their object (`classes`, `objects`) instead of the function that reaches
+  them (`functions`), and `slot_params` gains `object_calls`. FIXED: `Unk_029` of AtmosphereLinear and
+  AtmosphereSpatialBlend lacked the parameter AtmosphereVolume's reads. 57 new mutants: 1,618 in all.
 
 ## 0.2.0 (2026-12-18)
 

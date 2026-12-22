@@ -24,10 +24,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_031(void* pArg1) override;  // slot 0x31, declared on AINodeAbstract
-    SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT uint32 Unk_038() override;  // slot 0x38, declared on AINodeAbstract
     SOW_UNNAMED_SLOT void* Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_04B() override;  // slot 0x4B, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT void Unk_04B(void* pArg1) override;  // slot 0x4B, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04D() override;  // slot 0x4D, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04E() override;  // slot 0x4E, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract

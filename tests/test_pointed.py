@@ -276,6 +276,15 @@ def test_what_the_builds_say_of_an_object():
     assert pointed.together({"steam-1": both, "gog-1": _doc(pointers=("Left+0x150", "Other+0x30"))}) == {}
 
 
+def test_what_a_pointer_leads_to():
+    """The class of what a member points to, and the object of pointers.json it is, asked by the class whose bytes hold
+    the member or one below it; an object of no known class by its name alone, and nothing where none is known."""
+    doc = {"objects": {"Left+0x8": {"is": "Mid", "pointers": ["Left+0x8", "Right+0x10"]}, "Left+0x20": {"is": None, "pointers": ["Left+0x20"]}}}
+    leads = pointed.leads_of(doc, lambda cls, _off: {"Below": "Left"}.get(cls, cls))
+    assert leads("Left", 8) == leads("Below", 8) == leads("Right", 0x10) == ("Mid", "Left+0x8")
+    assert (leads("Left", 0x20), leads("Left", 0x10)) == ((None, "Left+0x20"), (None, None))
+
+
 def test_two_builds_pointers_compared():
     a = _doc()
     assert pointed.compare(a, a)["objects"] == [] == pointed.compare(a, a)["differ"] and pointed.compare(a, a)["alike"] == 1

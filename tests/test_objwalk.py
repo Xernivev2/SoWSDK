@@ -320,7 +320,8 @@ CODE = {
     SECOND: [("4883e908", "sub rcx, 8"), ("e9f7000000", "jmp 0x5000")],
     UNMADE: [("488d05f9e0ffff", "lea rax, [rip - 0x1f07]"), ("488901", "mov qword ptr [rcx], rax"), ("48894108", "mov qword ptr [rcx + 8], rax"), ("c3", "ret")],
     STARTS: [("488d05f9dfffff", "lea rax, [rip - 0x2007]"), ("488901", "mov qword ptr [rcx], rax"), ("c3", "ret")],
-    HEADER: [("488b41f8", "mov rax, qword ptr [rcx - 8]"), ("48894120", "mov qword ptr [rcx + 0x20], rax"), ("e9f3cbffff", "jmp 0x1e00")],
+    HEADER: [("488b41f8", "mov rax, qword ptr [rcx - 8]"), ("48894120", "mov qword ptr [rcx + 0x20], rax"), ("84d2", "test dl, dl"),
+        ("7406", "je 0x5212"), ("488b01", "mov rax, qword ptr [rcx]"), ("ff6008", "jmp qword ptr [rax + 8]"), ("e9e9cbffff", "jmp 0x1e00")],
 }
 
 
@@ -647,6 +648,7 @@ def test_a_function_that_reads_a_blocks_header(walks):
     element before the end the field points to."""
     out, past, _asked = _read(walks, FREES)
     assert {p: u for (_c, p), u in out.items()} == {"8": {"load 8", "pointer 8"}} and past == {}
+    assert Reach(walks, lambda c, _g: c).read(FREES, "C", lambda _c: 0x100).through == {}, "a call through a table there too"
     assert {p for _c, p in _read(walks, LAST)[0]} == {"8", "8>-4"}
 
 
@@ -730,3 +732,14 @@ def test_whose_field_a_place_is(walks, monkeypatch):
     c8 = next(f for f in got["classes"]["Root"] if f["offset"] == "0x8")
     assert c8 == {"offset": "0x8", "why": "used at 1 and at 4 bytes",
                   "uses": [["load", 4, hex(CAST), hex(CAST)], ["one", 1, hex(STORES), hex(STORES)]]}
+
+
+def test_the_calls_through_the_classes_tables(walks, monkeypatch):
+    """Every call the classes' functions make through the table of an object of theirs, or of one a member points to, by
+    the class whose functions make it (roadmap 3.11): slotcalls.py reads what each passes."""
+    classes = [_class("Root", None, 0x10, [UNLESS], 0x9100), _class("Mid", "Root", 0x40, [SWITCH, WHOSE], 0x9110)]
+    monkeypatch.setattr(fields, "own_blocks", lambda _r: walks._block)
+    r = _reader()
+    got = fields.places_of(r, FlowGraph(r), lambda t: t == DIES, classes, [{"name": "Mid::Get", "function": hex(ASKSBYTE)}], lambda _t: [])
+    assert {k: {(f, slot) for f, slot, _at, _n, _tail in v} for k, v in got["through"].items()} == {
+        ("Root", (0,)): {(UNLESS, 1)}, ("Mid", (0,)): {(SWITCH, 1), (ASKSBYTE, 1)}, ("Mid", (8, 0)): {(WHOSE, 1)}}

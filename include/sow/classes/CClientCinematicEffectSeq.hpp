@@ -27,13 +27,8 @@ protected:
     ~CClientCinematicEffectSeq() override;
 
 public:
-    // not decided whether CClientCinematicEffectSeq overrides: slots 0x10, 0x12, 0x16..0x17
+    // not decided whether CClientCinematicEffectSeq overrides: slots 0x10, 0x12, 0x16..0x17, 0x27..0x29
     //   (no constructor or destructor stores a table for CClientCinematicEffectBase, and the tables below do not tell its functions from its children's)
-
-    // slots 0x27..0x29: first declared on this class
-    SOW_UNNAMED_RESULT virtual void Unk_027();  // slot 0x27, 1 implementation
-    SOW_UNKNOWN_SLOT virtual void Unk_028();  // slot 0x28, 1 implementation; parameters not known
-    SOW_UNNAMED_RESULT virtual void Unk_029();  // slot 0x29, 1 implementation
 
     void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x159e23, GOG 0x5f644b
     uint32 m_Unk0148;                            // +0x148  kind not proven: compared, Steam 0x159e00, GOG 0x5f6428

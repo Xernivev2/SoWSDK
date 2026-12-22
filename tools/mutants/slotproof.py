@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: MIT
-"""Mutants for the signatures the code proves of the slots nothing names (roadmap 3.11 steps 3 and 4:
-sdkgen/slotcalls.py, sdkgen/slotproof.py and what they read: callsites.py's parameters handed on,
-implreturns.py's addresses, emit_cpp.py's declarations)."""
+"""Mutants for the signatures the code proves of the slots nothing names (roadmap 3.11 steps 3, 4, 5 and 7:
+sdkgen/slotcalls.py, sdkgen/slotproof.py and what they read: objwalk.py's calls through tables, inheritance.py's
+slots called on abstract classes, callsites.py's parameters handed on, implreturns.py's addresses, emit_cpp.py's
+declarations)."""
 
 SC, SF = "sdkgen/slotcalls.py", "sdkgen/slotproof.py"
+OW, IN = "sdkgen/objwalk.py", "sdkgen/inheritance.py"
 CS, IR, EC = "sdkgen/callsites.py", "sdkgen/implreturns.py", "sdkgen/emit_cpp.py"
 
 
@@ -15,68 +17,70 @@ def _p(expr):
     return ["tests/test_slotproof.py", "-k", expr]
 
 
+def _i(expr):
+    return ["tests/test_inheritance.py", "-k", expr]
+
+
 def _e(expr):
     return ["tests/test_emit_compile.py", "-k", expr]
 
 
 MUTANTS = [
-    # step 3: the calls through an object's own table
-    ("slotcalls: a call counts whatever object rcx holds", SC,
-     '''                if held.get("rcx") == OBJ:''', '''                if True:''',
+    # steps 3 and 7: the calls through the tables of known objects
+    ("objwalk: a call counts whatever object rcx holds", OW,
+     ''' and this is not None \\
+                and this[:4] == (v[0], v[1][:-2], v[1][-2], 8):''', ''' and this is not None:''',
      _c("objects_table"), False, None),
-    ("slotcalls: one path that brings the object is enough", SC,
-     '''                met = out if t not in into else into[t] & out''',
-     '''                met = out if t not in into else into[t] | out''',
-     _c("every_path"), False, None),
-    ("slotcalls: a call is judged by one of the blocks that hold it", SC,
-     '''                if all(o[1].get(at) == call for q, o in found.items() if q <= at <= o[0]):''',
-     '''                if True:''',
-     _c("every_path"), False, None),
-    ("slotcalls: a path goes on past a store that crashes", SC,
-     '''            if m in ("ret", "int3", "ud2", "hlt") or null_store(insn):''',
-     '''            if m in ("ret", "int3", "ud2", "hlt"):''',
-     _c("every_path"), False, None),
-    ("slotcalls: every call drops every volatile register", SC,
-     '''        return clobbers(self._decoder, self.base, self.fg, lambda _t: False, self._written, t) | RESULT''',
-     '''        return VOLATILE''',
-     _c("kept_across"), False, None),
+    ("objwalk: a slot loaded into a register is not called", OW,
+     '''            v = vals.get(self._reg(insn, op.reg)) if op.type == X86_OP_REG else None
+        this''', '''            v = None
+        this''',
+     _c("objects_table"), False, None),
+    ("objwalk: a tail jump through a table is a call", OW,
+     '''self._through(insn, ops[0], at, m == "jmp", vals, guards, out)''', '''self._through(insn, ops[0], at, False, vals, guards, out)''',
+     _c("objects_table"), False, None),
+    ("objwalk: a function handed the object makes no calls on it", OW,
+     '''                for (root, place, guards), calls in w.through.items():''',
+     '''                for (root, place, guards), calls in (w.through.items() if f == fn else ()):''',
+     _c("handed_to"), False, None),
+    ("objwalk: a call under a class check is on any object of the class", OW,
+     '''                        out.through.setdefault((mine, p), set())''', '''                        out.through.setdefault((top, p), set())''',
+     _c("class_check"), False, None),
+    ("objwalk: a call under a check no class meets counts", OW,
+     '''                    if runs and (mine, p[0]) not in over:
+                        out.through''', '''                    if (mine, p[0]) not in over:
+                        out.through''',
+     _c("class_check"), False, None),
+    ("objwalk: a call through a pointer past the object's end counts", OW,
+     '''                    if runs and (mine, p[0]) not in over:
+                        out.through''', '''                    if runs:
+                        out.through''',
+     _c("class_check"), False, None),
+    ("fields: the calls through the classes' tables are dropped", "sdkgen/fields.py",
+     '''            for into, those_ in ((images, got.images), (through, got.through)):''', '''            for into, those_ in ((images, got.images),):''',
+     ["tests/test_objwalk.py", "-k", "through_the_classes_tables"], False, None),
+    ("pointed: a member is looked up in the class asked about alone", "sdkgen/pointed.py",
+     '''of.get(key((owner(cls, off), off)), (None, None))''', '''of.get(key((cls, off)), (None, None))''',
+     ["tests/test_pointed.py", "-k", "a_pointer_leads_to"], False, None),
     ("slotcalls: no call drops a register but its result's", SC,
      '''        return clobbers(self._decoder, self.base, self.fg, lambda _t: False, self._written, t) | RESULT''',
      '''        return RESULT''',
-     _c("kept_across"), False, None),
+     _c("leaves_unset"), False, None),
     ("slotcalls: a call through a pointer keeps the registers", SC,
      '''            return VOLATILE
         return clobbers''', '''            return RESULT
         return clobbers''',
-     _c("kept_across"), False, None),
-    ("slotcalls: a switch's cases are not followed", SC,
-     '''                if cases:''', '''                if False:''',
-     _c("switchs_cases"), False, None),
-    ("slotcalls: a function handed the object is not read", SC,
-     '''                    elif t is not None:''', '''                    elif False:''',
-     _c("handed_to"), False, None),
-    ("slotcalls: the object is followed one call too deep", SC,
-     '''        for _hop in range(depth + 1):''', '''        for _hop in range(depth + 2):''',
-     _c("handed_to"), False, None),
-    ("slotcalls: a walk cut short gives what it found", SC,
-     '''            if n > BUDGET:
-                return None''', '''            if n > BUDGET:
-                break''',
-     _c("cut_short"), False, None),
+     _c("leaves_unset"), False, None),
     ("slotcalls: a tail jump's result is used by what follows it", SC,
      '''        if tail:
             return {}''', '''        if False:
             return {}''',
      _c("with_the_result"), False, None),
-    ("slotcalls: a dword copy carries the object", SC,
-     '''    if m == "mov" and len(ops) == 2 and ops[0].type == X86_OP_REG and ops[0].size == 8:''',
-     '''    if m == "mov" and len(ops) == 2 and ops[0].type == X86_OP_REG:''',
-     _c("objects_table"), False, None),
-    ("slotcalls: any field of the object is its table", SC,
-     '''            elif op.base and not op.index and op.disp == 0 and''', '''            elif op.base and not op.index and''',
-     _c("objects_table"), False, None),
-    ("slotcalls: the named methods' calls are not read", SC,
-     ''' | {int(m["function"], 16) for m in methods}''', '''''',
+    ("slotcalls: any table in what a pointer leads to is its object's", SC,
+     '''if len(path) == 2 and path[1] == 0 else (None, None)''', '''if len(path) == 2 else (None, None)''',
+     _c("the_record"), False, None),
+    ("slotcalls: a call on an object of no known class is dropped", SC,
+     ''' if on is not None or obj is not None else ():''', ''' if on is not None else ():''',
      _c("the_record"), False, None),
     # step 5: what the calls pass
     ("slotcalls: a register the call's own operand reads is passed", SC,
@@ -112,14 +116,35 @@ MUTANTS = [
 ''',
      _c("leaves_unset"), False, None),
     ("slotcalls: what calls pass is not recorded", SC,
-     '''            if at in sites and stale is not None:''', '''            if False:''',
+     '''            if stale is not None:''', '''            if False:''',
      _c("the_record"), False, None),
     ("slotproof: a list stands though a call leaves a position of it unset", SF,
-     '''    if unset is not None and taken and unset <= taken[-1]:''', '''    if False:''',
+     '''    fits = unset is None or unset > max(map(position, shown.sure), default=1)''', '''    fits = True''',
      _p("calls_say"), False, None),
     ("slotproof: any position a call leaves unset closes the list", SF,
-     '''    elif not whole and unset != (taken[-1] if taken else 1) + 1:''', '''    elif not whole and unset is None:''',
+     '''bool(held) and fits and may & shown.may <= shown.sure)''', '''bool(held) and fits and (unset is not None or may & shown.may <= shown.sure))''',
      _p("calls_say"), False, None),
+    ("slotproof: a call that leaves a position unset closes nothing", SF,
+     '''may & shown.may <= shown.sure)''', '''may <= shown.sure)''',
+     _p("no_more or calls_say"), False, None),
+    ("slotproof: a position taken in a register may be in the other kind too", SF,
+     '''    can = could_take(sure, unset)''', '''    can = could_take((), unset)''',
+     _p("no_more"), False, None),
+    ("slotproof: a register a call passes may be the other kind's", SF,
+     '''    shown = taken(sites, names)''', '''    shown = taken([{**s, "passes": {}} for s in sites], names)''',
+     _p("no_more"), False, None),
+    ("slotproof: what may be read on the stack is no parameter", SF,
+     '''{ANY_STACK if n.startswith("s") and n not in shown.sure else n for n in (''', '''{n for n in (''',
+     _p("no_more"), False, None),
+    ("slotproof: a gap on the stack is one", SF,
+     '''    names.update({f"s{p}": False for p in range(5, last) if f"s{p}" not in names})
+''', "", _p("gap_on_the_stack"), False, None),
+    ("slotproof: a gap in the registers is filled", SF,
+     '''for p in range(5, last) if f"s{p}" not in names})''', '''for p in range(2, last) if p not in {position(n) for n in names}})''',
+     _p("gap_on_the_stack"), False, None),
+    ("slotproof: a list a call closes says no implementation may read more", SF,
+     '''"no implementation may read another" if alone.whole''', '''"no implementation may read another" if True''',
+     _p("unnamed_slots_of_both"), False, None),
     ("slotproof: a parameter only a call passes is none", SF,
      '''    names = {**{r: False for r in regs}, **names}''', '''    names = dict(names)''',
      _p("calls_say"), False, None),
@@ -159,7 +184,7 @@ MUTANTS = [
      ["tests/test_implreturns.py", "-k", "address_a_function"], False, None),
     # step 4: what proves a parameter list
     ("slotproof: a list is whole though an implementation may read more", SF,
-     '''    elif not whole and unset != (taken[-1] if taken else 1) + 1:''', '''    elif False:''',
+     '''bool(held) and fits and may & shown.may <= shown.sure)''', '''bool(held) and fits)''',
      _p("list_is_whole"), False, None),
     ("slotproof: a gap in the positions is none", SF,
      '''    if taken and taken != list(range(2, taken[-1] + 1)) and''', '''    if False and''',
@@ -167,8 +192,11 @@ MUTANTS = [
     ("slotproof: a position may be in both kinds of register", SF,
      '''    if len(set(taken)) < len(taken):''', '''    if False:''',
      _p("list_is_whole"), False, None),
-    ("slotproof: an xmm or stack position needs no type", SF,
-     '''        if t is None and n not in ("rdx", "r8", "r9"):''', '''        if False:''',
+    ("slotproof: an xmm position needs no type", SF,
+     '''        if t is None and n.startswith("xmm"):''', '''        if False:''',
+     _p("type_of_a_position"), False, None),
+    ("slotproof: a stack position needs a type", SF,
+     '''        if t is None and n.startswith("xmm"):''', '''        if t is None and n not in ("rdx", "r8", "r9"):''',
      _p("type_of_a_position"), False, None),
     ("slotproof: a type holds though another implementation reads more of it", SF,
      '''                            or width <= SIZES.get(next(iter(types)), 8)):''', '''                            or True):''',
@@ -205,8 +233,71 @@ MUTANTS = [
      _p("callers_prove"), False, None),
     # step 4: which slot
     ("slotproof: a site counts though its object's classes disagree on the slot", SF,
-     '''            if len(decl) == 1 and None not in decl:''', '''            if decl and None not in decl:''',
+     '''        if len(on) == 1:''', '''        if on:''',
      _p("which_slot"), False, None),
+    ("slotproof: a class whose line has no such slot has a say in it", SF,
+     '''            if decl is not None:
+                out''', '''            if True:
+                out''',
+     _p("which_slot"), False, None),
+    # step 7: what a known list closes
+    ("slotproof: a known list closes no other", SF,
+     '''        if new == lists:''', '''        if True:''',
+     _p("closes_the_functions"), False, None),
+    ("slotproof: lists are held to one another once", SF,
+     '''        if new == lists:''', '''        if new == lists or lists:''',
+     _p("closes_the_functions"), False, None),
+    ("slotproof: a known list holds for its own slot alone", SF,
+     '''    of = shared(classes, [(n, i) for n, slots in plan.items() for i in slots])''',
+     '''    of = {(n, i): [(n, i)] for n, slots in plan.items() for i in slots}''',
+     _p("every_slot_of_the_function"), False, None),
+    ("slotproof: a call is held to one of the classes its object may be of", SF,
+     '''sorted({(c, sites[at]["slot"]) for ns in on.values() for n in ns''', '''sorted({(c, sites[at]["slot"]) for ns in list(on.values())[:1] for n in ns''',
+     _p("every_slot_of_the_function"), False, None),
+    ("slotproof: all the calls of an unnamed object are of one slot", SF,
+     '''            by.setdefault(sites[at]["slot"], []).append(at)''', '''            by.setdefault(0, []).append(at)''',
+     _p("object_of_no_class"), False, None),
+    ("slotproof: an object of a known class is held to its unnamed calls", SF,
+     '''for at in same if at not in targets})''', '''for at in same})''',
+     _p("object_of_no_class"), False, None),
+    ("slotproof: no call takes a position on the stack", SF,
+     '''can if unset is not None else can | {ANY_STACK})''', '''can)''',
+     _p("calls_show"), False, None),
+    # step 7: the slots two children share, and those called on an abstract class
+    ("inheritance: two children that hold one function show nothing", IN,
+     '''        for x, y in itertools.combinations(tabs, 2):''', '''        for x, y in []:''',
+     _i("two_children"), False, None),
+    ("inheritance: a function two children hold is every class's above them", IN,
+     '''            if _common(classes, [x, y]) == n:''', '''            if True:''',
+     _i("two_children"), False, None),
+    ("inheritance: two children share a slot past a third one's table", IN,
+     '''range(start, min(map(len, tabs.values())))''', '''range(start, min(len(tabs[x]), len(tabs[y])))''',
+     _i("two_children"), False, None),
+    ("inheritance: a stub two children hold is one they inherit", IN,
+     ''' and tabs[x][i] not in stubs]''', ''']''',
+     _i("two_children"), False, None),
+    ("inheritance: two children show a slot their ancestor's table has", IN,
+     '''beyond += [i for i in range(start, min(''', '''beyond += [i for i in range(1, min(''',
+     _i("two_children"), False, None),
+    ("inheritance: every function is a stub", IN,
+     '''    return {f: slots for f, slots in at.items() if len(slots) > 1}''', '''    return dict(at)''',
+     _i("two_children or folds_no"), False, None),
+    ("inheritance: a slot called counts though a table below ends before it", IN,
+     '''        if below and all(k < len(t) for t in below):''', '''        if below:''',
+     _i("called_on_an_abstract"), False, None),
+    ("inheritance: a call declares a slot of a class with a table", IN,
+     '''        if c is None or has_table(classes[c]) or k < out.get(c, 0):''', '''        if c is None or k < out.get(c, 0):''',
+     _i("called_on_an_abstract"), False, None),
+    ("inheritance: a call is of the first class its object may be", IN,
+     '''next((x for x in first if all(x in o for o in others)), None)''', '''next(iter(first), None)''',
+     _i("called_on_an_abstract"), False, None),
+    ("inheritance: the last call read counts the slots", IN,
+     ''' or k < out.get(c, 0):''', ''':''',
+     _i("called_on_an_abstract"), False, None),
+    ("headers: the slots called on an abstract class are not declared", "sdkgen/__main__.py",
+     '''    for more in (inheritance.floors(classes), inheritance.called(classes, (primary.get("arguments") or {}).get("slot_calls"))):''',
+     '''    for more in (inheritance.floors(classes),):''',
+     _i("the_inference"), False, None),
     ("slotproof: slots holding one function are judged apart", SF,
      '''                for m in one:
                     group[m] = one''', '''                pass''',

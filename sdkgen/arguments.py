@@ -35,7 +35,7 @@ from .registry import Registry, type_reads
 from . import returns
 from .argvalues import hex_or_text, target_json, through_json
 from .bindings import BindingReader
-from .flowgraph import MAX_BLOCKS
+from .flowgraph import MAX_BLOCKS, FlowGraph
 from .callsites import HANDED_ON, CallSites
 from .derive import thin_virtuals
 from .hierarchy import view
@@ -221,18 +221,25 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
                                          base_of_classes({c["name"]: c for c in classes}), af.param_reads),
             "slot_reads": slot_reads(af, raw_bindings, classes),
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
-            # roadmap 3.11: what every function of the classes' tables reads of its parameters
-            "slot_params": slotparams.read(af.r, af.fg, classes),
             "functions": functions,
             # roadmap 3.12: what the exe's own diagnostic texts name
             "diagnostics": diagnostics.read(reader, af.fg, af.go, classes),
-            # and what the callers through an object's own table do with each slot's result
-            "slot_calls": slotcalls.read(af.r, af.fg, extra.calls, classes, functions["functions"]),
             # roadmap 3.6: the fields the implementations of a script class's virtual accessors read or store
             "slot_accessors": slotaccess.read(rows, [BindingReader.to_json(b) for b in raw_bindings],
                                               view({c["name"]: c for c in classes}), readings.path, readings.stored,
                                               readings.written, readings.into),
             "bindings": rows}
+
+
+def read_slots(reader, classes: List[Dict], through: Dict, leads) -> Dict:
+    """arguments.json's slot_calls and slot_params (roadmap 3.11): what the callers through the tables of objects of
+    a known class pass and do with the result, and what every function of the classes' tables reads of its
+    parameters, a call it makes there included."""
+    fg = FlowGraph(reader)
+    sc = slotcalls.SlotCalls(reader, fg, CallSites(reader, fg, own_blocks(reader)), own_blocks(reader))
+    calls = slotcalls.read(sc, through, leads)
+    return {"slot_calls": calls,
+            "slot_params": slotparams.read(reader, fg, classes, [int(at, 16) for at in calls["sites"]], sc.passes)}
 
 
 class MethodPaths:

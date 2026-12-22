@@ -25,7 +25,7 @@ public:
 
     // slots 0x23..0x26: first declared on this class
     SOW_UNNAMED_SLOT virtual void Unk_023();  // slot 0x23, 1 implementation; one function with CinematicMaterialController's; returns void: 1 of 1 implementations returns nothing, none a value
-    SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 7 implementations; takes at least rdx (type not proven)
+    SOW_UNNAMED_RESULT virtual void Unk_024(uint64 nArg1);  // slot 0x24, 7 implementations
     SOW_UNNAMED_RESULT virtual void Unk_025();  // slot 0x25, 1 implementation; one function with CinematicMaterialController's
     SOW_UNNAMED_RESULT virtual void Unk_026();  // slot 0x26, 1 implementation; one function with CinematicMaterialController's
 

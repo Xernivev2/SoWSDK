@@ -21,7 +21,7 @@ from .abstract import has_table, read_chains, recover
 from .destructor import DestructorReader
 from .flowgraph import FlowGraph
 from .guard import checked_output
-from .arguments import classdef_tables, compare_arguments, read_arguments, report_lines as arguments_md
+from .arguments import classdef_tables, compare_arguments, read_arguments, read_slots, report_lines as arguments_md
 from .census import Census
 from .luahelpers import HelperReader, classify_helpers, compare_by_handler
 from .pe import PEImage
@@ -154,6 +154,7 @@ def scan_build(build: str, exe: str) -> Dict:
                            tables_of(Census(pe, classdef_tables(classes))))
     pointers, also = pointed.read(got, fields.functions_of(classes, methods))      # roadmap 3.14: and what the pointers lead to
     found = fields.read(got, classes, also)
+    arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),

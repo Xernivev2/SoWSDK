@@ -25,9 +25,9 @@ public:
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
-    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_RESULT void Unk_027(uint64 nArg1, uint64 nArg2, void* pArg3) override;  // slot 0x27, declared on AISpawnerAmbientBase
     SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
-    SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

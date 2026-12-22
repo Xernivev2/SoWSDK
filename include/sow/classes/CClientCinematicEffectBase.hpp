@@ -9,7 +9,7 @@ namespace sow {
 
 // CClientCinematicEffectBase
 //   size 0x140 (320 bytes), abstract (no constructor), ClassDef flags 0x1
-//   parent: CClientCinematicMovementBase; virtual slot count unknown (no table of its own was read)
+//   parent: CClientCinematicMovementBase; 42 virtual slots (at least: Lua bindings, and the slots its descendants share)
 //   registered: entry 396 of the engine's class list
 class CClientCinematicEffectBase : public CClientCinematicMovementBase {
 protected:
@@ -20,7 +20,12 @@ protected:
 public:
     // overrides: every class below CClientCinematicEffectBase holds one function in these slots, other than its parent's (no constructor or destructor stores a table of its own)
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
+    SOW_UNNAMED_RESULT void Unk_024(uint64 nArg1) override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
+
+    // slots 0x27..0x29: first declared on this class
+    SOW_UNNAMED_RESULT virtual void Unk_027();  // slot 0x27, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_028();  // slot 0x28, 2 implementations
+    SOW_UNNAMED_SLOT virtual bool Unk_029();  // slot 0x29, 2 implementations; returns bool: 2 callers' uses
 
 };
 static_assert(sizeof(CClientCinematicEffectBase) == 0x140, "CClientCinematicEffectBase size");

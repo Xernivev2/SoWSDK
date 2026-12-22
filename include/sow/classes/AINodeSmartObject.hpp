@@ -29,13 +29,13 @@ public:
     bool IsAvailable() override;  // slot 0x2F, declared on AINodeAbstract
     SOW_UNNAMED_SLOT bool Unk_030(void* pArg1) override;  // slot 0x30, declared on AINodeAbstract
     SOW_UNNAMED_RESULT void Unk_036() override;  // slot 0x36, declared on AINodeAbstract
-    SOW_UNNAMED_RESULT void Unk_037() override;  // slot 0x37, declared on AINodeAbstract
-    SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT void* Unk_037() override;  // slot 0x37, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT uint32 Unk_038() override;  // slot 0x38, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_039() override;  // slot 0x39, declared on AINodeAbstract
     SOW_UNNAMED_RESULT void Unk_03D(void* pArg1, void* pArg2, bool bArg3) override;  // slot 0x3D, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_048() override;  // slot 0x48, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_04B() override;  // slot 0x4B, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT void Unk_04B(void* pArg1) override;  // slot 0x4B, declared on AINodeUsableAbstract
 
     float m_fReactivationTime;                   // +0x240  derived
     //     Property ReactivationTime: its class's reader 0x3600c8 stores here the float its object's property record holds for it, Get(record, Hash("ReactivationTime"), default).

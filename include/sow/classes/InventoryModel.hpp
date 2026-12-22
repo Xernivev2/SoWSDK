@@ -22,7 +22,7 @@ protected:
 
 public:
     // overrides: InventoryModel's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_004() override;  // slot 0x4, declared on BaseClass
+    SOW_UNNAMED_SLOT bool Unk_004(void* pArg1) override;  // slot 0x4, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_01C() override;  // slot 0x1C, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_01D() override;  // slot 0x1D, declared on BaseClass

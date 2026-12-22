@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
-"""The calls through an object's own table and what callers do with the result (sdkgen/slotcalls.py,
-roadmap 3.11 step 3): the walk's rules on hand-assembled functions checked against capstone first (no
-exe needed), and the Steam exe."""
+"""The calls through the tables of objects of a known class, what they pass and what their callers do with the
+result (sdkgen/slotcalls.py and objwalk.py's `through`, roadmap 3.11 steps 3, 5 and 7), on hand-assembled
+functions checked against capstone first. The exes' own are held in tests/test_fields.py, whose walk finds them."""
 
 import json
 import os
@@ -11,6 +11,7 @@ from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.callsites import CallSites
 from sdkgen.flowgraph import FlowGraph
+from sdkgen.objwalk import IS, ObjWalks, Reach, Walk
 from sdkgen.slotcalls import SlotCalls, read
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -153,9 +154,20 @@ def _calls():
     return SlotCalls(reader, fg, CallSites(reader, fg))
 
 
-def _slots(sc, fn, depth=0):
-    """The slots called on the object fn is handed, by site offset in fn (depth 0: fn's own)."""
-    return {at - fn: (s[0], s[2]) for at, s in sc.sites(fn, depth).items()}
+def _walks():
+    reader, _md = _image()
+    return ObjWalks(reader, FlowGraph(reader), block=reader._block)
+
+
+def _through(fn):
+    """The calls through a table that fn's own code makes: {site offset: (the table's path, slot, whether a tail jump)}."""
+    return {at - fn: (path, slot, tail) for (_root, path, _g), calls in _walks().walk(fn).through.items()
+            for slot, at, _size, tail in calls}
+
+
+def _slots(fn):
+    """Those on the object fn is handed: {site offset: (slot, whether a tail jump)}."""
+    return {at: (slot, tail) for at, (path, slot, tail) in _through(fn).items() if path == (0,)}
 
 
 def test_the_hand_assembled_code():
@@ -186,55 +198,73 @@ def test_the_hand_assembled_code():
 
 def test_a_call_through_the_objects_table():
     """`mov rax, [rcx]; call [rax + 8k]` is slot k, through a register the slot was loaded into too;
-    not through a member's table, a field's, another object's, nor with another object in rcx."""
-    sc = _calls()
-    assert _slots(sc, USES) == {7: (2, False)}
-    assert _slots(sc, TAIL) == {7: (2, True)}
-    assert _slots(sc, PASSED) == {7: (16, False)}
-    for fn in (MEMBER, FIELD, OTHER, SWAPPED, DWORD):
-        assert _slots(sc, fn) == {}, f"{fn:#x}"
+    not through a field, another object's table, nor with another object in rcx, nor through a dword's copy.
+    A pointer's object is called through the table at its own start (MEMBER)."""
+    assert _slots(USES) == {7: (2, False)}
+    assert _slots(TAIL) == {7: (2, True)}
+    assert _slots(PASSED) == {7: (16, False)}
+    for fn in (FIELD, OTHER, SWAPPED, DWORD):
+        assert _through(fn) == {}, f"{fn:#x}"
+    assert _through(MEMBER) == {11: ((8, 0), 1, False)}
 
 
 def test_every_path_must_bring_the_object():
     """A call some path reaches with another object in rcx is not one on this object, where two jumps
-    meet, where one lands inside the block and round a loop; a path that crashes on purpose brings
-    nothing."""
-    sc = _calls()
-    assert _slots(sc, BOTH) == _slots(sc, MERGE) == {}
-    assert _slots(sc, LOOP) == {}
-    assert _slots(sc, NULLED) == {22: (1, True)}
+    meet and where one lands inside the block. A loop's first pass is made on it whatever the next ones are, and a
+    call in C++ is one virtual function's."""
+    assert _slots(BOTH) == _slots(MERGE) == {}
+    assert _slots(LOOP) == {7: (2, False)}
 
 
 def test_a_register_kept_across_a_call():
     """r11 holds the object after a call whose callee never writes it (whole-program optimization), not
     after one that does, nor after a call through a pointer, in the function or in its callee."""
-    sc = _calls()
-    assert _slots(sc, KEPT) == _slots(sc, KEPT_THEN) == {18: (3, False)}
-    assert _slots(sc, LOST) == _slots(sc, POINTER) == _slots(sc, KEPT_DEEP) == {}
+    assert _slots(KEPT) == _slots(KEPT_THEN) == {18: (3, False)}
+    assert _slots(LOST) == _slots(POINTER) == _slots(KEPT_DEEP) == {}
 
 
 def test_a_switchs_cases_keep_what_the_jump_leaves():
     """The cases run with what the registers hold after the block that jumps there: rcx still the
     object in the first; the second puts the image base there."""
-    assert _slots(_calls(), SWITCH) == {0x1C: (5, True)}
+    assert _slots(SWITCH) == {0x1C: (5, True)}
+
+
+def _reached(fn, cls="A", narrow=lambda c, _g: c, walks=None):
+    """{(class, table's path): the calls there, (function, slot, address)} of fn and all it calls on an object of cls."""
+    got = Reach(walks or _walks(), narrow).read(fn, cls, lambda _c: 0x100).through
+    return {k: sorted(c[:3] for c in v) for k, v in got.items()}
 
 
 def test_what_the_object_is_handed_to():
-    """A direct call or a tail jump with the object in rcx runs on the same object, `depth` calls
-    down; a callee past the depth is not read."""
-    sc = _calls()
-    assert sc.walk(HANDS)[1] == {USES} and sc.walk(TAILED)[1] == {LEAF, USES}
-    assert sorted((at, s[0]) for at, s in sc.sites(HANDS, 0).items()) == [(HANDS + 19, 4)]
-    assert sorted((at, s[0]) for at, s in sc.sites(HANDS, 1).items()) == [(USES + 7, 2), (HANDS + 19, 4)]
-    assert sorted(sc.sites(HANDS4)) == [HANDS + 19]                          # HANDS is three down, USES four
-    assert sorted(sc.sites(HANDS3)) == [USES + 7, HANDS + 19]
+    """A direct call or a tail jump with the object in rcx runs on the same object: its calls are the object's too,
+    however many calls down (HANDS4 is three above HANDS, which hands it to USES)."""
+    assert _reached(HANDS) == {("A", (0,)): [(USES, 2, USES + 7), (HANDS, 4, HANDS + 19)]}
+    assert _reached(HANDS4) == _reached(HANDS)
+    assert _reached(TAILED) == {("A", (0,)): [(USES, 2, USES + 7)]}
+    assert _reached(MEMBER) == {("A", (8, 0)): [(MEMBER, 1, MEMBER + 11)]}
 
 
-def test_a_walk_cut_short(monkeypatch):
-    """A function longer than the budget gives no site: what was not read may bring another object."""
-    monkeypatch.setattr("sdkgen.slotcalls.BUDGET", 3)
-    sc = _calls()
-    assert sc.walk(USES) is None and sc.sites(USES) == {}
+def test_a_call_under_a_class_check():
+    """A call under a class check is made on an object of that class, and on none where no class meets it; one in a
+    function that reaches past the object's class is on an object cast down in a way not read."""
+    def walks(*uses):
+        w = Walk()
+        w.through[(0, (0,), frozenset({(IS, (0, (), 0), 0x77)}))] = {(3, 0x1010, 3, False)}
+        w.through[(0, (0,), frozenset())] = {(1, 0x1020, 3, False)}
+        for u in uses:
+            w.uses[(0, u, frozenset())] = {("pointer", 8): 0x1030}
+        return types.SimpleNamespace(pe=types.SimpleNamespace(is_exec=lambda _t: True), walk=lambda _f: w)
+    below = {frozenset({(IS, (0, (), 0), 0x77)}): "B"}
+    assert _reached(0x1000, narrow=lambda c, g: below.get(frozenset(g)), walks=walks()) == \
+        {("B", (0,)): [(0x1000, 3, 0x1010)], ("A", (0,)): [(0x1000, 1, 0x1020)]}
+    assert _reached(0x1000, narrow=lambda _c, _g: None, walks=walks()) == {("A", (0,)): [(0x1000, 1, 0x1020)]}
+    got = Reach(walks((0xF8,)), lambda c, _g: c).read(0x1000, "A", lambda _c: 0x100).through
+    assert len(got) == 1
+    w = walks((0xF8,), (0x20,))
+    w.walk(0).through[(0, (0x108, 0), frozenset())] = {(2, 0x1040, 3, False)}       # a pointer past the object's end
+    w.walk(0).uses[(0, (0x108,), frozenset())] = {("pointer", 8): 0x1050}
+    got = Reach(w, lambda c, _g: c).read(0x1000, "A", lambda _c: 0x100).through
+    assert ("A", (0x108, 0)) not in got and ("A", (0,)) in got
 
 
 def test_what_the_caller_does_with_the_result():
@@ -251,7 +281,7 @@ def test_what_the_caller_does_with_the_result():
 
 def _passes(sc, fn):
     """What each slot call in fn passes: slot -> ({register: width}, the first position left unset)."""
-    return {s[0]: sc.passes(fn)[at] for at, s in sc.walk(fn)[0].items()}
+    return {slot: sc.passes(fn)[fn + at] for at, (slot, _tail) in _slots(fn).items()}
 
 
 def test_the_code_that_passes_parameters():
@@ -303,25 +333,26 @@ def test_a_long_function_passes_nothing_known(monkeypatch):
 
 
 def test_the_record():
-    """arguments.json's slot_calls: the sites each table function and named method reaches, each site
-    once with its slot and uses."""
-    reader, _md = _image()
-    fg = FlowGraph(reader)
-    classes = [{"name": "A", "vtable": {"status": "resolved", "slots": [f"{HANDS:#x}", f"{LEAF:#x}"]}},
-               {"name": "B", "vtable": {"status": "unread", "slots": [f"{TAIL:#x}"]}}]
-    from sdkgen import slotcalls
-    own, slotcalls.own_blocks = slotcalls.own_blocks, lambda r: r._block
-    try:
-        got = read(reader, fg, CallSites(reader, fg), classes, [{"function": f"{USES:#x}"}])
-    finally:
-        slotcalls.own_blocks = own
-    assert got == {"depth": 3,
-                   "functions": {f"{USES:#x}": [f"{USES + 7:#x}"], f"{HANDS:#x}": [f"{USES + 7:#x}", f"{HANDS + 19:#x}"]},
-                   "sites": {f"{USES + 7:#x}": {"slot": 2, "tail": False,
-                                                "rax": [["condition", 1, []], ["returned", 8, []]],
-                                                "xmm0": [["returned", 16, []]]},
-                             f"{HANDS + 19:#x}": {"slot": 4, "tail": False, "rax": [["returned", 8, []]],
-                                                  "xmm0": [["returned", 16, []]], "stale": 2}}}
+    """arguments.json's slot_calls: each call once, with its slot and uses, under the class of its object: the one the
+    walk knows, or the one the pointer it was read from leads to; under that pointer's object where it is of no known
+    class. An object in place, and a pointer nothing is known of, give none."""
+    through = {("A", (0,)): {(USES, 2, USES + 7, 3, False), (HANDS, 4, HANDS + 19, 3, False)},
+               ("B", (0,)): {(USES, 2, USES + 7, 3, False)},
+               ("A", (8, 0)): {(MEMBER, 1, MEMBER + 11, 3, False)}, ("A", (0x10, 0)): {(TAIL, 2, TAIL + 7, 3, True)},
+               ("A", (0x18, 0)): {(FLOAT, 7, FLOAT + 7, 3, False)}, ("A", (0x20,)): {(PASSED, 16, PASSED + 7, 6, False)},
+               ("A", (0x10, 8)): {(PASSED, 16, PASSED + 7, 6, False)}}
+    leads = {("A", 8): ("C", "A+0x8"), ("A", 0x10): (None, "A+0x10")}
+    got = read(_calls(), through, lambda cls, off: leads.get((cls, off), (None, None)))
+    assert (got["classes"], got["objects"]) == (
+        {"A": [f"{USES + 7:#x}", f"{HANDS + 19:#x}"], "B": [f"{USES + 7:#x}"], "C": [f"{MEMBER + 11:#x}"]},
+        {"A+0x10": [f"{TAIL + 7:#x}"]})
+    assert list(got["sites"]) == [f"{at:#x}" for at in sorted((USES + 7, HANDS + 19, MEMBER + 11, TAIL + 7))]
+    assert got["sites"][f"{USES + 7:#x}"] == {"slot": 2, "tail": False, "rax": [["condition", 1, []], ["returned", 8, []]],
+                                              "xmm0": [["returned", 16, []]]}
+    assert got["sites"][f"{HANDS + 19:#x}"] == {"slot": 4, "tail": False, "rax": [["returned", 8, []]],
+                                                "xmm0": [["returned", 16, []]], "stale": 2}
+    given = read(_calls(), {("A", (0,)): {(GIVES, 2, GIVES + 12, 3, False)}}, lambda _c, _o: (None, None))
+    assert given["sites"][f"{GIVES + 12:#x}"]["passes"] == {"rdx": 4}
 
 
 def _committed(build):
@@ -330,24 +361,19 @@ def _committed(build):
 
 
 def test_the_committed_calls_of_both_builds():
-    """265 calls through an object's own table, reached from 423 functions, on each build (2026-12-21,
-    report F's counts); the same slots called, by kind and use, whatever their addresses."""
+    """1,212 calls through the tables of known objects on each build (2026-12-22): 373 classes have 1,581 between
+    them, 200 objects of no known class 753. Each class and each object has the same slots called on both; what a
+    call passes or does with the result differs at 3 (a register one compiler reuses)."""
     from collections import Counter
     steam, gog = _committed("steam-1.21")["slot_calls"], _committed("gog-1.21")["slot_calls"]
     for got in (steam, gog):
         sites = got["sites"].values()
-        assert (len(got["functions"]), len(sites), sum(1 for s in sites if s.get("rax") or s.get("xmm0"))) == (423, 265, 236)
-        assert sum(1 for s in sites if s["tail"]) == 23 and not any(s.get("rax") for s in sites if s["tail"])
-        assert (sum(1 for s in sites if "passes" in s), sum(1 for s in sites if "stale" in s)) == (79, 141)
-        assert {at for ats in got["functions"].values() for at in ats} == set(got["sites"])
+        assert (len(got["classes"]), len(got["objects"]), len(sites)) == (373, 200, 1212)
+        assert (sum(map(len, got["classes"].values())), sum(map(len, got["objects"].values()))) == (1581, 753)
+        assert not any(s.get("rax") for s in sites if s["tail"])
+        assert {at for k in ("classes", "objects") for ats in got[k].values() for at in ats} == set(got["sites"])
+    for k in ("classes", "objects"):
+        a, b = ({n: Counter(got["sites"][at]["slot"] for at in ats) for n, ats in got[k].items()} for got in (steam, gog))
+        assert a == b
     a, b = (Counter(json.dumps(s, sort_keys=True) for s in got["sites"].values()) for got in (steam, gog))
-    assert a == b
-
-
-def test_the_slot_calls_of_the_steam_exe(steam_flow):
-    """arguments.json's slot_calls is what the Steam exe gives, read as the scan reads it."""
-    data = _committed("steam-1.21")
-    with open(os.path.join(ROOT, "data", "steam-1.21", "classes.json"), encoding="utf-8") as f:
-        classes = json.load(f)["classes"]
-    assert read(steam_flow.af.r, steam_flow.af.fg, steam_flow.side.calls, classes,
-                data["functions"]["functions"]) == data["slot_calls"]
+    assert sum((a - b).values()) == sum((b - a).values()) == 3

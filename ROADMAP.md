@@ -8,15 +8,15 @@ goal, its method, what it produces and the measurable checks that close it.
 | Part | State |
 | --- | --- |
 | Classes: name, parent, exact size, constructor, destructor | 443 (433 concrete, 10 abstract) |
-| Virtual tables with slot counts | all 433 concrete classes (item 3.2); 3 of the 10 abstract classes' tables, recovered from their descendants; a floor for 6 of the other 7; 413 slots declared, each on the class that introduces it, every class on its C++ base (items 3.3, 3.9) |
+| Virtual tables with slot counts | all 433 concrete classes (item 3.2); 3 of the 10 abstract classes' tables, recovered from their descendants; a floor for all of the other 7; 394 slots declared, each on the class that introduces it, every class on its C++ base (items 3.3, 3.9) |
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,549 handlers determined, 0 off their declared results minus arguments; 1 never returns (items 1.2, 1.4) |
 | Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 slots a binding names receives every argument of its method (item 1.3) |
 | Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 1,115 of the 1,160 call results (by their uses, the function's other call sites in the exe, what the function returns, and what a callee they are handed to does with them; item 3.4 in progress) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
-| Virtual functions named | 64 (56 by the Lua method that calls the slot, 8 by the very function a named slot holds, item 1.6): 51 signatures proven whole, 13 with proven parameters, none unproven; every proven override declared (1,068; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
-| Virtual functions without a name | 346: 88 signatures proven whole by the game's code, 99 with proven parameters, 159 open; 10 of these proven since a documented import's parameters are read (item 3.11) |
+| Virtual functions named | 64 (56 by the Lua method that calls the slot, 8 by the very function a named slot holds, item 1.6): 51 signatures proven whole, 13 with proven parameters, none unproven; every proven override declared (1,068; the 326 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
+| Virtual functions without a name | 327: 114 signatures proven whole by the game's code, 114 with proven parameters, 99 open; 41 more callable since the calls on every object of a known class are read (item 3.11, step 7) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
 | Address IDs | 2,668 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12) |
@@ -28,7 +28,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 6,980 / 6,980 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 789 passing (126 read the Steam exe and 22 the GOG exe, so CI skips them); 1,575 / 1,575 mutants killed |
+| Tests | 804 passing (125 read the Steam exe and 22 the GOG exe, so CI skips them); 1,618 / 1,618 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -1041,7 +1041,7 @@ so these miss their C++ bases' members and slot names, and count their overrides
   tables under them; the build comparison holds both (0 of 443 differ); `derived.md` lists the
   bases. The Lua casts keep the ClassDef line, as the engine's checks walk it.
 
-### 3.11 What the code proves of the slots' signatures (IN PROGRESS: steps 1 to 6 DONE 2026-12-21)
+### 3.11 What the code proves of the slots' signatures (IN PROGRESS: steps 1 to 7 DONE 2026-12-22)
 
 From a reverse-engineering survey of 2026-12-20 (report F, measured on both builds): the headers
 declare 413 slots, 56 named, 3 root destructors and 354 `Unk_` slots on 39 classes, whose 1,437
@@ -1130,15 +1130,58 @@ void returns, the builds agreeing on every position, type and return.
   call passes is one an implementation reads, on every slot. Compiled, each of the 187 reads its own
   table entry and leaves each argument where its implementations read it. 59 new mutants and 2 for
   the parameters' types (994 in all).
+- **Step 7, done 2026-12-22: the calls on every object whose class is known.** The walk of the
+  objects (item 3.13) knows the class of what a function holds: the object it was handed, one under a
+  class check, and since item 3.14 what a pointer of a class leads to. It records every call through
+  such an object's own table, wherever the function that makes it is handed it: 1,212 calls on each
+  build (265 before, all of them among these with the same slot), on objects of 373 classes and on 200
+  that `pointers.json` lists with no class. Seven things follow:
+  - What a call passes and leaves unset, as step 5 reads it, now says so of its slot at 1,212 places.
+  - An implementation that hands its registers on to such a call no longer may read anything: it reads
+    what the functions in that slot of the object's class do, and no more than the slot takes
+    (`slotproof.settled`: a list so proven closes the lists of the functions that call it, until none is
+    new). Of an object with no known class, what all the calls of one slot of it show holds for each.
+  - A call through any pointer cannot take what that call itself shows it does not: a position it leaves
+    unset, or the other register of one it is given (`slotparams.could_take`).
+  - The same of a slot's own list: a position is in one kind of register, so one taken in an integer register is
+    in no float register; and no position is a parameter from the first a call of the slot leaves unset on. A list
+    is whole when no implementation may read any position these leave.
+  - On the stack a parameter lies at its position whatever its type: without a proven type it is declared as an
+    integer as wide as the widest read of it, and a position below one that is read exists though nothing reads it.
+  - A slot called on an abstract class's object is that class's, where every table below has it: one call in
+    C++ names one virtual function, declared at or above the class its object is held as. CCharacter has 137
+    slots, not 133 (0x85 to 0x88 were declared apart by NPC and CPlayerObj), and CClientCinematicEffectBase
+    its 0x27 to 0x29.
+  - A slot in which two children of an abstract class hold one function is that class's too, where every table below
+    has it: the linker folded no functions in these exes (one function alone sits at two slots of the class tables, the
+    stub of a pure virtual one), so both inherit it. AtmosphereController has 42 slots, not 36.
+  With the last two, 19 slots declared by several children are one of their parent's (346 to 327), and 326 are
+  undecided (294).
+  114 slots are proven whole (88) and 114 have their parameters (99): 228 callable, 187 before; of what was
+  proven before, five slots change, each now judged over all the children that share it: AtmosphereLinear's and
+  AtmosphereSpatialBlend's 0x29 gain a parameter, AtmosphereLinear's and AtmosphereVolume's 0x24 are open again,
+  and CPlayerObj's 0x87 loses its `bool`. Tried and left out, for what it gave: a register each of several calls
+  leaves unset, taken together (2 slots, both named already); an outgoing stack area no caller writes (none);
+  what a caller's own entry left in a register, as no parameter (none, and one contradiction). Controls: of the
+  calls on classes with a table, 1 of 1,526 lies past the table (a BaseClass's slot 0x43, at Steam's
+  `0x1834551`: the object is cast down in a way the walk does not read, and the call is left out); held blind to
+  the 64 named slots, 42 return types the same and none different, 50 whole lists (43 before) with the same 3
+  short and none wrong. **An independent audit** (given the lists without how they were made, with a reader of
+  its own over all 718 functions and 245 calls of the slots, and code of each of the 56 with parameters read by
+  hand) found one of 202 lists wrong: AtmosphereLinear's slot 0x29 lacked the parameter its sibling's override
+  reads, each child having been judged alone; the rule of two children above is its correction. 57 new mutants.
 - **The limit:** a parameter no implementation reads and no known call passes leaves no trace
   (DebugEnter, DebugExit and SetDepthOfFieldToDefaults are bare rets: the 3 short lists), so a list
   proven whole says how the slot can be called, not how the source declares it; the marker's comment
   in `core.hpp` says so.
-- **Left, step 7:** the 159 open slots, nearly all with an implementation that hands a register on to
-  code the walk does not follow and no call that closes the list. 305 calls block them on GOG, most
-  through an object loaded from a member (19 slots by those alone), from an argument (12) or from a
-  global (6): the members' classes (item 3.4) and typed fields (item 3.13) are what closes them, with
-  the Lua handlers' calls on self (5 of the slots) and the engine's own loops over its object lists.
+- **Left:** the 99 open slots. What keeps them open, by implementation: a call through an object a global holds
+  (`mov rax, [rip + g]; lea rcx, [rip + g]; call [rax + 118h]`: item 3.4 names those objects' tables), one
+  handed as an argument, a callback's address, a COM-style object of the system's, what a getter returns. 26 are
+  open for a float register alone, which such a call could take, and 10 for the stack alone. The audit left two
+  improvements: a parameter only read in part could have a tighter type than `uint64` (14 slots), and five
+  functions that only a recovered abstract table holds are not read. BaseClass's 13 count three times, once each
+  for BaseLayerClass and BrushBase, which hold the same functions; the engine's creation routine and its loops
+  over its object lists call them.
 
 ### 3.12 Names the exe's own texts give (DONE 2026-12-21)
 
@@ -1282,6 +1325,24 @@ class. Continues item 3.4. `data/<build>/pointers.json` holds all of it, with ev
 - 156 new mutants (1,575 in all).
 - **A lead, for a person:** InventoryItemUI's +0x940 shows 8 of InventoryItemUISpawner's 9 fields; no code read
   so far shows the class.
+
+### 3.15 The game database's record types (NEXT; found 2026-12-22, LEAD until `sdkgen` reads it)
+
+The game keeps its data in database records (`Get(record, "Name", default)`, item 3.10), and the exe declares what each
+type of record holds. A static table lists the types by name (`HUDWidget`, `BossInfo`), each with its settings; one
+constructor builds every setting from literals: its name, its type, its default, and for a link the type of record it
+leads to. A first probe reads 1,393 types and 25,831 settings on each build, 1,192 of the types whole, and every
+type's name and settings are the same on both.
+
+1. **The types and their settings:** `data/<build>/schemas.json`, each setting held to the constructor call that builds
+   it, each type to its table entry; the numbers of the types named by what their getters return.
+2. **The getters:** some 4,700 small functions take their key from such a setting instead of from a name of their own,
+   so item 3.10 could not name what they return. With the settings read, it can.
+3. **Record pointers:** 289 pointers of the classes and views are handed to the database's getters as the record. Each
+   is of the type whose settings those getters read, and a member filled from a setting takes its name.
+4. **The headers:** the types and settings as C++, to read any record by name.
+
+The developers' descriptions beside the names stay out of the repository (red line 3).
 
 ---
 

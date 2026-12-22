@@ -27,7 +27,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // slots 0x23..0x24: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 2 implementations; takes at least rdx (bool), r8 (bool), r9 (type not proven)
+    SOW_UNNAMED_RESULT virtual void Unk_023(bool bArg1, bool bArg2, uint64 nArg3);  // slot 0x23, 2 implementations
     SOW_UNNAMED_RESULT virtual void Unk_024();  // slot 0x24, 2 implementations  // called by Lua AISpawnerAmbientSet:ForceScenarioShutdown
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,

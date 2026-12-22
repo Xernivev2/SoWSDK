@@ -40,7 +40,7 @@ public:
     // overrides: CClientModelBase's table holds its own function in these slots
     SOW_UNNAMED_SLOT void* Unk_002() override;  // slot 0x2, declared on BaseClass
     SOW_UNNAMED_SLOT void* Unk_003() override;  // slot 0x3, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_004() override;  // slot 0x4, declared on BaseClass
+    SOW_UNNAMED_SLOT bool Unk_004(void* pArg1) override;  // slot 0x4, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_005(uint32 nArg1, void* pArg2) override;  // slot 0x5, declared on BaseClass
     SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass

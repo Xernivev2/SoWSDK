@@ -207,14 +207,16 @@ def test_a_script_namespace_named_like_a_class_still_names_the_class(have_header
 
 def test_unknown_slot_warns_on_use(have_headers):
     """An Unk_ slot holds the later slots in place; calling one must not pass silently either,
-    declared on the class (CCharacter's 0x24) or overridden there (NPC's 0x9). One whose signature its
-    code proves says so, whole (0x71) or without the return type (0x43, 0x82), and still warns."""
-    for call, said in (("p->Unk_024();", "name and signature unknown"), ("p->Unk_009();", "name and signature unknown"),
-                       ("p->Unk_071(1u);", "name unknown; parameters and return type read from the slot's code"),
-                       ("p->Unk_043(true);", "return type not proven (declared void)"),
-                       ("p->Unk_082(nullptr);", "return type not proven (declared void)")):
+    declared on the class (CCharacter's 0x24) or overridden there (AINodeAnimate's 0x15). One whose signature its
+    code proves says so, whole (0x71, and 0x9, which CCharacter overrides) or without the return type (0x43, 0x82),
+    and still warns."""
+    unknown, whole = "name and signature unknown", "name unknown; parameters and return type read from the slot's code"
+    for cls, call, said in (("NPC", "p->Unk_024();", unknown), ("AINodeAnimate", "p->Unk_015();", unknown),
+                            ("NPC", "p->Unk_071(1u);", whole), ("NPC", "p->Unk_009();", whole),
+                            ("NPC", "p->Unk_043(true);", "return type not proven (declared void)"),
+                            ("NPC", "p->Unk_082(nullptr);", "return type not proven (declared void)")):
         src = ('#include "sow/sow.hpp"\n'
-               f"void f(sow::NPC* p) {{ {call} }}\n"
+               f"void f(sow::{cls}* p) {{ {call} }}\n"
                "int main() { return 0; }\n")
         ok, out = compile_check(INCLUDE, src)
         assert not ok and "C4996" in out and said in out, call
@@ -362,7 +364,7 @@ def test_each_unnamed_slot_is_called_as_its_code_reads(have_headers):
     reads its own table entry and leaves each argument in the very place the slot's implementations
     read it from (slot_params: rdx, r8, r9, xmm1-3, or s5 on: [rsp+0x20] at the call)."""
     got = _unnamed()
-    assert len(got) == 187
+    assert len(got) == 228
     src, want = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"], {}
     for (c, s), g in sorted(got.items()):
         call, values = _call(f"Unk_{s:03X}", g)
@@ -446,7 +448,8 @@ def test_every_override_lands_where_the_table_says(have_headers):
 
 def test_the_headers_say_what_no_table_decides(have_headers):
     """NPC and CPlayerObj list the slots whose override nothing decides, CCharacter's own overrides
-    are its (both of its tables share them), and its slot count says where it comes from."""
+    are its (both of its tables share them), and its slot count says where it comes from (four of its slots
+    only calls on a CCharacter show: inheritance.called)."""
     def read(name):
         with open(os.path.join(INCLUDE, "sow", "classes", f"{name}.hpp"), encoding="utf-8") as f:
             return f.read()
@@ -455,7 +458,7 @@ def test_the_headers_say_what_no_table_decides(have_headers):
     assert "no constructor or destructor stores a table for CCharacter" in npc
     assert "bool GetVisible() override;" not in npc
     assert "    bool GetVisible() override;  // slot 0x19, declared on BaseClass" in character
-    assert "133 virtual slots (at least: Lua bindings, and the slots its descendants share)" in character
+    assert "137 virtual slots (at least: Lua bindings, and the slots its descendants share)" in character
     assert "84 virtual slots (its table, recovered from its descendants' constructors and destructors)" \
         in read("AINodeUsableAbstract")
 

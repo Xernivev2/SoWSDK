@@ -173,15 +173,21 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   reads its documented parameters and no other. The slot holds the address of the import's hint and
   name on disk, on both builds (Steam's import directory was moved by its protection, its slots not).
   No call site of either exe (2,033 and 1,920) contradicts a prototype.
-- Unnamed slots' signatures (`sdkgen/slotproof.py`, `sdkgen/slotcalls.py`, measured 2026-12-21):
-  parameters from what every implementation reads and what the calls through an object's own table
-  pass (`slot_calls`: 265 sites). PREMISE: a parameter register written on the straight code before a
-  call that nothing reads, the call's operand included, is a parameter (MSVC leaves no write nothing
-  reads); a position whose integer and xmm registers both hold what an earlier call left is none, so
-  the list ends before it. Returns: void, float, `void*` (the address of a place in the object or the
-  image) by one implementation, bool by all, else by the callers' uses; a contradiction leaves the
-  slot undecided. Slots of two declarations holding one function at one index are judged together. 88
-  whole, 99 with parameters, 159 open; blind to the 64 named slots none is wrong, 3 lists are short.
+- Unnamed slots' signatures (`sdkgen/slotproof.py`, `sdkgen/slotcalls.py`, measured 2026-12-22):
+  parameters from what every implementation reads and what the calls through the tables of objects of a
+  known class pass (`slot_calls`: 1,212 sites, seen by the object walk). A function that hands registers
+  on to such a call reads what the slot called takes, lists closing lists until none is new (`settled`). A
+  position is in one kind of register; none is a parameter from the first a call leaves unset on; one on
+  the stack needs no type. PREMISE: one call in C++ is one virtual function's, so a slot called on an
+  abstract class's object is that class's where every table below has it (`inheritance.called`). PREMISE:
+  the linker folds no functions, so one that two children of an abstract class hold in a slot is its
+  (`inheritance.floors`; a function at two slots is a stub). PREMISE: a parameter register written on the
+  straight code before a call that nothing reads, the call's operand included, is a parameter (MSVC leaves
+  no write nothing reads); a position whose integer and xmm registers both hold what an earlier call left
+  is none, so the list ends before it. Returns: void, float, `void*` (the address of a place in the object
+  or the image) by one implementation, bool by all, else by the callers' uses; a contradiction leaves the
+  slot undecided. Slots of two declarations holding one function at one index are judged together. 114
+  whole, 114 with parameters, 99 open; blind to the 64 named slots none is wrong, 3 lists are short.
 - Non-virtual methods (`sdkgen/functions.py`, measured 2026-12-18): a handler whose calls on self
   all go to one function that receives every Lua argument (and whose result it pushes) names it
   `Class::Member`; the same call-site rule completes its signature (argflow records `live` at

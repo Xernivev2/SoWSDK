@@ -202,10 +202,12 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots)
     """What the classes' own functions do with their objects, by (class, path): {"places": {class: {path: {(use, width):
     (function, address)}}}, "past": {function: {class: offsets}}, "asked": the pointers whose object is asked for its
     class, "handed": {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it came,
-    "needs": {(function, parameter): the classes whose own part it uses of an object it is given}, "held": {(class, offset): the tables of the object in place there}, "tables": every place a table is
-    stored, "spilled": the places of such objects past their class's end (inner.py; slots(address): a table's functions),
-    "lua": {a function no table, constructor or destructor gives a class, only the Lua method it is named by: the
-    classes whose own part it, and what it calls, uses of its object}, "walks": the walks}."""
+    "needs": {(function, parameter): the classes whose own part it uses of an object it is given}, "held": {(class, offset):
+    the tables of the object in place there}, "tables": every place a table is stored, "spilled": the places of such objects
+    past their class's end (inner.py; slots(address): a table's functions), "lua": {a function no table, constructor or
+    destructor gives a class, only the Lua method it is named by: the classes whose own part it, and what it calls, uses of
+    its object}, "through": {(class, a table's path): the calls through it (objwalk.Reached)}, the class the one the function
+    runs on, "walks": the walks}."""
     from .arguments import base_of_classes
     blocks = own_blocks(reader)
     known = ObjectClasses(classes, base_of_classes({c["name"]: c for c in classes}), blocks)
@@ -218,6 +220,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots)
     images: Dict[Tuple[str, Tuple], Set[int]] = {}
     needs: Dict[Tuple[int, int], Dict[str, int]] = {}
     tabled, lua = functions_of(classes, []), {}
+    through: Dict[Tuple[str, Tuple], Set] = {}
 
     def add(cls: str, p: Tuple, uses: Dict):
         have = places[known.owner(cls, p[0])].setdefault(p, {})
@@ -238,8 +241,9 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots)
                 need = needs.setdefault((g, i), {})
                 part = known.owner(cls, last)
                 need[part] = max(last, need.get(part, 0))
-            for k, those in got.images.items():
-                images.setdefault(k, set()).update(those)
+            for into, those_ in ((images, got.images), (through, got.through)):
+                for k, those in those_.items():
+                    into.setdefault(k, set()).update(those)
             for (cls, p), uses in got.places.items():
                 add(cls, p, uses)
             if f not in tabled:
@@ -262,8 +266,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots)
                     if at(p):
                         into.setdefault((known.owner(cls, at(p)[0]), at(p)), set()).update(those)
     return {"places": places, "past": past, "asked": asked, "handed": handed, "needs": needs, "held": held, "tables": inner.tables,
-            "lua": lua, "inner": inner, "spilled": spilled,
-            "known": known, "walks": walks.walks}
+            "lua": lua, "inner": inner, "spilled": spilled, "through": through, "known": known, "walks": walks.walks}
 
 
 def read(got: Dict, classes: List[Dict], also: Dict[str, Dict[int, Dict]]) -> Dict:

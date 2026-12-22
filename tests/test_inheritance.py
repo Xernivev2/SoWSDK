@@ -153,6 +153,34 @@ def test_what_an_abstract_class_holds():
     assert got == {"overrides": {"X": [1], "B": [2]}, "undecided": {"A": [3], "B": [3]}}
 
 
+def test_two_children_that_hold_one_function():
+    """Of Y's three children two hold 0xE3 at slot 3: Y, their nearest common class, has the slot, which X's other
+    child C says nothing of. At slot 5, past D's table, and with 0xFF, a stub that C holds at slot 2, they show nothing;
+    nor do slots Root has (A and C hold its 0x11)."""
+    spec = {"Root": (None, [0x10, 0x11]), "X": ("Root", None), "Y": ("X", None),
+            "A": ("Y", [0xA0, 0x11, 0xA2, 0xE3, 0xFF, 0xE5]), "B": ("Y", [0xB0, 0x11, 0xB2, 0xE3, 0xFF, 0xE5]),
+            "D": ("Y", [0xD0, 0x11, 0xD2, 0xD3, 0xD4]), "C": ("X", [0xC0, 0x11, 0xFF, 0xC3, 0xC4])}
+    assert inheritance.floors(_cl(spec)) == {"Y": 4}
+    spec["C"] = ("X", [0xC0, 0x11, 0xC2, 0xC3, 0xC4])               # 0xFF at one slot only: a function they inherit
+    assert inheritance.floors(_cl(spec)) == {"Y": 5}
+
+
+def test_a_slot_called_on_an_abstract_class():
+    """X, abstract with no table, has every slot called on an object of it, or of A and B whose nearest common class
+    it is, where every table below has it: slot 3, not slot 5, which A's has not. A class with a table counts its own
+    slots (Root), and a call on A alone says nothing of X."""
+    classes = _cl({"Root": (None, [0x10, 0x11]), "X": ("Root", None), "Y": ("X", None),
+                   "A": ("Y", [0xA0, 0x11, 0xA2, 0xA3, 0xA4]), "B": ("X", [0xB0, 0x11, 0xB2, 0xB3, 0xB4, 0xB5])})
+
+    def of(slots, **on):
+        return inheritance.called(classes, {"classes": on, "sites": {at: {"slot": k} for at, k in slots.items()}})
+    assert of({"0x1": 3}, X=["0x1"]) == of({"0x1": 3}, A=["0x1"], B=["0x1"]) == {"X": 4}
+    assert of({"0x1": 3, "0x2": 2}, X=["0x1", "0x2"]) == of({"0x1": 2, "0x2": 3}, X=["0x1", "0x2"]) == {"X": 4}
+    assert of({"0x1": 3}, A=["0x1"], Y=["0x1"]) == {"Y": 4}
+    assert of({"0x1": 5}, X=["0x1"]) == {} and of({"0x1": 3}, A=["0x1"]) == {} and of({"0x1": 1}, Root=["0x1"]) == {}
+    assert inheritance.called(classes, None) == {}
+
+
 def test_one_child_proves_no_override():
     """With one table below it, an abstract class's own functions cannot be told from the child's:
     nothing is shared, and only what the child still holds of Root's is known."""
@@ -214,16 +242,24 @@ def test_the_recovered_tables_and_the_inference():
         assert d["GameBase"] == [0, 2, 3, 4, 0xD, 0xE, 0xF, 0x10, 0x13, 0x18, 0x19]   # Nightswitch's list
         got = inheritance.analyse(classes, plan)
         o, u = got["overrides"], got["undecided"]
-        assert (sum(map(len, o.values())), len(o), sum(map(len, u.values())), len(u)) == (1068, 247, 294, 13)
+        assert (sum(map(len, o.values())), len(o), sum(map(len, u.values())), len(u)) == (1068, 247, 326, 13)
         assert len(u["CinematicMaterialController"]) == 8                  # under an unlisted C++ base
         assert o["CCharacter"] == [0x9, 0xA, 0xB, 0x14, 0x19] and o["NPC"][:2] == [0x1A, 0x1B]
-        assert floors == {"AINodeAbstract": 66, "AtmosphereController": 36, "CCharacter": 133,
+        assert floors == {"AINodeAbstract": 66, "AtmosphereController": 42, "CCharacter": 137,
                           "CClientCinematicNonAnimPropEdit": 39, "CClientCinematicEditorBase": 39,
-                          "CClientCinematicGameBase": 39}
-        # CCharacter's descendants share slot 0x81; AtmosphereController's share none beyond GameBase's
-        assert inheritance.floors(classes) == {"AINodeAbstract": 66, "CCharacter": 0x82,
+                          "CClientCinematicGameBase": 39, "CClientCinematicEffectBase": 42}
+        # without the calls on their objects, 133 of CCharacter's and none of CClientCinematicEffectBase's
+        # CCharacter's descendants share slot 0x81; two of AtmosphereController's three hold one function at 0x29
+        assert inheritance.floors(classes) == {"AINodeAbstract": 66, "AtmosphereController": 42, "CCharacter": 0x82,
                                                "CClientCinematicNonAnimPropEdit": 39,
                                                "CClientCinematicEditorBase": 39, "CClientCinematicGameBase": 39}
+
+
+def test_the_linker_folds_no_functions():
+    """The premise of a function two siblings hold (inheritance.floors): on both builds one function alone sits at two
+    slots, 56 and 83, the stub of a pure virtual one. Folded, the many that only return 0 would sit at several."""
+    for build in ("steam-1.21", "gog-1.21"):
+        assert list(inheritance._stubs(_data(build)[0]).values()) == [{56, 83}], build
 
 
 def test_the_report_counts_every_table_read():

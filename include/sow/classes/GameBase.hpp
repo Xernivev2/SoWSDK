@@ -24,10 +24,10 @@ public:
     // overrides: GameBase's table holds its own function in these slots
     SOW_UNNAMED_SLOT void* Unk_002() override;  // slot 0x2, declared on BaseClass
     SOW_UNNAMED_SLOT void* Unk_003() override;  // slot 0x3, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_004() override;  // slot 0x4, declared on BaseClass
+    SOW_UNNAMED_SLOT bool Unk_004(void* pArg1) override;  // slot 0x4, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_00D() override;  // slot 0xD, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00E() override;  // slot 0xE, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00F() override;  // slot 0xF, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00E() override;  // slot 0xE, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00F() override;  // slot 0xF, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
@@ -36,7 +36,7 @@ public:
     // slots 0x20..0x22: first declared on this class
     virtual void SetHidden(bool bHidden);  // slot 0x20, Lua GameBase:SetHidden
     virtual bool GetHidden();  // slot 0x21, Lua GameBase:GetHidden
-    SOW_UNKNOWN_SLOT virtual void Unk_022();  // slot 0x22, 7 implementations; takes at least rdx (void*), r9 (type not proven)
+    SOW_UNKNOWN_SLOT virtual void Unk_022();  // slot 0x22, 7 implementations; takes at least rdx (void*), r8 (type not proven), r9 (type not proven)
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

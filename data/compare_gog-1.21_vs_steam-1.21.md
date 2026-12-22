@@ -34,7 +34,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | What each class's table functions read of their parameters, alike per class and slot (roadmap 3.11) | yes |
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 64  |
-| Unnamed slots of which the code proves something else (parameters, return type, proof) | 0 of 346  |
+| Unnamed slots of which the code proves something else (parameters, return type, proof) | 0 of 327  |
 | Fields the classes' own functions use, the builds against each other (width, kind, sign: roadmap 3.13) | 0 of 6980  |
 | ... one build showing more of the kind than the other | 3 AINodePatrol+0x2d8, CPlayerObj+0x2d08, CPlayerObj+0x2d0c |
 | ... whose width one build alone proves | 0  |

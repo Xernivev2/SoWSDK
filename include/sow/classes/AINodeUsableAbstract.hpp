@@ -25,7 +25,7 @@ public:
 
     // slots 0x42..0x53: first declared on this class
     SOW_UNNAMED_SLOT virtual bool Unk_042();  // slot 0x42, 5 implementations; returns bool: every implementation (5) returns 0 or 1, in al
-    SOW_UNKNOWN_SLOT virtual void Unk_043();  // slot 0x43, 5 implementations; takes at least rdx (void*)
+    SOW_UNNAMED_RESULT virtual void Unk_043(void* pArg1);  // slot 0x43, 5 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_044();  // slot 0x44, 5 implementations; parameters not known
     SOW_UNNAMED_SLOT virtual float Unk_045();  // slot 0x45, 2 implementations; returns float: an implementation returns a float in xmm0
     SOW_UNNAMED_SLOT virtual void* Unk_046();  // slot 0x46, 7 implementations; returns void*: an implementation returns the address of a place in its object
@@ -33,7 +33,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_048();  // slot 0x48, 2 implementations; parameters not known
     SOW_UNNAMED_SLOT virtual void* Unk_049();  // slot 0x49, 10 implementations; returns void*: an implementation returns the address of a place in the image or its object
     SOW_UNKNOWN_SLOT virtual void Unk_04A();  // slot 0x4A, 6 implementations; takes at least rdx (void*); returns void: 4 of 6 implementations return nothing, none a value
-    SOW_UNKNOWN_SLOT virtual void Unk_04B();  // slot 0x4B, 6 implementations; takes at least rdx (void*); returns void: 4 of 6 implementations return nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_04B(void* pArg1);  // slot 0x4B, 6 implementations; returns void: 4 of 6 implementations return nothing, none a value
     SOW_UNNAMED_RESULT virtual void Unk_04C();  // slot 0x4C, 3 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_04D();  // slot 0x4D, 7 implementations; takes at least rdx (void*); returns void: 4 of 7 implementations return nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_04E();  // slot 0x4E, 6 implementations; takes at least rdx (type not proven); returns void: 4 of 6 implementations return nothing, none a value

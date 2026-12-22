@@ -22,7 +22,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_023(void* pArg1) override;  // slot 0x23, declared on AINodeAbstract
-    SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT uint32 Unk_038() override;  // slot 0x38, declared on AINodeAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x1aae1c2, GOG 0x1acf0e6

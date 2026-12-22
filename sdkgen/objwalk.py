@@ -86,14 +86,16 @@ class Walk:
     """One function's own part. uses: {(root, path, guards): {(use, width): address}}, the path empty for a use
     of the parameter's own value; calls: {(function, the value in each parameter register, guards)}; checks: the
     objects whose class it asks, {(root, path, moved): the ClassDef records it asks for}; images: {(root, path, guards): the addresses in the image
-    stored there}, a class's table among them; returns: [(rax, guards)] at each ret; `cut`: longer than BUDGET."""
-    __slots__ = ("uses", "calls", "checks", "images", "returns", "cut")
+    stored there}, a class's table among them; through: {(root, a table's path, guards): the calls through that table on
+    its object, (slot, address, size, whether a tail jump)}; returns: [(rax, guards)] at each ret; `cut`: longer than BUDGET."""
+    __slots__ = ("uses", "calls", "checks", "images", "through", "returns", "cut")
 
     def __init__(self):
         self.uses: Dict[Tuple, Dict[Tuple[str, int], int]] = {}
         self.calls: Dict[Tuple, int] = {}
         self.checks: Dict[Tuple, Set[int]] = {}
         self.images: Dict[Tuple, Set[int]] = {}
+        self.through: Dict[Tuple, Set[Tuple[int, int, int, bool]]] = {}
         self.returns: List[Tuple] = []
         self.cut = False
 
@@ -315,7 +317,9 @@ class ObjWalks:
                 self._uses(insn, m, ops, at, blk[k + 1:] or None, vals, guards, out)
                 if m in ("call", "jmp"):
                     t = self._target(insn)
-                    if t is not None and not (m == "jmp" and self.fg.local(t, prim)):
+                    if t is None:
+                        self._through(insn, ops[0], at, m == "jmp", vals, guards, out)
+                    elif not (m == "jmp" and self.fg.local(t, prim)):
                         given = tuple(v if of_object(v := vals.get(r)) and len(v[1]) <= DEEP else None for r in PARAMS)
                         if any(given):
                             held = frozenset().union(*(about(guards | v[4], v[0], v[1]) for v in given if v))
@@ -372,6 +376,20 @@ class ObjWalks:
                 body.add(p)
                 work.extend(into.get(p, []))
         return body
+
+    def _through(self, insn, op, at: int, tail: bool, vals: Dict, guards: FrozenSet, rec: Walk):
+        """A call through a table (`call [table + 8k]`, or slot k loaded into a register) on the object the table was
+        read from: a pointer's (its table at the empty path's end, 0) or one in place in another (at its offset there)."""
+        if op.type == X86_OP_MEM:
+            table = vals.get(self._reg(insn, op.mem.base)) if op.mem.base and not op.mem.index else None
+            v = step(table, op.mem.disp, 8) if of_object(table) and table[3] == 8 else None
+        else:
+            v = vals.get(self._reg(insn, op.reg)) if op.type == X86_OP_REG else None
+        this = vals.get("rcx")
+        if of_object(v) and v[3] == 8 and not v[2] and len(v[1]) > 1 and v[1][-1] >= 0 and v[1][-1] % 8 == 0 and this is not None \
+                and this[:4] == (v[0], v[1][:-2], v[1][-2], 8):
+            where = v[0], v[1][:-1], about(guards | v[4] | this[4], v[0], v[1][:-1])
+            rec.through.setdefault(where, set()).add((v[1][-1] // 8, at, insn.size, tail))
 
     # -- what a branch says of an object's class -------------------------------------------------------
     def _answer(self, insn, ops, t: Optional[int], vals: Dict, rec: Walk) -> Optional[Tuple]:
@@ -805,9 +823,10 @@ class Reached:
     {(use, width): (function, address)}}; past {(function, class): the offsets outside the class's object the function
     reaches, or below the address inside it that it is handed}; asked {(class, path): the ClassDef records the object
     behind the pointer there is asked for}; handed {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it
-    came; images {(class, path): the addresses in the image stored there}; whole {(function, parameter, class): the last
+    came; images {(class, path): the addresses in the image stored there}; through {(class, a table's path): the calls
+    through it, (function, slot, address, size, whether a tail jump)}; whole {(function, parameter, class): the last
     offset of it the function itself uses}, for each parameter given the object itself."""
-    __slots__ = ("places", "past", "asked", "handed", "images", "whole")
+    __slots__ = ("places", "past", "asked", "handed", "images", "through", "whole")
 
     def __init__(self):
         self.places: Dict[Tuple, Dict] = {}
@@ -815,6 +834,7 @@ class Reached:
         self.asked: Dict[Tuple, Set[int]] = {}
         self.handed: Dict[Tuple, Set[Tuple[int, int]]] = {}
         self.images: Dict[Tuple, Set[int]] = {}
+        self.through: Dict[Tuple, Set[Tuple[int, int, int, int, bool]]] = {}
         self.whole: Dict[Tuple, int] = {}
 
 
@@ -900,6 +920,11 @@ class Reach:
                     runs, mine = self._class_under(top, guards, b) if p else (False, None)
                     if runs and (mine, p[0]) not in over:
                         out.images.setdefault((mine, p), set()).update(addresses)
+                for (root, place, guards), calls in w.through.items():
+                    p = placed(root, place, there)
+                    runs, mine = self._class_under(top, guards, b) if p else (False, None)
+                    if runs and (mine, p[0]) not in over:
+                        out.through.setdefault((mine, p), set()).update((f,) + c for c in calls)
                 for t, given, guards in w.calls:
                     runs, mine = self._class_under(top, guards, b)
                     if not runs:

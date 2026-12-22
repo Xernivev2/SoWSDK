@@ -8,8 +8,8 @@ import types
 from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.flowgraph import FlowGraph
-from sdkgen.slotparams import SlotParams, compare, resolve, to_json
-from sdkgen.slotproof import holders, reads
+from sdkgen.slotparams import ANY_STACK, PARAMS, SlotParams, Takes, compare, could_take, resolve, to_json
+from sdkgen.slotproof import callers, holders, reads, settled
 
 BASE = 0x140000000
 (LEAF, LEAF_W, OPAQUE, SINK, BRANCH_W, BRANCH_R, LOGGER, LOGGED, RELOAD, LOCAL, LEA_STACK, KEPT, KEPT_W, KEPT_MIX,
@@ -17,8 +17,8 @@ BASE = 0x140000000
  VZERO, MERGE, STORE_F, HIGH, CMOV, STRUCT, THUNK, THUNK_3, SETTER, CALLS_SLOT, VIA_REG, KEPT_SLOT, THIS_THEN,
  CALLS_THUNK, TAILS_THUNK, POINTER, PUSHED, LOST, CHK, CHKSTK, SWITCH, AFTER_SW, CHAIN, CHAIN1, CHAIN2, CALLW2,
  SPLIT, SPLIT_TAIL, NOCODE, FAST, NULLST, NORET, DEAD_AFTER, READS_AFTER_DEAD, EVID, EVID_KEPT, POPPED, PUSH_S,
- FRAME_LEA, THUNK_COPY, IMP_CALL, IMP_NONE, IMP_LONG, IMP_FLOAT, IMP_KEPT, IMP_PATH, IMP_CALL_LONG) = range(
-     0x1000, 0x1000 + 74 * 0x40, 0x40)
+ FRAME_LEA, THUNK_COPY, IMP_CALL, IMP_NONE, IMP_LONG, IMP_FLOAT, IMP_KEPT, IMP_PATH, IMP_CALL_LONG, ON_OTHER,
+ JUMPS_OTHER, CALLS_ON, TAILS_ON, KEEPS_ON, CALLS_JUMP) = range(0x1000, 0x1000 + 80 * 0x40, 0x40)
 DATA = 0x2F00                                           # a pointer slot, then a switch's table
 IMPORTS = {0x2F20: "SleepEx", 0x2F28: "rand", 0x2F30: "powf", 0x2F38: "__stdio_common_vsnprintf_s"}
 (SLEEPEX, RAND, POWF, VSNPRINTF) = IMPORTS              # import slots, each holding its name's address
@@ -151,7 +151,16 @@ CODE = {
     IMP_KEPT: asm(IMP_KEPT, "4883ec28", ("e8", LEAF), ("ff15", SLEEPEX), "4883c428" "c3"),
     # sub rsp, 0x28; test ecx, ecx; je l; xor edx, edx; l: call [SleepEx]; ..
     IMP_PATH: asm(IMP_PATH, "4883ec28" "85c9" "7402" "31d2", ("ff15", SLEEPEX), "4883c428" "c3"),
+    # sub rsp, 0x28; mov rcx, [rcx+8]; mov rax, [rcx]; call [rax+0x10]: slot 2 of what a member points to
+    ON_OTHER: asm(ON_OTHER, "4883ec28" "488b4908" "488b01" "ff5010" "4883c428" "c3"),
+    JUMPS_OTHER: asm(JUMPS_OTHER, "488b4908" "488b01" "ff6010"),            # mov rcx, [rcx+8]; mov rax, [rcx]; jmp [rax+0x10]
+    CALLS_ON: asm(CALLS_ON, "4883ec28" "4531c0", ("e8", ON_OTHER), "4883c428" "c3"),        # r8 zeroed first
+    # mov dword [rsp+0x28], 0; test ecx, ecx; je l; xor r9d, r9d; l: jmp JUMPS_OTHER
+    TAILS_ON: asm(TAILS_ON, "c744242800000000" "85c9" "7403" "4531c9", ("e9", JUMPS_OTHER)),
+    KEEPS_ON: _framed(KEEPS_ON, LEAF, ("e8", ON_OTHER)),                    # call LEAF; call ON_OTHER
+    CALLS_JUMP: _framed(CALLS_JUMP, JUMPS_OTHER),                           # call JUMPS_OTHER
 }
+ON_AT, JUMP_AT = ON_OTHER + 0xB, JUMPS_OTHER + 7        # the calls through the other object's table
 CASES = (SWITCH + 0x19, SWITCH + 0x1C)
 
 
@@ -194,9 +203,9 @@ def _image():
     return types.SimpleNamespace(pe=pe, _block=block, entries=set(CODE), sites={}), md
 
 
-def _params():
+def _params(known=(), passes=lambda _fn: {}):
     reader, _md = _image()
-    return SlotParams(reader, FlowGraph(reader))
+    return SlotParams(reader, FlowGraph(reader), None, known, passes)
 
 
 def _rec(sp, fn, depth=None):
@@ -272,6 +281,12 @@ def test_the_hand_assembled_code():
                                f"call {BASE + LEAF:#x}", "mov qword ptr [rcx], r8",
                                f"jmp {BASE + EVID_KEPT + 0x16:#x}", "mov qword ptr [rcx + 8], r8", "add rsp, 0x28",
                                "ret"]
+    assert text(ON_OTHER) == ["sub rsp, 0x28", "mov rcx, qword ptr [rcx + 8]", "mov rax, qword ptr [rcx]",
+                              "call qword ptr [rax + 0x10]", "add rsp, 0x28", "ret"]
+    assert text(JUMPS_OTHER) == ["mov rcx, qword ptr [rcx + 8]", "mov rax, qword ptr [rcx]", "jmp qword ptr [rax + 0x10]"]
+    assert text(CALLS_ON)[1:3] == ["xor r8d, r8d", f"call {BASE + ON_OTHER:#x}"]
+    assert text(TAILS_ON) == ["mov dword ptr [rsp + 0x28], 0", "test ecx, ecx", f"je {BASE + TAILS_ON + 0xF:#x}",
+                              "xor r9d, r9d", f"jmp {BASE + JUMPS_OTHER:#x}"]
 
 
 def test_what_every_path_writes():
@@ -395,6 +410,53 @@ def test_an_import_reads_its_documented_parameters():
     assert _reads(sp, IMP_FLOAT) == ({"xmm1": _at(IMP_FLOAT)}, ["xmm1"])
     assert _reads(sp, IMP_KEPT) == ({"rdx": _at(IMP_KEPT + 9, kept=True)}, ["rdx"])
     assert _reads(sp, IMP_PATH) == ({}, ["rdx"])
+
+
+def _site(at, definite, possible, kept=(), **more):
+    return dict({"at": f"{at:#x}", "definite": list(definite), "possible": list(possible), "kept": list(kept)}, **more)
+
+
+def test_a_call_on_another_object():
+    """A call through the table of an object known to be of a class (slotcalls.py) is recorded with what it may
+    pass on, and is no pointer's (`object_calls`); of an object not known, it is. A tail jump keeps the stack."""
+    known = _params({ON_AT, JUMP_AT})
+    r = _rec(known, ON_OTHER)
+    assert (r["definite"], r["possible"], r["pointer"]) == ({}, [], [])
+    assert (r["object_calls"], r["this_calls"]) == ([_site(ON_AT, ALL, ALL)], [])
+    assert _rec(known, JUMPS_OTHER)["object_calls"] == [_site(JUMP_AT, ALL, ALL, stack_written=[], stack_written_every=[])]
+    r = _rec(_params(), ON_OTHER)
+    assert (r["possible"], r["pointer"], "object_calls" in r) == (ALL, ALL, False)
+    assert _rec(_params(), JUMPS_OTHER)["possible"] == ALL + ["s*"]
+
+
+def test_a_callees_call_on_another_object():
+    """A caller hands such a call what it still holds of its own parameters: not r8, zeroed (CALLS_ON), r9 on one
+    path (TAILS_ON), each kept across a call that writes none (KEEPS_ON); and no more, whatever the callee's own
+    code may read. The stack passes on through a tail jump alone, less what is written on it."""
+    sp = _params({ON_AT, JUMP_AT})
+    less = [r for r in ALL if r != "r8"]
+    r = _rec(sp, CALLS_ON)
+    assert (r["object_calls"], r["possible"], r["pointer"]) == ([_site(ON_AT, less, less)], [], [])
+    assert _rec(sp, KEEPS_ON)["object_calls"] == [_site(ON_AT, ALL, ALL, ALL)]
+    r = _rec(sp, TAILS_ON)
+    assert r["object_calls"] == [_site(JUMP_AT, [x for x in ALL if x != "r9"], ALL, stack_written=["s5"],
+                                       stack_written_every=["s5"])]
+    assert r["possible"] == []
+    assert _rec(sp, CALLS_JUMP)["object_calls"] == [_site(JUMP_AT, ALL, ALL)]
+
+
+def test_what_a_call_shows_it_does_not_take():
+    """A call written rdx for it alone takes nothing in xmm1, and none past a position it leaves unset: no more
+    is a possible read of its caller's, whatever object it is on (SlotCalls.passes)."""
+    assert could_take({}, None) == PARAMS
+    assert could_take({"rdx": 8}, None) == PARAMS - {"xmm1"}
+    assert could_take({"xmm2": 4}, 4) == {"rdx", "xmm1", "xmm2"}
+    assert could_take({}, 2) == frozenset()
+    given = {ON_OTHER: {ON_AT: ({"r8": 8}, 4)}}
+    r = _rec(_params((), lambda fn: given.get(fn, {})), ON_OTHER)
+    assert (r["possible"], r["pointer"]) == (["rdx", "r8", "xmm1"], ["rdx", "r8", "xmm1"])
+    r = _rec(_params({ON_AT}, lambda fn: given.get(fn, {})), ON_OTHER)
+    assert r["object_calls"] == [_site(ON_AT, ["rdx", "r8", "xmm1"], ["rdx", "r8", "xmm1"])]
 
 
 def test_rsp_through_a_frame_and_a_probe():
@@ -535,15 +597,67 @@ def _record(definite=(), possible=(), truncated=False, calls=()):
 
 
 def test_resolving_carries_what_is_not_known():
-    """A slot function not read whole, or truncated, leaves every function reaching it through this's
-    table so."""
+    """A slot function not read whole may read whatever a call of it passes on, and no more: the function
+    calling it through this's table is still read whole itself. Truncated, it leaves each such one so."""
     call = {"at": "0x11", "slot": 2, "tail": True, "definite": ["rdx"], "possible": ["rdx"], "kept": []}
     classes = _classes({"A": [0x10, 0x20, 0x30], "B": [0x10, 0x20, 0x40]})
     got = resolve({"0x10": _record(), "0x20": _record(calls=[call]), "0x30": _record(possible=None),
                    "0x40": _record(["rdx"], ["rdx"], truncated=True)}, classes)
-    assert (got[("A", 1)]["possible"], got[("A", 1)]["truncated"]) == (None, True)
+    assert (got[("A", 2)]["possible"], got[("A", 2)]["truncated"]) == (None, True)
+    assert (got[("A", 1)]["definite"], got[("A", 1)]["possible"], got[("A", 1)]["truncated"]) == ({}, {"rdx"}, True)
     assert (got[("B", 1)]["definite"], got[("B", 1)]["possible"], got[("B", 1)]["truncated"]) == \
         ({"rdx": False}, {"rdx"}, True)
+
+
+def _on(**more):
+    return dict({"at": "0x11", "definite": ["rdx"], "possible": ["rdx", "r8"], "kept": []}, **more)
+
+
+def test_a_call_on_another_object_reaches_its_classes():
+    """0x20 hands rdx, and r8 on some path, to slot 1 of an object that is an A or a B: it reads what either's
+    function there reads surely, and possibly what either may. Of no class, what the calls of that slot show
+    holds: a register written for it is one, a position left unset none. With neither, the call is a pointer's."""
+    def record(*calls):
+        return dict(_record(), object_calls=list(calls))
+    fns = {"0x20": record(_on()), "0x30": _record(["rdx"], ["rdx"]), "0x31": _record([], ["r8", "r9"])}
+    classes = _classes({"A": [0x20, 0x30], "B": [0x20, 0x31]})
+
+    def of(targets, lists={}, **changed):
+        got = resolve(dict(fns, **changed), classes, targets, lists)[("A", 0)]
+        return got["definite"], got["possible"], got["truncated"]
+    both = {"0x11": ([("A", 1), ("B", 1)], Takes())}
+    assert of({}) == ({}, {"rdx", "r8"}, False)
+    assert of(both) == ({"rdx": False}, {"rdx", "r8"}, False)
+    assert of({"0x11": ([("A", 1)], Takes())}) == ({"rdx": False}, {"rdx"}, False)
+    assert of({"0x11": ([("Gone", 1)], Takes())}) == of({})             # no such slot: a pointer's
+    assert of({"0x11": ([], Takes(frozenset({"r8"}), frozenset({"r8"})))}) == ({}, {"r8"}, False)
+    assert of({"0x11": ([], Takes(frozenset({"rdx"}), frozenset({"rdx"})))}) == ({"rdx": False}, {"rdx"}, False)
+    kept = dict(_on(), kept=["rdx"])
+    assert of(both, **{"0x20": record(kept)})[0] == {"rdx": True}
+    # what is known of an entry's slot bounds what its function may seem to read, and is read for it
+    whole = {("B", 1): Takes(frozenset({"rdx"}), PARAMS, True)}
+    assert of(both, whole) == ({"rdx": False}, {"rdx"}, False)
+    assert of({"0x11": ([("B", 1)], Takes())}, whole) == ({"rdx": False}, {"rdx"}, False)
+    unread = {"0x31": _record((), None, truncated=True)}
+    assert of(both, **unread) == ({"rdx": False}, {"rdx", "r8"}, True)
+    assert of(both, whole, **unread) == ({"rdx": False}, {"rdx"}, False)
+    may = {("B", 1): Takes(frozenset(), frozenset({"rdx"}))}
+    assert of(both, may, **unread) == ({"rdx": False}, {"rdx"}, True)
+
+
+def test_a_jump_on_another_object_passes_the_stack():
+    """A tail jump at the entry rsp hands its own stack positions on, less those written; a call none."""
+    fns = {"0x20": dict(_record(), object_calls=[_on(stack_written=["s6"], stack_written_every=["s6"])]),
+           "0x21": dict(_record(), object_calls=[_on(at="0x12")]), "0x30": _record(["s5", "s6"], ["s5", "s6", "s7"])}
+    classes = _classes({"A": [0x20, 0x21, 0x30]})
+    on = ([("A", 2)], Takes())
+    got = resolve(fns, classes, {"0x11": on, "0x12": on})
+    assert (got[("A", 0)]["definite"], got[("A", 0)]["possible"]) == ({"s5": False}, {"s5", "s7"})
+    assert (got[("A", 1)]["definite"], got[("A", 1)]["possible"]) == ({}, set())
+    any_of = {"0x11": ([], Takes(frozenset(), frozenset({"rdx", ANY_STACK})))}
+    assert resolve(fns, classes, any_of)[("A", 0)]["possible"] == {"rdx", ANY_STACK}
+    none = {"0x11": ([("A", 2)], Takes(frozenset(), PARAMS))}       # the calls of the slot leave a position unset
+    assert resolve(fns, classes, none)[("A", 0)]["possible"] == set()
 
 
 def test_what_the_builds_must_agree_on():
@@ -611,20 +725,25 @@ def _catalog(build):
     return cats[build]["classes"], view, plan, binds, cats[build]["arguments"]
 
 
-def _slot(resolved, view, decl, slot):
-    """A declared slot's parameters as its implementations read them (slotproof.reads)."""
-    return reads(resolved, holders(view, decl, slot), slot)
+def _slot(resolved, view, decl, slot, sites=()):
+    """A declared slot's parameters as its implementations read them, and whether that and what its calls
+    (`sites`) leave unset is the whole list (slotproof.reads)."""
+    names, shown = reads(resolved, holders(view, decl, slot), slot, list(sites))
+    return names, shown.whole
 
 
 def _steam_params(steam_flow):
-    """slot_params as the scan reads them from the Steam exe (arguments.read_arguments' reader and
-    flow graph), read once."""
-    from sdkgen import slotparams
+    """slot_params as the scan reads them from the Steam exe (arguments.read_slots), read once, with the committed
+    calls on known objects (tests/test_fields.py holds those to the exe)."""
+    from sdkgen import slotcalls, slotparams
+    from sdkgen.callsites import CallSites
     if not hasattr(steam_flow, "slot_params"):
         af = steam_flow.af
         classes, view, plan, binds, args = _catalog("steam-1.21")
-        got = slotparams.read(af.r, af.fg, classes)
-        steam_flow.slot_params = (got, view, plan, binds, args, slotparams.resolve(got["functions"], classes))
+        sc = slotcalls.SlotCalls(af.r, af.fg, CallSites(af.r, af.fg))
+        got = slotparams.read(af.r, af.fg, classes, [int(at, 16) for at in args["slot_calls"]["sites"]], sc.passes)
+        args = dict(args, slot_params=got)
+        steam_flow.slot_params = (got, view, plan, binds, args, settled(view, plan, args, callers(view, plan, args)))
     return steam_flow.slot_params
 
 
@@ -690,32 +809,34 @@ def test_the_named_slots_of_the_steam_exe(steam_flow):
 
 
 def _verdicts(build):
-    """Every unnamed declared slot's list as the committed slot_params prove it: (the positions
-    surely read, by name, whether every implementation may read nothing else)."""
+    """Every unnamed declared slot's list as the committed slot_params and calls prove it: (the positions
+    surely read, by name, whether the list is whole)."""
     from sdkgen import derive
     classes, view, plan, binds, args = _catalog(build)
-    resolved = resolve(args["slot_params"]["functions"], classes)
+    calls = callers(view, plan, args)
+    resolved = settled(view, plan, args, calls)
     named, _conflicts = derive.slot_names(view, plan, binds)
     out = {}
     for decl, slots in plan.items():
         for slot in slots:
             dtor = slot == 0 and view[decl]["parent"] is None and (view[decl].get("vtable") or {}).get("destructor")
             if (decl, slot) not in named and not dtor:
-                names, whole = _slot(resolved, view, decl, slot)
+                names, whole = _slot(resolved, view, decl, slot, calls.get((decl, slot), ()))
                 out[(decl, slot)] = (tuple(sorted(names)), whole)
     return out, classes, args["slot_params"]
 
 
 def test_the_committed_slot_params():
-    """arguments.json's slot_params on both builds (2026-12-21): the builds read the same surely in
-    every class's every slot, and prove the same list for each of the 346 unnamed slots: 191 complete
-    (155 of them `()`), 84 with a lower bound, 71 with nothing, 182 positions in all. Before a call
-    through a documented import passed on its own parameters alone (imports.py), 177 were complete."""
+    """arguments.json's slot_params on both builds (2026-12-22): the builds read the same surely in
+    every class's every slot, and prove the same list for each of the 327 unnamed slots: 252 complete
+    (184 of them `()`), 44 with a lower bound, 31 with nothing, 173 positions in all. Before the calls on
+    known objects were held to what the slots called take (slotproof.settled) and what a call leaves unset
+    ended a list, 191 of 346 were complete."""
     from sdkgen.slotparams import POSITION
     steam, steam_classes, steam_params = _verdicts("steam-1.21")
     gog, gog_classes, gog_params = _verdicts("gog-1.21")
     assert compare(steam_params, steam_classes, gog_params, gog_classes) == []
-    assert steam == gog and len(steam) == 346
+    assert steam == gog and len(steam) == 327
     whole = [names for names, w in steam.values() if w]
-    assert (len(whole), sum(1 for n in whole if not n)) == (191, 155)
-    assert sum(len({POSITION.get(n) or int(n[1:]) for n in names}) for names, _w in steam.values()) == 182
+    assert (len(whole), sum(1 for n in whole if not n)) == (252, 184)
+    assert sum(len({POSITION.get(n) or int(n[1:]) for n in names}) for names, _w in steam.values()) == 173

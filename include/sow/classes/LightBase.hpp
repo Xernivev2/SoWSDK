@@ -32,10 +32,10 @@ public:
 
     // slots 0x23..0x2A: first declared on this class
     SOW_UNNAMED_RESULT virtual void Unk_023(void* pArg1, void* pArg2);  // slot 0x23, 7 implementations
-    SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 1 implementation; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_024();  // slot 0x24, 1 implementation
     SOW_UNNAMED_RESULT virtual void Unk_025();  // slot 0x25, 3 implementations
     SOW_UNNAMED_RESULT virtual void Unk_026();  // slot 0x26, 4 implementations
-    SOW_UNKNOWN_SLOT virtual void Unk_027();  // slot 0x27, 2 implementations; takes at least rdx (bool); returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_027(bool bArg1);  // slot 0x27, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_RESULT virtual void Unk_028();  // slot 0x28, 3 implementations  // called by Lua LightBase:SetIntensity
     SOW_UNNAMED_SLOT virtual void Unk_029();  // slot 0x29, 9 implementations; returns void: 1 of 9 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual void* Unk_02A(void* pArg1);  // slot 0x2A, 9 implementations; returns void*: 20 callers' uses  // called by Lua LightBase:SetAlpha, LightBase:SetColor, LightBase:SetRadius

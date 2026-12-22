@@ -24,7 +24,7 @@ public:
     SOW_UNNAMED_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
+    SOW_UNNAMED_RESULT void Unk_024(uint64 nArg1) override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
 
     // slots 0x27..0x28: first declared on this class
     SOW_UNNAMED_SLOT virtual void Unk_027();  // slot 0x27, 4 implementations; returns void: 1 of 4 implementations returns nothing, none a value

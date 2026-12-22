@@ -22,7 +22,7 @@ public:
     // overrides: AISpawnerVignetteSet's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AISpawnerAmbientSet
+    SOW_UNNAMED_RESULT void Unk_023(bool bArg1, bool bArg2, uint64 nArg3) override;  // slot 0x23, declared on AISpawnerAmbientSet
     SOW_UNNAMED_RESULT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientSet
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,

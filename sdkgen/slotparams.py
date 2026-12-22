@@ -91,7 +91,7 @@ implementations surely read 50 of them and nothing else (`compare` holds the bui
 from __future__ import annotations
 
 import types
-from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
+from typing import Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
@@ -216,17 +216,34 @@ def _meet(a: Tuple, b: Tuple) -> Tuple:
     return tuple((x | y) if u else (x & y) for x, y, u in zip(a, b, UNION))
 
 
+def could_take(given: Iterable[str], unset: Optional[int]) -> FrozenSet[str]:
+    """The registers a function can take a parameter in, called with `given` written for it alone and position
+    `unset` left as an earlier call left it: those of the positions before that one, and of a position given in
+    one register not the other."""
+    by = {POSITION[r]: r for r in given if r in POSITION}
+    return frozenset(r for r in PARAMS if (unset is None or POSITION[r] < unset) and by.get(POSITION[r], r) == r)
+
+
 class Walk:
     """One function's walk: what it reads of its parameters."""
-    __slots__ = ("definite", "possible", "this_calls", "pointer", "truncated", "cut")
+    __slots__ = ("definite", "possible", "this_calls", "object_calls", "pointer", "truncated", "cut")
 
     def __init__(self):
         self.definite: Dict[str, Tuple[int, Optional[int], bool]] = {}   # name -> (at, via, kept)
         self.possible: Optional[Set[str]] = set()
         self.this_calls: Dict[int, Dict] = {}
+        self.object_calls: Dict[int, Dict] = {}         # its own and its callees', on objects of a known class
         self.pointer: Set[str] = set()
         self.truncated = False
         self.cut: Optional[str] = None
+
+
+def _pass_on(calls: Dict[int, Dict], at: int, site: Dict) -> Dict:
+    """Add to `calls` what the call at `at` may pass on; the call's record."""
+    have = calls.setdefault(at, {})
+    for k, v in site.items():
+        have[k] = have.get(k, set()) | v if isinstance(v, set) else v
+    return have
 
 
 def _evidence(old, new):
@@ -241,7 +258,8 @@ class _Block:
     """One block's walk from a state (SlotParams._block_walk): the state as it changes, and what
     the block's instructions read."""
 
-    def __init__(self, st: Tuple, rsp: Optional[int], rec: Walk):
+    def __init__(self, st: Tuple, rsp: Optional[int], rec: Walk, fn: int):
+        self.fn = fn
         self.wu, self.wi, self.kept, self.homes_i, self.homes_u = (set(x) for x in st[:5])
         self.this, self.vt, self.slotp = set(st[5]), set(st[6]), set(st[7])
         self.frames = dict(st[8])
@@ -284,10 +302,12 @@ class _Block:
 
 class SlotParams:
     """What functions read of their parameters (reader: a BindingReader, for its image; fg: a
-    FlowGraph; block: a block decoder, vtables.own_blocks in a scan)."""
+    FlowGraph; block: a block decoder, vtables.own_blocks in a scan; known: the calls through the table
+    of an object known to be of a class, slotcalls.py; passes(function): what each call in it passes and leaves
+    unset, SlotCalls.passes)."""
 
-    def __init__(self, reader, fg, block=None):
-        self.pe, self.fg = reader.pe, fg
+    def __init__(self, reader, fg, block=None, known: Iterable[int] = (), passes=lambda _fn: {}):
+        self.pe, self.fg, self.known, self.passes = reader.pe, fg, frozenset(known), passes
         self.base = reader.pe.image_base
         self._block = block or reader._block
         self._decoder = types.SimpleNamespace(_block=self._block)     # registers.clobbers reads blocks so
@@ -436,7 +456,7 @@ class SlotParams:
             if not blk:
                 return _cut(out, f"no code at {pos:#x}")
             rec = records[key] = Walk()
-            b = _Block(st, rsp, rec)
+            b = _Block(st, rsp, rec, fn)
             work.extend(self._block_walk(prim, depth, blk, pos, b, joins))
             n += b.walked
             if n > BUDGET:
@@ -447,11 +467,9 @@ class SlotParams:
             out.possible |= rec.possible
             out.pointer |= rec.pointer
             out.truncated = out.truncated or rec.truncated
-            for at, site in rec.this_calls.items():
-                have = out.this_calls.setdefault(at, {"slot": site["slot"], "tail": site["tail"]})
-                for k, v in site.items():
-                    if isinstance(v, set):
-                        have[k] = have.get(k, set()) | v
+            for mine, those in ((out.this_calls, rec.this_calls), (out.object_calls, rec.object_calls)):
+                for at, site in those.items():
+                    _pass_on(mine, at, site)
         out.possible |= set(out.definite)
         return out
 
@@ -641,16 +659,18 @@ class SlotParams:
             ks = sorted(k for x, k in b.slotp if x == reg_name(insn, ops[0].reg))
             slot = ks[0] if len(ks) == 1 else None
         known = imports.documented(self.pe, insn, at) if t is None and slot is None else None
+        if t is None and known is None and entry_m:     # what this call itself shows it does not take
+            given, unset = self.passes(b.fn).get(at, ({}, None))
+            can = could_take(given, unset)
+            entry_d, entry_m = entry_d & can, entry_m & can
+        wu, wi = {x for x in b.wu if x.startswith("s")} | ({ANY_STACK} if b.rsp is None else set()), \
+            {x for x in b.wi if x.startswith("s")}      # the stack positions written before it
+        here = {"definite": set(entry_d), "possible": set(entry_m), "kept": entry_d & b.kept,
+                **({"stack_wu": wu, "stack_wi": wi} if stack else {})}
         if slot is not None:
-            site = rec.this_calls.setdefault(at, {"slot": slot, "tail": tail, "definite": set(), "possible": set(),
-                                                  "kept": set()})
-            site["definite"] |= entry_d
-            site["possible"] |= entry_m
-            site["kept"] |= entry_d & b.kept
-            if stack:                                   # the stack positions written before it
-                site.setdefault("stack_wu", set()).update(
-                    {x for x in b.wu if x.startswith("s")} | ({ANY_STACK} if b.rsp is None else set()))
-                site.setdefault("stack_wi", set()).update(x for x in b.wi if x.startswith("s"))
+            _pass_on(rec.this_calls, at, {"slot": slot, "tail": tail, **here})
+        elif t is None and known is None and at in self.known:      # an object of a class known otherwise
+            _pass_on(rec.object_calls, at, here)
         elif known is not None:                         # an import: its documented parameters, no more
             for name in known.regs & entry_d:
                 b.definite(name, at, None, name in b.kept)
@@ -680,8 +700,15 @@ class SlotParams:
                     rec.possible.add(ANY_STACK)
             elif need:
                 handed = set(sub.possible)              # and what it hands its own object's table
-                for c in sub.this_calls.values():
-                    handed |= c["possible"] | ({ANY_STACK} if "stack_wu" in c else set())
+                for a, c in list(sub.this_calls.items()) + list(sub.object_calls.items()):
+                    if a in self.known:
+                        on = {"definite": c["definite"] & entry_d, "possible": c["possible"] & entry_m,
+                              "kept": (c["kept"] | b.kept) & entry_d,
+                              **({"stack_wu": c["stack_wu"] | wu, "stack_wi": c["stack_wi"] | wi} if stack and "stack_wu" in c else {})}
+                        if on["possible"] or "stack_wu" in on:
+                            _pass_on(rec.object_calls, a, on)
+                    else:
+                        handed |= c["possible"] | ({ANY_STACK} if "stack_wu" in c else set())
                 rec.possible |= handed & entry_m
                 if stack:
                     rec.possible.update(x for x in handed if x.startswith("s") and (x == ANY_STACK or x not in b.wi))
@@ -745,15 +772,15 @@ def to_json(w: Walk) -> Dict:
             ev["kept"] = True
         out["definite"][name] = ev
     out["possible"] = None if w.possible is None else order(w.possible)
-    calls = []
-    for at, c in sorted(w.this_calls.items()):
-        row = {"at": f"{at:#x}", "slot": c["slot"], "tail": c["tail"], "definite": order(c["definite"]),
-               "possible": order(c["possible"]), "kept": order(c["kept"])}
+    def row(at: int, c: Dict) -> Dict:
+        got = {"at": f"{at:#x}", **{k: c[k] for k in ("slot", "tail") if k in c},
+               **{k: order(c[k]) for k in ("definite", "possible", "kept")}}
         if "stack_wu" in c:                             # a tail jump at the entry rsp: the stack passes on
-            row["stack_written"] = order(c["stack_wu"])
-            row["stack_written_every"] = order(c["stack_wi"])
-        calls.append(row)
-    out["this_calls"] = calls
+            got["stack_written"], got["stack_written_every"] = order(c["stack_wu"]), order(c["stack_wi"])
+        return got
+    out["this_calls"] = [row(at, c) for at, c in sorted(w.this_calls.items())]
+    if w.object_calls:
+        out["object_calls"] = [row(at, c) for at, c in sorted(w.object_calls.items())]
     out["pointer"] = order(w.pointer)
     out["truncated"] = w.truncated
     if w.cut is not None:
@@ -767,20 +794,37 @@ def table_functions(classes: List[Dict]) -> List[int]:
                    for f in c["vtable"]["slots"]})
 
 
-def read(reader, fg, classes: List[Dict]) -> Dict:
+def read(reader, fg, classes: List[Dict], known: Iterable[int] = (), passes=lambda _fn: {}) -> Dict:
     """arguments.json's slot_params: every function of every resolved class table, walked DEPTH
-    calls down through a block cache of its own."""
-    sp = SlotParams(reader, fg, own_blocks(reader))
+    calls down through a block cache of its own (known: slot_calls' sites; passes: SlotCalls.passes)."""
+    sp = SlotParams(reader, fg, own_blocks(reader), known, passes)
     return {"depth": DEPTH, "functions": {f"{f:#x}": sp.record(f) for f in table_functions(classes)}}
 
 
-def resolve(functions: Dict[str, Dict], classes: List[Dict]) -> Dict[Tuple[str, int], Dict]:
+Entry = Tuple[str, int]             # (class, slot): an entry of a class's table
+EVERY = PARAMS | {ANY_STACK}
+
+
+class Takes(NamedTuple):
+    """What a slot's calls and its functions show together: `sure`, positions it has; `may`, those it can have;
+    `whole`, whether `sure` is all of them."""
+    sure: FrozenSet[str] = frozenset()
+    may: FrozenSet[str] = EVERY
+    whole: bool = False
+
+
+def resolve(functions: Dict[str, Dict], classes: List[Dict],
+            targets: Dict[str, Tuple[List[Entry], Takes]] = types.MappingProxyType({}),
+            lists: Dict[Entry, Takes] = types.MappingProxyType({})) -> Dict[Entry, Dict]:
     """(class, slot) -> what the function in that slot of the class's table reads, run on an object
     of the class: {"function", "definite": {name: kept}, "possible": a set (None: not read whole),
     "truncated"}. Its calls through this's table reach the slots of the same table, each register
     (and, at a tail jump at the entry rsp, each stack position) passed on where it still holds its
     entry value: the least fixpoint over every class and slot, so a cycle of such calls adds nothing
-    of its own. A slot the table does not have leaves the call a pointer's."""
+    of its own. A slot the table does not have leaves the call a pointer's. A call on another object
+    (`object_calls`) reaches the entries `targets` gives for it, in the tables of every class the object may
+    be of, and takes what the calls of that slot of such an object show; without either it is a pointer's. What
+    is known of an entry's slot (`lists`) holds whatever its functions may seem to read."""
     out: Dict[Tuple[str, int], Dict] = {}
     for c in classes:
         if (c.get("vtable") or {}).get("status") != "resolved":
@@ -792,20 +836,42 @@ def resolve(functions: Dict[str, Dict], classes: List[Dict]) -> Dict[Tuple[str, 
                 "definite": {n: bool(ev.get("kept")) for n, ev in (rec or {}).get("definite", {}).items()},
                 "possible": None if rec is None or rec["possible"] is None else set(rec["possible"]),
                 "truncated": rec is None or rec["truncated"] or "cut" in rec}
+    unknown = Takes()
+
+    def takes(entries: List[Entry], shown: Takes) -> Tuple[Dict[str, bool], Set[str], bool]:
+        """What a call of the entries takes of what it is passed: (definite, possible, truncated)."""
+        sure = dict.fromkeys(shown.sure, False)
+        may: Set[str] = set() if entries else set(shown.may)
+        cut = False
+        for e in entries:
+            slot, node = lists.get(e), out[e]
+            for n, kept in node["definite"].items():
+                sure[n] = sure.get(n, True) and kept
+            reads = EVERY if node["possible"] is None else node["possible"]
+            if slot is not None:
+                sure.update(dict.fromkeys(slot.sure, False))
+                reads = slot.sure if slot.whole else within(reads, slot.may)
+            may.update(reads)
+            cut = cut or (node["truncated"] and not (slot is not None and slot.whole))
+        return sure, within(may, shown.may), cut
+
     changed = True
     while changed:
         changed = False
         for (c, _i), node in out.items():
-            for site in (functions.get(node["function"]) or {}).get("this_calls", []):
+            rec = functions.get(node["function"]) or {}
+            for site, (entries, shown) in [(s, ([(c, s["slot"])], unknown)) for s in rec.get("this_calls", [])] + \
+                    [(s, targets.get(s["at"], ([], unknown))) for s in rec.get("object_calls", [])]:
                 stack = "stack_written" in site
-                other = out.get((c, site["slot"]))
-                if other is None:                       # no such slot: a call through a pointer
+                entries = [e for e in entries if e in out]
+                if not entries and shown == unknown:    # no such slot: a call through a pointer
                     add = set(site["possible"]) | ({ANY_STACK} if stack else set())
                     if node["possible"] is not None and not add <= node["possible"]:
                         node["possible"] |= add
                         changed = True
                     continue
-                for name, kept in list(other["definite"].items()):
+                sure, may, cut = takes(entries, shown)
+                for name, kept in sure.items():
                     if name in PARAMS and name in site["definite"]:
                         kept = kept or name in site["kept"]
                     elif not (name not in PARAMS and stack and ANY_STACK not in site["stack_written"]
@@ -816,21 +882,22 @@ def resolve(functions: Dict[str, Dict], classes: List[Dict]) -> Dict[Tuple[str, 
                         node["definite"][name] = kept
                         changed = True
                 if node["possible"] is not None:
-                    if other["possible"] is None:
-                        node["possible"] = None
+                    add = may & set(site["possible"])
+                    if stack:
+                        add |= {x for x in may if x.startswith("s")
+                                and (x == ANY_STACK or x not in site["stack_written_every"])}
+                    if not add <= node["possible"]:
+                        node["possible"] |= add
                         changed = True
-                    else:
-                        add = other["possible"] & set(site["possible"])
-                        if stack:
-                            add |= {x for x in other["possible"] if x.startswith("s")
-                                    and (x == ANY_STACK or x not in site["stack_written_every"])}
-                        if not add <= node["possible"]:
-                            node["possible"] |= add
-                            changed = True
-                if other["truncated"] and not node["truncated"]:
+                if cut and not node["truncated"]:
                     node["truncated"] = True
                     changed = True
     return out
+
+
+def within(names: Iterable[str], may: FrozenSet[str]) -> Set[str]:
+    """Those of the names a slot can take: one on the stack where it can take any there."""
+    return {n for n in names if n in may or n not in PARAMS and ANY_STACK in may}
 
 
 def compare(a: Dict, a_classes: List[Dict], b: Dict, b_classes: List[Dict]) -> List[str]:

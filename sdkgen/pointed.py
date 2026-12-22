@@ -179,6 +179,13 @@ def read(got: Dict, functions: Dict[int, Set[str]]) -> Tuple[Dict, Dict[str, Dic
     return {"objects": objects, "classes": classes}, also
 
 
+def leads_of(doc: Dict, owner):
+    """leads(class, offset): (the class of what the pointer there leads to, its object), None where not known (doc:
+    read's)."""
+    of = {at: (o["is"], name) for name, o in doc["objects"].items() for at in o["pointers"]}
+    return lambda cls, off: of.get(key((owner(cls, off), off)), (None, None))
+
+
 # -- what every build proves --------------------------------------------------------------------------
 RANK = {METHOD: 0, USES: 1, ASKED: 2}
 

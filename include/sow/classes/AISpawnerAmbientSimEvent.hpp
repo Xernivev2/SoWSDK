@@ -27,11 +27,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
-    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_RESULT void Unk_027(uint64 nArg1, uint64 nArg2, void* pArg3) override;  // slot 0x27, declared on AISpawnerAmbientBase
     SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
     SOW_UNNAMED_RESULT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
-    SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
 
     void* m_pTable01C0;                          // +0x1C0  derived  the table of an object built in place here
     //     The methods of AISpawnerAmbientSimEvent store 0x1db5860 (unnamed, 2 slots) here.

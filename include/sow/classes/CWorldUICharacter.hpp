@@ -54,7 +54,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on WorldMapNavMarker
-    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on WorldUIInteractable
+    SOW_UNNAMED_SLOT void Unk_025(void* pArg1) override;  // slot 0x25, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on WorldUIInteractable
     SOW_UNNAMED_SLOT void* Unk_027() override;  // slot 0x27, declared on WorldUIInteractable
     SOW_UNNAMED_RESULT void Unk_028() override;  // slot 0x28, declared on WorldUIInteractable
@@ -85,13 +85,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_041() override;  // slot 0x41, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_042() override;  // slot 0x42, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_043() override;  // slot 0x43, declared on WorldUIInteractable
-    SOW_UNKNOWN_SLOT void Unk_044() override;  // slot 0x44, declared on WorldUIInteractable
+    SOW_UNNAMED_SLOT void Unk_044(uint8 nArg1, bool bArg2) override;  // slot 0x44, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_045() override;  // slot 0x45, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
     SOW_UNNAMED_SLOT void Unk_047() override;  // slot 0x47, declared on WorldUIInteractable
     SOW_UNNAMED_SLOT void Unk_048() override;  // slot 0x48, declared on WorldUIInteractable
-    SOW_UNNAMED_RESULT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
-    SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on WorldUIInteractable
+    SOW_UNNAMED_SLOT void* Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
+    SOW_UNNAMED_SLOT void Unk_04A(void* pArg1) override;  // slot 0x4A, declared on WorldUIInteractable
 
     void* m_pTable01D0;                          // +0x1D0  derived  the table of an object built in place here
     //     The methods of CWorldUICharacter, CWorldUIFactionMember, CWorldUIMount and 2 more store 0x1dbce10 (second, 38 slots), 0x1f728a8 (second, 38 slots), 0x1f73138 (second, 38 slots), 0x1f73618 (second, 38 slots), 0x1f737e8 (unnamed, 38 slots) here.

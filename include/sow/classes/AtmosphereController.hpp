@@ -10,7 +10,7 @@ namespace sow {
 
 // AtmosphereController
 //   size 0x130 (304 bytes), abstract (no constructor), ClassDef flags 0x2
-//   parent: GameBase; 36 virtual slots (at least: Lua bindings, and the slots its descendants share)
+//   parent: GameBase; 42 virtual slots (at least: Lua bindings, and the slots its descendants share)
 //   registered: entry 373 of the engine's class list
 class AtmosphereController : public GameBase {
 protected:
@@ -22,8 +22,14 @@ public:
     // overrides: every class below AtmosphereController holds one function in these slots, other than its parent's (no constructor or destructor stores a table of its own)
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    // slots 0x23..0x23: first declared on this class
+    // slots 0x23..0x29: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 3 implementations; parameters not known  // called by Lua AtmosphereController:SetEnabled
+    SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 2 implementations; parameters not known; returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_025(uint64 nArg1);  // slot 0x25, 3 implementations
+    SOW_UNKNOWN_SLOT virtual void Unk_026();  // slot 0x26, 3 implementations; takes at least rdx (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_027();  // slot 0x27, 3 implementations; takes at least xmm1 (type not proven), r8 (void*), r9 (void*), s5 (type not proven)
+    SOW_UNNAMED_SLOT virtual bool Unk_028();  // slot 0x28, 2 implementations; returns bool: every implementation (2) returns 0 or 1, in al
+    SOW_UNNAMED_RESULT virtual void Unk_029(uint64 nArg1);  // slot 0x29, 2 implementations
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

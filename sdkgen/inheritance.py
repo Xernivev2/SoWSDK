@@ -24,12 +24,20 @@ highest class that holds it.
 
 FLOORS. An abstract class without a table has at least as many slots as the last slot its nearest
 descendants with a table share beyond its nearest ancestor's table, plus one: a class's slots are
-contiguous, so a shared slot is one of its own or an ancestor's.
+contiguous, so a shared slot is one of its own or an ancestor's. Two of them that hold one function there
+are enough where it is their nearest common class and every table below it has the slot: the linker folds no
+identical functions in these exes (a function at two slots is a stub, which tells nothing: the pure-call one
+is the only one), so both inherit it. And it has every slot some code calls
+on an object that may be of it, or of classes it is the nearest common one of (arguments.json's
+`slot_calls`: one call in C++ names one virtual function, so a class of the object's line declares it above
+them all), where every table below it has that slot: a call past one of those is on an object of a class
+below, cast down in a way the walk does not read.
 """
 
 from __future__ import annotations
 
 import collections
+import itertools
 from typing import Dict, List, Optional
 
 from .abstract import has_table, nearest
@@ -84,16 +92,62 @@ def _shared(classes: Dict[str, Dict]) -> Dict[str, Dict[int, int]]:
     return out
 
 
+def _common(classes: Dict[str, Dict], names: List[str]) -> Optional[str]:
+    """The nearest class all of `names` are or derive from."""
+    def line(n: Optional[str]) -> List[str]:
+        out = []
+        while n is not None:
+            out.append(n)
+            n = classes[n]["parent"]
+        return out
+    first, *others = map(line, names)
+    return next((x for x in first if all(x in o for o in others)), None)
+
+
+def _stubs(classes: Dict[str, Dict]) -> Dict[int, set]:
+    """The functions tables hold at more than one slot, with the slots."""
+    at: Dict[int, set] = collections.defaultdict(set)
+    for c in classes.values():
+        for i, f in enumerate(_entries(c) or []):
+            at[f].add(i)
+    return {f: slots for f, slots in at.items() if len(slots) > 1}
+
+
 def floors(classes: Dict[str, Dict]) -> Dict[str, int]:
-    """abstract class without a table -> 1 + the last slot its nearest tables share beyond its
-    nearest ancestor's table (only where one is shared)."""
+    """abstract class without a table -> 1 + the last slot its nearest tables share, all of them or two it is the
+    nearest common class of, beyond its nearest ancestor's table (only where one is shared)."""
     out: Dict[str, int] = {}
+    stubs = _stubs(classes)
     for n, shared in _shared(classes).items():
         a = nearest(classes, n)
         start = len(classes[a]["vtable"]["slots"]) if a is not None else 0
         beyond = [i for i in shared if i >= start]
+        tabs = {f: _entries(classes[f]) for f in frontier(classes, n)}
+        for x, y in itertools.combinations(tabs, 2):
+            if _common(classes, [x, y]) == n:
+                beyond += [i for i in range(start, min(map(len, tabs.values())))
+                           if tabs[x][i] == tabs[y][i] and tabs[x][i] not in stubs]
         if beyond:
             out[n] = max(beyond) + 1
+    return out
+
+
+def called(classes: Dict[str, Dict], calls: Optional[Dict]) -> Dict[str, int]:
+    """abstract class without a table -> 1 + the last slot called on its objects (calls: slot_calls)."""
+    on: Dict[str, List[str]] = collections.defaultdict(list)
+    for n, ats in (calls or {}).get("classes", {}).items():
+        for at in ats:
+            on[at].append(n)
+
+    out: Dict[str, int] = {}
+    for at, names in on.items():
+        k = calls["sites"][at]["slot"]
+        c = _common(classes, names)
+        if c is None or has_table(classes[c]) or k < out.get(c, 0):
+            continue
+        below = [_entries(classes[f]) for f in frontier(classes, c)]
+        if below and all(k < len(t) for t in below):
+            out[c] = k + 1
     return out
 
 

@@ -34,9 +34,9 @@ VOID, UNKNOWN = _ret("void"), _ret("unknown", complete=False)
 TRUTH, ZERO = _ret("value", ("rax", "truth", 1)), _ret("value", ("rax", "const:0", 1))
 
 
-def _read(definite=(), possible=None, calls=()):
+def _read(definite=(), possible=None, calls=(), others=()):
     return {"definite": {n: {"at": "0x0"} for n in definite}, "possible": list(definite if possible is None else possible),
-            "this_calls": list(calls), "pointer": [], "truncated": False}
+            "this_calls": list(calls), "object_calls": list(others), "pointer": [], "truncated": False}
 
 
 def test_the_return_one_implementation_proves():
@@ -108,8 +108,9 @@ def _params(records, own, *calls, **tables):
     """The parameters of slot 0 of the first class, called by `calls`: (reads, why)."""
     classes = _classes(**tables)
     held = sp.holders(classes, next(iter(classes)), 0)
-    names, whole = sp.reads(sp.resolve(records, list(classes.values())), held, 0)
-    return sp.param_list(names, whole, own, held, sp.passed([dict({"slot": 0}, **c) for c in calls]))
+    sites = [dict({"slot": 0}, **c) for c in calls]
+    names, shown = sp.reads(sp.resolve(records, list(classes.values())), held, 0, sites)
+    return sp.param_list(names, shown.whole, own, held, sp.passed(sites))
 
 
 def test_when_a_parameter_list_is_whole():
@@ -145,7 +146,34 @@ def test_what_the_calls_say_of_a_parameter_list():
     assert given == ([("rdx", None, 1)], [])                    # a byte written alone: the whole parameter
     assert _params(unread, {}, {"passes": {"rdx": 8}, "stale": 3}, **table) == ([("rdx", None, 8)], [])
     assert _params({"0x1": _read()}, {}, {"passes": {"rdx": 8}}, **table) == ([("rdx", None, 8)], [])
-    assert _params(unread, {}, {"passes": {"r8": 8}, "stale": 4}, **table)[1] == ["a position between is read by none"]
+    assert _params({"0x1": _read()}, {}, {"passes": {"r8": 8}, "stale": 4}, **table)[1] == ["a position between is read by none"]
+
+
+def test_what_may_be_a_parameter_no_more():
+    """A position taken in one kind of register, read by an implementation or passed by a call, is in no other, whatever
+    an implementation may read there; nor is a position from the first a call leaves unset on, the stack's included."""
+    table, own = dict(A=(None, ["0x1"]), B=("A", ["0x2"])), {"0x1": _ret("void", rdx="void*"), "0x2": _ret("void")}
+    more = ["an implementation may read more"]
+    assert _params({"0x1": _read(["rdx"]), "0x2": _read([], ["xmm1"])}, own, **table) == ([("rdx", "void*", 8)], [])
+    assert _params({"0x1": _read(["rdx"]), "0x2": _read([], ["xmm2"])}, own, **table)[1] == more
+    given = {"passes": {"rdx": 8}}
+    assert _params({"0x1": _read(), "0x2": _read([], ["rdx", "xmm1"])}, own, given, **table) == ([("rdx", "void*", 8)], [])
+    assert _params({"0x1": _read(), "0x2": _read([], ["rdx", "xmm1"])}, own, **table)[1] == more
+    late = {"0x1": _read(), "0x2": _read([], ["xmm2", "r9", "s5", "s*"])}
+    assert _params(late, own, {"stale": 3}, **table) == ([], []) and _params(late, own, {"stale": 4}, **table)[1] == more
+    stack = {"0x1": _read(), "0x2": _read([], ["s5"])}
+    assert _params(stack, own, **table)[1] == more and _params(stack, own, {"stale": 4}, **table) == ([], [])
+    five = {"0x1": _read(["rdx", "r8", "r9", "s5"]), "0x2": _read([], ["s5", "s6"])}
+    assert _params(five, own, **table)[1] == more and _params(dict(five, **{"0x2": _read([], ["s5"])}), own, **table)[1] == []
+
+
+def test_a_gap_on_the_stack():
+    """A parameter before one read from the stack lies there though nothing reads it; one in a register may be of either
+    kind, and leaves the list open."""
+    def of(*names):
+        return _params({"0x1": _read(names)}, {"0x1": _ret("void", rdx="void*", s7="int32")}, A=(None, ["0x1"]))
+    assert of("rdx", "r8", "r9", "s7") == ([("rdx", "void*", 8), ("r8", None, 8), ("r9", None, 8), ("s5", None, 8), ("s6", None, 8), ("s7", "int32", 8)], [])
+    assert of("rdx", "r9")[1] == of("rdx", "r9", "s5")[1] == ["a position between is read by none"]
 
 
 def test_the_type_a_call_passes():
@@ -162,7 +190,7 @@ def test_the_type_a_call_passes():
 
 def test_the_type_of_a_position():
     """The type one implementation's uses prove, unless another's prove a different one or read more
-    bytes than it has; with none, the width read, in an integer register only."""
+    bytes than it has; with none, the width read, but in xmm, where only its type says how it is passed."""
     one = dict(A=(None, ["0x1"]), B=("A", ["0x2"]))
     reads = {"0x1": _read(["rdx"]), "0x2": _read(["rdx"])}
 
@@ -179,7 +207,8 @@ def test_the_type_of_a_position():
     assert _params(xmm, {"0x1": _ret("void")}, A=(None, ["0x1"]))[1] == ["position 2 (xmm1) has no proven type"]
     assert _params(xmm, {"0x1": _ret("void", xmm1="float")}, A=(None, ["0x1"])) == ([("xmm1", "float", 8)], [])
     stack = {"0x1": _read(["rdx", "r8", "r9", "s5"])}
-    assert _params(stack, {"0x1": _ret("void")}, A=(None, ["0x1"]))[1] == ["position 5 (s5) has no proven type"]
+    assert _params(stack, {"0x1": dict(_ret("void", s5=None), widths={"s5": 4})}, A=(None, ["0x1"])) == (
+        [("rdx", None, 8), ("r8", None, 8), ("r9", None, 8), ("s5", None, 4)], [])
 
 
 def _site(slot, **uses):
@@ -188,13 +217,16 @@ def _site(slot, **uses):
 
 def test_which_slot_a_call_is_of():
     """A site belongs to the class on its object's line that declares the slot, where all the classes
-    the object may be of agree; each site counts once however many functions reach it."""
+    the object may be of agree (0x30's do not); each site counts once however many classes have it. A class whose
+    line has no such slot says nothing (A at 0x20)."""
     classes = _classes(A=(None, ["0x1", "0x2"]), B=("A", ["0x1", "0x3", "0x4"]), C=(None, ["0x1", "0x5"]))
     plan = {"A": range(0, 2), "B": range(2, 3), "C": range(0, 2)}
-    args = {"slot_calls": {"functions": {"0x2": ["0x10"], "0x3": ["0x10", "0x20"], "0x1": ["0x30"], "0x9": ["0x40"]},
+    args = {"slot_calls": {"classes": {"A": ["0x10", "0x20", "0x30"], "B": ["0x10", "0x20", "0x40"], "C": ["0x30"]},
+                           "objects": {},
                            "sites": {"0x10": _site(1, rax=COND), "0x20": _site(2, rax=DEREF), "0x30": _site(1, rax=COND),
-                                     "0x40": _site(0, xmm0=[["converted", 4, ["f2d"]]])}},
-            "functions": {"functions": [{"function": "0x9", "class": "B"}]}}
+                                     "0x40": _site(0, xmm0=[["converted", 4, ["f2d"]]])}}}
+    assert sp.declared(classes, plan, args) == {"0x10": {"A": ["A", "B"]}, "0x20": {"B": ["B"]},
+                                                "0x30": {"A": ["A"], "C": ["C"]}, "0x40": {"A": ["B"]}}
     got = sp.callers(classes, plan, args)
     assert {k: sp.caller_uses(v) for k, v in got.items()} == \
         {("A", 1): {"rax": [COND]}, ("B", 2): {"rax": [DEREF]}, ("A", 0): {"xmm0": [[["converted", 4, ["f2d"]]]]}}
@@ -232,12 +264,83 @@ def test_the_status_of_a_slot():
     assert got[("A", 2)]["ret"] == "void" and got[("A", 2)]["why"] == ["an implementation may read more"]
     assert sp.signatures(classes, plan, {}, args)[("A", 3)]["status"] == "result"
     assert got[("A", 2)]["params_proof"] is None
-    called = dict(args, slot_calls={"functions": {"0x2": ["0x10"]}, "sites": {"0x10": {"slot": 2, "tail": False, "stale": 3}}})
+    called = dict(args, slot_calls={"classes": {"A": ["0x10"]}, "objects": {},
+                                    "sites": {"0x10": {"slot": 2, "tail": False, "stale": 3}}})
     closed = sp.signatures(classes, plan, {}, called)[("A", 2)]
     assert (closed["status"], closed["params"], closed["params_proof"]) == \
         ("proven", [("uint64", "nArg1")], "a call leaves position 3 unset")
     assert sp.signatures(classes, plan, {}, {}) == sp.signatures(classes, plan, {}, None) == {}
     assert sp.signatures(classes, plan, {}, {"slot_returns": {}}) == {}
+
+
+def _hands(at, *regs, **more):
+    """A call at `at` in some function, which may hand these on."""
+    return dict({"at": at, "definite": list(regs), "possible": list(regs), "kept": []}, **more)
+
+
+def _settled(classes, plan, functions, on, objects=(), **sites):
+    args = {"slot_params": {"functions": functions},
+            "slot_calls": {"classes": on, "objects": dict(objects), "sites": {k.replace("at", "0x"): v for k, v in sites.items()}}}
+    return sp.settled(classes, plan, args, sp.callers(classes, plan, args))
+
+
+def test_a_known_list_closes_the_functions_that_call_it():
+    """A's slot 0 hands rdx and r8 to slot 1 of a B, whose function may read anything: a call that passes it rdx
+    and leaves the next position unset closes B's list, and so A's slot 0; its slot 1, which hands its registers
+    to slot 0 of an A, is closed by that in turn."""
+    classes = _classes(A=(None, ["0x1", "0x2"]), B=(None, ["0x3", "0x4"]))
+    plan = {"A": range(0, 2), "B": range(0, 2)}
+    fns = {"0x1": _read(others=[_hands("0x10", "rdx", "r8")]), "0x2": _read(others=[_hands("0x20", "rdx", "r8", "r9")]),
+           "0x3": _read(), "0x4": _read([], ["rdx", "r8", "r9"])}
+    on, sites = {"A": ["0x20"], "B": ["0x10", "0x30"]}, dict(at10=_site(1), at20=_site(0))
+    got = _settled(classes, plan, fns, on, **sites, at30=_site(1))
+    assert (got[("A", 0)]["possible"], got[("A", 1)]["possible"]) == ({"rdx", "r8"}, {"rdx", "r8"})
+    got = _settled(classes, plan, fns, on, **sites, at30=_site(1, passes={"rdx": 8}, stale=3))
+    for i in (0, 1):
+        assert (got[("A", i)]["definite"], got[("A", i)]["possible"]) == ({"rdx": False}, {"rdx"}), i
+    # A's slot 0 may read xmm1 itself: a call of it leaves position 3 unset, which closes its list once B's shows it takes rdx
+    fns.update({"0x1": _read([], ["xmm1"], others=[_hands("0x10", "rdx")]), "0x2": _read(others=[_hands("0x20", "rdx", "xmm1")])})
+    got = _settled(classes, plan, fns, on, at10=_site(1), at20=_site(0, stale=3), at30=_site(1, passes={"rdx": 8}, stale=3))
+    assert (got[("A", 1)]["definite"], got[("A", 1)]["possible"]) == ({"rdx": False}, {"rdx"})
+
+
+def test_a_known_list_holds_for_every_slot_of_the_function():
+    """B2 holds B's function at the same index: one virtual function (shared), so what a call of B's shows closes
+    a call of B2's. A call that may be of two classes is held to neither's list alone."""
+    classes = _classes(A=(None, ["0x1"]), B=(None, ["0x3", "0x4"]), B2=(None, ["0x5", "0x4"]), C=(None, ["0x6", "0x7"]))
+    plan = {"A": range(0, 1), "B": range(0, 2), "B2": range(0, 2), "C": range(0, 2)}
+    fns = {"0x1": _read(others=[_hands("0x10", "rdx", "r8")]), "0x4": _read([], ["rdx", "r8"]), "0x7": _read([], ["r8"]),
+           **{f: _read() for f in ("0x3", "0x5", "0x6")}}
+    sites = dict(at10=_site(1), at30=_site(1, passes={"rdx": 8}, stale=3))
+    got = _settled(classes, plan, fns, {"B2": ["0x10"], "B": ["0x30"]}, **sites)
+    assert (got[("A", 0)]["definite"], got[("A", 0)]["possible"]) == ({"rdx": False}, {"rdx"})
+    got = _settled(classes, plan, fns, {"B2": ["0x10"], "B": ["0x30"], "C": ["0x10"]}, **sites)
+    assert got[("A", 0)]["possible"] == {"rdx", "r8"}
+
+
+def test_the_calls_of_an_object_of_no_class():
+    """An object pointers.json gives no class is still of one: what all the calls of one slot of it pass and leave
+    unset holds at each. 0x10 hands r8 on where 0x20, the same slot of the same object, leaves it unset; 0x11 calls
+    another slot. An object with a class at the call is held to that class's functions instead."""
+    classes = _classes(A=(None, ["0x1", "0x2"]), B=(None, ["0x3", "0x4", "0x5"]))
+    plan = {"A": range(0, 2), "B": range(0, 3)}
+    fns = {"0x1": _read(others=[_hands("0x10", "rdx", "r8")]), "0x2": _read(others=[_hands("0x11", "rdx", "r8")]),
+           "0x3": _read(), "0x4": _read(), "0x5": _read([], ["r8"])}
+    sites = dict(at10=_site(2), at11=_site(1), at20=_site(2, passes={"rdx": 8}, stale=3))
+    got = _settled(classes, plan, fns, {}, {"o": ["0x10", "0x11", "0x20"]}, **sites)
+    assert (got[("A", 0)]["definite"], got[("A", 0)]["possible"]) == ({"rdx": False}, {"rdx"})
+    assert got[("A", 1)]["possible"] == {"rdx", "r8"}
+    got = _settled(classes, plan, fns, {"B": ["0x10"]}, {"o": ["0x10", "0x11", "0x20"]}, **sites)
+    assert (got[("A", 0)]["definite"], got[("A", 0)]["possible"]) == ({}, {"r8"})
+
+
+def test_what_calls_show_a_slot_takes():
+    """What is written for a call alone is taken; nothing in the other register of that position, nor past the first
+    one a call leaves unset, the stack included. So with what its implementations surely read."""
+    assert sp.taken([]) == sp.Takes(frozenset(), sp.could_take({}, None) | {"s*"})
+    assert sp.taken([_site(1, passes={"rdx": 8})]) == sp.Takes(frozenset({"rdx"}), frozenset({"rdx", "r8", "r9", "xmm2", "xmm3", "s*"}))
+    assert sp.taken([_site(1, passes={"rdx": 8}), _site(1, stale=3)]) == sp.Takes(frozenset({"rdx"}), frozenset({"rdx"}))
+    assert sp.taken([_site(1, stale=4)], ["xmm1"]) == sp.Takes(frozenset({"xmm1"}), frozenset({"xmm1", "r8", "xmm2"}))
 
 
 def _build(build):
@@ -249,16 +352,18 @@ def _build(build):
 
 
 def test_the_unnamed_slots_of_both_builds():
-    """The 346 unnamed slots, measured 2026-12-21, on both builds alike: 88 proven whole, 99 with their
-    parameters, 159 with neither. 33 of the 187 lists hold parameters."""
+    """The 327 unnamed slots, measured 2026-12-22, on both builds alike: 114 proven whole, 114 with their
+    parameters, 99 with neither. 58 of the 228 lists hold parameters. (With the calls on `this` alone,
+    2026-12-21: 88, 99 and 159 of 346; 19 were declared by several children of one abstract class, now by it:
+    NPC's and CPlayerObj's, CClientCinematicEffect's and EffectSeq's, AtmosphereController's three's.)"""
     from collections import Counter
     from sdkgen.__main__ import _catalogs, unnamed_differ
-    assert unnamed_differ(_catalogs(), "gog-1.21", "steam-1.21") == {"compared": 346, "differ": []}
+    assert unnamed_differ(_catalogs(), "gog-1.21", "steam-1.21") == {"compared": 327, "differ": []}
     got = sp.signatures(*_build("steam-1.21"))
-    assert Counter(g["status"] for g in got.values()) == {"proven": 88, "result": 99, "partial": 159}
-    assert Counter(g["ret"] for g in got.values()) == {None: 192, "void": 94, "bool": 28, "void*": 26, "float": 6}
+    assert Counter(g["status"] for g in got.values()) == {"proven": 114, "result": 114, "partial": 99}
+    assert Counter(g["ret"] for g in got.values()) == {None: 172, "void": 93, "void*": 28, "bool": 27, "float": 6, "uint32": 1}
     lists = [g["params"] for g in got.values() if g["status"] != "partial"]
-    assert (sum(1 for p in lists if p), sum(len(p) for p in lists)) == (33, 40)
+    assert (sum(1 for p in lists if p), sum(len(p) for p in lists)) == (58, 101)
 
     def of(c, s):
         g = got[(c, s)]
@@ -269,7 +374,16 @@ def test_the_unnamed_slots_of_both_builds():
     assert of("AINodeAbstract", 0x3D) == ("result", None, ["void*", "void*", "bool"])
     assert of("BaseClass", 0x3) == ("proven", "void*", [])
     assert got[("BaseClass", 0x3)]["same_as"] == [("BaseLayerClass", 0x3), ("BrushBase", 0x3)]
-    assert of("BaseClass", 0x4)[:2] == ("partial", "bool")                      # its result, not its parameters
+    assert of("BaseClass", 0x4) == ("proven", "bool", ["void*"])                # closed by its calls on known objects
+    assert of("AINodeAbstract", 0x38) == ("proven", "uint32", [])               # 7 callers' uses
+    assert of("CCharacter", 0x37) == ("proven", "void", ["void*"] * 3 + ["uint64"] * 3)     # three on the stack, handed on
+    assert of("CCharacter", 0x4B) == ("proven", "void", [])
+    # two of its three children hold a stub that reads nothing there, the third's override reads rdx
+    assert of("AtmosphereController", 0x29) == ("result", None, ["uint64"])
+    assert [got[("CCharacter", s)]["params_proof"] for s in (0x37, 0x4B)] == ["no implementation may read another",
+                                                                              "no implementation may read another before position 3, which a call leaves unset"]
+    assert got[("CCharacter", 0x83)]["params_proof"] == "a call leaves position 3 unset"
+    assert of("AINodeUsableAbstract", 0x52)[:2] == ("partial", "float")         # its result, not its parameters
 
 
 def test_a_changed_reading_shows_in_the_comparison():
@@ -326,4 +440,4 @@ def test_held_blind_to_the_named_slots(build):
                                     for p, q in zip(proven, b)):
             unlike.append(named[k]["name"])
     assert (sorted(short), unlike) == (["DebugEnter", "DebugExit", "SetDepthOfFieldToDefaults"], [])
-    assert whole == 43
+    assert whole == 50

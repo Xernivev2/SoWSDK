@@ -36,7 +36,7 @@ public:
     virtual void ClearSelectionPriority();  // slot 0x2A, Lua AINodeAbstract:ClearSelectionPriority
     SOW_UNNAMED_SLOT virtual void Unk_02B();  // slot 0x2B, 1 implementation; returns void: 1 of 1 implementations returns nothing, none a value
     SOW_UNNAMED_SLOT virtual float Unk_02C();  // slot 0x2C, 3 implementations; returns float: an implementation returns a float in xmm0
-    SOW_UNKNOWN_SLOT virtual void Unk_02D();  // slot 0x2D, 4 implementations; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_02D();  // slot 0x2D, 4 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_02E();  // slot 0x2E, 4 implementations; parameters not known
     virtual bool IsAvailable();  // slot 0x2F, Lua AINodeAbstract:IsAvailable
     SOW_UNNAMED_SLOT virtual bool Unk_030(void* pArg1);  // slot 0x30, 3 implementations; returns bool: every implementation (3) returns 0 or 1, in al
@@ -46,15 +46,15 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_034();  // slot 0x34, 2 implementations
     SOW_UNNAMED_RESULT virtual void Unk_035();  // slot 0x35, 2 implementations  // called by Lua AINodeAbstract:GetActivator
     SOW_UNNAMED_RESULT virtual void Unk_036();  // slot 0x36, 2 implementations
-    SOW_UNNAMED_RESULT virtual void Unk_037();  // slot 0x37, 2 implementations
-    SOW_UNNAMED_RESULT virtual void Unk_038();  // slot 0x38, 19 implementations
+    SOW_UNNAMED_SLOT virtual void* Unk_037();  // slot 0x37, 2 implementations; returns void*: 4 callers' uses
+    SOW_UNNAMED_SLOT virtual uint32 Unk_038();  // slot 0x38, 19 implementations; returns uint32: 7 callers' uses
     SOW_UNKNOWN_SLOT virtual void Unk_039();  // slot 0x39, 5 implementations; takes at least rdx (void*), r8 (type not proven)
     SOW_UNNAMED_SLOT virtual bool Unk_03A();  // slot 0x3A, 3 implementations; returns bool: every implementation (3) returns 0 or 1, in al; 4 callers' uses
-    SOW_UNKNOWN_SLOT virtual void Unk_03B();  // slot 0x3B, 3 implementations; takes at least rdx (void*), r8 (type not proven), r9 (void*); returns void: 1 of 3 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_03B(void* pArg1, uint64 nArg2, void* pArg3);  // slot 0x3B, 3 implementations; returns void: 1 of 3 implementations returns nothing, none a value
     SOW_UNNAMED_RESULT virtual void Unk_03C();  // slot 0x3C, 2 implementations  // called by Lua AINodeFixedArcher:SetSetupRecord
     SOW_UNNAMED_RESULT virtual void Unk_03D(void* pArg1, void* pArg2, bool bArg3);  // slot 0x3D, 10 implementations  // called by Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
     SOW_UNNAMED_SLOT virtual void* Unk_03E(void* pArg1);  // slot 0x3E, 6 implementations; returns void*: 2 callers' uses
-    SOW_UNKNOWN_SLOT virtual void Unk_03F();  // slot 0x3F, 2 implementations; parameters not known; returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_03F();  // slot 0x3F, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_040();  // slot 0x40, 3 implementations; takes at least rdx (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_041();  // slot 0x41, 2 implementations; takes at least rdx (type not proven)
 

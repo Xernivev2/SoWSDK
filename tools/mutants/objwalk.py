@@ -91,7 +91,7 @@ m("any constant is a null pointer", "elif x[:3] == (NUM, (), 0) and of_object(y)
 m("sub moves an address forward", '-by if m in ("dec", "sub") else by, dst.size)', "by, dst.size)", _T)
 m("an address inside is not followed", "return self._moved(vals.get(self._reg(insn, src.mem.base)) if src.mem.base and not src.mem.index else None, src.mem.disp, dst.size)",
   "return None", _T)
-m("a tail jump hands nothing on", 'if t is not None and not (m == "jmp" and self.fg.local(t, prim)):', 'if t is not None and m == "call":', _T)
+m("a tail jump hands nothing on", 'elif not (m == "jmp" and self.fg.local(t, prim)):', 'elif m == "call":', _T)
 m("a call changes no register", 'elif k in gone or k in ("rax", "xmm0", "rflags"):', 'elif k in ("rax", "xmm0", "rflags"):', _T)
 m("a call changes every volatile register", "gone = VOLATILE if t is None else clobbers(self._decoder, self.base, self.fg, self.ends, self._clobbers, t)",
   "gone = VOLATILE", _T)
@@ -195,6 +195,7 @@ m("a place before the object is its own", "(p[0] < 0 or p[0] + min", "(p[0] + mi
 m("a place below an address handed on is the object's", "                over = below | {", "                over = {", _L)
 _HD = "reads_a_blocks_header"
 m("what free reads past a block's header is the object's", "p = placed(root, place, there if place else b)", "p = placed(root, place, b)", _HD)
+m("a table past a block's header is the object's", "for (root, place, guards), calls in w.through.items():\n                    p = placed(root, place, there)", "for (root, place, guards), calls in w.through.items():\n                    p = placed(root, place, b)", _HD)
 m("what free is handed is handed on as the object", "tuple(bound(g, there) for g in given), mine", "tuple(bound(g, b) for g in given), mine", _HD)
 m("a value free is handed is no pointer", "p = placed(root, place, there if place else b)", "p = placed(root, place, there)", _HD)
 

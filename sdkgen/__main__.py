@@ -323,8 +323,10 @@ def slot_plan(cats: Dict[str, Dict], primary_name: str):
     topo = list(classes)
     totals = _slot_totals(primary, [v for k, v in cats.items() if k != primary_name])
     floors = derive.abstract_floors(classes, binds)
-    for k, v in inheritance.floors(classes).items():     # the slots its descendants' tables share
-        floors[k] = max(floors.get(k, 0), v)
+    # the slots its descendants' tables share, and those called on its objects
+    for more in (inheritance.floors(classes), inheritance.called(classes, (primary.get("arguments") or {}).get("slot_calls"))):
+        for k, v in more.items():
+            floors[k] = max(floors.get(k, 0), v)
     for k, v in floors.items():
         if totals.get(k) is None:
             totals[k] = v

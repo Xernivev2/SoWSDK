@@ -27,10 +27,10 @@ public:
     SOW_UNNAMED_SLOT void* Unk_027() override;  // slot 0x27, declared on WorldUIInteractable
     SOW_UNNAMED_RESULT void Unk_028() override;  // slot 0x28, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_043() override;  // slot 0x43, declared on WorldUIInteractable
-    SOW_UNKNOWN_SLOT void Unk_044() override;  // slot 0x44, declared on WorldUIInteractable
+    SOW_UNNAMED_SLOT void Unk_044(uint8 nArg1, bool bArg2) override;  // slot 0x44, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_045() override;  // slot 0x45, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
-    SOW_UNNAMED_RESULT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
+    SOW_UNNAMED_SLOT void* Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
 
     struct Unk01D0View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
