@@ -10,6 +10,16 @@
 
 namespace sow {
 
+namespace db {
+struct Camera_CharacterDissolve;
+struct Faction_Definition;
+struct Faction_HierarchyCameraState;
+struct Faction_HierarchyMenuSetup;
+struct Faction_HierarchyReplaySettings;
+struct Faction_HierarchyTutorialState;
+struct Interface_CameraState;
+}  // namespace db
+
 class BaseClass;
 class CWorldUICollectible;
 
@@ -200,11 +210,11 @@ public:
         uint32 m_nUnk02E4;                       // +0x2E4  used as an unsigned number, Steam 0x187b005, GOG 0x18a239d
         uint8 m_Unk02E8;                         // +0x2E8  kind not proven: compared with zero, Steam 0x187af08, GOG 0x18a22a0
         uint8 _pad_02E9[0xF];
-        void* m_pUnk02F8;                        // +0x2F8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Faction_HierarchyReplaySettings* m_pUnk02F8; // +0x2F8  it leads to a Faction.HierarchyReplaySettings record: a getter of its settings is handed it, Steam 0x7ced48, GOG 0x7cb0a8; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint8 m_Unk0300;                         // +0x300  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 _pad_0301[0x97];
         uint64 m_Unk0398;                        // +0x398  kind not proven: compared with zero, Steam 0x187af1d, GOG 0x18a22b5
-        void* m_pUnk03A0;                        // +0x3A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Faction_HierarchyTutorialState* m_pUnk03A0; // +0x3A0  it leads to a Faction.HierarchyTutorialState record: a getter of its settings is handed it, Steam 0x185bdc0, GOG 0x1883a1c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_03A8[0x68];
         void* m_pUnk0410;                        // +0x410  memory is reached through it, Steam 0x18d5c6, GOG 0x1f9c5a
         void* m_pUnk0418;                        // +0x418  memory is reached through it, Steam 0x629986, GOG 0x5b3656
@@ -223,7 +233,7 @@ public:
         void* m_pUnk0488;                        // +0x488  memory is reached through it, Steam 0x3dead7, GOG 0x10d7415
         uint32 m_nUnk0490;                       // +0x490  used as an unsigned number, Steam 0x11142f1, GOG 0x10d7587
         uint32 m_nUnk0494;                       // +0x494  used as an unsigned number, Steam 0x11142f1, GOG 0x10d7587
-        void* m_pUnk0498;                        // +0x498  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Faction_Definition* m_pUnk0498;      // +0x498  it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x556294; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint32 m_Unk04A0;                        // +0x4A0  kind not proven: compared, Steam 0x16fd5c, GOG 0x498f3c
         uint8 _pad_04A4[0x4];
         uint32 m_nUnk04A8;                       // +0x4A8  used as an unsigned number, Steam 0x1e43b9, GOG 0x180a41
@@ -267,10 +277,10 @@ public:
         void* m_pUnk05B0;                        // +0x5B0  memory is reached through it, Steam 0x116540c, GOG 0x1189040
         uint8 _pad_05B8[0x8];
         void* m_pUnk05C0;                        // +0x5C0  memory is reached through it, Steam 0x18d5b8, GOG 0x1f9c4c
-        void* m_pUnk05C8;                        // +0x5C8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Faction_HierarchyCameraState* m_pUnk05C8; // +0x5C8  it leads to a Faction.HierarchyCameraState record: a getter of its settings is handed it, Steam 0x5bb4a8, GOG 0x6edbf8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         // +0x5D0: 8 bytes moved at once, one field or several: read, Steam 0x60e469, GOG 0x283fc1
         uint8 _pad_05D0[0x8];
-        void* m_pUnk05D8;                        // +0x5D8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Camera_CharacterDissolve* m_pUnk05D8; // +0x5D8  it leads to a Camera.CharacterDissolve record: a getter of its settings is handed it, Steam 0x70ec58, GOG 0x12431c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_05E0[0x8];
         void* m_pUnk05E8;                        // +0x5E8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
         void* m_pUnk05F0;                        // +0x5F0  memory is reached through it, Steam 0x675caa, GOG 0x683bba
@@ -284,7 +294,7 @@ public:
         void* m_pUnk0630;                        // +0x630  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
         uint32 m_Unk0638;                        // +0x638  kind not proven: compared with zero, Steam 0x5ba632, GOG 0x6ecd82
         uint8 _pad_063C[0x4];
-        void* m_pUnk0640;                        // +0x640  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Interface_CameraState* m_pUnk0640;   // +0x640  it leads to a Interface.CameraState record: a getter of its settings is handed it, Steam 0x5ba844, GOG 0x6ecf94; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk0648;                        // +0x648  kind not proven: compared, Steam 0x5b9d50, GOG 0x6ec4a0
         uint64 m_Unk0650;                        // +0x650  kind not proven: compared, Steam 0x5b9d67, GOG 0x6ec4b7
         uint64 m_Unk0658;                        // +0x658  kind not proven: compared with zero, Steam 0x5b9b27, GOG 0x6ec277
@@ -300,13 +310,13 @@ public:
         uint8 _pad_0DF0[0x8];
         uint32 m_nUnk0DF8;                       // +0xDF8  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
         uint8 _pad_0DFC[0x4];
-        void* m_pUnk0E00;                        // +0xE00  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Faction_Definition* m_pUnk0E00;      // +0xE00  it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x556294; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint32 m_Unk0E08;                        // +0xE08  kind not proven: compared, Steam 0x16fd5c, GOG 0x1fa728
         uint8 _pad_0E0C[0x4];
-        void* m_pUnk0E10;                        // +0xE10  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Faction_Definition* m_pUnk0E10;      // +0xE10  it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x556294; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint32 m_Unk0E18;                        // +0xE18  kind not proven: compared, Steam 0x16fd5c, GOG 0x1fa728
         uint8 _pad_0E1C[0x4];
-        void* m_pUnk0E20;                        // +0xE20  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Faction_Definition* m_pUnk0E20;      // +0xE20  it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x556294; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint32 m_Unk0E28;                        // +0xE28  kind not proven: compared, Steam 0x16fd5c, GOG 0x1fa728
         uint8 _pad_0E2C[0xC];
         uint32 m_Unk0E38;                        // +0xE38  only moved: written, Steam 0x183463d, GOG 0x185ca61
@@ -363,7 +373,7 @@ public:
         void* m_pUnk0FC0;                        // +0xFC0  memory is reached through it, Steam 0x658632, GOG 0x790e62
         uint8 _pad_0FC8[0x8];
         void* m_pUnk0FD0;                        // +0xFD0  memory is reached through it, Steam 0x60edad, GOG 0x28483d
-        void* m_pHierarchyMenuSetup;             // +0xFD8  the setting Faction.Global.HierarchyMenuSetup fills it, a record of type Faction.HierarchyMenuSetup, Steam 0x1834978, GOG 0x185cd9c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Faction_HierarchyMenuSetup* m_pHierarchyMenuSetup; // +0xFD8  the setting Faction.Global.HierarchyMenuSetup fills it, a record of type Faction.HierarchyMenuSetup, Steam 0x1834978, GOG 0x185cd9c; it leads to a Faction.HierarchyMenuSetup record: a getter of its settings is handed it, Steam 0xd2aa80, GOG 0xd09820; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint32 m_Unk0FE0;                        // +0xFE0  kind not proven: compared, Steam 0x7d87a6, GOG 0x7d4cf6
         uint8 _pad_0FE4[0x4];
         void* m_pUnk0FE8;                        // +0xFE8  memory is reached through it, Steam 0x25180e, GOG 0x10d756

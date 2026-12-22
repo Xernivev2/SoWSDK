@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 // ResurrectionPoint
 //   size 0x158 (344 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -45,14 +49,8 @@ public:
     uint32 m_nUnk0140;                           // +0x140  used as an unsigned number, Steam 0x6f3905, GOG 0x6f94e5
     uint8 m_bUnk0144;                            // +0x144  set to 1, Steam 0x6f3986, GOG 0x6f9566
     uint8 _pad_0145[0x3];
-    struct GlobalVarPredicateView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-    };
-    GlobalVarPredicateView* m_pGlobalVarPredicate; // +0x148  derived
-    //     Property GlobalVarPredicate: its class's reader 0x19ec0e4 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GlobalVarPredicate"), default). Its type by its uses: memory is reached through it, Steam 0x1e12d7, GOG 0x10d756.
+    db::Record* m_pGlobalVarPredicate;           // +0x148  derived
+    //     Property GlobalVarPredicate: its class's reader 0x19ec0e4 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GlobalVarPredicate"), default). Its type by its uses: memory is reached through it, Steam 0x1e12d7, GOG 0x10d756. It leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754.
     uint8 m_bEnabled;                            // +0x150  derived
     //     Lua ResurrectionPoint:GetEnabled: the value its method 0x19ebe78 returns is this field, read in the method's code (a constant default aside).
     uint8 m_Unk0151;                             // +0x151  kind not proven: compared, Steam 0x19ebe87, GOG 0x1a0f18f
@@ -70,8 +68,5 @@ static_assert(offsetof(ResurrectionPoint, m_pGlobalVarPredicate) == 0x148, "Resu
 static_assert(offsetof(ResurrectionPoint, m_bEnabled) == 0x150, "ResurrectionPoint::m_bEnabled");
 static_assert(offsetof(ResurrectionPoint, m_Unk0151) == 0x151, "ResurrectionPoint::m_Unk0151");
 static_assert(offsetof(ResurrectionPoint::Unk0120View, m_pUnk0008) == 0x8, "ResurrectionPoint::Unk0120View::m_pUnk0008");
-static_assert(offsetof(ResurrectionPoint::GlobalVarPredicateView, m_nUnk0000) == 0x0, "ResurrectionPoint::GlobalVarPredicateView::m_nUnk0000");
-static_assert(offsetof(ResurrectionPoint::GlobalVarPredicateView, m_pUnk0008) == 0x8, "ResurrectionPoint::GlobalVarPredicateView::m_pUnk0008");
-static_assert(offsetof(ResurrectionPoint::GlobalVarPredicateView, m_pUnk0010) == 0x10, "ResurrectionPoint::GlobalVarPredicateView::m_pUnk0010");
 
 }  // namespace sow

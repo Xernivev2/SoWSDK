@@ -207,6 +207,8 @@ class Emu:
             self.put(insn, ops[0], v & mask)
         elif m == "cdq":                             # edx: the sign of eax
             self.reg["rdx"] = _mask(4) if self.reg["rax"] >> 31 & 1 else 0
+        elif m == "cdqe":                            # rax: eax, its sign kept
+            self.reg["rax"] = _signed(self.reg["rax"] & _mask(4), 4) & _mask(8)
         elif m == "idiv" and size == 4:              # edx:eax by the operand, toward zero
             by = _signed(self.get(insn, ops[0]), 4)
             v = _signed((self.reg["rdx"] & _mask(4)) << 32 | self.reg["rax"] & _mask(4), 8)

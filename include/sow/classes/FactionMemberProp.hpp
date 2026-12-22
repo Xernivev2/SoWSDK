@@ -25,9 +25,15 @@
 #include "sow/views/CCharacterCombatView.hpp"
 #include "sow/views/CCharacterUnk22C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Character_Models;
+struct Inventory_SkillSetup;
+struct Model;
+struct Model_SimpleModel;
+}  // namespace db
 
 class BaseClass;
 
@@ -91,7 +97,7 @@ public:
     uint16 m_Unk0180;                            // +0x180  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_0182[0x6];
     BaseClass* m_pUnk0188;                       // +0x188  memory is reached through it, Steam 0x319125, GOG 0x2ed457; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk0190; // +0x190  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk0190;                       // +0x190  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0198[0x4];
     uint8 m_Unk019C;                             // +0x19C  only moved: read, Steam 0x319386, GOG 0x7aee8a
     uint8 _pad_019D[0x3];
@@ -177,8 +183,8 @@ public:
         void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x103ef0, GOG 0x10d5f8
         // +0x98: 8 bytes moved at once, one field or several: read, Steam 0x103a2a, GOG 0x2ece47
         uint8 _pad_0098[0x8];
-        void* m_pUnk00A0;                        // +0xA0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        void* m_pSimpleModel;                    // +0xA8  the setting Character.Models.SimpleModel fills it, a record of type Model.SimpleModel, Steam 0x3fa697, GOG 0x5a189f; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Character_Models* m_pUnk00A0;        // +0xA0  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x4164a0, GOG 0x445610; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Model_SimpleModel* m_pSimpleModel;   // +0xA8  the setting Character.Models.SimpleModel fills it, a record of type Model.SimpleModel, Steam 0x3fa697, GOG 0x5a189f; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_Unk00B0;                         // +0xB0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 _pad_00B1[0x1];
         uint8 m_bUnk00B2;                        // +0xB2  set to 1, Steam 0x4c67e0, GOG 0x2ecd58
@@ -254,8 +260,8 @@ public:
         uint8 _pad_05D0[0x158];
         uint32 m_nUnk0728;                       // +0x728  used as an unsigned number, Steam 0x12041a, GOG 0x139ed2
         uint8 _pad_072C[0x4];
-        void* m_pUnk0730;                        // +0x730  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        void* m_pUnk0738;                        // +0x738  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Character_Models* m_pUnk0730;        // +0x730  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x16679c, GOG 0x197d0c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Inventory_SkillSetup* m_pUnk0738;    // +0x738  it leads to a Inventory.SkillSetup record: a getter of its settings is handed it, Steam 0x4abe50, GOG 0x669cf0; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk0740;                        // +0x740  memory is reached through it, Steam 0x1c0915, GOG 0x171fb9
         void* m_pUnk0748;                        // +0x748  memory is reached through it, Steam 0x1bfd9d, GOG 0x171441
         uint32 m_nUnk0750;                       // +0x750  used as an unsigned number, Steam 0x1bfd8c, GOG 0x171430

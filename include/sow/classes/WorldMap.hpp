@@ -12,13 +12,24 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/ResurrectionTowerPlayerFXSequenceView.hpp"
 #include "sow/views/WorldMapUnk0480View.hpp"
 #include "sow/views/WorldMapUnk04B0View.hpp"
 #include "sow/views/WorldMapUnk05B8View.hpp"
 #include "sow/views/WorldMapUnk05F8View.hpp"
 
 namespace sow {
+
+namespace db {
+struct AudioHook_Key;
+struct Client_ClientFXSequence;
+struct GameData_Variable;
+struct Interface_Menu_MenuLayer_WorldMap;
+struct Interface_Menu_MenuLayer_WorldMap_CameraState;
+struct Interface_Movies;
+struct Inventory_Item;
+struct Region_IdleCameraConfig;
+struct Region_Region;
+}  // namespace db
 
 class BaseClass;
 class CWorldUICharacter;
@@ -47,14 +58,7 @@ public:
     uint8 _pad_0138[0x4];
     uint8 m_Unk013C;                             // +0x13C  kind not proven: compared with zero, Steam 0x320f1c, GOG 0x443a94
     uint8 _pad_013D[0x3];
-    struct Unk0140View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x1e45f3, GOG 0x10d756
+    db::Region_Region* m_pUnk0140;               // +0x140  it leads to a Region.Region record: a getter of its settings is handed it, Steam 0x1e453c, GOG 0x180094; memory is reached through it, Steam 0x1e45f3, GOG 0x10d756
     uint8 m_Unk0148;                             // +0x148  only moved: read, Steam 0x18b9455, GOG 0x18df2dd
     uint8 m_Unk0149;                             // +0x149  kind not proven: compared with zero, Steam 0x1a1c897, GOG 0x1a3e5e3
     uint8 _pad_014A[0x6];
@@ -95,26 +99,9 @@ public:
     uint8 m_bShowCursor;                         // +0x1D0  the setting Region.CameraSequence.ShowCursor fills it, Steam 0x1a1c7b7, GOG 0x1a3e503; kind not proven: compared with zero, Steam 0x1a1fd38, GOG 0x1a41a84
     uint8 m_Unk01D1;                             // +0x1D1  kind not proven: compared with zero, Steam 0x1a1c9c2, GOG 0x1a3e70e
     uint8 _pad_01D2[0x6];
-    void* m_pFinishVideo;                        // +0x1D8  the setting Region.CameraSequence.FinishVideo fills it, a record of type Interface.Movies, Steam 0x1a1c7e3, GOG 0x1a3e52f; an address is stored in it, Steam 0x1a1c7e3, GOG 0x1a3e52f
-    struct FinishItemView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    FinishItemView* m_pFinishItem;               // +0x1E0  the setting Region.CameraSequence.FinishItem fills it, a record of type Inventory.Item, Steam 0x1a1c80e, GOG 0x1a3e55a; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
-    struct FinishGameDataVarView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x27877f, GOG 0x2b5d1f
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    FinishGameDataVarView* m_pFinishGameDataVar; // +0x1E8  the setting Region.CameraSequence.FinishGameDataVar fills it, a record of type GameData.Variable, Steam 0x1a1c82a, GOG 0x1a3e576; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    db::Interface_Movies* m_pFinishVideo;        // +0x1D8  the setting Region.CameraSequence.FinishVideo fills it, a record of type Interface.Movies, Steam 0x1a1c7e3, GOG 0x1a3e52f; an address is stored in it, Steam 0x1a1c7e3, GOG 0x1a3e52f
+    db::Inventory_Item* m_pFinishItem;           // +0x1E0  the setting Region.CameraSequence.FinishItem fills it, a record of type Inventory.Item, Steam 0x1a1c80e, GOG 0x1a3e55a; it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    db::GameData_Variable* m_pFinishGameDataVar; // +0x1E8  the setting Region.CameraSequence.FinishGameDataVar fills it, a record of type GameData.Variable, Steam 0x1a1c82a, GOG 0x1a3e576; it leads to a GameData.Variable (GameDataVariable) record: a getter of its settings is handed it, Steam 0x1dfd58, GOG 0x409b54; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     const char* m_szFinishVideoBundle;           // +0x1F0  the setting Region.CameraSequence.FinishVideoBundle fills it, Steam 0x1a1c7f2, GOG 0x1a3e53e; an address is stored in it, Steam 0x1a1c7f2, GOG 0x1a3e53e
     struct Unk01F8View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18542a8, GOG 0x187c3cc
@@ -214,7 +201,7 @@ public:
     void* m_pUnk02D8;                            // +0x2D8  memory is reached through it, Steam 0x4ede3a, GOG 0x18e0a6
     void* m_pUnk02E0;                            // +0x2E0  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk02E8;                            // +0x2E8  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    ResurrectionTowerPlayerFXSequenceView* m_pCursorFX; // +0x2F0  the setting Interface.Menu.MenuLayer.WorldMap.CursorFX fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Client_ClientFXSequence* m_pCursorFX;    // +0x2F0  the setting Interface.Menu.MenuLayer.WorldMap.CursorFX fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk02F8;                            // +0x2F8  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0300;                            // +0x300  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0308;                            // +0x308  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -257,7 +244,7 @@ public:
     void* m_pUnk03E0;                            // +0x3E0  memory is reached through it, Steam 0x4ede3a, GOG 0x18e0a6
     void* m_pUnk03E8;                            // +0x3E8  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk03F0;                            // +0x3F0  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    ResurrectionTowerPlayerFXSequenceView* m_pCursorFXHighlight; // +0x3F8  the setting Interface.Menu.MenuLayer.WorldMap.CursorFXHighlight fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Client_ClientFXSequence* m_pCursorFXHighlight; // +0x3F8  the setting Interface.Menu.MenuLayer.WorldMap.CursorFXHighlight fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0400;                            // +0x400  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0408;                            // +0x408  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0410;                            // +0x410  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -280,22 +267,8 @@ public:
     BaseClass* m_pUnk0458;                       // +0x458  memory is reached through it, Steam 0x1454f0, GOG 0x10cc1c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     float m_fUnk0460;                            // +0x460  a float instruction uses it, Steam 0x1a1ba1f, GOG 0x1a3d76b
     uint8 _pad_0464[0x4];
-    struct Unk0468View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x30e6db, GOG 0x178c98
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0468View* m_pUnk0468;                     // +0x468  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    struct Unk0470View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x30e6db, GOG 0x178c98
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0470View* m_pUnk0470;                     // +0x470  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_Menu_MenuLayer_WorldMap_CameraState* m_pUnk0468; // +0x468  it leads to a Interface.Menu.MenuLayer.WorldMap.CameraState (WorldMapCameraState) record: a getter of its settings is handed it, Steam 0x1a19000, GOG 0x1a3ad4c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_Menu_MenuLayer_WorldMap_CameraState* m_pUnk0470; // +0x470  it leads to a Interface.Menu.MenuLayer.WorldMap.CameraState (WorldMapCameraState) record: a getter of its settings is handed it, Steam 0x1a19000, GOG 0x1a3ad4c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     void* m_pUnk0478;                            // +0x478  an address is stored in it, Steam 0x7a4da0, GOG 0x79e524
     WorldMapUnk0480View* m_pUnk0480;             // +0x480  memory is reached through it, Steam 0x7a4daa, GOG 0x79e52e
     void* m_pUnk0488;                            // +0x488  memory is reached through it, Steam 0x7a4db5, GOG 0x79e539
@@ -322,14 +295,7 @@ public:
     float m_fUnk04FC;                            // +0x4FC  a float instruction uses it, Steam 0x1a1ed29, GOG 0x1a40a75
     float m_fUnk0500;                            // +0x500  a float instruction uses it, Steam 0x1a1ed38, GOG 0x1a40a84
     uint8 _pad_0504[0x14];
-    struct IdleCameraView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    IdleCameraView* m_pIdleCamera;               // +0x518  the setting Region.CameraState.IdleCamera fills it, a record of type Region.IdleCameraConfig, Steam 0x1a1bf4f, GOG 0x1a3dc9b; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Region_IdleCameraConfig* m_pIdleCamera;  // +0x518  the setting Region.CameraState.IdleCamera fills it, a record of type Region.IdleCameraConfig, Steam 0x1a1bf4f, GOG 0x1a3dc9b; it leads to a Region.IdleCameraConfig record: a getter of its settings is handed it, Steam 0x1a1846c, GOG 0x1a3a1b8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk0520;                            // +0x520  kind not proven: compared, Steam 0x455f6c, GOG 0x2dec60
     uint8 m_Unk0528;                             // +0x528  kind not proven: compared, Steam 0x1a1f9ee, GOG 0x1a4173a
     uint8 _pad_0529[0x3];
@@ -357,24 +323,8 @@ public:
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0xf25f94, GOG 0xf3b624
     };
     Unk0588View* m_pUnk0588;                     // +0x588  memory is reached through it, Steam 0xf25f6a, GOG 0xf3b5fa
-    struct Unk0590View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0xcae958, GOG 0xc83048
-    };
-    Unk0590View* m_pUnk0590;                     // +0x590  memory is reached through it, Steam 0x1e45f3, GOG 0x10d756
-    struct Unk0598View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x178c98
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0598View* m_pUnk0598;                     // +0x598  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Region_Region* m_pUnk0590;               // +0x590  it leads to a Region.Region record: a getter of its settings is handed it, Steam 0x1e453c, GOG 0x180094; memory is reached through it, Steam 0x1e45f3, GOG 0x10d756
+    db::Interface_Menu_MenuLayer_WorldMap* m_pUnk0598; // +0x598  it leads to a Interface.Menu.MenuLayer.WorldMap (MenuLayerWorldMap) record: a getter of its settings is handed it, Steam 0xef0550, GOG 0xf03a50; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x5A0  8 bytes moved at once, one field or several: written, Steam 0xef2c5a, GOG 0xf0615a
     // +0x5A8  8 bytes moved at once, one field or several: written, Steam 0xef2c6b, GOG 0xf0616b
     uint8 _pad_05A0[0x10];
@@ -407,20 +357,20 @@ public:
     uint8 _pad_0640[0x4];
     uint8 m_Unk0644;                             // +0x644  kind not proven: compared with zero, Steam 0x1a16ea1, GOG 0x1a38bed
     uint8 _pad_0645[0x3];
-    void* m_pWorldMapFreeCamMoveIn;              // +0x648  the setting AudioHook.List.WorldMapFreeCamMoveIn fills it, a record of type AudioHook.Key, Steam 0x1c0167b, GOG 0x1c1ee63; an address is stored in it, Steam 0x1c0167b, GOG 0x1c1ee63
-    void* m_pWorldMapFreeCamMoveOut;             // +0x650  the setting AudioHook.List.WorldMapFreeCamMoveOut fills it, a record of type AudioHook.Key, Steam 0x1c01683, GOG 0x1c1ee6b; an address is stored in it, Steam 0x1c01683, GOG 0x1c1ee6b
+    db::AudioHook_Key* m_pWorldMapFreeCamMoveIn; // +0x648  the setting AudioHook.List.WorldMapFreeCamMoveIn fills it, a record of type AudioHook.Key, Steam 0x1c0167b, GOG 0x1c1ee63; an address is stored in it, Steam 0x1c0167b, GOG 0x1c1ee63
+    db::AudioHook_Key* m_pWorldMapFreeCamMoveOut; // +0x650  the setting AudioHook.List.WorldMapFreeCamMoveOut fills it, a record of type AudioHook.Key, Steam 0x1c01683, GOG 0x1c1ee6b; an address is stored in it, Steam 0x1c01683, GOG 0x1c1ee6b
     uint8 m_Unk0658;                             // +0x658  kind not proven: compared, Steam 0x4380a3, GOG 0x68c863
     uint8 _pad_0659[0x7];
-    void* m_pWorldMapFreeCamZoomIn;              // +0x660  the setting AudioHook.List.WorldMapFreeCamZoomIn fills it, a record of type AudioHook.Key, Steam 0x1c0167b, GOG 0x1c1ee63; an address is stored in it, Steam 0x1c0167b, GOG 0x1c1ee63
-    void* m_pWorldMapFreeCamZoomOut;             // +0x668  the setting AudioHook.List.WorldMapFreeCamZoomOut fills it, a record of type AudioHook.Key, Steam 0x1c01683, GOG 0x1c1ee6b; an address is stored in it, Steam 0x1c01683, GOG 0x1c1ee6b
+    db::AudioHook_Key* m_pWorldMapFreeCamZoomIn; // +0x660  the setting AudioHook.List.WorldMapFreeCamZoomIn fills it, a record of type AudioHook.Key, Steam 0x1c0167b, GOG 0x1c1ee63; an address is stored in it, Steam 0x1c0167b, GOG 0x1c1ee63
+    db::AudioHook_Key* m_pWorldMapFreeCamZoomOut; // +0x668  the setting AudioHook.List.WorldMapFreeCamZoomOut fills it, a record of type AudioHook.Key, Steam 0x1c01683, GOG 0x1c1ee6b; an address is stored in it, Steam 0x1c01683, GOG 0x1c1ee6b
     uint8 m_Unk0670;                             // +0x670  kind not proven: compared, Steam 0x4380a3, GOG 0x68c863
     uint8 _pad_0671[0x7];
-    void* m_pWorldMapFreeCamRotateIn;            // +0x678  the setting AudioHook.List.WorldMapFreeCamRotateIn fills it, a record of type AudioHook.Key, Steam 0x1c0167b, GOG 0x1c1ee63; an address is stored in it, Steam 0x1c0167b, GOG 0x1c1ee63
-    void* m_pWorldMapFreeCamRotateOut;           // +0x680  the setting AudioHook.List.WorldMapFreeCamRotateOut fills it, a record of type AudioHook.Key, Steam 0x1c01683, GOG 0x1c1ee6b; an address is stored in it, Steam 0x1c01683, GOG 0x1c1ee6b
+    db::AudioHook_Key* m_pWorldMapFreeCamRotateIn; // +0x678  the setting AudioHook.List.WorldMapFreeCamRotateIn fills it, a record of type AudioHook.Key, Steam 0x1c0167b, GOG 0x1c1ee63; an address is stored in it, Steam 0x1c0167b, GOG 0x1c1ee63
+    db::AudioHook_Key* m_pWorldMapFreeCamRotateOut; // +0x680  the setting AudioHook.List.WorldMapFreeCamRotateOut fills it, a record of type AudioHook.Key, Steam 0x1c01683, GOG 0x1c1ee6b; an address is stored in it, Steam 0x1c01683, GOG 0x1c1ee6b
     uint8 m_Unk0688;                             // +0x688  kind not proven: compared, Steam 0x4380a3, GOG 0x68c863
     uint8 _pad_0689[0x7];
-    void* m_pWorldMapHighlightRegionIn;          // +0x690  the setting AudioHook.List.WorldMapHighlightRegionIn fills it, a record of type AudioHook.Key, Steam 0x1c0167b, GOG 0x1c1ee63; an address is stored in it, Steam 0x1c0167b, GOG 0x1c1ee63
-    void* m_pWorldMapHighlightRegionOut;         // +0x698  the setting AudioHook.List.WorldMapHighlightRegionOut fills it, a record of type AudioHook.Key, Steam 0x1c01683, GOG 0x1c1ee6b; an address is stored in it, Steam 0x1c01683, GOG 0x1c1ee6b
+    db::AudioHook_Key* m_pWorldMapHighlightRegionIn; // +0x690  the setting AudioHook.List.WorldMapHighlightRegionIn fills it, a record of type AudioHook.Key, Steam 0x1c0167b, GOG 0x1c1ee63; an address is stored in it, Steam 0x1c0167b, GOG 0x1c1ee63
+    db::AudioHook_Key* m_pWorldMapHighlightRegionOut; // +0x698  the setting AudioHook.List.WorldMapHighlightRegionOut fills it, a record of type AudioHook.Key, Steam 0x1c01683, GOG 0x1c1ee6b; an address is stored in it, Steam 0x1c01683, GOG 0x1c1ee6b
     uint8 m_Unk06A0;                             // +0x6A0  kind not proven: compared, Steam 0x4380a3, GOG 0x68c863
     uint8 _pad_06A1[0x7];
     const char* m_szWorldMapZoomRTPC;            // +0x6A8  the setting AudioHook.List.WorldMapZoomRTPC fills it, Steam 0x1a16e30, GOG 0x1a38b7c; memory is reached through it, Steam 0x188c87, GOG 0x1f51a7
@@ -652,21 +602,6 @@ static_assert(offsetof(WorldMap, m_Unk06C8) == 0x6C8, "WorldMap::m_Unk06C8");
 static_assert(offsetof(WorldMap, m_Unk06CC) == 0x6CC, "WorldMap::m_Unk06CC");
 static_assert(offsetof(WorldMap, m_Unk06D0) == 0x6D0, "WorldMap::m_Unk06D0");
 static_assert(offsetof(WorldMap, m_Unk06D4) == 0x6D4, "WorldMap::m_Unk06D4");
-static_assert(offsetof(WorldMap::Unk0140View, m_nUnk0000) == 0x0, "WorldMap::Unk0140View::m_nUnk0000");
-static_assert(offsetof(WorldMap::Unk0140View, m_pUnk0008) == 0x8, "WorldMap::Unk0140View::m_pUnk0008");
-static_assert(offsetof(WorldMap::Unk0140View, m_pUnk0010) == 0x10, "WorldMap::Unk0140View::m_pUnk0010");
-static_assert(offsetof(WorldMap::Unk0140View, m_pUnk0018) == 0x18, "WorldMap::Unk0140View::m_pUnk0018");
-static_assert(offsetof(WorldMap::FinishItemView, m_nUnk0000) == 0x0, "WorldMap::FinishItemView::m_nUnk0000");
-static_assert(offsetof(WorldMap::FinishItemView, m_nUnk0001) == 0x1, "WorldMap::FinishItemView::m_nUnk0001");
-static_assert(offsetof(WorldMap::FinishItemView, m_pUnk0008) == 0x8, "WorldMap::FinishItemView::m_pUnk0008");
-static_assert(offsetof(WorldMap::FinishItemView, m_pUnk0010) == 0x10, "WorldMap::FinishItemView::m_pUnk0010");
-static_assert(offsetof(WorldMap::FinishItemView, m_pUnk0018) == 0x18, "WorldMap::FinishItemView::m_pUnk0018");
-static_assert(offsetof(WorldMap::FinishItemView, m_Unk0020) == 0x20, "WorldMap::FinishItemView::m_Unk0020");
-static_assert(offsetof(WorldMap::FinishGameDataVarView, m_nUnk0000) == 0x0, "WorldMap::FinishGameDataVarView::m_nUnk0000");
-static_assert(offsetof(WorldMap::FinishGameDataVarView, m_nUnk0001) == 0x1, "WorldMap::FinishGameDataVarView::m_nUnk0001");
-static_assert(offsetof(WorldMap::FinishGameDataVarView, m_pUnk0008) == 0x8, "WorldMap::FinishGameDataVarView::m_pUnk0008");
-static_assert(offsetof(WorldMap::FinishGameDataVarView, m_pUnk0010) == 0x10, "WorldMap::FinishGameDataVarView::m_pUnk0010");
-static_assert(offsetof(WorldMap::FinishGameDataVarView, m_pUnk0018) == 0x18, "WorldMap::FinishGameDataVarView::m_pUnk0018");
 static_assert(offsetof(WorldMap::Unk01F8View, m_pUnk0000) == 0x0, "WorldMap::Unk01F8View::m_pUnk0000");
 static_assert(offsetof(WorldMap::Unk01F8View, m_pUnk0008) == 0x8, "WorldMap::Unk01F8View::m_pUnk0008");
 static_assert(offsetof(WorldMap::Unk01F8View, m_pUnk0010) == 0x10, "WorldMap::Unk01F8View::m_pUnk0010");
@@ -706,30 +641,8 @@ static_assert(offsetof(WorldMap::Unk0218View, m_nUnk0068) == 0x68, "WorldMap::Un
 static_assert(offsetof(WorldMap::Unk0218View, m_Unk0070) == 0x70, "WorldMap::Unk0218View::m_Unk0070");
 static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0078) == 0x78, "WorldMap::Unk0218View::m_pUnk0078");
 static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0080) == 0x80, "WorldMap::Unk0218View::m_pUnk0080");
-static_assert(offsetof(WorldMap::Unk0468View, m_nUnk0000) == 0x0, "WorldMap::Unk0468View::m_nUnk0000");
-static_assert(offsetof(WorldMap::Unk0468View, m_pUnk0008) == 0x8, "WorldMap::Unk0468View::m_pUnk0008");
-static_assert(offsetof(WorldMap::Unk0468View, m_pUnk0010) == 0x10, "WorldMap::Unk0468View::m_pUnk0010");
-static_assert(offsetof(WorldMap::Unk0468View, m_pUnk0018) == 0x18, "WorldMap::Unk0468View::m_pUnk0018");
-static_assert(offsetof(WorldMap::Unk0470View, m_nUnk0000) == 0x0, "WorldMap::Unk0470View::m_nUnk0000");
-static_assert(offsetof(WorldMap::Unk0470View, m_pUnk0008) == 0x8, "WorldMap::Unk0470View::m_pUnk0008");
-static_assert(offsetof(WorldMap::Unk0470View, m_pUnk0010) == 0x10, "WorldMap::Unk0470View::m_pUnk0010");
-static_assert(offsetof(WorldMap::Unk0470View, m_pUnk0018) == 0x18, "WorldMap::Unk0470View::m_pUnk0018");
 static_assert(offsetof(WorldMap::Unk04F0View, m_Unk01CD) == 0x1CD, "WorldMap::Unk04F0View::m_Unk01CD");
-static_assert(offsetof(WorldMap::IdleCameraView, m_nUnk0000) == 0x0, "WorldMap::IdleCameraView::m_nUnk0000");
-static_assert(offsetof(WorldMap::IdleCameraView, m_pUnk0008) == 0x8, "WorldMap::IdleCameraView::m_pUnk0008");
-static_assert(offsetof(WorldMap::IdleCameraView, m_pUnk0010) == 0x10, "WorldMap::IdleCameraView::m_pUnk0010");
-static_assert(offsetof(WorldMap::IdleCameraView, m_pUnk0018) == 0x18, "WorldMap::IdleCameraView::m_pUnk0018");
 static_assert(offsetof(WorldMap::Unk0588View, m_pUnk0018) == 0x18, "WorldMap::Unk0588View::m_pUnk0018");
-static_assert(offsetof(WorldMap::Unk0590View, m_nUnk0000) == 0x0, "WorldMap::Unk0590View::m_nUnk0000");
-static_assert(offsetof(WorldMap::Unk0590View, m_nUnk0001) == 0x1, "WorldMap::Unk0590View::m_nUnk0001");
-static_assert(offsetof(WorldMap::Unk0590View, m_pUnk0008) == 0x8, "WorldMap::Unk0590View::m_pUnk0008");
-static_assert(offsetof(WorldMap::Unk0590View, m_pUnk0010) == 0x10, "WorldMap::Unk0590View::m_pUnk0010");
-static_assert(offsetof(WorldMap::Unk0590View, m_pUnk0018) == 0x18, "WorldMap::Unk0590View::m_pUnk0018");
-static_assert(offsetof(WorldMap::Unk0598View, m_nUnk0000) == 0x0, "WorldMap::Unk0598View::m_nUnk0000");
-static_assert(offsetof(WorldMap::Unk0598View, m_nUnk0001) == 0x1, "WorldMap::Unk0598View::m_nUnk0001");
-static_assert(offsetof(WorldMap::Unk0598View, m_pUnk0008) == 0x8, "WorldMap::Unk0598View::m_pUnk0008");
-static_assert(offsetof(WorldMap::Unk0598View, m_pUnk0010) == 0x10, "WorldMap::Unk0598View::m_pUnk0010");
-static_assert(offsetof(WorldMap::Unk0598View, m_pUnk0018) == 0x18, "WorldMap::Unk0598View::m_pUnk0018");
 static_assert(offsetof(WorldMap::Unk0630View, m_pUnk0000) == 0x0, "WorldMap::Unk0630View::m_pUnk0000");
 static_assert(offsetof(WorldMap::Unk0630View, m_pUnk0008) == 0x8, "WorldMap::Unk0630View::m_pUnk0008");
 static_assert(offsetof(WorldMap::Unk0630View, m_pUnk0010) == 0x10, "WorldMap::Unk0630View::m_pUnk0010");

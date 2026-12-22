@@ -41,8 +41,9 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Pointers that lead to another object, or one of another class (roadmap 3.14) | 0  |
 | Fields of what they lead to, the builds against each other | 0 of 11055  |
 | Record types and enums of the database that the exes declare otherwise (roadmap 3.15) | 0 of 3537 (27701 settings, 3793 values)  |
-| Functions that return one setting (each build's own) | 10605 and 10605 |
-| Address IDs both builds derive alike (roadmap 2.1) | 2668: ClassDef 443, Ctor 510, Dtor 433, Global 4, VTable 511, methods 744, free functions 23 |
+| Functions that return one setting (each build's own) | 10603 and 10603 |
+| The database's modules, the types they list and its kept categories (roadmap 3.15) | alike: 6 modules, 3151 types, 1260 categories |
+| Address IDs both builds derive alike (roadmap 2.1) | 2669: ClassDef 443, Ctor 510, Dtor 433, Global 5, VTable 511, methods 744, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |
 | Method IDs the builds name from other handlers | 0  |

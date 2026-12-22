@@ -9,6 +9,10 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_MaterialState;
+}  // namespace db
+
 // WorldUIInteractable
 //   size 0x1D0 (464 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldMapNavMarker; 75 virtual slots
@@ -86,7 +90,7 @@ public:
         uint64 m_Unk0098;                        // +0x98  kind not proven: compared, Steam 0x6567bf, GOG 0x28030b
         uint64 m_Unk00A0;                        // +0xA0  kind not proven: compared, Steam 0x6567f2, GOG 0x28033e
         uint64 m_Unk00A8;                        // +0xA8  kind not proven: compared, Steam 0x656795, GOG 0x2802e1
-        void* m_pUnk00B0;                        // +0xB0  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+        db::Combat_MaterialState* m_pUnk00B0;    // +0xB0  it leads to a Combat.MaterialState record: a getter of its settings is handed it, Steam 0x58bc3c, GOG 0x27a09c; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
         uint64 m_Unk00B8;                        // +0xB8  kind not proven: compared, Steam 0x65676f, GOG 0x2802bb
         uint64 m_Unk00C0;                        // +0xC0  kind not proven: compared, Steam 0x656919, GOG 0x280465
         uint8 _pad_00C8[0x8];

@@ -39,6 +39,8 @@ what it is handed to, so what is done with the whole of it later is a use of the
   `set`, that it is something else, no constant; told where a setting fills the place. One of 8 bytes is
   the address of a record, a text or a curve, whole: it proves a pointer as `address` does. No other proves a width or a
   type; setnames.py takes the field's name from them.
+- `record Combat.Hit/Hit`: a getter of that type of record (3.15) is handed the pointer there. It proves nothing here;
+  recordtypes.py takes what the pointer leads to from it.
   `block`: 8 or 16 bytes moved by an xmm register. `array`: reached with an index: an array begins there.
 - IN DOUBT, a name with a "?" after it (`pointer?`): made only where a field within 32 bytes (`objwalk.NEAR`) was
   compared with a constant other than 0. That may be a variant's tag, or the capacity that says whether a string's text
@@ -78,6 +80,7 @@ from . import setnames
 from .inner import Inner
 from .objclass import ObjectClasses
 from .objwalk import CLASS_INFO, SET as STORED, ObjWalks, Reach
+from .recordtypes import READ_AS, said as leads_to
 from .vtables import own_blocks
 
 KINDS = {"pointer": "pointer", "address": "pointer", "float": "float", "double": "double", "floats": "floats", "signed": "integer",
@@ -94,7 +97,9 @@ def plain(use: str) -> str:
 
 def shown(use: str, width: int) -> Optional[str]:
     """The use that proves something: what a store puts there says no more than the store, but for a setting of 8 bytes,
-    which is an address."""
+    which is an address. What a pointer leads to says nothing of the place."""
+    if use.startswith(READ_AS + " "):
+        return None
     return plain(use) if not use.startswith(STORED) else "address" if use != STORED and width == 8 else None
 
 
@@ -211,7 +216,8 @@ def functions_of(classes: List[Dict], methods: List[Dict]) -> Dict[int, Set[str]
     return out
 
 
-def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots, settings: Dict[int, Tuple] = MappingProxyType({})) -> Dict:
+def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots, settings: Dict[int, Tuple] = MappingProxyType({}),
+              records: Dict[int, str] = MappingProxyType({})) -> Dict:
     """What the classes' own functions do with their objects, by (class, path): {"places": {class: {path: {(use, width):
     (function, address)}}}, "past": {function: {class: offsets}}, "asked": the pointers whose object is asked for its
     class, "handed": {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it came,
@@ -220,7 +226,8 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
     past their class's end (inner.py; slots(address): a table's functions), "lua": {a function no table, constructor or
     destructor gives a class, only the Lua method it is named by: the classes whose own part it, and what it calls, uses of
     its object}, "through": {(class, a table's path): the calls through it (objwalk.Reached)}, the class the one the function
-    runs on, "walks": the walks}. `settings`: the getters of the database's settings (getters.returns)."""
+    runs on, "walks": the walks}. `settings`: the getters of the database's settings (getters.returns), `records`: the type
+    whose records each of them, and of those that pick one of several values, reads (getters.record_types)."""
     from .arguments import base_of_classes
     blocks = own_blocks(reader)
     known = ObjectClasses(classes, base_of_classes({c["name"]: c for c in classes}), blocks)
@@ -278,6 +285,10 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
                 for p, those in got[name].items():
                     if at(p):
                         into.setdefault((known.owner(cls, at(p)[0]), at(p)), set()).update(those)
+    for (cls, p), those in handed.items():
+        for f, i in those:
+            if i == 0 and f in records:
+                add(cls, p, {(f"{READ_AS} {records[f]}", 8): (f, f)})
     return {"places": places, "past": past, "asked": asked, "handed": handed, "needs": needs, "held": held, "tables": inner.tables,
             "lua": lua, "inner": inner, "spilled": spilled, "through": through, "known": known, "walks": walks.walks}
 
@@ -440,14 +451,19 @@ def evidence(row: Dict) -> str:
 def declare(off: int, row: Dict, names: Set[str]) -> Tuple[str, str, str]:
     """(facts type, name, evidence) of a field no other rule names: by the setting that fills it (setnames.mark) where
     that gives a name none of `names` is, else by its offset."""
-    got = row.get("filled")
+    got, record = row.get("filled"), row.get("record")
     typ, prefix = member_type(row)
-    if got is None:
-        return typ, f"{prefix}{off:04X}", evidence(row)
-    if got.get("member") and got["member"][1] not in names:
+    name, why = f"{prefix}{off:04X}", [evidence(row)]
+    named = got is not None and "member" in got and got["member"][1] not in names
+    if named:
         typ, name = got["member"]
-        return typ, name, f"{setnames.said(got)}; {evidence(row)}"
-    return typ, f"{prefix}{off:04X}", f"{evidence(row)}; {setnames.said(got)}"
+    if record is not None and typ == "ptr":             # what the record's type is known by (recordtypes.mark)
+        typ = f"record:{record['struct']}"
+        if record["setting"] is None or got is None or got["settings"] != [record["setting"]]:     # else its own text says it
+            why.insert(0, leads_to(record))
+    if got is not None:
+        why.insert(0 if named else len(why), setnames.said(got))
+    return typ, name, "; ".join(why)
 
 
 def members_doc(rows: Dict[str, Dict[int, Dict]], taken, line=lambda c: [c], names=lambda _c: set()) -> Dict:

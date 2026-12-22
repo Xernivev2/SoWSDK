@@ -7,6 +7,12 @@
 
 namespace sow {
 
+namespace db {
+struct Client_ClientFXSequence;
+struct Record;
+struct WeatherCamXOptions;
+}  // namespace db
+
 // WeatherCameraFXController
 //   size 0x150 (336 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -42,7 +48,7 @@ public:
         void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x15ae3e, GOG 0x5f746e
         uint8 _pad_00C0[0x8];
         uint64 m_Unk00C8;                        // +0xC8  kind not proven: compared, Steam 0x15ae22, GOG 0x5f7452
-        void* m_pFXSequence;                     // +0xD0  the setting Weather.CameraFXData.FXSequence fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
+        db::Client_ClientFXSequence* m_pFXSequence; // +0xD0  the setting Weather.CameraFXData.FXSequence fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
         uint8 _pad_00D8[0x24];
         uint8 m_Unk00FC;                         // +0xFC  kind not proven: compared, Steam 0x1c2c5e6, GOG 0x1c47616
         uint8 _pad_00FD[0x1];
@@ -61,21 +67,8 @@ public:
         uint8 m_Unk0104;                         // +0x104  kind not proven: compared with zero, Steam 0x158778, GOG 0x5f56d8
     };
     Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x158759, GOG 0x18e45d
-    struct Unk0130View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        // +0x10: 8 bytes moved at once, one field or several: read, Steam 0x2775e0, GOG 0x2b1620
-    };
-    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    struct Unk0138View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Record* m_pUnk0130;                      // +0x130  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::WeatherCamXOptions* m_pUnk0138;          // +0x138  it leads to a WeatherCamXOptions record: a getter of its settings is handed it, Steam 0x43ce84, GOG 0x1862f8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint32 m_nUnk0140;                           // +0x140  masked, Steam 0x1aa9a3, GOG 0x28bca3
     float m_fUnk0144;                            // +0x144  a float instruction uses it, Steam 0x698b57, GOG 0x698ecb
     float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x698b6c, GOG 0x698ee0
@@ -110,11 +103,5 @@ static_assert(offsetof(WeatherCameraFXController::Unk0128View, m_pUnk0028) == 0x
 static_assert(offsetof(WeatherCameraFXController::Unk0128View, m_pUnk0030) == 0x30, "WeatherCameraFXController::Unk0128View::m_pUnk0030");
 static_assert(offsetof(WeatherCameraFXController::Unk0128View, m_pUnk0080) == 0x80, "WeatherCameraFXController::Unk0128View::m_pUnk0080");
 static_assert(offsetof(WeatherCameraFXController::Unk0128View, m_Unk0104) == 0x104, "WeatherCameraFXController::Unk0128View::m_Unk0104");
-static_assert(offsetof(WeatherCameraFXController::Unk0130View, m_nUnk0000) == 0x0, "WeatherCameraFXController::Unk0130View::m_nUnk0000");
-static_assert(offsetof(WeatherCameraFXController::Unk0130View, m_pUnk0008) == 0x8, "WeatherCameraFXController::Unk0130View::m_pUnk0008");
-static_assert(offsetof(WeatherCameraFXController::Unk0138View, m_nUnk0000) == 0x0, "WeatherCameraFXController::Unk0138View::m_nUnk0000");
-static_assert(offsetof(WeatherCameraFXController::Unk0138View, m_pUnk0008) == 0x8, "WeatherCameraFXController::Unk0138View::m_pUnk0008");
-static_assert(offsetof(WeatherCameraFXController::Unk0138View, m_pUnk0010) == 0x10, "WeatherCameraFXController::Unk0138View::m_pUnk0010");
-static_assert(offsetof(WeatherCameraFXController::Unk0138View, m_pUnk0018) == 0x18, "WeatherCameraFXController::Unk0138View::m_pUnk0018");
 
 }  // namespace sow

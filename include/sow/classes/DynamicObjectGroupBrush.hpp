@@ -13,6 +13,13 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_VisionModeJam;
+struct Combat_WeaponTypeList;
+struct DOG_BrushSetup;
+struct Inventory_Item;
+}  // namespace db
+
 // DynamicObjectGroupBrush
 //   size 0x1E8 (488 bytes), concrete, ClassDef flags 0x50
 //   parent: GameBase; 35 virtual slots
@@ -102,18 +109,11 @@ public:
         void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x73291d, GOG 0x22f115
     };
     Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x11054ad, GOG 0x22f10c
-    struct Unk01A8View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk01A8View* m_pUnk01A8;                     // +0x1A8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::DOG_BrushSetup* m_pUnk01A8;              // +0x1A8  it leads to a DOG.BrushSetup record: a getter of its settings is handed it, Steam 0x56cc28, GOG 0x4a89a8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x1A8 r:i64: Lua DynamicObjectGroupBrush:ResetAlignment
-    void* m_pVisionModeJamming;                  // +0x1B0  the setting DOG.BrushSetup.VisionModeJamming fills it, a record of type Combat.VisionModeJam, Steam 0x56cb9d, GOG 0x4a8dad; an address is stored in it, Steam 0x56cb9d, GOG 0x4a8dad
-    void* m_pRequiredAttackItem;                 // +0x1B8  the setting DOG.BrushSetup.RequiredAttackItem fills it, a record of type Inventory.Item, Steam 0x56cbb0, GOG 0x4a8dc0; an address is stored in it, Steam 0x56cbb0, GOG 0x4a8dc0
-    void* m_pRequiredWeaponType;                 // +0x1C0  the setting DOG.BrushSetup.RequiredWeaponType fills it, a record of type Combat.WeaponTypeList, Steam 0x56cbc3, GOG 0x4a8dd3; an address is stored in it, Steam 0x56cbc3, GOG 0x4a8dd3
+    db::Combat_VisionModeJam* m_pVisionModeJamming; // +0x1B0  the setting DOG.BrushSetup.VisionModeJamming fills it, a record of type Combat.VisionModeJam, Steam 0x56cb9d, GOG 0x4a8dad; an address is stored in it, Steam 0x56cb9d, GOG 0x4a8dad
+    db::Inventory_Item* m_pRequiredAttackItem;   // +0x1B8  the setting DOG.BrushSetup.RequiredAttackItem fills it, a record of type Inventory.Item, Steam 0x56cbb0, GOG 0x4a8dc0; an address is stored in it, Steam 0x56cbb0, GOG 0x4a8dc0
+    db::Combat_WeaponTypeList* m_pRequiredWeaponType; // +0x1C0  the setting DOG.BrushSetup.RequiredWeaponType fills it, a record of type Combat.WeaponTypeList, Steam 0x56cbc3, GOG 0x4a8dd3; an address is stored in it, Steam 0x56cbc3, GOG 0x4a8dd3
     struct AlignmentView : ObjectView {
         uint8 _pad_0000[0x1];
         uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
@@ -167,10 +167,6 @@ static_assert(offsetof(DynamicObjectGroupBrush, m_bCanHitWithFire) == 0x1E2, "Dy
 static_assert(offsetof(DynamicObjectGroupBrush, m_bGenerateSurfaceImpactsOnColliderHit) == 0x1E3, "DynamicObjectGroupBrush::m_bGenerateSurfaceImpactsOnColliderHit");
 static_assert(offsetof(DynamicObjectGroupBrush::Unk01A0View, m_pUnk0000) == 0x0, "DynamicObjectGroupBrush::Unk01A0View::m_pUnk0000");
 static_assert(offsetof(DynamicObjectGroupBrush::Unk01A0View, m_pUnk0060) == 0x60, "DynamicObjectGroupBrush::Unk01A0View::m_pUnk0060");
-static_assert(offsetof(DynamicObjectGroupBrush::Unk01A8View, m_nUnk0000) == 0x0, "DynamicObjectGroupBrush::Unk01A8View::m_nUnk0000");
-static_assert(offsetof(DynamicObjectGroupBrush::Unk01A8View, m_pUnk0008) == 0x8, "DynamicObjectGroupBrush::Unk01A8View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupBrush::Unk01A8View, m_pUnk0010) == 0x10, "DynamicObjectGroupBrush::Unk01A8View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupBrush::Unk01A8View, m_pUnk0018) == 0x18, "DynamicObjectGroupBrush::Unk01A8View::m_pUnk0018");
 static_assert(offsetof(DynamicObjectGroupBrush::AlignmentView, m_nUnk0001) == 0x1, "DynamicObjectGroupBrush::AlignmentView::m_nUnk0001");
 static_assert(offsetof(DynamicObjectGroupBrush::AlignmentView, m_pUnk0018) == 0x18, "DynamicObjectGroupBrush::AlignmentView::m_pUnk0018");
 

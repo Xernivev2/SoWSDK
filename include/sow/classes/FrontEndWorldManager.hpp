@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Interface_FrontEndWorld;
+}  // namespace db
+
 // FrontEndWorldManager
 //   size 0x250 (592 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -23,14 +27,7 @@ public:
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    struct Unk0120View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2b5697
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Interface_FrontEndWorld* m_pUnk0120;     // +0x120  it leads to a Interface.FrontEndWorld record: a getter of its settings is handed it, Steam 0x1d6eb40, GOG 0x1d886c0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a
     uint8 m_Unk0130;                             // +0x130  kind not proven: compared, Steam 0x1e64c6, GOG 0x22eb12
     uint8 _pad_0131[0x107];
@@ -54,9 +51,5 @@ static_assert(offsetof(FrontEndWorldManager, m_bUnk0248) == 0x248, "FrontEndWorl
 static_assert(offsetof(FrontEndWorldManager, m_Unk0249) == 0x249, "FrontEndWorldManager::m_Unk0249");
 static_assert(offsetof(FrontEndWorldManager, m_bUnk024A) == 0x24A, "FrontEndWorldManager::m_bUnk024A");
 static_assert(offsetof(FrontEndWorldManager, m_bLoadScreen) == 0x24B, "FrontEndWorldManager::m_bLoadScreen");
-static_assert(offsetof(FrontEndWorldManager::Unk0120View, m_nUnk0000) == 0x0, "FrontEndWorldManager::Unk0120View::m_nUnk0000");
-static_assert(offsetof(FrontEndWorldManager::Unk0120View, m_pUnk0008) == 0x8, "FrontEndWorldManager::Unk0120View::m_pUnk0008");
-static_assert(offsetof(FrontEndWorldManager::Unk0120View, m_pUnk0010) == 0x10, "FrontEndWorldManager::Unk0120View::m_pUnk0010");
-static_assert(offsetof(FrontEndWorldManager::Unk0120View, m_pUnk0018) == 0x18, "FrontEndWorldManager::Unk0120View::m_pUnk0018");
 
 }  // namespace sow

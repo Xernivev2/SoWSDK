@@ -20,9 +20,12 @@
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Model;
+}  // namespace db
 
 class BaseClass;
 
@@ -69,7 +72,7 @@ public:
     uint16 m_Unk0178;                            // +0x178  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_017A[0x6];
     BaseClass* m_pUnk0180;                       // +0x180  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk0188; // +0x188  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk0188;                       // +0x188  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0190[0x4];
     uint8 m_Unk0194;                             // +0x194  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_0195[0x3];

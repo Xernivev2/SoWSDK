@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, fields, getters, pointed, schemas, startup
+from . import __version__, database, fields, getters, pointed, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -149,13 +149,16 @@ def scan_build(build: str, exe: str) -> Dict:
     helpers = classify_helpers(reader, bindings)
     arguments = read_arguments(reader, raw_bindings, classes)
     # roadmap 3.15: the database's record types and enums, as the static initializers build them, and each setting's getters
-    declared = schemas.read(pe, startup.run(pe), hashed := int(arguments["properties"]["machinery"]["hash"], 16))
-    getters.attach(declared["types"], getters.read(pe, declared["types"], declared["enums"],
-                                                   schemas.Classes(schemas.exe_hash(pe, hashed)).hash, startup.notifiers(pe)))
+    declared = schemas.read(pe, started := startup.run(pe), hashed := int(arguments["properties"]["machinery"]["hash"], 16))
+    quiet, record_types = startup.notifiers(pe), declared["types"]
+    held = database.read(pe, started.memory, quiet, hashed, record_types)
+    asked = getters.read(pe, record_types, declared["enums"], schemas.Classes(schemas.exe_hash(pe, hashed)).hash, quiet)
+    getters.attach(record_types, getters.honest(pe, started.memory, record_types, declared["enums"], asked, quiet))
     # roadmap 3.13: every field the classes' own functions touch through `this`
     methods = arguments["functions"]["functions"]
     got = fields.places_of(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, methods,
-                           tables_of(Census(pe, classdef_tables(classes))), getters.returns(declared["types"]))
+                           tables_of(Census(pe, classdef_tables(classes))), getters.returns(record_types),
+                           getters.record_types(record_types))
     pointers, also = pointed.read(got, fields.functions_of(classes, methods))      # roadmap 3.14: and what the pointers lead to
     found = fields.read(got, classes, also)
     arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
@@ -207,6 +210,7 @@ def scan_build(build: str, exe: str) -> Dict:
         "fields": found,
         "pointers": pointers,
         "schemas": declared,
+        "database": held,
     }
 
 
@@ -246,7 +250,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas")}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields", "pointers", "schemas", "database")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -274,6 +278,9 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     if "schemas" in cat:
         with open(checked_output(os.path.join(folder, "schemas.json")), "w", encoding="utf-8", newline="\n") as f:
             f.write(schemas.dump(cat["schemas"], {"generator": cat["generator"], "build": cat["build"]}))
+    if "database" in cat:
+        with open(checked_output(os.path.join(folder, "database.json")), "w", encoding="utf-8", newline="\n") as f:
+            f.write(database.dump(cat["database"], {"generator": cat["generator"], "build": cat["build"]}))
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
         f.write(report_md(cat))
@@ -361,6 +368,8 @@ def report_md(cat: Dict) -> str:
         lines += pointed.report_lines(cat["pointers"])
     if cat.get("schemas"):
         lines += schemas.report_lines(cat["schemas"])
+    if cat.get("schemas") and cat.get("database"):
+        lines += database.report_lines(cat["database"], cat["schemas"]["types"])
     lines.append("")
     return "\n".join(lines)
 
@@ -510,6 +519,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if "schemas" in a and "schemas" in b:
         out["schemas"] = schemas.compare(a["schemas"], b["schemas"])
         out["agree"] = out["agree"] and not out["schemas"]["differ"]
+    if "database" in a and "database" in b:
+        out["database"] = database.compare_line(a["database"], b["database"])
+        out["agree"] = out["agree"] and database.agree(a["database"], b["database"])
     return out
 
 
@@ -584,6 +596,8 @@ def compare_md(r: Dict) -> str:
                   f"{rp['alike'] + len(rp['fuller']) + len(rp['differ'])} {', '.join(rp['differ'][:8])} |"]
     if r.get("schemas"):
         lines += schemas.compare_lines(r["schemas"])
+    if r.get("database"):
+        lines.append(r["database"])
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

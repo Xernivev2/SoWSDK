@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct AI_SpawnAmbientAIType;
+}  // namespace db
+
 // AISpawnerAmbientNormal
 //   size 0x1C8 (456 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 49 virtual slots
@@ -30,19 +34,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AISpawnerAmbientBase
     SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
 
-    struct AITypeView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-    };
-    AITypeView* m_pAIType;                       // +0x1C0  derived
-    //     Property AIType: its class's reader 0x6fbe88 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x1b3e17, GOG 0x10d756.
+    db::AI_SpawnAmbientAIType* m_pAIType;        // +0x1C0  derived
+    //     Property AIType: its class's reader 0x6fbe88 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x1b3e17, GOG 0x10d756. It leads to a AI.SpawnAmbientAIType record: a getter of its settings is handed it, Steam 0x1b3c98, GOG 0x16e018.
 };
 static_assert(sizeof(AISpawnerAmbientNormal) == 0x1C8, "AISpawnerAmbientNormal size");
 static_assert(offsetof(AISpawnerAmbientNormal, m_pAIType) == 0x1C0, "AISpawnerAmbientNormal::m_pAIType");
-static_assert(offsetof(AISpawnerAmbientNormal::AITypeView, m_nUnk0000) == 0x0, "AISpawnerAmbientNormal::AITypeView::m_nUnk0000");
-static_assert(offsetof(AISpawnerAmbientNormal::AITypeView, m_pUnk0008) == 0x8, "AISpawnerAmbientNormal::AITypeView::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientNormal::AITypeView, m_pUnk0010) == 0x10, "AISpawnerAmbientNormal::AITypeView::m_pUnk0010");
 
 }  // namespace sow

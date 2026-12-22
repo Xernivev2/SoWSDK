@@ -181,6 +181,10 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Record types | 3137, 148 of them without settings |
 | Rows of the types: each built, its hash its name's | 27701 |
 | ... that are settings, not the bounds of a group | 25061: bool 3528, float 2766, int 2029, string 3127, enum 622, text 3, vector2 891, vector3 297, vector4 30, record 9769, struct 1556, color curve 41, float curve 171, texture curve 8, int curve 18, vector curve 205 |
-| Functions that return one setting (run on a record made up) | 10223, and 382 that return one of its values |
-| ... settings with one | 10604 |
+| Functions that return one setting (run on a record made up) | 10221, and 382 that return one of its values |
+| ... settings with one | 10602 |
 | Enums | 400, 3793 values |
+
+## The database in memory (roadmap 3.15)
+
+The game's database lies at `[0x2a89688]` once loaded. 6 modules list the record types: GameDatabase 2687, ToolDB 24, FXDB 50, BlendDB 375, BehaviorOptionsDB 15, ObjectPropertyDB 0; 3 types are in none. 1260 categories are kept in globals of their own.

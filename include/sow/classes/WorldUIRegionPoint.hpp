@@ -10,10 +10,14 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/ResurrectionTowerPlayerFXSequenceView.hpp"
 #include "sow/views/WorldUIInteractableUnk0160View.hpp"
 
 namespace sow {
+
+namespace db {
+struct Client_ClientFXSequence;
+struct Region_Region;
+}  // namespace db
 
 class BaseClass;
 
@@ -49,15 +53,8 @@ public:
     float m_fUnk017C;                            // +0x17C  a float instruction uses it, Steam 0x1a350e3, GOG 0x1a56cbf
     uint8 m_bUnk0180;                            // +0x180  set to a test's result, Steam 0x1a34f04, GOG 0x1a56ae0
     uint8 _pad_0181[0x7];
-    struct RegionView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    RegionView* m_pRegion;                       // +0x188  derived
-    //     Property Region: its class's reader 0x1a34e78 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Region"), default). Its type by its uses: memory is reached through it, Steam 0x1e45f3, GOG 0x10d756.
+    db::Region_Region* m_pRegion;                // +0x188  derived
+    //     Property Region: its class's reader 0x1a34e78 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Region"), default). Its type by its uses: memory is reached through it, Steam 0x1e45f3, GOG 0x10d756. It leads to a Region.Region record: a getter of its settings is handed it, Steam 0x1e453c, GOG 0x180094.
     uint8 _pad_0190[0x8];
     void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x159e23, GOG 0x5f644b
     uint32 m_Unk01A0;                            // +0x1A0  kind not proven: compared, Steam 0x159e00, GOG 0x5f6428
@@ -87,7 +84,7 @@ public:
     void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
     void* m_pUnk0258;                            // +0x258  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk0260;                            // +0x260  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    ResurrectionTowerPlayerFXSequenceView* m_pUnk0268; // +0x268  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Client_ClientFXSequence* m_pUnk0268;     // +0x268  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0270;                            // +0x270  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0278;                            // +0x278  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0280;                            // +0x280  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -203,10 +200,6 @@ static_assert(offsetof(WorldUIRegionPoint, m_Unk0519) == 0x519, "WorldUIRegionPo
 static_assert(offsetof(WorldUIRegionPoint, m_Unk051A) == 0x51A, "WorldUIRegionPoint::m_Unk051A");
 static_assert(offsetof(WorldUIRegionPoint, m_bUnk0520) == 0x520, "WorldUIRegionPoint::m_bUnk0520");
 static_assert(offsetof(WorldUIRegionPoint::Unk0150View, m_pUnk0008) == 0x8, "WorldUIRegionPoint::Unk0150View::m_pUnk0008");
-static_assert(offsetof(WorldUIRegionPoint::RegionView, m_nUnk0000) == 0x0, "WorldUIRegionPoint::RegionView::m_nUnk0000");
-static_assert(offsetof(WorldUIRegionPoint::RegionView, m_pUnk0008) == 0x8, "WorldUIRegionPoint::RegionView::m_pUnk0008");
-static_assert(offsetof(WorldUIRegionPoint::RegionView, m_pUnk0010) == 0x10, "WorldUIRegionPoint::RegionView::m_pUnk0010");
-static_assert(offsetof(WorldUIRegionPoint::RegionView, m_pUnk0018) == 0x18, "WorldUIRegionPoint::RegionView::m_pUnk0018");
 static_assert(offsetof(WorldUIRegionPoint::Unk02D0View, m_pUnk0000) == 0x0, "WorldUIRegionPoint::Unk02D0View::m_pUnk0000");
 static_assert(offsetof(WorldUIRegionPoint::Unk02D0View, m_pUnk0008) == 0x8, "WorldUIRegionPoint::Unk02D0View::m_pUnk0008");
 static_assert(offsetof(WorldUIRegionPoint::Unk02D0View, m_pUnk0010) == 0x10, "WorldUIRegionPoint::Unk02D0View::m_pUnk0010");

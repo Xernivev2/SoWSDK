@@ -7,6 +7,11 @@
 
 namespace sow {
 
+namespace db {
+struct Quest_Job;
+struct Record;
+}  // namespace db
+
 // AISpawnerAmbientQuestJob
 //   size 0x1D8 (472 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 50 virtual slots
@@ -32,23 +37,10 @@ public:
     // slots 0x31..0x31: first declared on this class
     SOW_UNNAMED_RESULT virtual void Unk_031();  // slot 0x31, 1 implementation
 
-    struct JobView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    JobView* m_pJob;                             // +0x1C0  derived
-    //     Lua AISpawnerAmbientQuestJob:GetJob, AISpawnerAmbientQuestJob:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
-    struct QuestJobGroupView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        // +0x10: 8 bytes moved at once, one field or several: read, Steam 0x2775e0, GOG 0x2b1620
-    };
-    QuestJobGroupView* m_pQuestJobGroup;         // +0x1C8  derived
-    //     Property QuestJobGroup: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJobGroup"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    db::Quest_Job* m_pJob;                       // +0x1C0  derived
+    //     Lua AISpawnerAmbientQuestJob:GetJob, AISpawnerAmbientQuestJob:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a Quest.Job record: a getter of its settings is handed it, Steam 0x4fac88, GOG 0x59f050.
+    db::Record* m_pQuestJobGroup;                // +0x1C8  derived
+    //     Property QuestJobGroup: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJobGroup"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754.
     uint8 m_Unk01D0;                             // +0x1D0  kind not proven: compared with zero, Steam 0x1ac246b, GOG 0x1ae3383
     uint8 m_bCanBeDead;                          // +0x1D1  derived
     //     Property CanBeDead: its class's reader 0x6fbb00 stores here the bool its object's property record holds for it, Get(record, Hash("CanBeDead"), default).
@@ -59,11 +51,5 @@ static_assert(offsetof(AISpawnerAmbientQuestJob, m_pJob) == 0x1C0, "AISpawnerAmb
 static_assert(offsetof(AISpawnerAmbientQuestJob, m_pQuestJobGroup) == 0x1C8, "AISpawnerAmbientQuestJob::m_pQuestJobGroup");
 static_assert(offsetof(AISpawnerAmbientQuestJob, m_Unk01D0) == 0x1D0, "AISpawnerAmbientQuestJob::m_Unk01D0");
 static_assert(offsetof(AISpawnerAmbientQuestJob, m_bCanBeDead) == 0x1D1, "AISpawnerAmbientQuestJob::m_bCanBeDead");
-static_assert(offsetof(AISpawnerAmbientQuestJob::JobView, m_nUnk0000) == 0x0, "AISpawnerAmbientQuestJob::JobView::m_nUnk0000");
-static_assert(offsetof(AISpawnerAmbientQuestJob::JobView, m_pUnk0008) == 0x8, "AISpawnerAmbientQuestJob::JobView::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientQuestJob::JobView, m_pUnk0010) == 0x10, "AISpawnerAmbientQuestJob::JobView::m_pUnk0010");
-static_assert(offsetof(AISpawnerAmbientQuestJob::JobView, m_pUnk0018) == 0x18, "AISpawnerAmbientQuestJob::JobView::m_pUnk0018");
-static_assert(offsetof(AISpawnerAmbientQuestJob::QuestJobGroupView, m_nUnk0000) == 0x0, "AISpawnerAmbientQuestJob::QuestJobGroupView::m_nUnk0000");
-static_assert(offsetof(AISpawnerAmbientQuestJob::QuestJobGroupView, m_pUnk0008) == 0x8, "AISpawnerAmbientQuestJob::QuestJobGroupView::m_pUnk0008");
 
 }  // namespace sow

@@ -7,6 +7,13 @@
 
 namespace sow {
 
+namespace db {
+struct Character_Models;
+struct Combat_Buff;
+struct Combat_WeaponType;
+struct Inventory_Item;
+}  // namespace db
+
 // InventoryItem
 //   size 0x1F8 (504 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 37 virtual slots
@@ -38,7 +45,7 @@ public:
         uint8 _pad_0000[0x20];
         uint32 m_Unk0020;                        // +0x20  only moved: read, Steam 0xeec1ab, GOG 0xeff6ab
         uint8 _pad_0024[0x14];
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Inventory_Item* m_pUnk0038;          // +0x38  it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1c007c, GOG 0x171720; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         // +0x40: 8 bytes moved at once, one field or several: read, Steam 0x3fd2bd, GOG 0x429d75
         uint8 _pad_0040[0x18];
         uint64 m_Unk0058;                        // +0x58  kind not proven: compared with zero, Steam 0x3fd2b8, GOG 0x429d70
@@ -101,7 +108,7 @@ public:
         uint8 _pad_05D0[0x158];
         uint32 m_nUnk0728;                       // +0x728  masked, Steam 0x1234e3, GOG 0x13e7b3
         uint8 _pad_072C[0x4];
-        void* m_pUnk0730;                        // +0x730  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Character_Models* m_pUnk0730;        // +0x730  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x16679c, GOG 0x197d0c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_0738[0x8];
         void* m_pUnk0740;                        // +0x740  memory is reached through it, Steam 0x1c0915, GOG 0x171fb9
         void* m_pUnk0748;                        // +0x748  memory is reached through it, Steam 0x1bfd9d, GOG 0x171441
@@ -118,18 +125,10 @@ public:
         uint8 m_Unk0770;                         // +0x770  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     };
     Unk0180View* m_pUnk0180;                     // +0x180  memory is reached through it, Steam 0x10c2a7, GOG 0x109de4
-    void* m_pWeaponType;                         // +0x188  the setting Inventory.Item.WeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfa9, GOG 0x429a61; an address is stored in it, Steam 0x3fcfa9, GOG 0x429a61
-    void* m_pSecondaryWeaponType;                // +0x190  the setting Inventory.EquippedItemData.SecondaryWeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfbc, GOG 0x429a74; an address is stored in it, Steam 0x3fcfbc, GOG 0x429a74
+    db::Combat_WeaponType* m_pWeaponType;        // +0x188  the setting Inventory.Item.WeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfa9, GOG 0x429a61; an address is stored in it, Steam 0x3fcfa9, GOG 0x429a61
+    db::Combat_WeaponType* m_pSecondaryWeaponType; // +0x190  the setting Inventory.EquippedItemData.SecondaryWeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfbc, GOG 0x429a74; an address is stored in it, Steam 0x3fcfbc, GOG 0x429a74
     uint64 m_Unk0198;                            // +0x198  kind not proven: compared, Steam 0xfa85bd, GOG 0xfcce1d
-    struct ActiveAndUnsheathedWeaponBuffView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    ActiveAndUnsheathedWeaponBuffView* m_pActiveAndUnsheathedWeaponBuff; // +0x1A0  the setting Inventory.Item.ActiveAndUnsheathedWeaponBuff fills it, a record of type Combat.Buff, Steam 0x3fd0eb, GOG 0x429ba3; memory is reached through it, Steam 0x106a3b, GOG 0x10d756
+    db::Combat_Buff* m_pActiveAndUnsheathedWeaponBuff; // +0x1A0  the setting Inventory.Item.ActiveAndUnsheathedWeaponBuff fills it, a record of type Combat.Buff, Steam 0x3fd0eb, GOG 0x429ba3; it leads to a Combat.Buff record: a getter of its settings is handed it, Steam 0x36ad8c, GOG 0x510280; memory is reached through it, Steam 0x106a3b, GOG 0x10d756
     uint64 m_Unk01A8;                            // +0x1A8  kind not proven: compared with zero, Steam 0x3fefd3, GOG 0x42b56b
     uint64 m_Unk01B0;                            // +0x1B0  kind not proven: compared with zero, Steam 0x3fe06a, GOG 0x42c3ee
     void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x10cf554, GOG 0x4fcbf5
@@ -258,10 +257,5 @@ static_assert(offsetof(InventoryItem::Unk0180View, m_Unk076D) == 0x76D, "Invento
 static_assert(offsetof(InventoryItem::Unk0180View, m_Unk076E) == 0x76E, "InventoryItem::Unk0180View::m_Unk076E");
 static_assert(offsetof(InventoryItem::Unk0180View, m_Unk076F) == 0x76F, "InventoryItem::Unk0180View::m_Unk076F");
 static_assert(offsetof(InventoryItem::Unk0180View, m_Unk0770) == 0x770, "InventoryItem::Unk0180View::m_Unk0770");
-static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_nUnk0000) == 0x0, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_nUnk0000");
-static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_pUnk0008) == 0x8, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_pUnk0008");
-static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_pUnk0010) == 0x10, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_pUnk0010");
-static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_pUnk0018) == 0x18, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_pUnk0018");
-static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_Unk0020) == 0x20, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_Unk0020");
 
 }  // namespace sow

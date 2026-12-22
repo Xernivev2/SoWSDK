@@ -23,9 +23,15 @@
 #include "sow/views/AvianObjectUnk03C8View.hpp"
 #include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Avian_Definition;
+struct Combat_Attack;
+struct Combat_Node;
+struct Model;
+}  // namespace db
 
 class BaseClass;
 
@@ -49,14 +55,7 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of AvianObject store 0x1dbbbd8 (second, 43 slots) here.
-    struct Unk0128View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x3235a7
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
-    };
-    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Model* m_pUnk0128;                       // +0x128  it leads to a Model record: a getter of its settings is handed it, Steam 0x1cb584, GOG 0x3235d0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     void* m_pUnk0130;                            // +0x130  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
     void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1cbf44, GOG 0x2ec70e
     AnimatedCameraAnchorUnk0130View* m_pUnk0140; // +0x140  memory is reached through it, Steam 0x176305, GOG 0x1e2859
@@ -83,7 +82,7 @@ public:
     uint16 m_Unk0188;                            // +0x188  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_018A[0x6];
     BaseClass* m_pUnk0190;                       // +0x190  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk0198; // +0x198  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk0198;                       // +0x198  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01A0[0x4];
     uint8 m_Unk01A4;                             // +0x1A4  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_01A5[0x3];
@@ -170,14 +169,7 @@ public:
         uint8 m_Unk01DE;                         // +0x1DE  only moved: set to 0, Steam 0x575f43, GOG 0x644a17
     };
     Unk0390View* m_pUnk0390;                     // +0x390  memory is reached through it, Steam 0xef85d, GOG 0x12e9b0
-    struct Unk0398View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2b5697
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0398View* m_pUnk0398;                     // +0x398  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Avian_Definition* m_pUnk0398;            // +0x398  it leads to a Avian.Definition record: a getter of its settings is handed it, Steam 0xf0360, GOG 0x4b8ea0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     float m_fUnk03A0;                            // +0x3A0  a float instruction uses it, Steam 0x1a5ac57, GOG 0x1a7c63b
     float m_fUnk03A4;                            // +0x3A4  a float instruction uses it, Steam 0x1a5ac5e, GOG 0x1a7c642
     float m_fUnk03A8;                            // +0x3A8  a float instruction uses it, Steam 0x1a5ac63, GOG 0x1a7c647
@@ -259,25 +251,8 @@ public:
     void* m_pUnk04E8;                            // +0x4E8  memory is reached through it, Steam 0x18d330, GOG 0x1f98e4
     void* m_pUnk04F0;                            // +0x4F0  an address is stored in it, Steam 0x1a59e0c, GOG 0x1a7b7f0
     CCharacterCombatView* m_pUnk04F8;            // +0x4F8  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
-    struct Unk0500View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    Unk0500View* m_pUnk0500;                     // +0x500  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
-    struct Unk0508View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x27877f, GOG 0x2b5697
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    Unk0508View* m_pUnk0508;                     // +0x508  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::Combat_Attack* m_pUnk0500;               // +0x500  it leads to a Combat.Attack record: a getter of its settings is handed it, Steam 0x6b8328, GOG 0x6b801c; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    db::Combat_Node* m_pUnk0508;                 // +0x508  it leads to a Combat.Node record: a getter of its settings is handed it, Steam 0x278480, GOG 0x2b5a28; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     uint8 m_Unk0510;                             // +0x510  kind not proven: compared with zero, Steam 0x1a5ab0d, GOG 0x1a7c4f1
     uint8 m_Unk0511;                             // +0x511  kind not proven: compared with zero, Steam 0xef955, GOG 0x4b8495
     uint8 _pad_0512[0x6];
@@ -411,10 +386,6 @@ static_assert(offsetof(AvianObject, m_pUnk0500) == 0x500, "AvianObject::m_pUnk05
 static_assert(offsetof(AvianObject, m_pUnk0508) == 0x508, "AvianObject::m_pUnk0508");
 static_assert(offsetof(AvianObject, m_Unk0510) == 0x510, "AvianObject::m_Unk0510");
 static_assert(offsetof(AvianObject, m_Unk0511) == 0x511, "AvianObject::m_Unk0511");
-static_assert(offsetof(AvianObject::Unk0128View, m_nUnk0000) == 0x0, "AvianObject::Unk0128View::m_nUnk0000");
-static_assert(offsetof(AvianObject::Unk0128View, m_pUnk0008) == 0x8, "AvianObject::Unk0128View::m_pUnk0008");
-static_assert(offsetof(AvianObject::Unk0128View, m_pUnk0010) == 0x10, "AvianObject::Unk0128View::m_pUnk0010");
-static_assert(offsetof(AvianObject::Unk0128View, m_pUnk0018) == 0x18, "AvianObject::Unk0128View::m_pUnk0018");
 static_assert(offsetof(AvianObject::Unk0390View, m_fUnk0120) == 0x120, "AvianObject::Unk0390View::m_fUnk0120");
 static_assert(offsetof(AvianObject::Unk0390View, m_fUnk0124) == 0x124, "AvianObject::Unk0390View::m_fUnk0124");
 static_assert(offsetof(AvianObject::Unk0390View, m_fUnk0128) == 0x128, "AvianObject::Unk0390View::m_fUnk0128");
@@ -441,20 +412,5 @@ static_assert(offsetof(AvianObject::Unk0390View, m_Unk01D0) == 0x1D0, "AvianObje
 static_assert(offsetof(AvianObject::Unk0390View, m_Unk01D8) == 0x1D8, "AvianObject::Unk0390View::m_Unk01D8");
 static_assert(offsetof(AvianObject::Unk0390View, m_Unk01DC) == 0x1DC, "AvianObject::Unk0390View::m_Unk01DC");
 static_assert(offsetof(AvianObject::Unk0390View, m_Unk01DE) == 0x1DE, "AvianObject::Unk0390View::m_Unk01DE");
-static_assert(offsetof(AvianObject::Unk0398View, m_nUnk0000) == 0x0, "AvianObject::Unk0398View::m_nUnk0000");
-static_assert(offsetof(AvianObject::Unk0398View, m_pUnk0008) == 0x8, "AvianObject::Unk0398View::m_pUnk0008");
-static_assert(offsetof(AvianObject::Unk0398View, m_pUnk0010) == 0x10, "AvianObject::Unk0398View::m_pUnk0010");
-static_assert(offsetof(AvianObject::Unk0398View, m_pUnk0018) == 0x18, "AvianObject::Unk0398View::m_pUnk0018");
-static_assert(offsetof(AvianObject::Unk0500View, m_nUnk0000) == 0x0, "AvianObject::Unk0500View::m_nUnk0000");
-static_assert(offsetof(AvianObject::Unk0500View, m_nUnk0001) == 0x1, "AvianObject::Unk0500View::m_nUnk0001");
-static_assert(offsetof(AvianObject::Unk0500View, m_pUnk0008) == 0x8, "AvianObject::Unk0500View::m_pUnk0008");
-static_assert(offsetof(AvianObject::Unk0500View, m_pUnk0010) == 0x10, "AvianObject::Unk0500View::m_pUnk0010");
-static_assert(offsetof(AvianObject::Unk0500View, m_pUnk0018) == 0x18, "AvianObject::Unk0500View::m_pUnk0018");
-static_assert(offsetof(AvianObject::Unk0500View, m_Unk0020) == 0x20, "AvianObject::Unk0500View::m_Unk0020");
-static_assert(offsetof(AvianObject::Unk0508View, m_nUnk0000) == 0x0, "AvianObject::Unk0508View::m_nUnk0000");
-static_assert(offsetof(AvianObject::Unk0508View, m_pUnk0008) == 0x8, "AvianObject::Unk0508View::m_pUnk0008");
-static_assert(offsetof(AvianObject::Unk0508View, m_pUnk0010) == 0x10, "AvianObject::Unk0508View::m_pUnk0010");
-static_assert(offsetof(AvianObject::Unk0508View, m_pUnk0018) == 0x18, "AvianObject::Unk0508View::m_pUnk0018");
-static_assert(offsetof(AvianObject::Unk0508View, m_Unk0020) == 0x20, "AvianObject::Unk0508View::m_Unk0020");
 
 }  // namespace sow

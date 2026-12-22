@@ -10,6 +10,11 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_SeverSetup;
+struct Combat_Tree;
+}  // namespace db
+
 // CClientCinematicModel
 //   size 0x360 (864 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicVisibleBase; 39 virtual slots
@@ -258,7 +263,7 @@ public:
         uint32 m_Unk00B4;                        // +0xB4  only moved: read, Steam 0x57a690, GOG 0x59bc3c
         uint8 m_Unk00B8;                         // +0xB8  kind not proven: combined with another value, Steam 0x57a697, GOG 0x59bc43
         uint8 _pad_00B9[0xF];
-        void* m_pUnk00C8;                        // +0xC8  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Combat_SeverSetup* m_pUnk00C8;       // +0xC8  it leads to a Combat.SeverSetup record: a getter of its settings is handed it, Steam 0x57c0f8, GOG 0x59a16c; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 m_Unk00D0;                         // +0xD0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     };
     Unk02E8View* m_pUnk02E8;                     // +0x2E8  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
@@ -298,14 +303,7 @@ public:
     // +0x338  8 bytes moved at once, one field or several: read, Steam 0x1a74632, GOG 0x1a9628e
     // +0x348  8 bytes moved at once, one field or several: read, Steam 0x1a74616, GOG 0x1a96272
     uint8 _pad_0335[0x1B];
-    struct Unk0350View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk0350View* m_pUnk0350;                     // +0x350  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Combat_Tree* m_pUnk0350;                 // +0x350  it leads to a Combat.Tree record: a getter of its settings is handed it, Steam 0x57c990, GOG 0x5a0c88; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x350 r:i64: Lua CClientCinematicModel:ApplySeverAction
     uint8 _pad_0358[0x1];
     uint8 m_Unk0359;                             // +0x359  kind not proven: compared with zero, Steam 0x72728ce, GOG 0x1d81691
@@ -441,9 +439,5 @@ static_assert(offsetof(CClientCinematicModel::Unk0320View, m_pUnk0010) == 0x10, 
 static_assert(offsetof(CClientCinematicModel::Unk0320View, m_pUnk0020) == 0x20, "CClientCinematicModel::Unk0320View::m_pUnk0020");
 static_assert(offsetof(CClientCinematicModel::Unk0328View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk0328View::m_pUnk0000");
 static_assert(offsetof(CClientCinematicModel::Unk0328View, m_pUnk0008) == 0x8, "CClientCinematicModel::Unk0328View::m_pUnk0008");
-static_assert(offsetof(CClientCinematicModel::Unk0350View, m_nUnk0000) == 0x0, "CClientCinematicModel::Unk0350View::m_nUnk0000");
-static_assert(offsetof(CClientCinematicModel::Unk0350View, m_pUnk0008) == 0x8, "CClientCinematicModel::Unk0350View::m_pUnk0008");
-static_assert(offsetof(CClientCinematicModel::Unk0350View, m_pUnk0010) == 0x10, "CClientCinematicModel::Unk0350View::m_pUnk0010");
-static_assert(offsetof(CClientCinematicModel::Unk0350View, m_pUnk0018) == 0x18, "CClientCinematicModel::Unk0350View::m_pUnk0018");
 
 }  // namespace sow

@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Faction_Definition;
+}  // namespace db
+
 // AISpawnerAmbientNemesis
 //   size 0x1E8 (488 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 50 virtual slots
@@ -33,15 +37,8 @@ public:
     uint8 _pad_01CC[0x4];
     uint32 m_nUnk01D0;                           // +0x1D0  used as an unsigned number, Steam 0x309ea9, GOG 0x131a5d
     uint8 _pad_01D4[0x4];
-    struct FactionView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    FactionView* m_pFaction;                     // +0x1D8  derived
-    //     Property Faction: its class's reader 0x1ac4534 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Faction"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    db::Faction_Definition* m_pFaction;          // +0x1D8  derived
+    //     Property Faction: its class's reader 0x1ac4534 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Faction"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x556294.
     uint8 m_bBranded;                            // +0x1E0  derived
     //     Property Branded: its class's reader 0x1ac4534 stores here the bool its object's property record holds for it, Get(record, Hash("Branded"), default).
     uint8 _pad_01E1[0x7];
@@ -51,9 +48,5 @@ static_assert(offsetof(AISpawnerAmbientNemesis, m_nUnk01C8) == 0x1C8, "AISpawner
 static_assert(offsetof(AISpawnerAmbientNemesis, m_nUnk01D0) == 0x1D0, "AISpawnerAmbientNemesis::m_nUnk01D0");
 static_assert(offsetof(AISpawnerAmbientNemesis, m_pFaction) == 0x1D8, "AISpawnerAmbientNemesis::m_pFaction");
 static_assert(offsetof(AISpawnerAmbientNemesis, m_bBranded) == 0x1E0, "AISpawnerAmbientNemesis::m_bBranded");
-static_assert(offsetof(AISpawnerAmbientNemesis::FactionView, m_nUnk0000) == 0x0, "AISpawnerAmbientNemesis::FactionView::m_nUnk0000");
-static_assert(offsetof(AISpawnerAmbientNemesis::FactionView, m_pUnk0008) == 0x8, "AISpawnerAmbientNemesis::FactionView::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientNemesis::FactionView, m_pUnk0010) == 0x10, "AISpawnerAmbientNemesis::FactionView::m_pUnk0010");
-static_assert(offsetof(AISpawnerAmbientNemesis::FactionView, m_pUnk0018) == 0x18, "AISpawnerAmbientNemesis::FactionView::m_pUnk0018");
 
 }  // namespace sow

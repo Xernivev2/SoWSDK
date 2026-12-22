@@ -8,6 +8,12 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_MaterialState;
+struct Model;
+struct WorldUI_Stash;
+}  // namespace db
+
 // CWorldUIStash
 //   size 0x218 (536 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldUIInteractable; 75 virtual slots
@@ -52,7 +58,7 @@ public:
         uint8 m_Unk0043;                         // +0x43  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 _pad_0044[0x1C];
         void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
-        void* m_pBaseModel;                      // +0x68  the setting WorldUI.Stash.BaseModel fills it, a record of type Model, Steam 0x110b75, GOG 0x2f06c1; an address is stored in it, Steam 0x110b75, GOG 0x2f06c1
+        db::Model* m_pBaseModel;                 // +0x68  the setting WorldUI.Stash.BaseModel fills it, a record of type Model, Steam 0x110b75, GOG 0x2f06c1; an address is stored in it, Steam 0x110b75, GOG 0x2f06c1
         uint8 _pad_0070[0x4];
         uint8 m_Unk0074;                         // +0x74  only moved: read, Steam 0x110bec, GOG 0x2f0738
         uint8 _pad_0075[0x3];
@@ -161,7 +167,7 @@ public:
         void* m_pUnk04E0;                        // +0x4E0  memory is reached through it, Steam 0x60dd63, GOG 0x2838bb
         void* m_pUnk04E8;                        // +0x4E8  memory is reached through it, Steam 0x60dd6e, GOG 0x2838c6
         uint8 _pad_04F0[0x50];
-        void* m_pUnk0540;                        // +0x540  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+        db::Combat_MaterialState* m_pUnk0540;    // +0x540  it leads to a Combat.MaterialState record: a getter of its settings is handed it, Steam 0x58bc3c, GOG 0x27a09c; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
         uint64 m_Unk0548;                        // +0x548  kind not proven: compared, Steam 0x60e1d0, GOG 0x283d28
         uint8 _pad_0550[0x18];
         uint8 m_Unk0568;                         // +0x568  only moved: set to 0, Steam 0x60e252, GOG 0x283daa
@@ -187,14 +193,7 @@ public:
     void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
     void* m_pUnk0200;                            // +0x200  an address is stored in it, Steam 0x187cfba, GOG 0x18a4352
     uint64 m_Unk0208;                            // +0x208  kind not proven: compared, Steam 0x187d0e0, GOG 0x18a4478
-    struct Unk0210View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x27877f, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk0210View* m_pUnk0210;                     // +0x210  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::WorldUI_Stash* m_pUnk0210;               // +0x210  it leads to a WorldUI.Stash (WorldUIStash) record: a getter of its settings is handed it, Steam 0x187d5dc, GOG 0x18a4974; memory is reached through it, Steam 0x25180e, GOG 0x10d756
 };
 static_assert(sizeof(CWorldUIStash) == 0x218, "CWorldUIStash size");
 static_assert(offsetof(CWorldUIStash, m_pUnk01D0) == 0x1D0, "CWorldUIStash::m_pUnk01D0");
@@ -306,9 +305,5 @@ static_assert(offsetof(CWorldUIStash::Unk01E0View, m_Unk0034) == 0x34, "CWorldUI
 static_assert(offsetof(CWorldUIStash::Unk01E0View, m_pUnk0080) == 0x80, "CWorldUIStash::Unk01E0View::m_pUnk0080");
 static_assert(offsetof(CWorldUIStash::Unk01E0View, m_pUnk0088) == 0x88, "CWorldUIStash::Unk01E0View::m_pUnk0088");
 static_assert(offsetof(CWorldUIStash::Unk01E0View, m_pUnk0090) == 0x90, "CWorldUIStash::Unk01E0View::m_pUnk0090");
-static_assert(offsetof(CWorldUIStash::Unk0210View, m_nUnk0000) == 0x0, "CWorldUIStash::Unk0210View::m_nUnk0000");
-static_assert(offsetof(CWorldUIStash::Unk0210View, m_pUnk0008) == 0x8, "CWorldUIStash::Unk0210View::m_pUnk0008");
-static_assert(offsetof(CWorldUIStash::Unk0210View, m_pUnk0010) == 0x10, "CWorldUIStash::Unk0210View::m_pUnk0010");
-static_assert(offsetof(CWorldUIStash::Unk0210View, m_pUnk0018) == 0x18, "CWorldUIStash::Unk0210View::m_pUnk0018");
 
 }  // namespace sow

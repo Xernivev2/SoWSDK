@@ -16,6 +16,12 @@
 
 namespace sow {
 
+namespace db {
+struct Interface_MapDisplay_Targets;
+struct Interface_NavMarkerType;
+struct Region_TravelPoint;
+}  // namespace db
+
 class BaseClass;
 
 // TravelPoint
@@ -55,7 +61,7 @@ public:
         uint8 _pad_0148[0x8];
         uint64 m_Unk0150;                        // +0x150  kind not proven: compared with zero, Steam 0x17b6384, GOG 0x17e0fdc
         uint8 _pad_0158[0x430];
-        void* m_pUnk0588;                        // +0x588  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Region_TravelPoint* m_pUnk0588;      // +0x588  it leads to a Region.TravelPoint record: a getter of its settings is handed it, Steam 0x17b6544, GOG 0x17e119c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_0590[0x2];
         uint8 m_Unk0592;                         // +0x592  kind not proven: compared with zero, Steam 0x17b6dc4, GOG 0x17e1a1c
         uint8 m_Unk0593;                         // +0x593  kind not proven: compared, Steam 0x17b6e48, GOG 0x17e1aa0
@@ -78,14 +84,7 @@ public:
     uint32 m_Unk0194;                            // +0x194  only moved: written, Steam 0x380081, GOG 0x271501
     uint8 m_Unk0198;                             // +0x198  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
     uint8 _pad_0199[0x7];
-    struct Unk01A0View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Interface_NavMarkerType* m_pUnk01A0;     // +0x1A0  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     void* m_pUnk01A8;                            // +0x1A8  an address is stored in it, Steam 0x60d043, GOG 0x28305f
     CPlayerObjUnk3AE0View* m_pUnk01B0;           // +0x1B0  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
     void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x108198, GOG 0x283075
@@ -108,14 +107,7 @@ public:
     CPlayerObjUnk3B60View* m_pUnk0230;           // +0x230  memory is reached through it, Steam 0x109ae8, GOG 0x19e9e8
     void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
     CPlayerObjUnk3B70View* m_pUnk0240;           // +0x240  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    struct DefaultMapTargetView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    DefaultMapTargetView* m_pDefaultMapTarget;   // +0x248  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0x248  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to a Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
     float m_fUnk0258;                            // +0x258  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
     float m_fUnk025C;                            // +0x25C  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -202,14 +194,7 @@ public:
     uint8 m_Unk057F;                             // +0x57F  kind not proven: compared with zero, Steam 0x109efe, GOG 0x19edfe
     uint8 m_Unk0580;                             // +0x580  kind not proven: compared with zero, Steam 0x109ed6, GOG 0x19edd6
     uint8 _pad_0581[0x7];
-    struct Unk0588View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk0588View* m_pUnk0588;                     // +0x588  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Region_TravelPoint* m_pUnk0588;          // +0x588  it leads to a Region.TravelPoint record: a getter of its settings is handed it, Steam 0x3584bc, GOG 0x613be0; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 m_Unk0590;                             // +0x590  only moved: written, Steam 0x356ec7, GOG 0x6125eb
     uint8 _pad_0591[0x4];
     uint8 m_bAutoActivate;                       // +0x595  the setting Region.TravelPoint.AutoActivate fills it, Steam 0x17b6b80, GOG 0x17e17d8; only moved: written, Steam 0x17b6b80, GOG 0x17e17d8
@@ -316,14 +301,6 @@ static_assert(offsetof(TravelPoint::Unk0148View, m_pUnk0588) == 0x588, "TravelPo
 static_assert(offsetof(TravelPoint::Unk0148View, m_Unk0592) == 0x592, "TravelPoint::Unk0148View::m_Unk0592");
 static_assert(offsetof(TravelPoint::Unk0148View, m_Unk0593) == 0x593, "TravelPoint::Unk0148View::m_Unk0593");
 static_assert(offsetof(TravelPoint::Unk0158View, m_pUnk96090) == 0x96090, "TravelPoint::Unk0158View::m_pUnk96090");
-static_assert(offsetof(TravelPoint::Unk01A0View, m_nUnk0000) == 0x0, "TravelPoint::Unk01A0View::m_nUnk0000");
-static_assert(offsetof(TravelPoint::Unk01A0View, m_pUnk0008) == 0x8, "TravelPoint::Unk01A0View::m_pUnk0008");
-static_assert(offsetof(TravelPoint::Unk01A0View, m_pUnk0010) == 0x10, "TravelPoint::Unk01A0View::m_pUnk0010");
-static_assert(offsetof(TravelPoint::Unk01A0View, m_pUnk0018) == 0x18, "TravelPoint::Unk01A0View::m_pUnk0018");
-static_assert(offsetof(TravelPoint::DefaultMapTargetView, m_nUnk0000) == 0x0, "TravelPoint::DefaultMapTargetView::m_nUnk0000");
-static_assert(offsetof(TravelPoint::DefaultMapTargetView, m_pUnk0008) == 0x8, "TravelPoint::DefaultMapTargetView::m_pUnk0008");
-static_assert(offsetof(TravelPoint::DefaultMapTargetView, m_pUnk0010) == 0x10, "TravelPoint::DefaultMapTargetView::m_pUnk0010");
-static_assert(offsetof(TravelPoint::DefaultMapTargetView, m_pUnk0018) == 0x18, "TravelPoint::DefaultMapTargetView::m_pUnk0018");
 static_assert(offsetof(TravelPoint::Unk0278View, m_pUnk0078) == 0x78, "TravelPoint::Unk0278View::m_pUnk0078");
 static_assert(offsetof(TravelPoint::Unk0278View, m_Unk0080) == 0x80, "TravelPoint::Unk0278View::m_Unk0080");
 static_assert(offsetof(TravelPoint::Unk0278View, m_nUnk01C0) == 0x1C0, "TravelPoint::Unk0278View::m_nUnk01C0");
@@ -342,9 +319,5 @@ static_assert(offsetof(TravelPoint::Unk0278View, m_nUnk18308) == 0x18308, "Trave
 static_assert(offsetof(TravelPoint::Unk0278View, m_pUnk18318) == 0x18318, "TravelPoint::Unk0278View::m_pUnk18318");
 static_assert(offsetof(TravelPoint::Unk0278View, m_pUnk18320) == 0x18320, "TravelPoint::Unk0278View::m_pUnk18320");
 static_assert(offsetof(TravelPoint::Unk0278View, m_nUnk18328) == 0x18328, "TravelPoint::Unk0278View::m_nUnk18328");
-static_assert(offsetof(TravelPoint::Unk0588View, m_nUnk0000) == 0x0, "TravelPoint::Unk0588View::m_nUnk0000");
-static_assert(offsetof(TravelPoint::Unk0588View, m_pUnk0008) == 0x8, "TravelPoint::Unk0588View::m_pUnk0008");
-static_assert(offsetof(TravelPoint::Unk0588View, m_pUnk0010) == 0x10, "TravelPoint::Unk0588View::m_pUnk0010");
-static_assert(offsetof(TravelPoint::Unk0588View, m_pUnk0018) == 0x18, "TravelPoint::Unk0588View::m_pUnk0018");
 
 }  // namespace sow

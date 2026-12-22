@@ -107,5 +107,6 @@ def compile_run(include_dir: str, source: str) -> Tuple[bool, str]:
         return run.returncode == 0, (run.stdout + run.stderr).strip()
 
 
-def check_umbrella(include_dir: str) -> Tuple[bool, str]:
-    return compile_check(include_dir, '#include "sow/sow.hpp"\nint main() { return 0; }\n')
+def check_umbrella(include_dir: str, *more: str) -> Tuple[bool, str]:
+    """sow.hpp, and `more` headers after it, in one file."""
+    return compile_check(include_dir, "".join(f'#include "{h}"\n' for h in ("sow/sow.hpp", *more)) + "int main() { return 0; }\n")

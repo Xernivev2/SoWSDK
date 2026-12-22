@@ -8,6 +8,11 @@
 
 namespace sow {
 
+namespace db {
+struct Model;
+struct WorldUI_Store;
+}  // namespace db
+
 // WorldUIStore
 //   size 0x260 (608 bytes), concrete, ClassDef flags 0x1
 //   parent: WorldUIInteractable; 75 virtual slots
@@ -57,7 +62,7 @@ public:
         uint8 m_Unk0043;                         // +0x43  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 _pad_0044[0x1C];
         void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
-        void* m_pBaseModel;                      // +0x68  the setting WorldUI.Store.BaseModel fills it, a record of type Model, Steam 0x110b75, GOG 0x2f06c1; an address is stored in it, Steam 0x110b75, GOG 0x2f06c1
+        db::Model* m_pBaseModel;                 // +0x68  the setting WorldUI.Store.BaseModel fills it, a record of type Model, Steam 0x110b75, GOG 0x2f06c1; an address is stored in it, Steam 0x110b75, GOG 0x2f06c1
         uint8 _pad_0070[0x4];
         uint8 m_Unk0074;                         // +0x74  only moved: read, Steam 0x110bec, GOG 0x2f0738
         uint8 _pad_0075[0x3];
@@ -130,14 +135,7 @@ public:
     void* m_pUnk0240;                            // +0x240  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
     void* m_pUnk0248;                            // +0x248  an address is stored in it, Steam 0x18874fa, GOG 0x18ad89a
     uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0x18877b3, GOG 0x18ada93
-    struct Unk0258View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x27877f, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk0258View* m_pUnk0258;                     // +0x258  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::WorldUI_Store* m_pUnk0258;               // +0x258  it leads to a WorldUI.Store record: a getter of its settings is handed it, Steam 0x1887ba0, GOG 0x18ade54; memory is reached through it, Steam 0x25180e, GOG 0x10d756
 };
 static_assert(sizeof(WorldUIStore) == 0x260, "WorldUIStore size");
 static_assert(offsetof(WorldUIStore, m_pUnk01D0) == 0x1D0, "WorldUIStore::m_pUnk01D0");
@@ -214,9 +212,5 @@ static_assert(offsetof(WorldUIStore::Unk01D8View, m_pUnk0248) == 0x248, "WorldUI
 static_assert(offsetof(WorldUIStore::Unk0200View, m_pUnk0010) == 0x10, "WorldUIStore::Unk0200View::m_pUnk0010");
 static_assert(offsetof(WorldUIStore::Unk0210View, m_pUnk0008) == 0x8, "WorldUIStore::Unk0210View::m_pUnk0008");
 static_assert(offsetof(WorldUIStore::Unk0238View, m_pUnk0008) == 0x8, "WorldUIStore::Unk0238View::m_pUnk0008");
-static_assert(offsetof(WorldUIStore::Unk0258View, m_nUnk0000) == 0x0, "WorldUIStore::Unk0258View::m_nUnk0000");
-static_assert(offsetof(WorldUIStore::Unk0258View, m_pUnk0008) == 0x8, "WorldUIStore::Unk0258View::m_pUnk0008");
-static_assert(offsetof(WorldUIStore::Unk0258View, m_pUnk0010) == 0x10, "WorldUIStore::Unk0258View::m_pUnk0010");
-static_assert(offsetof(WorldUIStore::Unk0258View, m_pUnk0018) == 0x18, "WorldUIStore::Unk0258View::m_pUnk0018");
 
 }  // namespace sow

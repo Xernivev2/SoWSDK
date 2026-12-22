@@ -23,9 +23,14 @@
 #include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 #include "sow/views/CAnimatedExtraUnk0150View.hpp"
 #include "sow/views/CAnimatedExtraUnk0168View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct AnimatedExtra_Object;
+struct Client_ClientFXSequence;
+struct Model;
+}  // namespace db
 
 class BaseClass;
 
@@ -87,7 +92,7 @@ public:
     uint16 m_Unk01C8;                            // +0x1C8  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_01CA[0x6];
     BaseClass* m_pUnk01D0;                       // +0x1D0  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk01D8; // +0x1D8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk01D8;                       // +0x1D8  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01E0[0x4];
     uint8 m_Unk01E4;                             // +0x1E4  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_01E5[0x3];
@@ -133,23 +138,8 @@ public:
     AnimatedCameraAnchorUnk0360View* m_pUnk03B0; // +0x3B0  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnk03B8; // +0x3B8  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
     uint8 _pad_03C0[0x8];
-    struct Unk03C8View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0xd43fd6, GOG 0xd23536
-        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0xd43fc6, GOG 0xd23526
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0xd43fef, GOG 0xd2354f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0xd43f8f, GOG 0xd234ef
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0xd44037, GOG 0xd23597
-    };
-    Unk03C8View* m_pUnk03C8;                     // +0x3C8  memory is reached through it, Steam 0xd43f7d, GOG 0xd234dd
-    struct ModelView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x3235a7
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
-    };
-    ModelView* m_pModel;                         // +0x3D0  the setting AnimatedExtra.Object.Model fills it, a record of type Model, Steam 0xd47858, GOG 0xd26db8; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::AnimatedExtra_Object* m_pUnk03C8;        // +0x3C8  it leads to a AnimatedExtra.Object record: a getter of its settings is handed it, Steam 0xd43f50, GOG 0xd234b0; memory is reached through it, Steam 0xd43f7d, GOG 0xd234dd
+    db::Model* m_pModel;                         // +0x3D0  the setting AnimatedExtra.Object.Model fills it, a record of type Model, Steam 0xd47858, GOG 0xd26db8; it leads to a Model record: a getter of its settings is handed it, Steam 0x1cb584, GOG 0x3235d0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint32 m_Unk03D8;                            // +0x3D8  kind not proven: compared with zero, Steam 0x113166, GOG 0x2f2932
     uint32 m_Unk03DC;                            // +0x3DC  kind not proven: compared with zero, Steam 0xd43cc7, GOG 0xd23227
     struct Unk03E0View : ObjectView {
@@ -175,7 +165,7 @@ public:
         void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0xd46f76, GOG 0xd264d6
         uint8 _pad_00C0[0x8];
         uint64 m_Unk00C8;                        // +0xC8  kind not proven: compared, Steam 0xd46f54, GOG 0xd264b4
-        void* m_pPersistentFX;                   // +0xD0  the setting AnimatedExtra.Object.PersistentFX fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
+        db::Client_ClientFXSequence* m_pPersistentFX; // +0xD0  the setting AnimatedExtra.Object.PersistentFX fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
         uint8 _pad_00D8[0x24];
         uint8 m_Unk00FC;                         // +0xFC  only moved: written, Steam 0x1a329f, GOG 0x5fa773
         uint8 _pad_00FD[0x1];
@@ -312,15 +302,6 @@ static_assert(offsetof(CAnimatedExtra, m_pUnk0440) == 0x440, "CAnimatedExtra::m_
 static_assert(offsetof(CAnimatedExtra, m_fUnk0448) == 0x448, "CAnimatedExtra::m_fUnk0448");
 static_assert(offsetof(CAnimatedExtra, m_fUnk044C) == 0x44C, "CAnimatedExtra::m_fUnk044C");
 static_assert(offsetof(CAnimatedExtra, m_Unk0454) == 0x454, "CAnimatedExtra::m_Unk0454");
-static_assert(offsetof(CAnimatedExtra::Unk03C8View, m_nUnk0000) == 0x0, "CAnimatedExtra::Unk03C8View::m_nUnk0000");
-static_assert(offsetof(CAnimatedExtra::Unk03C8View, m_nUnk0001) == 0x1, "CAnimatedExtra::Unk03C8View::m_nUnk0001");
-static_assert(offsetof(CAnimatedExtra::Unk03C8View, m_pUnk0008) == 0x8, "CAnimatedExtra::Unk03C8View::m_pUnk0008");
-static_assert(offsetof(CAnimatedExtra::Unk03C8View, m_pUnk0010) == 0x10, "CAnimatedExtra::Unk03C8View::m_pUnk0010");
-static_assert(offsetof(CAnimatedExtra::Unk03C8View, m_pUnk0018) == 0x18, "CAnimatedExtra::Unk03C8View::m_pUnk0018");
-static_assert(offsetof(CAnimatedExtra::ModelView, m_nUnk0000) == 0x0, "CAnimatedExtra::ModelView::m_nUnk0000");
-static_assert(offsetof(CAnimatedExtra::ModelView, m_pUnk0008) == 0x8, "CAnimatedExtra::ModelView::m_pUnk0008");
-static_assert(offsetof(CAnimatedExtra::ModelView, m_pUnk0010) == 0x10, "CAnimatedExtra::ModelView::m_pUnk0010");
-static_assert(offsetof(CAnimatedExtra::ModelView, m_pUnk0018) == 0x18, "CAnimatedExtra::ModelView::m_pUnk0018");
 static_assert(offsetof(CAnimatedExtra::Unk03E0View, m_pUnk0000) == 0x0, "CAnimatedExtra::Unk03E0View::m_pUnk0000");
 static_assert(offsetof(CAnimatedExtra::Unk03E0View, m_pUnk0018) == 0x18, "CAnimatedExtra::Unk03E0View::m_pUnk0018");
 static_assert(offsetof(CAnimatedExtra::Unk03E0View, m_pUnk0020) == 0x20, "CAnimatedExtra::Unk03E0View::m_pUnk0020");

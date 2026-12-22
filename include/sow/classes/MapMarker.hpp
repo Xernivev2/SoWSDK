@@ -9,6 +9,12 @@
 
 namespace sow {
 
+namespace db {
+struct Interface_MapDisplay_Targets;
+struct Interface_NavMarkerType;
+struct Record;
+}  // namespace db
+
 class GameBase;
 class NavMarker;
 
@@ -58,7 +64,7 @@ public:
         uint32 m_Unk002C;                        // +0x2C  only moved: written, Steam 0x380081, GOG 0x271501
         uint8 m_Unk0030;                         // +0x30  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
         uint8 _pad_0031[0x7];
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_NavMarkerType* m_pUnk0038; // +0x38  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint8 _pad_0040[0x8];
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
         void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x108198, GOG 0x2833b8
@@ -77,7 +83,7 @@ public:
         uint32 m_Unk00C4;                        // +0xC4  only moved: read, Steam 0x3020b1, GOG 0x203201
         uint8 _pad_00C8[0x10];
         void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pDefaultMapTarget;               // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to a Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
         float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -139,13 +145,7 @@ public:
     void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1835d2f, GOG 0x185e153
     NavMarker* m_pUnk0148;                       // +0x148  memory is reached through it, Steam 0x108178, GOG 0x198218; a NavMarker: its method is called on it, Steam 0x1162dbc, GOG 0x1188328
     // +0x148 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
-    struct Unk0150View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        // +0x10: 8 bytes moved at once, one field or several: read, Steam 0x2775e0, GOG 0x2b1620
-    };
-    Unk0150View* m_pUnk0150;                     // +0x150  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Record* m_pUnk0150;                      // +0x150  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x150 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
 };
 static_assert(sizeof(MapMarker) == 0x158, "MapMarker size");
@@ -219,7 +219,5 @@ static_assert(offsetof(MapMarker::Unk0120View, m_Unk0415) == 0x415, "MapMarker::
 static_assert(offsetof(MapMarker::Unk0120View, m_Unk0416) == 0x416, "MapMarker::Unk0120View::m_Unk0416");
 static_assert(offsetof(MapMarker::Unk0120View, m_Unk0417) == 0x417, "MapMarker::Unk0120View::m_Unk0417");
 static_assert(offsetof(MapMarker::Unk0120View, m_Unk0418) == 0x418, "MapMarker::Unk0120View::m_Unk0418");
-static_assert(offsetof(MapMarker::Unk0150View, m_nUnk0000) == 0x0, "MapMarker::Unk0150View::m_nUnk0000");
-static_assert(offsetof(MapMarker::Unk0150View, m_pUnk0008) == 0x8, "MapMarker::Unk0150View::m_pUnk0008");
 
 }  // namespace sow

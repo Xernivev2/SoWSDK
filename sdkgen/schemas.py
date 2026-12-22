@@ -17,7 +17,8 @@ A type is taken only whole: every one of its `count` settings built, each with t
 place in the row as its index. A type without settings is taken where it lies in the row of the others.
 
 Not kept, because it is the developers' text and not a fact about the layout: the descriptions, the labels
-of the setting groups, and what an enum's or a flag's value is described as.
+of the setting groups, what an enum's or a flag's value is described as, and a default that is no name or path (null in
+the file: three settings have one). A string without a default is null in the exe, and has none here; an empty one is "".
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ ANY = 0xFFFFFFFF                        # a setting's count: a list of any lengt
 KINDS = {1: "bool", 2: "float", 3: "int", 4: "string", 5: "enum", 6: "text", 7: "vector2", 8: "vector3",
          9: "vector4", 10: "record", 11: "struct", 12: "color curve", 13: "float curve", 14: "texture curve",
          15: "int curve", 16: "vector curve"}
+TEXTS = ("string", "text")
 _CURVES = {"color curve": "CurveColor", "float curve": "CurveFloat", "int curve": "CurveInt",
            "vector curve": "CurveVector"}
 _WORD = re.compile(r"[A-Za-z0-9_]+\Z")
@@ -89,6 +91,9 @@ class Classes:
 
     def __init__(self, run: Callable[[str], int]):
         self._of = {c: run(chr(c)) for c in range(0x20, 0x7F)}
+
+    def of(self, ch: str) -> int:
+        return self._of[ord(ch)]
 
     def hash(self, name: str) -> Optional[int]:
         h = 0
@@ -188,7 +193,7 @@ def parts(text: str) -> Dict:
 
 
 def _default(r: Reader, s: Dict, enum: Optional[Dict[int, str]]):
-    """The value a setting has where a record gives none, or None where it is empty, no name or not known."""
+    """The value a setting has where a record gives none, or None where it is null, no name or not known."""
     d, kind = s["default"], KINDS[s["type"]]
 
     def number(fmt: str, at: int = 0):
@@ -211,7 +216,7 @@ def _default(r: Reader, s: Dict, enum: Optional[Dict[int, str]]):
         return {"true": True, "false": False}.get(text)
     if kind == "float curve":
         return float(text.rstrip("f")) if text and _NUMBER.match(text) else None
-    return text if text and _VALUE.match(text) else None
+    return text if text is not None and (_VALUE.match(text) or not text and kind in TEXTS) else None
 
 
 def exe_hash(pe, function: int):
@@ -254,7 +259,7 @@ def read(pe, started: Started, function: int) -> Dict:
                 row["count"] = "any" if s["count"] == ANY else s["count"]
             row.update(said)
             v = _default(r, s, values.get(said.get("enum")))
-            if v is not None:
+            if v is not None or row["type"] in TEXTS and any(s["default"][:8]):      # some text of the developers'
                 row["default"] = v
             row["flags"] = s["flags"]
             rows.append(row)

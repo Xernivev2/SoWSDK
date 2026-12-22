@@ -283,7 +283,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   consecutive slots, the same order on both builds; the other 8 records nothing in the exe refers to.
 - Address IDs (`sdkgen/addresses.py`, measured 2026-12-18): an ID is a name (`ClassDef:NPC`,
   `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`), paired across builds by name (a
-  method also by the handlers naming it), never by address; 2,668 on each build (23 free
+  method also by the handlers naming it), never by address; 2,669 on each build (23 free
   functions; 156 of item 3.12's classes), each held to its exe (`addresses.check`). `sow::Init` knows a build by its PE
   TimeDateStamp and SizeOfImage (`builds.KNOWN`); `include/sow/ids.hpp` and `address.hpp` come
   from `sdkgen/emit_ids.py`.
@@ -373,16 +373,32 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   hash its name's (`Classes` runs the exe's hash), each index its place. Type 3 with an enum holds a function and the value at
   +8; group bounds are rows by flag bits 31 and 30. The developers' descriptions are never written to `data/`.
 - Records and their getters (`sdkgen/getters.py`, measured 2026-12-22): a record is `{u8 count, u8 flags (1: sorted by hash, 0x10:
-  values overridden through +0x18), descriptors* +8, values* +0x10}`, a descriptor 16 bytes `{hash, type & 0x3F at +0xA, u16
+  laid out as its type's struct), descriptors* +8, values* +0x10}`, a descriptor 16 bytes `{hash, type & 0x3F at +0xA, u16
   how many +0xC, u16 first place +0xE}`, a place 8 bytes (a bool a bit: place `n >> 5`, bit `n & 31`; an enum its name's hash; a
   text, a record, a curve and a vector an address). A getter asks by the setting's index once its state is 2, else by its hash.
   It is found by running it on a made-up record, six ways; it is asked of every type it may load (a byte E9 of another
-  instruction reads as a jump). 10,605 on each build; vectors' getters (rcx the result's place, rdx the record) are not read.
+  instruction reads as a jump). 10,603 on each build
+  (`honest`: it must also return the default from a record that lacks the setting, which two that only compare it do not);
+  vectors' getters (rcx the result's place, rdx the record) are not read.
 - Fields the settings fill (`sdkgen/objwalk.py`, `setnames.py`, measured 2026-12-22): beside its use, a store that puts no constant
   there says `set <Path.Setting>` or `set` (anything else), a callee's own parameters by what each caller hands it. A field one
   setting's name fills on both builds, nothing else but constants over any of its bytes, has that name and type; never a rename,
   nor where the setting fills two fields of the object. A setting of 8 bytes proves a pointer, no other a width. PREMISE: code
   the walk does not reach stores nothing else there. CONTROL: 2 of the 460 have another rule's name, the same words.
+- The database in memory (`sdkgen/database.py`, `emit_db.py`, measured 2026-12-22): the manager's (Steam 0x2A68350, GOG 0x2A89670) +0x18
+  is the database, whose categories (0x58 bytes: name, type's path, `RecordType*` at +0x20 once the binder has run, records) and their
+  records (0x28 bytes: `{u8 count, u8 flags, hash, descriptors*, values*, category*, name*}`, the name only with flag 2) lie in the
+  order of their names' hashes, which know no case. Flag 1: the descriptors lie in the order of their hashes (else their +4 column
+  and +9 do). A struct setting is loaded as a record (type 10). A curve is `{u32 count, keys {time, value}}`; a texture's value is
+  the distance of its path from the curve's start. A record held in place (0x20 bytes) has its HOLDER's category at +0x18 and not
+  flag 2 (the loaders, Steam 0x4BA1F0 and 0x1766594, set it on a category's own records only), so it says no type. The game's
+  database has records of 2,687 of the types; 447 are listed by other modules only, 3 by none. PREMISE: no shipped record has flag 0x10 (the
+  game's getters misread one; the headers take it to hold nothing).
+- Pointers to records (`sdkgen/recordtypes.py`, measured 2026-12-22): one handed to getters of a type (`record Path/Name` in
+  `fields.json`) or filled by a setting that leads to one, on both builds, is a pointer to the lowest type shown, or to the lowest
+  that several derive from; what a setting shows counts only where nothing else is stored there (four pointers have no type for
+  it); one handed to the game's search for a setting (`lookup` in `arguments.json`) is a `db::Record*`. 411. CONTROLS: at 78 both
+  show a type and agree; no such object is used past 0x28 bytes.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.
 - Class identity (`sdkgen/census.py`, measured 2026-12-16): a table some code stores at `[x + 0]`

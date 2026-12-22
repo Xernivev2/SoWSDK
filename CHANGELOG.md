@@ -287,6 +287,18 @@ virtual function is a breaking change.
   stored there is a setting's address. BREAKING: a field so named no longer has its `Unk` name, nor the view it leads to
   (`CombatProjectile::Unk0318View` is `RangedWeaponDataView`, `AnimatedCameraAnchorUnk0188View` is
   `WorldPerspectivePuzzleModelConfigView`). 85 new mutants: 1,789 in all.
+- Item 3.15, steps 3 and 4: the game's records as C++ (`include/sow/db/`, `sdkgen/database.py`, `emit_db.py`,
+  `recordtypes.py`, `data/<build>/database.json`). Every one of the 3,137 types of record is a struct with a `Get` and a
+  `Set` for each of its settings, by the setting's own name, with the default the exe declares: 41,029 functions. After
+  `sow::Init`, `sow::db::Find<T>(name)` finds a loaded record, `ForEach<T>` visits all of a type (of the 2,687 types in the
+  game's own database: for the other 450 neither compiles), and a member that leads to
+  one leads to its settings: `projectile->m_pRangedWeaponData->SetMaxTurnSpeed(180.0f)`. 409 members are declared as such
+  pointers, 21 of them to a `db::Record` of a type not known (`BaseClass::m_pUnk0050`, the record an object is made from).
+  New ID `Global:GameDatabase`: 2,669 on each build. The structs and the game's own getters read the same made-up records alike
+  on both builds. Not yet run in the game. BREAKING: members that lead to records have the record's type, where they
+  were `void*` or had a view of it (145 such views are gone), and `MessageBox`, a value of an enum, is `MessageBox_` (it is a macro
+  of `<windows.h>`). FIXED: two functions on each build listed as getters are none (they answer yes or no): 10,603.
+  164 new mutants: 1,953 in all.
 
 ## 0.2.0 (2026-12-18)
 

@@ -10,6 +10,10 @@
 
 namespace sow {
 
+namespace db {
+struct AI_FixedArcherSetup;
+}  // namespace db
+
 // AINodeFixedArcher
 //   size 0x398 (920 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
@@ -104,15 +108,7 @@ public:
     float m_fUnk037C;                            // +0x37C  a float instruction uses it, Steam 0x257bcd, GOG 0x113b0d
     // +0x380  8 bytes moved at once, one field or several: read, Steam 0x4a3f8e, GOG 0x54b7b6
     uint8 _pad_0380[0x8];
-    struct Unk0388View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    Unk0388View* m_pUnk0388;                     // +0x388  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::AI_FixedArcherSetup* m_pUnk0388;         // +0x388  it leads to a AI.FixedArcherSetup record: a getter of its settings is handed it, Steam 0x460a40, GOG 0x45b4a4; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x388 r:i64/w:i64: Lua AINodeFixedArcher:SetSetupRecord
     uint8 _pad_0390[0x8];
 };
@@ -154,10 +150,5 @@ static_assert(offsetof(AINodeFixedArcher, m_fUnk0374) == 0x374, "AINodeFixedArch
 static_assert(offsetof(AINodeFixedArcher, m_fUnk0378) == 0x378, "AINodeFixedArcher::m_fUnk0378");
 static_assert(offsetof(AINodeFixedArcher, m_fUnk037C) == 0x37C, "AINodeFixedArcher::m_fUnk037C");
 static_assert(offsetof(AINodeFixedArcher, m_pUnk0388) == 0x388, "AINodeFixedArcher::m_pUnk0388");
-static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_nUnk0000) == 0x0, "AINodeFixedArcher::Unk0388View::m_nUnk0000");
-static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_pUnk0008) == 0x8, "AINodeFixedArcher::Unk0388View::m_pUnk0008");
-static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_pUnk0010) == 0x10, "AINodeFixedArcher::Unk0388View::m_pUnk0010");
-static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_pUnk0018) == 0x18, "AINodeFixedArcher::Unk0388View::m_pUnk0018");
-static_assert(offsetof(AINodeFixedArcher::Unk0388View, m_Unk0020) == 0x20, "AINodeFixedArcher::Unk0388View::m_Unk0020");
 
 }  // namespace sow

@@ -9,6 +9,10 @@
 
 namespace sow {
 
+namespace db {
+struct Quest_CannotTriggerReason;
+}  // namespace db
+
 class DynamicObjectGroup;
 class Quest;
 
@@ -76,15 +80,7 @@ public:
         uint64 m_Unk0008;                        // +0x8  kind not proven: used as an integer, Steam 0x4b0237, GOG 0x58846b
     };
     Unk01B0View* m_pUnk01B0;                     // +0x1B0  memory is reached through it, Steam 0x4b0233, GOG 0x588467
-    struct Unk01B8View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0xca4189, GOG 0xc76d29
-    };
-    Unk01B8View* m_pUnk01B8;                     // +0x1B8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Quest_CannotTriggerReason* m_pUnk01B8;   // +0x1B8  it leads to a Quest.CannotTriggerReason record: a getter of its settings is handed it, Steam 0xca40a0, GOG 0xc76c40; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk01C0;                            // +0x1C0  kind not proven: compared with zero, Steam 0x4afcf3, GOG 0x587f27
     void* m_pUnk01C8;                            // +0x1C8  an address is stored in it, Steam 0x4ee3ab, GOG 0x18e723
     void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x4ee3c9, GOG 0x18e741
@@ -161,10 +157,5 @@ static_assert(offsetof(QuestTrigger::Unk0190View, m_pUnk01B8) == 0x1B8, "QuestTr
 static_assert(offsetof(QuestTrigger::Unk01A8View, m_pUnk96090) == 0x96090, "QuestTrigger::Unk01A8View::m_pUnk96090");
 static_assert(offsetof(QuestTrigger::Unk01B0View, m_Unk0000) == 0x0, "QuestTrigger::Unk01B0View::m_Unk0000");
 static_assert(offsetof(QuestTrigger::Unk01B0View, m_Unk0008) == 0x8, "QuestTrigger::Unk01B0View::m_Unk0008");
-static_assert(offsetof(QuestTrigger::Unk01B8View, m_nUnk0000) == 0x0, "QuestTrigger::Unk01B8View::m_nUnk0000");
-static_assert(offsetof(QuestTrigger::Unk01B8View, m_nUnk0001) == 0x1, "QuestTrigger::Unk01B8View::m_nUnk0001");
-static_assert(offsetof(QuestTrigger::Unk01B8View, m_pUnk0008) == 0x8, "QuestTrigger::Unk01B8View::m_pUnk0008");
-static_assert(offsetof(QuestTrigger::Unk01B8View, m_pUnk0010) == 0x10, "QuestTrigger::Unk01B8View::m_pUnk0010");
-static_assert(offsetof(QuestTrigger::Unk01B8View, m_pUnk0018) == 0x18, "QuestTrigger::Unk01B8View::m_pUnk0018");
 
 }  // namespace sow

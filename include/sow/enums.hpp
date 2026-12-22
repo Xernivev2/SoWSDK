@@ -2582,7 +2582,7 @@ enum class EHUDEnabledState : int32 {
     Gameplay = 0,
     Fade = 1,
     LoadingScreen = 2,
-    MessageBox = 3,
+    MessageBox_ = 3,
     HierarchyTransition = 4,
 };
 

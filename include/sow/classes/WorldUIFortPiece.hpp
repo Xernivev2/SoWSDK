@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Faction_Definition;
+}  // namespace db
+
 // WorldUIFortPiece
 //   size 0x210 (528 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
@@ -97,7 +101,7 @@ public:
     uint8 m_Unk01CC;                             // +0x1CC  kind not proven: compared with zero, Steam 0x1a23f12, GOG 0x1a45abe
     uint8 _pad_01CD[0x3];
     struct Unk01D0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Faction_Definition* m_pUnk0000;      // +0x0  it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x1e5088, GOG 0x17f3c0; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 m_nUnk0008;                        // +0x8  used as an unsigned number, Steam 0x1e5019, GOG 0x17f351
         uint8 m_Unk0009;                         // +0x9  kind not proven: compared, Steam 0x1e4fd4, GOG 0x17f30c
     };

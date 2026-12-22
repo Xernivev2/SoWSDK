@@ -9,6 +9,10 @@
 
 namespace sow {
 
+namespace db {
+struct Fire_FireProp;
+}  // namespace db
+
 class BaseClass;
 class VegetationPlacementOverridable;
 
@@ -65,14 +69,7 @@ public:
         return reinterpret_cast<void (*)(FireProp*, void*)>(at)(this, pRenderIDSetup);
     }
 
-    struct Unk0130View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Fire_FireProp* m_pUnk0130;               // +0x130  it leads to a Fire.FireProp record: a getter of its settings is handed it, Steam 0x52a63c, GOG 0x5c0c94; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x130 r:i64: Lua FireProp:ActivateFakeFire
     void* m_pTable0138;                          // +0x138  derived  the table of an object built in place here
     //     The methods of FireProp store 0x1dca868 (unnamed, 2 slots) here.
@@ -249,10 +246,6 @@ static_assert(offsetof(FireProp, m_Unk023C) == 0x23C, "FireProp::m_Unk023C");
 static_assert(offsetof(FireProp, m_Unk023D) == 0x23D, "FireProp::m_Unk023D");
 static_assert(offsetof(FireProp, m_Unk023E) == 0x23E, "FireProp::m_Unk023E");
 static_assert(offsetof(FireProp, m_Unk023F) == 0x23F, "FireProp::m_Unk023F");
-static_assert(offsetof(FireProp::Unk0130View, m_nUnk0000) == 0x0, "FireProp::Unk0130View::m_nUnk0000");
-static_assert(offsetof(FireProp::Unk0130View, m_pUnk0008) == 0x8, "FireProp::Unk0130View::m_pUnk0008");
-static_assert(offsetof(FireProp::Unk0130View, m_pUnk0010) == 0x10, "FireProp::Unk0130View::m_pUnk0010");
-static_assert(offsetof(FireProp::Unk0130View, m_pUnk0018) == 0x18, "FireProp::Unk0130View::m_pUnk0018");
 static_assert(offsetof(FireProp::Unk0140View, m_pUnk0008) == 0x8, "FireProp::Unk0140View::m_pUnk0008");
 static_assert(offsetof(FireProp::Unk0168View, m_pUnk0000) == 0x0, "FireProp::Unk0168View::m_pUnk0000");
 static_assert(offsetof(FireProp::Unk0168View, m_nUnk0008) == 0x8, "FireProp::Unk0168View::m_nUnk0008");

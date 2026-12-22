@@ -21,9 +21,14 @@
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Model;
+struct WorldPuzzle_Perspective;
+struct WorldPuzzle_Rumble;
+}  // namespace db
 
 class BaseClass;
 
@@ -76,14 +81,7 @@ public:
     // +0x138 w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared with zero, Steam 0x1d70d0d, GOG 0x1d8a88d
     // +0x140 r:i64/w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
-    struct RumbleView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x178c98
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    RumbleView* m_pRumble;                       // +0x148  the setting WorldPuzzle.Perspective.Rumble fills it, a record of type WorldPuzzle.Rumble, Steam 0x1d86840, GOG 0x1d9fbe4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::WorldPuzzle_Rumble* m_pRumble;           // +0x148  the setting WorldPuzzle.Perspective.Rumble fills it, a record of type WorldPuzzle.Rumble, Steam 0x1d86840, GOG 0x1d9fbe4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x1d861d4, GOG 0x1d9f578
     uint8 _pad_0154[0x4];
     void* m_pUnk0158;                            // +0x158  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
@@ -112,7 +110,7 @@ public:
     uint16 m_Unk01B0;                            // +0x1B0  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_01B2[0x6];
     BaseClass* m_pUnk01B8;                       // +0x1B8  memory is reached through it, Steam 0x18d908, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pModelConfig; // +0x1C0  the setting WorldPuzzle.Perspective.ModelConfig fills it, a record of type Model, Steam 0x110b75, GOG 0x2f06c1; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pModelConfig;                   // +0x1C0  the setting WorldPuzzle.Perspective.ModelConfig fills it, a record of type Model, Steam 0x110b75, GOG 0x2f06c1; it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01C8[0x4];
     uint8 m_Unk01CC;                             // +0x1CC  only moved: read, Steam 0x104588, GOG 0x2f0738
     uint8 _pad_01CD[0x3];
@@ -166,15 +164,7 @@ public:
     float m_fUnk03C4;                            // +0x3C4  a float instruction uses it, Steam 0x3703f7, GOG 0x12e9c7
     float m_fUnk03C8;                            // +0x3C8  a float instruction uses it, Steam 0x3703ef, GOG 0x12e9bf
     uint8 _pad_03CC[0x4];
-    struct Unk03D0View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x178c98
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    Unk03D0View* m_pUnk03D0;                     // +0x3D0  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::WorldPuzzle_Perspective* m_pUnk03D0;     // +0x3D0  it leads to a WorldPuzzle.Perspective record: a getter of its settings is handed it, Steam 0x1d6ff40, GOG 0x1d89ac0; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x3D0 r:i64: Lua WorldPerspectivePuzzle:StartPuzzle
     uint32 m_nUnk03D8;                           // +0x3D8  used as an integer, Steam 0x1d6f8ca, GOG 0x1d8944a
     // +0x3D8 r:i32: Lua WorldPerspectivePuzzle:StartPuzzle
@@ -279,14 +269,5 @@ static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk0400) == 0x400, "WorldPersp
 static_assert(offsetof(WorldPerspectivePuzzle, m_bUnk0404) == 0x404, "WorldPerspectivePuzzle::m_bUnk0404");
 static_assert(offsetof(WorldPerspectivePuzzle, m_bIsSolved) == 0x405, "WorldPerspectivePuzzle::m_bIsSolved");
 static_assert(offsetof(WorldPerspectivePuzzle::Unk0128View, m_pUnk0008) == 0x8, "WorldPerspectivePuzzle::Unk0128View::m_pUnk0008");
-static_assert(offsetof(WorldPerspectivePuzzle::RumbleView, m_nUnk0000) == 0x0, "WorldPerspectivePuzzle::RumbleView::m_nUnk0000");
-static_assert(offsetof(WorldPerspectivePuzzle::RumbleView, m_pUnk0008) == 0x8, "WorldPerspectivePuzzle::RumbleView::m_pUnk0008");
-static_assert(offsetof(WorldPerspectivePuzzle::RumbleView, m_pUnk0010) == 0x10, "WorldPerspectivePuzzle::RumbleView::m_pUnk0010");
-static_assert(offsetof(WorldPerspectivePuzzle::RumbleView, m_pUnk0018) == 0x18, "WorldPerspectivePuzzle::RumbleView::m_pUnk0018");
-static_assert(offsetof(WorldPerspectivePuzzle::Unk03D0View, m_nUnk0000) == 0x0, "WorldPerspectivePuzzle::Unk03D0View::m_nUnk0000");
-static_assert(offsetof(WorldPerspectivePuzzle::Unk03D0View, m_pUnk0008) == 0x8, "WorldPerspectivePuzzle::Unk03D0View::m_pUnk0008");
-static_assert(offsetof(WorldPerspectivePuzzle::Unk03D0View, m_pUnk0010) == 0x10, "WorldPerspectivePuzzle::Unk03D0View::m_pUnk0010");
-static_assert(offsetof(WorldPerspectivePuzzle::Unk03D0View, m_pUnk0018) == 0x18, "WorldPerspectivePuzzle::Unk03D0View::m_pUnk0018");
-static_assert(offsetof(WorldPerspectivePuzzle::Unk03D0View, m_Unk0020) == 0x20, "WorldPerspectivePuzzle::Unk03D0View::m_Unk0020");
 
 }  // namespace sow

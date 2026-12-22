@@ -7,6 +7,11 @@
 
 namespace sow {
 
+namespace db {
+struct Interface_NavMarkerType;
+struct Inventory_Item;
+}  // namespace db
+
 // InventoryItemUISpawner
 //   size 0x1A8 (424 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -65,15 +70,8 @@ public:
     uint8 _pad_0165[0x3];
     uint64 m_Unk0168;                            // +0x168  kind not proven: compared, Steam 0x1a4278d, GOG 0x1a641a5
     void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x1a427ed, GOG 0x1a64205
-    struct ItemView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    ItemView* m_pItem;                           // +0x178  derived
-    //     Property Item: its class's reader 0x1a43518 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Item"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    db::Inventory_Item* m_pItem;                 // +0x178  derived
+    //     Property Item: its class's reader 0x1a43518 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Item"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x2f5660, GOG 0x199048.
     uint64 m_nAreaOverride;                      // +0x180  derived
     //     Property AreaOverride: its class's reader 0x1a43518 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AreaOverride"), default).
     struct Unk0188View : ObjectView {
@@ -89,7 +87,7 @@ public:
         uint32 m_Unk008C;                        // +0x8C  only moved: written, Steam 0x380081, GOG 0x271501
         uint8 m_Unk0090;                         // +0x90  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
         uint8 _pad_0091[0x7];
-        void* m_pUnk0098;                        // +0x98  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_NavMarkerType* m_pUnk0098; // +0x98  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x6d98c4, GOG 0x6d7980; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         void* m_pUnk00A0;                        // +0xA0  an address is stored in it, Steam 0x60d043, GOG 0x28305f
         void* m_pUnk00A8;                        // +0xA8  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
         void* m_pUnk00B0;                        // +0xB0  memory is reached through it, Steam 0x108198, GOG 0x283075
@@ -217,10 +215,6 @@ static_assert(offsetof(InventoryItemUISpawner::Unk0128View, m_pUnk0020) == 0x20,
 static_assert(offsetof(InventoryItemUISpawner::Unk0128View, m_pUnk0028) == 0x28, "InventoryItemUISpawner::Unk0128View::m_pUnk0028");
 static_assert(offsetof(InventoryItemUISpawner::Unk0150View, m_nUnk0000) == 0x0, "InventoryItemUISpawner::Unk0150View::m_nUnk0000");
 static_assert(offsetof(InventoryItemUISpawner::Unk0150View, m_Unk0004) == 0x4, "InventoryItemUISpawner::Unk0150View::m_Unk0004");
-static_assert(offsetof(InventoryItemUISpawner::ItemView, m_nUnk0000) == 0x0, "InventoryItemUISpawner::ItemView::m_nUnk0000");
-static_assert(offsetof(InventoryItemUISpawner::ItemView, m_pUnk0008) == 0x8, "InventoryItemUISpawner::ItemView::m_pUnk0008");
-static_assert(offsetof(InventoryItemUISpawner::ItemView, m_pUnk0010) == 0x10, "InventoryItemUISpawner::ItemView::m_pUnk0010");
-static_assert(offsetof(InventoryItemUISpawner::ItemView, m_pUnk0018) == 0x18, "InventoryItemUISpawner::ItemView::m_pUnk0018");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk0000) == 0x0, "InventoryItemUISpawner::Unk0188View::m_pUnk0000");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk0060) == 0x60, "InventoryItemUISpawner::Unk0188View::m_pUnk0060");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk0068) == 0x68, "InventoryItemUISpawner::Unk0188View::m_pUnk0068");

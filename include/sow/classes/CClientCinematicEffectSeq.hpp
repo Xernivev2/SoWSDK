@@ -10,9 +10,12 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/ResurrectionTowerPlayerFXSequenceView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Client_ClientFXSequence;
+}  // namespace db
 
 class BaseClass;
 
@@ -58,7 +61,7 @@ public:
     void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
     void* m_pUnk0200;                            // +0x200  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk0208;                            // +0x208  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    ResurrectionTowerPlayerFXSequenceView* m_pUnk0210; // +0x210  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Client_ClientFXSequence* m_pUnk0210;     // +0x210  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0218;                            // +0x218  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0220;                            // +0x220  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0228;                            // +0x228  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a

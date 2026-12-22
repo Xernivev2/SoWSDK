@@ -11,6 +11,25 @@
 
 namespace sow {
 
+namespace db {
+struct AI_Alertness_Level;
+struct AI_Alertness_Profile;
+struct AI_DispatchConfig;
+struct AI_LeadPlayer;
+struct AI_Morale_Profile;
+struct AI_Perception_PerceptionWeatherMod;
+struct AI_Talk;
+struct AI_TargetSelectSets;
+struct AI_Template;
+struct AudioHook_Key;
+struct Character_Alignments;
+struct Combat_TargetInfighting;
+struct Inventory_Item;
+struct PathSystem_ConnectionGeneration;
+struct PathSystem_DynamicOffMeshLinkType;
+struct PathSystem_MoveStates;
+}  // namespace db
+
 class AINodeAbstract;
 class AINodeAnimate;
 class AINodeBattle;
@@ -1410,7 +1429,7 @@ public:
         uint32 m_Unk0438;                        // +0x438  kind not proven: compared, Steam 0x49f497, GOG 0x4d9803
         uint8 m_Unk043C;                         // +0x43C  kind not proven: set to 1, Steam 0x1a8ac3c, GOG 0x1aac398
         uint8 _pad_043D[0x3];
-        void* m_pTargetSelectSet;                // +0x440  the setting AI.CharacterTypes.TargetSelectSet fills it, a record of type AI.TargetSelectSets, Steam 0x45b0c6, GOG 0x41b8c6; an address is stored in it, Steam 0x45b0c6, GOG 0x41b8c6
+        db::AI_TargetSelectSets* m_pTargetSelectSet; // +0x440  the setting AI.CharacterTypes.TargetSelectSet fills it, a record of type AI.TargetSelectSets, Steam 0x45b0c6, GOG 0x41b8c6; an address is stored in it, Steam 0x45b0c6, GOG 0x41b8c6
         uint8 _pad_0448[0x30];
         void* m_pUnk0478;                        // +0x478  an address is stored in it, Steam 0x4497c7, GOG 0x333833
         void* m_pUnk0480;                        // +0x480  memory is reached through it, Steam 0x4497d1, GOG 0x33383d
@@ -1499,8 +1518,8 @@ public:
         uint8 _pad_0790[0x14];
         uint8 m_bUnk07A4;                        // +0x7A4  set to 1, Steam 0x4976e4, GOG 0x2d58f0
         uint8 _pad_07A5[0x3];
-        void* m_pDisptachConfig;                 // +0x7A8  derived
-        //     Lua NPC:SetDisptachConfig: it stores its argument here and nothing else through the member.
+        db::AI_DispatchConfig* m_pDisptachConfig; // +0x7A8  derived
+        //     Lua NPC:SetDisptachConfig: it stores its argument here and nothing else through the member. It leads to a AI.DispatchConfig record: the setting AI.CharacterTypes.DispatchConfig is stored in it, Steam 0x3f5426, GOG 0x5168fa.
         void* m_pUnk07B0;                        // +0x7B0  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
         void* m_pUnk07B8;                        // +0x7B8  memory is reached through it, Steam 0x1913c1, GOG 0x1fda41
         void* m_pUnk07C0;                        // +0x7C0  memory is reached through it, Steam 0x1913cc, GOG 0x1fda4c
@@ -1590,7 +1609,7 @@ public:
         void* m_pUnk0A48;                        // +0xA48  memory is reached through it, Steam 0x4c90a4, GOG 0x162f14
         uint8 _pad_0A50[0x8];
         void* m_pUnk0A58;                        // +0xA58  memory is reached through it, Steam 0x222ba4, GOG 0x25c224
-        void* m_pUnk0A60;                        // +0xA60  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Combat_TargetInfighting* m_pUnk0A60; // +0xA60  it leads to a Combat.TargetInfighting record: a getter of its settings is handed it, Steam 0x1a8c210, GOG 0x1aad96c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_bUnk0A68;                        // +0xA68  set to 1, Steam 0x440dc0, GOG 0x189eb4
         uint8 _pad_0A69[0x7];
         void* m_pUnk0A70;                        // +0xA70  an address is stored in it, Steam 0x4c908f, GOG 0x162eff
@@ -1832,7 +1851,7 @@ public:
         uint8 _pad_0090[0x4];
         uint8 m_Unk0094;                         // +0x94  kind not proven: compared with zero, Steam 0x74bdab, GOG 0x749743
         uint8 _pad_0095[0x3];
-        void* m_pUnk0098;                        // +0x98  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::AI_Perception_PerceptionWeatherMod* m_pUnk0098; // +0x98  it leads to a AI.Perception.PerceptionWeatherMod (PerceptionWeatherModifier) record: a getter of its settings is handed it, Steam 0x49a334, GOG 0x2d7c24; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         // +0xA0: 8 bytes moved at once, one field or several: read, Steam 0x3f893d, GOG 0x2d961d
         uint8 _pad_00A0[0x8];
         void* m_pPerceptionOverride;             // +0xA8  derived
@@ -1913,7 +1932,7 @@ public:
         uint8 _pad_002C[0x4];
         uint32 m_Unk0030;                        // +0x30  only moved: written, Steam 0x11cab1, GOG 0x3312f9
         float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x672a91, GOG 0x681269; the setting PathSystem.ConnectionGeneration.MaximumUsageTime fills it, Steam 0x672a91, GOG 0x681269
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::PathSystem_ConnectionGeneration* m_pUnk0038; // +0x38  it leads to a PathSystem.ConnectionGeneration record: a getter of its settings is handed it, Steam 0x6733a4, GOG 0x6812c0; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x672a19, GOG 0x6811f1
         float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x672a14, GOG 0x6811ec
         float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x672a23, GOG 0x6811fb
@@ -1922,7 +1941,7 @@ public:
         uint32 m_Unk005C;                        // +0x5C  only moved: written, Steam 0x672ab9, GOG 0x681291
         uint32 m_Unk0060;                        // +0x60  only moved: written, Steam 0x672ac2, GOG 0x68129a
         uint8 _pad_0064[0x4];
-        void* m_pUnk0068;                        // +0x68  an address is stored in it, Steam 0x6726f4, GOG 0x680fc8; the setting PathSystem.ConnectionGeneration.ExpectedMoveState fills it, a record of type PathSystem.MoveStates, Steam 0x6726f4, GOG 0x680fc8
+        db::PathSystem_MoveStates* m_pUnk0068;   // +0x68  an address is stored in it, Steam 0x6726f4, GOG 0x680fc8; the setting PathSystem.ConnectionGeneration.ExpectedMoveState fills it, a record of type PathSystem.MoveStates, Steam 0x6726f4, GOG 0x680fc8
         uint8 _pad_0070[0x4];
         uint8 m_bUnk0074;                        // +0x74  set to 1, Steam 0x6727f0, GOG 0x6810c4
         uint8 _pad_0075[0x3];
@@ -1943,7 +1962,7 @@ public:
         uint8 _pad_00B4[0x4];
         uint32 m_Unk00B8;                        // +0xB8  only moved: written, Steam 0x11cab1, GOG 0x3312f9
         float m_fUnk00BC;                        // +0xBC  a float instruction uses it, Steam 0x672a91, GOG 0x681269; the setting PathSystem.ConnectionGeneration.MaximumUsageTime fills it, Steam 0x672a91, GOG 0x681269
-        void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::PathSystem_ConnectionGeneration* m_pUnk00C0; // +0xC0  it leads to a PathSystem.ConnectionGeneration record: a getter of its settings is handed it, Steam 0x6733a4, GOG 0x6812c0; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         float m_fUnk00C8;                        // +0xC8  a float instruction uses it, Steam 0x672a19, GOG 0x6811f1
         float m_fUnk00CC;                        // +0xCC  a float instruction uses it, Steam 0x672a14, GOG 0x6811ec
         float m_fUnk00D0;                        // +0xD0  a float instruction uses it, Steam 0x672a23, GOG 0x6811fb
@@ -1952,7 +1971,7 @@ public:
         uint32 m_Unk00E4;                        // +0xE4  only moved: written, Steam 0x672ab9, GOG 0x681291
         uint32 m_Unk00E8;                        // +0xE8  only moved: written, Steam 0x672ac2, GOG 0x68129a
         uint8 _pad_00EC[0x4];
-        void* m_pUnk00F0;                        // +0xF0  an address is stored in it, Steam 0x1af7aef, GOG 0x1b170b3; the setting PathSystem.ConnectionGeneration.ExpectedMoveState fills it, a record of type PathSystem.MoveStates, Steam 0x1af7aef, GOG 0x1b170b3
+        db::PathSystem_MoveStates* m_pUnk00F0;   // +0xF0  an address is stored in it, Steam 0x1af7aef, GOG 0x1b170b3; the setting PathSystem.ConnectionGeneration.ExpectedMoveState fills it, a record of type PathSystem.MoveStates, Steam 0x1af7aef, GOG 0x1b170b3
         uint8 _pad_00F8[0x4];
         float m_fUnk00FC;                        // +0xFC  a float instruction uses it, Steam 0x1af7bf1, GOG 0x1b171b5
         float m_fUnk0100;                        // +0x100  a float instruction uses it, Steam 0x1af7bf6, GOG 0x1b171ba
@@ -1967,7 +1986,7 @@ public:
         uint8 _pad_012C[0x4];
         uint32 m_Unk0130;                        // +0x130  only moved: written, Steam 0x11cab1, GOG 0x3312f9
         float m_fUnk0134;                        // +0x134  a float instruction uses it, Steam 0x672a91, GOG 0x681269; the setting PathSystem.ConnectionGeneration.MaximumUsageTime fills it, Steam 0x672a91, GOG 0x681269
-        void* m_pUnk0138;                        // +0x138  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::PathSystem_ConnectionGeneration* m_pUnk0138; // +0x138  it leads to a PathSystem.ConnectionGeneration record: a getter of its settings is handed it, Steam 0x6733a4, GOG 0x6812c0; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         float m_fUnk0140;                        // +0x140  a float instruction uses it, Steam 0x672a19, GOG 0x6811f1
         float m_fUnk0144;                        // +0x144  a float instruction uses it, Steam 0x672a14, GOG 0x6811ec
         float m_fUnk0148;                        // +0x148  a float instruction uses it, Steam 0x672a23, GOG 0x6811fb
@@ -2008,11 +2027,11 @@ public:
         uint8 m_Unk0250;                         // +0x250  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 m_bUnk0251;                        // +0x251  set to 1, Steam 0x675fa5, GOG 0x683ef5
         uint8 _pad_0252[0x6];
-        void* m_pUnk0258;                        // +0x258  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::PathSystem_DynamicOffMeshLinkType* m_pUnk0258; // +0x258  it leads to a PathSystem.DynamicOffMeshLinkType record: a getter of its settings is handed it, Steam 0x673ec4, GOG 0x681de0; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk0260;                        // +0x260  memory is reached through it, Steam 0x25180e, GOG 0x10d756
         EDOMLReachCondition m_eReachCondition;   // +0x268  the setting PathSystem.DynamicOffMeshLinkType.ReachCondition fills it, a value of EDOMLReachCondition, Steam 0x6745c6, GOG 0x6824e2; kind not proven: compared with zero, Steam 0x111c557, GOG 0x1154267
         uint8 _pad_026C[0x4];
-        void* m_pDesiredMoveState;               // +0x270  the setting PathSystem.DynamicOffMeshLinkType.DesiredMoveState fills it, a record of type PathSystem.MoveStates, Steam 0x6745d8, GOG 0x6824f4; an address is stored in it, Steam 0x6745d8, GOG 0x6824f4
+        db::PathSystem_MoveStates* m_pDesiredMoveState; // +0x270  the setting PathSystem.DynamicOffMeshLinkType.DesiredMoveState fills it, a record of type PathSystem.MoveStates, Steam 0x6745d8, GOG 0x6824f4; an address is stored in it, Steam 0x6745d8, GOG 0x6824f4
         uint32 m_Unk0278;                        // +0x278  only moved: written, Steam 0x673fe0, GOG 0x681efc
         uint32 m_Unk027C;                        // +0x27C  only moved: written, Steam 0x673fec, GOG 0x681f08
         uint32 m_Unk0280;                        // +0x280  only moved: written, Steam 0x673ff8, GOG 0x681f14
@@ -2142,7 +2161,7 @@ public:
     //     NPC's constructor stores in it a new 0x38-byte object (built by Steam 0x49c4d0, Gog 0x504ca4); what is stored there after that is not read.
     struct Unk2D08View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0xffc60, GOG 0x136f5b
-        void* m_pMoraleProfile;                  // +0x8  the setting AI.CharacterTypes.MoraleProfile fills it, a record of type AI.Morale.Profile, Steam 0x49df1b, GOG 0x4dac27; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::AI_Morale_Profile* m_pMoraleProfile; // +0x8  the setting AI.CharacterTypes.MoraleProfile fills it, a record of type AI.Morale.Profile, Steam 0x49df1b, GOG 0x4dac27; it leads to a AI.Morale.Profile (MoraleProfile) record: a getter of its settings is handed it, Steam 0xfffe0, GOG 0x4c9d90; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x49df63, GOG 0x4dac6f
         uint8 _pad_0010[0x8];
         float m_fUnk0018;                        // +0x18  a float instruction uses it, Steam 0x2ae2c0, GOG 0x136ea4
@@ -2193,7 +2212,7 @@ public:
     //     NPC's constructor stores in it a new 0x38-byte object (built by Steam 0x49c3c4, Gog 0x504b98); what is stored there after that is not read. Lua NPC:ClearFollow, NPC:DespawnAwayFromPlayer, NPC:DespawnAwayFromPlayerWhileBranded, NPC:DespawnOffscreen (+5 more) reach it (ptr/r:i64).
     struct Unk2D18View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x10f918, GOG 0x13b5df
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::AI_Alertness_Profile* m_pUnk0008;    // +0x8  it leads to a AI.Alertness.Profile (AlertnessProfile) record: a getter of its settings is handed it, Steam 0x6a175c, GOG 0x69e828; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_Unk0010;                         // +0x10  kind not proven: compared with zero, Steam 0x11cd42, GOG 0x33122e
         uint8 _pad_0011[0x17];
         void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x11cdbf, GOG 0x1f9f82
@@ -2244,7 +2263,7 @@ public:
         uint8 _pad_05E4[0xE4];
         float m_fUnk06C8;                        // +0x6C8  a float instruction uses it, Steam 0x6e0a1a, GOG 0x6d80ea
         uint8 _pad_06CC[0x4];
-        void* m_pUnk06D0;                        // +0x6D0  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+        db::AI_Alertness_Level* m_pUnk06D0;      // +0x6D0  it leads to a AI.Alertness.Level (AlertnessLevel) record: a getter of its settings is handed it, Steam 0x498f80, GOG 0x2d686c; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
         // +0x6D8: 8 bytes moved at once, one field or several: written, Steam 0x6e0995, GOG 0x6d8065
         uint8 _pad_06D8[0x8];
         uint64 m_Unk06E0;                        // +0x6E0  kind not proven: compared with zero, Steam 0x498edf, GOG 0x2d67cb
@@ -2270,7 +2289,7 @@ public:
     //     NPC's constructor stores in it a new 0x738-byte object (built by Steam 0x49c2c4, Gog 0x504a98); what is stored there after that is not read. Lua NPC:ActivateBrand, NPC:DeactivateBrand, NPC:GetAlertness, NPC:SetAlertnessProfile (+1 more) reach it (ptr/r:i64).
     struct Unk2D20View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x18d81c, GOG 0x1f9eb0
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::AI_Talk* m_pUnk0008;                 // +0x8  it leads to a AI.Talk record: a getter of its settings is handed it, Steam 0x1ad9df0, GOG 0x1af93a8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4d6a89, GOG 0x4fcb89
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x4d6aad, GOG 0x4fcbad
         uint8 _pad_0020[0x8];
@@ -2296,7 +2315,7 @@ public:
         uint8 m_Unk0098;                         // +0x98  kind not proven: compared, Steam 0x1adab51, GOG 0x1afa109
         uint8 _pad_0099[0x7];
         double m_dUnk00A0;                       // +0xA0  a double instruction uses it, Steam 0x1ada8cc, GOG 0x1af9e84
-        void* m_pBeckonAudioPrompt;              // +0xA8  the setting AI.Talk.BeckonAudioPrompt fills it, a record of type AudioHook.Key, Steam 0x1ada43a, GOG 0x1af99f2; an address is stored in it, Steam 0x1ada43a, GOG 0x1af99f2
+        db::AudioHook_Key* m_pBeckonAudioPrompt; // +0xA8  the setting AI.Talk.BeckonAudioPrompt fills it, a record of type AudioHook.Key, Steam 0x1ada43a, GOG 0x1af99f2; an address is stored in it, Steam 0x1ada43a, GOG 0x1af99f2
         uint32 m_nUnk00B0;                       // +0xB0  used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
         uint8 m_Unk00B4;                         // +0xB4  kind not proven: compared, Steam 0x1ad96d8, GOG 0x1af8c90
         uint8 m_Unk00B5;                         // +0xB5  kind not proven: compared with zero, Steam 0x10c85f2, GOG 0x115d09a
@@ -2357,7 +2376,7 @@ public:
     //     NPC's constructor stores in it a new 0x100-byte object (built by Steam 0x49c1d8, Gog 0x5049e4); what is stored there after that is not read. Lua NPC:ClearThreat, NPC:SetCombatScriptedTarget reach it (r:i64).
     struct Unk2D30View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x11adf2, GOG 0x12e9b0
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::AI_LeadPlayer* m_pUnk0008;           // +0x8  it leads to a AI.LeadPlayer record: a getter of its settings is handed it, Steam 0xf40f00, GOG 0xf5cc60; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk0010;                        // +0x10  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
         void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
@@ -2497,14 +2516,7 @@ public:
     uint8 _pad_2DF8[0x58];
     uint64 m_Unk2E50;                            // +0x2E50  kind not proven: compared with zero, Steam 0x4a17c5, GOG 0x4d8191
     uint8 _pad_2E58[0x10];
-    struct Unk2E68View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk2E68View* m_pUnk2E68;                     // +0x2E68  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::AI_Template* m_pUnk2E68;                 // +0x2E68  it leads to a AI.Template record: a getter of its settings is handed it, Steam 0x3fa938, GOG 0x5714a4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 m_Unk2E70;                             // +0x2E70  kind not proven: compared with zero, Steam 0x4a1c54, GOG 0x4d85f4
     uint8 m_Unk2E71;                             // +0x2E71  kind not proven: compared with zero, Steam 0x2f9510, GOG 0x1335b8
     uint8 m_Unk2E72;                             // +0x2E72  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
@@ -2541,13 +2553,13 @@ public:
     void* m_pUnk2EB0;                            // +0x2EB0  an address is stored in it, Steam 0x2e2126, GOG 0x32d0ca
     uint64 m_Unk2EB8;                            // +0x2EB8  kind not proven: compared, Steam 0x2fb978, GOG 0x13cfe0
     void* m_pUnk2EC0;                            // +0x2EC0  an address is stored in it, Steam 0x18bf16, GOG 0x1f8436
-    void* m_pDespawnOffscreenAlignment;          // +0x2EC8  the setting AI.CharacterTypes.DespawnOffscreenAlignment fills it, a record of type Character.Alignments, Steam 0x1a8bbcb, GOG 0x1aad327; an address is stored in it, Steam 0x1a8bbcb, GOG 0x1aad327
+    db::Character_Alignments* m_pDespawnOffscreenAlignment; // +0x2EC8  the setting AI.CharacterTypes.DespawnOffscreenAlignment fills it, a record of type Character.Alignments, Steam 0x1a8bbcb, GOG 0x1aad327; an address is stored in it, Steam 0x1a8bbcb, GOG 0x1aad327
     // +0x2EC8 w:i64: Lua NPC:DespawnOffscreen
     // +0x2EE0 w:i64: Lua NPC:DeactivateBrand
     uint8 _pad_2ED0[0x18];
-    void* m_pBrandedAlignment;                   // +0x2EE8  the setting AI.CharacterTypes.BrandedAlignment fills it, a record of type Character.Alignments, Steam 0x1a8bd4c, GOG 0x1aad4a8; an address is stored in it, Steam 0x1a8bd4c, GOG 0x1aad4a8
+    db::Character_Alignments* m_pBrandedAlignment; // +0x2EE8  the setting AI.CharacterTypes.BrandedAlignment fills it, a record of type Character.Alignments, Steam 0x1a8bd4c, GOG 0x1aad4a8; an address is stored in it, Steam 0x1a8bd4c, GOG 0x1aad4a8
     // +0x2EE8 w:i64: Lua NPC:DeactivateBrand
-    void* m_pAlignment;                          // +0x2EF0  the setting AI.Template.Alignment fills it, a record of type Character.Alignments, Steam 0x76d73b, GOG 0x54e57b; an address is stored in it, Steam 0x76d73b, GOG 0x54e57b
+    db::Character_Alignments* m_pAlignment;      // +0x2EF0  the setting AI.Template.Alignment fills it, a record of type Character.Alignments, Steam 0x76d73b, GOG 0x54e57b; an address is stored in it, Steam 0x76d73b, GOG 0x54e57b
     uint8 _pad_2EF8[0x4];
     uint32 m_Unk2EFC;                            // +0x2EFC  only moved: written, Steam 0x1a8bbd9, GOG 0x1aad335
     // +0x2EFC w:i32: Lua NPC:DespawnOffscreen
@@ -2595,7 +2607,7 @@ public:
     uint32 m_nUnk3160;                           // +0x3160  used as an integer, Steam 0x1a8b3b2, GOG 0x1aacb0e
     uint8 _pad_3164[0x4];
     struct Unk3168View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Inventory_Item* m_pUnk0000;          // +0x0  it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x7da240, GOG 0x7d68c4; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 m_Unk0008;                         // +0x8  kind not proven: compared, Steam 0x2f6398, GOG 0x135a00
     };
     Unk3168View* m_pUnk3168;                     // +0x3168  memory is reached through it, Steam 0x2f637b, GOG 0x1359e3
@@ -3726,10 +3738,6 @@ static_assert(offsetof(NPC::Unk2D38View, m_pUnk0048) == 0x48, "NPC::Unk2D38View:
 static_assert(offsetof(NPC::Unk2D38View, m_Unk0050) == 0x50, "NPC::Unk2D38View::m_Unk0050");
 static_assert(offsetof(NPC::Unk2D38View, m_Unk0051) == 0x51, "NPC::Unk2D38View::m_Unk0051");
 static_assert(offsetof(NPC::Unk2D38View, m_Unk0052) == 0x52, "NPC::Unk2D38View::m_Unk0052");
-static_assert(offsetof(NPC::Unk2E68View, m_nUnk0000) == 0x0, "NPC::Unk2E68View::m_nUnk0000");
-static_assert(offsetof(NPC::Unk2E68View, m_pUnk0008) == 0x8, "NPC::Unk2E68View::m_pUnk0008");
-static_assert(offsetof(NPC::Unk2E68View, m_pUnk0010) == 0x10, "NPC::Unk2E68View::m_pUnk0010");
-static_assert(offsetof(NPC::Unk2E68View, m_pUnk0018) == 0x18, "NPC::Unk2E68View::m_pUnk0018");
 static_assert(offsetof(NPC::Unk2F30View, m_pUnk0010) == 0x10, "NPC::Unk2F30View::m_pUnk0010");
 static_assert(offsetof(NPC::Unk2F30View, m_pUnk0018) == 0x18, "NPC::Unk2F30View::m_pUnk0018");
 static_assert(offsetof(NPC::Unk2F30View, m_Unk0020) == 0x20, "NPC::Unk2F30View::m_Unk0020");

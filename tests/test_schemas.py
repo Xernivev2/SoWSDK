@@ -226,7 +226,8 @@ def test_a_settings_default():
                    m.setting("Odd", 3, fn + f("<i", 9), said), m.setting("Name", 5, "Angry", said),
                    m.setting("No", 1, "false"), m.setting("V", 8, f("<3f", 1, 2, 3)),
                    m.setting("C", 13, "0.5f", "CurveFloat;curve=Linear", ANY), m.setting("Path", 4, "Audio/Hit_1"),
-                   m.setting("Prose", 4, "Put a name here"), m.setting("Empty", 4, ""), m.setting("Half", 3, b"\1\2"))
+                   m.setting("Prose", 4, "Put a name here"), m.setting("Empty", 4, ""), m.setting("Null", 4, bytes(8)),
+                   m.setting("Blank", 13, "", "CurveFloat", ANY), m.setting("Half", 3, b"\1\2"))
     assert got == [{"name": "F", "type": "float", "default": 2.5}, {"name": "I", "type": "int", "default": -3},
                    {"name": "Written", "type": "int", "default": 0x7FF},
                    {"name": "Mood", "type": "int", "enum": "EMood", "default": "Angry"},
@@ -235,8 +236,9 @@ def test_a_settings_default():
                    {"name": "No", "type": "bool", "default": False},
                    {"name": "V", "type": "vector3", "default": [1.0, 2.0, 3.0]},
                    {"name": "C", "type": "float curve", "count": "any", "default": 0.5},
-                   {"name": "Path", "type": "string", "default": "Audio/Hit_1"}, {"name": "Prose", "type": "string"},
-                   {"name": "Empty", "type": "string"}, {"name": "Half", "type": "int"}]
+                   {"name": "Path", "type": "string", "default": "Audio/Hit_1"}, {"name": "Prose", "type": "string", "default": None},
+                   {"name": "Empty", "type": "string", "default": ""}, {"name": "Null", "type": "string"},
+                   {"name": "Blank", "type": "float curve", "count": "any"}, {"name": "Half", "type": "int"}]
 
 
 def test_a_groups_bounds_are_no_settings():
@@ -332,7 +334,7 @@ def _committed(build):
 
 def test_the_committed_builds_declare_one_database():
     a, b = _committed("steam-1.21"), _committed("gog-1.21")
-    assert compare(a, b) == {"types": 3137, "settings": 27701, "enums": 400, "values": 3793, "getters": [10605, 10605], "differ": []}
+    assert compare(a, b) == {"types": 3137, "settings": 27701, "enums": 400, "values": 3793, "getters": [10603, 10603], "differ": []}
     by = {(t["path"], t["name"]): t for t in a["types"]}
     named = {s["name"]: s for s in by["Interface.HUD.Widget", "HUDWidget"]["settings"]}
     assert {k: v for k, v in named["HUDStateConfig"].items() if k not in OWN} == {"name": "HUDStateConfig", "type": "record", "to": "Interface.HUD.StateConfig", "flags": 6}
@@ -367,14 +369,12 @@ def test_no_prose_is_committed():
 
 # -- the exes --------------------------------------------------------------------------------
 @pytest.mark.parametrize("build", ["steam-1.21", "gog-1.21"])
-def test_the_database_of_an_exe(build):
+def test_the_database_of_an_exe(begun, build):
     """The exe's initializers, run, give the committed data, all of it but the getters (test_getters.py)."""
-    from conftest import _exe
-    from sdkgen import startup
-    pe, doc = PEImage(_exe(build)), _committed(build)
+    (pe, started, _quiet), doc = begun(build), _committed(build)
     with open(os.path.join(ROOT, "data", build, "arguments.json"), encoding="utf-8") as f:
         function = int(json.load(f)["properties"]["machinery"]["hash"], 16)
-    got = json.loads(json.dumps(read(pe, startup.run(pe), function)))
+    got = json.loads(json.dumps(read(pe, started, function)))
     for t in doc["types"]:
         t["settings"] = [{k: v for k, v in s.items() if k not in GETTERS} for s in t["settings"]]
     assert got["types"] == doc["types"] and got["enums"] == doc["enums"]

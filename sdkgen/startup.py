@@ -29,12 +29,14 @@ import re
 import struct
 from typing import Dict, FrozenSet, List, NamedTuple, Optional, Tuple
 
+from . import imports
 from .emulate import EmuError, Program
 from .insns import Insn
 
 STEPS = 1 << 18                         # instructions a run may take: the longest that ends takes some 97,000
 EPOCH, EPOCHS = 0x80000000, 0x1000      # _Init_global_epoch's first value, and how far it may count
 PAGE = 0x1000
+LIMIT = 0x21000                         # where `After` keeps the stack's lowest address, for a function that asks
 
 # lea rdx, [last]; lea rcx, [first]; call _initterm
 _INITTERM = re.compile(rb"\x48\x8D\x15(....)\x48\x8D\x0D(....)\xE8(....)", re.S)
@@ -48,7 +50,6 @@ class StartupError(Exception):
 
 def initializers(pe) -> Tuple[int, List[int]]:
     """(where the table of the C++ static initializers begins, its functions in order)."""
-    from .imports import name_of
     tables = set()
     for s in pe.sections:
         if not s.executable or not s.raw_size:
@@ -58,7 +59,7 @@ def initializers(pe) -> Tuple[int, List[int]]:
             last, first, thunk = (at + end + struct.unpack("<i", d)[0] for end, d in zip((7, 14, 19), m.groups()))
             if pe.read(thunk, 2) == b"\xFF\x25":            # jmp [rip + slot]: an import's thunk
                 slot = thunk + 6 + struct.unpack("<i", pe.read(thunk + 2, 4))[0]
-                if name_of(pe, slot) == "_initterm" and first < last and not (last - first) % 8:
+                if imports.name_of(pe, slot) == "_initterm" and first < last and not (last - first) % 8:
                     tables.add((first, last))
     if len(tables) != 1:
         raise StartupError(f"{len(tables)} tables of static initializers")
@@ -105,6 +106,48 @@ class Memory:
     def u64(self, rva: int) -> Optional[int]:
         b = self.read(rva, 8)
         return None if b is None else struct.unpack("<Q", b)[0]
+
+
+class After(Program):
+    """A function run in the memory the static initializers left (`startup`)."""
+
+    def __init__(self, pe, memory: Memory, quiet: FrozenSet[int], insns: Dict[int, Insn]):
+        super().__init__(pe, None, insns, True, quiet)
+        self.memory = memory
+
+    def _bytes(self, addr: int, size: int) -> List[Optional[int]]:
+        got = super()._bytes(addr, size)
+        for i in range(size):
+            if addr + i not in self.mem:
+                left = self.memory.get(addr + i - self.base)
+                if left is not None:
+                    got[i] = left
+        return got
+
+    def _addr(self, insn, op) -> int:
+        """The stack's lowest page, which a function with a large frame asks the thread for: the stack here has none."""
+        if op.mem.segment and insn.reg_name(op.mem.segment) == "gs" and op.mem.disp == 0x10 and not op.mem.base \
+                and not op.mem.index:
+            self.give(LIMIT, 8, 0)
+            return LIMIT
+        return super()._addr(insn, op)
+
+    def text(self, addr: int) -> str:
+        out = b""
+        while (ch := self.load(addr + len(out), 1)):
+            out += bytes((ch,))
+        return out.decode("latin-1")
+
+    def _target(self, insn) -> Optional[int]:
+        """The names of types and modules are compared without their case, by an import."""
+        if imports.name_of(self.pe, imports.slot_of(insn, insn.address - self.base)) != "_stricmp":
+            return super()._target(insn)
+        a, b = (self.text(self.reg[r]).lower() for r in ("rcx", "rdx"))
+        self.reg["rax"] = 0 if a == b else 1 if a > b else 0xFFFFFFFF
+        return None
+
+    def put_bytes(self, addr: int, data: bytes) -> None:
+        self.mem.update((addr + i, ch) for i, ch in enumerate(data))
 
 
 class Started(NamedTuple):

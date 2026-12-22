@@ -20,9 +20,12 @@
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Model;
+}  // namespace db
 
 class BaseClass;
 
@@ -68,7 +71,7 @@ public:
     uint16 m_Unk0178;                            // +0x178  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_017A[0x6];
     BaseClass* m_pUnk0180;                       // +0x180  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk0188; // +0x188  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk0188;                       // +0x188  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0190[0x4];
     uint8 m_Unk0194;                             // +0x194  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_0195[0x3];
@@ -119,14 +122,7 @@ public:
         uint32 m_nUnk0008;                       // +0x8  used as an unsigned number, Steam 0x176316, GOG 0x1e286a
     };
     Unk0378View* m_pUnk0378;                     // +0x378  memory is reached through it, Steam 0x176305, GOG 0x1e2859
-    struct Unk0380View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x3235a7
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
-    };
-    Unk0380View* m_pUnk0380;                     // +0x380  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Model* m_pUnk0380;                       // +0x380  it leads to a Model record: a getter of its settings is handed it, Steam 0x1cb584, GOG 0x3235d0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint8 _pad_0388[0x10];
 };
 static_assert(sizeof(InventoryModelProjectile) == 0x398, "InventoryModelProjectile size");
@@ -187,9 +183,5 @@ static_assert(offsetof(InventoryModelProjectile, m_pUnk0378) == 0x378, "Inventor
 static_assert(offsetof(InventoryModelProjectile, m_pUnk0380) == 0x380, "InventoryModelProjectile::m_pUnk0380");
 static_assert(offsetof(InventoryModelProjectile::Unk0378View, m_pUnk0000) == 0x0, "InventoryModelProjectile::Unk0378View::m_pUnk0000");
 static_assert(offsetof(InventoryModelProjectile::Unk0378View, m_nUnk0008) == 0x8, "InventoryModelProjectile::Unk0378View::m_nUnk0008");
-static_assert(offsetof(InventoryModelProjectile::Unk0380View, m_nUnk0000) == 0x0, "InventoryModelProjectile::Unk0380View::m_nUnk0000");
-static_assert(offsetof(InventoryModelProjectile::Unk0380View, m_pUnk0008) == 0x8, "InventoryModelProjectile::Unk0380View::m_pUnk0008");
-static_assert(offsetof(InventoryModelProjectile::Unk0380View, m_pUnk0010) == 0x10, "InventoryModelProjectile::Unk0380View::m_pUnk0010");
-static_assert(offsetof(InventoryModelProjectile::Unk0380View, m_pUnk0018) == 0x18, "InventoryModelProjectile::Unk0380View::m_pUnk0018");
 
 }  // namespace sow

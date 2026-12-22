@@ -61,7 +61,7 @@ MUTANTS = [
     e("a carry is always added", "v = a + b + self.flags[\"c\"] if", "v = a + b + 1 if", ARITH),
     e("not negates", "self.put(insn, ops[0], ~self.get(insn, ops[0]) & mask)", "self.put(insn, ops[0], -self.get(insn, ops[0]) & mask)", ARITH),
     # the initializers
-    s("any import's table is the initializers'", "if name_of(pe, slot) == \"_initterm\" and first < last", "if first < last", TABLE),
+    s("any import's table is the initializers'", "if imports.name_of(pe, slot) == \"_initterm\" and first < last", "if first < last", TABLE),
     s("the table ends one early", "for i in range((last - first) // 8))", "for i in range((last - first) // 8 - 1))", TABLE),
     s("no table is no matter", "    if len(tables) != 1:", "    if len(tables) > 1:", TABLE),
     s("the last value stays", "        if known[i] and (value is None or values[i] != value) or value is None:", "        if value is None:", LEAVE),

@@ -10,6 +10,11 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_SeverAction;
+struct Record;
+}  // namespace db
+
 class CCharacter;
 
 // CharacterSeverModel
@@ -137,22 +142,8 @@ public:
     void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     uint8 _pad_01E0[0x18];
-    struct Unk01F8View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x3235a7
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
-    };
-    Unk01F8View* m_pUnk01F8;                     // +0x1F8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
-    struct Unk0200View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x27877f, GOG 0x2b5697
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0200View* m_pUnk0200;                     // +0x200  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Record* m_pUnk01F8;                      // +0x1F8  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Combat_SeverAction* m_pUnk0200;          // +0x200  it leads to a Combat.SeverAction record: a getter of its settings is handed it, Steam 0x57949c, GOG 0x5a1dc4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0208[0x4];
     uint8 m_Unk020C;                             // +0x20C  kind not proven: compared, Steam 0x579009, GOG 0x5a19ed
     uint8 m_Unk020D;                             // +0x20D  kind not proven: compared, Steam 0x578ffd, GOG 0x5a19e1
@@ -243,13 +234,5 @@ static_assert(offsetof(CharacterSeverModel::Unk0140View, m_pUnk0048) == 0x48, "C
 static_assert(offsetof(CharacterSeverModel::Unk0140View, m_pUnk0050) == 0x50, "CharacterSeverModel::Unk0140View::m_pUnk0050");
 static_assert(offsetof(CharacterSeverModel::Unk0140View, m_pUnk0058) == 0x58, "CharacterSeverModel::Unk0140View::m_pUnk0058");
 static_assert(offsetof(CharacterSeverModel::Unk0140View, m_pUnk0060) == 0x60, "CharacterSeverModel::Unk0140View::m_pUnk0060");
-static_assert(offsetof(CharacterSeverModel::Unk01F8View, m_nUnk0000) == 0x0, "CharacterSeverModel::Unk01F8View::m_nUnk0000");
-static_assert(offsetof(CharacterSeverModel::Unk01F8View, m_pUnk0008) == 0x8, "CharacterSeverModel::Unk01F8View::m_pUnk0008");
-static_assert(offsetof(CharacterSeverModel::Unk01F8View, m_pUnk0010) == 0x10, "CharacterSeverModel::Unk01F8View::m_pUnk0010");
-static_assert(offsetof(CharacterSeverModel::Unk01F8View, m_pUnk0018) == 0x18, "CharacterSeverModel::Unk01F8View::m_pUnk0018");
-static_assert(offsetof(CharacterSeverModel::Unk0200View, m_nUnk0000) == 0x0, "CharacterSeverModel::Unk0200View::m_nUnk0000");
-static_assert(offsetof(CharacterSeverModel::Unk0200View, m_pUnk0008) == 0x8, "CharacterSeverModel::Unk0200View::m_pUnk0008");
-static_assert(offsetof(CharacterSeverModel::Unk0200View, m_pUnk0010) == 0x10, "CharacterSeverModel::Unk0200View::m_pUnk0010");
-static_assert(offsetof(CharacterSeverModel::Unk0200View, m_pUnk0018) == 0x18, "CharacterSeverModel::Unk0200View::m_pUnk0018");
 
 }  // namespace sow

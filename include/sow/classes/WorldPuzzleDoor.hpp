@@ -11,6 +11,10 @@
 
 namespace sow {
 
+namespace db {
+struct WorldPuzzle_Door;
+}  // namespace db
+
 class BaseClass;
 
 // WorldPuzzleDoor
@@ -80,16 +84,8 @@ public:
     uint8 m_bUnk018A;                            // +0x18A  set to 1, Steam 0x18617b7, GOG 0x1889413
     // +0x18A r:i8/w:i8: Lua WorldPuzzleDoor:EndPuzzle
     uint8 _pad_018B[0x5];
-    struct ConfigView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    ConfigView* m_pConfig;                       // +0x190  derived
-    //     Property Config: its class's reader 0x1861694 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Config"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x10d756.
+    db::WorldPuzzle_Door* m_pConfig;             // +0x190  derived
+    //     Property Config: its class's reader 0x1861694 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Config"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x10d756. It leads to a WorldPuzzle.Door record: a getter of its settings is handed it, Steam 0x17dd2f0, GOG 0x1805cdc.
     void* m_pUnk0198;                            // +0x198  an address is stored in it, Steam 0x10ce9c, GOG 0x174abf
     AnimatedCameraRigUnk0358View* m_pUnk01A0;    // +0x1A0  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
     void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
@@ -122,10 +118,5 @@ static_assert(offsetof(WorldPuzzleDoor, m_pUnk01B0) == 0x1B0, "WorldPuzzleDoor::
 static_assert(offsetof(WorldPuzzleDoor, m_pUnk01B8) == 0x1B8, "WorldPuzzleDoor::m_pUnk01B8");
 static_assert(offsetof(WorldPuzzleDoor::Unk0128View, m_pUnk0008) == 0x8, "WorldPuzzleDoor::Unk0128View::m_pUnk0008");
 static_assert(offsetof(WorldPuzzleDoor::Unk0140View, m_pUnk0008) == 0x8, "WorldPuzzleDoor::Unk0140View::m_pUnk0008");
-static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_nUnk0000) == 0x0, "WorldPuzzleDoor::ConfigView::m_nUnk0000");
-static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_nUnk0001) == 0x1, "WorldPuzzleDoor::ConfigView::m_nUnk0001");
-static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_pUnk0008) == 0x8, "WorldPuzzleDoor::ConfigView::m_pUnk0008");
-static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_pUnk0010) == 0x10, "WorldPuzzleDoor::ConfigView::m_pUnk0010");
-static_assert(offsetof(WorldPuzzleDoor::ConfigView, m_pUnk0018) == 0x18, "WorldPuzzleDoor::ConfigView::m_pUnk0018");
 
 }  // namespace sow

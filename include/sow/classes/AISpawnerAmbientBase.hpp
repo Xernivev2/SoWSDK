@@ -8,6 +8,11 @@
 
 namespace sow {
 
+namespace db {
+struct AI_SpawnAmbientAlarmArea;
+struct Inventory_Transform;
+}  // namespace db
+
 // AISpawnerAmbientBase
 //   size 0x1C0 (448 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 49 virtual slots
@@ -105,14 +110,7 @@ public:
     };
     AreaView* m_pArea;                           // +0x158  derived
     //     Property Area: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Area"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
-    struct Unk0160View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk0160View* m_pUnk0160;                     // +0x160  memory is reached through it, Steam 0x11fc11, GOG 0x10d756
+    db::AI_SpawnAmbientAlarmArea* m_pUnk0160;    // +0x160  it leads to a AI.SpawnAmbientAlarmArea record: a getter of its settings is handed it, Steam 0x11fcb4, GOG 0x13b23c; memory is reached through it, Steam 0x11fc11, GOG 0x10d756
     uint64 m_nPredicate;                         // +0x168  derived
     //     Lua AISpawnerAmbientBase:SetPredicate: stores its argument in this field, and only constants in others. Property Predicate: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Predicate"), default).
     uint64 m_nAutoNodeTag;                       // +0x170  derived
@@ -138,15 +136,8 @@ public:
     //     Property FortAssaultTag: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
     uint64 m_nFortAssaultStageList;              // +0x190  derived
     //     Property FortAssaultStageList: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultStageList"), default).
-    struct GruntInventoryTransformView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    GruntInventoryTransformView* m_pGruntInventoryTransform; // +0x198  derived
-    //     Property GruntInventoryTransform: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GruntInventoryTransform"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    db::Inventory_Transform* m_pGruntInventoryTransform; // +0x198  derived
+    //     Property GruntInventoryTransform: its class's reader 0x1684e8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GruntInventoryTransform"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a Inventory.Transform record: a getter of its settings is handed it, Steam 0x1bca850, GOG 0x1be88e8.
     uint8 m_nUnk01A0;                            // +0x1A0  used as an unsigned number, Steam 0x1682b9, GOG 0x2c7f15
     uint8 _pad_01A1[0x3];
     uint32 m_Unk01A4;                            // +0x1A4  only moved: read, Steam 0x658ef3, GOG 0x5a543f
@@ -216,18 +207,10 @@ static_assert(offsetof(AISpawnerAmbientBase::Unk0148View, m_pUnk0000) == 0x0, "A
 static_assert(offsetof(AISpawnerAmbientBase::Unk0148View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0148View::m_pUnk0008");
 static_assert(offsetof(AISpawnerAmbientBase::AreaView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::AreaView::m_nUnk0001");
 static_assert(offsetof(AISpawnerAmbientBase::AreaView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::AreaView::m_pUnk0018");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0160View, m_nUnk0000) == 0x0, "AISpawnerAmbientBase::Unk0160View::m_nUnk0000");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0160View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0160View::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0160View, m_pUnk0010) == 0x10, "AISpawnerAmbientBase::Unk0160View::m_pUnk0010");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0160View, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::Unk0160View::m_pUnk0018");
 static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::FortAssaultSideView::m_nUnk0001");
 static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::FortAssaultSideView::m_pUnk0018");
 static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_Unk0020) == 0x20, "AISpawnerAmbientBase::FortAssaultSideView::m_Unk0020");
 static_assert(offsetof(AISpawnerAmbientBase::FortAssaultTagView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::FortAssaultTagView::m_nUnk0001");
 static_assert(offsetof(AISpawnerAmbientBase::FortAssaultTagView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::FortAssaultTagView::m_pUnk0018");
-static_assert(offsetof(AISpawnerAmbientBase::GruntInventoryTransformView, m_nUnk0000) == 0x0, "AISpawnerAmbientBase::GruntInventoryTransformView::m_nUnk0000");
-static_assert(offsetof(AISpawnerAmbientBase::GruntInventoryTransformView, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::GruntInventoryTransformView::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientBase::GruntInventoryTransformView, m_pUnk0010) == 0x10, "AISpawnerAmbientBase::GruntInventoryTransformView::m_pUnk0010");
-static_assert(offsetof(AISpawnerAmbientBase::GruntInventoryTransformView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::GruntInventoryTransformView::m_pUnk0018");
 
 }  // namespace sow

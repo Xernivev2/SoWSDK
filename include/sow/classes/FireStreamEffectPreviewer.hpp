@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Fire_FireStreamFX;
+}  // namespace db
+
 // FireStreamEffectPreviewer
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x8000
 //   parent: EffectPreviewer; 37 virtual slots
@@ -70,7 +74,7 @@ public:
         float m_fUnk0104;                        // +0x104  a float instruction uses it, Steam 0x3703f7, GOG 0x12e9c7
         float m_fUnk0108;                        // +0x108  a float instruction uses it, Steam 0x3703ef, GOG 0x12e9bf
         uint32 m_Unk010C;                        // +0x10C  only moved: written, Steam 0x2587bb, GOG 0x1146fb
-        void* m_pUnk0110;                        // +0x110  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Fire_FireStreamFX* m_pUnk0110;       // +0x110  it leads to a Fire.FireStreamFX record: a getter of its settings is handed it, Steam 0x198f64, GOG 0x21c4e4; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint32 m_Unk0118;                        // +0x118  only moved: read, Steam 0x1977ce, GOG 0x21ad4e
         uint32 m_nUnk011C;                       // +0x11C  used as an integer, Steam 0x198471, GOG 0x21b9f1
         uint32 m_nUnk0120;                       // +0x120  used as an unsigned number, Steam 0x198477, GOG 0x21b9f7

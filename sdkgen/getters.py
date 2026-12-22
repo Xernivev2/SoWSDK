@@ -7,8 +7,8 @@ returns its value or a default. MSVC inlines the parts differently from one to t
 does is not read from its shape: it is run (emulate.Program) on a record made up here, and what it returns says
 what it is.
 
-A RECORD, as the game's own lookups read it: a byte, how many settings it holds; a byte of flags (1: sorted by
-hash; 0x10: some values overridden); at +8 the DESCRIPTORS, 16 bytes each (the hash, the type at +0xA in the low 6
+A RECORD, as the game's own lookups read it: a byte, how many settings it holds; a byte of flags (1: its
+descriptors lie in the order of their hashes; 0x10: its values lie as its type's struct would); at +8 the DESCRIPTORS, 16 bytes each (the hash, the type at +0xA in the low 6
 bits, how many values at +0xC, the first one's place at +0xE); at +0x10 the VALUES, 8 bytes a place, a bool one
 bit of a place's low 32 (its place counts bits). The made-up record holds every setting of one type, each value
 different, and the type's declarations are as the initializers left them, their state and index as the game
@@ -22,8 +22,10 @@ rax. With a setting of several values rdx picks one ("element"), or the first is
 wherever they may begin an instruction (a byte of `mov rbp, rcx` is a jmp's), so a function may seem to load several types:
 it is asked of each, given no other's declarations, and is a getter where one alone answers.
 
-A run says nothing of what a function does with a record that lacks the setting, and nothing is said of a function
-that ends no run, reads two settings or returns something made from one: the game has many, and they are no getters.
+A getter also returns the default the exe declares where the record lacks the setting (`honest`): two functions of each
+exe that ask a yes or no of a setting left the value read under their answer, and passed every run but this. Nothing is
+said of a function that ends no run, reads two settings or returns something made from one: the game has many, and they
+are no getters.
 """
 
 from __future__ import annotations
@@ -36,13 +38,14 @@ from typing import Dict, Iterator, List, NamedTuple, Optional, Set, Tuple
 
 from .emulate import EmuError, Program
 from .insns import Insn
-from .schemas import KINDS, SETTING_SIZE
+from .schemas import KINDS, SETTING_SIZE, TEXTS
+from .startup import After, Memory
 
 RECORD, DESCRIPTORS, VALUES, POINTED = 0x500000000000, 0x510000000000, 0x520000000000, 0x530000000000
 STEPS = 1 << 18                         # an enum's getter first hashes the names of all its values
 LEAF = 0x40                             # a function without a .pdata row that loads a type's declarations is no longer
 RUNS = ((2, 0, 0), (2, 1, 0), (0, 0, 0), (0, 1, 0), (2, 0, 1), (0, 1, 1))      # (state, which values, rdx)
-BOUND = 2                               # a declaration's state once its index is the database's
+UNBOUND, BOUND = 1, 2                   # a declaration's state once a database is loaded: 2, its index is the database's
 NUMBER = {v: k for k, v in KINDS.items()}
 
 _LOAD = re.compile(rb"[\x48\x4C]\x8B[\x05\x0D\x15\x1D\x25\x2D\x35\x3D](....)", re.S)       # mov r64, [rip + d]
@@ -194,6 +197,38 @@ def read(pe, types: List[Dict], enums: List[Dict], hash_of, quiet) -> List[Gette
     return out
 
 
+def honest(pe, memory: Memory, types: List[Dict], enums: List[Dict], got: List[Getter], quiet) -> List[Getter]:
+    """Those of the getters that also return the default the exe declares where the record lacks the setting. A function
+    that asks something of a setting, and leaves what it read in the register, is none: "is this level between the two the
+    record gives" returns the lower one's bits under its yes. `memory`: what the initializers left (startup.run)."""
+    values = {e["name"]: dict(e["values"]) for e in enums}
+    insns: Dict[int, Insn] = {}
+    return [g for g in got if _defaulted(pe, memory, types[g.type], g, values, insns, quiet)]
+
+
+def _defaulted(pe, memory: Memory, t: Dict, g: Getter, enums: Dict[str, Dict[str, int]], insns: Dict[int, Insn], quiet) -> bool:
+    s = t["settings"][g.setting]
+    kind, v = s["type"], s.get("default")
+    row = pe.image_base + int(t["settings_at"], 16) + SETTING_SIZE * g.setting
+    p = After(pe, memory, quiet, insns)
+    p.put_bytes(RECORD, struct.pack("<BB6x4Q", 0, 1, DESCRIPTORS, VALUES, 0, 0))              # it holds no setting
+    p.put_bytes(row + 0x30, struct.pack("<I", UNBOUND))
+    p.reg.update(rcx=RECORD, rdx=0)
+    try:
+        p.call(g.at, STEPS)
+        if kind in TEXTS:                                # null where the declaration has none
+            at, rax = p.load(row + 0x10, 8), p.reg["rax"]
+            return p.text(rax) == p.text(at) if at and rax else at == rax
+    except EmuError:
+        return False
+    if kind == "float":
+        return p.xmm.get("xmm0", [None])[:4] == list(struct.pack("<f", v or 0.0))
+    if isinstance(v, str):
+        v = enums[s["enum"]].get(v, 0) if "enum" in s else 0
+    register, size = RETURNED.get(kind, ("rax", 8))
+    return (p.reg[register] ^ int(v if kind in RETURNED and v else 0)) & (1 << 8 * size) - 1 == 0
+
+
 def attach(types: List[Dict], got: List[Getter]):
     """Put the getters into schemas.json's types: a setting's "getters", and its "element_getters", where rdx picks."""
     for g in got:
@@ -208,6 +243,12 @@ def returns(types: List[Dict]) -> Dict[int, Tuple[str, str, int]]:
     bytes)}, from schemas.json's types: what the walk of the classes' functions follows (objwalk.py)."""
     return {int(f, 16): (f"{t['path']}.{s['name']}",) + RETURNED.get(s["type"], ("rax", 8))
             for t in types for s in t["settings"] for f in s.get("getters", [])}
+
+
+def record_types(types: List[Dict]) -> Dict[int, str]:
+    """{a getter: the type whose records it reads, `Combat.Hit/Hit`}: what a pointer handed to one leads to (recordtypes.py)."""
+    return {int(f, 16): f"{t['path']}/{t['name']}" for t in types for s in t["settings"]
+            for k in ("getters", "element_getters") for f in s.get(k, [])}
 
 
 def _setting(pe, f: int, t: Dict, record: Record, insns: Dict[int, Insn], quiet) -> Optional[Tuple[int, bool]]:

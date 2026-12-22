@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_Bool;
+}  // namespace db
+
 // AISpawnerAmbientRow
 //   size 0x1D0 (464 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 49 virtual slots
@@ -28,20 +32,11 @@ public:
 
     uint64 m_nRequiredRow;                       // +0x1C0  derived
     //     Property RequiredRow: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequiredRow"), default).
-    struct RequirePlayerFollowerView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-    };
-    RequirePlayerFollowerView* m_pRequirePlayerFollower; // +0x1C8  derived
-    //     Property RequirePlayerFollower: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequirePlayerFollower"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    db::Combat_Bool* m_pRequirePlayerFollower;   // +0x1C8  derived
+    //     Property RequirePlayerFollower: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequirePlayerFollower"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a Combat.Bool record: a getter of its settings is handed it, Steam 0x367a24, GOG 0x31ba18.
 };
 static_assert(sizeof(AISpawnerAmbientRow) == 0x1D0, "AISpawnerAmbientRow size");
 static_assert(offsetof(AISpawnerAmbientRow, m_nRequiredRow) == 0x1C0, "AISpawnerAmbientRow::m_nRequiredRow");
 static_assert(offsetof(AISpawnerAmbientRow, m_pRequirePlayerFollower) == 0x1C8, "AISpawnerAmbientRow::m_pRequirePlayerFollower");
-static_assert(offsetof(AISpawnerAmbientRow::RequirePlayerFollowerView, m_nUnk0000) == 0x0, "AISpawnerAmbientRow::RequirePlayerFollowerView::m_nUnk0000");
-static_assert(offsetof(AISpawnerAmbientRow::RequirePlayerFollowerView, m_pUnk0008) == 0x8, "AISpawnerAmbientRow::RequirePlayerFollowerView::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientRow::RequirePlayerFollowerView, m_pUnk0010) == 0x10, "AISpawnerAmbientRow::RequirePlayerFollowerView::m_pUnk0010");
 
 }  // namespace sow

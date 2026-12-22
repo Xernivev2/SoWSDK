@@ -12,6 +12,10 @@
 
 namespace sow {
 
+namespace db {
+struct DOG_Setup;
+}  // namespace db
+
 class QuestTrigger;
 
 // DynamicObjectGroup
@@ -65,15 +69,7 @@ public:
     };
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x5bce53, GOG 0x5affd3
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x5bce5e, GOG 0x5affde
-    struct Unk0130View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    db::DOG_Setup* m_pUnk0130;                   // +0x130  it leads to a DOG.Setup record: a getter of its settings is handed it, Steam 0x5adb5c, GOG 0x588fc0; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     // +0x130 r:i64: Lua DynamicObjectGroup:Script_SetState
     struct ScriptIDView : ObjectView {
         uint8 _pad_0000[0x1];
@@ -227,11 +223,6 @@ static_assert(offsetof(DynamicObjectGroup, m_Unk0230) == 0x230, "DynamicObjectGr
 static_assert(offsetof(DynamicObjectGroup, m_nUnk0231) == 0x231, "DynamicObjectGroup::m_nUnk0231");
 static_assert(offsetof(DynamicObjectGroup, m_Unk0232) == 0x232, "DynamicObjectGroup::m_Unk0232");
 static_assert(offsetof(DynamicObjectGroup::Unk0120View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk0120View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_nUnk0000) == 0x0, "DynamicObjectGroup::Unk0130View::m_nUnk0000");
-static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_nUnk0001) == 0x1, "DynamicObjectGroup::Unk0130View::m_nUnk0001");
-static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_pUnk0008) == 0x8, "DynamicObjectGroup::Unk0130View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_pUnk0010) == 0x10, "DynamicObjectGroup::Unk0130View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroup::Unk0130View, m_pUnk0018) == 0x18, "DynamicObjectGroup::Unk0130View::m_pUnk0018");
 static_assert(offsetof(DynamicObjectGroup::ScriptIDView, m_nUnk0001) == 0x1, "DynamicObjectGroup::ScriptIDView::m_nUnk0001");
 static_assert(offsetof(DynamicObjectGroup::ScriptIDView, m_pUnk0018) == 0x18, "DynamicObjectGroup::ScriptIDView::m_pUnk0018");
 static_assert(offsetof(DynamicObjectGroup::Unk0158View, m_nUnk0001) == 0x1, "DynamicObjectGroup::Unk0158View::m_nUnk0001");

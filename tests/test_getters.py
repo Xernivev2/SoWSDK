@@ -11,7 +11,8 @@ import pytest
 
 from sdkgen import getters
 from sdkgen.schemas import SETTING_SIZE
-from test_startup import DATA, go, image, number
+from sdkgen.startup import Memory
+from test_startup import BASE, CONST, DATA, go, image, number
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RET = "C3"
@@ -155,6 +156,41 @@ def test_the_getters_in_the_file():
         0x50: ("A.Title", "rax", 8), 0x60: ("A.Link", "rax", 8), 0xA0: ("A.Link", "rax", 8)}
 
 
+TEXTS = {"none": 0, "one": CONST + 0x10, "same": CONST + 0x20, "other": CONST + 0x30, "empty": CONST + 0x40}
+CONSTS = b"".join(x.ljust(0x10, b"\0") for x in (struct.pack("<f", 2.5), b"Hit", b"Hit", b"Miss", b""))
+
+
+def eax(n):
+    return "B8" + number4(n)
+
+
+@pytest.mark.parametrize("kind, default, code, honest", [
+    ("float", 2.5, [("F30F1005", CONST)], True), ("float", 2.0, [("F30F1005", CONST)], False), ("float", None, ["0F57C0"], True), ("float", None, [], False),
+    ("int", -3, [eax(-3)], True), ("int", None, ["33C0"], True), ("int", 3, ["33C0"], False), ("int", 0xFFFFFFFF, [eax(-1)], True),
+    ("int", None, [eax(0x500)], False), ("int", None, ["0FB601"], True), ("int", 1, [("8B05", ROWS + 0x30)], True),
+    ("bool", True, ["B001"], True), ("bool", None, [eax(0x500)], True), ("bool", True, ["32C0"], False),
+    ("enum", "Walk", [eax(7)], True), ("enum", "Run", [eax(7)], False), ("enum", 9, [eax(9)], True), ("int of", "Run", [eax(9)], True),
+    ("string", "one", [("488B05", ROWS + 0x10)], True), ("string", "one", [("488D05", TEXTS["same"])], True), ("string", "one", [("488D05", TEXTS["other"])], False),
+    ("string", "none", ["33C0"], True), ("string", "none", [("488D05", TEXTS["empty"])], False), ("text", "empty", ["33C0"], False), ("text", "one", ["B801000000"], False),
+    ("record", None, ["33C0"], True), ("record", "A/Record", ["33C0"], True), ("record", None, ["48B80000000001000000"], False), ("vector3", [1.0, 0.0, 0.0], ["33C0"], True),
+    ("int", None, ["CC"], False)])
+def test_a_getter_returns_the_default_of_a_record_that_lacks_the_setting(kind, default, code, honest):
+    """The function is run on a record without settings. What it leaves above a bool's byte is no matter; above an int's
+    four bytes neither, but an int is all four: a yes or no over what was read is none. A text is compared as a text."""
+    pe, sym = image({"get": [*code, RET]}, const=CONSTS, data=bytes(0x900))
+    s = {"name": "S", "type": kind.split()[0]}
+    if kind in ("enum", "int of"):
+        s["enum"] = "EMode"
+    memory = Memory()
+    if s["type"] in ("string", "text"):
+        for i, ch in enumerate(struct.pack("<Q", TEXTS[default] and BASE + TEXTS[default])):
+            memory.put(ROWS + 0x10 + i, ch)
+    elif default is not None:
+        s["default"] = default
+    g = getters.Getter(sym["get"], 0, 0, False)
+    assert getters.honest(pe, memory, [{"settings_at": f"{ROWS:#x}", "settings": [s]}], ENUMS, [g], frozenset()) == [g] * honest
+
+
 # -- what the emulator learned for them ------------------------------------------------------
 def test_a_signed_division_and_a_bit():
     """cdq; idiv: toward zero; bt: the bit in the carry, the zero flag kept."""
@@ -166,6 +202,9 @@ def test_a_signed_division_and_a_bit():
     assert (number(p, DATA), number(p, DATA + 4)) == (3, 1)
     p = go({"main": ["33C0", "0FA3C0", "0F94C1", "0FB6C9", ("890D", DATA), RET]})                # xor; bt; sete
     assert number(p, DATA) == 1
+    for eax, high in (("F0FFFFFF", 0xFFFFFFFF), ("F0FFFF7F", 0)):                                # cdqe; mov [m], rax
+        p = go({"main": ["48B8" + eax + "05000000", "4898", ("488905", DATA), RET]})
+        assert (number(p, DATA), number(p, DATA + 4)) == (int.from_bytes(bytes.fromhex(eax), "little"), high)
 
 
 @pytest.mark.parametrize("by", ["33C9", "83C9FF"])
@@ -192,23 +231,28 @@ def test_the_committed_getters():
         have[build] = {(p, n, s["name"], k) for p, n, s in rows for k in ("getters", "element_getters") if k in s}
         kinds[build] = collections.Counter(s["type"] for _p, _n, s in rows for k in ("getters", "element_getters") for _f in s.get(k, ()))
     a, b = have.values()
-    assert (len(a), len(b), len(a - b), len(b - a)) == (10604, 10604, 5, 5), "each of these is inlined into its one user there"
+    assert (len(a), len(b), len(a - b), len(b - a)) == (10602, 10602, 5, 5), "each of these is inlined into its one user there"
     assert kinds["steam-1.21"].most_common(6) == [
-        ("record", 5215), ("bool", 1469), ("float", 1406), ("string", 1180), ("int", 848), ("enum", 226)]
+        ("record", 5215), ("bool", 1469), ("float", 1406), ("string", 1180), ("int", 846), ("enum", 226)]
 
 
 # -- the exes --------------------------------------------------------------------------------
+ASKS = [("Faction.ResurrectionChance", "MinTotalResurrected", {"steam-1.21": "0x6dc784", "gog-1.21": "0x26d4f0"}),
+        ("Inventory.ItemAffix", "Pred_ILvlMin", {"steam-1.21": "0x64a1a0", "gog-1.21": "0x63b108"})]
+
+
 @pytest.mark.parametrize("build", ["steam-1.21", "gog-1.21"])
-def test_the_getters_of_an_exe(build):
-    """Each candidate function of the exe, run on a record made up, gives the committed getters."""
-    from conftest import _exe
-    from sdkgen import startup
-    from sdkgen.pe import PEImage
+def test_the_getters_of_an_exe(begun, build):
+    """Each candidate function of the exe, run on a record made up, gives the committed getters and two more: each asks a
+    yes or no of a setting, and does not return its default."""
     from sdkgen.schemas import Classes, exe_hash
-    pe, doc = PEImage(_exe(build)), _committed(build)
+    (pe, started, quiet), doc = begun(build), _committed(build)
     want = {k: [[s.pop(k, None) for s in t["settings"]] for t in doc["types"]] for k in ("getters", "element_getters")}
     with open(os.path.join(ROOT, "data", build, "arguments.json"), encoding="utf-8") as f:
         function = int(json.load(f)["properties"]["machinery"]["hash"], 16)
-    got = getters.read(pe, doc["types"], doc["enums"], Classes(exe_hash(pe, function)).hash, startup.notifiers(pe))
-    getters.attach(doc["types"], got)
+    got = getters.read(pe, doc["types"], doc["enums"], Classes(exe_hash(pe, function)).hash, quiet)
+    good = getters.honest(pe, started.memory, doc["types"], doc["enums"], got, quiet)
+    assert sorted((doc["types"][g.type]["path"], doc["types"][g.type]["settings"][g.setting]["name"], hex(g.at)) for g in set(got) - set(good)) == \
+        [(p, n, at[build]) for p, n, at in ASKS]
+    getters.attach(doc["types"], good)
     assert {k: [[s.get(k) for s in t["settings"]] for t in doc["types"]] for k in want} == want

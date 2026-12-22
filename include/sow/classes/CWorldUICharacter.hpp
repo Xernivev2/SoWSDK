@@ -27,9 +27,20 @@
 #include "sow/views/CCharacterUnk0588View.hpp"
 #include "sow/views/CCharacterUnk22C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct AudioHook_Key;
+struct Character_Models;
+struct Character_RenderIDSetup;
+struct Combat_MaterialState;
+struct Faction_HierarchyPreviewTypeStateList;
+struct Model;
+struct WorldUI_Character;
+struct WorldUI_InteractableFXSetup;
+struct WorldUI_MountingSetup;
+}  // namespace db
 
 class BaseClass;
 class CCharacter;
@@ -409,7 +420,7 @@ public:
         uint8 m_Unk0458;                         // +0x458  kind not proven: compared, Steam 0x42f7ac, GOG 0x59d9bc
         uint8 _pad_0459[0x7];
         void* m_pUnk0460;                        // +0x460  memory is reached through it, Steam 0x1bfcc0, GOG 0x171364
-        void* m_pRenderIDSetup;                  // +0x468  the setting Combat.Tree.RenderIDSetup fills it, a record of type Character.RenderIDSetup, Steam 0x4f0848, GOG 0x51c3a4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Character_RenderIDSetup* m_pRenderIDSetup; // +0x468  the setting Combat.Tree.RenderIDSetup fills it, a record of type Character.RenderIDSetup, Steam 0x4f0848, GOG 0x51c3a4; it leads to a Character.RenderIDSetup record: a getter of its settings is handed it, Steam 0x3fd4fc, GOG 0x429fb4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk0470;                        // +0x470  kind not proven: compared with zero, Steam 0x3fd993, GOG 0x42a44b
         uint64 m_Unk0478;                        // +0x478  kind not proven: compared with zero, Steam 0x3fd978, GOG 0x42a430
         uint64 m_Unk0480;                        // +0x480  kind not proven: compared with zero, Steam 0x3fd98a, GOG 0x42a442
@@ -441,13 +452,13 @@ public:
         uint8 _pad_0508[0x9];
         uint8 m_Unk0511;                         // +0x511  only moved: set to 0, Steam 0x1883d04, GOG 0x18ab288
         uint8 _pad_0512[0x6];
-        void* m_pStates;                         // +0x518  the setting WorldUI.Character.States fills it, a record of type Faction.HierarchyPreviewTypeStateList, Steam 0x629923, GOG 0x5b35f3; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Faction_HierarchyPreviewTypeStateList* m_pStates; // +0x518  the setting WorldUI.Character.States fills it, a record of type Faction.HierarchyPreviewTypeStateList, Steam 0x629923, GOG 0x5b35f3; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk0520;                        // +0x520  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        void* m_pSoundEvent;                     // +0x528  the setting Faction.HierarchyPreviewTypeStateData.SoundEvent fills it, a record of type AudioHook.Key, Steam 0x60da80, GOG 0x27e8d4; an address is stored in it, Steam 0x60da80, GOG 0x27e8d4
+        db::AudioHook_Key* m_pSoundEvent;        // +0x528  the setting Faction.HierarchyPreviewTypeStateData.SoundEvent fills it, a record of type AudioHook.Key, Steam 0x60da80, GOG 0x27e8d4; an address is stored in it, Steam 0x60da80, GOG 0x27e8d4
         uint64 m_Unk0530;                        // +0x530  kind not proven: compared with zero, Steam 0x2ceaf0, GOG 0x359800
         uint64 m_Unk0538;                        // +0x538  kind not proven: compared with zero, Steam 0x2ceaf0, GOG 0x359800
-        void* m_pMaterialState;                  // +0x540  the setting Faction.HierarchyPreviewTypeStateData.MaterialState fills it, a record of type Combat.MaterialState, Steam 0x60dabb, GOG 0x27e90f; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-        void* m_pFXSetup;                        // +0x548  the setting Faction.HierarchyPreviewTypeStateData.FXSetup fills it, a record of type WorldUI.InteractableFXSetup, Steam 0x60db08, GOG 0x27e95c; an address is stored in it, Steam 0x60db08, GOG 0x27e95c
+        db::Combat_MaterialState* m_pMaterialState; // +0x540  the setting Faction.HierarchyPreviewTypeStateData.MaterialState fills it, a record of type Combat.MaterialState, Steam 0x60dabb, GOG 0x27e90f; it leads to a Combat.MaterialState record: a getter of its settings is handed it, Steam 0x58bc3c, GOG 0x27a09c; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+        db::WorldUI_InteractableFXSetup* m_pFXSetup; // +0x548  the setting Faction.HierarchyPreviewTypeStateData.FXSetup fills it, a record of type WorldUI.InteractableFXSetup, Steam 0x60db08, GOG 0x27e95c; an address is stored in it, Steam 0x60db08, GOG 0x27e95c
         void* m_pUnk0550;                        // +0x550  memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk0558;                        // +0x558  kind not proven: compared, Steam 0x37b2e3, GOG 0x2cbdeb
         void* m_pUnk0560;                        // +0x560  memory is reached through it, Steam 0x25180e, GOG 0x10d756
@@ -574,7 +585,7 @@ public:
         uint8 _pad_05D0[0x158];
         uint32 m_nUnk0728;                       // +0x728  used as an unsigned number, Steam 0x12041a, GOG 0x139ed2
         uint8 _pad_072C[0x4];
-        void* m_pUnk0730;                        // +0x730  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Character_Models* m_pUnk0730;        // +0x730  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x16679c, GOG 0x197d0c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_0738[0x8];
         void* m_pUnk0740;                        // +0x740  memory is reached through it, Steam 0x1c0915, GOG 0x171fb9
         void* m_pUnk0748;                        // +0x748  memory is reached through it, Steam 0x1bfd9d, GOG 0x171441
@@ -661,7 +672,7 @@ public:
     uint16 m_Unk0808;                            // +0x808  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_080A[0x6];
     BaseClass* m_pUnk0810;                       // +0x810  memory is reached through it, Steam 0x319125, GOG 0x2ed457; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk0818; // +0x818  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk0818;                       // +0x818  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0820[0x4];
     uint8 m_Unk0824;                             // +0x824  only moved: read, Steam 0x104588, GOG 0x551020
     uint8 _pad_0825[0x3];
@@ -772,15 +783,8 @@ public:
     float m_fUnk0B08;                            // +0xB08  a float instruction uses it, Steam 0x629a54, GOG 0x5b3724
     float m_fUnk0B0C;                            // +0xB0C  a float instruction uses it, Steam 0x629a6d, GOG 0x5b373d
     uint64 m_Unk0B10;                            // +0xB10  kind not proven: compared, Steam 0x488d9b1, GOG 0x5b1881
-    struct Unk0B18View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk0B18View* m_pUnk0B18;                     // +0xB18  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
-    void* m_pUnk0B20;                            // +0xB20  memory is reached through it, Steam 0xd25ee8, GOG 0xd01808
+    db::WorldUI_Character* m_pUnk0B18;           // +0xB18  it leads to a WorldUI.Character record: a getter of its settings is handed it, Steam 0x2eb270, GOG 0x49990c; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::WorldUI_MountingSetup* m_pUnk0B20;       // +0xB20  it leads to a WorldUI.MountingSetup (WorldUIMountingSetup) record: a getter of its settings is handed it, Steam 0xd25ec0, GOG 0xd017e0; memory is reached through it, Steam 0xd25ee8, GOG 0xd01808
     uint8 m_Unk0B28;                             // +0xB28  only moved: written, Steam 0x488d98f, GOG 0x5b185f
     uint8 _pad_0B29[0xF];
     float m_fUnk0B38;                            // +0xB38  a float instruction uses it, Steam 0x42f936, GOG 0x7a30d2
@@ -1304,9 +1308,5 @@ static_assert(offsetof(CWorldUICharacter::Unk0AF0View, m_pUnk0010) == 0x10, "CWo
 static_assert(offsetof(CWorldUICharacter::Unk0AF0View, m_pUnk0028) == 0x28, "CWorldUICharacter::Unk0AF0View::m_pUnk0028");
 static_assert(offsetof(CWorldUICharacter::Unk0AF0View, m_Unk0088) == 0x88, "CWorldUICharacter::Unk0AF0View::m_Unk0088");
 static_assert(offsetof(CWorldUICharacter::Unk0AF0View, m_Unk0490) == 0x490, "CWorldUICharacter::Unk0AF0View::m_Unk0490");
-static_assert(offsetof(CWorldUICharacter::Unk0B18View, m_nUnk0000) == 0x0, "CWorldUICharacter::Unk0B18View::m_nUnk0000");
-static_assert(offsetof(CWorldUICharacter::Unk0B18View, m_pUnk0008) == 0x8, "CWorldUICharacter::Unk0B18View::m_pUnk0008");
-static_assert(offsetof(CWorldUICharacter::Unk0B18View, m_pUnk0010) == 0x10, "CWorldUICharacter::Unk0B18View::m_pUnk0010");
-static_assert(offsetof(CWorldUICharacter::Unk0B18View, m_pUnk0018) == 0x18, "CWorldUICharacter::Unk0B18View::m_pUnk0018");
 
 }  // namespace sow

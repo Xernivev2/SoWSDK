@@ -20,9 +20,15 @@
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Client_ClientFXSequence;
+struct Combat_MaterialState;
+struct Model;
+struct WorldUI_Collectible;
+}  // namespace db
 
 class BaseClass;
 
@@ -204,7 +210,7 @@ public:
         void* m_pUnk04E0;                        // +0x4E0  memory is reached through it, Steam 0x60dd63, GOG 0x2838bb
         void* m_pUnk04E8;                        // +0x4E8  memory is reached through it, Steam 0x60dd6e, GOG 0x2838c6
         uint8 _pad_04F0[0x50];
-        void* m_pUnk0540;                        // +0x540  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+        db::Combat_MaterialState* m_pUnk0540;    // +0x540  it leads to a Combat.MaterialState record: a getter of its settings is handed it, Steam 0x58bc3c, GOG 0x27a09c; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
         uint64 m_Unk0548;                        // +0x548  kind not proven: compared, Steam 0x60e1d0, GOG 0x283d28
         uint8 _pad_0550[0x18];
         uint8 m_Unk0568;                         // +0x568  only moved: set to 0, Steam 0x60e252, GOG 0x283daa
@@ -240,7 +246,7 @@ public:
         void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x274a5f, GOG 0x13172f
         uint8 _pad_0088[0x40];
         uint64 m_Unk00C8;                        // +0xC8  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-        void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Client_ClientFXSequence* m_pUnk00D0; // +0xD0  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15ab18, GOG 0x5f7148; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint8 _pad_00D8[0x10];
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
         uint32 m_Unk00F0;                        // +0xF0  kind not proven: compared with zero, Steam 0x10ebda, GOG 0x42de8a
@@ -284,7 +290,7 @@ public:
     uint16 m_Unk0278;                            // +0x278  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_027A[0x6];
     BaseClass* m_pUnk0280;                       // +0x280  memory is reached through it, Steam 0x319125, GOG 0x2ed457; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk0288; // +0x288  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk0288;                       // +0x288  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0290[0x4];
     uint8 m_Unk0294;                             // +0x294  only moved: read, Steam 0x104588, GOG 0x551020
     uint8 _pad_0295[0x3];
@@ -332,14 +338,7 @@ public:
     uint8 _pad_0470[0x8];
     uint8 m_Unk0478;                             // +0x478  only moved: read, Steam 0x184fc3c, GOG 0x1877da8
     uint8 _pad_0479[0x7];
-    struct Unk0480View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk0480View* m_pUnk0480;                     // +0x480  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::WorldUI_Collectible* m_pUnk0480;         // +0x480  it leads to a WorldUI.Collectible record: a getter of its settings is handed it, Steam 0x18505b4, GOG 0x1878748; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     float m_fUnk0488;                            // +0x488  a float instruction uses it, Steam 0x24f1c0, GOG 0x10b020
     float m_fUnk048C;                            // +0x48C  a float instruction uses it, Steam 0x24f1c8, GOG 0x10b028
     float m_fUnk0490;                            // +0x490  a float instruction uses it, Steam 0x24f1d2, GOG 0x10b032
@@ -531,9 +530,5 @@ static_assert(offsetof(CWorldUICollectible::Unk0210View, m_Unk0100) == 0x100, "C
 static_assert(offsetof(CWorldUICollectible::Unk0218View, m_pUnk0000) == 0x0, "CWorldUICollectible::Unk0218View::m_pUnk0000");
 static_assert(offsetof(CWorldUICollectible::Unk0218View, m_pUnk0068) == 0x68, "CWorldUICollectible::Unk0218View::m_pUnk0068");
 static_assert(offsetof(CWorldUICollectible::Unk0218View, m_Unk01B0) == 0x1B0, "CWorldUICollectible::Unk0218View::m_Unk01B0");
-static_assert(offsetof(CWorldUICollectible::Unk0480View, m_nUnk0000) == 0x0, "CWorldUICollectible::Unk0480View::m_nUnk0000");
-static_assert(offsetof(CWorldUICollectible::Unk0480View, m_pUnk0008) == 0x8, "CWorldUICollectible::Unk0480View::m_pUnk0008");
-static_assert(offsetof(CWorldUICollectible::Unk0480View, m_pUnk0010) == 0x10, "CWorldUICollectible::Unk0480View::m_pUnk0010");
-static_assert(offsetof(CWorldUICollectible::Unk0480View, m_pUnk0018) == 0x18, "CWorldUICollectible::Unk0480View::m_pUnk0018");
 
 }  // namespace sow

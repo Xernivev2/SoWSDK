@@ -554,4 +554,4 @@ def test_the_pointers_in_the_headers():
     for p in glob.glob(os.path.join(ROOT, "include", "sow", "classes", "*.hpp")):
         with open(p, encoding="utf-8") as f:
             used |= set(re.findall(r'#include "sow/views/(\w+)\.hpp"', f.read()))
-    assert used == views and len(views) == 76
+    assert used == views and len(views) == 74

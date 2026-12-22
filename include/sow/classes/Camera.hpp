@@ -11,9 +11,13 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/ResurrectionTowerPlayerFXSequenceView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Client_ClientFXSequence;
+struct Interface_HUD_State;
+}  // namespace db
 
 class BaseClass;
 class GameBase;
@@ -106,23 +110,9 @@ public:
     };
     Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     // +0x158 r:i64: Lua Camera:SetEnabled, Camera:Skip
-    struct Unk0160View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x30e6db, GOG 0x2b5697
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
-    };
-    Unk0160View* m_pUnk0160;                     // +0x160  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    db::Interface_HUD_State* m_pUnk0160;         // +0x160  it leads to a Interface.HUD.State (HUDState) record: a getter of its settings is handed it, Steam 0x437b6c, GOG 0x5e61b0; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     // +0x160 r:i64: Lua Camera:SetEnabled, Camera:Skip
-    struct Unk0168View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-    };
-    Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Client_ClientFXSequence* m_pUnk0168;     // +0x168  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15acd0, GOG 0x5f7300; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x168 r:i64: Lua Camera:SetEnabled, Camera:Skip
     void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x159e23, GOG 0x5f644b
     uint32 m_Unk0178;                            // +0x178  kind not proven: compared, Steam 0x159e00, GOG 0x5f6428
@@ -152,7 +142,7 @@ public:
     void* m_pUnk0228;                            // +0x228  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
     void* m_pUnk0230;                            // +0x230  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk0238;                            // +0x238  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    ResurrectionTowerPlayerFXSequenceView* m_pUnk0240; // +0x240  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Client_ClientFXSequence* m_pUnk0240;     // +0x240  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0248;                            // +0x248  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0258;                            // +0x258  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -225,13 +215,5 @@ static_assert(offsetof(Camera, m_bEnabled) == 0x278, "Camera::m_bEnabled");
 static_assert(offsetof(Camera::Unk0120View, m_pUnk0008) == 0x8, "Camera::Unk0120View::m_pUnk0008");
 static_assert(offsetof(Camera::Unk0158View, m_nUnk0001) == 0x1, "Camera::Unk0158View::m_nUnk0001");
 static_assert(offsetof(Camera::Unk0158View, m_pUnk0018) == 0x18, "Camera::Unk0158View::m_pUnk0018");
-static_assert(offsetof(Camera::Unk0160View, m_nUnk0000) == 0x0, "Camera::Unk0160View::m_nUnk0000");
-static_assert(offsetof(Camera::Unk0160View, m_nUnk0001) == 0x1, "Camera::Unk0160View::m_nUnk0001");
-static_assert(offsetof(Camera::Unk0160View, m_pUnk0008) == 0x8, "Camera::Unk0160View::m_pUnk0008");
-static_assert(offsetof(Camera::Unk0160View, m_pUnk0010) == 0x10, "Camera::Unk0160View::m_pUnk0010");
-static_assert(offsetof(Camera::Unk0160View, m_pUnk0018) == 0x18, "Camera::Unk0160View::m_pUnk0018");
-static_assert(offsetof(Camera::Unk0168View, m_nUnk0000) == 0x0, "Camera::Unk0168View::m_nUnk0000");
-static_assert(offsetof(Camera::Unk0168View, m_pUnk0008) == 0x8, "Camera::Unk0168View::m_pUnk0008");
-static_assert(offsetof(Camera::Unk0168View, m_pUnk0010) == 0x10, "Camera::Unk0168View::m_pUnk0010");
 
 }  // namespace sow

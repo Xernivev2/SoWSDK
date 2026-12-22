@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 class BaseClass;
 
 // PhysicsTestRay
@@ -57,22 +61,10 @@ public:
     uint32 m_nUnk0190;                           // +0x190  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
     uint8 m_bUnk0194;                            // +0x194  set to 1, Steam 0x1a52b43, GOG 0x1a74527
     uint8 _pad_0195[0x3];
-    struct IncludedCharacterTypeListView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        // +0x10: 8 bytes moved at once, one field or several: read, Steam 0x2775e0, GOG 0x2b1620
-    };
-    IncludedCharacterTypeListView* m_pIncludedCharacterTypeList; // +0x198  derived
-    //     Property IncludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedCharacterTypeList"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
-    struct ExcludedCharacterTypeListView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        // +0x10: 8 bytes moved at once, one field or several: read, Steam 0x2775e0, GOG 0x2b1620
-    };
-    ExcludedCharacterTypeListView* m_pExcludedCharacterTypeList; // +0x1A0  derived
-    //     Property ExcludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedCharacterTypeList"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    db::Record* m_pIncludedCharacterTypeList;    // +0x198  derived
+    //     Property IncludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedCharacterTypeList"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754.
+    db::Record* m_pExcludedCharacterTypeList;    // +0x1A0  derived
+    //     Property ExcludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedCharacterTypeList"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754.
     uint8 m_bEnabled;                            // +0x1A8  derived
     //     Lua PhysicsTestRay:GetEnabled: calls slot 0x24 and does nothing else; its implementation 0x1a534d4 returns this field. Property Enabled: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
     uint8 m_bCollectAllObjectsOnPath;            // +0x1A9  derived
@@ -114,9 +106,5 @@ static_assert(offsetof(PhysicsTestRay, m_bUseScript) == 0x1AA, "PhysicsTestRay::
 static_assert(offsetof(PhysicsTestRay, m_Unk01AB) == 0x1AB, "PhysicsTestRay::m_Unk01AB");
 static_assert(offsetof(PhysicsTestRay, m_fRayLength) == 0x1AC, "PhysicsTestRay::m_fRayLength");
 static_assert(offsetof(PhysicsTestRay, m_Unk01C0) == 0x1C0, "PhysicsTestRay::m_Unk01C0");
-static_assert(offsetof(PhysicsTestRay::IncludedCharacterTypeListView, m_nUnk0000) == 0x0, "PhysicsTestRay::IncludedCharacterTypeListView::m_nUnk0000");
-static_assert(offsetof(PhysicsTestRay::IncludedCharacterTypeListView, m_pUnk0008) == 0x8, "PhysicsTestRay::IncludedCharacterTypeListView::m_pUnk0008");
-static_assert(offsetof(PhysicsTestRay::ExcludedCharacterTypeListView, m_nUnk0000) == 0x0, "PhysicsTestRay::ExcludedCharacterTypeListView::m_nUnk0000");
-static_assert(offsetof(PhysicsTestRay::ExcludedCharacterTypeListView, m_pUnk0008) == 0x8, "PhysicsTestRay::ExcludedCharacterTypeListView::m_pUnk0008");
 
 }  // namespace sow

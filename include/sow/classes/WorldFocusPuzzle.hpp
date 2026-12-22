@@ -11,6 +11,11 @@
 
 namespace sow {
 
+namespace db {
+struct WorldPuzzle_Focus;
+struct WorldPuzzle_Rumble;
+}  // namespace db
+
 class QuestTrigger;
 
 // WorldFocusPuzzle
@@ -81,23 +86,9 @@ public:
     uint32 m_nUnk0150;                           // +0x150  used as an integer, Steam 0x1d73456, GOG 0x1d8cfd6
     // +0x150 r:i32/w:i32: Lua WorldFocusPuzzle:GetEnabled, WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     uint8 _pad_0154[0x4];
-    struct RumbleView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x178c98
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    RumbleView* m_pRumble;                       // +0x158  the setting WorldPuzzle.Focus.Rumble fills it, a record of type WorldPuzzle.Rumble, Steam 0x1d86840, GOG 0x1d9fbe4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::WorldPuzzle_Rumble* m_pRumble;           // +0x158  the setting WorldPuzzle.Focus.Rumble fills it, a record of type WorldPuzzle.Rumble, Steam 0x1d86840, GOG 0x1d9fbe4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0160[0x8];
-    struct Unk0168View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x178c98
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::WorldPuzzle_Focus* m_pUnk0168;           // +0x168  it leads to a WorldPuzzle.Focus record: a getter of its settings is handed it, Steam 0x1d7229c, GOG 0x1d8be1c; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x168 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
     //     The methods of WorldFocusPuzzle store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
@@ -211,13 +202,5 @@ static_assert(offsetof(WorldFocusPuzzle, m_Unk0399) == 0x399, "WorldFocusPuzzle:
 static_assert(offsetof(WorldFocusPuzzle, m_fUnk039C) == 0x39C, "WorldFocusPuzzle::m_fUnk039C");
 static_assert(offsetof(WorldFocusPuzzle, m_fUnk03A0) == 0x3A0, "WorldFocusPuzzle::m_fUnk03A0");
 static_assert(offsetof(WorldFocusPuzzle::Unk0130View, m_pUnk0008) == 0x8, "WorldFocusPuzzle::Unk0130View::m_pUnk0008");
-static_assert(offsetof(WorldFocusPuzzle::RumbleView, m_nUnk0000) == 0x0, "WorldFocusPuzzle::RumbleView::m_nUnk0000");
-static_assert(offsetof(WorldFocusPuzzle::RumbleView, m_pUnk0008) == 0x8, "WorldFocusPuzzle::RumbleView::m_pUnk0008");
-static_assert(offsetof(WorldFocusPuzzle::RumbleView, m_pUnk0010) == 0x10, "WorldFocusPuzzle::RumbleView::m_pUnk0010");
-static_assert(offsetof(WorldFocusPuzzle::RumbleView, m_pUnk0018) == 0x18, "WorldFocusPuzzle::RumbleView::m_pUnk0018");
-static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_nUnk0000) == 0x0, "WorldFocusPuzzle::Unk0168View::m_nUnk0000");
-static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_pUnk0008) == 0x8, "WorldFocusPuzzle::Unk0168View::m_pUnk0008");
-static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_pUnk0010) == 0x10, "WorldFocusPuzzle::Unk0168View::m_pUnk0010");
-static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_pUnk0018) == 0x18, "WorldFocusPuzzle::Unk0168View::m_pUnk0018");
 
 }  // namespace sow

@@ -23,9 +23,13 @@
 #include "sow/views/CBehaviorVisualizationUnk0630View.hpp"
 #include "sow/views/CBehaviorVisualizationUnk0660View.hpp"
 #include "sow/views/CBehaviorVisualizationUnk0678View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Model;
+struct Record;
+}  // namespace db
 
 class BaseClass;
 
@@ -352,7 +356,7 @@ public:
     void* m_pUnk07E0;                            // +0x7E0  memory is reached through it, Steam 0x416536, GOG 0x4456a6
     void* m_pUnk07E8;                            // +0x7E8  an address is stored in it, Steam 0x1c6d20a, GOG 0x1c87fde
     CBehaviorVisualizationUnk0678View* m_pUnk07F0; // +0x7F0  memory is reached through it, Steam 0x112162, GOG 0x1e19fc
-    void* m_pModelRecord;                        // +0x7F8  the setting Character.Models.ModelRecord fills it, a record of type Model, Steam 0x4163b3, GOG 0x445523; an address is stored in it, Steam 0x4163b3, GOG 0x445523
+    db::Model* m_pModelRecord;                   // +0x7F8  the setting Character.Models.ModelRecord fills it, a record of type Model, Steam 0x4163b3, GOG 0x445523; an address is stored in it, Steam 0x4163b3, GOG 0x445523
     uint32 m_nUnk0800;                           // +0x800  used as an unsigned number, Steam 0x1123a5, GOG 0x2171d5
     uint32 m_Unk0804;                            // +0x804  only moved: read, Steam 0x1123aa, GOG 0x2171da
     float m_fUnk0808;                            // +0x808  a float instruction uses it, Steam 0x183acc, GOG 0x1efffc
@@ -2115,7 +2119,7 @@ public:
     uint16 m_UnkF588;                            // +0xF588  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_F58A[0x6];
     BaseClass* m_pUnkF590;                       // +0xF590  memory is reached through it, Steam 0x319125, GOG 0x2ed457; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnkF598; // +0xF598  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnkF598;                       // +0xF598  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_F5A0[0x4];
     uint8 m_UnkF5A4;                             // +0xF5A4  only moved: read, Steam 0x319386, GOG 0x7aee8a
     uint8 _pad_F5A5[0x3];
@@ -2161,13 +2165,7 @@ public:
     AnimatedCameraAnchorUnk0360View* m_pUnkF770; // +0xF770  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnkF778; // +0xF778  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
     uint8 _pad_F780[0x8];
-    struct UnkF788View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        // +0x10: 8 bytes moved at once, one field or several: read, Steam 0x2775e0, GOG 0x2b1620
-    };
-    UnkF788View* m_pUnkF788;                     // +0xF788  memory is reached through it, Steam 0x1043ff, GOG 0x10d756
+    db::Record* m_pUnkF788;                      // +0xF788  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x1043ff, GOG 0x10d756
     uint8 _pad_F790[0x1];
     uint8 m_UnkF791;                             // +0xF791  kind not proven: compared with zero, Steam 0x1c884d4, GOG 0x1ca316c
     uint8 _pad_F792[0x1E];
@@ -3362,7 +3360,5 @@ static_assert(offsetof(CBehaviorVisualization::UnkE908View, m_Unk0008) == 0x8, "
 static_assert(offsetof(CBehaviorVisualization::UnkE908View, m_pUnk0010) == 0x10, "CBehaviorVisualization::UnkE908View::m_pUnk0010");
 static_assert(offsetof(CBehaviorVisualization::UnkE908View, m_fUnk0020) == 0x20, "CBehaviorVisualization::UnkE908View::m_fUnk0020");
 static_assert(offsetof(CBehaviorVisualization::UnkE908View, m_fUnk0028) == 0x28, "CBehaviorVisualization::UnkE908View::m_fUnk0028");
-static_assert(offsetof(CBehaviorVisualization::UnkF788View, m_nUnk0000) == 0x0, "CBehaviorVisualization::UnkF788View::m_nUnk0000");
-static_assert(offsetof(CBehaviorVisualization::UnkF788View, m_pUnk0008) == 0x8, "CBehaviorVisualization::UnkF788View::m_pUnk0008");
 
 }  // namespace sow

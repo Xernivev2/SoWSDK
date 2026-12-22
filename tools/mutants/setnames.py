@@ -20,7 +20,7 @@ def n(name, old, new, pick, path=SN):
 _EACH, _ENUM, _RDX, _SAME, _LEAF, _TWO, _MADE, _FILE = (
     "returned_its_way", "value_the_name", "rdx_may_pick", "same_on_every_run", "leaf_it_calls", "asked_of_each", "record_is_the_one", "in_the_file")
 g("a bool is any byte", "return rax & 0xFF == which", "return bool(rax & 0xFF) == bool(which)", _EACH)
-g("a float is returned in rax", 'if kind == "float":', "if False:", _EACH)
+g("a float is returned in rax", 'if kind == "float":\n            return p.xmm', "if False:\n            return p.xmm", _EACH)
 g("an int fills rax", '''if kind == "int":
             return rax & 0xFFFFFFFF == v & 0xFFFFFFFF''', '''if kind == "int":
             return rax == v''', _EACH)
@@ -115,8 +115,8 @@ n("a text is any address", '"string": ("sz", "text", 8, POINTER)', '"string": ("
 n("an enum needs no name", '        if target is None:\n            raise ValueError(f"which enum? {text!r}")\n', "", "enum_and_text", FA)
 n("two fields take one name", 'if times[f["name"].lower()] == 1 and', "if", _WHICH)
 n("Value is a name", 'and f["name"] != VALUE else None', "else None", _WHICH)
-n("a name taken is given again", 'if got.get("member") and got["member"][1] not in names:', 'if got.get("member"):', _WHICH + " or " + _BASE, FI)
-n("the field does not say what fills it", 'return typ, f"{prefix}{off:04X}", f"{evidence(row)}; {setnames.said(got)}"', 'return typ, f"{prefix}{off:04X}", evidence(row)', _WHICH, FI)
+n("a name taken is given again", ' and got["member"][1] not in names\n', "\n", _WHICH + " or " + _BASE, FI)
+n("the field does not say what fills it", 'why.insert(0 if named else len(why), setnames.said(got))', "pass", _WHICH, FI)
 n("a child is named before its base", "key=lambda kv: (len(line(kv[0])), kv[0])", "key=lambda kv: kv[0]", _BASE, FI)
 n("a base's field may share the name", "given.get(c, set()) | names(c) for c in line(cls)", "names(c) for c in line(cls)", _BASE, FI)
 n("a base's member may share the name", "given.get(c, set()) | names(c) for c in line(cls)", "given.get(c, set()) for c in line(cls)", _BASE, FI)
@@ -126,7 +126,7 @@ n("an unnamed field is a control", 'm.source != "fields" and m.size == f["width"
 n("a member of another width is a control", 'm.source != "fields" and m.size == f["width"]', 'm.source != "fields"', _OTHER)
 MUTANTS.append(("settings: a header lacks its enums", EC, "if any(m.type.startswith(\"enum:\") for m in members) else []", "if False else []",
                 ["tests/test_setnames.py", "-k", "names_in_the_headers"], True, None))
-MUTANTS.append(("settings: the headers name no field by its setting", FI, 'if got.get("member") and got["member"][1] not in names:', "if False:",
+MUTANTS.append(("settings: the headers name no field by its setting", FI, 'named = got is not None and', "named = False and",
                 ["tests/test_setnames.py", "-k", "names_in_the_headers"], True, None))
 
 # the file

@@ -23,8 +23,8 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, derive, diagnostics, emit_enums, emit_ids, emit_named, fields, fills, inheritance, \
-    pointed, pointees, propnames, setnames, signatures, slotproof
+from . import __version__, addresses, database, derive, diagnostics, emit_db, emit_enums, emit_ids, emit_named, fields, fills, inheritance, \
+    pointed, pointees, propnames, recordtypes, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -70,6 +70,10 @@ def _catalogs() -> Dict[str, Dict]:
         if os.path.isfile(dp):
             with open(dp, encoding="utf-8") as f:
                 cat["schemas"] = json.load(f)
+        bp = os.path.join(os.path.dirname(p), "database.json")
+        if os.path.isfile(bp):
+            with open(bp, encoding="utf-8") as f:
+                cat["database"] = json.load(f)
         out[cat["build"]["name"]] = cat
     return out
 
@@ -477,6 +481,17 @@ def cmd_headers(args) -> int:
     declared = declared if len(declared) == len(cats) else {}
     by_setting = setnames.mark(found_fields, fdocs, declared) if declared else {}
     named_twice = setnames.annotate(by_setting, members)
+    odocs = {b: c["pointers"] for b, c in cats.items()} if all("pointers" in c for c in cats.values()) else {}
+    objects = pointed.together(odocs) if odocs else {}
+    size = {n: c["size"] for n, c in classes.items()}
+    behind = setnames.mark({n: o["fields"] for n, o in objects.items()}, odocs, declared) if declared else {}
+    records, rrefused, rboth = recordtypes.mark(
+        {**found_fields, **{n: pointed.past(o, size) for n, o in objects.items()}},
+        {b: {**fdocs[b]["classes"], **odocs[b]["classes"]} for b in cats}, {n: o["pointers"] for n, o in objects.items()},
+        set(found) | {at for o in objects.values() if o["is"] for at in o["pointers"]}, setnames.declared(declared),
+        recordtypes.Types(declared[args.primary]["types"]),
+        {b: c["arguments"]["properties"]["machinery"]["lookup"] for b, c in cats.items()}) if declared and fdocs and odocs else ({}, [], 0)
+    recordtypes.annotate(records, members)
     udoc = fields.members_doc(found_fields, lambda c, lo, hi: lo < layout.own_range(c)[0]
                               or any(x.offset < hi and lo < x.end for x in members.get(c, [])),
                               layout.chain, lambda c: {x.name for x in members.get(c, [])})
@@ -490,10 +505,8 @@ def cmd_headers(args) -> int:
     # roadmap 3.4 and 3.14: what the pointers lead to, a class or a view
     views, vrefused = pointees.views(found, members, pointees.touched(classes, binds, poly))
     refused += vrefused
-    odocs = {b: c["pointers"] for b, c in cats.items()} if all("pointers" in c for c in cats.values()) else {}
-    objects = pointed.together(odocs) if odocs else {}
-    behind = setnames.mark({n: o["fields"] for n, o in objects.items()}, odocs, declared) if declared else {}
-    named_views, size = views, {n: c["size"] for n, c in classes.items()}
+    named_views = views
+    recordtypes.annotate(records, pointed.named_behind(objects, named_views))
     of_class = pointed.give_classes(objects, members, size)
     carried, crefused = pointed.carry_names(objects, members, named_views, layout.owner_of)
     refused += crefused
@@ -536,6 +549,13 @@ def cmd_headers(args) -> int:
     _w(os.path.join(INCLUDE, "sow", "enums.hpp"),
        emit_enums.enums_hpp(cats, args.primary, BANNER.format(ver=__version__)))
     stats["enums"] = len(emit_enums.agreed(cats))
+    # roadmap 3.15: the database's records, by the types the exe declares
+    if declared and all("database" in c for c in cats.values()):
+        of_db = cats[args.primary]["database"]
+        new = emit_db.texts(cats, args.primary, database.hasher(of_db), of_db["hash"]["classes"], BANNER.format(ver=__version__))
+        emit_db.write(INCLUDE, new, _w)
+        stats["records"] = len(cats[args.primary]["schemas"]["types"])
+        stats["record_pointers"] = len(records)
     path = checked_output(os.path.join(DATA, args.primary, "derived.md"))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs, confirmed,
@@ -547,7 +567,8 @@ def cmd_headers(args) -> int:
                             filled.get(args.primary, []),
                             (cats[args.primary].get("arguments") or {}).get("properties"), unnamed, texts,
                             found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)
-                            + setnames.report(by_setting, behind, named_twice)))
+                            + setnames.report(by_setting, behind, named_twice)
+                            + recordtypes.report(records, rrefused, rboth)))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")
@@ -555,8 +576,8 @@ def cmd_headers(args) -> int:
 
 
 def cmd_check(_args) -> int:
-    ok, out = check_umbrella(INCLUDE)
-    print(("PASS" if ok else "FAIL") + ": include/sow/sow.hpp compiled with MSVC /Zs")
+    ok, out = check_umbrella(INCLUDE, "sow/db/all.hpp")            # the database's records are included by who uses them
+    print(("PASS" if ok else "FAIL") + ": include/sow/sow.hpp and include/sow/db/all.hpp compiled with MSVC /Zs")
     if not ok:
         print(out[-4000:])
     return 0 if ok else 1

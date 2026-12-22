@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 // BaseClass
 //   size 0xE8 (232 bytes), concrete, ClassDef flags 0x1
 //   parent: none (root); 32 virtual slots
@@ -77,15 +81,7 @@ public:
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x300c08, GOG 0x201d58
     };
     Unk0048View* m_pUnk0048;                     // +0x48  memory is reached through it, Steam 0x10ef899, GOG 0x10d5a5f
-    struct Unk0050View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0xd27b2e, GOG 0xd0345e
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0050View* m_pUnk0050;                     // +0x50  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Record* m_pUnk0050;                      // +0x50  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x50 r:i64: Lua AINodeAbstract:GetNodeSet, AISpawnerAmbientBase:ResetPredicate, AISpawnerAmbientSet:GetMaxDistance, AIStimulusEmitterEvent:Activate (+22 more)
     struct Unk0058View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1cd68b, GOG 0x1bb7f3
@@ -198,11 +194,6 @@ static_assert(offsetof(BaseClass::Unk0010View, m_pUnk0000) == 0x0, "BaseClass::U
 static_assert(offsetof(BaseClass::Unk0010View, m_pUnk0010) == 0x10, "BaseClass::Unk0010View::m_pUnk0010");
 static_assert(offsetof(BaseClass::Unk0048View, m_pUnk0008) == 0x8, "BaseClass::Unk0048View::m_pUnk0008");
 static_assert(offsetof(BaseClass::Unk0048View, m_pUnk0010) == 0x10, "BaseClass::Unk0048View::m_pUnk0010");
-static_assert(offsetof(BaseClass::Unk0050View, m_nUnk0000) == 0x0, "BaseClass::Unk0050View::m_nUnk0000");
-static_assert(offsetof(BaseClass::Unk0050View, m_nUnk0001) == 0x1, "BaseClass::Unk0050View::m_nUnk0001");
-static_assert(offsetof(BaseClass::Unk0050View, m_pUnk0008) == 0x8, "BaseClass::Unk0050View::m_pUnk0008");
-static_assert(offsetof(BaseClass::Unk0050View, m_pUnk0010) == 0x10, "BaseClass::Unk0050View::m_pUnk0010");
-static_assert(offsetof(BaseClass::Unk0050View, m_pUnk0018) == 0x18, "BaseClass::Unk0050View::m_pUnk0018");
 static_assert(offsetof(BaseClass::Unk0058View, m_pUnk0000) == 0x0, "BaseClass::Unk0058View::m_pUnk0000");
 static_assert(offsetof(BaseClass::Unk0058View, m_pUnk0010) == 0x10, "BaseClass::Unk0058View::m_pUnk0010");
 static_assert(offsetof(BaseClass::Unk0060View, m_pUnk0008) == 0x8, "BaseClass::Unk0060View::m_pUnk0008");

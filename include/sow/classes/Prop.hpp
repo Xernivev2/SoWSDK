@@ -23,9 +23,15 @@
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
 #include "sow/views/CCharacterUnk22C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Character_Models;
+struct Model;
+struct Model_SimpleModel;
+struct Props;
+}  // namespace db
 
 class BaseClass;
 
@@ -107,14 +113,7 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CharacterProp, Prop store 0x1fab960 (second, 7 slots), 0x1fadf88 (second, 7 slots) here.
-    struct Unk0128View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
-    };
-    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Props* m_pUnk0128;                       // +0x128  it leads to a Props record: a getter of its settings is handed it, Steam 0x1a4adf0, GOG 0x1a6c7d4; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint8 m_Unk0130;                             // +0x130  kind not proven: compared with zero, Steam 0x1a571bb, GOG 0x1a78b9f
     uint8 m_Unk0131;                             // +0x131  kind not proven: compared with zero, Steam 0x6d382c, GOG 0x6d279c
     // +0x131 r:i8: Lua Prop:Animate, Prop:AnimateLoop
@@ -137,8 +136,8 @@ public:
         void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x103ef0, GOG 0x10d5f8
         // +0x98: 8 bytes moved at once, one field or several: read, Steam 0x103a2a, GOG 0x2ece47
         uint8 _pad_0098[0x8];
-        void* m_pUnk00A0;                        // +0xA0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        void* m_pSimpleModel;                    // +0xA8  the setting Character.Models.SimpleModel fills it, a record of type Model.SimpleModel, Steam 0x3fa697, GOG 0x5a189f; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Character_Models* m_pUnk00A0;        // +0xA0  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x4164a0, GOG 0x445610; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Model_SimpleModel* m_pSimpleModel;   // +0xA8  the setting Character.Models.SimpleModel fills it, a record of type Model.SimpleModel, Steam 0x3fa697, GOG 0x5a189f; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_Unk00B0;                         // +0xB0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 _pad_00B1[0x1];
         uint8 m_Unk00B2;                         // +0xB2  kind not proven: set to 1, Steam 0x4c67e0, GOG 0x2ecd58
@@ -193,7 +192,7 @@ public:
     uint16 m_Unk01C8;                            // +0x1C8  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_01CA[0x6];
     BaseClass* m_pUnk01D0;                       // +0x1D0  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk01D8; // +0x1D8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk01D8;                       // +0x1D8  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01E0[0x4];
     uint8 m_Unk01E4;                             // +0x1E4  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_01E5[0x3];
@@ -318,10 +317,6 @@ static_assert(offsetof(Prop, m_pUnk03B0) == 0x3B0, "Prop::m_pUnk03B0");
 static_assert(offsetof(Prop, m_pUnk03B8) == 0x3B8, "Prop::m_pUnk03B8");
 static_assert(offsetof(Prop, m_pUnk03C8) == 0x3C8, "Prop::m_pUnk03C8");
 static_assert(offsetof(Prop, m_bLoop) == 0x3D0, "Prop::m_bLoop");
-static_assert(offsetof(Prop::Unk0128View, m_nUnk0000) == 0x0, "Prop::Unk0128View::m_nUnk0000");
-static_assert(offsetof(Prop::Unk0128View, m_pUnk0008) == 0x8, "Prop::Unk0128View::m_pUnk0008");
-static_assert(offsetof(Prop::Unk0128View, m_pUnk0010) == 0x10, "Prop::Unk0128View::m_pUnk0010");
-static_assert(offsetof(Prop::Unk0128View, m_pUnk0018) == 0x18, "Prop::Unk0128View::m_pUnk0018");
 static_assert(offsetof(Prop::Unk0138View, m_pUnk0000) == 0x0, "Prop::Unk0138View::m_pUnk0000");
 static_assert(offsetof(Prop::Unk0138View, m_pUnk0010) == 0x10, "Prop::Unk0138View::m_pUnk0010");
 static_assert(offsetof(Prop::Unk0138View, m_pUnk0020) == 0x20, "Prop::Unk0138View::m_pUnk0020");

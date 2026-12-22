@@ -27,10 +27,13 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/ResurrectionTowerPlayerFXSequenceView.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Client_ClientFXSequence;
+struct Model;
+}  // namespace db
 
 class BaseClass;
 
@@ -80,7 +83,7 @@ public:
     void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x4ede3a, GOG 0x18e0a6
     void* m_pUnk01E0;                            // +0x1E0  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk01E8;                            // +0x1E8  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    ResurrectionTowerPlayerFXSequenceView* m_pUnk01F0; // +0x1F0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Client_ClientFXSequence* m_pUnk01F0;     // +0x1F0  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk01F8;                            // +0x1F8  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0200;                            // +0x200  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0208;                            // +0x208  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -122,7 +125,7 @@ public:
     void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x4ede3a, GOG 0x18e0a6
     void* m_pUnk02E8;                            // +0x2E8  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk02F0;                            // +0x2F0  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    ResurrectionTowerPlayerFXSequenceView* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Client_ClientFXSequence* m_pUnk02F8;     // +0x2F8  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0300;                            // +0x300  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0308;                            // +0x308  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0310;                            // +0x310  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -164,7 +167,7 @@ public:
     uint16 m_Unk0390;                            // +0x390  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_0392[0x6];
     BaseClass* m_pUnk0398;                       // +0x398  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk03A0; // +0x3A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk03A0;                       // +0x3A0  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_03A8[0x4];
     uint8 m_Unk03AC;                             // +0x3AC  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_03AD[0x3];
@@ -216,14 +219,7 @@ public:
     void* m_pUnk05A0;                            // +0x5A0  memory is reached through it, Steam 0x5041c0, GOG 0x233150
     void* m_pUnk05A8;                            // +0x5A8  an address is stored in it, Steam 0x1d6e5bc, GOG 0x1d8813c
     BaseClass* m_pUnk05B0;                       // +0x5B0  memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
-    struct Unk05B8View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x3235a7
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
-    };
-    Unk05B8View* m_pUnk05B8;                     // +0x5B8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Model* m_pUnk05B8;                       // +0x5B8  it leads to a Model record: a getter of its settings is handed it, Steam 0x1cb584, GOG 0x3235d0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint8 _pad_05C0[0xC];
     uint8 m_Unk05CC;                             // +0x5CC  kind not proven: set to 1, Steam 0x1d6e5da, GOG 0x1d8815a
     uint8 _pad_05CD[0x3];
@@ -362,9 +358,5 @@ static_assert(offsetof(CGlyphItemModel, m_pUnk05A8) == 0x5A8, "CGlyphItemModel::
 static_assert(offsetof(CGlyphItemModel, m_pUnk05B0) == 0x5B0, "CGlyphItemModel::m_pUnk05B0");
 static_assert(offsetof(CGlyphItemModel, m_pUnk05B8) == 0x5B8, "CGlyphItemModel::m_pUnk05B8");
 static_assert(offsetof(CGlyphItemModel, m_Unk05CC) == 0x5CC, "CGlyphItemModel::m_Unk05CC");
-static_assert(offsetof(CGlyphItemModel::Unk05B8View, m_nUnk0000) == 0x0, "CGlyphItemModel::Unk05B8View::m_nUnk0000");
-static_assert(offsetof(CGlyphItemModel::Unk05B8View, m_pUnk0008) == 0x8, "CGlyphItemModel::Unk05B8View::m_pUnk0008");
-static_assert(offsetof(CGlyphItemModel::Unk05B8View, m_pUnk0010) == 0x10, "CGlyphItemModel::Unk05B8View::m_pUnk0010");
-static_assert(offsetof(CGlyphItemModel::Unk05B8View, m_pUnk0018) == 0x18, "CGlyphItemModel::Unk05B8View::m_pUnk0018");
 
 }  // namespace sow

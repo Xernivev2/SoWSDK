@@ -247,6 +247,15 @@ def past(o: Dict, size: Dict[str, int]) -> Dict[int, Dict]:
     return {off: r for off, r in o["fields"].items() if off >= end}
 
 
+def named_behind(objects: Dict[str, Dict], named: Dict[str, Dict[int, Dict]]) -> Dict[str, List[Member]]:
+    """{an object: the fields the accessors name behind the pointers to it}, of the views they name (pointees.views)."""
+    out: Dict[str, List[Member]] = collections.defaultdict(list)
+    for name, o in objects.items():
+        for cls, off in o["pointers"]:
+            out[name] += named.get(cls, {}).get(off, {"fields": []})["fields"]
+    return {k: ms for k, ms in out.items() if ms}
+
+
 def give_classes(objects: Dict[str, Dict], members: Dict[str, List[Member]], size: Dict[str, int]) -> List[str]:
     """Declare each pointer to an object of a class as one to it (`CCharacter* m_pMount`), and say why; one whose object is
     of a class below it that nothing names keeps its type, for a view (views). Returns the pointers and their classes."""

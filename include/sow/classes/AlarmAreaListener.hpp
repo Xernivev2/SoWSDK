@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct AI_SpawnAmbientAlarmArea;
+}  // namespace db
+
 // AlarmAreaListener
 //   size 0x138 (312 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -36,23 +40,12 @@ public:
 
     void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a62018, GOG 0x1a839fc
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a62023, GOG 0x1a83a07
-    struct AlarmAreaRecordView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    AlarmAreaRecordView* m_pAlarmAreaRecord;     // +0x130  derived
-    //     Lua AlarmAreaListener:GetAlarmAreaRecord: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x11fc11, GOG 0x10d756.
+    db::AI_SpawnAmbientAlarmArea* m_pAlarmAreaRecord; // +0x130  derived
+    //     Lua AlarmAreaListener:GetAlarmAreaRecord: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x11fc11, GOG 0x10d756. It leads to a AI.SpawnAmbientAlarmArea record: a getter of its settings is handed it, Steam 0x11fcb4, GOG 0x13b23c.
 };
 static_assert(sizeof(AlarmAreaListener) == 0x138, "AlarmAreaListener size");
 static_assert(offsetof(AlarmAreaListener, m_pUnk0120) == 0x120, "AlarmAreaListener::m_pUnk0120");
 static_assert(offsetof(AlarmAreaListener, m_pUnk0128) == 0x128, "AlarmAreaListener::m_pUnk0128");
 static_assert(offsetof(AlarmAreaListener, m_pAlarmAreaRecord) == 0x130, "AlarmAreaListener::m_pAlarmAreaRecord");
-static_assert(offsetof(AlarmAreaListener::AlarmAreaRecordView, m_nUnk0000) == 0x0, "AlarmAreaListener::AlarmAreaRecordView::m_nUnk0000");
-static_assert(offsetof(AlarmAreaListener::AlarmAreaRecordView, m_pUnk0008) == 0x8, "AlarmAreaListener::AlarmAreaRecordView::m_pUnk0008");
-static_assert(offsetof(AlarmAreaListener::AlarmAreaRecordView, m_pUnk0010) == 0x10, "AlarmAreaListener::AlarmAreaRecordView::m_pUnk0010");
-static_assert(offsetof(AlarmAreaListener::AlarmAreaRecordView, m_pUnk0018) == 0x18, "AlarmAreaListener::AlarmAreaRecordView::m_pUnk0018");
 
 }  // namespace sow

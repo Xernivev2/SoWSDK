@@ -7,6 +7,12 @@
 
 namespace sow {
 
+namespace db {
+struct GameModes;
+struct Interface_MapDisplay_Targets;
+struct Interface_NavMarkerType;
+}  // namespace db
+
 // GameModeChangeTrigger
 //   size 0x170 (368 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
@@ -44,7 +50,7 @@ public:
         uint32 m_Unk002C;                        // +0x2C  only moved: written, Steam 0xef9595, GOG 0xf0dd65
         uint8 m_Unk0030;                         // +0x30  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
         uint8 _pad_0031[0x7];
-        void* m_pNavMarker;                      // +0x38  the setting GameModes.NavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_NavMarkerType* m_pNavMarker; // +0x38  the setting GameModes.NavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint8 _pad_0040[0x8];
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
         void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x108198, GOG 0x2833b8
@@ -63,7 +69,7 @@ public:
         uint32 m_Unk00C4;                        // +0xC4  only moved: read, Steam 0x3020b1, GOG 0x203201
         uint8 _pad_00C8[0x10];
         void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pDefaultMapTarget;               // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to a Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
         float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -127,15 +133,7 @@ public:
         uint64 m_Unk0008;                        // +0x8  kind not proven: used as an integer, Steam 0xefa012, GOG 0xf0e7e2
     };
     Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0xefa00e, GOG 0xf0e7de
-    struct Unk0160View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0xd05d00, GOG 0xce0d10
-        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0xd05cf0, GOG 0xce0d00
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0xd05d1f, GOG 0xce0d2f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0xd05cc7, GOG 0xce0cd7
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0xd05d78, GOG 0xce0d88
-    };
-    Unk0160View* m_pUnk0160;                     // +0x160  memory is reached through it, Steam 0xd05cb0, GOG 0xce0cc0
+    db::GameModes* m_pUnk0160;                   // +0x160  it leads to a GameModes record: a getter of its settings is handed it, Steam 0xd05c80, GOG 0xce0c90; memory is reached through it, Steam 0xd05cb0, GOG 0xce0cc0
     uint8 m_Unk0168;                             // +0x168  kind not proven: compared with zero, Steam 0xef9b2b, GOG 0xf0e2fb
     uint8 m_Unk0169;                             // +0x169  kind not proven: compared with zero, Steam 0xef9fa1, GOG 0xf0e771
     uint8 _pad_016A[0x6];
@@ -219,10 +217,5 @@ static_assert(offsetof(GameModeChangeTrigger::Unk0148View, m_Unk0418) == 0x418, 
 static_assert(offsetof(GameModeChangeTrigger::Unk0150View, m_pUnk96090) == 0x96090, "GameModeChangeTrigger::Unk0150View::m_pUnk96090");
 static_assert(offsetof(GameModeChangeTrigger::Unk0158View, m_Unk0000) == 0x0, "GameModeChangeTrigger::Unk0158View::m_Unk0000");
 static_assert(offsetof(GameModeChangeTrigger::Unk0158View, m_Unk0008) == 0x8, "GameModeChangeTrigger::Unk0158View::m_Unk0008");
-static_assert(offsetof(GameModeChangeTrigger::Unk0160View, m_nUnk0000) == 0x0, "GameModeChangeTrigger::Unk0160View::m_nUnk0000");
-static_assert(offsetof(GameModeChangeTrigger::Unk0160View, m_nUnk0001) == 0x1, "GameModeChangeTrigger::Unk0160View::m_nUnk0001");
-static_assert(offsetof(GameModeChangeTrigger::Unk0160View, m_pUnk0008) == 0x8, "GameModeChangeTrigger::Unk0160View::m_pUnk0008");
-static_assert(offsetof(GameModeChangeTrigger::Unk0160View, m_pUnk0010) == 0x10, "GameModeChangeTrigger::Unk0160View::m_pUnk0010");
-static_assert(offsetof(GameModeChangeTrigger::Unk0160View, m_pUnk0018) == 0x18, "GameModeChangeTrigger::Unk0160View::m_pUnk0018");
 
 }  // namespace sow

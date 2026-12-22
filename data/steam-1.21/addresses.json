@@ -12,7 +12,7 @@
   "ClassDef": 443,
   "Ctor": 510,
   "Dtor": 433,
-  "Global": 4,
+  "Global": 5,
   "VTable": 511,
   "methods": 744,
   "free functions": 23
@@ -1720,6 +1720,7 @@
   "Global:CClutterMgr": "0x2a86840",
   "Global:CNativeLifeMgr": "0x2a86848",
   "Global:CSpiderMgr": "0x2a86870",
+  "Global:GameDatabase": "0x2a68368",
   "Group::GetFilteredGroup": "0x1c03258",
   "Group::GetFilteredObjectsWithTag": "0x1c032d0",
   "Group::GetGroup": "0x4a5658",

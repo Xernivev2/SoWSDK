@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct AI_SpawnAmbientAIType;
+}  // namespace db
+
 // AISpawnerAmbientGangSimEvent
 //   size 0x1E0 (480 bytes), concrete, ClassDef flags 0x0
 //   parent: AISpawnerAmbientBase; 49 virtual slots
@@ -41,15 +45,8 @@ public:
         return reinterpret_cast<int32 (*)(AISpawnerAmbientGangSimEvent*)>(at)(this);
     }
 
-    struct AITypeView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    AITypeView* m_pAIType;                       // +0x1C0  derived
-    //     Property AIType: its class's reader 0x6f013a0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x101317, GOG 0x10d756.
+    db::AI_SpawnAmbientAIType* m_pAIType;        // +0x1C0  derived
+    //     Property AIType: its class's reader 0x6f013a0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x101317, GOG 0x10d756. It leads to a AI.SpawnAmbientAIType record: a getter of its settings is handed it, Steam 0x102e2c, GOG 0x16e018.
     uint8 _pad_01C8[0x8];
     uint32 m_nUnk01D0;                           // +0x1D0  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
     uint8 _pad_01D4[0x4];
@@ -64,9 +61,5 @@ static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_pAIType) == 0x1C0, "AISpa
 static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_nUnk01D0) == 0x1D0, "AISpawnerAmbientGangSimEvent::m_nUnk01D0");
 static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_bCanSpawnWithoutTrait) == 0x1D8, "AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutTrait");
 static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_bCanSpawnWithoutGangLeader) == 0x1D9, "AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutGangLeader");
-static_assert(offsetof(AISpawnerAmbientGangSimEvent::AITypeView, m_nUnk0000) == 0x0, "AISpawnerAmbientGangSimEvent::AITypeView::m_nUnk0000");
-static_assert(offsetof(AISpawnerAmbientGangSimEvent::AITypeView, m_pUnk0008) == 0x8, "AISpawnerAmbientGangSimEvent::AITypeView::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientGangSimEvent::AITypeView, m_pUnk0010) == 0x10, "AISpawnerAmbientGangSimEvent::AITypeView::m_pUnk0010");
-static_assert(offsetof(AISpawnerAmbientGangSimEvent::AITypeView, m_pUnk0018) == 0x18, "AISpawnerAmbientGangSimEvent::AITypeView::m_pUnk0018");
 
 }  // namespace sow

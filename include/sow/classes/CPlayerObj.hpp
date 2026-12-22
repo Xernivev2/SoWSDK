@@ -24,6 +24,47 @@
 
 namespace sow {
 
+namespace db {
+struct Camera_Behavior;
+struct Camera_BehaviorPicker;
+struct Camera_BehaviorRuleList;
+struct Camera_CharacterDissolve;
+struct Character_Models;
+struct Client_ClientFXSequence;
+struct Client_PlayerMovement;
+struct Client_VisionMode;
+struct Combat_HintList;
+struct Combat_Node;
+struct Combat_Prompt;
+struct Combat_Target;
+struct Combat_Tree;
+struct Interface_MapDisplay_Targets;
+struct Interface_NavMarkerType;
+struct Interface_Tutorial_Gameplay;
+struct Interface_Tutorial_Pausing;
+struct PathSystem_ObstacleExclusionSets;
+struct PathSystem_Shapes;
+struct PhotoMode_ApertureSet;
+struct PhotoMode_ElementSet;
+struct PhotoMode_FacialAnimSet;
+struct PhotoMode_MaterialParam;
+struct PhotoMode_MaterialSet;
+struct PhotoMode_Settings;
+struct PhotoMode_SpringValue;
+struct Presentation_ActorID;
+struct Presentation_Event;
+struct Presentation_IdentifySettings;
+struct Presentation_ObjectPredicate;
+struct Presentation_Relay;
+struct Presentation_SequencePredicate;
+struct Presentation_Settings;
+struct Presentation_TargetSettings;
+struct Profile_CommandSet;
+struct Profile_GlobalOptions;
+struct Record;
+struct SlowMo;
+}  // namespace db
+
 class BaseClass;
 class CCharacter;
 class GameBase;
@@ -434,14 +475,7 @@ public:
     Unk2EC8View* m_pUnk2EC8;                     // +0x2EC8  memory is reached through it, Steam 0x1b376b, GOG 0x16daeb
     // +0x2EC8 r:i64/w:i64: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride
     void* m_pUnk2ED0;                            // +0x2ED0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk2ED8View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk2ED8View* m_pUnk2ED8;                     // +0x2ED8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Character_Models* m_pUnk2ED8;            // +0x2ED8  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x3fa6a8, GOG 0x5a18b0; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x2ED8 r:i64/w:i64: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
     uint8 m_Unk2EE0;                             // +0x2EE0  kind not proven: compared with zero, Steam 0x19bcf70, GOG 0x19e0d00
     // +0x2EE0 r:i8/w:i8: Lua CPlayerObj:Script_ClearCharacterModelOverride
@@ -530,7 +564,7 @@ public:
         uint8 _pad_04F8[0x8];
         uint64 m_Unk0500;                        // +0x500  kind not proven: compared with zero, Steam 0x187ef44, GOG 0x18a62dc
         uint8 _pad_0508[0x40];
-        void* m_pUnk0548;                        // +0x548  memory is reached through it, Steam 0x1a0dd3, GOG 0x10d756
+        db::Client_PlayerMovement* m_pUnk0548;   // +0x548  it leads to a Client.PlayerMovement record: a getter of its settings is handed it, Steam 0x19ff90, GOG 0x5fd04c; memory is reached through it, Steam 0x1a0dd3, GOG 0x10d756
         float m_fBaseSpeedMultiplier;            // +0x550  the setting Client.PlayerMovement.BaseSpeedMultiplier fills it, Steam 0x187f9ac, GOG 0x18a6d44; a float instruction uses it, Steam 0x187f9ac, GOG 0x18a6d44
         float m_fUnk0554;                        // +0x554  a float instruction uses it, Steam 0x187f988, GOG 0x18a6d20
         float m_fFallMinHeight;                  // +0x558  the setting Client.PlayerMovement.FallMinHeight fills it, Steam 0x187f998, GOG 0x18a6d30; a float instruction uses it, Steam 0x713d81, GOG 0x587b25
@@ -603,8 +637,8 @@ public:
         uint64 m_Unk0058;                        // +0x58  kind not proven: compared with zero, Steam 0x17bd448, GOG 0x17e8060
         void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0xfd14a, GOG 0x180a41
         uint8 _pad_0068[0x8];
-        void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
-        void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_Tutorial_Gameplay* m_pUnk0070; // +0x70  it leads to a Interface.Tutorial.Gameplay (Tutorial_Gameplay) record: a getter of its settings is handed it, Steam 0x199edec, GOG 0x19c32f4; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_Tutorial_Pausing* m_pUnk0078; // +0x78  it leads to a Interface.Tutorial.Pausing (Tutorial_Pausing) record: a getter of its settings is handed it, Steam 0x17be7cc, GOG 0x17e93e4; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint64 m_Unk0080;                        // +0x80  kind not proven: compared with zero, Steam 0x17c008a, GOG 0x17eaca2
         uint8 m_Unk0088;                         // +0x88  only moved: set to 0, Steam 0x17c0128, GOG 0x17ead40
         uint8 _pad_0089[0x7];
@@ -711,7 +745,7 @@ public:
         uint32 m_Unk021C;                        // +0x21C  only moved: written, Steam 0x4195fd, GOG 0x1a5cd0
         uint32 m_Unk0220;                        // +0x220  only moved: written, Steam 0x419603, GOG 0x1a5cd6
         uint8 _pad_0224[0x4];
-        void* m_pUnk0228;                        // +0x228  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+        db::Combat_Tree* m_pUnk0228;             // +0x228  it leads to a Combat.Tree record: a getter of its settings is handed it, Steam 0x450330, GOG 0x50f000; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
         void* m_pUnk0230;                        // +0x230  memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint32 m_Unk0238;                        // +0x238  kind not proven: compared, Steam 0x4194a2, GOG 0x1a5b3e
         uint32 m_nUnk023C;                       // +0x23C  used as an unsigned number, Steam 0x4197c5, GOG 0x1a5f7d
@@ -808,7 +842,7 @@ public:
         uint8 _pad_0648[0x4];
         uint8 m_Unk064C;                         // +0x64C  kind not proven: compared with zero, Steam 0x169cfc, GOG 0x2c9f94
         uint8 _pad_064D[0xB];
-        void* m_pTarget;                         // +0x658  the setting CombatAttackData.Target fills it, a record of type Combat.Target, Steam 0x2c4f29, GOG 0x4b219d; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Combat_Target* m_pTarget;            // +0x658  the setting CombatAttackData.Target fills it, a record of type Combat.Target, Steam 0x2c4f29, GOG 0x4b219d; it leads to a Combat.Target record: a getter of its settings is handed it, Steam 0x712548, GOG 0x6fe248; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_Unk0660;                         // +0x660  only moved: set to 0, Steam 0x17b262a, GOG 0x17dd276
         uint8 _pad_0661[0x1];
         uint8 m_nUnk0662;                        // +0x662  masked, Steam 0x42bf38, GOG 0x6394f0
@@ -906,7 +940,7 @@ public:
         uint32 m_nUnk0C40;                       // +0xC40  used as an unsigned number, Steam 0x18c5de, GOG 0x1f8b92
         uint8 m_bUnk0C44;                        // +0xC44  set to 1, Steam 0x18c66f, GOG 0x1f8c23
         uint8 _pad_0C45[0x3];
-        void* m_pUnk0C48;                        // +0xC48  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Combat_HintList* m_pUnk0C48;         // +0xC48  it leads to a Combat.HintList record: a getter of its settings is handed it, Steam 0x1815dc4, GOG 0x183e554; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_0C50[0x10];
         void* m_pUnk0C60;                        // +0xC60  memory is reached through it, Steam 0x108178, GOG 0x10a9e3
         void* m_pUnk0C68;                        // +0xC68  memory is reached through it, Steam 0x11cda6, GOG 0x1f9f71
@@ -992,8 +1026,8 @@ public:
         void* m_pUnk0ED0;                        // +0xED0  memory is reached through it, Steam 0x1913cc, GOG 0x1fda4c
         uint8 _pad_0ED8[0x10];
         void* m_pUnk0EE8;                        // +0xEE8  memory is reached through it, Steam 0x114e74, GOG 0x190ea8
-        void* m_pUnk0EF0;                        // +0xEF0  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-        void* m_pUnk0EF8;                        // +0xEF8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Combat_Tree* m_pUnk0EF0;             // +0xEF0  it leads to a Combat.Tree record: a getter of its settings is handed it, Steam 0x2da758, GOG 0x2cb3b8; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+        db::Combat_Node* m_pUnk0EF8;             // +0xEF8  it leads to a Combat.Node record: a getter of its settings is handed it, Steam 0x278480, GOG 0x2b5a28; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk0F00;                        // +0xF00  memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_0F08[0x10];
         void* m_pUnk0F18;                        // +0xF18  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -1038,7 +1072,7 @@ public:
         uint8 _pad_0020[0x4];
         uint8 m_Unk0024;                         // +0x24  kind not proven: compared with zero, Steam 0x1881c6b, GOG 0x18a9003
         uint8 _pad_0025[0x3];
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Client_VisionMode* m_pUnk0028;       // +0x28  it leads to a Client.VisionMode record: a getter of its settings is handed it, Steam 0x6a706c, GOG 0x532ca0; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
         uint32 m_Unk0038;                        // +0x38  only moved: read, Steam 0x6a800e, GOG 0x533686
         uint8 _pad_003C[0x8];
@@ -1137,7 +1171,7 @@ public:
         // +0xE8: 8 bytes moved at once, one field or several: written, Steam 0x10e16ee, GOG 0x112e664
         uint8 _pad_00E8[0x8];
         uint64 m_Unk00F0;                        // +0xF0  kind not proven: compared, Steam 0x433a55, GOG 0x52f8dd
-        void* m_pUnk00F8;                        // +0xF8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Presentation_Settings* m_pUnk00F8;   // +0xF8  it leads to a Presentation.Settings record: a getter of its settings is handed it, Steam 0x17a289c, GOG 0x17cd4ec; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         void* m_pUnk0100;                        // +0x100  memory is reached through it, Steam 0xfebdf, GOG 0x10a4d8
         uint32 m_nUnk0108;                       // +0x108  used as an integer, Steam 0xcaba99, GOG 0xc80189
         uint32 m_nUnk010C;                       // +0x10C  used as an integer, Steam 0xcab98b, GOG 0xc8007b
@@ -1150,21 +1184,21 @@ public:
         uint32 m_Unk0128;                        // +0x128  only moved: written, Steam 0x5eb3ed, GOG 0x5c4725
         uint32 m_Unk012C;                        // +0x12C  only moved: written, Steam 0x5eb3f4, GOG 0x5c472c
         uint8 _pad_0130[0x48];
-        void* m_pPlayerActorID;                  // +0x178  the setting Presentation.Settings.PlayerActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f06, GOG 0x17ceb56; an address is stored in it, Steam 0x17a3f06, GOG 0x17ceb56
-        void* m_pTargetActorID;                  // +0x180  the setting Presentation.Settings.TargetActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f19, GOG 0x17ceb69; an address is stored in it, Steam 0x17a3f19, GOG 0x17ceb69
-        void* m_pSourceActorID;                  // +0x188  the setting Presentation.Settings.SourceActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f2c, GOG 0x17ceb7c; an address is stored in it, Steam 0x17a3f2c, GOG 0x17ceb7c
-        void* m_pPlayerMountActorID;             // +0x190  the setting Presentation.Settings.PlayerMountActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f43, GOG 0x17ceb93; an address is stored in it, Steam 0x17a3f43, GOG 0x17ceb93
+        db::Presentation_ActorID* m_pPlayerActorID; // +0x178  the setting Presentation.Settings.PlayerActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f06, GOG 0x17ceb56; an address is stored in it, Steam 0x17a3f06, GOG 0x17ceb56
+        db::Presentation_ActorID* m_pTargetActorID; // +0x180  the setting Presentation.Settings.TargetActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f19, GOG 0x17ceb69; an address is stored in it, Steam 0x17a3f19, GOG 0x17ceb69
+        db::Presentation_ActorID* m_pSourceActorID; // +0x188  the setting Presentation.Settings.SourceActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f2c, GOG 0x17ceb7c; an address is stored in it, Steam 0x17a3f2c, GOG 0x17ceb7c
+        db::Presentation_ActorID* m_pPlayerMountActorID; // +0x190  the setting Presentation.Settings.PlayerMountActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f43, GOG 0x17ceb93; an address is stored in it, Steam 0x17a3f43, GOG 0x17ceb93
         void* m_pUnk0198;                        // +0x198  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk01A0;                        // +0x1A0  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
         uint32 m_nUnk01A8;                       // +0x1A8  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
         uint8 m_bUnk01AC;                        // +0x1AC  set to 1, Steam 0x59d732, GOG 0x57c11e
         uint8 _pad_01AD[0x3];
-        void* m_pRecitalRelay;                   // +0x1B0  the setting Presentation.Settings.RecitalRelay fills it, a record of type Presentation.Relay, Steam 0x17a4057, GOG 0x17ceca7; an address is stored in it, Steam 0x17a4057, GOG 0x17ceca7
-        void* m_pRelayStubEvent;                 // +0x1B8  the setting Presentation.Settings.RelayStubEvent fills it, a record of type Presentation.Event, Steam 0x17a406a, GOG 0x17cecba; an address is stored in it, Steam 0x17a406a, GOG 0x17cecba
+        db::Presentation_Relay* m_pRecitalRelay; // +0x1B0  the setting Presentation.Settings.RecitalRelay fills it, a record of type Presentation.Relay, Steam 0x17a4057, GOG 0x17ceca7; an address is stored in it, Steam 0x17a4057, GOG 0x17ceca7
+        db::Presentation_Event* m_pRelayStubEvent; // +0x1B8  the setting Presentation.Settings.RelayStubEvent fills it, a record of type Presentation.Event, Steam 0x17a406a, GOG 0x17cecba; an address is stored in it, Steam 0x17a406a, GOG 0x17cecba
         uint16 m_Unk01C0;                        // +0x1C0  only moved: written, Steam 0x1167d5a, GOG 0x119eaf2
         uint8 _pad_01C2[0x6];
         uint64 m_Unk01C8;                        // +0x1C8  kind not proven: compared with zero, Steam 0x18277e0, GOG 0x184ff60
-        void* m_pTargetSettings;                 // +0x1D0  the setting Presentation.Settings.TargetSettings fills it, a record of type Presentation.TargetSettings, Steam 0x182780c, GOG 0x184ff8c; an address is stored in it, Steam 0x182780c, GOG 0x184ff8c
+        db::Presentation_TargetSettings* m_pTargetSettings; // +0x1D0  the setting Presentation.Settings.TargetSettings fills it, a record of type Presentation.TargetSettings, Steam 0x182780c, GOG 0x184ff8c; an address is stored in it, Steam 0x182780c, GOG 0x184ff8c
         // +0x208: 8 bytes moved at once, one field or several: written, Steam 0x18277ef, GOG 0x184ff6f
         uint8 _pad_01D8[0x38];
         float m_fUnk0210;                        // +0x210  a float instruction uses it, Steam 0x18277e8, GOG 0x184ff68
@@ -1193,7 +1227,7 @@ public:
         void* m_pUnk03A0;                        // +0x3A0  memory is reached through it, Steam 0x182aaa2, GOG 0x185320e
         uint8 _pad_03A8[0x8];
         void* m_pUnk03B0;                        // +0x3B0  memory is reached through it, Steam 0x3f12f0, GOG 0x2c5638
-        void* m_pIdentifySettings;               // +0x3B8  the setting Presentation.Settings.IdentifySettings fills it, a record of type Presentation.IdentifySettings, Steam 0x182a8d0, GOG 0x185303c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Presentation_IdentifySettings* m_pIdentifySettings; // +0x3B8  the setting Presentation.Settings.IdentifySettings fills it, a record of type Presentation.IdentifySettings, Steam 0x182a8d0, GOG 0x185303c; it leads to a Presentation.IdentifySettings record: a getter of its settings is handed it, Steam 0x182a048, GOG 0x18527b4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk03C0;                        // +0x3C0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk03C8;                        // +0x3C8  memory is reached through it, Steam 0x18288b5, GOG 0x1851021
         uint32 m_nUnk03D0;                       // +0x3D0  used as an unsigned number, Steam 0x18288a4, GOG 0x1851010
@@ -1206,15 +1240,15 @@ public:
         EActions m_eStartActionId;               // +0x418  the setting Presentation.IdentifySettings.StartActionId fills it, a value of EActions, Steam 0x182a8e0, GOG 0x185304c; kind not proven: compared with zero, Steam 0x182a8e8, GOG 0x1853054
         EActions m_eCycleActionId;               // +0x41C  the setting Presentation.IdentifySettings.CycleActionId fills it, a value of EActions, Steam 0x182a8ec, GOG 0x1853058; only moved: written, Steam 0x182a8ec, GOG 0x1853058
         uint8 _pad_0420[0x8];
-        void* m_pInputPrompt;                    // +0x428  the setting Presentation.IdentifySettings.InputPrompt fills it, a record of type Combat.Prompt, Steam 0x182a9a9, GOG 0x1853115; an address is stored in it, Steam 0x182a9a9, GOG 0x1853115
-        void* m_pUnk0430;                        // +0x430  an address is stored in it, Steam 0x182a90a, GOG 0x1853076
-        void* m_pTargetPredicate;                // +0x438  the setting Presentation.IdentifySettings.TargetPredicate fills it, a record of type Presentation.ObjectPredicate, Steam 0x182a93b, GOG 0x18530a7; an address is stored in it, Steam 0x182a93b, GOG 0x18530a7
-        void* m_pPrimaryMarker;                  // +0x440  the setting Presentation.IdentifySettings.PrimaryMarker fills it, a record of type Interface.NavMarkerType, Steam 0x182a95e, GOG 0x18530ca; an address is stored in it, Steam 0x182a95e, GOG 0x18530ca
-        void* m_pSecondaryMarker;                // +0x448  the setting Presentation.IdentifySettings.SecondaryMarker fills it, a record of type Interface.NavMarkerType, Steam 0x182a972, GOG 0x18530de; an address is stored in it, Steam 0x182a972, GOG 0x18530de
+        db::Combat_Prompt* m_pInputPrompt;       // +0x428  the setting Presentation.IdentifySettings.InputPrompt fills it, a record of type Combat.Prompt, Steam 0x182a9a9, GOG 0x1853115; an address is stored in it, Steam 0x182a9a9, GOG 0x1853115
+        db::Presentation_SequencePredicate* m_pUnk0430; // +0x430  it leads to a Presentation.SequencePredicate record: the setting Combat.Tree.IdentifyContextPredicate is stored in it, Steam 0x182a923, GOG 0x185308f; an address is stored in it, Steam 0x182a90a, GOG 0x1853076
+        db::Presentation_ObjectPredicate* m_pTargetPredicate; // +0x438  the setting Presentation.IdentifySettings.TargetPredicate fills it, a record of type Presentation.ObjectPredicate, Steam 0x182a93b, GOG 0x18530a7; an address is stored in it, Steam 0x182a93b, GOG 0x18530a7
+        db::Interface_NavMarkerType* m_pPrimaryMarker; // +0x440  the setting Presentation.IdentifySettings.PrimaryMarker fills it, a record of type Interface.NavMarkerType, Steam 0x182a95e, GOG 0x18530ca; an address is stored in it, Steam 0x182a95e, GOG 0x18530ca
+        db::Interface_NavMarkerType* m_pSecondaryMarker; // +0x448  the setting Presentation.IdentifySettings.SecondaryMarker fills it, a record of type Interface.NavMarkerType, Steam 0x182a972, GOG 0x18530de; an address is stored in it, Steam 0x182a972, GOG 0x18530de
         void* m_pOnMarkedTarget;                 // +0x450  the setting Presentation.IdentifySettings.OnMarkedTarget fills it, a record, Steam 0x182aa18, GOG 0x1853184; an address is stored in it, Steam 0x182aa18, GOG 0x1853184
-        void* m_pCommandSet;                     // +0x458  the setting Presentation.IdentifySettings.CommandSet fills it, a record of type Profile.CommandSet, Steam 0x182a995, GOG 0x1853101; an address is stored in it, Steam 0x182a995, GOG 0x1853101
-        void* m_pFirstEvent;                     // +0x460  the setting Presentation.IdentifySettings.FirstEvent fills it, a record of type Presentation.Event, Steam 0x182a9cc, GOG 0x1853138; an address is stored in it, Steam 0x182a9cc, GOG 0x1853138
-        void* m_pCycleEvent;                     // +0x468  the setting Presentation.IdentifySettings.CycleEvent fills it, a record of type Presentation.Event, Steam 0x182a9e0, GOG 0x185314c; an address is stored in it, Steam 0x182a9e0, GOG 0x185314c
+        db::Profile_CommandSet* m_pCommandSet;   // +0x458  the setting Presentation.IdentifySettings.CommandSet fills it, a record of type Profile.CommandSet, Steam 0x182a995, GOG 0x1853101; an address is stored in it, Steam 0x182a995, GOG 0x1853101
+        db::Presentation_Event* m_pFirstEvent;   // +0x460  the setting Presentation.IdentifySettings.FirstEvent fills it, a record of type Presentation.Event, Steam 0x182a9cc, GOG 0x1853138; an address is stored in it, Steam 0x182a9cc, GOG 0x1853138
+        db::Presentation_Event* m_pCycleEvent;   // +0x468  the setting Presentation.IdentifySettings.CycleEvent fills it, a record of type Presentation.Event, Steam 0x182a9e0, GOG 0x185314c; an address is stored in it, Steam 0x182a9e0, GOG 0x185314c
         uint8 _pad_0470[0x28];
         void* m_pUnk0498;                        // +0x498  memory is reached through it, Steam 0x43d9fa, GOG 0x186eba
         void* m_pUnk04A0;                        // +0x4A0  memory is reached through it, Steam 0x18d76c, GOG 0x186e04
@@ -1287,11 +1321,11 @@ public:
         void* m_pUnk0038;                        // +0x38  an address is stored in it, Steam 0x17b8e69, GOG 0x17e3ac1
         uint8 _pad_0040[0x8];
         void* m_pUnk0048;                        // +0x48  an address is stored in it, Steam 0x17b8e74, GOG 0x17e3acc
-        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::PhotoMode_Settings* m_pUnk0050;      // +0x50  it leads to a PhotoMode.Settings record: a getter of its settings is handed it, Steam 0xcb9150, GOG 0xc8e420; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint8 _pad_0058[0x8];
-        void* m_pApertures;                      // +0x60  the setting PhotoMode.Settings.Apertures fills it, a record of type PhotoMode.ApertureSet, Steam 0x17bb729, GOG 0x17e6381; an address is stored in it, Steam 0x17bb729, GOG 0x17e6381
+        db::PhotoMode_ApertureSet* m_pApertures; // +0x60  the setting PhotoMode.Settings.Apertures fills it, a record of type PhotoMode.ApertureSet, Steam 0x17bb729, GOG 0x17e6381; an address is stored in it, Steam 0x17bb729, GOG 0x17e6381
         uint8 _pad_0068[0x8];
-        void* m_pSlowMo;                         // +0x70  the setting PhotoMode.Settings.SlowMo fills it, a record of type SlowMo, Steam 0x17bb5d0, GOG 0x17e6228; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+        db::SlowMo* m_pSlowMo;                   // +0x70  the setting PhotoMode.Settings.SlowMo fills it, a record of type SlowMo, Steam 0x17bb5d0, GOG 0x17e6228; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
         uint8 _pad_0078[0x8];
         int32 m_nUnk0080;                        // +0x80  used as a signed number, Steam 0x4e80d8, GOG 0x2be204
         uint32 m_nUnk0084;                       // +0x84  used as an unsigned number, Steam 0xcbaa86, GOG 0xc8fd56
@@ -1361,7 +1395,7 @@ public:
         uint8 _pad_04E1[0x7];
         uint8 m_Unk04E8;                         // +0x4E8  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
         uint8 _pad_04E9[0x7];
-        void* m_pAnchorNavMarker;                // +0x4F0  the setting PhotoMode.Settings.AnchorNavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_NavMarkerType* m_pAnchorNavMarker; // +0x4F0  the setting PhotoMode.Settings.AnchorNavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         void* m_pUnk04F8;                        // +0x4F8  an address is stored in it, Steam 0x60d043, GOG 0x28305f
         void* m_pUnk0500;                        // +0x500  memory is reached through it, Steam 0x10818d, GOG 0x28306a
         void* m_pUnk0508;                        // +0x508  memory is reached through it, Steam 0x108198, GOG 0x283075
@@ -1384,7 +1418,7 @@ public:
         void* m_pUnk0580;                        // +0x580  memory is reached through it, Steam 0x60cf0b, GOG 0x282f27
         void* m_pUnk0588;                        // +0x588  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
         void* m_pUnk0590;                        // +0x590  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pDefaultMapTarget;               // +0x598  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0x598  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to a Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_05A0[0x8];
         float m_fUnk05A8;                        // +0x5A8  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk05AC;                        // +0x5AC  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -1430,7 +1464,7 @@ public:
         uint32 m_nUnk08F8;                       // +0x8F8  used as an integer, Steam 0x17bbfeb, GOG 0x17e6c43
         uint32 m_Unk08FC;                        // +0x8FC  kind not proven: compared, Steam 0x17bbff8, GOG 0x17e6c50
         uint8 _pad_0900[0x40];
-        void* m_pCameraDistance;                 // +0x940  the setting PhotoMode.Settings.CameraDistance fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b; an address is stored in it, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pCameraDistance; // +0x940  the setting PhotoMode.Settings.CameraDistance fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b; an address is stored in it, Steam 0x184975b, GOG 0x187197b
         float m_fUnk0948;                        // +0x948  a float instruction uses it, Steam 0x17b9da9, GOG 0x17e4a01
         float m_fUnk094C;                        // +0x94C  a float instruction uses it, Steam 0x17b9da1, GOG 0x17e49f9
         uint8 _pad_0950[0x4];
@@ -1444,7 +1478,7 @@ public:
         uint8 m_Unk0970;                         // +0x970  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
         uint8 m_Unk0971;                         // +0x971  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 _pad_0972[0x6];
-        void* m_pCameraStrafe;                   // +0x978  the setting PhotoMode.Settings.CameraStrafe fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b; an address is stored in it, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pCameraStrafe; // +0x978  the setting PhotoMode.Settings.CameraStrafe fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b; an address is stored in it, Steam 0x184975b, GOG 0x187197b
         float m_fUnk0980;                        // +0x980  a float instruction uses it, Steam 0x17b9d31, GOG 0x17e4989
         float m_fUnk0984;                        // +0x984  a float instruction uses it, Steam 0x17b9d29, GOG 0x17e4981
         uint8 _pad_0988[0x4];
@@ -1458,7 +1492,7 @@ public:
         uint8 m_Unk09A8;                         // +0x9A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
         uint8 m_Unk09A9;                         // +0x9A9  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 _pad_09AA[0x6];
-        void* m_pCameraPedestal;                 // +0x9B0  the setting PhotoMode.Settings.CameraPedestal fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b; an address is stored in it, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pCameraPedestal; // +0x9B0  the setting PhotoMode.Settings.CameraPedestal fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b; an address is stored in it, Steam 0x184975b, GOG 0x187197b
         float m_fUnk09B8;                        // +0x9B8  a float instruction uses it, Steam 0x17b9d66, GOG 0x17e49be
         float m_fUnk09BC;                        // +0x9BC  a float instruction uses it, Steam 0x17b9d5e, GOG 0x17e49b6
         uint8 _pad_09C0[0x4];
@@ -1500,7 +1534,7 @@ public:
         uint8 _pad_0B18[0x4];
         uint32 m_Unk0B1C;                        // +0xB1C  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk0B20;                        // +0xB20  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pBrightness;                     // +0xB28  the setting PhotoModeVisualOptions.Brightness fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pBrightness; // +0xB28  the setting PhotoModeVisualOptions.Brightness fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0xB30: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_0B30[0xC];
         uint8 m_Unk0B3C;                         // +0xB3C  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1576,7 +1610,7 @@ public:
         uint8 _pad_0EB0[0x4];
         uint32 m_Unk0EB4;                        // +0xEB4  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk0EB8;                        // +0xEB8  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pContrast;                       // +0xEC0  the setting PhotoModeVisualOptions.Contrast fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pContrast;  // +0xEC0  the setting PhotoModeVisualOptions.Contrast fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0xEC8: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_0EC8[0xC];
         uint8 m_Unk0ED4;                         // +0xED4  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1652,7 +1686,7 @@ public:
         uint8 _pad_1248[0x4];
         uint32 m_Unk124C;                        // +0x124C  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk1250;                        // +0x1250  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pSharpness;                      // +0x1258  the setting PhotoModeVisualOptions.Sharpness fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pSharpness; // +0x1258  the setting PhotoModeVisualOptions.Sharpness fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x1260: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_1260[0xC];
         uint8 m_Unk126C;                         // +0x126C  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1728,7 +1762,7 @@ public:
         uint8 _pad_15E0[0x4];
         uint32 m_Unk15E4;                        // +0x15E4  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk15E8;                        // +0x15E8  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pSaturation;                     // +0x15F0  the setting PhotoModeVisualOptions.Saturation fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pSaturation; // +0x15F0  the setting PhotoModeVisualOptions.Saturation fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x15F8: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_15F8[0xC];
         uint8 m_Unk1604;                         // +0x1604  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1804,7 +1838,7 @@ public:
         uint8 _pad_1978[0x4];
         uint32 m_Unk197C;                        // +0x197C  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk1980;                        // +0x1980  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pFilters;                        // +0x1988  the setting PhotoMode.Settings.Filters fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pFilters;   // +0x1988  the setting PhotoMode.Settings.Filters fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x1990: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_1990[0xC];
         uint8 m_Unk199C;                         // +0x199C  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1880,7 +1914,7 @@ public:
         uint8 _pad_1D10[0x4];
         uint32 m_Unk1D14;                        // +0x1D14  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk1D18;                        // +0x1D18  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pStyles;                         // +0x1D20  the setting PhotoMode.Settings.Styles fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pStyles;    // +0x1D20  the setting PhotoMode.Settings.Styles fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x1D28: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_1D28[0xC];
         uint8 m_Unk1D34;                         // +0x1D34  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1956,7 +1990,7 @@ public:
         uint8 _pad_20A8[0x4];
         uint32 m_Unk20AC;                        // +0x20AC  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk20B0;                        // +0x20B0  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pVignette;                       // +0x20B8  the setting PhotoMode.Settings.Vignette fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pVignette;  // +0x20B8  the setting PhotoMode.Settings.Vignette fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x20C0: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_20C0[0xC];
         uint8 m_Unk20CC;                         // +0x20CC  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -2032,7 +2066,7 @@ public:
         uint8 _pad_2440[0x4];
         uint32 m_Unk2444;                        // +0x2444  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk2448;                        // +0x2448  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pTextures;                       // +0x2450  the setting PhotoMode.Settings.Textures fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pTextures;  // +0x2450  the setting PhotoMode.Settings.Textures fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x2458: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_2458[0xC];
         uint8 m_Unk2464;                         // +0x2464  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -2108,7 +2142,7 @@ public:
         uint8 _pad_27D8[0x4];
         uint32 m_Unk27DC;                        // +0x27DC  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk27E0;                        // +0x27E0  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pFrames;                         // +0x27E8  the setting PhotoMode.Settings.Frames fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pFrames;    // +0x27E8  the setting PhotoMode.Settings.Frames fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x27F0: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_27F0[0xC];
         uint8 m_Unk27FC;                         // +0x27FC  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -2184,7 +2218,7 @@ public:
         uint8 _pad_2B70[0x4];
         uint32 m_Unk2B74;                        // +0x2B74  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk2B78;                        // +0x2B78  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pBackdrops;                      // +0x2B80  the setting PhotoMode.Settings.Backdrops fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        db::PhotoMode_MaterialSet* m_pBackdrops; // +0x2B80  the setting PhotoMode.Settings.Backdrops fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; it leads to a PhotoMode.MaterialSet record: a getter of its settings is handed it, Steam 0xd35120, GOG 0xd14680; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x2B88: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_2B88[0xC];
         uint8 m_Unk2B94;                         // +0x2B94  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -2255,7 +2289,7 @@ public:
         uint8 m_Unk2EF2;                         // +0x2EF2  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk2EF3;                         // +0x2EF3  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_2EF4[0x4];
-        void* m_pUnk2EF8;                        // +0x2EF8  memory is reached through it, Steam 0xd3594a, GOG 0xd14eaa
+        db::PhotoMode_FacialAnimSet* m_pUnk2EF8; // +0x2EF8  it leads to a PhotoMode.FacialAnimSet record: a getter of its settings is handed it, Steam 0xd35920, GOG 0xd14e80; memory is reached through it, Steam 0xd3594a, GOG 0xd14eaa
         uint8 _pad_2F00[0x4];
         uint32 m_Unk2F04;                        // +0x2F04  only moved: written, Steam 0xd3dbb6, GOG 0xd1d116
         void* m_pUnk2F08;                        // +0x2F08  memory is reached through it, Steam 0xcb3341, GOG 0xc88591
@@ -2313,11 +2347,11 @@ public:
         uint8 m_Unk307A;                         // +0x307A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk307B;                         // +0x307B  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_307C[0xC];
-        void* m_pLogos;                          // +0x3088  the setting PhotoMode.Settings.Logos fills it, a record of type PhotoMode.ElementSet, Steam 0xd3d826, GOG 0xd1cd86; an address is stored in it, Steam 0xd3d826, GOG 0xd1cd86
+        db::PhotoMode_ElementSet* m_pLogos;      // +0x3088  the setting PhotoMode.Settings.Logos fills it, a record of type PhotoMode.ElementSet, Steam 0xd3d826, GOG 0xd1cd86; an address is stored in it, Steam 0xd3d826, GOG 0xd1cd86
         uint8 _pad_3090[0x4];
         uint32 m_Unk3094;                        // +0x3094  only moved: written, Steam 0xd3d912, GOG 0xd1ce72
         uint8 _pad_3098[0x8];
-        void* m_pUnk30A0;                        // +0x30A0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk30A0;   // +0x30A0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk30A8;                        // +0x30A8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk30AC;                        // +0x30AC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_30B0[0x4];
@@ -2331,7 +2365,7 @@ public:
         uint8 m_Unk30D0;                         // +0x30D0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
         uint8 m_Unk30D1;                         // +0x30D1  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 _pad_30D2[0x6];
-        void* m_pUnk30D8;                        // +0x30D8  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk30D8;   // +0x30D8  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk30E0;                        // +0x30E0  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk30E4;                        // +0x30E4  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_30E8[0x4];
@@ -2357,7 +2391,7 @@ public:
         void* m_pUnk3148;                        // +0x3148  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3150;                        // +0x3150  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_3158[0x20];
-        void* m_pUnk3178;                        // +0x3178  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk3178;   // +0x3178  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3180;                        // +0x3180  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3184;                        // +0x3184  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3188[0x4];
@@ -2381,7 +2415,7 @@ public:
         uint8 m_Unk3238;                         // +0x3238  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3239[0x3E];
         uint8 m_Unk3277;                         // +0x3277  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk3278;                        // +0x3278  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ScaleParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk3278; // +0x3278  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ScaleParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk3280;                        // +0x3280  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3284[0x5];
         uint8 m_Unk3289;                         // +0x3289  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2395,7 +2429,7 @@ public:
         void* m_pUnk32B0;                        // +0x32B0  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk32B8;                        // +0x32B8  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_32C0[0x20];
-        void* m_pUnk32E0;                        // +0x32E0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk32E0;   // +0x32E0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk32E8;                        // +0x32E8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk32EC;                        // +0x32EC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_32F0[0x4];
@@ -2419,7 +2453,7 @@ public:
         uint8 m_Unk33A0;                         // +0x33A0  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_33A1[0x3E];
         uint8 m_Unk33DF;                         // +0x33DF  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk33E0;                        // +0x33E0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.RotationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk33E0; // +0x33E0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.RotationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk33E8;                        // +0x33E8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_33EC[0x5];
         uint8 m_Unk33F1;                         // +0x33F1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2433,7 +2467,7 @@ public:
         void* m_pUnk3418;                        // +0x3418  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3420;                        // +0x3420  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_3428[0x20];
-        void* m_pUnk3448;                        // +0x3448  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk3448;   // +0x3448  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3450;                        // +0x3450  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3454;                        // +0x3454  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3458[0x4];
@@ -2457,7 +2491,7 @@ public:
         uint8 m_Unk3508;                         // +0x3508  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3509[0x3E];
         uint8 m_Unk3547;                         // +0x3547  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk3548;                        // +0x3548  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.OpacityParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk3548; // +0x3548  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.OpacityParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk3550;                        // +0x3550  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3554[0x5];
         uint8 m_Unk3559;                         // +0x3559  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2471,7 +2505,7 @@ public:
         void* m_pUnk3580;                        // +0x3580  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3588;                        // +0x3588  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_3590[0x20];
-        void* m_pUnk35B0;                        // +0x35B0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk35B0;   // +0x35B0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk35B8;                        // +0x35B8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk35BC;                        // +0x35BC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_35C0[0x4];
@@ -2495,7 +2529,7 @@ public:
         uint8 m_Unk3670;                         // +0x3670  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3671[0x3E];
         uint8 m_Unk36AF;                         // +0x36AF  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk36B0;                        // +0x36B0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorHueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk36B0; // +0x36B0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorHueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk36B8;                        // +0x36B8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_36BC[0x5];
         uint8 m_Unk36C1;                         // +0x36C1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2509,7 +2543,7 @@ public:
         void* m_pUnk36E8;                        // +0x36E8  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk36F0;                        // +0x36F0  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_36F8[0x20];
-        void* m_pUnk3718;                        // +0x3718  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk3718;   // +0x3718  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3720;                        // +0x3720  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3724;                        // +0x3724  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3728[0x4];
@@ -2533,7 +2567,7 @@ public:
         uint8 m_Unk37D8;                         // +0x37D8  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_37D9[0x3E];
         uint8 m_Unk3817;                         // +0x3817  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk3818;                        // +0x3818  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorSaturationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk3818; // +0x3818  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorSaturationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk3820;                        // +0x3820  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3824[0x5];
         uint8 m_Unk3829;                         // +0x3829  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2547,7 +2581,7 @@ public:
         void* m_pUnk3850;                        // +0x3850  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3858;                        // +0x3858  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_3860[0x20];
-        void* m_pUnk3880;                        // +0x3880  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk3880;   // +0x3880  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3888;                        // +0x3888  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk388C;                        // +0x388C  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3890[0x4];
@@ -2571,7 +2605,7 @@ public:
         uint8 m_Unk3940;                         // +0x3940  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3941[0x3E];
         uint8 m_Unk397F;                         // +0x397F  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk3980;                        // +0x3980  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorValueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk3980; // +0x3980  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorValueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk3988;                        // +0x3988  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_398C[0x5];
         uint8 m_Unk3991;                         // +0x3991  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2649,11 +2683,11 @@ public:
         uint8 m_Unk3C22;                         // +0x3C22  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk3C23;                         // +0x3C23  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_3C24[0xC];
-        void* m_pStickers;                       // +0x3C30  the setting PhotoMode.Settings.Stickers fills it, a record of type PhotoMode.ElementSet, Steam 0xd3d826, GOG 0xd1cd86; an address is stored in it, Steam 0xd3d826, GOG 0xd1cd86
+        db::PhotoMode_ElementSet* m_pStickers;   // +0x3C30  the setting PhotoMode.Settings.Stickers fills it, a record of type PhotoMode.ElementSet, Steam 0xd3d826, GOG 0xd1cd86; an address is stored in it, Steam 0xd3d826, GOG 0xd1cd86
         uint8 _pad_3C38[0x4];
         uint32 m_Unk3C3C;                        // +0x3C3C  only moved: written, Steam 0xd3d912, GOG 0xd1ce72
         uint8 _pad_3C40[0x8];
-        void* m_pUnk3C48;                        // +0x3C48  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk3C48;   // +0x3C48  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3C50;                        // +0x3C50  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3C54;                        // +0x3C54  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3C58[0x4];
@@ -2667,7 +2701,7 @@ public:
         uint8 m_Unk3C78;                         // +0x3C78  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
         uint8 m_Unk3C79;                         // +0x3C79  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 _pad_3C7A[0x6];
-        void* m_pUnk3C80;                        // +0x3C80  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk3C80;   // +0x3C80  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3C88;                        // +0x3C88  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3C8C;                        // +0x3C8C  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3C90[0x4];
@@ -2693,7 +2727,7 @@ public:
         void* m_pUnk3CF0;                        // +0x3CF0  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3CF8;                        // +0x3CF8  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_3D00[0x20];
-        void* m_pUnk3D20;                        // +0x3D20  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk3D20;   // +0x3D20  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3D28;                        // +0x3D28  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3D2C;                        // +0x3D2C  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3D30[0x4];
@@ -2717,7 +2751,7 @@ public:
         uint8 m_Unk3DE0;                         // +0x3DE0  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3DE1[0x3E];
         uint8 m_Unk3E1F;                         // +0x3E1F  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk3E20;                        // +0x3E20  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ScaleParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk3E20; // +0x3E20  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ScaleParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk3E28;                        // +0x3E28  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3E2C[0x5];
         uint8 m_Unk3E31;                         // +0x3E31  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2731,7 +2765,7 @@ public:
         void* m_pUnk3E58;                        // +0x3E58  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3E60;                        // +0x3E60  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_3E68[0x20];
-        void* m_pUnk3E88;                        // +0x3E88  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk3E88;   // +0x3E88  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3E90;                        // +0x3E90  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3E94;                        // +0x3E94  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3E98[0x4];
@@ -2755,7 +2789,7 @@ public:
         uint8 m_Unk3F48;                         // +0x3F48  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3F49[0x3E];
         uint8 m_Unk3F87;                         // +0x3F87  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk3F88;                        // +0x3F88  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.RotationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk3F88; // +0x3F88  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.RotationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk3F90;                        // +0x3F90  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3F94[0x5];
         uint8 m_Unk3F99;                         // +0x3F99  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2769,7 +2803,7 @@ public:
         void* m_pUnk3FC0;                        // +0x3FC0  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3FC8;                        // +0x3FC8  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_3FD0[0x20];
-        void* m_pUnk3FF0;                        // +0x3FF0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk3FF0;   // +0x3FF0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3FF8;                        // +0x3FF8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3FFC;                        // +0x3FFC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_4000[0x4];
@@ -2793,7 +2827,7 @@ public:
         uint8 m_Unk40B0;                         // +0x40B0  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_40B1[0x3E];
         uint8 m_Unk40EF;                         // +0x40EF  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk40F0;                        // +0x40F0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.OpacityParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk40F0; // +0x40F0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.OpacityParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk40F8;                        // +0x40F8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_40FC[0x5];
         uint8 m_Unk4101;                         // +0x4101  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2807,7 +2841,7 @@ public:
         void* m_pUnk4128;                        // +0x4128  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk4130;                        // +0x4130  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_4138[0x20];
-        void* m_pUnk4158;                        // +0x4158  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk4158;   // +0x4158  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk4160;                        // +0x4160  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk4164;                        // +0x4164  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_4168[0x4];
@@ -2831,7 +2865,7 @@ public:
         uint8 m_Unk4218;                         // +0x4218  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_4219[0x3E];
         uint8 m_Unk4257;                         // +0x4257  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk4258;                        // +0x4258  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorHueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk4258; // +0x4258  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorHueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk4260;                        // +0x4260  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_4264[0x5];
         uint8 m_Unk4269;                         // +0x4269  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2845,7 +2879,7 @@ public:
         void* m_pUnk4290;                        // +0x4290  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk4298;                        // +0x4298  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_42A0[0x20];
-        void* m_pUnk42C0;                        // +0x42C0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk42C0;   // +0x42C0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk42C8;                        // +0x42C8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk42CC;                        // +0x42CC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_42D0[0x4];
@@ -2869,7 +2903,7 @@ public:
         uint8 m_Unk4380;                         // +0x4380  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_4381[0x3E];
         uint8 m_Unk43BF;                         // +0x43BF  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk43C0;                        // +0x43C0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorSaturationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk43C0; // +0x43C0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorSaturationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk43C8;                        // +0x43C8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_43CC[0x5];
         uint8 m_Unk43D1;                         // +0x43D1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -2883,7 +2917,7 @@ public:
         void* m_pUnk43F8;                        // +0x43F8  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk4400;                        // +0x4400  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
         uint8 _pad_4408[0x20];
-        void* m_pUnk4428;                        // +0x4428  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk4428;   // +0x4428  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk4430;                        // +0x4430  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk4434;                        // +0x4434  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_4438[0x4];
@@ -2907,7 +2941,7 @@ public:
         uint8 m_Unk44E8;                         // +0x44E8  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_44E9[0x3E];
         uint8 m_Unk4527;                         // +0x4527  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pUnk4528;                        // +0x4528  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorValueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pUnk4528; // +0x4528  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorValueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk4530;                        // +0x4530  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_4534[0x5];
         uint8 m_Unk4539;                         // +0x4539  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -3018,7 +3052,7 @@ public:
         uint8 m_Unk4C9A;                         // +0x4C9A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk4C9B;                         // +0x4C9B  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_4C9C[0x4];
-        void* m_pUnk4CA0;                        // +0x4CA0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk4CA0;   // +0x4CA0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk4CA8;                        // +0x4CA8  a float instruction uses it, Steam 0x17b9d03, GOG 0x17e495b
         float m_fUnk4CAC;                        // +0x4CAC  a float instruction uses it, Steam 0x17b9cfb, GOG 0x17e4953
         uint8 _pad_4CB0[0x4];
@@ -3041,7 +3075,7 @@ public:
         uint8 m_Unk4D60;                         // +0x4D60  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_4D61[0x3E];
         uint8 m_Unk4D9F;                         // +0x4D9F  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pCameraRollParam;                // +0x4DA0  the setting PhotoMode.Settings.CameraRollParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pCameraRollParam; // +0x4DA0  the setting PhotoMode.Settings.CameraRollParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk4DA8;                        // +0x4DA8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_4DAC[0x5];
         uint8 m_Unk4DB1;                         // +0x4DB1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -3062,7 +3096,7 @@ public:
         uint8 m_Unk4E02;                         // +0x4E02  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk4E03;                         // +0x4E03  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_4E04[0x4];
-        void* m_pUnk4E08;                        // +0x4E08  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk4E08;   // +0x4E08  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk4E10;                        // +0x4E10  a float instruction uses it, Steam 0x17b9cd1, GOG 0x17e4929
         float m_fUnk4E14;                        // +0x4E14  a float instruction uses it, Steam 0x17b9cc9, GOG 0x17e4921
         uint8 _pad_4E18[0x4];
@@ -3085,7 +3119,7 @@ public:
         uint8 m_Unk4EC8;                         // +0x4EC8  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_4EC9[0x3E];
         uint8 m_Unk4F07;                         // +0x4F07  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pCameraFOVParam;                 // +0x4F08  the setting PhotoMode.Settings.CameraFOVParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pCameraFOVParam; // +0x4F08  the setting PhotoMode.Settings.CameraFOVParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk4F10;                        // +0x4F10  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_4F14[0x5];
         uint8 m_Unk4F19;                         // +0x4F19  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -3127,7 +3161,7 @@ public:
         uint8 m_Unk500A;                         // +0x500A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk500B;                         // +0x500B  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_500C[0x4];
-        void* m_pUnk5010;                        // +0x5010  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk5010;   // +0x5010  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk5018;                        // +0x5018  a float instruction uses it, Steam 0x17b9de6, GOG 0x17e4a3e
         float m_fUnk501C;                        // +0x501C  a float instruction uses it, Steam 0x17b9dde, GOG 0x17e4a36
         uint8 _pad_5020[0x4];
@@ -3151,7 +3185,7 @@ public:
         uint8 m_Unk50D0;                         // +0x50D0  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_50D1[0x3E];
         uint8 m_Unk510F;                         // +0x510F  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pFocusDistanceParam;             // +0x5110  the setting PhotoMode.Settings.FocusDistanceParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pFocusDistanceParam; // +0x5110  the setting PhotoMode.Settings.FocusDistanceParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk5118;                        // +0x5118  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_511C[0x5];
         uint8 m_Unk5121;                         // +0x5121  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -3172,7 +3206,7 @@ public:
         uint8 m_Unk5172;                         // +0x5172  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk5173;                         // +0x5173  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_5174[0x4];
-        void* m_pUnk5178;                        // +0x5178  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
+        db::PhotoMode_SpringValue* m_pUnk5178;   // +0x5178  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk5180;                        // +0x5180  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk5184;                        // +0x5184  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_5188[0x4];
@@ -3196,7 +3230,7 @@ public:
         uint8 m_Unk5238;                         // +0x5238  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_5239[0x3E];
         uint8 m_Unk5277;                         // +0x5277  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        void* m_pBlurIntensityParam;             // +0x5278  the setting PhotoMode.Settings.BlurIntensityParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
+        db::PhotoMode_MaterialParam* m_pBlurIntensityParam; // +0x5278  the setting PhotoMode.Settings.BlurIntensityParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
         float m_fUnk5280;                        // +0x5280  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_5284[0x5];
         uint8 m_Unk5289;                         // +0x5289  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
@@ -3320,16 +3354,16 @@ public:
     Unk2FE0View* m_pUnk2FE0;                     // +0x2FE0  memory is reached through it, Steam 0x1762d4, GOG 0x18e01c
     struct Unk2FE8View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x176f04, GOG 0x183b8b
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        void* m_pBehaviorRuleset;                // +0x10  the setting Camera.BehaviorPicker.BehaviorRuleset fills it, a record of type Camera.BehaviorRuleList, Steam 0x1826026, GOG 0x184e70e; an address is stored in it, Steam 0x1826026, GOG 0x184e70e
+        db::Camera_BehaviorPicker* m_pUnk0008;   // +0x8  it leads to a Camera.BehaviorPicker record: a getter of its settings is handed it, Steam 0x1825e38, GOG 0x184e520; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Camera_BehaviorRuleList* m_pBehaviorRuleset; // +0x10  the setting Camera.BehaviorPicker.BehaviorRuleset fills it, a record of type Camera.BehaviorRuleList, Steam 0x1826026, GOG 0x184e70e; an address is stored in it, Steam 0x1826026, GOG 0x184e70e
         uint64 m_Unk0018;                        // +0x18  kind not proven: compared with zero, Steam 0x523941, GOG 0x183f1d
         void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk0028;                        // +0x28  kind not proven: compared with zero, Steam 0x5239d2, GOG 0x183fae
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        void* m_pDefaultBehavior;                // +0x38  the setting Camera.BehaviorPicker.DefaultBehavior fills it, a record of type Camera.Behavior, Steam 0x1826033, GOG 0x184e71b; an address is stored in it, Steam 0x1826033, GOG 0x184e71b
-        void* m_pSpectatorBehavior;              // +0x40  the setting Camera.BehaviorPicker.SpectatorBehavior fills it, a record of type Camera.Behavior, Steam 0x182603c, GOG 0x184e724; an address is stored in it, Steam 0x182603c, GOG 0x184e724
-        void* m_pDefaultCharacterDissolve;       // +0x48  the setting Camera.BaseSettings.DefaultCharacterDissolve fills it, a record of type Camera.CharacterDissolve, Steam 0x1826054, GOG 0x184e73c; an address is stored in it, Steam 0x1826054, GOG 0x184e73c
-        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Camera_Behavior* m_pUnk0030;         // +0x30  it leads to a Camera.Behavior record: a getter of its settings is handed it, Steam 0x790858, GOG 0x78a248; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Camera_Behavior* m_pDefaultBehavior; // +0x38  the setting Camera.BehaviorPicker.DefaultBehavior fills it, a record of type Camera.Behavior, Steam 0x1826033, GOG 0x184e71b; an address is stored in it, Steam 0x1826033, GOG 0x184e71b
+        db::Camera_Behavior* m_pSpectatorBehavior; // +0x40  the setting Camera.BehaviorPicker.SpectatorBehavior fills it, a record of type Camera.Behavior, Steam 0x182603c, GOG 0x184e724; an address is stored in it, Steam 0x182603c, GOG 0x184e724
+        db::Camera_CharacterDissolve* m_pDefaultCharacterDissolve; // +0x48  the setting Camera.BaseSettings.DefaultCharacterDissolve fills it, a record of type Camera.CharacterDissolve, Steam 0x1826054, GOG 0x184e73c; an address is stored in it, Steam 0x1826054, GOG 0x184e73c
+        db::Profile_GlobalOptions* m_pUnk0050;   // +0x50  it leads to a Profile.GlobalOptions record: a getter of its settings is handed it, Steam 0x17d4b3c, GOG 0x17fd4b8; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 _pad_0058[0x431];
         uint8 m_Unk0489;                         // +0x489  kind not proven: compared with zero, Steam 0x52390c, GOG 0x183ee8
         uint8 m_Unk048A;                         // +0x48A  kind not proven: compared, Steam 0x523935, GOG 0x183f11
@@ -3513,22 +3547,15 @@ public:
         uint32 m_nUnk2C30;                       // +0x2C30  used as an unsigned number, Steam 0x1d5cd0a, GOG 0x1d7688a
     };
     Unk3998View* m_pUnk3998;                     // +0x3998  memory is reached through it, Steam 0x1d5ccf8, GOG 0x1d76878
-    struct Unk39A0View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x31134c, GOG 0x178c98
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x176cf69, GOG 0x1798191
-    };
-    Unk39A0View* m_pUnk39A0;                     // +0x39A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Record* m_pUnk39A0;                      // +0x39A0  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_39A8[0x8];
     uint8 m_Unk39B0;                             // +0x39B0  kind not proven: compared, Steam 0x43b8ea, GOG 0x193aa2
     uint8 m_Unk39B1;                             // +0x39B1  kind not proven: compared, Steam 0x10e220e, GOG 0x10d5dda
     uint8 m_Unk39B2;                             // +0x39B2  only moved: set to 0, Steam 0x1d5cbcb, GOG 0x1d7674b
     uint8 _pad_39B3[0x5];
-    void* m_pUnk39B8;                            // +0x39B8  an address is stored in it, Steam 0x19beaa6, GOG 0x19e2836; the setting PathSystem.QueryProfiles.Shape fills it, a record of type PathSystem.Shapes, Steam 0x19beaa6, GOG 0x19e2836
-    void* m_pUnk39C0;                            // +0x39C0  an address is stored in it, Steam 0x19beac6, GOG 0x19e2856; the setting PathSystem.QueryProfiles.Shape fills it, a record of type PathSystem.Shapes, Steam 0x19beac6, GOG 0x19e2856
-    void* m_pObstacleExclusionSet;               // +0x39C8  the setting PathSystem.QueryProfiles.ObstacleExclusionSet fills it, a record of type PathSystem.ObstacleExclusionSets, Steam 0x19bead5, GOG 0x19e2865; an address is stored in it, Steam 0x19bead5, GOG 0x19e2865
+    db::PathSystem_Shapes* m_pUnk39B8;           // +0x39B8  an address is stored in it, Steam 0x19beaa6, GOG 0x19e2836; the setting PathSystem.QueryProfiles.Shape fills it, a record of type PathSystem.Shapes, Steam 0x19beaa6, GOG 0x19e2836
+    db::PathSystem_Shapes* m_pUnk39C0;           // +0x39C0  an address is stored in it, Steam 0x19beac6, GOG 0x19e2856; the setting PathSystem.QueryProfiles.Shape fills it, a record of type PathSystem.Shapes, Steam 0x19beac6, GOG 0x19e2856
+    db::PathSystem_ObstacleExclusionSets* m_pObstacleExclusionSet; // +0x39C8  the setting PathSystem.QueryProfiles.ObstacleExclusionSet fills it, a record of type PathSystem.ObstacleExclusionSets, Steam 0x19bead5, GOG 0x19e2865; an address is stored in it, Steam 0x19bead5, GOG 0x19e2865
     float m_fUnk39D0;                            // +0x39D0  a float instruction uses it, Steam 0x19beaec, GOG 0x19e287c
     uint8 _pad_39D4[0x4];
     void* m_pUnk39D8;                            // +0x39D8  an address is stored in it, Steam 0x4c8fe0, GOG 0x162e50
@@ -3555,7 +3582,7 @@ public:
         uint8 _pad_0271[0x19F];
         void* m_pUnk0410;                        // +0x410  memory is reached through it, Steam 0x176f04, GOG 0x1394d8
         uint8 _pad_0418[0x130];
-        void* m_pUnk0548;                        // +0x548  memory is reached through it, Steam 0x1a0dd3, GOG 0x10d756
+        db::Client_PlayerMovement* m_pUnk0548;   // +0x548  it leads to a Client.PlayerMovement record: a getter of its settings is handed it, Steam 0x19ff90, GOG 0x5fd04c; memory is reached through it, Steam 0x1a0dd3, GOG 0x10d756
     };
     Unk3A50View* m_pUnk3A50;                     // +0x3A50  memory is reached through it, Steam 0x10b592, GOG 0x19c672
     void* m_pUnk3A58;                            // +0x3A58  an address is stored in it, Steam 0x19b916d, GOG 0x19dcf61
@@ -3583,14 +3610,7 @@ public:
     uint32 m_Unk3AC4;                            // +0x3AC4  only moved: written, Steam 0x380081, GOG 0x271501
     uint8 m_Unk3AC8;                             // +0x3AC8  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
     uint8 _pad_3AC9[0x7];
-    struct LastKnownPositionNavMarkerView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    LastKnownPositionNavMarkerView* m_pLastKnownPositionNavMarker; // +0x3AD0  the setting Interface.Shared.LastKnownPositionNavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Interface_NavMarkerType* m_pLastKnownPositionNavMarker; // +0x3AD0  the setting Interface.Shared.LastKnownPositionNavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     void* m_pUnk3AD8;                            // +0x3AD8  an address is stored in it, Steam 0x60d043, GOG 0x28305f
     CPlayerObjUnk3AE0View* m_pUnk3AE0;           // +0x3AE0  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
     void* m_pUnk3AE8;                            // +0x3AE8  memory is reached through it, Steam 0x108198, GOG 0x283075
@@ -3613,14 +3633,7 @@ public:
     CPlayerObjUnk3B60View* m_pUnk3B60;           // +0x3B60  memory is reached through it, Steam 0x109ae8, GOG 0x19e9e8
     void* m_pUnk3B68;                            // +0x3B68  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
     CPlayerObjUnk3B70View* m_pUnk3B70;           // +0x3B70  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    struct DefaultMapTargetView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    DefaultMapTargetView* m_pDefaultMapTarget;   // +0x3B78  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0x3B78  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to a Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk3B80;                            // +0x3B80  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
     float m_fUnk3B88;                            // +0x3B88  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
     float m_fUnk3B8C;                            // +0x3B8C  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -3724,7 +3737,7 @@ public:
         void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x15ae3e, GOG 0x5f746e
         uint8 _pad_00C0[0x8];
         uint64 m_Unk00C8;                        // +0xC8  kind not proven: compared, Steam 0x15ae22, GOG 0x5f7452
-        void* m_pHiddenFxSequence;               // +0xD0  the setting Character.Models.HiddenFxSequence fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
+        db::Client_ClientFXSequence* m_pHiddenFxSequence; // +0xD0  the setting Character.Models.HiddenFxSequence fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
         uint8 _pad_00D8[0x26];
         uint8 m_nUnk00FE;                        // +0xFE  masked, Steam 0x2afe9e, GOG 0x490a7a
     };
@@ -4195,10 +4208,6 @@ static_assert(offsetof(CPlayerObj::Unk2EC8View, m_pUnk0158) == 0x158, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2EC8View, m_Unk0160) == 0x160, "CPlayerObj::Unk2EC8View::m_Unk0160");
 static_assert(offsetof(CPlayerObj::Unk2EC8View, m_nUnk0168) == 0x168, "CPlayerObj::Unk2EC8View::m_nUnk0168");
 static_assert(offsetof(CPlayerObj::Unk2EC8View, m_Unk016C) == 0x16C, "CPlayerObj::Unk2EC8View::m_Unk016C");
-static_assert(offsetof(CPlayerObj::Unk2ED8View, m_nUnk0000) == 0x0, "CPlayerObj::Unk2ED8View::m_nUnk0000");
-static_assert(offsetof(CPlayerObj::Unk2ED8View, m_pUnk0008) == 0x8, "CPlayerObj::Unk2ED8View::m_pUnk0008");
-static_assert(offsetof(CPlayerObj::Unk2ED8View, m_pUnk0010) == 0x10, "CPlayerObj::Unk2ED8View::m_pUnk0010");
-static_assert(offsetof(CPlayerObj::Unk2ED8View, m_pUnk0018) == 0x18, "CPlayerObj::Unk2ED8View::m_pUnk0018");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_pUnk0000) == 0x0, "CPlayerObj::Unk2F88View::m_pUnk0000");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_pUnk0008) == 0x8, "CPlayerObj::Unk2F88View::m_pUnk0008");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_Unk0124) == 0x124, "CPlayerObj::Unk2F88View::m_Unk0124");
@@ -6250,23 +6259,11 @@ static_assert(offsetof(CPlayerObj::Unk3908View, m_pUnk00B0) == 0xB0, "CPlayerObj
 static_assert(offsetof(CPlayerObj::Unk3908View, m_pUnk00B8) == 0xB8, "CPlayerObj::Unk3908View::m_pUnk00B8");
 static_assert(offsetof(CPlayerObj::Unk3908View, m_Unk00C8) == 0xC8, "CPlayerObj::Unk3908View::m_Unk00C8");
 static_assert(offsetof(CPlayerObj::Unk3998View, m_nUnk2C30) == 0x2C30, "CPlayerObj::Unk3998View::m_nUnk2C30");
-static_assert(offsetof(CPlayerObj::Unk39A0View, m_nUnk0000) == 0x0, "CPlayerObj::Unk39A0View::m_nUnk0000");
-static_assert(offsetof(CPlayerObj::Unk39A0View, m_pUnk0008) == 0x8, "CPlayerObj::Unk39A0View::m_pUnk0008");
-static_assert(offsetof(CPlayerObj::Unk39A0View, m_pUnk0010) == 0x10, "CPlayerObj::Unk39A0View::m_pUnk0010");
-static_assert(offsetof(CPlayerObj::Unk39A0View, m_pUnk0018) == 0x18, "CPlayerObj::Unk39A0View::m_pUnk0018");
 static_assert(offsetof(CPlayerObj::Unk3A50View, m_pUnk0000) == 0x0, "CPlayerObj::Unk3A50View::m_pUnk0000");
 static_assert(offsetof(CPlayerObj::Unk3A50View, m_pUnk0008) == 0x8, "CPlayerObj::Unk3A50View::m_pUnk0008");
 static_assert(offsetof(CPlayerObj::Unk3A50View, m_Unk0270) == 0x270, "CPlayerObj::Unk3A50View::m_Unk0270");
 static_assert(offsetof(CPlayerObj::Unk3A50View, m_pUnk0410) == 0x410, "CPlayerObj::Unk3A50View::m_pUnk0410");
 static_assert(offsetof(CPlayerObj::Unk3A50View, m_pUnk0548) == 0x548, "CPlayerObj::Unk3A50View::m_pUnk0548");
-static_assert(offsetof(CPlayerObj::LastKnownPositionNavMarkerView, m_nUnk0000) == 0x0, "CPlayerObj::LastKnownPositionNavMarkerView::m_nUnk0000");
-static_assert(offsetof(CPlayerObj::LastKnownPositionNavMarkerView, m_pUnk0008) == 0x8, "CPlayerObj::LastKnownPositionNavMarkerView::m_pUnk0008");
-static_assert(offsetof(CPlayerObj::LastKnownPositionNavMarkerView, m_pUnk0010) == 0x10, "CPlayerObj::LastKnownPositionNavMarkerView::m_pUnk0010");
-static_assert(offsetof(CPlayerObj::LastKnownPositionNavMarkerView, m_pUnk0018) == 0x18, "CPlayerObj::LastKnownPositionNavMarkerView::m_pUnk0018");
-static_assert(offsetof(CPlayerObj::DefaultMapTargetView, m_nUnk0000) == 0x0, "CPlayerObj::DefaultMapTargetView::m_nUnk0000");
-static_assert(offsetof(CPlayerObj::DefaultMapTargetView, m_pUnk0008) == 0x8, "CPlayerObj::DefaultMapTargetView::m_pUnk0008");
-static_assert(offsetof(CPlayerObj::DefaultMapTargetView, m_pUnk0010) == 0x10, "CPlayerObj::DefaultMapTargetView::m_pUnk0010");
-static_assert(offsetof(CPlayerObj::DefaultMapTargetView, m_pUnk0018) == 0x18, "CPlayerObj::DefaultMapTargetView::m_pUnk0018");
 static_assert(offsetof(CPlayerObj::Unk3BA8View, m_pUnk0078) == 0x78, "CPlayerObj::Unk3BA8View::m_pUnk0078");
 static_assert(offsetof(CPlayerObj::Unk3BA8View, m_Unk0080) == 0x80, "CPlayerObj::Unk3BA8View::m_Unk0080");
 static_assert(offsetof(CPlayerObj::Unk3BA8View, m_nUnk01C0) == 0x1C0, "CPlayerObj::Unk3BA8View::m_nUnk01C0");

@@ -20,6 +20,21 @@ def _exe(build: str):
 
 
 @pytest.fixture(scope="session")
+def begun():
+    """`begun(build)`: the build's exe, what its static initializers leave and its notifiers, worked out once."""
+    held = {}
+
+    def of(build):
+        if build not in held:
+            from sdkgen import startup
+            from sdkgen.pe import PEImage
+            pe = PEImage(_exe(build))
+            held[build] = pe, startup.run(pe), startup.notifiers(pe)
+        return held[build]
+    return of
+
+
+@pytest.fixture(scope="session")
 def steam_table():
     from sdkgen.classdefs import ClassTable
     from sdkgen.pe import PEImage

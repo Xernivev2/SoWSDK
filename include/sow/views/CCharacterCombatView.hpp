@@ -8,6 +8,20 @@
 
 namespace sow {
 
+namespace db {
+struct CombatAttackAnimOverride;
+struct Combat_Attack;
+struct Combat_BuffPlayerStateListener;
+struct Combat_CharacterType;
+struct Combat_CounterType;
+struct Combat_MeleeFX;
+struct Combat_Node;
+struct Combat_PlayerWeaponMode;
+struct Combat_SequenceFX;
+struct Combat_Tree;
+struct FXLookup_Key;
+}  // namespace db
+
 // What 19 members point to (roadmap 3.14):
 //   AvianObject::m_pUnk04D0, AvianObject::m_pUnk04F8, CCharacter::m_pCombat, CCharacter::m_pUnk2978,
 //   CWorldUICharacter::m_pUnk04C8, CWorldUICharacter::m_pUnk0618, CombatExplosion::m_pUnk0140, CombatProjectile::m_pUnk0148,
@@ -26,9 +40,9 @@ struct CCharacterCombatView : ObjectView {
     void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0xf9731, GOG 0x1f9818
     void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0xfa635, GOG 0x10ee40
     void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0xf3e10, GOG 0x198c70
-    void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0xf504b, GOG 0x10d756
-    void* m_pCharacterType;                  // +0x60  the setting Combat.Tree.CharacterType fills it, a record of type Combat.CharacterType, Steam 0x4eedd7, GOG 0x51a713; memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
-    void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    db::Combat_Tree* m_pUnk0058;             // +0x58  it leads to a Combat.Tree record: a getter of its settings is handed it, Steam 0xf4f08, GOG 0x17b740; memory is reached through it, Steam 0xf504b, GOG 0x10d756
+    db::Combat_CharacterType* m_pCharacterType; // +0x60  the setting Combat.Tree.CharacterType fills it, a record of type Combat.CharacterType, Steam 0x4eedd7, GOG 0x51a713; memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    db::FXLookup_Key* m_pUnk0068;            // +0x68  it leads to a FXLookup.Key record: the setting Combat.Buff.OverrideFXLookupKey is stored in it, Steam 0x36a894, GOG 0x510b31; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     // +0x70: 8 bytes moved at once, one field or several: written, Steam 0x4eee67, GOG 0x51a7a3
     uint8 _pad_0070[0x8];
     uint64 m_Unk0078;                        // +0x78  kind not proven: compared, Steam 0x2e01bc, GOG 0x32b140
@@ -43,9 +57,9 @@ struct CCharacterCombatView : ObjectView {
     void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
     uint8 _pad_00C8[0x8];
     void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x18d8e0, GOG 0x1f9f74
-    void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-    void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-    void* m_pUnk00E8;                        // +0xE8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Combat_Node* m_pUnk00D8;             // +0xD8  it leads to a Combat.Node record: a getter of its settings is handed it, Steam 0x278480, GOG 0x2b5a28; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::Combat_Attack* m_pUnk00E0;           // +0xE0  it leads to a Combat.Attack record: a getter of its settings is handed it, Steam 0x698394, GOG 0x698708; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::CombatAttackAnimOverride* m_pUnk00E8; // +0xE8  it leads to a CombatAttackAnimOverride record: a getter of its settings is handed it, Steam 0x2d6400, GOG 0x326948; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x6f623d, GOG 0x6fc45d
     float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x6f6249, GOG 0x6fc469
     float m_fUnk00F8;                        // +0xF8  a float instruction uses it, Steam 0x6f6256, GOG 0x6fc476
@@ -213,7 +227,7 @@ struct CCharacterCombatView : ObjectView {
     float m_fHealthPct;                      // +0x430  derived
     //     Lua CCharacter:GetHealthPct: the value its method 0x7aa928 returns is this field.
     uint8 _pad_0434[0x4];
-    void* m_pPlayerStateListener;            // +0x438  the setting Combat.Buff.PlayerStateListener fills it, a record of type Combat.BuffPlayerStateListener, Steam 0x36acd8, GOG 0x510f79; an address is stored in it, Steam 0x36acd8, GOG 0x510f79
+    db::Combat_BuffPlayerStateListener* m_pPlayerStateListener; // +0x438  the setting Combat.Buff.PlayerStateListener fills it, a record of type Combat.BuffPlayerStateListener, Steam 0x36acd8, GOG 0x510f79; an address is stored in it, Steam 0x36acd8, GOG 0x510f79
     uint8 _pad_0440[0x4];
     uint8 m_Unk0444;                         // +0x444  kind not proven: compared, Steam 0x4413a2, GOG 0x18a496
     uint8 m_Unk0445;                         // +0x445  kind not proven: compared, Steam 0x4413ab, GOG 0x18a49f
@@ -266,11 +280,11 @@ struct CCharacterCombatView : ObjectView {
     uint8 _pad_04E8[0x8];
     void* m_pUnk04F0;                        // +0x4F0  memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
     uint8 _pad_04F8[0x8];
-    void* m_pUnk0500;                        // +0x500  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Combat_MeleeFX* m_pUnk0500;          // +0x500  it leads to a Combat.MeleeFX record: a getter of its settings is handed it, Steam 0x43625c, GOG 0x531e38; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     void* m_pUnk0508;                        // +0x508  memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
     void* m_pUnk0510;                        // +0x510  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
     void* m_pUnk0518;                        // +0x518  memory is reached through it, Steam 0x10eab2, GOG 0x18e45d
-    void* m_pSequenceFX;                     // +0x520  the setting CombatAttackPostData.SequenceFX fills it, a record of type Combat.SequenceFX, Steam 0x19d3775, GOG 0x19f6f41; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Combat_SequenceFX* m_pSequenceFX;    // +0x520  the setting CombatAttackPostData.SequenceFX fills it, a record of type Combat.SequenceFX, Steam 0x19d3775, GOG 0x19f6f41; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x528: 8 bytes moved at once, one field or several: written, Steam 0x4a02bf, GOG 0x4d6c8b
     uint8 _pad_0528[0x8];
     void* m_pUnk0530;                        // +0x530  memory is reached through it, Steam 0x108178, GOG 0x166067
@@ -279,7 +293,7 @@ struct CCharacterCombatView : ObjectView {
     void* m_pUnk0548;                        // +0x548  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0550;                        // +0x550  memory is reached through it, Steam 0x10fe86, GOG 0x22d7a8
     void* m_pUnk0558;                        // +0x558  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0560;                        // +0x560  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    db::Combat_PlayerWeaponMode* m_pUnk0560; // +0x560  it leads to a Combat.PlayerWeaponMode record: a getter of its settings is handed it, Steam 0x2d6c94, GOG 0x2c4f10; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     int32 m_nXPLevel;                        // +0x568  derived
     //     Lua CCharacter:GetXPLevel: the value its method 0x6b9e6c returns is this field.
     uint32 m_Unk056C;                        // +0x56C  only moved: read, Steam 0x2ca44a, GOG 0x4d56d2
@@ -333,7 +347,7 @@ struct CCharacterCombatView : ObjectView {
     uint8 m_bUnk064C;                        // +0x64C  set to 1, Steam 0x6f6842, GOG 0x6fcd4a
     uint8 _pad_064D[0x3];
     void* m_pUnk0650;                        // +0x650  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0658;                        // +0x658  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Combat_CounterType* m_pUnk0658;      // +0x658  it leads to a Combat.CounterType record: a getter of its settings is handed it, Steam 0x724624, GOG 0x282520; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0660[0x8];
     uint16 m_nUnk0668;                       // +0x668  used as an unsigned number, Steam 0x4d04f1, GOG 0x1ac63b
     uint16 m_nUnk066A;                       // +0x66A  used as an unsigned number, Steam 0x4d04f1, GOG 0x1ac63b

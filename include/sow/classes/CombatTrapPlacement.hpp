@@ -9,6 +9,10 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_Trap;
+}  // namespace db
+
 // CombatTrapPlacement
 //   size 0x158 (344 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -35,15 +39,7 @@ public:
         return reinterpret_cast<void (*)(CombatTrapPlacement*)>(at)(this);
     }
 
-    struct Unk0120View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Combat_Trap* m_pUnk0120;                 // +0x120  it leads to a Combat.Trap record: a getter of its settings is handed it, Steam 0xf264c0, GOG 0xf3bb50; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     struct AlignmentView : ObjectView {
         uint8 _pad_0000[0x1];
         uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
@@ -68,11 +64,6 @@ static_assert(offsetof(CombatTrapPlacement, m_pUnk0138) == 0x138, "CombatTrapPla
 static_assert(offsetof(CombatTrapPlacement, m_pUnk0140) == 0x140, "CombatTrapPlacement::m_pUnk0140");
 static_assert(offsetof(CombatTrapPlacement, m_pUnk0148) == 0x148, "CombatTrapPlacement::m_pUnk0148");
 static_assert(offsetof(CombatTrapPlacement, m_Unk0150) == 0x150, "CombatTrapPlacement::m_Unk0150");
-static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_nUnk0000) == 0x0, "CombatTrapPlacement::Unk0120View::m_nUnk0000");
-static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_nUnk0001) == 0x1, "CombatTrapPlacement::Unk0120View::m_nUnk0001");
-static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_pUnk0008) == 0x8, "CombatTrapPlacement::Unk0120View::m_pUnk0008");
-static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_pUnk0010) == 0x10, "CombatTrapPlacement::Unk0120View::m_pUnk0010");
-static_assert(offsetof(CombatTrapPlacement::Unk0120View, m_pUnk0018) == 0x18, "CombatTrapPlacement::Unk0120View::m_pUnk0018");
 static_assert(offsetof(CombatTrapPlacement::AlignmentView, m_nUnk0001) == 0x1, "CombatTrapPlacement::AlignmentView::m_nUnk0001");
 static_assert(offsetof(CombatTrapPlacement::AlignmentView, m_pUnk0018) == 0x18, "CombatTrapPlacement::AlignmentView::m_pUnk0018");
 

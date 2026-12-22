@@ -19,18 +19,19 @@ goal, its method, what it produces and the measurable checks that close it.
 | Virtual functions without a name | 327: 114 signatures proven whole by the game's code, 114 with proven parameters, 99 open; 41 more callable since the calls on every object of a known class are read (item 3.11, step 7) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
-| Address IDs | 2,668 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12) |
+| Address IDs | 2,669 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12), and the pointer to the game's database (item 3.15) |
 | Classes outside the ClassDef line | 73 the exe's own texts name, with their size, table, slot count and constructor, and 4 singletons with the global that holds each (2 of them with a size), declared in `include/sow/named_classes.hpp`; 11 texts refused (item 3.12) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
 | Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 30 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
 | Fields declared by offset | 6,385 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 7,010 fields in 237 classes are proven so (3,423 pointers, 862 floats, 25 doubles, 409 integers, 147 flags, 2,144 of a proven width alone), and none of the 493 members already declared at one is contradicted (items 3.13, 3.14) |
-| What the pointers point to | 2,469 pointers lead to 1,474 kinds of object, 42 of them of a ClassDef class (131 pointers); 10,969 fields of them on both builds; 962 views declared, 76 shared by several members (item 3.14) |
+| What the pointers point to | 2,469 pointers lead to 1,474 kinds of object, 42 of them of a ClassDef class (131 pointers); 10,969 fields of them on both builds; 817 views declared, 74 shared by several members (item 3.14); 145 more were a record's, which has its type's struct now (item 3.15) |
 | Fields named by the database | 118 members of classes and 124 fields of views, by the one setting that fills each on both builds; 460 places so filled in all, 2 of them named by another rule too, by the same words (item 3.15) |
-| The game's database | 3,137 types of record with 25,061 settings (11,325 of them links to other records), each with its name, type and default, and 400 enums with 3,793 values (`include/sow/enums.hpp`), as the exe declares them; every setting's hash is its name's; 10,605 functions on each build that return one setting (item 3.15) |
+| The game's database | 3,137 types of record with 25,061 settings (11,325 of them links to other records), each with its name, type and default, and 400 enums with 3,793 values (`include/sow/enums.hpp`), as the exe declares them; every setting's hash is its name's; 10,603 functions on each build that return one setting (item 3.15) |
+| The database's records as C++ | 3,137 structs with 41,029 functions, one to read and one to change each setting, and the count of each list; what they read of made-up records, 130,666 results, is right in every one, and so is what the game's own getters return of them, 21,994 calls on each build; 411 pointers lead to records, 390 of them of 170 types (item 3.15); BUILT, NOT RUN in the game |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,669 / 2,669 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums, 415 / 415 pointers to records |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 884 passing (127 read the Steam exe and 24 the GOG exe, so CI skips them); 1,789 / 1,789 mutants killed |
+| Tests | 987 passing (130 read the Steam exe and 27 the GOG exe, so CI skips them); 1,953 / 1,953 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -357,95 +358,15 @@ tagging 0.3.0 is the maintainer's call.
 
 ### 3.1 Second tables (DONE 2026-12-17)
 
-Objects with an embedded polymorphic part store a second table at `[this+off]` in their
-constructor. NPC and CPlayerObj load theirs right after the main table (`0x1FB3A90`, `0x1F96C68`).
-LEAD to re-derive: GameBase's constructor `0x4DD214` stores `0x1DB7120` at +0xF0. Read every
-constructor's stores of table addresses at nonzero offsets; declare each embedded part as a member
-(its table pointer first). Checks: Steam / GOG agree; offsets inside the owning class.
-
-- **Done:** item 3.4's step 3 reads the tables every method of a ClassDef class stores inside its
-  object (`members.built_in_place` in `arguments.json`); this item widens the reading and declares
-  each place. A store is read at `[this + off]`, and through an address inside the object, which
-  is how an inlined member constructor writes (`lea rdx, [rcx + 0xF0]`, then `mov [rdx], rax`:
-  GameBase's `0x1DB7120`, the LEAD above, re-derived), an address made with `add` and one further
-  inside included. A table no code stores at `[x + 0]` (`census.slot_count`: it holds code
-  addresses) is the class's own second table ("second"). Measured on each build: 310 places hold
-  an object built in place (95 with one table, 215 with two), 57 places in 51 classes a second
-  table; the build comparison holds them alike.
-- **In the headers:** each place is a member `void* m_pTable<offset>`, MEASURED, on the class that
-  owns those bytes (a base's part is stored by its descendants' methods too), with the tables as
-  its evidence (`derived.md` lists them): 168 members. Curated and accessor members win an overlap;
-  one place no class on its line owns is refused and listed (a function BaseClass owns stores at
-  +0xF0, past BaseClass's 0xE8 bytes; why ownership reaches it is not yet read).
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 168 members `m_pTable<offset>`, each an object built in place or a second table.
 
 ### 3.2 The two classes without a table (DONE 2026-12-17)
 
-CAnimatedExtra and GameModeChangeTrigger: read their constructors, find why the store was not seen,
-and fix the reader or record the reason.
-
-- **Why:** their ClassDef records name a null-checking thunk, `test rcx, rcx; jne ctor; ret`,
-  whose linear read ends at the `ret`. A branch taken with `this` in rcx now goes on like a jump:
-  CAnimatedExtra's table is `0x1F77178`, GameModeChangeTrigger's `0x1FAC910` (GOG `0x1F86C90`,
-  `0x1FC4618`), each with a slot 0 that frees its class's size; no other class's table moves.
-  All 433 concrete classes have a table on both builds.
-- **Found on the way:** GameModeChangeTrigger's table read 37 slots on Steam and 35 on GOG: on Steam
-  no visible code loads the table after it, so the walk ran on into it. A table walk now also ends
-  at a scalar deleting destructor past slot 0 (every table holds its own in slot 0 alone). That
-  cut two more tables on both builds, CGridVisualization's and WorldUIZoneMap's, from 43 slots to
-  35: the 8 after GameBase's are an 8-byte class's table (its destructor frees 8 bytes), so their
-  headers no longer declare 8 slots each that they do not have (413 declared, 429 before). The
-  census's tables shorten alike (197 on Steam, 173 on GOG), so ownership spreads over fewer
-  functions that are not the classes' own: 35,889 owned on Steam, 35,120 on GOG.
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md).
 
 ### 3.3 Abstract class floors (DONE 2026-12-16, `c401419`)
 
-Only 3 of the 10 abstract classes have a floor from bindings. Look for other evidence: an abstract
-class's own constructor, inlined into its children, stores its table before theirs, so read the
-store sequence in each child's constructor chain.
-
-- **Measured first (Steam; GOG the same).** The constructor chains alone do not do it: the
-  compiler removed most abstract classes' table stores, since the child's own store overwrites
-  them at once (NPC's and CPlayerObj's chains store BaseClass's, GameBase's and their own table,
-  never CCharacter's), and where one survives its position among two abstract parents is
-  ambiguous. Destructors store tables too, child first, and a linear decoder stops short of them
-  in long destructors. A table's shape proves nothing either: GameBase-derived tables of 35 slots
-  agree with GameBase's everywhere but slot 0, so they match every abstract class under it.
-- **Method (`sdkgen/abstract.py`).** For each class with a table: the set of tables stored into
-  `[this]` by its constructor and its destructor (slot 0), following control flow on every path
-  and every call or jump made with `this` in rcx, six calls down. A table no class owns belongs to
-  the abstract class whose descendants with tables are exactly the classes that store it, when
-  exactly one abstract class has those descendants, and when its slot 0 is a destructor that
-  frees exactly that class's size (a second, independent proof).
-- **Measured.** Three tables, the same on both builds, each slot 0 freeing its class's size:
-  AINodeUsableAbstract (84 slots, stored by its 18 descendants, `0x240` bytes), AINodeSmartObject
-  (84, 15, `0x2B0`) and CinematicEffectBase (35, 2, `0x120`). For the other seven abstract
-  classes no chain stores a table of theirs. Two stored tables belong to no ClassDef class. One is
-  stored before BaseClass's by 416 classes (418 since item 3.2 read the last two tables):
-  BaseClass's own C++ base (LithTech's ILTBaseClass by its place). The other (`0x1824CBD` on Steam) is stored by the 14 classes below
-  CClientCinematicGameBase, by CinematicFireStream and by CinematicMaterialController; its slot 0
-  frees `0x140` bytes, the size of both CClientCinematicEditorBase and CClientCinematicGameBase,
-  which have the same descendants, so it is not told which one's it is, if either's.
-- **Found: a ClassDef parent is not always the C++ base.** The chains of 8 classes store the table
-  of a class that is not their ClassDef ancestor, on both builds: item 3.9.
-- **What the tables decide (`sdkgen/inheritance.py`).** An abstract class without a table holds a
-  function at a slot when its nearest descendants with a table, two or more, all hold it; it
-  keeps its parent's when one of them still holds the parent's; otherwise what it holds is not
-  known. A class overrides a slot when what it holds differs from what its parent holds, both
-  known. Declared: 1,071 overrides in 245 classes (CCharacter's own: slots 0x9, 0xA, 0xB, 0x14
-  and 0x19, which both of its tables share; NPC's 0x1A and 0x1B, decided because CPlayerObj still
-  holds GameBase's function there). Undecided: 286 slots in 12 classes (NPC and CPlayerObj 98
-  each), listed in each header with why.
-- **Floors.** An abstract class without a table has at least the slots its descendants' tables
-  share, contiguous from its ancestor's: AINodeAbstract 66 (its bindings said 54), CCharacter
-  0x82 (its bindings say 133, which stands), CClientCinematicNonAnimPropEdit,
-  CClientCinematicEditorBase and CClientCinematicGameBase 39 (none before), AtmosphereController
-  36 (its bindings). The 30 slots AINodeUsableAbstract introduces were each declared on all 17 of
-  its descendants; they are now declared once, on it: the headers declared 514 slots (1,022 with
-  those copies), every table position unchanged.
-- **Checks.** Steam and GOG agree on the recovered tables, every class's overrides and undecided
-  slots and every floor (0 of 252 classes differ, `sdkgen compare`); the 1,071 overrides and
-  every named slot compile to their table entries; a synthetic chain, owner rule and each
-  inference case have their tests; 20 mutants, all killed.
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 3 of the 10 tables recovered, a lower bound for 6 more.
 
 ### 3.4 Pointee types (IN PROGRESS)
 
@@ -1006,47 +927,7 @@ sdkgen itself never attaches to a game.
 
 ### 3.9 C++ bases that are not the ClassDef parent (DONE 2026-12-16, `6c174e6`)
 
-Found by item 3.3's chains (2026-12-16; Steam and GOG the same). A constructor stores its C++
-bases' tables into `[this]` before its own, so a table its chain stores is a C++ base's. The
-chains of 8 classes store the table of a class that is not their ClassDef ancestor: SkyCamera
-(ClassDef parent BaseClass) builds a GameBase; WorldModelDetail (a ClassDef root) and
-WorldModelDetailNoSave build a BaseClass; WorldUIMapPointOfInterest, WorldUIMapZoneInfoNode and
-WorldUIRegionPoint (ClassDef parent GameBase) build a WorldMapNavMarker, and WorldUIFort a
-WorldUIInteractable; CinematicFireStream (ClassDef parent CinematicObject) builds a
-CClientCinematicMovementBase. CinematicMaterialController (ClassDef parent CinematicEditorBase)
-builds the `0x140`-byte table no ClassDef class owns (item 3.3). Each one's table is as long as
-the C++ base's or longer, and its size as large or larger. The headers follow the ClassDef line,
-so these miss their C++ bases' members and slot names, and count their overrides as their own.
-
-- **Goal:** each header derives from the class's C++ base where the binary proves one other than
-  the ClassDef parent, and names the ClassDef parent in its comment; the engine's class checks
-  (the Lua casts) keep using the ClassDef parent.
-- **Method:** the tables each class's chains store, attributed to their classes; where one is no
-  ClassDef ancestor's, the most derived of them (by the bases already found) is the C++ base, and
-  a table no class owns between them leaves the class's overrides undecided.
-- **Checks:** the 8 classes and their bases pinned on both builds; Steam / GOG agree; each rule
-  with its test and mutant.
-- **Measured (Steam; GOG the same).** `sdkgen/hierarchy.py` reads each class's C++ base from the
-  tables its constructor's and destructor's chains store (`sdkgen/abstract.py` reads the chains
-  once for both items): where one belongs to a class that is neither the ClassDef parent nor one
-  of its C++ bases, the most derived of the classes stored is the C++ base, if exactly one has
-  all the others among its own C++ bases and it is no larger than the class (in bytes and in
-  slots); none is refused. Seven classes: SkyCamera (GameBase), WorldModelDetail (BaseClass),
-  WorldUIMapPointOfInterest, WorldUIMapZoneInfoNode and WorldUIRegionPoint (WorldMapNavMarker),
-  WorldUIFort (WorldUIInteractable), CinematicFireStream (CClientCinematicMovementBase).
-  WorldModelDetailNoSave keeps its ClassDef parent, WorldModelDetail, now built on BaseClass.
-  `classes.json` records `cpp_base` (the name and the tables that prove it) where it differs.
-- **A table no class owns** stored by a class may be a C++ base's that no ClassDef record names,
-  lying between the class and its base: it is shown above the base when one of the class's C++
-  ancestors stores it too, or when every class with a table at or below the base does. Only
-  CinematicMaterialController stores one that nothing shows so (`0x1F79A88`, item 3.3's): its
-  `unlisted_bases`, and none of its overrides is decided (each listed, with why).
-- **Built:** the headers derive each class from its C++ base and name the ClassDef parent where
-  it differs; the slot plan, the inference (item 3.3), the abstract tables' owner rule and the
-  floors read the C++ line; a slot's implementations are its C++ and ClassDef descendants' (what
-  a declaration covers and what a Lua call reaches); each report lists the bases and the unowned
-  tables under them; the build comparison holds both (0 of 443 differ); `derived.md` lists the
-  bases. The Lua casts keep the ClassDef line, as the engine's checks walk it.
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 7 classes.
 
 ### 3.11 What the code proves of the slots' signatures (IN PROGRESS: steps 1 to 7 DONE 2026-12-22)
 
@@ -1301,7 +1182,7 @@ class. Continues item 3.4. `data/<build>/pointers.json` holds all of it, with ev
    or both hold one function), or none is read. With step 2 this adds 405 fields to item 3.13's 6,575, and gives
    97 a kind they had none of.
 4. **The library types in place:** MSVC's `std::string` (0x20 bytes, a capacity of 15 or more at +0x18), the script
-   variant (16 bytes, its tag at +8), and database records by the getters they are handed to. The rule for unions of item
+   variant (16 bytes, its tag at +8). (Records are item 3.15's step 3.) The rule for unions of item
    3.13 then doubts only what lies in one of them.
 5. **Kinds from what is stored:** a parameter's or another field's value, a call's result, a float's constant.
 6. **Sizes and tables of the objects a constructor fills a pointer with** (item 3.4's 32): the view's own size,
@@ -1333,7 +1214,7 @@ class. Continues item 3.4. `data/<build>/pointers.json` holds all of it, with ev
 - **A lead, for a person:** InventoryItemUI's +0x940 shows 8 of InventoryItemUISpawner's 9 fields; no code read
   so far shows the class.
 
-### 3.15 The game database's record types (IN PROGRESS: steps 1 and 2 DONE 2026-12-22)
+### 3.15 The game database's record types (steps 1 to 4 DONE 2026-12-22)
 
 The game keeps its data in database records (`Get(record, "Name", default)`, item 3.6), and the exe declares what each
 type of record holds: `HUDWidget`, `BossInfo`, each with its settings, and each setting with its name, its type, its
@@ -1368,6 +1249,7 @@ default, and for a link the type of record it leads to.
     record made up of that type, every value its own, bound to its places by index and by hash; it is a getter where each
     run reads one place and returns what lies there as the setting's type is returned. 10,605 on each build. 10,599
     settings have one on both; for 5 on each build alone the other's compiler inlined it into its one user (each looked at).
+    Step 4 found two of them on each build to be no getters (they compare the setting: a yes or a no): 10,603.
   - `sdkgen/objwalk.py` follows what a getter returns through registers, the frame and calls to where it is stored, and
     tells a constant from anything else that is stored. `sdkgen/setnames.py`: a field one setting fills on both
     builds, and nothing else but constants over any of its bytes, takes the setting's name and type: 118 members of the
@@ -1379,13 +1261,46 @@ default, and for a link the type of record it leads to.
   - Left: 201 fields share their setting with another field of the object (a spring's `Target` and `Smooth`, three floats
     set to one radius), and 6 are a `Value`: named once the object they lie in is. The getters of vectors, some 900,
     write their value where rcx says, and are not read.
-- **Step 3, next: the record pointers.** Measured by a probe, alike on both builds: 313 places are handed to getters, and at
-  312 of them all those getters read types of one parent line (at the other, five types of event); 257 places are
-  filled by a setting that declares the type of record it leads to. At the 75 that are both, the two agree: the control.
-  494 places in all get the type of their record.
-- **Step 4: the headers.** The types and their settings as C++, to read any record's setting by name without a call into
-  the game. The typed getters show how a record holds them (LEAD until a test holds it to both exes): 8-byte places from
-  `[record + 0x10]`, or from `[record + 0x18]` where the record overrides them.
+- **Step 3, done 2026-12-22: the pointers to records** (`sdkgen/recordtypes.py`). A pointer is one to a type's struct
+  where it is handed to getters of that type, or a setting that declares the type of record it leads to is stored there,
+  on both builds. It has the lowest type shown; the one place that holds records of several types (five kinds of movie
+  event) has the type they all derive from. 390 pointers, to 170 types; what is shown at every place is the same on both.
+  - A setting shows a type only where nothing else is stored: four pointers (`NPC +0x2EC0`, `Quest +0x318` and two behind
+    pointers) are also filled with what no setting names, which may be another type, and are left without one.
+  - What the game's own search for a setting is handed is a record too, of a type not known (`db::Record*`): 21 more,
+    `BaseClass +0x50` among them, the record an object is made from. 411 pointers in all, 409 of them
+    declared (the other two lie where no view is declared). No class lost a member and no name changed; 145 views that
+    were a record's own fields are gone.
+  - CONTROLS: at 78 a getter and a setting both show a type, and they agree. None of the 145 objects behind such a pointer
+    is used past a record's 0x28 bytes or otherwise than a record is laid out. What the game's Lua methods and editor
+    properties call 15 of the members, by rules that know nothing of records, says the same (`Quest::m_pQuestRecord`: a
+    `Quest.Quest`; `NPC::m_pDisptachConfig`: an `AI.DispatchConfig`).
+- **Step 4, done 2026-12-22: the records as C++** (`sdkgen/database.py`, `emit_db.py`, `data/<build>/database.json`,
+  `include/sow/db/`).
+  - How the running game keeps them, read from its code and held to it by running that code on a database made up here:
+    one manager holds the database (`Global:GameDatabase`), a database its categories (`Quest/Quests`) and a category its
+    records, each in the order of their names' hashes; once loaded, each category has its type's address, so a record
+    says its own type. Six modules list the types; 1,260 categories are kept in globals by name.
+  - A record is `{count, flags, hash, descriptors*, values*, category*, name*}`; a descriptor says a setting's hash, type,
+    count and first place; a value has 8 bytes, a bool one of the 32 bits of a place, an enum the hash of its value's name.
+    A curve is a count and its keys, `{time, value}`, a texture's value being how far from the curve's start its path lies.
+    Records flagged 0x10 are laid out as their type's struct; the game's own getters misread one, so none should be
+    shipped, and the headers take such a record to hold nothing.
+  - One struct a type, deriving from its parent's, with a `Get` and a `Set` a setting (and its default), in 79 headers
+    by the first word of the type's path. A second setting of a name (36) is found by the first's hash and has no functions.
+  - CHECKED: the same made-up records are read by the game's own getters on both exes (21,994 calls, none wrong) and by the
+    compiled structs (130,666 results of all 3,137 types, none wrong), and after every setting is set another way the whole
+    memory is the one expected. The headers compile after `<windows.h>`, whose macros' names have an underscore after them.
+  - A record held in place says no type: the game's loader gives it the category of the record that holds it. So `Type()`
+    answers null for one, and the setting that holds it says which struct it is.
+  - A `Set` of a text, a vector or a curve keeps a copy, for the record holds its address; no struct is made or copied.
+  - The database the game's code asks holds records of 2,687 of the types; 447 are listed only by other modules
+    (`BlendDB` 375, `FXDB` 50, `ToolDB`, `BehaviorOptionsDB`) and 3 by none; `Find` and `ForEach` do not compile for them.
+  - Two of step 2's getters on each build were none: 10,603. No name came from them.
+- **Left.** Where the running game keeps the other modules' databases, so that a mod reaches their records too. Getters of
+  vectors (some 900) write their value where rcx says, and are not read. 201 fields share their setting with another. The type of the 21 records not known: the lookups by name that fill many of them say a category
+  (`AI/Factions`), whose type only the game's data files say. Whether an object's own record (`BaseClass +0x50`) has a
+  category is not known. To be confirmed in the game: that the shipped records are laid out so, and what a `Set` does.
 
 ---
 

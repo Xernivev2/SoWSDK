@@ -8,6 +8,11 @@
 
 namespace sow {
 
+namespace db {
+struct Avian_Definition;
+struct Character_RenderIDSetup;
+}  // namespace db
+
 class GameBase;
 
 // AvianMarker
@@ -50,14 +55,7 @@ public:
     uint32 m_Unk0128;                            // +0x128  only moved: written, Steam 0x1a41e30, GOG 0x1a63848
     uint32 m_Unk012C;                            // +0x12C  only moved: written, Steam 0x1a41e39, GOG 0x1a63851
     uint8 _pad_0130[0x10];
-    struct Unk0140View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Avian_Definition* m_pUnk0140;            // +0x140  it leads to a Avian.Definition record: a getter of its settings is handed it, Steam 0x1a41aa4, GOG 0x1a634bc; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 m_bEnabled;                            // +0x148  derived
     //     Lua AvianMarker:GetEnabled, AvianMarker:SetEnabled: this field is the method's only effect on self (through the leaf method 0x1b84e40). Property StartEnabled: its class's reader 0x1a41df4 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     uint8 _pad_0149[0x3];
@@ -88,7 +86,7 @@ public:
     float m_fFlightRadius;                       // +0x180  derived
     //     Property FlightRadius: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("FlightRadius"), default).
     uint8 _pad_0184[0x4];
-    void* m_pRenderIDSetup;                      // +0x188  the setting Avian.Definition.RenderIDSetup fills it, a record of type Character.RenderIDSetup, Steam 0x1a41fa1, GOG 0x1a639b9; an address is stored in it, Steam 0x1a41fa1, GOG 0x1a639b9
+    db::Character_RenderIDSetup* m_pRenderIDSetup; // +0x188  the setting Avian.Definition.RenderIDSetup fills it, a record of type Character.RenderIDSetup, Steam 0x1a41fa1, GOG 0x1a639b9; an address is stored in it, Steam 0x1a41fa1, GOG 0x1a639b9
     uint64 m_nAvianRenderIDSetup;                // +0x190  derived
     //     Lua AvianMarker:SetAvianRenderIDSetup: this field is the method's only effect on self.
     uint8 m_bUnk0198;                            // +0x198  set to 1, Steam 0x1a41cbf, GOG 0x1a636d7
@@ -162,10 +160,6 @@ static_assert(offsetof(AvianMarker, m_pUnk01C0) == 0x1C0, "AvianMarker::m_pUnk01
 static_assert(offsetof(AvianMarker, m_pUnk01C8) == 0x1C8, "AvianMarker::m_pUnk01C8");
 static_assert(offsetof(AvianMarker, m_pUnk01D0) == 0x1D0, "AvianMarker::m_pUnk01D0");
 static_assert(offsetof(AvianMarker, m_Unk01DE) == 0x1DE, "AvianMarker::m_Unk01DE");
-static_assert(offsetof(AvianMarker::Unk0140View, m_nUnk0000) == 0x0, "AvianMarker::Unk0140View::m_nUnk0000");
-static_assert(offsetof(AvianMarker::Unk0140View, m_pUnk0008) == 0x8, "AvianMarker::Unk0140View::m_pUnk0008");
-static_assert(offsetof(AvianMarker::Unk0140View, m_pUnk0010) == 0x10, "AvianMarker::Unk0140View::m_pUnk0010");
-static_assert(offsetof(AvianMarker::Unk0140View, m_pUnk0018) == 0x18, "AvianMarker::Unk0140View::m_pUnk0018");
 static_assert(offsetof(AvianMarker::Unk01D0View, m_Unk0414) == 0x414, "AvianMarker::Unk01D0View::m_Unk0414");
 static_assert(offsetof(AvianMarker::Unk01D0View, m_pUnk04D0) == 0x4D0, "AvianMarker::Unk01D0View::m_pUnk04D0");
 static_assert(offsetof(AvianMarker::Unk01D0View, m_pUnk04E0) == 0x4E0, "AvianMarker::Unk01D0View::m_pUnk04E0");

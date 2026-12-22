@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Interface_Movies_Events;
+}  // namespace db
+
 // CinematicDemoUI
 //   size 0x140 (320 bytes), concrete, ClassDef flags 0x2000
 //   parent: GameBase; 35 virtual slots
@@ -27,7 +31,7 @@ public:
     struct Unk0128View : ObjectView {
         uint8 _pad_0000[0x4];
         uint32 m_nUnk0004;                       // +0x4  used as an unsigned number, Steam 0x1d77e63, GOG 0x1d911f3
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_Movies_Events* m_pUnk0008; // +0x8  it leads to a Interface.Movies.Events (MovieBaseEvent) record: records of 5 types are read or stored there (Interface.Movies.Events.BossHealthEvent/MovieBossHealthEvent, Interface.Movies.Events.GameEvent/MovieGameEvent, Interface.Movies.Events.PresentationEvent/MoviePresentationEvent, Interface.Movies.Events.UIVideoElementEvent/UIVideoElementEvent, Interface.Movies.Events.WidgetHUDStateEvent/MovieWidgetHUDStateEvent), Steam 0x17fc7d4, GOG 0x18250ec; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     };
     Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     struct Unk0130View : ObjectView {

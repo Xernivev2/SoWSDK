@@ -13,6 +13,16 @@
 
 namespace sow {
 
+namespace db {
+struct Combat_Attack;
+struct Combat_Tree;
+struct Interface_MapDisplay_Targets;
+struct Interface_NavMarkerType;
+struct Inventory_Item;
+struct Inventory_RangedWeaponData;
+struct Record;
+}  // namespace db
+
 class BaseClass;
 
 // CombatProjectile
@@ -55,7 +65,7 @@ public:
         uint64 m_Unk0040;                        // +0x40  kind not proven: compared with zero, Steam 0x19dfae, GOG 0x5c38e7
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x175300, GOG 0x1e19bc
         void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x79bbd2, GOG 0x795812
-        void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+        db::Combat_Tree* m_pUnk0058;             // +0x58  it leads to a Combat.Tree record: a getter of its settings is handed it, Steam 0x4efdd0, GOG 0x51b70c; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 _pad_0060[0x20];
         void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x113bf66, GOG 0x1172efe
         void* m_pUnk0088;                        // +0x88  an address is stored in it, Steam 0x76d297, GOG 0x7672df
@@ -67,7 +77,7 @@ public:
         void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x76d260, GOG 0x7672a8
         void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x76d26b, GOG 0x7672b3
         uint8 _pad_00C8[0x18];
-        void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Combat_Attack* m_pUnk00E0;           // +0xE0  it leads to a Combat.Attack record: a getter of its settings is handed it, Steam 0x698394, GOG 0x698708; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_00E8[0x38];
         void* m_pUnk0120;                        // +0x120  memory is reached through it, Steam 0x15c621, GOG 0x4cfec5
         void* m_pUnk0128;                        // +0x128  memory is reached through it, Steam 0x706127, GOG 0x70e137
@@ -360,7 +370,7 @@ public:
         uint32 m_Unk002C;                        // +0x2C  only moved: written, Steam 0x380081, GOG 0x271501
         uint8 m_Unk0030;                         // +0x30  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
         uint8 _pad_0031[0x7];
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_NavMarkerType* m_pUnk0038; // +0x38  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint8 _pad_0040[0x8];
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
         void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x108198, GOG 0x2833b8
@@ -376,7 +386,7 @@ public:
         uint32 m_Unk00C4;                        // +0xC4  only moved: read, Steam 0x3020b1, GOG 0x203201
         uint8 _pad_00C8[0x10];
         void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pDefaultMapTarget;               // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to a Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
         float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -430,35 +440,12 @@ public:
         uint8 m_Unk0418;                         // +0x418  kind not proven: compared with zero, Steam 0x109ed6, GOG 0x19edd6
     };
     Unk02F0View* m_pUnk02F0;                     // +0x2F0  memory is reached through it, Steam 0x108178, GOG 0x10d5ad4
-    struct Unk02F8View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x2b57a2
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    Unk02F8View* m_pUnk02F8;                     // +0x2F8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-    struct Unk0300View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
-    };
-    Unk0300View* m_pUnk0300;                     // +0x300  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    db::Inventory_Item* m_pUnk02F8;              // +0x2F8  it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1102d0, GOG 0x4306d4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Record* m_pUnk0300;                      // +0x300  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x308  8 bytes moved at once, one field or several: written, Steam 0x10fd3d, GOG 0x42f705
     // +0x310  8 bytes moved at once, one field or several: written, Steam 0x1e6c62, GOG 0x42fc16
     uint8 _pad_0308[0x10];
-    struct RangedWeaponDataView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
-        uint8 _pad_0002[0x6];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    RangedWeaponDataView* m_pRangedWeaponData;   // +0x318  the setting Inventory.Item.RangedWeaponData fills it, a record of type Inventory.RangedWeaponData, Steam 0x1e6c78, GOG 0x42fc2c; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Inventory_RangedWeaponData* m_pRangedWeaponData; // +0x318  the setting Inventory.Item.RangedWeaponData fills it, a record of type Inventory.RangedWeaponData, Steam 0x1e6c78, GOG 0x42fc2c; it leads to a Inventory.RangedWeaponData record: a getter of its settings is handed it, Steam 0x10efc8, GOG 0x36fbc4; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     EInventoryProjectileTimer m_eProjectileTimer; // +0x320  the setting Inventory.RangedWeaponData.ProjectileTimer fills it, a value of EInventoryProjectileTimer, Steam 0x1e6d86, GOG 0x42fd3a; used as an integer, Steam 0x1183ea, GOG 0x36fcda
     uint8 _pad_0324[0xC];
     float m_fUnk0330;                            // +0x330  a float instruction uses it, Steam 0x1178f3, GOG 0x10cc47
@@ -838,20 +825,6 @@ static_assert(offsetof(CombatProjectile::Unk02F0View, m_Unk0415) == 0x415, "Comb
 static_assert(offsetof(CombatProjectile::Unk02F0View, m_Unk0416) == 0x416, "CombatProjectile::Unk02F0View::m_Unk0416");
 static_assert(offsetof(CombatProjectile::Unk02F0View, m_Unk0417) == 0x417, "CombatProjectile::Unk02F0View::m_Unk0417");
 static_assert(offsetof(CombatProjectile::Unk02F0View, m_Unk0418) == 0x418, "CombatProjectile::Unk02F0View::m_Unk0418");
-static_assert(offsetof(CombatProjectile::Unk02F8View, m_nUnk0000) == 0x0, "CombatProjectile::Unk02F8View::m_nUnk0000");
-static_assert(offsetof(CombatProjectile::Unk02F8View, m_pUnk0008) == 0x8, "CombatProjectile::Unk02F8View::m_pUnk0008");
-static_assert(offsetof(CombatProjectile::Unk02F8View, m_pUnk0010) == 0x10, "CombatProjectile::Unk02F8View::m_pUnk0010");
-static_assert(offsetof(CombatProjectile::Unk02F8View, m_pUnk0018) == 0x18, "CombatProjectile::Unk02F8View::m_pUnk0018");
-static_assert(offsetof(CombatProjectile::Unk0300View, m_nUnk0000) == 0x0, "CombatProjectile::Unk0300View::m_nUnk0000");
-static_assert(offsetof(CombatProjectile::Unk0300View, m_pUnk0008) == 0x8, "CombatProjectile::Unk0300View::m_pUnk0008");
-static_assert(offsetof(CombatProjectile::Unk0300View, m_pUnk0010) == 0x10, "CombatProjectile::Unk0300View::m_pUnk0010");
-static_assert(offsetof(CombatProjectile::Unk0300View, m_pUnk0018) == 0x18, "CombatProjectile::Unk0300View::m_pUnk0018");
-static_assert(offsetof(CombatProjectile::Unk0300View, m_Unk0020) == 0x20, "CombatProjectile::Unk0300View::m_Unk0020");
-static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_nUnk0000) == 0x0, "CombatProjectile::RangedWeaponDataView::m_nUnk0000");
-static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_nUnk0001) == 0x1, "CombatProjectile::RangedWeaponDataView::m_nUnk0001");
-static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_pUnk0008) == 0x8, "CombatProjectile::RangedWeaponDataView::m_pUnk0008");
-static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_pUnk0010) == 0x10, "CombatProjectile::RangedWeaponDataView::m_pUnk0010");
-static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_pUnk0018) == 0x18, "CombatProjectile::RangedWeaponDataView::m_pUnk0018");
 static_assert(offsetof(CombatProjectile::Unk0390View, m_pUnk0000) == 0x0, "CombatProjectile::Unk0390View::m_pUnk0000");
 static_assert(offsetof(CombatProjectile::Unk0390View, m_nUnk0008) == 0x8, "CombatProjectile::Unk0390View::m_nUnk0008");
 static_assert(offsetof(CombatProjectile::Unk0390View, m_nUnk0018) == 0x18, "CombatProjectile::Unk0390View::m_nUnk0018");

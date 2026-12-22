@@ -27,9 +27,20 @@
 #include "sow/views/CCharacterUnk22E0View.hpp"
 #include "sow/views/CPlayerObjUnk38C0View.hpp"
 #include "sow/views/CombatPropUnk04C0View.hpp"
-#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
+
+namespace db {
+struct Character_Models;
+struct Combat_AppliedState;
+struct Combat_Prop;
+struct Combat_Trap;
+struct Interface_MapDisplay_Targets;
+struct Interface_NavMarkerType;
+struct Model;
+struct Model_MaterialSet;
+struct Model_SimpleModel;
+}  // namespace db
 
 class BaseClass;
 class GameBase;
@@ -148,7 +159,7 @@ public:
     uint16 m_Unk01A8;                            // +0x1A8  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_01AA[0x6];
     BaseClass* m_pUnk01B0;                       // +0x1B0  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    WorldPerspectivePuzzleModelConfigView* m_pUnk01B8; // +0x1B8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    db::Model* m_pUnk01B8;                       // +0x1B8  it leads to a Model record: a getter of its settings is handed it, Steam 0x111948, GOG 0x2f1494; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01C0[0x4];
     uint8 m_Unk01C4;                             // +0x1C4  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_01C5[0x3];
@@ -189,8 +200,8 @@ public:
     uint8 _pad_0370[0x4];
     uint8 m_Unk0374;                             // +0x374  kind not proven: compared with zero, Steam 0x115edd3, GOG 0x118ae0f
     uint8 _pad_0375[0x3];
-    void* m_pMaterialSet;                        // +0x378  the setting Combat.CompanionModel.MaterialSet fills it, a record of type Model.MaterialSet, Steam 0x4dc94f, GOG 0x42752f; an address is stored in it, Steam 0x4dc94f, GOG 0x42752f
-    void* m_pUnk0380;                            // +0x380  an address is stored in it, Steam 0x56d439, GOG 0x4a7345
+    db::Model_MaterialSet* m_pMaterialSet;       // +0x378  the setting Combat.CompanionModel.MaterialSet fills it, a record of type Model.MaterialSet, Steam 0x4dc94f, GOG 0x42752f; an address is stored in it, Steam 0x4dc94f, GOG 0x42752f
+    db::Model_MaterialSet* m_pUnk0380;           // +0x380  it leads to a Model.MaterialSet record: the setting Combat.CompanionModel.MaterialSet is stored in it, Steam 0x56d491, GOG 0x4a739d; an address is stored in it, Steam 0x56d439, GOG 0x4a7345
     void* m_pUnk0388;                            // +0x388  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
     AnimatedCameraAnchorUnk0360View* m_pUnk0390; // +0x390  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnk0398; // +0x398  memory is reached through it, Steam 0x1b1f5a, GOG 0x10df9c
@@ -237,8 +248,8 @@ public:
         void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x103ef0, GOG 0x10d5f8
         // +0x98: 8 bytes moved at once, one field or several: read, Steam 0x103a2a, GOG 0x2ece47
         uint8 _pad_0098[0x8];
-        void* m_pUnk00A0;                        // +0xA0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        void* m_pSimpleModel;                    // +0xA8  the settings Character.Models.SimpleModel and Combat.CompanionModel.SimpleModel fill it, a record of type Model.SimpleModel, Steam 0x3fa697, GOG 0x4a7431; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Character_Models* m_pUnk00A0;        // +0xA0  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x4164a0, GOG 0x445610; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Model_SimpleModel* m_pSimpleModel;   // +0xA8  the settings Character.Models.SimpleModel and Combat.CompanionModel.SimpleModel fill it, a record of type Model.SimpleModel, Steam 0x3fa697, GOG 0x4a7431; it leads to a Model.SimpleModel record: the setting Character.Models.SimpleModel is stored in it, Steam 0x3fa697, GOG 0x5a189f; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_Unk00B0;                         // +0xB0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 _pad_00B1[0x1];
         uint8 m_bUnk00B2;                        // +0xB2  set to 1, Steam 0x4c67e0, GOG 0x2ecd58
@@ -299,7 +310,7 @@ public:
         uint8 _pad_05D0[0x158];
         uint32 m_nUnk0728;                       // +0x728  used as an unsigned number, Steam 0x12041a, GOG 0x139ed2
         uint8 _pad_072C[0x4];
-        void* m_pUnk0730;                        // +0x730  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Character_Models* m_pUnk0730;        // +0x730  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x16679c, GOG 0x197d0c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_0738[0x8];
         void* m_pUnk0740;                        // +0x740  memory is reached through it, Steam 0x1c0915, GOG 0x171fb9
         void* m_pUnk0748;                        // +0x748  memory is reached through it, Steam 0x1bfd9d, GOG 0x171441
@@ -392,7 +403,7 @@ public:
         uint8 _pad_0470[0x20];
         uint64 m_Unk0490;                        // +0x490  kind not proven: compared with zero, Steam 0x11282b5, GOG 0x10f6c93
         uint8 _pad_0498[0x28];
-        void* m_pUnk04C0;                        // +0x4C0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Combat_Trap* m_pUnk04C0;             // +0x4C0  it leads to a Combat.Trap record: a getter of its settings is handed it, Steam 0x1a7ba6c, GOG 0x1a9d574; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_04C8[0x18];
         float m_fUnk04E0;                        // +0x4E0  a float instruction uses it, Steam 0x1a7d515, GOG 0x1a9f01d
         float m_fUnk04E4;                        // +0x4E4  a float instruction uses it, Steam 0x1a7d52d, GOG 0x1a9f035
@@ -422,7 +433,7 @@ public:
         uint32 m_Unk002C;                        // +0x2C  only moved: written, Steam 0x380081, GOG 0x271501
         uint8 m_Unk0030;                         // +0x30  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
         uint8 _pad_0031[0x7];
-        void* m_pNavMarker;                      // +0x38  the setting Combat.Prop.NavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        db::Interface_NavMarkerType* m_pNavMarker; // +0x38  the setting Combat.Prop.NavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint8 _pad_0040[0x8];
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
         void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x108198, GOG 0x2833b8
@@ -441,7 +452,7 @@ public:
         uint32 m_Unk00C4;                        // +0xC4  only moved: read, Steam 0x3020b1, GOG 0x203201
         uint8 _pad_00C8[0x10];
         void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pDefaultMapTarget;               // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        db::Interface_MapDisplay_Targets* m_pDefaultMapTarget; // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; it leads to a Interface.MapDisplay.Targets (MapDisplayTargets) record: a getter of its settings is handed it, Steam 0x3580b4, GOG 0x6137d8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
         float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -500,34 +511,13 @@ public:
     uint32 m_Unk04F0;                            // +0x4F0  kind not proven: compared, Steam 0x56e126, GOG 0x4a8032
     // +0x4F0 r:i32: Lua CombatProp:ApplyCombatState
     uint8 _pad_04F4[0x4];
-    struct DefaultStateView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x178c98
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
-    };
-    DefaultStateView* m_pDefaultState;           // +0x4F8  derived
-    //     Lua CombatProp:SetDefaultState: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x104aaf, GOG 0x10d756. The setting Combat.Prop.DefaultState fills it, a record of type Combat.AppliedState, Steam 0x56d8d3, GOG 0x4a77df.
+    db::Combat_AppliedState* m_pDefaultState;    // +0x4F8  derived
+    //     Lua CombatProp:SetDefaultState: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x104aaf, GOG 0x10d756. The setting Combat.Prop.DefaultState fills it, a record of type Combat.AppliedState, Steam 0x56d8d3, GOG 0x4a77df. It leads to a Combat.AppliedState record: a getter of its settings is handed it, Steam 0x1049fc, GOG 0x454a24.
     uint32 m_nUnk0500;                           // +0x500  used as an integer, Steam 0x1b50a0a, GOG 0x1b6f562
     uint32 m_nUnk0504;                           // +0x504  used as an integer, Steam 0x1b50a0a, GOG 0x1b6f562
-    struct Unk0508View : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
-    };
-    Unk0508View* m_pUnk0508;                     // +0x508  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Combat_Prop* m_pUnk0508;                 // +0x508  it leads to a Combat.Prop record: a getter of its settings is handed it, Steam 0x56db18, GOG 0x4a7a24; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x508 r:i64: Lua CombatProp:SetHiddenIgnoreWorldModel
-    struct ModelView : ObjectView {
-        uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
-        uint8 _pad_0001[0x7];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2e7584
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
-    };
-    ModelView* m_pModel;                         // +0x510  the setting Combat.Prop.Model fills it, a record of type Model, Steam 0x56e580, GOG 0x4a8328; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    db::Model* m_pModel;                         // +0x510  the setting Combat.Prop.Model fills it, a record of type Model, Steam 0x56e580, GOG 0x4a8328; it leads to a Model record: a getter of its settings is handed it, Steam 0x1cb584, GOG 0x3235d0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     float m_fUnk0518;                            // +0x518  a float instruction uses it, Steam 0x42a431, GOG 0x4a77b1
     float m_fHealth;                             // +0x51C  the setting Combat.Prop.Health fills it, Steam 0x56d891, GOG 0x4a779d; a float instruction uses it, Steam 0x56d891, GOG 0x4a779d
     uint8 m_Unk0520;                             // +0x520  kind not proven: compared, Steam 0x56de95, GOG 0x4a7da1
@@ -830,17 +820,5 @@ static_assert(offsetof(CombatProp::Unk04E0View, m_Unk0415) == 0x415, "CombatProp
 static_assert(offsetof(CombatProp::Unk04E0View, m_Unk0416) == 0x416, "CombatProp::Unk04E0View::m_Unk0416");
 static_assert(offsetof(CombatProp::Unk04E0View, m_Unk0417) == 0x417, "CombatProp::Unk04E0View::m_Unk0417");
 static_assert(offsetof(CombatProp::Unk04E0View, m_Unk0418) == 0x418, "CombatProp::Unk04E0View::m_Unk0418");
-static_assert(offsetof(CombatProp::DefaultStateView, m_nUnk0000) == 0x0, "CombatProp::DefaultStateView::m_nUnk0000");
-static_assert(offsetof(CombatProp::DefaultStateView, m_pUnk0008) == 0x8, "CombatProp::DefaultStateView::m_pUnk0008");
-static_assert(offsetof(CombatProp::DefaultStateView, m_pUnk0010) == 0x10, "CombatProp::DefaultStateView::m_pUnk0010");
-static_assert(offsetof(CombatProp::DefaultStateView, m_pUnk0018) == 0x18, "CombatProp::DefaultStateView::m_pUnk0018");
-static_assert(offsetof(CombatProp::Unk0508View, m_nUnk0000) == 0x0, "CombatProp::Unk0508View::m_nUnk0000");
-static_assert(offsetof(CombatProp::Unk0508View, m_pUnk0008) == 0x8, "CombatProp::Unk0508View::m_pUnk0008");
-static_assert(offsetof(CombatProp::Unk0508View, m_pUnk0010) == 0x10, "CombatProp::Unk0508View::m_pUnk0010");
-static_assert(offsetof(CombatProp::Unk0508View, m_pUnk0018) == 0x18, "CombatProp::Unk0508View::m_pUnk0018");
-static_assert(offsetof(CombatProp::ModelView, m_nUnk0000) == 0x0, "CombatProp::ModelView::m_nUnk0000");
-static_assert(offsetof(CombatProp::ModelView, m_pUnk0008) == 0x8, "CombatProp::ModelView::m_pUnk0008");
-static_assert(offsetof(CombatProp::ModelView, m_pUnk0010) == 0x10, "CombatProp::ModelView::m_pUnk0010");
-static_assert(offsetof(CombatProp::ModelView, m_pUnk0018) == 0x18, "CombatProp::ModelView::m_pUnk0018");
 
 }  // namespace sow

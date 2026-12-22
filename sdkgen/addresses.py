@@ -6,7 +6,8 @@ another: `ClassDef:NPC` (the class's ClassDef record), `Ctor:NPC` and `Dtor:NPC`
 the record names), `VTable:NPC` (the class's table, read from its constructor or recovered from
 its descendants'), and `NPC::GetFollowers` for a non-virtual method item 1.7 names. A class outside the
 ClassDef line that the exe's own texts name (item 3.12) has `Ctor:` and `VTable:` alike, and a
-singleton `Global:CAvianMgr`, the pointer that holds its one object. Each build's
+singleton `Global:CAvianMgr`, the pointer that holds its one object; `Global:GameDatabase` is the pointer
+to the game's loaded database (item 3.15). Each build's
 IDs map to its RVAs in `data/<build>/addresses.json`.
 
 PAIRING: the builds are paired by ID, never by address. A method's ID pairs only where both builds
@@ -82,6 +83,8 @@ def address_ids(cat: Dict) -> Dict[str, str]:
     out = named_ids((cat.get("arguments") or {}).get("diagnostics"))
     out.update(class_ids(cat["classes"]))
     out.update({k: v[0] for k, v in method_ids((cat.get("arguments") or {}).get("functions")).items()})
+    if "database" in cat:
+        out["Global:GameDatabase"] = cat["database"]["database"]
     return dict(sorted(out.items()))
 
 

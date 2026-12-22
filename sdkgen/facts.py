@@ -32,7 +32,7 @@ _SCALARS: Dict[str, Tuple[int, int, str]] = {
     "int32": (4, 4, "int32"), "uint32": (4, 4, "uint32"),
     "int64": (8, 8, "int64"), "uint64": (8, 8, "uint64"),
     "float": (4, 4, "float"), "double": (8, 8, "double"), "bool": (1, 1, "bool"),
-    "ptr": (8, 8, "void*"), "text": (8, 8, "const char*"), "enum": (4, 4, "int32"),
+    "ptr": (8, 8, "void*"), "text": (8, 8, "const char*"), "enum": (4, 4, "int32"), "record": (8, 8, "void*"),
     "LTVector": (12, 4, "LTVector"), "LTRotation": (16, 4, "LTRotation"),
 }
 _TYPE = re.compile(r"^(?P<base>[A-Za-z0-9]+)(?::(?P<target>[A-Za-z_][A-Za-z0-9_]*))?(?:\[(?P<n>[0-9]+)\])?$")
@@ -70,7 +70,8 @@ class Member:
 
 def parse_type(text: str, class_names) -> Tuple[str, Optional[int], int, int, Optional[str]]:
     """'float[3]' -> ('float', 3, 12, 4, None); 'ptr:NPC' -> ('NPC*', None, 8, 8, 'NPC'); 'enum:EActions' ->
-    ('EActions', None, 4, 4, None), an enum of sow/enums.hpp."""
+    ('EActions', None, 4, 4, None), an enum of sow/enums.hpp; 'record:Quest_Quest' -> ('db::Quest_Quest*', None, 8, 8, None), a
+    record of the database (sow/db/)."""
     m = _TYPE.match(text or "")
     if not m or m.group("base") not in _SCALARS:
         raise ValueError(f"unknown type {text!r} (known: {', '.join(_SCALARS)}, ptr:<Class>, T[N])")
@@ -80,6 +81,10 @@ def parse_type(text: str, class_names) -> Tuple[str, Optional[int], int, int, Op
         if target is None:
             raise ValueError(f"which enum? {text!r}")
         cpp, target = target, None
+    if m.group("base") == "record":
+        if target is None:
+            raise ValueError(f"a record of which type? {text!r}")
+        cpp, target = f"db::{target}*", None
     if target is not None:
         if m.group("base") != "ptr":
             raise ValueError(f"only ptr takes a target: {text!r}")

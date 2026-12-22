@@ -318,7 +318,7 @@ def test_a_move_of_four_bytes_at_most_is_one_field():
         assert {k: v for k, v in n.items() if k[0] > k[1]} == {(8, 4): 13}, build
 
 
-DECLARED = re.compile(r"^    (?P<type>[A-Za-z_]\w*\*?) (?P<name>m_\w+);\s+// \+0x(?P<off>[0-9A-F]+)  (?:derived|MEASURED|IN-GAME CONFIRMED)")
+DECLARED = re.compile(r"^    (?P<type>(?:db::)?[A-Za-z_]\w*\*?) (?P<name>m_\w+);\s+// \+0x(?P<off>[0-9A-F]+)  (?:derived|MEASURED|IN-GAME CONFIRMED)")
 SIZES = {"bool": 1, "uint8": 1, "uint16": 2, "uint32": 4, "int32": 4, "float": 4, "uint64": 8, "double": 8}
 
 
@@ -360,9 +360,9 @@ def test_the_fields_in_the_headers():
     where no other rule declares it: 124 of the 144. The fields a setting names are test_setnames.py's."""
     with open(os.path.join(ROOT, "include", "sow", "classes", "BaseClass.hpp"), encoding="utf-8") as f:
         text = f.read()
-    at = text.index("    Unk0050View* m_pUnk0050;")
+    at = text.index("    db::Record* m_pUnk0050;")
     line, lead = text[at:].split("\n", 2)[:2]
-    assert re.fullmatch(r"    Unk0050View\* m_pUnk0050; +// \+0x50  memory is reached through it, Steam 0x[0-9a-f]+, GOG 0x[0-9a-f]+", line)
+    assert re.fullmatch(r"    db::Record\* m_pUnk0050; +// \+0x50  it leads to a record: [^;]*; memory is reached through it, Steam 0x[0-9a-f]+, GOG 0x[0-9a-f]+", line)
     assert lead.startswith("    // +0x50 r:i64: Lua AINodeAbstract:GetNodeSet, ")
     assert 'static_assert(offsetof(BaseClass, m_pUnk0050) == 0x50, "BaseClass::m_pUnk0050");' in text
     assert "\n    void* m_pUnk0000" not in text and "    // LEAD: +0xC8 float m_fScale - " in text
@@ -394,7 +394,7 @@ def test_the_fields_of_an_exe(build, table, request):
             data[name] = json.load(f)
     classes, methods = data["classes"]["classes"], data["arguments"]["functions"]["functions"]
     got = fields.places_of(r, FlowGraph(r), HelperReader(r).stack.raises, classes, methods, tables_of(Census(r.pe, classdef_tables(classes))),
-                           getters.returns(data["schemas"]["types"]))
+                           getters.returns(data["schemas"]["types"]), getters.record_types(data["schemas"]["types"]))
     pointers, also = pointed.read(got, fields.functions_of(classes, methods))
     assert {k: json.loads(json.dumps(pointers[k])) for k in ("objects", "classes")} == {k: data["pointers"][k] for k in ("objects", "classes")}
     slots = json.loads(json.dumps(read_slots(r, classes, got["through"], pointed.leads_of(pointers, got["known"].owner))))
