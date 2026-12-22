@@ -29,7 +29,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 6,980 / 6,980 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 847 passing (126 read the Steam exe and 23 the GOG exe, so CI skips them); 1,700 / 1,700 mutants killed |
+| Tests | 850 passing (126 read the Steam exe and 23 the GOG exe, so CI skips them); 1,704 / 1,704 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -100,7 +100,7 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
      longer writes (still committed). Deleting first turns the stale header into a deletion.
   3. `python -m sdkgen check` (MSVC, every static_assert).
   4. `python tools/check_skips.py`: the whole suite, then the skips held to `tests/exe_tests.txt`.
-  5. `python tools/mutation_check.py --jobs 4`.
+  5. `python tools/mutation_check.py --jobs 4`, in four parts since 2026-12-22 (below).
 - **Skips, measured** on a replay of these steps (a copy of the tree without `local.json`, fresh
   virtual environments holding only `requirements.txt`, Python 3.10.22 and 3.14.8): 78 passed,
   16 skipped, all with "steam-1.21 exe not available". The 16 are exactly the list in
@@ -134,6 +134,11 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
   mutants, one after another, under a 30-minute limit). `--jobs N` runs N at a time, each in its own
   copy, those that read an exe that is here one at a time beside them, the report in the mutants'
   order; CI uses 4. Every anchor is checked before the first run. 4 new mutants of the check itself.
+- **In parts (2026-12-22).** With 1,618 mutants the job for `cc6215c` reached the 30 minutes again and GitHub
+  cancelled it 27 minutes into the mutation check, every step before it green
+  (https://github.com/Xernivev2/SoWSDK/actions/runs/51072511145). `--part K/N` runs every N-th mutant from the
+  K-th on; the workflow's new job `mutants` takes parts 1 to 4 of 4 on a runner each, beside `checks`. A test
+  holds the workflow's parts to 1..N of the N its command names, so no part can be left out unseen. 4 new mutants.
 
 ### 0.2 Releases (DONE 2026-12-15, tag `v0.1.0` on `b9ee980`)
 

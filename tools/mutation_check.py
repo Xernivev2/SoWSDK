@@ -20,11 +20,12 @@ minutes more to free a test session's exe readings), and as an error otherwise.
 A mutant that names `needs` but is killed without that exe fails as well: its
 tests no longer need the exe, and the stale mark would hide a later skip.
 
-    python tools/mutation_check.py [--jobs N]
+    python tools/mutation_check.py [--jobs N] [--part K/N]
 
 N mutants run side by side, each in a copy of its own (default: half the processors). Those whose tests read
 an exe that is here run one at a time, beside the others: such tests may hold several GB. The report keeps the
-mutants' order. Every anchor is checked before the first run.
+mutants' order. Every anchor is checked before the first run. `--part 2/4` runs every fourth mutant from the second
+on: the CI shares the parts out between jobs, and the N parts together are every mutant once.
 
 Run it after changing a rule. The mutants live in tools/mutants/, one module
 per part of the roadmap: a new rule's mutant goes into its part's module. When a
@@ -131,6 +132,14 @@ def _run(cwd, *args) -> Tuple[Optional[int], str]:
 WORD = {"killed": "killed", "survived": "SURVIVED", "not run": "not run", "error": "ERROR"}
 
 
+def part_of(mutants: List, part: str) -> List:
+    """Every N-th mutant from the K-th on, for "K/N": the parts 1/N to N/N hold each mutant once."""
+    k, slash, n = part.partition("/")
+    if not (slash and k.isdecimal() and n.isdecimal() and 1 <= int(k) <= int(n) <= len(mutants)):
+        raise ValueError(f"not a part of {len(mutants)} mutants: {part!r} (give K/N, K from 1 to N)")
+    return mutants[int(k) - 1::int(n)]
+
+
 def anchors(mutants, root: str = ROOT) -> List[str]:
     """The mutants whose anchor their file does not hold exactly once."""
     out = []
@@ -178,24 +187,29 @@ def run_all(mutants, available: Set[str], jobs: int, run=run_mutant):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="break each rule once; its tests must fail")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) // 2), help="mutants run side by side")
-    jobs = ap.parse_args(argv).jobs
+    ap.add_argument("--part", default="1/1", metavar="K/N", help="run the K-th of N parts of the mutants")
+    args = ap.parse_args(argv)
+    try:
+        chosen = part_of(MUTANTS, args.part)
+    except ValueError as e:
+        ap.error(str(e))
     stale = anchors(MUTANTS)
     if stale:
         print("\n".join(stale))
         return 1
-    needed = sorted({m[6] for m in MUTANTS if m[6]})
+    needed = sorted({m[6] for m in chosen if m[6]})
     available = {b for b in needed if find_exe(b)[0] is not None}
     print("exe here: " + (", ".join(sorted(available)) or "none")
           + (f" (mutants need: {', '.join(needed)})" if needed else ""))
     tally: Dict[str, int] = {}
     failing = 0
-    for m, (outcome, detail) in zip(MUTANTS, run_all(MUTANTS, available, jobs)):
+    for m, (outcome, detail) in zip(chosen, run_all(chosen, available, args.jobs)):
         ok, why = judge(outcome, m[6], available)
         tally[outcome] = tally.get(outcome, 0) + 1
         failing += not ok
         note = f" [{why}]" if ok and why else ("" if ok else f"  <- FAIL: {why}")
         print(f"{WORD[outcome]:8} {m[0]}: {detail}{note}", flush=True)
-    print(f"{len(MUTANTS)} mutants: " + ", ".join(f"{tally.get(k, 0)} {k}" for k in WORD)
+    print((f"part {args.part} of {len(MUTANTS)}: " if len(chosen) < len(MUTANTS) else "") + f"{len(chosen)} mutants: " + ", ".join(f"{tally.get(k, 0)} {k}" for k in WORD)
           + f"; {failing} failing")
     return 1 if failing else 0
 

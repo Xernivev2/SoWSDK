@@ -276,6 +276,8 @@ virtual function is a breaking change.
   the game starts, and believes a run only where it depends on nothing that ran before. New header
   `include/sow/enums.hpp`: the game's 400 enums with their 3,793 values, as `enum class`es of 32 bits
   (`sow::EActions::Jump`). Both builds agree on every type, setting, enum and value. 82 new mutants: 1,700 in all.
+- Item 0.1: `tools/mutation_check.py --part K/N` runs one of N parts of the mutants, and the CI shares them out between
+  four jobs: one job alone ran into its 30-minute limit. 4 new mutants: 1,704 in all.
 
 ## 0.2.0 (2026-12-18)
 

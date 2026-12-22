@@ -7,6 +7,7 @@ tools/mutation_check.py tells a killed mutant from one whose tests skipped.
 
 import importlib.util
 import os
+import re
 import shutil
 import threading
 
@@ -153,6 +154,41 @@ def test_mutation_a_stale_anchor_is_named_before_any_run(tmp_path):
     (tmp_path / "a.py").write_text("x = 1\ny = 1\n", encoding="utf-8")
     rows = [(n, "a.py", old, "z", [], False, None) for n, old in (("one", "x = 1"), ("two", " = 1"), ("none", "q"))]
     assert mutation.anchors(rows, str(tmp_path)) == ["two: its anchor is 2 times in a.py", "none: its anchor is 0 times in a.py"]
+
+
+def test_mutation_the_parts_hold_every_mutant_once():
+    """1/N to N/N together are the mutants, none twice; what names no part of them is refused."""
+    rows = list(range(10))
+    for n in (1, 3, 4, 10):
+        parts = [mutation.part_of(rows, f"{k}/{n}") for k in range(1, n + 1)]
+        assert sorted(x for p in parts for x in p) == rows and max(map(len, parts)) - min(map(len, parts)) <= 1
+    for bad in ("0/4", "5/4", "1/11", "1", "/4", "1/", "-1/4", "a/b"):
+        with pytest.raises(ValueError, match="not a part"):
+            mutation.part_of(rows, bad)
+
+
+def test_mutation_a_part_is_all_that_runs(monkeypatch, capsys):
+    """main runs the part's mutants, says which part it was, and refuses a part that is none."""
+    rows = [(n, "", "", "", [], False, None) for n in "abcde"]
+    monkeypatch.setattr(mutation, "MUTANTS", rows)
+    monkeypatch.setattr(mutation, "anchors", lambda _m: [])
+    monkeypatch.setattr(mutation, "run_all", lambda ms, _a, jobs: iter([("killed", f"{jobs} jobs")] * len(ms)))
+    assert mutation.main(["--jobs", "3", "--part", "2/2"]) == 0
+    assert capsys.readouterr().out.splitlines()[1:] == [
+        "killed   b: 3 jobs", "killed   d: 3 jobs", "part 2/2 of 5: 2 mutants: 2 killed, 0 survived, 0 not run, 0 error; 0 failing"]
+    assert mutation.main(["--jobs", "3"]) == 0
+    assert capsys.readouterr().out.splitlines()[-1].startswith("5 mutants: 5 killed")
+    with pytest.raises(SystemExit):
+        mutation.main(["--part", "3/2"])
+
+
+def test_mutation_the_ci_runs_every_part():
+    """The workflow's jobs take the parts 1 to N of N: a part left out would leave its mutants unrun unseen."""
+    with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as f:
+        text = f.read()
+    (parts,), (of,) = (re.findall(p, text, re.M) for p in (
+        r"^ +part: \[([\d, ]+)\]$", r"tools/mutation_check\.py --jobs 4 --part \$\{\{ matrix\.part \}\}/(\d+)$"))
+    assert [int(x) for x in parts.split(",")] == list(range(1, int(of) + 1)) and text.count("mutation_check.py") == 1
 
 
 def test_mutation_runs_side_by_side_in_order_and_exe_mutants_alone():
