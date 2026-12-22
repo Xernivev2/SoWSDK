@@ -50,7 +50,7 @@ MUTANTS = [
             elif need:''',
      _k("past_the_depth"), False, None),
     ("slotparams: callees are walked six calls down", SPF,
-     '''DEPTH = 10                        # calls walked down for what a callee reads''',
+     '''DEPTH = 24                        # calls walked down for what a callee reads''',
      '''DEPTH = 6                         # calls walked down for what a callee reads''',
      [SP, "-k", "slot_params_of_the_steam_exe"], False, "steam-1.21"),
     # what an instruction reads

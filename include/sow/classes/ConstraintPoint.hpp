@@ -19,7 +19,7 @@ protected:
 
 public:
     // overrides: ConstraintPoint's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on ConstraintBase
+    SOW_UNNAMED_SLOT bool Unk_023(void* pArg1, void* pArg2) override;  // slot 0x23, declared on ConstraintBase
     SOW_UNNAMED_RESULT void Unk_024(void* pArg1) override;  // slot 0x24, declared on ConstraintBase
     SOW_UNNAMED_RESULT void Unk_025(void* pArg1) override;  // slot 0x25, declared on ConstraintBase
 

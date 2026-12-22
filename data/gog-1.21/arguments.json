@@ -59971,7 +59971,7 @@
   }
  },
  "slot_params": {
-  "depth": 10,
+  "depth": 24,
   "functions": {
    "0x110210": {
     "definite": {
@@ -60142,8 +60142,6 @@
    "0x1340f8": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -60204,7 +60202,7 @@
      "xmm2",
      "xmm3"
     ],
-    "truncated": true
+    "truncated": false
    },
    "0x13bd84": {
     "definite": {},
@@ -60223,9 +60221,7 @@
    "0x13c0a8": {
     "definite": {},
     "possible": [
-     "r8",
      "r9",
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
@@ -60255,39 +60251,21 @@
    },
    "0x1623f8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x162800": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x162894": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -60373,12 +60351,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18a03c": {
     "definite": {},
     "possible": [
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -60416,7 +60393,7 @@
      }
     ],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18a824": {
     "definite": {},
@@ -60461,7 +60438,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18e518": {
     "definite": {
@@ -60479,7 +60456,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18f860": {
     "definite": {},
@@ -60495,12 +60472,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -60558,9 +60530,6 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s5",
      "s*"
     ],
@@ -60582,13 +60551,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x196cd0": {
     "definite": {
@@ -60603,8 +60570,6 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
@@ -60626,15 +60591,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1981e8": {
     "definite": {
@@ -60644,15 +60605,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19da50": {
     "definite": {
@@ -60714,8 +60671,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -60760,7 +60715,6 @@
     "possible": [
      "rdx",
      "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -60801,7 +60755,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1bb28c": {
     "definite": {
@@ -60819,7 +60773,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1bb414": {
     "definite": {},
@@ -60858,13 +60812,7 @@
    },
    "0x1be7d4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -60891,15 +60839,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1bf72c": {
     "definite": {
@@ -60916,17 +60860,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1bfd64": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -60938,12 +60876,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -60951,13 +60884,7 @@
    },
    "0x1c06d4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -61007,8 +60934,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -61137,7 +61062,6 @@
     "possible": [
      "rdx",
      "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -61235,18 +61159,14 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x28386c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x28554c": {
     "definite": {},
@@ -61331,24 +61251,15 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x2c7fb0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x2c8200",
@@ -61366,20 +61277,14 @@
    },
    "0x2cc934": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x2cca38": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x2ccaac",
@@ -61404,7 +61309,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x2d8fe4": {
     "definite": {},
@@ -61594,7 +61499,7 @@
      }
     ],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x413c68": {
     "definite": {},
@@ -61673,10 +61578,7 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r8"
     ],
     "this_calls": [],
     "pointer": [],
@@ -61779,12 +61681,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -61850,12 +61747,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62050,12 +61942,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62074,7 +61961,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x427660": {
     "definite": {},
@@ -62098,7 +61985,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x429a28": {
     "definite": {
@@ -62115,39 +62002,21 @@
    },
    "0x42e154": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x42e1d0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x42e29c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -62224,12 +62093,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62237,13 +62101,7 @@
    },
    "0x43aa6c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -62295,7 +62153,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x450d64": {
     "definite": {},
@@ -62316,12 +62174,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62371,12 +62224,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62389,12 +62237,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62407,12 +62250,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62426,12 +62264,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62444,12 +62277,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62540,10 +62368,7 @@
    },
    "0x498f6c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -62589,13 +62414,7 @@
    },
    "0x4a72e8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -62626,12 +62445,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -62639,13 +62453,7 @@
    },
    "0x4a8be8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -62760,13 +62568,7 @@
    },
    "0x4af38c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -62787,7 +62589,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x4b760c": {
     "definite": {
@@ -62804,7 +62606,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x4b7718": {
     "definite": {
@@ -62820,7 +62622,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x4b7bd4": {
     "definite": {
@@ -62963,7 +62765,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x4cc094": {
     "definite": {
@@ -63093,14 +62895,10 @@
    },
    "0x4d8660": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x4d979c": {
     "definite": {},
@@ -63116,13 +62914,12 @@
    "0x4da388": {
     "definite": {},
     "possible": [
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x4da61c": {
     "definite": {
@@ -63132,14 +62929,13 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x4f4210": {
     "definite": {
@@ -63250,9 +63046,6 @@
     "possible": [
      "rdx",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -63271,9 +63064,6 @@
     "possible": [
      "rdx",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -63289,9 +63079,6 @@
     "possible": [
      "rdx",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -63307,9 +63094,6 @@
     "possible": [
      "rdx",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -63423,26 +63207,14 @@
    },
    "0x53c4bc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x53c930": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -63589,7 +63361,6 @@
     },
     "possible": [
      "rdx",
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
@@ -63604,10 +63375,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -63640,13 +63408,7 @@
    },
    "0x54a75c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -63685,7 +63447,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x54b680": {
     "definite": {},
@@ -63785,13 +63547,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x54e258": {
     "definite": {
@@ -63808,13 +63568,7 @@
    },
    "0x54f110": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -63893,7 +63647,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x554b68": {
     "definite": {
@@ -63909,15 +63663,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x57064c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -63951,13 +63701,7 @@
    },
    "0x588d08": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -64007,9 +63751,6 @@
    "0x58d2b4": {
     "definite": {},
     "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -64038,7 +63779,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x58e008": {
     "definite": {},
@@ -64152,7 +63893,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x5afd7c": {
     "definite": {
@@ -64168,7 +63909,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x5aff6c": {
     "definite": {
@@ -64178,15 +63919,13 @@
     },
     "possible": [
      "rdx",
-     "r8",
      "r9",
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x5b0584": {
     "definite": {
@@ -64204,7 +63943,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x5b1820": {
     "definite": {
@@ -64247,13 +63986,7 @@
    },
    "0x5b21ec": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -64276,26 +64009,14 @@
    },
    "0x5b22e8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x5b25ac": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x5b26ef",
@@ -64341,11 +64062,7 @@
    "0x5b4620": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r9"
     ],
     "this_calls": [],
     "pointer": [],
@@ -64393,7 +64110,6 @@
    "0x5c49ec": {
     "definite": {},
     "possible": [
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
@@ -64402,7 +64118,7 @@
      "xmm2",
      "xmm3"
     ],
-    "truncated": true
+    "truncated": false
    },
    "0x5c4e7c": {
     "definite": {
@@ -64443,7 +64159,7 @@
      "xmm2",
      "xmm3"
     ],
-    "truncated": true
+    "truncated": false
    },
    "0x5c7aa4": {
     "definite": {},
@@ -64567,13 +64283,7 @@
    },
    "0x5e242c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -64592,13 +64302,7 @@
    },
    "0x5f9a44": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -64617,13 +64321,7 @@
    },
    "0x5fa180": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -64694,26 +64392,14 @@
    },
    "0x614154": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x614290": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -64725,12 +64411,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -64750,26 +64431,18 @@
      "xmm2",
      "xmm3"
     ],
-    "truncated": true
+    "truncated": false
    },
    "0x616bc0": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x617914": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -64793,7 +64466,6 @@
    "0x6408f8": {
     "definite": {},
     "possible": [
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -64817,7 +64489,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x646224": {
     "definite": {
@@ -64826,14 +64498,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x65aee0": {
     "definite": {},
@@ -64867,17 +64536,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x67b31c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -64890,8 +64553,6 @@
     },
     "possible": [
      "rdx",
-     "r9",
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
@@ -64953,7 +64614,6 @@
    "0x69a7d8": {
     "definite": {},
     "possible": [
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -65029,11 +64689,6 @@
    "0x6c21b4": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -65043,11 +64698,6 @@
    "0x6c2228": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -65087,27 +64737,17 @@
    },
    "0x6cfee4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x6d0014": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x6e3b38": {
     "definite": {},
@@ -65213,13 +64853,7 @@
    },
    "0x702b90": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -65227,11 +64861,6 @@
    "0x702e14": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -65241,11 +64870,6 @@
    "0x702f18": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -65349,7 +64973,6 @@
    "0x71c3e8": {
     "definite": {},
     "possible": [
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -65379,13 +65002,7 @@
    },
    "0x71e500": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -65405,13 +65022,7 @@
    },
    "0x7266f4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -65425,39 +65036,21 @@
    },
    "0x731718": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x732ddc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x732e78": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -65469,11 +65062,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -65513,13 +65102,7 @@
    },
    "0x735564": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -65531,12 +65114,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -65550,12 +65128,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -65568,12 +65141,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -65626,30 +65194,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x747644": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x748810": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -65668,7 +65224,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x74c648": {
     "definite": {
@@ -65686,7 +65242,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x74c900": {
     "definite": {
@@ -65716,13 +65272,7 @@
    },
    "0x74e5a8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -65801,13 +65351,7 @@
    },
    "0x752c0c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -65819,12 +65363,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -65858,16 +65397,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x75bd50": {
     "definite": {},
@@ -65956,12 +65490,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -65987,8 +65516,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -66020,13 +65547,7 @@
    },
    "0x7707e8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66073,7 +65594,6 @@
    "0x773c7c": {
     "definite": {},
     "possible": [
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -66098,13 +65618,7 @@
    },
    "0x776980": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66156,7 +65670,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x77ba50": {
     "definite": {},
@@ -66186,17 +65700,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x77c198": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66217,30 +65725,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x77e0d8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x77e108": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x77e11c",
@@ -66306,13 +65802,7 @@
    },
    "0x781cec": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66375,11 +65865,7 @@
    },
    "0x789418": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66399,30 +65885,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x78ef64": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x79284c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66477,9 +65951,6 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s5",
      "s6",
      "s7"
@@ -66502,13 +65973,7 @@
    },
    "0x79a834": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66529,13 +65994,7 @@
    },
    "0x79d170": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66548,8 +66007,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -66560,13 +66017,7 @@
    },
    "0x79e610": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66599,14 +66050,10 @@
    },
    "0x79f748": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7a0e14": {
     "definite": {},
@@ -66644,7 +66091,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7a1460": {
     "definite": {},
@@ -66690,15 +66137,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7a4038": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66728,7 +66171,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7a788c": {
     "definite": {},
@@ -66766,24 +66209,14 @@
    },
    "0x7acc54": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7ad004": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66835,13 +66268,7 @@
    },
    "0x7b2098": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -66871,14 +66298,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7b5680": {
     "definite": {},
@@ -66929,8 +66353,6 @@
    "0x7b70e0": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -66987,14 +66409,10 @@
    },
    "0x7bcbb8": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7bd624": {
     "definite": {
@@ -67004,14 +66422,13 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7bd6a0": {
     "definite": {},
@@ -67198,7 +66615,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7cbcf4": {
     "definite": {},
@@ -67223,14 +66640,13 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7d1740": {
     "definite": {},
@@ -67243,7 +66659,6 @@
     "definite": {},
     "possible": [
      "r9",
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
@@ -67291,8 +66706,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -67349,7 +66762,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7d584c": {
     "definite": {},
@@ -67457,7 +66870,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7d8e08": {
     "definite": {
@@ -67466,12 +66879,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -67513,13 +66921,7 @@
    },
    "0x7da31c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -67562,25 +66964,20 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7db39c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7db434": {
     "definite": {
@@ -67623,13 +67020,7 @@
    },
    "0x7db608": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -67681,13 +67072,7 @@
    },
    "0x7dbe18": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -67717,14 +67102,13 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x7dc734": {
     "definite": {},
@@ -67736,11 +67120,6 @@
    "0x7dc860": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -69766,7 +69145,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0xd22fd0": {
     "definite": {
@@ -69779,10 +69158,7 @@
     },
     "possible": [
      "rdx",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r9"
     ],
     "this_calls": [],
     "pointer": [],
@@ -69806,26 +69182,14 @@
    },
    "0xd26130": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0xd26af0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -69837,10 +69201,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -69924,7 +69285,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0xf0d910": {
     "definite": {},
@@ -69972,7 +69333,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -69984,14 +69344,10 @@
    },
    "0xf0e2b0": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0xf3eec0": {
     "definite": {
@@ -70016,7 +69372,7 @@
      "xmm2",
      "xmm3"
     ],
-    "truncated": true
+    "truncated": false
    },
    "0x1181574": {
     "definite": {},
@@ -70163,15 +69519,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x17e1554": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -70221,9 +69573,6 @@
     "possible": [
      "rdx",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -70257,7 +69606,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -70265,15 +69613,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x180aaf0": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -70307,7 +69651,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1827de8": {
     "definite": {
@@ -70329,12 +69673,7 @@
    },
    "0x1829f74": {
     "definite": {},
-    "possible": [
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x182a1c0",
@@ -70360,7 +69699,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1833f4c": {
     "definite": {
@@ -70400,12 +69739,7 @@
    },
    "0x183646c": {
     "definite": {},
-    "possible": [
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -70418,10 +69752,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
@@ -70454,14 +69784,13 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x184af18": {
     "definite": {},
@@ -70707,7 +70036,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x184d488": {
     "definite": {
@@ -70741,12 +70070,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -70754,13 +70078,7 @@
    },
    "0x184de58": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -70903,9 +70221,7 @@
    },
    "0x184e004": {
     "definite": {},
-    "possible": [
-     "xmm1"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -70924,7 +70240,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1857000": {
     "definite": {},
@@ -70940,13 +70256,7 @@
    },
    "0x1857068": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -70967,7 +70277,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x185e1c0": {
     "definite": {},
@@ -71002,12 +70312,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -71021,8 +70326,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -71062,13 +70365,7 @@
    },
    "0x1879008": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -71135,7 +70432,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1887588": {
     "definite": {
@@ -71152,17 +70449,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18884f0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -71176,7 +70467,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1888c10": {
     "definite": {
@@ -71192,27 +70483,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18892d4": {
     "definite": {},
-    "possible": [
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18892f0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -71240,10 +70522,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -71258,9 +70537,6 @@
     "possible": [
      "rdx",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -71285,13 +70561,7 @@
    },
    "0x1891180": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -71329,12 +70599,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -71342,13 +70607,7 @@
    },
    "0x189eb60": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -71453,7 +70712,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18a4e80": {
     "definite": {},
@@ -71465,12 +70724,7 @@
    "0x18a4ea8": {
     "definite": {},
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -71478,26 +70732,14 @@
    },
    "0x18a4ed0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x18a501c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -71567,7 +70809,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18a5984": {
     "definite": {},
@@ -71579,12 +70821,7 @@
    "0x18a59ac": {
     "definite": {},
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -71592,26 +70829,14 @@
    },
    "0x18a59d4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x18a5b20": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -71681,30 +70906,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18acc00": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x18acd94": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -71768,30 +70981,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x18ae304": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x18ae6a8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -71836,10 +71037,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -71883,13 +71081,12 @@
     },
     "possible": [
      "rdx",
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19deef0": {
     "definite": {},
@@ -71921,9 +71118,6 @@
     "possible": [
      "rdx",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -71937,14 +71131,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19df0e0": {
     "definite": {
@@ -72035,10 +71226,7 @@
     "possible": [
      "rdx",
      "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r9"
     ],
     "this_calls": [],
     "pointer": [],
@@ -72115,10 +71303,7 @@
    },
    "0x19e1578": {
     "definite": {},
-    "possible": [
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -72141,7 +71326,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e1d14": {
     "definite": {},
@@ -72164,7 +71349,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e1da4": {
     "definite": {
@@ -72187,7 +71372,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e1dbc": {
     "definite": {},
@@ -72270,14 +71455,11 @@
     "possible": [
      "rdx",
      "r8",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e2a00": {
     "definite": {
@@ -72306,7 +71488,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e2c70": {
     "definite": {
@@ -72350,7 +71532,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e2ce8": {
     "definite": {
@@ -72389,10 +71571,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -72409,10 +71588,7 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r8"
     ],
     "this_calls": [],
     "pointer": [],
@@ -72432,7 +71608,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e352c": {
     "definite": {
@@ -72528,7 +71704,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e36ac": {
     "definite": {
@@ -72673,7 +71849,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e475c": {
     "definite": {
@@ -72690,7 +71866,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e4908": {
     "definite": {},
@@ -72721,14 +71897,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19e6fb8": {
     "definite": {},
-    "possible": [
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -72761,17 +71934,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19ea060": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -72790,16 +71957,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x19f24f4": {
     "definite": {},
-    "possible": [
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -73542,26 +72704,15 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a0f3ec": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -73595,13 +72746,7 @@
    },
    "0x1a19b90": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -73635,13 +72780,7 @@
    },
    "0x1a22b04": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -73649,8 +72788,6 @@
    "0x1a22bf0": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -73684,7 +72821,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a29588": {
     "definite": {},
@@ -73747,7 +72884,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a2a584": {
     "definite": {
@@ -73763,7 +72900,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a34c18": {
     "definite": {
@@ -73817,13 +72954,7 @@
    },
    "0x1a35044": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -73861,17 +72992,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a35770": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -73917,12 +73042,7 @@
    },
    "0x1a378cc": {
     "definite": {},
-    "possible": [
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -73957,7 +73077,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a3d38c": {
     "definite": {},
@@ -73968,16 +73088,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a3d534": {
     "definite": {},
-    "possible": [
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74020,7 +73135,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a43ca0": {
     "definite": {
@@ -74036,17 +73151,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a43f24": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74065,17 +73174,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a446d4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74096,14 +73199,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a44ad8": {
     "definite": {},
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -74127,7 +73227,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a45cd0": {
     "definite": {
@@ -74145,13 +73245,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a46fe8": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -74162,13 +73260,7 @@
    },
    "0x1a47114": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74180,37 +73272,22 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a4780c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a478b4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74231,14 +73308,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a48f24": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
@@ -74254,19 +73328,7 @@
     },
     "possible": [
      "rdx",
-     "r8",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
-    "this_calls": [],
-    "pointer": [],
-    "truncated": true
-   },
-   "0x1a4b0a4": {
-    "definite": {},
-    "possible": [
      "xmm1",
      "xmm2",
      "xmm3"
@@ -74275,14 +73337,16 @@
     "pointer": [],
     "truncated": false
    },
+   "0x1a4b0a4": {
+    "definite": {},
+    "possible": [],
+    "this_calls": [],
+    "pointer": [],
+    "truncated": false
+   },
    "0x1a4b184": {
     "definite": {},
-    "possible": [
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74409,12 +73473,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -74453,15 +73512,13 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a4da80": {
     "definite": {
@@ -74516,13 +73573,7 @@
    },
    "0x1a4ea74": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74535,7 +73586,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -74552,12 +73602,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -74571,10 +73616,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
@@ -74589,7 +73630,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -74601,22 +73641,14 @@
    },
    "0x1a4f12c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a4f1e4": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74637,7 +73669,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a4fcf4": {
     "definite": {
@@ -74654,12 +73686,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a4fd74": {
     "definite": {},
     "possible": [
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
@@ -74669,13 +73700,7 @@
    },
    "0x1a505fc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74684,13 +73709,12 @@
     "definite": {},
     "possible": [
      "r9",
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a51f28": {
     "definite": {
@@ -74708,28 +73732,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a52274": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a522e0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74750,7 +73764,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a55628": {
     "definite": {
@@ -74768,7 +73782,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a55684": {
     "definite": {
@@ -74777,12 +73791,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -74802,17 +73811,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a560c0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74825,7 +73828,6 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -74848,17 +73850,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a56a54": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -74884,14 +73880,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a57678": {
     "definite": {
@@ -74907,7 +73900,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a576ac": {
     "definite": {
@@ -74923,7 +73916,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a576e0": {
     "definite": {
@@ -74939,7 +73932,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a584a0": {
     "definite": {},
@@ -74961,52 +73954,28 @@
    },
    "0x1a588bc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a58ca0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a58e30": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a5902c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -75025,7 +73994,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a5ce08": {
     "definite": {
@@ -75039,7 +74008,6 @@
     "possible": [
      "rdx",
      "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -75051,11 +74019,6 @@
    "0x1a5d018": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -75064,13 +74027,7 @@
    },
    "0x1a5d328": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -75124,7 +74081,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a62be8": {
     "definite": {
@@ -75142,28 +74099,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a6364c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a6380c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -75182,15 +74129,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a64cd0": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -75198,11 +74141,7 @@
    "0x1a64f30": {
     "definite": {},
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
      "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
@@ -75221,7 +74160,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a65774": {
     "definite": {
@@ -76407,17 +75346,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a67454": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -76438,7 +75371,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a683a0": {
     "definite": {
@@ -76460,13 +75393,7 @@
    },
    "0x1a683fc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -76567,11 +75494,7 @@
    },
    "0x1a68b00": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -76603,7 +75526,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a68ca0": {
     "definite": {
@@ -76612,14 +75535,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a68f14": {
     "definite": {
@@ -76636,17 +75556,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a68f8c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -77073,7 +75987,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -77081,7 +75994,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a6c820": {
     "definite": {},
@@ -77092,13 +76005,7 @@
    },
    "0x1a6c960": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -77133,7 +76040,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a6d7d4": {
     "definite": {},
@@ -77145,7 +76052,6 @@
    "0x1a6e5c0": {
     "definite": {},
     "possible": [
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -77165,7 +76071,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a6eb40": {
     "definite": {},
@@ -77233,33 +76139,21 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a6ee78": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a6eee8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a6efb0": {
     "definite": {},
@@ -77296,7 +76190,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a6fc80": {
     "definite": {
@@ -77312,17 +76206,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a6fe48": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -77341,7 +76229,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a705e4": {
     "definite": {},
@@ -77357,13 +76245,7 @@
    },
    "0x1a70920": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -77400,7 +76282,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a72ca4": {
     "definite": {
@@ -77418,7 +76300,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a72d00": {
     "definite": {
@@ -77548,12 +76430,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -77627,9 +76504,6 @@
    "0x1a731d8": {
     "definite": {},
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -77645,12 +76519,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -77670,7 +76539,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a73904": {
     "definite": {},
@@ -77703,7 +76572,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a745bc": {
     "definite": {
@@ -77721,7 +76590,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a745f0": {
     "definite": {
@@ -77841,7 +76710,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a74820": {
     "definite": {},
@@ -77863,13 +76732,7 @@
    },
    "0x1a74914": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -77881,12 +76744,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -77938,16 +76796,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a74e28": {
     "definite": {},
@@ -77979,26 +76832,14 @@
    },
    "0x1a753f0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a7550c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78010,12 +76851,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -78077,30 +76913,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a76be0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a76c0c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78152,11 +76976,7 @@
    },
    "0x1a77728": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78168,12 +76988,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -78182,9 +76997,6 @@
    "0x1a77844": {
     "definite": {},
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
      "xmm3"
     ],
     "this_calls": [],
@@ -78198,22 +77010,15 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a7868c": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -78224,13 +77029,7 @@
    },
    "0x1a78730": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x1a78943",
@@ -78259,13 +77058,7 @@
    },
    "0x1a78998": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78277,12 +77070,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -78394,13 +77182,7 @@
    },
    "0x1a79870": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78421,17 +77203,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a79ec4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78500,20 +77276,14 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a7b0e4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a7b280": {
     "definite": {
@@ -78523,8 +77293,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -78535,13 +77303,7 @@
    },
    "0x1a7c5a0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78593,17 +77355,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a7dd88": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78629,12 +77385,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -78647,23 +77398,15 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a7efe8": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -78672,13 +77415,7 @@
    },
    "0x1a7f058": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78690,11 +77427,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -78738,13 +77471,7 @@
    },
    "0x1a7f218": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78769,13 +77496,7 @@
    },
    "0x1a8001c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -78821,7 +77542,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a8018c": {
     "definite": {
@@ -78830,12 +77551,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -78899,7 +77615,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a80764": {
     "definite": {
@@ -78962,10 +77678,7 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r8"
     ],
     "this_calls": [],
     "pointer": [],
@@ -78987,7 +77700,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a80d9c": {
     "definite": {
@@ -78996,12 +77709,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -79065,7 +77773,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a81584": {
     "definite": {
@@ -79074,12 +77782,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -79143,7 +77846,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a81b08": {
     "definite": {
@@ -79228,7 +77931,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a81ce4": {
     "definite": {
@@ -79237,12 +77940,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -79306,7 +78004,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a823f0": {
     "definite": {
@@ -79391,7 +78089,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a828f0": {
     "definite": {
@@ -79434,13 +78132,7 @@
    },
    "0x1a82ed8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -79476,13 +78168,7 @@
    },
    "0x1a831b8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -79508,17 +78194,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a8351c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -79550,25 +78230,17 @@
    },
    "0x1a838d8": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a83918": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a83b0c": {
     "definite": {
@@ -79585,7 +78257,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a83b74": {
     "definite": {
@@ -79602,26 +78274,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a83cb0": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a83d00": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -79634,23 +78298,15 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1a84504": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -79701,26 +78357,14 @@
    },
    "0x1a84c68": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a84cc4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -79893,10 +78537,6 @@
    "0x1a85e64": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
      "xmm3",
      "s*"
     ],
@@ -79908,26 +78548,14 @@
    },
    "0x1a85f14": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1a85f70": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -79998,8 +78626,6 @@
    "0x1a86558": {
     "definite": {},
     "possible": [
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
@@ -80015,7 +78641,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aacb04": {
     "definite": {
@@ -80088,9 +78714,6 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s8"
     ],
     "this_calls": [],
@@ -80130,15 +78753,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad62b0": {
     "definite": {},
@@ -80157,13 +78776,7 @@
    },
    "0x1ad63cc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -80176,7 +78789,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -80184,7 +78796,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad6c78": {
     "definite": {
@@ -80200,7 +78812,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad79ac": {
     "definite": {},
@@ -80216,12 +78828,7 @@
    },
    "0x1ad7b3c": {
     "definite": {},
-    "possible": [
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -80234,20 +78841,17 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad7f98": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -80258,13 +78862,7 @@
    },
    "0x1ad802c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -80285,17 +78883,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad82ec": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -80316,7 +78908,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad83b0": {
     "definite": {},
@@ -80400,7 +78992,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad88e8": {
     "definite": {},
@@ -80433,12 +79025,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -80459,7 +79046,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad8ac0": {
     "definite": {},
@@ -80515,10 +79102,7 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r8"
     ],
     "this_calls": [],
     "pointer": [],
@@ -80596,7 +79180,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad922c": {
     "definite": {},
@@ -80623,39 +79207,28 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad95cc": {
     "definite": {},
     "possible": [
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad9964": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ad99fc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -80685,7 +79258,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ada430": {
     "definite": {
@@ -80695,35 +79268,24 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1adfd38": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae089c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -80743,7 +79305,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae22a8": {
     "definite": {
@@ -80759,34 +79321,22 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae23bc": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae23c4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -80805,7 +79355,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae24bc": {
     "definite": {
@@ -80821,7 +79371,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae2548": {
     "definite": {
@@ -80838,7 +79388,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae2638": {
     "definite": {
@@ -80854,13 +79404,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae26d4": {
     "definite": {
@@ -80898,11 +79446,6 @@
    "0x1ae2748": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -80916,14 +79459,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae2780": {
     "definite": {
@@ -80943,7 +79483,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae27c0": {
     "definite": {
@@ -80985,7 +79525,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae2890": {
     "definite": {
@@ -81001,13 +79541,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae29bc": {
     "definite": {},
@@ -81018,13 +79556,7 @@
    },
    "0x1ae2a3c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -81076,7 +79608,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae2c28": {
     "definite": {
@@ -81092,13 +79624,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae2d38": {
     "definite": {},
@@ -81116,13 +79646,7 @@
    },
    "0x1ae2d64": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -81174,7 +79698,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae2fa8": {
     "definite": {
@@ -81190,13 +79714,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae3044": {
     "definite": {
@@ -81216,7 +79738,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae3094": {
     "definite": {
@@ -81233,7 +79755,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae30d0": {
     "definite": {
@@ -81249,32 +79771,22 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
-    "this_calls": [],
-    "pointer": [],
-    "truncated": true
-   },
-   "0x1ae3360": {
-    "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
+   "0x1ae3360": {
+    "definite": {},
+    "possible": [],
+    "this_calls": [],
+    "pointer": [],
+    "truncated": false
+   },
    "0x1ae3368": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -81323,7 +79835,6 @@
     },
     "possible": [
      "r9",
-     "xmm1",
      "xmm2",
      "xmm3"
     ],
@@ -81345,7 +79856,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae35b4": {
     "definite": {
@@ -81361,13 +79872,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae3748": {
     "definite": {},
@@ -81399,13 +79908,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae3a6c": {
     "definite": {
@@ -81453,13 +79960,7 @@
    },
    "0x1ae3bc8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -81515,7 +80016,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae3f8c": {
     "definite": {
@@ -81531,13 +80032,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae4108": {
     "definite": {},
@@ -81618,7 +80117,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae448c": {
     "definite": {
@@ -81634,13 +80133,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae46dc": {
     "definite": {},
@@ -81690,7 +80187,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae4820": {
     "definite": {
@@ -81707,7 +80204,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae4870": {
     "definite": {
@@ -81723,36 +80220,22 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
-    "this_calls": [],
-    "pointer": [],
-    "truncated": true
-   },
-   "0x1ae4b2c": {
-    "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
+   "0x1ae4b2c": {
+    "definite": {},
+    "possible": [],
+    "this_calls": [],
+    "pointer": [],
+    "truncated": false
+   },
    "0x1ae4b34": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -81773,23 +80256,15 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae4ce8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -81801,11 +80276,7 @@
      }
     },
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r9"
     ],
     "this_calls": [],
     "pointer": [],
@@ -81819,8 +80290,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -81844,7 +80313,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae5064": {
     "definite": {
@@ -81864,7 +80333,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae50f4": {
     "definite": {
@@ -81881,7 +80350,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae51b8": {
     "definite": {
@@ -81897,13 +80366,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae53cc": {
     "definite": {
@@ -81943,13 +80410,7 @@
    },
    "0x1ae5458": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -81996,7 +80457,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae572c": {
     "definite": {
@@ -82012,13 +80473,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae5b38": {
     "definite": {
@@ -82036,13 +80495,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae5c30": {
     "definite": {
@@ -82091,13 +80548,7 @@
    },
    "0x1ae5d94": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -82109,13 +80560,11 @@
      }
     },
     "possible": [
-     "r9",
-     "xmm2",
-     "xmm3"
+     "r9"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae5e80": {
     "definite": {
@@ -82124,13 +80573,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae5f60": {
     "definite": {
@@ -82146,7 +80593,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae6008": {
     "definite": {},
@@ -82176,13 +80623,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae63b0": {
     "definite": {
@@ -82200,13 +80645,11 @@
      "rdx",
      "r8",
      "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae64a8": {
     "definite": {
@@ -82255,13 +80698,7 @@
    },
    "0x1ae65a8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -82282,7 +80719,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae6714": {
     "definite": {
@@ -82300,7 +80737,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae77b4": {
     "definite": {
@@ -82317,7 +80754,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae7b98": {
     "definite": {
@@ -82390,7 +80827,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae8168": {
     "definite": {
@@ -82407,7 +80844,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae84f0": {
     "definite": {},
@@ -82432,7 +80869,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae86e0": {
     "definite": {},
@@ -82474,12 +80911,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -82507,10 +80939,7 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r8"
     ],
     "this_calls": [],
     "pointer": [],
@@ -82555,7 +80984,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae8cc0": {
     "definite": {},
@@ -82618,7 +81047,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae9410": {
     "definite": {
@@ -82632,9 +81061,6 @@
     "possible": [
      "rdx",
      "r8",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -82648,12 +81074,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -82751,12 +81172,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -82778,7 +81194,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae9b8c": {
     "definite": {
@@ -82796,7 +81212,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ae9bc0": {
     "definite": {},
@@ -82892,12 +81308,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -82937,7 +81348,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aea428": {
     "definite": {},
@@ -82979,12 +81390,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -83005,7 +81411,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aea59c": {
     "definite": {
@@ -83023,7 +81429,6 @@
    "0x1aea724": {
     "definite": {},
     "possible": [
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -83051,12 +81456,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -83077,7 +81477,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aeaa34": {
     "definite": {
@@ -83095,7 +81495,6 @@
    "0x1aeacd8": {
     "definite": {},
     "possible": [
-     "r8",
      "r9",
      "xmm1",
      "xmm2",
@@ -83131,16 +81530,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aeae10": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -83150,11 +81544,6 @@
    "0x1aeae30": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -83203,16 +81592,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aeb110": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -83222,11 +81606,6 @@
    "0x1aeb130": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -83263,12 +81642,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -83289,7 +81663,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aeb590": {
     "definite": {
@@ -83339,7 +81713,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aeba10": {
     "definite": {},
@@ -83439,12 +81813,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -83468,13 +81837,7 @@
    },
    "0x1aec470": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -83490,10 +81853,7 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r8"
     ],
     "this_calls": [],
     "pointer": [],
@@ -83592,7 +81952,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aed6cc": {
     "definite": {
@@ -83630,14 +81990,10 @@
    },
    "0x1aeda1c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aede14": {
     "definite": {
@@ -83646,14 +82002,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aee04c": {
     "definite": {
@@ -83662,12 +82015,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -83688,7 +82036,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aee288": {
     "definite": {
@@ -83705,7 +82053,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aee448": {
     "definite": {
@@ -83721,7 +82069,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aee494": {
     "definite": {
@@ -83737,7 +82085,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aee4f4": {
     "definite": {},
@@ -83757,14 +82105,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aee708": {
     "definite": {},
@@ -83828,12 +82173,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -83870,7 +82210,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1aef248": {
     "definite": {},
@@ -83985,12 +82325,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -84024,10 +82359,7 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "r8"
     ],
     "this_calls": [],
     "pointer": [],
@@ -84128,37 +82460,21 @@
    },
    "0x1af0508": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1af127c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1af14f0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -84179,17 +82495,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1b3a2d0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -84230,10 +82540,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
@@ -84320,10 +82626,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
@@ -84560,13 +82862,7 @@
    },
    "0x1b6ef98": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -84579,10 +82875,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
@@ -84597,10 +82889,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
      "xmm3"
     ],
     "this_calls": [],
@@ -84622,7 +82910,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c0943c": {
     "definite": {},
@@ -84691,13 +82979,7 @@
    },
    "0x1c09cb0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x1c09d0e",
@@ -84713,13 +82995,7 @@
    },
    "0x1c09ea4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x1c09f7c",
@@ -84895,13 +83171,7 @@
    },
    "0x1c0f1bc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -84936,7 +83206,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c455d0": {
     "definite": {
@@ -84952,7 +83222,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c45640": {
     "definite": {
@@ -84968,7 +83238,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c456d0": {
     "definite": {
@@ -84990,11 +83260,7 @@
    },
    "0x1c4633c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -85039,91 +83305,59 @@
    },
    "0x1c465f8": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1c4664c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": true
    },
    "0x1c466c0": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1c46750": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1c467a4": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c46818": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c4688c": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c468a4": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c46918": {
     "definite": {
@@ -85132,12 +83366,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -85150,12 +83379,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -85168,12 +83392,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -85186,12 +83405,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -85204,12 +83418,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -85234,14 +83443,13 @@
     },
     "possible": [
      "rdx",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c47ef4": {
     "definite": {},
@@ -85354,15 +83562,13 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c48928": {
     "definite": {
@@ -85437,11 +83643,7 @@
    },
    "0x1c49788": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -85464,12 +83666,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -85478,15 +83675,13 @@
    "0x1c49b48": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c4a170": {
     "definite": {
@@ -85530,7 +83725,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c4a6a4": {
     "definite": {
@@ -85595,24 +83790,14 @@
    },
    "0x1c4aa6c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1c4aca4": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -85659,7 +83844,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c4b070": {
     "definite": {},
@@ -85677,13 +83862,7 @@
    },
    "0x1c4b098": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -86025,7 +84204,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c50d40": {
     "definite": {},
@@ -86077,7 +84256,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c51210": {
     "definite": {},
@@ -86123,11 +84302,6 @@
    "0x1c51af0": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -86232,11 +84406,6 @@
    "0x1c529c8": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -86277,7 +84446,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c53098": {
     "definite": {},
@@ -86363,26 +84532,14 @@
    },
    "0x1c53f68": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1c54080": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -86390,11 +84547,6 @@
    "0x1c541ec": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -86453,7 +84605,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c550e8": {
     "definite": {},
@@ -86510,11 +84662,6 @@
    "0x1c55594": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -86601,11 +84748,6 @@
    "0x1c55f98": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -86667,7 +84809,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c9bf58": {
     "definite": {
@@ -86685,7 +84827,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c9bf8c": {
     "definite": {
@@ -86703,7 +84845,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c9bfc0": {
     "definite": {
@@ -86746,14 +84888,7 @@
    },
    "0x1c9c254": {
     "definite": {},
-    "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -86798,7 +84933,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c9c5a4": {
     "definite": {
@@ -86807,12 +84942,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -86890,12 +85020,7 @@
    },
    "0x1c9c8cc": {
     "definite": {},
-    "possible": [
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -86927,16 +85052,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c9ce90": {
     "definite": {
@@ -86945,12 +85065,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -86972,7 +85087,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c9d604": {
     "definite": {},
@@ -86994,8 +85109,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -87020,17 +85133,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1c9f194": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -87070,17 +85177,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ca02f8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -87105,13 +85206,7 @@
    },
    "0x1ca1480": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -87143,7 +85238,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ca1eac": {
     "definite": {},
@@ -87197,26 +85292,14 @@
    },
    "0x1ca2214": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1ca2248": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -87264,7 +85347,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ca2b04": {
     "definite": {
@@ -87310,26 +85393,14 @@
    },
    "0x1ca2d30": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1ca2ebc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -87361,7 +85432,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1ca3284": {
     "definite": {},
@@ -87403,13 +85474,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d79cc0": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -87420,7 +85489,7 @@
      "xmm2",
      "xmm3"
     ],
-    "truncated": true
+    "truncated": false
    },
    "0x1d79e34": {
     "definite": {},
@@ -87433,7 +85502,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d79e84": {
     "definite": {},
@@ -87467,13 +85536,7 @@
    },
    "0x1d7b504": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -87486,12 +85549,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -87534,14 +85592,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d80fac": {
     "definite": {},
@@ -87559,13 +85614,7 @@
    },
    "0x1d81414": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -87583,13 +85632,7 @@
    },
    "0x1d814d0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -87601,12 +85644,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -87620,12 +85658,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -87659,7 +85692,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d82030": {
     "definite": {
@@ -87778,17 +85811,11 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d826e0": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -88078,12 +86105,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [
      {
@@ -88165,11 +86187,6 @@
    "0x1d84be8": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -88178,13 +86195,7 @@
    },
    "0x1d84d28": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x1d84d4d",
@@ -88217,11 +86228,6 @@
    "0x1d84f04": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -88231,11 +86237,6 @@
    "0x1d84f94": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -88640,12 +86641,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [
      {
@@ -88694,26 +86690,14 @@
    },
    "0x1d86090": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1d860bc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -88888,13 +86872,7 @@
    },
    "0x1d861a4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x1d86232",
@@ -88914,13 +86892,7 @@
    },
    "0x1d8626c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x1d86307",
@@ -88966,13 +86938,7 @@
    },
    "0x1d86568": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [
      {
       "at": "0x1d8662a",
@@ -89005,9 +86971,6 @@
    "0x1d8679c": {
     "definite": {},
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -89066,11 +87029,7 @@
    },
    "0x1d871a0": {
     "definite": {},
-    "possible": [
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -89150,10 +87109,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -89161,26 +87117,14 @@
    },
    "0x1d87e90": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1d87f60": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -89192,11 +87136,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -89231,30 +87171,18 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d88288": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
    },
    "0x1d882dc": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -89297,13 +87225,7 @@
    },
    "0x1d88c28": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -89320,7 +87242,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d890e8": {
     "definite": {
@@ -89329,16 +87251,11 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d8911c": {
     "definite": {
@@ -89349,9 +87266,6 @@
     "possible": [
      "rdx",
      "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3",
      "s*"
     ],
     "this_calls": [],
@@ -89361,25 +87275,17 @@
    "0x1d8a34c": {
     "definite": {},
     "possible": [
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d8a4d8": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -89394,7 +87300,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d8b1b4": {
     "definite": {
@@ -89412,20 +87318,14 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d8cea4": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d8cfa0": {
     "definite": {},
@@ -89436,7 +87336,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d8dc18": {
     "definite": {
@@ -89476,8 +87376,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -89488,13 +87386,7 @@
    },
    "0x1d8fb60": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -89502,7 +87394,6 @@
    "0x1d8fb7c": {
     "definite": {},
     "possible": [
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -89520,8 +87411,6 @@
     },
     "possible": [
      "rdx",
-     "r8",
-     "r9",
      "xmm1",
      "xmm2",
      "xmm3"
@@ -89676,13 +87565,7 @@
    },
    "0x1d9109c": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -89716,7 +87599,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    },
    "0x1d91780": {
     "definite": {},
@@ -89727,13 +87610,7 @@
    },
    "0x1d91d90": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -89758,12 +87635,7 @@
      }
     },
     "possible": [
-     "rdx",
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
+     "rdx"
     ],
     "this_calls": [],
     "pointer": [],
@@ -89771,13 +87643,7 @@
    },
    "0x1d921ac": {
     "definite": {},
-    "possible": [
-     "r8",
-     "r9",
-     "xmm1",
-     "xmm2",
-     "xmm3"
-    ],
+    "possible": [],
     "this_calls": [],
     "pointer": [],
     "truncated": false
@@ -89798,7 +87664,7 @@
     ],
     "this_calls": [],
     "pointer": [],
-    "truncated": true
+    "truncated": false
    }
   }
  },

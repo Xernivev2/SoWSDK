@@ -21,7 +21,7 @@ public:
     // overrides: AINodeRangedAttack's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_023(void* pArg1) override;  // slot 0x23, declared on AINodeAbstract
     SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
     SOW_UNNAMED_RESULT void Unk_03D(void* pArg1, void* pArg2, bool bArg3) override;  // slot 0x3D, declared on AINodeAbstract
     SOW_UNNAMED_SLOT void* Unk_03E(void* pArg1) override;  // slot 0x3E, declared on AINodeAbstract

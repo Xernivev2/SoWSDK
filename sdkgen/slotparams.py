@@ -42,7 +42,10 @@ is the callee's too (luastack's `raises` changes no function's reads, measured 2
 reading of the callees cost 5 GB). A callee read whole possibly reads its own possible reads and what it hands its
 own object's table; one not read whole (past DEPTH, or cut) possibly reads every register some path
 has not written (`truncated`). A call or tail jump through a pointer other than `this`'s table
-possibly reads every such register (`pointer`), a tail one every stack position (`s*`) too. Stack
+possibly reads every such register (`pointer`), a tail one every stack position (`s*`) too; one
+through the slot of a documented import reads that function's parameters and nothing else, surely where
+the registers hold their entry value on every path (imports.py: EnterCriticalSection's one parameter is
+the lock, so a virtual function that takes its lock first hands nothing of its own on). Stack
 positions are read through rsp or a register copied from it, at any width and alignment; rsp lost
 (`and rsp, -16`) makes a read through it any position's. A size moved into rax survives a call whose
 callee, read whole, never writes rax, so `mov eax, size; call __chkstk; sub rsp, rax` keeps the
@@ -70,21 +73,19 @@ not read whole (`cut`: nothing definite, nothing possible). A switch's jump into
 through a pointer: the cases are walked from its bound check (flowgraph.cases). A walk depends on its
 function and depth alone (a callee is walked one level down; recursion ends at the depth), and a
 result nothing cut holds at every greater depth: the order functions are read in changes nothing.
-DEPTH is 10: at 6, eight unnamed slots stay open on Steam (CCharacter 0x7E's tail jumps run deeper);
-report F's reader closed them by reusing a result read whole at a greater depth, which makes what is
-read depend on the order. Walks read blocks through a cache of their own (vtables.own_blocks).
+DEPTH is 24: at 6, eight unnamed slots stay open on Steam (CCharacter 0x7E's tail jumps run deeper), at
+10 one on both builds and one more on Steam, from 16 on none for its depth. Report F's reader closed them
+by reusing a result read whole at a greater depth, which makes what is read depend on the order. Walks read blocks through a cache of their own (vtables.own_blocks).
 
 PER HOLDER (`resolve`). A call through `this`'s table reaches, for an object of class C, the slot
 of C's table: what (C, f) reads is f's own reads and those of the slot functions its calls reach in
 C's table, each register passed on where it still holds its entry value: the least fixpoint over
 every class and function in its table. A slot C's table does not have leaves the call a pointer's.
 
-MEASURED (2026-12-20, both builds alike, 2,001 functions of 433 tables, about 40 s and 0.4 GB each):
-of the 346 unnamed slots, 177 lists complete (147 of them `()`), 90 partial (11 with a gap), 79 with
-nothing proven, 182 positions in all, 3 proven only through a kept register (report F's counts on
-Steam over its 354, less the 8 item 1.6 names by their function: 4 `()`, 4 with nothing proven). On
-the 56 slots named by their bindings, which pass their parameters, the implementations surely read 50
-of them and nothing else (`compare` holds the builds to the definite reads).
+MEASURED (2026-12-21, both builds alike, 2,001 functions of 433 tables, about 45 s and 0.5 GB each):
+of the 346 unnamed slots 191 have a complete list (155 of them `()`), 84 a lower bound, 71 nothing proven,
+182 positions in all. On the 56 slots named by their bindings, which pass their parameters, the
+implementations surely read 50 of them and nothing else (`compare` holds the builds to the definite reads).
 """
 
 from __future__ import annotations
@@ -94,6 +95,7 @@ from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
+from . import imports
 from .flowgraph import MAX_BLOCKS, null_store
 from .registers import clobbers
 from .vtables import _norm, mnemonic, own_blocks
@@ -107,7 +109,7 @@ VOLATILE = frozenset({"rax", "rcx", "rdx", "r8", "r9", "r10", "r11",
 RESULT = frozenset({"rax", "xmm0"})
 HOME, STACK = 0x8, 0x28           # entry rsp + 8: the first home slot; + 0x28: position 5
 ANY_STACK = "s*"                  # every stack position
-DEPTH = 10                        # calls walked down for what a callee reads
+DEPTH = 24                        # calls walked down for what a callee reads
 WRITE_DEPTH = 3                   # calls read down for what a callee may write
 BUDGET = 60000                    # instructions one walk reads, over all its paths
 WRITE_BUDGET = 20000
@@ -638,6 +640,7 @@ class SlotParams:
         elif t is None and ops and ops[0].type == X86_OP_REG:
             ks = sorted(k for x, k in b.slotp if x == reg_name(insn, ops[0].reg))
             slot = ks[0] if len(ks) == 1 else None
+        known = imports.documented(self.pe, insn, at) if t is None and slot is None else None
         if slot is not None:
             site = rec.this_calls.setdefault(at, {"slot": slot, "tail": tail, "definite": set(), "possible": set(),
                                                   "kept": set()})
@@ -648,6 +651,12 @@ class SlotParams:
                 site.setdefault("stack_wu", set()).update(
                     {x for x in b.wu if x.startswith("s")} | ({ANY_STACK} if b.rsp is None else set()))
                 site.setdefault("stack_wi", set()).update(x for x in b.wi if x.startswith("s"))
+        elif known is not None:                         # an import: its documented parameters, no more
+            for name in known.regs & entry_d:
+                b.definite(name, at, None, name in b.kept)
+            rec.possible |= known.regs & entry_m
+            if stack and known.stack:
+                rec.possible.add(ANY_STACK)
         elif t is None:
             rec.pointer |= entry_m
             rec.possible |= entry_m

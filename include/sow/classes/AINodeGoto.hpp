@@ -21,8 +21,8 @@ public:
     // overrides: AINodeGoto's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_031() override;  // slot 0x31, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_023(void* pArg1) override;  // slot 0x23, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_031(void* pArg1) override;  // slot 0x31, declared on AINodeAbstract
     SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04B() override;  // slot 0x4B, declared on AINodeUsableAbstract

@@ -1,9 +1,9 @@
 # SoWSDK roadmap
 
-Status as of 2026-12-14: version 0.1.0 (commit `b9ee980`). Work from the top. Each item states its
+Status as of 2026-12-21; last release 0.2.0. Work from the top. Each item states its
 goal, its method, what it produces and the measurable checks that close it.
 
-## Where `main` stands (2026-12-19; last release 0.2.0)
+## Where `main` stands (2026-12-21; last release 0.2.0)
 
 | Part | State |
 | --- | --- |
@@ -12,10 +12,11 @@ goal, its method, what it produces and the measurable checks that close it.
 | Lua handlers decoded | 1,573 in 142 script classes; `self` proven for 1,085 |
 | Lua helpers classified | all 50 that 5 or more handlers call, with the Lua type and C value of every fetch and push: 5 fetch, 35 cast, 6 push, 1 stack, 2 shared, 1 raises (item 1.2) |
 | Stack effects across calls | 1,549 handlers determined, 0 off their declared results minus arguments; 1 never returns (items 1.2, 1.4) |
-| Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 named slots receives every argument of its method (item 1.3) |
+| Lua arguments | all 3,254 arguments of the 1,573 handlers traced to where they go (a call's parameter, a slot, a field, the result); none lost; each of the 56 slots a binding names receives every argument of its method (item 1.3) |
 | Lua results | all 730 results of the 730 handlers that return one, with their Lua type on every path (730; the 116 a cast reads from its class's `None` are the userdata the class's registration stores there) and value (614); the C type of 1,115 of the 1,160 call results (by their uses, the function's other call sites in the exe, what the function returns, and what a callee they are handed to does with them; item 3.4 in progress) and 25 of the 39 members handlers use; every named slot whose result a handler uses has one (9 bool, 4 object), and 308 of the 400 bool results and 7 of those 9 slots are proven by the callee returning only 0 or 1 (item 1.4) |
 | Lua internals | `docs/lua-internals.md`: 51 functions on both builds, the script classes' metatables among them, held to both exes by a test (items 1.2, 1.4) |
-| Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,068; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
+| Virtual functions named | 64 (56 by the Lua method that calls the slot, 8 by the very function a named slot holds, item 1.6): 51 signatures proven whole, 13 with proven parameters, none unproven; every proven override declared (1,068; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
+| Virtual functions without a name | 346: 88 signatures proven whole by the game's code, 99 with proven parameters, 159 open; 10 of these proven since a documented import's parameters are read (item 3.11) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
 | Address IDs | 2,668 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12) |
@@ -25,7 +26,8 @@ goal, its method, what it produces and the measurable checks that close it.
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 568 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 816 / 816 mutants killed |
+| Tests | 706 passing (125 read the Steam exe and 21 the GOG exe, so CI skips them); 1,200 / 1,200 mutants killed |
+| A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
 ## Priorities
@@ -1033,7 +1035,7 @@ so these miss their C++ bases' members and slot names, and count their overrides
   tables under them; the build comparison holds both (0 of 443 differ); `derived.md` lists the
   bases. The Lua casts keep the ClassDef line, as the engine's checks walk it.
 
-### 3.11 What the code proves of the slots' signatures (IN PROGRESS: steps 1 to 5 DONE 2026-12-21)
+### 3.11 What the code proves of the slots' signatures (IN PROGRESS: steps 1 to 6 DONE 2026-12-21)
 
 From a reverse-engineering survey of 2026-12-20 (report F, measured on both builds): the headers
 declare 413 slots, 56 named, 3 root destructors and 354 `Unk_` slots on 39 classes, whose 1,437
@@ -1103,23 +1105,34 @@ void returns, the builds agreeing on every position, type and return.
   what an earlier call left is none: a caller sets every parameter, so the list ends before it. That
   closes 40 lists an implementation the walk cannot read whole had left open (BaseClass's 0xB, 0x12
   and 0x16 among them, which 36, 88 and 20 functions implement).
-- **Measured, both builds alike (2026-12-21):** of the 346 unnamed slots 87 are proven whole, 90 with
-  their parameters, 169 with neither; 28 of the 177 lists hold parameters, 34 in all; 94 returns
+- **Step 6, done 2026-12-21: what a documented import reads** (`sdkgen/imports.py`). Many
+  implementations take a lock first, and a call through a pointer could read any register left. A call
+  through the import table slot of a function the Windows SDK or the C runtime documents reads its
+  documented parameters and nothing else: 34 prototypes, named by the hint and name the slot itself
+  points to on disk (Steam's import directory was moved by its protection, its slots were not). Held to
+  every call site of both exes (2,033 on Steam, 1,920 on GOG): none lacks a parameter the
+  documentation has. With the walk 24 calls deep instead of 10 (from 16 on nothing changes; at 10 GOG
+  closed one list Steam cut) 10 more lists close, the same on both builds, CCharacter's 0x7F among
+  them, and none is lost or changed. 14 new mutants. Tried and taken out: following objects loaded
+  from globals (9 globals, 2 with a known object, no list closed: 7 are copies of members of the
+  engine's main object).
+- **Measured, both builds alike (2026-12-21):** of the 346 unnamed slots 88 are proven whole, 99 with
+  their parameters, 159 with neither; 33 of the 187 lists hold parameters, 40 in all; 94 returns
   void, 28 bool, 26 `void*`, 6 float. No evidence contradicts another. Held blind to the 64 slots
-  the bindings prove: 42 return types the same and none different; of the 38 whole lists (36 on GOG)
-  35 the same (33) and 3 short, none with a parameter too many or of another kind. Every register a
-  call passes is one an implementation reads, on every slot. Compiled, each of the 177 reads its own
+  the bindings prove: 42 return types the same and none different; of the 43 whole lists 40 the
+  same and 3 short, none with a parameter too many or of another kind. Every register a
+  call passes is one an implementation reads, on every slot. Compiled, each of the 187 reads its own
   table entry and leaves each argument where its implementations read it. 59 new mutants and 2 for
   the parameters' types (994 in all).
 - **The limit:** a parameter no implementation reads and no known call passes leaves no trace
   (DebugEnter, DebugExit and SetDepthOfFieldToDefaults are bare rets: the 3 short lists), so a list
   proven whole says how the slot can be called, not how the source declares it; the marker's comment
   in `core.hpp` says so.
-- **Left, step 6:** the 169 open slots. 167 have an implementation that hands a register on to code
-  the walk does not follow (a call through another object's pointer) and no call that closes the
-  list. More callers would close them: the Lua handlers' calls on self (5 of the 169), calls on an
-  object a member or a global of known class leads to (item 3.4's classes), and the engine's own
-  loops over its object lists.
+- **Left, step 7:** the 159 open slots, nearly all with an implementation that hands a register on to
+  code the walk does not follow and no call that closes the list. 305 calls block them on GOG, most
+  through an object loaded from a member (19 slots by those alone), from an argument (12) or from a
+  global (6): the members' classes (item 3.4) and typed fields (item 3.13) are what closes them, with
+  the Lua handlers' calls on self (5 of the slots) and the engine's own loops over its object lists.
 
 ### 3.12 Names the exe's own texts give (DONE 2026-12-21)
 

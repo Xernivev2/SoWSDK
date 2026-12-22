@@ -151,20 +151,20 @@ Not named, with reasons (0):
 | WorldModel | 0x23 | `bool AttachObject(GameBase* pObject)` | proven | result: its uses | - |
 | WorldModel | 0x24 | `void DetachObject(GameBase* pObject)` | result | - | no binding uses the result; 0 of 1 implementations return nothing |
 
-## Signatures the code proves of the unnamed slots (346: 87 with parameters and return type, 90 with parameters alone, 169 with neither whole)
+## Signatures the code proves of the unnamed slots (346: 88 with parameters and return type, 99 with parameters alone, 159 with neither whole)
 
 Read from the game's code (roadmap 3.11, slotproof.py): what every implementation reads and returns, what callers pass and do with the result. A parameter no implementation reads and no known call passes is not seen.
 
 | Class | Slot | Signature | Status | Return proven by | Parameters |
 | --- | --- | --- | --- | --- | --- |
-| AINodeAbstract | 0x23 | `void Unk_023(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| AINodeAbstract | 0x23 | `void Unk_023(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AINodeAbstract | 0x27 | `void Unk_027(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AINodeAbstract | 0x2B | `void Unk_02B()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | AINodeAbstract | 0x2C | `float Unk_02C()` | proven | an implementation returns a float in xmm0 | whole: no implementation may read another |
 | AINodeAbstract | 0x2D | `void Unk_02D(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AINodeAbstract | 0x2E | `void Unk_02E(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AINodeAbstract | 0x30 | `bool Unk_030(void* pArg1)` | proven | every implementation (3) returns 0 or 1, in al | whole: no implementation may read another |
-| AINodeAbstract | 0x31 | `void Unk_031(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| AINodeAbstract | 0x31 | `void Unk_031(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AINodeAbstract | 0x32 | `void Unk_032(void* pArg1, ...)` | partial | 1 of 4 implementations returns nothing, none a value | open: an implementation may read more |
 | AINodeAbstract | 0x33 | `void Unk_033(void* pArg1, ...)` | partial | 1 of 4 implementations returns nothing, none a value | open: an implementation may read more |
 | AINodeAbstract | 0x34 | `void Unk_034()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -197,7 +197,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AINodeUsableAbstract | 0x4D | `void Unk_04D(void* pArg1, ...)` | partial | 4 of 7 implementations return nothing, none a value | open: an implementation may read more |
 | AINodeUsableAbstract | 0x4E | `void Unk_04E(uint64 nArg1, ...)` | partial | 4 of 6 implementations return nothing, none a value | open: an implementation may read more |
 | AINodeUsableAbstract | 0x4F | `void Unk_04F(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| AINodeUsableAbstract | 0x50 | `void Unk_050(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| AINodeUsableAbstract | 0x50 | `void Unk_050(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AINodeUsableAbstract | 0x51 | `void Unk_051(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AINodeUsableAbstract | 0x52 | `float Unk_052(...)` | partial | an implementation returns a float in xmm0 | open: an implementation may read more |
 | AINodeUsableAbstract | 0x53 | `bool Unk_053()` | proven | every implementation (17) returns 0 or 1, in al | whole: no implementation may read another |
@@ -207,11 +207,11 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AISpawnerAmbientBase | 0x26 | `bool Unk_026(void* pArg1, void* pArg2, ...)` | partial | a caller's use | open: an implementation may read more |
 | AISpawnerAmbientBase | 0x27 | `void Unk_027(uint64 nArg1, uint64 nArg2, void* pArg3, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AISpawnerAmbientBase | 0x28 | `bool Unk_028()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
-| AISpawnerAmbientBase | 0x29 | `bool Unk_029(void* pArg1)` | proven | a caller's use | whole: a call leaves position 3 unset |
-| AISpawnerAmbientBase | 0x2A | `void Unk_02A(...)` | partial | not proven: callers use the result, which proves no type | open: an implementation may read more |
+| AISpawnerAmbientBase | 0x29 | `bool Unk_029(void* pArg1)` | proven | a caller's use | whole: no implementation may read another |
+| AISpawnerAmbientBase | 0x2A | `void Unk_02A()` | result | not proven: callers use the result, which proves no type | whole: no implementation may read another |
 | AISpawnerAmbientBase | 0x2B | `bool Unk_02B()` | proven | every implementation (15) returns 0 or 1, in al | whole: no implementation may read another |
 | AISpawnerAmbientBase | 0x2C | `void* Unk_02C(...)` | partial | 2 callers' uses | open: an implementation may read more |
-| AISpawnerAmbientBase | 0x2D | `void Unk_02D(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| AISpawnerAmbientBase | 0x2D | `void Unk_02D()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AISpawnerAmbientBase | 0x2E | `void Unk_02E(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AISpawnerAmbientBase | 0x30 | `void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more; position 5 (s5) has no proven type; position 6 (s6) has no proven type; position 7 (s7) has no proven type |
 | AISpawnerAmbientNemesis | 0x31 | `void Unk_031(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
@@ -243,7 +243,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | AtmosphereVolume | 0x27 | `void Unk_027(uint64 nArg1, void* pArg2, uint64 nArg3, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more; a position between is read by none; position 2 (xmm1) has no proven type; position 5 (s5) has no proven type |
 | AtmosphereVolume | 0x28 | `bool Unk_028()` | proven | every implementation (1) returns 0 or 1, in al | whole: no implementation may read another |
 | AtmosphereVolume | 0x29 | `void Unk_029(uint64 nArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| AtmosphereVolume | 0x2A | `void Unk_02A(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| AtmosphereVolume | 0x2A | `void Unk_02A()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | AtmosphereVolume | 0x2B | `void Unk_02B(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | AtmosphereVolume | 0x2C | `void Unk_02C()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | BaseClass | 0x1 | `bool Unk_001()` | proven | every implementation (2) returns 0 or 1, in al | whole: no implementation may read another |
@@ -329,7 +329,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | BrushBase | 0x1F | `void Unk_01F(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CBehaviorVisualization | 0x23 | `void Unk_023(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CBehaviorVisualization | 0x24 | `void Unk_024(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| CCharacter | 0x23 | `void Unk_023(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| CCharacter | 0x23 | `void Unk_023()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x24 | `void Unk_024(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CCharacter | 0x25 | `void Unk_025()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
 | CCharacter | 0x26 | `void Unk_026(uint16 nArg1, bool bArg2, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
@@ -392,10 +392,10 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CCharacter | 0x79 | `void Unk_079()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
 | CCharacter | 0x7A | `void Unk_07A()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
 | CCharacter | 0x7B | `void Unk_07B()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
-| CCharacter | 0x7C | `void Unk_07C()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
+| CCharacter | 0x7C | `void Unk_07C()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x7D | `void Unk_07D()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
 | CCharacter | 0x7E | `void Unk_07E()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| CCharacter | 0x7F | `void Unk_07F(void* pArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| CCharacter | 0x7F | `void Unk_07F(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x80 | `void Unk_080()` | proven | 1 of 2 implementations returns nothing, none a value | whole: a call leaves position 2 unset |
 | CCharacter | 0x81 | `void Unk_081()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacter | 0x82 | `void Unk_082(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
@@ -407,7 +407,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CCharacterVisualization | 0x27 | `void Unk_027()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacterVisualization | 0x28 | `void Unk_028()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CCharacterVisualization | 0x29 | `void Unk_029(uint32 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
-| CClientCinematicEffect | 0x27 | `void Unk_027()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
+| CClientCinematicEffect | 0x27 | `void Unk_027()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CClientCinematicEffect | 0x28 | `void Unk_028(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CClientCinematicEffect | 0x29 | `bool Unk_029()` | proven | a caller's use | whole: no implementation may read another |
 | CClientCinematicEffectSeq | 0x27 | `void Unk_027()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
@@ -429,7 +429,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | CinematicMaterialController | 0x24 | `void Unk_024(uint64 nArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | CinematicMaterialController | 0x25 | `void Unk_025()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | CinematicMaterialController | 0x26 | `void Unk_026()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
-| ConstraintBase | 0x23 | `bool Unk_023(void* pArg1, void* pArg2, ...)` | partial | a caller's use | open: an implementation may read more |
+| ConstraintBase | 0x23 | `bool Unk_023(void* pArg1, void* pArg2)` | proven | a caller's use | whole: no implementation may read another |
 | ConstraintBase | 0x24 | `void Unk_024(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
 | ConstraintBase | 0x25 | `void Unk_025(void* pArg1)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 3 unset |
 | EffectPreviewer | 0x23 | `void Unk_023(uint64 nArg1, void* pArg2, uint64 nArg3, uint64 nArg4, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more; position 5 (s5) has no proven type |
@@ -440,7 +440,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | LightBase | 0x23 | `void Unk_023(void* pArg1, void* pArg2)` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 4 unset |
 | LightBase | 0x24 | `void Unk_024(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | LightBase | 0x25 | `void Unk_025()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
-| LightBase | 0x26 | `void Unk_026()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
+| LightBase | 0x26 | `void Unk_026()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | LightBase | 0x27 | `void Unk_027(bool bArg1, ...)` | partial | 1 of 2 implementations returns nothing, none a value | open: an implementation may read more |
 | LightBase | 0x28 | `void Unk_028()` | result | not proven: no implementation or caller proves its type | whole: a call leaves position 2 unset |
 | LightBase | 0x29 | `void Unk_029()` | proven | 1 of 9 implementations returns nothing, none a value | whole: a call leaves position 2 unset |
@@ -455,7 +455,7 @@ Read from the game's code (roadmap 3.11, slotproof.py): what every implementatio
 | PhysicsTestRay | 0x25 | `void Unk_025(uint8 nArg1)` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
 | PhysicsTestRay | 0x26 | `void Unk_026()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | PhysicsTestRay | 0x29 | `void Unk_029()` | proven | 1 of 1 implementations returns nothing, none a value | whole: no implementation may read another |
-| ScriptRelay | 0x23 | `void Unk_023(...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
+| ScriptRelay | 0x23 | `void Unk_023()` | result | not proven: no implementation or caller proves its type | whole: no implementation may read another |
 | SpecialFX | 0x23 | `void Unk_023(bool bArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | SpecialFXSeq | 0x23 | `void Unk_023(bool bArg1, ...)` | partial | not proven: no implementation or caller proves its type | open: an implementation may read more |
 | TriggerSpatialBase | 0x2A | `void Unk_02A(bool bArg1, ...)` | partial | not proven: callers use the result, which proves no type | open: an implementation may read more |

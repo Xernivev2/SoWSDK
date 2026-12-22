@@ -249,16 +249,16 @@ def _build(build):
 
 
 def test_the_unnamed_slots_of_both_builds():
-    """The 346 unnamed slots, measured 2026-12-21, on both builds alike: 87 proven whole, 90 with their
-    parameters, 169 with neither. 28 of the 177 lists hold parameters."""
+    """The 346 unnamed slots, measured 2026-12-21, on both builds alike: 88 proven whole, 99 with their
+    parameters, 159 with neither. 33 of the 187 lists hold parameters."""
     from collections import Counter
     from sdkgen.__main__ import _catalogs, unnamed_differ
     assert unnamed_differ(_catalogs(), "gog-1.21", "steam-1.21") == {"compared": 346, "differ": []}
     got = sp.signatures(*_build("steam-1.21"))
-    assert Counter(g["status"] for g in got.values()) == {"proven": 87, "result": 90, "partial": 169}
+    assert Counter(g["status"] for g in got.values()) == {"proven": 88, "result": 99, "partial": 159}
     assert Counter(g["ret"] for g in got.values()) == {None: 192, "void": 94, "bool": 28, "void*": 26, "float": 6}
     lists = [g["params"] for g in got.values() if g["status"] != "partial"]
-    assert (sum(1 for p in lists if p), sum(len(p) for p in lists)) == (28, 34)
+    assert (sum(1 for p in lists if p), sum(len(p) for p in lists)) == (33, 40)
 
     def of(c, s):
         g = got[(c, s)]
@@ -326,4 +326,4 @@ def test_held_blind_to_the_named_slots(build):
                                     for p, q in zip(proven, b)):
             unlike.append(named[k]["name"])
     assert (sorted(short), unlike) == (["DebugEnter", "DebugExit", "SetDepthOfFieldToDefaults"], [])
-    assert whole == {"steam-1.21": 38, "gog-1.21": 36}[build]
+    assert whole == 43

@@ -36,7 +36,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_04D();  // slot 0x4D, 7 implementations; takes at least rdx (void*); returns void: 4 of 7 implementations return nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_04E();  // slot 0x4E, 6 implementations; takes at least rdx (type not proven); returns void: 4 of 6 implementations return nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_04F();  // slot 0x4F, 1 implementation; takes at least rdx (void*)
-    SOW_UNKNOWN_SLOT virtual void Unk_050();  // slot 0x50, 1 implementation; takes at least rdx (void*)
+    SOW_UNNAMED_RESULT virtual void Unk_050(void* pArg1);  // slot 0x50, 1 implementation
     SOW_UNKNOWN_SLOT virtual void Unk_051();  // slot 0x51, 5 implementations; parameters not known
     SOW_UNKNOWN_SLOT virtual void Unk_052();  // slot 0x52, 5 implementations; parameters not known; returns float: an implementation returns a float in xmm0
     SOW_UNNAMED_SLOT virtual bool Unk_053();  // slot 0x53, 17 implementations; returns bool: every implementation (17) returns 0 or 1, in al

@@ -34,7 +34,7 @@ public:
     bool GetVisible() override;  // slot 0x19, declared on BaseClass
 
     // slots 0x23..0x84: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 2 implementations; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_023();  // slot 0x23, 2 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 2 implementations; takes at least rdx (void*)
     SOW_UNNAMED_RESULT virtual void Unk_025();  // slot 0x25, 2 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_026();  // slot 0x26, 2 implementations; takes at least rdx (uint16), r8 (bool); returns void: 1 of 2 implementations returns nothing, none a value
@@ -126,7 +126,7 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_07C();  // slot 0x7C, 2 implementations
     SOW_UNNAMED_RESULT virtual void Unk_07D();  // slot 0x7D, 2 implementations
     SOW_UNNAMED_RESULT virtual void Unk_07E();  // slot 0x7E, 2 implementations  // called by Lua CPlayerObj:SetAISpectatorInvisible
-    SOW_UNKNOWN_SLOT virtual void Unk_07F();  // slot 0x7F, 2 implementations; takes at least rdx (void*)
+    SOW_UNNAMED_RESULT virtual void Unk_07F(void* pArg1);  // slot 0x7F, 2 implementations
     SOW_UNNAMED_SLOT virtual void Unk_080();  // slot 0x80, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
     SOW_UNNAMED_RESULT virtual void Unk_081();  // slot 0x81, 1 implementation
     SOW_UNNAMED_RESULT virtual void Unk_082(void* pArg1);  // slot 0x82, 2 implementations  // called by Lua NPC:AnimateClear

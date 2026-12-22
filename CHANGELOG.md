@@ -192,6 +192,12 @@ virtual function is a breaking change.
   `slot_returns` covers every table function. 61 new mutants: 994 in all.
   **Breaking:** an override or a call written against `void Unk_XXX()` of one of these 177 no longer
   matches its declaration.
+- Item 3.11, step 6: 10 more of the unnamed virtual functions have their parameters proven, on both
+  builds alike: 187 of the 346 now (88 with their return type too), 159 open. A call the game makes
+  through its import table to a documented Windows or C runtime function (`EnterCriticalSection`, 34 in
+  all) reads that function's documented parameters and nothing else (`sdkgen/imports.py`), where it used
+  to leave the list open. 14 new mutants.
+  **Breaking:** as for steps 3 to 5, for the 10.
 - Item 3.6: seven more accessor rules. 11 new members on both builds, alike: BaseClass's `m_pName`,
   GameBase's `m_bVisible`, CCharacter's `m_bHasBrand` and `m_nSpawnAlarmArea`, CPlayerObj's
   `m_nCheckpointRespawnObject`, WorldPuzzleDoor's `m_bHidden`, KeyFramer's and CClientKeyframer's

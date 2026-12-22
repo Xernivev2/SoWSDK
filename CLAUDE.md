@@ -166,7 +166,13 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   the entry value: `kept`), on the possible side what `registers.clobbers` sees it write; a call
   through `this`'s table passes on slot k's function's reads in each holder class's table. Home
   slots through rsp or a copy of it; a home slot's address holding no saved parameter is a local's.
-  Depth 10, order-independent. Builds agree on every definite read.
+  Depth 24 (a list whole at 16 is whole on both builds), order-independent. Builds agree on every
+  definite read.
+- Documented imports (`sdkgen/imports.py`, measured 2026-12-21): a call through the import table slot
+  of a function the Windows SDK or the C runtime documents (34 prototypes, one letter a parameter)
+  reads its documented parameters and no other. The slot holds the address of the import's hint and
+  name on disk, on both builds (Steam's import directory was moved by its protection, its slots not).
+  No call site of either exe (2,033 and 1,920) contradicts a prototype.
 - Unnamed slots' signatures (`sdkgen/slotproof.py`, `sdkgen/slotcalls.py`, measured 2026-12-21):
   parameters from what every implementation reads and what the calls through an object's own table
   pass (`slot_calls`: 265 sites). PREMISE: a parameter register written on the straight code before a
@@ -174,8 +180,8 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   reads); a position whose integer and xmm registers both hold what an earlier call left is none, so
   the list ends before it. Returns: void, float, `void*` (the address of a place in the object or the
   image) by one implementation, bool by all, else by the callers' uses; a contradiction leaves the
-  slot undecided. Slots of two declarations holding one function at one index are judged together. 87
-  whole, 90 with parameters, 169 open; blind to the 64 named slots none is wrong, 3 lists are short.
+  slot undecided. Slots of two declarations holding one function at one index are judged together. 88
+  whole, 99 with parameters, 159 open; blind to the 64 named slots none is wrong, 3 lists are short.
 - Non-virtual methods (`sdkgen/functions.py`, measured 2026-12-18): a handler whose calls on self
   all go to one function that receives every Lua argument (and whose result it pushes) names it
   `Class::Member`; the same call-site rule completes its signature (argflow records `live` at

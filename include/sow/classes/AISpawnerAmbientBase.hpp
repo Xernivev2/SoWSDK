@@ -32,10 +32,10 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_027();  // slot 0x27, 6 implementations; takes at least rdx (type not proven), r8 (type not proven), r9 (void*)
     SOW_UNNAMED_SLOT virtual bool Unk_028();  // slot 0x28, 2 implementations; returns bool: every implementation (2) returns 0 or 1, in al
     SOW_UNNAMED_SLOT virtual bool Unk_029(void* pArg1);  // slot 0x29, 2 implementations; returns bool: a caller's use
-    SOW_UNKNOWN_SLOT virtual void Unk_02A();  // slot 0x2A, 2 implementations; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_02A();  // slot 0x2A, 2 implementations
     SOW_UNNAMED_SLOT virtual bool Unk_02B();  // slot 0x2B, 15 implementations; returns bool: every implementation (15) returns 0 or 1, in al
     SOW_UNKNOWN_SLOT virtual void Unk_02C();  // slot 0x2C, 8 implementations; parameters not known; returns void*: 2 callers' uses  // called by Lua AISpawnerAmbientBase:GetDesiredGangSize, AISpawnerAmbientBase:HasGangLeaderTrait
-    SOW_UNKNOWN_SLOT virtual void Unk_02D();  // slot 0x2D, 6 implementations; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_02D();  // slot 0x2D, 6 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_02E();  // slot 0x2E, 5 implementations; parameters not known
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x2F, Lua AISpawnerAmbientBase:SetEnabled
     SOW_UNKNOWN_SLOT virtual void Unk_030();  // slot 0x30, 10 implementations; takes at least rdx (void*), r8 (void*), r9 (type not proven), s5 (type not proven), s6 (type not proven), s7 (type not proven)

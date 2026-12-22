@@ -26,7 +26,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
 
     // slots 0x23..0x41: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 18 implementations; takes at least rdx (void*)
+    SOW_UNNAMED_RESULT virtual void Unk_023(void* pArg1);  // slot 0x23, 18 implementations
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x24, Lua AINodeAbstract:SetEnabled
     virtual void SetSmartObject(void* pSmartObject);  // slot 0x25, Lua AINodeAbstract:SetSmartObject
     virtual void SetSmartObjectPicker(void* pSmartObjectPicker);  // slot 0x26, Lua AINodeAbstract:SetSmartObjectPicker
@@ -40,7 +40,7 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_02E();  // slot 0x2E, 4 implementations; parameters not known
     virtual bool IsAvailable();  // slot 0x2F, Lua AINodeAbstract:IsAvailable
     SOW_UNNAMED_SLOT virtual bool Unk_030(void* pArg1);  // slot 0x30, 3 implementations; returns bool: every implementation (3) returns 0 or 1, in al
-    SOW_UNKNOWN_SLOT virtual void Unk_031();  // slot 0x31, 7 implementations; takes at least rdx (void*)
+    SOW_UNNAMED_RESULT virtual void Unk_031(void* pArg1);  // slot 0x31, 7 implementations
     SOW_UNKNOWN_SLOT virtual void Unk_032();  // slot 0x32, 4 implementations; takes at least rdx (void*); returns void: 1 of 4 implementations returns nothing, none a value
     SOW_UNKNOWN_SLOT virtual void Unk_033();  // slot 0x33, 4 implementations; takes at least rdx (void*); returns void: 1 of 4 implementations returns nothing, none a value
     SOW_UNNAMED_RESULT virtual void Unk_034();  // slot 0x34, 2 implementations

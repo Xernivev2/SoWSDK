@@ -25,7 +25,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // slots 0x23..0x25: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 8 implementations; takes at least rdx (void*), r8 (void*); returns bool: a caller's use  // called by Lua ConstraintBase:Reset
+    SOW_UNNAMED_SLOT virtual bool Unk_023(void* pArg1, void* pArg2);  // slot 0x23, 8 implementations; returns bool: a caller's use  // called by Lua ConstraintBase:Reset
     SOW_UNNAMED_RESULT virtual void Unk_024(void* pArg1);  // slot 0x24, 8 implementations  // called by Lua ConstraintBase:Reset
     SOW_UNNAMED_RESULT virtual void Unk_025(void* pArg1);  // slot 0x25, 8 implementations  // called by Lua ConstraintBase:Reset
 

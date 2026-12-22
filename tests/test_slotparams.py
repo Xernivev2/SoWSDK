@@ -17,8 +17,11 @@ BASE = 0x140000000
  VZERO, MERGE, STORE_F, HIGH, CMOV, STRUCT, THUNK, THUNK_3, SETTER, CALLS_SLOT, VIA_REG, KEPT_SLOT, THIS_THEN,
  CALLS_THUNK, TAILS_THUNK, POINTER, PUSHED, LOST, CHK, CHKSTK, SWITCH, AFTER_SW, CHAIN, CHAIN1, CHAIN2, CALLW2,
  SPLIT, SPLIT_TAIL, NOCODE, FAST, NULLST, NORET, DEAD_AFTER, READS_AFTER_DEAD, EVID, EVID_KEPT, POPPED, PUSH_S,
- FRAME_LEA, THUNK_COPY) = range(0x1000, 0x1000 + 67 * 0x40, 0x40)
+ FRAME_LEA, THUNK_COPY, IMP_CALL, IMP_NONE, IMP_LONG, IMP_FLOAT, IMP_KEPT, IMP_PATH, IMP_CALL_LONG) = range(
+     0x1000, 0x1000 + 74 * 0x40, 0x40)
 DATA = 0x2F00                                           # a pointer slot, then a switch's table
+IMPORTS = {0x2F20: "SleepEx", 0x2F28: "rand", 0x2F30: "powf", 0x2F38: "__stdio_common_vsnprintf_s"}
+(SLEEPEX, RAND, POWF, VSNPRINTF) = IMPORTS              # import slots, each holding its name's address
 NOWHERE = 0x3100                                        # no code there
 ALL = ["rdx", "r8", "r9", "xmm1", "xmm2", "xmm3"]
 
@@ -140,6 +143,14 @@ CODE = {
     # lea r11, [rsp]; mov [r11+0x10], rdx; mov rax, [r11+0x10]; mov eax, [rax]: a frame built by lea
     FRAME_LEA: asm(FRAME_LEA, "4c8d1c24" "49895310" "498b4310" "8b00" "c3"),
     THUNK_COPY: asm(THUNK_COPY, "4989cb" "498b03" "ff6010"),       # mov r11, rcx; mov rax, [r11]; jmp [rax+0x10]
+    IMP_CALL: asm(IMP_CALL, "4883ec28", ("ff15", SLEEPEX), "4c8901" "4883c428" "c3"),   # call [SleepEx]; mov [rcx], r8
+    IMP_NONE: asm(IMP_NONE, ("ff25", RAND)),                               # jmp [rand]
+    IMP_LONG: asm(IMP_LONG, ("ff25", VSNPRINTF)),                          # jmp [__stdio_common_vsnprintf_s]
+    IMP_CALL_LONG: asm(IMP_CALL_LONG, "4883ec48", ("ff15", VSNPRINTF), "4883c448" "c3"),
+    IMP_FLOAT: asm(IMP_FLOAT, ("ff25", POWF)),                             # jmp [powf]
+    IMP_KEPT: asm(IMP_KEPT, "4883ec28", ("e8", LEAF), ("ff15", SLEEPEX), "4883c428" "c3"),
+    # sub rsp, 0x28; test ecx, ecx; je l; xor edx, edx; l: call [SleepEx]; ..
+    IMP_PATH: asm(IMP_PATH, "4883ec28" "85c9" "7402" "31d2", ("ff15", SLEEPEX), "4883c428" "c3"),
 }
 CASES = (SWITCH + 0x19, SWITCH + 0x1C)
 
@@ -153,6 +164,10 @@ def _image():
         mem[at - 0x1000:at - 0x1000 + len(body)] = body
     mem[DATA - 0x1000:DATA - 0x1000 + 8] = bytes(8)                         # the pointer slot
     mem[DATA + 8 - 0x1000:DATA + 16 - 0x1000] = b"".join(c.to_bytes(4, "little") for c in CASES)
+    for k, (slot, name) in enumerate(IMPORTS.items()):
+        at = 0x2F40 + 0x20 * k                                              # a hint, then the name
+        mem[slot - 0x1000:slot - 0x1000 + 8] = at.to_bytes(8, "little")
+        mem[at + 2 - 0x1000:at + 2 - 0x1000 + len(name) + 1] = name.encode() + bytes(1)
 
     def read(rva, n):
         return bytes(mem[rva - 0x1000:rva - 0x1000 + n]) if 0x1000 <= rva < 0x3000 else b""
@@ -173,6 +188,8 @@ def _image():
         return 0x1000 <= rva < DATA
 
     pe = types.SimpleNamespace(image_base=BASE, read=read, function_of=function_of, is_exec=is_exec,
+                               u64=lambda t: int.from_bytes(read(t, 8), "little"),
+                               cstr=lambda t, cap=128: read(t, cap).split(bytes(1))[0].decode("latin-1"),
                                section_of=lambda t: types.SimpleNamespace(executable=True) if is_exec(t) else None)
     return types.SimpleNamespace(pe=pe, _block=block, entries=set(CODE), sites={}), md
 
@@ -362,6 +379,22 @@ def test_calls_through_a_pointer_and_pushes():
     assert _rec(sp, OPAQUE)["possible"] == ALL + ["s*"]
     assert _reads(sp, PUSHED) == ({}, ["rdx"])
     assert _reads(sp, POPPED) == ({}, [])
+
+
+def test_an_import_reads_its_documented_parameters():
+    """A call or tail jump through an import's slot reads the registers its documentation gives, surely
+    where they hold their entry value on every path (IMP_PATH: on one), and no other: SleepEx's two, none
+    of rand's, powf's second in xmm1; past four, the stack's where the jump leaves it as the caller did
+    (IMP_LONG, not IMP_CALL_LONG). The call changes every volatile register (IMP_CALL's r8 after it)."""
+    sp = _params()
+    assert _reads(sp, IMP_CALL) == ({"rdx": _at(IMP_CALL + 4)}, ["rdx"])
+    assert _rec(sp, IMP_CALL)["pointer"] == []
+    assert _reads(sp, IMP_NONE) == ({}, [])
+    assert _reads(sp, IMP_LONG) == (dict.fromkeys(["rdx", "r8", "r9"], _at(IMP_LONG)), ["rdx", "r8", "r9", "s*"])
+    assert _reads(sp, IMP_CALL_LONG) == (dict.fromkeys(["rdx", "r8", "r9"], _at(IMP_CALL_LONG + 4)), ["rdx", "r8", "r9"])
+    assert _reads(sp, IMP_FLOAT) == ({"xmm1": _at(IMP_FLOAT)}, ["xmm1"])
+    assert _reads(sp, IMP_KEPT) == ({"rdx": _at(IMP_KEPT + 9, kept=True)}, ["rdx"])
+    assert _reads(sp, IMP_PATH) == ({}, ["rdx"])
 
 
 def test_rsp_through_a_frame_and_a_probe():
@@ -602,7 +635,7 @@ def test_the_slot_params_of_the_steam_exe(steam_flow):
     0x2F, which reads nothing, the others' read rdx; AISpawnerAmbientBase 0x26's implementations read
     rdx and r8 surely, r9 only possibly (GOG's logger made it look surely read: report F 7.1); NPC
     0x85 writes through r8 after `call 0x1FDED4`, which never writes it (kept), and reads no rdx;
-    CCharacter 0x7E is read whole ten calls down, though its tail jumps run deeper than six."""
+    CCharacter 0x7E is read whole, though its tail jumps run deeper than six."""
     got, view, _plan, _binds, _args, resolved = _steam_params(steam_flow)
     fs = got["functions"]
     assert fs["0x7f5d90"]["definite"] == {"rdx": {"at": "0x7f5d90"}}
@@ -674,15 +707,15 @@ def _verdicts(build):
 
 
 def test_the_committed_slot_params():
-    """arguments.json's slot_params on both builds (2026-12-20): the builds read the same surely in
-    every class's every slot, and prove the same list for each of the 346 unnamed slots: 177 complete
-    (147 of them `()`), the rest with a lower bound or nothing, 182 positions in all (report F's counts
-    over its 354, less the 8 named by their function since: 4 `()`, 4 with nothing proven)."""
+    """arguments.json's slot_params on both builds (2026-12-21): the builds read the same surely in
+    every class's every slot, and prove the same list for each of the 346 unnamed slots: 191 complete
+    (155 of them `()`), 84 with a lower bound, 71 with nothing, 182 positions in all. Before a call
+    through a documented import passed on its own parameters alone (imports.py), 177 were complete."""
     from sdkgen.slotparams import POSITION
     steam, steam_classes, steam_params = _verdicts("steam-1.21")
     gog, gog_classes, gog_params = _verdicts("gog-1.21")
     assert compare(steam_params, steam_classes, gog_params, gog_classes) == []
     assert steam == gog and len(steam) == 346
     whole = [names for names, w in steam.values() if w]
-    assert (len(whole), sum(1 for n in whole if not n)) == (177, 147)
+    assert (len(whole), sum(1 for n in whole if not n)) == (191, 155)
     assert sum(len({POSITION.get(n) or int(n[1:]) for n in names}) for names, _w in steam.values()) == 182

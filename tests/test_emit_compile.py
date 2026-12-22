@@ -209,9 +209,9 @@ def test_a_script_namespace_named_like_a_class_still_names_the_class(have_header
 
 def test_unknown_slot_warns_on_use(have_headers):
     """An Unk_ slot holds the later slots in place; calling one must not pass silently either,
-    declared on the class (CCharacter's 0x23) or overridden there (NPC's 0x9). One whose signature its
+    declared on the class (CCharacter's 0x24) or overridden there (NPC's 0x9). One whose signature its
     code proves says so, whole (0x71) or without the return type (0x43, 0x82), and still warns."""
-    for call, said in (("p->Unk_023();", "name and signature unknown"), ("p->Unk_009();", "name and signature unknown"),
+    for call, said in (("p->Unk_024();", "name and signature unknown"), ("p->Unk_009();", "name and signature unknown"),
                        ("p->Unk_071(1u);", "name unknown; parameters and return type read from the slot's code"),
                        ("p->Unk_043(true);", "return type not proven (declared void)"),
                        ("p->Unk_082(nullptr);", "return type not proven (declared void)")):
@@ -364,7 +364,7 @@ def test_each_unnamed_slot_is_called_as_its_code_reads(have_headers):
     reads its own table entry and leaves each argument in the very place the slot's implementations
     read it from (slot_params: rdx, r8, r9, xmm1-3, or s5 on: [rsp+0x20] at the call)."""
     got = _unnamed()
-    assert len(got) == 177
+    assert len(got) == 187
     src, want = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"], {}
     for (c, s), g in sorted(got.items()):
         call, values = _call(f"Unk_{s:03X}", g)
