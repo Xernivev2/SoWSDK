@@ -5,6 +5,7 @@
 
 #include "sow/core.hpp"
 #include "sow/address.hpp"          // the address library (roadmap 2)
+#include "sow/named_classes.hpp"    // C++ classes the exe's texts name (roadmap 3.12)
 #include "sow/classes/AINavMeshBrush.hpp"
 #include "sow/classes/AINavMeshCarverBrush.hpp"
 #include "sow/classes/AINavMeshCarverBrushDynamic.hpp"

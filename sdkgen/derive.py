@@ -278,7 +278,7 @@ def _takes_whole(row: Optional[Dict], off_hex: str, kind: str) -> bool:
 def _proposal() -> Dict:
     """A field's proposal: its names, types and proofs, each proof under the rule that gives it."""
     return {"names": set(), "types": set(), "proof": set(), "leaf": set(), "returns": set(), "stores": set(),
-            "writes": set(), "props": set(), "whole": set(), "family": {}, "vector": set(), "flow": set(), "slots": set(),
+            "writes": set(), "props": set(), "texts": set(), "whole": set(), "family": {}, "vector": set(), "flow": set(), "slots": set(),
             "by": {"effect": set(), "returns": set(), "stores": set(), "writes": set(), "props": set()}}
 
 
@@ -322,13 +322,16 @@ def _evidence(p: Dict) -> str:
         what = ("what a lookup by name returns for the string" if typ == "record" else f"the {typ}")
         parts.append(f"Property {prop}: its class's reader {reader} stores here {what} its object's property "
                      f"record holds for it, Get(record, Hash(\"{prop}\"), default).")
+    for member, fn in sorted(p["texts"]):
+        parts.append(f"The game's own name: {fn} prints a message quoting `{member} == false` only where this byte is zero.")
     return " ".join(parts)
 
 
 def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: Dict[str, bool],
                      functions: Optional[List[Dict]] = None, properties: Optional[List[Dict]] = None,
                      rows: Optional[List[Dict]] = None,
-                     slot_accessors: Optional[List[Dict]] = None) -> Tuple[Dict, List[str]]:
+                     slot_accessors: Optional[List[Dict]] = None,
+                     quoted: Optional[List[Dict]] = None) -> Tuple[Dict, List[str]]:
     """Members named by accessor bindings, as a facts document; and what was refused.
 
     The rule: a Get/Set/Is method OF AN OBJECT CLASS whose ENTIRE effect on
@@ -343,7 +346,8 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: D
     offsets, names neither. (Engine:IsObjectOfType(obj, type) reads one field
     of its argument and is no accessor: Engine is not an object class.)
     `rows`: arguments.json's bindings, where each handler's arguments and results go;
-    `slot_accessors`: what the implementations of virtual accessors read and store (slotaccess).
+    `slot_accessors`: what the implementations of virtual accessors read and store (slotaccess);
+    `quoted`: the members the exe's messages quote (diagnostics).
     """
     proposals: Dict[Tuple[str, int], Dict] = {}
     refused: List[str] = []
@@ -492,6 +496,7 @@ def accessor_members(classes: Dict[str, Dict], bindings: List[Dict], has_vptr: D
                            f"{sorted(have['names'])}, from the other rules, stays")
     _property_members(classes, proposals, properties or [], refused)
     _slot_accessors(classes, has_vptr, proposals, slot_accessors or [], refused)
+    _quoted_members(classes, proposals, quoted or [], refused)
 
     by_name: Dict[Tuple[str, str], List[int]] = defaultdict(list)
     for (owner, off), p in proposals.items():
@@ -672,6 +677,38 @@ def _property_members(classes: Dict[str, Dict], proposals: Dict[Tuple[str, int],
                            + (" has" if clash else ""))
             continue
         proposals[(c, off)] = p
+
+
+def _quoted_members(classes: Dict[str, Dict], proposals: Dict[Tuple[str, int], Dict], rows: List[Dict],
+                    refused: List[str]) -> None:
+    """Roadmap 3.12: a byte whose condition a message of the game's prints (`m_bName == false`,
+    sdkgen/diagnostics.py, `diagnostics` in arguments.json) has the name the text quotes, the source's
+    own: a bool (uint8, as every bool member is declared), proof `text:Class.Member`. It replaces the
+    name a property gave (the data calls AISpawnerAmbientGangMember's +0x200
+    CanSpawnWithoutGangLeaderTrait, the source m_bCanSpawnWithoutTrait), or the prefix a Lua accessor's
+    name got (m_nReady, m_bReady), never another name an accessor gives, and names nothing where another
+    field of the class's line has its subject.
+    Changes `proposals`."""
+    for r in rows:
+        key, name = (r["class"], int(r["offset"], 16)), r["member"]
+        have = proposals.get(key)
+        if have is not None and (have["types"] != {"uint8"} or (
+                have["proof"] != have["by"]["props"] and {_subject(n) for n in have["names"]} != {_subject(name)})):
+            refused.append(f"{key[0]}+0x{key[1]:X}: a message quotes it as {name}; {sorted(have['names'])} "
+                           f"({', '.join(sorted(have['types']))}), from the other rules, stays")
+            continue
+        line = {key[0], *_ancestors(classes, key[0]), *_descendants(classes, key[0])}
+        clash = sorted((c, o) for (c, o), p in proposals.items() if c in line and (c, o) != key
+                       and any(_subject(n) == _subject(name) for n in p["names"]))
+        if clash:
+            refused.append(f"{key[0]}+0x{key[1]:X}: a message quotes it as {name}, a name "
+                           f"{', '.join(f'{c}+0x{o:X}' for c, o in clash)} has")
+            continue
+        p = proposals.setdefault(key, _proposal())
+        p["names"] = {name}
+        p["types"].add("uint8")
+        p["proof"].add(f"text:{r['class']}.{name}")
+        p["texts"].add((name, r["function"]))
 
 
 def _slot_accessors(classes: Dict[str, Dict], has_vptr: Dict[str, bool], proposals: Dict[Tuple[str, int], Dict],

@@ -23,7 +23,7 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, derive, emit_ids, fills, inheritance, pointees, propnames, signatures, slotproof
+from . import __version__, addresses, derive, diagnostics, emit_ids, emit_named, fills, inheritance, pointees, propnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -153,7 +153,7 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
 
 def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
                 confirmed=None, recovered=None, bases=None, functions=None, views=None, filled=None,
-                properties=None, unnamed=None) -> str:
+                properties=None, unnamed=None, texts=None) -> str:
     views = views or {}
     filled = filled or []
     properties = properties or {"rows": [], "refused": []}
@@ -293,6 +293,7 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
                      f"{r['reader']} | {r['store']} |")
     lines += ["", f"Property stores refused ({len(properties['refused'])}):", ""]
     lines += [f"- {x}" for x in properties["refused"]]
+    lines += diagnostics.derived_lines(texts)
     lines += ["", f"Refused ({len(refused) + len(dropped)}):", ""]
     lines += [f"- {x}" for x in refused + dropped]
     return "\n".join(lines) + "\n"
@@ -397,6 +398,8 @@ def cmd_headers(args) -> int:
                                                      .get("functions") or {}).get("functions")))
     props = ((cats[args.primary].get("arguments") or {}).get("properties") or {}).get("rows") or []
     index.update(propnames.proof_index(props))
+    texts = (cats[args.primary].get("arguments") or {}).get("diagnostics") or {}
+    index.update(diagnostics.proof_index(texts.get("members") or []))
     virtuals = (cats[args.primary].get("arguments") or {}).get("slot_accessors") or []
     add_slot_reach(index, virtuals)
     curated, errors = check_facts(load_facts(FACTS), layout, index)
@@ -407,7 +410,7 @@ def cmd_headers(args) -> int:
         return 1
     acc_doc, refused = derive.accessor_members(
         classes, binds, poly, (((cats[args.primary].get("arguments") or {}).get("functions") or {}).get("functions")),
-        props, (cats[args.primary].get("arguments") or {}).get("bindings"), virtuals)
+        props, (cats[args.primary].get("arguments") or {}).get("bindings"), virtuals, texts.get("members"))
     derived, derr = check_facts(acc_doc, layout, index, derived=True)
     refused += [f"check: {e}" for e in derr]
     members, dropped = _merge(curated, derived)
@@ -479,6 +482,10 @@ def cmd_headers(args) -> int:
     # roadmap 2.2 and 2.3: the IDs as constants, every build's table, the lookup
     stats["ids"] = emit_ids.write(INCLUDE, {b: addresses.address_ids(c) for b, c in cats.items()}, KNOWN,
                                   BANNER.format(ver=__version__), _w)
+    # roadmap 3.12: the C++ classes and singletons the exe's own texts name
+    _w(os.path.join(INCLUDE, "sow", "named_classes.hpp"),
+       emit_named.named_hpp(cats, args.primary, BANNER.format(ver=__version__)))
+    stats["named_classes"] = len(emit_named.named(cats, "classes")) + len(emit_named.named(cats, "singletons"))
     path = checked_output(os.path.join(DATA, args.primary, "derived.md"))
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(_derived_md(args.primary, slot_names, conflicts, members, refused, dropped, floors, sigs, confirmed,
@@ -488,7 +495,7 @@ def cmd_headers(args) -> int:
                              if c.get("cpp_base")},
                             (cats[args.primary].get("arguments") or {}).get("functions"), views,
                             filled.get(args.primary, []),
-                            (cats[args.primary].get("arguments") or {}).get("properties"), unnamed))
+                            (cats[args.primary].get("arguments") or {}).get("properties"), unnamed, texts))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

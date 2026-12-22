@@ -144,3 +144,5 @@ steam-1.21    tests/test_propnames.py::test_the_steam_creation_routine
 gog-1.21      tests/test_propnames.py::test_the_gog_creation_routine
 steam-1.21    tests/test_slotcalls.py::test_the_slot_calls_of_the_steam_exe
 steam-1.21    tests/test_slotaccess.py::test_the_virtual_accessors_of_the_steam_exe
+steam-1.21    tests/test_diagnostics.py::test_the_exes_texts[steam-1.21]
+gog-1.21      tests/test_diagnostics.py::test_the_exes_texts[gog-1.21]

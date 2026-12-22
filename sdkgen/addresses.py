@@ -4,7 +4,9 @@
 An ID is a name, never an address, so a mod built against one build finds the same thing on
 another: `ClassDef:NPC` (the class's ClassDef record), `Ctor:NPC` and `Dtor:NPC` (the functions
 the record names), `VTable:NPC` (the class's table, read from its constructor or recovered from
-its descendants'), and `NPC::GetFollowers` for a non-virtual method item 1.7 names. Each build's
+its descendants'), and `NPC::GetFollowers` for a non-virtual method item 1.7 names. A class outside the
+ClassDef line that the exe's own texts name (item 3.12) has `Ctor:` and `VTable:` alike, and a
+singleton `Global:CAvianMgr`, the pointer that holds its one object. Each build's
 IDs map to its RVAs in `data/<build>/addresses.json`.
 
 PAIRING: the builds are paired by ID, never by address. A method's ID pairs only where both builds
@@ -15,7 +17,7 @@ inline a function Steam keeps.
 CHECKS (tests/test_addresses.py, against each exe): every function's ID (a method, a constructor,
 a destructor) starts a function (functions.starts_function: a `.pdata` row's primary entry, or a
 leaf no row holds); every table's slot 0 is a function's start; every ClassDef record's first
-field points at the class's own name.
+field points at the class's own name; every singleton's pointer lies in the image, outside its code.
 """
 
 from __future__ import annotations
@@ -24,7 +26,7 @@ from typing import Callable, Dict, List, Optional, Set, Tuple
 
 from .functions import starts_function
 
-KINDS = ("ClassDef", "Ctor", "Dtor", "VTable")      # a class's IDs: `Kind:Class`
+KINDS = ("ClassDef", "Ctor", "Dtor", "Global", "VTable")      # a class's IDs: `Kind:Class`
 
 
 def class_ids(classes: List[Dict]) -> Dict[str, str]:
@@ -38,6 +40,18 @@ def class_ids(classes: List[Dict]) -> Dict[str, str]:
                           ("Dtor", c.get("dtor_rva")), ("VTable", vt.get("rva"))):
             if rva:
                 out[f"{kind}:{n}"] = rva
+    return out
+
+
+def named_ids(diagnostics: Optional[Dict]) -> Dict[str, str]:
+    """`Kind:Class` -> RVA for the classes the exe's own texts name (item 3.12): a constructor's text
+    gives the constructor and the table, a singleton's its global too."""
+    out: Dict[str, str] = {}
+    for key in ("classes", "singletons"):
+        for r in (diagnostics or {}).get(key, []):
+            for kind, rva in (("Ctor", r["constructor"]), ("VTable", r["table"]), ("Global", r.get("global"))):
+                if rva:
+                    out[f"{kind}:{r['class']}"] = rva
     return out
 
 
@@ -56,7 +70,7 @@ def free_functions(cat: Dict) -> Set[str]:
 
 
 def id_kinds(ids, free: Set[str]) -> Dict[str, int]:
-    """How many of `ids` are of each kind: a class's (ClassDef:, Ctor:, Dtor:, VTable:), a method's
+    """How many of `ids` are of each kind: a class's (ClassDef:, Ctor:, Dtor:, Global:, VTable:), a method's
     and a free function's."""
     return {k: sum(1 for i in ids if i.startswith(k + ":")) for k in KINDS} \
         | {"methods": sum(1 for i in ids if "::" in i and i not in free),
@@ -65,7 +79,8 @@ def id_kinds(ids, free: Set[str]) -> Dict[str, int]:
 
 def address_ids(cat: Dict) -> Dict[str, str]:
     """Every ID one build derives, sorted, to its RVA."""
-    out = class_ids(cat["classes"])
+    out = named_ids((cat.get("arguments") or {}).get("diagnostics"))
+    out.update(class_ids(cat["classes"]))
     out.update({k: v[0] for k, v in method_ids((cat.get("arguments") or {}).get("functions")).items()})
     return dict(sorted(out.items()))
 
@@ -120,7 +135,8 @@ def compare_lines(r: Dict, a: str, b: str) -> List[str]:
 def check(ids: Dict[str, str], pe, block: Callable[[int], list]) -> List[str]:
     """What is wrong with a build's IDs against its exe (`pe`, `block` a block reader): a method,
     constructor or destructor that starts no function, a table whose slot 0 starts none, a
-    ClassDef record whose first field does not point at the class's name. Empty when all hold."""
+    ClassDef record whose first field does not point at the class's name, a singleton's pointer in
+    code or outside the image. Empty when all hold."""
     out: List[str] = []
 
     def pointee(rva: int) -> Optional[int]:
@@ -139,6 +155,9 @@ def check(ids: Dict[str, str], pe, block: Callable[[int], list]) -> List[str]:
                 starts_function(slot0, pe.function_of, block, pe.image_base)
             if why:
                 out.append(f"{i}: slot 0: {why}")
+        elif kind == "Global":
+            if pe.section_of(rva) is None or pe.is_exec(rva):
+                out.append(f"{i}: it lies in no data section")
         elif kind == "ClassDef":
             at = pointee(rva)
             if at is None or pe.cstr(at) != name:

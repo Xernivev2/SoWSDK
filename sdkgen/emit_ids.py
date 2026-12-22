@@ -24,7 +24,7 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Tuple
 
-KIND_NAMES = ("ClassDef", "Ctor", "Dtor", "VTable")
+KIND_NAMES = ("ClassDef", "Ctor", "Dtor", "Global", "VTable")
 IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
 
 
@@ -57,6 +57,7 @@ def ids_hpp(order: List[str], banner: str) -> str:
     lines = [banner.rstrip("\n"), "#pragma once", "", '#include "sow/core.hpp"', "",
              "// One constant per ID (roadmap 2.1): an index into the table sow::Init fills",
              "// (sow/address.hpp). A class's IDs: ClassDef::, Ctor::, Dtor::, VTable::; a method's: its class.",
+             "// Global:: is where a singleton's pointer lies (roadmap 3.12).",
              "namespace sow::ids {", "", f"inline constexpr uint32 kCount = {len(order)};"]
     for ns in sorted(by_ns, key=lambda n: (n not in KIND_NAMES, n)):
         lines += ["", f"namespace {ns} {{"]

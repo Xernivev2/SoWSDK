@@ -271,10 +271,18 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   consecutive slots, the same order on both builds; the other 8 records nothing in the exe refers to.
 - Address IDs (`sdkgen/addresses.py`, measured 2026-12-18): an ID is a name (`ClassDef:NPC`,
   `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`), paired across builds by name (a
-  method also by the handlers naming it), never by address; 2,512 on each build (23 free
-  functions), each held to its exe (`addresses.check`). `sow::Init` knows a build by its PE
+  method also by the handlers naming it), never by address; 2,668 on each build (23 free
+  functions; 156 of item 3.12's classes), each held to its exe (`addresses.check`). `sow::Init` knows a build by its PE
   TimeDateStamp and SizeOfImage (`builds.KNOWN`); `include/sow/ids.hpp` and `address.hpp` come
   from `sdkgen/emit_ids.py`.
+- The exe's own texts (`sdkgen/diagnostics.py`, measured 2026-12-21): a constructor loads `X::X`
+  (`__FUNCTION__`), a message prints `m_bName == false`, a singleton `Multiple Xs constructed`. A load
+  counts only in the function whose flow reaches it; a GATE is a branch every path to a place takes
+  the same way, and what it tests is read in the shortest block it ends (a jump between a compare and
+  its branch brings other flags). A class's table is the last its constructor leaves at its object's
+  start, its size what slot 0 frees and what callers allocate. 73 classes, 4 members, 4 singletons,
+  alike; MSVC loads a text before the branch that decides on it, so a singleton's gates are those of
+  the call that takes the text. PREMISE: the text names the class being built, not an inlined member's.
 - Free functions (`static_proposal` in `sdkgen/functions.py`, measured 2026-12-18): a static
   script function names the one function its handler calls with every Lua argument (or whose
   result it pushes) when the rest of what the handler's own code calls (`arguments.engine_calls`,

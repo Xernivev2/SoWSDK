@@ -49,7 +49,8 @@ def test_two_builds_pair_by_id_never_by_address():
     got = pair_ids(a, b)
     assert (got["both"], got["only_a"], got["only_b"], got["unlike"]) == (6, [], ["NPC::Hide"], ["NPC::Track"])
     # a free function (item 3.10) is counted apart from the methods, though spelled as one's ID is
-    assert got["kinds"] == {"ClassDef": 1, "Ctor": 1, "Dtor": 1, "VTable": 1, "methods": 1, "free functions": 1}
+    assert got["kinds"] == {"ClassDef": 1, "Ctor": 1, "Dtor": 1, "VTable": 1, "Global": 0, "methods": 1,
+                            "free functions": 1}
     # a method named from other handlers disagrees; one only a build names does not; a class ID
     # only one build derives does (both read the same classes)
     assert not agrees(got) and agrees(dict(got, unlike=[]))
@@ -67,13 +68,14 @@ def _data(build):
 
 def test_the_data_ids():
     """addresses.json, measured 2026-12-18: 2,512 IDs on each build, every one paired (443 records,
-    433 constructors and destructors, 436 tables, 744 methods, 23 free functions); GameBase::
-    HasScriptTag at 0x50035C on Steam and 0x21F384 on GOG, System::GetPlayer at 0x2F9F90 on Steam."""
+    433 constructors and destructors, 436 tables, 744 methods, 23 free functions), and since
+    2026-12-21 the 156 of the classes the exe's texts name (item 3.12: 77 constructors, 75 tables, 4
+    singletons' pointers); GameBase::HasScriptTag at 0x50035C on Steam and 0x21F384 on GOG, System::GetPlayer at 0x2F9F90 on Steam."""
     steam, gog = _data("steam-1.21"), _data("gog-1.21")
     for d in (steam, gog):
-        assert d["counts"] == {"ClassDef": 443, "Ctor": 433, "Dtor": 433, "VTable": 436, "methods": 744,
+        assert d["counts"] == {"ClassDef": 443, "Ctor": 433 + 77, "Dtor": 433, "Global": 4, "VTable": 436 + 75, "methods": 744,
                                "free functions": 23}
-        assert len(d["ids"]) == 2512
+        assert len(d["ids"]) == 2512 + 156
     assert set(steam["ids"]) == set(gog["ids"])
     assert (steam["ids"]["GameBase::HasScriptTag"], gog["ids"]["GameBase::HasScriptTag"]) == ("0x50035c", "0x21f384")
     assert steam["ids"]["System::GetPlayer"] == "0x2f9f90"

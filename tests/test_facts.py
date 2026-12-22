@@ -158,7 +158,7 @@ def test_proof_cannot_pass_unchecked():
 
 def test_malformed_proof():
     (e,) = proved("Leaf.GetX")
-    assert "is not lua:Class.Member or prop:Class.Property" in e
+    assert "is not lua:Class.Member, prop:Class.Property or text:Class.Member" in e
 
 
 def test_real_facts_file_is_clean():

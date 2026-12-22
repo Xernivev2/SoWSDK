@@ -24,7 +24,7 @@ from .argflow import ArgFlow
 from .census import Census
 from .fills import base_of_classes, constructors, fill_of, fills_json, read_fills
 from .fills import neutral as fills_neutral
-from . import propnames
+from . import diagnostics, propnames
 from . import slotaccess, slotcalls, slotparams
 from .functions import functions_json, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
@@ -224,6 +224,8 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             # roadmap 3.11: what every function of the classes' tables reads of its parameters
             "slot_params": slotparams.read(af.r, af.fg, classes),
             "functions": functions,
+            # roadmap 3.12: what the exe's own diagnostic texts name
+            "diagnostics": diagnostics.read(reader, af.fg, af.go, classes),
             # and what the callers through an object's own table do with each slot's result
             "slot_calls": slotcalls.read(af.r, af.fg, extra.calls, classes, functions["functions"]),
             # roadmap 3.6: the fields the implementations of a script class's virtual accessors read or store
@@ -574,6 +576,7 @@ def report_lines(a: Dict) -> List[str]:
             f"| Globals caching a database record (its name) | {len(records)}"
             + "".join(f"; {x['global']} ({x['name']})" for x in records) + " |",
         ] + member_lines(a.get("members")) + propnames.report_lines(a.get("properties")) \
+        + diagnostics.report_lines(a.get("diagnostics")) \
         + function_lines(a.get("functions")) + [
             f"| CONTROL: calls receiving more Lua arguments than the handler has besides self | "
             f"{len(a['control']['calls_over_bound'])} of {a['control']['calls_checked']} |",
@@ -794,11 +797,17 @@ def compare_arguments(a: Dict, b: Dict) -> Dict:
         rows = x["arguments"].get("slot_accessors")
         return None if rows is None else slotaccess.neutral(rows)
 
+    def diagnostics_of(x: Dict) -> Optional[Tuple]:
+        """What the exe's texts name (roadmap 3.12), no addresses."""
+        d = x["arguments"].get("diagnostics")
+        return None if d is None else diagnostics.neutral(d)
+
     params_differ = slot_params_differ()
     return {"bindings": len(both), "differ": differ,
             "functions_agree": functions_of(a) == functions_of(b),
             "properties_agree": properties_of(a) == properties_of(b),
             "accessors_agree": accessors_of(a) == accessors_of(b),
+            "diagnostics_agree": diagnostics_of(a) == diagnostics_of(b),
             "slot_params_agree": not params_differ, "slot_params_differ": params_differ,
             "globals_agree": globals_of(a) == globals_of(b),
             "registry_agree": registry_of(a) == registry_of(b),

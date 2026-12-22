@@ -29,8 +29,9 @@ from .propnames import MUTANTS as _propnames
 from .slotparams import MUTANTS as _slotparams
 from .slotproof import MUTANTS as _slotproof
 from .accessors import MUTANTS as _accessors
+from .diagnostics import MUTANTS as _diagnostics
 
 MUTANTS = (_core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
            + _limits + _second + _names + _naming + _functions + _addresses + _registration + _pointees + _fills + _registers
            + _propnames + _slotparams + _slotproof
-           + _accessors)
+           + _accessors + _diagnostics)

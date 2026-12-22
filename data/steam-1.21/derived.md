@@ -1058,11 +1058,11 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | AISpawnerAmbientBase | 0x1B7 | m_bFortAssaultCaptureSpawner | uint8 | prop:AISpawnerAmbientBase.FortAssaultCaptureSpawner |
 | AISpawnerAmbientBodyGuard | 0x1F8 | m_bCanSpawnBeforeBoss | uint8 | prop:AISpawnerAmbientBodyGuard.CanSpawnBeforeBoss |
 | AISpawnerAmbientGangMember | 0x1F8 | m_nAIType | uint64 | prop:AISpawnerAmbientGangMember.AIType |
-| AISpawnerAmbientGangMember | 0x200 | m_bCanSpawnWithoutGangLeaderTrait | uint8 | prop:AISpawnerAmbientGangMember.CanSpawnWithoutGangLeaderTrait |
-| AISpawnerAmbientGangMember | 0x201 | m_bCanSpawnBeforeGangLeader | uint8 | prop:AISpawnerAmbientGangMember.CanSpawnBeforeGangLeader |
+| AISpawnerAmbientGangMember | 0x200 | m_bCanSpawnWithoutTrait | uint8 | prop:AISpawnerAmbientGangMember.CanSpawnWithoutGangLeaderTrait, text:AISpawnerAmbientGangMember.m_bCanSpawnWithoutTrait |
+| AISpawnerAmbientGangMember | 0x201 | m_bCanSpawnBeforeGangLeader | uint8 | prop:AISpawnerAmbientGangMember.CanSpawnBeforeGangLeader, text:AISpawnerAmbientGangMember.m_bCanSpawnBeforeGangLeader |
 | AISpawnerAmbientGangSimEvent | 0x1C0 | m_nAIType | uint64 | prop:AISpawnerAmbientGangSimEvent.AIType |
-| AISpawnerAmbientGangSimEvent | 0x1D8 | m_bCanSpawnWithoutGangLeaderTrait | uint8 | prop:AISpawnerAmbientGangSimEvent.CanSpawnWithoutGangLeaderTrait |
-| AISpawnerAmbientGangSimEvent | 0x1D9 | m_bCanSpawnWithoutGangLeader | uint8 | prop:AISpawnerAmbientGangSimEvent.CanSpawnWithoutGangLeader |
+| AISpawnerAmbientGangSimEvent | 0x1D8 | m_bCanSpawnWithoutTrait | uint8 | prop:AISpawnerAmbientGangSimEvent.CanSpawnWithoutGangLeaderTrait, text:AISpawnerAmbientGangSimEvent.m_bCanSpawnWithoutTrait |
+| AISpawnerAmbientGangSimEvent | 0x1D9 | m_bCanSpawnWithoutGangLeader | uint8 | prop:AISpawnerAmbientGangSimEvent.CanSpawnWithoutGangLeader, text:AISpawnerAmbientGangSimEvent.m_bCanSpawnWithoutGangLeader |
 | AISpawnerAmbientLocation | 0x1C0 | m_nLocation | uint64 | lua:AISpawnerAmbientLocation.GetLocation, lua:AISpawnerAmbientLocation.SetLocation, prop:AISpawnerAmbientLocation.Location |
 | AISpawnerAmbientNemesis | 0x1D8 | m_nFaction | uint64 | prop:AISpawnerAmbientNemesis.Faction |
 | AISpawnerAmbientNemesis | 0x1E0 | m_bBranded | uint8 | prop:AISpawnerAmbientNemesis.Branded |
@@ -1582,10 +1582,10 @@ The class's reader stores there, on every path on from the call, the value its o
 | AISpawnerAmbientBase | 0x1B7 | FortAssaultCaptureSpawner | bool | m_bFortAssaultCaptureSpawner | 0x1684e8 | 0x1686cd |
 | AISpawnerAmbientBodyGuard | 0x1F8 | CanSpawnBeforeBoss | bool | m_bCanSpawnBeforeBoss | 0x74a750 | 0x74a793 |
 | AISpawnerAmbientGangMember | 0x1F8 | AIType | record | m_nAIType | 0x1ac5684 | 0x1ac56d6 |
-| AISpawnerAmbientGangMember | 0x200 | CanSpawnWithoutGangLeaderTrait | bool | m_bCanSpawnWithoutGangLeaderTrait | 0x1ac5684 | 0x1ac56e5 |
+| AISpawnerAmbientGangMember | 0x200 | CanSpawnWithoutGangLeaderTrait | bool | m_bCanSpawnWithoutTrait | 0x1ac5684 | 0x1ac56e5 |
 | AISpawnerAmbientGangMember | 0x201 | CanSpawnBeforeGangLeader | bool | m_bCanSpawnBeforeGangLeader | 0x1ac5684 | 0x1ac56f0 |
 | AISpawnerAmbientGangSimEvent | 0x1C0 | AIType | record | m_nAIType | 0x6f013a0 | 0x6f013c9 |
-| AISpawnerAmbientGangSimEvent | 0x1D8 | CanSpawnWithoutGangLeaderTrait | bool | m_bCanSpawnWithoutGangLeaderTrait | 0x6f013a0 | 0x6f013d8 |
+| AISpawnerAmbientGangSimEvent | 0x1D8 | CanSpawnWithoutGangLeaderTrait | bool | m_bCanSpawnWithoutTrait | 0x6f013a0 | 0x6f013d8 |
 | AISpawnerAmbientGangSimEvent | 0x1D9 | CanSpawnWithoutGangLeader | bool | m_bCanSpawnWithoutGangLeader | 0x6f013a0 | 0x6f013e8 |
 | AISpawnerAmbientLocation | 0x1C0 | Location | record | m_nLocation | 0x1ac3dd0 | 0x1ac3e1f |
 | AISpawnerAmbientNemesis | 0x1D8 | Faction | record | m_nFaction | 0x1ac4534 | 0x1ac4586 |
@@ -1827,6 +1827,104 @@ Property stores refused (123):
 - WorldUIMapZoneInfoNode +0x168 ZoneInfoConfig: the store at 0x1a2ea7d does not follow the getter on every path
 - WorldUIRegionPoint +0x180: a value made from Region, not the property itself
 - WorldUIZoneMap +0x2c0 Region: the store at 0x180187b does not follow the getter on every path
+
+## C++ classes the exe's own texts name (73, and 4 singletons)
+
+Classes outside the ClassDef line (roadmap 3.12, sdkgen/diagnostics.py); addresses are this build's.
+
+| Class | Size | Slots | Table | Constructor | Base's constructor | Global |
+| --- | --- | --- | --- | --- | --- | --- |
+| CUI3DZoneMapLayer | 0xfad8 | 32 | 0x1f7e570 | 0x18e5814 | 0x7216ac | - |
+| CUIAppendicesLayer | 0x11a28 | 32 | 0x1f8f578 | 0x1968fd4 | 0x7216ac | - |
+| CUIAutosave | 0xf8 | 2 | 0x1f7d5d8 | 0x18d758c | - | - |
+| CUIBaseView | 0x60 | 6 | 0x1f7cd48 | 0x18caa38 | 0x32e678 | - |
+| CUICreditsMgr | 0x290 | 2 | 0x1f7d140 | 0x18d3410 | 0x32e678 | - |
+| CUIFactionMemberLayer | 0x23348 | 32 | 0x1f7cb10 | 0x18c51c0 | 0x7216ac | - |
+| CUIFeatsLayer | 0xc240 | 32 | 0x1f91340 | 0x197820c | 0x7216ac | - |
+| CUIFrontEndBackground | 0x158 | 2 | 0x22f82d8 | 0x18d7674 | - | - |
+| CUIFrontEndRootLayer | 0x61c8 | 32 | 0x1f90d08 | 0x1976838 | 0x7216ac | - |
+| CUIGameModeCompleteLayer | 0x10f78 | 32 | 0x1f81888 | 0xdcb4a0 | 0x7216ac | - |
+| CUIGameModeSelectLayer | 0x6888 | 32 | 0x1f92af0 | 0xe364f0 | 0x7216ac | - |
+| CUIGarrisonAssignmentLayer | 0xde8 | 32 | 0x1f89388 | 0x1930b38 | 0x7216ac | - |
+| CUIHUDChallengeCompleteEvent | 0x358 | 50 | 0x1f88fe0 | 0x192eb68 | 0x192ea34 | - |
+| CUIHUDChallengePinned | 0x560 | 40 | 0x1f88a80 | 0x192d648 | 0x18edfe4 | - |
+| CUIHUDCombat | 0x1730 | 40 | 0x1f7cf88 | 0x18cd8e0 | 0x18edfe4 | - |
+| CUIHUDCombatHint | 0x3a0 | 40 | 0x1f95030 | 0x199f79c | 0x18edfe4 | - |
+| CUIHUDCombo | 0x400 | 40 | 0x1f85878 | 0x1919b40 | 0x18edfe4 | - |
+| CUIHUDCrosshair | 0x428 | 40 | 0x1f82030 | 0x190b988 | 0x18edfe4 | - |
+| CUIHUDEventManager | 0x330 | 40 | 0x1f93508 | 0x198d27c | 0x18edfe4 | - |
+| CUIHUDGameModeChangeConfirm | 0x450 | 50 | 0x1f80870 | 0xdc4800 | 0xdc42b0 | - |
+| CUIHUDGameplayTutorial | 0x588 | 40 | 0x1f94d38 | 0x199ea2c | 0x18edfe4 | - |
+| CUIHUDInvasionSelected | 0x4c8 | 50 | 0x1f7f5e8 | 0x19014b0 | 0x1901414 | - |
+| CUIHUDItemWidget | 0x3a8 | 40 | 0x1f7d350 | 0x18d56d8 | 0x18edfe4 | - |
+| CUIHUDMercenaryWidget | 0x13b8 | 40 | 0x1f7d1c0 | 0xd9d640 | 0x18edfe4 | - |
+| CUIHUDPausingTutorial | 0x3a8 | 40 | 0x1f81e60 | 0x190a12c | 0x18edfe4 | - |
+| CUIHUDPhotoMode | 0x82e8 | 40 | 0x1f7c818 | 0x18c474c | 0x18edfe4 | - |
+| CUIHUDQuestConfirm | 0x450 | 50 | 0x1f7fbc8 | 0x19026fc | 0x1902598 | - |
+| CUIHUDQuestFailWarning | 0x398 | 40 | 0x1f85a10 | 0x191a020 | 0x18edfe4 | - |
+| CUIHUDQuestStartPresentation | 0x9780 | 40 | 0x1f82d78 | 0x190f8d0 | 0x18edfe4 | - |
+| CUIHUDSubtitle | 0x390 | 2 | 0x1f7cde8 | 0x18cd1d4 | - | - |
+| CUIHUDTimer | 0x620 | 40 | 0x1f82a08 | 0x190e80c | 0x18edfe4 | - |
+| CUIHierarchyLayer | 0xe6c8 | 32 | 0x1f7b588 | 0x1896d44 | 0x7216ac | - |
+| CUIImageRequest | 0x570 | 2 | 0x1f8f868 | 0xe0cfc0 | - | - |
+| CUILoadingScreen | 0x250 | 2 | 0x22f8230 | 0x18d2024 | - | - |
+| CUIMOTDCycler | 0xe0 | 2 | 0x1f96020 | 0x19af370 | - | - |
+| CUIMenuComponentSlider | 0x838 | 12 | 0x1f94c50 | 0x199c900 | 0x19398d8 | - |
+| CUIMenuLayerDescriptionImgHelper | 0x490 | 2 | 0x1dcf308 | 0x4b4554 | - | - |
+| CUIMenuLayerImage | 0xb20 | 32 | 0x22fa5f0 | 0x19881b8 | 0x7216ac | - |
+| CUIMenuLayerLanguageSelect | 0x5e00 | 32 | 0x1f92330 | 0x19815d8 | 0x7216ac | - |
+| CUIMenuLayerLegal | 0xd80 | 32 | 0x1f92170 | 0x1980a14 | 0x7216ac | - |
+| CUIMenuLayerMatchmaking | 0x152b0 | 32 | 0x1f7da70 | 0x18df1e4 | 0x7216ac | - |
+| CUIMenuLayerOnlineSearch | 0x7128 | 32 | 0x1f911a8 | 0xe25ef0 | 0x7216ac | - |
+| CUIMenuLayerStatusHeader | 0x570 | 7 | 0x1f92ec8 | 0x19829f0 | 0x7219b0 | - |
+| CUIMenuLayerStore | 0x2d7a8 | 32 | 0x1f7f1b8 | 0x18f3968 | 0x7216ac | - |
+| CUIMenuLayerVideo | 0xa30 | 32 | 0x22f91b0 | 0x192fdd4 | 0x7216ac | - |
+| CUIMenuLayerWBPlay | 0xa18 | 32 | 0x1f92680 | 0x1981ac4 | 0x7216ac | - |
+| CUIMenuPhotoMode | 0x8348 | 9 | 0x1f939f8 | 0xe50790 | 0x32e200 | - |
+| CUIMessageBox | 0x5268 | 2 | 0x1f7d570 | 0x18d6d4c | - | - |
+| CUINewUserConfigFlow | 0x130 | 10 | 0x1f932a0 | 0x19887ac | 0x1932ecc | - |
+| CUIOptionsLayer | 0xcf00 | 32 | 0x1f8fb98 | 0x196afc4 | 0x7216ac | - |
+| CUIPauseMenuBaseLayer | 0x65f0 | 32 | 0x1f8f0a0 | 0x195f9cc | 0x7216ac | - |
+| CUIPauseMenuGemLayer | 0x11118 | 32 | 0x1f8f3c8 | 0x1967d4c | 0x7216ac | - |
+| CUIPauseMenuSkinSelectLayer | 0x6e90 | 32 | 0x1f91870 | 0xe2fd60 | 0x7216ac | - |
+| CUIPauseMenuStatsLayer | 0x6388 | 32 | 0x1f91688 | 0x1979e5c | 0x7216ac | - |
+| CUIPauseMenuUpgradesLayer | 0x11190 | 32 | 0x1f88708 | 0x1927e74 | 0x7216ac | - |
+| CUIPlayerCardLayer | 0x5d58 | 32 | 0x1f91fe0 | 0x197f4e0 | 0x7216ac | - |
+| CUIProgressBar | 0xf0 | 2 | 0x1f94ab0 | 0x19995a4 | - | - |
+| CUIPuzzleDoorLayer | 0x5e48 | 2 | 0x1f91ca8 | 0x197b4dc | - | - |
+| CUIQuestCompleteLayer | 0xbc28 | 32 | 0x1dc7d50 | 0x7215bc | 0x7216ac | - |
+| CUIQuestCompleteMgr | 0xae50 | 2 | 0x1f95db0 | 0x721064 | 0x32e678 | - |
+| CUIQuestLogLayer | 0x113d0 | 32 | 0x1f91e30 | 0x197d8a8 | 0x7216ac | - |
+| CUIQuestStartLayer | 0xe720 | 2 | 0x1f7e0f8 | 0x18e2c70 | - | - |
+| CUITextfieldScroller | 0x410 | 2 | 0x1f952a0 | 0x19a14e4 | - | - |
+| CUITreeNodeBoostsData | 0x240 | 21 | 0x1f8a8a0 | 0x193cb5c | 0x195b328 | - |
+| CUITreeNodeCommunityChallengeData | 0x2c0 | 21 | 0x1f8a450 | 0x193cca8 | 0x195b328 | - |
+| CUITreeNodeComponentButtonData | 0x240 | 21 | 0x1f8b420 | 0x193cd88 | 0x195b328 | - |
+| CUITreeNodeDailyChallengeData | 0x2c0 | 21 | 0x1f8a228 | 0x193d024 | 0x195b328 | - |
+| CUIUpgradeHighlightPane | 0x5960 | 16 | 0x1f94a00 | 0x71fd24 | 0x32e200 | - |
+| CUIZoneMapWidget | 0x410 | 2 | 0x1f7da60 | 0x18dbc7c | 0x32e678 | - |
+| avBinaryType | 0x18 | 10 | 0x1e41310 | 0xa21410 | 0xa25100 | - |
+| avMutex | 0x10 | 3 | 0x1e440c8 | 0xa2b8a0 | - | - |
+| avWinHttpRequest | 0x1108 | 4 | 0x1e42e80 | 0xa26c60 | 0xa2a820 | - |
+| avWinHttpTransport | 0x20 | 6 | 0x1e40978 | 0xa1dd00 | - | - |
+| CAvianMgr | not known | - | none | 0x19c7d8c | - | 0x2a86878 |
+| CClutterMgr | 0x40 | 2 | 0x22f38f8 | 0x178db44 | - | 0x2a86840 |
+| CNativeLifeMgr | 0x188 | 2 | 0x22f39f8 | 0x178fe5c | - | 0x2a86848 |
+| CSpiderMgr | not known | - | none | 0x19c4ddc | - | 0x2a86870 |
+
+Texts refused (11):
+
+- CUIContractAssignmentLayer::CUIContractAssignmentLayer: its function loads another constructor's text
+- CUICounterWidgetFloat::CUICounterWidgetFloat: a load of it lies where no function's flow reaches
+- CUICounterWidgetInt32::CUICounterWidgetInt32: a load of it lies where no function's flow reaches
+- CUIDisplayInfoInterpolator::CUIDisplayInfoInterpolator: a load of it lies where no function's flow reaches
+- CUIFrameInterpolator::CUIFrameInterpolator: a load of it lies where no function's flow reaches
+- CUIHeldNodeAction::CUIHeldNodeAction: 2 functions load it
+- CUIMenuLayerOnlineArena::CUIMenuLayerOnlineArena: its function loads another constructor's text
+- CUITimedMessage::CUITimedMessage: its function loads another constructor's text
+- CUITreeAnalogInput::CUITreeAnalogInput: 3 functions load it
+- CUITreeNodeAffixData::CUITreeNodeAffixData: nothing gives its class's size
+- CUITreeNodeComponentSliderData::CUITreeNodeComponentSliderData: nothing gives its class's size
 
 Refused (15):
 

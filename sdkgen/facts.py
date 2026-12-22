@@ -36,7 +36,7 @@ _SCALARS: Dict[str, Tuple[int, int, str]] = {
     "LTVector": (12, 4, "LTVector"), "LTRotation": (16, 4, "LTRotation"),
 }
 _TYPE = re.compile(r"^(?P<base>[A-Za-z0-9]+)(?::(?P<target>[A-Za-z_][A-Za-z0-9_]*))?(?:\[(?P<n>[0-9]+)\])?$")
-_PROOF = re.compile(r"^(?P<kind>lua|prop):(?P<cls>[A-Za-z_][A-Za-z0-9_]*)\.(?P<member>[A-Za-z_][A-Za-z0-9_]*)$")
+_PROOF = re.compile(r"^(?P<kind>lua|prop|text):(?P<cls>[A-Za-z_][A-Za-z0-9_]*)\.(?P<member>[A-Za-z_][A-Za-z0-9_]*)$")
 _NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
 VPTR_SIZE = 8
 
@@ -176,12 +176,13 @@ def _check_proofs(m: Dict, cls: str, off: int, size: int, layout: Layout,
     a slot, through the implementation a class with that member holds; each `prop:Class.Property` a
     field its class's reader fills with that property (sdkgen/propnames.py, in the
     index as `prop:Class.Property`: propnames.proof_index), in `cls` or a subclass,
-    at a byte of the member. Checked, never trusted."""
+    at a byte of the member; each `text:Class.Member` a byte a printed condition quotes by that
+    name (sdkgen/diagnostics.py, in the index the same way). Checked, never trusted."""
     errs = []
     for p in m.get("proof") or []:
         pm = _PROOF.match(str(p))
         if not pm:
-            errs.append(f"proof {p!r} is not lua:Class.Member or prop:Class.Property")
+            errs.append(f"proof {p!r} is not lua:Class.Member, prop:Class.Property or text:Class.Member")
             continue
         if bindings is None:
             errs.append(f"proof {p!r} cannot be checked: no bindings loaded")
@@ -189,7 +190,8 @@ def _check_proofs(m: Dict, cls: str, off: int, size: int, layout: Layout,
         lua = pm.group("kind") == "lua"
         b = bindings.get(f"{pm.group('cls')}.{pm.group('member')}" if lua else str(p))
         if b is None:
-            errs.append(f"proof {p!r}: no such {'Lua binding' if lua else 'property a reader fills'}")
+            what = {"lua": "Lua binding", "prop": "property a reader fills", "text": "member a text quotes"}
+            errs.append(f"proof {p!r}: no such {what[pm.group('kind')]}")
             continue
         s = b["self_class"]
         if any(c in layout.classes and cls in layout.chain(c) and any(off <= o < off + size for o in offs)

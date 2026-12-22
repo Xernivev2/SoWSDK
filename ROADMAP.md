@@ -18,11 +18,12 @@ goal, its method, what it produces and the measurable checks that close it.
 | Virtual functions named | 56: 16 signatures proven whole, 40 with proven parameters, none unproven; every proven override declared (1,068; the 294 slots no table decides listed) and slot 0 as each class's destructor; a call to any slot not proven whole warns (C4996) (items 1.5, 3.3) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
-| Address IDs | 2,512 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10) |
+| Address IDs | 2,668 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12) |
+| Classes outside the ClassDef line | 73 the exe's own texts name, with their size, table, slot count and constructor, and 4 singletons with the global that holds each (2 of them with a size), declared in `include/sow/named_classes.hpp`; 11 texts refused (item 3.12) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
-| Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
+| Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,512 / 2,512 address IDs |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
 | Tests | 568 passing (115 read the Steam exe and 17 the GOG exe, so CI skips them); 816 / 816 mutants killed |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
@@ -1609,7 +1610,7 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
   23 on each build, alike in names, signatures and handlers: 7 proven whole (`BaseClass*
   System::GetPlayer()`, `int32 Math::GetRandomInt(int32, int32)`, `float
   Math::GetRandomFloat(float, float)`), 8 with proven parameters, 8 unproven. Each has an address
-  ID (2,512 on each build) and is declared in `include/sow/script/<Class>.hpp`, in
+  ID (2,512 on each build then) and is declared in `include/sow/script/<Class>.hpp`, in
   `sow::script::<Class>`, as a call through the running build's address of it, checked as a
   method's is; the unproven are listed there, and `derived.md` gives each with why. Their
   signatures follow item 1.7's call-site rule: argflow now records what the call site leaves
@@ -1807,6 +1808,46 @@ void returns, the builds agreeing on every position, type and return.
   list. More callers would close them: the Lua handlers' calls on self (5 of the 169), calls on an
   object a member or a global of known class leads to (item 3.4's classes), and the engine's own
   loops over its object lists.
+
+### 3.12 Names the exe's own texts give (DONE 2026-12-21)
+
+From the reverse-engineering survey of 2026-12-20 (report C, measured on both builds): MSVC wrote
+`__FUNCTION__`, assert expressions and log lines into the exe as plain texts, so the source names
+some of its own classes and members. `sdkgen/diagnostics.py` reads them, `diagnostics` in
+`arguments.json`; what a text names is read from the code around its load, never from being near.
+
+- **Classes outside the ClassDef line.** A constructor's text is `X::X`. The class X is named where
+  one function loads it (and no other constructor's), leaves one table at its own object's start
+  after any base's, and has one size: what the table's slot 0 frees and what every caller allocates
+  before calling it. 73 on both builds, alike in size, slot count and base: the HUD (`CUIHUDCombat`,
+  `CUIHUDCombo`), the menu layers (`CUIPauseMenuBaseLayer`, `CUIQuestCompleteLayer`), the online
+  layer's (`avWinHttpTransport`). 11 texts are refused, each with its reason in `derived.md`: 4 are
+  loaded in code no function's flow reaches, 3 with another constructor's text beside them, 2 by
+  several functions, 2 with no size to read.
+- **Members a message quotes.** `%s unable to spawn - m_bCanSpawnWithoutTrait == false && ...` is
+  printed only where that condition held: the one byte of `this` every path to the text finds zero
+  is the member. 4 bools, 2 of AISpawnerAmbientGangMember and 2 of AISpawnerAmbientGangSimEvent. In
+  each class one corrects the name the data's property had given (the data says
+  CanSpawnWithoutGangLeaderTrait, the source `m_bCanSpawnWithoutTrait`): the source's name wins, the
+  property stays as proof beside `text:Class.Member`; the other two agree.
+- **Singletons.** `Multiple CAvianMgrs constructed` is reported only where one global is set, and
+  the constructor doing it then stores its own `this` there; each getter reporting `CAvianMgr
+  Singleton not instantiated!` does so only where that global is null. 4: CAvianMgr, CSpiderMgr,
+  CClutterMgr, CNativeLifeMgr, 20 getters read and 3 whose code says nothing either way.
+- **In the SDK.** `include/sow/named_classes.hpp` declares each class as its table's pointer and its
+  bytes, with its IDs (`Ctor:`, `VTable:`, and `Global:` for a singleton's pointer: 156 more on each
+  build, 2,668 in all), its slot count, and its C++ base's constructor (26 share one with 32 slots,
+  14 HUD classes another with 40). No member of them is known yet, and the header says so.
+- **Controls, both builds:** 62 classes are allocated by a caller; each one whose two sizes are both
+  read (58 on Steam, 59 on GOG) is allocated at the size its destructor frees. 9 texts `X::Method`
+  belong to a function in a named class's table: all 9 in X's own (`CUIPauseMenuBaseLayer::OnActivate`
+  is its slot 27), none in another's.
+- **PREMISE:** the class a function builds is the one its text names, not a member's whose
+  constructor was inlined into one without a text of its own. The controls above would show it.
+- 81 new mutants (1,165 in all).
+- **Left:** the members of these classes (item 3.4's rules read a class's own methods, which these
+  tables now give), names for the bases 40 of them share, and the 9 names `X::Method` gives slots of
+  the named classes, emitted as comments today.
 
 ---
 

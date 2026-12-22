@@ -205,6 +205,16 @@ virtual function is a breaking change.
   **Breaking, a correction:** BaseClass's `m_nGore` (+0xCC) is withdrawn. GameBase::SetGore sets one
   bit of a flags word other methods use too, so the name was wrong; a write that keeps part of what
   its field held names nothing now.
+- Item 3.12: names the exe's own texts give (`sdkgen/diagnostics.py`, `diagnostics` in
+  `arguments.json`). `include/sow/named_classes.hpp` declares 73 C++ classes outside the engine's
+  class table (the HUD, the menu layers, the online layer), named by the `X::X` their constructors
+  load, each with its size, table, slot count and constructor, and 4 singletons (CAvianMgr,
+  CSpiderMgr, CClutterMgr, CNativeLifeMgr) with the global that holds each; no member of them is known
+  yet. 156 more address IDs on each build, 2,668 in all, `Global:` a new kind. 4 members carry the
+  name a message of the game quotes. 81 new mutants: 1,165 in all.
+  **Breaking, a correction:** `m_bCanSpawnWithoutGangLeaderTrait` is `m_bCanSpawnWithoutTrait` in
+  AISpawnerAmbientGangMember (+0x200) and AISpawnerAmbientGangSimEvent (+0x1D8), the source's name
+  (no release had the old one).
 
 ## 0.2.0 (2026-12-18)
 
