@@ -172,7 +172,12 @@ HEAD = r'''
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+// What malloc hands out here holds no zero and is longer than asked: a text copied without its end is always seen, not only
+// where the heap happens to hold something behind it.
+namespace std { inline void* Filled(size_t n) { void* p = malloc(n + 8); return p != nullptr ? memset(p, 'x', n + 8) : nullptr; } }
+#define malloc Filled
 #include "sow/db/all.hpp"
+#undef malloc
 #pragma warning(disable : 4505)          // a function no program of one test calls
 using namespace sow;
 static std::uintptr_t At(const void* p) { return reinterpret_cast<std::uintptr_t>(p); }

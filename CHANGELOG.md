@@ -316,6 +316,8 @@ virtual function is a breaking change.
   exe's own; 15 more of the models a captain is made of and `SMCStorage::m_eBodyType`; the functions behind `RowNumber`,
   `MaxRewardXPLevel` and `CanSave`, in comments. 228 named values. The example mod says which captains are dead and which the player's.
   59 new mutants: 2,139 in all.
+- The checks on GitHub name the mutant that fails where anyone may read it, and one test no longer depends on what the heap
+  holds. 6 new mutants: 2,145 in all.
 
 ## 0.2.0 (2026-12-18)
 

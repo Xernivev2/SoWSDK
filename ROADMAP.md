@@ -32,7 +32,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 187 / 187 named values, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums, 415 / 415 pointers to records |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 1,101 passing (132 read the Steam exe and 29 the GOG exe, so CI skips them); 2,139 / 2,139 mutants killed |
+| Tests | 1,103 passing (132 read the Steam exe and 29 the GOG exe, so CI skips them); 2,145 / 2,145 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -142,6 +142,11 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
   (https://github.com/Xernivev2/SoWSDK/actions/runs/51072511145). `--part K/N` runs every N-th mutant from the
   K-th on; the workflow's new job `mutants` takes parts 1 to 4 of 4 on a runner each, beside `checks`. A test
   holds the workflow's parts to 1..N of the N its command names, so no part can be left out unseen. 4 new mutants.
+- **What fails is said in public (2026-12-22).** Part 3 failed on `f97572b` alone
+  (https://github.com/Xernivev2/SoWSDK/actions/runs/51150492701); every replay of it passed, and the log needs a sign-in.
+  LEAD: a text copied without its end was caught only where the heap held no zero behind it (with zeros there that mutant
+  survives: seen). The test's `malloc` is filled now. A mutant that fails is an annotation, which anyone may read, and a copy
+  that cannot be made is that mutant's error, no end of the check. 6 new mutants.
 
 ### 0.2 Releases (DONE 2026-12-15, tag `v0.1.0` on `b9ee980`)
 

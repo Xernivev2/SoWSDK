@@ -11,7 +11,8 @@ one of four outcomes, read from pytest's exit code and its JUnit counts:
   `needs` names the build its tests read, on a machine without that exe (CI).
   Anywhere else it fails: a skip must never read as a kill or a pass.
 - ERROR: pytest did not run the tests (collection error, nothing selected),
-  or the headers could not be regenerated. A broken run proves nothing.
+  the headers could not be regenerated or the copy could not be made. A broken
+  run proves nothing.
 
 A run past TIMEOUT is stopped; it counts as killed only where the report pytest
 wrote as its session ended records a failing test (the interpreter can take
@@ -25,7 +26,8 @@ tests no longer need the exe, and the stale mark would hide a later skip.
 N mutants run side by side, each in a copy of its own (default: half the processors). Those whose tests read
 an exe that is here run one at a time, beside the others: such tests may hold several GB. The report keeps the
 mutants' order. Every anchor is checked before the first run. `--part 2/4` runs every fourth mutant from the second
-on: the CI shares the parts out between jobs, and the N parts together are every mutant once.
+on: the CI shares the parts out between jobs, and the N parts together are every mutant once. There, what fails is
+also written as an annotation: anyone may read those, a job's log only who is signed in.
 
 Run it after changing a rule. The mutants live in tools/mutants/, one module
 per part of the roadmap: a new rule's mutant goes into its part's module. When a
@@ -169,6 +171,8 @@ def run_mutant(mutant, d: str, xml: str) -> Tuple[str, str]:
         if outcome == "error":
             detail += f" (pytest exit {rc}): {out.strip()[-300:]}"
         return outcome, detail
+    except OSError as e:                                     # a file another program holds: this mutant's run alone is lost
+        return "error", f"its copy could not be made: {e}"
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
@@ -182,6 +186,12 @@ def run_all(mutants, available: Set[str], jobs: int, run=run_mutant):
             run, m, os.path.join(tmp, f"m{i}"), os.path.join(tmp, f"m{i}.xml")) for i, m in enumerate(mutants)]
         for r in runs:
             yield r.result()
+
+
+def annotation(label: str, said: str) -> str:
+    """A line GitHub Actions shows beside the run (its workflow command, whose message is one line)."""
+    message = f"{label}: {said}".replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return f"::error title=Mutation check::{message}"
 
 
 def main(argv=None) -> int:
@@ -209,6 +219,8 @@ def main(argv=None) -> int:
         failing += not ok
         note = f" [{why}]" if ok and why else ("" if ok else f"  <- FAIL: {why}")
         print(f"{WORD[outcome]:8} {m[0]}: {detail}{note}", flush=True)
+        if not ok and os.environ.get("GITHUB_ACTIONS") == "true":
+            print(annotation(m[0], f"{WORD[outcome]}, {detail}; {why}"), flush=True)
     print((f"part {args.part} of {len(MUTANTS)}: " if len(chosen) < len(MUTANTS) else "") + f"{len(chosen)} mutants: " + ", ".join(f"{tally.get(k, 0)} {k}" for k in WORD)
           + f"; {failing} failing")
     return 1 if failing else 0

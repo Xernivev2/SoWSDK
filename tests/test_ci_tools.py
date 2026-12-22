@@ -182,6 +182,19 @@ def test_mutation_a_part_is_all_that_runs(monkeypatch, capsys):
         mutation.main(["--part", "3/2"])
 
 
+def test_mutation_what_fails_is_an_annotation_on_github(monkeypatch, capsys):
+    """One line for each mutant that fails, its own line breaks and percent signs written as GitHub reads them; none for
+    what is killed, and none elsewhere."""
+    monkeypatch.setattr(mutation, "MUTANTS", [(n, "", "", "", [], False, None) for n in ("a", "b", "c")])
+    monkeypatch.setattr(mutation, "anchors", lambda _m: [])
+    monkeypatch.setattr(mutation, "run_all", lambda *_a: iter([("killed", "1 failed"), ("survived", "2 passed"), ("error", "100%\r\nlost")]))
+    for where, want in (("true", ["::error title=Mutation check::b: SURVIVED, 2 passed; the tests ran and passed",
+                                  "::error title=Mutation check::c: ERROR, 100%25%0D%0Alost; pytest did not run the tests"]), ("", [])):
+        monkeypatch.setenv("GITHUB_ACTIONS", where)
+        assert mutation.main([]) == 1
+        assert [ln for ln in capsys.readouterr().out.splitlines() if ln.startswith("::")] == want
+
+
 def test_mutation_the_ci_runs_every_part():
     """The workflow's jobs take the parts 1 to N of N: a part left out would leave its mutants unrun unseen."""
     with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as f:
@@ -194,18 +207,20 @@ def test_mutation_the_ci_runs_every_part():
 def test_mutation_runs_side_by_side_in_order_and_exe_mutants_alone():
     """Two mutants that wait for each other both end (they run at once), the results keep the mutants' order
     though the first ends last, and no two that read an exe that is here ever run together."""
-    meet, last, busy, seen = threading.Barrier(2, timeout=5), threading.Event(), [], []
+    meet, last, two, busy, seen = threading.Barrier(2, timeout=20), threading.Event(), threading.Event(), [], []
 
     def run(m, _d, _xml):
         if m[6]:
             busy.append(m[0])
             seen.append(len(busy))
-            last.wait(0.05)
+            if len(busy) > 1:
+                two.set()
+            two.wait(0.5)                                # time enough for another to come in, were it let in
             busy.remove(m[0])
         elif m[0] in ("a", "b"):
             meet.wait()
             if m[0] == "a":
-                assert last.wait(5)
+                assert last.wait(20)
         else:
             last.set()
         return "killed", m[0]
@@ -234,6 +249,14 @@ def test_mutation_breaks_a_copy_and_removes_it(tmp_path, monkeypatch):
     assert run("LIMIT = 5", "LIMIT = 6") == ("killed", "1 failed, 0 passed, 0 skipped")
     assert run("OTHER = 1", "OTHER = 2") == ("survived", "0 failed, 1 passed, 0 skipped")
     assert (root / "rule.py").read_text(encoding="utf-8") == "LIMIT = 5\nOTHER = 1\n"
+
+
+def test_mutation_a_copy_that_cannot_be_made_is_that_mutant_s_error(tmp_path, monkeypatch):
+    """The others still run and are reported: a file another program holds for a moment is no end of the check."""
+    monkeypatch.setattr(mutation, "ROOT", str(tmp_path / "gone"))
+    rows = [(n, "rule.py", "1", "2", [], False, None) for n in ("a", "b")]
+    got = list(mutation.run_all(rows, set(), 2))
+    assert [o for o, _d in got] == ["error", "error"] and all("copy could not be made" in d for _o, d in got)
 
 
 def test_mutation_every_needs_names_a_known_build():
