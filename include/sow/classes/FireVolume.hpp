@@ -73,7 +73,7 @@ public:
         uint32 m_nUnk000C;                       // +0xC  used as an integer, Steam 0x3dd713, GOG 0x364e87
     };
     Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x2b2b7a, GOG 0x364e5c
-    struct Unk0130View : ObjectView {
+    struct CostView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
         uint8 _pad_0002[0x6];
@@ -81,14 +81,14 @@ public:
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
     };
-    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
-    struct Unk0138View : ObjectView {
+    CostView* m_pCost;                           // +0x130  the setting Fire.ObstaclePropertiesStruct.Cost fills it, a record of type PathSystem.ObstacleCosts, Steam 0x5d5e8a, GOG 0x1bfe3a; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    struct IgnoredByView : ObjectView {
         uint8 _pad_0000[0x1];
         uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
         uint8 _pad_0002[0x16];
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
     };
-    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    IgnoredByView* m_pIgnoredBy;                 // +0x138  the setting Fire.ObstaclePropertiesStruct.IgnoredBy fills it, a record of type PathSystem.ObstacleExclusionSetsObstacle, Steam 0x5d5e99, GOG 0x1bfe49; memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     struct Unk0140View : ObjectView {
         uint8 _pad_0000[0x96090];
         void* m_pUnk96090;                       // +0x96090  memory is reached through it, Steam 0x1aa304, GOG 0x10dda3
@@ -141,8 +141,8 @@ public:
 static_assert(sizeof(FireVolume) == 0x1C0, "FireVolume size");
 static_assert(offsetof(FireVolume, m_pUnk0120) == 0x120, "FireVolume::m_pUnk0120");
 static_assert(offsetof(FireVolume, m_pUnk0128) == 0x128, "FireVolume::m_pUnk0128");
-static_assert(offsetof(FireVolume, m_pUnk0130) == 0x130, "FireVolume::m_pUnk0130");
-static_assert(offsetof(FireVolume, m_pUnk0138) == 0x138, "FireVolume::m_pUnk0138");
+static_assert(offsetof(FireVolume, m_pCost) == 0x130, "FireVolume::m_pCost");
+static_assert(offsetof(FireVolume, m_pIgnoredBy) == 0x138, "FireVolume::m_pIgnoredBy");
 static_assert(offsetof(FireVolume, m_pUnk0140) == 0x140, "FireVolume::m_pUnk0140");
 static_assert(offsetof(FireVolume, m_pUnk0148) == 0x148, "FireVolume::m_pUnk0148");
 static_assert(offsetof(FireVolume, m_pTable0150) == 0x150, "FireVolume::m_pTable0150");
@@ -175,13 +175,13 @@ static_assert(offsetof(FireVolume::Unk0120View, m_Unk0078) == 0x78, "FireVolume:
 static_assert(offsetof(FireVolume::Unk0128View, m_pUnk0000) == 0x0, "FireVolume::Unk0128View::m_pUnk0000");
 static_assert(offsetof(FireVolume::Unk0128View, m_nUnk0008) == 0x8, "FireVolume::Unk0128View::m_nUnk0008");
 static_assert(offsetof(FireVolume::Unk0128View, m_nUnk000C) == 0xC, "FireVolume::Unk0128View::m_nUnk000C");
-static_assert(offsetof(FireVolume::Unk0130View, m_nUnk0000) == 0x0, "FireVolume::Unk0130View::m_nUnk0000");
-static_assert(offsetof(FireVolume::Unk0130View, m_nUnk0001) == 0x1, "FireVolume::Unk0130View::m_nUnk0001");
-static_assert(offsetof(FireVolume::Unk0130View, m_pUnk0008) == 0x8, "FireVolume::Unk0130View::m_pUnk0008");
-static_assert(offsetof(FireVolume::Unk0130View, m_pUnk0010) == 0x10, "FireVolume::Unk0130View::m_pUnk0010");
-static_assert(offsetof(FireVolume::Unk0130View, m_pUnk0018) == 0x18, "FireVolume::Unk0130View::m_pUnk0018");
-static_assert(offsetof(FireVolume::Unk0138View, m_nUnk0001) == 0x1, "FireVolume::Unk0138View::m_nUnk0001");
-static_assert(offsetof(FireVolume::Unk0138View, m_pUnk0018) == 0x18, "FireVolume::Unk0138View::m_pUnk0018");
+static_assert(offsetof(FireVolume::CostView, m_nUnk0000) == 0x0, "FireVolume::CostView::m_nUnk0000");
+static_assert(offsetof(FireVolume::CostView, m_nUnk0001) == 0x1, "FireVolume::CostView::m_nUnk0001");
+static_assert(offsetof(FireVolume::CostView, m_pUnk0008) == 0x8, "FireVolume::CostView::m_pUnk0008");
+static_assert(offsetof(FireVolume::CostView, m_pUnk0010) == 0x10, "FireVolume::CostView::m_pUnk0010");
+static_assert(offsetof(FireVolume::CostView, m_pUnk0018) == 0x18, "FireVolume::CostView::m_pUnk0018");
+static_assert(offsetof(FireVolume::IgnoredByView, m_nUnk0001) == 0x1, "FireVolume::IgnoredByView::m_nUnk0001");
+static_assert(offsetof(FireVolume::IgnoredByView, m_pUnk0018) == 0x18, "FireVolume::IgnoredByView::m_pUnk0018");
 static_assert(offsetof(FireVolume::Unk0140View, m_pUnk96090) == 0x96090, "FireVolume::Unk0140View::m_pUnk96090");
 static_assert(offsetof(FireVolume::Unk0148View, m_Unk0000) == 0x0, "FireVolume::Unk0148View::m_Unk0000");
 static_assert(offsetof(FireVolume::Unk0148View, m_Unk0008) == 0x8, "FireVolume::Unk0148View::m_Unk0008");

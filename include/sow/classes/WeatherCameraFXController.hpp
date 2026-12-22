@@ -42,7 +42,7 @@ public:
         void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x15ae3e, GOG 0x5f746e
         uint8 _pad_00C0[0x8];
         uint64 m_Unk00C8;                        // +0xC8  kind not proven: compared, Steam 0x15ae22, GOG 0x5f7452
-        uint64 m_Unk00D0;                        // +0xD0  kind not proven: compared, Steam 0x698a34, GOG 0x698da8
+        void* m_pFXSequence;                     // +0xD0  the setting Weather.CameraFXData.FXSequence fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
         uint8 _pad_00D8[0x24];
         uint8 m_Unk00FC;                         // +0xFC  kind not proven: compared, Steam 0x1c2c5e6, GOG 0x1c47616
         uint8 _pad_00FD[0x1];
@@ -101,7 +101,7 @@ static_assert(offsetof(WeatherCameraFXController::Unk0120View, m_pUnk0058) == 0x
 static_assert(offsetof(WeatherCameraFXController::Unk0120View, m_pUnk00B0) == 0xB0, "WeatherCameraFXController::Unk0120View::m_pUnk00B0");
 static_assert(offsetof(WeatherCameraFXController::Unk0120View, m_pUnk00B8) == 0xB8, "WeatherCameraFXController::Unk0120View::m_pUnk00B8");
 static_assert(offsetof(WeatherCameraFXController::Unk0120View, m_Unk00C8) == 0xC8, "WeatherCameraFXController::Unk0120View::m_Unk00C8");
-static_assert(offsetof(WeatherCameraFXController::Unk0120View, m_Unk00D0) == 0xD0, "WeatherCameraFXController::Unk0120View::m_Unk00D0");
+static_assert(offsetof(WeatherCameraFXController::Unk0120View, m_pFXSequence) == 0xD0, "WeatherCameraFXController::Unk0120View::m_pFXSequence");
 static_assert(offsetof(WeatherCameraFXController::Unk0120View, m_Unk00FC) == 0xFC, "WeatherCameraFXController::Unk0120View::m_Unk00FC");
 static_assert(offsetof(WeatherCameraFXController::Unk0120View, m_nUnk00FE) == 0xFE, "WeatherCameraFXController::Unk0120View::m_nUnk00FE");
 static_assert(offsetof(WeatherCameraFXController::Unk0128View, m_pUnk0000) == 0x0, "WeatherCameraFXController::Unk0128View::m_pUnk0000");

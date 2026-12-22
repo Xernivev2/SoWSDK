@@ -14,8 +14,8 @@ namespace sow {
 //   InventoryModelProjectile::m_pUnk01F0, Prop::m_pUnk0240, SpiderObject::m_pUnk0608, WorldPerspectivePuzzle::m_pUnk0228
 struct AnimatedCameraAnchorUnk01F0View : ObjectView {
     // +0x0: 8 bytes moved at once, one field or several: read, Steam 0x3174c6, GOG 0x279314
-    // +0x8: 8 bytes moved at once, one field or several: read, Steam 0x3174c2, GOG 0x2ba996
-    uint8 _pad_0000[0x10];
+    uint8 _pad_0000[0x8];
+    void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x58aa8f, GOG 0x27930b
     void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x302145, GOG 0x203295
     uint8 _pad_0018[0x8];
     void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x3172d8, GOG 0x279379
@@ -36,6 +36,7 @@ struct AnimatedCameraAnchorUnk01F0View : ObjectView {
     uint32 m_nUnk0060;                       // +0x60  used as an unsigned number, Steam 0x151c19, GOG 0x2bb889
     uint8 m_Unk0064;                         // +0x64  kind not proven: compared with zero, Steam 0x109a2c9, GOG 0x2baf68
 };
+static_assert(offsetof(AnimatedCameraAnchorUnk01F0View, m_pUnk0008) == 0x8, "AnimatedCameraAnchorUnk01F0View::m_pUnk0008");
 static_assert(offsetof(AnimatedCameraAnchorUnk01F0View, m_pUnk0010) == 0x10, "AnimatedCameraAnchorUnk01F0View::m_pUnk0010");
 static_assert(offsetof(AnimatedCameraAnchorUnk01F0View, m_pUnk0020) == 0x20, "AnimatedCameraAnchorUnk01F0View::m_pUnk0020");
 static_assert(offsetof(AnimatedCameraAnchorUnk01F0View, m_Unk0028) == 0x28, "AnimatedCameraAnchorUnk01F0View::m_Unk0028");

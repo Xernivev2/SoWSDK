@@ -10,7 +10,7 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/CClientCinematicEffectSeqUnk0210View.hpp"
+#include "sow/views/ResurrectionTowerPlayerFXSequenceView.hpp"
 #include "sow/views/WorldUIInteractableUnk0160View.hpp"
 
 namespace sow {
@@ -87,7 +87,7 @@ public:
     void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
     void* m_pUnk0258;                            // +0x258  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk0260;                            // +0x260  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    CClientCinematicEffectSeqUnk0210View* m_pUnk0268; // +0x268  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    ResurrectionTowerPlayerFXSequenceView* m_pUnk0268; // +0x268  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0270;                            // +0x270  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0278;                            // +0x278  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0280;                            // +0x280  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a

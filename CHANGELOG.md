@@ -278,6 +278,15 @@ virtual function is a breaking change.
   (`sow::EActions::Jump`). Both builds agree on every type, setting, enum and value. 82 new mutants: 1,700 in all.
 - Item 0.1: `tools/mutation_check.py --part K/N` runs one of N parts of the mutants, and the CI shares them out between
   four jobs: one job alone ran into its 30-minute limit. 4 new mutants: 1,704 in all.
+- Item 3.15, step 2: fields named by the game's database (`sdkgen/getters.py`, `setnames.py`). The generator finds the
+  functions that return one setting of a record by running them (10,605 on each build, listed beside each setting in
+  `schemas.json`) and follows what they return to where it is stored. A field that one setting fills on both builds,
+  and nothing else but constants, takes the setting's name and type: 118 members (`CombatProjectile::m_fMaxTurnSpeed`,
+  `m_pRangedWeaponData`, `CCharacter::m_ePlaybackMethod` with the type of its enum) and 124 fields of views; 207 more say
+  which setting fills them. A text is a `const char*`. 99 places the code only writes are proven pointers, for what is
+  stored there is a setting's address. BREAKING: a field so named no longer has its `Unk` name, nor the view it leads to
+  (`CombatProjectile::Unk0318View` is `RangedWeaponDataView`, `AnimatedCameraAnchorUnk0188View` is
+  `WorldPerspectivePuzzleModelConfigView`). 85 new mutants: 1,789 in all.
 
 ## 0.2.0 (2026-12-18)
 

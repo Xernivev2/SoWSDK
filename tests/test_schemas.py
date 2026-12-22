@@ -13,7 +13,7 @@ import pytest
 from sdkgen import emit_enums
 from sdkgen.catalog import compare as compare_builds, compare_md
 from sdkgen.pe import PEImage, Section
-from sdkgen.schemas import (ANY, GROUP_BEGIN, GROUP_END, SETTING_SIZE, TYPE_SIZE, Classes, Reader, SchemaError,
+from sdkgen.schemas import (ANY, GETTERS, GROUP_BEGIN, GROUP_END, OWN, SETTING_SIZE, TYPE_SIZE, Classes, Reader, SchemaError,
                             compare, compare_lines, dump, enums, exe_hash, parts, read, report_lines, types)
 from sdkgen.startup import Memory, Started
 
@@ -280,8 +280,11 @@ def test_the_builds_must_declare_the_same():
     a, b = made(), made()
     for t in b["types"]:
         t.update(at="0x1", settings_at="0x2", function="0x3")         # each build has its own addresses
+    a["types"][0]["settings"][0].update(getters=["0x10", "0x20"], element_getters=["0x30"])
+    b["types"][0]["settings"][0].update(getters=["0x40"])                # and functions: a compiler folds or inlines some
     r = compare(a, b)
-    assert r == {"types": 2, "settings": 2, "enums": 1, "values": 2, "differ": []}
+    assert r == {"types": 2, "settings": 2, "enums": 1, "values": 2, "getters": [3, 1], "differ": []}
+    assert compare_lines(r)[1] == "| Functions that return one setting (each build's own) | 3 and 1 |"
     assert compare_builds(cat("x", a), cat("y", b))["agree"]
     b["types"][0]["settings"][0]["default"] = "None"
     b["enums"][0]["values"][1][1] = 5
@@ -293,7 +296,11 @@ def test_the_builds_must_declare_the_same():
 
 
 def test_the_report_counts_them():
-    lines = "\n".join(report_lines(made()))
+    doc = made()
+    doc["types"][0]["settings"][0].update(getters=["0x10", "0x20"], element_getters=["0x30"])
+    lines = "\n".join(report_lines(doc))
+    assert "| Functions that return one setting (run on a record made up) | 2, and 1 that return one of its values |" in lines
+    assert "| ... settings with one | 1 |" in lines
     assert "| Record types | 2, 1 of them without settings |" in lines and "| Enums | 1, 2 values |" in lines
     assert "not the bounds of a group | 1: enum 1 |" in lines and "table at 0x500 | 9 |" in lines
 
@@ -325,10 +332,10 @@ def _committed(build):
 
 def test_the_committed_builds_declare_one_database():
     a, b = _committed("steam-1.21"), _committed("gog-1.21")
-    assert compare(a, b) == {"types": 3137, "settings": 27701, "enums": 400, "values": 3793, "differ": []}
+    assert compare(a, b) == {"types": 3137, "settings": 27701, "enums": 400, "values": 3793, "getters": [10605, 10605], "differ": []}
     by = {(t["path"], t["name"]): t for t in a["types"]}
     named = {s["name"]: s for s in by["Interface.HUD.Widget", "HUDWidget"]["settings"]}
-    assert named["HUDStateConfig"] == {"name": "HUDStateConfig", "type": "record", "to": "Interface.HUD.StateConfig", "flags": 6}
+    assert {k: v for k, v in named["HUDStateConfig"].items() if k not in OWN} == {"name": "HUDStateConfig", "type": "record", "to": "Interface.HUD.StateConfig", "flags": 6}
     assert named["UseGameView"]["default"] is True
     actions = next(e["values"] for e in a["enums"] if e["name"] == "EActions")
     assert len(actions) == 377 and actions[:2] == [["None", 0], ["Forward", 1]]
@@ -361,12 +368,14 @@ def test_no_prose_is_committed():
 # -- the exes --------------------------------------------------------------------------------
 @pytest.mark.parametrize("build", ["steam-1.21", "gog-1.21"])
 def test_the_database_of_an_exe(build):
-    """The exe's initializers, run, give the committed data."""
+    """The exe's initializers, run, give the committed data, all of it but the getters (test_getters.py)."""
     from conftest import _exe
     from sdkgen import startup
     pe, doc = PEImage(_exe(build)), _committed(build)
     with open(os.path.join(ROOT, "data", build, "arguments.json"), encoding="utf-8") as f:
         function = int(json.load(f)["properties"]["machinery"]["hash"], 16)
     got = json.loads(json.dumps(read(pe, startup.run(pe), function)))
+    for t in doc["types"]:
+        t["settings"] = [{k: v for k, v in s.items() if k not in GETTERS} for s in t["settings"]]
     assert got["types"] == doc["types"] and got["enums"] == doc["enums"]
     assert got["initializers"] == doc["initializers"]

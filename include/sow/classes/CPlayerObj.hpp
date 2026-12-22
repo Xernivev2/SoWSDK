@@ -20,6 +20,7 @@
 #include "sow/views/CPlayerObjUnk3BB8View.hpp"
 #include "sow/views/CPlayerObjUnk3E38View.hpp"
 #include "sow/views/NavMarkerUnk0180View.hpp"
+#include "sow/enums.hpp"
 
 namespace sow {
 
@@ -530,9 +531,9 @@ public:
         uint64 m_Unk0500;                        // +0x500  kind not proven: compared with zero, Steam 0x187ef44, GOG 0x18a62dc
         uint8 _pad_0508[0x40];
         void* m_pUnk0548;                        // +0x548  memory is reached through it, Steam 0x1a0dd3, GOG 0x10d756
-        float m_fUnk0550;                        // +0x550  a float instruction uses it, Steam 0x187f9ac, GOG 0x18a6d44
+        float m_fBaseSpeedMultiplier;            // +0x550  the setting Client.PlayerMovement.BaseSpeedMultiplier fills it, Steam 0x187f9ac, GOG 0x18a6d44; a float instruction uses it, Steam 0x187f9ac, GOG 0x18a6d44
         float m_fUnk0554;                        // +0x554  a float instruction uses it, Steam 0x187f988, GOG 0x18a6d20
-        float m_fUnk0558;                        // +0x558  a float instruction uses it, Steam 0x713d81, GOG 0x587b25
+        float m_fFallMinHeight;                  // +0x558  the setting Client.PlayerMovement.FallMinHeight fills it, Steam 0x187f998, GOG 0x18a6d30; a float instruction uses it, Steam 0x713d81, GOG 0x587b25
         float m_fUnk055C;                        // +0x55C  a float instruction uses it, Steam 0x19bce7d, GOG 0x19e0c0d
         uint8 m_Unk0560;                         // +0x560  kind not proven: set to 1, Steam 0x44bbc7, GOG 0x495f23
         uint8 m_Unk0561;                         // +0x561  only moved: set to 0, Steam 0x187f85a, GOG 0x18a6bf2
@@ -574,12 +575,12 @@ public:
         uint8 _pad_0125[0xA7];
         uint32 m_Unk01CC;                        // +0x1CC  only moved: read, Steam 0x182128, GOG 0x1ee658
         uint8 _pad_01D0[0x88];
-        float m_fUnk0258;                        // +0x258  a float instruction uses it, Steam 0x1778cbe, GOG 0x17a3eee
-        float m_fUnk025C;                        // +0x25C  a float instruction uses it, Steam 0x1778cce, GOG 0x17a3efe
-        float m_fUnk0260;                        // +0x260  a float instruction uses it, Steam 0x1778cde, GOG 0x17a3f0e
-        float m_fUnk0264;                        // +0x264  a float instruction uses it, Steam 0x1778cee, GOG 0x17a3f1e
-        float m_fUnk0268;                        // +0x268  a float instruction uses it, Steam 0x1778cfe, GOG 0x17a3f2e
-        float m_fUnk026C;                        // +0x26C  a float instruction uses it, Steam 0x1778d17, GOG 0x17a3f47
+        float m_fUnk0258;                        // +0x258  a float instruction uses it, Steam 0x1778cbe, GOG 0x17a3eee; the setting CharacterDissolveSettings.Target fills it, Steam 0x1778cbe, GOG 0x17a3eee
+        float m_fUnk025C;                        // +0x25C  a float instruction uses it, Steam 0x1778cce, GOG 0x17a3efe; the setting CharacterDissolveSettings.Smooth fills it, Steam 0x1778cce, GOG 0x17a3efe
+        float m_fUnk0260;                        // +0x260  a float instruction uses it, Steam 0x1778cde, GOG 0x17a3f0e; the setting CharacterDissolveSettings.Target fills it, Steam 0x1778cde, GOG 0x17a3f0e
+        float m_fUnk0264;                        // +0x264  a float instruction uses it, Steam 0x1778cee, GOG 0x17a3f1e; the setting CharacterDissolveSettings.Smooth fills it, Steam 0x1778cee, GOG 0x17a3f1e
+        float m_fUnk0268;                        // +0x268  a float instruction uses it, Steam 0x1778cfe, GOG 0x17a3f2e; the setting CharacterDissolveSettings.Target fills it, Steam 0x1778cfe, GOG 0x17a3f2e
+        float m_fUnk026C;                        // +0x26C  a float instruction uses it, Steam 0x1778d17, GOG 0x17a3f47; the setting CharacterDissolveSettings.Smooth fills it, Steam 0x1778d17, GOG 0x17a3f47
         uint8 _pad_0270[0x8];
         uint32 m_Unk0278;                        // +0x278  only moved: read, Steam 0x52240e, GOG 0x183a82
     };
@@ -681,7 +682,7 @@ public:
         uint8 _pad_0188[0x4];
         uint8 m_Unk018C;                         // +0x18C  kind not proven: compared with zero, Steam 0x318a24, GOG 0x62e444
         uint8 _pad_018D[0x3];
-        uint32 m_Unk0190;                        // +0x190  kind not proven: compared, Steam 0x17c8be3, GOG 0x17f36a7
+        EActions m_eActionId;                    // +0x190  the setting Combat.Input.ActionId fills it, a value of EActions, Steam 0x2c4712, GOG 0x4b1a66; kind not proven: compared, Steam 0x17c8be3, GOG 0x17f36a7
         uint32 m_Unk0194;                        // +0x194  only moved: written, Steam 0x2c46a1, GOG 0x4b19f5
         uint8 _pad_0198[0x1];
         uint8 m_Unk0199;                         // +0x199  kind not proven: set to 1, Steam 0x2c468b, GOG 0x4b19df
@@ -718,9 +719,9 @@ public:
         uint32 m_nUnk0244;                       // +0x244  used as an unsigned number, Steam 0x4197c9, GOG 0x1a5f81
         float m_fUnk0248;                        // +0x248  a float instruction uses it, Steam 0x4197f7, GOG 0x1a5faf
         uint8 m_Unk024C;                         // +0x24C  only moved: written, Steam 0x4195ef, GOG 0x1a5cc2
-        uint8 m_Unk024D;                         // +0x24D  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+        uint8 m_bAlignDuringSyncAction;          // +0x24D  the setting CombatAttackData.AlignDuringSyncAction fills it, Steam 0x4198bb, GOG 0x1a6073; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 m_Unk024E;                         // +0x24E  kind not proven: set to 1, Steam 0x41984c, GOG 0x1a6004
-        uint8 m_Unk024F;                         // +0x24F  only moved: written, Steam 0x419897, GOG 0x1a604f
+        uint8 m_bAlignMatchTargetRotation;       // +0x24F  the setting CombatAttackData.AlignMatchTargetRotation fills it, Steam 0x419897, GOG 0x1a604f; only moved: written, Steam 0x419897, GOG 0x1a604f
         void* m_pUnk0250;                        // +0x250  an address is stored in it, Steam 0x17afcdc, GOG 0x17da928
         void* m_pUnk0258;                        // +0x258  memory is reached through it, Steam 0x45a499, GOG 0x192229
         void* m_pUnk0260;                        // +0x260  memory is reached through it, Steam 0x45a4a4, GOG 0x192234
@@ -737,7 +738,7 @@ public:
         uint8 m_bUnk04A0;                        // +0x4A0  set to 1, Steam 0x2c6347, GOG 0x4b31e3
         uint8 m_bUnk04A1;                        // +0x4A1  set to a test's result, Steam 0x2c54d0, GOG 0x4b2533
         uint8 m_bUnk04A2;                        // +0x4A2  set to 1, Steam 0x2c56f6, GOG 0x4b279a
-        uint8 m_Unk04A3;                         // +0x4A3  only moved: written, Steam 0x2c54f8, GOG 0x4b255b
+        uint8 m_bPlayerValidateBehaviorNodeAnims; // +0x4A3  the setting CombatAttackAnimationData.PlayerValidateBehaviorNodeAnims fills it, Steam 0x2c54f8, GOG 0x4b255b; only moved: written, Steam 0x2c54f8, GOG 0x4b255b
         uint8 _pad_04A4[0x4];
         void* m_pUnk04A8;                        // +0x4A8  memory is reached through it, Steam 0x248179, GOG 0x1043a9
         void* m_pUnk04B0;                        // +0x4B0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -807,7 +808,7 @@ public:
         uint8 _pad_0648[0x4];
         uint8 m_Unk064C;                         // +0x64C  kind not proven: compared with zero, Steam 0x169cfc, GOG 0x2c9f94
         uint8 _pad_064D[0xB];
-        void* m_pUnk0658;                        // +0x658  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pTarget;                         // +0x658  the setting CombatAttackData.Target fills it, a record of type Combat.Target, Steam 0x2c4f29, GOG 0x4b219d; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_Unk0660;                         // +0x660  only moved: set to 0, Steam 0x17b262a, GOG 0x17dd276
         uint8 _pad_0661[0x1];
         uint8 m_nUnk0662;                        // +0x662  masked, Steam 0x42bf38, GOG 0x6394f0
@@ -861,7 +862,7 @@ public:
         uint8 _pad_0B48[0x4];
         uint8 m_Unk0B4C;                         // +0xB4C  kind not proven: compared with zero, Steam 0x6825d0, GOG 0x680bd8
         uint8 _pad_0B4D[0x1F];
-        uint8 m_Unk0B6C;                         // +0xB6C  kind not proven: compared, Steam 0x10c7c84, GOG 0x10e10a2
+        uint8 m_bIsBlock;                        // +0xB6C  the setting CombatAttackData.IsBlock fills it, Steam 0x2ea553, GOG 0x227bfb; kind not proven: compared, Steam 0x10c7c84, GOG 0x10e10a2
         uint8 m_Unk0B6D;                         // +0xB6D  only moved: written, Steam 0x2eacfa, GOG 0x2282ae
         uint8 _pad_0B6E[0x1];
         uint8 m_Unk0B6F;                         // +0xB6F  only moved: set to 0, Steam 0x2eac95, GOG 0x228249
@@ -1002,11 +1003,11 @@ public:
         uint8 _pad_0F2D[0xF];
         float m_fUnk0F3C;                        // +0xF3C  a float instruction uses it, Steam 0x4d8b667, GOG 0x7f0e47
         float m_fUnk0F40;                        // +0xF40  a float instruction uses it, Steam 0x2c4361, GOG 0x4b1851
-        uint32 m_Unk0F44;                        // +0xF44  only moved: written, Steam 0x2c4231, GOG 0x4b1721
+        EInventorySlot m_eSlot;                  // +0xF44  the setting Combat.InventorySlot.Slot fills it, a value of EInventorySlot, Steam 0x2c4231, GOG 0x4b1721; only moved: written, Steam 0x2c4231, GOG 0x4b1721
         uint8 m_bUnk0F48;                        // +0xF48  set to 1, Steam 0x2c4225, GOG 0x4b1715
         uint8 _pad_0F49[0x2];
         uint8 m_Unk0F4B;                         // +0xF4B  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk0F4C;                         // +0xF4C  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+        uint8 m_bUpperBodyOnly;                  // +0xF4C  the setting CombatAttackAnimationData.UpperBodyOnly fills it, Steam 0x2c4265, GOG 0x4b1755; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 m_Unk0F4D;                         // +0xF4D  kind not proven: compared with zero, Steam 0x17b33eb, GOG 0x17de043
         uint8 _pad_0F4E[0x2];
         uint8 m_bUnk0F50;                        // +0xF50  set to 1, Steam 0x2c40f1, GOG 0x4b15e1
@@ -1042,9 +1043,9 @@ public:
         uint32 m_Unk0038;                        // +0x38  only moved: read, Steam 0x6a800e, GOG 0x533686
         uint8 _pad_003C[0x8];
         uint8 m_Unk0044;                         // +0x44  kind not proven: compared with zero, Steam 0x6a6faa, GOG 0x532412
-        uint8 m_Unk0045;                         // +0x45  only moved: written, Steam 0x6a78bf, GOG 0x532e8f
-        uint8 m_Unk0046;                         // +0x46  only moved: written, Steam 0x6a78ca, GOG 0x532e9a
-        uint8 m_Unk0047;                         // +0x47  only moved: written, Steam 0x6a78d2, GOG 0x532ea2
+        uint8 m_bEnableFXForGrunts;              // +0x45  the setting VisionModeFXEntry.EnableFXForGrunts fills it, Steam 0x6a78bf, GOG 0x532e8f; only moved: written, Steam 0x6a78bf, GOG 0x532e8f
+        uint8 m_bEnableFXForKnownFMs;            // +0x46  the setting VisionModeFXEntry.EnableFXForKnownFMs fills it, Steam 0x6a78ca, GOG 0x532e9a; only moved: written, Steam 0x6a78ca, GOG 0x532e9a
+        uint8 m_bEnableFXForUnknownFMs;          // +0x47  the setting VisionModeFXEntry.EnableFXForUnknownFMs fills it, Steam 0x6a78d2, GOG 0x532ea2; only moved: written, Steam 0x6a78d2, GOG 0x532ea2
         float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x6a7052, GOG 0x532bce
         float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x6a703e, GOG 0x532bba
         uint32 m_nUnk0050;                       // +0x50  used as an integer, Steam 0x6f0a82, GOG 0x6f5722
@@ -1149,24 +1150,23 @@ public:
         uint32 m_Unk0128;                        // +0x128  only moved: written, Steam 0x5eb3ed, GOG 0x5c4725
         uint32 m_Unk012C;                        // +0x12C  only moved: written, Steam 0x5eb3f4, GOG 0x5c472c
         uint8 _pad_0130[0x48];
-        uint64 m_Unk0178;                        // +0x178  kind not proven: compared with zero, Steam 0x43ee47, GOG 0x18831f
-        // +0x180: 8 bytes moved at once, one field or several: read, Steam 0x43d907, GOG 0x16efd7
-        // +0x188: 8 bytes moved at once, one field or several: read, Steam 0x43d912, GOG 0x16efe2
-        uint8 _pad_0180[0x10];
-        uint64 m_Unk0190;                        // +0x190  kind not proven: compared with zero, Steam 0x43ee47, GOG 0x18831f
+        void* m_pPlayerActorID;                  // +0x178  the setting Presentation.Settings.PlayerActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f06, GOG 0x17ceb56; an address is stored in it, Steam 0x17a3f06, GOG 0x17ceb56
+        void* m_pTargetActorID;                  // +0x180  the setting Presentation.Settings.TargetActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f19, GOG 0x17ceb69; an address is stored in it, Steam 0x17a3f19, GOG 0x17ceb69
+        void* m_pSourceActorID;                  // +0x188  the setting Presentation.Settings.SourceActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f2c, GOG 0x17ceb7c; an address is stored in it, Steam 0x17a3f2c, GOG 0x17ceb7c
+        void* m_pPlayerMountActorID;             // +0x190  the setting Presentation.Settings.PlayerMountActorID fills it, a record of type Presentation.ActorID, Steam 0x17a3f43, GOG 0x17ceb93; an address is stored in it, Steam 0x17a3f43, GOG 0x17ceb93
         void* m_pUnk0198;                        // +0x198  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk01A0;                        // +0x1A0  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
         uint32 m_nUnk01A8;                       // +0x1A8  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
         uint8 m_bUnk01AC;                        // +0x1AC  set to 1, Steam 0x59d732, GOG 0x57c11e
         uint8 _pad_01AD[0x3];
-        uint64 m_Unk01B0;                        // +0x1B0  kind not proven: compared with zero, Steam 0x433a81, GOG 0x52f909
-        uint64 m_Unk01B8;                        // +0x1B8  kind not proven: compared with zero, Steam 0x734d6c, GOG 0x784c40
+        void* m_pRecitalRelay;                   // +0x1B0  the setting Presentation.Settings.RecitalRelay fills it, a record of type Presentation.Relay, Steam 0x17a4057, GOG 0x17ceca7; an address is stored in it, Steam 0x17a4057, GOG 0x17ceca7
+        void* m_pRelayStubEvent;                 // +0x1B8  the setting Presentation.Settings.RelayStubEvent fills it, a record of type Presentation.Event, Steam 0x17a406a, GOG 0x17cecba; an address is stored in it, Steam 0x17a406a, GOG 0x17cecba
         uint16 m_Unk01C0;                        // +0x1C0  only moved: written, Steam 0x1167d5a, GOG 0x119eaf2
         uint8 _pad_01C2[0x6];
         uint64 m_Unk01C8;                        // +0x1C8  kind not proven: compared with zero, Steam 0x18277e0, GOG 0x184ff60
-        // +0x1D0: 8 bytes moved at once, one field or several: written, Steam 0x182780c, GOG 0x184ff8c
+        void* m_pTargetSettings;                 // +0x1D0  the setting Presentation.Settings.TargetSettings fills it, a record of type Presentation.TargetSettings, Steam 0x182780c, GOG 0x184ff8c; an address is stored in it, Steam 0x182780c, GOG 0x184ff8c
         // +0x208: 8 bytes moved at once, one field or several: written, Steam 0x18277ef, GOG 0x184ff6f
-        uint8 _pad_01D0[0x40];
+        uint8 _pad_01D8[0x38];
         float m_fUnk0210;                        // +0x210  a float instruction uses it, Steam 0x18277e8, GOG 0x184ff68
         // +0x280: 8 bytes moved at once, one field or several: written, Steam 0x1827fb5, GOG 0x1850721
         // +0x288: 8 bytes moved at once, one field or several: written, Steam 0x1827fba, GOG 0x1850726
@@ -1193,31 +1193,29 @@ public:
         void* m_pUnk03A0;                        // +0x3A0  memory is reached through it, Steam 0x182aaa2, GOG 0x185320e
         uint8 _pad_03A8[0x8];
         void* m_pUnk03B0;                        // +0x3B0  memory is reached through it, Steam 0x3f12f0, GOG 0x2c5638
-        void* m_pUnk03B8;                        // +0x3B8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pIdentifySettings;               // +0x3B8  the setting Presentation.Settings.IdentifySettings fills it, a record of type Presentation.IdentifySettings, Steam 0x182a8d0, GOG 0x185303c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         void* m_pUnk03C0;                        // +0x3C0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk03C8;                        // +0x3C8  memory is reached through it, Steam 0x18288b5, GOG 0x1851021
         uint32 m_nUnk03D0;                       // +0x3D0  used as an unsigned number, Steam 0x18288a4, GOG 0x1851010
         uint8 m_bUnk03D4;                        // +0x3D4  set to 1, Steam 0x1828944, GOG 0x18510b0
         uint8 _pad_03D5[0x1F];
-        uint32 m_nUnk03F4;                       // +0x3F4  used as an unsigned number, Steam 0x182aa95, GOG 0x1853201
+        uint32 m_nMaxIdentifyTargets;            // +0x3F4  the setting Presentation.IdentifySettings.MaxIdentifyTargets fills it, Steam 0x182aa26, GOG 0x1853192; used as an unsigned number, Steam 0x182aa95, GOG 0x1853201
         uint32 m_Unk03F8;                        // +0x3F8  only moved: written, Steam 0x182aa02, GOG 0x185316e
         uint32 m_Unk03FC;                        // +0x3FC  only moved: written, Steam 0x182aa08, GOG 0x1853174
         uint8 _pad_0400[0x18];
-        uint32 m_Unk0418;                        // +0x418  kind not proven: compared with zero, Steam 0x182a8e8, GOG 0x1853054
-        uint32 m_Unk041C;                        // +0x41C  only moved: written, Steam 0x182a8ec, GOG 0x1853058
-        // +0x428: 8 bytes moved at once, one field or several: written, Steam 0x182a9a9, GOG 0x1853115
-        uint8 _pad_0420[0x10];
-        uint64 m_Unk0430;                        // +0x430  kind not proven: compared with zero, Steam 0x182a933, GOG 0x185309f
-        // +0x438: 8 bytes moved at once, one field or several: written, Steam 0x182a93b, GOG 0x18530a7
-        uint8 _pad_0438[0x8];
-        uint64 m_Unk0440;                        // +0x440  kind not proven: compared with zero, Steam 0x182a96a, GOG 0x18530d6
-        // +0x448: 8 bytes moved at once, one field or several: read, Steam 0x182aa49, GOG 0x18531b5
-        // +0x450: 8 bytes moved at once, one field or several: written, Steam 0x182aa18, GOG 0x1853184
-        uint8 _pad_0448[0x10];
-        uint64 m_Unk0458;                        // +0x458  kind not proven: compared with zero, Steam 0x182a9a1, GOG 0x185310d
-        uint64 m_Unk0460;                        // +0x460  kind not proven: compared with zero, Steam 0x182a9d8, GOG 0x1853144
-        // +0x468: 8 bytes moved at once, one field or several: written, Steam 0x182a9e0, GOG 0x185314c
-        uint8 _pad_0468[0x30];
+        EActions m_eStartActionId;               // +0x418  the setting Presentation.IdentifySettings.StartActionId fills it, a value of EActions, Steam 0x182a8e0, GOG 0x185304c; kind not proven: compared with zero, Steam 0x182a8e8, GOG 0x1853054
+        EActions m_eCycleActionId;               // +0x41C  the setting Presentation.IdentifySettings.CycleActionId fills it, a value of EActions, Steam 0x182a8ec, GOG 0x1853058; only moved: written, Steam 0x182a8ec, GOG 0x1853058
+        uint8 _pad_0420[0x8];
+        void* m_pInputPrompt;                    // +0x428  the setting Presentation.IdentifySettings.InputPrompt fills it, a record of type Combat.Prompt, Steam 0x182a9a9, GOG 0x1853115; an address is stored in it, Steam 0x182a9a9, GOG 0x1853115
+        void* m_pUnk0430;                        // +0x430  an address is stored in it, Steam 0x182a90a, GOG 0x1853076
+        void* m_pTargetPredicate;                // +0x438  the setting Presentation.IdentifySettings.TargetPredicate fills it, a record of type Presentation.ObjectPredicate, Steam 0x182a93b, GOG 0x18530a7; an address is stored in it, Steam 0x182a93b, GOG 0x18530a7
+        void* m_pPrimaryMarker;                  // +0x440  the setting Presentation.IdentifySettings.PrimaryMarker fills it, a record of type Interface.NavMarkerType, Steam 0x182a95e, GOG 0x18530ca; an address is stored in it, Steam 0x182a95e, GOG 0x18530ca
+        void* m_pSecondaryMarker;                // +0x448  the setting Presentation.IdentifySettings.SecondaryMarker fills it, a record of type Interface.NavMarkerType, Steam 0x182a972, GOG 0x18530de; an address is stored in it, Steam 0x182a972, GOG 0x18530de
+        void* m_pOnMarkedTarget;                 // +0x450  the setting Presentation.IdentifySettings.OnMarkedTarget fills it, a record, Steam 0x182aa18, GOG 0x1853184; an address is stored in it, Steam 0x182aa18, GOG 0x1853184
+        void* m_pCommandSet;                     // +0x458  the setting Presentation.IdentifySettings.CommandSet fills it, a record of type Profile.CommandSet, Steam 0x182a995, GOG 0x1853101; an address is stored in it, Steam 0x182a995, GOG 0x1853101
+        void* m_pFirstEvent;                     // +0x460  the setting Presentation.IdentifySettings.FirstEvent fills it, a record of type Presentation.Event, Steam 0x182a9cc, GOG 0x1853138; an address is stored in it, Steam 0x182a9cc, GOG 0x1853138
+        void* m_pCycleEvent;                     // +0x468  the setting Presentation.IdentifySettings.CycleEvent fills it, a record of type Presentation.Event, Steam 0x182a9e0, GOG 0x185314c; an address is stored in it, Steam 0x182a9e0, GOG 0x185314c
+        uint8 _pad_0470[0x28];
         void* m_pUnk0498;                        // +0x498  memory is reached through it, Steam 0x43d9fa, GOG 0x186eba
         void* m_pUnk04A0;                        // +0x4A0  memory is reached through it, Steam 0x18d76c, GOG 0x186e04
         uint32 m_nUnk04A8;                       // +0x4A8  used as an unsigned number, Steam 0x730922, GOG 0x72f222
@@ -1290,9 +1288,10 @@ public:
         uint8 _pad_0040[0x8];
         void* m_pUnk0048;                        // +0x48  an address is stored in it, Steam 0x17b8e74, GOG 0x17e3acc
         void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
-        // +0x60: 8 bytes moved at once, one field or several: written, Steam 0x17bb729, GOG 0x17e6381
-        uint8 _pad_0058[0x18];
-        void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+        uint8 _pad_0058[0x8];
+        void* m_pApertures;                      // +0x60  the setting PhotoMode.Settings.Apertures fills it, a record of type PhotoMode.ApertureSet, Steam 0x17bb729, GOG 0x17e6381; an address is stored in it, Steam 0x17bb729, GOG 0x17e6381
+        uint8 _pad_0068[0x8];
+        void* m_pSlowMo;                         // +0x70  the setting PhotoMode.Settings.SlowMo fills it, a record of type SlowMo, Steam 0x17bb5d0, GOG 0x17e6228; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
         uint8 _pad_0078[0x8];
         int32 m_nUnk0080;                        // +0x80  used as a signed number, Steam 0x4e80d8, GOG 0x2be204
         uint32 m_nUnk0084;                       // +0x84  used as an unsigned number, Steam 0xcbaa86, GOG 0xc8fd56
@@ -1362,7 +1361,7 @@ public:
         uint8 _pad_04E1[0x7];
         uint8 m_Unk04E8;                         // +0x4E8  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
         uint8 _pad_04E9[0x7];
-        void* m_pUnk04F0;                        // +0x4F0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        void* m_pAnchorNavMarker;                // +0x4F0  the setting PhotoMode.Settings.AnchorNavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         void* m_pUnk04F8;                        // +0x4F8  an address is stored in it, Steam 0x60d043, GOG 0x28305f
         void* m_pUnk0500;                        // +0x500  memory is reached through it, Steam 0x10818d, GOG 0x28306a
         void* m_pUnk0508;                        // +0x508  memory is reached through it, Steam 0x108198, GOG 0x283075
@@ -1385,7 +1384,7 @@ public:
         void* m_pUnk0580;                        // +0x580  memory is reached through it, Steam 0x60cf0b, GOG 0x282f27
         void* m_pUnk0588;                        // +0x588  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
         void* m_pUnk0590;                        // +0x590  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pUnk0598;                        // +0x598  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pDefaultMapTarget;               // +0x598  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_05A0[0x8];
         float m_fUnk05A8;                        // +0x5A8  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk05AC;                        // +0x5AC  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -1430,48 +1429,48 @@ public:
         uint8 _pad_08F0[0x8];
         uint32 m_nUnk08F8;                       // +0x8F8  used as an integer, Steam 0x17bbfeb, GOG 0x17e6c43
         uint32 m_Unk08FC;                        // +0x8FC  kind not proven: compared, Steam 0x17bbff8, GOG 0x17e6c50
-        // +0x940: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_0900[0x48];
+        uint8 _pad_0900[0x40];
+        void* m_pCameraDistance;                 // +0x940  the setting PhotoMode.Settings.CameraDistance fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b; an address is stored in it, Steam 0x184975b, GOG 0x187197b
         float m_fUnk0948;                        // +0x948  a float instruction uses it, Steam 0x17b9da9, GOG 0x17e4a01
         float m_fUnk094C;                        // +0x94C  a float instruction uses it, Steam 0x17b9da1, GOG 0x17e49f9
         uint8 _pad_0950[0x4];
-        float m_fUnk0954;                        // +0x954  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk0954;                        // +0x954  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk0958;                        // +0x958  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk095C;                        // +0x95C  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk0960;                        // +0x960  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_0964[0x4];
         float m_fUnk0968;                        // +0x968  a float instruction uses it, Steam 0x17b9d91, GOG 0x17e49e9
         float m_fUnk096C;                        // +0x96C  a float instruction uses it, Steam 0x17b9d99, GOG 0x17e49f1
-        uint8 m_Unk0970;                         // +0x970  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk0971;                         // +0x971  only moved: written, Steam 0x18497f1, GOG 0x1871a11
-        // +0x978: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_0972[0xE];
+        uint8 m_Unk0970;                         // +0x970  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk0971;                         // +0x971  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
+        uint8 _pad_0972[0x6];
+        void* m_pCameraStrafe;                   // +0x978  the setting PhotoMode.Settings.CameraStrafe fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b; an address is stored in it, Steam 0x184975b, GOG 0x187197b
         float m_fUnk0980;                        // +0x980  a float instruction uses it, Steam 0x17b9d31, GOG 0x17e4989
         float m_fUnk0984;                        // +0x984  a float instruction uses it, Steam 0x17b9d29, GOG 0x17e4981
         uint8 _pad_0988[0x4];
-        float m_fUnk098C;                        // +0x98C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk098C;                        // +0x98C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk0990;                        // +0x990  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk0994;                        // +0x994  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk0998;                        // +0x998  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_099C[0x4];
         float m_fUnk09A0;                        // +0x9A0  a float instruction uses it, Steam 0x17b9d19, GOG 0x17e4971
         float m_fUnk09A4;                        // +0x9A4  a float instruction uses it, Steam 0x17b9d21, GOG 0x17e4979
-        uint8 m_Unk09A8;                         // +0x9A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk09A9;                         // +0x9A9  only moved: written, Steam 0x18497f1, GOG 0x1871a11
-        // +0x9B0: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_09AA[0xE];
+        uint8 m_Unk09A8;                         // +0x9A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk09A9;                         // +0x9A9  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
+        uint8 _pad_09AA[0x6];
+        void* m_pCameraPedestal;                 // +0x9B0  the setting PhotoMode.Settings.CameraPedestal fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b; an address is stored in it, Steam 0x184975b, GOG 0x187197b
         float m_fUnk09B8;                        // +0x9B8  a float instruction uses it, Steam 0x17b9d66, GOG 0x17e49be
         float m_fUnk09BC;                        // +0x9BC  a float instruction uses it, Steam 0x17b9d5e, GOG 0x17e49b6
         uint8 _pad_09C0[0x4];
-        float m_fUnk09C4;                        // +0x9C4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk09C4;                        // +0x9C4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk09C8;                        // +0x9C8  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk09CC;                        // +0x9CC  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk09D0;                        // +0x9D0  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_09D4[0x4];
         float m_fUnk09D8;                        // +0x9D8  a float instruction uses it, Steam 0x17b9d44, GOG 0x17e499c
         float m_fUnk09DC;                        // +0x9DC  a float instruction uses it, Steam 0x17b9d4c, GOG 0x17e49a4
-        uint8 m_Unk09E0;                         // +0x9E0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk09E1;                         // +0x9E1  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk09E0;                         // +0x9E0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk09E1;                         // +0x9E1  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0xA58: 8 bytes moved at once, one field or several: written, Steam 0x17bb679, GOG 0x17e62d1
         // +0xA60: 8 bytes moved at once, one field or several: written, Steam 0x17bb672, GOG 0x17e62ca
         uint8 _pad_09E2[0x96];
@@ -1492,8 +1491,8 @@ public:
         uint64 m_Unk0AF0;                        // +0xAF0  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_0AF8[0x8];
         uint8 m_Unk0B00;                         // +0xB00  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk0B01;                         // +0xB01  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk0B02;                         // +0xB02  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk0B01;                         // +0xB01  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk0B02;                         // +0xB02  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk0B03;                         // +0xB03  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_0B04[0x4];
         void* m_pUnk0B08;                        // +0xB08  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -1501,7 +1500,7 @@ public:
         uint8 _pad_0B18[0x4];
         uint32 m_Unk0B1C;                        // +0xB1C  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk0B20;                        // +0xB20  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk0B28;                        // +0xB28  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pBrightness;                     // +0xB28  the setting PhotoModeVisualOptions.Brightness fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0xB30: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_0B30[0xC];
         uint8 m_Unk0B3C;                         // +0xB3C  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1568,8 +1567,8 @@ public:
         uint64 m_Unk0E88;                        // +0xE88  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_0E90[0x8];
         uint8 m_Unk0E98;                         // +0xE98  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk0E99;                         // +0xE99  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk0E9A;                         // +0xE9A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk0E99;                         // +0xE99  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk0E9A;                         // +0xE9A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk0E9B;                         // +0xE9B  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_0E9C[0x4];
         void* m_pUnk0EA0;                        // +0xEA0  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -1577,7 +1576,7 @@ public:
         uint8 _pad_0EB0[0x4];
         uint32 m_Unk0EB4;                        // +0xEB4  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk0EB8;                        // +0xEB8  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk0EC0;                        // +0xEC0  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pContrast;                       // +0xEC0  the setting PhotoModeVisualOptions.Contrast fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0xEC8: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_0EC8[0xC];
         uint8 m_Unk0ED4;                         // +0xED4  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1644,8 +1643,8 @@ public:
         uint64 m_Unk1220;                        // +0x1220  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_1228[0x8];
         uint8 m_Unk1230;                         // +0x1230  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk1231;                         // +0x1231  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk1232;                         // +0x1232  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk1231;                         // +0x1231  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk1232;                         // +0x1232  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk1233;                         // +0x1233  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_1234[0x4];
         void* m_pUnk1238;                        // +0x1238  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -1653,7 +1652,7 @@ public:
         uint8 _pad_1248[0x4];
         uint32 m_Unk124C;                        // +0x124C  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk1250;                        // +0x1250  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk1258;                        // +0x1258  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pSharpness;                      // +0x1258  the setting PhotoModeVisualOptions.Sharpness fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x1260: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_1260[0xC];
         uint8 m_Unk126C;                         // +0x126C  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1720,8 +1719,8 @@ public:
         uint64 m_Unk15B8;                        // +0x15B8  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_15C0[0x8];
         uint8 m_Unk15C8;                         // +0x15C8  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk15C9;                         // +0x15C9  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk15CA;                         // +0x15CA  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk15C9;                         // +0x15C9  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk15CA;                         // +0x15CA  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk15CB;                         // +0x15CB  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_15CC[0x4];
         void* m_pUnk15D0;                        // +0x15D0  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -1729,7 +1728,7 @@ public:
         uint8 _pad_15E0[0x4];
         uint32 m_Unk15E4;                        // +0x15E4  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk15E8;                        // +0x15E8  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk15F0;                        // +0x15F0  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pSaturation;                     // +0x15F0  the setting PhotoModeVisualOptions.Saturation fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x15F8: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_15F8[0xC];
         uint8 m_Unk1604;                         // +0x1604  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1796,8 +1795,8 @@ public:
         uint64 m_Unk1950;                        // +0x1950  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_1958[0x8];
         uint8 m_Unk1960;                         // +0x1960  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk1961;                         // +0x1961  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk1962;                         // +0x1962  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk1961;                         // +0x1961  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk1962;                         // +0x1962  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk1963;                         // +0x1963  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_1964[0x4];
         void* m_pUnk1968;                        // +0x1968  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -1805,7 +1804,7 @@ public:
         uint8 _pad_1978[0x4];
         uint32 m_Unk197C;                        // +0x197C  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk1980;                        // +0x1980  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk1988;                        // +0x1988  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pFilters;                        // +0x1988  the setting PhotoMode.Settings.Filters fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x1990: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_1990[0xC];
         uint8 m_Unk199C;                         // +0x199C  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1872,8 +1871,8 @@ public:
         uint64 m_Unk1CE8;                        // +0x1CE8  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_1CF0[0x8];
         uint8 m_Unk1CF8;                         // +0x1CF8  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk1CF9;                         // +0x1CF9  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk1CFA;                         // +0x1CFA  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk1CF9;                         // +0x1CF9  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk1CFA;                         // +0x1CFA  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk1CFB;                         // +0x1CFB  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_1CFC[0x4];
         void* m_pUnk1D00;                        // +0x1D00  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -1881,7 +1880,7 @@ public:
         uint8 _pad_1D10[0x4];
         uint32 m_Unk1D14;                        // +0x1D14  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk1D18;                        // +0x1D18  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk1D20;                        // +0x1D20  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pStyles;                         // +0x1D20  the setting PhotoMode.Settings.Styles fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x1D28: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_1D28[0xC];
         uint8 m_Unk1D34;                         // +0x1D34  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -1948,8 +1947,8 @@ public:
         uint64 m_Unk2080;                        // +0x2080  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_2088[0x8];
         uint8 m_Unk2090;                         // +0x2090  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk2091;                         // +0x2091  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk2092;                         // +0x2092  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk2091;                         // +0x2091  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk2092;                         // +0x2092  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk2093;                         // +0x2093  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_2094[0x4];
         void* m_pUnk2098;                        // +0x2098  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -1957,7 +1956,7 @@ public:
         uint8 _pad_20A8[0x4];
         uint32 m_Unk20AC;                        // +0x20AC  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk20B0;                        // +0x20B0  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk20B8;                        // +0x20B8  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pVignette;                       // +0x20B8  the setting PhotoMode.Settings.Vignette fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x20C0: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_20C0[0xC];
         uint8 m_Unk20CC;                         // +0x20CC  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -2024,8 +2023,8 @@ public:
         uint64 m_Unk2418;                        // +0x2418  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_2420[0x8];
         uint8 m_Unk2428;                         // +0x2428  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk2429;                         // +0x2429  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk242A;                         // +0x242A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk2429;                         // +0x2429  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk242A;                         // +0x242A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk242B;                         // +0x242B  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_242C[0x4];
         void* m_pUnk2430;                        // +0x2430  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -2033,7 +2032,7 @@ public:
         uint8 _pad_2440[0x4];
         uint32 m_Unk2444;                        // +0x2444  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk2448;                        // +0x2448  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk2450;                        // +0x2450  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pTextures;                       // +0x2450  the setting PhotoMode.Settings.Textures fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x2458: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_2458[0xC];
         uint8 m_Unk2464;                         // +0x2464  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -2100,8 +2099,8 @@ public:
         uint64 m_Unk27B0;                        // +0x27B0  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_27B8[0x8];
         uint8 m_Unk27C0;                         // +0x27C0  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk27C1;                         // +0x27C1  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk27C2;                         // +0x27C2  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk27C1;                         // +0x27C1  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk27C2;                         // +0x27C2  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk27C3;                         // +0x27C3  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_27C4[0x4];
         void* m_pUnk27C8;                        // +0x27C8  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -2109,7 +2108,7 @@ public:
         uint8 _pad_27D8[0x4];
         uint32 m_Unk27DC;                        // +0x27DC  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk27E0;                        // +0x27E0  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk27E8;                        // +0x27E8  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pFrames;                         // +0x27E8  the setting PhotoMode.Settings.Frames fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x27F0: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_27F0[0xC];
         uint8 m_Unk27FC;                         // +0x27FC  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -2176,8 +2175,8 @@ public:
         uint64 m_Unk2B48;                        // +0x2B48  kind not proven: compared with zero, Steam 0xd2f9cf, GOG 0xd0ef1f
         uint8 _pad_2B50[0x8];
         uint8 m_Unk2B58;                         // +0x2B58  only moved: set to 0, Steam 0xd2f9b9, GOG 0xd0ef09
-        uint8 m_Unk2B59;                         // +0x2B59  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
-        uint8 m_Unk2B5A;                         // +0x2B5A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
+        uint8 m_Unk2B59;                         // +0x2B59  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d; the setting PhotoMode.MaterialSet.IsSelectable fills it, Steam 0xd3e484, GOG 0xd1d9e4
+        uint8 m_Unk2B5A;                         // +0x2B5A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19; the setting PhotoMode.MaterialSet.IsBindable fills it, Steam 0xd3e470, GOG 0xd1d9d0
         uint8 m_Unk2B5B;                         // +0x2B5B  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
         uint8 _pad_2B5C[0x4];
         void* m_pUnk2B60;                        // +0x2B60  an address is stored in it, Steam 0xd2ee34, GOG 0xd0e384
@@ -2185,7 +2184,7 @@ public:
         uint8 _pad_2B70[0x4];
         uint32 m_Unk2B74;                        // +0x2B74  only moved: written, Steam 0xd3e2f2, GOG 0xd1d852
         void* m_pUnk2B78;                        // +0x2B78  memory is reached through it, Steam 0xd30249, GOG 0xd0f799
-        void* m_pUnk2B80;                        // +0x2B80  memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
+        void* m_pBackdrops;                      // +0x2B80  the setting PhotoMode.Settings.Backdrops fills it, a record of type PhotoMode.MaterialSet, Steam 0xd3e209, GOG 0xd1d769; memory is reached through it, Steam 0xd3514b, GOG 0xd146ab
         // +0x2B88: 8 bytes moved at once, one field or several: written, Steam 0xd3e45d, GOG 0xd1d9bd
         uint8 _pad_2B88[0xC];
         uint8 m_Unk2B94;                         // +0x2B94  only moved: set to a constant, Steam 0xd2ee7e, GOG 0xd0e3ce
@@ -2313,37 +2312,38 @@ public:
         uint8 m_Unk3079;                         // +0x3079  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
         uint8 m_Unk307A;                         // +0x307A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk307B;                         // +0x307B  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
-        // +0x3088: 8 bytes moved at once, one field or several: written, Steam 0xd3d826, GOG 0xd1cd86
-        uint8 _pad_307C[0x18];
+        uint8 _pad_307C[0xC];
+        void* m_pLogos;                          // +0x3088  the setting PhotoMode.Settings.Logos fills it, a record of type PhotoMode.ElementSet, Steam 0xd3d826, GOG 0xd1cd86; an address is stored in it, Steam 0xd3d826, GOG 0xd1cd86
+        uint8 _pad_3090[0x4];
         uint32 m_Unk3094;                        // +0x3094  only moved: written, Steam 0xd3d912, GOG 0xd1ce72
-        // +0x30A0: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3098[0x10];
+        uint8 _pad_3098[0x8];
+        void* m_pUnk30A0;                        // +0x30A0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk30A8;                        // +0x30A8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk30AC;                        // +0x30AC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_30B0[0x4];
-        float m_fUnk30B4;                        // +0x30B4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk30B4;                        // +0x30B4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk30B8;                        // +0x30B8  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk30BC;                        // +0x30BC  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk30C0;                        // +0x30C0  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_30C4[0x4];
         float m_fUnk30C8;                        // +0x30C8  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk30CC;                        // +0x30CC  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk30D0;                         // +0x30D0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk30D1;                         // +0x30D1  only moved: written, Steam 0x18497f1, GOG 0x1871a11
-        // +0x30D8: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_30D2[0xE];
+        uint8 m_Unk30D0;                         // +0x30D0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk30D1;                         // +0x30D1  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
+        uint8 _pad_30D2[0x6];
+        void* m_pUnk30D8;                        // +0x30D8  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk30E0;                        // +0x30E0  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk30E4;                        // +0x30E4  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_30E8[0x4];
-        float m_fUnk30EC;                        // +0x30EC  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk30EC;                        // +0x30EC  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk30F0;                        // +0x30F0  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk30F4;                        // +0x30F4  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk30F8;                        // +0x30F8  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_30FC[0x4];
         float m_fUnk3100;                        // +0x3100  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk3104;                        // +0x3104  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk3108;                         // +0x3108  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk3109;                         // +0x3109  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk3108;                         // +0x3108  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk3109;                         // +0x3109  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 _pad_310A[0x6];
         void* m_pUnk3110;                        // +0x3110  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         uint64 m_Unk3118;                        // +0x3118  kind not proven: used as an integer, Steam 0xcb5dc5, GOG 0xc8b025
@@ -2356,20 +2356,20 @@ public:
         void* m_pUnk3140;                        // +0x3140  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk3148;                        // +0x3148  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3150;                        // +0x3150  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x3178: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3158[0x28];
+        uint8 _pad_3158[0x20];
+        void* m_pUnk3178;                        // +0x3178  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3180;                        // +0x3180  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3184;                        // +0x3184  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3188[0x4];
-        float m_fUnk318C;                        // +0x318C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk318C;                        // +0x318C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk3190;                        // +0x3190  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk3194;                        // +0x3194  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk3198;                        // +0x3198  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_319C[0x4];
         float m_fUnk31A0;                        // +0x31A0  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk31A4;                        // +0x31A4  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk31A8;                         // +0x31A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk31A9;                         // +0x31A9  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk31A8;                         // +0x31A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk31A9;                         // +0x31A9  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x31B0: 8 bytes moved at once, one field or several: written, Steam 0xd3d9d1, GOG 0xd1cf31
         uint8 _pad_31AA[0xE];
         uint8 m_Unk31B8;                         // +0x31B8  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2381,13 +2381,12 @@ public:
         uint8 m_Unk3238;                         // +0x3238  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3239[0x3E];
         uint8 m_Unk3277;                         // +0x3277  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x3278: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_3278[0x8];
-        float m_fUnk3280;                        // +0x3280  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk3278;                        // +0x3278  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ScaleParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk3280;                        // +0x3280  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3284[0x5];
-        uint8 m_Unk3289;                         // +0x3289  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk328A;                         // +0x328A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk328B;                         // +0x328B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk3289;                         // +0x3289  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk328A;                         // +0x328A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk328B;                         // +0x328B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_328C[0x4];
         void* m_pUnk3290;                        // +0x3290  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk3298;                        // +0x3298  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2395,20 +2394,20 @@ public:
         void* m_pUnk32A8;                        // +0x32A8  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk32B0;                        // +0x32B0  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk32B8;                        // +0x32B8  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x32E0: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_32C0[0x28];
+        uint8 _pad_32C0[0x20];
+        void* m_pUnk32E0;                        // +0x32E0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk32E8;                        // +0x32E8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk32EC;                        // +0x32EC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_32F0[0x4];
-        float m_fUnk32F4;                        // +0x32F4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk32F4;                        // +0x32F4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk32F8;                        // +0x32F8  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk32FC;                        // +0x32FC  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk3300;                        // +0x3300  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_3304[0x4];
         float m_fUnk3308;                        // +0x3308  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk330C;                        // +0x330C  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk3310;                         // +0x3310  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk3311;                         // +0x3311  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk3310;                         // +0x3310  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk3311;                         // +0x3311  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x3318: 8 bytes moved at once, one field or several: written, Steam 0xd3d9f4, GOG 0xd1cf54
         uint8 _pad_3312[0xE];
         uint8 m_Unk3320;                         // +0x3320  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2420,13 +2419,12 @@ public:
         uint8 m_Unk33A0;                         // +0x33A0  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_33A1[0x3E];
         uint8 m_Unk33DF;                         // +0x33DF  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x33E0: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_33E0[0x8];
-        float m_fUnk33E8;                        // +0x33E8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk33E0;                        // +0x33E0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.RotationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk33E8;                        // +0x33E8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_33EC[0x5];
-        uint8 m_Unk33F1;                         // +0x33F1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk33F2;                         // +0x33F2  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk33F3;                         // +0x33F3  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk33F1;                         // +0x33F1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk33F2;                         // +0x33F2  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk33F3;                         // +0x33F3  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_33F4[0x4];
         void* m_pUnk33F8;                        // +0x33F8  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk3400;                        // +0x3400  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2434,20 +2432,20 @@ public:
         void* m_pUnk3410;                        // +0x3410  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk3418;                        // +0x3418  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3420;                        // +0x3420  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x3448: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3428[0x28];
+        uint8 _pad_3428[0x20];
+        void* m_pUnk3448;                        // +0x3448  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3450;                        // +0x3450  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3454;                        // +0x3454  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3458[0x4];
-        float m_fUnk345C;                        // +0x345C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk345C;                        // +0x345C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk3460;                        // +0x3460  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk3464;                        // +0x3464  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk3468;                        // +0x3468  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_346C[0x4];
         float m_fUnk3470;                        // +0x3470  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk3474;                        // +0x3474  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk3478;                         // +0x3478  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk3479;                         // +0x3479  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk3478;                         // +0x3478  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk3479;                         // +0x3479  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x3480: 8 bytes moved at once, one field or several: written, Steam 0xd3d9ed, GOG 0xd1cf4d
         uint8 _pad_347A[0xE];
         uint8 m_Unk3488;                         // +0x3488  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2459,13 +2457,12 @@ public:
         uint8 m_Unk3508;                         // +0x3508  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3509[0x3E];
         uint8 m_Unk3547;                         // +0x3547  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x3548: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_3548[0x8];
-        float m_fUnk3550;                        // +0x3550  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk3548;                        // +0x3548  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.OpacityParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk3550;                        // +0x3550  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3554[0x5];
-        uint8 m_Unk3559;                         // +0x3559  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk355A;                         // +0x355A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk355B;                         // +0x355B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk3559;                         // +0x3559  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk355A;                         // +0x355A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk355B;                         // +0x355B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_355C[0x4];
         void* m_pUnk3560;                        // +0x3560  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk3568;                        // +0x3568  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2473,20 +2470,20 @@ public:
         void* m_pUnk3578;                        // +0x3578  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk3580;                        // +0x3580  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3588;                        // +0x3588  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x35B0: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3590[0x28];
+        uint8 _pad_3590[0x20];
+        void* m_pUnk35B0;                        // +0x35B0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk35B8;                        // +0x35B8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk35BC;                        // +0x35BC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_35C0[0x4];
-        float m_fUnk35C4;                        // +0x35C4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk35C4;                        // +0x35C4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk35C8;                        // +0x35C8  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk35CC;                        // +0x35CC  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk35D0;                        // +0x35D0  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_35D4[0x4];
         float m_fUnk35D8;                        // +0x35D8  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk35DC;                        // +0x35DC  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk35E0;                         // +0x35E0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk35E1;                         // +0x35E1  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk35E0;                         // +0x35E0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk35E1;                         // +0x35E1  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x35E8: 8 bytes moved at once, one field or several: written, Steam 0xd3d9d8, GOG 0xd1cf38
         uint8 _pad_35E2[0xE];
         uint8 m_Unk35F0;                         // +0x35F0  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2498,13 +2495,12 @@ public:
         uint8 m_Unk3670;                         // +0x3670  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3671[0x3E];
         uint8 m_Unk36AF;                         // +0x36AF  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x36B0: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_36B0[0x8];
-        float m_fUnk36B8;                        // +0x36B8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk36B0;                        // +0x36B0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorHueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk36B8;                        // +0x36B8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_36BC[0x5];
-        uint8 m_Unk36C1;                         // +0x36C1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk36C2;                         // +0x36C2  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk36C3;                         // +0x36C3  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk36C1;                         // +0x36C1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk36C2;                         // +0x36C2  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk36C3;                         // +0x36C3  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_36C4[0x4];
         void* m_pUnk36C8;                        // +0x36C8  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk36D0;                        // +0x36D0  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2512,20 +2508,20 @@ public:
         void* m_pUnk36E0;                        // +0x36E0  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk36E8;                        // +0x36E8  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk36F0;                        // +0x36F0  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x3718: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_36F8[0x28];
+        uint8 _pad_36F8[0x20];
+        void* m_pUnk3718;                        // +0x3718  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3720;                        // +0x3720  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3724;                        // +0x3724  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3728[0x4];
-        float m_fUnk372C;                        // +0x372C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk372C;                        // +0x372C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk3730;                        // +0x3730  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk3734;                        // +0x3734  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk3738;                        // +0x3738  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_373C[0x4];
         float m_fUnk3740;                        // +0x3740  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk3744;                        // +0x3744  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk3748;                         // +0x3748  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk3749;                         // +0x3749  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk3748;                         // +0x3748  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk3749;                         // +0x3749  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x3750: 8 bytes moved at once, one field or several: written, Steam 0xd3d9df, GOG 0xd1cf3f
         uint8 _pad_374A[0xE];
         uint8 m_Unk3758;                         // +0x3758  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2537,13 +2533,12 @@ public:
         uint8 m_Unk37D8;                         // +0x37D8  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_37D9[0x3E];
         uint8 m_Unk3817;                         // +0x3817  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x3818: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_3818[0x8];
-        float m_fUnk3820;                        // +0x3820  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk3818;                        // +0x3818  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorSaturationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk3820;                        // +0x3820  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3824[0x5];
-        uint8 m_Unk3829;                         // +0x3829  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk382A;                         // +0x382A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk382B;                         // +0x382B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk3829;                         // +0x3829  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk382A;                         // +0x382A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk382B;                         // +0x382B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_382C[0x4];
         void* m_pUnk3830;                        // +0x3830  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk3838;                        // +0x3838  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2551,20 +2546,20 @@ public:
         void* m_pUnk3848;                        // +0x3848  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk3850;                        // +0x3850  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3858;                        // +0x3858  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x3880: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3860[0x28];
+        uint8 _pad_3860[0x20];
+        void* m_pUnk3880;                        // +0x3880  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3888;                        // +0x3888  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk388C;                        // +0x388C  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3890[0x4];
-        float m_fUnk3894;                        // +0x3894  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk3894;                        // +0x3894  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk3898;                        // +0x3898  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk389C;                        // +0x389C  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk38A0;                        // +0x38A0  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_38A4[0x4];
         float m_fUnk38A8;                        // +0x38A8  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk38AC;                        // +0x38AC  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk38B0;                         // +0x38B0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk38B1;                         // +0x38B1  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk38B0;                         // +0x38B0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk38B1;                         // +0x38B1  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x38B8: 8 bytes moved at once, one field or several: written, Steam 0xd3d9e6, GOG 0xd1cf46
         uint8 _pad_38B2[0xE];
         uint8 m_Unk38C0;                         // +0x38C0  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2576,13 +2571,12 @@ public:
         uint8 m_Unk3940;                         // +0x3940  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3941[0x3E];
         uint8 m_Unk397F;                         // +0x397F  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x3980: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_3980[0x8];
-        float m_fUnk3988;                        // +0x3988  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk3980;                        // +0x3980  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorValueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk3988;                        // +0x3988  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_398C[0x5];
-        uint8 m_Unk3991;                         // +0x3991  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk3992;                         // +0x3992  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk3993;                         // +0x3993  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk3991;                         // +0x3991  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk3992;                         // +0x3992  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk3993;                         // +0x3993  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_3994[0x4];
         void* m_pUnk3998;                        // +0x3998  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk39A0;                        // +0x39A0  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2654,37 +2648,38 @@ public:
         uint8 m_Unk3C21;                         // +0x3C21  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
         uint8 m_Unk3C22;                         // +0x3C22  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk3C23;                         // +0x3C23  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
-        // +0x3C30: 8 bytes moved at once, one field or several: written, Steam 0xd3d826, GOG 0xd1cd86
-        uint8 _pad_3C24[0x18];
+        uint8 _pad_3C24[0xC];
+        void* m_pStickers;                       // +0x3C30  the setting PhotoMode.Settings.Stickers fills it, a record of type PhotoMode.ElementSet, Steam 0xd3d826, GOG 0xd1cd86; an address is stored in it, Steam 0xd3d826, GOG 0xd1cd86
+        uint8 _pad_3C38[0x4];
         uint32 m_Unk3C3C;                        // +0x3C3C  only moved: written, Steam 0xd3d912, GOG 0xd1ce72
-        // +0x3C48: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3C40[0x10];
+        uint8 _pad_3C40[0x8];
+        void* m_pUnk3C48;                        // +0x3C48  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3C50;                        // +0x3C50  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3C54;                        // +0x3C54  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3C58[0x4];
-        float m_fUnk3C5C;                        // +0x3C5C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk3C5C;                        // +0x3C5C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk3C60;                        // +0x3C60  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk3C64;                        // +0x3C64  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk3C68;                        // +0x3C68  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_3C6C[0x4];
         float m_fUnk3C70;                        // +0x3C70  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk3C74;                        // +0x3C74  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk3C78;                         // +0x3C78  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk3C79;                         // +0x3C79  only moved: written, Steam 0x18497f1, GOG 0x1871a11
-        // +0x3C80: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3C7A[0xE];
+        uint8 m_Unk3C78;                         // +0x3C78  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk3C79;                         // +0x3C79  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
+        uint8 _pad_3C7A[0x6];
+        void* m_pUnk3C80;                        // +0x3C80  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.ElementSet.PositionSpring fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3C88;                        // +0x3C88  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3C8C;                        // +0x3C8C  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3C90[0x4];
-        float m_fUnk3C94;                        // +0x3C94  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk3C94;                        // +0x3C94  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk3C98;                        // +0x3C98  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk3C9C;                        // +0x3C9C  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk3CA0;                        // +0x3CA0  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_3CA4[0x4];
         float m_fUnk3CA8;                        // +0x3CA8  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk3CAC;                        // +0x3CAC  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk3CB0;                         // +0x3CB0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk3CB1;                         // +0x3CB1  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk3CB0;                         // +0x3CB0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk3CB1;                         // +0x3CB1  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 _pad_3CB2[0x6];
         void* m_pUnk3CB8;                        // +0x3CB8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         uint64 m_Unk3CC0;                        // +0x3CC0  kind not proven: used as an integer, Steam 0xcb5dc5, GOG 0xc8b025
@@ -2697,20 +2692,20 @@ public:
         void* m_pUnk3CE8;                        // +0x3CE8  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk3CF0;                        // +0x3CF0  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3CF8;                        // +0x3CF8  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x3D20: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3D00[0x28];
+        uint8 _pad_3D00[0x20];
+        void* m_pUnk3D20;                        // +0x3D20  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3D28;                        // +0x3D28  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3D2C;                        // +0x3D2C  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3D30[0x4];
-        float m_fUnk3D34;                        // +0x3D34  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk3D34;                        // +0x3D34  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk3D38;                        // +0x3D38  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk3D3C;                        // +0x3D3C  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk3D40;                        // +0x3D40  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_3D44[0x4];
         float m_fUnk3D48;                        // +0x3D48  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk3D4C;                        // +0x3D4C  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk3D50;                         // +0x3D50  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk3D51;                         // +0x3D51  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk3D50;                         // +0x3D50  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk3D51;                         // +0x3D51  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x3D58: 8 bytes moved at once, one field or several: written, Steam 0xd3d9d1, GOG 0xd1cf31
         uint8 _pad_3D52[0xE];
         uint8 m_Unk3D60;                         // +0x3D60  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2722,13 +2717,12 @@ public:
         uint8 m_Unk3DE0;                         // +0x3DE0  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3DE1[0x3E];
         uint8 m_Unk3E1F;                         // +0x3E1F  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x3E20: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_3E20[0x8];
-        float m_fUnk3E28;                        // +0x3E28  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk3E20;                        // +0x3E20  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ScaleParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk3E28;                        // +0x3E28  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3E2C[0x5];
-        uint8 m_Unk3E31;                         // +0x3E31  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk3E32;                         // +0x3E32  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk3E33;                         // +0x3E33  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk3E31;                         // +0x3E31  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk3E32;                         // +0x3E32  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk3E33;                         // +0x3E33  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_3E34[0x4];
         void* m_pUnk3E38;                        // +0x3E38  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk3E40;                        // +0x3E40  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2736,20 +2730,20 @@ public:
         void* m_pUnk3E50;                        // +0x3E50  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk3E58;                        // +0x3E58  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3E60;                        // +0x3E60  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x3E88: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3E68[0x28];
+        uint8 _pad_3E68[0x20];
+        void* m_pUnk3E88;                        // +0x3E88  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3E90;                        // +0x3E90  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3E94;                        // +0x3E94  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_3E98[0x4];
-        float m_fUnk3E9C;                        // +0x3E9C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk3E9C;                        // +0x3E9C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk3EA0;                        // +0x3EA0  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk3EA4;                        // +0x3EA4  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk3EA8;                        // +0x3EA8  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_3EAC[0x4];
         float m_fUnk3EB0;                        // +0x3EB0  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk3EB4;                        // +0x3EB4  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk3EB8;                         // +0x3EB8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk3EB9;                         // +0x3EB9  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk3EB8;                         // +0x3EB8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk3EB9;                         // +0x3EB9  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x3EC0: 8 bytes moved at once, one field or several: written, Steam 0xd3d9f4, GOG 0xd1cf54
         uint8 _pad_3EBA[0xE];
         uint8 m_Unk3EC8;                         // +0x3EC8  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2761,13 +2755,12 @@ public:
         uint8 m_Unk3F48;                         // +0x3F48  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_3F49[0x3E];
         uint8 m_Unk3F87;                         // +0x3F87  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x3F88: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_3F88[0x8];
-        float m_fUnk3F90;                        // +0x3F90  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk3F88;                        // +0x3F88  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.RotationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk3F90;                        // +0x3F90  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_3F94[0x5];
-        uint8 m_Unk3F99;                         // +0x3F99  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk3F9A;                         // +0x3F9A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk3F9B;                         // +0x3F9B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk3F99;                         // +0x3F99  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk3F9A;                         // +0x3F9A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk3F9B;                         // +0x3F9B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_3F9C[0x4];
         void* m_pUnk3FA0;                        // +0x3FA0  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk3FA8;                        // +0x3FA8  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2775,20 +2768,20 @@ public:
         void* m_pUnk3FB8;                        // +0x3FB8  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk3FC0;                        // +0x3FC0  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk3FC8;                        // +0x3FC8  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x3FF0: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_3FD0[0x28];
+        uint8 _pad_3FD0[0x20];
+        void* m_pUnk3FF0;                        // +0x3FF0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk3FF8;                        // +0x3FF8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk3FFC;                        // +0x3FFC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_4000[0x4];
-        float m_fUnk4004;                        // +0x4004  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk4004;                        // +0x4004  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk4008;                        // +0x4008  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk400C;                        // +0x400C  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk4010;                        // +0x4010  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_4014[0x4];
         float m_fUnk4018;                        // +0x4018  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk401C;                        // +0x401C  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk4020;                         // +0x4020  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk4021;                         // +0x4021  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk4020;                         // +0x4020  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk4021;                         // +0x4021  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x4028: 8 bytes moved at once, one field or several: written, Steam 0xd3d9ed, GOG 0xd1cf4d
         uint8 _pad_4022[0xE];
         uint8 m_Unk4030;                         // +0x4030  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2800,13 +2793,12 @@ public:
         uint8 m_Unk40B0;                         // +0x40B0  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_40B1[0x3E];
         uint8 m_Unk40EF;                         // +0x40EF  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x40F0: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_40F0[0x8];
-        float m_fUnk40F8;                        // +0x40F8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk40F0;                        // +0x40F0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.OpacityParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk40F8;                        // +0x40F8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_40FC[0x5];
-        uint8 m_Unk4101;                         // +0x4101  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk4102;                         // +0x4102  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk4103;                         // +0x4103  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk4101;                         // +0x4101  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk4102;                         // +0x4102  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk4103;                         // +0x4103  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_4104[0x4];
         void* m_pUnk4108;                        // +0x4108  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk4110;                        // +0x4110  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2814,20 +2806,20 @@ public:
         void* m_pUnk4120;                        // +0x4120  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk4128;                        // +0x4128  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk4130;                        // +0x4130  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x4158: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_4138[0x28];
+        uint8 _pad_4138[0x20];
+        void* m_pUnk4158;                        // +0x4158  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk4160;                        // +0x4160  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk4164;                        // +0x4164  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_4168[0x4];
-        float m_fUnk416C;                        // +0x416C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk416C;                        // +0x416C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk4170;                        // +0x4170  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk4174;                        // +0x4174  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk4178;                        // +0x4178  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_417C[0x4];
         float m_fUnk4180;                        // +0x4180  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk4184;                        // +0x4184  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk4188;                         // +0x4188  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk4189;                         // +0x4189  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk4188;                         // +0x4188  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk4189;                         // +0x4189  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x4190: 8 bytes moved at once, one field or several: written, Steam 0xd3d9d8, GOG 0xd1cf38
         uint8 _pad_418A[0xE];
         uint8 m_Unk4198;                         // +0x4198  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2839,13 +2831,12 @@ public:
         uint8 m_Unk4218;                         // +0x4218  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_4219[0x3E];
         uint8 m_Unk4257;                         // +0x4257  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x4258: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_4258[0x8];
-        float m_fUnk4260;                        // +0x4260  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk4258;                        // +0x4258  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorHueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk4260;                        // +0x4260  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_4264[0x5];
-        uint8 m_Unk4269;                         // +0x4269  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk426A;                         // +0x426A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk426B;                         // +0x426B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk4269;                         // +0x4269  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk426A;                         // +0x426A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk426B;                         // +0x426B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_426C[0x4];
         void* m_pUnk4270;                        // +0x4270  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk4278;                        // +0x4278  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2853,20 +2844,20 @@ public:
         void* m_pUnk4288;                        // +0x4288  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk4290;                        // +0x4290  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk4298;                        // +0x4298  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x42C0: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_42A0[0x28];
+        uint8 _pad_42A0[0x20];
+        void* m_pUnk42C0;                        // +0x42C0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk42C8;                        // +0x42C8  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk42CC;                        // +0x42CC  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_42D0[0x4];
-        float m_fUnk42D4;                        // +0x42D4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk42D4;                        // +0x42D4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk42D8;                        // +0x42D8  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk42DC;                        // +0x42DC  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk42E0;                        // +0x42E0  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_42E4[0x4];
         float m_fUnk42E8;                        // +0x42E8  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk42EC;                        // +0x42EC  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk42F0;                         // +0x42F0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk42F1;                         // +0x42F1  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk42F0;                         // +0x42F0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk42F1;                         // +0x42F1  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x42F8: 8 bytes moved at once, one field or several: written, Steam 0xd3d9df, GOG 0xd1cf3f
         uint8 _pad_42F2[0xE];
         uint8 m_Unk4300;                         // +0x4300  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2878,13 +2869,12 @@ public:
         uint8 m_Unk4380;                         // +0x4380  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_4381[0x3E];
         uint8 m_Unk43BF;                         // +0x43BF  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x43C0: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_43C0[0x8];
-        float m_fUnk43C8;                        // +0x43C8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk43C0;                        // +0x43C0  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorSaturationParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk43C8;                        // +0x43C8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_43CC[0x5];
-        uint8 m_Unk43D1;                         // +0x43D1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk43D2;                         // +0x43D2  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk43D3;                         // +0x43D3  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk43D1;                         // +0x43D1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk43D2;                         // +0x43D2  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk43D3;                         // +0x43D3  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_43D4[0x4];
         void* m_pUnk43D8;                        // +0x43D8  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk43E0;                        // +0x43E0  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2892,20 +2882,20 @@ public:
         void* m_pUnk43F0;                        // +0x43F0  an address is stored in it, Steam 0xd2ed7e, GOG 0xd0e2ce
         void* m_pUnk43F8;                        // +0x43F8  memory is reached through it, Steam 0xd2ed89, GOG 0xd0e2d9
         void* m_pUnk4400;                        // +0x4400  memory is reached through it, Steam 0xd2ed94, GOG 0xd0e2e4
-        // +0x4428: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_4408[0x28];
+        uint8 _pad_4408[0x20];
+        void* m_pUnk4428;                        // +0x4428  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk4430;                        // +0x4430  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk4434;                        // +0x4434  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_4438[0x4];
-        float m_fUnk443C;                        // +0x443C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk443C;                        // +0x443C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk4440;                        // +0x4440  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk4444;                        // +0x4444  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk4448;                        // +0x4448  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_444C[0x4];
         float m_fUnk4450;                        // +0x4450  a float instruction uses it, Steam 0x1849854, GOG 0x1871a74
         float m_fUnk4454;                        // +0x4454  a float instruction uses it, Steam 0x1849859, GOG 0x1871a79
-        uint8 m_Unk4458;                         // +0x4458  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk4459;                         // +0x4459  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk4458;                         // +0x4458  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk4459;                         // +0x4459  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         // +0x4460: 8 bytes moved at once, one field or several: written, Steam 0xd3d9e6, GOG 0xd1cf46
         uint8 _pad_445A[0xE];
         uint8 m_Unk4468;                         // +0x4468  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -2917,13 +2907,12 @@ public:
         uint8 m_Unk44E8;                         // +0x44E8  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_44E9[0x3E];
         uint8 m_Unk4527;                         // +0x4527  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x4528: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_4528[0x8];
-        float m_fUnk4530;                        // +0x4530  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pUnk4528;                        // +0x4528  an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56; the setting PhotoMode.ElementSet.ColorValueParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk4530;                        // +0x4530  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_4534[0x5];
-        uint8 m_Unk4539;                         // +0x4539  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk453A;                         // +0x453A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk453B;                         // +0x453B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk4539;                         // +0x4539  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk453A;                         // +0x453A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk453B;                         // +0x453B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_453C[0x4];
         void* m_pUnk4540;                        // +0x4540  an address is stored in it, Steam 0xd2ed74, GOG 0xd0e2c4
         void* m_pUnk4548;                        // +0x4548  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -2995,7 +2984,7 @@ public:
         void* m_pUnk4838;                        // +0x4838  memory is reached through it, Steam 0xca2b9c, GOG 0xc756dc
         uint8 _pad_4840[0x50];
         uint32 m_nUnk4890;                       // +0x4890  used as an integer, Steam 0x10f0144, GOG 0x10f25ec
-        uint32 m_nUnk4894;                       // +0x4894  used as an integer, Steam 0x10f0144, GOG 0x10f25ec
+        int32 m_nEnterWindowTime;                // +0x4894  the setting PhotoMode.Settings.EnterWindowTime fills it, Steam 0x1b50cc2, GOG 0x1b6f81a; used as an integer, Steam 0x10f0144, GOG 0x10f25ec
         uint32 m_Unk4898;                        // +0x4898  kind not proven: compared, Steam 0x10f0134, GOG 0x10f25dc
         uint8 _pad_489C[0x24];
         void* m_pUnk48C0;                        // +0x48C0  memory is reached through it, Steam 0xd3f29a, GOG 0xd1e7fa
@@ -3028,20 +3017,20 @@ public:
         uint8 m_Unk4C99;                         // +0x4C99  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
         uint8 m_Unk4C9A;                         // +0x4C9A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk4C9B;                         // +0x4C9B  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
-        // +0x4CA0: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_4C9C[0xC];
+        uint8 _pad_4C9C[0x4];
+        void* m_pUnk4CA0;                        // +0x4CA0  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk4CA8;                        // +0x4CA8  a float instruction uses it, Steam 0x17b9d03, GOG 0x17e495b
         float m_fUnk4CAC;                        // +0x4CAC  a float instruction uses it, Steam 0x17b9cfb, GOG 0x17e4953
         uint8 _pad_4CB0[0x4];
-        float m_fUnk4CB4;                        // +0x4CB4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk4CB4;                        // +0x4CB4  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk4CB8;                        // +0x4CB8  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk4CBC;                        // +0x4CBC  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk4CC0;                        // +0x4CC0  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_4CC4[0x4];
         float m_fUnk4CC8;                        // +0x4CC8  a float instruction uses it, Steam 0x17b9ceb, GOG 0x17e4943
         float m_fUnk4CCC;                        // +0x4CCC  a float instruction uses it, Steam 0x17b9cf3, GOG 0x17e494b
-        uint8 m_Unk4CD0;                         // +0x4CD0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk4CD1;                         // +0x4CD1  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk4CD0;                         // +0x4CD0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk4CD1;                         // +0x4CD1  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 _pad_4CD2[0xE];
         uint8 m_Unk4CE0;                         // +0x4CE0  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
         uint8 _pad_4CE1[0x3E];
@@ -3052,13 +3041,12 @@ public:
         uint8 m_Unk4D60;                         // +0x4D60  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_4D61[0x3E];
         uint8 m_Unk4D9F;                         // +0x4D9F  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x4DA0: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_4DA0[0x8];
-        float m_fUnk4DA8;                        // +0x4DA8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pCameraRollParam;                // +0x4DA0  the setting PhotoMode.Settings.CameraRollParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk4DA8;                        // +0x4DA8  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_4DAC[0x5];
-        uint8 m_Unk4DB1;                         // +0x4DB1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk4DB2;                         // +0x4DB2  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk4DB3;                         // +0x4DB3  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk4DB1;                         // +0x4DB1  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk4DB2;                         // +0x4DB2  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk4DB3;                         // +0x4DB3  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_4DB4[0x4];
         void* m_pUnk4DB8;                        // +0x4DB8  memory is reached through it, Steam 0xd2f9b6, GOG 0xd0ef06
         void* m_pUnk4DC0;                        // +0x4DC0  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -3073,20 +3061,20 @@ public:
         uint8 m_Unk4E01;                         // +0x4E01  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
         uint8 m_Unk4E02;                         // +0x4E02  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk4E03;                         // +0x4E03  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
-        // +0x4E08: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_4E04[0xC];
+        uint8 _pad_4E04[0x4];
+        void* m_pUnk4E08;                        // +0x4E08  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk4E10;                        // +0x4E10  a float instruction uses it, Steam 0x17b9cd1, GOG 0x17e4929
         float m_fUnk4E14;                        // +0x4E14  a float instruction uses it, Steam 0x17b9cc9, GOG 0x17e4921
         uint8 _pad_4E18[0x4];
-        float m_fUnk4E1C;                        // +0x4E1C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk4E1C;                        // +0x4E1C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk4E20;                        // +0x4E20  a float instruction uses it, Steam 0x18497fd, GOG 0x1871a1d
         float m_fUnk4E24;                        // +0x4E24  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk4E28;                        // +0x4E28  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_4E2C[0x4];
         float m_fUnk4E30;                        // +0x4E30  a float instruction uses it, Steam 0x17b9cb9, GOG 0x17e4911
         float m_fUnk4E34;                        // +0x4E34  a float instruction uses it, Steam 0x17b9cc1, GOG 0x17e4919
-        uint8 m_Unk4E38;                         // +0x4E38  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk4E39;                         // +0x4E39  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk4E38;                         // +0x4E38  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk4E39;                         // +0x4E39  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 _pad_4E3A[0xE];
         uint8 m_Unk4E48;                         // +0x4E48  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
         uint8 _pad_4E49[0x3E];
@@ -3097,13 +3085,12 @@ public:
         uint8 m_Unk4EC8;                         // +0x4EC8  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_4EC9[0x3E];
         uint8 m_Unk4F07;                         // +0x4F07  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x4F08: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_4F08[0x8];
-        float m_fUnk4F10;                        // +0x4F10  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pCameraFOVParam;                 // +0x4F08  the setting PhotoMode.Settings.CameraFOVParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk4F10;                        // +0x4F10  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_4F14[0x5];
-        uint8 m_Unk4F19;                         // +0x4F19  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk4F1A;                         // +0x4F1A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk4F1B;                         // +0x4F1B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk4F19;                         // +0x4F19  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk4F1A;                         // +0x4F1A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk4F1B;                         // +0x4F1B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_4F1C[0x4];
         void* m_pUnk4F20;                        // +0x4F20  memory is reached through it, Steam 0xd2f9b6, GOG 0xd0ef06
         void* m_pUnk4F28;                        // +0x4F28  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -3139,20 +3126,20 @@ public:
         uint8 m_Unk5009;                         // +0x5009  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
         uint8 m_Unk500A;                         // +0x500A  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk500B;                         // +0x500B  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
-        // +0x5010: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_500C[0xC];
+        uint8 _pad_500C[0x4];
+        void* m_pUnk5010;                        // +0x5010  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk5018;                        // +0x5018  a float instruction uses it, Steam 0x17b9de6, GOG 0x17e4a3e
         float m_fUnk501C;                        // +0x501C  a float instruction uses it, Steam 0x17b9dde, GOG 0x17e4a36
         uint8 _pad_5020[0x4];
-        float m_fUnk5024;                        // +0x5024  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk5024;                        // +0x5024  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk5028;                        // +0x5028  a float instruction uses it, Steam 0x17b9eb9, GOG 0x17e4b11
         float m_fUnk502C;                        // +0x502C  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk5030;                        // +0x5030  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_5034[0x4];
         float m_fUnk5038;                        // +0x5038  a float instruction uses it, Steam 0x17b9dce, GOG 0x17e4a26
         float m_fUnk503C;                        // +0x503C  a float instruction uses it, Steam 0x17b9dd6, GOG 0x17e4a2e
-        uint8 m_Unk5040;                         // +0x5040  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk5041;                         // +0x5041  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk5040;                         // +0x5040  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk5041;                         // +0x5041  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 m_Unk5042;                         // +0x5042  kind not proven: set to 1, Steam 0x1849bbf, GOG 0x1871ddf
         uint8 _pad_5043[0xD];
         uint8 m_Unk5050;                         // +0x5050  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -3164,13 +3151,12 @@ public:
         uint8 m_Unk50D0;                         // +0x50D0  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_50D1[0x3E];
         uint8 m_Unk510F;                         // +0x510F  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x5110: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_5110[0x8];
-        float m_fUnk5118;                        // +0x5118  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pFocusDistanceParam;             // +0x5110  the setting PhotoMode.Settings.FocusDistanceParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk5118;                        // +0x5118  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_511C[0x5];
-        uint8 m_Unk5121;                         // +0x5121  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk5122;                         // +0x5122  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk5123;                         // +0x5123  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk5121;                         // +0x5121  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk5122;                         // +0x5122  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk5123;                         // +0x5123  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_5124[0x4];
         void* m_pUnk5128;                        // +0x5128  memory is reached through it, Steam 0xd2f9b6, GOG 0xd0ef06
         void* m_pUnk5130;                        // +0x5130  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -3185,20 +3171,20 @@ public:
         uint8 m_Unk5171;                         // +0x5171  kind not proven: compared with zero, Steam 0xd2f9bd, GOG 0xd0ef0d
         uint8 m_Unk5172;                         // +0x5172  kind not proven: compared with zero, Steam 0xd2f9c9, GOG 0xd0ef19
         uint8 m_Unk5173;                         // +0x5173  kind not proven: compared with zero, Steam 0xd2f9c3, GOG 0xd0ef13
-        // +0x5178: 8 bytes moved at once, one field or several: written, Steam 0x184975b, GOG 0x187197b
-        uint8 _pad_5174[0xC];
+        uint8 _pad_5174[0x4];
+        void* m_pUnk5178;                        // +0x5178  an address is stored in it, Steam 0x184975b, GOG 0x187197b; the setting PhotoMode.MaterialParam.SpringValue fills it, a record of type PhotoMode.SpringValue, Steam 0x184975b, GOG 0x187197b
         float m_fUnk5180;                        // +0x5180  a float instruction uses it, Steam 0x1849825, GOG 0x1871a45
         float m_fUnk5184;                        // +0x5184  a float instruction uses it, Steam 0x1849813, GOG 0x1871a33
         uint8 _pad_5188[0x4];
-        float m_fUnk518C;                        // +0x518C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1
+        float m_fUnk518C;                        // +0x518C  a float instruction uses it, Steam 0x18497c1, GOG 0x18719e1; the setting PhotoMode.SpringValue.Smooth fills it, Steam 0x18497c1, GOG 0x18719e1
         float m_fUnk5190;                        // +0x5190  a float instruction uses it, Steam 0x17b9e75, GOG 0x17e4acd
         float m_fUnk5194;                        // +0x5194  a float instruction uses it, Steam 0x18497a7, GOG 0x18719c7
         float m_fUnk5198;                        // +0x5198  a float instruction uses it, Steam 0x18497b4, GOG 0x18719d4
         uint8 _pad_519C[0x4];
         float m_fUnk51A0;                        // +0x51A0  a float instruction uses it, Steam 0x17b9e65, GOG 0x17e4abd
         float m_fUnk51A4;                        // +0x51A4  a float instruction uses it, Steam 0x17b9e6d, GOG 0x17e4ac5
-        uint8 m_Unk51A8;                         // +0x51A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk51A9;                         // +0x51A9  only moved: written, Steam 0x18497f1, GOG 0x1871a11
+        uint8 m_Unk51A8;                         // +0x51A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting PhotoMode.SpringValue.Rotation fills it, Steam 0x18497e6, GOG 0x1871a06
+        uint8 m_Unk51A9;                         // +0x51A9  only moved: written, Steam 0x18497f1, GOG 0x1871a11; the setting PhotoMode.SpringValue.WrapAngle fills it, Steam 0x18497f1, GOG 0x1871a11
         uint8 m_Unk51AA;                         // +0x51AA  kind not proven: set to 1, Steam 0x1849bbf, GOG 0x1871ddf
         uint8 _pad_51AB[0xD];
         uint8 m_Unk51B8;                         // +0x51B8  only moved: set to 0, Steam 0xd3d74c, GOG 0xd1ccac
@@ -3210,13 +3196,12 @@ public:
         uint8 m_Unk5238;                         // +0x5238  only moved: set to 0, Steam 0xd3d7b8, GOG 0xd1cd18
         uint8 _pad_5239[0x3E];
         uint8 m_Unk5277;                         // +0x5277  only moved: set to 0, Steam 0xd3d7b2, GOG 0xd1cd12
-        // +0x5278: 8 bytes moved at once, one field or several: written, Steam 0xd3d6f6, GOG 0xd1cc56
-        uint8 _pad_5278[0x8];
-        float m_fUnk5280;                        // +0x5280  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57
+        void* m_pBlurIntensityParam;             // +0x5278  the setting PhotoMode.Settings.BlurIntensityParam fills it, a record of type PhotoMode.MaterialParam, Steam 0xd3d6f6, GOG 0xd1cc56; an address is stored in it, Steam 0xd3d6f6, GOG 0xd1cc56
+        float m_fUnk5280;                        // +0x5280  a float instruction uses it, Steam 0xd3d7f7, GOG 0xd1cd57; the setting PhotoMode.MaterialParam.DisplayScale fills it, Steam 0xd3d7f7, GOG 0xd1cd57
         uint8 _pad_5284[0x5];
-        uint8 m_Unk5289;                         // +0x5289  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34
-        uint8 m_Unk528A;                         // +0x528A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42
-        uint8 m_Unk528B;                         // +0x528B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26
+        uint8 m_Unk5289;                         // +0x5289  only moved: written, Steam 0xd3d7d4, GOG 0xd1cd34; the setting PhotoMode.MaterialParam.ShowRange fills it, Steam 0xd3d7d4, GOG 0xd1cd34
+        uint8 m_Unk528A;                         // +0x528A  only moved: written, Steam 0xd3d7e2, GOG 0xd1cd42; the setting PhotoMode.MaterialParam.ShowValue fills it, Steam 0xd3d7e2, GOG 0xd1cd42
+        uint8 m_Unk528B;                         // +0x528B  only moved: written, Steam 0xd3d7c6, GOG 0xd1cd26; the setting PhotoMode.MaterialParam.SwapRange fills it, Steam 0xd3d7c6, GOG 0xd1cd26
         uint8 _pad_528C[0x4];
         void* m_pUnk5290;                        // +0x5290  memory is reached through it, Steam 0xd2f9b6, GOG 0xd0ef06
         void* m_pUnk5298;                        // +0x5298  memory is reached through it, Steam 0xcc705b, GOG 0xc9c32b
@@ -3336,15 +3321,14 @@ public:
     struct Unk2FE8View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x176f04, GOG 0x183b8b
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        uint64 m_Unk0010;                        // +0x10  kind not proven: compared with zero, Steam 0x52394a, GOG 0x183f26
+        void* m_pBehaviorRuleset;                // +0x10  the setting Camera.BehaviorPicker.BehaviorRuleset fills it, a record of type Camera.BehaviorRuleList, Steam 0x1826026, GOG 0x184e70e; an address is stored in it, Steam 0x1826026, GOG 0x184e70e
         uint64 m_Unk0018;                        // +0x18  kind not proven: compared with zero, Steam 0x523941, GOG 0x183f1d
         void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk0028;                        // +0x28  kind not proven: compared with zero, Steam 0x5239d2, GOG 0x183fae
         void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        // +0x38: 8 bytes moved at once, one field or several: read, Steam 0x523962, GOG 0x183f3e
-        // +0x40: 8 bytes moved at once, one field or several: written, Steam 0x182603c, GOG 0x184e724
-        // +0x48: 8 bytes moved at once, one field or several: written, Steam 0x1826054, GOG 0x184e73c
-        uint8 _pad_0038[0x18];
+        void* m_pDefaultBehavior;                // +0x38  the setting Camera.BehaviorPicker.DefaultBehavior fills it, a record of type Camera.Behavior, Steam 0x1826033, GOG 0x184e71b; an address is stored in it, Steam 0x1826033, GOG 0x184e71b
+        void* m_pSpectatorBehavior;              // +0x40  the setting Camera.BehaviorPicker.SpectatorBehavior fills it, a record of type Camera.Behavior, Steam 0x182603c, GOG 0x184e724; an address is stored in it, Steam 0x182603c, GOG 0x184e724
+        void* m_pDefaultCharacterDissolve;       // +0x48  the setting Camera.BaseSettings.DefaultCharacterDissolve fills it, a record of type Camera.CharacterDissolve, Steam 0x1826054, GOG 0x184e73c; an address is stored in it, Steam 0x1826054, GOG 0x184e73c
         void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 _pad_0058[0x431];
         uint8 m_Unk0489;                         // +0x489  kind not proven: compared with zero, Steam 0x52390c, GOG 0x183ee8
@@ -3541,10 +3525,10 @@ public:
     uint8 m_Unk39B0;                             // +0x39B0  kind not proven: compared, Steam 0x43b8ea, GOG 0x193aa2
     uint8 m_Unk39B1;                             // +0x39B1  kind not proven: compared, Steam 0x10e220e, GOG 0x10d5dda
     uint8 m_Unk39B2;                             // +0x39B2  only moved: set to 0, Steam 0x1d5cbcb, GOG 0x1d7674b
-    // +0x39B8  8 bytes moved at once, one field or several: written, Steam 0x19beaa6, GOG 0x19e2836
-    // +0x39C0  8 bytes moved at once, one field or several: written, Steam 0x19beac6, GOG 0x19e2856
-    // +0x39C8  8 bytes moved at once, one field or several: written, Steam 0x19bead5, GOG 0x19e2865
-    uint8 _pad_39B3[0x1D];
+    uint8 _pad_39B3[0x5];
+    void* m_pUnk39B8;                            // +0x39B8  an address is stored in it, Steam 0x19beaa6, GOG 0x19e2836; the setting PathSystem.QueryProfiles.Shape fills it, a record of type PathSystem.Shapes, Steam 0x19beaa6, GOG 0x19e2836
+    void* m_pUnk39C0;                            // +0x39C0  an address is stored in it, Steam 0x19beac6, GOG 0x19e2856; the setting PathSystem.QueryProfiles.Shape fills it, a record of type PathSystem.Shapes, Steam 0x19beac6, GOG 0x19e2856
+    void* m_pObstacleExclusionSet;               // +0x39C8  the setting PathSystem.QueryProfiles.ObstacleExclusionSet fills it, a record of type PathSystem.ObstacleExclusionSets, Steam 0x19bead5, GOG 0x19e2865; an address is stored in it, Steam 0x19bead5, GOG 0x19e2865
     float m_fUnk39D0;                            // +0x39D0  a float instruction uses it, Steam 0x19beaec, GOG 0x19e287c
     uint8 _pad_39D4[0x4];
     void* m_pUnk39D8;                            // +0x39D8  an address is stored in it, Steam 0x4c8fe0, GOG 0x162e50
@@ -3599,14 +3583,14 @@ public:
     uint32 m_Unk3AC4;                            // +0x3AC4  only moved: written, Steam 0x380081, GOG 0x271501
     uint8 m_Unk3AC8;                             // +0x3AC8  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
     uint8 _pad_3AC9[0x7];
-    struct Unk3AD0View : ObjectView {
+    struct LastKnownPositionNavMarkerView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
     };
-    Unk3AD0View* m_pUnk3AD0;                     // +0x3AD0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    LastKnownPositionNavMarkerView* m_pLastKnownPositionNavMarker; // +0x3AD0  the setting Interface.Shared.LastKnownPositionNavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     void* m_pUnk3AD8;                            // +0x3AD8  an address is stored in it, Steam 0x60d043, GOG 0x28305f
     CPlayerObjUnk3AE0View* m_pUnk3AE0;           // +0x3AE0  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
     void* m_pUnk3AE8;                            // +0x3AE8  memory is reached through it, Steam 0x108198, GOG 0x283075
@@ -3629,14 +3613,14 @@ public:
     CPlayerObjUnk3B60View* m_pUnk3B60;           // +0x3B60  memory is reached through it, Steam 0x109ae8, GOG 0x19e9e8
     void* m_pUnk3B68;                            // +0x3B68  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
     CPlayerObjUnk3B70View* m_pUnk3B70;           // +0x3B70  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    struct Unk3B78View : ObjectView {
+    struct DefaultMapTargetView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
     };
-    Unk3B78View* m_pUnk3B78;                     // +0x3B78  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    DefaultMapTargetView* m_pDefaultMapTarget;   // +0x3B78  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk3B80;                            // +0x3B80  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
     float m_fUnk3B88;                            // +0x3B88  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
     float m_fUnk3B8C;                            // +0x3B8C  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -3723,7 +3707,7 @@ public:
     uint8 m_Unk3EAF;                             // +0x3EAF  kind not proven: compared with zero, Steam 0x109efe, GOG 0x19edfe
     uint8 m_Unk3EB0;                             // +0x3EB0  kind not proven: compared with zero, Steam 0x109ed6, GOG 0x19edd6
     uint8 _pad_3EB1[0x7];
-    float m_fUnk3EB8;                            // +0x3EB8  a float instruction uses it, Steam 0x19be475, GOG 0x19e2205
+    float m_fLastKnownPositionMinimumSeparation; // +0x3EB8  the setting Interface.Shared.LastKnownPositionMinimumSeparation fills it, Steam 0x19be475, GOG 0x19e2205; a float instruction uses it, Steam 0x19be475, GOG 0x19e2205
     uint8 _pad_3EBC[0xC];
     struct Unk3EC8View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x159029, GOG 0x18e465
@@ -3740,8 +3724,8 @@ public:
         void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x15ae3e, GOG 0x5f746e
         uint8 _pad_00C0[0x8];
         uint64 m_Unk00C8;                        // +0xC8  kind not proven: compared, Steam 0x15ae22, GOG 0x5f7452
-        // +0xD0: 8 bytes moved at once, one field or several: written, Steam 0x15ac3d, GOG 0x5f726d
-        uint8 _pad_00D0[0x2E];
+        void* m_pHiddenFxSequence;               // +0xD0  the setting Character.Models.HiddenFxSequence fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; an address is stored in it, Steam 0x15ac3d, GOG 0x5f726d
+        uint8 _pad_00D8[0x26];
         uint8 m_nUnk00FE;                        // +0xFE  masked, Steam 0x2afe9e, GOG 0x490a7a
     };
     Unk3EC8View* m_pUnk3EC8;                     // +0x3EC8  memory is reached through it, Steam 0x159021, GOG 0x18e45d
@@ -4030,6 +4014,9 @@ static_assert(offsetof(CPlayerObj, m_pUnk39A0) == 0x39A0, "CPlayerObj::m_pUnk39A
 static_assert(offsetof(CPlayerObj, m_Unk39B0) == 0x39B0, "CPlayerObj::m_Unk39B0");
 static_assert(offsetof(CPlayerObj, m_Unk39B1) == 0x39B1, "CPlayerObj::m_Unk39B1");
 static_assert(offsetof(CPlayerObj, m_Unk39B2) == 0x39B2, "CPlayerObj::m_Unk39B2");
+static_assert(offsetof(CPlayerObj, m_pUnk39B8) == 0x39B8, "CPlayerObj::m_pUnk39B8");
+static_assert(offsetof(CPlayerObj, m_pUnk39C0) == 0x39C0, "CPlayerObj::m_pUnk39C0");
+static_assert(offsetof(CPlayerObj, m_pObstacleExclusionSet) == 0x39C8, "CPlayerObj::m_pObstacleExclusionSet");
 static_assert(offsetof(CPlayerObj, m_fUnk39D0) == 0x39D0, "CPlayerObj::m_fUnk39D0");
 static_assert(offsetof(CPlayerObj, m_pUnk39D8) == 0x39D8, "CPlayerObj::m_pUnk39D8");
 static_assert(offsetof(CPlayerObj, m_pUnk39E0) == 0x39E0, "CPlayerObj::m_pUnk39E0");
@@ -4066,7 +4053,7 @@ static_assert(offsetof(CPlayerObj, m_pUnk3AB8) == 0x3AB8, "CPlayerObj::m_pUnk3AB
 static_assert(offsetof(CPlayerObj, m_Unk3AC0) == 0x3AC0, "CPlayerObj::m_Unk3AC0");
 static_assert(offsetof(CPlayerObj, m_Unk3AC4) == 0x3AC4, "CPlayerObj::m_Unk3AC4");
 static_assert(offsetof(CPlayerObj, m_Unk3AC8) == 0x3AC8, "CPlayerObj::m_Unk3AC8");
-static_assert(offsetof(CPlayerObj, m_pUnk3AD0) == 0x3AD0, "CPlayerObj::m_pUnk3AD0");
+static_assert(offsetof(CPlayerObj, m_pLastKnownPositionNavMarker) == 0x3AD0, "CPlayerObj::m_pLastKnownPositionNavMarker");
 static_assert(offsetof(CPlayerObj, m_pUnk3AD8) == 0x3AD8, "CPlayerObj::m_pUnk3AD8");
 static_assert(offsetof(CPlayerObj, m_pUnk3AE0) == 0x3AE0, "CPlayerObj::m_pUnk3AE0");
 static_assert(offsetof(CPlayerObj, m_pUnk3AE8) == 0x3AE8, "CPlayerObj::m_pUnk3AE8");
@@ -4089,7 +4076,7 @@ static_assert(offsetof(CPlayerObj, m_Unk3B5C) == 0x3B5C, "CPlayerObj::m_Unk3B5C"
 static_assert(offsetof(CPlayerObj, m_pUnk3B60) == 0x3B60, "CPlayerObj::m_pUnk3B60");
 static_assert(offsetof(CPlayerObj, m_pUnk3B68) == 0x3B68, "CPlayerObj::m_pUnk3B68");
 static_assert(offsetof(CPlayerObj, m_pUnk3B70) == 0x3B70, "CPlayerObj::m_pUnk3B70");
-static_assert(offsetof(CPlayerObj, m_pUnk3B78) == 0x3B78, "CPlayerObj::m_pUnk3B78");
+static_assert(offsetof(CPlayerObj, m_pDefaultMapTarget) == 0x3B78, "CPlayerObj::m_pDefaultMapTarget");
 static_assert(offsetof(CPlayerObj, m_Unk3B80) == 0x3B80, "CPlayerObj::m_Unk3B80");
 static_assert(offsetof(CPlayerObj, m_fUnk3B88) == 0x3B88, "CPlayerObj::m_fUnk3B88");
 static_assert(offsetof(CPlayerObj, m_fUnk3B8C) == 0x3B8C, "CPlayerObj::m_fUnk3B8C");
@@ -4136,7 +4123,7 @@ static_assert(offsetof(CPlayerObj, m_Unk3EAD) == 0x3EAD, "CPlayerObj::m_Unk3EAD"
 static_assert(offsetof(CPlayerObj, m_Unk3EAE) == 0x3EAE, "CPlayerObj::m_Unk3EAE");
 static_assert(offsetof(CPlayerObj, m_Unk3EAF) == 0x3EAF, "CPlayerObj::m_Unk3EAF");
 static_assert(offsetof(CPlayerObj, m_Unk3EB0) == 0x3EB0, "CPlayerObj::m_Unk3EB0");
-static_assert(offsetof(CPlayerObj, m_fUnk3EB8) == 0x3EB8, "CPlayerObj::m_fUnk3EB8");
+static_assert(offsetof(CPlayerObj, m_fLastKnownPositionMinimumSeparation) == 0x3EB8, "CPlayerObj::m_fLastKnownPositionMinimumSeparation");
 static_assert(offsetof(CPlayerObj, m_pUnk3EC8) == 0x3EC8, "CPlayerObj::m_pUnk3EC8");
 static_assert(offsetof(CPlayerObj, m_fUnk3ED0) == 0x3ED0, "CPlayerObj::m_fUnk3ED0");
 static_assert(offsetof(CPlayerObj, m_fUnk3ED4) == 0x3ED4, "CPlayerObj::m_fUnk3ED4");
@@ -4240,9 +4227,9 @@ static_assert(offsetof(CPlayerObj::Unk2F88View, m_pUnk04E8) == 0x4E8, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_pUnk04F0) == 0x4F0, "CPlayerObj::Unk2F88View::m_pUnk04F0");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_Unk0500) == 0x500, "CPlayerObj::Unk2F88View::m_Unk0500");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_pUnk0548) == 0x548, "CPlayerObj::Unk2F88View::m_pUnk0548");
-static_assert(offsetof(CPlayerObj::Unk2F88View, m_fUnk0550) == 0x550, "CPlayerObj::Unk2F88View::m_fUnk0550");
+static_assert(offsetof(CPlayerObj::Unk2F88View, m_fBaseSpeedMultiplier) == 0x550, "CPlayerObj::Unk2F88View::m_fBaseSpeedMultiplier");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_fUnk0554) == 0x554, "CPlayerObj::Unk2F88View::m_fUnk0554");
-static_assert(offsetof(CPlayerObj::Unk2F88View, m_fUnk0558) == 0x558, "CPlayerObj::Unk2F88View::m_fUnk0558");
+static_assert(offsetof(CPlayerObj::Unk2F88View, m_fFallMinHeight) == 0x558, "CPlayerObj::Unk2F88View::m_fFallMinHeight");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_fUnk055C) == 0x55C, "CPlayerObj::Unk2F88View::m_fUnk055C");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_Unk0560) == 0x560, "CPlayerObj::Unk2F88View::m_Unk0560");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_Unk0561) == 0x561, "CPlayerObj::Unk2F88View::m_Unk0561");
@@ -4331,7 +4318,7 @@ static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0174) == 0x174, "CPlayerObj
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk0178) == 0x178, "CPlayerObj::Unk2FA0View::m_pUnk0178");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk0180) == 0x180, "CPlayerObj::Unk2FA0View::m_pUnk0180");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk018C) == 0x18C, "CPlayerObj::Unk2FA0View::m_Unk018C");
-static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0190) == 0x190, "CPlayerObj::Unk2FA0View::m_Unk0190");
+static_assert(offsetof(CPlayerObj::Unk2FA0View, m_eActionId) == 0x190, "CPlayerObj::Unk2FA0View::m_eActionId");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0194) == 0x194, "CPlayerObj::Unk2FA0View::m_Unk0194");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0199) == 0x199, "CPlayerObj::Unk2FA0View::m_Unk0199");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bUnk019A) == 0x19A, "CPlayerObj::Unk2FA0View::m_bUnk019A");
@@ -4361,9 +4348,9 @@ static_assert(offsetof(CPlayerObj::Unk2FA0View, m_nUnk0240) == 0x240, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_nUnk0244) == 0x244, "CPlayerObj::Unk2FA0View::m_nUnk0244");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_fUnk0248) == 0x248, "CPlayerObj::Unk2FA0View::m_fUnk0248");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk024C) == 0x24C, "CPlayerObj::Unk2FA0View::m_Unk024C");
-static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk024D) == 0x24D, "CPlayerObj::Unk2FA0View::m_Unk024D");
+static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bAlignDuringSyncAction) == 0x24D, "CPlayerObj::Unk2FA0View::m_bAlignDuringSyncAction");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk024E) == 0x24E, "CPlayerObj::Unk2FA0View::m_Unk024E");
-static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk024F) == 0x24F, "CPlayerObj::Unk2FA0View::m_Unk024F");
+static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bAlignMatchTargetRotation) == 0x24F, "CPlayerObj::Unk2FA0View::m_bAlignMatchTargetRotation");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk0250) == 0x250, "CPlayerObj::Unk2FA0View::m_pUnk0250");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk0258) == 0x258, "CPlayerObj::Unk2FA0View::m_pUnk0258");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk0260) == 0x260, "CPlayerObj::Unk2FA0View::m_pUnk0260");
@@ -4377,7 +4364,7 @@ static_assert(offsetof(CPlayerObj::Unk2FA0View, m_fUnk049C) == 0x49C, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bUnk04A0) == 0x4A0, "CPlayerObj::Unk2FA0View::m_bUnk04A0");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bUnk04A1) == 0x4A1, "CPlayerObj::Unk2FA0View::m_bUnk04A1");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bUnk04A2) == 0x4A2, "CPlayerObj::Unk2FA0View::m_bUnk04A2");
-static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk04A3) == 0x4A3, "CPlayerObj::Unk2FA0View::m_Unk04A3");
+static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bPlayerValidateBehaviorNodeAnims) == 0x4A3, "CPlayerObj::Unk2FA0View::m_bPlayerValidateBehaviorNodeAnims");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk04A8) == 0x4A8, "CPlayerObj::Unk2FA0View::m_pUnk04A8");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk04B0) == 0x4B0, "CPlayerObj::Unk2FA0View::m_pUnk04B0");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk04B8) == 0x4B8, "CPlayerObj::Unk2FA0View::m_Unk04B8");
@@ -4420,7 +4407,7 @@ static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0634) == 0x634, "CPlayerObj
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk0638) == 0x638, "CPlayerObj::Unk2FA0View::m_pUnk0638");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0640) == 0x640, "CPlayerObj::Unk2FA0View::m_Unk0640");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk064C) == 0x64C, "CPlayerObj::Unk2FA0View::m_Unk064C");
-static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk0658) == 0x658, "CPlayerObj::Unk2FA0View::m_pUnk0658");
+static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pTarget) == 0x658, "CPlayerObj::Unk2FA0View::m_pTarget");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0660) == 0x660, "CPlayerObj::Unk2FA0View::m_Unk0660");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_nUnk0662) == 0x662, "CPlayerObj::Unk2FA0View::m_nUnk0662");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk067C) == 0x67C, "CPlayerObj::Unk2FA0View::m_Unk067C");
@@ -4456,7 +4443,7 @@ static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0B2C) == 0xB2C, "CPlayerObj
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_pUnk0B38) == 0xB38, "CPlayerObj::Unk2FA0View::m_pUnk0B38");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0B40) == 0xB40, "CPlayerObj::Unk2FA0View::m_Unk0B40");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0B4C) == 0xB4C, "CPlayerObj::Unk2FA0View::m_Unk0B4C");
-static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0B6C) == 0xB6C, "CPlayerObj::Unk2FA0View::m_Unk0B6C");
+static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bIsBlock) == 0xB6C, "CPlayerObj::Unk2FA0View::m_bIsBlock");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0B6D) == 0xB6D, "CPlayerObj::Unk2FA0View::m_Unk0B6D");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0B6F) == 0xB6F, "CPlayerObj::Unk2FA0View::m_Unk0B6F");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0B76) == 0xB76, "CPlayerObj::Unk2FA0View::m_Unk0B76");
@@ -4553,10 +4540,10 @@ static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0F20) == 0xF20, "CPlayerObj
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0F2C) == 0xF2C, "CPlayerObj::Unk2FA0View::m_Unk0F2C");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_fUnk0F3C) == 0xF3C, "CPlayerObj::Unk2FA0View::m_fUnk0F3C");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_fUnk0F40) == 0xF40, "CPlayerObj::Unk2FA0View::m_fUnk0F40");
-static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0F44) == 0xF44, "CPlayerObj::Unk2FA0View::m_Unk0F44");
+static_assert(offsetof(CPlayerObj::Unk2FA0View, m_eSlot) == 0xF44, "CPlayerObj::Unk2FA0View::m_eSlot");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bUnk0F48) == 0xF48, "CPlayerObj::Unk2FA0View::m_bUnk0F48");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0F4B) == 0xF4B, "CPlayerObj::Unk2FA0View::m_Unk0F4B");
-static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0F4C) == 0xF4C, "CPlayerObj::Unk2FA0View::m_Unk0F4C");
+static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bUpperBodyOnly) == 0xF4C, "CPlayerObj::Unk2FA0View::m_bUpperBodyOnly");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_Unk0F4D) == 0xF4D, "CPlayerObj::Unk2FA0View::m_Unk0F4D");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bUnk0F50) == 0xF50, "CPlayerObj::Unk2FA0View::m_bUnk0F50");
 static_assert(offsetof(CPlayerObj::Unk2FA0View, m_bUnk0F51) == 0xF51, "CPlayerObj::Unk2FA0View::m_bUnk0F51");
@@ -4581,9 +4568,9 @@ static_assert(offsetof(CPlayerObj::Unk2FA8View, m_pUnk0028) == 0x28, "CPlayerObj
 static_assert(offsetof(CPlayerObj::Unk2FA8View, m_pUnk0030) == 0x30, "CPlayerObj::Unk2FA8View::m_pUnk0030");
 static_assert(offsetof(CPlayerObj::Unk2FA8View, m_Unk0038) == 0x38, "CPlayerObj::Unk2FA8View::m_Unk0038");
 static_assert(offsetof(CPlayerObj::Unk2FA8View, m_Unk0044) == 0x44, "CPlayerObj::Unk2FA8View::m_Unk0044");
-static_assert(offsetof(CPlayerObj::Unk2FA8View, m_Unk0045) == 0x45, "CPlayerObj::Unk2FA8View::m_Unk0045");
-static_assert(offsetof(CPlayerObj::Unk2FA8View, m_Unk0046) == 0x46, "CPlayerObj::Unk2FA8View::m_Unk0046");
-static_assert(offsetof(CPlayerObj::Unk2FA8View, m_Unk0047) == 0x47, "CPlayerObj::Unk2FA8View::m_Unk0047");
+static_assert(offsetof(CPlayerObj::Unk2FA8View, m_bEnableFXForGrunts) == 0x45, "CPlayerObj::Unk2FA8View::m_bEnableFXForGrunts");
+static_assert(offsetof(CPlayerObj::Unk2FA8View, m_bEnableFXForKnownFMs) == 0x46, "CPlayerObj::Unk2FA8View::m_bEnableFXForKnownFMs");
+static_assert(offsetof(CPlayerObj::Unk2FA8View, m_bEnableFXForUnknownFMs) == 0x47, "CPlayerObj::Unk2FA8View::m_bEnableFXForUnknownFMs");
 static_assert(offsetof(CPlayerObj::Unk2FA8View, m_fUnk0048) == 0x48, "CPlayerObj::Unk2FA8View::m_fUnk0048");
 static_assert(offsetof(CPlayerObj::Unk2FA8View, m_fUnk004C) == 0x4C, "CPlayerObj::Unk2FA8View::m_fUnk004C");
 static_assert(offsetof(CPlayerObj::Unk2FA8View, m_nUnk0050) == 0x50, "CPlayerObj::Unk2FA8View::m_nUnk0050");
@@ -4663,16 +4650,19 @@ static_assert(offsetof(CPlayerObj::Unk2FC0View, m_nUnk0120) == 0x120, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_nUnk0124) == 0x124, "CPlayerObj::Unk2FC0View::m_nUnk0124");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk0128) == 0x128, "CPlayerObj::Unk2FC0View::m_Unk0128");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk012C) == 0x12C, "CPlayerObj::Unk2FC0View::m_Unk012C");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk0178) == 0x178, "CPlayerObj::Unk2FC0View::m_Unk0178");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk0190) == 0x190, "CPlayerObj::Unk2FC0View::m_Unk0190");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pPlayerActorID) == 0x178, "CPlayerObj::Unk2FC0View::m_pPlayerActorID");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pTargetActorID) == 0x180, "CPlayerObj::Unk2FC0View::m_pTargetActorID");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pSourceActorID) == 0x188, "CPlayerObj::Unk2FC0View::m_pSourceActorID");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pPlayerMountActorID) == 0x190, "CPlayerObj::Unk2FC0View::m_pPlayerMountActorID");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk0198) == 0x198, "CPlayerObj::Unk2FC0View::m_pUnk0198");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk01A0) == 0x1A0, "CPlayerObj::Unk2FC0View::m_pUnk01A0");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_nUnk01A8) == 0x1A8, "CPlayerObj::Unk2FC0View::m_nUnk01A8");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_bUnk01AC) == 0x1AC, "CPlayerObj::Unk2FC0View::m_bUnk01AC");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk01B0) == 0x1B0, "CPlayerObj::Unk2FC0View::m_Unk01B0");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk01B8) == 0x1B8, "CPlayerObj::Unk2FC0View::m_Unk01B8");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pRecitalRelay) == 0x1B0, "CPlayerObj::Unk2FC0View::m_pRecitalRelay");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pRelayStubEvent) == 0x1B8, "CPlayerObj::Unk2FC0View::m_pRelayStubEvent");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk01C0) == 0x1C0, "CPlayerObj::Unk2FC0View::m_Unk01C0");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk01C8) == 0x1C8, "CPlayerObj::Unk2FC0View::m_Unk01C8");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pTargetSettings) == 0x1D0, "CPlayerObj::Unk2FC0View::m_pTargetSettings");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_fUnk0210) == 0x210, "CPlayerObj::Unk2FC0View::m_fUnk0210");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk0298) == 0x298, "CPlayerObj::Unk2FC0View::m_pUnk0298");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk02A0) == 0x2A0, "CPlayerObj::Unk2FC0View::m_pUnk02A0");
@@ -4687,20 +4677,25 @@ static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk0388) == 0x388, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk0398) == 0x398, "CPlayerObj::Unk2FC0View::m_Unk0398");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk03A0) == 0x3A0, "CPlayerObj::Unk2FC0View::m_pUnk03A0");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk03B0) == 0x3B0, "CPlayerObj::Unk2FC0View::m_pUnk03B0");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk03B8) == 0x3B8, "CPlayerObj::Unk2FC0View::m_pUnk03B8");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pIdentifySettings) == 0x3B8, "CPlayerObj::Unk2FC0View::m_pIdentifySettings");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk03C0) == 0x3C0, "CPlayerObj::Unk2FC0View::m_pUnk03C0");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk03C8) == 0x3C8, "CPlayerObj::Unk2FC0View::m_pUnk03C8");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_nUnk03D0) == 0x3D0, "CPlayerObj::Unk2FC0View::m_nUnk03D0");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_bUnk03D4) == 0x3D4, "CPlayerObj::Unk2FC0View::m_bUnk03D4");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_nUnk03F4) == 0x3F4, "CPlayerObj::Unk2FC0View::m_nUnk03F4");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_nMaxIdentifyTargets) == 0x3F4, "CPlayerObj::Unk2FC0View::m_nMaxIdentifyTargets");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk03F8) == 0x3F8, "CPlayerObj::Unk2FC0View::m_Unk03F8");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk03FC) == 0x3FC, "CPlayerObj::Unk2FC0View::m_Unk03FC");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk0418) == 0x418, "CPlayerObj::Unk2FC0View::m_Unk0418");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk041C) == 0x41C, "CPlayerObj::Unk2FC0View::m_Unk041C");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk0430) == 0x430, "CPlayerObj::Unk2FC0View::m_Unk0430");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk0440) == 0x440, "CPlayerObj::Unk2FC0View::m_Unk0440");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk0458) == 0x458, "CPlayerObj::Unk2FC0View::m_Unk0458");
-static_assert(offsetof(CPlayerObj::Unk2FC0View, m_Unk0460) == 0x460, "CPlayerObj::Unk2FC0View::m_Unk0460");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_eStartActionId) == 0x418, "CPlayerObj::Unk2FC0View::m_eStartActionId");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_eCycleActionId) == 0x41C, "CPlayerObj::Unk2FC0View::m_eCycleActionId");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pInputPrompt) == 0x428, "CPlayerObj::Unk2FC0View::m_pInputPrompt");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk0430) == 0x430, "CPlayerObj::Unk2FC0View::m_pUnk0430");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pTargetPredicate) == 0x438, "CPlayerObj::Unk2FC0View::m_pTargetPredicate");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pPrimaryMarker) == 0x440, "CPlayerObj::Unk2FC0View::m_pPrimaryMarker");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pSecondaryMarker) == 0x448, "CPlayerObj::Unk2FC0View::m_pSecondaryMarker");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pOnMarkedTarget) == 0x450, "CPlayerObj::Unk2FC0View::m_pOnMarkedTarget");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pCommandSet) == 0x458, "CPlayerObj::Unk2FC0View::m_pCommandSet");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pFirstEvent) == 0x460, "CPlayerObj::Unk2FC0View::m_pFirstEvent");
+static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pCycleEvent) == 0x468, "CPlayerObj::Unk2FC0View::m_pCycleEvent");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk0498) == 0x498, "CPlayerObj::Unk2FC0View::m_pUnk0498");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_pUnk04A0) == 0x4A0, "CPlayerObj::Unk2FC0View::m_pUnk04A0");
 static_assert(offsetof(CPlayerObj::Unk2FC0View, m_nUnk04A8) == 0x4A8, "CPlayerObj::Unk2FC0View::m_nUnk04A8");
@@ -4752,7 +4747,8 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0010) == 0x10, "CPlayerObj
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0038) == 0x38, "CPlayerObj::Unk2FC8View::m_pUnk0038");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0048) == 0x48, "CPlayerObj::Unk2FC8View::m_pUnk0048");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0050) == 0x50, "CPlayerObj::Unk2FC8View::m_pUnk0050");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0070) == 0x70, "CPlayerObj::Unk2FC8View::m_pUnk0070");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pApertures) == 0x60, "CPlayerObj::Unk2FC8View::m_pApertures");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pSlowMo) == 0x70, "CPlayerObj::Unk2FC8View::m_pSlowMo");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_nUnk0080) == 0x80, "CPlayerObj::Unk2FC8View::m_nUnk0080");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_nUnk0084) == 0x84, "CPlayerObj::Unk2FC8View::m_nUnk0084");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0088) == 0x88, "CPlayerObj::Unk2FC8View::m_pUnk0088");
@@ -4811,7 +4807,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk04D0) == 0x4D0, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk04D8) == 0x4D8, "CPlayerObj::Unk2FC8View::m_pUnk04D8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk04E0) == 0x4E0, "CPlayerObj::Unk2FC8View::m_Unk04E0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk04E8) == 0x4E8, "CPlayerObj::Unk2FC8View::m_Unk04E8");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk04F0) == 0x4F0, "CPlayerObj::Unk2FC8View::m_pUnk04F0");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pAnchorNavMarker) == 0x4F0, "CPlayerObj::Unk2FC8View::m_pAnchorNavMarker");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk04F8) == 0x4F8, "CPlayerObj::Unk2FC8View::m_pUnk04F8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0500) == 0x500, "CPlayerObj::Unk2FC8View::m_pUnk0500");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0508) == 0x508, "CPlayerObj::Unk2FC8View::m_pUnk0508");
@@ -4831,7 +4827,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk057C) == 0x57C, "CPlayerObj
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0580) == 0x580, "CPlayerObj::Unk2FC8View::m_pUnk0580");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0588) == 0x588, "CPlayerObj::Unk2FC8View::m_pUnk0588");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0590) == 0x590, "CPlayerObj::Unk2FC8View::m_pUnk0590");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0598) == 0x598, "CPlayerObj::Unk2FC8View::m_pUnk0598");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pDefaultMapTarget) == 0x598, "CPlayerObj::Unk2FC8View::m_pDefaultMapTarget");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk05A8) == 0x5A8, "CPlayerObj::Unk2FC8View::m_fUnk05A8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk05AC) == 0x5AC, "CPlayerObj::Unk2FC8View::m_fUnk05AC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk05B0) == 0x5B0, "CPlayerObj::Unk2FC8View::m_fUnk05B0");
@@ -4866,6 +4862,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_nUnk08E8) == 0x8E8, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_nUnk08EC) == 0x8EC, "CPlayerObj::Unk2FC8View::m_nUnk08EC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_nUnk08F8) == 0x8F8, "CPlayerObj::Unk2FC8View::m_nUnk08F8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk08FC) == 0x8FC, "CPlayerObj::Unk2FC8View::m_Unk08FC");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pCameraDistance) == 0x940, "CPlayerObj::Unk2FC8View::m_pCameraDistance");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk0948) == 0x948, "CPlayerObj::Unk2FC8View::m_fUnk0948");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk094C) == 0x94C, "CPlayerObj::Unk2FC8View::m_fUnk094C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk0954) == 0x954, "CPlayerObj::Unk2FC8View::m_fUnk0954");
@@ -4876,6 +4873,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk0968) == 0x968, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk096C) == 0x96C, "CPlayerObj::Unk2FC8View::m_fUnk096C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0970) == 0x970, "CPlayerObj::Unk2FC8View::m_Unk0970");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0971) == 0x971, "CPlayerObj::Unk2FC8View::m_Unk0971");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pCameraStrafe) == 0x978, "CPlayerObj::Unk2FC8View::m_pCameraStrafe");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk0980) == 0x980, "CPlayerObj::Unk2FC8View::m_fUnk0980");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk0984) == 0x984, "CPlayerObj::Unk2FC8View::m_fUnk0984");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk098C) == 0x98C, "CPlayerObj::Unk2FC8View::m_fUnk098C");
@@ -4886,6 +4884,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk09A0) == 0x9A0, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk09A4) == 0x9A4, "CPlayerObj::Unk2FC8View::m_fUnk09A4");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk09A8) == 0x9A8, "CPlayerObj::Unk2FC8View::m_Unk09A8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk09A9) == 0x9A9, "CPlayerObj::Unk2FC8View::m_Unk09A9");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pCameraPedestal) == 0x9B0, "CPlayerObj::Unk2FC8View::m_pCameraPedestal");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk09B8) == 0x9B8, "CPlayerObj::Unk2FC8View::m_fUnk09B8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk09BC) == 0x9BC, "CPlayerObj::Unk2FC8View::m_fUnk09BC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk09C4) == 0x9C4, "CPlayerObj::Unk2FC8View::m_fUnk09C4");
@@ -4916,7 +4915,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0B08) == 0xB08, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0B10) == 0xB10, "CPlayerObj::Unk2FC8View::m_pUnk0B10");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0B1C) == 0xB1C, "CPlayerObj::Unk2FC8View::m_Unk0B1C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0B20) == 0xB20, "CPlayerObj::Unk2FC8View::m_pUnk0B20");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0B28) == 0xB28, "CPlayerObj::Unk2FC8View::m_pUnk0B28");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pBrightness) == 0xB28, "CPlayerObj::Unk2FC8View::m_pBrightness");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0B3C) == 0xB3C, "CPlayerObj::Unk2FC8View::m_Unk0B3C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0B40) == 0xB40, "CPlayerObj::Unk2FC8View::m_Unk0B40");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0B44) == 0xB44, "CPlayerObj::Unk2FC8View::m_Unk0B44");
@@ -4969,7 +4968,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0EA0) == 0xEA0, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0EA8) == 0xEA8, "CPlayerObj::Unk2FC8View::m_pUnk0EA8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0EB4) == 0xEB4, "CPlayerObj::Unk2FC8View::m_Unk0EB4");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0EB8) == 0xEB8, "CPlayerObj::Unk2FC8View::m_pUnk0EB8");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk0EC0) == 0xEC0, "CPlayerObj::Unk2FC8View::m_pUnk0EC0");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pContrast) == 0xEC0, "CPlayerObj::Unk2FC8View::m_pContrast");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0ED4) == 0xED4, "CPlayerObj::Unk2FC8View::m_Unk0ED4");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0ED8) == 0xED8, "CPlayerObj::Unk2FC8View::m_Unk0ED8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk0EDC) == 0xEDC, "CPlayerObj::Unk2FC8View::m_Unk0EDC");
@@ -5022,7 +5021,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1238) == 0x1238, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1240) == 0x1240, "CPlayerObj::Unk2FC8View::m_pUnk1240");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk124C) == 0x124C, "CPlayerObj::Unk2FC8View::m_Unk124C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1250) == 0x1250, "CPlayerObj::Unk2FC8View::m_pUnk1250");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1258) == 0x1258, "CPlayerObj::Unk2FC8View::m_pUnk1258");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pSharpness) == 0x1258, "CPlayerObj::Unk2FC8View::m_pSharpness");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk126C) == 0x126C, "CPlayerObj::Unk2FC8View::m_Unk126C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk1270) == 0x1270, "CPlayerObj::Unk2FC8View::m_Unk1270");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk1274) == 0x1274, "CPlayerObj::Unk2FC8View::m_Unk1274");
@@ -5075,7 +5074,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk15D0) == 0x15D0, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk15D8) == 0x15D8, "CPlayerObj::Unk2FC8View::m_pUnk15D8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk15E4) == 0x15E4, "CPlayerObj::Unk2FC8View::m_Unk15E4");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk15E8) == 0x15E8, "CPlayerObj::Unk2FC8View::m_pUnk15E8");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk15F0) == 0x15F0, "CPlayerObj::Unk2FC8View::m_pUnk15F0");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pSaturation) == 0x15F0, "CPlayerObj::Unk2FC8View::m_pSaturation");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk1604) == 0x1604, "CPlayerObj::Unk2FC8View::m_Unk1604");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk1608) == 0x1608, "CPlayerObj::Unk2FC8View::m_Unk1608");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk160C) == 0x160C, "CPlayerObj::Unk2FC8View::m_Unk160C");
@@ -5128,7 +5127,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1968) == 0x1968, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1970) == 0x1970, "CPlayerObj::Unk2FC8View::m_pUnk1970");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk197C) == 0x197C, "CPlayerObj::Unk2FC8View::m_Unk197C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1980) == 0x1980, "CPlayerObj::Unk2FC8View::m_pUnk1980");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1988) == 0x1988, "CPlayerObj::Unk2FC8View::m_pUnk1988");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pFilters) == 0x1988, "CPlayerObj::Unk2FC8View::m_pFilters");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk199C) == 0x199C, "CPlayerObj::Unk2FC8View::m_Unk199C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk19A0) == 0x19A0, "CPlayerObj::Unk2FC8View::m_Unk19A0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk19A4) == 0x19A4, "CPlayerObj::Unk2FC8View::m_Unk19A4");
@@ -5181,7 +5180,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1D00) == 0x1D00, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1D08) == 0x1D08, "CPlayerObj::Unk2FC8View::m_pUnk1D08");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk1D14) == 0x1D14, "CPlayerObj::Unk2FC8View::m_Unk1D14");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1D18) == 0x1D18, "CPlayerObj::Unk2FC8View::m_pUnk1D18");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk1D20) == 0x1D20, "CPlayerObj::Unk2FC8View::m_pUnk1D20");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pStyles) == 0x1D20, "CPlayerObj::Unk2FC8View::m_pStyles");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk1D34) == 0x1D34, "CPlayerObj::Unk2FC8View::m_Unk1D34");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk1D38) == 0x1D38, "CPlayerObj::Unk2FC8View::m_Unk1D38");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk1D3C) == 0x1D3C, "CPlayerObj::Unk2FC8View::m_Unk1D3C");
@@ -5234,7 +5233,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk2098) == 0x2098, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk20A0) == 0x20A0, "CPlayerObj::Unk2FC8View::m_pUnk20A0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk20AC) == 0x20AC, "CPlayerObj::Unk2FC8View::m_Unk20AC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk20B0) == 0x20B0, "CPlayerObj::Unk2FC8View::m_pUnk20B0");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk20B8) == 0x20B8, "CPlayerObj::Unk2FC8View::m_pUnk20B8");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pVignette) == 0x20B8, "CPlayerObj::Unk2FC8View::m_pVignette");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk20CC) == 0x20CC, "CPlayerObj::Unk2FC8View::m_Unk20CC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk20D0) == 0x20D0, "CPlayerObj::Unk2FC8View::m_Unk20D0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk20D4) == 0x20D4, "CPlayerObj::Unk2FC8View::m_Unk20D4");
@@ -5287,7 +5286,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk2430) == 0x2430, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk2438) == 0x2438, "CPlayerObj::Unk2FC8View::m_pUnk2438");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk2444) == 0x2444, "CPlayerObj::Unk2FC8View::m_Unk2444");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk2448) == 0x2448, "CPlayerObj::Unk2FC8View::m_pUnk2448");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk2450) == 0x2450, "CPlayerObj::Unk2FC8View::m_pUnk2450");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pTextures) == 0x2450, "CPlayerObj::Unk2FC8View::m_pTextures");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk2464) == 0x2464, "CPlayerObj::Unk2FC8View::m_Unk2464");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk2468) == 0x2468, "CPlayerObj::Unk2FC8View::m_Unk2468");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk246C) == 0x246C, "CPlayerObj::Unk2FC8View::m_Unk246C");
@@ -5340,7 +5339,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk27C8) == 0x27C8, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk27D0) == 0x27D0, "CPlayerObj::Unk2FC8View::m_pUnk27D0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk27DC) == 0x27DC, "CPlayerObj::Unk2FC8View::m_Unk27DC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk27E0) == 0x27E0, "CPlayerObj::Unk2FC8View::m_pUnk27E0");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk27E8) == 0x27E8, "CPlayerObj::Unk2FC8View::m_pUnk27E8");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pFrames) == 0x27E8, "CPlayerObj::Unk2FC8View::m_pFrames");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk27FC) == 0x27FC, "CPlayerObj::Unk2FC8View::m_Unk27FC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk2800) == 0x2800, "CPlayerObj::Unk2FC8View::m_Unk2800");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk2804) == 0x2804, "CPlayerObj::Unk2FC8View::m_Unk2804");
@@ -5393,7 +5392,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk2B60) == 0x2B60, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk2B68) == 0x2B68, "CPlayerObj::Unk2FC8View::m_pUnk2B68");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk2B74) == 0x2B74, "CPlayerObj::Unk2FC8View::m_Unk2B74");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk2B78) == 0x2B78, "CPlayerObj::Unk2FC8View::m_pUnk2B78");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk2B80) == 0x2B80, "CPlayerObj::Unk2FC8View::m_pUnk2B80");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pBackdrops) == 0x2B80, "CPlayerObj::Unk2FC8View::m_pBackdrops");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk2B94) == 0x2B94, "CPlayerObj::Unk2FC8View::m_Unk2B94");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk2B98) == 0x2B98, "CPlayerObj::Unk2FC8View::m_Unk2B98");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk2B9C) == 0x2B9C, "CPlayerObj::Unk2FC8View::m_Unk2B9C");
@@ -5485,7 +5484,9 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3078) == 0x3078, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3079) == 0x3079, "CPlayerObj::Unk2FC8View::m_Unk3079");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk307A) == 0x307A, "CPlayerObj::Unk2FC8View::m_Unk307A");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk307B) == 0x307B, "CPlayerObj::Unk2FC8View::m_Unk307B");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pLogos) == 0x3088, "CPlayerObj::Unk2FC8View::m_pLogos");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3094) == 0x3094, "CPlayerObj::Unk2FC8View::m_Unk3094");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk30A0) == 0x30A0, "CPlayerObj::Unk2FC8View::m_pUnk30A0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk30A8) == 0x30A8, "CPlayerObj::Unk2FC8View::m_fUnk30A8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk30AC) == 0x30AC, "CPlayerObj::Unk2FC8View::m_fUnk30AC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk30B4) == 0x30B4, "CPlayerObj::Unk2FC8View::m_fUnk30B4");
@@ -5496,6 +5497,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk30C8) == 0x30C8, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk30CC) == 0x30CC, "CPlayerObj::Unk2FC8View::m_fUnk30CC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk30D0) == 0x30D0, "CPlayerObj::Unk2FC8View::m_Unk30D0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk30D1) == 0x30D1, "CPlayerObj::Unk2FC8View::m_Unk30D1");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk30D8) == 0x30D8, "CPlayerObj::Unk2FC8View::m_pUnk30D8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk30E0) == 0x30E0, "CPlayerObj::Unk2FC8View::m_fUnk30E0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk30E4) == 0x30E4, "CPlayerObj::Unk2FC8View::m_fUnk30E4");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk30EC) == 0x30EC, "CPlayerObj::Unk2FC8View::m_fUnk30EC");
@@ -5515,6 +5517,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3138) == 0x3138, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3140) == 0x3140, "CPlayerObj::Unk2FC8View::m_pUnk3140");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3148) == 0x3148, "CPlayerObj::Unk2FC8View::m_pUnk3148");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3150) == 0x3150, "CPlayerObj::Unk2FC8View::m_pUnk3150");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3178) == 0x3178, "CPlayerObj::Unk2FC8View::m_pUnk3178");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3180) == 0x3180, "CPlayerObj::Unk2FC8View::m_fUnk3180");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3184) == 0x3184, "CPlayerObj::Unk2FC8View::m_fUnk3184");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk318C) == 0x318C, "CPlayerObj::Unk2FC8View::m_fUnk318C");
@@ -5531,6 +5534,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk31F8) == 0x31F8, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3237) == 0x3237, "CPlayerObj::Unk2FC8View::m_Unk3237");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3238) == 0x3238, "CPlayerObj::Unk2FC8View::m_Unk3238");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3277) == 0x3277, "CPlayerObj::Unk2FC8View::m_Unk3277");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3278) == 0x3278, "CPlayerObj::Unk2FC8View::m_pUnk3278");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3280) == 0x3280, "CPlayerObj::Unk2FC8View::m_fUnk3280");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3289) == 0x3289, "CPlayerObj::Unk2FC8View::m_Unk3289");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk328A) == 0x328A, "CPlayerObj::Unk2FC8View::m_Unk328A");
@@ -5541,6 +5545,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk32A0) == 0x32A0, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk32A8) == 0x32A8, "CPlayerObj::Unk2FC8View::m_pUnk32A8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk32B0) == 0x32B0, "CPlayerObj::Unk2FC8View::m_pUnk32B0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk32B8) == 0x32B8, "CPlayerObj::Unk2FC8View::m_pUnk32B8");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk32E0) == 0x32E0, "CPlayerObj::Unk2FC8View::m_pUnk32E0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk32E8) == 0x32E8, "CPlayerObj::Unk2FC8View::m_fUnk32E8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk32EC) == 0x32EC, "CPlayerObj::Unk2FC8View::m_fUnk32EC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk32F4) == 0x32F4, "CPlayerObj::Unk2FC8View::m_fUnk32F4");
@@ -5557,6 +5562,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3360) == 0x3360, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk339F) == 0x339F, "CPlayerObj::Unk2FC8View::m_Unk339F");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk33A0) == 0x33A0, "CPlayerObj::Unk2FC8View::m_Unk33A0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk33DF) == 0x33DF, "CPlayerObj::Unk2FC8View::m_Unk33DF");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk33E0) == 0x33E0, "CPlayerObj::Unk2FC8View::m_pUnk33E0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk33E8) == 0x33E8, "CPlayerObj::Unk2FC8View::m_fUnk33E8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk33F1) == 0x33F1, "CPlayerObj::Unk2FC8View::m_Unk33F1");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk33F2) == 0x33F2, "CPlayerObj::Unk2FC8View::m_Unk33F2");
@@ -5567,6 +5573,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3408) == 0x3408, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3410) == 0x3410, "CPlayerObj::Unk2FC8View::m_pUnk3410");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3418) == 0x3418, "CPlayerObj::Unk2FC8View::m_pUnk3418");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3420) == 0x3420, "CPlayerObj::Unk2FC8View::m_pUnk3420");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3448) == 0x3448, "CPlayerObj::Unk2FC8View::m_pUnk3448");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3450) == 0x3450, "CPlayerObj::Unk2FC8View::m_fUnk3450");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3454) == 0x3454, "CPlayerObj::Unk2FC8View::m_fUnk3454");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk345C) == 0x345C, "CPlayerObj::Unk2FC8View::m_fUnk345C");
@@ -5583,6 +5590,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk34C8) == 0x34C8, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3507) == 0x3507, "CPlayerObj::Unk2FC8View::m_Unk3507");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3508) == 0x3508, "CPlayerObj::Unk2FC8View::m_Unk3508");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3547) == 0x3547, "CPlayerObj::Unk2FC8View::m_Unk3547");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3548) == 0x3548, "CPlayerObj::Unk2FC8View::m_pUnk3548");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3550) == 0x3550, "CPlayerObj::Unk2FC8View::m_fUnk3550");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3559) == 0x3559, "CPlayerObj::Unk2FC8View::m_Unk3559");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk355A) == 0x355A, "CPlayerObj::Unk2FC8View::m_Unk355A");
@@ -5593,6 +5601,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3570) == 0x3570, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3578) == 0x3578, "CPlayerObj::Unk2FC8View::m_pUnk3578");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3580) == 0x3580, "CPlayerObj::Unk2FC8View::m_pUnk3580");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3588) == 0x3588, "CPlayerObj::Unk2FC8View::m_pUnk3588");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk35B0) == 0x35B0, "CPlayerObj::Unk2FC8View::m_pUnk35B0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk35B8) == 0x35B8, "CPlayerObj::Unk2FC8View::m_fUnk35B8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk35BC) == 0x35BC, "CPlayerObj::Unk2FC8View::m_fUnk35BC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk35C4) == 0x35C4, "CPlayerObj::Unk2FC8View::m_fUnk35C4");
@@ -5609,6 +5618,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3630) == 0x3630, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk366F) == 0x366F, "CPlayerObj::Unk2FC8View::m_Unk366F");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3670) == 0x3670, "CPlayerObj::Unk2FC8View::m_Unk3670");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk36AF) == 0x36AF, "CPlayerObj::Unk2FC8View::m_Unk36AF");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk36B0) == 0x36B0, "CPlayerObj::Unk2FC8View::m_pUnk36B0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk36B8) == 0x36B8, "CPlayerObj::Unk2FC8View::m_fUnk36B8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk36C1) == 0x36C1, "CPlayerObj::Unk2FC8View::m_Unk36C1");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk36C2) == 0x36C2, "CPlayerObj::Unk2FC8View::m_Unk36C2");
@@ -5619,6 +5629,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk36D8) == 0x36D8, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk36E0) == 0x36E0, "CPlayerObj::Unk2FC8View::m_pUnk36E0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk36E8) == 0x36E8, "CPlayerObj::Unk2FC8View::m_pUnk36E8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk36F0) == 0x36F0, "CPlayerObj::Unk2FC8View::m_pUnk36F0");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3718) == 0x3718, "CPlayerObj::Unk2FC8View::m_pUnk3718");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3720) == 0x3720, "CPlayerObj::Unk2FC8View::m_fUnk3720");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3724) == 0x3724, "CPlayerObj::Unk2FC8View::m_fUnk3724");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk372C) == 0x372C, "CPlayerObj::Unk2FC8View::m_fUnk372C");
@@ -5635,6 +5646,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3798) == 0x3798, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk37D7) == 0x37D7, "CPlayerObj::Unk2FC8View::m_Unk37D7");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk37D8) == 0x37D8, "CPlayerObj::Unk2FC8View::m_Unk37D8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3817) == 0x3817, "CPlayerObj::Unk2FC8View::m_Unk3817");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3818) == 0x3818, "CPlayerObj::Unk2FC8View::m_pUnk3818");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3820) == 0x3820, "CPlayerObj::Unk2FC8View::m_fUnk3820");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3829) == 0x3829, "CPlayerObj::Unk2FC8View::m_Unk3829");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk382A) == 0x382A, "CPlayerObj::Unk2FC8View::m_Unk382A");
@@ -5645,6 +5657,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3840) == 0x3840, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3848) == 0x3848, "CPlayerObj::Unk2FC8View::m_pUnk3848");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3850) == 0x3850, "CPlayerObj::Unk2FC8View::m_pUnk3850");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3858) == 0x3858, "CPlayerObj::Unk2FC8View::m_pUnk3858");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3880) == 0x3880, "CPlayerObj::Unk2FC8View::m_pUnk3880");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3888) == 0x3888, "CPlayerObj::Unk2FC8View::m_fUnk3888");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk388C) == 0x388C, "CPlayerObj::Unk2FC8View::m_fUnk388C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3894) == 0x3894, "CPlayerObj::Unk2FC8View::m_fUnk3894");
@@ -5661,6 +5674,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3900) == 0x3900, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk393F) == 0x393F, "CPlayerObj::Unk2FC8View::m_Unk393F");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3940) == 0x3940, "CPlayerObj::Unk2FC8View::m_Unk3940");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk397F) == 0x397F, "CPlayerObj::Unk2FC8View::m_Unk397F");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3980) == 0x3980, "CPlayerObj::Unk2FC8View::m_pUnk3980");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3988) == 0x3988, "CPlayerObj::Unk2FC8View::m_fUnk3988");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3991) == 0x3991, "CPlayerObj::Unk2FC8View::m_Unk3991");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3992) == 0x3992, "CPlayerObj::Unk2FC8View::m_Unk3992");
@@ -5718,7 +5732,9 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3C20) == 0x3C20, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3C21) == 0x3C21, "CPlayerObj::Unk2FC8View::m_Unk3C21");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3C22) == 0x3C22, "CPlayerObj::Unk2FC8View::m_Unk3C22");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3C23) == 0x3C23, "CPlayerObj::Unk2FC8View::m_Unk3C23");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pStickers) == 0x3C30, "CPlayerObj::Unk2FC8View::m_pStickers");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3C3C) == 0x3C3C, "CPlayerObj::Unk2FC8View::m_Unk3C3C");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3C48) == 0x3C48, "CPlayerObj::Unk2FC8View::m_pUnk3C48");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3C50) == 0x3C50, "CPlayerObj::Unk2FC8View::m_fUnk3C50");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3C54) == 0x3C54, "CPlayerObj::Unk2FC8View::m_fUnk3C54");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3C5C) == 0x3C5C, "CPlayerObj::Unk2FC8View::m_fUnk3C5C");
@@ -5729,6 +5745,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3C70) == 0x3C70, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3C74) == 0x3C74, "CPlayerObj::Unk2FC8View::m_fUnk3C74");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3C78) == 0x3C78, "CPlayerObj::Unk2FC8View::m_Unk3C78");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3C79) == 0x3C79, "CPlayerObj::Unk2FC8View::m_Unk3C79");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3C80) == 0x3C80, "CPlayerObj::Unk2FC8View::m_pUnk3C80");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3C88) == 0x3C88, "CPlayerObj::Unk2FC8View::m_fUnk3C88");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3C8C) == 0x3C8C, "CPlayerObj::Unk2FC8View::m_fUnk3C8C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3C94) == 0x3C94, "CPlayerObj::Unk2FC8View::m_fUnk3C94");
@@ -5748,6 +5765,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3CE0) == 0x3CE0, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3CE8) == 0x3CE8, "CPlayerObj::Unk2FC8View::m_pUnk3CE8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3CF0) == 0x3CF0, "CPlayerObj::Unk2FC8View::m_pUnk3CF0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3CF8) == 0x3CF8, "CPlayerObj::Unk2FC8View::m_pUnk3CF8");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3D20) == 0x3D20, "CPlayerObj::Unk2FC8View::m_pUnk3D20");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3D28) == 0x3D28, "CPlayerObj::Unk2FC8View::m_fUnk3D28");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3D2C) == 0x3D2C, "CPlayerObj::Unk2FC8View::m_fUnk3D2C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3D34) == 0x3D34, "CPlayerObj::Unk2FC8View::m_fUnk3D34");
@@ -5764,6 +5782,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3DA0) == 0x3DA0, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3DDF) == 0x3DDF, "CPlayerObj::Unk2FC8View::m_Unk3DDF");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3DE0) == 0x3DE0, "CPlayerObj::Unk2FC8View::m_Unk3DE0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3E1F) == 0x3E1F, "CPlayerObj::Unk2FC8View::m_Unk3E1F");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3E20) == 0x3E20, "CPlayerObj::Unk2FC8View::m_pUnk3E20");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3E28) == 0x3E28, "CPlayerObj::Unk2FC8View::m_fUnk3E28");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3E31) == 0x3E31, "CPlayerObj::Unk2FC8View::m_Unk3E31");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3E32) == 0x3E32, "CPlayerObj::Unk2FC8View::m_Unk3E32");
@@ -5774,6 +5793,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3E48) == 0x3E48, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3E50) == 0x3E50, "CPlayerObj::Unk2FC8View::m_pUnk3E50");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3E58) == 0x3E58, "CPlayerObj::Unk2FC8View::m_pUnk3E58");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3E60) == 0x3E60, "CPlayerObj::Unk2FC8View::m_pUnk3E60");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3E88) == 0x3E88, "CPlayerObj::Unk2FC8View::m_pUnk3E88");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3E90) == 0x3E90, "CPlayerObj::Unk2FC8View::m_fUnk3E90");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3E94) == 0x3E94, "CPlayerObj::Unk2FC8View::m_fUnk3E94");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3E9C) == 0x3E9C, "CPlayerObj::Unk2FC8View::m_fUnk3E9C");
@@ -5790,6 +5810,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3F08) == 0x3F08, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3F47) == 0x3F47, "CPlayerObj::Unk2FC8View::m_Unk3F47");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3F48) == 0x3F48, "CPlayerObj::Unk2FC8View::m_Unk3F48");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3F87) == 0x3F87, "CPlayerObj::Unk2FC8View::m_Unk3F87");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3F88) == 0x3F88, "CPlayerObj::Unk2FC8View::m_pUnk3F88");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3F90) == 0x3F90, "CPlayerObj::Unk2FC8View::m_fUnk3F90");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3F99) == 0x3F99, "CPlayerObj::Unk2FC8View::m_Unk3F99");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk3F9A) == 0x3F9A, "CPlayerObj::Unk2FC8View::m_Unk3F9A");
@@ -5800,6 +5821,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3FB0) == 0x3FB0, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3FB8) == 0x3FB8, "CPlayerObj::Unk2FC8View::m_pUnk3FB8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3FC0) == 0x3FC0, "CPlayerObj::Unk2FC8View::m_pUnk3FC0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3FC8) == 0x3FC8, "CPlayerObj::Unk2FC8View::m_pUnk3FC8");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk3FF0) == 0x3FF0, "CPlayerObj::Unk2FC8View::m_pUnk3FF0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3FF8) == 0x3FF8, "CPlayerObj::Unk2FC8View::m_fUnk3FF8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk3FFC) == 0x3FFC, "CPlayerObj::Unk2FC8View::m_fUnk3FFC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4004) == 0x4004, "CPlayerObj::Unk2FC8View::m_fUnk4004");
@@ -5816,6 +5838,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4070) == 0x4070, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk40AF) == 0x40AF, "CPlayerObj::Unk2FC8View::m_Unk40AF");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk40B0) == 0x40B0, "CPlayerObj::Unk2FC8View::m_Unk40B0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk40EF) == 0x40EF, "CPlayerObj::Unk2FC8View::m_Unk40EF");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk40F0) == 0x40F0, "CPlayerObj::Unk2FC8View::m_pUnk40F0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk40F8) == 0x40F8, "CPlayerObj::Unk2FC8View::m_fUnk40F8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4101) == 0x4101, "CPlayerObj::Unk2FC8View::m_Unk4101");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4102) == 0x4102, "CPlayerObj::Unk2FC8View::m_Unk4102");
@@ -5826,6 +5849,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4118) == 0x4118, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4120) == 0x4120, "CPlayerObj::Unk2FC8View::m_pUnk4120");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4128) == 0x4128, "CPlayerObj::Unk2FC8View::m_pUnk4128");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4130) == 0x4130, "CPlayerObj::Unk2FC8View::m_pUnk4130");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4158) == 0x4158, "CPlayerObj::Unk2FC8View::m_pUnk4158");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4160) == 0x4160, "CPlayerObj::Unk2FC8View::m_fUnk4160");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4164) == 0x4164, "CPlayerObj::Unk2FC8View::m_fUnk4164");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk416C) == 0x416C, "CPlayerObj::Unk2FC8View::m_fUnk416C");
@@ -5842,6 +5866,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk41D8) == 0x41D8, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4217) == 0x4217, "CPlayerObj::Unk2FC8View::m_Unk4217");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4218) == 0x4218, "CPlayerObj::Unk2FC8View::m_Unk4218");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4257) == 0x4257, "CPlayerObj::Unk2FC8View::m_Unk4257");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4258) == 0x4258, "CPlayerObj::Unk2FC8View::m_pUnk4258");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4260) == 0x4260, "CPlayerObj::Unk2FC8View::m_fUnk4260");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4269) == 0x4269, "CPlayerObj::Unk2FC8View::m_Unk4269");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk426A) == 0x426A, "CPlayerObj::Unk2FC8View::m_Unk426A");
@@ -5852,6 +5877,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4280) == 0x4280, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4288) == 0x4288, "CPlayerObj::Unk2FC8View::m_pUnk4288");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4290) == 0x4290, "CPlayerObj::Unk2FC8View::m_pUnk4290");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4298) == 0x4298, "CPlayerObj::Unk2FC8View::m_pUnk4298");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk42C0) == 0x42C0, "CPlayerObj::Unk2FC8View::m_pUnk42C0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk42C8) == 0x42C8, "CPlayerObj::Unk2FC8View::m_fUnk42C8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk42CC) == 0x42CC, "CPlayerObj::Unk2FC8View::m_fUnk42CC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk42D4) == 0x42D4, "CPlayerObj::Unk2FC8View::m_fUnk42D4");
@@ -5868,6 +5894,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4340) == 0x4340, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk437F) == 0x437F, "CPlayerObj::Unk2FC8View::m_Unk437F");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4380) == 0x4380, "CPlayerObj::Unk2FC8View::m_Unk4380");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk43BF) == 0x43BF, "CPlayerObj::Unk2FC8View::m_Unk43BF");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk43C0) == 0x43C0, "CPlayerObj::Unk2FC8View::m_pUnk43C0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk43C8) == 0x43C8, "CPlayerObj::Unk2FC8View::m_fUnk43C8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk43D1) == 0x43D1, "CPlayerObj::Unk2FC8View::m_Unk43D1");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk43D2) == 0x43D2, "CPlayerObj::Unk2FC8View::m_Unk43D2");
@@ -5878,6 +5905,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk43E8) == 0x43E8, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk43F0) == 0x43F0, "CPlayerObj::Unk2FC8View::m_pUnk43F0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk43F8) == 0x43F8, "CPlayerObj::Unk2FC8View::m_pUnk43F8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4400) == 0x4400, "CPlayerObj::Unk2FC8View::m_pUnk4400");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4428) == 0x4428, "CPlayerObj::Unk2FC8View::m_pUnk4428");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4430) == 0x4430, "CPlayerObj::Unk2FC8View::m_fUnk4430");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4434) == 0x4434, "CPlayerObj::Unk2FC8View::m_fUnk4434");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk443C) == 0x443C, "CPlayerObj::Unk2FC8View::m_fUnk443C");
@@ -5894,6 +5922,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk44A8) == 0x44A8, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk44E7) == 0x44E7, "CPlayerObj::Unk2FC8View::m_Unk44E7");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk44E8) == 0x44E8, "CPlayerObj::Unk2FC8View::m_Unk44E8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4527) == 0x4527, "CPlayerObj::Unk2FC8View::m_Unk4527");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4528) == 0x4528, "CPlayerObj::Unk2FC8View::m_pUnk4528");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4530) == 0x4530, "CPlayerObj::Unk2FC8View::m_fUnk4530");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4539) == 0x4539, "CPlayerObj::Unk2FC8View::m_Unk4539");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk453A) == 0x453A, "CPlayerObj::Unk2FC8View::m_Unk453A");
@@ -5947,7 +5976,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk47F0) == 0x47F0, "CPlayerO
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4818) == 0x4818, "CPlayerObj::Unk2FC8View::m_pUnk4818");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4838) == 0x4838, "CPlayerObj::Unk2FC8View::m_pUnk4838");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_nUnk4890) == 0x4890, "CPlayerObj::Unk2FC8View::m_nUnk4890");
-static_assert(offsetof(CPlayerObj::Unk2FC8View, m_nUnk4894) == 0x4894, "CPlayerObj::Unk2FC8View::m_nUnk4894");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_nEnterWindowTime) == 0x4894, "CPlayerObj::Unk2FC8View::m_nEnterWindowTime");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4898) == 0x4898, "CPlayerObj::Unk2FC8View::m_Unk4898");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk48C0) == 0x48C0, "CPlayerObj::Unk2FC8View::m_pUnk48C0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk48C8) == 0x48C8, "CPlayerObj::Unk2FC8View::m_Unk48C8");
@@ -5971,6 +6000,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4C98) == 0x4C98, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4C99) == 0x4C99, "CPlayerObj::Unk2FC8View::m_Unk4C99");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4C9A) == 0x4C9A, "CPlayerObj::Unk2FC8View::m_Unk4C9A");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4C9B) == 0x4C9B, "CPlayerObj::Unk2FC8View::m_Unk4C9B");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4CA0) == 0x4CA0, "CPlayerObj::Unk2FC8View::m_pUnk4CA0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4CA8) == 0x4CA8, "CPlayerObj::Unk2FC8View::m_fUnk4CA8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4CAC) == 0x4CAC, "CPlayerObj::Unk2FC8View::m_fUnk4CAC");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4CB4) == 0x4CB4, "CPlayerObj::Unk2FC8View::m_fUnk4CB4");
@@ -5987,6 +6017,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4D20) == 0x4D20, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4D5F) == 0x4D5F, "CPlayerObj::Unk2FC8View::m_Unk4D5F");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4D60) == 0x4D60, "CPlayerObj::Unk2FC8View::m_Unk4D60");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4D9F) == 0x4D9F, "CPlayerObj::Unk2FC8View::m_Unk4D9F");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pCameraRollParam) == 0x4DA0, "CPlayerObj::Unk2FC8View::m_pCameraRollParam");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4DA8) == 0x4DA8, "CPlayerObj::Unk2FC8View::m_fUnk4DA8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4DB1) == 0x4DB1, "CPlayerObj::Unk2FC8View::m_Unk4DB1");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4DB2) == 0x4DB2, "CPlayerObj::Unk2FC8View::m_Unk4DB2");
@@ -6002,6 +6033,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4E00) == 0x4E00, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4E01) == 0x4E01, "CPlayerObj::Unk2FC8View::m_Unk4E01");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4E02) == 0x4E02, "CPlayerObj::Unk2FC8View::m_Unk4E02");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4E03) == 0x4E03, "CPlayerObj::Unk2FC8View::m_Unk4E03");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk4E08) == 0x4E08, "CPlayerObj::Unk2FC8View::m_pUnk4E08");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4E10) == 0x4E10, "CPlayerObj::Unk2FC8View::m_fUnk4E10");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4E14) == 0x4E14, "CPlayerObj::Unk2FC8View::m_fUnk4E14");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4E1C) == 0x4E1C, "CPlayerObj::Unk2FC8View::m_fUnk4E1C");
@@ -6018,6 +6050,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4E88) == 0x4E88, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4EC7) == 0x4EC7, "CPlayerObj::Unk2FC8View::m_Unk4EC7");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4EC8) == 0x4EC8, "CPlayerObj::Unk2FC8View::m_Unk4EC8");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4F07) == 0x4F07, "CPlayerObj::Unk2FC8View::m_Unk4F07");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pCameraFOVParam) == 0x4F08, "CPlayerObj::Unk2FC8View::m_pCameraFOVParam");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk4F10) == 0x4F10, "CPlayerObj::Unk2FC8View::m_fUnk4F10");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4F19) == 0x4F19, "CPlayerObj::Unk2FC8View::m_Unk4F19");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk4F1A) == 0x4F1A, "CPlayerObj::Unk2FC8View::m_Unk4F1A");
@@ -6048,6 +6081,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5008) == 0x5008, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5009) == 0x5009, "CPlayerObj::Unk2FC8View::m_Unk5009");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk500A) == 0x500A, "CPlayerObj::Unk2FC8View::m_Unk500A");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk500B) == 0x500B, "CPlayerObj::Unk2FC8View::m_Unk500B");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk5010) == 0x5010, "CPlayerObj::Unk2FC8View::m_pUnk5010");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk5018) == 0x5018, "CPlayerObj::Unk2FC8View::m_fUnk5018");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk501C) == 0x501C, "CPlayerObj::Unk2FC8View::m_fUnk501C");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk5024) == 0x5024, "CPlayerObj::Unk2FC8View::m_fUnk5024");
@@ -6065,6 +6099,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5090) == 0x5090, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk50CF) == 0x50CF, "CPlayerObj::Unk2FC8View::m_Unk50CF");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk50D0) == 0x50D0, "CPlayerObj::Unk2FC8View::m_Unk50D0");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk510F) == 0x510F, "CPlayerObj::Unk2FC8View::m_Unk510F");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pFocusDistanceParam) == 0x5110, "CPlayerObj::Unk2FC8View::m_pFocusDistanceParam");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk5118) == 0x5118, "CPlayerObj::Unk2FC8View::m_fUnk5118");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5121) == 0x5121, "CPlayerObj::Unk2FC8View::m_Unk5121");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5122) == 0x5122, "CPlayerObj::Unk2FC8View::m_Unk5122");
@@ -6080,6 +6115,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5170) == 0x5170, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5171) == 0x5171, "CPlayerObj::Unk2FC8View::m_Unk5171");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5172) == 0x5172, "CPlayerObj::Unk2FC8View::m_Unk5172");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5173) == 0x5173, "CPlayerObj::Unk2FC8View::m_Unk5173");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pUnk5178) == 0x5178, "CPlayerObj::Unk2FC8View::m_pUnk5178");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk5180) == 0x5180, "CPlayerObj::Unk2FC8View::m_fUnk5180");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk5184) == 0x5184, "CPlayerObj::Unk2FC8View::m_fUnk5184");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk518C) == 0x518C, "CPlayerObj::Unk2FC8View::m_fUnk518C");
@@ -6097,6 +6133,7 @@ static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk51F8) == 0x51F8, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5237) == 0x5237, "CPlayerObj::Unk2FC8View::m_Unk5237");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5238) == 0x5238, "CPlayerObj::Unk2FC8View::m_Unk5238");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5277) == 0x5277, "CPlayerObj::Unk2FC8View::m_Unk5277");
+static_assert(offsetof(CPlayerObj::Unk2FC8View, m_pBlurIntensityParam) == 0x5278, "CPlayerObj::Unk2FC8View::m_pBlurIntensityParam");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_fUnk5280) == 0x5280, "CPlayerObj::Unk2FC8View::m_fUnk5280");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk5289) == 0x5289, "CPlayerObj::Unk2FC8View::m_Unk5289");
 static_assert(offsetof(CPlayerObj::Unk2FC8View, m_Unk528A) == 0x528A, "CPlayerObj::Unk2FC8View::m_Unk528A");
@@ -6182,11 +6219,14 @@ static_assert(offsetof(CPlayerObj::Unk2FE0View, m_pUnk0218) == 0x218, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2FE0View, m_Unk0250) == 0x250, "CPlayerObj::Unk2FE0View::m_Unk0250");
 static_assert(offsetof(CPlayerObj::Unk2FE8View, m_pUnk0000) == 0x0, "CPlayerObj::Unk2FE8View::m_pUnk0000");
 static_assert(offsetof(CPlayerObj::Unk2FE8View, m_pUnk0008) == 0x8, "CPlayerObj::Unk2FE8View::m_pUnk0008");
-static_assert(offsetof(CPlayerObj::Unk2FE8View, m_Unk0010) == 0x10, "CPlayerObj::Unk2FE8View::m_Unk0010");
+static_assert(offsetof(CPlayerObj::Unk2FE8View, m_pBehaviorRuleset) == 0x10, "CPlayerObj::Unk2FE8View::m_pBehaviorRuleset");
 static_assert(offsetof(CPlayerObj::Unk2FE8View, m_Unk0018) == 0x18, "CPlayerObj::Unk2FE8View::m_Unk0018");
 static_assert(offsetof(CPlayerObj::Unk2FE8View, m_pUnk0020) == 0x20, "CPlayerObj::Unk2FE8View::m_pUnk0020");
 static_assert(offsetof(CPlayerObj::Unk2FE8View, m_Unk0028) == 0x28, "CPlayerObj::Unk2FE8View::m_Unk0028");
 static_assert(offsetof(CPlayerObj::Unk2FE8View, m_pUnk0030) == 0x30, "CPlayerObj::Unk2FE8View::m_pUnk0030");
+static_assert(offsetof(CPlayerObj::Unk2FE8View, m_pDefaultBehavior) == 0x38, "CPlayerObj::Unk2FE8View::m_pDefaultBehavior");
+static_assert(offsetof(CPlayerObj::Unk2FE8View, m_pSpectatorBehavior) == 0x40, "CPlayerObj::Unk2FE8View::m_pSpectatorBehavior");
+static_assert(offsetof(CPlayerObj::Unk2FE8View, m_pDefaultCharacterDissolve) == 0x48, "CPlayerObj::Unk2FE8View::m_pDefaultCharacterDissolve");
 static_assert(offsetof(CPlayerObj::Unk2FE8View, m_pUnk0050) == 0x50, "CPlayerObj::Unk2FE8View::m_pUnk0050");
 static_assert(offsetof(CPlayerObj::Unk2FE8View, m_Unk0489) == 0x489, "CPlayerObj::Unk2FE8View::m_Unk0489");
 static_assert(offsetof(CPlayerObj::Unk2FE8View, m_Unk048A) == 0x48A, "CPlayerObj::Unk2FE8View::m_Unk048A");
@@ -6219,14 +6259,14 @@ static_assert(offsetof(CPlayerObj::Unk3A50View, m_pUnk0008) == 0x8, "CPlayerObj:
 static_assert(offsetof(CPlayerObj::Unk3A50View, m_Unk0270) == 0x270, "CPlayerObj::Unk3A50View::m_Unk0270");
 static_assert(offsetof(CPlayerObj::Unk3A50View, m_pUnk0410) == 0x410, "CPlayerObj::Unk3A50View::m_pUnk0410");
 static_assert(offsetof(CPlayerObj::Unk3A50View, m_pUnk0548) == 0x548, "CPlayerObj::Unk3A50View::m_pUnk0548");
-static_assert(offsetof(CPlayerObj::Unk3AD0View, m_nUnk0000) == 0x0, "CPlayerObj::Unk3AD0View::m_nUnk0000");
-static_assert(offsetof(CPlayerObj::Unk3AD0View, m_pUnk0008) == 0x8, "CPlayerObj::Unk3AD0View::m_pUnk0008");
-static_assert(offsetof(CPlayerObj::Unk3AD0View, m_pUnk0010) == 0x10, "CPlayerObj::Unk3AD0View::m_pUnk0010");
-static_assert(offsetof(CPlayerObj::Unk3AD0View, m_pUnk0018) == 0x18, "CPlayerObj::Unk3AD0View::m_pUnk0018");
-static_assert(offsetof(CPlayerObj::Unk3B78View, m_nUnk0000) == 0x0, "CPlayerObj::Unk3B78View::m_nUnk0000");
-static_assert(offsetof(CPlayerObj::Unk3B78View, m_pUnk0008) == 0x8, "CPlayerObj::Unk3B78View::m_pUnk0008");
-static_assert(offsetof(CPlayerObj::Unk3B78View, m_pUnk0010) == 0x10, "CPlayerObj::Unk3B78View::m_pUnk0010");
-static_assert(offsetof(CPlayerObj::Unk3B78View, m_pUnk0018) == 0x18, "CPlayerObj::Unk3B78View::m_pUnk0018");
+static_assert(offsetof(CPlayerObj::LastKnownPositionNavMarkerView, m_nUnk0000) == 0x0, "CPlayerObj::LastKnownPositionNavMarkerView::m_nUnk0000");
+static_assert(offsetof(CPlayerObj::LastKnownPositionNavMarkerView, m_pUnk0008) == 0x8, "CPlayerObj::LastKnownPositionNavMarkerView::m_pUnk0008");
+static_assert(offsetof(CPlayerObj::LastKnownPositionNavMarkerView, m_pUnk0010) == 0x10, "CPlayerObj::LastKnownPositionNavMarkerView::m_pUnk0010");
+static_assert(offsetof(CPlayerObj::LastKnownPositionNavMarkerView, m_pUnk0018) == 0x18, "CPlayerObj::LastKnownPositionNavMarkerView::m_pUnk0018");
+static_assert(offsetof(CPlayerObj::DefaultMapTargetView, m_nUnk0000) == 0x0, "CPlayerObj::DefaultMapTargetView::m_nUnk0000");
+static_assert(offsetof(CPlayerObj::DefaultMapTargetView, m_pUnk0008) == 0x8, "CPlayerObj::DefaultMapTargetView::m_pUnk0008");
+static_assert(offsetof(CPlayerObj::DefaultMapTargetView, m_pUnk0010) == 0x10, "CPlayerObj::DefaultMapTargetView::m_pUnk0010");
+static_assert(offsetof(CPlayerObj::DefaultMapTargetView, m_pUnk0018) == 0x18, "CPlayerObj::DefaultMapTargetView::m_pUnk0018");
 static_assert(offsetof(CPlayerObj::Unk3BA8View, m_pUnk0078) == 0x78, "CPlayerObj::Unk3BA8View::m_pUnk0078");
 static_assert(offsetof(CPlayerObj::Unk3BA8View, m_Unk0080) == 0x80, "CPlayerObj::Unk3BA8View::m_Unk0080");
 static_assert(offsetof(CPlayerObj::Unk3BA8View, m_nUnk01C0) == 0x1C0, "CPlayerObj::Unk3BA8View::m_nUnk01C0");
@@ -6253,6 +6293,7 @@ static_assert(offsetof(CPlayerObj::Unk3EC8View, m_pUnk0058) == 0x58, "CPlayerObj
 static_assert(offsetof(CPlayerObj::Unk3EC8View, m_pUnk00B0) == 0xB0, "CPlayerObj::Unk3EC8View::m_pUnk00B0");
 static_assert(offsetof(CPlayerObj::Unk3EC8View, m_pUnk00B8) == 0xB8, "CPlayerObj::Unk3EC8View::m_pUnk00B8");
 static_assert(offsetof(CPlayerObj::Unk3EC8View, m_Unk00C8) == 0xC8, "CPlayerObj::Unk3EC8View::m_Unk00C8");
+static_assert(offsetof(CPlayerObj::Unk3EC8View, m_pHiddenFxSequence) == 0xD0, "CPlayerObj::Unk3EC8View::m_pHiddenFxSequence");
 static_assert(offsetof(CPlayerObj::Unk3EC8View, m_nUnk00FE) == 0xFE, "CPlayerObj::Unk3EC8View::m_nUnk00FE");
 static_assert(offsetof(CPlayerObj::Unk3F00View, m_pUnk0000) == 0x0, "CPlayerObj::Unk3F00View::m_pUnk0000");
 static_assert(offsetof(CPlayerObj::Unk3F00View, m_pUnk0008) == 0x8, "CPlayerObj::Unk3F00View::m_pUnk0008");

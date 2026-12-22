@@ -164,14 +164,14 @@ public:
     CPlayerObjUnk3B60View* m_pUnk01E8;           // +0x1E8  memory is reached through it, Steam 0x109ae8, GOG 0x19e9e8
     void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
     CPlayerObjUnk3B70View* m_pUnk01F8;           // +0x1F8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    struct Unk0200View : ObjectView {
+    struct DefaultMapTargetView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
     };
-    Unk0200View* m_pUnk0200;                     // +0x200  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    DefaultMapTargetView* m_pDefaultMapTarget;   // +0x200  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_nQuestRecord;                       // +0x208  derived
     //     Lua NavMarker:GetQuestRecord: this field is the method's only effect on self. Lua NavMarker:SetQuestRecord: its method 0x1a23234 stores its argument in this field.
     float m_fUnk0210;                            // +0x210  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
@@ -217,7 +217,7 @@ public:
     uint16 m_Unk0238;                            // +0x238  kind not proven: compared, Steam 0x4314be, GOG 0x52f7a6
     uint8 _pad_023A[0x6];
     CPlayerObjUnk3BB8View* m_pUnk0240;           // +0x240  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk0248;                            // +0x248  kind not proven: compared with zero, Steam 0x109c20, GOG 0x19eb20
+    const char* m_szIconTexture;                 // +0x248  the setting Interface.NavMarkerType.IconTexture fills it, Steam 0x17fe730, GOG 0x182703c; an address is stored in it, Steam 0x17fe730, GOG 0x182703c
     uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0x109c3d, GOG 0x19eb3d
     uint64 m_Unk0258;                            // +0x258  kind not proven: compared with zero, Steam 0x109c70, GOG 0x19eb70
     uint64 m_Unk0260;                            // +0x260  kind not proven: compared with zero, Steam 0x109c8c, GOG 0x19eb8c
@@ -298,7 +298,7 @@ static_assert(offsetof(NavMarker, m_Unk01E4) == 0x1E4, "NavMarker::m_Unk01E4");
 static_assert(offsetof(NavMarker, m_pUnk01E8) == 0x1E8, "NavMarker::m_pUnk01E8");
 static_assert(offsetof(NavMarker, m_pUnk01F0) == 0x1F0, "NavMarker::m_pUnk01F0");
 static_assert(offsetof(NavMarker, m_pUnk01F8) == 0x1F8, "NavMarker::m_pUnk01F8");
-static_assert(offsetof(NavMarker, m_pUnk0200) == 0x200, "NavMarker::m_pUnk0200");
+static_assert(offsetof(NavMarker, m_pDefaultMapTarget) == 0x200, "NavMarker::m_pDefaultMapTarget");
 static_assert(offsetof(NavMarker, m_nQuestRecord) == 0x208, "NavMarker::m_nQuestRecord");
 static_assert(offsetof(NavMarker, m_fUnk0210) == 0x210, "NavMarker::m_fUnk0210");
 static_assert(offsetof(NavMarker, m_fUnk0214) == 0x214, "NavMarker::m_fUnk0214");
@@ -310,7 +310,7 @@ static_assert(offsetof(NavMarker, m_Unk0228) == 0x228, "NavMarker::m_Unk0228");
 static_assert(offsetof(NavMarker, m_pUnk0230) == 0x230, "NavMarker::m_pUnk0230");
 static_assert(offsetof(NavMarker, m_Unk0238) == 0x238, "NavMarker::m_Unk0238");
 static_assert(offsetof(NavMarker, m_pUnk0240) == 0x240, "NavMarker::m_pUnk0240");
-static_assert(offsetof(NavMarker, m_Unk0248) == 0x248, "NavMarker::m_Unk0248");
+static_assert(offsetof(NavMarker, m_szIconTexture) == 0x248, "NavMarker::m_szIconTexture");
 static_assert(offsetof(NavMarker, m_Unk0250) == 0x250, "NavMarker::m_Unk0250");
 static_assert(offsetof(NavMarker, m_Unk0258) == 0x258, "NavMarker::m_Unk0258");
 static_assert(offsetof(NavMarker, m_Unk0260) == 0x260, "NavMarker::m_Unk0260");
@@ -352,10 +352,10 @@ static_assert(offsetof(NavMarker::Unk0158View, m_nUnk0000) == 0x0, "NavMarker::U
 static_assert(offsetof(NavMarker::Unk0158View, m_pUnk0008) == 0x8, "NavMarker::Unk0158View::m_pUnk0008");
 static_assert(offsetof(NavMarker::Unk0158View, m_pUnk0010) == 0x10, "NavMarker::Unk0158View::m_pUnk0010");
 static_assert(offsetof(NavMarker::Unk0158View, m_pUnk0018) == 0x18, "NavMarker::Unk0158View::m_pUnk0018");
-static_assert(offsetof(NavMarker::Unk0200View, m_nUnk0000) == 0x0, "NavMarker::Unk0200View::m_nUnk0000");
-static_assert(offsetof(NavMarker::Unk0200View, m_pUnk0008) == 0x8, "NavMarker::Unk0200View::m_pUnk0008");
-static_assert(offsetof(NavMarker::Unk0200View, m_pUnk0010) == 0x10, "NavMarker::Unk0200View::m_pUnk0010");
-static_assert(offsetof(NavMarker::Unk0200View, m_pUnk0018) == 0x18, "NavMarker::Unk0200View::m_pUnk0018");
+static_assert(offsetof(NavMarker::DefaultMapTargetView, m_nUnk0000) == 0x0, "NavMarker::DefaultMapTargetView::m_nUnk0000");
+static_assert(offsetof(NavMarker::DefaultMapTargetView, m_pUnk0008) == 0x8, "NavMarker::DefaultMapTargetView::m_pUnk0008");
+static_assert(offsetof(NavMarker::DefaultMapTargetView, m_pUnk0010) == 0x10, "NavMarker::DefaultMapTargetView::m_pUnk0010");
+static_assert(offsetof(NavMarker::DefaultMapTargetView, m_pUnk0018) == 0x18, "NavMarker::DefaultMapTargetView::m_pUnk0018");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk0078) == 0x78, "NavMarker::Unk0230View::m_pUnk0078");
 static_assert(offsetof(NavMarker::Unk0230View, m_Unk0080) == 0x80, "NavMarker::Unk0230View::m_Unk0080");
 static_assert(offsetof(NavMarker::Unk0230View, m_nUnk01C0) == 0x1C0, "NavMarker::Unk0230View::m_nUnk01C0");

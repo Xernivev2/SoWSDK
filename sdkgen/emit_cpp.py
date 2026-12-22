@@ -268,10 +268,16 @@ def view_asserts(scope: str, v: Dict) -> List[str]:
     return [f'static_assert(offsetof({n}, {f.name}) == {_hx(f.offset)}, "{n}::{f.name}");' for f in v["fields"]]
 
 
+def _enums(members: List[Member]) -> List[str]:
+    """The include a header needs where a member has the type of one of the game's enums."""
+    return ['#include "sow/enums.hpp"'] if any(m.type.startswith("enum:") for m in members) else []
+
+
 def view_header(v: Dict) -> str:
     """sow/views/<name>.hpp: the view of an object that members of several classes, or several members, point to."""
     lines = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
-             f'#include "sow/classes/{v["base"]}.hpp"' if v.get("base") else '#include "sow/core.hpp"', "", "namespace sow {", ""]
+             f'#include "sow/classes/{v["base"]}.hpp"' if v.get("base") else '#include "sow/core.hpp"',
+             *_enums(v["fields"]), "", "namespace sow {", ""]
     ps = v["pointers"]
     lines += _comment_block([f"What {len(ps)} members point to (roadmap 3.14):"]
                             + ["  " + ", ".join(ps[i:i + 4]) + ("," if i + 4 < len(ps) else "") for i in range(0, len(ps), 4)], indent="")
@@ -383,6 +389,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     line = {parent["name"] if parent else None, None}
     lines += [f'#include "sow/classes/{n}.hpp"' for n in sorted({v.get("base") for v in views.values()} - line)]
     lines += [f'#include "sow/views/{n}.hpp"' for n in sorted({v["name"] for v in views.values() if v.get("shared")})]
+    lines += _enums(members + [f for v in views.values() for f in v["fields"]])
     lines += ["", "namespace sow {", ""]
 
     used = [sg for sg in sigs.values()] + [sg for *_x, sg in overridden if sg] + calls

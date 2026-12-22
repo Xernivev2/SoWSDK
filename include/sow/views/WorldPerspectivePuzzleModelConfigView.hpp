@@ -11,15 +11,15 @@ namespace sow {
 //   AnimatedCameraAnchor::m_pUnk0188, AvianObject::m_pUnk0198, CAnimatedExtra::m_pUnk01D8, CBehaviorVisualization::m_pUnkF598,
 //   CCharacterVisualization::m_pUnk01D0, CClientModelBase::m_pUnk0150, CGlyphItemModel::m_pUnk03A0, CWorldUICharacter::m_pUnk0818,
 //   CWorldUICollectible::m_pUnk0288, CombatProp::m_pUnk01B8, FactionMemberProp::m_pUnk0190, InventoryItemUI::m_pUnk01A0,
-//   InventoryModelProjectile::m_pUnk0188, Prop::m_pUnk01D8, SpiderObject::m_pUnk05A0, WorldPerspectivePuzzle::m_pUnk01C0
-struct AnimatedCameraAnchorUnk0188View : ObjectView {
+//   InventoryModelProjectile::m_pUnk0188, Prop::m_pUnk01D8, SpiderObject::m_pUnk05A0, WorldPerspectivePuzzle::m_pModelConfig
+struct WorldPerspectivePuzzleModelConfigView : ObjectView {
     uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
     uint8 _pad_0001[0x7];
     void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
     void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
 };
-static_assert(offsetof(AnimatedCameraAnchorUnk0188View, m_nUnk0000) == 0x0, "AnimatedCameraAnchorUnk0188View::m_nUnk0000");
-static_assert(offsetof(AnimatedCameraAnchorUnk0188View, m_pUnk0008) == 0x8, "AnimatedCameraAnchorUnk0188View::m_pUnk0008");
-static_assert(offsetof(AnimatedCameraAnchorUnk0188View, m_pUnk0010) == 0x10, "AnimatedCameraAnchorUnk0188View::m_pUnk0010");
+static_assert(offsetof(WorldPerspectivePuzzleModelConfigView, m_nUnk0000) == 0x0, "WorldPerspectivePuzzleModelConfigView::m_nUnk0000");
+static_assert(offsetof(WorldPerspectivePuzzleModelConfigView, m_pUnk0008) == 0x8, "WorldPerspectivePuzzleModelConfigView::m_pUnk0008");
+static_assert(offsetof(WorldPerspectivePuzzleModelConfigView, m_pUnk0010) == 0x10, "WorldPerspectivePuzzleModelConfigView::m_pUnk0010");
 
 }  // namespace sow

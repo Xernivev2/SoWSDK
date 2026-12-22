@@ -35,7 +35,7 @@ public:
         uint32 m_Unk002C;                        // +0x2C  only moved: written, Steam 0x380081, GOG 0x271501
         uint8 m_Unk0030;                         // +0x30  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
         uint8 _pad_0031[0x7];
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        void* m_pNavMarker;                      // +0x38  the settings Region.PointOfInterest.NavMarker and Region.ZoneInfoNode.NavMarker and WorldUI.Store.NavMarker fill it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
         uint8 _pad_0040[0x8];
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
         void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x108198, GOG 0x2833b8
@@ -54,7 +54,7 @@ public:
         uint32 m_Unk00C4;                        // +0xC4  only moved: read, Steam 0x3020b1, GOG 0x203201
         uint8 _pad_00C8[0x10];
         void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pDefaultMapTarget;               // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
         float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -127,7 +127,7 @@ static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk0020) == 0x20, "Wor
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_Unk0028) == 0x28, "WorldMapNavMarker::Unk0120View::m_Unk0028");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_Unk002C) == 0x2C, "WorldMapNavMarker::Unk0120View::m_Unk002C");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_Unk0030) == 0x30, "WorldMapNavMarker::Unk0120View::m_Unk0030");
-static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk0038) == 0x38, "WorldMapNavMarker::Unk0120View::m_pUnk0038");
+static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pNavMarker) == 0x38, "WorldMapNavMarker::Unk0120View::m_pNavMarker");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk0048) == 0x48, "WorldMapNavMarker::Unk0120View::m_pUnk0048");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk0050) == 0x50, "WorldMapNavMarker::Unk0120View::m_pUnk0050");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk0060) == 0x60, "WorldMapNavMarker::Unk0120View::m_pUnk0060");
@@ -140,7 +140,7 @@ static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_Unk00BC) == 0xBC, "Worl
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_Unk00C0) == 0xC0, "WorldMapNavMarker::Unk0120View::m_Unk00C0");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_Unk00C4) == 0xC4, "WorldMapNavMarker::Unk0120View::m_Unk00C4");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk00D8) == 0xD8, "WorldMapNavMarker::Unk0120View::m_pUnk00D8");
-static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk00E0) == 0xE0, "WorldMapNavMarker::Unk0120View::m_pUnk00E0");
+static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pDefaultMapTarget) == 0xE0, "WorldMapNavMarker::Unk0120View::m_pDefaultMapTarget");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_Unk00E8) == 0xE8, "WorldMapNavMarker::Unk0120View::m_Unk00E8");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_fUnk00F0) == 0xF0, "WorldMapNavMarker::Unk0120View::m_fUnk00F0");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_fUnk00F4) == 0xF4, "WorldMapNavMarker::Unk0120View::m_fUnk00F4");

@@ -152,9 +152,9 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | CONTROL: functions reaching outside their class's exact size, left out | 6: 0x4d6ac0 (433 classes, at -0x10, -0x8); 0x7f3f50 (1 class, at 0x12b); 0x81a06c (433 classes, at -0x10, -0x8); 0x81a514 (433 classes, at -0x10, -0x8); 0x1877600 (1 class, at 0x12a, 0x138); 0x187792c (1 class, at 0x128, 0x129) |
 | Functions cut (longer than the walk reads) | 0 |
 | Places touched | 8091 in 238 classes |
-| ... whose width is proven | 6980: 3385 pointers, 860 floats, 25 doubles, 148 flags, 409 integers, 2153 of a kind not proven |
-| ... undecided: only set to constants, or copied with what lies beside it | 875 |
-| ... undecided: 8 bytes moved at once: one field or several | 170 |
+| ... whose width is proven | 7010: 3423 pointers, 860 floats, 25 doubles, 148 flags, 409 integers, 2145 of a kind not proven |
+| ... undecided: only set to constants, or copied with what lies beside it | 874 |
+| ... undecided: 8 bytes moved at once: one field or several | 141 |
 | ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 52 |
 | ... undecided: an array begins there | 4 |
 | ... undecided: only one byte masked: a field of its own or a part of a wider one | 4 |
@@ -169,7 +169,7 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Pointers followed | 2470, to 1475 kinds of object |
 | ... to an object of a ClassDef class | 131 |
 | Places used of what they lead to | 12961 |
-| ... whose width is proven | 10902 |
+| ... whose width is proven | 10970 |
 | Proofs of a class that do not agree | 0 |
 
 ## The game database (schemas.json)
@@ -177,8 +177,10 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | What | Count |
 | --- | --- |
 | Static initializers, their table at 0x1d93950 | 10689 |
-| ... whose run says what they leave | 4267 |
+| ... whose run says what they leave | 4268 |
 | Record types | 3137, 148 of them without settings |
 | Rows of the types: each built, its hash its name's | 27701 |
 | ... that are settings, not the bounds of a group | 25061: bool 3528, float 2766, int 2029, string 3127, enum 622, text 3, vector2 891, vector3 297, vector4 30, record 9769, struct 1556, color curve 41, float curve 171, texture curve 8, int curve 18, vector curve 205 |
+| Functions that return one setting (run on a record made up) | 10223, and 382 that return one of its values |
+| ... settings with one | 10604 |
 | Enums | 400, 3793 values |

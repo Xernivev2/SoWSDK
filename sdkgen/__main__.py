@@ -24,7 +24,7 @@ import sys
 from typing import Dict, List, Optional, Tuple
 
 from . import __version__, addresses, derive, diagnostics, emit_enums, emit_ids, emit_named, fields, fills, inheritance, \
-    pointed, pointees, propnames, signatures, slotproof
+    pointed, pointees, propnames, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -472,8 +472,14 @@ def cmd_headers(args) -> int:
     fdocs = {b: c["fields"] for b, c in cats.items()} if all("fields" in c for c in cats.values()) else {}
     found_fields = fields.agreed(fdocs) if fdocs else {}
     retyped = fields.retype(members, found_fields)
+    # roadmap 3.15: named by the setting of the database that fills them, or by their offset
+    declared = {b: c["schemas"] for b, c in cats.items() if "schemas" in c}
+    declared = declared if len(declared) == len(cats) else {}
+    by_setting = setnames.mark(found_fields, fdocs, declared) if declared else {}
+    named_twice = setnames.annotate(by_setting, members)
     udoc = fields.members_doc(found_fields, lambda c, lo, hi: lo < layout.own_range(c)[0]
-                              or any(x.offset < hi and lo < x.end for x in members.get(c, [])))
+                              or any(x.offset < hi and lo < x.end for x in members.get(c, [])),
+                              layout.chain, lambda c: {x.name for x in members.get(c, [])})
     fields_read, uerr = check_facts(udoc, layout, None, derived=True)
     refused += [f"check: {e}" for e in uerr]
     for ms in fields_read.values():
@@ -486,6 +492,7 @@ def cmd_headers(args) -> int:
     refused += vrefused
     odocs = {b: c["pointers"] for b, c in cats.items()} if all("pointers" in c for c in cats.values()) else {}
     objects = pointed.together(odocs) if odocs else {}
+    behind = setnames.mark({n: o["fields"] for n, o in objects.items()}, odocs, declared) if declared else {}
     named_views, size = views, {n: c["size"] for n, c in classes.items()}
     of_class = pointed.give_classes(objects, members, size)
     carried, crefused = pointed.carry_names(objects, members, named_views, layout.owner_of)
@@ -539,7 +546,8 @@ def cmd_headers(args) -> int:
                             (cats[args.primary].get("arguments") or {}).get("functions"), named_views,
                             filled.get(args.primary, []),
                             (cats[args.primary].get("arguments") or {}).get("properties"), unnamed, texts,
-                            found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)))
+                            found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)
+                            + setnames.report(by_setting, behind, named_twice)))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

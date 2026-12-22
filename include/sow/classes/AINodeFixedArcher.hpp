@@ -87,7 +87,7 @@ public:
     float m_fUnk0348;                            // +0x348  a float instruction uses it, Steam 0x48b9f8d, GOG 0x413d35
     uint8 m_Unk034C;                             // +0x34C  kind not proven: compared with zero, Steam 0x1ab825c, GOG 0x1ad9174
     uint8 m_Unk034D;                             // +0x34D  kind not proven: compared with zero, Steam 0x1ab8265, GOG 0x1ad917d
-    uint8 m_Unk034E;                             // +0x34E  kind not proven: compared with zero, Steam 0x11ab3c, GOG 0x179e04
+    uint8 m_bDisableAgainstFlyingTargets;        // +0x34E  the setting AI.FixedArcherSetup.DisableAgainstFlyingTargets fills it, Steam 0x5286f2, GOG 0x45af4a; kind not proven: compared with zero, Steam 0x11ab3c, GOG 0x179e04
     uint8 m_bIgnoreBoundaryFov;                  // +0x34F  derived
     //     Property IgnoreBoundaryFov: its class's reader 0x528620 stores here the bool its object's property record holds for it, Get(record, Hash("IgnoreBoundaryFov"), default).
     float m_fUnk0350;                            // +0x350  a float instruction uses it, Steam 0x25c276, GOG 0x1181b6
@@ -139,7 +139,7 @@ static_assert(offsetof(AINodeFixedArcher, m_Unk0340) == 0x340, "AINodeFixedArche
 static_assert(offsetof(AINodeFixedArcher, m_fUnk0348) == 0x348, "AINodeFixedArcher::m_fUnk0348");
 static_assert(offsetof(AINodeFixedArcher, m_Unk034C) == 0x34C, "AINodeFixedArcher::m_Unk034C");
 static_assert(offsetof(AINodeFixedArcher, m_Unk034D) == 0x34D, "AINodeFixedArcher::m_Unk034D");
-static_assert(offsetof(AINodeFixedArcher, m_Unk034E) == 0x34E, "AINodeFixedArcher::m_Unk034E");
+static_assert(offsetof(AINodeFixedArcher, m_bDisableAgainstFlyingTargets) == 0x34E, "AINodeFixedArcher::m_bDisableAgainstFlyingTargets");
 static_assert(offsetof(AINodeFixedArcher, m_bIgnoreBoundaryFov) == 0x34F, "AINodeFixedArcher::m_bIgnoreBoundaryFov");
 static_assert(offsetof(AINodeFixedArcher, m_fUnk0350) == 0x350, "AINodeFixedArcher::m_fUnk0350");
 static_assert(offsetof(AINodeFixedArcher, m_fUnk0354) == 0x354, "AINodeFixedArcher::m_fUnk0354");

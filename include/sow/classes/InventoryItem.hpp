@@ -118,11 +118,10 @@ public:
         uint8 m_Unk0770;                         // +0x770  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     };
     Unk0180View* m_pUnk0180;                     // +0x180  memory is reached through it, Steam 0x10c2a7, GOG 0x109de4
-    // +0x188  8 bytes moved at once, one field or several: written, Steam 0x3fcfa9, GOG 0x429a61
-    // +0x190  8 bytes moved at once, one field or several: written, Steam 0x3fcfbc, GOG 0x429a74
-    uint8 _pad_0188[0x10];
+    void* m_pWeaponType;                         // +0x188  the setting Inventory.Item.WeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfa9, GOG 0x429a61; an address is stored in it, Steam 0x3fcfa9, GOG 0x429a61
+    void* m_pSecondaryWeaponType;                // +0x190  the setting Inventory.EquippedItemData.SecondaryWeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfbc, GOG 0x429a74; an address is stored in it, Steam 0x3fcfbc, GOG 0x429a74
     uint64 m_Unk0198;                            // +0x198  kind not proven: compared, Steam 0xfa85bd, GOG 0xfcce1d
-    struct Unk01A0View : ObjectView {
+    struct ActiveAndUnsheathedWeaponBuffView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
@@ -130,7 +129,7 @@ public:
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
         uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
     };
-    Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x106a3b, GOG 0x10d756
+    ActiveAndUnsheathedWeaponBuffView* m_pActiveAndUnsheathedWeaponBuff; // +0x1A0  the setting Inventory.Item.ActiveAndUnsheathedWeaponBuff fills it, a record of type Combat.Buff, Steam 0x3fd0eb, GOG 0x429ba3; memory is reached through it, Steam 0x106a3b, GOG 0x10d756
     uint64 m_Unk01A8;                            // +0x1A8  kind not proven: compared with zero, Steam 0x3fefd3, GOG 0x42b56b
     uint64 m_Unk01B0;                            // +0x1B0  kind not proven: compared with zero, Steam 0x3fe06a, GOG 0x42c3ee
     void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x10cf554, GOG 0x4fcbf5
@@ -147,7 +146,7 @@ public:
     uint32 m_Unk01E0;                            // +0x1E0  kind not proven: compared, Steam 0x4025e5, GOG 0x222da1
     uint8 m_Unk01E4;                             // +0x1E4  kind not proven: compared with zero, Steam 0x402620, GOG 0x222ddc
     uint8 m_Unk01E5;                             // +0x1E5  kind not proven: compared with zero, Steam 0x402617, GOG 0x222dd3
-    uint8 m_Unk01E6;                             // +0x1E6  kind not proven: compared with zero, Steam 0x4038c2, GOG 0x42aa22
+    uint8 m_bCanSheath;                          // +0x1E6  the setting Inventory.BaseWeaponData.CanSheath fills it, Steam 0x3fcfd0, GOG 0x429a88; kind not proven: compared with zero, Steam 0x4038c2, GOG 0x42aa22
     uint8 m_Unk01E7;                             // +0x1E7  kind not proven: compared with zero, Steam 0x4010a6, GOG 0x221862
     uint8 m_Unk01E8;                             // +0x1E8  kind not proven: compared with zero, Steam 0x400fe1, GOG 0x22179d
     uint8 m_Unk01E9;                             // +0x1E9  kind not proven: compared with zero, Steam 0x4010b3, GOG 0x22186f
@@ -155,7 +154,7 @@ public:
     uint8 m_Unk01EB;                             // +0x1EB  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk01EC;                             // +0x1EC  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk01ED;                             // +0x1ED  only moved: read, Steam 0x1bf0c1, GOG 0x170efd
-    uint8 m_nUnk01EE;                            // +0x1EE  used as an integer, Steam 0x10a04d8, GOG 0x10d3b2c
+    uint8 m_nUnk01EE;                            // +0x1EE  used as an integer, Steam 0x10a04d8, GOG 0x10d3b2c; the setting Character.RenderID.Value fills it, Steam 0x3fedb4, GOG 0x42b34c
     uint8 m_nUnk01EF;                            // +0x1EF  used as an integer, Steam 0x10a04d8, GOG 0x10d3b2c
     uint8 m_nUnk01F0;                            // +0x1F0  used as an integer, Steam 0x3ff061, GOG 0x42b5f9
     uint8 m_Unk01F1;                             // +0x1F1  kind not proven: compared, Steam 0x3fd287, GOG 0x429d3f
@@ -179,8 +178,10 @@ static_assert(offsetof(InventoryItem, m_pUnk0168) == 0x168, "InventoryItem::m_pU
 static_assert(offsetof(InventoryItem, m_pUnk0170) == 0x170, "InventoryItem::m_pUnk0170");
 static_assert(offsetof(InventoryItem, m_pUnk0178) == 0x178, "InventoryItem::m_pUnk0178");
 static_assert(offsetof(InventoryItem, m_pUnk0180) == 0x180, "InventoryItem::m_pUnk0180");
+static_assert(offsetof(InventoryItem, m_pWeaponType) == 0x188, "InventoryItem::m_pWeaponType");
+static_assert(offsetof(InventoryItem, m_pSecondaryWeaponType) == 0x190, "InventoryItem::m_pSecondaryWeaponType");
 static_assert(offsetof(InventoryItem, m_Unk0198) == 0x198, "InventoryItem::m_Unk0198");
-static_assert(offsetof(InventoryItem, m_pUnk01A0) == 0x1A0, "InventoryItem::m_pUnk01A0");
+static_assert(offsetof(InventoryItem, m_pActiveAndUnsheathedWeaponBuff) == 0x1A0, "InventoryItem::m_pActiveAndUnsheathedWeaponBuff");
 static_assert(offsetof(InventoryItem, m_Unk01A8) == 0x1A8, "InventoryItem::m_Unk01A8");
 static_assert(offsetof(InventoryItem, m_Unk01B0) == 0x1B0, "InventoryItem::m_Unk01B0");
 static_assert(offsetof(InventoryItem, m_pUnk01B8) == 0x1B8, "InventoryItem::m_pUnk01B8");
@@ -194,7 +195,7 @@ static_assert(offsetof(InventoryItem, m_fUnk01DC) == 0x1DC, "InventoryItem::m_fU
 static_assert(offsetof(InventoryItem, m_Unk01E0) == 0x1E0, "InventoryItem::m_Unk01E0");
 static_assert(offsetof(InventoryItem, m_Unk01E4) == 0x1E4, "InventoryItem::m_Unk01E4");
 static_assert(offsetof(InventoryItem, m_Unk01E5) == 0x1E5, "InventoryItem::m_Unk01E5");
-static_assert(offsetof(InventoryItem, m_Unk01E6) == 0x1E6, "InventoryItem::m_Unk01E6");
+static_assert(offsetof(InventoryItem, m_bCanSheath) == 0x1E6, "InventoryItem::m_bCanSheath");
 static_assert(offsetof(InventoryItem, m_Unk01E7) == 0x1E7, "InventoryItem::m_Unk01E7");
 static_assert(offsetof(InventoryItem, m_Unk01E8) == 0x1E8, "InventoryItem::m_Unk01E8");
 static_assert(offsetof(InventoryItem, m_Unk01E9) == 0x1E9, "InventoryItem::m_Unk01E9");
@@ -257,10 +258,10 @@ static_assert(offsetof(InventoryItem::Unk0180View, m_Unk076D) == 0x76D, "Invento
 static_assert(offsetof(InventoryItem::Unk0180View, m_Unk076E) == 0x76E, "InventoryItem::Unk0180View::m_Unk076E");
 static_assert(offsetof(InventoryItem::Unk0180View, m_Unk076F) == 0x76F, "InventoryItem::Unk0180View::m_Unk076F");
 static_assert(offsetof(InventoryItem::Unk0180View, m_Unk0770) == 0x770, "InventoryItem::Unk0180View::m_Unk0770");
-static_assert(offsetof(InventoryItem::Unk01A0View, m_nUnk0000) == 0x0, "InventoryItem::Unk01A0View::m_nUnk0000");
-static_assert(offsetof(InventoryItem::Unk01A0View, m_pUnk0008) == 0x8, "InventoryItem::Unk01A0View::m_pUnk0008");
-static_assert(offsetof(InventoryItem::Unk01A0View, m_pUnk0010) == 0x10, "InventoryItem::Unk01A0View::m_pUnk0010");
-static_assert(offsetof(InventoryItem::Unk01A0View, m_pUnk0018) == 0x18, "InventoryItem::Unk01A0View::m_pUnk0018");
-static_assert(offsetof(InventoryItem::Unk01A0View, m_Unk0020) == 0x20, "InventoryItem::Unk01A0View::m_Unk0020");
+static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_nUnk0000) == 0x0, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_nUnk0000");
+static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_pUnk0008) == 0x8, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_pUnk0008");
+static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_pUnk0010) == 0x10, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_pUnk0010");
+static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_pUnk0018) == 0x18, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_pUnk0018");
+static_assert(offsetof(InventoryItem::ActiveAndUnsheathedWeaponBuffView, m_Unk0020) == 0x20, "InventoryItem::ActiveAndUnsheathedWeaponBuffView::m_Unk0020");
 
 }  // namespace sow

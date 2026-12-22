@@ -35,12 +35,13 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 64  |
 | Unnamed slots of which the code proves something else (parameters, return type, proof) | 0 of 327  |
-| Fields the classes' own functions use, the builds against each other (width, kind, sign: roadmap 3.13) | 0 of 6980  |
+| Fields the classes' own functions use, the builds against each other (width, kind, sign: roadmap 3.13) | 0 of 7010  |
 | ... one build showing more of the kind than the other | 3 AINodePatrol+0x2d8, CPlayerObj+0x2d08, CPlayerObj+0x2d0c |
 | ... whose width one build alone proves | 0  |
 | Pointers that lead to another object, or one of another class (roadmap 3.14) | 0  |
-| Fields of what they lead to, the builds against each other | 0 of 10986  |
+| Fields of what they lead to, the builds against each other | 0 of 11055  |
 | Record types and enums of the database that the exes declare otherwise (roadmap 3.15) | 0 of 3537 (27701 settings, 3793 values)  |
+| Functions that return one setting (each build's own) | 10605 and 10605 |
 | Address IDs both builds derive alike (roadmap 2.1) | 2668: ClassDef 443, Ctor 510, Dtor 433, Global 4, VTable 511, methods 744, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |

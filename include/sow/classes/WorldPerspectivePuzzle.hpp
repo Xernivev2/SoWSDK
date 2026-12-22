@@ -8,7 +8,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
@@ -22,6 +21,7 @@
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
+#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
 
@@ -76,14 +76,14 @@ public:
     // +0x138 w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared with zero, Steam 0x1d70d0d, GOG 0x1d8a88d
     // +0x140 r:i64/w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
-    struct Unk0148View : ObjectView {
+    struct RumbleView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x178c98
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
     };
-    Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    RumbleView* m_pRumble;                       // +0x148  the setting WorldPuzzle.Perspective.Rumble fills it, a record of type WorldPuzzle.Rumble, Steam 0x1d86840, GOG 0x1d9fbe4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x1d861d4, GOG 0x1d9f578
     uint8 _pad_0154[0x4];
     void* m_pUnk0158;                            // +0x158  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
@@ -112,7 +112,7 @@ public:
     uint16 m_Unk01B0;                            // +0x1B0  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_01B2[0x6];
     BaseClass* m_pUnk01B8;                       // +0x1B8  memory is reached through it, Steam 0x18d908, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    AnimatedCameraAnchorUnk0188View* m_pUnk01C0; // +0x1C0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    WorldPerspectivePuzzleModelConfigView* m_pModelConfig; // +0x1C0  the setting WorldPuzzle.Perspective.ModelConfig fills it, a record of type Model, Steam 0x110b75, GOG 0x2f06c1; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01C8[0x4];
     uint8 m_Unk01CC;                             // +0x1CC  only moved: read, Steam 0x104588, GOG 0x2f0738
     uint8 _pad_01CD[0x3];
@@ -202,7 +202,7 @@ static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0128) == 0x128, "WorldPersp
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0130) == 0x130, "WorldPerspectivePuzzle::m_pUnk0130");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0138) == 0x138, "WorldPerspectivePuzzle::m_pUnk0138");
 static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0140) == 0x140, "WorldPerspectivePuzzle::m_Unk0140");
-static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0148) == 0x148, "WorldPerspectivePuzzle::m_pUnk0148");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pRumble) == 0x148, "WorldPerspectivePuzzle::m_pRumble");
 static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk0150) == 0x150, "WorldPerspectivePuzzle::m_fUnk0150");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0158) == 0x158, "WorldPerspectivePuzzle::m_pUnk0158");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0160) == 0x160, "WorldPerspectivePuzzle::m_pUnk0160");
@@ -225,7 +225,7 @@ static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk01A8) == 0x1A8, "WorldPersp
 static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk01AC) == 0x1AC, "WorldPerspectivePuzzle::m_fUnk01AC");
 static_assert(offsetof(WorldPerspectivePuzzle, m_Unk01B0) == 0x1B0, "WorldPerspectivePuzzle::m_Unk01B0");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk01B8) == 0x1B8, "WorldPerspectivePuzzle::m_pUnk01B8");
-static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk01C0) == 0x1C0, "WorldPerspectivePuzzle::m_pUnk01C0");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pModelConfig) == 0x1C0, "WorldPerspectivePuzzle::m_pModelConfig");
 static_assert(offsetof(WorldPerspectivePuzzle, m_Unk01CC) == 0x1CC, "WorldPerspectivePuzzle::m_Unk01CC");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk01D0) == 0x1D0, "WorldPerspectivePuzzle::m_pUnk01D0");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk01D8) == 0x1D8, "WorldPerspectivePuzzle::m_pUnk01D8");
@@ -279,10 +279,10 @@ static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk0400) == 0x400, "WorldPersp
 static_assert(offsetof(WorldPerspectivePuzzle, m_bUnk0404) == 0x404, "WorldPerspectivePuzzle::m_bUnk0404");
 static_assert(offsetof(WorldPerspectivePuzzle, m_bIsSolved) == 0x405, "WorldPerspectivePuzzle::m_bIsSolved");
 static_assert(offsetof(WorldPerspectivePuzzle::Unk0128View, m_pUnk0008) == 0x8, "WorldPerspectivePuzzle::Unk0128View::m_pUnk0008");
-static_assert(offsetof(WorldPerspectivePuzzle::Unk0148View, m_nUnk0000) == 0x0, "WorldPerspectivePuzzle::Unk0148View::m_nUnk0000");
-static_assert(offsetof(WorldPerspectivePuzzle::Unk0148View, m_pUnk0008) == 0x8, "WorldPerspectivePuzzle::Unk0148View::m_pUnk0008");
-static_assert(offsetof(WorldPerspectivePuzzle::Unk0148View, m_pUnk0010) == 0x10, "WorldPerspectivePuzzle::Unk0148View::m_pUnk0010");
-static_assert(offsetof(WorldPerspectivePuzzle::Unk0148View, m_pUnk0018) == 0x18, "WorldPerspectivePuzzle::Unk0148View::m_pUnk0018");
+static_assert(offsetof(WorldPerspectivePuzzle::RumbleView, m_nUnk0000) == 0x0, "WorldPerspectivePuzzle::RumbleView::m_nUnk0000");
+static_assert(offsetof(WorldPerspectivePuzzle::RumbleView, m_pUnk0008) == 0x8, "WorldPerspectivePuzzle::RumbleView::m_pUnk0008");
+static_assert(offsetof(WorldPerspectivePuzzle::RumbleView, m_pUnk0010) == 0x10, "WorldPerspectivePuzzle::RumbleView::m_pUnk0010");
+static_assert(offsetof(WorldPerspectivePuzzle::RumbleView, m_pUnk0018) == 0x18, "WorldPerspectivePuzzle::RumbleView::m_pUnk0018");
 static_assert(offsetof(WorldPerspectivePuzzle::Unk03D0View, m_nUnk0000) == 0x0, "WorldPerspectivePuzzle::Unk03D0View::m_nUnk0000");
 static_assert(offsetof(WorldPerspectivePuzzle::Unk03D0View, m_pUnk0008) == 0x8, "WorldPerspectivePuzzle::Unk03D0View::m_pUnk0008");
 static_assert(offsetof(WorldPerspectivePuzzle::Unk03D0View, m_pUnk0010) == 0x10, "WorldPerspectivePuzzle::Unk03D0View::m_pUnk0010");

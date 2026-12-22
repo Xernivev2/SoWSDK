@@ -8,7 +8,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
@@ -26,6 +25,7 @@
 #include "sow/views/CCharacterCombatView.hpp"
 #include "sow/views/CCharacterUnk22C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
+#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
 
@@ -91,7 +91,7 @@ public:
     uint16 m_Unk0180;                            // +0x180  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_0182[0x6];
     BaseClass* m_pUnk0188;                       // +0x188  memory is reached through it, Steam 0x319125, GOG 0x2ed457; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    AnimatedCameraAnchorUnk0188View* m_pUnk0190; // +0x190  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    WorldPerspectivePuzzleModelConfigView* m_pUnk0190; // +0x190  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0198[0x4];
     uint8 m_Unk019C;                             // +0x19C  only moved: read, Steam 0x319386, GOG 0x7aee8a
     uint8 _pad_019D[0x3];
@@ -178,7 +178,7 @@ public:
         // +0x98: 8 bytes moved at once, one field or several: read, Steam 0x103a2a, GOG 0x2ece47
         uint8 _pad_0098[0x8];
         void* m_pUnk00A0;                        // +0xA0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        void* m_pUnk00A8;                        // +0xA8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pSimpleModel;                    // +0xA8  the setting Character.Models.SimpleModel fills it, a record of type Model.SimpleModel, Steam 0x3fa697, GOG 0x5a189f; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_Unk00B0;                         // +0xB0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 _pad_00B1[0x1];
         uint8 m_bUnk00B2;                        // +0xB2  set to 1, Steam 0x4c67e0, GOG 0x2ecd58
@@ -403,7 +403,7 @@ static_assert(offsetof(FactionMemberProp::Unk03A8View, m_pUnk0050) == 0x50, "Fac
 static_assert(offsetof(FactionMemberProp::Unk03A8View, m_pUnk0060) == 0x60, "FactionMemberProp::Unk03A8View::m_pUnk0060");
 static_assert(offsetof(FactionMemberProp::Unk03A8View, m_pUnk0090) == 0x90, "FactionMemberProp::Unk03A8View::m_pUnk0090");
 static_assert(offsetof(FactionMemberProp::Unk03A8View, m_pUnk00A0) == 0xA0, "FactionMemberProp::Unk03A8View::m_pUnk00A0");
-static_assert(offsetof(FactionMemberProp::Unk03A8View, m_pUnk00A8) == 0xA8, "FactionMemberProp::Unk03A8View::m_pUnk00A8");
+static_assert(offsetof(FactionMemberProp::Unk03A8View, m_pSimpleModel) == 0xA8, "FactionMemberProp::Unk03A8View::m_pSimpleModel");
 static_assert(offsetof(FactionMemberProp::Unk03A8View, m_Unk00B0) == 0xB0, "FactionMemberProp::Unk03A8View::m_Unk00B0");
 static_assert(offsetof(FactionMemberProp::Unk03A8View, m_bUnk00B2) == 0xB2, "FactionMemberProp::Unk03A8View::m_bUnk00B2");
 static_assert(offsetof(FactionMemberProp::Unk03A8View, m_Unk00B3) == 0xB3, "FactionMemberProp::Unk03A8View::m_Unk00B3");

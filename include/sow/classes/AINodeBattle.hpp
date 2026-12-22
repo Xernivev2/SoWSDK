@@ -186,11 +186,11 @@ public:
     uint8 _pad_02E8[0x4];
     uint8 m_Unk02EC;                             // +0x2EC  kind not proven: compared with zero, Steam 0x1acd5a7, GOG 0x1aecb67
     uint8 _pad_02ED[0x3];
-    struct Unk02F0View : ObjectView {
+    struct OffensiveSideView : ObjectView {
         uint8 _pad_0000[0x20];
         uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
     };
-    Unk02F0View* m_pUnk02F0;                     // +0x2F0  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    OffensiveSideView* m_pOffensiveSide;         // +0x2F0  the setting AI.BattleNodeSetup.OffensiveSide fills it, a record of type FortAssault.Side, Steam 0x35dea2, GOG 0x416ade; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     uint32 m_nUnk02F8;                           // +0x2F8  used as an integer, Steam 0x35dff0, GOG 0x416c2c
     uint8 _pad_02FC[0x4];
     struct Unk0300View : ObjectView {
@@ -201,11 +201,11 @@ public:
     uint8 _pad_0308[0x18];
     uint8 m_Unk0320;                             // +0x320  only moved: read, Steam 0x1168927, GOG 0x119dfa3
     uint8 _pad_0321[0x7];
-    struct Unk0328View : ObjectView {
+    struct DefensiveSideView : ObjectView {
         uint8 _pad_0000[0x20];
         uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
     };
-    Unk0328View* m_pUnk0328;                     // +0x328  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    DefensiveSideView* m_pDefensiveSide;         // +0x328  the setting AI.BattleNodeSetup.DefensiveSide fills it, a record of type FortAssault.Side, Steam 0x35defa, GOG 0x416b36; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     // +0x328 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
     uint32 m_nUnk0330;                           // +0x330  used as an integer, Steam 0x35dff0, GOG 0x416c2c
     uint8 _pad_0334[0x4];
@@ -307,7 +307,7 @@ public:
         uint32 m_Unk00C4;                        // +0xC4  only moved: read, Steam 0x3020b1, GOG 0x203201
         uint8 _pad_00C8[0x10];
         void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pDefaultMapTarget;               // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
         float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -384,7 +384,7 @@ public:
     // +0x580 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured (+1 more)
     // +0x588  8 bytes moved at once, one field or several: written, Steam 0x528dba, GOG 0x45b62e
     uint8 _pad_0588[0x8];
-    float m_fUnk0590;                            // +0x590  a float instruction uses it, Steam 0x356a1e, GOG 0x45b75c
+    float m_fMaximumAmount;                      // +0x590  the setting AI.BattleNodeCapture.MaximumAmount fills it, Steam 0x528ee8, GOG 0x45b75c; a float instruction uses it, Steam 0x356a1e, GOG 0x45b75c
     // +0x590 r:f32: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
     float m_fCaptureAmount;                      // +0x594  derived
     //     Lua AINodeBattle:GetCaptureAmount: this field is the method's only effect on self.
@@ -397,8 +397,8 @@ public:
     uint8 m_Unk05A8;                             // +0x5A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_nPaused;                             // +0x5A9  derived
     //     Lua AINodeBattle:GetPaused: this field is the method's only effect on self (through the leaf method 0x1b88ce8).
-    uint8 m_Unk05AA;                             // +0x5AA  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-    uint8 m_Unk05AB;                             // +0x5AB  only moved: written, Steam 0x528ebb, GOG 0x45b72f
+    uint8 m_bAutoAdvanceToNextNode;              // +0x5AA  the setting AI.BattleNodeSetup.AutoAdvanceToNextNode fills it, Steam 0x528ddf, GOG 0x45b653; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_bUseIdleSlots;                       // +0x5AB  the setting AI.BattleNodeSetup.UseIdleSlots fills it, Steam 0x528ebb, GOG 0x45b72f; only moved: written, Steam 0x528ebb, GOG 0x45b72f
     uint8 m_Unk05AC;                             // +0x5AC  kind not proven: set to 1, Steam 0x7b16cf, GOG 0x63fd6b
     // +0x5AC w:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
     uint8 m_nUnk05AD;                            // +0x5AD  used as an integer, Steam 0x358a81, GOG 0x41a80c
@@ -446,11 +446,11 @@ static_assert(offsetof(AINodeBattle, m_bUnk02D4) == 0x2D4, "AINodeBattle::m_bUnk
 static_assert(offsetof(AINodeBattle, m_pUnk02D8) == 0x2D8, "AINodeBattle::m_pUnk02D8");
 static_assert(offsetof(AINodeBattle, m_Unk02E0) == 0x2E0, "AINodeBattle::m_Unk02E0");
 static_assert(offsetof(AINodeBattle, m_Unk02EC) == 0x2EC, "AINodeBattle::m_Unk02EC");
-static_assert(offsetof(AINodeBattle, m_pUnk02F0) == 0x2F0, "AINodeBattle::m_pUnk02F0");
+static_assert(offsetof(AINodeBattle, m_pOffensiveSide) == 0x2F0, "AINodeBattle::m_pOffensiveSide");
 static_assert(offsetof(AINodeBattle, m_nUnk02F8) == 0x2F8, "AINodeBattle::m_nUnk02F8");
 static_assert(offsetof(AINodeBattle, m_pUnk0300) == 0x300, "AINodeBattle::m_pUnk0300");
 static_assert(offsetof(AINodeBattle, m_Unk0320) == 0x320, "AINodeBattle::m_Unk0320");
-static_assert(offsetof(AINodeBattle, m_pUnk0328) == 0x328, "AINodeBattle::m_pUnk0328");
+static_assert(offsetof(AINodeBattle, m_pDefensiveSide) == 0x328, "AINodeBattle::m_pDefensiveSide");
 static_assert(offsetof(AINodeBattle, m_nUnk0330) == 0x330, "AINodeBattle::m_nUnk0330");
 static_assert(offsetof(AINodeBattle, m_pUnk0338) == 0x338, "AINodeBattle::m_pUnk0338");
 static_assert(offsetof(AINodeBattle, m_Unk0358) == 0x358, "AINodeBattle::m_Unk0358");
@@ -492,15 +492,15 @@ static_assert(offsetof(AINodeBattle, m_pUnk0568) == 0x568, "AINodeBattle::m_pUnk
 static_assert(offsetof(AINodeBattle, m_pUnk0570) == 0x570, "AINodeBattle::m_pUnk0570");
 static_assert(offsetof(AINodeBattle, m_pSetupRecord) == 0x578, "AINodeBattle::m_pSetupRecord");
 static_assert(offsetof(AINodeBattle, m_pUnk0580) == 0x580, "AINodeBattle::m_pUnk0580");
-static_assert(offsetof(AINodeBattle, m_fUnk0590) == 0x590, "AINodeBattle::m_fUnk0590");
+static_assert(offsetof(AINodeBattle, m_fMaximumAmount) == 0x590, "AINodeBattle::m_fMaximumAmount");
 static_assert(offsetof(AINodeBattle, m_fCaptureAmount) == 0x594, "AINodeBattle::m_fCaptureAmount");
 static_assert(offsetof(AINodeBattle, m_fCaptureLimit) == 0x598, "AINodeBattle::m_fCaptureLimit");
 static_assert(offsetof(AINodeBattle, m_nCaptureNumber) == 0x59C, "AINodeBattle::m_nCaptureNumber");
 static_assert(offsetof(AINodeBattle, m_nPresentationBannerTextRecord) == 0x5A0, "AINodeBattle::m_nPresentationBannerTextRecord");
 static_assert(offsetof(AINodeBattle, m_Unk05A8) == 0x5A8, "AINodeBattle::m_Unk05A8");
 static_assert(offsetof(AINodeBattle, m_nPaused) == 0x5A9, "AINodeBattle::m_nPaused");
-static_assert(offsetof(AINodeBattle, m_Unk05AA) == 0x5AA, "AINodeBattle::m_Unk05AA");
-static_assert(offsetof(AINodeBattle, m_Unk05AB) == 0x5AB, "AINodeBattle::m_Unk05AB");
+static_assert(offsetof(AINodeBattle, m_bAutoAdvanceToNextNode) == 0x5AA, "AINodeBattle::m_bAutoAdvanceToNextNode");
+static_assert(offsetof(AINodeBattle, m_bUseIdleSlots) == 0x5AB, "AINodeBattle::m_bUseIdleSlots");
 static_assert(offsetof(AINodeBattle, m_Unk05AC) == 0x5AC, "AINodeBattle::m_Unk05AC");
 static_assert(offsetof(AINodeBattle, m_nUnk05AD) == 0x5AD, "AINodeBattle::m_nUnk05AD");
 static_assert(offsetof(AINodeBattle, m_pUnk05B0) == 0x5B0, "AINodeBattle::m_pUnk05B0");
@@ -519,9 +519,9 @@ static_assert(offsetof(AINodeBattle::Unk02D8View, m_pUnk0000) == 0x0, "AINodeBat
 static_assert(offsetof(AINodeBattle::Unk02D8View, m_pUnk0008) == 0x8, "AINodeBattle::Unk02D8View::m_pUnk0008");
 static_assert(offsetof(AINodeBattle::Unk02D8View, m_pUnk0010) == 0x10, "AINodeBattle::Unk02D8View::m_pUnk0010");
 static_assert(offsetof(AINodeBattle::Unk02D8View, m_pUnk0020) == 0x20, "AINodeBattle::Unk02D8View::m_pUnk0020");
-static_assert(offsetof(AINodeBattle::Unk02F0View, m_Unk0020) == 0x20, "AINodeBattle::Unk02F0View::m_Unk0020");
+static_assert(offsetof(AINodeBattle::OffensiveSideView, m_Unk0020) == 0x20, "AINodeBattle::OffensiveSideView::m_Unk0020");
 static_assert(offsetof(AINodeBattle::Unk0300View, m_Unk0020) == 0x20, "AINodeBattle::Unk0300View::m_Unk0020");
-static_assert(offsetof(AINodeBattle::Unk0328View, m_Unk0020) == 0x20, "AINodeBattle::Unk0328View::m_Unk0020");
+static_assert(offsetof(AINodeBattle::DefensiveSideView, m_Unk0020) == 0x20, "AINodeBattle::DefensiveSideView::m_Unk0020");
 static_assert(offsetof(AINodeBattle::Unk0338View, m_Unk0020) == 0x20, "AINodeBattle::Unk0338View::m_Unk0020");
 static_assert(offsetof(AINodeBattle::Unk0360View, m_Unk0020) == 0x20, "AINodeBattle::Unk0360View::m_Unk0020");
 static_assert(offsetof(AINodeBattle::Unk0368View, m_Unk0020) == 0x20, "AINodeBattle::Unk0368View::m_Unk0020");
@@ -546,7 +546,7 @@ static_assert(offsetof(AINodeBattle::Unk0570View, m_Unk00BC) == 0xBC, "AINodeBat
 static_assert(offsetof(AINodeBattle::Unk0570View, m_Unk00C0) == 0xC0, "AINodeBattle::Unk0570View::m_Unk00C0");
 static_assert(offsetof(AINodeBattle::Unk0570View, m_Unk00C4) == 0xC4, "AINodeBattle::Unk0570View::m_Unk00C4");
 static_assert(offsetof(AINodeBattle::Unk0570View, m_pUnk00D8) == 0xD8, "AINodeBattle::Unk0570View::m_pUnk00D8");
-static_assert(offsetof(AINodeBattle::Unk0570View, m_pUnk00E0) == 0xE0, "AINodeBattle::Unk0570View::m_pUnk00E0");
+static_assert(offsetof(AINodeBattle::Unk0570View, m_pDefaultMapTarget) == 0xE0, "AINodeBattle::Unk0570View::m_pDefaultMapTarget");
 static_assert(offsetof(AINodeBattle::Unk0570View, m_Unk00E8) == 0xE8, "AINodeBattle::Unk0570View::m_Unk00E8");
 static_assert(offsetof(AINodeBattle::Unk0570View, m_fUnk00F0) == 0xF0, "AINodeBattle::Unk0570View::m_fUnk00F0");
 static_assert(offsetof(AINodeBattle::Unk0570View, m_fUnk00F4) == 0xF4, "AINodeBattle::Unk0570View::m_fUnk00F4");

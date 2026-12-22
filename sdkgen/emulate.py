@@ -205,6 +205,19 @@ class Emu:
             v = _signed(self.get(insn, ops[-2]), size) * _signed(self.get(insn, ops[-1]) & mask, size)
             self.flags = {"z": None, "c": None, "s": None, "o": None}
             self.put(insn, ops[0], v & mask)
+        elif m == "cdq":                             # edx: the sign of eax
+            self.reg["rdx"] = _mask(4) if self.reg["rax"] >> 31 & 1 else 0
+        elif m == "idiv" and size == 4:              # edx:eax by the operand, toward zero
+            by = _signed(self.get(insn, ops[0]), 4)
+            v = _signed((self.reg["rdx"] & _mask(4)) << 32 | self.reg["rax"] & _mask(4), 8)
+            q = abs(v) // abs(by) * (1 if (v < 0) == (by < 0) else -1) if by else 1 << 31
+            if not -(1 << 31) <= q < 1 << 31:
+                raise EmuError("a division that faults")
+            self.flags = {"z": None, "c": None, "s": None, "o": None}
+            self.reg["rax"], self.reg["rdx"] = q & _mask(4), (v - q * by) & _mask(4)
+        elif m == "bt" and ops[0].type == X86_OP_REG:
+            n = self.get(insn, ops[1]) % (8 * size)
+            self.flags = {"z": self.flags["z"], "c": bool(self.get(insn, ops[0]) >> n & 1), "s": None, "o": None}
         elif m in ("inc", "dec", "neg"):
             a = self.get(insn, ops[0])
             if m == "neg":

@@ -35,6 +35,10 @@ what it is handed to, so what is done with the whole of it later is a use of the
 - `load`, `store`: moved by a general register, or by `movd`. `clear`: zero stored. `one`: a byte set to 1. `ones`: a
   wider constant whose bytes are all 0 or 1 stored (several flags at once). `constant`: any other constant stored,
   of more bytes than one with those that are neither 0 nor 1 (`constant@01`: its first two).
+- `set AI.BandType.BandData`: beside its `store`, that the value is that setting of a database record (3.15), and
+  `set`, that it is something else, no constant; told where a setting fills the place. One of 8 bytes is
+  the address of a record, a text or a curve, whole: it proves a pointer as `address` does. No other proves a width or a
+  type; setnames.py takes the field's name from them.
   `block`: 8 or 16 bytes moved by an xmm register. `array`: reached with an index: an array begins there.
 - IN DOUBT, a name with a "?" after it (`pointer?`): made only where a field within 32 bytes (`objwalk.NEAR`) was
   compared with a constant other than 0. That may be a variant's tag, or the capacity that says whether a string's text
@@ -67,11 +71,13 @@ from __future__ import annotations
 import collections
 import json
 import re
+from types import MappingProxyType
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
+from . import setnames
 from .inner import Inner
 from .objclass import ObjectClasses
-from .objwalk import CLASS_INFO, ObjWalks, Reach
+from .objwalk import CLASS_INFO, SET as STORED, ObjWalks, Reach
 from .vtables import own_blocks
 
 KINDS = {"pointer": "pointer", "address": "pointer", "float": "float", "double": "double", "floats": "floats", "signed": "integer",
@@ -84,6 +90,12 @@ WEAK = frozenset({"load", "store", "block"}) | SET         # the uses that only 
 def plain(use: str) -> str:
     """A use's name without the bytes of its constant."""
     return re.sub("@[0-9]+", "", use)
+
+
+def shown(use: str, width: int) -> Optional[str]:
+    """The use that proves something: what a store puts there says no more than the store, but for a setting of 8 bytes,
+    which is an address."""
+    return plain(use) if not use.startswith(STORED) else "address" if use != STORED and width == 8 else None
 
 
 def width_of(uses: Iterable[Tuple[str, int]]) -> Optional[int]:
@@ -143,7 +155,8 @@ def decide(places: Dict[int, Dict]) -> Dict[int, Dict]:
     out: Dict[int, Dict] = {}
     numbers = {off + int(i) for off, uses in places.items() for u, _w in uses                # bytes set to 2 or more
                for base, _at, which in [u.rstrip("?").partition("@")] if base == "constant" for i in which or "0"}
-    places = {off: {(plain(u) if u == "array" or off % w == 0 else "block", w) for u, w in uses} for off, uses in places.items()}
+    places = {off: {(shown(u, w) if u == "array" or off % w == 0 else "block", w) for u, w in uses if shown(u, w)}
+              for off, uses in places.items()}
     for off, every in places.items():
         uses, doubt = {(u, w) for u, w in every if u[-1] != "?"}, {(u[:-1], w) for u, w in every if u[-1] == "?"}
         names, w = {u for u, _w in uses}, width_of(uses)
@@ -198,7 +211,7 @@ def functions_of(classes: List[Dict], methods: List[Dict]) -> Dict[int, Set[str]
     return out
 
 
-def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots) -> Dict:
+def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots, settings: Dict[int, Tuple] = MappingProxyType({})) -> Dict:
     """What the classes' own functions do with their objects, by (class, path): {"places": {class: {path: {(use, width):
     (function, address)}}}, "past": {function: {class: offsets}}, "asked": the pointers whose object is asked for its
     class, "handed": {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it came,
@@ -207,11 +220,11 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots)
     past their class's end (inner.py; slots(address): a table's functions), "lua": {a function no table, constructor or
     destructor gives a class, only the Lua method it is named by: the classes whose own part it, and what it calls, uses of
     its object}, "through": {(class, a table's path): the calls through it (objwalk.Reached)}, the class the one the function
-    runs on, "walks": the walks}."""
+    runs on, "walks": the walks}. `settings`: the getters of the database's settings (getters.returns)."""
     from .arguments import base_of_classes
     blocks = own_blocks(reader)
     known = ObjectClasses(classes, base_of_classes({c["name"]: c for c in classes}), blocks)
-    walks = ObjWalks(reader, fg, ends, blocks, frozenset(known.records))
+    walks = ObjWalks(reader, fg, ends, blocks, frozenset(known.records), settings)
     reach = Reach(walks, known.narrow)
     places: Dict[str, Dict[Tuple, Dict]] = collections.defaultdict(dict)
     past: Dict[int, Dict[str, List[int]]] = collections.defaultdict(dict)
@@ -292,8 +305,13 @@ def to_json(places: Dict[int, Dict]) -> List[Dict]:
     """A class's fields, by offset: what is proven of each, and its uses, each with one instruction (use,
     width, function, address)."""
     got = decide(places)
+    set_ = [(off, off + w) for off, uses in places.items() for u, w in uses if u.startswith(STORED + " ")]
+
+    def told(off: int, u: str, w: int) -> bool:
+        """What else is stored is told only over a place some setting fills."""
+        return u != STORED or any(off < hi and lo < off + w for lo, hi in set_)
     return [{"offset": f"{off:#x}", **got[off],
-             "uses": [[u, w, f"{f:#x}", f"{at:#x}"] for (u, w), (f, at) in sorted(places[off].items())]}
+             "uses": [[u, w, f"{f:#x}", f"{at:#x}"] for (u, w), (f, at) in sorted(places[off].items()) if told(off, u, w)]}
             for off in sorted(places)]
 
 
@@ -330,7 +348,7 @@ def proof(row: Dict, uses: List) -> Optional[Tuple[str, str]]:
     names = PROVES[row.get("kind")]
     if row.get("signed") is not None:
         names = ("signed",) if row["signed"] else ("unsigned",)
-    got = {plain(u): at for u, w, _f, at in uses if w == row.get("width", row.get("moved"))}
+    got = {shown(u, w): at for u, w, _f, at in uses if w == row.get("width", row.get("moved"))}
     use = next((n for n in names if n in got), None)
     return (use, got[use]) if use else None
 
@@ -419,16 +437,33 @@ def evidence(row: Dict) -> str:
             else "kind not proven: ") + said(row)
 
 
-def members_doc(rows: Dict[str, Dict[int, Dict]], taken) -> Dict:
-    """The facts document of the fields no member covers (taken(class, offset, end): one does)."""
+def declare(off: int, row: Dict, names: Set[str]) -> Tuple[str, str, str]:
+    """(facts type, name, evidence) of a field no other rule names: by the setting that fills it (setnames.mark) where
+    that gives a name none of `names` is, else by its offset."""
+    got = row.get("filled")
+    typ, prefix = member_type(row)
+    if got is None:
+        return typ, f"{prefix}{off:04X}", evidence(row)
+    if got.get("member") and got["member"][1] not in names:
+        typ, name = got["member"]
+        return typ, name, f"{setnames.said(got)}; {evidence(row)}"
+    return typ, f"{prefix}{off:04X}", f"{evidence(row)}; {setnames.said(got)}"
+
+
+def members_doc(rows: Dict[str, Dict[int, Dict]], taken, line=lambda c: [c], names=lambda _c: set()) -> Dict:
+    """The facts document of the fields no member covers (taken(class, offset, end): one does). `line(class)`: it and
+    its bases, `names(class)`: the names its own members have, for a name a base has is not given again."""
     doc: Dict[str, Dict] = {"classes": {}}
-    for cls, fs in sorted(rows.items()):
+    given: Dict[str, Set[str]] = {}
+    for cls, fs in sorted(rows.items(), key=lambda kv: (len(line(kv[0])), kv[0])):
+        given[cls] = set()
         for off, r in sorted(fs.items()):
-            typ, prefix = member_type(r)
-            if not taken(cls, off, off + r["width"]):
-                doc["classes"].setdefault(cls, {"members": []})["members"].append(
-                    {"offset": f"0x{off:X}", "name": f"{prefix}{off:04X}", "type": typ, "status": "MEASURED",
-                     "evidence": evidence(r)})
+            if taken(cls, off, off + r["width"]):
+                continue
+            typ, name, why = declare(off, r, set().union(*(given.get(c, set()) | names(c) for c in line(cls))))
+            given[cls].add(name)
+            doc["classes"].setdefault(cls, {"members": []})["members"].append(
+                {"offset": f"0x{off:X}", "name": name, "type": typ, "status": "MEASURED", "evidence": why})
     return doc
 
 

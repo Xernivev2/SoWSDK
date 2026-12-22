@@ -60,7 +60,7 @@ def test_an_object_in_place_is_read_through_its_table(walks):  # noqa: F811
     inner = Inner(walks, lambda t: {TABLE: [DEEPER, HELPER, DEEPER], 0x9000: [USESIS]}.get(t, []))
     got = inner.read(TABLE)
     assert {p: set(u) for p, u in got["places"].items()} == {
-        (0xC,): {("load", 4)}, (0x40,): {("store", 4)}, (0x80,): {("load", 4)}} and inner.read(TABLE) is got
+        (0xC,): {("load", 4)}, (0x40,): {("store", 4), ("set", 4)}, (0x80,): {("load", 4)}} and inner.read(TABLE) is got
     assert {p for p in inner.read(0x9000)["places"]} >= {(0x34,), (0x28,)} and (0x30,) not in inner.read(0x9000)["places"]
     from sdkgen.inner import unknown
     say, isa = (SAYS, (0, (), 0), 8, frozenset({5})), (IS, (0, (), 0), 0x9000)
@@ -512,19 +512,19 @@ KINDS = {"BaseClass": 13, "CPlayerObj": 4, "CCharacter": 3, "CWorldUICharacter":
 
 def test_the_pointers_of_both_builds():
     """Measured 2026-12-22: 2,469 pointers lead to 1,474 kinds of object, the same on both builds, 42 of them of a ClassDef
-    class (131 pointers) and none refused; 10,901 fields in 1,185 of them (86 more places lie before the address the
+    class (131 pointers) and none refused; 10,969 fields in 1,185 of them (87 more places lie before the address the
     pointer holds), none decided two ways and two on one build alone, one of an object the GOG build shows nothing else of.
-    The control: the 813 fields those 42 show that the class's own functions show too are the same."""
+    The control: the 814 fields those 42 show that the class's own functions show too are the same."""
     docs = {b: _committed(b) for b in ("steam-1.21", "gog-1.21")}
     r = pointed.compare(docs["steam-1.21"], docs["gog-1.21"])
     assert (r["objects"], r["differ"], len(r["fuller"])) == ([], [], 13)
-    assert (r["alike"], r["one"]) == (10973, ["AINodeUsableAbstract+0x1f0+0x0", "WorldUIMenuManager+0x3f0+0xd8"])
+    assert (r["alike"], r["one"]) == (11042, ["AINodeUsableAbstract+0x1f0+0x0", "WorldUIMenuManager+0x3f0+0xd8"])
     assert set(docs["steam-1.21"]["objects"]) - set(docs["gog-1.21"]["objects"]) == {"AINodeUsableAbstract+0x1f0"}
     for d, only in zip(docs.values(), (1, 0)):
         objs = d["objects"].values()
         assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1474 + only, 2469 + only) and not [o for o in objs if "refused" in o]
         known = [o for o in objs if o["is"]]
-        assert (len(known), sum(len(o["pointers"]) for o in known), sum(o["alike"] for o in known)) == (42, 131, 813)
+        assert (len(known), sum(len(o["pointers"]) for o in known), sum(o["alike"] for o in known)) == (42, 131, 814)
         assert collections.Counter(o["is"] for o in known) == KINDS
         with open(os.path.join(ROOT, "data", d["build"]["name"], "report.md"), encoding="utf-8") as f:
             text = f.read()
@@ -532,7 +532,7 @@ def test_the_pointers_of_both_builds():
         assert "| Proofs of a class that do not agree | 0 |" in text
     got = pointed.together(docs)
     at = [[off for off in o["fields"] if off >= 0] for o in got.values()]
-    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (10901, 1185, 10987)
+    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (10969, 1185, 11056)
     assert collections.Counter(o["by"][0] for o in got.values() if o["by"]) == {"uses": 32, "method": 10}
 
 

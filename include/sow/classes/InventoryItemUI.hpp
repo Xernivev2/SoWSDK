@@ -9,7 +9,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
@@ -31,7 +30,6 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/CClientCinematicEffectSeqUnk0210View.hpp"
 #include "sow/views/CPlayerObjUnk3AA8View.hpp"
 #include "sow/views/CPlayerObjUnk3AB0View.hpp"
 #include "sow/views/CPlayerObjUnk3AE0View.hpp"
@@ -40,6 +38,8 @@
 #include "sow/views/CPlayerObjUnk3BB8View.hpp"
 #include "sow/views/CPlayerObjUnk3E38View.hpp"
 #include "sow/views/NavMarkerUnk0180View.hpp"
+#include "sow/views/ResurrectionTowerPlayerFXSequenceView.hpp"
+#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
 
@@ -176,7 +176,7 @@ public:
     uint16 m_Unk0190;                            // +0x190  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_0192[0x6];
     BaseClass* m_pUnk0198;                       // +0x198  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    AnimatedCameraAnchorUnk0188View* m_pUnk01A0; // +0x1A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    WorldPerspectivePuzzleModelConfigView* m_pUnk01A0; // +0x1A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01A8[0x4];
     uint8 m_Unk01AC;                             // +0x1AC  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_01AD[0x3];
@@ -250,7 +250,7 @@ public:
     void* m_pUnk0448;                            // +0x448  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
     void* m_pUnk0450;                            // +0x450  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk0458;                            // +0x458  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    CClientCinematicEffectSeqUnk0210View* m_pUnk0460; // +0x460  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    ResurrectionTowerPlayerFXSequenceView* m_pUnk0460; // +0x460  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0468;                            // +0x468  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0470;                            // +0x470  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0478;                            // +0x478  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -325,14 +325,14 @@ public:
     CPlayerObjUnk3B60View* m_pUnk0568;           // +0x568  memory is reached through it, Steam 0x109ae8, GOG 0x19e9e8
     void* m_pUnk0570;                            // +0x570  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
     CPlayerObjUnk3B70View* m_pUnk0578;           // +0x578  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    struct Unk0580View : ObjectView {
+    struct DefaultMapTargetView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
     };
-    Unk0580View* m_pUnk0580;                     // +0x580  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    DefaultMapTargetView* m_pDefaultMapTarget;   // +0x580  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk0588;                            // +0x588  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
     float m_fUnk0590;                            // +0x590  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
     float m_fUnk0594;                            // +0x594  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -524,14 +524,14 @@ public:
     float m_fUnk094C;                            // +0x94C  a float instruction uses it, Steam 0x48608f4, GOG 0x61446d
     float m_fUnk0950;                            // +0x950  a float instruction uses it, Steam 0x48608ee, GOG 0x614467
     uint8 _pad_0954[0x4];
-    struct Unk0958View : ObjectView {
+    struct CombatTreeView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
     };
-    Unk0958View* m_pUnk0958;                     // +0x958  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    CombatTreeView* m_pCombatTree;               // +0x958  the setting Inventory.WorldItemData.CombatTree fills it, a record of type Combat.Tree, Steam 0x56f3a5, GOG 0x614ee9; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x958 r:i64: Lua InventoryItemUI:Respawn
     uint64 m_nOverrideNavMarker;                 // +0x960  derived
     //     Lua InventoryItemUI:SetOverrideNavMarker: its method 0x1a0875c stores its argument in this field.
@@ -553,18 +553,17 @@ public:
     };
     Unk0978View* m_pUnk0978;                     // +0x978  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x978 w:i64: Lua InventoryItemUI:Respawn
-    // +0x980  8 bytes moved at once, one field or several: written, Steam 0x56f419, GOG 0x614f5d
-    uint8 _pad_0980[0x8];
-    struct Unk0988View : ObjectView {
+    void* m_pAOECollectionAttack;                // +0x980  the setting Inventory.WorldItemData.AOECollectionAttack fills it, a record of type Combat.Attack, Steam 0x56f419, GOG 0x614f5d; an address is stored in it, Steam 0x56f419, GOG 0x614f5d
+    struct AutoPickupRequiredItemView : ObjectView {
         uint8 _pad_0000[0x1];
         uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
         uint8 _pad_0002[0x16];
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
     };
-    Unk0988View* m_pUnk0988;                     // +0x988  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    AutoPickupRequiredItemView* m_pAutoPickupRequiredItem; // +0x988  the setting Inventory.WorldItemData.AutoPickupRequiredItem fills it, a record of type Inventory.Item, Steam 0x56f3fa, GOG 0x614f3e; memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     float m_fUnk0990;                            // +0x990  a float instruction uses it, Steam 0x56f3b1, GOG 0x6143b6
     // +0x990 r:f32/w:f32: Lua InventoryItemUI:Respawn
-    float m_fUnk0994;                            // +0x994  a float instruction uses it, Steam 0x4dde0b, GOG 0x2edc1b
+    float m_fAutoPickupDistance;                 // +0x994  the setting Inventory.WorldItemData.AutoPickupDistance fills it, Steam 0x56f409, GOG 0x614f4d; a float instruction uses it, Steam 0x4dde0b, GOG 0x2edc1b
     float m_fUnk0998;                            // +0x998  a float instruction uses it, Steam 0x56ef77, GOG 0x61486f
     float m_fUnk099C;                            // +0x99C  a float instruction uses it, Steam 0x4dde03, GOG 0x2edc13
     uint16 m_nUnk09A0;                           // +0x9A0  masked, Steam 0xeb1e18, GOG 0xebc838
@@ -594,7 +593,7 @@ public:
     // +0x9B8 w:i8: Lua InventoryItemUI:Collect
     uint8 m_Unk09B9;                             // +0x9B9  kind not proven: set to 1, Steam 0x59c7dd, GOG 0x618bfd
     // +0x9B9 w:i8: Lua InventoryItemUI:Collect
-    uint8 m_Unk09BA;                             // +0x9BA  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_bAutoPickupEnabled;                  // +0x9BA  the setting Inventory.WorldItemData.AutoPickupEnabled fills it, Steam 0x56f3d2, GOG 0x614f16; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_nLocationRevealed;                   // +0x9BB  derived
     //     Lua InventoryItemUI:GetLocationRevealed: this field is the method's only effect on self (through the leaf method 0x1a08478).
     uint8 m_Unk09BC;                             // +0x9BC  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
@@ -725,7 +724,7 @@ static_assert(offsetof(InventoryItemUI, m_Unk0564) == 0x564, "InventoryItemUI::m
 static_assert(offsetof(InventoryItemUI, m_pUnk0568) == 0x568, "InventoryItemUI::m_pUnk0568");
 static_assert(offsetof(InventoryItemUI, m_pUnk0570) == 0x570, "InventoryItemUI::m_pUnk0570");
 static_assert(offsetof(InventoryItemUI, m_pUnk0578) == 0x578, "InventoryItemUI::m_pUnk0578");
-static_assert(offsetof(InventoryItemUI, m_pUnk0580) == 0x580, "InventoryItemUI::m_pUnk0580");
+static_assert(offsetof(InventoryItemUI, m_pDefaultMapTarget) == 0x580, "InventoryItemUI::m_pDefaultMapTarget");
 static_assert(offsetof(InventoryItemUI, m_Unk0588) == 0x588, "InventoryItemUI::m_Unk0588");
 static_assert(offsetof(InventoryItemUI, m_fUnk0590) == 0x590, "InventoryItemUI::m_fUnk0590");
 static_assert(offsetof(InventoryItemUI, m_fUnk0594) == 0x594, "InventoryItemUI::m_fUnk0594");
@@ -793,14 +792,15 @@ static_assert(offsetof(InventoryItemUI, m_pUnk0940) == 0x940, "InventoryItemUI::
 static_assert(offsetof(InventoryItemUI, m_fUnk0948) == 0x948, "InventoryItemUI::m_fUnk0948");
 static_assert(offsetof(InventoryItemUI, m_fUnk094C) == 0x94C, "InventoryItemUI::m_fUnk094C");
 static_assert(offsetof(InventoryItemUI, m_fUnk0950) == 0x950, "InventoryItemUI::m_fUnk0950");
-static_assert(offsetof(InventoryItemUI, m_pUnk0958) == 0x958, "InventoryItemUI::m_pUnk0958");
+static_assert(offsetof(InventoryItemUI, m_pCombatTree) == 0x958, "InventoryItemUI::m_pCombatTree");
 static_assert(offsetof(InventoryItemUI, m_nOverrideNavMarker) == 0x960, "InventoryItemUI::m_nOverrideNavMarker");
 static_assert(offsetof(InventoryItemUI, m_pUnk0968) == 0x968, "InventoryItemUI::m_pUnk0968");
 static_assert(offsetof(InventoryItemUI, m_Unk0970) == 0x970, "InventoryItemUI::m_Unk0970");
 static_assert(offsetof(InventoryItemUI, m_pUnk0978) == 0x978, "InventoryItemUI::m_pUnk0978");
-static_assert(offsetof(InventoryItemUI, m_pUnk0988) == 0x988, "InventoryItemUI::m_pUnk0988");
+static_assert(offsetof(InventoryItemUI, m_pAOECollectionAttack) == 0x980, "InventoryItemUI::m_pAOECollectionAttack");
+static_assert(offsetof(InventoryItemUI, m_pAutoPickupRequiredItem) == 0x988, "InventoryItemUI::m_pAutoPickupRequiredItem");
 static_assert(offsetof(InventoryItemUI, m_fUnk0990) == 0x990, "InventoryItemUI::m_fUnk0990");
-static_assert(offsetof(InventoryItemUI, m_fUnk0994) == 0x994, "InventoryItemUI::m_fUnk0994");
+static_assert(offsetof(InventoryItemUI, m_fAutoPickupDistance) == 0x994, "InventoryItemUI::m_fAutoPickupDistance");
 static_assert(offsetof(InventoryItemUI, m_fUnk0998) == 0x998, "InventoryItemUI::m_fUnk0998");
 static_assert(offsetof(InventoryItemUI, m_fUnk099C) == 0x99C, "InventoryItemUI::m_fUnk099C");
 static_assert(offsetof(InventoryItemUI, m_nUnk09A0) == 0x9A0, "InventoryItemUI::m_nUnk09A0");
@@ -819,7 +819,7 @@ static_assert(offsetof(InventoryItemUI, m_Unk09B6) == 0x9B6, "InventoryItemUI::m
 static_assert(offsetof(InventoryItemUI, m_Unk09B7) == 0x9B7, "InventoryItemUI::m_Unk09B7");
 static_assert(offsetof(InventoryItemUI, m_Unk09B8) == 0x9B8, "InventoryItemUI::m_Unk09B8");
 static_assert(offsetof(InventoryItemUI, m_Unk09B9) == 0x9B9, "InventoryItemUI::m_Unk09B9");
-static_assert(offsetof(InventoryItemUI, m_Unk09BA) == 0x9BA, "InventoryItemUI::m_Unk09BA");
+static_assert(offsetof(InventoryItemUI, m_bAutoPickupEnabled) == 0x9BA, "InventoryItemUI::m_bAutoPickupEnabled");
 static_assert(offsetof(InventoryItemUI, m_nLocationRevealed) == 0x9BB, "InventoryItemUI::m_nLocationRevealed");
 static_assert(offsetof(InventoryItemUI, m_Unk09BC) == 0x9BC, "InventoryItemUI::m_Unk09BC");
 static_assert(offsetof(InventoryItemUI::Unk0128View, m_pUnk0008) == 0x8, "InventoryItemUI::Unk0128View::m_pUnk0008");
@@ -838,10 +838,10 @@ static_assert(offsetof(InventoryItemUI::Unk04D8View, m_nUnk0000) == 0x0, "Invent
 static_assert(offsetof(InventoryItemUI::Unk04D8View, m_pUnk0008) == 0x8, "InventoryItemUI::Unk04D8View::m_pUnk0008");
 static_assert(offsetof(InventoryItemUI::Unk04D8View, m_pUnk0010) == 0x10, "InventoryItemUI::Unk04D8View::m_pUnk0010");
 static_assert(offsetof(InventoryItemUI::Unk04D8View, m_pUnk0018) == 0x18, "InventoryItemUI::Unk04D8View::m_pUnk0018");
-static_assert(offsetof(InventoryItemUI::Unk0580View, m_nUnk0000) == 0x0, "InventoryItemUI::Unk0580View::m_nUnk0000");
-static_assert(offsetof(InventoryItemUI::Unk0580View, m_pUnk0008) == 0x8, "InventoryItemUI::Unk0580View::m_pUnk0008");
-static_assert(offsetof(InventoryItemUI::Unk0580View, m_pUnk0010) == 0x10, "InventoryItemUI::Unk0580View::m_pUnk0010");
-static_assert(offsetof(InventoryItemUI::Unk0580View, m_pUnk0018) == 0x18, "InventoryItemUI::Unk0580View::m_pUnk0018");
+static_assert(offsetof(InventoryItemUI::DefaultMapTargetView, m_nUnk0000) == 0x0, "InventoryItemUI::DefaultMapTargetView::m_nUnk0000");
+static_assert(offsetof(InventoryItemUI::DefaultMapTargetView, m_pUnk0008) == 0x8, "InventoryItemUI::DefaultMapTargetView::m_pUnk0008");
+static_assert(offsetof(InventoryItemUI::DefaultMapTargetView, m_pUnk0010) == 0x10, "InventoryItemUI::DefaultMapTargetView::m_pUnk0010");
+static_assert(offsetof(InventoryItemUI::DefaultMapTargetView, m_pUnk0018) == 0x18, "InventoryItemUI::DefaultMapTargetView::m_pUnk0018");
 static_assert(offsetof(InventoryItemUI::Unk05B0View, m_pUnk0078) == 0x78, "InventoryItemUI::Unk05B0View::m_pUnk0078");
 static_assert(offsetof(InventoryItemUI::Unk05B0View, m_Unk0080) == 0x80, "InventoryItemUI::Unk05B0View::m_Unk0080");
 static_assert(offsetof(InventoryItemUI::Unk05B0View, m_nUnk01C0) == 0x1C0, "InventoryItemUI::Unk05B0View::m_nUnk01C0");
@@ -914,10 +914,10 @@ static_assert(offsetof(InventoryItemUI::Unk0940View, m_bUnk0164) == 0x164, "Inve
 static_assert(offsetof(InventoryItemUI::Unk0940View, m_fUnk0198) == 0x198, "InventoryItemUI::Unk0940View::m_fUnk0198");
 static_assert(offsetof(InventoryItemUI::Unk0940View, m_nUnk01A0) == 0x1A0, "InventoryItemUI::Unk0940View::m_nUnk01A0");
 static_assert(offsetof(InventoryItemUI::Unk0940View, m_Unk01A6) == 0x1A6, "InventoryItemUI::Unk0940View::m_Unk01A6");
-static_assert(offsetof(InventoryItemUI::Unk0958View, m_nUnk0000) == 0x0, "InventoryItemUI::Unk0958View::m_nUnk0000");
-static_assert(offsetof(InventoryItemUI::Unk0958View, m_pUnk0008) == 0x8, "InventoryItemUI::Unk0958View::m_pUnk0008");
-static_assert(offsetof(InventoryItemUI::Unk0958View, m_pUnk0010) == 0x10, "InventoryItemUI::Unk0958View::m_pUnk0010");
-static_assert(offsetof(InventoryItemUI::Unk0958View, m_pUnk0018) == 0x18, "InventoryItemUI::Unk0958View::m_pUnk0018");
+static_assert(offsetof(InventoryItemUI::CombatTreeView, m_nUnk0000) == 0x0, "InventoryItemUI::CombatTreeView::m_nUnk0000");
+static_assert(offsetof(InventoryItemUI::CombatTreeView, m_pUnk0008) == 0x8, "InventoryItemUI::CombatTreeView::m_pUnk0008");
+static_assert(offsetof(InventoryItemUI::CombatTreeView, m_pUnk0010) == 0x10, "InventoryItemUI::CombatTreeView::m_pUnk0010");
+static_assert(offsetof(InventoryItemUI::CombatTreeView, m_pUnk0018) == 0x18, "InventoryItemUI::CombatTreeView::m_pUnk0018");
 static_assert(offsetof(InventoryItemUI::Unk0968View, m_nUnk0000) == 0x0, "InventoryItemUI::Unk0968View::m_nUnk0000");
 static_assert(offsetof(InventoryItemUI::Unk0968View, m_nUnk0001) == 0x1, "InventoryItemUI::Unk0968View::m_nUnk0001");
 static_assert(offsetof(InventoryItemUI::Unk0968View, m_pUnk0008) == 0x8, "InventoryItemUI::Unk0968View::m_pUnk0008");
@@ -926,7 +926,7 @@ static_assert(offsetof(InventoryItemUI::Unk0968View, m_pUnk0018) == 0x18, "Inven
 static_assert(offsetof(InventoryItemUI::Unk0978View, m_nUnk0000) == 0x0, "InventoryItemUI::Unk0978View::m_nUnk0000");
 static_assert(offsetof(InventoryItemUI::Unk0978View, m_pUnk0008) == 0x8, "InventoryItemUI::Unk0978View::m_pUnk0008");
 static_assert(offsetof(InventoryItemUI::Unk0978View, m_pUnk0010) == 0x10, "InventoryItemUI::Unk0978View::m_pUnk0010");
-static_assert(offsetof(InventoryItemUI::Unk0988View, m_nUnk0001) == 0x1, "InventoryItemUI::Unk0988View::m_nUnk0001");
-static_assert(offsetof(InventoryItemUI::Unk0988View, m_pUnk0018) == 0x18, "InventoryItemUI::Unk0988View::m_pUnk0018");
+static_assert(offsetof(InventoryItemUI::AutoPickupRequiredItemView, m_nUnk0001) == 0x1, "InventoryItemUI::AutoPickupRequiredItemView::m_nUnk0001");
+static_assert(offsetof(InventoryItemUI::AutoPickupRequiredItemView, m_pUnk0018) == 0x18, "InventoryItemUI::AutoPickupRequiredItemView::m_pUnk0018");
 
 }  // namespace sow

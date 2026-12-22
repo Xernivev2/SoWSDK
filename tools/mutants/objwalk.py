@@ -159,7 +159,7 @@ m("either way of an order is the same", "g[:3] + (to == self._target(last),)", "
 m("memory behind a value handed on moved says nothing of it", 'if p == () and not place and b[root][0] and ("pointer", 8) in uses:', "if False:", "what_a_callee_does")
 _DB = "beside_a_field_compared_is_in_doubt"
 m("a use beside a field compared is like any", 'doubt = "?" if in_doubt(p, under | tested(guards, b)) else ""', 'doubt = ""', _DB)
-m("a callee knows of no field compared", "mine, under | tested(guards, b))", "mine, under)", _DB)
+m("a callee knows of no field compared", "mine, under | tested(guards, b), says", "mine, under, says", _DB)
 m("a tag is in doubt itself", "0 < abs(t[-1] - p[-1]) <= NEAR", "abs(t[-1] - p[-1]) <= NEAR", _DB)
 m("a tag tells the kind of the whole object", "0 < abs(t[-1] - p[-1]) <= NEAR", "0 < abs(t[-1] - p[-1])", _DB)
 _U = "guess_at_a_table"

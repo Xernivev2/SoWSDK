@@ -7,6 +7,7 @@
 #include "sow/address.hpp"
 #include "sow/views/CCharacterUnk24D0View.hpp"
 #include "sow/views/CombatPropUnk04C0View.hpp"
+#include "sow/enums.hpp"
 
 namespace sow {
 
@@ -779,9 +780,9 @@ public:
         uint32 m_Unk0010;                        // +0x10  only moved: written, Steam 0x1049ed, GOG 0x454ab9
         uint32 m_Unk0014;                        // +0x14  only moved: written, Steam 0x1049f4, GOG 0x454ac0
         uint8 _pad_0018[0x4];
-        uint8 m_nUnk001C;                        // +0x1C  used as an unsigned number, Steam 0x1715cc, GOG 0x23796c
+        uint8 m_nInitialProgress;                // +0x1C  the setting Quest.Objective.InitialProgress fills it, Steam 0x4aeb4f, GOG 0x5e5367; used as an unsigned number, Steam 0x1715cc, GOG 0x23796c
         uint8 _pad_001D[0x1];
-        uint8 m_nUnk001E;                        // +0x1E  used as an unsigned number, Steam 0x1715cc, GOG 0x23796c
+        uint8 m_nCompleteProgress;               // +0x1E  the setting Quest.Objective.CompleteProgress fills it, Steam 0x4aeb5a, GOG 0x5e5372; used as an unsigned number, Steam 0x1715cc, GOG 0x23796c
         uint8 m_Unk001F;                         // +0x1F  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 m_Unk0020;                         // +0x20  kind not proven: compared, Steam 0x1715b3, GOG 0x237953
         uint8 m_Unk0021;                         // +0x21  kind not proven: compared with zero, Steam 0x4fac33, GOG 0x2382cf
@@ -847,7 +848,8 @@ public:
         uint32 m_nUnk0298;                       // +0x298  used as an integer, Steam 0x1153d1a, GOG 0x118a102
         // +0x420: 8 bytes moved at once, one field or several: written, Steam 0x6260c4, GOG 0x73f714
         // +0x428: 8 bytes moved at once, one field or several: written, Steam 0x6260d2, GOG 0x73f722
-        // +0x430: 8 bytes moved at once, one field or several: written, Steam 0x6260e5, GOG 0x73f735
+        uint8 _pad_029C[0x194];
+        void* m_pCharacterType;                  // +0x430  the setting Combat.Tree.CharacterType fills it, a record of type Combat.CharacterType, Steam 0x6260e5, GOG 0x73f735; an address is stored in it, Steam 0x6260e5, GOG 0x73f735
         // +0x438: 8 bytes moved at once, one field or several: written, Steam 0x6262a7, GOG 0x73f8f7
     };
     Unk01D0View* m_pUnk01D0;                     // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -948,7 +950,7 @@ public:
     //     Lua Quest:GetAreaRecord: this field is the method's only effect on self. QuestRelay::m_pUnk0140 leads to it, and there: Lua QuestRelay:GetAreaRecord: the value its method 0x1a50cc8 returns is this field.
     // +0x270  8 bytes moved at once, one field or several: written, Steam 0x19f7c33, GOG 0x1a19c03
     uint8 _pad_0270[0x10];
-    struct Unk0280View : ObjectView {
+    struct OverrideScenarioListView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0xf3ab97, GOG 0xf51ba7
         uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x18bdb5, GOG 0x1f82d5
         uint8 _pad_0002[0x6];
@@ -957,7 +959,7 @@ public:
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0xf3abf6, GOG 0xf51c06
         uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
     };
-    Unk0280View* m_pUnk0280;                     // +0x280  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    OverrideScenarioListView* m_pOverrideScenarioList; // +0x280  the setting Quest.Quest.OverrideScenarioList fills it, a record of type AI.SpawnScenarioOverrideList, Steam 0x19f6a23, GOG 0x1a189f3; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     void* m_pFailureReason;                      // +0x288  derived
     //     Lua Quest:SetFailureReason: this field is the method's only effect on self. QuestRelay::m_pUnk0140 leads to it, and there: Lua QuestRelay:SetFailureReason: its method 0x1a51138 stores its argument in this field.
     void* m_pDistanceFailureReason;              // +0x290  derived
@@ -972,12 +974,12 @@ public:
     uint8 m_Unk02B0;                             // +0x2B0  kind not proven: compared with zero, Steam 0x624ac4, GOG 0x596f40
     // +0x2B0 r:i8/w:i8: Lua Quest:ForceNoTarget, Quest:SetFactionMemberTarget, Quest:SetFactionMemberTarget_Job
     uint8 _pad_02B1[0x7];
-    struct Unk02B8View : ObjectView {
+    struct BuffView : ObjectView {
         uint8 _pad_0000[0x20];
         uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
     };
-    Unk02B8View* m_pUnk02B8;                     // +0x2B8  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
-    struct Unk02C0View : ObjectView {
+    BuffView* m_pBuff;                           // +0x2B8  the setting QuestRetryBuffEntry.Buff fills it, a record of type Combat.Buff, Steam 0x57443b, GOG 0x5bcb13; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    struct DifficultyVariableView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
         uint8 _pad_0002[0x6];
@@ -985,7 +987,7 @@ public:
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x30e6db, GOG 0x2b5697
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
     };
-    Unk02C0View* m_pUnk02C0;                     // +0x2C0  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    DifficultyVariableView* m_pDifficultyVariable; // +0x2C0  the setting QuestRetryBuffEntry.DifficultyVariable fills it, a record of type Difficulty.VariableFloat, Steam 0x57446c, GOG 0x5bcb44; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     uint32 m_nUnk02C8;                           // +0x2C8  used as an unsigned number, Steam 0x309ea9, GOG 0x131a5d
     uint8 _pad_02CC[0x4];
     struct Unk02D0View : ObjectView {
@@ -1061,8 +1063,8 @@ public:
         uint32 m_nUnk001C;                       // +0x1C  used as an unsigned number, Steam 0x2ca3a8, GOG 0x4d5630
         float m_fUnk0020;                        // +0x20  a float instruction uses it, Steam 0x2ca3b1, GOG 0x4d5639
         uint8 m_Unk0024;                         // +0x24  only moved: read, Steam 0x1a232d5, GOG 0x1a44e81
-        // +0x28: 8 bytes moved at once, one field or several: read, Steam 0x1a232db, GOG 0x1a44e87
-        uint8 _pad_0025[0xB];
+        uint8 _pad_0025[0x3];
+        void* m_pXPReward;                       // +0x28  the setting Quest.Quest.XPReward fills it, a record of type Combat.XPEventQuest, Steam 0x7dd02e, GOG 0x7a074a; an address is stored in it, Steam 0x7dd02e, GOG 0x7a074a
         uint8 m_Unk0030;                         // +0x30  kind not proven: set to 1, Steam 0x2ca379, GOG 0x4d5601
         uint8 _pad_0031[0x3];
         uint32 m_Unk0034;                        // +0x34  only moved: read, Steam 0x1a232bd, GOG 0x1a44e69
@@ -1075,8 +1077,14 @@ public:
     void* m_pUnk0460;                            // +0x460  an address is stored in it, Steam 0x19ee5a2, GOG 0x1a10caa
     BaseClass* m_pNavMarkerTarget;               // +0x468  derived
     //     Lua Quest:SetNavMarkerTarget: its method 0x19fa030 stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c. It points to a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18.
-    uint64 m_Unk0470;                            // +0x470  kind not proven: compared with zero, Steam 0x574341, GOG 0x5bca19
-    uint32 m_Unk0478;                            // +0x478  kind not proven: compared, Steam 0x574346, GOG 0x5bca1e
+    struct InventorySaveDataView : ObjectView {
+        uint8 _pad_0000[0x1];
+        uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
+        uint8 _pad_0002[0x16];
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x189903, GOG 0x1f5e23
+    };
+    InventorySaveDataView* m_pInventorySaveData; // +0x470  the setting Quest.Quest.InventorySaveData fills it, a record of type Quest.InventorySaveData, Steam 0x19f6b9e, GOG 0x1a18b6e; an address is stored in it, Steam 0x19f6b9e, GOG 0x1a18b6e
+    EInventorySlot m_eSlot;                      // +0x478  the setting Quest.InventorySaveData.Slot fills it, a value of EInventorySlot, Steam 0x19f6baa, GOG 0x1a18b7a; kind not proven: compared, Steam 0x574346, GOG 0x5bca1e
     uint32 m_nUnk047C;                           // +0x47C  used as an unsigned number, Steam 0x309ea9, GOG 0x131a5d
     uint8 m_Unk0480;                             // +0x480  only moved: set to 0, Steam 0x5742b1, GOG 0x5bc989
     uint8 m_Unk0481;                             // +0x481  kind not proven: compared with zero, Steam 0x669eb7, GOG 0x65aeef
@@ -1158,14 +1166,14 @@ static_assert(offsetof(Quest, m_pUnk0250) == 0x250, "Quest::m_pUnk0250");
 static_assert(offsetof(Quest, m_pQuestRecord) == 0x258, "Quest::m_pQuestRecord");
 static_assert(offsetof(Quest, m_pQuestOverride) == 0x260, "Quest::m_pQuestOverride");
 static_assert(offsetof(Quest, m_pAreaRecord) == 0x268, "Quest::m_pAreaRecord");
-static_assert(offsetof(Quest, m_pUnk0280) == 0x280, "Quest::m_pUnk0280");
+static_assert(offsetof(Quest, m_pOverrideScenarioList) == 0x280, "Quest::m_pOverrideScenarioList");
 static_assert(offsetof(Quest, m_pFailureReason) == 0x288, "Quest::m_pFailureReason");
 static_assert(offsetof(Quest, m_pDistanceFailureReason) == 0x290, "Quest::m_pDistanceFailureReason");
 static_assert(offsetof(Quest, m_pPlayerDeathFailureReason) == 0x298, "Quest::m_pPlayerDeathFailureReason");
 static_assert(offsetof(Quest, m_nUnk02A8) == 0x2A8, "Quest::m_nUnk02A8");
 static_assert(offsetof(Quest, m_Unk02B0) == 0x2B0, "Quest::m_Unk02B0");
-static_assert(offsetof(Quest, m_pUnk02B8) == 0x2B8, "Quest::m_pUnk02B8");
-static_assert(offsetof(Quest, m_pUnk02C0) == 0x2C0, "Quest::m_pUnk02C0");
+static_assert(offsetof(Quest, m_pBuff) == 0x2B8, "Quest::m_pBuff");
+static_assert(offsetof(Quest, m_pDifficultyVariable) == 0x2C0, "Quest::m_pDifficultyVariable");
 static_assert(offsetof(Quest, m_nUnk02C8) == 0x2C8, "Quest::m_nUnk02C8");
 static_assert(offsetof(Quest, m_pUnk02D0) == 0x2D0, "Quest::m_pUnk02D0");
 static_assert(offsetof(Quest, m_nUnk02D8) == 0x2D8, "Quest::m_nUnk02D8");
@@ -1189,8 +1197,8 @@ static_assert(offsetof(Quest, m_pUnk0450) == 0x450, "Quest::m_pUnk0450");
 static_assert(offsetof(Quest, m_pUnk0458) == 0x458, "Quest::m_pUnk0458");
 static_assert(offsetof(Quest, m_pUnk0460) == 0x460, "Quest::m_pUnk0460");
 static_assert(offsetof(Quest, m_pNavMarkerTarget) == 0x468, "Quest::m_pNavMarkerTarget");
-static_assert(offsetof(Quest, m_Unk0470) == 0x470, "Quest::m_Unk0470");
-static_assert(offsetof(Quest, m_Unk0478) == 0x478, "Quest::m_Unk0478");
+static_assert(offsetof(Quest, m_pInventorySaveData) == 0x470, "Quest::m_pInventorySaveData");
+static_assert(offsetof(Quest, m_eSlot) == 0x478, "Quest::m_eSlot");
 static_assert(offsetof(Quest, m_nUnk047C) == 0x47C, "Quest::m_nUnk047C");
 static_assert(offsetof(Quest, m_Unk0480) == 0x480, "Quest::m_Unk0480");
 static_assert(offsetof(Quest, m_Unk0481) == 0x481, "Quest::m_Unk0481");
@@ -1229,8 +1237,8 @@ static_assert(offsetof(Quest::Unk0190View, m_pUnk0000) == 0x0, "Quest::Unk0190Vi
 static_assert(offsetof(Quest::Unk0190View, m_Unk0008) == 0x8, "Quest::Unk0190View::m_Unk0008");
 static_assert(offsetof(Quest::Unk0190View, m_Unk0010) == 0x10, "Quest::Unk0190View::m_Unk0010");
 static_assert(offsetof(Quest::Unk0190View, m_Unk0014) == 0x14, "Quest::Unk0190View::m_Unk0014");
-static_assert(offsetof(Quest::Unk0190View, m_nUnk001C) == 0x1C, "Quest::Unk0190View::m_nUnk001C");
-static_assert(offsetof(Quest::Unk0190View, m_nUnk001E) == 0x1E, "Quest::Unk0190View::m_nUnk001E");
+static_assert(offsetof(Quest::Unk0190View, m_nInitialProgress) == 0x1C, "Quest::Unk0190View::m_nInitialProgress");
+static_assert(offsetof(Quest::Unk0190View, m_nCompleteProgress) == 0x1E, "Quest::Unk0190View::m_nCompleteProgress");
 static_assert(offsetof(Quest::Unk0190View, m_Unk001F) == 0x1F, "Quest::Unk0190View::m_Unk001F");
 static_assert(offsetof(Quest::Unk0190View, m_Unk0020) == 0x20, "Quest::Unk0190View::m_Unk0020");
 static_assert(offsetof(Quest::Unk0190View, m_Unk0021) == 0x21, "Quest::Unk0190View::m_Unk0021");
@@ -1263,6 +1271,7 @@ static_assert(offsetof(Quest::Unk01D0View, m_Unk0000) == 0x0, "Quest::Unk01D0Vie
 static_assert(offsetof(Quest::Unk01D0View, m_nUnk0108) == 0x108, "Quest::Unk01D0View::m_nUnk0108");
 static_assert(offsetof(Quest::Unk01D0View, m_nUnk0210) == 0x210, "Quest::Unk01D0View::m_nUnk0210");
 static_assert(offsetof(Quest::Unk01D0View, m_nUnk0298) == 0x298, "Quest::Unk01D0View::m_nUnk0298");
+static_assert(offsetof(Quest::Unk01D0View, m_pCharacterType) == 0x430, "Quest::Unk01D0View::m_pCharacterType");
 static_assert(offsetof(Quest::Unk01E0View, m_Unk0008) == 0x8, "Quest::Unk01E0View::m_Unk0008");
 static_assert(offsetof(Quest::Unk01F8View, m_pUnk0008) == 0x8, "Quest::Unk01F8View::m_pUnk0008");
 static_assert(offsetof(Quest::Unk0210View, m_pUnk0000) == 0x0, "Quest::Unk0210View::m_pUnk0000");
@@ -1294,18 +1303,18 @@ static_assert(offsetof(Quest::QuestOverrideView, m_pUnk0008) == 0x8, "Quest::Que
 static_assert(offsetof(Quest::QuestOverrideView, m_pUnk0010) == 0x10, "Quest::QuestOverrideView::m_pUnk0010");
 static_assert(offsetof(Quest::QuestOverrideView, m_pUnk0018) == 0x18, "Quest::QuestOverrideView::m_pUnk0018");
 static_assert(offsetof(Quest::QuestOverrideView, m_Unk0020) == 0x20, "Quest::QuestOverrideView::m_Unk0020");
-static_assert(offsetof(Quest::Unk0280View, m_nUnk0000) == 0x0, "Quest::Unk0280View::m_nUnk0000");
-static_assert(offsetof(Quest::Unk0280View, m_nUnk0001) == 0x1, "Quest::Unk0280View::m_nUnk0001");
-static_assert(offsetof(Quest::Unk0280View, m_pUnk0008) == 0x8, "Quest::Unk0280View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk0280View, m_pUnk0010) == 0x10, "Quest::Unk0280View::m_pUnk0010");
-static_assert(offsetof(Quest::Unk0280View, m_pUnk0018) == 0x18, "Quest::Unk0280View::m_pUnk0018");
-static_assert(offsetof(Quest::Unk0280View, m_Unk0020) == 0x20, "Quest::Unk0280View::m_Unk0020");
-static_assert(offsetof(Quest::Unk02B8View, m_Unk0020) == 0x20, "Quest::Unk02B8View::m_Unk0020");
-static_assert(offsetof(Quest::Unk02C0View, m_nUnk0000) == 0x0, "Quest::Unk02C0View::m_nUnk0000");
-static_assert(offsetof(Quest::Unk02C0View, m_nUnk0001) == 0x1, "Quest::Unk02C0View::m_nUnk0001");
-static_assert(offsetof(Quest::Unk02C0View, m_pUnk0008) == 0x8, "Quest::Unk02C0View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk02C0View, m_pUnk0010) == 0x10, "Quest::Unk02C0View::m_pUnk0010");
-static_assert(offsetof(Quest::Unk02C0View, m_pUnk0018) == 0x18, "Quest::Unk02C0View::m_pUnk0018");
+static_assert(offsetof(Quest::OverrideScenarioListView, m_nUnk0000) == 0x0, "Quest::OverrideScenarioListView::m_nUnk0000");
+static_assert(offsetof(Quest::OverrideScenarioListView, m_nUnk0001) == 0x1, "Quest::OverrideScenarioListView::m_nUnk0001");
+static_assert(offsetof(Quest::OverrideScenarioListView, m_pUnk0008) == 0x8, "Quest::OverrideScenarioListView::m_pUnk0008");
+static_assert(offsetof(Quest::OverrideScenarioListView, m_pUnk0010) == 0x10, "Quest::OverrideScenarioListView::m_pUnk0010");
+static_assert(offsetof(Quest::OverrideScenarioListView, m_pUnk0018) == 0x18, "Quest::OverrideScenarioListView::m_pUnk0018");
+static_assert(offsetof(Quest::OverrideScenarioListView, m_Unk0020) == 0x20, "Quest::OverrideScenarioListView::m_Unk0020");
+static_assert(offsetof(Quest::BuffView, m_Unk0020) == 0x20, "Quest::BuffView::m_Unk0020");
+static_assert(offsetof(Quest::DifficultyVariableView, m_nUnk0000) == 0x0, "Quest::DifficultyVariableView::m_nUnk0000");
+static_assert(offsetof(Quest::DifficultyVariableView, m_nUnk0001) == 0x1, "Quest::DifficultyVariableView::m_nUnk0001");
+static_assert(offsetof(Quest::DifficultyVariableView, m_pUnk0008) == 0x8, "Quest::DifficultyVariableView::m_pUnk0008");
+static_assert(offsetof(Quest::DifficultyVariableView, m_pUnk0010) == 0x10, "Quest::DifficultyVariableView::m_pUnk0010");
+static_assert(offsetof(Quest::DifficultyVariableView, m_pUnk0018) == 0x18, "Quest::DifficultyVariableView::m_pUnk0018");
 static_assert(offsetof(Quest::Unk02D0View, m_nUnk0000) == 0x0, "Quest::Unk02D0View::m_nUnk0000");
 static_assert(offsetof(Quest::Unk02D0View, m_pUnk0008) == 0x8, "Quest::Unk02D0View::m_pUnk0008");
 static_assert(offsetof(Quest::Unk02D0View, m_pUnk0010) == 0x10, "Quest::Unk02D0View::m_pUnk0010");
@@ -1337,7 +1346,10 @@ static_assert(offsetof(Quest::Unk0440View, m_nUnk0018) == 0x18, "Quest::Unk0440V
 static_assert(offsetof(Quest::Unk0440View, m_nUnk001C) == 0x1C, "Quest::Unk0440View::m_nUnk001C");
 static_assert(offsetof(Quest::Unk0440View, m_fUnk0020) == 0x20, "Quest::Unk0440View::m_fUnk0020");
 static_assert(offsetof(Quest::Unk0440View, m_Unk0024) == 0x24, "Quest::Unk0440View::m_Unk0024");
+static_assert(offsetof(Quest::Unk0440View, m_pXPReward) == 0x28, "Quest::Unk0440View::m_pXPReward");
 static_assert(offsetof(Quest::Unk0440View, m_Unk0030) == 0x30, "Quest::Unk0440View::m_Unk0030");
 static_assert(offsetof(Quest::Unk0440View, m_Unk0034) == 0x34, "Quest::Unk0440View::m_Unk0034");
+static_assert(offsetof(Quest::InventorySaveDataView, m_nUnk0001) == 0x1, "Quest::InventorySaveDataView::m_nUnk0001");
+static_assert(offsetof(Quest::InventorySaveDataView, m_pUnk0018) == 0x18, "Quest::InventorySaveDataView::m_pUnk0018");
 
 }  // namespace sow

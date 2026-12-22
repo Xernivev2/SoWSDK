@@ -7,7 +7,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
@@ -24,6 +23,7 @@
 #include "sow/views/AvianObjectUnk03C8View.hpp"
 #include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
+#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
 
@@ -83,7 +83,7 @@ public:
     uint16 m_Unk0188;                            // +0x188  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_018A[0x6];
     BaseClass* m_pUnk0190;                       // +0x190  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    AnimatedCameraAnchorUnk0188View* m_pUnk0198; // +0x198  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    WorldPerspectivePuzzleModelConfigView* m_pUnk0198; // +0x198  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01A0[0x4];
     uint8 m_Unk01A4;                             // +0x1A4  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_01A5[0x3];
@@ -165,7 +165,7 @@ public:
         uint8 _pad_01C8[0x8];
         uint64 m_Unk01D0;                        // +0x1D0  kind not proven: compared with zero, Steam 0x576018, GOG 0x6451e0
         uint32 m_Unk01D8;                        // +0x1D8  only moved: written, Steam 0x575f67, GOG 0x644a3b
-        uint8 m_Unk01DC;                         // +0x1DC  only moved: read, Steam 0xef85d, GOG 0x4b839d
+        uint8 m_Unk01DC;                         // +0x1DC  only moved: read, Steam 0xef85d, GOG 0x4b839d; the setting Character.RenderID.Value fills it, Steam 0xf00b6, GOG 0x4b8bf6
         uint8 _pad_01DD[0x1];
         uint8 m_Unk01DE;                         // +0x1DE  only moved: set to 0, Steam 0x575f43, GOG 0x644a17
     };
@@ -199,11 +199,11 @@ public:
     uint8 m_Unk03E8;                             // +0x3E8  only moved: read, Steam 0x1869084, GOG 0x1890ba8
     uint8 m_Unk03E9;                             // +0x3E9  only moved: read, Steam 0x111f3db, GOG 0x1155ef3
     uint8 _pad_03EA[0x6];
-    float m_fUnk03F0;                            // +0x3F0  a float instruction uses it, Steam 0x1a5ace1, GOG 0x1a7c6c5
-    float m_fUnk03F4;                            // +0x3F4  a float instruction uses it, Steam 0x1a5acf5, GOG 0x1a7c6d9
+    float m_fHeightChangePerSecond;              // +0x3F0  the setting Avian.Definition.HeightChangePerSecond fills it, Steam 0x1a5ace1, GOG 0x1a7c6c5; a float instruction uses it, Steam 0x1a5ace1, GOG 0x1a7c6c5
+    float m_fDescentHeightChangePerSecond;       // +0x3F4  the setting Avian.Definition.DescentHeightChangePerSecond fills it, Steam 0x1a5acf5, GOG 0x1a7c6d9; a float instruction uses it, Steam 0x1a5acf5, GOG 0x1a7c6d9
     float m_fUnk03F8;                            // +0x3F8  a float instruction uses it, Steam 0x1a5ad11, GOG 0x1a7c6f5
-    float m_fUnk03FC;                            // +0x3FC  a float instruction uses it, Steam 0x1a5ad23, GOG 0x1a7c707
-    uint32 m_nUnk0400;                           // +0x400  used as an integer, Steam 0x10934e6, GOG 0x1126ba4
+    float m_fLateralChangePerSecond;             // +0x3FC  the setting Avian.Definition.LateralChangePerSecond fills it, Steam 0x1a5ad23, GOG 0x1a7c707; a float instruction uses it, Steam 0x1a5ad23, GOG 0x1a7c707
+    int32 m_nBlendTimeMS;                        // +0x400  the setting Avian.Definition.BlendTimeMS fills it, Steam 0x1a5acba, GOG 0x1a7c69e; used as an integer, Steam 0x10934e6, GOG 0x1126ba4
     uint8 m_bUnk0404;                            // +0x404  set to 1, Steam 0xef8a7, GOG 0x4b83e7
     uint8 _pad_0405[0x3];
     uint32 m_nUnk0408;                           // +0x408  used as an integer, Steam 0xef8b0, GOG 0x4b83f0
@@ -221,7 +221,7 @@ public:
     uint32 m_Unk0440;                            // +0x440  kind not proven: compared, Steam 0xefa31, GOG 0x4b8571
     uint8 _pad_0444[0x4];
     uint64 m_Unk0448;                            // +0x448  kind not proven: compared with zero, Steam 0xf01c0, GOG 0x4b8d00
-    void* m_pUnk0450;                            // +0x450  an address is stored in it, Steam 0xf0119, GOG 0x4b8c59
+    void* m_pUnk0450;                            // +0x450  an address is stored in it, Steam 0x109368a, GOG 0x1126d48
     uint32 m_Unk0458;                            // +0x458  kind not proven: compared, Steam 0xefa26, GOG 0x4b8566
     uint8 m_Unk045C;                             // +0x45C  kind not proven: compared, Steam 0xefbec, GOG 0x4b872c
     uint8 _pad_045D[0x3];
@@ -358,11 +358,11 @@ static_assert(offsetof(AvianObject, m_fUnk03E0) == 0x3E0, "AvianObject::m_fUnk03
 static_assert(offsetof(AvianObject, m_fUnk03E4) == 0x3E4, "AvianObject::m_fUnk03E4");
 static_assert(offsetof(AvianObject, m_Unk03E8) == 0x3E8, "AvianObject::m_Unk03E8");
 static_assert(offsetof(AvianObject, m_Unk03E9) == 0x3E9, "AvianObject::m_Unk03E9");
-static_assert(offsetof(AvianObject, m_fUnk03F0) == 0x3F0, "AvianObject::m_fUnk03F0");
-static_assert(offsetof(AvianObject, m_fUnk03F4) == 0x3F4, "AvianObject::m_fUnk03F4");
+static_assert(offsetof(AvianObject, m_fHeightChangePerSecond) == 0x3F0, "AvianObject::m_fHeightChangePerSecond");
+static_assert(offsetof(AvianObject, m_fDescentHeightChangePerSecond) == 0x3F4, "AvianObject::m_fDescentHeightChangePerSecond");
 static_assert(offsetof(AvianObject, m_fUnk03F8) == 0x3F8, "AvianObject::m_fUnk03F8");
-static_assert(offsetof(AvianObject, m_fUnk03FC) == 0x3FC, "AvianObject::m_fUnk03FC");
-static_assert(offsetof(AvianObject, m_nUnk0400) == 0x400, "AvianObject::m_nUnk0400");
+static_assert(offsetof(AvianObject, m_fLateralChangePerSecond) == 0x3FC, "AvianObject::m_fLateralChangePerSecond");
+static_assert(offsetof(AvianObject, m_nBlendTimeMS) == 0x400, "AvianObject::m_nBlendTimeMS");
 static_assert(offsetof(AvianObject, m_bUnk0404) == 0x404, "AvianObject::m_bUnk0404");
 static_assert(offsetof(AvianObject, m_nUnk0408) == 0x408, "AvianObject::m_nUnk0408");
 static_assert(offsetof(AvianObject, m_Unk040C) == 0x40C, "AvianObject::m_Unk040C");

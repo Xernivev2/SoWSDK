@@ -87,8 +87,8 @@ public:
     //     Property FlightTop: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("FlightTop"), default).
     float m_fFlightRadius;                       // +0x180  derived
     //     Property FlightRadius: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("FlightRadius"), default).
-    // +0x188  8 bytes moved at once, one field or several: written, Steam 0x1a41fa1, GOG 0x1a639b9
-    uint8 _pad_0184[0xC];
+    uint8 _pad_0184[0x4];
+    void* m_pRenderIDSetup;                      // +0x188  the setting Avian.Definition.RenderIDSetup fills it, a record of type Character.RenderIDSetup, Steam 0x1a41fa1, GOG 0x1a639b9; an address is stored in it, Steam 0x1a41fa1, GOG 0x1a639b9
     uint64 m_nAvianRenderIDSetup;                // +0x190  derived
     //     Lua AvianMarker:SetAvianRenderIDSetup: this field is the method's only effect on self.
     uint8 m_bUnk0198;                            // +0x198  set to 1, Steam 0x1a41cbf, GOG 0x1a636d7
@@ -148,6 +148,7 @@ static_assert(offsetof(AvianMarker, m_fUnk0174) == 0x174, "AvianMarker::m_fUnk01
 static_assert(offsetof(AvianMarker, m_fFlightBottom) == 0x178, "AvianMarker::m_fFlightBottom");
 static_assert(offsetof(AvianMarker, m_fFlightTop) == 0x17C, "AvianMarker::m_fFlightTop");
 static_assert(offsetof(AvianMarker, m_fFlightRadius) == 0x180, "AvianMarker::m_fFlightRadius");
+static_assert(offsetof(AvianMarker, m_pRenderIDSetup) == 0x188, "AvianMarker::m_pRenderIDSetup");
 static_assert(offsetof(AvianMarker, m_nAvianRenderIDSetup) == 0x190, "AvianMarker::m_nAvianRenderIDSetup");
 static_assert(offsetof(AvianMarker, m_bUnk0198) == 0x198, "AvianMarker::m_bUnk0198");
 static_assert(offsetof(AvianMarker, m_Unk019C) == 0x19C, "AvianMarker::m_Unk019C");

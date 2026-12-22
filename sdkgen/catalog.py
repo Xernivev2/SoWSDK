@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, fields, pointed, schemas, startup
+from . import __version__, fields, getters, pointed, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -148,15 +148,17 @@ def scan_build(build: str, exe: str) -> Dict:
     controls = _binding_controls(table, vts, bindings)
     helpers = classify_helpers(reader, bindings)
     arguments = read_arguments(reader, raw_bindings, classes)
+    # roadmap 3.15: the database's record types and enums, as the static initializers build them, and each setting's getters
+    declared = schemas.read(pe, startup.run(pe), hashed := int(arguments["properties"]["machinery"]["hash"], 16))
+    getters.attach(declared["types"], getters.read(pe, declared["types"], declared["enums"],
+                                                   schemas.Classes(schemas.exe_hash(pe, hashed)).hash, startup.notifiers(pe)))
     # roadmap 3.13: every field the classes' own functions touch through `this`
     methods = arguments["functions"]["functions"]
     got = fields.places_of(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, methods,
-                           tables_of(Census(pe, classdef_tables(classes))))
+                           tables_of(Census(pe, classdef_tables(classes))), getters.returns(declared["types"]))
     pointers, also = pointed.read(got, fields.functions_of(classes, methods))      # roadmap 3.14: and what the pointers lead to
     found = fields.read(got, classes, also)
     arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
-    # roadmap 3.15: the database's record types and enums, as the static initializers build them
-    declared = schemas.read(pe, startup.run(pe), int(arguments["properties"]["machinery"]["hash"], 16))
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),

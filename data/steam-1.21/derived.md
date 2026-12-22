@@ -1908,34 +1908,34 @@ Texts refused (11):
 - CUITreeNodeAffixData::CUITreeNodeAffixData: nothing gives its class's size
 - CUITreeNodeComponentSliderData::CUITreeNodeComponentSliderData: nothing gives its class's size
 
-## Fields the classes' own functions use (6980 in 237 classes)
+## Fields the classes' own functions use (7010 in 237 classes)
 
-Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3385 pointers, 862 floats, 25 doubles, 147 flags, 409 integers, 2152 of a kind not proven. 6473 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
+Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3423 pointers, 862 floats, 25 doubles, 147 flags, 409 integers, 2144 of a kind not proven. 6503 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
 
 | Class | Fields | Declared by offset | Pointers | Floats | Flags | Integers | Width alone |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CCharacter | 616 | 593 | 228 | 86 | 14 | 33 | 255 |
-| CBehaviorVisualization | 442 | 434 | 265 | 34 | 3 | 49 | 91 |
-| CPlayerObj | 360 | 357 | 160 | 46 | 6 | 10 | 138 |
+| CCharacter | 621 | 598 | 237 | 86 | 14 | 33 | 251 |
+| CBehaviorVisualization | 443 | 435 | 266 | 34 | 3 | 49 | 91 |
+| CPlayerObj | 363 | 360 | 163 | 46 | 6 | 10 | 138 |
 | CWorldUICharacter | 237 | 233 | 119 | 35 | 3 | 9 | 71 |
-| InventoryItemUI | 221 | 213 | 100 | 19 | 2 | 8 | 92 |
+| InventoryItemUI | 222 | 214 | 101 | 19 | 2 | 8 | 92 |
+| WorldMap | 214 | 213 | 108 | 29 | 0 | 10 | 67 |
 | SpiderObject | 207 | 202 | 74 | 37 | 7 | 10 | 79 |
-| WorldMap | 205 | 204 | 98 | 29 | 0 | 10 | 68 |
 | ResurrectionTower | 140 | 136 | 82 | 9 | 1 | 4 | 44 |
 | CGlyphItemModel | 133 | 132 | 79 | 9 | 0 | 2 | 43 |
 | AvianObject | 128 | 124 | 54 | 29 | 2 | 7 | 36 |
 | WorldUIMenuManager | 123 | 122 | 45 | 54 | 0 | 1 | 23 |
-| CombatProp | 117 | 108 | 78 | 8 | 1 | 3 | 27 |
+| CombatProp | 119 | 110 | 80 | 8 | 1 | 3 | 27 |
+| NPC | 107 | 89 | 34 | 17 | 2 | 6 | 48 |
 | DynamicObjectGroupState | 106 | 104 | 58 | 0 | 1 | 24 | 23 |
-| NPC | 103 | 85 | 30 | 17 | 2 | 6 | 48 |
-| Quest | 101 | 85 | 46 | 0 | 7 | 15 | 33 |
+| Quest | 101 | 85 | 47 | 0 | 7 | 15 | 32 |
 | CAnimatedExtra | 93 | 91 | 48 | 21 | 1 | 0 | 23 |
 | CombatProjectile | 91 | 90 | 47 | 21 | 1 | 4 | 18 |
 | TravelPoint | 90 | 89 | 35 | 6 | 0 | 2 | 47 |
 | AINodeBattle | 86 | 79 | 34 | 7 | 2 | 17 | 26 |
 | AISpawnerAmbientSet | 86 | 68 | 27 | 6 | 7 | 14 | 32 |
 | CCharacterVisualization | 84 | 79 | 58 | 3 | 1 | 1 | 21 |
-| NavMarker | 81 | 77 | 28 | 6 | 1 | 4 | 42 |
+| NavMarker | 81 | 77 | 29 | 6 | 1 | 4 | 41 |
 | WorldPerspectivePuzzle | 81 | 79 | 39 | 18 | 1 | 1 | 22 |
 | FactionMemberProp | 77 | 73 | 53 | 3 | 0 | 1 | 20 |
 | KeyFramer | 76 | 67 | 48 | 14 | 2 | 3 | 9 |
@@ -1951,7 +1951,7 @@ Every place the functions of a class's table, its constructor, destructor and na
 | Camera | 50 | 48 | 25 | 6 | 0 | 3 | 16 |
 | WorldUIFactionHierarchy | 48 | 47 | 30 | 0 | 3 | 2 | 13 |
 | FireProp | 47 | 44 | 23 | 16 | 1 | 2 | 5 |
-| InventoryItem | 43 | 41 | 14 | 1 | 0 | 6 | 22 |
+| InventoryItem | 45 | 43 | 16 | 1 | 0 | 6 | 22 |
 | DynamicObjectGroup | 42 | 37 | 25 | 1 | 3 | 3 | 10 |
 | QuestTrigger | 41 | 41 | 29 | 0 | 1 | 0 | 11 |
 | AISpawnCloset | 40 | 32 | 20 | 6 | 3 | 4 | 7 |
@@ -1962,15 +1962,15 @@ Every place the functions of a class's table, its constructor, destructor and na
 | AINodeFixedArcher | 37 | 32 | 15 | 16 | 0 | 1 | 5 |
 | CClientCinematicEffectSeq | 37 | 37 | 20 | 3 | 1 | 1 | 12 |
 | SpiderHabitatMarker | 37 | 33 | 6 | 13 | 0 | 2 | 16 |
+| AvianMarker | 35 | 22 | 7 | 11 | 1 | 0 | 16 |
 | CClientCinematicCamera | 35 | 34 | 5 | 6 | 3 | 2 | 19 |
 | PerspectivePuzzleMgr | 35 | 35 | 10 | 20 | 1 | 2 | 2 |
-| AvianMarker | 34 | 21 | 6 | 11 | 1 | 0 | 16 |
 | AINodeUsableAbstract | 31 | 24 | 21 | 1 | 0 | 0 | 9 |
 | AISpawnerAmbientBase | 31 | 22 | 10 | 0 | 1 | 5 | 15 |
+| DynamicObjectGroupBrush | 29 | 22 | 21 | 3 | 0 | 1 | 4 |
 | LookAtTrigger | 29 | 20 | 14 | 3 | 1 | 4 | 7 |
 | CharacterSeverModel | 28 | 26 | 26 | 0 | 0 | 0 | 2 |
 | CClientCinematicModel | 27 | 26 | 15 | 7 | 1 | 2 | 2 |
-| DynamicObjectGroupBrush | 27 | 20 | 18 | 3 | 0 | 1 | 5 |
 | BaseLayerClass | 26 | 25 | 17 | 0 | 0 | 0 | 9 |
 | BrushBase | 26 | 25 | 17 | 0 | 0 | 0 | 9 |
 | PhysicsTestRay | 25 | 18 | 11 | 1 | 2 | 2 | 9 |
@@ -2203,7 +2203,7 @@ Named members whose type their uses give (48):
 - WorldPuzzleDoor.m_nConfig +0x190: void* m_pConfig
 - WorldUIRegionPoint.m_nRegion +0x188: void* m_pRegion
 
-## What the pointers point to (10901 fields of 1474 kinds of object)
+## What the pointers point to (10969 fields of 1474 kinds of object)
 
 What the classes' functions, and all they call, do with what a pointer of a class leads to (roadmap 3.14, sdkgen/pointed.py), alike on every build. `pointers.json` lists it all, with every use.
 
@@ -2365,9 +2365,9 @@ Views several members share (76, in `include/sow/views/`):
 | AnimatedCameraAnchorUnk0130View | 2 | AnimatedCameraAnchor::m_pUnk0130, AvianObject::m_pUnk0140, CAnimatedExtra::m_pUnk0180, CBehaviorVisualization::m_pUnkF540, CCharacterVisualization::m_pUnk0178, CClientModelBase::m_pUnk00F8, CGlyphItemModel::m_pUnk0348, CWorldUICharacter::m_pUnk07C0, CWorldUICollectible::m_pUnk0230, CombatProp::m_pUnk0160, FactionMemberProp::m_pUnk0138, InventoryItemUI::m_pUnk0148, InventoryModelProjectile::m_pUnk0130, Prop::m_pUnk0180, SpiderObject::m_pUnk0548, WorldPerspectivePuzzle::m_pUnk0168 |
 | AnimatedCameraAnchorUnk0148View | 2 | AnimatedCameraAnchor::m_pUnk0148, AvianObject::m_pUnk0158, CAnimatedExtra::m_pUnk0198, CBehaviorVisualization::m_pUnkF558, CCharacterVisualization::m_pUnk0190, CClientModelBase::m_pUnk0110, CGlyphItemModel::m_pUnk0360, CWorldUICharacter::m_pUnk07D8, CWorldUICollectible::m_pUnk0248, CombatProp::m_pUnk0178, FactionMemberProp::m_pUnk0150, InventoryItemUI::m_pUnk0160, InventoryModelProjectile::m_pUnk0148, Prop::m_pUnk0198, SpiderObject::m_pUnk0560, WorldPerspectivePuzzle::m_pUnk0180 |
 | AnimatedCameraAnchorUnk0150View | 4 | AnimatedCameraAnchor::m_pUnk0150, AvianObject::m_pUnk0160, CAnimatedExtra::m_pUnk01A0, CBehaviorVisualization::m_pUnkF560, CCharacterVisualization::m_pUnk0198, CClientModelBase::m_pUnk0118, CGlyphItemModel::m_pUnk0368, CWorldUICharacter::m_pUnk07E0, CWorldUICollectible::m_pUnk0250, CombatProp::m_pUnk0180, FactionMemberProp::m_pUnk0158, InventoryItemUI::m_pUnk0168, InventoryModelProjectile::m_pUnk0150, Prop::m_pUnk01A0, SpiderObject::m_pUnk0568, WorldPerspectivePuzzle::m_pUnk0188 |
-| AnimatedCameraAnchorUnk0188View | 3 | AnimatedCameraAnchor::m_pUnk0188, AvianObject::m_pUnk0198, CAnimatedExtra::m_pUnk01D8, CBehaviorVisualization::m_pUnkF598, CCharacterVisualization::m_pUnk01D0, CClientModelBase::m_pUnk0150, CGlyphItemModel::m_pUnk03A0, CWorldUICharacter::m_pUnk0818, CWorldUICollectible::m_pUnk0288, CombatProp::m_pUnk01B8, FactionMemberProp::m_pUnk0190, InventoryItemUI::m_pUnk01A0, InventoryModelProjectile::m_pUnk0188, Prop::m_pUnk01D8, SpiderObject::m_pUnk05A0, WorldPerspectivePuzzle::m_pUnk01C0 |
+| WorldPerspectivePuzzleModelConfigView | 3 | AnimatedCameraAnchor::m_pUnk0188, AvianObject::m_pUnk0198, CAnimatedExtra::m_pUnk01D8, CBehaviorVisualization::m_pUnkF598, CCharacterVisualization::m_pUnk01D0, CClientModelBase::m_pUnk0150, CGlyphItemModel::m_pUnk03A0, CWorldUICharacter::m_pUnk0818, CWorldUICollectible::m_pUnk0288, CombatProp::m_pUnk01B8, FactionMemberProp::m_pUnk0190, InventoryItemUI::m_pUnk01A0, InventoryModelProjectile::m_pUnk0188, Prop::m_pUnk01D8, SpiderObject::m_pUnk05A0, WorldPerspectivePuzzle::m_pModelConfig |
 | AnimatedCameraAnchorUnk01E8View | 15 | AnimatedCameraAnchor::m_pUnk01E8, AvianObject::m_pUnk01F8, CAnimatedExtra::m_pUnk0238, CBehaviorVisualization::m_pUnkF5F8, CCharacterVisualization::m_pUnk0230, CClientModelBase::m_pUnk01B0, CGlyphItemModel::m_pUnk0400, CWorldUICharacter::m_pUnk0878, CWorldUICollectible::m_pUnk02E8, CombatProp::m_pUnk0218, FactionMemberProp::m_pUnk01F0, InventoryItemUI::m_pUnk0200, InventoryModelProjectile::m_pUnk01E8, Prop::m_pUnk0238, SpiderObject::m_pUnk0600, WorldPerspectivePuzzle::m_pUnk0220 |
-| AnimatedCameraAnchorUnk01F0View | 14 | AnimatedCameraAnchor::m_pUnk01F0, AvianObject::m_pUnk0200, CAnimatedExtra::m_pUnk0240, CBehaviorVisualization::m_pUnkF600, CCharacterVisualization::m_pUnk0238, CClientModelBase::m_pUnk01B8, CGlyphItemModel::m_pUnk0408, CWorldUICharacter::m_pUnk0880, CWorldUICollectible::m_pUnk02F0, CombatProp::m_pUnk0220, FactionMemberProp::m_pUnk01F8, InventoryItemUI::m_pUnk0208, InventoryModelProjectile::m_pUnk01F0, Prop::m_pUnk0240, SpiderObject::m_pUnk0608, WorldPerspectivePuzzle::m_pUnk0228 |
+| AnimatedCameraAnchorUnk01F0View | 15 | AnimatedCameraAnchor::m_pUnk01F0, AvianObject::m_pUnk0200, CAnimatedExtra::m_pUnk0240, CBehaviorVisualization::m_pUnkF600, CCharacterVisualization::m_pUnk0238, CClientModelBase::m_pUnk01B8, CGlyphItemModel::m_pUnk0408, CWorldUICharacter::m_pUnk0880, CWorldUICollectible::m_pUnk02F0, CombatProp::m_pUnk0220, FactionMemberProp::m_pUnk01F8, InventoryItemUI::m_pUnk0208, InventoryModelProjectile::m_pUnk01F0, Prop::m_pUnk0240, SpiderObject::m_pUnk0608, WorldPerspectivePuzzle::m_pUnk0228 |
 | AnimatedCameraAnchorUnk01F8View | 9 | AnimatedCameraAnchor::m_pUnk01F8, AvianObject::m_pUnk0208, CAnimatedExtra::m_pUnk0248, CBehaviorVisualization::m_pUnkF608, CCharacterVisualization::m_pUnk0240, CClientModelBase::m_pUnk01C0, CGlyphItemModel::m_pUnk0410, CWorldUICharacter::m_pUnk0888, CWorldUICollectible::m_pUnk02F8, CombatProp::m_pUnk0228, FactionMemberProp::m_pUnk0200, InventoryItemUI::m_pUnk0210, InventoryModelProjectile::m_pUnk01F8, Prop::m_pUnk0248, SpiderObject::m_pUnk0610, WorldPerspectivePuzzle::m_pUnk0230 |
 | AnimatedCameraAnchorUnk0200View | 9 | AnimatedCameraAnchor::m_pUnk0200, AvianObject::m_pUnk0210, CAnimatedExtra::m_pUnk0250, CBehaviorVisualization::m_pUnkF610, CCharacterVisualization::m_pUnk0248, CClientModelBase::m_pUnk01C8, CGlyphItemModel::m_pUnk0418, CWorldUICharacter::m_pUnk0890, CWorldUICollectible::m_pUnk0300, CombatProp::m_pUnk0230, FactionMemberProp::m_pUnk0208, InventoryItemUI::m_pUnk0218, InventoryModelProjectile::m_pUnk0200, Prop::m_pUnk0250, SpiderObject::m_pUnk0618, WorldPerspectivePuzzle::m_pUnk0238 |
 | AnimatedCameraAnchorUnk0208View | 3 | AnimatedCameraAnchor::m_pUnk0208, AvianObject::m_pUnk0218, CAnimatedExtra::m_pUnk0258, CBehaviorVisualization::m_pUnkF618, CCharacterVisualization::m_pUnk0250, CClientModelBase::m_pUnk01D0, CGlyphItemModel::m_pUnk0420, CWorldUICharacter::m_pUnk0898, CWorldUICollectible::m_pUnk0308, CombatProp::m_pUnk0238, FactionMemberProp::m_pUnk0210, InventoryItemUI::m_pUnk0220, InventoryModelProjectile::m_pUnk0208, Prop::m_pUnk0258, SpiderObject::m_pUnk0620, WorldPerspectivePuzzle::m_pUnk0240 |
@@ -2404,12 +2404,12 @@ Views several members share (76, in `include/sow/views/`):
 | CClientCinematicEffectSeqUnk0168View | 20 | CClientCinematicEffectSeq::m_pUnk0168, CGlyphItemModel::m_pUnk0148, CGlyphItemModel::m_pUnk0250, Camera::m_pUnk0198, InventoryItemUI::m_pUnk03B8, ResurrectionTower::m_pUnk01A8, ResurrectionTower::m_pUnk02B0, ResurrectionTower::m_pUnk03B8, SpecialFXSeq::m_pUnk0160, WorldMap::m_pUnk0248, WorldMap::m_pUnk0350, WorldUIRegionPoint::m_pUnk01C0 |
 | CClientCinematicEffectSeqUnk0170View | 20 | CClientCinematicEffectSeq::m_pUnk0170, CGlyphItemModel::m_pUnk0150, CGlyphItemModel::m_pUnk0258, Camera::m_pUnk01A0, InventoryItemUI::m_pUnk03C0, ResurrectionTower::m_pUnk01B0, ResurrectionTower::m_pUnk02B8, ResurrectionTower::m_pUnk03C0, SpecialFXSeq::m_pUnk0168, WorldMap::m_pUnk0250, WorldMap::m_pUnk0358, WorldUIRegionPoint::m_pUnk01C8 |
 | CClientCinematicEffectSeqUnk01F0View | 1 | CClientCinematicEffectSeq::m_pUnk01F0, CGlyphItemModel::m_pUnk01D0, CGlyphItemModel::m_pUnk02D8, Camera::m_pUnk0220, InventoryItemUI::m_pUnk0440, ResurrectionTower::m_pUnk0230, ResurrectionTower::m_pUnk0338, ResurrectionTower::m_pUnk0440, SpecialFXSeq::m_pUnk01E8, WorldMap::m_pUnk02D0, WorldMap::m_pUnk03D8, WorldUIRegionPoint::m_pUnk0248 |
-| CClientCinematicEffectSeqUnk0210View | 5 | CClientCinematicEffectSeq::m_pUnk0210, CGlyphItemModel::m_pUnk01F0, CGlyphItemModel::m_pUnk02F8, Camera::m_pUnk0240, InventoryItemUI::m_pUnk0460, ResurrectionTower::m_pUnk0250, ResurrectionTower::m_pUnk0358, ResurrectionTower::m_pUnk0460, SpecialFXSeq::m_pUnk0208, WorldMap::m_pUnk02F0, WorldMap::m_pUnk03F8, WorldUIRegionPoint::m_pUnk0268 |
+| ResurrectionTowerPlayerFXSequenceView | 5 | CClientCinematicEffectSeq::m_pUnk0210, CGlyphItemModel::m_pUnk01F0, CGlyphItemModel::m_pUnk02F8, Camera::m_pUnk0240, InventoryItemUI::m_pUnk0460, ResurrectionTower::m_pUnk0250, ResurrectionTower::m_pUnk0358, ResurrectionTower::m_pPlayerFXSequence, SpecialFXSeq::m_pUnk0208, WorldMap::m_pCursorFX, WorldMap::m_pCursorFXHighlight, WorldUIRegionPoint::m_pUnk0268 |
 | CPlayerObjUnk38C0View | 1 | CPlayerObj::m_pUnk38C0, CPlayerObj::m_pUnk38E8, CombatProp::m_pUnk0498, CombatTrapPlacement::m_pUnk0138 |
 | CPlayerObjUnk3AA8View | 1 | CPlayerObj::m_pUnk3AA8, InventoryItemUI::m_pUnk04B0, NavMarker::m_pUnk0130, TravelPoint::m_pUnk0178 |
 | CPlayerObjUnk3AB0View | 1 | CPlayerObj::m_pUnk3AB0, InventoryItemUI::m_pUnk04B8, NavMarker::m_pUnk0138, TravelPoint::m_pUnk0180 |
 | CPlayerObjUnk3AE0View | 1 | CPlayerObj::m_pUnk3AE0, InventoryItemUI::m_pUnk04E8, NavMarker::m_pUnk0168, TravelPoint::m_pUnk01B0 |
-| NavMarkerUnk0180View | 21 | CPlayerObj::m_pUnk3AF8, InventoryItemUI::m_pUnk0500, NavMarker::m_pUnk0180, TravelPoint::m_pUnk01C8 |
+| NavMarkerUnk0180View | 22 | CPlayerObj::m_pUnk3AF8, InventoryItemUI::m_pUnk0500, NavMarker::m_pUnk0180, TravelPoint::m_pUnk01C8 |
 | CPlayerObjUnk3B60View | 1 | CPlayerObj::m_pUnk3B60, InventoryItemUI::m_pUnk0568, NavMarker::m_pUnk01E8, TravelPoint::m_pUnk0230 |
 | CPlayerObjUnk3B70View | 10 | CPlayerObj::m_pUnk3B70, InventoryItemUI::m_pUnk0578, NavMarker::m_pUnk01F8, TravelPoint::m_pUnk0240 |
 | CPlayerObjUnk3BB8View | 1 | CPlayerObj::m_pUnk3BB8, InventoryItemUI::m_pUnk05C0, NavMarker::m_pUnk0240, TravelPoint::m_pUnk0288 |
@@ -2429,18 +2429,18 @@ Views several members share (76, in `include/sow/views/`):
 | WorldMapUnk05F8View | 1 | WorldMap::m_pUnk05F8, WorldMap::m_pUnk0620 |
 | WorldUIInteractableUnk0160View | 1 | WorldUIInteractable::m_pUnk0160, WorldUIRegionPoint::m_pUnk02A8 |
 
-Views of one member's object (886), nested in its class:
+Views of one member's object (887), nested in its class:
 
 | Class | Views | Fields |
 | --- | --- | --- |
 | CBehaviorVisualization | 139 | 742 |
 | CCharacter | 58 | 594 |
-| CPlayerObj | 49 | 2108 |
+| CPlayerObj | 49 | 2162 |
 | DynamicObjectGroupState | 48 | 135 |
+| Quest | 24 | 131 |
 | KeyFramer | 23 | 67 |
-| Quest | 23 | 127 |
 | CClientKeyframer | 21 | 64 |
-| NPC | 19 | 1022 |
+| NPC | 19 | 1026 |
 | CWorldUICharacter | 17 | 273 |
 | AINodeBattle | 15 | 95 |
 | WorldMap | 14 | 82 |
@@ -2469,10 +2469,10 @@ Views of one member's object (886), nested in its class:
 | CharacterSeverModel | 6 | 64 |
 | InventoryModel | 6 | 29 |
 | QuestTrigger | 6 | 16 |
-| WorldUIStore | 6 | 59 |
+| WorldUIStore | 6 | 60 |
 | AtmosphereSpatialBlend | 5 | 23 |
 | AvianObject | 5 | 45 |
-| CWorldUIGarrison | 5 | 106 |
+| CWorldUIGarrison | 5 | 107 |
 | CombatTrapWorld | 5 | 47 |
 | FactionMemberProp | 5 | 92 |
 | GameModeChangeTrigger | 5 | 72 |
@@ -2484,8 +2484,8 @@ Views of one member's object (886), nested in its class:
 | AtmosphereVolume | 4 | 8 |
 | BaseLayerClass | 4 | 7 |
 | BrushBase | 4 | 7 |
-| CAnimatedExtra | 4 | 27 |
-| CWorldUIStash | 4 | 103 |
+| CAnimatedExtra | 4 | 28 |
+| CWorldUIStash | 4 | 104 |
 | Camera | 4 | 11 |
 | DOGTagOverrideVolume | 4 | 10 |
 | InventoryItem | 4 | 54 |
@@ -2510,7 +2510,7 @@ Views of one member's object (886), nested in its class:
 | AtmosphereLinear | 2 | 2 |
 | AvianMarker | 2 | 9 |
 | CClientCinematicCrowd | 2 | 12 |
-| CWorldUIProductDisplay | 2 | 50 |
+| CWorldUIProductDisplay | 2 | 51 |
 | CinematicDemoUI | 2 | 4 |
 | CombatAura | 2 | 3 |
 | CombatExplosion | 2 | 7 |
@@ -2578,6 +2578,478 @@ Views of one member's object (886), nested in its class:
 | WorldUICameraPoint | 1 | 1 |
 | WorldUICursorVolume | 1 | 1 |
 | WorldUIInteractable | 1 | 21 |
+
+## Fields a setting of the database fills (460)
+
+Every place that the classes' functions, and all they call, store one setting in on every build, and nothing else but constants (roadmap 3.15, sdkgen/setnames.py). It names the field where no other rule does, it fills no other field of the object and no other member has the name.
+
+| Class, or the pointer to the object | Offset | Setting | Holds | The name it gives |
+| --- | --- | --- | --- | --- |
+| AINodeBattle | 0x2F0 | AI.BattleNodeSetup.OffensiveSide | FortAssault.Side | m_pOffensiveSide |
+| AINodeBattle | 0x328 | AI.BattleNodeSetup.DefensiveSide | FortAssault.Side | m_pDefensiveSide |
+| AINodeBattle | 0x590 | AI.BattleNodeCapture.MaximumAmount | float | m_fMaximumAmount |
+| AINodeBattle | 0x5AA | AI.BattleNodeSetup.AutoAdvanceToNextNode | bool | m_bAutoAdvanceToNextNode |
+| AINodeBattle | 0x5AB | AI.BattleNodeSetup.UseIdleSlots | bool | m_bUseIdleSlots |
+| AINodeFixedArcher | 0x34E | AI.FixedArcherSetup.DisableAgainstFlyingTargets | bool | m_bDisableAgainstFlyingTargets |
+| AISpawnVolume | 0x174 | AI.SpawnVolume.FrontBackPadding | float | m_fFrontBackPadding |
+| AISpawnVolume | 0x178 | AI.SpawnVolume.LeftRightPadding | float | m_fLeftRightPadding |
+| AISpawnVolume | 0x180 | AI.SpawnVolume.Layout | EAISpawnVolumeLayout | m_eLayout |
+| AISpawnVolume | 0x184 | AI.SpawnVolume.LeftRight | EAISpawnVolumeLeftRight | m_eLeftRight |
+| AISpawnVolume | 0x188 | AI.SpawnVolume.FrontBack | EAISpawnVolumeFrontBack | m_eFrontBack |
+| AvianMarker | 0x188 | Avian.Definition.RenderIDSetup | Character.RenderIDSetup | m_pRenderIDSetup |
+| AvianObject | 0x3F0 | Avian.Definition.HeightChangePerSecond | float | m_fHeightChangePerSecond |
+| AvianObject | 0x3F4 | Avian.Definition.DescentHeightChangePerSecond | float | m_fDescentHeightChangePerSecond |
+| AvianObject | 0x3FC | Avian.Definition.LateralChangePerSecond | float | m_fLateralChangePerSecond |
+| AvianObject | 0x400 | Avian.Definition.BlendTimeMS | int | m_nBlendTimeMS |
+| CAnimatedExtra | 0x3D0 | AnimatedExtra.Object.Model | Model | m_pModel |
+| CAnimatedExtra | 0x424 | AnimatedExtra.Object.StartVisible | bool | m_bStartVisible |
+| CBehaviorVisualization | 0x7F8 | Character.Models.ModelRecord | Model | m_pModelRecord |
+| CCharacter | 0xF88 | Character.Models.AIName | AI.CharacterTypes | m_pAIName |
+| CCharacter | 0x1B08 | Ragdoll.Config.Brain | Ragdoll.Brain | m_pBrain |
+| CCharacter | 0x1B10 | Character.Models.RagdollConfig | Ragdoll.Config | m_pRagdollConfig |
+| CCharacter | 0x1B54 | Ragdoll.Sequence.PlaybackMethod | ERagdollSequencePlaybackMethod | m_ePlaybackMethod |
+| CCharacter | 0x1B60 | Ragdoll.Sequence.MinPlaybackRate | float | m_fMinPlaybackRate |
+| CCharacter | 0x1B64 | Ragdoll.Sequence.MaxPlaybackRate | float | m_fMaxPlaybackRate |
+| CCharacter | 0x1B68 | Ragdoll.Sequence.TargetPlaybackRate | float | m_fTargetPlaybackRate |
+| CCharacter | 0x1B6C | Ragdoll.Sequence.MinTime | float | m_fMinTime |
+| CCharacter | 0x1E08 | Character.BodyCleanup.RemoveBodyFxSequence | Client.ClientFXSequence | m_pRemoveBodyFxSequence |
+| CCharacter | 0x2130 | AI.CharacterTypes.PerceptionTarget | AI.Perception.TargetTypes | m_pPerceptionTarget |
+| CCharacter | 0x2158 | Character.Models.Bundle | Server.NPCBundle | m_pBundle |
+| CCharacter | 0x2160 | AI.Perception.TargetOverrides.TargetHeight | float | m_fTargetHeight |
+| CCharacter | 0x24A8 | Character.BodyCleanup.MaterialSet | Model.MaterialSet | m_pMaterialSet |
+| CCharacter | 0x2530 | AI.CharacterTypes.AllowCollisionAvoidance | bool | m_bAllowCollisionAvoidance |
+| CCharacter | 0x2534 | AI.CharacterTypes.CollisionAvoidanceRank | int | m_nCollisionAvoidanceRank |
+| CCharacter | 0x25D8 | Combat.MountData.MountDiedAttackType | Combat.TypeOfAttack | m_pMountDiedAttackType |
+| CCharacter | 0x25E0 | Character.Models.MountedStateTag | Tags | m_pMountedStateTag |
+| CCharacter | 0x263B | Combat.MountData.MountVisible | bool | m_bMountVisible |
+| CCharacter | 0x263C | Combat.MountData.RiderVisible | bool | m_bRiderVisible |
+| CCharacter | 0x2B38 | Character.Models.StateTagVolume | Character.StateTagVolume | m_pStateTagVolume |
+| CCharacter | 0x2BD4 | Character.Models.CameraIgnoreFlags | int | m_nCameraIgnoreFlags |
+| CPlayerObj | 0x39B8 | PathSystem.QueryProfiles.Shape | PathSystem.Shapes |  |
+| CPlayerObj | 0x39C0 | PathSystem.QueryProfiles.Shape | PathSystem.Shapes |  |
+| CPlayerObj | 0x39C8 | PathSystem.QueryProfiles.ObstacleExclusionSet | PathSystem.ObstacleExclusionSets | m_pObstacleExclusionSet |
+| CPlayerObj | 0x3AD0 | Interface.Shared.LastKnownPositionNavMarker | Interface.NavMarkerType | m_pLastKnownPositionNavMarker |
+| CPlayerObj | 0x3B78 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| CPlayerObj | 0x3EB8 | Interface.Shared.LastKnownPositionMinimumSeparation | float | m_fLastKnownPositionMinimumSeparation |
+| CombatProjectile | 0x318 | Inventory.Item.RangedWeaponData | Inventory.RangedWeaponData | m_pRangedWeaponData |
+| CombatProjectile | 0x320 | Inventory.RangedWeaponData.ProjectileTimer | EInventoryProjectileTimer | m_eProjectileTimer |
+| CombatProjectile | 0x358 | Inventory.RangedWeaponData.AttackableSphereRadius | float |  |
+| CombatProjectile | 0x35C | Inventory.RangedWeaponData.AttackableSphereRadius | float |  |
+| CombatProjectile | 0x360 | Inventory.RangedWeaponData.AttackableSphereRadius | float |  |
+| CombatProjectile | 0x3AC | Inventory.RangedWeaponData.MaxTurnSpeed | float | m_fMaxTurnSpeed |
+| CombatProjectile | 0x3B8 | Inventory.RangedWeaponData.GravityWeight | float | m_fGravityWeight |
+| CombatProjectile | 0x3BC | Inventory.RangedWeaponData.ShapeRadius | float | m_fShapeRadius |
+| CombatProjectile | 0x3CB | Inventory.RangedWeaponData.ImmediateImpact | bool | m_bImmediateImpact |
+| CombatProjectile | 0x3CD | Inventory.RangedWeaponData.EnableGravity | bool | m_bEnableGravity |
+| CombatProjectile | 0x3D0 | Inventory.RangedWeaponData.OnlyHitOriginalTarget | bool | m_bOnlyHitOriginalTarget |
+| CombatProjectile | 0x3D2 | Inventory.RangedWeaponData.NeverHitExceptMainWorld | bool | m_bNeverHitExceptMainWorld |
+| CombatProjectile | 0x3D4 | Inventory.RangedWeaponData.EnableGravityCulling | bool | m_bEnableGravityCulling |
+| CombatProp | 0x378 | Combat.CompanionModel.MaterialSet | Model.MaterialSet | m_pMaterialSet |
+| CombatProp | 0x4F8 | Combat.Prop.DefaultState | Combat.AppliedState | m_pDefaultState |
+| CombatProp | 0x510 | Combat.Prop.Model | Model | m_pModel |
+| CombatProp | 0x51C | Combat.Prop.Health | float | m_fHealth |
+| CombatProp | 0x524 | Combat.Prop.CanPlayerTargetWithRanged | bool | m_bCanPlayerTargetWithRanged |
+| DynamicObjectGroup | 0x22E | DOG.Setup.ValidateBrushDamage | bool | m_bValidateBrushDamage |
+| DynamicObjectGroup | 0x22F | DOG.Setup.ValidateStateTransitions | bool | m_bValidateStateTransitions |
+| DynamicObjectGroupBrush | 0x1B0 | DOG.BrushSetup.VisionModeJamming | Combat.VisionModeJam | m_pVisionModeJamming |
+| DynamicObjectGroupBrush | 0x1B8 | DOG.BrushSetup.RequiredAttackItem | Inventory.Item | m_pRequiredAttackItem |
+| DynamicObjectGroupBrush | 0x1C0 | DOG.BrushSetup.RequiredWeaponType | Combat.WeaponTypeList | m_pRequiredWeaponType |
+| DynamicObjectGroupBrush | 0x1D0 | DOG.BrushSetup.MaxHP | float | m_fMaxHP |
+| DynamicObjectGroupBrush | 0x1E2 | DOG.BrushSetup.CanHitWithFire | bool | m_bCanHitWithFire |
+| DynamicObjectGroupBrush | 0x1E3 | DOG.BrushSetup.GenerateSurfaceImpactsOnColliderHit | bool | m_bGenerateSurfaceImpactsOnColliderHit |
+| FireProp | 0x234 | Fire.FireProp.ShutdownDelay | float | m_fShutdownDelay |
+| FireProp | 0x23F | Character.RenderID.Value | int |  |
+| FireVolume | 0x130 | Fire.ObstaclePropertiesStruct.Cost | PathSystem.ObstacleCosts | m_pCost |
+| FireVolume | 0x138 | Fire.ObstaclePropertiesStruct.IgnoredBy | PathSystem.ObstacleExclusionSetsObstacle | m_pIgnoredBy |
+| InventoryItem | 0x188 | Inventory.Item.WeaponType | Combat.WeaponType | m_pWeaponType |
+| InventoryItem | 0x190 | Inventory.EquippedItemData.SecondaryWeaponType | Combat.WeaponType | m_pSecondaryWeaponType |
+| InventoryItem | 0x1A0 | Inventory.Item.ActiveAndUnsheathedWeaponBuff | Combat.Buff | m_pActiveAndUnsheathedWeaponBuff |
+| InventoryItem | 0x1E6 | Inventory.BaseWeaponData.CanSheath | bool | m_bCanSheath |
+| InventoryItem | 0x1EE | Character.RenderID.Value | int |  |
+| InventoryItemUI | 0x580 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| InventoryItemUI | 0x958 | Inventory.WorldItemData.CombatTree | Combat.Tree | m_pCombatTree |
+| InventoryItemUI | 0x980 | Inventory.WorldItemData.AOECollectionAttack | Combat.Attack | m_pAOECollectionAttack |
+| InventoryItemUI | 0x988 | Inventory.WorldItemData.AutoPickupRequiredItem | Inventory.Item | m_pAutoPickupRequiredItem |
+| InventoryItemUI | 0x994 | Inventory.WorldItemData.AutoPickupDistance | float | m_fAutoPickupDistance |
+| InventoryItemUI | 0x9BA | Inventory.WorldItemData.AutoPickupEnabled | bool | m_bAutoPickupEnabled |
+| InventoryShield | 0x208 | InventoryShieldDamageState.IsBroken | bool | m_bIsBroken |
+| NPC | 0x2DD8 | AI.CharacterTypes.SenseUpdateRate | float | m_fSenseUpdateRate |
+| NPC | 0x2EC8 | AI.CharacterTypes.DespawnOffscreenAlignment | Character.Alignments | m_pDespawnOffscreenAlignment |
+| NPC | 0x2EE8 | AI.CharacterTypes.BrandedAlignment | Character.Alignments | m_pBrandedAlignment |
+| NPC | 0x2EF0 | AI.Template.Alignment | Character.Alignments | m_pAlignment |
+| NavMarker | 0x200 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| NavMarker | 0x248 | Interface.NavMarkerType.IconTexture | Texture | m_szIconTexture |
+| Prop | 0x3D0 | Props.Loop | bool | m_bLoop |
+| Quest | 0x280 | Quest.Quest.OverrideScenarioList | AI.SpawnScenarioOverrideList | m_pOverrideScenarioList |
+| Quest | 0x2B8 | QuestRetryBuffEntry.Buff | Combat.Buff | m_pBuff |
+| Quest | 0x2C0 | QuestRetryBuffEntry.DifficultyVariable | Difficulty.VariableFloat | m_pDifficultyVariable |
+| Quest | 0x470 | Quest.Quest.InventorySaveData | Quest.InventorySaveData | m_pInventorySaveData |
+| Quest | 0x478 | Quest.InventorySaveData.Slot | EInventorySlot | m_eSlot |
+| ResurrectionTower | 0x460 | Region.ResurrectionTowerSetup.PlayerFXSequence | Client.ClientFXSequence | m_pPlayerFXSequence |
+| SeeingStone | 0x178 | WorldPuzzle.SeeingStone.Rumble | WorldPuzzle.Rumble | m_pRumble |
+| SpiderObject | 0x7F0 | Spider.Animation.BlendTimeMS | int | m_nBlendTimeMS |
+| SpiderObject | 0x7F8 | Spider.Movement.TurnRate | float | m_fTurnRate |
+| SpiderObject | 0x808 | Spider.Behavior.CanBeSteppedOn | bool | m_bCanBeSteppedOn |
+| TravelPoint | 0x248 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| TravelPoint | 0x595 | Region.TravelPoint.AutoActivate | bool | m_bAutoActivate |
+| WorldFocusPuzzle | 0x158 | WorldPuzzle.Focus.Rumble | WorldPuzzle.Rumble | m_pRumble |
+| WorldMap | 0x1D0 | Region.CameraSequence.ShowCursor | bool | m_bShowCursor |
+| WorldMap | 0x1D8 | Region.CameraSequence.FinishVideo | Interface.Movies | m_pFinishVideo |
+| WorldMap | 0x1E0 | Region.CameraSequence.FinishItem | Inventory.Item | m_pFinishItem |
+| WorldMap | 0x1E8 | Region.CameraSequence.FinishGameDataVar | GameData.Variable | m_pFinishGameDataVar |
+| WorldMap | 0x1F0 | Region.CameraSequence.FinishVideoBundle | AssetBundle | m_szFinishVideoBundle |
+| WorldMap | 0x2F0 | Interface.Menu.MenuLayer.WorldMap.CursorFX | Client.ClientFXSequence | m_pCursorFX |
+| WorldMap | 0x3F8 | Interface.Menu.MenuLayer.WorldMap.CursorFXHighlight | Client.ClientFXSequence | m_pCursorFXHighlight |
+| WorldMap | 0x518 | Region.CameraState.IdleCamera | Region.IdleCameraConfig | m_pIdleCamera |
+| WorldMap | 0x648 | AudioHook.List.WorldMapFreeCamMoveIn | AudioHook.Key | m_pWorldMapFreeCamMoveIn |
+| WorldMap | 0x650 | AudioHook.List.WorldMapFreeCamMoveOut | AudioHook.Key | m_pWorldMapFreeCamMoveOut |
+| WorldMap | 0x660 | AudioHook.List.WorldMapFreeCamZoomIn | AudioHook.Key | m_pWorldMapFreeCamZoomIn |
+| WorldMap | 0x668 | AudioHook.List.WorldMapFreeCamZoomOut | AudioHook.Key | m_pWorldMapFreeCamZoomOut |
+| WorldMap | 0x678 | AudioHook.List.WorldMapFreeCamRotateIn | AudioHook.Key | m_pWorldMapFreeCamRotateIn |
+| WorldMap | 0x680 | AudioHook.List.WorldMapFreeCamRotateOut | AudioHook.Key | m_pWorldMapFreeCamRotateOut |
+| WorldMap | 0x690 | AudioHook.List.WorldMapHighlightRegionIn | AudioHook.Key | m_pWorldMapHighlightRegionIn |
+| WorldMap | 0x698 | AudioHook.List.WorldMapHighlightRegionOut | AudioHook.Key | m_pWorldMapHighlightRegionOut |
+| WorldMap | 0x6A8 | AudioHook.List.WorldMapZoomRTPC | string | m_szWorldMapZoomRTPC |
+| WorldPerspectivePuzzle | 0x148 | WorldPuzzle.Perspective.Rumble | WorldPuzzle.Rumble | m_pRumble |
+| WorldPerspectivePuzzle | 0x1C0 | WorldPuzzle.Perspective.ModelConfig | Model | m_pModelConfig |
+| AINodeBattle+0x570 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| AINodeSmartObject+0x2a8 | 0x200 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| AISpawnCloset+0x190 | 0x3C8 | ReferencedAssets.Animation.Name | string | m_szName |
+| AvianObject+0x390 | 0x1DC | Character.RenderID.Value | int |  |
+| AvianObject+0x4d0 | 0x60 | Combat.Tree.CharacterType | Combat.CharacterType | m_pCharacterType |
+| AvianObject+0x4d0 | 0x174 | CombatAttackData.IsBlock | bool | m_bIsBlock |
+| AvianObject+0x4d0 | 0x438 | Combat.Buff.PlayerStateListener | Combat.BuffPlayerStateListener | m_pPlayerStateListener |
+| AvianObject+0x4d0 | 0x47C | Combat.InventorySlot.Slot | EInventorySlot | m_eSlot |
+| AvianObject+0x4d0 | 0x480 | Combat.Tree.PreferredWeaponSlot | EInventorySlot | m_ePreferredWeaponSlot |
+| AvianObject+0x4d0 | 0x49B | CombatAttackPostData.CanNextAttackCrit | bool | m_bCanNextAttackCrit |
+| AvianObject+0x4d0 | 0x49E | Combat.Bool.Value | bool |  |
+| AvianObject+0x4d0 | 0x520 | CombatAttackPostData.SequenceFX | Combat.SequenceFX | m_pSequenceFX |
+| AvianObject+0x4d0 | 0x67B | Combat.CounterType.CanCounter | bool | m_bCanCounter |
+| AvianObject+0x4d0 | 0x681 | CombatAttackData.CancelProjectileHoming | bool | m_bCancelProjectileHoming |
+| AvianObject+0x4d0 | 0x683 | CombatAttackAnimationData.EnableCollision | bool | m_bEnableCollision |
+| AvianObject+0x4d0 | 0x684 | CombatAttackAnimationData.EnableContextActionClipping | bool | m_bEnableContextActionClipping |
+| AvianObject+0x4d0 | 0x686 | CombatAttackAnimationData.EnableGravity | bool | m_bEnableGravity |
+| AvianObject+0x4d0 | 0x68A | Combat.Tree.CanGainThreatAgainst | bool | m_bCanGainThreatAgainst |
+| CAnimatedExtra+0x3e0 | 0xD0 | AnimatedExtra.Object.PersistentFX | Client.ClientFXSequence | m_pPersistentFX |
+| CCharacter+0x2340 | 0xA8 | Character.Models.SimpleModel | Model.SimpleModel | m_pSimpleModel |
+| CCharacter+0x2380 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| CCharacter+0x23c0 | 0x38 | Character.PossibleActionSettings.NavMarkerMarker | Interface.NavMarkerType | m_pNavMarkerMarker |
+| CCharacter+0x23c0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| CCharacter+0x23d0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| CCharacter+0x5a0 | 0x263B | Combat.MountData.MountVisible | bool | m_bMountVisible |
+| CPlayerObj+0x2f88 | 0x550 | Client.PlayerMovement.BaseSpeedMultiplier | float | m_fBaseSpeedMultiplier |
+| CPlayerObj+0x2f88 | 0x558 | Client.PlayerMovement.FallMinHeight | float | m_fFallMinHeight |
+| CPlayerObj+0x2f90 | 0x258 | CharacterDissolveSettings.Target | float |  |
+| CPlayerObj+0x2f90 | 0x25C | CharacterDissolveSettings.Smooth | float |  |
+| CPlayerObj+0x2f90 | 0x260 | CharacterDissolveSettings.Target | float |  |
+| CPlayerObj+0x2f90 | 0x264 | CharacterDissolveSettings.Smooth | float |  |
+| CPlayerObj+0x2f90 | 0x268 | CharacterDissolveSettings.Target | float |  |
+| CPlayerObj+0x2f90 | 0x26C | CharacterDissolveSettings.Smooth | float |  |
+| CPlayerObj+0x2fa0 | 0x190 | Combat.Input.ActionId | EActions | m_eActionId |
+| CPlayerObj+0x2fa0 | 0x24D | CombatAttackData.AlignDuringSyncAction | bool | m_bAlignDuringSyncAction |
+| CPlayerObj+0x2fa0 | 0x24F | CombatAttackData.AlignMatchTargetRotation | bool | m_bAlignMatchTargetRotation |
+| CPlayerObj+0x2fa0 | 0x4A3 | CombatAttackAnimationData.PlayerValidateBehaviorNodeAnims | bool | m_bPlayerValidateBehaviorNodeAnims |
+| CPlayerObj+0x2fa0 | 0x658 | CombatAttackData.Target | Combat.Target | m_pTarget |
+| CPlayerObj+0x2fa0 | 0xB6C | CombatAttackData.IsBlock | bool | m_bIsBlock |
+| CPlayerObj+0x2fa0 | 0xF44 | Combat.InventorySlot.Slot | EInventorySlot | m_eSlot |
+| CPlayerObj+0x2fa0 | 0xF4C | CombatAttackAnimationData.UpperBodyOnly | bool | m_bUpperBodyOnly |
+| CPlayerObj+0x2fa8 | 0x45 | VisionModeFXEntry.EnableFXForGrunts | bool | m_bEnableFXForGrunts |
+| CPlayerObj+0x2fa8 | 0x46 | VisionModeFXEntry.EnableFXForKnownFMs | bool | m_bEnableFXForKnownFMs |
+| CPlayerObj+0x2fa8 | 0x47 | VisionModeFXEntry.EnableFXForUnknownFMs | bool | m_bEnableFXForUnknownFMs |
+| CPlayerObj+0x2fc0 | 0x178 | Presentation.Settings.PlayerActorID | Presentation.ActorID | m_pPlayerActorID |
+| CPlayerObj+0x2fc0 | 0x180 | Presentation.Settings.TargetActorID | Presentation.ActorID | m_pTargetActorID |
+| CPlayerObj+0x2fc0 | 0x188 | Presentation.Settings.SourceActorID | Presentation.ActorID | m_pSourceActorID |
+| CPlayerObj+0x2fc0 | 0x190 | Presentation.Settings.PlayerMountActorID | Presentation.ActorID | m_pPlayerMountActorID |
+| CPlayerObj+0x2fc0 | 0x1B0 | Presentation.Settings.RecitalRelay | Presentation.Relay | m_pRecitalRelay |
+| CPlayerObj+0x2fc0 | 0x1B8 | Presentation.Settings.RelayStubEvent | Presentation.Event | m_pRelayStubEvent |
+| CPlayerObj+0x2fc0 | 0x1D0 | Presentation.Settings.TargetSettings | Presentation.TargetSettings | m_pTargetSettings |
+| CPlayerObj+0x2fc0 | 0x3B8 | Presentation.Settings.IdentifySettings | Presentation.IdentifySettings | m_pIdentifySettings |
+| CPlayerObj+0x2fc0 | 0x3F4 | Presentation.IdentifySettings.MaxIdentifyTargets | int | m_nMaxIdentifyTargets |
+| CPlayerObj+0x2fc0 | 0x418 | Presentation.IdentifySettings.StartActionId | EActions | m_eStartActionId |
+| CPlayerObj+0x2fc0 | 0x41C | Presentation.IdentifySettings.CycleActionId | EActions | m_eCycleActionId |
+| CPlayerObj+0x2fc0 | 0x428 | Presentation.IdentifySettings.InputPrompt | Combat.Prompt | m_pInputPrompt |
+| CPlayerObj+0x2fc0 | 0x438 | Presentation.IdentifySettings.TargetPredicate | Presentation.ObjectPredicate | m_pTargetPredicate |
+| CPlayerObj+0x2fc0 | 0x440 | Presentation.IdentifySettings.PrimaryMarker | Interface.NavMarkerType | m_pPrimaryMarker |
+| CPlayerObj+0x2fc0 | 0x448 | Presentation.IdentifySettings.SecondaryMarker | Interface.NavMarkerType | m_pSecondaryMarker |
+| CPlayerObj+0x2fc0 | 0x450 | Presentation.IdentifySettings.OnMarkedTarget | record | m_pOnMarkedTarget |
+| CPlayerObj+0x2fc0 | 0x458 | Presentation.IdentifySettings.CommandSet | Profile.CommandSet | m_pCommandSet |
+| CPlayerObj+0x2fc0 | 0x460 | Presentation.IdentifySettings.FirstEvent | Presentation.Event | m_pFirstEvent |
+| CPlayerObj+0x2fc0 | 0x468 | Presentation.IdentifySettings.CycleEvent | Presentation.Event | m_pCycleEvent |
+| CPlayerObj+0x2fc8 | 0x60 | PhotoMode.Settings.Apertures | PhotoMode.ApertureSet | m_pApertures |
+| CPlayerObj+0x2fc8 | 0x70 | PhotoMode.Settings.SlowMo | SlowMo | m_pSlowMo |
+| CPlayerObj+0x2fc8 | 0x4F0 | PhotoMode.Settings.AnchorNavMarker | Interface.NavMarkerType | m_pAnchorNavMarker |
+| CPlayerObj+0x2fc8 | 0x598 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| CPlayerObj+0x2fc8 | 0x940 | PhotoMode.Settings.CameraDistance | PhotoMode.SpringValue | m_pCameraDistance |
+| CPlayerObj+0x2fc8 | 0x954 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x970 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x971 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x978 | PhotoMode.Settings.CameraStrafe | PhotoMode.SpringValue | m_pCameraStrafe |
+| CPlayerObj+0x2fc8 | 0x98C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x9A8 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x9A9 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x9B0 | PhotoMode.Settings.CameraPedestal | PhotoMode.SpringValue | m_pCameraPedestal |
+| CPlayerObj+0x2fc8 | 0x9C4 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x9E0 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x9E1 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0xB01 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0xB02 | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0xB28 | PhotoModeVisualOptions.Brightness | PhotoMode.MaterialSet | m_pBrightness |
+| CPlayerObj+0x2fc8 | 0xE99 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0xE9A | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0xEC0 | PhotoModeVisualOptions.Contrast | PhotoMode.MaterialSet | m_pContrast |
+| CPlayerObj+0x2fc8 | 0x1231 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0x1232 | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0x1258 | PhotoModeVisualOptions.Sharpness | PhotoMode.MaterialSet | m_pSharpness |
+| CPlayerObj+0x2fc8 | 0x15C9 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0x15CA | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0x15F0 | PhotoModeVisualOptions.Saturation | PhotoMode.MaterialSet | m_pSaturation |
+| CPlayerObj+0x2fc8 | 0x1961 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0x1962 | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0x1988 | PhotoMode.Settings.Filters | PhotoMode.MaterialSet | m_pFilters |
+| CPlayerObj+0x2fc8 | 0x1CF9 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0x1CFA | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0x1D20 | PhotoMode.Settings.Styles | PhotoMode.MaterialSet | m_pStyles |
+| CPlayerObj+0x2fc8 | 0x2091 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0x2092 | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0x20B8 | PhotoMode.Settings.Vignette | PhotoMode.MaterialSet | m_pVignette |
+| CPlayerObj+0x2fc8 | 0x2429 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0x242A | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0x2450 | PhotoMode.Settings.Textures | PhotoMode.MaterialSet | m_pTextures |
+| CPlayerObj+0x2fc8 | 0x27C1 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0x27C2 | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0x27E8 | PhotoMode.Settings.Frames | PhotoMode.MaterialSet | m_pFrames |
+| CPlayerObj+0x2fc8 | 0x2B59 | PhotoMode.MaterialSet.IsSelectable | bool |  |
+| CPlayerObj+0x2fc8 | 0x2B5A | PhotoMode.MaterialSet.IsBindable | bool |  |
+| CPlayerObj+0x2fc8 | 0x2B80 | PhotoMode.Settings.Backdrops | PhotoMode.MaterialSet | m_pBackdrops |
+| CPlayerObj+0x2fc8 | 0x3088 | PhotoMode.Settings.Logos | PhotoMode.ElementSet | m_pLogos |
+| CPlayerObj+0x2fc8 | 0x30A0 | PhotoMode.ElementSet.PositionSpring | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x30B4 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x30D0 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x30D1 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x30D8 | PhotoMode.ElementSet.PositionSpring | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x30EC | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x3108 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x3109 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x3178 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x318C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x31A8 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x31A9 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x3278 | PhotoMode.ElementSet.ScaleParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x3280 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x3289 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x328A | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x328B | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x32E0 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x32F4 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x3310 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x3311 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x33E0 | PhotoMode.ElementSet.RotationParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x33E8 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x33F1 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x33F2 | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x33F3 | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x3448 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x345C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x3478 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x3479 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x3548 | PhotoMode.ElementSet.OpacityParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x3550 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x3559 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x355A | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x355B | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x35B0 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x35C4 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x35E0 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x35E1 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x36B0 | PhotoMode.ElementSet.ColorHueParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x36B8 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x36C1 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x36C2 | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x36C3 | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x3718 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x372C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x3748 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x3749 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x3818 | PhotoMode.ElementSet.ColorSaturationParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x3820 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x3829 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x382A | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x382B | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x3880 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x3894 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x38B0 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x38B1 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x3980 | PhotoMode.ElementSet.ColorValueParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x3988 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x3991 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x3992 | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x3993 | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x3C30 | PhotoMode.Settings.Stickers | PhotoMode.ElementSet | m_pStickers |
+| CPlayerObj+0x2fc8 | 0x3C48 | PhotoMode.ElementSet.PositionSpring | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x3C5C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x3C78 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x3C79 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x3C80 | PhotoMode.ElementSet.PositionSpring | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x3C94 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x3CB0 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x3CB1 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x3D20 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x3D34 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x3D50 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x3D51 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x3E20 | PhotoMode.ElementSet.ScaleParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x3E28 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x3E31 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x3E32 | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x3E33 | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x3E88 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x3E9C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x3EB8 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x3EB9 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x3F88 | PhotoMode.ElementSet.RotationParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x3F90 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x3F99 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x3F9A | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x3F9B | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x3FF0 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x4004 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x4020 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x4021 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x40F0 | PhotoMode.ElementSet.OpacityParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x40F8 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x4101 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x4102 | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x4103 | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x4158 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x416C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x4188 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x4189 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x4258 | PhotoMode.ElementSet.ColorHueParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x4260 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x4269 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x426A | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x426B | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x42C0 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x42D4 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x42F0 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x42F1 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x43C0 | PhotoMode.ElementSet.ColorSaturationParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x43C8 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x43D1 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x43D2 | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x43D3 | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x4428 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x443C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x4458 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x4459 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x4528 | PhotoMode.ElementSet.ColorValueParam | PhotoMode.MaterialParam |  |
+| CPlayerObj+0x2fc8 | 0x4530 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x4539 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x453A | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x453B | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x4894 | PhotoMode.Settings.EnterWindowTime | int | m_nEnterWindowTime |
+| CPlayerObj+0x2fc8 | 0x4CA0 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x4CB4 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x4CD0 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x4CD1 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x4DA0 | PhotoMode.Settings.CameraRollParam | PhotoMode.MaterialParam | m_pCameraRollParam |
+| CPlayerObj+0x2fc8 | 0x4DA8 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x4DB1 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x4DB2 | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x4DB3 | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x4E08 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x4E1C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x4E38 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x4E39 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x4F08 | PhotoMode.Settings.CameraFOVParam | PhotoMode.MaterialParam | m_pCameraFOVParam |
+| CPlayerObj+0x2fc8 | 0x4F10 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x4F19 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x4F1A | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x4F1B | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x5010 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x5024 | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x5040 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x5041 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x5110 | PhotoMode.Settings.FocusDistanceParam | PhotoMode.MaterialParam | m_pFocusDistanceParam |
+| CPlayerObj+0x2fc8 | 0x5118 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x5121 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x5122 | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x5123 | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x5178 | PhotoMode.MaterialParam.SpringValue | PhotoMode.SpringValue |  |
+| CPlayerObj+0x2fc8 | 0x518C | PhotoMode.SpringValue.Smooth | float |  |
+| CPlayerObj+0x2fc8 | 0x51A8 | PhotoMode.SpringValue.Rotation | bool |  |
+| CPlayerObj+0x2fc8 | 0x51A9 | PhotoMode.SpringValue.WrapAngle | bool |  |
+| CPlayerObj+0x2fc8 | 0x5278 | PhotoMode.Settings.BlurIntensityParam | PhotoMode.MaterialParam | m_pBlurIntensityParam |
+| CPlayerObj+0x2fc8 | 0x5280 | PhotoMode.MaterialParam.DisplayScale | float |  |
+| CPlayerObj+0x2fc8 | 0x5289 | PhotoMode.MaterialParam.ShowRange | bool |  |
+| CPlayerObj+0x2fc8 | 0x528A | PhotoMode.MaterialParam.ShowValue | bool |  |
+| CPlayerObj+0x2fc8 | 0x528B | PhotoMode.MaterialParam.SwapRange | bool |  |
+| CPlayerObj+0x2fe8 | 0x10 | Camera.BehaviorPicker.BehaviorRuleset | Camera.BehaviorRuleList | m_pBehaviorRuleset |
+| CPlayerObj+0x2fe8 | 0x38 | Camera.BehaviorPicker.DefaultBehavior | Camera.Behavior | m_pDefaultBehavior |
+| CPlayerObj+0x2fe8 | 0x40 | Camera.BehaviorPicker.SpectatorBehavior | Camera.Behavior | m_pSpectatorBehavior |
+| CPlayerObj+0x2fe8 | 0x48 | Camera.BaseSettings.DefaultCharacterDissolve | Camera.CharacterDissolve | m_pDefaultCharacterDissolve |
+| CPlayerObj+0x3af8 | 0x318 | Interface.NavMarkerType.IconTexture | Texture | m_szIconTexture |
+| CPlayerObj+0x3ec8 | 0xD0 | Character.Models.HiddenFxSequence | Client.ClientFXSequence | m_pHiddenFxSequence |
+| CWorldUICharacter+0x740 | 0x468 | Combat.Tree.RenderIDSetup | Character.RenderIDSetup | m_pRenderIDSetup |
+| CWorldUICharacter+0x740 | 0x494 | Character.RenderID.Value | int |  |
+| CWorldUICharacter+0x740 | 0x518 | WorldUI.Character.States | Faction.HierarchyPreviewTypeStateList | m_pStates |
+| CWorldUICharacter+0x740 | 0x528 | Faction.HierarchyPreviewTypeStateData.SoundEvent | AudioHook.Key | m_pSoundEvent |
+| CWorldUICharacter+0x740 | 0x540 | Faction.HierarchyPreviewTypeStateData.MaterialState | Combat.MaterialState | m_pMaterialState |
+| CWorldUICharacter+0x740 | 0x548 | Faction.HierarchyPreviewTypeStateData.FXSetup | WorldUI.InteractableFXSetup | m_pFXSetup |
+| CWorldUIGarrison+0x1d0 | 0x68 | WorldUI.Garrison.BaseModel | Model | m_pBaseModel |
+| CWorldUIProductDisplay+0x228 | 0x68 | WorldUI.ProductDisplay.BaseModel | Model | m_pBaseModel |
+| CWorldUIStash+0x1d0 | 0x68 | WorldUI.Stash.BaseModel | Model | m_pBaseModel |
+| CombatProjectile+0x2f0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| CombatProp+0x3f0 | 0xA8 | Character.Models.SimpleModel, Combat.CompanionModel.SimpleModel | Model.SimpleModel | m_pSimpleModel |
+| CombatProp+0x4e0 | 0x38 | Combat.Prop.NavMarker | Interface.NavMarkerType | m_pNavMarker |
+| CombatProp+0x4e0 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| FactionMemberProp+0x3a8 | 0xA8 | Character.Models.SimpleModel | Model.SimpleModel | m_pSimpleModel |
+| GameModeChangeTrigger+0x148 | 0x38 | GameModes.NavMarker | Interface.NavMarkerType | m_pNavMarker |
+| GameModeChangeTrigger+0x148 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| MapMarker+0x120 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| NPC+0x2c70 | 0x7C | AI.TargetSelects.UseSuperJumpAgainstPlayer | bool | m_bUseSuperJumpAgainstPlayer |
+| NPC+0x2ce8 | 0x440 | AI.CharacterTypes.TargetSelectSet | AI.TargetSelectSets | m_pTargetSelectSet |
+| NPC+0x2ce8 | 0x7A8 | AI.CharacterTypes.DispatchConfig | AI.DispatchConfig | m_pDispatchConfig |
+| NPC+0x2cf0 | 0x1AC | AI.Alertness.Level.UseSneakingPerceptionDistanceFactor | bool | m_bUseSneakingPerceptionDistanceFactor |
+| NPC+0x2cf0 | 0x1B0 | AI.Perception.Duration.RecognizeDuration | float | m_fRecognizeDuration |
+| NPC+0x2cf0 | 0x1B4 | AI.Perception.Duration.SurpriseDuration | float | m_fSurpriseDuration |
+| NPC+0x2cf0 | 0x1B8 | AI.Perception.Duration.PerceiveDuration | float | m_fPerceiveDuration |
+| NPC+0x2cf0 | 0x1BC | AI.Perception.Duration.GlimpseDuration | float | m_fGlimpseDuration |
+| NPC+0x2cf0 | 0x1C0 | AI.Perception.Duration.TargetVisiblePersistence | float | m_fTargetVisiblePersistence |
+| NPC+0x2cf0 | 0x1C4 | AI.Perception.Duration.TargetedVisiblePersistence | float | m_fTargetedVisiblePersistence |
+| NPC+0x2cf8 | 0x34 | PathSystem.ConnectionGeneration.MaximumUsageTime | float |  |
+| NPC+0x2cf8 | 0x68 | PathSystem.ConnectionGeneration.ExpectedMoveState | PathSystem.MoveStates |  |
+| NPC+0x2cf8 | 0xBC | PathSystem.ConnectionGeneration.MaximumUsageTime | float |  |
+| NPC+0x2cf8 | 0xF0 | PathSystem.ConnectionGeneration.ExpectedMoveState | PathSystem.MoveStates |  |
+| NPC+0x2cf8 | 0x134 | PathSystem.ConnectionGeneration.MaximumUsageTime | float |  |
+| NPC+0x2cf8 | 0x268 | PathSystem.DynamicOffMeshLinkType.ReachCondition | EDOMLReachCondition | m_eReachCondition |
+| NPC+0x2cf8 | 0x270 | PathSystem.DynamicOffMeshLinkType.DesiredMoveState | PathSystem.MoveStates | m_pDesiredMoveState |
+| NPC+0x2d08 | 0x8 | AI.CharacterTypes.MoraleProfile | AI.Morale.Profile | m_pMoraleProfile |
+| NPC+0x2d20 | 0xA8 | AI.Talk.BeckonAudioPrompt | AudioHook.Key | m_pBeckonAudioPrompt |
+| NPC+0x2d30 | 0xED | AI.LeadPlayer.AllowRepathing | bool | m_bAllowRepathing |
+| Prop+0x138 | 0xA8 | Character.Models.SimpleModel | Model.SimpleModel | m_pSimpleModel |
+| Quest+0x190 | 0x1C | Quest.Objective.InitialProgress | int | m_nInitialProgress |
+| Quest+0x190 | 0x1E | Quest.Objective.CompleteProgress | int | m_nCompleteProgress |
+| Quest+0x198 | 0x-40 | Quest.ObjectivePickerEntry.Objective | Quest.Objective | m_pObjective |
+| Quest+0x198 | 0x-24 | Quest.Objective.InitialProgress | int | m_nInitialProgress |
+| Quest+0x198 | 0x-22 | Quest.Objective.CompleteProgress | int | m_nCompleteProgress |
+| Quest+0x198 | 0x-1F | Quest.Objective.Required | bool | m_bRequired |
+| Quest+0x1d0 | 0x430 | Combat.Tree.CharacterType | Combat.CharacterType | m_pCharacterType |
+| Quest+0x440 | 0x28 | Quest.Quest.XPReward | Combat.XPEventQuest | m_pXPReward |
+| ResurrectionTower+0x178 | 0x60 | Region.ResurrectionTowerSetup.TowerMaterialControllerSetup | Combat.MaterialOverrideSetup | m_pTowerMaterialControllerSetup |
+| SpiderObject+0x798 | 0x1E8 | Character.RenderID.Value | int |  |
+| WeatherCameraFXController+0x120 | 0xD0 | Weather.CameraFXData.FXSequence | Client.ClientFXSequence | m_pFXSequence |
+| WorldFocusPuzzle+0x140 | 0x394 | WorldPuzzle.Focus.SolutionHoldTime | float | m_fSolutionHoldTime |
+| WorldMapNavMarker+0x120 | 0x38 | Region.PointOfInterest.NavMarker, Region.ZoneInfoNode.NavMarker, WorldUI.Store.NavMarker | Interface.NavMarkerType | m_pNavMarker |
+| WorldMapNavMarker+0x120 | 0xE0 | Interface.NavMarkerType.DefaultMapTarget | Interface.MapDisplay.Targets | m_pDefaultMapTarget |
+| WorldUIMenuManager+0x340 | 0x4AC | Faction.HierarchyMenuSetup.FidgetGlobalStartDelay | float | m_fFidgetGlobalStartDelay |
+| WorldUIMenuManager+0x340 | 0xFD8 | Faction.Global.HierarchyMenuSetup | Faction.HierarchyMenuSetup | m_pHierarchyMenuSetup |
+| WorldUIStore+0x1d8 | 0x68 | WorldUI.Store.BaseModel | Model | m_pBaseModel |
+
+CONTROL: members another rule names that a setting fills too (2, 2 of them by the same words):
+
+- AISpawnVolume.m_nLayout: AI.SpawnVolume.Layout
+- CombatProp.m_pDefaultState: Combat.Prop.DefaultState
 
 Refused (15):
 

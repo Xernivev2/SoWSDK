@@ -7,7 +7,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
@@ -25,6 +24,7 @@
 #include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterUnk22C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
+#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
 
@@ -108,7 +108,7 @@ public:
     uint16 m_Unk01C0;                            // +0x1C0  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_01C2[0x6];
     BaseClass* m_pUnk01C8;                       // +0x1C8  memory is reached through it, Steam 0x319125, GOG 0x2ed457; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    AnimatedCameraAnchorUnk0188View* m_pUnk01D0; // +0x1D0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    WorldPerspectivePuzzleModelConfigView* m_pUnk01D0; // +0x1D0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01D8[0x4];
     uint8 m_Unk01DC;                             // +0x1DC  only moved: read, Steam 0x319386, GOG 0x7aee8a
     uint8 _pad_01DD[0x3];

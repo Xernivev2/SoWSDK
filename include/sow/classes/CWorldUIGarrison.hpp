@@ -52,8 +52,8 @@ public:
         uint8 m_Unk0043;                         // +0x43  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 _pad_0044[0x1C];
         void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
-        // +0x68: 8 bytes moved at once, one field or several: written, Steam 0x110b75, GOG 0x2f06c1
-        uint8 _pad_0068[0xC];
+        void* m_pBaseModel;                      // +0x68  the setting WorldUI.Garrison.BaseModel fills it, a record of type Model, Steam 0x110b75, GOG 0x2f06c1; an address is stored in it, Steam 0x110b75, GOG 0x2f06c1
+        uint8 _pad_0070[0x4];
         uint8 m_Unk0074;                         // +0x74  only moved: read, Steam 0x110bec, GOG 0x2f0738
         uint8 _pad_0075[0x3];
         void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x4c708e, GOG 0x170c0e
@@ -241,6 +241,7 @@ static_assert(offsetof(CWorldUIGarrison::Unk01D0View, m_Unk0041) == 0x41, "CWorl
 static_assert(offsetof(CWorldUIGarrison::Unk01D0View, m_Unk0042) == 0x42, "CWorldUIGarrison::Unk01D0View::m_Unk0042");
 static_assert(offsetof(CWorldUIGarrison::Unk01D0View, m_Unk0043) == 0x43, "CWorldUIGarrison::Unk01D0View::m_Unk0043");
 static_assert(offsetof(CWorldUIGarrison::Unk01D0View, m_pUnk0060) == 0x60, "CWorldUIGarrison::Unk01D0View::m_pUnk0060");
+static_assert(offsetof(CWorldUIGarrison::Unk01D0View, m_pBaseModel) == 0x68, "CWorldUIGarrison::Unk01D0View::m_pBaseModel");
 static_assert(offsetof(CWorldUIGarrison::Unk01D0View, m_Unk0074) == 0x74, "CWorldUIGarrison::Unk01D0View::m_Unk0074");
 static_assert(offsetof(CWorldUIGarrison::Unk01D0View, m_pUnk0078) == 0x78, "CWorldUIGarrison::Unk01D0View::m_pUnk0078");
 static_assert(offsetof(CWorldUIGarrison::Unk01D0View, m_Unk0080) == 0x80, "CWorldUIGarrison::Unk01D0View::m_Unk0080");

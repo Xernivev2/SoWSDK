@@ -83,7 +83,7 @@ class Inner:
         the function its entry hands the whole object to does (`sub rcx, 8; jmp f`)."""
         out = set(self.read(table)["images"].get((0,), ()))
         for f in set(self.slots(table)):
-            for t, given, _guards in self.reach.walks.walk(f).calls:
+            for t, given, _guards, _told in self.reach.walks.walk(f).calls:
                 if given[0] is not None and given[0][:2] == (0, ()) and given[0][2] < 0:
                     out |= self.reach.read(t, table, lambda _c: ANY).images.get((table, (-given[0][2],)), set())
         return out

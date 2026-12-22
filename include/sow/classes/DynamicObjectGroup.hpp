@@ -175,8 +175,8 @@ public:
     uint8 m_bUnk022C;                            // +0x22C  set to 1, Steam 0x5adacc, GOG 0x588f30
     // +0x22C r:i8: Lua DynamicObjectGroup:Script_SetState
     uint8 m_Unk022D;                             // +0x22D  only moved: set to 0, Steam 0x5ada4f, GOG 0x1125777
-    uint8 m_Unk022E;                             // +0x22E  only moved: written, Steam 0x5adaa9, GOG 0x588f0d
-    uint8 m_Unk022F;                             // +0x22F  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_bValidateBrushDamage;                // +0x22E  the setting DOG.Setup.ValidateBrushDamage fills it, Steam 0x5adaa9, GOG 0x588f0d; only moved: written, Steam 0x5adaa9, GOG 0x588f0d
+    uint8 m_bValidateStateTransitions;           // +0x22F  the setting DOG.Setup.ValidateStateTransitions fills it, Steam 0x5adac6, GOG 0x588f2a; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk0230;                             // +0x230  kind not proven: compared with zero, Steam 0x5ae3eb, GOG 0x589863
     uint8 m_nUnk0231;                            // +0x231  masked, Steam 0x2afe9e, GOG 0x490a7a
     // +0x231 r:i8: Lua DynamicObjectGroup:Script_SetState
@@ -221,8 +221,8 @@ static_assert(offsetof(DynamicObjectGroup, m_bUnk0224) == 0x224, "DynamicObjectG
 static_assert(offsetof(DynamicObjectGroup, m_fUnk0228) == 0x228, "DynamicObjectGroup::m_fUnk0228");
 static_assert(offsetof(DynamicObjectGroup, m_bUnk022C) == 0x22C, "DynamicObjectGroup::m_bUnk022C");
 static_assert(offsetof(DynamicObjectGroup, m_Unk022D) == 0x22D, "DynamicObjectGroup::m_Unk022D");
-static_assert(offsetof(DynamicObjectGroup, m_Unk022E) == 0x22E, "DynamicObjectGroup::m_Unk022E");
-static_assert(offsetof(DynamicObjectGroup, m_Unk022F) == 0x22F, "DynamicObjectGroup::m_Unk022F");
+static_assert(offsetof(DynamicObjectGroup, m_bValidateBrushDamage) == 0x22E, "DynamicObjectGroup::m_bValidateBrushDamage");
+static_assert(offsetof(DynamicObjectGroup, m_bValidateStateTransitions) == 0x22F, "DynamicObjectGroup::m_bValidateStateTransitions");
 static_assert(offsetof(DynamicObjectGroup, m_Unk0230) == 0x230, "DynamicObjectGroup::m_Unk0230");
 static_assert(offsetof(DynamicObjectGroup, m_nUnk0231) == 0x231, "DynamicObjectGroup::m_nUnk0231");
 static_assert(offsetof(DynamicObjectGroup, m_Unk0232) == 0x232, "DynamicObjectGroup::m_Unk0232");

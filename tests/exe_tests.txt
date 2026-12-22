@@ -153,3 +153,5 @@ steam-1.21    tests/test_fields.py::test_the_fields_of_an_exe[steam-1.21-steam_t
 gog-1.21      tests/test_fields.py::test_the_fields_of_an_exe[gog-1.21-gog_table]
 steam-1.21    tests/test_schemas.py::test_the_database_of_an_exe[steam-1.21]
 gog-1.21      tests/test_schemas.py::test_the_database_of_an_exe[gog-1.21]
+steam-1.21    tests/test_getters.py::test_the_getters_of_an_exe[steam-1.21]
+gog-1.21      tests/test_getters.py::test_the_getters_of_an_exe[gog-1.21]

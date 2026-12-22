@@ -7,7 +7,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
@@ -28,7 +27,8 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/CClientCinematicEffectSeqUnk0210View.hpp"
+#include "sow/views/ResurrectionTowerPlayerFXSequenceView.hpp"
+#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
 
@@ -80,7 +80,7 @@ public:
     void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x4ede3a, GOG 0x18e0a6
     void* m_pUnk01E0;                            // +0x1E0  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk01E8;                            // +0x1E8  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    CClientCinematicEffectSeqUnk0210View* m_pUnk01F0; // +0x1F0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    ResurrectionTowerPlayerFXSequenceView* m_pUnk01F0; // +0x1F0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk01F8;                            // +0x1F8  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0200;                            // +0x200  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0208;                            // +0x208  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -122,7 +122,7 @@ public:
     void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x4ede3a, GOG 0x18e0a6
     void* m_pUnk02E8;                            // +0x2E8  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk02F0;                            // +0x2F0  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    CClientCinematicEffectSeqUnk0210View* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    ResurrectionTowerPlayerFXSequenceView* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0300;                            // +0x300  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0308;                            // +0x308  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0310;                            // +0x310  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -164,7 +164,7 @@ public:
     uint16 m_Unk0390;                            // +0x390  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_0392[0x6];
     BaseClass* m_pUnk0398;                       // +0x398  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    AnimatedCameraAnchorUnk0188View* m_pUnk03A0; // +0x3A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    WorldPerspectivePuzzleModelConfigView* m_pUnk03A0; // +0x3A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_03A8[0x4];
     uint8 m_Unk03AC;                             // +0x3AC  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_03AD[0x3];

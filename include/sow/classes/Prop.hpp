@@ -8,7 +8,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
@@ -24,6 +23,7 @@
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
 #include "sow/views/CCharacterUnk22C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
+#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
 
@@ -138,7 +138,7 @@ public:
         // +0x98: 8 bytes moved at once, one field or several: read, Steam 0x103a2a, GOG 0x2ece47
         uint8 _pad_0098[0x8];
         void* m_pUnk00A0;                        // +0xA0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
-        void* m_pUnk00A8;                        // +0xA8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pSimpleModel;                    // +0xA8  the setting Character.Models.SimpleModel fills it, a record of type Model.SimpleModel, Steam 0x3fa697, GOG 0x5a189f; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_Unk00B0;                         // +0xB0  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 _pad_00B1[0x1];
         uint8 m_Unk00B2;                         // +0xB2  kind not proven: set to 1, Steam 0x4c67e0, GOG 0x2ecd58
@@ -193,7 +193,7 @@ public:
     uint16 m_Unk01C8;                            // +0x1C8  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_01CA[0x6];
     BaseClass* m_pUnk01D0;                       // +0x1D0  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    AnimatedCameraAnchorUnk0188View* m_pUnk01D8; // +0x1D8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    WorldPerspectivePuzzleModelConfigView* m_pUnk01D8; // +0x1D8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_01E0[0x4];
     uint8 m_Unk01E4;                             // +0x1E4  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_01E5[0x3];
@@ -245,7 +245,7 @@ public:
     };
     Unk03C8View* m_pUnk03C8;                     // +0x3C8  memory is reached through it, Steam 0x423e70, GOG 0x4373a0
     // +0x3C8 w:i64: Lua Prop:Animate, Prop:AnimateLoop
-    uint8 m_Unk03D0;                             // +0x3D0  kind not proven: compared with zero, Steam 0x1a57505, GOG 0x1a78ee9
+    uint8 m_bLoop;                               // +0x3D0  the setting Props.Loop fills it, Steam 0x1a563e7, GOG 0x1a77dcb; kind not proven: compared with zero, Steam 0x1a57505, GOG 0x1a78ee9
     // +0x3D0 w:i8: Lua Prop:Animate, Prop:AnimateLoop
     uint8 _pad_03D1[0x7];
 };
@@ -317,7 +317,7 @@ static_assert(offsetof(Prop, m_pUnk03A8) == 0x3A8, "Prop::m_pUnk03A8");
 static_assert(offsetof(Prop, m_pUnk03B0) == 0x3B0, "Prop::m_pUnk03B0");
 static_assert(offsetof(Prop, m_pUnk03B8) == 0x3B8, "Prop::m_pUnk03B8");
 static_assert(offsetof(Prop, m_pUnk03C8) == 0x3C8, "Prop::m_pUnk03C8");
-static_assert(offsetof(Prop, m_Unk03D0) == 0x3D0, "Prop::m_Unk03D0");
+static_assert(offsetof(Prop, m_bLoop) == 0x3D0, "Prop::m_bLoop");
 static_assert(offsetof(Prop::Unk0128View, m_nUnk0000) == 0x0, "Prop::Unk0128View::m_nUnk0000");
 static_assert(offsetof(Prop::Unk0128View, m_pUnk0008) == 0x8, "Prop::Unk0128View::m_pUnk0008");
 static_assert(offsetof(Prop::Unk0128View, m_pUnk0010) == 0x10, "Prop::Unk0128View::m_pUnk0010");
@@ -332,7 +332,7 @@ static_assert(offsetof(Prop::Unk0138View, m_pUnk0050) == 0x50, "Prop::Unk0138Vie
 static_assert(offsetof(Prop::Unk0138View, m_pUnk0060) == 0x60, "Prop::Unk0138View::m_pUnk0060");
 static_assert(offsetof(Prop::Unk0138View, m_pUnk0090) == 0x90, "Prop::Unk0138View::m_pUnk0090");
 static_assert(offsetof(Prop::Unk0138View, m_pUnk00A0) == 0xA0, "Prop::Unk0138View::m_pUnk00A0");
-static_assert(offsetof(Prop::Unk0138View, m_pUnk00A8) == 0xA8, "Prop::Unk0138View::m_pUnk00A8");
+static_assert(offsetof(Prop::Unk0138View, m_pSimpleModel) == 0xA8, "Prop::Unk0138View::m_pSimpleModel");
 static_assert(offsetof(Prop::Unk0138View, m_Unk00B0) == 0xB0, "Prop::Unk0138View::m_Unk00B0");
 static_assert(offsetof(Prop::Unk0138View, m_Unk00B2) == 0xB2, "Prop::Unk0138View::m_Unk00B2");
 static_assert(offsetof(Prop::Unk0138View, m_Unk00B3) == 0xB3, "Prop::Unk0138View::m_Unk00B3");

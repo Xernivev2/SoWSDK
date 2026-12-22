@@ -9,7 +9,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
@@ -28,6 +27,7 @@
 #include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
 #include "sow/views/CCharacterUnk0588View.hpp"
+#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
 
@@ -196,7 +196,7 @@ public:
     uint16 m_Unk0590;                            // +0x590  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_0592[0x6];
     BaseClass* m_pUnk0598;                       // +0x598  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    AnimatedCameraAnchorUnk0188View* m_pUnk05A0; // +0x5A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    WorldPerspectivePuzzleModelConfigView* m_pUnk05A0; // +0x5A0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_05A8[0x4];
     uint8 m_Unk05AC;                             // +0x5AC  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_05AD[0x3];
@@ -262,7 +262,7 @@ public:
         void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x1a3b12c, GOG 0x1a5cd08
         uint64 m_Unk01D0;                        // +0x1D0  kind not proven: used as an integer, Steam 0x1a3b115, GOG 0x1a5ccf1
         uint8 _pad_01D8[0x10];
-        uint8 m_Unk01E8;                         // +0x1E8  only moved: read, Steam 0x1a3b81f, GOG 0x1a5d3fb
+        uint8 m_Unk01E8;                         // +0x1E8  only moved: read, Steam 0x1a3b81f, GOG 0x1a5d3fb; the setting Character.RenderID.Value fills it, Steam 0x1a3b80f, GOG 0x1a5d3eb
         uint8 _pad_01E9[0x3];
         uint32 m_Unk01EC;                        // +0x1EC  only moved: written, Steam 0x1a3816a, GOG 0x1a59d46
         uint8 _pad_01F0[0x8];
@@ -304,13 +304,13 @@ public:
     uint8 m_Unk07E8;                             // +0x7E8  only moved: read, Steam 0x1869084, GOG 0x1890ba8
     uint8 m_Unk07E9;                             // +0x7E9  only moved: read, Steam 0x111f3db, GOG 0x1155ef3
     uint8 _pad_07EA[0x6];
-    uint32 m_nUnk07F0;                           // +0x7F0  used as an unsigned number, Steam 0x1a38510, GOG 0x1a5a0ec
+    uint32 m_nBlendTimeMS;                       // +0x7F0  the setting Spider.Animation.BlendTimeMS fills it, Steam 0x1a3b53d, GOG 0x1a5d119; used as an unsigned number, Steam 0x1a38510, GOG 0x1a5a0ec
     float m_fUnk07F4;                            // +0x7F4  a float instruction uses it, Steam 0x1a3af89, GOG 0x1a5cb65
-    float m_fUnk07F8;                            // +0x7F8  a float instruction uses it, Steam 0x1a3aebe, GOG 0x1a5ca9a
+    float m_fTurnRate;                           // +0x7F8  the setting Spider.Movement.TurnRate fills it, Steam 0x1a3b576, GOG 0x1a5d152; a float instruction uses it, Steam 0x1a3aebe, GOG 0x1a5ca9a
     float m_fUnk07FC;                            // +0x7FC  a float instruction uses it, Steam 0x1a3b5b2, GOG 0x1a5d18e
     float m_fUnk0800;                            // +0x800  a float instruction uses it, Steam 0x1a3b66f, GOG 0x1a5d24b
     float m_fUnk0804;                            // +0x804  a float instruction uses it, Steam 0x1a38e74, GOG 0x1a5aa50
-    uint8 m_Unk0808;                             // +0x808  kind not proven: compared with zero, Steam 0x1a38ca2, GOG 0x1a5a87e
+    uint8 m_bCanBeSteppedOn;                     // +0x808  the setting Spider.Behavior.CanBeSteppedOn fills it, Steam 0x1a3b69b, GOG 0x1a5d277; kind not proven: compared with zero, Steam 0x1a38ca2, GOG 0x1a5a87e
     uint8 _pad_0809[0x3];
     float m_fUnk080C;                            // +0x80C  a float instruction uses it, Steam 0x1a38d16, GOG 0x1a5a8f2
     uint8 m_bUnk0810;                            // +0x810  set to 1, Steam 0x1a3b86a, GOG 0x1a5d446
@@ -332,7 +332,7 @@ public:
     uint32 m_Unk0850;                            // +0x850  kind not proven: compared, Steam 0x1a38375, GOG 0x1a59f51
     uint8 _pad_0854[0x4];
     uint64 m_Unk0858;                            // +0x858  kind not proven: compared with zero, Steam 0x1a3bf68, GOG 0x1a5db44
-    void* m_pUnk0860;                            // +0x860  an address is stored in it, Steam 0x1a3b51b, GOG 0x1a5d0f7
+    void* m_pUnk0860;                            // +0x860  an address is stored in it, Steam 0x1a3c05a, GOG 0x1a5dc36
     uint32 m_Unk0868;                            // +0x868  kind not proven: compared, Steam 0x1a38366, GOG 0x1a59f42
     uint8 m_Unk086C;                             // +0x86C  kind not proven: compared, Steam 0x1a38468, GOG 0x1a5a044
     uint8 _pad_086D[0x3];
@@ -551,13 +551,13 @@ static_assert(offsetof(SpiderObject, m_fUnk07E0) == 0x7E0, "SpiderObject::m_fUnk
 static_assert(offsetof(SpiderObject, m_fUnk07E4) == 0x7E4, "SpiderObject::m_fUnk07E4");
 static_assert(offsetof(SpiderObject, m_Unk07E8) == 0x7E8, "SpiderObject::m_Unk07E8");
 static_assert(offsetof(SpiderObject, m_Unk07E9) == 0x7E9, "SpiderObject::m_Unk07E9");
-static_assert(offsetof(SpiderObject, m_nUnk07F0) == 0x7F0, "SpiderObject::m_nUnk07F0");
+static_assert(offsetof(SpiderObject, m_nBlendTimeMS) == 0x7F0, "SpiderObject::m_nBlendTimeMS");
 static_assert(offsetof(SpiderObject, m_fUnk07F4) == 0x7F4, "SpiderObject::m_fUnk07F4");
-static_assert(offsetof(SpiderObject, m_fUnk07F8) == 0x7F8, "SpiderObject::m_fUnk07F8");
+static_assert(offsetof(SpiderObject, m_fTurnRate) == 0x7F8, "SpiderObject::m_fTurnRate");
 static_assert(offsetof(SpiderObject, m_fUnk07FC) == 0x7FC, "SpiderObject::m_fUnk07FC");
 static_assert(offsetof(SpiderObject, m_fUnk0800) == 0x800, "SpiderObject::m_fUnk0800");
 static_assert(offsetof(SpiderObject, m_fUnk0804) == 0x804, "SpiderObject::m_fUnk0804");
-static_assert(offsetof(SpiderObject, m_Unk0808) == 0x808, "SpiderObject::m_Unk0808");
+static_assert(offsetof(SpiderObject, m_bCanBeSteppedOn) == 0x808, "SpiderObject::m_bCanBeSteppedOn");
 static_assert(offsetof(SpiderObject, m_fUnk080C) == 0x80C, "SpiderObject::m_fUnk080C");
 static_assert(offsetof(SpiderObject, m_bUnk0810) == 0x810, "SpiderObject::m_bUnk0810");
 static_assert(offsetof(SpiderObject, m_nUnk0814) == 0x814, "SpiderObject::m_nUnk0814");

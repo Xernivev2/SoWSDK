@@ -80,14 +80,14 @@ public:
     };
     Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x1d602f4, GOG 0x1d79e74
     uint64 m_Unk0170;                            // +0x170  kind not proven: compared, Steam 0x1d5eb73, GOG 0x1d786f3
-    struct Unk0178View : ObjectView {
+    struct RumbleView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x178c98
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
     };
-    Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    RumbleView* m_pRumble;                       // +0x178  the setting WorldPuzzle.SeeingStone.Rumble fills it, a record of type WorldPuzzle.Rumble, Steam 0x1d86840, GOG 0x1d9fbe4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     float m_fUnk0180;                            // +0x180  a float instruction uses it, Steam 0x1d861d4, GOG 0x1d9f578
     uint8 _pad_0184[0x4];
     struct Unk0188View : ObjectView {
@@ -152,7 +152,7 @@ static_assert(offsetof(SeeingStone, m_pUnk0158) == 0x158, "SeeingStone::m_pUnk01
 static_assert(offsetof(SeeingStone, m_pUnk0160) == 0x160, "SeeingStone::m_pUnk0160");
 static_assert(offsetof(SeeingStone, m_pUnk0168) == 0x168, "SeeingStone::m_pUnk0168");
 static_assert(offsetof(SeeingStone, m_Unk0170) == 0x170, "SeeingStone::m_Unk0170");
-static_assert(offsetof(SeeingStone, m_pUnk0178) == 0x178, "SeeingStone::m_pUnk0178");
+static_assert(offsetof(SeeingStone, m_pRumble) == 0x178, "SeeingStone::m_pRumble");
 static_assert(offsetof(SeeingStone, m_fUnk0180) == 0x180, "SeeingStone::m_fUnk0180");
 static_assert(offsetof(SeeingStone, m_pUnk0188) == 0x188, "SeeingStone::m_pUnk0188");
 static_assert(offsetof(SeeingStone, m_Unk0190) == 0x190, "SeeingStone::m_Unk0190");
@@ -182,10 +182,10 @@ static_assert(offsetof(SeeingStone, m_bCanExit) == 0x212, "SeeingStone::m_bCanEx
 static_assert(offsetof(SeeingStone, m_Unk0213) == 0x213, "SeeingStone::m_Unk0213");
 static_assert(offsetof(SeeingStone, m_bEnabled) == 0x214, "SeeingStone::m_bEnabled");
 static_assert(offsetof(SeeingStone::Unk0168View, m_bUnk0213) == 0x213, "SeeingStone::Unk0168View::m_bUnk0213");
-static_assert(offsetof(SeeingStone::Unk0178View, m_nUnk0000) == 0x0, "SeeingStone::Unk0178View::m_nUnk0000");
-static_assert(offsetof(SeeingStone::Unk0178View, m_pUnk0008) == 0x8, "SeeingStone::Unk0178View::m_pUnk0008");
-static_assert(offsetof(SeeingStone::Unk0178View, m_pUnk0010) == 0x10, "SeeingStone::Unk0178View::m_pUnk0010");
-static_assert(offsetof(SeeingStone::Unk0178View, m_pUnk0018) == 0x18, "SeeingStone::Unk0178View::m_pUnk0018");
+static_assert(offsetof(SeeingStone::RumbleView, m_nUnk0000) == 0x0, "SeeingStone::RumbleView::m_nUnk0000");
+static_assert(offsetof(SeeingStone::RumbleView, m_pUnk0008) == 0x8, "SeeingStone::RumbleView::m_pUnk0008");
+static_assert(offsetof(SeeingStone::RumbleView, m_pUnk0010) == 0x10, "SeeingStone::RumbleView::m_pUnk0010");
+static_assert(offsetof(SeeingStone::RumbleView, m_pUnk0018) == 0x18, "SeeingStone::RumbleView::m_pUnk0018");
 static_assert(offsetof(SeeingStone::Unk0188View, m_pUnk0000) == 0x0, "SeeingStone::Unk0188View::m_pUnk0000");
 static_assert(offsetof(SeeingStone::Unk0188View, m_pUnk0008) == 0x8, "SeeingStone::Unk0188View::m_pUnk0008");
 static_assert(offsetof(SeeingStone::Unk0188View, m_pUnk0010) == 0x10, "SeeingStone::Unk0188View::m_pUnk0010");

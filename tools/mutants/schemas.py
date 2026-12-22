@@ -116,7 +116,7 @@ MUTANTS = [
     d("any kind of setting is taken", "            if s[\"type\"] not in KINDS:\n", "            if s[\"type\"] > 17:\n", "no_known_kind"),
     d("an enum nothing declares is taken", "            if \"enum\" in said and said[\"enum\"] not in values:", "            if False:", "no_known_kind"),
     # the builds against each other
-    d("the builds' addresses must agree", "OWN = (\"at\", \"settings_at\", \"function\")", "OWN = (\"at\", \"settings_at\")", "declare_the_same"),
+    d("the builds' addresses must agree", "OWN = (\"at\", \"settings_at\", \"function\", ", "OWN = (\"at\", \"settings_at\", ", "declare_the_same"),
     d("a type one build lacks is no difference", "for n in set(ta) | set(tb) if", "for n in set(ta) & set(tb) if", "declare_the_same"),
     d("enums are not compared", "            + sorted(n for n in set(ea) | set(eb) if ea.get(n) != eb.get(n))}", "}", "declare_the_same"),
     d("the comparison forgets the database", "out[\"agree\"] = out[\"agree\"] and not out[\"schemas\"][\"differ\"]", "pass", "declare_the_same", "sdkgen/catalog.py"),

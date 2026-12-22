@@ -108,14 +108,14 @@ public:
     CPlayerObjUnk3B60View* m_pUnk0230;           // +0x230  memory is reached through it, Steam 0x109ae8, GOG 0x19e9e8
     void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
     CPlayerObjUnk3B70View* m_pUnk0240;           // +0x240  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    struct Unk0248View : ObjectView {
+    struct DefaultMapTargetView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x274b14, GOG 0x2aeeb0
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
     };
-    Unk0248View* m_pUnk0248;                     // +0x248  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    DefaultMapTargetView* m_pDefaultMapTarget;   // +0x248  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
     float m_fUnk0258;                            // +0x258  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
     float m_fUnk025C;                            // +0x25C  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -212,7 +212,7 @@ public:
     Unk0588View* m_pUnk0588;                     // +0x588  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 m_Unk0590;                             // +0x590  only moved: written, Steam 0x356ec7, GOG 0x6125eb
     uint8 _pad_0591[0x4];
-    uint8 m_Unk0595;                             // +0x595  only moved: written, Steam 0x17b6b80, GOG 0x17e17d8
+    uint8 m_bAutoActivate;                       // +0x595  the setting Region.TravelPoint.AutoActivate fills it, Steam 0x17b6b80, GOG 0x17e17d8; only moved: written, Steam 0x17b6b80, GOG 0x17e17d8
     uint8 _pad_0596[0x2];
 };
 static_assert(sizeof(TravelPoint) == 0x598, "TravelPoint size");
@@ -256,7 +256,7 @@ static_assert(offsetof(TravelPoint, m_Unk022C) == 0x22C, "TravelPoint::m_Unk022C
 static_assert(offsetof(TravelPoint, m_pUnk0230) == 0x230, "TravelPoint::m_pUnk0230");
 static_assert(offsetof(TravelPoint, m_pUnk0238) == 0x238, "TravelPoint::m_pUnk0238");
 static_assert(offsetof(TravelPoint, m_pUnk0240) == 0x240, "TravelPoint::m_pUnk0240");
-static_assert(offsetof(TravelPoint, m_pUnk0248) == 0x248, "TravelPoint::m_pUnk0248");
+static_assert(offsetof(TravelPoint, m_pDefaultMapTarget) == 0x248, "TravelPoint::m_pDefaultMapTarget");
 static_assert(offsetof(TravelPoint, m_Unk0250) == 0x250, "TravelPoint::m_Unk0250");
 static_assert(offsetof(TravelPoint, m_fUnk0258) == 0x258, "TravelPoint::m_fUnk0258");
 static_assert(offsetof(TravelPoint, m_fUnk025C) == 0x25C, "TravelPoint::m_fUnk025C");
@@ -305,7 +305,7 @@ static_assert(offsetof(TravelPoint, m_Unk057F) == 0x57F, "TravelPoint::m_Unk057F
 static_assert(offsetof(TravelPoint, m_Unk0580) == 0x580, "TravelPoint::m_Unk0580");
 static_assert(offsetof(TravelPoint, m_pUnk0588) == 0x588, "TravelPoint::m_pUnk0588");
 static_assert(offsetof(TravelPoint, m_Unk0590) == 0x590, "TravelPoint::m_Unk0590");
-static_assert(offsetof(TravelPoint, m_Unk0595) == 0x595, "TravelPoint::m_Unk0595");
+static_assert(offsetof(TravelPoint, m_bAutoActivate) == 0x595, "TravelPoint::m_bAutoActivate");
 static_assert(offsetof(TravelPoint::Unk0120View, m_pUnk0008) == 0x8, "TravelPoint::Unk0120View::m_pUnk0008");
 static_assert(offsetof(TravelPoint::Unk0148View, m_pUnk0010) == 0x10, "TravelPoint::Unk0148View::m_pUnk0010");
 static_assert(offsetof(TravelPoint::Unk0148View, m_Unk0038) == 0x38, "TravelPoint::Unk0148View::m_Unk0038");
@@ -320,10 +320,10 @@ static_assert(offsetof(TravelPoint::Unk01A0View, m_nUnk0000) == 0x0, "TravelPoin
 static_assert(offsetof(TravelPoint::Unk01A0View, m_pUnk0008) == 0x8, "TravelPoint::Unk01A0View::m_pUnk0008");
 static_assert(offsetof(TravelPoint::Unk01A0View, m_pUnk0010) == 0x10, "TravelPoint::Unk01A0View::m_pUnk0010");
 static_assert(offsetof(TravelPoint::Unk01A0View, m_pUnk0018) == 0x18, "TravelPoint::Unk01A0View::m_pUnk0018");
-static_assert(offsetof(TravelPoint::Unk0248View, m_nUnk0000) == 0x0, "TravelPoint::Unk0248View::m_nUnk0000");
-static_assert(offsetof(TravelPoint::Unk0248View, m_pUnk0008) == 0x8, "TravelPoint::Unk0248View::m_pUnk0008");
-static_assert(offsetof(TravelPoint::Unk0248View, m_pUnk0010) == 0x10, "TravelPoint::Unk0248View::m_pUnk0010");
-static_assert(offsetof(TravelPoint::Unk0248View, m_pUnk0018) == 0x18, "TravelPoint::Unk0248View::m_pUnk0018");
+static_assert(offsetof(TravelPoint::DefaultMapTargetView, m_nUnk0000) == 0x0, "TravelPoint::DefaultMapTargetView::m_nUnk0000");
+static_assert(offsetof(TravelPoint::DefaultMapTargetView, m_pUnk0008) == 0x8, "TravelPoint::DefaultMapTargetView::m_pUnk0008");
+static_assert(offsetof(TravelPoint::DefaultMapTargetView, m_pUnk0010) == 0x10, "TravelPoint::DefaultMapTargetView::m_pUnk0010");
+static_assert(offsetof(TravelPoint::DefaultMapTargetView, m_pUnk0018) == 0x18, "TravelPoint::DefaultMapTargetView::m_pUnk0018");
 static_assert(offsetof(TravelPoint::Unk0278View, m_pUnk0078) == 0x78, "TravelPoint::Unk0278View::m_pUnk0078");
 static_assert(offsetof(TravelPoint::Unk0278View, m_Unk0080) == 0x80, "TravelPoint::Unk0278View::m_Unk0080");
 static_assert(offsetof(TravelPoint::Unk0278View, m_nUnk01C0) == 0x1C0, "TravelPoint::Unk0278View::m_nUnk01C0");

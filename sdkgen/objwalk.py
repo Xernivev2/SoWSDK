@@ -22,6 +22,12 @@ below meet the object is theirs. Of an object whose class is not known nothing i
 BESIDE. One kind of guard is on no class: where a field was compared with a constant other than 0, what lies
 beside it may be a union's part, of this kind only then (a variant's tag; a string's capacity, which says whether its
 text lies in place). A use of a place under a compare of another within NEAR bytes is told apart by a "?".
+
+SETTINGS (roadmap 3.15). What a getter of a database record returns (`settings`: getters.py's functions) is followed
+as it came, through the registers, the frame and the calls it is handed to in one of the four integer or the
+first four float registers. Beside the use a store is, one that is no constant's says what it puts there: `set
+Models.Bundle`, a setting as wide as the store (an int's or an enum's lowest bytes too), or `set`, anything else.
+Where two paths meet, a setting on one and a constant on the other are the setting and its default.
 """
 
 from __future__ import annotations
@@ -59,12 +65,17 @@ BITS = frozenset({"and", "or", "xor", "bt", "bts", "btr", "btc", "not"})
 INTEGER = frozenset({"add", "sub", "inc", "dec", "adc", "sbb", "shl", "imul", "xadd", "cmpxchg", "lea"})
 COMPARE = frozenset({"cmp", "test"})
 MOVES = frozenset({"mov", "movzx", "movd"})
+COPIES = frozenset({"movss", "movsd", "movaps", "movups", "movapd", "movdqa", "movdqu"})     # of an xmm register, or its low part
 ROWS = re.compile(r"(?:rep\w* )?(?:movs|stos|lods|scas|cmps)[bwdq]$|prefetch")  # one element of a row, or none
 STORES = frozenset({"pextrd", "pextrq", "pextrw", "pextrb", "extractps"})      # capstone calls their memory read
 # roots that are no parameter: a frame address, a constant, an address in the image, the number a virtual
 # function of an object returned (SLOT, object, its slot's offset), a yes or no (TRUTH, the guards a helper's yes
-# stands under), a field's number with a constant added (TAG, the field's object, its offset)
+# stands under), a field's number with a constant added (TAG, the field's object, its offset), a number of the image's
+# own read-only data, a setting's value (SETTING, its name), and what the function was handed in xmm<i> (GIVEN, 4 + i)
 FRAME, NUM, IMAGE, SLOT, TRUTH, TAG = "frame", "num", "image", "slot", "truth", "tag"
+CONST, SETTING, GIVEN = "const", "setting", "given"
+SET = "set"                       # the use of storing what is no constant; "set X": the setting X; within a walk "set <i>": the
+                                  # function's own parameter i (0 to 3 in the integer registers, 4 to 7 in xmm0 to xmm3)
 OWN = "own "                      # the use of storing a parameter's own value, by its number: an address where it was given one
 IS, SAYS, HOLDS, DEF = "is", "says", "holds", "def"     # DEF: an IS whose object is not known yet, on the ClassDef pointer itself
 BESIDE = "beside"                 # a field was compared with a constant other than 0: (BESIDE, object, its offset, the way taken)
@@ -84,7 +95,8 @@ def of_object(v: Optional[Tuple]) -> bool:
 
 class Walk:
     """One function's own part. uses: {(root, path, guards): {(use, width): address}}, the path empty for a use
-    of the parameter's own value; calls: {(function, the value in each parameter register, guards)}; checks: the
+    of the parameter's own value; calls: {(function, the value in each parameter register, guards, told)}, `told` the settings
+    and the function's own parameters handed on as they came, by position as in "set <i>", () for none; checks: the
     objects whose class it asks, {(root, path, moved): the ClassDef records it asks for}; images: {(root, path, guards): the addresses in the image
     stored there}, a class's table among them; through: {(root, a table's path, guards): the calls through that table on
     its object, (slot, address, size, whether a tail jump)}; returns: [(rax, guards)] at each ret; `cut`: longer than BUDGET."""
@@ -123,6 +135,20 @@ def of_class(root: int, path: Tuple, record: int) -> Tuple:
     return DEF, (root, path, 0), record
 
 
+def told(v: Optional[Tuple]) -> Optional[Tuple]:
+    """A value that says where it is from: (SETTING, name, width), or the function's own parameter as it came (GIVEN, i)."""
+    if v is None or v[1] or v[2]:
+        return None
+    if isinstance(v[0], int):
+        return GIVEN, v[0]
+    return v[0] + (v[3],) if isinstance(v[0], tuple) and v[0][0] == SETTING else v[0] if isinstance(v[0], tuple) and v[0][0] == GIVEN else None
+
+
+def fits(width: int, size: int) -> bool:
+    """Whether a store of `size` bytes stores a setting's value, `width` bytes wide: whole, or a number's lowest bytes."""
+    return size == width or size < width == 4
+
+
 def step(v: Tuple, disp: int, width: int) -> Tuple:
     """The value at [v + disp]."""
     return v[0], v[1] + (v[2] + disp,), 0, width, v[4]
@@ -159,6 +185,10 @@ def meet(a: Dict, ga: FrozenSet, b: Dict, gb: FrozenSet) -> Tuple[Dict, FrozenSe
             out[k] = y[:4] + (y[4] | (gb - g),)
         elif y[:3] == (NUM, (), 0) and of_object(x):
             out[k] = x[:4] + (x[4] | (ga - g),)
+        else:
+            for one, other in ((x, y), (y, x)):
+                if isinstance(one[0], tuple) and one[0][0] == SETTING and other[0] in (NUM, CONST, IMAGE):
+                    out[k] = one
     return out, g
 
 
@@ -177,14 +207,15 @@ def _masked(m: str, size: int, imm: Optional[int]) -> str:
 
 class ObjWalks:
     """The walks of functions (reader: a BindingReader, for its image; fg: a FlowGraph; ends(t): a call of t
-    never returns)."""
+    never returns; settings: {a getter: (its setting's name, the register it returns in, how wide)})."""
 
-    def __init__(self, reader, fg, ends=lambda _t: False, block=None, records=frozenset()):
+    def __init__(self, reader, fg, ends=lambda _t: False, block=None, records=frozenset(), settings=types.MappingProxyType({})):
         self.pe, self.fg, self.ends, self.records = reader.pe, fg, ends, records
         self.base = reader.pe.image_base
         self._block = block or reader._block
         self._decoder = types.SimpleNamespace(_block=self._block)
         self._clobbers: Dict = {}
+        self.settings = settings
         self.walks: Dict[int, Walk] = {}
         self._helpers: Dict[int, Optional[Tuple]] = {}
 
@@ -305,7 +336,8 @@ class ObjWalks:
         """(one walk over fn's blocks, whether a loop was seen to change more than was known)."""
         out, more = Walk(), False
         out.cut = not nodes
-        start = {**{r: (i, (), 0, 8, NONE) for i, r in enumerate(PARAMS)}, "rsp": (FRAME, (), 0, 8, NONE)}
+        start = {**{r: (i, (), 0, 8, NONE) for i, r in enumerate(PARAMS)}, "rsp": (FRAME, (), 0, 8, NONE),
+                 **{f"xmm{i}": ((GIVEN, 4 + i), (), 0, 4, NONE) for i in range(4)}}
         states: Dict[int, Tuple[Dict, FrozenSet]] = {fn: (start, NONE)}
         done: Set[int] = set()
         for pos in order:
@@ -323,12 +355,17 @@ class ObjWalks:
                         given = tuple(v if of_object(v := vals.get(r)) and len(v[1]) <= DEEP else None for r in PARAMS)
                         if any(given):
                             held = frozenset().union(*(about(guards | v[4], v[0], v[1]) for v in given if v))
-                            out.calls[(t, given, held)] = min(at, out.calls.get((t, given, held), at))
+                            tell = tuple(told(vals.get(r)) for r in PARAMS + ("xmm0", "xmm1", "xmm2", "xmm3"))
+                            k = t, given, held, tell if any(tell) else ()
+                            out.calls[k] = min(at, out.calls.get(k, at))
                     if m == "call":
                         left = self._answer(insn, ops, t, vals, out)
                         self._after_call(t, vals)
                         if left is not None:
                             vals["rax"] = left
+                        elif t in self.settings:
+                            name, where, width = self.settings[t]
+                            vals[where] = (SETTING, name), (), 0, width, NONE
                 elif m == "ret":
                     out.returns.append((vals.get("rax"), guards))
                 elif not m.startswith("j"):
@@ -521,6 +558,8 @@ class ObjWalks:
                 place = step(v, op.mem.disp, 0)
                 use = "array" if op.mem.index or row else self._memory_use(insn, m, ops, i, after, vals)
                 rec.use(place, guards, use, 8 if m in DOUBLE else op.size, at)
+                if (op.access & CS_AC_WRITE or m in STORES) and (what := self._stored(insn, m, ops, i, vals)) is not None:
+                    rec.use(place, guards, what, op.size, at)
                 if use == "address" and (what := vals[self._reg(insn, ops[1].reg)])[0] == IMAGE:
                     rec.images.setdefault((v[0], place[1], about(guards | v[4], v[0], v[1])), set()).add(what[2])
         held: Dict[Tuple, Tuple[Set[str], int]] = {}
@@ -540,6 +579,22 @@ class ObjWalks:
             kind = self._value_use(insn, m, ops, regs, after, width, size > width)
             if kind is not None:
                 rec.use(v, guards, kind, width, at)
+
+    def _stored(self, insn, m, ops, i: int, vals: Dict) -> Optional[str]:
+        """The use that says what a store puts in the place its operand i is; None for a constant."""
+        src = ops[1] if len(ops) == 2 and i == 0 else None
+        if src is not None and src.type == X86_OP_IMM and (m in MOVES or m == "and" and src.imm == 0
+                                                           or m == "or" and not ~src.imm & (1 << 8 * ops[0].size) - 1):
+            return None
+        if src is None or src.type != X86_OP_REG or m not in MOVES | COPIES and ROWS.match(m) is None:
+            return SET
+        v = vals.get(self._reg(insn, src.reg))
+        if v is not None and v[0] in (NUM, CONST, IMAGE):
+            return None
+        what = told(v)
+        if what is None or ROWS.match(m) or what[0] == SETTING and not fits(what[2], ops[0].size):
+            return SET
+        return f"{SET} {what[1]}"
 
     def _either(self, insn, op, vals: Dict) -> bool:
         """`[a + b]`, b not scaled: which register holds the address and which the offset the code does not say, unless
@@ -674,7 +729,8 @@ class ObjWalks:
             if op.type == X86_OP_MEM and (op.access & CS_AC_WRITE or m in STORES):
                 slot = self._place(insn, op, vals)
                 if slot is not None:
-                    whole = m == "mov" and op.size == 8 and ops[1].type == X86_OP_REG
+                    whole = m == "mov" and op.size == 8 and ops[1].type == X86_OP_REG or \
+                        m in MOVES | COPIES and self._setting(insn, ops[1], op.size, vals) is not None
                     row = op.mem.index or m.startswith("rep")
                     self._put(vals, slot, vals.get(self._reg(insn, ops[1].reg)) if whole and not row else None,
                               op.size if not row else -slot[1] if slot[1] < 0 else 1 << 32)     # a local's row ends with the locals
@@ -690,6 +746,11 @@ class ObjWalks:
                 vals.pop("counted", None)
         if new is not None:
             vals[dst] = new
+
+    def _setting(self, insn, op, size: int, vals: Dict) -> Optional[Tuple]:
+        """The setting, or the float parameter as it came, a register or a frame slot holds, moved whole by `size` bytes."""
+        v = vals.get(self._reg(insn, op.reg) if op.type == X86_OP_REG else self._place(insn, op, vals) if op.type == X86_OP_MEM and not op.mem.index else None)
+        return v if v is not None and isinstance(v[0], tuple) and v[0][0] in (SETTING, GIVEN) and size >= v[3] else None
 
     def _value(self, insn, m, ops, vals) -> Optional[Tuple]:
         """What an instruction leaves in its destination register: a value moved on by a constant, the value of a
@@ -709,6 +770,13 @@ class ObjWalks:
             if at is not None:
                 return IMAGE, (), at, 8, NONE
             return self._moved(vals.get(self._reg(insn, src.mem.base)) if src.mem.base and not src.mem.index else None, src.mem.disp, dst.size)
+        if m in MOVES | COPIES:
+            v = self._setting(insn, src, min(src.size, dst.size), vals)
+            if v is not None:
+                return v
+            if src.type == X86_OP_MEM and src.mem.base == X86_REG_RIP and not src.mem.index:
+                at = self.pe.section_of(insn.address - self.base + insn.size + src.mem.disp)
+                return (CONST, (), 0, src.size, NONE) if at is not None and not at.writable else None
         if m not in MOVES:
             return None
         if src.type == X86_OP_IMM:
@@ -862,15 +930,24 @@ class Reach:
         cls = self.narrow(cls, mine) if mine else cls
         return cls is not None, cls
 
+    @staticmethod
+    def _told(use: str, size: int, tell: Tuple) -> str:
+        """What a store puts there, a function's own parameter by what its caller told it is."""
+        own = use[len(SET) + 1:]
+        if not own.isdigit():
+            return use
+        v = tell[int(own)] if tell else None
+        return f"{SET} {v[1]}" if v is not None and fits(v[2], size) else SET
+
     def read(self, fn: int, cls, size) -> Reached:
         """What fn does with an object of the class cls it runs on (size(class): its exact size)."""
         out = Reached()
-        first = (fn, (((), 0, 8), None, None, None), cls, NONE)
+        first = (fn, (((), 0, 8), None, None, None), cls, NONE, ())
         seen, layer = {first}, [first]
         for n in range(self.depth):
             self.deepest = max(self.deepest, n if layer else 0)
             nxt = []
-            for f, b, top, under in layer:
+            for f, b, top, under, tell in layer:
                 if not self.walks.pe.is_exec(f):
                     continue
                 w = self.walks.walk(f)
@@ -913,8 +990,12 @@ class Reach:
                             use = "address" if v is not None and not v[0] else "store"
                         if width is not None and n != width:
                             continue                    # read wider or narrower than what was handed on
+                        if use.startswith(SET):
+                            use = self._told(use, n, tell)
+                        else:
+                            use += doubt
                         have = out.places.setdefault((mine, p), {})
-                        have[(use + doubt, n)] = min((f, at), have.get((use + doubt, n), (f, at)))
+                        have[(use, n)] = min((f, at), have.get((use, n), (f, at)))
                 for (root, place, guards), addresses in w.images.items():
                     p = placed(root, place, there)
                     runs, mine = self._class_under(top, guards, b) if p else (False, None)
@@ -925,13 +1006,14 @@ class Reach:
                     runs, mine = self._class_under(top, guards, b) if p else (False, None)
                     if runs and (mine, p[0]) not in over:
                         out.through.setdefault((mine, p), set()).update((f,) + c for c in calls)
-                for t, given, guards in w.calls:
+                for t, given, guards, says in w.calls:
                     runs, mine = self._class_under(top, guards, b)
                     if not runs:
                         continue
                     if t == f:                          # an address it moved is the next one of a row
                         given = tuple(g if g is None or g[1] or not g[2] else None for g in given)
-                    k = (t, tuple(bound(g, there) for g in given), mine, under | tested(guards, b))
+                    says = tuple((tell[v[1]] if tell else None) if v is not None and v[0] == GIVEN else v for v in says)
+                    k = (t, tuple(bound(g, there) for g in given), mine, under | tested(guards, b), says if any(says) else ())
                     for i, v in enumerate(k[1]):
                         if v is not None and v[0] and not v[1] and v[2] == 8:
                             out.handed.setdefault((mine, v[0]), set()).add((t, i))

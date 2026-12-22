@@ -77,7 +77,7 @@ public:
         uint32 m_Unk00C4;                        // +0xC4  only moved: read, Steam 0x3020b1, GOG 0x203201
         uint8 _pad_00C8[0x10];
         void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pDefaultMapTarget;               // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
         float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -175,7 +175,7 @@ static_assert(offsetof(MapMarker::Unk0120View, m_Unk00BC) == 0xBC, "MapMarker::U
 static_assert(offsetof(MapMarker::Unk0120View, m_Unk00C0) == 0xC0, "MapMarker::Unk0120View::m_Unk00C0");
 static_assert(offsetof(MapMarker::Unk0120View, m_Unk00C4) == 0xC4, "MapMarker::Unk0120View::m_Unk00C4");
 static_assert(offsetof(MapMarker::Unk0120View, m_pUnk00D8) == 0xD8, "MapMarker::Unk0120View::m_pUnk00D8");
-static_assert(offsetof(MapMarker::Unk0120View, m_pUnk00E0) == 0xE0, "MapMarker::Unk0120View::m_pUnk00E0");
+static_assert(offsetof(MapMarker::Unk0120View, m_pDefaultMapTarget) == 0xE0, "MapMarker::Unk0120View::m_pDefaultMapTarget");
 static_assert(offsetof(MapMarker::Unk0120View, m_Unk00E8) == 0xE8, "MapMarker::Unk0120View::m_Unk00E8");
 static_assert(offsetof(MapMarker::Unk0120View, m_fUnk00F0) == 0xF0, "MapMarker::Unk0120View::m_fUnk00F0");
 static_assert(offsetof(MapMarker::Unk0120View, m_fUnk00F4) == 0xF4, "MapMarker::Unk0120View::m_fUnk00F4");

@@ -304,10 +304,10 @@ def _view_fields(view: str, named: Iterable[Member], rows: Dict[int, Dict]) -> L
     for off, r in sorted(rows.items()):
         if any(x.offset < off + r["width"] and off < x.end for x in out):
             continue
-        typ, prefix = fields.member_type(r)
+        typ, name, why = fields.declare(off, r, {x.name for x in out})
         cpp, n, size, align, _target = parse_type(typ, ())
-        out.append(Member(cls=view, offset=off, name=f"{prefix}{off:04X}", type=typ, cpp_type=cpp, count=n, size=size,
-                          align=align, status="MEASURED", evidence=fields.evidence(r), derived=True, source="fields"))
+        out.append(Member(cls=view, offset=off, name=name, type=typ, cpp_type=cpp, count=n, size=size,
+                          align=align, status="MEASURED", evidence=why, derived=True, source="fields"))
     return sorted(out, key=lambda m: m.offset)
 
 

@@ -343,7 +343,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   zeros has none. A use within 32 bytes of a field compared with a constant other than 0 may be a union's part: in
   doubt ("pointer?"), it proves nothing. A register a loop changes is not known after it, but where it follows a
   link (from a widget to its parent). A callee that reaches below the address it is handed reads a block's header (the allocator's three). A field
-  takes both builds' uses together and must be used on both: 6,575 in 237 classes, 0 differ.
+  takes both builds' uses together and must be used on both: 7,010 in 237 classes, 0 differ.
 - Pointers (`sdkgen/pointed.py`, `pointers.json`, measured 2026-12-22): the field walk one step further, at what
   a field points to. A place's own table is, of those stored there, the one stored at the fewest places; places
   with one own table hold one class, so their pointers at one offset have one type (2,469 pointers, 1,474 kinds
@@ -372,6 +372,17 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   index fn*, index}`, an enum 0x18 `{name*, values*, count}`, its values 0x10 `{name*, hash, value}`. A type is taken whole: each
   hash its name's (`Classes` runs the exe's hash), each index its place. Type 3 with an enum holds a function and the value at
   +8; group bounds are rows by flag bits 31 and 30. The developers' descriptions are never written to `data/`.
+- Records and their getters (`sdkgen/getters.py`, measured 2026-12-22): a record is `{u8 count, u8 flags (1: sorted by hash, 0x10:
+  values overridden through +0x18), descriptors* +8, values* +0x10}`, a descriptor 16 bytes `{hash, type & 0x3F at +0xA, u16
+  how many +0xC, u16 first place +0xE}`, a place 8 bytes (a bool a bit: place `n >> 5`, bit `n & 31`; an enum its name's hash; a
+  text, a record, a curve and a vector an address). A getter asks by the setting's index once its state is 2, else by its hash.
+  It is found by running it on a made-up record, six ways; it is asked of every type it may load (a byte E9 of another
+  instruction reads as a jump). 10,605 on each build; vectors' getters (rcx the result's place, rdx the record) are not read.
+- Fields the settings fill (`sdkgen/objwalk.py`, `setnames.py`, measured 2026-12-22): beside its use, a store that puts no constant
+  there says `set <Path.Setting>` or `set` (anything else), a callee's own parameters by what each caller hands it. A field one
+  setting's name fills on both builds, nothing else but constants over any of its bytes, has that name and type; never a rename,
+  nor where the setting fills two fields of the object. A setting of 8 bytes proves a pointer, no other a width. PREMISE: code
+  the walk does not reach stores nothing else there. CONTROL: 2 of the 460 have another rule's name, the same words.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.
 - Class identity (`sdkgen/census.py`, measured 2026-12-16): a table some code stores at `[x + 0]`

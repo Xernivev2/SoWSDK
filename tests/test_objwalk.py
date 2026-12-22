@@ -347,7 +347,7 @@ def _reader():
         f = max((f for f in CODE if f <= rva), default=None)
         return (f, ends[f]) if f is not None and rva < ends[f] else None
     pe = types.SimpleNamespace(image_base=BASE, function_of=function_of, is_exec=lambda f: f in CODE and f != TABLE,
-                               section_of=lambda rva: types.SimpleNamespace(executable=0x1000 <= rva and rva & ~0xFF != TABLE),
+                               section_of=lambda rva: types.SimpleNamespace(executable=0x1000 <= rva and rva & ~0xFF != TABLE, writable=False),
                                read=lambda rva, n: bytes(code[rva - 0x1000:rva - 0x1000 + n]))
     return types.SimpleNamespace(pe=pe, _block=block, entries=set(CODE), sites={})
 
@@ -364,13 +364,14 @@ def _place(root, path):
 
 
 def _uses(walk, guarded=False):
-    """{place: {"use width"}} of a walk; `guarded`: {place: its guards} of those under any."""
+    """{place: {"use width"}} of a walk, without what the stores put there (test_setnames.py); `guarded`: {place: its
+    guards} of those under any."""
     if guarded:
         return {_place(root, path): {g[:1] + (_place(g[1][0], g[1][1]),) + g[2:] for g in guards}
                 for (root, path, guards) in walk.uses if guards}
     out = {}
     for (root, path, _guards), uses in walk.uses.items():
-        out.setdefault(_place(root, path), set()).update(f"{u} {w}" for u, w in uses)
+        out.setdefault(_place(root, path), set()).update(f"{u} {w}" for u, w in uses if not u.startswith(objwalk.SET))
     return out
 
 
@@ -468,7 +469,7 @@ def test_an_object_is_followed_and_handed_on(walks):
     w = walks.walk(THIS)
     assert {k: v for k, v in _uses(w).items() if k} == {
         "108": {"one 1"}, "210": {"store 4"}, "30": {"store 4"}, "50": {"store 4"}, "58": {"store 4"}, "68": {"store 4"}}
-    assert [(t, given[0][1:3]) for t, given, _g in w.calls] == [(OTHER, ((), 0x40)), (HELPER, ((), 0)), (CLOBBER, ((), 0)), (TAIL, ((), 0))]
+    assert [(t, given[0][1:3]) for t, given, _g, _told in w.calls] == [(OTHER, ((), 0x40)), (HELPER, ((), 0)), (CLOBBER, ((), 0)), (TAIL, ((), 0))]
     assert not w.cut
     assert {k: v for k, v in _uses(walks.walk(MEETS)).items() if k and ":" not in k} == {"c": {"store 4"}}
     assert {k for k in _uses(walks.walk(ORNULL)) if ":" not in k} == {"", "14", "20"}
@@ -524,7 +525,7 @@ def test_a_class_check_guards_what_follows_it(walks):
     assert _uses(walks.walk(ASKS), True) == {"": {kind}, "30": {kind}}
     assert _uses(walks.walk(USESIS), True) == {k: {kind} for k in ("", "30", "38", "3c")}
     assert "34" in _uses(walks.walk(USESIS)) and "28" in _uses(walks.walk(USESIS))
-    assert [g for t, _given, g in walks.walk(USESIS).calls if t == HELPER] == [{(IS, (0, (), 0), RECORDS)}]
+    assert [g for t, _given, g, _told in walks.walk(USESIS).calls if t == HELPER] == [{(IS, (0, (), 0), RECORDS)}]
     asks = objwalk.Walk()
     asks.asks([(SAYS, (0, (), 0), 8, frozenset({5}), True), (IS, (0, (8,), 0), RECORDS)])
     assert asks.checks == {(0, (8,), 0): {RECORDS}}, "a number it answers is no class asked for"
@@ -552,7 +553,7 @@ def test_a_field_compared_guards_what_lies_beside_it(walks):
         return BESIDE, "", off, way
     got = {(_place(root, p), g[2:]) for (root, p, guards) in walks.walk(TAGGED).uses for g in guards if p}
     assert got == {(k, (0x10, True)) for k in ("8", "8>0", "10", "34")} | {(k, (0x10, False)) for k in ("8", "14")}
-    assert [g for _t, _given, g in walks.walk(TAGGED).calls] == [{(BESIDE, (0, (), 0), 0x20, True)}]
+    assert [g for _t, _given, g, _told in walks.walk(TAGGED).calls] == [{(BESIDE, (0, (), 0), 0x20, True)}]
     assert {k: v for k, v in _uses(walks.walk(ROOM), True).items() if k} == {"0": {tag(0x18, False)}, "4": {tag(0x18)}}
     assert {k: v for k, v in _uses(walks.walk(EITHER), True).items() if k} == {
         "14": {tag(0x10, False)}, "34": {tag(0x10)}, "44": {tag(0x40)}, "48": {tag(0x40, False)}}
@@ -570,7 +571,8 @@ def _read(walks, fn, size=0x100, narrow=lambda c, _guards: c, **kw):
     """{(class, place): {"use width"}}, the functions past their class's end, the pointers asked for their class."""
     r = Reach(walks, narrow, **kw)
     got = r.read(fn, "C", size if callable(size) else lambda _c: size)
-    return {(c, _place(0, p)): {f"{u} {w}" for u, w in uses} for (c, p), uses in got.places.items()}, got.past, set(got.asked)
+    return {(c, _place(0, p)): {f"{u} {w}" for u, w in uses if not u.startswith(objwalk.SET)} for (c, p), uses in got.places.items()}, \
+        got.past, set(got.asked)
 
 
 def test_what_a_callee_does_is_done_to_the_object(walks):

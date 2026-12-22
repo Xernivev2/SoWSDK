@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/enums.hpp"
 
 namespace sow {
 
@@ -74,15 +75,15 @@ public:
     Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x71ac15, GOG 0x71e6f1
     // +0x170 w:f32: Lua AISpawnVolume:Reset
-    float m_fUnk0174;                            // +0x174  a float instruction uses it, Steam 0x71ab0d, GOG 0x71e5e9
-    float m_fUnk0178;                            // +0x178  a float instruction uses it, Steam 0x71aaf4, GOG 0x71e5d0
+    float m_fFrontBackPadding;                   // +0x174  the setting AI.SpawnVolume.FrontBackPadding fills it, Steam 0x71ab0d, GOG 0x71e5e9; a float instruction uses it, Steam 0x71ab0d, GOG 0x71e5e9
+    float m_fLeftRightPadding;                   // +0x178  the setting AI.SpawnVolume.LeftRightPadding fills it, Steam 0x71aaf4, GOG 0x71e5d0; a float instruction uses it, Steam 0x71aaf4, GOG 0x71e5d0
     // +0x17C w:i32: Lua AISpawnVolume:Reset
     uint8 _pad_017C[0x4];
     int32 m_nLayout;                             // +0x180  derived
-    //     Lua AISpawnVolume:SetLayoutColumns (1), AISpawnVolume:SetLayoutRows (0): each stores its own constant in this field, its only effect on self; the name is the words they share.
-    uint32 m_Unk0184;                            // +0x184  only moved: written, Steam 0x71aad0, GOG 0x71e5ac
+    //     Lua AISpawnVolume:SetLayoutColumns (1), AISpawnVolume:SetLayoutRows (0): each stores its own constant in this field, its only effect on self; the name is the words they share. The setting AI.SpawnVolume.Layout fills it, a value of EAISpawnVolumeLayout, Steam 0x71aabe, GOG 0x71e59a.
+    EAISpawnVolumeLeftRight m_eLeftRight;        // +0x184  the setting AI.SpawnVolume.LeftRight fills it, a value of EAISpawnVolumeLeftRight, Steam 0x71aad0, GOG 0x71e5ac; only moved: written, Steam 0x71aad0, GOG 0x71e5ac
     // +0x184 w:i32: Lua AISpawnVolume:SetDirectionLeftRight, AISpawnVolume:SetDirectionRightLeft
-    uint32 m_Unk0188;                            // +0x188  only moved: written, Steam 0x71aae2, GOG 0x71e5be
+    EAISpawnVolumeFrontBack m_eFrontBack;        // +0x188  the setting AI.SpawnVolume.FrontBack fills it, a value of EAISpawnVolumeFrontBack, Steam 0x71aae2, GOG 0x71e5be; only moved: written, Steam 0x71aae2, GOG 0x71e5be
     // +0x188 w:i32: Lua AISpawnVolume:SetDirectionBackFront, AISpawnVolume:SetDirectionFrontBack
     uint8 m_bIsEnabled;                          // +0x18C  derived
     //     Lua AISpawnVolume:IsEnabled, AISpawnVolume:SetEnabled: this field is the method's only effect on self (through the leaf method 0x11674cc). Property Enabled: its class's reader 0x71aa24 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
@@ -105,11 +106,11 @@ static_assert(offsetof(AISpawnVolume, m_Unk015C) == 0x15C, "AISpawnVolume::m_Unk
 static_assert(offsetof(AISpawnVolume, m_Unk0160) == 0x160, "AISpawnVolume::m_Unk0160");
 static_assert(offsetof(AISpawnVolume, m_pUnk0168) == 0x168, "AISpawnVolume::m_pUnk0168");
 static_assert(offsetof(AISpawnVolume, m_fUnk0170) == 0x170, "AISpawnVolume::m_fUnk0170");
-static_assert(offsetof(AISpawnVolume, m_fUnk0174) == 0x174, "AISpawnVolume::m_fUnk0174");
-static_assert(offsetof(AISpawnVolume, m_fUnk0178) == 0x178, "AISpawnVolume::m_fUnk0178");
+static_assert(offsetof(AISpawnVolume, m_fFrontBackPadding) == 0x174, "AISpawnVolume::m_fFrontBackPadding");
+static_assert(offsetof(AISpawnVolume, m_fLeftRightPadding) == 0x178, "AISpawnVolume::m_fLeftRightPadding");
 static_assert(offsetof(AISpawnVolume, m_nLayout) == 0x180, "AISpawnVolume::m_nLayout");
-static_assert(offsetof(AISpawnVolume, m_Unk0184) == 0x184, "AISpawnVolume::m_Unk0184");
-static_assert(offsetof(AISpawnVolume, m_Unk0188) == 0x188, "AISpawnVolume::m_Unk0188");
+static_assert(offsetof(AISpawnVolume, m_eLeftRight) == 0x184, "AISpawnVolume::m_eLeftRight");
+static_assert(offsetof(AISpawnVolume, m_eFrontBack) == 0x188, "AISpawnVolume::m_eFrontBack");
 static_assert(offsetof(AISpawnVolume, m_bIsEnabled) == 0x18C, "AISpawnVolume::m_bIsEnabled");
 static_assert(offsetof(AISpawnVolume::Unk0168View, m_nUnk0000) == 0x0, "AISpawnVolume::Unk0168View::m_nUnk0000");
 static_assert(offsetof(AISpawnVolume::Unk0168View, m_pUnk0008) == 0x8, "AISpawnVolume::Unk0168View::m_pUnk0008");

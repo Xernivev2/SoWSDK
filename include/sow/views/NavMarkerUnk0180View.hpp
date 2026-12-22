@@ -33,8 +33,9 @@ struct NavMarkerUnk0180View : ObjectView {
     void* m_pUnk02E8;                        // +0x2E8  an address is stored in it, Steam 0x7be850, GOG 0x7ba918
     uint8 _pad_02F0[0x20];
     uint32 m_nUnk0310;                       // +0x310  masked, Steam 0x355f48, GOG 0x610ef8
-    // +0x318: 8 bytes moved at once, one field or several: written, Steam 0x17fe73c, GOG 0x1827048
-    uint8 _pad_0314[0x14];
+    uint8 _pad_0314[0x4];
+    const char* m_szIconTexture;             // +0x318  the setting Interface.NavMarkerType.IconTexture fills it, Steam 0x17fe73c, GOG 0x1827048; an address is stored in it, Steam 0x17fe73c, GOG 0x1827048
+    uint8 _pad_0320[0x8];
     uint8 m_Unk0328;                         // +0x328  only moved: written, Steam 0x1cd11b, GOG 0x325c4f
     uint8 m_Unk0329;                         // +0x329  kind not proven: compared with zero, Steam 0x10a070, GOG 0x19e97c
     uint8 _pad_032A[0x3];
@@ -62,6 +63,7 @@ static_assert(offsetof(NavMarkerUnk0180View, m_Unk005A) == 0x5A, "NavMarkerUnk01
 static_assert(offsetof(NavMarkerUnk0180View, m_pQuestRecord) == 0x2C8, "NavMarkerUnk0180View::m_pQuestRecord");
 static_assert(offsetof(NavMarkerUnk0180View, m_pUnk02E8) == 0x2E8, "NavMarkerUnk0180View::m_pUnk02E8");
 static_assert(offsetof(NavMarkerUnk0180View, m_nUnk0310) == 0x310, "NavMarkerUnk0180View::m_nUnk0310");
+static_assert(offsetof(NavMarkerUnk0180View, m_szIconTexture) == 0x318, "NavMarkerUnk0180View::m_szIconTexture");
 static_assert(offsetof(NavMarkerUnk0180View, m_Unk0328) == 0x328, "NavMarkerUnk0180View::m_Unk0328");
 static_assert(offsetof(NavMarkerUnk0180View, m_Unk0329) == 0x329, "NavMarkerUnk0180View::m_Unk0329");
 static_assert(offsetof(NavMarkerUnk0180View, m_Unk032D) == 0x32D, "NavMarkerUnk0180View::m_Unk032D");

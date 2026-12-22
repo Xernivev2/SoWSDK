@@ -9,6 +9,7 @@
 #include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
 #include "sow/views/CCharacterUnk0588View.hpp"
+#include "sow/enums.hpp"
 
 namespace sow {
 
@@ -375,7 +376,7 @@ public:
         uint32 m_Unk00C4;                        // +0xC4  only moved: read, Steam 0x3020b1, GOG 0x203201
         uint8 _pad_00C8[0x10];
         void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-        void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pDefaultMapTarget;               // +0xE0  the setting Interface.NavMarkerType.DefaultMapTarget fills it, a record of type Interface.MapDisplay.Targets, Steam 0x3576dc, GOG 0x612e00; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x109cc6, GOG 0x19ebc6
         float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
         float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
@@ -449,7 +450,7 @@ public:
     // +0x308  8 bytes moved at once, one field or several: written, Steam 0x10fd3d, GOG 0x42f705
     // +0x310  8 bytes moved at once, one field or several: written, Steam 0x1e6c62, GOG 0x42fc16
     uint8 _pad_0308[0x10];
-    struct Unk0318View : ObjectView {
+    struct RangedWeaponDataView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 m_nUnk0001;                        // +0x1  masked, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_0002[0x6];
@@ -457,8 +458,8 @@ public:
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1cb3d7, GOG 0x2aeeb0
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x5da113, GOG 0x5cbe8f
     };
-    Unk0318View* m_pUnk0318;                     // +0x318  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
-    uint32 m_nUnk0320;                           // +0x320  used as an integer, Steam 0x1183ea, GOG 0x36fcda
+    RangedWeaponDataView* m_pRangedWeaponData;   // +0x318  the setting Inventory.Item.RangedWeaponData fills it, a record of type Inventory.RangedWeaponData, Steam 0x1e6c78, GOG 0x42fc2c; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    EInventoryProjectileTimer m_eProjectileTimer; // +0x320  the setting Inventory.RangedWeaponData.ProjectileTimer fills it, a value of EInventoryProjectileTimer, Steam 0x1e6d86, GOG 0x42fd3a; used as an integer, Steam 0x1183ea, GOG 0x36fcda
     uint8 _pad_0324[0xC];
     float m_fUnk0330;                            // +0x330  a float instruction uses it, Steam 0x1178f3, GOG 0x10cc47
     float m_fUnk0334;                            // +0x334  a float instruction uses it, Steam 0x1178ee, GOG 0x10cc42
@@ -470,9 +471,9 @@ public:
     float m_fUnk034C;                            // +0x34C  a float instruction uses it, Steam 0x145515, GOG 0x1612e5
     float m_fUnk0350;                            // +0x350  a float instruction uses it, Steam 0x145510, GOG 0x1612e0
     float m_fUnk0354;                            // +0x354  a float instruction uses it, Steam 0x1454fb, GOG 0x1612cb
-    float m_fUnk0358;                            // +0x358  a float instruction uses it, Steam 0x10ef36, GOG 0x42e32e
-    float m_fUnk035C;                            // +0x35C  a float instruction uses it, Steam 0x10ef3a, GOG 0x42e332
-    float m_fUnk0360;                            // +0x360  a float instruction uses it, Steam 0x10ef3f, GOG 0x42e337
+    float m_fUnk0358;                            // +0x358  a float instruction uses it, Steam 0x10ef36, GOG 0x42e32e; the setting Inventory.RangedWeaponData.AttackableSphereRadius fills it, Steam 0x10ef36, GOG 0x42e32e
+    float m_fUnk035C;                            // +0x35C  a float instruction uses it, Steam 0x10ef3a, GOG 0x42e332; the setting Inventory.RangedWeaponData.AttackableSphereRadius fills it, Steam 0x10ef3a, GOG 0x42e332
+    float m_fUnk0360;                            // +0x360  a float instruction uses it, Steam 0x10ef3f, GOG 0x42e337; the setting Inventory.RangedWeaponData.AttackableSphereRadius fills it, Steam 0x10ef3f, GOG 0x42e337
     uint32 m_Unk0364;                            // +0x364  only moved: written, Steam 0x1e6c5c, GOG 0x42fc10
     uint8 _pad_0368[0x28];
     struct Unk0390View : ObjectView {
@@ -487,26 +488,26 @@ public:
     float m_fUnk03A0;                            // +0x3A0  a float instruction uses it, Steam 0x1e6cc9, GOG 0x42fc7d
     float m_fUnk03A4;                            // +0x3A4  a float instruction uses it, Steam 0x1e6d5f, GOG 0x42fd13
     uint8 _pad_03A8[0x4];
-    float m_fUnk03AC;                            // +0x3AC  a float instruction uses it, Steam 0x1e6ea7, GOG 0x42fe5b
+    float m_fMaxTurnSpeed;                       // +0x3AC  the setting Inventory.RangedWeaponData.MaxTurnSpeed fills it, Steam 0x1e6ea7, GOG 0x42fe5b; a float instruction uses it, Steam 0x1e6ea7, GOG 0x42fe5b
     float m_fUnk03B0;                            // +0x3B0  a float instruction uses it, Steam 0x118296, GOG 0x36fb86
     float m_fUnk03B4;                            // +0x3B4  a float instruction uses it, Steam 0x11829e, GOG 0x36fb8e
-    float m_fUnk03B8;                            // +0x3B8  a float instruction uses it, Steam 0x1e6ce4, GOG 0x42fc98
-    float m_fUnk03BC;                            // +0x3BC  a float instruction uses it, Steam 0x1e6daf, GOG 0x42fd63
+    float m_fGravityWeight;                      // +0x3B8  the setting Inventory.RangedWeaponData.GravityWeight fills it, Steam 0x1e6ce4, GOG 0x42fc98; a float instruction uses it, Steam 0x1e6ce4, GOG 0x42fc98
+    float m_fShapeRadius;                        // +0x3BC  the setting Inventory.RangedWeaponData.ShapeRadius fills it, Steam 0x1e6daf, GOG 0x42fd63; a float instruction uses it, Steam 0x1e6daf, GOG 0x42fd63
     float m_fUnk03C0;                            // +0x3C0  a float instruction uses it, Steam 0x1e6de3, GOG 0x42fd97
     uint8 _pad_03C4[0x4];
     uint8 m_Unk03C8;                             // +0x3C8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk03C9;                             // +0x3C9  only moved: written, Steam 0x10fd49, GOG 0x42f711
     uint8 m_Unk03CA;                             // +0x3CA  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-    uint8 m_Unk03CB;                             // +0x3CB  only moved: written, Steam 0x10fdba, GOG 0x42f782
+    uint8 m_bImmediateImpact;                    // +0x3CB  the setting Inventory.RangedWeaponData.ImmediateImpact fills it, Steam 0x10fdba, GOG 0x42f782; only moved: written, Steam 0x10fdba, GOG 0x42f782
     uint8 m_Unk03CC;                             // +0x3CC  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-    uint8 m_Unk03CD;                             // +0x3CD  kind not proven: compared with zero, Steam 0x11786a, GOG 0x36f15a
+    uint8 m_bEnableGravity;                      // +0x3CD  the setting Inventory.RangedWeaponData.EnableGravity fills it, Steam 0x1e6cf4, GOG 0x42fca8; kind not proven: compared with zero, Steam 0x11786a, GOG 0x36f15a
     uint8 m_Unk03CE;                             // +0x3CE  kind not proven: compared, Steam 0x118282, GOG 0x36fb72
     uint8 m_Unk03CF;                             // +0x3CF  only moved: written, Steam 0x10fd36, GOG 0x42f6fe
-    uint8 m_Unk03D0;                             // +0x3D0  only moved: written, Steam 0x10fe30, GOG 0x42f7f8
+    uint8 m_bOnlyHitOriginalTarget;              // +0x3D0  the setting Inventory.RangedWeaponData.OnlyHitOriginalTarget fills it, Steam 0x10fe30, GOG 0x42f7f8; only moved: written, Steam 0x10fe30, GOG 0x42f7f8
     uint8 m_Unk03D1;                             // +0x3D1  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-    uint8 m_Unk03D2;                             // +0x3D2  only moved: written, Steam 0x1e6d18, GOG 0x42fccc
+    uint8 m_bNeverHitExceptMainWorld;            // +0x3D2  the setting Inventory.RangedWeaponData.NeverHitExceptMainWorld fills it, Steam 0x1e6d18, GOG 0x42fccc; only moved: written, Steam 0x1e6d18, GOG 0x42fccc
     uint8 _pad_03D3[0x1];
-    uint8 m_Unk03D4;                             // +0x3D4  kind not proven: compared with zero, Steam 0x1178b5, GOG 0x36f1a5
+    uint8 m_bEnableGravityCulling;               // +0x3D4  the setting Inventory.RangedWeaponData.EnableGravityCulling fills it, Steam 0x1e6d02, GOG 0x42fcb6; kind not proven: compared with zero, Steam 0x1178b5, GOG 0x36f1a5
     uint8 _pad_03D5[0x3];
 };
 static_assert(sizeof(CombatProjectile) == 0x3D8, "CombatProjectile size");
@@ -562,8 +563,8 @@ static_assert(offsetof(CombatProjectile, m_pUnk02E0) == 0x2E0, "CombatProjectile
 static_assert(offsetof(CombatProjectile, m_pUnk02F0) == 0x2F0, "CombatProjectile::m_pUnk02F0");
 static_assert(offsetof(CombatProjectile, m_pUnk02F8) == 0x2F8, "CombatProjectile::m_pUnk02F8");
 static_assert(offsetof(CombatProjectile, m_pUnk0300) == 0x300, "CombatProjectile::m_pUnk0300");
-static_assert(offsetof(CombatProjectile, m_pUnk0318) == 0x318, "CombatProjectile::m_pUnk0318");
-static_assert(offsetof(CombatProjectile, m_nUnk0320) == 0x320, "CombatProjectile::m_nUnk0320");
+static_assert(offsetof(CombatProjectile, m_pRangedWeaponData) == 0x318, "CombatProjectile::m_pRangedWeaponData");
+static_assert(offsetof(CombatProjectile, m_eProjectileTimer) == 0x320, "CombatProjectile::m_eProjectileTimer");
 static_assert(offsetof(CombatProjectile, m_fUnk0330) == 0x330, "CombatProjectile::m_fUnk0330");
 static_assert(offsetof(CombatProjectile, m_fUnk0334) == 0x334, "CombatProjectile::m_fUnk0334");
 static_assert(offsetof(CombatProjectile, m_fUnk0338) == 0x338, "CombatProjectile::m_fUnk0338");
@@ -583,24 +584,24 @@ static_assert(offsetof(CombatProjectile, m_nUnk0398) == 0x398, "CombatProjectile
 static_assert(offsetof(CombatProjectile, m_nUnk039C) == 0x39C, "CombatProjectile::m_nUnk039C");
 static_assert(offsetof(CombatProjectile, m_fUnk03A0) == 0x3A0, "CombatProjectile::m_fUnk03A0");
 static_assert(offsetof(CombatProjectile, m_fUnk03A4) == 0x3A4, "CombatProjectile::m_fUnk03A4");
-static_assert(offsetof(CombatProjectile, m_fUnk03AC) == 0x3AC, "CombatProjectile::m_fUnk03AC");
+static_assert(offsetof(CombatProjectile, m_fMaxTurnSpeed) == 0x3AC, "CombatProjectile::m_fMaxTurnSpeed");
 static_assert(offsetof(CombatProjectile, m_fUnk03B0) == 0x3B0, "CombatProjectile::m_fUnk03B0");
 static_assert(offsetof(CombatProjectile, m_fUnk03B4) == 0x3B4, "CombatProjectile::m_fUnk03B4");
-static_assert(offsetof(CombatProjectile, m_fUnk03B8) == 0x3B8, "CombatProjectile::m_fUnk03B8");
-static_assert(offsetof(CombatProjectile, m_fUnk03BC) == 0x3BC, "CombatProjectile::m_fUnk03BC");
+static_assert(offsetof(CombatProjectile, m_fGravityWeight) == 0x3B8, "CombatProjectile::m_fGravityWeight");
+static_assert(offsetof(CombatProjectile, m_fShapeRadius) == 0x3BC, "CombatProjectile::m_fShapeRadius");
 static_assert(offsetof(CombatProjectile, m_fUnk03C0) == 0x3C0, "CombatProjectile::m_fUnk03C0");
 static_assert(offsetof(CombatProjectile, m_Unk03C8) == 0x3C8, "CombatProjectile::m_Unk03C8");
 static_assert(offsetof(CombatProjectile, m_Unk03C9) == 0x3C9, "CombatProjectile::m_Unk03C9");
 static_assert(offsetof(CombatProjectile, m_Unk03CA) == 0x3CA, "CombatProjectile::m_Unk03CA");
-static_assert(offsetof(CombatProjectile, m_Unk03CB) == 0x3CB, "CombatProjectile::m_Unk03CB");
+static_assert(offsetof(CombatProjectile, m_bImmediateImpact) == 0x3CB, "CombatProjectile::m_bImmediateImpact");
 static_assert(offsetof(CombatProjectile, m_Unk03CC) == 0x3CC, "CombatProjectile::m_Unk03CC");
-static_assert(offsetof(CombatProjectile, m_Unk03CD) == 0x3CD, "CombatProjectile::m_Unk03CD");
+static_assert(offsetof(CombatProjectile, m_bEnableGravity) == 0x3CD, "CombatProjectile::m_bEnableGravity");
 static_assert(offsetof(CombatProjectile, m_Unk03CE) == 0x3CE, "CombatProjectile::m_Unk03CE");
 static_assert(offsetof(CombatProjectile, m_Unk03CF) == 0x3CF, "CombatProjectile::m_Unk03CF");
-static_assert(offsetof(CombatProjectile, m_Unk03D0) == 0x3D0, "CombatProjectile::m_Unk03D0");
+static_assert(offsetof(CombatProjectile, m_bOnlyHitOriginalTarget) == 0x3D0, "CombatProjectile::m_bOnlyHitOriginalTarget");
 static_assert(offsetof(CombatProjectile, m_Unk03D1) == 0x3D1, "CombatProjectile::m_Unk03D1");
-static_assert(offsetof(CombatProjectile, m_Unk03D2) == 0x3D2, "CombatProjectile::m_Unk03D2");
-static_assert(offsetof(CombatProjectile, m_Unk03D4) == 0x3D4, "CombatProjectile::m_Unk03D4");
+static_assert(offsetof(CombatProjectile, m_bNeverHitExceptMainWorld) == 0x3D2, "CombatProjectile::m_bNeverHitExceptMainWorld");
+static_assert(offsetof(CombatProjectile, m_bEnableGravityCulling) == 0x3D4, "CombatProjectile::m_bEnableGravityCulling");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0000) == 0x0, "CombatProjectile::Unk01B0View::m_pUnk0000");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0008) == 0x8, "CombatProjectile::Unk01B0View::m_pUnk0008");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0010) == 0x10, "CombatProjectile::Unk01B0View::m_pUnk0010");
@@ -793,7 +794,7 @@ static_assert(offsetof(CombatProjectile::Unk02F0View, m_Unk00BC) == 0xBC, "Comba
 static_assert(offsetof(CombatProjectile::Unk02F0View, m_Unk00C0) == 0xC0, "CombatProjectile::Unk02F0View::m_Unk00C0");
 static_assert(offsetof(CombatProjectile::Unk02F0View, m_Unk00C4) == 0xC4, "CombatProjectile::Unk02F0View::m_Unk00C4");
 static_assert(offsetof(CombatProjectile::Unk02F0View, m_pUnk00D8) == 0xD8, "CombatProjectile::Unk02F0View::m_pUnk00D8");
-static_assert(offsetof(CombatProjectile::Unk02F0View, m_pUnk00E0) == 0xE0, "CombatProjectile::Unk02F0View::m_pUnk00E0");
+static_assert(offsetof(CombatProjectile::Unk02F0View, m_pDefaultMapTarget) == 0xE0, "CombatProjectile::Unk02F0View::m_pDefaultMapTarget");
 static_assert(offsetof(CombatProjectile::Unk02F0View, m_Unk00E8) == 0xE8, "CombatProjectile::Unk02F0View::m_Unk00E8");
 static_assert(offsetof(CombatProjectile::Unk02F0View, m_fUnk00F0) == 0xF0, "CombatProjectile::Unk02F0View::m_fUnk00F0");
 static_assert(offsetof(CombatProjectile::Unk02F0View, m_fUnk00F4) == 0xF4, "CombatProjectile::Unk02F0View::m_fUnk00F4");
@@ -846,11 +847,11 @@ static_assert(offsetof(CombatProjectile::Unk0300View, m_pUnk0008) == 0x8, "Comba
 static_assert(offsetof(CombatProjectile::Unk0300View, m_pUnk0010) == 0x10, "CombatProjectile::Unk0300View::m_pUnk0010");
 static_assert(offsetof(CombatProjectile::Unk0300View, m_pUnk0018) == 0x18, "CombatProjectile::Unk0300View::m_pUnk0018");
 static_assert(offsetof(CombatProjectile::Unk0300View, m_Unk0020) == 0x20, "CombatProjectile::Unk0300View::m_Unk0020");
-static_assert(offsetof(CombatProjectile::Unk0318View, m_nUnk0000) == 0x0, "CombatProjectile::Unk0318View::m_nUnk0000");
-static_assert(offsetof(CombatProjectile::Unk0318View, m_nUnk0001) == 0x1, "CombatProjectile::Unk0318View::m_nUnk0001");
-static_assert(offsetof(CombatProjectile::Unk0318View, m_pUnk0008) == 0x8, "CombatProjectile::Unk0318View::m_pUnk0008");
-static_assert(offsetof(CombatProjectile::Unk0318View, m_pUnk0010) == 0x10, "CombatProjectile::Unk0318View::m_pUnk0010");
-static_assert(offsetof(CombatProjectile::Unk0318View, m_pUnk0018) == 0x18, "CombatProjectile::Unk0318View::m_pUnk0018");
+static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_nUnk0000) == 0x0, "CombatProjectile::RangedWeaponDataView::m_nUnk0000");
+static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_nUnk0001) == 0x1, "CombatProjectile::RangedWeaponDataView::m_nUnk0001");
+static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_pUnk0008) == 0x8, "CombatProjectile::RangedWeaponDataView::m_pUnk0008");
+static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_pUnk0010) == 0x10, "CombatProjectile::RangedWeaponDataView::m_pUnk0010");
+static_assert(offsetof(CombatProjectile::RangedWeaponDataView, m_pUnk0018) == 0x18, "CombatProjectile::RangedWeaponDataView::m_pUnk0018");
 static_assert(offsetof(CombatProjectile::Unk0390View, m_pUnk0000) == 0x0, "CombatProjectile::Unk0390View::m_pUnk0000");
 static_assert(offsetof(CombatProjectile::Unk0390View, m_nUnk0008) == 0x8, "CombatProjectile::Unk0390View::m_nUnk0008");
 static_assert(offsetof(CombatProjectile::Unk0390View, m_nUnk0018) == 0x18, "CombatProjectile::Unk0390View::m_nUnk0018");

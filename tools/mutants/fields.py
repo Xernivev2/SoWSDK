@@ -31,7 +31,7 @@ m("a place set in parts is one field", "    if not real and any(u in (\"constant
   "    if False:\n        return None ", _P)
 m("a place cleared in parts is several fields", 'any(u in ("constant", "ones") and w <', "any(u in SET and w <", _P)
 m("two flags set at once are one field", 'any(u in ("constant", "ones") and w <', 'any(u == "constant" and w <', _P)
-m("an unaligned access is a field's", '(plain(u) if u == "array" or off % w == 0 else "block", w)', "(plain(u), w)", "unaligned")
+m("an unaligned access is a field's", '(shown(u, w) if u == "array" or off % w == 0 else "block", w)', "(shown(u, w), w)", "unaligned")
 
 # the type
 _Y = "test_the_type_the_uses_prove"
@@ -85,7 +85,7 @@ m("a field only one build has inside another is agreement", "or off not in both.
 m("more of the kind on one build is alike", '                elif (x["kind"], x["signed"]) != (y["kind"], y["signed"]):', "                elif False:", _A)
 m("a use of another width is the proof", 'for u, w, _f, at in uses if w == row.get("width", row.get("moved"))}', "for u, w, _f, at in uses}", "no_one_named")
 _N = "no_one_named"
-m("a field another rule names is declared again", 'if not taken(cls, off, off + r["width"]):', "if True:", _N)
+m("a field another rule names is declared again", 'if taken(cls, off, off + r["width"]):', "if False:", _N)
 m("an integer of no proven sign is signed", 'return ("int" if row["signed"] else "uint")', 'return ("uint" if row["signed"] is False else "int")', _N)
 m("a kind not proven is not said so", 'else "kind not proven: ") + said(row)', 'else "") + said(row)', _N)
 m("a field only moved is not said so", '"only moved: " if all(', '"kind not proven: " if all(', _N)

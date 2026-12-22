@@ -12,7 +12,7 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/CClientCinematicEffectSeqUnk0210View.hpp"
+#include "sow/views/ResurrectionTowerPlayerFXSequenceView.hpp"
 #include "sow/views/ResurrectionTowerUnk0158View.hpp"
 
 namespace sow {
@@ -117,7 +117,7 @@ public:
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x757a09, GOG 0x7cb811
         uint8 _pad_0050[0x8];
         void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x274b8b, GOG 0x2aef27
-        void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+        void* m_pTowerMaterialControllerSetup;   // +0x60  the setting Region.ResurrectionTowerSetup.TowerMaterialControllerSetup fills it, a record of type Combat.MaterialOverrideSetup, Steam 0x739bf2, GOG 0x5bfc32; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
         void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x6f3912, GOG 0x6f94f2
         uint32 m_nUnk0078;                       // +0x78  used as an unsigned number, Steam 0x6f3905, GOG 0x6f94e5
@@ -185,7 +185,7 @@ public:
     void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
     void* m_pUnk0240;                            // +0x240  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk0248;                            // +0x248  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    CClientCinematicEffectSeqUnk0210View* m_pUnk0250; // +0x250  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    ResurrectionTowerPlayerFXSequenceView* m_pUnk0250; // +0x250  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     uint64 m_Unk0258;                            // +0x258  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0260;                            // +0x260  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0268;                            // +0x268  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -227,7 +227,7 @@ public:
     void* m_pUnk0340;                            // +0x340  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
     void* m_pUnk0348;                            // +0x348  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk0350;                            // +0x350  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    CClientCinematicEffectSeqUnk0210View* m_pUnk0358; // +0x358  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    ResurrectionTowerPlayerFXSequenceView* m_pUnk0358; // +0x358  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0360;                            // +0x360  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0368;                            // +0x368  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0370;                            // +0x370  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -269,7 +269,7 @@ public:
     void* m_pUnk0448;                            // +0x448  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
     void* m_pUnk0450;                            // +0x450  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
     uint64 m_Unk0458;                            // +0x458  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
-    CClientCinematicEffectSeqUnk0210View* m_pUnk0460; // +0x460  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    ResurrectionTowerPlayerFXSequenceView* m_pPlayerFXSequence; // +0x460  the setting Region.ResurrectionTowerSetup.PlayerFXSequence fills it, a record of type Client.ClientFXSequence, Steam 0x15ac3d, GOG 0x5f726d; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0468;                            // +0x468  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0470;                            // +0x470  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
     uint64 m_Unk0478;                            // +0x478  kind not proven: compared with zero, Steam 0x15aa4a, GOG 0x5f707a
@@ -435,7 +435,7 @@ static_assert(offsetof(ResurrectionTower, m_pUnk0440) == 0x440, "ResurrectionTow
 static_assert(offsetof(ResurrectionTower, m_pUnk0448) == 0x448, "ResurrectionTower::m_pUnk0448");
 static_assert(offsetof(ResurrectionTower, m_pUnk0450) == 0x450, "ResurrectionTower::m_pUnk0450");
 static_assert(offsetof(ResurrectionTower, m_Unk0458) == 0x458, "ResurrectionTower::m_Unk0458");
-static_assert(offsetof(ResurrectionTower, m_pUnk0460) == 0x460, "ResurrectionTower::m_pUnk0460");
+static_assert(offsetof(ResurrectionTower, m_pPlayerFXSequence) == 0x460, "ResurrectionTower::m_pPlayerFXSequence");
 static_assert(offsetof(ResurrectionTower, m_Unk0468) == 0x468, "ResurrectionTower::m_Unk0468");
 static_assert(offsetof(ResurrectionTower, m_Unk0470) == 0x470, "ResurrectionTower::m_Unk0470");
 static_assert(offsetof(ResurrectionTower, m_Unk0478) == 0x478, "ResurrectionTower::m_Unk0478");
@@ -478,7 +478,7 @@ static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0038) == 0x38, "Res
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0040) == 0x40, "ResurrectionTower::Unk0178View::m_pUnk0040");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0048) == 0x48, "ResurrectionTower::Unk0178View::m_pUnk0048");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0058) == 0x58, "ResurrectionTower::Unk0178View::m_pUnk0058");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0060) == 0x60, "ResurrectionTower::Unk0178View::m_pUnk0060");
+static_assert(offsetof(ResurrectionTower::Unk0178View, m_pTowerMaterialControllerSetup) == 0x60, "ResurrectionTower::Unk0178View::m_pTowerMaterialControllerSetup");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0068) == 0x68, "ResurrectionTower::Unk0178View::m_pUnk0068");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0070) == 0x70, "ResurrectionTower::Unk0178View::m_pUnk0070");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_nUnk0078) == 0x78, "ResurrectionTower::Unk0178View::m_nUnk0078");

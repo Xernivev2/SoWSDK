@@ -81,14 +81,14 @@ public:
     uint32 m_nUnk0150;                           // +0x150  used as an integer, Steam 0x1d73456, GOG 0x1d8cfd6
     // +0x150 r:i32/w:i32: Lua WorldFocusPuzzle:GetEnabled, WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     uint8 _pad_0154[0x4];
-    struct Unk0158View : ObjectView {
+    struct RumbleView : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
         uint8 _pad_0001[0x7];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47e6f76, GOG 0x178c98
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2ff, GOG 0x16f9677
     };
-    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    RumbleView* m_pRumble;                       // +0x158  the setting WorldPuzzle.Focus.Rumble fills it, a record of type WorldPuzzle.Rumble, Steam 0x1d86840, GOG 0x1d9fbe4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_0160[0x8];
     struct Unk0168View : ObjectView {
         uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
@@ -166,7 +166,7 @@ static_assert(offsetof(WorldFocusPuzzle, m_pUnk0138) == 0x138, "WorldFocusPuzzle
 static_assert(offsetof(WorldFocusPuzzle, m_pUnk0140) == 0x140, "WorldFocusPuzzle::m_pUnk0140");
 static_assert(offsetof(WorldFocusPuzzle, m_Unk0148) == 0x148, "WorldFocusPuzzle::m_Unk0148");
 static_assert(offsetof(WorldFocusPuzzle, m_nUnk0150) == 0x150, "WorldFocusPuzzle::m_nUnk0150");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk0158) == 0x158, "WorldFocusPuzzle::m_pUnk0158");
+static_assert(offsetof(WorldFocusPuzzle, m_pRumble) == 0x158, "WorldFocusPuzzle::m_pRumble");
 static_assert(offsetof(WorldFocusPuzzle, m_pUnk0168) == 0x168, "WorldFocusPuzzle::m_pUnk0168");
 static_assert(offsetof(WorldFocusPuzzle, m_pTable0170) == 0x170, "WorldFocusPuzzle::m_pTable0170");
 static_assert(offsetof(WorldFocusPuzzle, m_pUnk0178) == 0x178, "WorldFocusPuzzle::m_pUnk0178");
@@ -211,10 +211,10 @@ static_assert(offsetof(WorldFocusPuzzle, m_Unk0399) == 0x399, "WorldFocusPuzzle:
 static_assert(offsetof(WorldFocusPuzzle, m_fUnk039C) == 0x39C, "WorldFocusPuzzle::m_fUnk039C");
 static_assert(offsetof(WorldFocusPuzzle, m_fUnk03A0) == 0x3A0, "WorldFocusPuzzle::m_fUnk03A0");
 static_assert(offsetof(WorldFocusPuzzle::Unk0130View, m_pUnk0008) == 0x8, "WorldFocusPuzzle::Unk0130View::m_pUnk0008");
-static_assert(offsetof(WorldFocusPuzzle::Unk0158View, m_nUnk0000) == 0x0, "WorldFocusPuzzle::Unk0158View::m_nUnk0000");
-static_assert(offsetof(WorldFocusPuzzle::Unk0158View, m_pUnk0008) == 0x8, "WorldFocusPuzzle::Unk0158View::m_pUnk0008");
-static_assert(offsetof(WorldFocusPuzzle::Unk0158View, m_pUnk0010) == 0x10, "WorldFocusPuzzle::Unk0158View::m_pUnk0010");
-static_assert(offsetof(WorldFocusPuzzle::Unk0158View, m_pUnk0018) == 0x18, "WorldFocusPuzzle::Unk0158View::m_pUnk0018");
+static_assert(offsetof(WorldFocusPuzzle::RumbleView, m_nUnk0000) == 0x0, "WorldFocusPuzzle::RumbleView::m_nUnk0000");
+static_assert(offsetof(WorldFocusPuzzle::RumbleView, m_pUnk0008) == 0x8, "WorldFocusPuzzle::RumbleView::m_pUnk0008");
+static_assert(offsetof(WorldFocusPuzzle::RumbleView, m_pUnk0010) == 0x10, "WorldFocusPuzzle::RumbleView::m_pUnk0010");
+static_assert(offsetof(WorldFocusPuzzle::RumbleView, m_pUnk0018) == 0x18, "WorldFocusPuzzle::RumbleView::m_pUnk0018");
 static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_nUnk0000) == 0x0, "WorldFocusPuzzle::Unk0168View::m_nUnk0000");
 static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_pUnk0008) == 0x8, "WorldFocusPuzzle::Unk0168View::m_pUnk0008");
 static_assert(offsetof(WorldFocusPuzzle::Unk0168View, m_pUnk0010) == 0x10, "WorldFocusPuzzle::Unk0168View::m_pUnk0010");

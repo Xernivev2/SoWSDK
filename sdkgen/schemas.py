@@ -276,7 +276,7 @@ def read(pe, started: Started, function: int) -> Dict:
 
 
 # -- the file, the builds against each other --------------------------------------------------
-OWN = ("at", "settings_at", "function")               # a record type's addresses: each build has its own
+OWN = ("at", "settings_at", "function", "getters", "element_getters")      # the addresses: each build has its own
 
 
 def dump(doc: Dict, head: Dict) -> str:
@@ -291,16 +291,22 @@ def dump(doc: Dict, head: Dict) -> str:
     return "\n".join(out + ["}", ""])
 
 
+GETTERS = ("getters", "element_getters")
+
+
 def compare(a: Dict, b: Dict) -> Dict:
     """Do two builds declare the same database? Everything but the addresses."""
     def types_of(d: Dict) -> Dict[str, Dict]:
-        return {f"{t['path']}/{t['name']}": {k: v for k, v in t.items() if k not in OWN} for t in d["types"]}
+        return {f"{t['path']}/{t['name']}": {**{k: v for k, v in t.items() if k not in OWN},
+                                             "settings": [{k: v for k, v in s.items() if k not in OWN} for s in t["settings"]]}
+                for t in d["types"]}
 
     def enums_of(d: Dict) -> Dict[str, List]:
         return {e["name"]: e["values"] for e in d["enums"]}
     ta, tb, ea, eb = types_of(a), types_of(b), enums_of(a), enums_of(b)
     return {"types": len(set(ta) & set(tb)), "settings": sum(len(t["settings"]) for n, t in ta.items() if n in tb),
             "enums": len(set(ea) & set(eb)), "values": sum(len(v) for n, v in ea.items() if n in eb),
+            "getters": [sum(len(s.get(k, ())) for t in d["types"] for s in t["settings"] for k in GETTERS) for d in (a, b)],
             "differ": sorted(n for n in set(ta) | set(tb) if ta.get(n) != tb.get(n))
             + sorted(n for n in set(ea) | set(eb) if ea.get(n) != eb.get(n))}
 
@@ -308,7 +314,8 @@ def compare(a: Dict, b: Dict) -> Dict:
 def compare_lines(r: Dict) -> List[str]:
     return [f"| Record types and enums of the database that the exes declare otherwise (roadmap 3.15) | "
             f"{len(r['differ'])} of {r['types'] + r['enums']} ({r['settings']} settings, {r['values']} values) "
-            f"{', '.join(r['differ'][:8])} |"]
+            f"{', '.join(r['differ'][:8])} |",
+            f"| Functions that return one setting (each build's own) | {' and '.join(map(str, r['getters']))} |"]
 
 
 def report_lines(doc: Dict) -> List[str]:
@@ -324,4 +331,7 @@ def report_lines(doc: Dict) -> List[str]:
             f"| Rows of the types: each built, its hash its name's | {len(every)} |",
             f"| ... that are settings, not the bounds of a group | {len(held)}: "
             f"{', '.join(f'{k} {n}' for k, n in kinds.items() if n)} |",
+            f"| Functions that return one setting (run on a record made up) | {sum(len(s.get('getters', ())) for s in held)}, and "
+            f"{sum(len(s.get('element_getters', ())) for s in held)} that return one of its values |",
+            f"| ... settings with one | {sum(1 for s in held if any(s.get(k) for k in GETTERS))} |",
             f"| Enums | {len(listed)}, {sum(len(e['values']) for e in listed)} values |"]

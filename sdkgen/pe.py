@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from typing import List, Optional
 
 IMAGE_SCN_MEM_EXECUTE = 0x20000000
+IMAGE_SCN_MEM_WRITE = 0x80000000
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,10 @@ class Section:
     @property
     def executable(self) -> bool:
         return bool(self.flags & IMAGE_SCN_MEM_EXECUTE)
+
+    @property
+    def writable(self) -> bool:
+        return bool(self.flags & IMAGE_SCN_MEM_WRITE)
 
     @property
     def end(self) -> int:

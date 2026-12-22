@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/core.hpp"
+#include "sow/enums.hpp"
 
 namespace sow {
 
@@ -26,7 +27,7 @@ struct CCharacterCombatView : ObjectView {
     void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0xfa635, GOG 0x10ee40
     void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0xf3e10, GOG 0x198c70
     void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0xf504b, GOG 0x10d756
-    void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    void* m_pCharacterType;                  // +0x60  the setting Combat.Tree.CharacterType fills it, a record of type Combat.CharacterType, Steam 0x4eedd7, GOG 0x51a713; memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
     void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     // +0x70: 8 bytes moved at once, one field or several: written, Steam 0x4eee67, GOG 0x51a7a3
     uint8 _pad_0070[0x8];
@@ -81,7 +82,7 @@ struct CCharacterCombatView : ObjectView {
     uint16 m_Unk016C;                        // +0x16C  kind not proven: compared, Steam 0x19b6455, GOG 0x19da3a5
     uint16 m_Unk016E;                        // +0x16E  kind not proven: compared, Steam 0x19b6465, GOG 0x19da3b5
     uint32 m_Unk0170;                        // +0x170  only moved: written, Steam 0x3022ba, GOG 0x20340a
-    uint8 m_Unk0174;                         // +0x174  kind not proven: compared, Steam 0x10c7c84, GOG 0x10e10a2
+    uint8 m_bIsBlock;                        // +0x174  the setting CombatAttackData.IsBlock fills it, Steam 0x2ea553, GOG 0x227bfb; kind not proven: compared, Steam 0x10c7c84, GOG 0x10e10a2
     uint8 m_Unk0175;                         // +0x175  only moved: written, Steam 0x2eacfa, GOG 0x2282ae
     uint8 m_Unk0176;                         // +0x176  kind not proven: set to 1, Steam 0x112ebe1, GOG 0x1165b11
     uint8 m_Unk0177;                         // +0x177  only moved: set to 0, Steam 0x2eac95, GOG 0x228249
@@ -212,7 +213,7 @@ struct CCharacterCombatView : ObjectView {
     float m_fHealthPct;                      // +0x430  derived
     //     Lua CCharacter:GetHealthPct: the value its method 0x7aa928 returns is this field.
     uint8 _pad_0434[0x4];
-    uint64 m_Unk0438;                        // +0x438  kind not proven: compared, Steam 0x450d12, GOG 0x5155da
+    void* m_pPlayerStateListener;            // +0x438  the setting Combat.Buff.PlayerStateListener fills it, a record of type Combat.BuffPlayerStateListener, Steam 0x36acd8, GOG 0x510f79; an address is stored in it, Steam 0x36acd8, GOG 0x510f79
     uint8 _pad_0440[0x4];
     uint8 m_Unk0444;                         // +0x444  kind not proven: compared, Steam 0x4413a2, GOG 0x18a496
     uint8 m_Unk0445;                         // +0x445  kind not proven: compared, Steam 0x4413ab, GOG 0x18a49f
@@ -226,18 +227,18 @@ struct CCharacterCombatView : ObjectView {
     uint32 m_Unk0470;                        // +0x470  kind not proven: compared, Steam 0x2e2a35, GOG 0x227d74
     uint32 m_nUnk0474;                       // +0x474  used as an unsigned number, Steam 0x4ce8bc, GOG 0x1aa9d0
     uint32 m_Unk0478;                        // +0x478  kind not proven: compared, Steam 0x4f120e, GOG 0x519f52
-    uint32 m_Unk047C;                        // +0x47C  kind not proven: compared, Steam 0x45064e, GOG 0x514f16
-    uint32 m_Unk0480;                        // +0x480  only moved: written, Steam 0x4eecf2, GOG 0x51a62e
+    EInventorySlot m_eSlot;                  // +0x47C  the setting Combat.InventorySlot.Slot fills it, a value of EInventorySlot, Steam 0x36a55e, GOG 0x5107f8; kind not proven: compared, Steam 0x45064e, GOG 0x514f16
+    EInventorySlot m_ePreferredWeaponSlot;   // +0x480  the setting Combat.Tree.PreferredWeaponSlot fills it, a value of EInventorySlot, Steam 0x4eecf2, GOG 0x51a62e; only moved: written, Steam 0x4eecf2, GOG 0x51a62e
     uint8 _pad_0484[0x4];
     void* m_pUnk0488;                        // +0x488  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk0490;                        // +0x490  kind not proven: compared with zero, Steam 0x19da27c, GOG 0x19fda4c
     uint8 m_Unk0498;                         // +0x498  kind not proven: compared with zero, Steam 0x2c7150, GOG 0x4d12a0
     uint8 m_Unk0499;                         // +0x499  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk049A;                         // +0x49A  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-    uint8 m_Unk049B;                         // +0x49B  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_bCanNextAttackCrit;              // +0x49B  the setting CombatAttackPostData.CanNextAttackCrit fills it, Steam 0x2dad3a, GOG 0x327b72; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk049C;                         // +0x49C  kind not proven: compared, Steam 0x185fe2, GOG 0x10a4d8
     uint8 m_Unk049D;                         // +0x49D  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
-    uint8 m_Unk049E;                         // +0x49E  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk049E;                         // +0x49E  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512; the setting Combat.Bool.Value fills it, Steam 0x2df3ef, GOG 0x32a373
     uint8 m_Unk049F;                         // +0x49F  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
     uint8 m_bIsDead;                         // +0x4A0  derived
     //     Lua CCharacter:IsDead: the value its method 0x190f1c returns is this field.
@@ -269,7 +270,7 @@ struct CCharacterCombatView : ObjectView {
     void* m_pUnk0508;                        // +0x508  memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
     void* m_pUnk0510;                        // +0x510  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
     void* m_pUnk0518;                        // +0x518  memory is reached through it, Steam 0x10eab2, GOG 0x18e45d
-    void* m_pUnk0520;                        // +0x520  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    void* m_pSequenceFX;                     // +0x520  the setting CombatAttackPostData.SequenceFX fills it, a record of type Combat.SequenceFX, Steam 0x19d3775, GOG 0x19f6f41; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x528: 8 bytes moved at once, one field or several: written, Steam 0x4a02bf, GOG 0x4d6c8b
     uint8 _pad_0528[0x8];
     void* m_pUnk0530;                        // +0x530  memory is reached through it, Steam 0x108178, GOG 0x166067
@@ -351,22 +352,22 @@ struct CCharacterCombatView : ObjectView {
     uint8 m_bUnk0678;                        // +0x678  set to 1, Steam 0x4d0321, GOG 0x1ac46b
     uint8 m_Unk0679;                         // +0x679  only moved: set to 0, Steam 0x2e3463, GOG 0x227f79
     uint8 m_Unk067A;                         // +0x67A  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
-    uint8 m_Unk067B;                         // +0x67B  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_bCanCounter;                     // +0x67B  the setting Combat.CounterType.CanCounter fills it, Steam 0x4e6901, GOG 0x281a61; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk067C;                         // +0x67C  kind not proven: compared, Steam 0x115d086, GOG 0x119613a
     uint8 m_bUnk067D;                        // +0x67D  set to 1, Steam 0x2e8d58, GOG 0x22d81c
     uint8 m_Unk067E;                         // +0x67E  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
     uint8 m_Unk067F;                         // +0x67F  kind not proven: compared with zero, Steam 0x44d01d, GOG 0x6debcd
     uint8 m_bUnk0680;                        // +0x680  set to 1, Steam 0xeaf65e, GOG 0xeba26e
-    uint8 m_Unk0681;                         // +0x681  kind not proven: compared, Steam 0x114a15e, GOG 0x118e1aa
+    uint8 m_bCancelProjectileHoming;         // +0x681  the setting CombatAttackData.CancelProjectileHoming fills it, Steam 0x2df54f, GOG 0x32a4d3; kind not proven: compared, Steam 0x114a15e, GOG 0x118e1aa
     uint8 m_Unk0682;                         // +0x682  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
-    uint8 m_Unk0683;                         // +0x683  kind not proven: compared with zero, Steam 0x41beda, GOG 0x7019e2
-    uint8 m_Unk0684;                         // +0x684  only moved: written, Steam 0x2e3263, GOG 0x32e21f
+    uint8 m_bEnableCollision;                // +0x683  the setting CombatAttackAnimationData.EnableCollision fills it, Steam 0x2e3255, GOG 0x32e211; kind not proven: compared with zero, Steam 0x41beda, GOG 0x7019e2
+    uint8 m_bEnableContextActionClipping;    // +0x684  the setting CombatAttackAnimationData.EnableContextActionClipping fills it, Steam 0x2e3263, GOG 0x32e21f; only moved: written, Steam 0x2e3263, GOG 0x32e21f
     uint8 m_Unk0685;                         // +0x685  only moved: written, Steam 0x2e328e, GOG 0x32e24a
-    uint8 m_Unk0686;                         // +0x686  only moved: written, Steam 0x2e329b, GOG 0x32e257
+    uint8 m_bEnableGravity;                  // +0x686  the setting CombatAttackAnimationData.EnableGravity fills it, Steam 0x2e329b, GOG 0x32e257; only moved: written, Steam 0x2e329b, GOG 0x32e257
     uint8 m_bUnk0687;                        // +0x687  set to 1, Steam 0x4d0c98, GOG 0x1acde6
     uint8 m_Unk0688;                         // +0x688  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk0689;                         // +0x689  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-    uint8 m_Unk068A;                         // +0x68A  only moved: written, Steam 0x4eece0, GOG 0x51a61c
+    uint8 m_bCanGainThreatAgainst;           // +0x68A  the setting Combat.Tree.CanGainThreatAgainst fills it, Steam 0x4eece0, GOG 0x51a61c; only moved: written, Steam 0x4eece0, GOG 0x51a61c
     uint8 m_Unk068B;                         // +0x68B  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk068C;                         // +0x68C  kind not proven: compared with zero, Steam 0x19d916f, GOG 0x19fc93b
     uint8 m_Unk068D;                         // +0x68D  kind not proven: compared, Steam 0x19b5ea6, GOG 0x19d9df6
@@ -391,7 +392,7 @@ static_assert(offsetof(CCharacterCombatView, m_pUnk0040) == 0x40, "CCharacterCom
 static_assert(offsetof(CCharacterCombatView, m_pUnk0048) == 0x48, "CCharacterCombatView::m_pUnk0048");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0050) == 0x50, "CCharacterCombatView::m_pUnk0050");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0058) == 0x58, "CCharacterCombatView::m_pUnk0058");
-static_assert(offsetof(CCharacterCombatView, m_pUnk0060) == 0x60, "CCharacterCombatView::m_pUnk0060");
+static_assert(offsetof(CCharacterCombatView, m_pCharacterType) == 0x60, "CCharacterCombatView::m_pCharacterType");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0068) == 0x68, "CCharacterCombatView::m_pUnk0068");
 static_assert(offsetof(CCharacterCombatView, m_Unk0078) == 0x78, "CCharacterCombatView::m_Unk0078");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0080) == 0x80, "CCharacterCombatView::m_pUnk0080");
@@ -437,7 +438,7 @@ static_assert(offsetof(CCharacterCombatView, m_Unk016A) == 0x16A, "CCharacterCom
 static_assert(offsetof(CCharacterCombatView, m_Unk016C) == 0x16C, "CCharacterCombatView::m_Unk016C");
 static_assert(offsetof(CCharacterCombatView, m_Unk016E) == 0x16E, "CCharacterCombatView::m_Unk016E");
 static_assert(offsetof(CCharacterCombatView, m_Unk0170) == 0x170, "CCharacterCombatView::m_Unk0170");
-static_assert(offsetof(CCharacterCombatView, m_Unk0174) == 0x174, "CCharacterCombatView::m_Unk0174");
+static_assert(offsetof(CCharacterCombatView, m_bIsBlock) == 0x174, "CCharacterCombatView::m_bIsBlock");
 static_assert(offsetof(CCharacterCombatView, m_Unk0175) == 0x175, "CCharacterCombatView::m_Unk0175");
 static_assert(offsetof(CCharacterCombatView, m_Unk0176) == 0x176, "CCharacterCombatView::m_Unk0176");
 static_assert(offsetof(CCharacterCombatView, m_Unk0177) == 0x177, "CCharacterCombatView::m_Unk0177");
@@ -547,7 +548,7 @@ static_assert(offsetof(CCharacterCombatView, m_bUnk0420) == 0x420, "CCharacterCo
 static_assert(offsetof(CCharacterCombatView, m_fHealthMax) == 0x428, "CCharacterCombatView::m_fHealthMax");
 static_assert(offsetof(CCharacterCombatView, m_fHealth) == 0x42C, "CCharacterCombatView::m_fHealth");
 static_assert(offsetof(CCharacterCombatView, m_fHealthPct) == 0x430, "CCharacterCombatView::m_fHealthPct");
-static_assert(offsetof(CCharacterCombatView, m_Unk0438) == 0x438, "CCharacterCombatView::m_Unk0438");
+static_assert(offsetof(CCharacterCombatView, m_pPlayerStateListener) == 0x438, "CCharacterCombatView::m_pPlayerStateListener");
 static_assert(offsetof(CCharacterCombatView, m_Unk0444) == 0x444, "CCharacterCombatView::m_Unk0444");
 static_assert(offsetof(CCharacterCombatView, m_Unk0445) == 0x445, "CCharacterCombatView::m_Unk0445");
 static_assert(offsetof(CCharacterCombatView, m_Unk0446) == 0x446, "CCharacterCombatView::m_Unk0446");
@@ -558,14 +559,14 @@ static_assert(offsetof(CCharacterCombatView, m_pUnk0468) == 0x468, "CCharacterCo
 static_assert(offsetof(CCharacterCombatView, m_Unk0470) == 0x470, "CCharacterCombatView::m_Unk0470");
 static_assert(offsetof(CCharacterCombatView, m_nUnk0474) == 0x474, "CCharacterCombatView::m_nUnk0474");
 static_assert(offsetof(CCharacterCombatView, m_Unk0478) == 0x478, "CCharacterCombatView::m_Unk0478");
-static_assert(offsetof(CCharacterCombatView, m_Unk047C) == 0x47C, "CCharacterCombatView::m_Unk047C");
-static_assert(offsetof(CCharacterCombatView, m_Unk0480) == 0x480, "CCharacterCombatView::m_Unk0480");
+static_assert(offsetof(CCharacterCombatView, m_eSlot) == 0x47C, "CCharacterCombatView::m_eSlot");
+static_assert(offsetof(CCharacterCombatView, m_ePreferredWeaponSlot) == 0x480, "CCharacterCombatView::m_ePreferredWeaponSlot");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0488) == 0x488, "CCharacterCombatView::m_pUnk0488");
 static_assert(offsetof(CCharacterCombatView, m_Unk0490) == 0x490, "CCharacterCombatView::m_Unk0490");
 static_assert(offsetof(CCharacterCombatView, m_Unk0498) == 0x498, "CCharacterCombatView::m_Unk0498");
 static_assert(offsetof(CCharacterCombatView, m_Unk0499) == 0x499, "CCharacterCombatView::m_Unk0499");
 static_assert(offsetof(CCharacterCombatView, m_Unk049A) == 0x49A, "CCharacterCombatView::m_Unk049A");
-static_assert(offsetof(CCharacterCombatView, m_Unk049B) == 0x49B, "CCharacterCombatView::m_Unk049B");
+static_assert(offsetof(CCharacterCombatView, m_bCanNextAttackCrit) == 0x49B, "CCharacterCombatView::m_bCanNextAttackCrit");
 static_assert(offsetof(CCharacterCombatView, m_Unk049C) == 0x49C, "CCharacterCombatView::m_Unk049C");
 static_assert(offsetof(CCharacterCombatView, m_Unk049D) == 0x49D, "CCharacterCombatView::m_Unk049D");
 static_assert(offsetof(CCharacterCombatView, m_Unk049E) == 0x49E, "CCharacterCombatView::m_Unk049E");
@@ -593,7 +594,7 @@ static_assert(offsetof(CCharacterCombatView, m_pUnk0500) == 0x500, "CCharacterCo
 static_assert(offsetof(CCharacterCombatView, m_pUnk0508) == 0x508, "CCharacterCombatView::m_pUnk0508");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0510) == 0x510, "CCharacterCombatView::m_pUnk0510");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0518) == 0x518, "CCharacterCombatView::m_pUnk0518");
-static_assert(offsetof(CCharacterCombatView, m_pUnk0520) == 0x520, "CCharacterCombatView::m_pUnk0520");
+static_assert(offsetof(CCharacterCombatView, m_pSequenceFX) == 0x520, "CCharacterCombatView::m_pSequenceFX");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0530) == 0x530, "CCharacterCombatView::m_pUnk0530");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0538) == 0x538, "CCharacterCombatView::m_pUnk0538");
 static_assert(offsetof(CCharacterCombatView, m_pUnk0540) == 0x540, "CCharacterCombatView::m_pUnk0540");
@@ -660,22 +661,22 @@ static_assert(offsetof(CCharacterCombatView, m_Unk0677) == 0x677, "CCharacterCom
 static_assert(offsetof(CCharacterCombatView, m_bUnk0678) == 0x678, "CCharacterCombatView::m_bUnk0678");
 static_assert(offsetof(CCharacterCombatView, m_Unk0679) == 0x679, "CCharacterCombatView::m_Unk0679");
 static_assert(offsetof(CCharacterCombatView, m_Unk067A) == 0x67A, "CCharacterCombatView::m_Unk067A");
-static_assert(offsetof(CCharacterCombatView, m_Unk067B) == 0x67B, "CCharacterCombatView::m_Unk067B");
+static_assert(offsetof(CCharacterCombatView, m_bCanCounter) == 0x67B, "CCharacterCombatView::m_bCanCounter");
 static_assert(offsetof(CCharacterCombatView, m_Unk067C) == 0x67C, "CCharacterCombatView::m_Unk067C");
 static_assert(offsetof(CCharacterCombatView, m_bUnk067D) == 0x67D, "CCharacterCombatView::m_bUnk067D");
 static_assert(offsetof(CCharacterCombatView, m_Unk067E) == 0x67E, "CCharacterCombatView::m_Unk067E");
 static_assert(offsetof(CCharacterCombatView, m_Unk067F) == 0x67F, "CCharacterCombatView::m_Unk067F");
 static_assert(offsetof(CCharacterCombatView, m_bUnk0680) == 0x680, "CCharacterCombatView::m_bUnk0680");
-static_assert(offsetof(CCharacterCombatView, m_Unk0681) == 0x681, "CCharacterCombatView::m_Unk0681");
+static_assert(offsetof(CCharacterCombatView, m_bCancelProjectileHoming) == 0x681, "CCharacterCombatView::m_bCancelProjectileHoming");
 static_assert(offsetof(CCharacterCombatView, m_Unk0682) == 0x682, "CCharacterCombatView::m_Unk0682");
-static_assert(offsetof(CCharacterCombatView, m_Unk0683) == 0x683, "CCharacterCombatView::m_Unk0683");
-static_assert(offsetof(CCharacterCombatView, m_Unk0684) == 0x684, "CCharacterCombatView::m_Unk0684");
+static_assert(offsetof(CCharacterCombatView, m_bEnableCollision) == 0x683, "CCharacterCombatView::m_bEnableCollision");
+static_assert(offsetof(CCharacterCombatView, m_bEnableContextActionClipping) == 0x684, "CCharacterCombatView::m_bEnableContextActionClipping");
 static_assert(offsetof(CCharacterCombatView, m_Unk0685) == 0x685, "CCharacterCombatView::m_Unk0685");
-static_assert(offsetof(CCharacterCombatView, m_Unk0686) == 0x686, "CCharacterCombatView::m_Unk0686");
+static_assert(offsetof(CCharacterCombatView, m_bEnableGravity) == 0x686, "CCharacterCombatView::m_bEnableGravity");
 static_assert(offsetof(CCharacterCombatView, m_bUnk0687) == 0x687, "CCharacterCombatView::m_bUnk0687");
 static_assert(offsetof(CCharacterCombatView, m_Unk0688) == 0x688, "CCharacterCombatView::m_Unk0688");
 static_assert(offsetof(CCharacterCombatView, m_Unk0689) == 0x689, "CCharacterCombatView::m_Unk0689");
-static_assert(offsetof(CCharacterCombatView, m_Unk068A) == 0x68A, "CCharacterCombatView::m_Unk068A");
+static_assert(offsetof(CCharacterCombatView, m_bCanGainThreatAgainst) == 0x68A, "CCharacterCombatView::m_bCanGainThreatAgainst");
 static_assert(offsetof(CCharacterCombatView, m_Unk068B) == 0x68B, "CCharacterCombatView::m_Unk068B");
 static_assert(offsetof(CCharacterCombatView, m_Unk068C) == 0x68C, "CCharacterCombatView::m_Unk068C");
 static_assert(offsetof(CCharacterCombatView, m_Unk068D) == 0x68D, "CCharacterCombatView::m_Unk068D");

@@ -227,7 +227,7 @@ public:
         uint32 m_Unk04A0;                        // +0x4A0  kind not proven: compared, Steam 0x16fd5c, GOG 0x498f3c
         uint8 _pad_04A4[0x4];
         uint32 m_nUnk04A8;                       // +0x4A8  used as an unsigned number, Steam 0x1e43b9, GOG 0x180a41
-        float m_fUnk04AC;                        // +0x4AC  a float instruction uses it, Steam 0x11141b5, GOG 0x10d744b
+        float m_fFidgetGlobalStartDelay;         // +0x4AC  the setting Faction.HierarchyMenuSetup.FidgetGlobalStartDelay fills it, Steam 0x187cdfe, GOG 0x18a4196; a float instruction uses it, Steam 0x11141b5, GOG 0x10d744b
         uint8 m_Unk04B0;                         // +0x4B0  kind not proven: compared, Steam 0x60eb99, GOG 0x1b3a05
         uint8 m_Unk04B1;                         // +0x4B1  kind not proven: compared, Steam 0x11141f5, GOG 0x10d748b
         uint8 _pad_04B2[0x6];
@@ -363,7 +363,7 @@ public:
         void* m_pUnk0FC0;                        // +0xFC0  memory is reached through it, Steam 0x658632, GOG 0x790e62
         uint8 _pad_0FC8[0x8];
         void* m_pUnk0FD0;                        // +0xFD0  memory is reached through it, Steam 0x60edad, GOG 0x28483d
-        void* m_pUnk0FD8;                        // +0xFD8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+        void* m_pHierarchyMenuSetup;             // +0xFD8  the setting Faction.Global.HierarchyMenuSetup fills it, a record of type Faction.HierarchyMenuSetup, Steam 0x1834978, GOG 0x185cd9c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint32 m_Unk0FE0;                        // +0xFE0  kind not proven: compared, Steam 0x7d87a6, GOG 0x7d4cf6
         uint8 _pad_0FE4[0x4];
         void* m_pUnk0FE8;                        // +0xFE8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
@@ -699,7 +699,7 @@ static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_nUnk0494) == 0x494, "W
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pUnk0498) == 0x498, "WorldUIMenuManager::Unk0340View::m_pUnk0498");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk04A0) == 0x4A0, "WorldUIMenuManager::Unk0340View::m_Unk04A0");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_nUnk04A8) == 0x4A8, "WorldUIMenuManager::Unk0340View::m_nUnk04A8");
-static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_fUnk04AC) == 0x4AC, "WorldUIMenuManager::Unk0340View::m_fUnk04AC");
+static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_fFidgetGlobalStartDelay) == 0x4AC, "WorldUIMenuManager::Unk0340View::m_fFidgetGlobalStartDelay");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk04B0) == 0x4B0, "WorldUIMenuManager::Unk0340View::m_Unk04B0");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk04B1) == 0x4B1, "WorldUIMenuManager::Unk0340View::m_Unk04B1");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pUnk04B8) == 0x4B8, "WorldUIMenuManager::Unk0340View::m_pUnk04B8");
@@ -787,7 +787,7 @@ static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pUnk0FA8) == 0xFA8, "W
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pUnk0FB8) == 0xFB8, "WorldUIMenuManager::Unk0340View::m_pUnk0FB8");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pUnk0FC0) == 0xFC0, "WorldUIMenuManager::Unk0340View::m_pUnk0FC0");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pUnk0FD0) == 0xFD0, "WorldUIMenuManager::Unk0340View::m_pUnk0FD0");
-static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pUnk0FD8) == 0xFD8, "WorldUIMenuManager::Unk0340View::m_pUnk0FD8");
+static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pHierarchyMenuSetup) == 0xFD8, "WorldUIMenuManager::Unk0340View::m_pHierarchyMenuSetup");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk0FE0) == 0xFE0, "WorldUIMenuManager::Unk0340View::m_Unk0FE0");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pUnk0FE8) == 0xFE8, "WorldUIMenuManager::Unk0340View::m_pUnk0FE8");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk0FF0) == 0xFF0, "WorldUIMenuManager::Unk0340View::m_Unk0FF0");

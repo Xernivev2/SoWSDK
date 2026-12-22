@@ -7,7 +7,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0188View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01E8View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk01F8View.hpp"
@@ -24,6 +23,7 @@
 #include "sow/views/CBehaviorVisualizationUnk0630View.hpp"
 #include "sow/views/CBehaviorVisualizationUnk0660View.hpp"
 #include "sow/views/CBehaviorVisualizationUnk0678View.hpp"
+#include "sow/views/WorldPerspectivePuzzleModelConfigView.hpp"
 
 namespace sow {
 
@@ -352,8 +352,7 @@ public:
     void* m_pUnk07E0;                            // +0x7E0  memory is reached through it, Steam 0x416536, GOG 0x4456a6
     void* m_pUnk07E8;                            // +0x7E8  an address is stored in it, Steam 0x1c6d20a, GOG 0x1c87fde
     CBehaviorVisualizationUnk0678View* m_pUnk07F0; // +0x7F0  memory is reached through it, Steam 0x112162, GOG 0x1e19fc
-    // +0x7F8  8 bytes moved at once, one field or several: written, Steam 0x4163b3, GOG 0x445523
-    uint8 _pad_07F8[0x8];
+    void* m_pModelRecord;                        // +0x7F8  the setting Character.Models.ModelRecord fills it, a record of type Model, Steam 0x4163b3, GOG 0x445523; an address is stored in it, Steam 0x4163b3, GOG 0x445523
     uint32 m_nUnk0800;                           // +0x800  used as an unsigned number, Steam 0x1123a5, GOG 0x2171d5
     uint32 m_Unk0804;                            // +0x804  only moved: read, Steam 0x1123aa, GOG 0x2171da
     float m_fUnk0808;                            // +0x808  a float instruction uses it, Steam 0x183acc, GOG 0x1efffc
@@ -2116,7 +2115,7 @@ public:
     uint16 m_UnkF588;                            // +0xF588  only moved: written, Steam 0x57ae7f, GOG 0x21f73f
     uint8 _pad_F58A[0x6];
     BaseClass* m_pUnkF590;                       // +0xF590  memory is reached through it, Steam 0x319125, GOG 0x2ed457; a BaseClass: a function it is handed to uses that class's own part, Steam 0x252ecc, GOG 0x10ee14
-    AnimatedCameraAnchorUnk0188View* m_pUnkF598; // +0xF598  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    WorldPerspectivePuzzleModelConfigView* m_pUnkF598; // +0xF598  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 _pad_F5A0[0x4];
     uint8 m_UnkF5A4;                             // +0xF5A4  only moved: read, Steam 0x319386, GOG 0x7aee8a
     uint8 _pad_F5A5[0x3];
@@ -2261,6 +2260,7 @@ static_assert(offsetof(CBehaviorVisualization, m_pUnk07D8) == 0x7D8, "CBehaviorV
 static_assert(offsetof(CBehaviorVisualization, m_pUnk07E0) == 0x7E0, "CBehaviorVisualization::m_pUnk07E0");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk07E8) == 0x7E8, "CBehaviorVisualization::m_pUnk07E8");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk07F0) == 0x7F0, "CBehaviorVisualization::m_pUnk07F0");
+static_assert(offsetof(CBehaviorVisualization, m_pModelRecord) == 0x7F8, "CBehaviorVisualization::m_pModelRecord");
 static_assert(offsetof(CBehaviorVisualization, m_nUnk0800) == 0x800, "CBehaviorVisualization::m_nUnk0800");
 static_assert(offsetof(CBehaviorVisualization, m_Unk0804) == 0x804, "CBehaviorVisualization::m_Unk0804");
 static_assert(offsetof(CBehaviorVisualization, m_fUnk0808) == 0x808, "CBehaviorVisualization::m_fUnk0808");

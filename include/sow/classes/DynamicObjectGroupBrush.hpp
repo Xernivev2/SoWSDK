@@ -111,10 +111,9 @@ public:
     };
     Unk01A8View* m_pUnk01A8;                     // +0x1A8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x1A8 r:i64: Lua DynamicObjectGroupBrush:ResetAlignment
-    uint64 m_Unk01B0;                            // +0x1B0  kind not proven: compared with zero, Steam 0x7dc23a, GOG 0x7d8b26
-    // +0x1B8  8 bytes moved at once, one field or several: written, Steam 0x56cbb0, GOG 0x4a8dc0
-    // +0x1C0  8 bytes moved at once, one field or several: written, Steam 0x56cbc3, GOG 0x4a8dd3
-    uint8 _pad_01B8[0x10];
+    void* m_pVisionModeJamming;                  // +0x1B0  the setting DOG.BrushSetup.VisionModeJamming fills it, a record of type Combat.VisionModeJam, Steam 0x56cb9d, GOG 0x4a8dad; an address is stored in it, Steam 0x56cb9d, GOG 0x4a8dad
+    void* m_pRequiredAttackItem;                 // +0x1B8  the setting DOG.BrushSetup.RequiredAttackItem fills it, a record of type Inventory.Item, Steam 0x56cbb0, GOG 0x4a8dc0; an address is stored in it, Steam 0x56cbb0, GOG 0x4a8dc0
+    void* m_pRequiredWeaponType;                 // +0x1C0  the setting DOG.BrushSetup.RequiredWeaponType fills it, a record of type Combat.WeaponTypeList, Steam 0x56cbc3, GOG 0x4a8dd3; an address is stored in it, Steam 0x56cbc3, GOG 0x4a8dd3
     struct AlignmentView : ObjectView {
         uint8 _pad_0000[0x1];
         uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
@@ -123,7 +122,7 @@ public:
     };
     AlignmentView* m_pAlignment;                 // +0x1C8  derived
     //     Lua DynamicObjectGroupBrush:GetAlignment: this field is the method's only effect on self. Lua DynamicObjectGroupBrush:SetAlignment: its method 0x56d210 writes this field and no other of its object, a value made from its argument. Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
-    float m_fUnk01D0;                            // +0x1D0  a float instruction uses it, Steam 0x2c79b0, GOG 0x4a8c77
+    float m_fMaxHP;                              // +0x1D0  the setting DOG.BrushSetup.MaxHP fills it, Steam 0x56ca67, GOG 0x4a8c77; a float instruction uses it, Steam 0x2c79b0, GOG 0x4a8c77
     float m_fUnk01D4;                            // +0x1D4  a float instruction uses it, Steam 0x2c798e, GOG 0x133e6f
     float m_fMinHealth;                          // +0x1D8  derived
     //     Lua DynamicObjectGroupBrush:SetMinHealth: this field is the method's only effect on self.
@@ -132,8 +131,8 @@ public:
     uint8 m_Unk01E0;                             // +0x1E0  kind not proven: compared with zero, Steam 0x6d32e8, GOG 0x6d2300
     uint8 m_bCanTakeDamage;                      // +0x1E1  derived
     //     Lua DynamicObjectGroupBrush:SetCanTakeDamage: this field is the method's only effect on self.
-    uint8 m_Unk01E2;                             // +0x1E2  kind not proven: compared with zero, Steam 0x7dc263, GOG 0x7d8b4f
-    uint8 m_Unk01E3;                             // +0x1E3  kind not proven: compared, Steam 0x1a40e7a, GOG 0x1a62892
+    uint8 m_bCanHitWithFire;                     // +0x1E2  the setting DOG.BrushSetup.CanHitWithFire fills it, Steam 0x56cbcf, GOG 0x4a8ddf; kind not proven: compared with zero, Steam 0x7dc263, GOG 0x7d8b4f
+    uint8 m_bGenerateSurfaceImpactsOnColliderHit; // +0x1E3  the setting DOG.BrushSetup.GenerateSurfaceImpactsOnColliderHit fills it, Steam 0x56cbe1, GOG 0x4a8df1; kind not proven: compared, Steam 0x1a40e7a, GOG 0x1a62892
     uint8 _pad_01E4[0x4];
 };
 static_assert(sizeof(DynamicObjectGroupBrush) == 0x1E8, "DynamicObjectGroupBrush size");
@@ -154,16 +153,18 @@ static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0188) == 0x188, "DynamicOb
 static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0190) == 0x190, "DynamicObjectGroupBrush::m_pUnk0190");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk01A0) == 0x1A0, "DynamicObjectGroupBrush::m_pUnk01A0");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk01A8) == 0x1A8, "DynamicObjectGroupBrush::m_pUnk01A8");
-static_assert(offsetof(DynamicObjectGroupBrush, m_Unk01B0) == 0x1B0, "DynamicObjectGroupBrush::m_Unk01B0");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pVisionModeJamming) == 0x1B0, "DynamicObjectGroupBrush::m_pVisionModeJamming");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pRequiredAttackItem) == 0x1B8, "DynamicObjectGroupBrush::m_pRequiredAttackItem");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pRequiredWeaponType) == 0x1C0, "DynamicObjectGroupBrush::m_pRequiredWeaponType");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pAlignment) == 0x1C8, "DynamicObjectGroupBrush::m_pAlignment");
-static_assert(offsetof(DynamicObjectGroupBrush, m_fUnk01D0) == 0x1D0, "DynamicObjectGroupBrush::m_fUnk01D0");
+static_assert(offsetof(DynamicObjectGroupBrush, m_fMaxHP) == 0x1D0, "DynamicObjectGroupBrush::m_fMaxHP");
 static_assert(offsetof(DynamicObjectGroupBrush, m_fUnk01D4) == 0x1D4, "DynamicObjectGroupBrush::m_fUnk01D4");
 static_assert(offsetof(DynamicObjectGroupBrush, m_fMinHealth) == 0x1D8, "DynamicObjectGroupBrush::m_fMinHealth");
 static_assert(offsetof(DynamicObjectGroupBrush, m_nUnk01DC) == 0x1DC, "DynamicObjectGroupBrush::m_nUnk01DC");
 static_assert(offsetof(DynamicObjectGroupBrush, m_Unk01E0) == 0x1E0, "DynamicObjectGroupBrush::m_Unk01E0");
 static_assert(offsetof(DynamicObjectGroupBrush, m_bCanTakeDamage) == 0x1E1, "DynamicObjectGroupBrush::m_bCanTakeDamage");
-static_assert(offsetof(DynamicObjectGroupBrush, m_Unk01E2) == 0x1E2, "DynamicObjectGroupBrush::m_Unk01E2");
-static_assert(offsetof(DynamicObjectGroupBrush, m_Unk01E3) == 0x1E3, "DynamicObjectGroupBrush::m_Unk01E3");
+static_assert(offsetof(DynamicObjectGroupBrush, m_bCanHitWithFire) == 0x1E2, "DynamicObjectGroupBrush::m_bCanHitWithFire");
+static_assert(offsetof(DynamicObjectGroupBrush, m_bGenerateSurfaceImpactsOnColliderHit) == 0x1E3, "DynamicObjectGroupBrush::m_bGenerateSurfaceImpactsOnColliderHit");
 static_assert(offsetof(DynamicObjectGroupBrush::Unk01A0View, m_pUnk0000) == 0x0, "DynamicObjectGroupBrush::Unk01A0View::m_pUnk0000");
 static_assert(offsetof(DynamicObjectGroupBrush::Unk01A0View, m_pUnk0060) == 0x60, "DynamicObjectGroupBrush::Unk01A0View::m_pUnk0060");
 static_assert(offsetof(DynamicObjectGroupBrush::Unk01A8View, m_nUnk0000) == 0x0, "DynamicObjectGroupBrush::Unk01A8View::m_nUnk0000");

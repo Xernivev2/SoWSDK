@@ -190,7 +190,7 @@ public:
     // +0x22C r:f32: Lua FireProp:ActivateFakeFire
     float m_fUnk0230;                            // +0x230  a float instruction uses it, Steam 0x5d7304, GOG 0x1bc038
     // +0x230 r:f32: Lua FireProp:ActivateFakeFire
-    float m_fUnk0234;                            // +0x234  a float instruction uses it, Steam 0x52a5e4, GOG 0x759d4d
+    float m_fShutdownDelay;                      // +0x234  the setting Fire.FireProp.ShutdownDelay fills it, Steam 0x52a5e4, GOG 0x774060; a float instruction uses it, Steam 0x52a5e4, GOG 0x759d4d
     float m_fUnk0238;                            // +0x238  a float instruction uses it, Steam 0x75e135, GOG 0x759d45
     // +0x238 w:i32: Lua FireProp:DeactivateFakeFire
     uint8 m_Unk023C;                             // +0x23C  kind not proven: compared with zero, Steam 0x5d93d5, GOG 0x7a4051
@@ -198,7 +198,7 @@ public:
     // +0x23D r:i8/w:i8: Lua FireProp:ActivateFakeFire, FireProp:DeactivateFakeFire
     uint8 m_Unk023E;                             // +0x23E  kind not proven: compared with zero, Steam 0x1a465d0, GOG 0x1a67fc0
     // +0x23E r:i8/w:i8: Lua FireProp:DeactivateFakeFire
-    uint8 m_Unk023F;                             // +0x23F  only moved: read, Steam 0x1a465ba, GOG 0x1a67faa
+    uint8 m_Unk023F;                             // +0x23F  only moved: read, Steam 0x1a465ba, GOG 0x1a67faa; the setting Character.RenderID.Value fills it, Steam 0x5d8ac4, GOG 0x1bc1cc
     // +0x23F r:i8: Lua FireProp:ClearRenderIDSetup
 };
 static_assert(sizeof(FireProp) == 0x240, "FireProp size");
@@ -243,7 +243,7 @@ static_assert(offsetof(FireProp, m_fUnk0224) == 0x224, "FireProp::m_fUnk0224");
 static_assert(offsetof(FireProp, m_fUnk0228) == 0x228, "FireProp::m_fUnk0228");
 static_assert(offsetof(FireProp, m_fUnk022C) == 0x22C, "FireProp::m_fUnk022C");
 static_assert(offsetof(FireProp, m_fUnk0230) == 0x230, "FireProp::m_fUnk0230");
-static_assert(offsetof(FireProp, m_fUnk0234) == 0x234, "FireProp::m_fUnk0234");
+static_assert(offsetof(FireProp, m_fShutdownDelay) == 0x234, "FireProp::m_fShutdownDelay");
 static_assert(offsetof(FireProp, m_fUnk0238) == 0x238, "FireProp::m_fUnk0238");
 static_assert(offsetof(FireProp, m_Unk023C) == 0x23C, "FireProp::m_Unk023C");
 static_assert(offsetof(FireProp, m_Unk023D) == 0x23D, "FireProp::m_Unk023D");

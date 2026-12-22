@@ -9,9 +9,9 @@ namespace sow {
 
 // What 12 members point to (roadmap 3.14):
 //   CClientCinematicEffectSeq::m_pUnk0210, CGlyphItemModel::m_pUnk01F0, CGlyphItemModel::m_pUnk02F8, Camera::m_pUnk0240,
-//   InventoryItemUI::m_pUnk0460, ResurrectionTower::m_pUnk0250, ResurrectionTower::m_pUnk0358, ResurrectionTower::m_pUnk0460,
-//   SpecialFXSeq::m_pUnk0208, WorldMap::m_pUnk02F0, WorldMap::m_pUnk03F8, WorldUIRegionPoint::m_pUnk0268
-struct CClientCinematicEffectSeqUnk0210View : ObjectView {
+//   InventoryItemUI::m_pUnk0460, ResurrectionTower::m_pUnk0250, ResurrectionTower::m_pUnk0358, ResurrectionTower::m_pPlayerFXSequence,
+//   SpecialFXSeq::m_pUnk0208, WorldMap::m_pCursorFX, WorldMap::m_pCursorFXHighlight, WorldUIRegionPoint::m_pUnk0268
+struct ResurrectionTowerPlayerFXSequenceView : ObjectView {
     uint8 m_nUnk0000;                        // +0x0  used as an integer, Steam 0x251862, GOG 0x10d7aa
     uint8 _pad_0001[0x7];
     void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x251837, GOG 0x10d77f
@@ -19,10 +19,10 @@ struct CClientCinematicEffectSeqUnk0210View : ObjectView {
     void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16ce2a7, GOG 0x16f961f
     uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
 };
-static_assert(offsetof(CClientCinematicEffectSeqUnk0210View, m_nUnk0000) == 0x0, "CClientCinematicEffectSeqUnk0210View::m_nUnk0000");
-static_assert(offsetof(CClientCinematicEffectSeqUnk0210View, m_pUnk0008) == 0x8, "CClientCinematicEffectSeqUnk0210View::m_pUnk0008");
-static_assert(offsetof(CClientCinematicEffectSeqUnk0210View, m_pUnk0010) == 0x10, "CClientCinematicEffectSeqUnk0210View::m_pUnk0010");
-static_assert(offsetof(CClientCinematicEffectSeqUnk0210View, m_pUnk0018) == 0x18, "CClientCinematicEffectSeqUnk0210View::m_pUnk0018");
-static_assert(offsetof(CClientCinematicEffectSeqUnk0210View, m_Unk0020) == 0x20, "CClientCinematicEffectSeqUnk0210View::m_Unk0020");
+static_assert(offsetof(ResurrectionTowerPlayerFXSequenceView, m_nUnk0000) == 0x0, "ResurrectionTowerPlayerFXSequenceView::m_nUnk0000");
+static_assert(offsetof(ResurrectionTowerPlayerFXSequenceView, m_pUnk0008) == 0x8, "ResurrectionTowerPlayerFXSequenceView::m_pUnk0008");
+static_assert(offsetof(ResurrectionTowerPlayerFXSequenceView, m_pUnk0010) == 0x10, "ResurrectionTowerPlayerFXSequenceView::m_pUnk0010");
+static_assert(offsetof(ResurrectionTowerPlayerFXSequenceView, m_pUnk0018) == 0x18, "ResurrectionTowerPlayerFXSequenceView::m_pUnk0018");
+static_assert(offsetof(ResurrectionTowerPlayerFXSequenceView, m_Unk0020) == 0x20, "ResurrectionTowerPlayerFXSequenceView::m_Unk0020");
 
 }  // namespace sow
