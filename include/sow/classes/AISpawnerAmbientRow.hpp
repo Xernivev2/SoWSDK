@@ -28,11 +28,11 @@ public:
 
     uint64 m_nRequiredRow;                       // +0x1C0  derived
     //     Property RequiredRow: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequiredRow"), default).
-    uint64 m_nRequirePlayerFollower;             // +0x1C8  derived
-    //     Property RequirePlayerFollower: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequirePlayerFollower"), default).
+    void* m_pRequirePlayerFollower;              // +0x1C8  derived
+    //     Property RequirePlayerFollower: its class's reader 0x1ac1b24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("RequirePlayerFollower"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
 };
 static_assert(sizeof(AISpawnerAmbientRow) == 0x1D0, "AISpawnerAmbientRow size");
 static_assert(offsetof(AISpawnerAmbientRow, m_nRequiredRow) == 0x1C0, "AISpawnerAmbientRow::m_nRequiredRow");
-static_assert(offsetof(AISpawnerAmbientRow, m_nRequirePlayerFollower) == 0x1C8, "AISpawnerAmbientRow::m_nRequirePlayerFollower");
+static_assert(offsetof(AISpawnerAmbientRow, m_pRequirePlayerFollower) == 0x1C8, "AISpawnerAmbientRow::m_pRequirePlayerFollower");
 
 }  // namespace sow

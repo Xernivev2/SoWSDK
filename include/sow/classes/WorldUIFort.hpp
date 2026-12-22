@@ -24,19 +24,51 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_033() override;  // slot 0x33, declared on WorldUIInteractable
 
-    uint8 _pad_01D0[0x8];
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x27ca6a
     void* m_pUnk01D8;                            // +0x1D8  derived
     //     WorldUIFort's constructor stores in it a new 0x20-byte object (built by Steam 0x629ce4, Gog 0x5b39b4); what is stored there after that is not read.
     void* m_pUnk01E0;                            // +0x1E0  derived
     //     WorldUIFort's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
-    uint8 _pad_01E8[0x38];
+    void* m_pUnk01E8;                            // +0x1E8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk01F8;                            // +0x1F8  kind not proven: compared, Steam 0x1a255a8, GOG 0x1a4716c
+    uint8 _pad_0200[0x4];
+    uint8 m_Unk0204;                             // +0x204  kind not proven: compared with zero, Steam 0x629d2f, GOG 0x5b39ff
+    uint8 _pad_0205[0x3];
+    void* m_pUnk0208;                            // +0x208  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0210;                            // +0x210  kind not proven: compared, Steam 0x1a255a8, GOG 0x1a4716c
+    uint8 _pad_0218[0x4];
+    uint8 m_Unk021C;                             // +0x21C  kind not proven: compared with zero, Steam 0x629d2f, GOG 0x5b39ff
+    uint8 _pad_021D[0x3];
     void* m_pUnk0220;                            // +0x220  derived
     //     WorldUIFort's constructor stores in it a new 0x9f60-byte object with a table (built by Steam 0x62b574, Gog 0x5b5244); what is stored there after that is not read.
-    uint8 _pad_0228[0x50];
+    uint8 _pad_0228[0x10];
+    void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint8 _pad_0240[0xC];
+    uint8 m_Unk024C;                             // +0x24C  kind not proven: compared, Steam 0x1a7986d, GOG 0x1a9b375
+    uint8 _pad_024D[0x3];
+    void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+    uint8 _pad_0258[0x8];
+    void* m_pUnk0260;                            // +0x260  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    uint64 m_Unk0268;                            // +0x268  kind not proven: compared with zero, Steam 0x2b8d64, GOG 0x1bf884
+    uint8 _pad_0270[0x8];
 };
 static_assert(sizeof(WorldUIFort) == 0x278, "WorldUIFort size");
+static_assert(offsetof(WorldUIFort, m_pUnk01D0) == 0x1D0, "WorldUIFort::m_pUnk01D0");
 static_assert(offsetof(WorldUIFort, m_pUnk01D8) == 0x1D8, "WorldUIFort::m_pUnk01D8");
 static_assert(offsetof(WorldUIFort, m_pUnk01E0) == 0x1E0, "WorldUIFort::m_pUnk01E0");
+static_assert(offsetof(WorldUIFort, m_pUnk01E8) == 0x1E8, "WorldUIFort::m_pUnk01E8");
+static_assert(offsetof(WorldUIFort, m_pUnk01F0) == 0x1F0, "WorldUIFort::m_pUnk01F0");
+static_assert(offsetof(WorldUIFort, m_Unk01F8) == 0x1F8, "WorldUIFort::m_Unk01F8");
+static_assert(offsetof(WorldUIFort, m_Unk0204) == 0x204, "WorldUIFort::m_Unk0204");
+static_assert(offsetof(WorldUIFort, m_pUnk0208) == 0x208, "WorldUIFort::m_pUnk0208");
+static_assert(offsetof(WorldUIFort, m_Unk0210) == 0x210, "WorldUIFort::m_Unk0210");
+static_assert(offsetof(WorldUIFort, m_Unk021C) == 0x21C, "WorldUIFort::m_Unk021C");
 static_assert(offsetof(WorldUIFort, m_pUnk0220) == 0x220, "WorldUIFort::m_pUnk0220");
+static_assert(offsetof(WorldUIFort, m_pUnk0238) == 0x238, "WorldUIFort::m_pUnk0238");
+static_assert(offsetof(WorldUIFort, m_Unk024C) == 0x24C, "WorldUIFort::m_Unk024C");
+static_assert(offsetof(WorldUIFort, m_pUnk0250) == 0x250, "WorldUIFort::m_pUnk0250");
+static_assert(offsetof(WorldUIFort, m_pUnk0260) == 0x260, "WorldUIFort::m_pUnk0260");
+static_assert(offsetof(WorldUIFort, m_Unk0268) == 0x268, "WorldUIFort::m_Unk0268");
 
 }  // namespace sow

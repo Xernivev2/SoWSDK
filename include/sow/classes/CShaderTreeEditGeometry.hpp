@@ -22,8 +22,23 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    uint8 _pad_0120[0xB0];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1c82422, GOG 0x1c9d112
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1c8248f, GOG 0x1c9d17f
+    uint8 _pad_0130[0x78];
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
+    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x33fc68, GOG 0x343fac
+    uint8 m_nUnk01C8;                            // +0x1C8  masked, Steam 0x1c8255d, GOG 0x1c9d24d
+    uint8 _pad_01C9[0x7];
 };
 static_assert(sizeof(CShaderTreeEditGeometry) == 0x1D0, "CShaderTreeEditGeometry size");
+static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk0120) == 0x120, "CShaderTreeEditGeometry::m_pUnk0120");
+static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk0128) == 0x128, "CShaderTreeEditGeometry::m_pUnk0128");
+static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01A8) == 0x1A8, "CShaderTreeEditGeometry::m_pUnk01A8");
+static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01B0) == 0x1B0, "CShaderTreeEditGeometry::m_pUnk01B0");
+static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01B8) == 0x1B8, "CShaderTreeEditGeometry::m_pUnk01B8");
+static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01C0) == 0x1C0, "CShaderTreeEditGeometry::m_pUnk01C0");
+static_assert(offsetof(CShaderTreeEditGeometry, m_nUnk01C8) == 0x1C8, "CShaderTreeEditGeometry::m_nUnk01C8");
 
 }  // namespace sow

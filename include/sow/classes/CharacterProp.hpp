@@ -53,8 +53,35 @@ public:
         return reinterpret_cast<void (*)(CharacterProp*, void*, GameBase*, const char*)>(at)(this, pArg1, pArg2, pszArg3);
     }
 
-    uint8 _pad_03D8[0x130];
+    void* m_pUnk03D8;                            // +0x3D8  an address is stored in it, Steam 0x191577, GOG 0x1fdbf7
+    void* m_pUnk03E0;                            // +0x3E0  memory is reached through it, Steam 0x18d279, GOG 0x1f982d
+    void* m_pUnk03E8;                            // +0x3E8  memory is reached through it, Steam 0x18d284, GOG 0x1f9838
+    void* m_pUnk03F0;                            // +0x3F0  an address is stored in it, Steam 0x767d94, GOG 0x7626b4
+    void* m_pUnk03F8;                            // +0x3F8  memory is reached through it, Steam 0x190f3c, GOG 0x10ee40
+    void* m_pUnk0400;                            // +0x400  memory is reached through it, Steam 0x257a27, GOG 0x113967
+    uint8 _pad_0408[0x8];
+    uint32 m_Unk0410;                            // +0x410  kind not proven: compared with zero, Steam 0x340667, GOG 0x13272b
+    uint8 m_Unk0414;                             // +0x414  kind not proven: compared with zero, Steam 0x3405d9, GOG 0x13269d
+    uint8 m_Unk0415;                             // +0x415  kind not proven: compared with zero, Steam 0x3405d3, GOG 0x132697
+    uint8 _pad_0416[0x2];
+    float m_fUnk0418;                            // +0x418  a float instruction uses it, Steam 0x3405ee, GOG 0x1326b2
+    float m_fUnk041C;                            // +0x41C  a float instruction uses it, Steam 0x3405e6, GOG 0x1326aa
+    uint8 _pad_0420[0xE0];
+    uint32 m_nUnk0500;                           // +0x500  masked, Steam 0x4c47cf, GOG 0x2df2b3
+    uint8 _pad_0504[0x4];
 };
 static_assert(sizeof(CharacterProp) == 0x508, "CharacterProp size");
+static_assert(offsetof(CharacterProp, m_pUnk03D8) == 0x3D8, "CharacterProp::m_pUnk03D8");
+static_assert(offsetof(CharacterProp, m_pUnk03E0) == 0x3E0, "CharacterProp::m_pUnk03E0");
+static_assert(offsetof(CharacterProp, m_pUnk03E8) == 0x3E8, "CharacterProp::m_pUnk03E8");
+static_assert(offsetof(CharacterProp, m_pUnk03F0) == 0x3F0, "CharacterProp::m_pUnk03F0");
+static_assert(offsetof(CharacterProp, m_pUnk03F8) == 0x3F8, "CharacterProp::m_pUnk03F8");
+static_assert(offsetof(CharacterProp, m_pUnk0400) == 0x400, "CharacterProp::m_pUnk0400");
+static_assert(offsetof(CharacterProp, m_Unk0410) == 0x410, "CharacterProp::m_Unk0410");
+static_assert(offsetof(CharacterProp, m_Unk0414) == 0x414, "CharacterProp::m_Unk0414");
+static_assert(offsetof(CharacterProp, m_Unk0415) == 0x415, "CharacterProp::m_Unk0415");
+static_assert(offsetof(CharacterProp, m_fUnk0418) == 0x418, "CharacterProp::m_fUnk0418");
+static_assert(offsetof(CharacterProp, m_fUnk041C) == 0x41C, "CharacterProp::m_fUnk041C");
+static_assert(offsetof(CharacterProp, m_nUnk0500) == 0x500, "CharacterProp::m_nUnk0500");
 
 }  // namespace sow

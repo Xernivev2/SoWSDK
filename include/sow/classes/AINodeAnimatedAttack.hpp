@@ -34,28 +34,57 @@ public:
     SOW_UNNAMED_RESULT void Unk_04C() override;  // slot 0x4C, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0x4];
+    uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x1aadd36, GOG 0x1acec5a
     uint8 m_bLockTarget;                         // +0x2B4  derived
     //     Property LockTarget: its class's reader 0x1ad04a8 stores here the bool its object's property record holds for it, Get(record, Hash("LockTarget"), default).
-    uint8 _pad_02B5[0x13];
+    // +0x2B8  8 bytes moved at once, one field or several: read, Steam 0x6f0ddfc, GOG 0x1aefb5c
+    uint8 _pad_02B5[0xB];
+    float m_fUnk02C0;                            // +0x2C0  a float instruction uses it, Steam 0x1acf96d, GOG 0x1aeef2d
+    uint8 _pad_02C4[0x4];
     void* m_pTable02C8;                          // +0x2C8  derived  the table of an object built in place here
     //     The methods of AINodeAnimatedAttack store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_02D0[0x28];
+    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk02D8;                            // +0x2D8  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk02E0;                            // +0x2E0  an address is stored in it, Steam 0x1acfb78, GOG 0x1aef138
+    uint64 m_Unk02E8;                            // +0x2E8  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    float m_fUnk02F0;                            // +0x2F0  a float instruction uses it, Steam 0x1acfad5, GOG 0x1aef095
+    uint8 _pad_02F4[0x4];
     void* m_pTable02F8;                          // +0x2F8  derived  the table of an object built in place here
     //     The methods of AINodeAnimatedAttack store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_0300[0x20];
+    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk0308;                            // +0x308  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk0310;                            // +0x310  an address is stored in it, Steam 0x1acfb8a, GOG 0x1aef14a
+    uint64 m_Unk0318;                            // +0x318  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     float m_fRadius;                             // +0x320  derived
     //     Property Radius: its class's reader 0x1ad0388 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_0324[0x4];
     void* m_pTable0328;                          // +0x328  derived  the table of an object built in place here
     //     The methods of AINodeAnimatedAttack store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_0330[0x20];
+    void* m_pUnk0330;                            // +0x330  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk0338;                            // +0x338  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk0340;                            // +0x340  an address is stored in it, Steam 0x1acfbb1, GOG 0x1aef171
+    uint64 m_Unk0348;                            // +0x348  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
 };
 static_assert(sizeof(AINodeAnimatedAttack) == 0x350, "AINodeAnimatedAttack size");
+static_assert(offsetof(AINodeAnimatedAttack, m_nUnk02B0) == 0x2B0, "AINodeAnimatedAttack::m_nUnk02B0");
 static_assert(offsetof(AINodeAnimatedAttack, m_bLockTarget) == 0x2B4, "AINodeAnimatedAttack::m_bLockTarget");
+static_assert(offsetof(AINodeAnimatedAttack, m_fUnk02C0) == 0x2C0, "AINodeAnimatedAttack::m_fUnk02C0");
 static_assert(offsetof(AINodeAnimatedAttack, m_pTable02C8) == 0x2C8, "AINodeAnimatedAttack::m_pTable02C8");
+static_assert(offsetof(AINodeAnimatedAttack, m_pUnk02D0) == 0x2D0, "AINodeAnimatedAttack::m_pUnk02D0");
+static_assert(offsetof(AINodeAnimatedAttack, m_pUnk02D8) == 0x2D8, "AINodeAnimatedAttack::m_pUnk02D8");
+static_assert(offsetof(AINodeAnimatedAttack, m_pUnk02E0) == 0x2E0, "AINodeAnimatedAttack::m_pUnk02E0");
+static_assert(offsetof(AINodeAnimatedAttack, m_Unk02E8) == 0x2E8, "AINodeAnimatedAttack::m_Unk02E8");
+static_assert(offsetof(AINodeAnimatedAttack, m_fUnk02F0) == 0x2F0, "AINodeAnimatedAttack::m_fUnk02F0");
 static_assert(offsetof(AINodeAnimatedAttack, m_pTable02F8) == 0x2F8, "AINodeAnimatedAttack::m_pTable02F8");
+static_assert(offsetof(AINodeAnimatedAttack, m_pUnk0300) == 0x300, "AINodeAnimatedAttack::m_pUnk0300");
+static_assert(offsetof(AINodeAnimatedAttack, m_pUnk0308) == 0x308, "AINodeAnimatedAttack::m_pUnk0308");
+static_assert(offsetof(AINodeAnimatedAttack, m_pUnk0310) == 0x310, "AINodeAnimatedAttack::m_pUnk0310");
+static_assert(offsetof(AINodeAnimatedAttack, m_Unk0318) == 0x318, "AINodeAnimatedAttack::m_Unk0318");
 static_assert(offsetof(AINodeAnimatedAttack, m_fRadius) == 0x320, "AINodeAnimatedAttack::m_fRadius");
 static_assert(offsetof(AINodeAnimatedAttack, m_pTable0328) == 0x328, "AINodeAnimatedAttack::m_pTable0328");
+static_assert(offsetof(AINodeAnimatedAttack, m_pUnk0330) == 0x330, "AINodeAnimatedAttack::m_pUnk0330");
+static_assert(offsetof(AINodeAnimatedAttack, m_pUnk0338) == 0x338, "AINodeAnimatedAttack::m_pUnk0338");
+static_assert(offsetof(AINodeAnimatedAttack, m_pUnk0340) == 0x340, "AINodeAnimatedAttack::m_pUnk0340");
+static_assert(offsetof(AINodeAnimatedAttack, m_Unk0348) == 0x348, "AINodeAnimatedAttack::m_Unk0348");
 
 }  // namespace sow

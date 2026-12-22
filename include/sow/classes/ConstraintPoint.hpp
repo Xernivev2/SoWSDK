@@ -23,8 +23,19 @@ public:
     SOW_UNNAMED_RESULT void Unk_024(void* pArg1) override;  // slot 0x24, declared on ConstraintBase
     SOW_UNNAMED_RESULT void Unk_025(void* pArg1) override;  // slot 0x25, declared on ConstraintBase
 
-    uint8 _pad_0188[0x18];
+    uint32 m_Unk0188;                            // +0x188  only moved: written, Steam 0x1a60280, GOG 0x1a81c64
+    uint32 m_Unk018C;                            // +0x18C  only moved: written, Steam 0x1a6028e, GOG 0x1a81c72
+    uint32 m_Unk0190;                            // +0x190  only moved: written, Steam 0x1a6029a, GOG 0x1a81c7e
+    uint32 m_Unk0194;                            // +0x194  only moved: written, Steam 0x1a602ac, GOG 0x1a81c90
+    uint32 m_Unk0198;                            // +0x198  only moved: written, Steam 0x1a602b5, GOG 0x1a81c99
+    uint32 m_Unk019C;                            // +0x19C  only moved: written, Steam 0x1a602be, GOG 0x1a81ca2
 };
 static_assert(sizeof(ConstraintPoint) == 0x1A0, "ConstraintPoint size");
+static_assert(offsetof(ConstraintPoint, m_Unk0188) == 0x188, "ConstraintPoint::m_Unk0188");
+static_assert(offsetof(ConstraintPoint, m_Unk018C) == 0x18C, "ConstraintPoint::m_Unk018C");
+static_assert(offsetof(ConstraintPoint, m_Unk0190) == 0x190, "ConstraintPoint::m_Unk0190");
+static_assert(offsetof(ConstraintPoint, m_Unk0194) == 0x194, "ConstraintPoint::m_Unk0194");
+static_assert(offsetof(ConstraintPoint, m_Unk0198) == 0x198, "ConstraintPoint::m_Unk0198");
+static_assert(offsetof(ConstraintPoint, m_Unk019C) == 0x19C, "ConstraintPoint::m_Unk019C");
 
 }  // namespace sow

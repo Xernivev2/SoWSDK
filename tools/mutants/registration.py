@@ -22,7 +22,7 @@ MUTANTS = [
      "    ] + ([] if isinstance(reg, int) else",
      [RG, "-k", "header_says"], False, None),
     ("registration: the builds' class lists are not compared", "sdkgen/catalog.py",
-     '    fields = ("parent", "size", "flags", "abstract", "create_hook", "unknown30", "registered")',
-     '    fields = ("parent", "size", "flags", "abstract", "create_hook", "unknown30")',
+     '    same = ("parent", "size", "flags", "abstract", "create_hook", "unknown30", "registered")',
+     '    same = ("parent", "size", "flags", "abstract", "create_hook", "unknown30")',
      ["tests/test_guard_compare.py", "-k", "catches_each_field"], False, None),
 ]

@@ -21,13 +21,16 @@ public:
     // overrides: AreaListener's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x10];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a620ac, GOG 0x1a83a90
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a620b7, GOG 0x1a83a9b
     uint64 m_nAreaRecord;                        // +0x130  derived
     //     Lua AreaListener:GetAreaRecord: this field is the method's only effect on self.
     uint64 m_nAreaForAILocations;                // +0x138  derived
     //     Lua AreaListener:GetAreaForAILocations: this field is the method's only effect on self.
 };
 static_assert(sizeof(AreaListener) == 0x140, "AreaListener size");
+static_assert(offsetof(AreaListener, m_pUnk0120) == 0x120, "AreaListener::m_pUnk0120");
+static_assert(offsetof(AreaListener, m_pUnk0128) == 0x128, "AreaListener::m_pUnk0128");
 static_assert(offsetof(AreaListener, m_nAreaRecord) == 0x130, "AreaListener::m_nAreaRecord");
 static_assert(offsetof(AreaListener, m_nAreaForAILocations) == 0x138, "AreaListener::m_nAreaForAILocations");
 

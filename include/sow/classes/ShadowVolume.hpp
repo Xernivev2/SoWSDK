@@ -34,13 +34,16 @@ public:
         return reinterpret_cast<void (*)(ShadowVolume*, bool)>(at)(this, bEnabled);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1163393, GOG 0x119463f
     // +0x128 r:i64: Lua ShadowVolume:SetEnabled
-    uint8 _pad_0120[0x10];
     uint8 m_bEnabled;                            // +0x130  derived
     //     Lua ShadowVolume:GetEnabled: this field is the method's only effect on self. Lua ShadowVolume:SetEnabled: its method 0x1a52044 writes this field and no other of its object, a value made from its argument.
     uint8 _pad_0131[0x7];
 };
 static_assert(sizeof(ShadowVolume) == 0x138, "ShadowVolume size");
+static_assert(offsetof(ShadowVolume, m_pUnk0120) == 0x120, "ShadowVolume::m_pUnk0120");
+static_assert(offsetof(ShadowVolume, m_pUnk0128) == 0x128, "ShadowVolume::m_pUnk0128");
 static_assert(offsetof(ShadowVolume, m_bEnabled) == 0x130, "ShadowVolume::m_bEnabled");
 
 }  // namespace sow

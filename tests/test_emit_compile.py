@@ -52,16 +52,11 @@ def test_control_wrong_size_fails(have_headers, tmp_path):
 
 
 def test_control_shifted_member_fails(have_headers, tmp_path):
-    """8 more bytes of padding before m_pCombat moves it off +0x26A8."""
+    """8 bytes of padding put in before m_pCombat move it off +0x26A8."""
     inc = str(tmp_path / "include")
     shutil.copytree(INCLUDE, inc)
-    path = os.path.join(inc, "sow", "classes", "CCharacter.hpp")
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
-    m = re.search(r"uint8 (_pad_[0-9A-F]+)\[(0x[0-9A-F]+)\];\n    // What m_pCombat points to", text)
-    assert m, "no padding right before m_pCombat's view"
-    _edit(path, re.escape(m.group(0)),
-          f"uint8 {m.group(1)}[{hex(int(m.group(2), 16) + 8)}];\n    // What m_pCombat points to")
+    _edit(os.path.join(inc, "sow", "classes", "CCharacter.hpp"), r"    // What m_pCombat points to",
+          "    uint8 _pad_test[8];\n    // What m_pCombat points to")
     ok, out = check_umbrella(inc)
     assert not ok and "CCharacter::m_pCombat" in out
 

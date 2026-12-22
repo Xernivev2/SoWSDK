@@ -46,15 +46,25 @@ public:
         return reinterpret_cast<void (*)(MapMarker*, GameBase*)>(at)(this, pNavMarkerObject);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x108178, GOG 0x166067
     // +0x120 ptr/r:i64/w:i64: Lua MapMarker:SetNavMarkerObject
-    uint8 _pad_0120[0x8];
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of MapMarker store 0x1daaa20 (unnamed, 1 slot), 0x1db0718 (unnamed, 2 slots), 0x1db0728 (unnamed, 2 slots) here.
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x697e36, GOG 0x71a9fa
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x17e2492, GOG 0x180ae7e
+    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1835d2f, GOG 0x185e153
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x108178, GOG 0x198218
     // +0x148 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x150 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
-    uint8 _pad_0130[0x28];
 };
 static_assert(sizeof(MapMarker) == 0x158, "MapMarker size");
+static_assert(offsetof(MapMarker, m_pUnk0120) == 0x120, "MapMarker::m_pUnk0120");
 static_assert(offsetof(MapMarker, m_pTable0128) == 0x128, "MapMarker::m_pTable0128");
+static_assert(offsetof(MapMarker, m_pUnk0130) == 0x130, "MapMarker::m_pUnk0130");
+static_assert(offsetof(MapMarker, m_pUnk0138) == 0x138, "MapMarker::m_pUnk0138");
+static_assert(offsetof(MapMarker, m_pUnk0140) == 0x140, "MapMarker::m_pUnk0140");
+static_assert(offsetof(MapMarker, m_pUnk0148) == 0x148, "MapMarker::m_pUnk0148");
+static_assert(offsetof(MapMarker, m_pUnk0150) == 0x150, "MapMarker::m_pUnk0150");
 
 }  // namespace sow

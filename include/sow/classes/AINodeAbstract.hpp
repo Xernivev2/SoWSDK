@@ -94,14 +94,51 @@ public:
         return reinterpret_cast<bool (*)(AINodeAbstract*, NPC*)>(at)(this, pUsable);
     }
 
-    uint8 _pad_0120[0x4C];
+    float m_fUnk0120;                            // +0x120  a float instruction uses it, Steam 0x10c8689, GOG 0x10f7605
+    float m_fUnk0124;                            // +0x124  a float instruction uses it, Steam 0x10c868d, GOG 0x10f7609
+    float m_fUnk0128;                            // +0x128  a float instruction uses it, Steam 0x10c86ae, GOG 0x10f762a
+    float m_fUnk012C;                            // +0x12C  a float instruction uses it, Steam 0x10c8698, GOG 0x10f7614
+    float m_fUnk0130;                            // +0x130  a float instruction uses it, Steam 0x10c86a0, GOG 0x10f761c
+    float m_fUnk0134;                            // +0x134  a float instruction uses it, Steam 0x10c86a5, GOG 0x10f7621
+    float m_fUnk0138;                            // +0x138  a float instruction uses it, Steam 0x2f7eba, GOG 0x3326ba
+    uint8 _pad_013C[0x4];
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x6df218, GOG 0x6dcad0
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x6df223, GOG 0x6dcadb
+    uint32 m_Unk0150;                            // +0x150  kind not proven: compared with zero, Steam 0x6df1fa, GOG 0x6dcab2
+    uint32 m_Unk0154;                            // +0x154  kind not proven: compared with zero, Steam 0x6df207, GOG 0x6dcabf
+    uint8 _pad_0158[0x8];
+    uint32 m_Unk0160;                            // +0x160  only moved: written, Steam 0x483c841, GOG 0x45b251
+    uint32 m_Unk0164;                            // +0x164  only moved: written, Steam 0x483c846, GOG 0x45b256
+    uint32 m_Unk0168;                            // +0x168  only moved: written, Steam 0x483c84c, GOG 0x45b25c
     uint8 m_bEnabled;                            // +0x16C  derived
     //     Lua AINodeAbstract:GetEnabled: this field is the method's only effect on self (through the leaf method 0x114a4a4).
+    uint8 m_Unk016D;                             // +0x16D  kind not proven: compared, Steam 0x35eb0c, GOG 0x417748
+    uint8 m_Unk016E;                             // +0x16E  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk016F;                             // +0x16F  kind not proven: compared with zero, Steam 0x1ad0a3e, GOG 0x1aefffe
     // +0x16F r:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
+    uint8 m_Unk0170;                             // +0x170  kind not proven: compared, Steam 0x10ce9fd, GOG 0x1113cad
     // +0x170 r:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
-    uint8 _pad_016D[0xB];
+    uint8 _pad_0171[0x7];
 };
 static_assert(sizeof(AINodeAbstract) == 0x178, "AINodeAbstract size");
+static_assert(offsetof(AINodeAbstract, m_fUnk0120) == 0x120, "AINodeAbstract::m_fUnk0120");
+static_assert(offsetof(AINodeAbstract, m_fUnk0124) == 0x124, "AINodeAbstract::m_fUnk0124");
+static_assert(offsetof(AINodeAbstract, m_fUnk0128) == 0x128, "AINodeAbstract::m_fUnk0128");
+static_assert(offsetof(AINodeAbstract, m_fUnk012C) == 0x12C, "AINodeAbstract::m_fUnk012C");
+static_assert(offsetof(AINodeAbstract, m_fUnk0130) == 0x130, "AINodeAbstract::m_fUnk0130");
+static_assert(offsetof(AINodeAbstract, m_fUnk0134) == 0x134, "AINodeAbstract::m_fUnk0134");
+static_assert(offsetof(AINodeAbstract, m_fUnk0138) == 0x138, "AINodeAbstract::m_fUnk0138");
+static_assert(offsetof(AINodeAbstract, m_pUnk0140) == 0x140, "AINodeAbstract::m_pUnk0140");
+static_assert(offsetof(AINodeAbstract, m_pUnk0148) == 0x148, "AINodeAbstract::m_pUnk0148");
+static_assert(offsetof(AINodeAbstract, m_Unk0150) == 0x150, "AINodeAbstract::m_Unk0150");
+static_assert(offsetof(AINodeAbstract, m_Unk0154) == 0x154, "AINodeAbstract::m_Unk0154");
+static_assert(offsetof(AINodeAbstract, m_Unk0160) == 0x160, "AINodeAbstract::m_Unk0160");
+static_assert(offsetof(AINodeAbstract, m_Unk0164) == 0x164, "AINodeAbstract::m_Unk0164");
+static_assert(offsetof(AINodeAbstract, m_Unk0168) == 0x168, "AINodeAbstract::m_Unk0168");
 static_assert(offsetof(AINodeAbstract, m_bEnabled) == 0x16C, "AINodeAbstract::m_bEnabled");
+static_assert(offsetof(AINodeAbstract, m_Unk016D) == 0x16D, "AINodeAbstract::m_Unk016D");
+static_assert(offsetof(AINodeAbstract, m_Unk016E) == 0x16E, "AINodeAbstract::m_Unk016E");
+static_assert(offsetof(AINodeAbstract, m_Unk016F) == 0x16F, "AINodeAbstract::m_Unk016F");
+static_assert(offsetof(AINodeAbstract, m_Unk0170) == 0x170, "AINodeAbstract::m_Unk0170");
 
 }  // namespace sow

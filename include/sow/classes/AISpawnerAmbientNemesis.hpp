@@ -28,15 +28,21 @@ public:
     // slots 0x31..0x31: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_031();  // slot 0x31, 1 implementation; parameters not known
 
-    uint8 _pad_01C0[0x18];
-    uint64 m_nFaction;                           // +0x1D8  derived
-    //     Property Faction: its class's reader 0x1ac4534 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Faction"), default).
+    uint8 _pad_01C0[0x8];
+    uint32 m_nUnk01C8;                           // +0x1C8  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
+    uint8 _pad_01CC[0x4];
+    uint32 m_nUnk01D0;                           // +0x1D0  used as an unsigned number, Steam 0x309ea9, GOG 0x131a5d
+    uint8 _pad_01D4[0x4];
+    void* m_pFaction;                            // +0x1D8  derived
+    //     Property Faction: its class's reader 0x1ac4534 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Faction"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
     uint8 m_bBranded;                            // +0x1E0  derived
     //     Property Branded: its class's reader 0x1ac4534 stores here the bool its object's property record holds for it, Get(record, Hash("Branded"), default).
     uint8 _pad_01E1[0x7];
 };
 static_assert(sizeof(AISpawnerAmbientNemesis) == 0x1E8, "AISpawnerAmbientNemesis size");
-static_assert(offsetof(AISpawnerAmbientNemesis, m_nFaction) == 0x1D8, "AISpawnerAmbientNemesis::m_nFaction");
+static_assert(offsetof(AISpawnerAmbientNemesis, m_nUnk01C8) == 0x1C8, "AISpawnerAmbientNemesis::m_nUnk01C8");
+static_assert(offsetof(AISpawnerAmbientNemesis, m_nUnk01D0) == 0x1D0, "AISpawnerAmbientNemesis::m_nUnk01D0");
+static_assert(offsetof(AISpawnerAmbientNemesis, m_pFaction) == 0x1D8, "AISpawnerAmbientNemesis::m_pFaction");
 static_assert(offsetof(AISpawnerAmbientNemesis, m_bBranded) == 0x1E0, "AISpawnerAmbientNemesis::m_bBranded");
 
 }  // namespace sow

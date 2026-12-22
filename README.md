@@ -10,7 +10,7 @@ every named member and virtual function carries the evidence that proves it.
 
 Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by its SHA-256.
 
-## Status (`main`, 2026-12-19; last release 0.2.0, 2026-12-18)
+## Status (`main`, 2026-12-22; last release 0.2.0, 2026-12-18)
 
 | Part | State |
 | --- | --- |
@@ -23,16 +23,17 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Virtual functions named | 64: 56 by the Lua method that calls exactly that slot, and 8 holding the very function one of those holds at that slot (BaseLayerClass's and BrushBase's SetVisible, GetVisible, Remove and RemoveFromWorld, BaseClass's); each receives every argument of its method; names confirmed in game come in through `facts/slots.json`, checked against the tables |
 | Virtual signatures | the 64 named slots: 51 proven whole (33 of their returns `void` because an implementation returns nothing and none a value), 13 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,068; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 436 tables read) |
 | Unnamed virtual functions' signatures (item 3.11) | of the 346 unnamed slots, 88 with the parameters and the return type the game's code proves, 99 more with the parameters (declared `void`), 159 open, what is known of each in a comment; from what each of the 2,001 table functions reads and returns and what 265 calls through an object's own table pass and use, alike on both builds; held blind to the 64 named slots, no type or parameter it proves is wrong and 3 of 43 lists are short (a parameter no implementation reads leaves no trace) |
-| Members named | 292: 143 by accessor methods (Get/Set/Is/Has, an Is-predicate and its setter naming one subject; 88 the field that is the accessor's only effect on self, 32 of them through a leaf method that touches the field and nothing else; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes, of a value made from its argument; 6 the field a virtual accessor's implementations return or store; 4 the field their method's returned value is read from; 4 from what a setter's handler stores: three floats in a row, constants a family of setters shares, an argument beside cleared flags; 14 by two of these), 145 by the property their class's reader fills them with (`Get(record, Hash("LookAtLocked"), default)` stored there on every path, the name a literal in the exe; 174 fields in all, the 29 an accessor also names keeping its name with the property's proof; 4 are quoted by the game's own messages, `m_bCanSpawnWithoutTrait == false`, and have the source's name), 4 hand-named with checked proofs; 196 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there); and 35 fields of what 8 members point to, in views nested in their classes (CCharacter's `m_pCombat`: health, its maximum and its fraction, the dead flag, the XP level), with 7 pointers no one has named yet (`NPC::m_pUnk2CE8` among them); and 32 members their class's constructor fills through their address (NPC's 14 components among them), the 31 no other rule declares declared `m_pUnk<offset>` pointers that say what the constructor stores there: its size, whether it has a table, the function that builds it on each build |
+| Members named | 292: 143 by accessor methods (Get/Set/Is/Has, an Is-predicate and its setter naming one subject; 88 the field that is the accessor's only effect on self, 32 of them through a leaf method that touches the field and nothing else; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes, of a value made from its argument; 6 the field a virtual accessor's implementations return or store; 4 the field their method's returned value is read from; 4 from what a setter's handler stores: three floats in a row, constants a family of setters shares, an argument beside cleared flags; 14 by two of these), 145 by the property their class's reader fills them with (`Get(record, Hash("LookAtLocked"), default)` stored there on every path, the name a literal in the exe; 174 fields in all, the 29 an accessor also names keeping its name with the property's proof; 4 are quoted by the game's own messages, `m_bCanSpawnWithoutTrait == false`, and have the source's name), 4 hand-named with checked proofs; 196 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there); and 35 fields of what 8 members point to, in views nested in their classes (CCharacter's `m_pCombat`: health, its maximum and its fraction, the dead flag, the XP level), with 7 pointers no one has named yet (`NPC::m_pUnk2CE8` among them); and 32 members their class's constructor fills through their address (NPC's 14 components among them), the 30 no other rule declares declared `m_pUnk<offset>` pointers that say what the constructor stores there: its size, whether it has a table, the function that builds it on each build |
+| Fields declared by offset (item 3.13) | 6,075 more in 237 classes, typed by what the classes' own functions, and all they hand the object to, do with them on both builds (memory reached through it: `m_pUnk02D0`; used by a float instruction: `m_fUnk02C4`), each with the instruction that shows it; 2,009 of the 6,575 fields so proven have a proven width and no proven kind (`m_Unk02B8`) |
 | Non-virtual methods named (item 1.7) | 744, each the one function a Lua method's handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters (return type unproven: nothing uses the result, and at 452 none of the function's call sites in the exe reads it), 7 unproven (5 a Lua integer passed one byte wide); each class's header declares its 737 as members that call the running build's address (item 2.4) and lists the 7 unproven, with the proving Lua method and the Steam and GOG addresses |
 | Free functions named (item 3.10, step 1) | 23, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack (`System::GetPlayer`, `Math::GetRandomInt`): 7 signatures proven whole, 8 with proven parameters (return type unproven), 8 unproven; the 15 not unproven declared in `include/sow/script/<Class>.hpp` as calls through the running build's address; 47 more static functions call theirs on an object a global leads to and 8 are shaped as methods, named once item 3.4 names their classes |
 | Classes outside the engine's class table (item 3.12) | 73 the exe's own texts name (`CUIHUDCombat`, `CUIPauseMenuBaseLayer`, `CUIQuestCompleteLayer`), each with its exact size, table, slot count and constructor and no member yet, and 4 singletons (`CAvianMgr`, `CSpiderMgr`, `CClutterMgr`, `CNativeLifeMgr`) with the global that holds each, in `include/sow/named_classes.hpp` |
 | Address IDs (item 2.1) | 2,668 on each build in `data/<build>/addresses.json`, each a name (`ClassDef:NPC`, `Ctor:NPC`, `Dtor:NPC`, `VTable:NPC`, `NPC::GetFollowers`, `System::GetPlayer`, `Global:CAvianMgr`), never an address; every one paired across the builds and held to its exe (a function's start, a table's first entry, a record's name) |
 | Class identity and member classes (item 3.4, in progress) | 5,513 class tables the code stores on Steam, 5,271 on GOG, all 436 engine classes' among them; which classes each of about 36,000 functions is a method of; 625 objects built in place inside engine classes' objects and 62 second tables (the tables their methods store there); as leads, 53 member pointers and 163 objects inside with one candidate class, and the objects along globals' paths handlers call methods on |
-| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' and 23 / 23 free functions' names and signatures, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 174 / 174 fields named by properties, every member's and object's candidate classes |
+| Steam and GOG agree | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods' and 23 / 23 free functions' names and signatures, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 174 / 174 fields named by properties, 3,395 / 3,395 fields' widths, kinds and signs, every member's and object's candidate classes |
 
-Everything else is padding, with every offset that a script method touches listed beside it as a
-lead for the next name.
+Everything else is padding: bytes no function of the class is seen to use alone, with every offset
+that a script method touches listed beside it as a lead for the next name.
 
 ## How it works
 
@@ -63,7 +64,10 @@ game install.
    `bool` because its callers test one byte and each of its four implementations returns only 0
    or 1; SetDepthOfFieldToDefaults returns `void` because its implementation writes no return
    register.
-6. **Headers.** One header per class, `static_assert` on every size and member offset, compiled
+6. **Fields.** Every place a class's own functions read or write through `this` is a field of it, at the
+   width they use and of the kind their instructions prove. Both builds must use it, and together
+   decide it.
+7. **Headers.** One header per class, `static_assert` on every size and member offset, compiled
    with MSVC on every generation.
 
 ## Using the headers
@@ -99,6 +103,9 @@ sow::BaseClass* ThePlayer() {
 - A member pointer whose fields Lua methods reach is a pointer to a view of what it points to
   (`CCharacter::CombatView`): those fields at their offsets and nothing else, so it has no size and
   is used through the pointer only. A pointer no one has named yet is `m_pUnk` and its offset.
+- A field no one has named has its offset for a name and its kind for a prefix: `m_pUnk02D0`,
+  `m_fUnk02C4`, `m_bUnk0020`, `m_nUnk0014`. `m_Unk02B8` has a proven width and no proven kind: its
+  `uint64` may be a pointer or a handle. Such a name goes when the field gets its own.
 - `Unk_0A3()` is virtual slot 0xA3, whose name is unknown. Marked `SOW_UNNAMED_SLOT`, it has the
   parameters and the return type the game's code proves (`bool Unk_071(uint32 nArg1)`) and can be
   called so; `SOW_UNNAMED_RESULT`: the parameters, with the return type not proven and declared
@@ -185,12 +192,11 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
   virtuals, and to each of the 1,068 overrides through its class, must read the engine's table
   entry for its slot, and must pass each argument where the engine's own call passes it
   (`SetVisible(true)` sets `dl` to 1).
-- **Mutation check.** Five hundred and sixteen deliberate bugs, one per rule; the tests must
-  catch all of them. A mutant whose tests all skip counts as not run, never as caught.
+- **Mutation check.** 1,274 deliberate bugs, at least one per rule; the tests must catch all of them. A mutant whose tests all skip counts as not run, never as caught.
 - **Continuous integration.** Every push and pull request runs the checks that need no game exe on
   Windows with MSVC, on Python 3.14: the committed headers, `derived.md` and the build
   comparison must be exactly what the generator writes from `data/`, the headers must compile, the
-  tests must pass, and the mutation check must hold. The 118 tests that read a game exe skip
+  tests must pass, and the mutation check must hold. The 148 tests that read a game exe skip
   there; `tests/exe_tests.txt` names them, and any other skip fails the run.
 
 ## Layout
@@ -200,11 +206,14 @@ sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, h
                inheritance, bindings, luahelpers, luastack, luaforms, emulate, argflow, argvalues,
                argcallees, argslots, registry, globalobj, flowgraph, returns, implreturns,
                callsites, census, methods, arguments, derive, destructor, signatures, slotparams,
-               slotcalls, slotproof, facts, emit_cpp, cppcheck, catalog
+               slotcalls, slotproof, slotaccess, imports, insns, registers, functions, retpaths,
+               storepaths, writepaths, propnames, pointees, fills, fields, diagnostics, registration,
+               addresses, facts, emit_cpp, emit_ids, emit_named, cppcheck, catalog
 facts/         hand-named members and slot names with their proofs (the only hand-edited input)
-data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, report.md, derived.md
-               (every address is here)
-include/sow/   generated headers: core.hpp, sow.hpp, classes/<Class>.hpp
+data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, fields.json,
+               addresses.json, report.md, derived.md (every address is here)
+include/sow/   generated headers: core.hpp, sow.hpp, ids.hpp, address.hpp, named_classes.hpp,
+               classes/<Class>.hpp, script/<Class>.hpp
 tests/         readers pinned to measured values, plus controls that must fail
 tools/         mutation_check.py (its mutants in mutants/, one module per roadmap part), check_skips.py
 docs/          lua-internals.md: the engine's Lua taken apart, with both builds' addresses
@@ -218,7 +227,7 @@ The plan for each is in [ROADMAP.md](ROADMAP.md).
 - Signatures: 13 of the 64 named slots lack a proven return type: no binding uses the result, and no
   implementation of theirs is read as returning nothing (roadmap item 3.4 reads the objects their
   calls go through). 159 of the 346 unnamed slots have no signature: an implementation hands its
-  registers on to code the reader does not follow (item 3.11, step 6). A signature proven of an
+  registers on to code the reader does not follow (item 3.11, step 7). A signature proven of an
   unnamed slot says how it can be called: a parameter that no implementation reads and no known call
   passes is not seen.
 - Non-virtual methods: 744 are named and typed, with stable IDs, 737 declared callable through
@@ -233,8 +242,8 @@ The plan for each is in [ROADMAP.md](ROADMAP.md).
   CinematicMaterialController, is built on a C++ base no ClassDef record names. Below them, 294
   slots in 13 classes are undecided: no table tells whether the class or its base overrides them.
   Each header lists them.
-- 2 concrete classes (CAnimatedExtra, GameModeChangeTrigger) have no table read yet.
-- Second tables (embedded polymorphic parts, such as GameBase's at +0xF0) are inside padding.
+- 2,009 fields have a proven width and no proven kind, and what most member pointers point to is not
+  known (items 3.4, 3.13 and 3.14).
 - The Microsoft Store build is not supported: its exe cannot be read from disk.
 
 ## Legal

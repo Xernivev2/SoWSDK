@@ -26,8 +26,13 @@ public:
     SOW_UNNAMED_SLOT void Unk_027() override;  // slot 0x27, declared on CClientCinematicLightBase
     SOW_UNNAMED_SLOT void* Unk_028(void* pArg1) override;  // slot 0x28, declared on CClientCinematicLightBase
 
-    uint8 _pad_0140[0x10];
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x341c41, GOG 0x133e21
+    float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x1d6b453, GOG 0x1d84fd3
+    float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1d6b4b8, GOG 0x1d85038
 };
 static_assert(sizeof(CClientCinematicSpotLight) == 0x150, "CClientCinematicSpotLight size");
+static_assert(offsetof(CClientCinematicSpotLight, m_pUnk0140) == 0x140, "CClientCinematicSpotLight::m_pUnk0140");
+static_assert(offsetof(CClientCinematicSpotLight, m_fUnk0148) == 0x148, "CClientCinematicSpotLight::m_fUnk0148");
+static_assert(offsetof(CClientCinematicSpotLight, m_fUnk014C) == 0x14C, "CClientCinematicSpotLight::m_fUnk014C");
 
 }  // namespace sow

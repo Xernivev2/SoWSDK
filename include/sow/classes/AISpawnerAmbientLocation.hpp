@@ -41,10 +41,10 @@ public:
         return reinterpret_cast<void (*)(AISpawnerAmbientLocation*, void*)>(at)(this, pLocation);
     }
 
-    uint64 m_nLocation;                          // +0x1C0  derived
-    //     Lua AISpawnerAmbientLocation:GetLocation, AISpawnerAmbientLocation:SetLocation: this field is the method's only effect on self (through the leaf method 0x1ac3e68). Property Location: its class's reader 0x1ac3dd0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Location"), default).
+    void* m_pLocation;                           // +0x1C0  derived
+    //     Lua AISpawnerAmbientLocation:GetLocation, AISpawnerAmbientLocation:SetLocation: this field is the method's only effect on self (through the leaf method 0x1ac3e68). Property Location: its class's reader 0x1ac3dd0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Location"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
 };
 static_assert(sizeof(AISpawnerAmbientLocation) == 0x1C8, "AISpawnerAmbientLocation size");
-static_assert(offsetof(AISpawnerAmbientLocation, m_nLocation) == 0x1C0, "AISpawnerAmbientLocation::m_nLocation");
+static_assert(offsetof(AISpawnerAmbientLocation, m_pLocation) == 0x1C0, "AISpawnerAmbientLocation::m_pLocation");
 
 }  // namespace sow

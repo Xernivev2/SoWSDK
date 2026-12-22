@@ -21,12 +21,20 @@ public:
     // overrides: DisableAIDetectionVolume's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_0120[0x18];
+    uint32 m_Unk0120;                            // +0x120  only moved: read, Steam 0x1a45b7b, GOG 0x1a67593
+    uint8 _pad_0124[0x4];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1163393, GOG 0x119463f
     uint8 m_bStartEnabled;                       // +0x138  derived
     //     Property StartEnabled: its class's reader 0x1a45a3c stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
-    uint8 _pad_0139[0x7];
+    uint8 m_Unk0139;                             // +0x139  only moved: written, Steam 0x1a45bc4, GOG 0x1a675dc
+    uint8 _pad_013A[0x6];
 };
 static_assert(sizeof(DisableAIDetectionVolume) == 0x140, "DisableAIDetectionVolume size");
+static_assert(offsetof(DisableAIDetectionVolume, m_Unk0120) == 0x120, "DisableAIDetectionVolume::m_Unk0120");
+static_assert(offsetof(DisableAIDetectionVolume, m_pUnk0128) == 0x128, "DisableAIDetectionVolume::m_pUnk0128");
+static_assert(offsetof(DisableAIDetectionVolume, m_pUnk0130) == 0x130, "DisableAIDetectionVolume::m_pUnk0130");
 static_assert(offsetof(DisableAIDetectionVolume, m_bStartEnabled) == 0x138, "DisableAIDetectionVolume::m_bStartEnabled");
+static_assert(offsetof(DisableAIDetectionVolume, m_Unk0139) == 0x139, "DisableAIDetectionVolume::m_Unk0139");
 
 }  // namespace sow

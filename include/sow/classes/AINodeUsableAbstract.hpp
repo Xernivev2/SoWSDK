@@ -43,19 +43,41 @@ public:
 
     void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.
-    uint8 _pad_0180[0x20];
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x2f2d39, GOG 0x2f70a1
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x2f2d44, GOG 0x2f70ac
+    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x2bffc1, GOG 0x520fe5
+    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x35b6cd, GOG 0x416f63
     void* m_pTable01A0;                          // +0x1A0  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.
-    uint8 _pad_01A8[0x20];
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x2f2d39, GOG 0x2f70a1
+    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x2f2d44, GOG 0x2f70ac
+    void* m_pUnk01B8;                            // +0x1B8  an address is stored in it, Steam 0x2bffd3, GOG 0x520ff7
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x35e340, GOG 0x416f7c
     void* m_pTable01C8;                          // +0x1C8  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.
-    uint8 _pad_01D0[0x38];
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x2f2d39, GOG 0x2f70a1
+    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x2f2d44, GOG 0x2f70ac
+    void* m_pUnk01E0;                            // +0x1E0  an address is stored in it, Steam 0x2bfff0, GOG 0x521014
+    void* m_pUnk01E8;                            // +0x1E8  memory is reached through it, Steam 0x11acdc, GOG 0x179fa4
+    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk01F8;                            // +0x1F8  kind not proven: compared, Steam 0x690399; used as an integer, GOG 0x1aec43d
+    uint8 _pad_0200[0x4];
+    uint8 m_Unk0204;                             // +0x204  kind not proven: compared with zero, Steam 0x1accec4, GOG 0x1aec444
+    uint8 _pad_0205[0x3];
     void* m_pTable0208;                          // +0x208  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db09d8 (unnamed, 2 slots) here.
-    uint8 _pad_0210[0x23];
+    void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
+    void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
+    void* m_pUnk0220;                            // +0x220  an address is stored in it, Steam 0x2c0030, GOG 0x521054
+    void* m_pUnk0228;                            // +0x228  memory is reached through it, Steam 0x35e3b2, GOG 0x416fee
+    uint8 m_Unk0230;                             // +0x230  kind not proven: compared, Steam 0x7795eb, GOG 0x1a2c9e
+    uint8 m_Unk0231;                             // +0x231  kind not proven: compared with zero, Steam 0xf3b2b6, GOG 0xf55cf6
+    uint8 m_Unk0232;                             // +0x232  kind not proven: compared with zero, Steam 0x1ab32b2, GOG 0x1ad41ae
     uint8 m_bFace;                               // +0x233  derived
     //     Property Face: its class's reader 0x35f7b0 stores here the bool its object's property record holds for it, Get(record, Hash("Face"), default).
-    uint8 _pad_0234[0x4];
+    uint8 m_Unk0234;                             // +0x234  kind not proven: compared, Steam 0x120773, GOG 0x13a223
+    uint8 m_Unk0235;                             // +0x235  kind not proven: compared with zero, Steam 0x1acd2f4, GOG 0x1aec874
+    uint8 _pad_0236[0x2];
     float m_fAutoNodePriority;                   // +0x238  derived
     //     Property AutoNodePriority: its class's reader 0x35f7b0 stores here the float its object's property record holds for it, Get(record, Hash("AutoNodePriority"), default).
     uint8 m_bAutoEngageOnly;                     // +0x23C  derived
@@ -64,10 +86,34 @@ public:
 };
 static_assert(sizeof(AINodeUsableAbstract) == 0x240, "AINodeUsableAbstract size");
 static_assert(offsetof(AINodeUsableAbstract, m_pTable0178) == 0x178, "AINodeUsableAbstract::m_pTable0178");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk0180) == 0x180, "AINodeUsableAbstract::m_pUnk0180");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk0188) == 0x188, "AINodeUsableAbstract::m_pUnk0188");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk0190) == 0x190, "AINodeUsableAbstract::m_pUnk0190");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk0198) == 0x198, "AINodeUsableAbstract::m_pUnk0198");
 static_assert(offsetof(AINodeUsableAbstract, m_pTable01A0) == 0x1A0, "AINodeUsableAbstract::m_pTable01A0");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk01A8) == 0x1A8, "AINodeUsableAbstract::m_pUnk01A8");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk01B0) == 0x1B0, "AINodeUsableAbstract::m_pUnk01B0");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk01B8) == 0x1B8, "AINodeUsableAbstract::m_pUnk01B8");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk01C0) == 0x1C0, "AINodeUsableAbstract::m_pUnk01C0");
 static_assert(offsetof(AINodeUsableAbstract, m_pTable01C8) == 0x1C8, "AINodeUsableAbstract::m_pTable01C8");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk01D0) == 0x1D0, "AINodeUsableAbstract::m_pUnk01D0");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk01D8) == 0x1D8, "AINodeUsableAbstract::m_pUnk01D8");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk01E0) == 0x1E0, "AINodeUsableAbstract::m_pUnk01E0");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk01E8) == 0x1E8, "AINodeUsableAbstract::m_pUnk01E8");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk01F0) == 0x1F0, "AINodeUsableAbstract::m_pUnk01F0");
+static_assert(offsetof(AINodeUsableAbstract, m_Unk01F8) == 0x1F8, "AINodeUsableAbstract::m_Unk01F8");
+static_assert(offsetof(AINodeUsableAbstract, m_Unk0204) == 0x204, "AINodeUsableAbstract::m_Unk0204");
 static_assert(offsetof(AINodeUsableAbstract, m_pTable0208) == 0x208, "AINodeUsableAbstract::m_pTable0208");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk0210) == 0x210, "AINodeUsableAbstract::m_pUnk0210");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk0218) == 0x218, "AINodeUsableAbstract::m_pUnk0218");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk0220) == 0x220, "AINodeUsableAbstract::m_pUnk0220");
+static_assert(offsetof(AINodeUsableAbstract, m_pUnk0228) == 0x228, "AINodeUsableAbstract::m_pUnk0228");
+static_assert(offsetof(AINodeUsableAbstract, m_Unk0230) == 0x230, "AINodeUsableAbstract::m_Unk0230");
+static_assert(offsetof(AINodeUsableAbstract, m_Unk0231) == 0x231, "AINodeUsableAbstract::m_Unk0231");
+static_assert(offsetof(AINodeUsableAbstract, m_Unk0232) == 0x232, "AINodeUsableAbstract::m_Unk0232");
 static_assert(offsetof(AINodeUsableAbstract, m_bFace) == 0x233, "AINodeUsableAbstract::m_bFace");
+static_assert(offsetof(AINodeUsableAbstract, m_Unk0234) == 0x234, "AINodeUsableAbstract::m_Unk0234");
+static_assert(offsetof(AINodeUsableAbstract, m_Unk0235) == 0x235, "AINodeUsableAbstract::m_Unk0235");
 static_assert(offsetof(AINodeUsableAbstract, m_fAutoNodePriority) == 0x238, "AINodeUsableAbstract::m_fAutoNodePriority");
 static_assert(offsetof(AINodeUsableAbstract, m_bAutoEngageOnly) == 0x23C, "AINodeUsableAbstract::m_bAutoEngageOnly");
 

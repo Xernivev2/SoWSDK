@@ -26,9 +26,30 @@ public:
 
     void* m_pTable0140;                          // +0x140  derived  the table of an object built in place here
     //     The methods of CClientCinematicSound store 0x1dbbe48 (unnamed, 6 slots) here.
-    uint8 _pad_0148[0x38];
+    uint32 m_Unk0148;                            // +0x148  kind not proven: compared, Steam 0x36e2c1, GOG 0x12c891
+    uint32 m_nUnk014C;                           // +0x14C  masked, Steam 0x36e2ca, GOG 0x12c89a
+    uint8 m_Unk0150;                             // +0x150  kind not proven: compared, Steam 0x36e297, GOG 0x12c867
+    uint8 _pad_0151[0x7];
+    void* m_pUnk0158;                            // +0x158  an address is stored in it, Steam 0x1d68b71, GOG 0x1d826f1
+    float m_fUnk0160;                            // +0x160  a float instruction uses it, Steam 0x1d68d0e, GOG 0x1d8288e
+    float m_fUnk0164;                            // +0x164  a float instruction uses it, Steam 0x1d68cf2, GOG 0x1d82872
+    float m_fUnk0168;                            // +0x168  a float instruction uses it, Steam 0x1d68d00, GOG 0x1d82880
+    float m_fUnk016C;                            // +0x16C  a float instruction uses it, Steam 0x1d68d17, GOG 0x1d82897
+    float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x1d68d2e, GOG 0x1d828ae
+    float m_fUnk0174;                            // +0x174  a float instruction uses it, Steam 0x1d68d25, GOG 0x1d828a5
+    uint8 _pad_0178[0x8];
 };
 static_assert(sizeof(CClientCinematicSound) == 0x180, "CClientCinematicSound size");
 static_assert(offsetof(CClientCinematicSound, m_pTable0140) == 0x140, "CClientCinematicSound::m_pTable0140");
+static_assert(offsetof(CClientCinematicSound, m_Unk0148) == 0x148, "CClientCinematicSound::m_Unk0148");
+static_assert(offsetof(CClientCinematicSound, m_nUnk014C) == 0x14C, "CClientCinematicSound::m_nUnk014C");
+static_assert(offsetof(CClientCinematicSound, m_Unk0150) == 0x150, "CClientCinematicSound::m_Unk0150");
+static_assert(offsetof(CClientCinematicSound, m_pUnk0158) == 0x158, "CClientCinematicSound::m_pUnk0158");
+static_assert(offsetof(CClientCinematicSound, m_fUnk0160) == 0x160, "CClientCinematicSound::m_fUnk0160");
+static_assert(offsetof(CClientCinematicSound, m_fUnk0164) == 0x164, "CClientCinematicSound::m_fUnk0164");
+static_assert(offsetof(CClientCinematicSound, m_fUnk0168) == 0x168, "CClientCinematicSound::m_fUnk0168");
+static_assert(offsetof(CClientCinematicSound, m_fUnk016C) == 0x16C, "CClientCinematicSound::m_fUnk016C");
+static_assert(offsetof(CClientCinematicSound, m_fUnk0170) == 0x170, "CClientCinematicSound::m_fUnk0170");
+static_assert(offsetof(CClientCinematicSound, m_fUnk0174) == 0x174, "CClientCinematicSound::m_fUnk0174");
 
 }  // namespace sow

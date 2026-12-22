@@ -25,13 +25,46 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of CComplexAnimVisualization store 0x1ffb5d8 (unnamed, 3 slots) here.
-    uint8 _pad_0128[0x20];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1c84163, GOG 0x1c9edfb
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1c8416f, GOG 0x1c9ee07
+    uint8 _pad_0138[0x8];
+    uint64 m_Unk0140;                            // +0x140  kind not proven: compared, Steam 0x1c843ff, GOG 0x1c9f097
     void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
     //     The methods of CComplexAnimVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb5f0 (unnamed, 2 slots), 0x1ffb600 (unnamed, 2 slots) here.
-    uint8 _pad_0150[0x1F0];
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1c841eb, GOG 0x1c9ee83
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1c841f6, GOG 0x1c9ee8e
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1c840fc, GOG 0x1c9ed94
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x1be88a4, GOG 0x1c06158
+    float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x1c84c42, GOG 0x1c9f8da
+    uint8 _pad_0174[0x4];
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x10ce9c, GOG 0x28eaac
+    uint64 m_Unk0180;                            // +0x180  kind not proven: compared, Steam 0x1c8419e, GOG 0x1c9ee36
+    uint8 _pad_0188[0x4];
+    uint8 m_Unk018C;                             // +0x18C  kind not proven: compared with zero, Steam 0x5eafe3, GOG 0x5c7747
+    uint8 _pad_018D[0x4B];
+    uint8 m_Unk01D8;                             // +0x1D8  only moved: set to 0, Steam 0x43dac9, GOG 0x186f89
+    uint8 _pad_01D9[0x11F];
+    uint8 m_Unk02F8;                             // +0x2F8  only moved: set to 0, Steam 0x43dae8, GOG 0x186fa8
+    uint8 _pad_02F9[0x27];
+    uint8 m_Unk0320;                             // +0x320  only moved: set to 0, Steam 0x43daf5, GOG 0x186fb5
+    uint8 _pad_0321[0x1F];
 };
 static_assert(sizeof(CComplexAnimVisualization) == 0x340, "CComplexAnimVisualization size");
 static_assert(offsetof(CComplexAnimVisualization, m_pTable0120) == 0x120, "CComplexAnimVisualization::m_pTable0120");
+static_assert(offsetof(CComplexAnimVisualization, m_pUnk0128) == 0x128, "CComplexAnimVisualization::m_pUnk0128");
+static_assert(offsetof(CComplexAnimVisualization, m_pUnk0130) == 0x130, "CComplexAnimVisualization::m_pUnk0130");
+static_assert(offsetof(CComplexAnimVisualization, m_Unk0140) == 0x140, "CComplexAnimVisualization::m_Unk0140");
 static_assert(offsetof(CComplexAnimVisualization, m_pTable0148) == 0x148, "CComplexAnimVisualization::m_pTable0148");
+static_assert(offsetof(CComplexAnimVisualization, m_pUnk0150) == 0x150, "CComplexAnimVisualization::m_pUnk0150");
+static_assert(offsetof(CComplexAnimVisualization, m_pUnk0158) == 0x158, "CComplexAnimVisualization::m_pUnk0158");
+static_assert(offsetof(CComplexAnimVisualization, m_pUnk0160) == 0x160, "CComplexAnimVisualization::m_pUnk0160");
+static_assert(offsetof(CComplexAnimVisualization, m_pUnk0168) == 0x168, "CComplexAnimVisualization::m_pUnk0168");
+static_assert(offsetof(CComplexAnimVisualization, m_fUnk0170) == 0x170, "CComplexAnimVisualization::m_fUnk0170");
+static_assert(offsetof(CComplexAnimVisualization, m_pUnk0178) == 0x178, "CComplexAnimVisualization::m_pUnk0178");
+static_assert(offsetof(CComplexAnimVisualization, m_Unk0180) == 0x180, "CComplexAnimVisualization::m_Unk0180");
+static_assert(offsetof(CComplexAnimVisualization, m_Unk018C) == 0x18C, "CComplexAnimVisualization::m_Unk018C");
+static_assert(offsetof(CComplexAnimVisualization, m_Unk01D8) == 0x1D8, "CComplexAnimVisualization::m_Unk01D8");
+static_assert(offsetof(CComplexAnimVisualization, m_Unk02F8) == 0x2F8, "CComplexAnimVisualization::m_Unk02F8");
+static_assert(offsetof(CComplexAnimVisualization, m_Unk0320) == 0x320, "CComplexAnimVisualization::m_Unk0320");
 
 }  // namespace sow

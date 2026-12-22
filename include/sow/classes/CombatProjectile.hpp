@@ -25,9 +25,203 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CombatProjectile store 0x1fac538 (second, 43 slots) here.
-    uint8 _pad_0128[0x2B0];
+    void* m_pUnk0128;                            // +0x128  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x11cdbf, GOG 0x1f9f82
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x11cdca, GOG 0x1fda4c
+    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x2e2126, GOG 0x32d0ca
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x10ea64, GOG 0x13d190
+    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x4ee47f, GOG 0x18f18b
+    uint32 m_Unk0158;                            // +0x158  only moved: written, Steam 0x182112, GOG 0x1ee642
+    uint32 m_Unk015C;                            // +0x15C  only moved: written, Steam 0x182117, GOG 0x1ee647
+    uint32 m_Unk0160;                            // +0x160  only moved: written, Steam 0x182122, GOG 0x1ee652
+    uint8 _pad_0164[0x4C];
+    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x1093a6, GOG 0x18937b
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x1c8554, GOG 0x320564
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x10ce9c, GOG 0x28eaac
+    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x1100eb, GOG 0x1f9e00
+    uint32 m_nUnk01D0;                           // +0x1D0  used as an unsigned number, Steam 0x1100d2, GOG 0x42fac2
+    uint8 m_bUnk01D4;                            // +0x1D4  set to 1, Steam 0x11016d, GOG 0x42fb5d
+    uint8 _pad_01D5[0x3];
+    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x10ce9c, GOG 0x28eaac
+    uint64 m_Unk01E0;                            // +0x1E0  kind not proven: used as an integer, Steam 0x115f365, GOG 0x1182c51
+    uint8 _pad_01E8[0x4];
+    uint8 m_Unk01EC;                             // +0x1EC  kind not proven: compared with zero, Steam 0x115f38b, GOG 0x1182c77
+    uint8 _pad_01ED[0x3];
+    void* m_pUnk01F0;                            // +0x1F0  an address is stored in it, Steam 0x4ee40f, GOG 0x18f11b
+    void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x10e777, GOG 0x18f125
+    void* m_pUnk0200;                            // +0x200  memory is reached through it, Steam 0x10e782, GOG 0x18f130
+    void* m_pUnk0208;                            // +0x208  an address is stored in it, Steam 0x4ee466, GOG 0x18f172
+    void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x1139a8, GOG 0x10cc1c
+    void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0220;                            // +0x220  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0228;                            // +0x228  an address is stored in it, Steam 0x4c908f, GOG 0x162eff
+    void* m_pUnk0230;                            // +0x230  memory is reached through it, Steam 0x4c9099, GOG 0x162f09
+    void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x4c90a4, GOG 0x162f14
+    void* m_pUnk0240;                            // +0x240  an address is stored in it, Steam 0x4ca4a2, GOG 0x18f0fe
+    uint8 _pad_0248[0x8];
+    void* m_pUnk0250;                            // +0x250  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
+    void* m_pUnk0258;                            // +0x258  memory is reached through it, Steam 0x11cdbf, GOG 0x1f9f82
+    void* m_pUnk0260;                            // +0x260  memory is reached through it, Steam 0x11cdca, GOG 0x1fda4c
+    void* m_pUnk0268;                            // +0x268  an address is stored in it, Steam 0x2e2126, GOG 0x32d0ca
+    void* m_pUnk0270;                            // +0x270  memory is reached through it, Steam 0x1e6e82, GOG 0x42fe36
+    void* m_pUnk0278;                            // +0x278  an address is stored in it, Steam 0x191577, GOG 0x174abf
+    void* m_pUnk0280;                            // +0x280  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
+    void* m_pUnk0288;                            // +0x288  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk0290;                            // +0x290  an address is stored in it, Steam 0x1c3412, GOG 0x174ab6
+    void* m_pUnk0298;                            // +0x298  memory is reached through it, Steam 0x18d908, GOG 0x13172f
+    void* m_pUnk02A0;                            // +0x2A0  an address is stored in it, Steam 0x4ee3ab, GOG 0x18e723
+    void* m_pUnk02A8;                            // +0x2A8  memory is reached through it, Steam 0x4ee3c9, GOG 0x18e741
+    void* m_pUnk02B0;                            // +0x2B0  memory is reached through it, Steam 0x4ee3d4, GOG 0x18e74c
+    void* m_pUnk02B8;                            // +0x2B8  an address is stored in it, Steam 0x4ee3a2, GOG 0x18e71a
+    void* m_pUnk02C0;                            // +0x2C0  memory is reached through it, Steam 0x4dc9d0, GOG 0x18d3e4
+    void* m_pUnk02C8;                            // +0x2C8  an address is stored in it, Steam 0xe8703e, GOG 0xe76a7e
+    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0xe898e5, GOG 0xe793b5
+    void* m_pUnk02D8;                            // +0x2D8  memory is reached through it, Steam 0xe898f0, GOG 0xe793c0
+    void* m_pUnk02E0;                            // +0x2E0  an address is stored in it, Steam 0xe87032, GOG 0xe76a72
+    uint8 _pad_02E8[0x8];
+    void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x108178, GOG 0x10d5ad4
+    void* m_pUnk02F8;                            // +0x2F8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    // +0x308  8 bytes moved at once, one field or several: written, Steam 0x10fd3d, GOG 0x42f705
+    // +0x310  8 bytes moved at once, one field or several: written, Steam 0x1e6c62, GOG 0x42fc16
+    uint8 _pad_0308[0x10];
+    void* m_pUnk0318;                            // +0x318  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    uint32 m_nUnk0320;                           // +0x320  used as an integer, Steam 0x1183ea, GOG 0x36fcda
+    uint8 _pad_0324[0xC];
+    float m_fUnk0330;                            // +0x330  a float instruction uses it, Steam 0x1178f3, GOG 0x10cc47
+    float m_fUnk0334;                            // +0x334  a float instruction uses it, Steam 0x1178ee, GOG 0x10cc42
+    float m_fUnk0338;                            // +0x338  a float instruction uses it, Steam 0x1178fd, GOG 0x10cc27
+    float m_fUnk033C;                            // +0x33C  a float instruction uses it, Steam 0x186094, GOG 0x1f25c4
+    float m_fUnk0340;                            // +0x340  a float instruction uses it, Steam 0x1860b4, GOG 0x1f25e4
+    float m_fUnk0344;                            // +0x344  a float instruction uses it, Steam 0x1860cd, GOG 0x1f25fd
+    float m_fUnk0348;                            // +0x348  a float instruction uses it, Steam 0x1860e6, GOG 0x1f2616
+    float m_fUnk034C;                            // +0x34C  a float instruction uses it, Steam 0x145515, GOG 0x1612e5
+    float m_fUnk0350;                            // +0x350  a float instruction uses it, Steam 0x145510, GOG 0x1612e0
+    float m_fUnk0354;                            // +0x354  a float instruction uses it, Steam 0x1454fb, GOG 0x1612cb
+    float m_fUnk0358;                            // +0x358  a float instruction uses it, Steam 0x10ef36, GOG 0x42e32e
+    float m_fUnk035C;                            // +0x35C  a float instruction uses it, Steam 0x10ef3a, GOG 0x42e332
+    float m_fUnk0360;                            // +0x360  a float instruction uses it, Steam 0x10ef3f, GOG 0x42e337
+    uint32 m_Unk0364;                            // +0x364  only moved: written, Steam 0x1e6c5c, GOG 0x42fc10
+    uint8 _pad_0368[0x28];
+    void* m_pUnk0390;                            // +0x390  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+    uint32 m_nUnk0398;                           // +0x398  used as an integer, Steam 0x5cf9ff, GOG 0x4b6067
+    uint32 m_nUnk039C;                           // +0x39C  used as an integer, Steam 0x5cf9ff, GOG 0x4b6067
+    float m_fUnk03A0;                            // +0x3A0  a float instruction uses it, Steam 0x1e6cc9, GOG 0x42fc7d
+    float m_fUnk03A4;                            // +0x3A4  a float instruction uses it, Steam 0x1e6d5f, GOG 0x42fd13
+    uint8 _pad_03A8[0x4];
+    float m_fUnk03AC;                            // +0x3AC  a float instruction uses it, Steam 0x1e6ea7, GOG 0x42fe5b
+    float m_fUnk03B0;                            // +0x3B0  a float instruction uses it, Steam 0x118296, GOG 0x36fb86
+    float m_fUnk03B4;                            // +0x3B4  a float instruction uses it, Steam 0x11829e, GOG 0x36fb8e
+    float m_fUnk03B8;                            // +0x3B8  a float instruction uses it, Steam 0x1e6ce4, GOG 0x42fc98
+    float m_fUnk03BC;                            // +0x3BC  a float instruction uses it, Steam 0x1e6daf, GOG 0x42fd63
+    float m_fUnk03C0;                            // +0x3C0  a float instruction uses it, Steam 0x1e6de3, GOG 0x42fd97
+    uint8 _pad_03C4[0x4];
+    uint8 m_Unk03C8;                             // +0x3C8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk03C9;                             // +0x3C9  only moved: written, Steam 0x10fd49, GOG 0x42f711
+    uint8 m_Unk03CA;                             // +0x3CA  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk03CB;                             // +0x3CB  only moved: written, Steam 0x10fdba, GOG 0x42f782
+    uint8 m_Unk03CC;                             // +0x3CC  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk03CD;                             // +0x3CD  kind not proven: compared with zero, Steam 0x11786a, GOG 0x36f15a
+    uint8 m_Unk03CE;                             // +0x3CE  kind not proven: compared, Steam 0x118282, GOG 0x36fb72
+    uint8 m_Unk03CF;                             // +0x3CF  only moved: written, Steam 0x10fd36, GOG 0x42f6fe
+    uint8 m_Unk03D0;                             // +0x3D0  only moved: written, Steam 0x10fe30, GOG 0x42f7f8
+    uint8 m_Unk03D1;                             // +0x3D1  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk03D2;                             // +0x3D2  only moved: written, Steam 0x1e6d18, GOG 0x42fccc
+    uint8 _pad_03D3[0x1];
+    uint8 m_Unk03D4;                             // +0x3D4  kind not proven: compared with zero, Steam 0x1178b5, GOG 0x36f1a5
+    uint8 _pad_03D5[0x3];
 };
 static_assert(sizeof(CombatProjectile) == 0x3D8, "CombatProjectile size");
 static_assert(offsetof(CombatProjectile, m_pTable0120) == 0x120, "CombatProjectile::m_pTable0120");
+static_assert(offsetof(CombatProjectile, m_pUnk0128) == 0x128, "CombatProjectile::m_pUnk0128");
+static_assert(offsetof(CombatProjectile, m_pUnk0130) == 0x130, "CombatProjectile::m_pUnk0130");
+static_assert(offsetof(CombatProjectile, m_pUnk0138) == 0x138, "CombatProjectile::m_pUnk0138");
+static_assert(offsetof(CombatProjectile, m_pUnk0140) == 0x140, "CombatProjectile::m_pUnk0140");
+static_assert(offsetof(CombatProjectile, m_pUnk0148) == 0x148, "CombatProjectile::m_pUnk0148");
+static_assert(offsetof(CombatProjectile, m_pUnk0150) == 0x150, "CombatProjectile::m_pUnk0150");
+static_assert(offsetof(CombatProjectile, m_Unk0158) == 0x158, "CombatProjectile::m_Unk0158");
+static_assert(offsetof(CombatProjectile, m_Unk015C) == 0x15C, "CombatProjectile::m_Unk015C");
+static_assert(offsetof(CombatProjectile, m_Unk0160) == 0x160, "CombatProjectile::m_Unk0160");
+static_assert(offsetof(CombatProjectile, m_pUnk01B0) == 0x1B0, "CombatProjectile::m_pUnk01B0");
+static_assert(offsetof(CombatProjectile, m_pUnk01B8) == 0x1B8, "CombatProjectile::m_pUnk01B8");
+static_assert(offsetof(CombatProjectile, m_pUnk01C0) == 0x1C0, "CombatProjectile::m_pUnk01C0");
+static_assert(offsetof(CombatProjectile, m_pUnk01C8) == 0x1C8, "CombatProjectile::m_pUnk01C8");
+static_assert(offsetof(CombatProjectile, m_nUnk01D0) == 0x1D0, "CombatProjectile::m_nUnk01D0");
+static_assert(offsetof(CombatProjectile, m_bUnk01D4) == 0x1D4, "CombatProjectile::m_bUnk01D4");
+static_assert(offsetof(CombatProjectile, m_pUnk01D8) == 0x1D8, "CombatProjectile::m_pUnk01D8");
+static_assert(offsetof(CombatProjectile, m_Unk01E0) == 0x1E0, "CombatProjectile::m_Unk01E0");
+static_assert(offsetof(CombatProjectile, m_Unk01EC) == 0x1EC, "CombatProjectile::m_Unk01EC");
+static_assert(offsetof(CombatProjectile, m_pUnk01F0) == 0x1F0, "CombatProjectile::m_pUnk01F0");
+static_assert(offsetof(CombatProjectile, m_pUnk01F8) == 0x1F8, "CombatProjectile::m_pUnk01F8");
+static_assert(offsetof(CombatProjectile, m_pUnk0200) == 0x200, "CombatProjectile::m_pUnk0200");
+static_assert(offsetof(CombatProjectile, m_pUnk0208) == 0x208, "CombatProjectile::m_pUnk0208");
+static_assert(offsetof(CombatProjectile, m_pUnk0210) == 0x210, "CombatProjectile::m_pUnk0210");
+static_assert(offsetof(CombatProjectile, m_pUnk0218) == 0x218, "CombatProjectile::m_pUnk0218");
+static_assert(offsetof(CombatProjectile, m_pUnk0220) == 0x220, "CombatProjectile::m_pUnk0220");
+static_assert(offsetof(CombatProjectile, m_pUnk0228) == 0x228, "CombatProjectile::m_pUnk0228");
+static_assert(offsetof(CombatProjectile, m_pUnk0230) == 0x230, "CombatProjectile::m_pUnk0230");
+static_assert(offsetof(CombatProjectile, m_pUnk0238) == 0x238, "CombatProjectile::m_pUnk0238");
+static_assert(offsetof(CombatProjectile, m_pUnk0240) == 0x240, "CombatProjectile::m_pUnk0240");
+static_assert(offsetof(CombatProjectile, m_pUnk0250) == 0x250, "CombatProjectile::m_pUnk0250");
+static_assert(offsetof(CombatProjectile, m_pUnk0258) == 0x258, "CombatProjectile::m_pUnk0258");
+static_assert(offsetof(CombatProjectile, m_pUnk0260) == 0x260, "CombatProjectile::m_pUnk0260");
+static_assert(offsetof(CombatProjectile, m_pUnk0268) == 0x268, "CombatProjectile::m_pUnk0268");
+static_assert(offsetof(CombatProjectile, m_pUnk0270) == 0x270, "CombatProjectile::m_pUnk0270");
+static_assert(offsetof(CombatProjectile, m_pUnk0278) == 0x278, "CombatProjectile::m_pUnk0278");
+static_assert(offsetof(CombatProjectile, m_pUnk0280) == 0x280, "CombatProjectile::m_pUnk0280");
+static_assert(offsetof(CombatProjectile, m_pUnk0288) == 0x288, "CombatProjectile::m_pUnk0288");
+static_assert(offsetof(CombatProjectile, m_pUnk0290) == 0x290, "CombatProjectile::m_pUnk0290");
+static_assert(offsetof(CombatProjectile, m_pUnk0298) == 0x298, "CombatProjectile::m_pUnk0298");
+static_assert(offsetof(CombatProjectile, m_pUnk02A0) == 0x2A0, "CombatProjectile::m_pUnk02A0");
+static_assert(offsetof(CombatProjectile, m_pUnk02A8) == 0x2A8, "CombatProjectile::m_pUnk02A8");
+static_assert(offsetof(CombatProjectile, m_pUnk02B0) == 0x2B0, "CombatProjectile::m_pUnk02B0");
+static_assert(offsetof(CombatProjectile, m_pUnk02B8) == 0x2B8, "CombatProjectile::m_pUnk02B8");
+static_assert(offsetof(CombatProjectile, m_pUnk02C0) == 0x2C0, "CombatProjectile::m_pUnk02C0");
+static_assert(offsetof(CombatProjectile, m_pUnk02C8) == 0x2C8, "CombatProjectile::m_pUnk02C8");
+static_assert(offsetof(CombatProjectile, m_pUnk02D0) == 0x2D0, "CombatProjectile::m_pUnk02D0");
+static_assert(offsetof(CombatProjectile, m_pUnk02D8) == 0x2D8, "CombatProjectile::m_pUnk02D8");
+static_assert(offsetof(CombatProjectile, m_pUnk02E0) == 0x2E0, "CombatProjectile::m_pUnk02E0");
+static_assert(offsetof(CombatProjectile, m_pUnk02F0) == 0x2F0, "CombatProjectile::m_pUnk02F0");
+static_assert(offsetof(CombatProjectile, m_pUnk02F8) == 0x2F8, "CombatProjectile::m_pUnk02F8");
+static_assert(offsetof(CombatProjectile, m_pUnk0300) == 0x300, "CombatProjectile::m_pUnk0300");
+static_assert(offsetof(CombatProjectile, m_pUnk0318) == 0x318, "CombatProjectile::m_pUnk0318");
+static_assert(offsetof(CombatProjectile, m_nUnk0320) == 0x320, "CombatProjectile::m_nUnk0320");
+static_assert(offsetof(CombatProjectile, m_fUnk0330) == 0x330, "CombatProjectile::m_fUnk0330");
+static_assert(offsetof(CombatProjectile, m_fUnk0334) == 0x334, "CombatProjectile::m_fUnk0334");
+static_assert(offsetof(CombatProjectile, m_fUnk0338) == 0x338, "CombatProjectile::m_fUnk0338");
+static_assert(offsetof(CombatProjectile, m_fUnk033C) == 0x33C, "CombatProjectile::m_fUnk033C");
+static_assert(offsetof(CombatProjectile, m_fUnk0340) == 0x340, "CombatProjectile::m_fUnk0340");
+static_assert(offsetof(CombatProjectile, m_fUnk0344) == 0x344, "CombatProjectile::m_fUnk0344");
+static_assert(offsetof(CombatProjectile, m_fUnk0348) == 0x348, "CombatProjectile::m_fUnk0348");
+static_assert(offsetof(CombatProjectile, m_fUnk034C) == 0x34C, "CombatProjectile::m_fUnk034C");
+static_assert(offsetof(CombatProjectile, m_fUnk0350) == 0x350, "CombatProjectile::m_fUnk0350");
+static_assert(offsetof(CombatProjectile, m_fUnk0354) == 0x354, "CombatProjectile::m_fUnk0354");
+static_assert(offsetof(CombatProjectile, m_fUnk0358) == 0x358, "CombatProjectile::m_fUnk0358");
+static_assert(offsetof(CombatProjectile, m_fUnk035C) == 0x35C, "CombatProjectile::m_fUnk035C");
+static_assert(offsetof(CombatProjectile, m_fUnk0360) == 0x360, "CombatProjectile::m_fUnk0360");
+static_assert(offsetof(CombatProjectile, m_Unk0364) == 0x364, "CombatProjectile::m_Unk0364");
+static_assert(offsetof(CombatProjectile, m_pUnk0390) == 0x390, "CombatProjectile::m_pUnk0390");
+static_assert(offsetof(CombatProjectile, m_nUnk0398) == 0x398, "CombatProjectile::m_nUnk0398");
+static_assert(offsetof(CombatProjectile, m_nUnk039C) == 0x39C, "CombatProjectile::m_nUnk039C");
+static_assert(offsetof(CombatProjectile, m_fUnk03A0) == 0x3A0, "CombatProjectile::m_fUnk03A0");
+static_assert(offsetof(CombatProjectile, m_fUnk03A4) == 0x3A4, "CombatProjectile::m_fUnk03A4");
+static_assert(offsetof(CombatProjectile, m_fUnk03AC) == 0x3AC, "CombatProjectile::m_fUnk03AC");
+static_assert(offsetof(CombatProjectile, m_fUnk03B0) == 0x3B0, "CombatProjectile::m_fUnk03B0");
+static_assert(offsetof(CombatProjectile, m_fUnk03B4) == 0x3B4, "CombatProjectile::m_fUnk03B4");
+static_assert(offsetof(CombatProjectile, m_fUnk03B8) == 0x3B8, "CombatProjectile::m_fUnk03B8");
+static_assert(offsetof(CombatProjectile, m_fUnk03BC) == 0x3BC, "CombatProjectile::m_fUnk03BC");
+static_assert(offsetof(CombatProjectile, m_fUnk03C0) == 0x3C0, "CombatProjectile::m_fUnk03C0");
+static_assert(offsetof(CombatProjectile, m_Unk03C8) == 0x3C8, "CombatProjectile::m_Unk03C8");
+static_assert(offsetof(CombatProjectile, m_Unk03C9) == 0x3C9, "CombatProjectile::m_Unk03C9");
+static_assert(offsetof(CombatProjectile, m_Unk03CA) == 0x3CA, "CombatProjectile::m_Unk03CA");
+static_assert(offsetof(CombatProjectile, m_Unk03CB) == 0x3CB, "CombatProjectile::m_Unk03CB");
+static_assert(offsetof(CombatProjectile, m_Unk03CC) == 0x3CC, "CombatProjectile::m_Unk03CC");
+static_assert(offsetof(CombatProjectile, m_Unk03CD) == 0x3CD, "CombatProjectile::m_Unk03CD");
+static_assert(offsetof(CombatProjectile, m_Unk03CE) == 0x3CE, "CombatProjectile::m_Unk03CE");
+static_assert(offsetof(CombatProjectile, m_Unk03CF) == 0x3CF, "CombatProjectile::m_Unk03CF");
+static_assert(offsetof(CombatProjectile, m_Unk03D0) == 0x3D0, "CombatProjectile::m_Unk03D0");
+static_assert(offsetof(CombatProjectile, m_Unk03D1) == 0x3D1, "CombatProjectile::m_Unk03D1");
+static_assert(offsetof(CombatProjectile, m_Unk03D2) == 0x3D2, "CombatProjectile::m_Unk03D2");
+static_assert(offsetof(CombatProjectile, m_Unk03D4) == 0x3D4, "CombatProjectile::m_Unk03D4");
 
 }  // namespace sow

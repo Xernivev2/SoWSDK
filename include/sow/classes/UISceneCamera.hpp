@@ -21,8 +21,56 @@ public:
     // overrides: UISceneCamera's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0xC8];
+    uint8 m_Unk0120;                             // +0x120  only moved: set to 0, Steam 0x17e263e, GOG 0x180b02a
+    uint8 _pad_0121[0xF];
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x17778ea, GOG 0x17a2b1a
+    uint32 m_nUnk0140;                           // +0x140  used as an unsigned number, Steam 0x17778dd, GOG 0x17a2b0d
+    uint8 m_bUnk0144;                            // +0x144  set to 1, Steam 0x177795d, GOG 0x17a2b8d
+    uint8 _pad_0145[0x3];
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0150;                            // +0x150  kind not proven: used as an integer, Steam 0x180349b, GOG 0x182bda7
+    uint8 _pad_0158[0x4];
+    uint8 m_Unk015C;                             // +0x15C  kind not proven: compared with zero, Steam 0x18034a2, GOG 0x182bdae
+    uint8 _pad_015D[0x3];
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0168;                            // +0x168  kind not proven: used as an integer, Steam 0x320f15, GOG 0x443a8d
+    uint8 _pad_0170[0x4];
+    uint8 m_Unk0174;                             // +0x174  kind not proven: compared with zero, Steam 0x320f1c, GOG 0x443a94
+    uint8 _pad_0175[0x3];
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x3d70d8, GOG 0x5cf3b4
+    // +0x180  8 bytes moved at once, one field or several: written, Steam 0x1a229de, GOG 0x1a4470a
+    // +0x188  8 bytes moved at once, one field or several: written, Steam 0x1a229ed, GOG 0x1a44719
+    // +0x190  8 bytes moved at once, one field or several: written, Steam 0x1a229fc, GOG 0x1a44728
+    // +0x198  8 bytes moved at once, one field or several: written, Steam 0x1a22a0b, GOG 0x1a44737
+    // +0x1A0  8 bytes moved at once, one field or several: written, Steam 0x1a22a1a, GOG 0x1a44746
+    // +0x1A8  8 bytes moved at once, one field or several: written, Steam 0x1a22a29, GOG 0x1a44755
+    // +0x1B0  8 bytes moved at once, one field or several: written, Steam 0x1a22a3b, GOG 0x1a44767
+    uint8 _pad_0180[0x38];
+    uint32 m_Unk01B8;                            // +0x1B8  only moved: written, Steam 0x300c0e, GOG 0x201d5e
+    uint32 m_Unk01BC;                            // +0x1BC  only moved: written, Steam 0x300c19, GOG 0x201d69
+    uint32 m_Unk01C0;                            // +0x1C0  only moved: written, Steam 0x300c22, GOG 0x201d72
+    uint32 m_Unk01C4;                            // +0x1C4  only moved: written, Steam 0x300c29, GOG 0x201d79
+    // +0x1D8  8 bytes moved at once, one field or several: written, Steam 0x1a22a9b, GOG 0x1a447c7
+    // +0x1E0  8 bytes moved at once, one field or several: written, Steam 0x1a22b00, GOG 0x1a4482c
+    uint8 _pad_01C8[0x20];
 };
 static_assert(sizeof(UISceneCamera) == 0x1E8, "UISceneCamera size");
+static_assert(offsetof(UISceneCamera, m_Unk0120) == 0x120, "UISceneCamera::m_Unk0120");
+static_assert(offsetof(UISceneCamera, m_pUnk0130) == 0x130, "UISceneCamera::m_pUnk0130");
+static_assert(offsetof(UISceneCamera, m_pUnk0138) == 0x138, "UISceneCamera::m_pUnk0138");
+static_assert(offsetof(UISceneCamera, m_nUnk0140) == 0x140, "UISceneCamera::m_nUnk0140");
+static_assert(offsetof(UISceneCamera, m_bUnk0144) == 0x144, "UISceneCamera::m_bUnk0144");
+static_assert(offsetof(UISceneCamera, m_pUnk0148) == 0x148, "UISceneCamera::m_pUnk0148");
+static_assert(offsetof(UISceneCamera, m_Unk0150) == 0x150, "UISceneCamera::m_Unk0150");
+static_assert(offsetof(UISceneCamera, m_Unk015C) == 0x15C, "UISceneCamera::m_Unk015C");
+static_assert(offsetof(UISceneCamera, m_pUnk0160) == 0x160, "UISceneCamera::m_pUnk0160");
+static_assert(offsetof(UISceneCamera, m_Unk0168) == 0x168, "UISceneCamera::m_Unk0168");
+static_assert(offsetof(UISceneCamera, m_Unk0174) == 0x174, "UISceneCamera::m_Unk0174");
+static_assert(offsetof(UISceneCamera, m_pUnk0178) == 0x178, "UISceneCamera::m_pUnk0178");
+static_assert(offsetof(UISceneCamera, m_Unk01B8) == 0x1B8, "UISceneCamera::m_Unk01B8");
+static_assert(offsetof(UISceneCamera, m_Unk01BC) == 0x1BC, "UISceneCamera::m_Unk01BC");
+static_assert(offsetof(UISceneCamera, m_Unk01C0) == 0x1C0, "UISceneCamera::m_Unk01C0");
+static_assert(offsetof(UISceneCamera, m_Unk01C4) == 0x1C4, "UISceneCamera::m_Unk01C4");
 
 }  // namespace sow

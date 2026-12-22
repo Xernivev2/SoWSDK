@@ -29,12 +29,23 @@ public:
     SOW_UNKNOWN_SLOT void Unk_01D() override;  // slot 0x1D, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_01F() override;  // slot 0x1F, declared on BaseClass
 
-    uint8 _pad_0120[0x10];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x110dd0, GOG 0x10d5f8
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x5bcde1, GOG 0x5b1539
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of CombatCompanionModelInstance store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here.
-    uint8 _pad_0138[0x28];
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x3f5389, GOG 0x2e0999
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x3f5394, GOG 0x2e09a4
+    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x1a130f6, GOG 0x1a34e36
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    uint8 _pad_0158[0x8];
 };
 static_assert(sizeof(CombatCompanionModelInstance) == 0x160, "CombatCompanionModelInstance size");
+static_assert(offsetof(CombatCompanionModelInstance, m_pUnk0120) == 0x120, "CombatCompanionModelInstance::m_pUnk0120");
+static_assert(offsetof(CombatCompanionModelInstance, m_pUnk0128) == 0x128, "CombatCompanionModelInstance::m_pUnk0128");
 static_assert(offsetof(CombatCompanionModelInstance, m_pTable0130) == 0x130, "CombatCompanionModelInstance::m_pTable0130");
+static_assert(offsetof(CombatCompanionModelInstance, m_pUnk0138) == 0x138, "CombatCompanionModelInstance::m_pUnk0138");
+static_assert(offsetof(CombatCompanionModelInstance, m_pUnk0140) == 0x140, "CombatCompanionModelInstance::m_pUnk0140");
+static_assert(offsetof(CombatCompanionModelInstance, m_pUnk0148) == 0x148, "CombatCompanionModelInstance::m_pUnk0148");
+static_assert(offsetof(CombatCompanionModelInstance, m_pUnk0150) == 0x150, "CombatCompanionModelInstance::m_pUnk0150");
 
 }  // namespace sow

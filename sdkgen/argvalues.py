@@ -85,6 +85,26 @@ def address_use(insn, m: str, ops, held) -> Optional[str]:
     return None
 
 
+def flags_read(after) -> Optional[str]:
+    """How the first branch, setcc or cmov among the instructions `after` reads the flags: as "signed" or
+    "unsigned" numbers' order, or None (equality alone, or another instruction sets the flags first)."""
+    for nxt in list(after)[:SIGN_LOOK]:
+        n = mnemonic(nxt)
+        if n in SIGNED:
+            return "signed"
+        if n in UNSIGNED:
+            return "unsigned"
+        if n.startswith(("j", "set", "cmov")) or n in ("call", "ret"):
+            break
+        try:
+            _rd, wr = nxt.regs_access()
+        except Exception:  # noqa: BLE001
+            break
+        if any(nxt.reg_name(r) in ("rflags", "eflags", "flags") for r in wr):
+            break
+    return None
+
+
 def compare_use(insn, m: str, ops, held, after) -> str:
     """How a compare or a test (COMPARE) reads a value held in the registers `held` (returns.py's
     rules take it):
@@ -109,21 +129,8 @@ def compare_use(insn, m: str, ops, held, after) -> str:
         how = "condition"
     else:
         how = "compared"
-    for nxt in list(after)[:SIGN_LOOK]:
-        n = mnemonic(nxt)
-        if n in SIGNED:
-            return how + " signed"
-        if n in UNSIGNED:
-            return how + " unsigned"
-        if n.startswith(("j", "set", "cmov")) or n in ("call", "ret"):
-            break
-        try:
-            _rd, wr = nxt.regs_access()
-        except Exception:  # noqa: BLE001
-            break
-        if any(nxt.reg_name(r) in ("rflags", "eflags", "flags") for r in wr):
-            break
-    return how
+    sign = flags_read(after)
+    return f"{how} {sign}" if sign else how
 
 
 def is_arg(v):

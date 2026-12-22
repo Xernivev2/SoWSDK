@@ -41,9 +41,10 @@ public:
         return reinterpret_cast<void (*)(LightStaticVolume*, const char*)>(at)(this, pszSpecularDetailEnvMap);
     }
 
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x341c41, GOG 0x133e21
     // +0x158 ptr/r:i64: Lua LightStaticVolume:SetSpecularDetailEnvMap
-    uint8 _pad_0158[0x8];
 };
 static_assert(sizeof(LightStaticVolume) == 0x160, "LightStaticVolume size");
+static_assert(offsetof(LightStaticVolume, m_pUnk0158) == 0x158, "LightStaticVolume::m_pUnk0158");
 
 }  // namespace sow

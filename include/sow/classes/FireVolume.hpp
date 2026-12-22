@@ -46,21 +46,55 @@ public:
         return reinterpret_cast<void (*)(FireVolume*, bool)>(at)(this, bEnabled);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x2b8688, GOG 0x1bff3e
     // +0x120 ptr/r:i64: Lua FireVolume:SetEnabled
-    uint8 _pad_0120[0x30];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x2b2b7a, GOG 0x364e5c
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x47bfab, GOG 0x1be8ab
     void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
     //     The methods of FireVolume store 0x1dcb2b8 (unnamed, 2 slots) here.
-    uint8 _pad_0158[0x20];
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x2b8d89, GOG 0x1bf8a9
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x2b8d94, GOG 0x1bf8b4
+    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x78f1e7, GOG 0x79c73f
+    uint64 m_Unk0170;                            // +0x170  kind not proven: compared with zero, Steam 0x5d60dc, GOG 0x1c008c
     void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
     //     The methods of FireVolume store 0x1dcb2a8 (unnamed, 2 slots) here.
-    uint8 _pad_0180[0x3C];
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x2b8dd9, GOG 0x1bf8f9
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x2b8de4, GOG 0x1bf904
+    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x78f20b, GOG 0x79c763
+    uint8 _pad_0198[0x8];
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x47d616, GOG 0x1c05eb
+    uint32 m_nUnk01A8;                           // +0x1A8  used as an unsigned number, Steam 0x47bfc9, GOG 0x1c0715
+    uint8 _pad_01AC[0x4];
+    uint32 m_nUnk01B0;                           // +0x1B0  used as an unsigned number, Steam 0xef6046, GOG 0xf096d6
+    uint8 _pad_01B4[0x4];
+    uint32 m_Unk01B8;                            // +0x1B8  only moved: read, Steam 0x5d6029, GOG 0x1bffd9
     uint8 m_bEnabled;                            // +0x1BC  derived
     //     Lua FireVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x115d27c). Lua FireVolume:SetEnabled: its method 0x796868 writes this field and no other of its object, a value made from its argument. Property StartEnabled: its class's reader 0x5d5db4 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     uint8 _pad_01BD[0x3];
 };
 static_assert(sizeof(FireVolume) == 0x1C0, "FireVolume size");
+static_assert(offsetof(FireVolume, m_pUnk0120) == 0x120, "FireVolume::m_pUnk0120");
+static_assert(offsetof(FireVolume, m_pUnk0128) == 0x128, "FireVolume::m_pUnk0128");
+static_assert(offsetof(FireVolume, m_pUnk0130) == 0x130, "FireVolume::m_pUnk0130");
+static_assert(offsetof(FireVolume, m_pUnk0138) == 0x138, "FireVolume::m_pUnk0138");
+static_assert(offsetof(FireVolume, m_pUnk0140) == 0x140, "FireVolume::m_pUnk0140");
+static_assert(offsetof(FireVolume, m_pUnk0148) == 0x148, "FireVolume::m_pUnk0148");
 static_assert(offsetof(FireVolume, m_pTable0150) == 0x150, "FireVolume::m_pTable0150");
+static_assert(offsetof(FireVolume, m_pUnk0158) == 0x158, "FireVolume::m_pUnk0158");
+static_assert(offsetof(FireVolume, m_pUnk0160) == 0x160, "FireVolume::m_pUnk0160");
+static_assert(offsetof(FireVolume, m_pUnk0168) == 0x168, "FireVolume::m_pUnk0168");
+static_assert(offsetof(FireVolume, m_Unk0170) == 0x170, "FireVolume::m_Unk0170");
 static_assert(offsetof(FireVolume, m_pTable0178) == 0x178, "FireVolume::m_pTable0178");
+static_assert(offsetof(FireVolume, m_pUnk0180) == 0x180, "FireVolume::m_pUnk0180");
+static_assert(offsetof(FireVolume, m_pUnk0188) == 0x188, "FireVolume::m_pUnk0188");
+static_assert(offsetof(FireVolume, m_pUnk0190) == 0x190, "FireVolume::m_pUnk0190");
+static_assert(offsetof(FireVolume, m_pUnk01A0) == 0x1A0, "FireVolume::m_pUnk01A0");
+static_assert(offsetof(FireVolume, m_nUnk01A8) == 0x1A8, "FireVolume::m_nUnk01A8");
+static_assert(offsetof(FireVolume, m_nUnk01B0) == 0x1B0, "FireVolume::m_nUnk01B0");
+static_assert(offsetof(FireVolume, m_Unk01B8) == 0x1B8, "FireVolume::m_Unk01B8");
 static_assert(offsetof(FireVolume, m_bEnabled) == 0x1BC, "FireVolume::m_bEnabled");
 
 }  // namespace sow

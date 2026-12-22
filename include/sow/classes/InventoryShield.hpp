@@ -23,8 +23,15 @@ public:
     SOW_UNNAMED_RESULT void Unk_023(void* pArg1) override;  // slot 0x23, declared on InventoryItem
     SOW_UNNAMED_SLOT bool Unk_024() override;  // slot 0x24, declared on InventoryItem
 
-    uint8 _pad_01F8[0x18];
+    float m_fUnk01F8;                            // +0x1F8  a float instruction uses it, Steam 0x6e50e1, GOG 0x6e80b9
+    uint8 _pad_01FC[0x4];
+    uint64 m_Unk0200;                            // +0x200  kind not proven: compared, Steam 0x6e5100, GOG 0x6e80d8
+    uint8 m_Unk0208;                             // +0x208  kind not proven: compared, Steam 0xeade62, GOG 0xeb8a72
+    uint8 _pad_0209[0x7];
 };
 static_assert(sizeof(InventoryShield) == 0x210, "InventoryShield size");
+static_assert(offsetof(InventoryShield, m_fUnk01F8) == 0x1F8, "InventoryShield::m_fUnk01F8");
+static_assert(offsetof(InventoryShield, m_Unk0200) == 0x200, "InventoryShield::m_Unk0200");
+static_assert(offsetof(InventoryShield, m_Unk0208) == 0x208, "InventoryShield::m_Unk0208");
 
 }  // namespace sow

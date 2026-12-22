@@ -3,7 +3,7 @@
 Status as of 2026-12-21; last release 0.2.0. Work from the top. Each item states its
 goal, its method, what it produces and the measurable checks that close it.
 
-## Where `main` stands (2026-12-21; last release 0.2.0)
+## Where `main` stands (2026-12-22; last release 0.2.0)
 
 | Part | State |
 | --- | --- |
@@ -22,11 +22,12 @@ goal, its method, what it produces and the measurable checks that close it.
 | Address IDs | 2,668 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12) |
 | Classes outside the ClassDef line | 73 the exe's own texts name, with their size, table, slot count and constructor, and 4 singletons with the global that holds each (2 of them with a size), declared in `include/sow/named_classes.hpp`; 11 texts refused (item 3.12) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
-| Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 31 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
+| Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs); 196 table pointers (item 3.1); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 30 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
+| Fields declared by offset | 6,075 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 6,575 fields in 237 classes are proven so (3,301 pointers, 715 floats, 25 doubles, 389 integers, 136 flags, 2,009 of a proven width alone), and none of the 486 members already declared at one is contradicted (item 3.13) |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 2,668 / 2,668 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 3,395 / 3,395 fields' widths, kinds and signs |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 709 passing (125 read the Steam exe and 21 the GOG exe, so CI skips them); 1,204 / 1,204 mutants killed |
+| Tests | 756 passing (126 read the Steam exe and 22 the GOG exe, so CI skips them); 1,439 / 1,439 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -1177,6 +1178,67 @@ some of its own classes and members. `sdkgen/diagnostics.py` reads them, `diagno
 - **Left:** the members of these classes (item 3.4's rules read a class's own methods, which these
   tables now give), names for the bases 40 of them share, and the 9 names `X::Method` gives slots of
   the named classes, emitted as comments today.
+
+### 3.13 Every field the classes' own code uses (DONE 2026-12-22)
+
+A member had to have a name before the headers gave it a type, so nearly all of an object was padding. The
+functions of a class say more: each access to the object is a place of it, at a width, and what is done with the
+value says what kind it is. `data/<build>/fields.json` holds every place with every use and one instruction for
+each; the headers declare what both builds prove.
+
+- **Which functions.** Those in the classes' tables, their constructors and destructors, the methods Lua
+  names, and every function these hand the object, an address inside it or a value read from it to, in any of the
+  four parameter registers, as deep as that goes (24 calls): about 19,000 on each build
+  (`sdkgen/objwalk.py`). A function several classes hold runs on an object of the class above them all.
+- **Whose field.** The class of that line whose own bytes hold the offset. Code that asks an object for its class
+  (a walk up its ClassDef chain, a helper that makes one, a virtual function's constant answer, a guess at its
+  table) goes on as that class's (`sdkgen/objclass.py`): what stands under a check no class meets is no one's.
+- **What a use proves** (`sdkgen/fields.py`). Memory reached through the value, a call of it, or an address stored
+  there: a pointer. A scalar float instruction: a float. A conversion, a sign extension or a signed branch: a signed
+  integer. A test's result, or 1 where it is also set to 0 or asked whether it is 0, in a byte that nothing uses
+  as a number and no other constant sets: a flag.
+  A move of up to 4 bytes proves a width; one of 8 bytes, a wider constant or a 16-byte copy may cover several
+  fields, so a place only moved so is a comment, no member. Eight bytes compared, masked or added to may be an address,
+  so they are an integer by a signed use alone. Two kinds, or two fields that share a byte, decide nothing.
+- **Unions.** What is used as a kind only where a field within 32 bytes of it was compared with a constant other than
+  0 (a variant's tag, the capacity that says whether a string's text lies in place) may be a union's part: such a
+  use proves nothing (51 places are undecided by it).
+- **The builds together.** They are one source compiled twice: one compiler may show a kind the other
+  does not, so a field takes the uses of both, and a place that one build does not use is left out.
+- **Measured, both builds:** 6,575 fields in 237 classes: 3,301 pointers, 715 floats, 25 doubles, 389 integers, 136
+  flags, and 2,009 whose kind is not proven, only their width (`m_Unk<offset>`). 6,075 have no name from
+  any other rule and are declared by offset, each with the instruction on each build that shows it.
+- **Members retyped by their uses (46).** 44 numbers of 8 bytes are pointers and are named `m_p...` (CCharacter's
+  `m_pFaction`, SpecialFX's `m_pTarget`); ScriptTimer's `m_nIntervalMax` and `m_nTickLength` are unsigned.
+- **Controls, both builds.** 0 of the 6,575 fields differ in width, kind or sign, and none is decided on one build
+  alone. No type of the 486 members already declared at such a place is contradicted. Of some 19,000 functions, 6
+  reach outside their class's exact size, which the walk does not use, the same six on both: three of the allocator's read
+  the block's header, three ask the object's class in a way not read; they are left out. No move of 4 bytes or fewer
+  is wider than its field where other uses prove one. None is cut for its length.
+- **Three independent audits** read the code behind the fields of three earlier states, none published. The first found 6
+  of 2,893 wrong (77 of 77 drawn at random right), the second 11 of 5,825 (94 of 95 right), the third 1 of 6,580 (129
+  of 130 right) and 34 right ones dropped: 8-byte copies of two 4-byte fields, NPC code read as the player's, flags that
+  take a 2, a byte's sign, and seven places that hold an address only while a tag or a capacity says so. Each cause
+  is a rule with its test now (`test_what_the_second_audit_found`, `test_what_the_third_audit_found`).
+- 235 new mutants (1,439 in all).
+- **Left:** a float vector copied as 8 and 4 bytes is not told from two fields; the members of strings and variants
+  built in place are read as their owner's; the rule for unions costs some 44 fields that are no union's part, until
+  those types are told by their shape (item 3.14, step 4); what the pointers lead to (item 3.14).
+
+### 3.14 What the pointers point to (TODO)
+
+The walk of item 3.13 follows a value read from the object one step further: 19,453 places at an offset of what some
+2,485 of its pointers lead to, and the pointers whose object is asked for its class. Continues item 3.4.
+
+1. **Classes for the objects behind the pointers.** A pointer handed to the same functions as another, or set to what
+   one constructor builds, points to the same class: name the shared classes (CCharacter's `m_pCombat` leads where
+   AvianObject's +0x4D0, CombatProp's +0x3E8 and SpiderObject's +0x8E0 do) and declare their fields once.
+2. **`BaseClass*`** (or the class the check names) for a pointer whose object is asked for its class.
+3. **The objects built in place and their classes** (item 3.4's 180 tables and 24 filled classes).
+4. **The library types in place:** MSVC's `std::string` (0x20 bytes, a capacity of 15 or more at +0x18), the script
+   variant (16 bytes, its tag at +8), and database records by the getters they are handed to. The rule for unions of item
+   3.13 then doubts only what lies in one of them.
+5. **Kinds from what is stored:** a parameter's or another field's value, a call's result, a float's constant.
 
 ---
 

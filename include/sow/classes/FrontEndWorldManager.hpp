@@ -23,12 +23,29 @@ public:
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x12B];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a
+    uint8 m_Unk0130;                             // +0x130  kind not proven: compared, Steam 0x1e64c6, GOG 0x22eb12
+    uint8 _pad_0131[0x107];
+    void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x17a0bc, GOG 0x1b4306
+    uint32 m_nUnk0240;                           // +0x240  used as an unsigned number, Steam 0x1d6f01c, GOG 0x1d88b9c
+    uint8 _pad_0244[0x4];
+    uint8 m_bUnk0248;                            // +0x248  set to 1, Steam 0x1d6ef0c, GOG 0x1d88a8c
+    uint8 m_Unk0249;                             // +0x249  kind not proven: compared with zero, Steam 0x1d6f32b, GOG 0x1d88eab
+    uint8 m_bUnk024A;                            // +0x24A  set to 1, Steam 0x1d6ee84, GOG 0x1d88a04
     uint8 m_bLoadScreen;                         // +0x24B  derived
     //     Property LoadScreen: its class's reader 0x1d6f0a8 stores here the bool its object's property record holds for it, Get(record, Hash("LoadScreen"), default).
     uint8 _pad_024C[0x4];
 };
 static_assert(sizeof(FrontEndWorldManager) == 0x250, "FrontEndWorldManager size");
+static_assert(offsetof(FrontEndWorldManager, m_pUnk0120) == 0x120, "FrontEndWorldManager::m_pUnk0120");
+static_assert(offsetof(FrontEndWorldManager, m_pUnk0128) == 0x128, "FrontEndWorldManager::m_pUnk0128");
+static_assert(offsetof(FrontEndWorldManager, m_Unk0130) == 0x130, "FrontEndWorldManager::m_Unk0130");
+static_assert(offsetof(FrontEndWorldManager, m_pUnk0238) == 0x238, "FrontEndWorldManager::m_pUnk0238");
+static_assert(offsetof(FrontEndWorldManager, m_nUnk0240) == 0x240, "FrontEndWorldManager::m_nUnk0240");
+static_assert(offsetof(FrontEndWorldManager, m_bUnk0248) == 0x248, "FrontEndWorldManager::m_bUnk0248");
+static_assert(offsetof(FrontEndWorldManager, m_Unk0249) == 0x249, "FrontEndWorldManager::m_Unk0249");
+static_assert(offsetof(FrontEndWorldManager, m_bUnk024A) == 0x24A, "FrontEndWorldManager::m_bUnk024A");
 static_assert(offsetof(FrontEndWorldManager, m_bLoadScreen) == 0x24B, "FrontEndWorldManager::m_bLoadScreen");
 
 }  // namespace sow

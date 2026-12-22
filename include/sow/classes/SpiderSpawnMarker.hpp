@@ -22,12 +22,34 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x2C];
+    float m_fUnk0120;                            // +0x120  a float instruction uses it, Steam 0x1a36720, GOG 0x1a582fc
+    float m_fUnk0124;                            // +0x124  a float instruction uses it, Steam 0x1a36736, GOG 0x1a58312
+    float m_fUnk0128;                            // +0x128  a float instruction uses it, Steam 0x1a36753, GOG 0x1a5832f
+    float m_fUnk012C;                            // +0x12C  a float instruction uses it, Steam 0x3703e8, GOG 0x12e9b8
+    float m_fUnk0130;                            // +0x130  a float instruction uses it, Steam 0x3703e0, GOG 0x12e9b0
+    float m_fUnk0134;                            // +0x134  a float instruction uses it, Steam 0x3703f7, GOG 0x12e9c7
+    float m_fUnk0138;                            // +0x138  a float instruction uses it, Steam 0x3703ef, GOG 0x12e9bf
+    float m_fUnk013C;                            // +0x13C  a float instruction uses it, Steam 0x1a37575, GOG 0x1a59151
+    float m_fUnk0140;                            // +0x140  a float instruction uses it, Steam 0x1a3757d, GOG 0x1a59159
+    float m_fUnk0144;                            // +0x144  a float instruction uses it, Steam 0x1a37585, GOG 0x1a59161
+    float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x1a374b2, GOG 0x1a5908e
     uint8 m_bUseGroundHeight;                    // +0x14C  derived
     //     Property UseGroundHeight: its class's reader 0x1a37450 stores here the bool its object's property record holds for it, Get(record, Hash("UseGroundHeight"), default).
+    // +0x150  8 bytes moved at once, one field or several: written, Steam 0x1a3775e, GOG 0x1a5933a
     uint8 _pad_014D[0xB];
 };
 static_assert(sizeof(SpiderSpawnMarker) == 0x158, "SpiderSpawnMarker size");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk0120) == 0x120, "SpiderSpawnMarker::m_fUnk0120");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk0124) == 0x124, "SpiderSpawnMarker::m_fUnk0124");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk0128) == 0x128, "SpiderSpawnMarker::m_fUnk0128");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk012C) == 0x12C, "SpiderSpawnMarker::m_fUnk012C");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk0130) == 0x130, "SpiderSpawnMarker::m_fUnk0130");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk0134) == 0x134, "SpiderSpawnMarker::m_fUnk0134");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk0138) == 0x138, "SpiderSpawnMarker::m_fUnk0138");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk013C) == 0x13C, "SpiderSpawnMarker::m_fUnk013C");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk0140) == 0x140, "SpiderSpawnMarker::m_fUnk0140");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk0144) == 0x144, "SpiderSpawnMarker::m_fUnk0144");
+static_assert(offsetof(SpiderSpawnMarker, m_fUnk0148) == 0x148, "SpiderSpawnMarker::m_fUnk0148");
 static_assert(offsetof(SpiderSpawnMarker, m_bUseGroundHeight) == 0x14C, "SpiderSpawnMarker::m_bUseGroundHeight");
 
 }  // namespace sow

@@ -32,8 +32,21 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_02B();  // slot 0x2B, 1 implementation; parameters not known
     SOW_UNNAMED_RESULT virtual void Unk_02C();  // slot 0x2C, 1 implementation
 
-    uint8 _pad_0130[0x30];
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1163393, GOG 0x119463f
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x1bf1344, GOG 0x1c0ebf8
+    uint32 m_nUnk0150;                           // +0x150  used as an unsigned number, Steam 0x1bf124a, GOG 0x1c0eafe
+    uint8 m_bUnk0154;                            // +0x154  set to 1, Steam 0x1bf12ea, GOG 0x1c0eb9e
+    // +0x158  8 bytes moved at once, one field or several: read, Steam 0x7644e0, GOG 0x75f780
+    uint8 _pad_0155[0xB];
 };
 static_assert(sizeof(AtmosphereVolume) == 0x160, "AtmosphereVolume size");
+static_assert(offsetof(AtmosphereVolume, m_pUnk0130) == 0x130, "AtmosphereVolume::m_pUnk0130");
+static_assert(offsetof(AtmosphereVolume, m_pUnk0138) == 0x138, "AtmosphereVolume::m_pUnk0138");
+static_assert(offsetof(AtmosphereVolume, m_pUnk0140) == 0x140, "AtmosphereVolume::m_pUnk0140");
+static_assert(offsetof(AtmosphereVolume, m_pUnk0148) == 0x148, "AtmosphereVolume::m_pUnk0148");
+static_assert(offsetof(AtmosphereVolume, m_nUnk0150) == 0x150, "AtmosphereVolume::m_nUnk0150");
+static_assert(offsetof(AtmosphereVolume, m_bUnk0154) == 0x154, "AtmosphereVolume::m_bUnk0154");
 
 }  // namespace sow

@@ -46,6 +46,7 @@ class FlowGraph:
         self._targets: Dict[int, frozenset] = {}
         self._loops: Dict[Tuple[int, int], bool] = {}
         self._cases: Dict[int, List[int]] = {}
+        self.order: Dict[int, List[int]] = {}     # a bound check's address -> its cases by the switch's value
 
     @property
     def entries(self) -> Set[int]:
@@ -94,6 +95,7 @@ class FlowGraph:
         if key in self._cases:
             return self._cases[key]
         self._cases[key] = out = []
+        self.order[key] = order = []
         bound = None
         for insn in reversed(blk[:-1]):
             ops = insn.operands
@@ -126,17 +128,19 @@ class FlowGraph:
         if table is None or not added:
             return out
         n = bound[1]
+        first = range(n)
         if small is not None:                             # two levels: the byte table first
             raw = self.pe.read(small, n)
             if len(raw) != n:
                 return out
-            n = max(raw) + 1
+            first, n = raw, max(raw) + 1
         raw = self.pe.read(table, 4 * n)
         if len(raw) != 4 * n:
             return out
         got = [int.from_bytes(raw[4 * k:4 * k + 4], "little") for k in range(n)]
         if all((sec := self.pe.section_of(t)) is not None and sec.executable for t in got):
             out.extend(sorted(set(got)))
+            order.extend(got[i] for i in first)
         return out
 
     def reach(self, start: int, primary: Optional[int] = None, follow_tail: bool = False,

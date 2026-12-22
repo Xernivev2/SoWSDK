@@ -39,28 +39,63 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of AISpawnCloset store 0x1db7508 (unnamed, 5 slots), 0x1fb4f30 (second, 5 slots) here.
-    uint8 _pad_0128[0x20];
+    uint32 m_Unk0128;                            // +0x128  only moved: read, Steam 0x2fa384, GOG 0x13bdd0
+    uint32 m_Unk012C;                            // +0x12C  kind not proven: compared, Steam 0x171abf, GOG 0x13bde1
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1ab5b85, GOG 0x1ad6a9d
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1ab5c62, GOG 0x1ad6b7a
+    uint8 m_Unk0140;                             // +0x140  only moved: set to 0, Steam 0x1ab5a5b, GOG 0x1ad6973
+    uint8 _pad_0141[0x7];
     void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
     //     The methods of AISpawnCloset store 0x1fa08b0 (unnamed, 2 slots) here.
-    uint8 _pad_0150[0x20];
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x722ad5, GOG 0x720dc5
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x722ae0, GOG 0x720dd0
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1ab5a7b, GOG 0x1ad6993
+    uint8 _pad_0168[0x8];
     void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
     //     The methods of AISpawnCloset store 0x1dc9e98 (unnamed, 2 slots) here.
-    uint8 _pad_0178[0x40];
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x76974e, GOG 0x764262
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x1a48874, GOG 0x1a6a250
+    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x1ab5a9f, GOG 0x1ad69b7
+    uint64 m_Unk0190;                            // +0x190  kind not proven: compared, Steam 0x1ab582a, GOG 0x1ad6742
+    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x1ab59a4, GOG 0x1ad68bc
+    uint32 m_nUnk01A8;                           // +0x1A8  used as an unsigned number, Steam 0x1ab588d, GOG 0x1ad67a5
+    uint8 m_bUnk01AC;                            // +0x1AC  set to 1, Steam 0x1ab5909, GOG 0x1ad6821
+    uint8 _pad_01AD[0xB];
     uint64 m_nOpenAnimation;                     // +0x1B8  derived
     //     Property OpenAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("OpenAnimation"), default).
     uint64 m_nCloseAnimation;                    // +0x1C0  derived
     //     Property CloseAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("CloseAnimation"), default).
-    uint8 _pad_01C8[0x30];
-    uint64 m_nFortAssaultSide;                   // +0x1F8  derived
-    //     Lua AISpawnCloset:SetFortAssaultSide: its method 0x1ab6e6c stores its argument in this field. Property FortAssaultSide: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultSide"), default).
+    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
+    uint32 m_nUnk01D8;                           // +0x1D8  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
+    uint8 m_bUnk01DC;                            // +0x1DC  set to 1, Steam 0x59d732, GOG 0x57c11e
+    uint8 _pad_01DD[0x3];
+    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk01E8;                            // +0x1E8  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
+    uint32 m_nUnk01F0;                           // +0x1F0  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
+    uint8 m_bUnk01F4;                            // +0x1F4  set to 1, Steam 0x59d732, GOG 0x57c11e
+    uint8 _pad_01F5[0x3];
+    void* m_pFortAssaultSide;                    // +0x1F8  derived
+    //     Lua AISpawnCloset:SetFortAssaultSide: its method 0x1ab6e6c stores its argument in this field. Property FortAssaultSide: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultSide"), default). Its type by its uses: memory is reached through it, Steam 0x167f24, GOG 0x18bb50.
     uint64 m_nFortAssaultTag;                    // +0x200  derived
     //     Property FortAssaultTag: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default).
-    uint8 _pad_0208[0x28];
+    // +0x208  8 bytes moved at once, one field or several: written, Steam 0x1ab6cc4, GOG 0x1ad7bdc
+    uint8 _pad_0208[0x8];
+    void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x2f2c40, GOG 0x2f6fa8
+    uint64 m_Unk0218;                            // +0x218  kind not proven: used as an integer, Steam 0x2fa62a, GOG 0x13c076
+    uint8 _pad_0220[0x4];
+    uint8 m_Unk0224;                             // +0x224  kind not proven: compared with zero, Steam 0x1ab5e43, GOG 0x1ad6d5b
+    uint8 _pad_0225[0x7];
+    uint32 m_nUnk022C;                           // +0x22C  used as an unsigned number, Steam 0x6819ca, GOG 0x6c1f7a
     float m_fTimeBetweenSpawns;                  // +0x230  derived
     //     Property TimeBetweenSpawns: its class's reader 0x1ab6a94 stores here the float its object's property record holds for it, Get(record, Hash("TimeBetweenSpawns"), default).
     float m_fDoorCloseTime;                      // +0x234  derived
     //     Property DoorCloseTime: its class's reader 0x1ab6a94 stores here the float its object's property record holds for it, Get(record, Hash("DoorCloseTime"), default).
-    uint8 _pad_0238[0x10];
+    float m_fUnk0238;                            // +0x238  a float instruction uses it, Steam 0x1ab6b9a, GOG 0x1ad7ab2
+    float m_fUnk023C;                            // +0x23C  a float instruction uses it, Steam 0x1ab6bae, GOG 0x1ad7ac6
+    float m_fUnk0240;                            // +0x240  a float instruction uses it, Steam 0x1ab6bc2, GOG 0x1ad7ada
+    float m_fUnk0244;                            // +0x244  a float instruction uses it, Steam 0x1ab6bd6, GOG 0x1ad7aee
     int32 m_nMaxAIAtOnce;                        // +0x248  derived
     //     Property MaxAIAtOnce: its class's reader 0x1ab6a94 stores here the int its object's property record holds for it, Get(record, Hash("MaxAIAtOnce"), default).
     uint8 m_bCanSpawnWithoutTemplate;            // +0x24C  derived
@@ -69,14 +104,46 @@ public:
 };
 static_assert(sizeof(AISpawnCloset) == 0x250, "AISpawnCloset size");
 static_assert(offsetof(AISpawnCloset, m_pTable0120) == 0x120, "AISpawnCloset::m_pTable0120");
+static_assert(offsetof(AISpawnCloset, m_Unk0128) == 0x128, "AISpawnCloset::m_Unk0128");
+static_assert(offsetof(AISpawnCloset, m_Unk012C) == 0x12C, "AISpawnCloset::m_Unk012C");
+static_assert(offsetof(AISpawnCloset, m_pUnk0130) == 0x130, "AISpawnCloset::m_pUnk0130");
+static_assert(offsetof(AISpawnCloset, m_pUnk0138) == 0x138, "AISpawnCloset::m_pUnk0138");
+static_assert(offsetof(AISpawnCloset, m_Unk0140) == 0x140, "AISpawnCloset::m_Unk0140");
 static_assert(offsetof(AISpawnCloset, m_pTable0148) == 0x148, "AISpawnCloset::m_pTable0148");
+static_assert(offsetof(AISpawnCloset, m_pUnk0150) == 0x150, "AISpawnCloset::m_pUnk0150");
+static_assert(offsetof(AISpawnCloset, m_pUnk0158) == 0x158, "AISpawnCloset::m_pUnk0158");
+static_assert(offsetof(AISpawnCloset, m_pUnk0160) == 0x160, "AISpawnCloset::m_pUnk0160");
 static_assert(offsetof(AISpawnCloset, m_pTable0170) == 0x170, "AISpawnCloset::m_pTable0170");
+static_assert(offsetof(AISpawnCloset, m_pUnk0178) == 0x178, "AISpawnCloset::m_pUnk0178");
+static_assert(offsetof(AISpawnCloset, m_pUnk0180) == 0x180, "AISpawnCloset::m_pUnk0180");
+static_assert(offsetof(AISpawnCloset, m_pUnk0188) == 0x188, "AISpawnCloset::m_pUnk0188");
+static_assert(offsetof(AISpawnCloset, m_Unk0190) == 0x190, "AISpawnCloset::m_Unk0190");
+static_assert(offsetof(AISpawnCloset, m_pUnk0198) == 0x198, "AISpawnCloset::m_pUnk0198");
+static_assert(offsetof(AISpawnCloset, m_pUnk01A0) == 0x1A0, "AISpawnCloset::m_pUnk01A0");
+static_assert(offsetof(AISpawnCloset, m_nUnk01A8) == 0x1A8, "AISpawnCloset::m_nUnk01A8");
+static_assert(offsetof(AISpawnCloset, m_bUnk01AC) == 0x1AC, "AISpawnCloset::m_bUnk01AC");
 static_assert(offsetof(AISpawnCloset, m_nOpenAnimation) == 0x1B8, "AISpawnCloset::m_nOpenAnimation");
 static_assert(offsetof(AISpawnCloset, m_nCloseAnimation) == 0x1C0, "AISpawnCloset::m_nCloseAnimation");
-static_assert(offsetof(AISpawnCloset, m_nFortAssaultSide) == 0x1F8, "AISpawnCloset::m_nFortAssaultSide");
+static_assert(offsetof(AISpawnCloset, m_pUnk01C8) == 0x1C8, "AISpawnCloset::m_pUnk01C8");
+static_assert(offsetof(AISpawnCloset, m_pUnk01D0) == 0x1D0, "AISpawnCloset::m_pUnk01D0");
+static_assert(offsetof(AISpawnCloset, m_nUnk01D8) == 0x1D8, "AISpawnCloset::m_nUnk01D8");
+static_assert(offsetof(AISpawnCloset, m_bUnk01DC) == 0x1DC, "AISpawnCloset::m_bUnk01DC");
+static_assert(offsetof(AISpawnCloset, m_pUnk01E0) == 0x1E0, "AISpawnCloset::m_pUnk01E0");
+static_assert(offsetof(AISpawnCloset, m_pUnk01E8) == 0x1E8, "AISpawnCloset::m_pUnk01E8");
+static_assert(offsetof(AISpawnCloset, m_nUnk01F0) == 0x1F0, "AISpawnCloset::m_nUnk01F0");
+static_assert(offsetof(AISpawnCloset, m_bUnk01F4) == 0x1F4, "AISpawnCloset::m_bUnk01F4");
+static_assert(offsetof(AISpawnCloset, m_pFortAssaultSide) == 0x1F8, "AISpawnCloset::m_pFortAssaultSide");
 static_assert(offsetof(AISpawnCloset, m_nFortAssaultTag) == 0x200, "AISpawnCloset::m_nFortAssaultTag");
+static_assert(offsetof(AISpawnCloset, m_pUnk0210) == 0x210, "AISpawnCloset::m_pUnk0210");
+static_assert(offsetof(AISpawnCloset, m_Unk0218) == 0x218, "AISpawnCloset::m_Unk0218");
+static_assert(offsetof(AISpawnCloset, m_Unk0224) == 0x224, "AISpawnCloset::m_Unk0224");
+static_assert(offsetof(AISpawnCloset, m_nUnk022C) == 0x22C, "AISpawnCloset::m_nUnk022C");
 static_assert(offsetof(AISpawnCloset, m_fTimeBetweenSpawns) == 0x230, "AISpawnCloset::m_fTimeBetweenSpawns");
 static_assert(offsetof(AISpawnCloset, m_fDoorCloseTime) == 0x234, "AISpawnCloset::m_fDoorCloseTime");
+static_assert(offsetof(AISpawnCloset, m_fUnk0238) == 0x238, "AISpawnCloset::m_fUnk0238");
+static_assert(offsetof(AISpawnCloset, m_fUnk023C) == 0x23C, "AISpawnCloset::m_fUnk023C");
+static_assert(offsetof(AISpawnCloset, m_fUnk0240) == 0x240, "AISpawnCloset::m_fUnk0240");
+static_assert(offsetof(AISpawnCloset, m_fUnk0244) == 0x244, "AISpawnCloset::m_fUnk0244");
 static_assert(offsetof(AISpawnCloset, m_nMaxAIAtOnce) == 0x248, "AISpawnCloset::m_nMaxAIAtOnce");
 static_assert(offsetof(AISpawnCloset, m_bCanSpawnWithoutTemplate) == 0x24C, "AISpawnCloset::m_bCanSpawnWithoutTemplate");
 

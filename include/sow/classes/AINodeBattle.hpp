@@ -131,18 +131,108 @@ public:
 
     float m_fReachRadius;                        // +0x240  derived
     //     Property ReachRadius: its class's reader 0x4a62c4 stores here the float its object's property record holds for it, Get(record, Hash("ReachRadius"), default).
+    uint8 _pad_0244[0x4];
+    void* m_pUnk0248;                            // +0x248  an address is stored in it, Steam 0x19151b, GOG 0x1fdb9b
+    void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk0258;                            // +0x258  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk0260;                            // +0x260  an address is stored in it, Steam 0x191512, GOG 0x1fdb92
+    void* m_pUnk0268;                            // +0x268  memory is reached through it, Steam 0x25c913, GOG 0x118853
+    float m_fUnk0270;                            // +0x270  a float instruction uses it, Steam 0x1914fc, GOG 0x1fdb7c
+    uint8 _pad_0274[0x4];
+    void* m_pUnk0278;                            // +0x278  an address is stored in it, Steam 0x19151b, GOG 0x1fdb9b
+    void* m_pUnk0280;                            // +0x280  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk0288;                            // +0x288  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk0290;                            // +0x290  an address is stored in it, Steam 0x191512, GOG 0x1fdb92
+    void* m_pUnk0298;                            // +0x298  memory is reached through it, Steam 0x6beddd, GOG 0x4135d9
+    uint32 m_nUnk02A0;                           // +0x2A0  used as an unsigned number, Steam 0x4481cc, GOG 0x32ff48
+    uint8 _pad_02A4[0x4];
+    void* m_pUnk02A8;                            // +0x2A8  memory is reached through it, Steam 0x1916b3, GOG 0x1fdd33
+    void* m_pUnk02B0;                            // +0x2B0  memory is reached through it, Steam 0x443431, GOG 0x41cafc
+    uint32 m_nUnk02B8;                           // +0x2B8  used as an unsigned number, Steam 0x4a6dd9, GOG 0x41b39d
+    uint8 m_bUnk02BC;                            // +0x2BC  set to 1, Steam 0x4a6e55, GOG 0x41b419
+    uint8 _pad_02BD[0x3];
+    void* m_pUnk02C0;                            // +0x2C0  memory is reached through it, Steam 0x120644, GOG 0x13a0f4
+    void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x74b9f2, GOG 0x74926a
+    uint32 m_nUnk02D0;                           // +0x2D0  used as an unsigned number, Steam 0x74b9e5, GOG 0x74925d
+    uint8 m_bUnk02D4;                            // +0x2D4  set to 1, Steam 0x74ba64, GOG 0x7492dc
+    uint8 _pad_02D5[0x3];
+    void* m_pUnk02D8;                            // +0x2D8  memory is reached through it, Steam 0x12072e, GOG 0x13a1de
     // +0x2D8 ptr/r:i64: Lua AINodeBattle:SetPaused
+    uint64 m_Unk02E0;                            // +0x2E0  kind not proven: compared, Steam 0x358d2e, GOG 0x611456
     // +0x2E0 r:i64: Lua AINodeBattle:SetPaused
+    uint8 _pad_02E8[0x4];
+    uint8 m_Unk02EC;                             // +0x2EC  kind not proven: compared with zero, Steam 0x1acd5a7, GOG 0x1aecb67
+    uint8 _pad_02ED[0x3];
+    void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    uint32 m_nUnk02F8;                           // +0x2F8  used as an integer, Steam 0x35dff0, GOG 0x416c2c
+    uint8 _pad_02FC[0x4];
+    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    uint8 _pad_0308[0x18];
+    uint8 m_Unk0320;                             // +0x320  only moved: read, Steam 0x1168927, GOG 0x119dfa3
+    uint8 _pad_0321[0x7];
+    void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     // +0x328 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
+    uint32 m_nUnk0330;                           // +0x330  used as an integer, Steam 0x35dff0, GOG 0x416c2c
+    uint8 _pad_0334[0x4];
+    void* m_pUnk0338;                            // +0x338  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    uint8 _pad_0340[0x18];
+    uint8 m_Unk0358;                             // +0x358  only moved: read, Steam 0x1168927, GOG 0x119dfa3
+    uint8 _pad_0359[0x7];
+    void* m_pUnk0360;                            // +0x360  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    void* m_pUnk0368;                            // +0x368  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    uint32 m_nUnk0370;                           // +0x370  used as an integer, Steam 0xf3b5b2, GOG 0xf572a2
+    uint8 _pad_0374[0x24];
+    void* m_pUnk0398;                            // +0x398  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    void* m_pUnk03A0;                            // +0x3A0  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
+    uint32 m_nUnk03A8;                           // +0x3A8  used as an integer, Steam 0xf3b5b2, GOG 0xf572a2
+    uint8 _pad_03AC[0x24];
+    uint32 m_nUnk03D0;                           // +0x3D0  used as an integer, Steam 0xf3b651, GOG 0xf57341
+    uint8 _pad_03D4[0x4];
+    void* m_pUnk03D8;                            // +0x3D8  an address is stored in it, Steam 0xf3b610, GOG 0xf57300
+    void* m_pUnk03E0;                            // +0x3E0  memory is reached through it, Steam 0xf3b61b, GOG 0xf5730b
+    void* m_pUnk03E8;                            // +0x3E8  memory is reached through it, Steam 0xf3b626, GOG 0xf57316
+    uint8 _pad_03F0[0x88];
+    uint32 m_nUnk0478;                           // +0x478  used as an integer, Steam 0xf3b651, GOG 0xf57341
+    uint8 _pad_047C[0x4];
+    void* m_pUnk0480;                            // +0x480  an address is stored in it, Steam 0xf3b610, GOG 0xf57300
+    void* m_pUnk0488;                            // +0x488  memory is reached through it, Steam 0xf3b61b, GOG 0xf5730b
+    void* m_pUnk0490;                            // +0x490  memory is reached through it, Steam 0xf3b626, GOG 0xf57316
+    uint8 _pad_0498[0x88];
+    float m_fUnk0520;                            // +0x520  a float instruction uses it, Steam 0xf3c895, GOG 0xf58585
+    uint32 m_Unk0524;                            // +0x524  kind not proven: compared with zero, Steam 0xf3c89f, GOG 0xf5858f
+    uint32 m_nUnk0528;                           // +0x528  used as an unsigned number, Steam 0x77ae2a, GOG 0x60fb52
+    uint32 m_nUnk052C;                           // +0x52C  used as an unsigned number, Steam 0x1acdec5, GOG 0x1aed485
+    uint32 m_Unk0530;                            // +0x530  kind not proven: compared, Steam 0x1acdea7, GOG 0x1aed467
+    uint32 m_Unk0534;                            // +0x534  only moved: read, Steam 0x4480fa, GOG 0x32fe76
+    uint32 m_nUnk0538;                           // +0x538  used as an unsigned number, Steam 0x1acdec5, GOG 0x1aed485
     // +0x538 r:i32: Lua AINodeBattle:GetUserCount
+    uint8 m_Unk053C;                             // +0x53C  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk053D;                             // +0x53D  kind not proven: compared with zero, Steam 0x1acdeac, GOG 0x1aed46c
+    uint8 _pad_053E[0x2];
+    float m_fUnk0540;                            // +0x540  a float instruction uses it, Steam 0xf3c895, GOG 0xf58585
+    uint32 m_Unk0544;                            // +0x544  kind not proven: compared with zero, Steam 0xf3c89f, GOG 0xf5858f
+    uint32 m_nUnk0548;                           // +0x548  used as an unsigned number, Steam 0x77ae53, GOG 0x60fb7b
+    uint32 m_nUnk054C;                           // +0x54C  used as an unsigned number, Steam 0x1acdec5, GOG 0x1aed485
+    uint32 m_Unk0550;                            // +0x550  kind not proven: compared, Steam 0x1acdea7, GOG 0x1aed467
+    uint32 m_Unk0554;                            // +0x554  only moved: read, Steam 0x448107, GOG 0x32fe83
+    uint32 m_nUnk0558;                           // +0x558  used as an unsigned number, Steam 0x1acdec5, GOG 0x1aed485
     // +0x558 r:i32: Lua AINodeBattle:GetUserCount
+    uint8 m_Unk055C;                             // +0x55C  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk055D;                             // +0x55D  kind not proven: compared with zero, Steam 0x1acdeac, GOG 0x1aed46c
+    uint8 _pad_055E[0x2];
+    uint32 m_Unk0560;                            // +0x560  only moved: written, Steam 0x4a6308, GOG 0x64093c
+    uint32 m_Unk0564;                            // +0x564  only moved: written, Steam 0x4a6311, GOG 0x640945
+    void* m_pUnk0568;                            // +0x568  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0570;                            // +0x570  memory is reached through it, Steam 0x108178, GOG 0x166067
     // +0x570 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
-    uint8 _pad_0244[0x334];
-    uint64 m_nSetupRecord;                       // +0x578  derived
-    //     Property SetupRecord: its class's reader 0x528d4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("SetupRecord"), default).
+    void* m_pSetupRecord;                        // +0x578  derived
+    //     Property SetupRecord: its class's reader 0x528d4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("SetupRecord"), default). Its type by its uses: memory is reached through it, Steam 0x18bdb5, GOG 0x10d756.
+    void* m_pUnk0580;                            // +0x580  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x580 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured (+1 more)
+    // +0x588  8 bytes moved at once, one field or several: written, Steam 0x528dba, GOG 0x45b62e
+    uint8 _pad_0588[0x8];
+    float m_fUnk0590;                            // +0x590  a float instruction uses it, Steam 0x356a1e, GOG 0x45b75c
     // +0x590 r:f32: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
-    uint8 _pad_0580[0x14];
     float m_fCaptureAmount;                      // +0x594  derived
     //     Lua AINodeBattle:GetCaptureAmount: this field is the method's only effect on self.
     float m_fCaptureLimit;                       // +0x598  derived
@@ -151,25 +241,113 @@ public:
     //     Lua AINodeBattle:GetCaptureNumber: this field is the method's only effect on self. Lua AINodeBattle:SetCaptureNumber: its method 0x7c83e0 stores its argument in this field. Property CaptureNumber: its class's reader 0x528d4c stores here the int its object's property record holds for it, Get(record, Hash("CaptureNumber"), default).
     uint64 m_nPresentationBannerTextRecord;      // +0x5A0  derived
     //     Property PresentationBannerTextRecord: its class's reader 0x528d4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("PresentationBannerTextRecord"), default).
-    uint8 _pad_05A8[0x1];
+    uint8 m_Unk05A8;                             // +0x5A8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_nPaused;                             // +0x5A9  derived
     //     Lua AINodeBattle:GetPaused: this field is the method's only effect on self (through the leaf method 0x1b88ce8).
+    uint8 m_Unk05AA;                             // +0x5AA  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk05AB;                             // +0x5AB  only moved: written, Steam 0x528ebb, GOG 0x45b72f
+    uint8 m_Unk05AC;                             // +0x5AC  kind not proven: set to 1, Steam 0x7b16cf, GOG 0x63fd6b
     // +0x5AC w:i8: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptured
+    uint8 m_nUnk05AD;                            // +0x5AD  used as an integer, Steam 0x358a81, GOG 0x41a80c
     // +0x5AD r:i8/w:i8: Lua AINodeBattle:IsCaptured, AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber (+1 more)
+    uint8 _pad_05AE[0x2];
+    void* m_pUnk05B0;                            // +0x5B0  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x5B0 r:i64: Lua AINodeBattle:ResetCapture, AINodeBattle:SetCaptureLimit, AINodeBattle:SetCaptureNumber, AINodeBattle:SetCaptured
-    uint8 _pad_05AA[0x12];
+    uint8 m_Unk05B8;                             // +0x5B8  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk05B9;                             // +0x5B9  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk05BA;                             // +0x5BA  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk05BB;                             // +0x5BB  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_bCaptureAllowed;                     // +0x5BC  derived
     //     Lua AINodeBattle:GetCaptureAllowed, AINodeBattle:SetCaptureAllowed: this field is the method's only effect on self (through the leaf method 0x1b841a8).
     uint8 _pad_05BD[0x3];
 };
 static_assert(sizeof(AINodeBattle) == 0x5C0, "AINodeBattle size");
 static_assert(offsetof(AINodeBattle, m_fReachRadius) == 0x240, "AINodeBattle::m_fReachRadius");
-static_assert(offsetof(AINodeBattle, m_nSetupRecord) == 0x578, "AINodeBattle::m_nSetupRecord");
+static_assert(offsetof(AINodeBattle, m_pUnk0248) == 0x248, "AINodeBattle::m_pUnk0248");
+static_assert(offsetof(AINodeBattle, m_pUnk0250) == 0x250, "AINodeBattle::m_pUnk0250");
+static_assert(offsetof(AINodeBattle, m_pUnk0258) == 0x258, "AINodeBattle::m_pUnk0258");
+static_assert(offsetof(AINodeBattle, m_pUnk0260) == 0x260, "AINodeBattle::m_pUnk0260");
+static_assert(offsetof(AINodeBattle, m_pUnk0268) == 0x268, "AINodeBattle::m_pUnk0268");
+static_assert(offsetof(AINodeBattle, m_fUnk0270) == 0x270, "AINodeBattle::m_fUnk0270");
+static_assert(offsetof(AINodeBattle, m_pUnk0278) == 0x278, "AINodeBattle::m_pUnk0278");
+static_assert(offsetof(AINodeBattle, m_pUnk0280) == 0x280, "AINodeBattle::m_pUnk0280");
+static_assert(offsetof(AINodeBattle, m_pUnk0288) == 0x288, "AINodeBattle::m_pUnk0288");
+static_assert(offsetof(AINodeBattle, m_pUnk0290) == 0x290, "AINodeBattle::m_pUnk0290");
+static_assert(offsetof(AINodeBattle, m_pUnk0298) == 0x298, "AINodeBattle::m_pUnk0298");
+static_assert(offsetof(AINodeBattle, m_nUnk02A0) == 0x2A0, "AINodeBattle::m_nUnk02A0");
+static_assert(offsetof(AINodeBattle, m_pUnk02A8) == 0x2A8, "AINodeBattle::m_pUnk02A8");
+static_assert(offsetof(AINodeBattle, m_pUnk02B0) == 0x2B0, "AINodeBattle::m_pUnk02B0");
+static_assert(offsetof(AINodeBattle, m_nUnk02B8) == 0x2B8, "AINodeBattle::m_nUnk02B8");
+static_assert(offsetof(AINodeBattle, m_bUnk02BC) == 0x2BC, "AINodeBattle::m_bUnk02BC");
+static_assert(offsetof(AINodeBattle, m_pUnk02C0) == 0x2C0, "AINodeBattle::m_pUnk02C0");
+static_assert(offsetof(AINodeBattle, m_pUnk02C8) == 0x2C8, "AINodeBattle::m_pUnk02C8");
+static_assert(offsetof(AINodeBattle, m_nUnk02D0) == 0x2D0, "AINodeBattle::m_nUnk02D0");
+static_assert(offsetof(AINodeBattle, m_bUnk02D4) == 0x2D4, "AINodeBattle::m_bUnk02D4");
+static_assert(offsetof(AINodeBattle, m_pUnk02D8) == 0x2D8, "AINodeBattle::m_pUnk02D8");
+static_assert(offsetof(AINodeBattle, m_Unk02E0) == 0x2E0, "AINodeBattle::m_Unk02E0");
+static_assert(offsetof(AINodeBattle, m_Unk02EC) == 0x2EC, "AINodeBattle::m_Unk02EC");
+static_assert(offsetof(AINodeBattle, m_pUnk02F0) == 0x2F0, "AINodeBattle::m_pUnk02F0");
+static_assert(offsetof(AINodeBattle, m_nUnk02F8) == 0x2F8, "AINodeBattle::m_nUnk02F8");
+static_assert(offsetof(AINodeBattle, m_pUnk0300) == 0x300, "AINodeBattle::m_pUnk0300");
+static_assert(offsetof(AINodeBattle, m_Unk0320) == 0x320, "AINodeBattle::m_Unk0320");
+static_assert(offsetof(AINodeBattle, m_pUnk0328) == 0x328, "AINodeBattle::m_pUnk0328");
+static_assert(offsetof(AINodeBattle, m_nUnk0330) == 0x330, "AINodeBattle::m_nUnk0330");
+static_assert(offsetof(AINodeBattle, m_pUnk0338) == 0x338, "AINodeBattle::m_pUnk0338");
+static_assert(offsetof(AINodeBattle, m_Unk0358) == 0x358, "AINodeBattle::m_Unk0358");
+static_assert(offsetof(AINodeBattle, m_pUnk0360) == 0x360, "AINodeBattle::m_pUnk0360");
+static_assert(offsetof(AINodeBattle, m_pUnk0368) == 0x368, "AINodeBattle::m_pUnk0368");
+static_assert(offsetof(AINodeBattle, m_nUnk0370) == 0x370, "AINodeBattle::m_nUnk0370");
+static_assert(offsetof(AINodeBattle, m_pUnk0398) == 0x398, "AINodeBattle::m_pUnk0398");
+static_assert(offsetof(AINodeBattle, m_pUnk03A0) == 0x3A0, "AINodeBattle::m_pUnk03A0");
+static_assert(offsetof(AINodeBattle, m_nUnk03A8) == 0x3A8, "AINodeBattle::m_nUnk03A8");
+static_assert(offsetof(AINodeBattle, m_nUnk03D0) == 0x3D0, "AINodeBattle::m_nUnk03D0");
+static_assert(offsetof(AINodeBattle, m_pUnk03D8) == 0x3D8, "AINodeBattle::m_pUnk03D8");
+static_assert(offsetof(AINodeBattle, m_pUnk03E0) == 0x3E0, "AINodeBattle::m_pUnk03E0");
+static_assert(offsetof(AINodeBattle, m_pUnk03E8) == 0x3E8, "AINodeBattle::m_pUnk03E8");
+static_assert(offsetof(AINodeBattle, m_nUnk0478) == 0x478, "AINodeBattle::m_nUnk0478");
+static_assert(offsetof(AINodeBattle, m_pUnk0480) == 0x480, "AINodeBattle::m_pUnk0480");
+static_assert(offsetof(AINodeBattle, m_pUnk0488) == 0x488, "AINodeBattle::m_pUnk0488");
+static_assert(offsetof(AINodeBattle, m_pUnk0490) == 0x490, "AINodeBattle::m_pUnk0490");
+static_assert(offsetof(AINodeBattle, m_fUnk0520) == 0x520, "AINodeBattle::m_fUnk0520");
+static_assert(offsetof(AINodeBattle, m_Unk0524) == 0x524, "AINodeBattle::m_Unk0524");
+static_assert(offsetof(AINodeBattle, m_nUnk0528) == 0x528, "AINodeBattle::m_nUnk0528");
+static_assert(offsetof(AINodeBattle, m_nUnk052C) == 0x52C, "AINodeBattle::m_nUnk052C");
+static_assert(offsetof(AINodeBattle, m_Unk0530) == 0x530, "AINodeBattle::m_Unk0530");
+static_assert(offsetof(AINodeBattle, m_Unk0534) == 0x534, "AINodeBattle::m_Unk0534");
+static_assert(offsetof(AINodeBattle, m_nUnk0538) == 0x538, "AINodeBattle::m_nUnk0538");
+static_assert(offsetof(AINodeBattle, m_Unk053C) == 0x53C, "AINodeBattle::m_Unk053C");
+static_assert(offsetof(AINodeBattle, m_Unk053D) == 0x53D, "AINodeBattle::m_Unk053D");
+static_assert(offsetof(AINodeBattle, m_fUnk0540) == 0x540, "AINodeBattle::m_fUnk0540");
+static_assert(offsetof(AINodeBattle, m_Unk0544) == 0x544, "AINodeBattle::m_Unk0544");
+static_assert(offsetof(AINodeBattle, m_nUnk0548) == 0x548, "AINodeBattle::m_nUnk0548");
+static_assert(offsetof(AINodeBattle, m_nUnk054C) == 0x54C, "AINodeBattle::m_nUnk054C");
+static_assert(offsetof(AINodeBattle, m_Unk0550) == 0x550, "AINodeBattle::m_Unk0550");
+static_assert(offsetof(AINodeBattle, m_Unk0554) == 0x554, "AINodeBattle::m_Unk0554");
+static_assert(offsetof(AINodeBattle, m_nUnk0558) == 0x558, "AINodeBattle::m_nUnk0558");
+static_assert(offsetof(AINodeBattle, m_Unk055C) == 0x55C, "AINodeBattle::m_Unk055C");
+static_assert(offsetof(AINodeBattle, m_Unk055D) == 0x55D, "AINodeBattle::m_Unk055D");
+static_assert(offsetof(AINodeBattle, m_Unk0560) == 0x560, "AINodeBattle::m_Unk0560");
+static_assert(offsetof(AINodeBattle, m_Unk0564) == 0x564, "AINodeBattle::m_Unk0564");
+static_assert(offsetof(AINodeBattle, m_pUnk0568) == 0x568, "AINodeBattle::m_pUnk0568");
+static_assert(offsetof(AINodeBattle, m_pUnk0570) == 0x570, "AINodeBattle::m_pUnk0570");
+static_assert(offsetof(AINodeBattle, m_pSetupRecord) == 0x578, "AINodeBattle::m_pSetupRecord");
+static_assert(offsetof(AINodeBattle, m_pUnk0580) == 0x580, "AINodeBattle::m_pUnk0580");
+static_assert(offsetof(AINodeBattle, m_fUnk0590) == 0x590, "AINodeBattle::m_fUnk0590");
 static_assert(offsetof(AINodeBattle, m_fCaptureAmount) == 0x594, "AINodeBattle::m_fCaptureAmount");
 static_assert(offsetof(AINodeBattle, m_fCaptureLimit) == 0x598, "AINodeBattle::m_fCaptureLimit");
 static_assert(offsetof(AINodeBattle, m_nCaptureNumber) == 0x59C, "AINodeBattle::m_nCaptureNumber");
 static_assert(offsetof(AINodeBattle, m_nPresentationBannerTextRecord) == 0x5A0, "AINodeBattle::m_nPresentationBannerTextRecord");
+static_assert(offsetof(AINodeBattle, m_Unk05A8) == 0x5A8, "AINodeBattle::m_Unk05A8");
 static_assert(offsetof(AINodeBattle, m_nPaused) == 0x5A9, "AINodeBattle::m_nPaused");
+static_assert(offsetof(AINodeBattle, m_Unk05AA) == 0x5AA, "AINodeBattle::m_Unk05AA");
+static_assert(offsetof(AINodeBattle, m_Unk05AB) == 0x5AB, "AINodeBattle::m_Unk05AB");
+static_assert(offsetof(AINodeBattle, m_Unk05AC) == 0x5AC, "AINodeBattle::m_Unk05AC");
+static_assert(offsetof(AINodeBattle, m_nUnk05AD) == 0x5AD, "AINodeBattle::m_nUnk05AD");
+static_assert(offsetof(AINodeBattle, m_pUnk05B0) == 0x5B0, "AINodeBattle::m_pUnk05B0");
+static_assert(offsetof(AINodeBattle, m_Unk05B8) == 0x5B8, "AINodeBattle::m_Unk05B8");
+static_assert(offsetof(AINodeBattle, m_Unk05B9) == 0x5B9, "AINodeBattle::m_Unk05B9");
+static_assert(offsetof(AINodeBattle, m_Unk05BA) == 0x5BA, "AINodeBattle::m_Unk05BA");
+static_assert(offsetof(AINodeBattle, m_Unk05BB) == 0x5BB, "AINodeBattle::m_Unk05BB");
 static_assert(offsetof(AINodeBattle, m_bCaptureAllowed) == 0x5BC, "AINodeBattle::m_bCaptureAllowed");
 
 }  // namespace sow

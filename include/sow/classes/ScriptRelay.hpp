@@ -47,16 +47,39 @@ public:
         return reinterpret_cast<void (*)(ScriptRelay*)>(at)(this);
     }
 
+    double m_dUnk0120;                           // +0x120  a double instruction uses it, Steam 0x18cb9d, GOG 0x1f9151
+    double m_dUnk0128;                           // +0x128  a double instruction uses it, Steam 0x18cba1, GOG 0x1f9155
+    double m_dUnk0130;                           // +0x130  a double instruction uses it, Steam 0x7aa959, GOG 0x453861
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0xfd17a, GOG 0x2dd06a
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0xff0c7, GOG 0x1e2859
+    uint8 m_Unk0148;                             // +0x148  kind not proven: compared with zero, Steam 0xff5c4, GOG 0x4538ec
+    uint8 m_Unk0149;                             // +0x149  kind not proven: compared, Steam 0x18cb82, GOG 0x1f9136
     // +0x150 w:f64: Lua ScriptRelay:Trigger
     // +0x158 r:f64/w:f64: Lua ScriptRelay:Trigger
-    uint8 _pad_0120[0x48];
+    // +0x158  8 bytes moved at once, one field or several: written, Steam 0xfcf2d, GOG 0x773f59
+    uint8 _pad_014A[0x16];
+    uint32 m_nUnk0160;                           // +0x160  used as an integer, Steam 0x4a5196, GOG 0x54a7ae
+    int32 m_nUnk0164;                            // +0x164  used as a signed number, Steam 0x10ec277, GOG 0x1130877
     uint8 m_nLocked;                             // +0x168  derived
     //     Lua ScriptRelay:SetLocked: its method 0x1a55aac stores its argument in this field. Property Locked: its class's reader 0x735698 stores here the bool its object's property record holds for it, Get(record, Hash("Locked"), default).
+    uint8 m_Unk0169;                             // +0x169  kind not proven: compared with zero, Steam 0x7355e2, GOG 0x732e0e
     // +0x169 w:i16: Lua ScriptRelay:Trigger
+    uint8 m_bUnk016A;                            // +0x16A  set to 1, Steam 0xfcf42, GOG 0x732e17
     // +0x16A r:i8: Lua ScriptRelay:Trigger
-    uint8 _pad_0169[0x7];
+    uint8 _pad_016B[0x5];
 };
 static_assert(sizeof(ScriptRelay) == 0x170, "ScriptRelay size");
+static_assert(offsetof(ScriptRelay, m_dUnk0120) == 0x120, "ScriptRelay::m_dUnk0120");
+static_assert(offsetof(ScriptRelay, m_dUnk0128) == 0x128, "ScriptRelay::m_dUnk0128");
+static_assert(offsetof(ScriptRelay, m_dUnk0130) == 0x130, "ScriptRelay::m_dUnk0130");
+static_assert(offsetof(ScriptRelay, m_pUnk0138) == 0x138, "ScriptRelay::m_pUnk0138");
+static_assert(offsetof(ScriptRelay, m_pUnk0140) == 0x140, "ScriptRelay::m_pUnk0140");
+static_assert(offsetof(ScriptRelay, m_Unk0148) == 0x148, "ScriptRelay::m_Unk0148");
+static_assert(offsetof(ScriptRelay, m_Unk0149) == 0x149, "ScriptRelay::m_Unk0149");
+static_assert(offsetof(ScriptRelay, m_nUnk0160) == 0x160, "ScriptRelay::m_nUnk0160");
+static_assert(offsetof(ScriptRelay, m_nUnk0164) == 0x164, "ScriptRelay::m_nUnk0164");
 static_assert(offsetof(ScriptRelay, m_nLocked) == 0x168, "ScriptRelay::m_nLocked");
+static_assert(offsetof(ScriptRelay, m_Unk0169) == 0x169, "ScriptRelay::m_Unk0169");
+static_assert(offsetof(ScriptRelay, m_bUnk016A) == 0x16A, "ScriptRelay::m_bUnk016A");
 
 }  // namespace sow

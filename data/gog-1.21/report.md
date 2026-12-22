@@ -143,3 +143,21 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | Pushes by Lua type | argument 126, boolean 324, nil 1, number 113, string 2, table or struct 24, table 89, userdata 787 |
 | Calls whose result a handler uses, by the C type the uses prove | BaseClass* 274, bool 400, const char* 1, float 9, int32 326, not proven 44, uint32 4, void* 101 |
 | Members whose value a handler uses, by the C type the uses prove | BaseClass* 1, bool 6, double 1, float 9, int32 3, not proven 14, uint16 2, uint8 1, void* 2 |
+
+## Fields the classes' own functions use
+
+| What | Count |
+| --- | --- |
+| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 18999 |
+| CONTROL: functions reaching outside their class's exact size, left out | 6: 0x4fcbc0 (433 classes, at -0x10, -0x8); 0x7efd10 (1 class, at 0x12b); 0x815dec (433 classes, at -0x10, -0x8); 0x816294 (433 classes, at -0x10, -0x8); 0x189e9c0 (1 class, at 0x12a, 0x138); 0x189ecec (1 class, at 0x128, 0x129) |
+| Functions cut (longer than the walk reads) | 0 |
+| Places touched | 7926 in 238 classes |
+| ... whose width is proven | 6575: 3301 pointers, 715 floats, 25 doubles, 136 flags, 389 integers, 2009 of a kind not proven |
+| ... undecided: only set to constants, or copied with what lies beside it | 1114 |
+| ... undecided: 8 bytes moved at once: one field or several | 171 |
+| ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 51 |
+| ... undecided: an array begins there | 4 |
+| ... undecided: only one byte masked: a field of its own or a part of a wider one | 4 |
+| ... undecided: 4 bytes moved at once: one field or several | 3 |
+| ... undecided: used at 4 and at 8 bytes | 3 |
+| ... undecided: used at 1 and at 4 bytes | 1 |

@@ -20,9 +20,20 @@ protected:
 public:
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CClientCinematicCamera, CClientCinematicCrowd, CClientCinematicDirLight and 12 more store 0x1f74238 (second, 7 slots), 0x1f743a8 (second, 7 slots), 0x1f79a18 (second, 7 slots), 0x1f79a50 (second, 7 slots), 0x200b748 (second, 7 slots), 0x200bab8 (second, 7 slots), 0x200bc48 (second, 7 slots), 0x200bdd0 (second, 7 slots), 0x200c108 (second, 7 slots), 0x200c288 (second, 7 slots), 0x200c408 (second, 7 slots), 0x200c588 (second, 7 slots), 0x200c618 (second, 7 slots), 0x200c7a0 (second, 7 slots), 0x200cad8 (second, 7 slots), 0x200d5a8 (second, 7 slots) here.
-    uint8 _pad_0128[0x18];
+    uint8 m_bUnk0128;                            // +0x128  set to a test's result, Steam 0x1824cd1, GOG 0x184d3b9
+    uint8 m_Unk0129;                             // +0x129  kind not proven: compared with zero, Steam 0x187792c, GOG 0x189ecec
+    uint8 m_bUnk012A;                            // +0x12A  set to 1, Steam 0x187765d, GOG 0x189ea1d
+    uint8 m_bUnk012B;                            // +0x12B  set to 1, Steam 0x18776c9, GOG 0x189ea89
+    uint8 _pad_012C[0xC];
+    uint8 m_Unk0138;                             // +0x138  only moved: set to 0, Steam 0x1824ce7, GOG 0x184d3cf
+    uint8 _pad_0139[0x7];
 };
 static_assert(sizeof(CClientCinematicEditorBase) == 0x140, "CClientCinematicEditorBase size");
 static_assert(offsetof(CClientCinematicEditorBase, m_pTable0120) == 0x120, "CClientCinematicEditorBase::m_pTable0120");
+static_assert(offsetof(CClientCinematicEditorBase, m_bUnk0128) == 0x128, "CClientCinematicEditorBase::m_bUnk0128");
+static_assert(offsetof(CClientCinematicEditorBase, m_Unk0129) == 0x129, "CClientCinematicEditorBase::m_Unk0129");
+static_assert(offsetof(CClientCinematicEditorBase, m_bUnk012A) == 0x12A, "CClientCinematicEditorBase::m_bUnk012A");
+static_assert(offsetof(CClientCinematicEditorBase, m_bUnk012B) == 0x12B, "CClientCinematicEditorBase::m_bUnk012B");
+static_assert(offsetof(CClientCinematicEditorBase, m_Unk0138) == 0x138, "CClientCinematicEditorBase::m_Unk0138");
 
 }  // namespace sow

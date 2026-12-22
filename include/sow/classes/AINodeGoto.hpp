@@ -35,7 +35,11 @@ public:
     uint8 _pad_0244[0x4];
     void* m_pTable0248;                          // +0x248  derived  the table of an object built in place here
     //     The methods of AINodeGoto store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_0250[0x24];
+    void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk0258;                            // +0x258  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk0260;                            // +0x260  an address is stored in it, Steam 0x1acaf77, GOG 0x1aea4f7
+    void* m_pUnk0268;                            // +0x268  memory is reached through it, Steam 0x35e980, GOG 0x4175bc
+    uint32 m_nUnk0270;                           // +0x270  used as an unsigned number, Steam 0x1aade6e, GOG 0x1aced92
     uint8 m_bForceUsage;                         // +0x274  derived
     //     Property ForceUsage: its class's reader 0x1acb28c stores here the bool its object's property record holds for it, Get(record, Hash("ForceUsage"), default).
     uint8 m_bDiscardOnFailure;                   // +0x275  derived
@@ -45,6 +49,11 @@ public:
 static_assert(sizeof(AINodeGoto) == 0x278, "AINodeGoto size");
 static_assert(offsetof(AINodeGoto, m_fReachRadius) == 0x240, "AINodeGoto::m_fReachRadius");
 static_assert(offsetof(AINodeGoto, m_pTable0248) == 0x248, "AINodeGoto::m_pTable0248");
+static_assert(offsetof(AINodeGoto, m_pUnk0250) == 0x250, "AINodeGoto::m_pUnk0250");
+static_assert(offsetof(AINodeGoto, m_pUnk0258) == 0x258, "AINodeGoto::m_pUnk0258");
+static_assert(offsetof(AINodeGoto, m_pUnk0260) == 0x260, "AINodeGoto::m_pUnk0260");
+static_assert(offsetof(AINodeGoto, m_pUnk0268) == 0x268, "AINodeGoto::m_pUnk0268");
+static_assert(offsetof(AINodeGoto, m_nUnk0270) == 0x270, "AINodeGoto::m_nUnk0270");
 static_assert(offsetof(AINodeGoto, m_bForceUsage) == 0x274, "AINodeGoto::m_bForceUsage");
 static_assert(offsetof(AINodeGoto, m_bDiscardOnFailure) == 0x275, "AINodeGoto::m_bDiscardOnFailure");
 

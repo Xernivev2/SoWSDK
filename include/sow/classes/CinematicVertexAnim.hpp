@@ -25,9 +25,17 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CinematicVertexAnim store 0x200d838 (second, 7 slots) here.
-    uint8 _pad_0128[0x18];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1d77fb6, GOG 0x1d91346
+    uint32 m_nUnk0138;                           // +0x138  used as an unsigned number, Steam 0x1d77fa9, GOG 0x1d91339
+    uint8 m_Unk013C;                             // +0x13C  kind not proven: compared with zero, Steam 0x1d78010, GOG 0x1d913a0
+    uint8 _pad_013D[0x3];
 };
 static_assert(sizeof(CinematicVertexAnim) == 0x140, "CinematicVertexAnim size");
 static_assert(offsetof(CinematicVertexAnim, m_pTable0120) == 0x120, "CinematicVertexAnim::m_pTable0120");
+static_assert(offsetof(CinematicVertexAnim, m_pUnk0128) == 0x128, "CinematicVertexAnim::m_pUnk0128");
+static_assert(offsetof(CinematicVertexAnim, m_pUnk0130) == 0x130, "CinematicVertexAnim::m_pUnk0130");
+static_assert(offsetof(CinematicVertexAnim, m_nUnk0138) == 0x138, "CinematicVertexAnim::m_nUnk0138");
+static_assert(offsetof(CinematicVertexAnim, m_Unk013C) == 0x13C, "CinematicVertexAnim::m_Unk013C");
 
 }  // namespace sow

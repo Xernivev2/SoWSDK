@@ -759,7 +759,9 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of QuestRelay store 0x1daaa20 (unnamed, 1 slot), 0x1db5860 (unnamed, 2 slots), 0x1db5870 (unnamed, 2 slots) here.
-    uint8 _pad_0128[0x18];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x4b11ff, GOG 0x5e39bf
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x4b120a, GOG 0x5e39ca
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x7db3c5, GOG 0x7d7bf5
     // What m_pUnk0140 points to (roadmap 3.4): the fields Lua methods reach through it,
     // named by their accessors. Its class is not declared yet, so this view has no size
     // and cannot be made or copied: use it through the pointer only.
@@ -806,6 +808,9 @@ public:
 };
 static_assert(sizeof(QuestRelay) == 0x148, "QuestRelay size");
 static_assert(offsetof(QuestRelay, m_pTable0120) == 0x120, "QuestRelay::m_pTable0120");
+static_assert(offsetof(QuestRelay, m_pUnk0128) == 0x128, "QuestRelay::m_pUnk0128");
+static_assert(offsetof(QuestRelay, m_pUnk0130) == 0x130, "QuestRelay::m_pUnk0130");
+static_assert(offsetof(QuestRelay, m_pUnk0138) == 0x138, "QuestRelay::m_pUnk0138");
 static_assert(offsetof(QuestRelay, m_pUnk0140) == 0x140, "QuestRelay::m_pUnk0140");
 static_assert(offsetof(QuestRelay::Unk0140View, m_pQuestRecord) == 0x258, "QuestRelay::Unk0140View::m_pQuestRecord");
 static_assert(offsetof(QuestRelay::Unk0140View, m_pQuestOverride) == 0x260, "QuestRelay::Unk0140View::m_pQuestOverride");

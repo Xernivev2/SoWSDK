@@ -68,25 +68,48 @@ public:
         return reinterpret_cast<void (*)(ScenarioOverrideVolume*, bool)>(at)(this, bEnabled);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     // +0x120 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:SetEnabled
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x2f9df2, GOG 0x13b822
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     // +0x138 ptr/r:i64: Lua ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     // +0x140 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory, ScenarioOverrideVolume:SetEnabled
-    uint8 _pad_0120[0x34];
+    uint32 m_nUnk0148;                           // +0x148  used as an unsigned number, Steam 0x5ef71a, GOG 0x5c79c6
+    uint8 m_bUnk014C;                            // +0x14C  set to 1, Steam 0x111095b, GOG 0x1141e91
+    uint8 _pad_014D[0x7];
     int16 m_nRank;                               // +0x154  derived
     //     Property Rank: its class's reader 0x1ab54b4 stores here the int its object's property record holds for it, Get(record, Hash("Rank"), default).
     uint8 m_bEnabled;                            // +0x156  derived
     //     Lua ScenarioOverrideVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b852c8).
+    uint8 m_Unk0157;                             // +0x157  kind not proven: compared, Steam 0x10c8822, GOG 0x10cf96e
     // +0x157 w:i8: Lua ScenarioOverrideVolume:SetEnabled
+    uint8 m_Unk0158;                             // +0x158  kind not proven: compared with zero, Steam 0x2f9d29, GOG 0x13b759
     // +0x158 r:i8: Lua ScenarioOverrideVolume:SetEnabled
-    uint8 _pad_0157[0x2];
     uint8 m_bTriggerOnPlayer;                    // +0x159  derived
     //     Property TriggerOnPlayer: its class's reader 0x1ab54b4 stores here the bool its object's property record holds for it, Get(record, Hash("TriggerOnPlayer"), default).
+    uint8 m_Unk015A;                             // +0x15A  kind not proven: compared with zero, Steam 0x10c87e3, GOG 0x10cf92f
+    uint8 m_Unk015B;                             // +0x15B  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk015C;                             // +0x15C  kind not proven: compared with zero, Steam 0x2f9d65, GOG 0x13b795
     // +0x15C r:i8: Lua ScenarioOverrideVolume:SetEnabled
-    uint8 _pad_015A[0x6];
+    uint8 _pad_015D[0x3];
 };
 static_assert(sizeof(ScenarioOverrideVolume) == 0x160, "ScenarioOverrideVolume size");
+static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0120) == 0x120, "ScenarioOverrideVolume::m_pUnk0120");
+static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0128) == 0x128, "ScenarioOverrideVolume::m_pUnk0128");
+static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0130) == 0x130, "ScenarioOverrideVolume::m_pUnk0130");
+static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0138) == 0x138, "ScenarioOverrideVolume::m_pUnk0138");
+static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0140) == 0x140, "ScenarioOverrideVolume::m_pUnk0140");
+static_assert(offsetof(ScenarioOverrideVolume, m_nUnk0148) == 0x148, "ScenarioOverrideVolume::m_nUnk0148");
+static_assert(offsetof(ScenarioOverrideVolume, m_bUnk014C) == 0x14C, "ScenarioOverrideVolume::m_bUnk014C");
 static_assert(offsetof(ScenarioOverrideVolume, m_nRank) == 0x154, "ScenarioOverrideVolume::m_nRank");
 static_assert(offsetof(ScenarioOverrideVolume, m_bEnabled) == 0x156, "ScenarioOverrideVolume::m_bEnabled");
+static_assert(offsetof(ScenarioOverrideVolume, m_Unk0157) == 0x157, "ScenarioOverrideVolume::m_Unk0157");
+static_assert(offsetof(ScenarioOverrideVolume, m_Unk0158) == 0x158, "ScenarioOverrideVolume::m_Unk0158");
 static_assert(offsetof(ScenarioOverrideVolume, m_bTriggerOnPlayer) == 0x159, "ScenarioOverrideVolume::m_bTriggerOnPlayer");
+static_assert(offsetof(ScenarioOverrideVolume, m_Unk015A) == 0x15A, "ScenarioOverrideVolume::m_Unk015A");
+static_assert(offsetof(ScenarioOverrideVolume, m_Unk015B) == 0x15B, "ScenarioOverrideVolume::m_Unk015B");
+static_assert(offsetof(ScenarioOverrideVolume, m_Unk015C) == 0x15C, "ScenarioOverrideVolume::m_Unk015C");
 
 }  // namespace sow

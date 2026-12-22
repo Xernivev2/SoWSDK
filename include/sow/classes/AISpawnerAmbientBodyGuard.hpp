@@ -53,15 +53,26 @@ public:
 
     void* m_pTable01C0;                          // +0x1C0  derived  the table of an object built in place here
     //     The methods of AISpawnerAmbientBodyGuard store 0x1daa840 (unnamed, 2 slots) here.
+    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x167657, GOG 0x19c933
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x167662, GOG 0x19c93e
+    void* m_pUnk01D8;                            // +0x1D8  an address is stored in it, Steam 0x6f17e3, GOG 0x6f648f
+    uint64 m_Unk01E0;                            // +0x1E0  kind not proven: compared, Steam 0x16763e, GOG 0x19c91a
     // +0x1E8 w:i64: Lua AISpawnerAmbientBodyGuard:SetBoss
+    uint8 _pad_01E8[0x8];
+    uint32 m_nUnk01F0;                           // +0x1F0  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
     // +0x1F0 w:i32: Lua AISpawnerAmbientBodyGuard:SetBoss
-    uint8 _pad_01C8[0x30];
+    uint8 _pad_01F4[0x4];
     uint8 m_bCanSpawnBeforeBoss;                 // +0x1F8  derived
     //     Property CanSpawnBeforeBoss: its class's reader 0x74a750 stores here the bool its object's property record holds for it, Get(record, Hash("CanSpawnBeforeBoss"), default).
     uint8 _pad_01F9[0x7];
 };
 static_assert(sizeof(AISpawnerAmbientBodyGuard) == 0x200, "AISpawnerAmbientBodyGuard size");
 static_assert(offsetof(AISpawnerAmbientBodyGuard, m_pTable01C0) == 0x1C0, "AISpawnerAmbientBodyGuard::m_pTable01C0");
+static_assert(offsetof(AISpawnerAmbientBodyGuard, m_pUnk01C8) == 0x1C8, "AISpawnerAmbientBodyGuard::m_pUnk01C8");
+static_assert(offsetof(AISpawnerAmbientBodyGuard, m_pUnk01D0) == 0x1D0, "AISpawnerAmbientBodyGuard::m_pUnk01D0");
+static_assert(offsetof(AISpawnerAmbientBodyGuard, m_pUnk01D8) == 0x1D8, "AISpawnerAmbientBodyGuard::m_pUnk01D8");
+static_assert(offsetof(AISpawnerAmbientBodyGuard, m_Unk01E0) == 0x1E0, "AISpawnerAmbientBodyGuard::m_Unk01E0");
+static_assert(offsetof(AISpawnerAmbientBodyGuard, m_nUnk01F0) == 0x1F0, "AISpawnerAmbientBodyGuard::m_nUnk01F0");
 static_assert(offsetof(AISpawnerAmbientBodyGuard, m_bCanSpawnBeforeBoss) == 0x1F8, "AISpawnerAmbientBodyGuard::m_bCanSpawnBeforeBoss");
 
 }  // namespace sow

@@ -36,16 +36,28 @@ public:
         return reinterpret_cast<void (*)(VolumeController*, bool)>(at)(this, bEnabled);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1163393, GOG 0x119463f
     // +0x128 r:i64: Lua VolumeController:SetEnabled
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x2545e4, GOG 0x110524
     // +0x130 ptr/r:i64: Lua VolumeController:SetEnabled
-    uint8 _pad_0120[0x18];
     uint8 m_bEnabled;                            // +0x138  derived
     //     Lua VolumeController:GetEnabled: this field is the method's only effect on self. Property StartEnabled: its class's reader 0x2b9758 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
+    uint8 m_bUnk0139;                            // +0x139  set to 1, Steam 0x2b98e6, GOG 0x1bf0d6
+    uint8 _pad_013A[0x2];
+    uint32 m_Unk013C;                            // +0x13C  only moved: read, Steam 0x5b2219, GOG 0x4acced
     // +0x13C r:i32: Lua VolumeController:SetEnabled
+    uint32 m_Unk0140;                            // +0x140  only moved: read, Steam 0x5b2212, GOG 0x4acce6
     // +0x140 r:i32: Lua VolumeController:SetEnabled
-    uint8 _pad_0139[0xF];
+    uint8 _pad_0144[0x4];
 };
 static_assert(sizeof(VolumeController) == 0x148, "VolumeController size");
+static_assert(offsetof(VolumeController, m_pUnk0120) == 0x120, "VolumeController::m_pUnk0120");
+static_assert(offsetof(VolumeController, m_pUnk0128) == 0x128, "VolumeController::m_pUnk0128");
+static_assert(offsetof(VolumeController, m_pUnk0130) == 0x130, "VolumeController::m_pUnk0130");
 static_assert(offsetof(VolumeController, m_bEnabled) == 0x138, "VolumeController::m_bEnabled");
+static_assert(offsetof(VolumeController, m_bUnk0139) == 0x139, "VolumeController::m_bUnk0139");
+static_assert(offsetof(VolumeController, m_Unk013C) == 0x13C, "VolumeController::m_Unk013C");
+static_assert(offsetof(VolumeController, m_Unk0140) == 0x140, "VolumeController::m_Unk0140");
 
 }  // namespace sow

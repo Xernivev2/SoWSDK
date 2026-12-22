@@ -66,20 +66,34 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of WorldNote store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    uint8 _pad_0128[0x18];
-    uint64 m_nTargetObject;                      // +0x140  derived
-    //     Lua WorldNote:SetTargetObject: its method 0x1c304dc stores its argument in this field.
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x18d279, GOG 0x1f982d
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x18d284, GOG 0x1f9838
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x7c76a6, GOG 0x7c32b6
+    void* m_pTargetObject;                       // +0x140  derived
+    //     Lua WorldNote:SetTargetObject: its method 0x1c304dc stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x1c30339, GOG 0x1c4b369.
+    float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x1c30341, GOG 0x1c4b371
     // +0x148 w:f32/w:i32/w:i64: Lua WorldNote:ClearTargetObject, WorldNote:SetTargetObject
+    float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1c30349, GOG 0x1c4b379
     // +0x14C w:f32/w:i32: Lua WorldNote:SetTargetObject
+    float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x1c30351, GOG 0x1c4b381
     // +0x150 w:f32/w:i32: Lua WorldNote:ClearTargetObject, WorldNote:SetTargetObject
-    uint8 _pad_0148[0x10];
+    float m_fUnk0154;                            // +0x154  a float instruction uses it, Steam 0x795d4f, GOG 0x7928d3
     uint8 m_bEnabled;                            // +0x158  derived
     //     Lua WorldNote:SetEnabled: its method 0x795e44 stores its argument in this field. Property Enabled: its class's reader 0x795cc8 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
-    uint8 _pad_0159[0x107];
+    uint8 m_Unk0159;                             // +0x159  kind not proven: compared with zero, Steam 0x1c302fc, GOG 0x1c4b32c
+    uint8 _pad_015A[0x106];
 };
 static_assert(sizeof(WorldNote) == 0x260, "WorldNote size");
 static_assert(offsetof(WorldNote, m_pTable0120) == 0x120, "WorldNote::m_pTable0120");
-static_assert(offsetof(WorldNote, m_nTargetObject) == 0x140, "WorldNote::m_nTargetObject");
+static_assert(offsetof(WorldNote, m_pUnk0128) == 0x128, "WorldNote::m_pUnk0128");
+static_assert(offsetof(WorldNote, m_pUnk0130) == 0x130, "WorldNote::m_pUnk0130");
+static_assert(offsetof(WorldNote, m_pUnk0138) == 0x138, "WorldNote::m_pUnk0138");
+static_assert(offsetof(WorldNote, m_pTargetObject) == 0x140, "WorldNote::m_pTargetObject");
+static_assert(offsetof(WorldNote, m_fUnk0148) == 0x148, "WorldNote::m_fUnk0148");
+static_assert(offsetof(WorldNote, m_fUnk014C) == 0x14C, "WorldNote::m_fUnk014C");
+static_assert(offsetof(WorldNote, m_fUnk0150) == 0x150, "WorldNote::m_fUnk0150");
+static_assert(offsetof(WorldNote, m_fUnk0154) == 0x154, "WorldNote::m_fUnk0154");
 static_assert(offsetof(WorldNote, m_bEnabled) == 0x158, "WorldNote::m_bEnabled");
+static_assert(offsetof(WorldNote, m_Unk0159) == 0x159, "WorldNote::m_Unk0159");
 
 }  // namespace sow

@@ -60,10 +60,25 @@ public:
         return reinterpret_cast<void (*)(DOGTagOverrideVolume*, void*, void*)>(at)(this, pArg1, pArg2);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x5ae4fe, GOG 0x589976
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x4d6af5, GOG 0x4aaee0
     // +0x130 ptr/r:i64: Lua DOGTagOverrideVolume:GetDOGs, DOGTagOverrideVolume:GetDOGsWithTag, DOGTagOverrideVolume:SetDOGsWithTag, DOGTagOverrideVolume:SetDOGsWithTagList
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x5afe8c, GOG 0x4ab01c
     // +0x138 r:i64: Lua DOGTagOverrideVolume:GetDOGs, DOGTagOverrideVolume:GetDOGsWithTag, DOGTagOverrideVolume:SetDOGsWithTag, DOGTagOverrideVolume:SetDOGsWithTagList
-    uint8 _pad_0120[0x30];
+    uint32 m_nUnk0140;                           // +0x140  used as an unsigned number, Steam 0x5adfb2, GOG 0x4a9e4e
+    uint8 m_bUnk0144;                            // +0x144  set to 1, Steam 0x5ae03d, GOG 0x4a9ed9
+    uint8 _pad_0145[0x7];
+    uint8 m_bUnk014C;                            // +0x14C  set to 1, Steam 0x7d46de, GOG 0x7d176e
+    uint8 _pad_014D[0x3];
 };
 static_assert(sizeof(DOGTagOverrideVolume) == 0x150, "DOGTagOverrideVolume size");
+static_assert(offsetof(DOGTagOverrideVolume, m_pUnk0120) == 0x120, "DOGTagOverrideVolume::m_pUnk0120");
+static_assert(offsetof(DOGTagOverrideVolume, m_pUnk0128) == 0x128, "DOGTagOverrideVolume::m_pUnk0128");
+static_assert(offsetof(DOGTagOverrideVolume, m_pUnk0130) == 0x130, "DOGTagOverrideVolume::m_pUnk0130");
+static_assert(offsetof(DOGTagOverrideVolume, m_pUnk0138) == 0x138, "DOGTagOverrideVolume::m_pUnk0138");
+static_assert(offsetof(DOGTagOverrideVolume, m_nUnk0140) == 0x140, "DOGTagOverrideVolume::m_nUnk0140");
+static_assert(offsetof(DOGTagOverrideVolume, m_bUnk0144) == 0x144, "DOGTagOverrideVolume::m_bUnk0144");
+static_assert(offsetof(DOGTagOverrideVolume, m_bUnk014C) == 0x14C, "DOGTagOverrideVolume::m_bUnk014C");
 
 }  // namespace sow

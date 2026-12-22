@@ -21,8 +21,11 @@ public:
     // overrides: WorldCameraInfluencePoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    uint8 _pad_0120[0x10];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a2bd39, GOG 0x1a4d915
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x2b1a48, GOG 0x230e01
 };
 static_assert(sizeof(WorldCameraInfluencePoint) == 0x130, "WorldCameraInfluencePoint size");
+static_assert(offsetof(WorldCameraInfluencePoint, m_pUnk0120) == 0x120, "WorldCameraInfluencePoint::m_pUnk0120");
+static_assert(offsetof(WorldCameraInfluencePoint, m_pUnk0128) == 0x128, "WorldCameraInfluencePoint::m_pUnk0128");
 
 }  // namespace sow

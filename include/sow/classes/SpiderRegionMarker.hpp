@@ -22,8 +22,32 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x30];
+    uint32 m_Unk0120;                            // +0x120  only moved: written, Steam 0x1a37277, GOG 0x1a58e53
+    uint32 m_Unk0124;                            // +0x124  only moved: written, Steam 0x1a37283, GOG 0x1a58e5f
+    uint32 m_Unk0128;                            // +0x128  only moved: written, Steam 0x1a3728f, GOG 0x1a58e6b
+    float m_fUnk012C;                            // +0x12C  a float instruction uses it, Steam 0x1a372dd, GOG 0x1a58eb9
+    float m_fUnk0130;                            // +0x130  a float instruction uses it, Steam 0x1a372e9, GOG 0x1a58ec5
+    float m_fUnk0134;                            // +0x134  a float instruction uses it, Steam 0x1a37329, GOG 0x1a58f05
+    float m_fUnk0138;                            // +0x138  a float instruction uses it, Steam 0x1a3734b, GOG 0x1a58f27
+    float m_fUnk013C;                            // +0x13C  a float instruction uses it, Steam 0x1a37357, GOG 0x1a58f33
+    float m_fUnk0140;                            // +0x140  a float instruction uses it, Steam 0x1a37388, GOG 0x1a58f64
+    float m_fUnk0144;                            // +0x144  a float instruction uses it, Steam 0x1a37394, GOG 0x1a58f70
+    float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x1a37380, GOG 0x1a58f5c
+    uint8 m_Unk014C;                             // +0x14C  only moved: set to 0, Steam 0x1a360b7, GOG 0x1a57c93
+    uint8 _pad_014D[0x3];
 };
 static_assert(sizeof(SpiderRegionMarker) == 0x150, "SpiderRegionMarker size");
+static_assert(offsetof(SpiderRegionMarker, m_Unk0120) == 0x120, "SpiderRegionMarker::m_Unk0120");
+static_assert(offsetof(SpiderRegionMarker, m_Unk0124) == 0x124, "SpiderRegionMarker::m_Unk0124");
+static_assert(offsetof(SpiderRegionMarker, m_Unk0128) == 0x128, "SpiderRegionMarker::m_Unk0128");
+static_assert(offsetof(SpiderRegionMarker, m_fUnk012C) == 0x12C, "SpiderRegionMarker::m_fUnk012C");
+static_assert(offsetof(SpiderRegionMarker, m_fUnk0130) == 0x130, "SpiderRegionMarker::m_fUnk0130");
+static_assert(offsetof(SpiderRegionMarker, m_fUnk0134) == 0x134, "SpiderRegionMarker::m_fUnk0134");
+static_assert(offsetof(SpiderRegionMarker, m_fUnk0138) == 0x138, "SpiderRegionMarker::m_fUnk0138");
+static_assert(offsetof(SpiderRegionMarker, m_fUnk013C) == 0x13C, "SpiderRegionMarker::m_fUnk013C");
+static_assert(offsetof(SpiderRegionMarker, m_fUnk0140) == 0x140, "SpiderRegionMarker::m_fUnk0140");
+static_assert(offsetof(SpiderRegionMarker, m_fUnk0144) == 0x144, "SpiderRegionMarker::m_fUnk0144");
+static_assert(offsetof(SpiderRegionMarker, m_fUnk0148) == 0x148, "SpiderRegionMarker::m_fUnk0148");
+static_assert(offsetof(SpiderRegionMarker, m_Unk014C) == 0x14C, "SpiderRegionMarker::m_Unk014C");
 
 }  // namespace sow

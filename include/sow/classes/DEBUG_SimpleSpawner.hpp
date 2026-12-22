@@ -29,10 +29,10 @@ public:
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) override;  // slot 0x2F, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
 
-    uint64 m_nAIType;                            // +0x1C0  derived
-    //     Property AIType: its class's reader 0x1ac1830 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default).
+    void* m_pAIType;                             // +0x1C0  derived
+    //     Property AIType: its class's reader 0x1ac1830 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x1b3e17, GOG 0x10d756.
 };
 static_assert(sizeof(DEBUG_SimpleSpawner) == 0x1C8, "DEBUG_SimpleSpawner size");
-static_assert(offsetof(DEBUG_SimpleSpawner, m_nAIType) == 0x1C0, "DEBUG_SimpleSpawner::m_nAIType");
+static_assert(offsetof(DEBUG_SimpleSpawner, m_pAIType) == 0x1C0, "DEBUG_SimpleSpawner::m_pAIType");
 
 }  // namespace sow

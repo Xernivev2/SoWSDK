@@ -59,13 +59,34 @@ public:
     //     The methods of LookAtTrigger store 0x1faeb08 (unnamed, 2 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
-    uint8 _pad_0130[0x20];
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x5041ef, GOG 0x23317f
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x5041fa, GOG 0x23318a
+    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1a5bd17, GOG 0x1a7d6fb
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x182110, GOG 0x1ee640
     void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
     //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1f66fb0 (unnamed, 2 slots), 0x1faeb18 (unnamed, 2 slots) here.
-    uint8 _pad_0158[0x50];
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x6d0b4f, GOG 0x412de3
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x6d0b5a, GOG 0x412dee
+    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x19cb1f2, GOG 0x19ee9e2
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+    void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x1a5bda5, GOG 0x1a7d789
+    uint8 _pad_0180[0x8];
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x248179, GOG 0x1043a9
+    uint32 m_Unk0190;                            // +0x190  only moved: read, Steam 0x36c063, GOG 0x12947b
+    uint8 m_Unk0194;                             // +0x194  kind not proven: set to 1, Steam 0x1a5bd53, GOG 0x1a7d737
+    uint8 _pad_0195[0xB];
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x248179, GOG 0x1043a9
     float m_fLineOfSightRadius;                  // +0x1A8  derived
     //     Property LineOfSightRadius: its class's reader 0x6db63e0 stores here the float its object's property record holds for it, Get(record, Hash("LineOfSightRadius"), default).
-    uint8 _pad_01AC[0x20];
+    int32 m_nUnk01AC;                            // +0x1AC  used as a signed number, Steam 0x1a5c0e9, GOG 0x1a7dacd
+    float m_fUnk01B0;                            // +0x1B0  a float instruction uses it, Steam 0x6d08f1, GOG 0x412b85
+    uint8 m_bUnk01B4;                            // +0x1B4  set to 1, Steam 0x1a5c159, GOG 0x1a7db3d
+    uint8 _pad_01B5[0x3];
+    int32 m_nUnk01B8;                            // +0x1B8  used as a signed number, Steam 0x6d0c35, GOG 0x7ad44d
+    uint8 _pad_01BC[0x4];
+    float m_fUnk01C0;                            // +0x1C0  a float instruction uses it, Steam 0x2fa94b, GOG 0x13c397
+    uint32 m_nUnk01C4;                           // +0x1C4  used as an integer, Steam 0x2fa6e5, GOG 0x13c131
+    uint32 m_nUnk01C8;                           // +0x1C8  used as an integer, Steam 0x1127ba2, GOG 0x1113548
     uint8 m_bLookAtLocked;                       // +0x1CC  derived
     //     Property LookAtLocked: its class's reader 0x6db63e0 stores here the bool its object's property record holds for it, Get(record, Hash("LookAtLocked"), default).
     uint8 m_bLookAwayLocked;                     // +0x1CD  derived
@@ -81,8 +102,28 @@ public:
 static_assert(sizeof(LookAtTrigger) == 0x1D8, "LookAtTrigger size");
 static_assert(offsetof(LookAtTrigger, m_pTable0120) == 0x120, "LookAtTrigger::m_pTable0120");
 static_assert(offsetof(LookAtTrigger, m_pTable0128) == 0x128, "LookAtTrigger::m_pTable0128");
+static_assert(offsetof(LookAtTrigger, m_pUnk0130) == 0x130, "LookAtTrigger::m_pUnk0130");
+static_assert(offsetof(LookAtTrigger, m_pUnk0138) == 0x138, "LookAtTrigger::m_pUnk0138");
+static_assert(offsetof(LookAtTrigger, m_pUnk0140) == 0x140, "LookAtTrigger::m_pUnk0140");
+static_assert(offsetof(LookAtTrigger, m_pUnk0148) == 0x148, "LookAtTrigger::m_pUnk0148");
 static_assert(offsetof(LookAtTrigger, m_pTable0150) == 0x150, "LookAtTrigger::m_pTable0150");
+static_assert(offsetof(LookAtTrigger, m_pUnk0158) == 0x158, "LookAtTrigger::m_pUnk0158");
+static_assert(offsetof(LookAtTrigger, m_pUnk0160) == 0x160, "LookAtTrigger::m_pUnk0160");
+static_assert(offsetof(LookAtTrigger, m_pUnk0168) == 0x168, "LookAtTrigger::m_pUnk0168");
+static_assert(offsetof(LookAtTrigger, m_pUnk0170) == 0x170, "LookAtTrigger::m_pUnk0170");
+static_assert(offsetof(LookAtTrigger, m_pUnk0178) == 0x178, "LookAtTrigger::m_pUnk0178");
+static_assert(offsetof(LookAtTrigger, m_pUnk0188) == 0x188, "LookAtTrigger::m_pUnk0188");
+static_assert(offsetof(LookAtTrigger, m_Unk0190) == 0x190, "LookAtTrigger::m_Unk0190");
+static_assert(offsetof(LookAtTrigger, m_Unk0194) == 0x194, "LookAtTrigger::m_Unk0194");
+static_assert(offsetof(LookAtTrigger, m_pUnk01A0) == 0x1A0, "LookAtTrigger::m_pUnk01A0");
 static_assert(offsetof(LookAtTrigger, m_fLineOfSightRadius) == 0x1A8, "LookAtTrigger::m_fLineOfSightRadius");
+static_assert(offsetof(LookAtTrigger, m_nUnk01AC) == 0x1AC, "LookAtTrigger::m_nUnk01AC");
+static_assert(offsetof(LookAtTrigger, m_fUnk01B0) == 0x1B0, "LookAtTrigger::m_fUnk01B0");
+static_assert(offsetof(LookAtTrigger, m_bUnk01B4) == 0x1B4, "LookAtTrigger::m_bUnk01B4");
+static_assert(offsetof(LookAtTrigger, m_nUnk01B8) == 0x1B8, "LookAtTrigger::m_nUnk01B8");
+static_assert(offsetof(LookAtTrigger, m_fUnk01C0) == 0x1C0, "LookAtTrigger::m_fUnk01C0");
+static_assert(offsetof(LookAtTrigger, m_nUnk01C4) == 0x1C4, "LookAtTrigger::m_nUnk01C4");
+static_assert(offsetof(LookAtTrigger, m_nUnk01C8) == 0x1C8, "LookAtTrigger::m_nUnk01C8");
 static_assert(offsetof(LookAtTrigger, m_bLookAtLocked) == 0x1CC, "LookAtTrigger::m_bLookAtLocked");
 static_assert(offsetof(LookAtTrigger, m_bLookAwayLocked) == 0x1CD, "LookAtTrigger::m_bLookAwayLocked");
 static_assert(offsetof(LookAtTrigger, m_bEnabled) == 0x1CE, "LookAtTrigger::m_bEnabled");

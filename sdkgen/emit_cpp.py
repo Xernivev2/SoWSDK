@@ -318,7 +318,8 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                  destructor: Optional[str] = None, undecided: Optional[List[int]] = None,
                  between: Optional[List[str]] = None, unlisted: Optional[List[str]] = None,
                  notes: Optional[Dict[int, Dict]] = None, functions: Optional[List[Dict]] = None,
-                 line_virtuals: Optional[set] = None, views: Optional[Dict[int, Dict]] = None) -> str:
+                 line_virtuals: Optional[set] = None, views: Optional[Dict[int, Dict]] = None,
+                 moved: Optional[Dict[int, str]] = None) -> str:
     """`overridden`: (slot, declaring class, its name, its signature) of each slot the class's table
     overrides (inheritance.py); `destructor`: "root", "own" or "unproven" when slot 0 is the line's
     destructor, None otherwise; `undecided`: the slots above it no table decides, for the abstract
@@ -327,8 +328,10 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     methods Lua reaches (roadmap 1.7), declared as calls through the address library (roadmap 2.4)
     unless unproven or named as a virtual along the class's line (`line_virtuals`: a member of that
     name would override it). `views`: what members point to (roadmap 3.4, pointees.views), by the
-    member's offset: each such member is declared a pointer to its view."""
+    member's offset: each such member is declared a pointer to its view. `moved`: a comment for each place
+    that is only moved (roadmap 3.13, fields.leads)."""
     sigs = sigs or {}
+    moved = moved or {}
     views = views or {}
     notes = notes or {}
     functions = functions or []
@@ -470,26 +473,37 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     cursor = start
     published = [m for m in members if m.published]
     notes = [m for m in members if not m.published]
-    taken = [(m.offset, m.end) for m in published]
+    taken = [(m.offset, m.end) for m in published if m.source != "fields"]
 
-    def pad_to(end: int) -> None:
-        nonlocal cursor
+    def leads(lo: int, hi: int) -> None:
+        """What is known, without a member that says it, of the bytes from lo to hi."""
         for n in notes:
-            if cursor <= n.offset < end:
+            if lo <= n.offset < hi:
                 lines.extend(_comment_block([
                     f"{n.status}: +{_hx(n.offset)} {n.type} {n.name} - {n.evidence}"]))
-        for off in sorted(o for o in fev if cursor <= o < end
+        for off in sorted(o for o in fev if lo <= o < hi
                           and not any(a <= o < b for a, b in taken)):
             e = fev[off]
             kinds = "/".join(sorted(e["kinds"]))
             lines.extend(_comment_block([
                 f"+{_hx(off)} {kinds}: Lua {_users(sorted(e['bindings']))}"]))
+        lines.extend(f"    // +{_hx(off)}  {moved[off]}" for off in sorted(moved)
+                     if lo <= off < hi and not any(a <= off < b for a, b in taken))
+
+    def pad_to(end: int) -> None:
+        nonlocal cursor
+        leads(cursor, end)
         if end > cursor:
             lines.append(f"    uint8 _pad_{cursor:04X}[{_hx(end - cursor)}];")
         cursor = end
 
     for m in published:
         pad_to(m.offset)
+        if m.source == "fields":                        # one line: no one named it (roadmap 3.13)
+            lines.append(f"    {_member_decl(m):<44} // +{_hx(m.offset)}  {m.evidence}")
+            leads(m.offset, m.end)
+            cursor = m.end
+            continue
         tail = f"  {m.note}" if m.note else ""
         how = "derived" if m.derived else m.status
         v = views.get(m.offset) if m.type == "ptr" else None
@@ -561,15 +575,18 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          functions: Optional[Dict[str, List[Dict]]] = None, address: bool = False,
          views: Optional[Dict[str, Dict[int, Dict]]] = None,
          statics: Optional[Dict[str, List[Dict]]] = None,
-         unnamed: Optional[Dict[Tuple[str, int], Dict]] = None) -> Dict[str, int]:
+         unnamed: Optional[Dict[Tuple[str, int], Dict]] = None,
+         moved: Optional[Dict[str, Dict[int, str]]] = None) -> Dict[str, int]:
     """Write core.hpp, one header per class and the umbrella sow.hpp (with the address library,
     sow/address.hpp, and the classes the exe's texts name, sow/named_classes.hpp, when `address`: the
     caller writes them, emit_ids.py and emit_named.py). `slot_names` holds the names
     bindings prove and those people confirmed (with a "status"); `slot_notes` the LEAD and GUESS
     names, written as comments. `views`: what members point to (roadmap 3.4), per class; `statics`:
     the free functions static script functions name (roadmap 3.10), per script class, each written
-    to sow/script/<class>.hpp. `unnamed`: what the code proves of the slots without a name (3.11)."""
+    to sow/script/<class>.hpp. `unnamed`: what the code proves of the slots without a name (3.11).
+    `moved`: per class, a comment for each place that is only moved (3.13)."""
     views = views or {}
+    moved = moved or {}
     unnamed = unnamed or {}
     statics = statics or {}
     slot_names = slot_names or {}
@@ -622,7 +639,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
                         between if undecided else [], c.get("unlisted_bases") or [],
                         {s: v for (cls, s), v in slot_notes.items() if cls == n}, functions.get(n),
                         {v["name"] for (cls, s), v in slot_names.items() if cls in _line(classes, n)},
-                        views.get(n)))
+                        views.get(n), moved.get(n)))
     umbrella = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "", '#include "sow/core.hpp"']
     if address:
         umbrella.append('#include "sow/address.hpp"          // the address library (roadmap 2)')
@@ -662,6 +679,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "members_tables": sum(1 for m in pub if m.source == "tables"),
             "members_pointees": sum(1 for m in pub if m.source == "pointees"),
             "members_fills": sum(1 for m in pub if m.source == "fills"),
+            "members_fields": sum(1 for m in pub if m.source == "fields"),
             "members_comment_only": sum(1 for ms in members.values() for m in ms if not m.published),
             "statics_listed": sum(len(v) for v in statics.values()),
             "statics_declared": sum(1 for v in statics.values() for f in v

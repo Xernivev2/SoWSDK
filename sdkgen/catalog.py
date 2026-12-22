@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__
+from . import __version__, fields
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -22,7 +22,7 @@ from .destructor import DestructorReader
 from .flowgraph import FlowGraph
 from .guard import checked_output
 from .arguments import compare_arguments, read_arguments, report_lines as arguments_md
-from .luahelpers import classify_helpers, compare_by_handler
+from .luahelpers import HelperReader, classify_helpers, compare_by_handler
 from .pe import PEImage
 from .registration import class_list
 from .hierarchy import find_bases, unlisted, view
@@ -146,6 +146,8 @@ def scan_build(build: str, exe: str) -> Dict:
     controls = _binding_controls(table, vts, bindings)
     helpers = classify_helpers(reader, bindings)
     arguments = read_arguments(reader, raw_bindings, classes)
+    # roadmap 3.13: every field the classes' own functions touch through `this`
+    found = fields.read(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, arguments["functions"]["functions"])
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
@@ -191,6 +193,7 @@ def scan_build(build: str, exe: str) -> Dict:
         "bindings": bindings,
         "lua_helpers": helpers,
         "arguments": arguments,
+        "fields": found,
     }
 
 
@@ -230,7 +233,7 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
     folder = os.path.join(data_dir, cat["build"]["name"])
     jpath = checked_output(os.path.join(folder, "classes.json"))
     os.makedirs(folder, exist_ok=True)
-    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments")}
+    body = {k: v for k, v in cat.items() if k not in ("bindings", "lua_helpers", "arguments", "fields")}
     with open(jpath, "w", encoding="utf-8", newline="\n") as f:
         json.dump(body, f, indent=1)
         f.write("\n")
@@ -251,6 +254,9 @@ def write_catalog(data_dir: str, cat: Dict) -> Tuple[str, str]:
             json.dump({"generator": cat["generator"], "build": cat["build"],
                        **cat["arguments"]}, f, indent=1)
             f.write("\n")
+    if "fields" in cat:
+        with open(checked_output(os.path.join(folder, "fields.json")), "w", encoding="utf-8", newline="\n") as f:
+            f.write(fields.dump(cat["fields"], {"generator": cat["generator"], "build": cat["build"]}))
     rpath = checked_output(os.path.join(folder, "report.md"))
     with open(rpath, "w", encoding="utf-8", newline="\n") as f:
         f.write(report_md(cat))
@@ -332,6 +338,8 @@ def report_md(cat: Dict) -> str:
     lines += _helpers_md(cat.get("lua_helpers"))
     if cat.get("arguments"):
         lines += arguments_md(cat["arguments"])
+    if cat.get("fields"):
+        lines += fields.report_lines(cat["fields"])
     lines.append("")
     return "\n".join(lines)
 
@@ -429,12 +437,12 @@ def compare(a: Dict, b: Dict) -> Dict:
     ca = {c["name"]: c for c in a["classes"]}
     cb = {c["name"]: c for c in b["classes"]}
     both = sorted(set(ca) & set(cb))
-    fields = ("parent", "size", "flags", "abstract", "create_hook", "unknown30", "registered")
-    mism: Dict[str, List[str]] = {f: [] for f in fields + ("cpp_base", "slot_count", "destructor", "overrides")}
+    same = ("parent", "size", "flags", "abstract", "create_hook", "unknown30", "registered")
+    mism: Dict[str, List[str]] = {f: [] for f in same + ("cpp_base", "slot_count", "destructor", "overrides")}
     slot_pairs = 0
     oa, ob = direct(view(ca)), direct(view(cb))
     for n in both:
-        for f in fields:
+        for f in same:
             if ca[n].get(f) != cb[n].get(f):
                 mism[f].append(n)
         # the C++ base the chains prove, and how many unowned tables lie under it
@@ -472,6 +480,9 @@ def compare(a: Dict, b: Dict) -> Dict:
                 and ra.get("members_agree", True) and ra.get("functions_agree", True) \
                 and ra.get("properties_agree", True) and ra.get("slot_params_agree", True) \
                 and ra.get("accessors_agree", True) and ra.get("diagnostics_agree", True)
+    if "fields" in a and "fields" in b:
+        out["fields"] = fields.compare(a["fields"], b["fields"])
+        out["agree"] = out["agree"] and not out["fields"]["differ"]
     return out
 
 
@@ -531,6 +542,13 @@ def compare_md(r: Dict) -> str:
     if ru:
         lines += [f"| Unnamed slots of which the code proves something else (parameters, return type, proof) | "
                   f"{len(ru['differ'])} of {ru['compared']} {', '.join(ru['differ'][:8])} |"]
+    rf = r.get("fields")
+    if rf:
+        n = rf["alike"] + len(rf["fuller"]) + len(rf["differ"])
+        lines += [f"| Fields the classes' own functions use, the builds against each other (width, kind, sign: roadmap "
+                  f"3.13) | {len(rf['differ'])} of {n} {', '.join(rf['differ'][:8])} |",
+                  f"| ... one build showing more of the kind than the other | {len(rf['fuller'])} {', '.join(rf['fuller'][:8])} |",
+                  f"| ... whose width one build alone proves | {len(rf['one'])} {', '.join(rf['one'][:8])} |"]
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

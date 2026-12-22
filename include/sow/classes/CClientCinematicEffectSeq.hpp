@@ -26,8 +26,77 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_028();  // slot 0x28, 1 implementation; parameters not known
     SOW_UNNAMED_RESULT virtual void Unk_029();  // slot 0x29, 1 implementation
 
-    uint8 _pad_0140[0x110];
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1d6ceaf, GOG 0x1d86a2f
+    uint32 m_Unk0148;                            // +0x148  only moved: written, Steam 0x4edf99, GOG 0x18e1c9
+    uint32 m_Unk014C;                            // +0x14C  kind not proven: compared, Steam 0x114ed4b, GOG 0x1187653
+    // +0x150  8 bytes moved at once, one field or several: written, Steam 0x3d9bbb, GOG 0x5f8c47
+    uint8 _pad_0150[0x8];
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x4edeb1, GOG 0x18e11d
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x18d8a3, GOG 0x18e128
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x18d8ae, GOG 0x18e133
+    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x4edfc8, GOG 0x18e1f8
+    uint64 m_Unk0198;                            // +0x198  kind not proven: compared, Steam 0x18d892, GOG 0x1f9f26
+    void* m_pUnk01A0;                            // +0x1A0  an address is stored in it, Steam 0x4ede6c, GOG 0x18e0d8
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x18d8a3, GOG 0x18e0e3
+    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x18d8ae, GOG 0x18e0ee
+    void* m_pUnk01B8;                            // +0x1B8  an address is stored in it, Steam 0x4edfde, GOG 0x18e20e
+    uint64 m_Unk01C0;                            // +0x1C0  kind not proven: compared, Steam 0x18d892, GOG 0x1f9f26
+    uint32 m_Unk01C8;                            // +0x1C8  only moved: written, Steam 0x182112, GOG 0x1ee642
+    uint32 m_Unk01CC;                            // +0x1CC  only moved: written, Steam 0x182117, GOG 0x1ee647
+    uint32 m_Unk01D0;                            // +0x1D0  only moved: written, Steam 0x182122, GOG 0x1ee652
+    uint8 _pad_01D4[0x14];
+    void* m_pUnk01E8;                            // +0x1E8  an address is stored in it, Steam 0x4ede21, GOG 0x18e08d
+    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x15ae33, GOG 0x18e09b
+    void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
+    void* m_pUnk0200;                            // +0x200  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
+    uint64 m_Unk0208;                            // +0x208  kind not proven: compared, Steam 0x15ae22, GOG 0x5f7452
+    // +0x210  8 bytes moved at once, one field or several: written, Steam 0x15ac3d, GOG 0x5f726d
+    // +0x218  8 bytes moved at once, one field or several: written, Steam 0x1d6ce50, GOG 0x1d869d0
+    // +0x220  8 bytes moved at once, one field or several: written, Steam 0x1d6ce5a, GOG 0x1d869da
+    // +0x228  8 bytes moved at once, one field or several: written, Steam 0x1d6ce61, GOG 0x1d869e1
+    uint8 _pad_0210[0x20];
+    uint32 m_Unk0230;                            // +0x230  kind not proven: compared with zero, Steam 0x4eddf8, GOG 0x18e064
+    uint8 _pad_0234[0xA];
+    uint8 m_nUnk023E;                            // +0x23E  masked, Steam 0x2afe9e, GOG 0x490a7a
+    uint8 _pad_023F[0x5];
+    uint8 m_Unk0244;                             // +0x244  only moved: set to 0, Steam 0x4ee050, GOG 0x18e280
+    uint8 _pad_0245[0x3];
+    uint8 m_bUnk0248;                            // +0x248  set to 1, Steam 0x727bbf6, GOG 0x1d85c36
+    uint8 _pad_0249[0x7];
 };
 static_assert(sizeof(CClientCinematicEffectSeq) == 0x250, "CClientCinematicEffectSeq size");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0140) == 0x140, "CClientCinematicEffectSeq::m_pUnk0140");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk0148) == 0x148, "CClientCinematicEffectSeq::m_Unk0148");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk014C) == 0x14C, "CClientCinematicEffectSeq::m_Unk014C");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0158) == 0x158, "CClientCinematicEffectSeq::m_pUnk0158");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0160) == 0x160, "CClientCinematicEffectSeq::m_pUnk0160");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0168) == 0x168, "CClientCinematicEffectSeq::m_pUnk0168");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0170) == 0x170, "CClientCinematicEffectSeq::m_pUnk0170");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0178) == 0x178, "CClientCinematicEffectSeq::m_pUnk0178");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0180) == 0x180, "CClientCinematicEffectSeq::m_pUnk0180");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0188) == 0x188, "CClientCinematicEffectSeq::m_pUnk0188");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0190) == 0x190, "CClientCinematicEffectSeq::m_pUnk0190");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk0198) == 0x198, "CClientCinematicEffectSeq::m_Unk0198");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk01A0) == 0x1A0, "CClientCinematicEffectSeq::m_pUnk01A0");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk01A8) == 0x1A8, "CClientCinematicEffectSeq::m_pUnk01A8");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk01B0) == 0x1B0, "CClientCinematicEffectSeq::m_pUnk01B0");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk01B8) == 0x1B8, "CClientCinematicEffectSeq::m_pUnk01B8");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk01C0) == 0x1C0, "CClientCinematicEffectSeq::m_Unk01C0");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk01C8) == 0x1C8, "CClientCinematicEffectSeq::m_Unk01C8");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk01CC) == 0x1CC, "CClientCinematicEffectSeq::m_Unk01CC");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk01D0) == 0x1D0, "CClientCinematicEffectSeq::m_Unk01D0");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk01E8) == 0x1E8, "CClientCinematicEffectSeq::m_pUnk01E8");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk01F0) == 0x1F0, "CClientCinematicEffectSeq::m_pUnk01F0");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk01F8) == 0x1F8, "CClientCinematicEffectSeq::m_pUnk01F8");
+static_assert(offsetof(CClientCinematicEffectSeq, m_pUnk0200) == 0x200, "CClientCinematicEffectSeq::m_pUnk0200");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk0208) == 0x208, "CClientCinematicEffectSeq::m_Unk0208");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk0230) == 0x230, "CClientCinematicEffectSeq::m_Unk0230");
+static_assert(offsetof(CClientCinematicEffectSeq, m_nUnk023E) == 0x23E, "CClientCinematicEffectSeq::m_nUnk023E");
+static_assert(offsetof(CClientCinematicEffectSeq, m_Unk0244) == 0x244, "CClientCinematicEffectSeq::m_Unk0244");
+static_assert(offsetof(CClientCinematicEffectSeq, m_bUnk0248) == 0x248, "CClientCinematicEffectSeq::m_bUnk0248");
 
 }  // namespace sow

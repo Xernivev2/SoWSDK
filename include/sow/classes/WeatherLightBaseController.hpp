@@ -25,8 +25,17 @@ public:
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x28];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x16cdab, GOG 0x49ed83
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1c29eb5, GOG 0x1c44ee5
+    uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x1c29ea4, GOG 0x1c44ed4
+    uint8 m_bUnk0134;                            // +0x134  set to 1, Steam 0x1c29f44, GOG 0x1c44f74
+    // +0x138  8 bytes moved at once, one field or several: written, Steam 0x1c2bfb4, GOG 0x1c46fe4
+    uint8 _pad_0135[0x13];
 };
 static_assert(sizeof(WeatherLightBaseController) == 0x148, "WeatherLightBaseController size");
+static_assert(offsetof(WeatherLightBaseController, m_pUnk0120) == 0x120, "WeatherLightBaseController::m_pUnk0120");
+static_assert(offsetof(WeatherLightBaseController, m_pUnk0128) == 0x128, "WeatherLightBaseController::m_pUnk0128");
+static_assert(offsetof(WeatherLightBaseController, m_nUnk0130) == 0x130, "WeatherLightBaseController::m_nUnk0130");
+static_assert(offsetof(WeatherLightBaseController, m_bUnk0134) == 0x134, "WeatherLightBaseController::m_bUnk0134");
 
 }  // namespace sow

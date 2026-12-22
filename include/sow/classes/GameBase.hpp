@@ -144,23 +144,38 @@ public:
         return reinterpret_cast<void (*)(GameBase*, bool)>(at)(this, bSolid);
     }
 
+    uint8 m_bUnk00E8;                            // +0xE8  set to 1, Steam 0x10c686, GOG 0x21f732
     // +0xE8 r:i8/w:i8: Lua GameBase:SetSolid, InventoryItemUI:Respawn
-    uint8 _pad_00E8[0x1];
     uint8 m_bVisible;                            // +0xE9  derived
     //     Lua GameBase:GetVisible: calls slot 0x19 and does nothing else; its implementation 0x4df13c returns this field. Lua GameBase:SetVisible: calls slot 0x18 and does nothing else; its implementations 0x10c5d0, 0x31e9ac each stores its argument in this field.
     uint8 m_nSolid;                              // +0xEA  derived
     //     Lua GameBase:GetSolid: this field is the method's only effect on self (through the leaf method 0x1823c84). Lua GameBase:SetSolid: its method 0x741084 stores its argument in this field.
+    uint8 m_Unk00EB;                             // +0xEB  only moved: read, Steam 0x403bc9, GOG 0x1bb52b
     // +0xEB r:i8/w:i8: Lua GameBase:SetCastsShadow, InventoryItemUI:Respawn
+    uint8 m_Unk00EC;                             // +0xEC  kind not proven: compared with zero, Steam 0x4dce72, GOG 0x18f902
     // +0xEC r:i8: Lua GameBase:HasScriptTag, GameBase:RemoveScriptTag
-    uint8 _pad_00EB[0x5];
+    uint8 _pad_00ED[0x3];
     void* m_pTable00F0;                          // +0xF0  derived  the table of an object built in place here
     //     The methods of AINavMeshDynamicNavMeshPiece, AINavMeshObstacle, AINodeAnimate and 299 more store 0x1daaa20 (unnamed, 1 slot), 0x1db7120 (unnamed, 2 slots), 0x1db7130 (unnamed, 2 slots) here.
+    void* m_pUnk00F8;                            // +0xF8  memory is reached through it, Steam 0x4dc707, GOG 0x18f934
+    void* m_pUnk0100;                            // +0x100  memory is reached through it, Steam 0x4dc712, GOG 0x18f93f
+    void* m_pUnk0108;                            // +0x108  an address is stored in it, Steam 0x4dd254, GOG 0x213140
+    void* m_pUnk0110;                            // +0x110  memory is reached through it, Steam 0x1acbb8, GOG 0x1660fc
     // +0x110 r:i64: Lua GameBase:SetPinRigidBody
-    uint8 _pad_00F8[0x28];
+    uint32 m_Unk0118;                            // +0x118  only moved: written, Steam 0x5e841e, GOG 0x4fd10a
+    uint8 _pad_011C[0x4];
 };
 static_assert(sizeof(GameBase) == 0x120, "GameBase size");
+static_assert(offsetof(GameBase, m_bUnk00E8) == 0xE8, "GameBase::m_bUnk00E8");
 static_assert(offsetof(GameBase, m_bVisible) == 0xE9, "GameBase::m_bVisible");
 static_assert(offsetof(GameBase, m_nSolid) == 0xEA, "GameBase::m_nSolid");
+static_assert(offsetof(GameBase, m_Unk00EB) == 0xEB, "GameBase::m_Unk00EB");
+static_assert(offsetof(GameBase, m_Unk00EC) == 0xEC, "GameBase::m_Unk00EC");
 static_assert(offsetof(GameBase, m_pTable00F0) == 0xF0, "GameBase::m_pTable00F0");
+static_assert(offsetof(GameBase, m_pUnk00F8) == 0xF8, "GameBase::m_pUnk00F8");
+static_assert(offsetof(GameBase, m_pUnk0100) == 0x100, "GameBase::m_pUnk0100");
+static_assert(offsetof(GameBase, m_pUnk0108) == 0x108, "GameBase::m_pUnk0108");
+static_assert(offsetof(GameBase, m_pUnk0110) == 0x110, "GameBase::m_pUnk0110");
+static_assert(offsetof(GameBase, m_Unk0118) == 0x118, "GameBase::m_Unk0118");
 
 }  // namespace sow

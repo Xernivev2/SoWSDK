@@ -26,8 +26,9 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 3 implementations; takes at least rdx (type not proven), r8 (void*), r9 (type not proven), s5 (type not proven)
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 3 implementations; parameters not known
 
-    uint8 _pad_0120[0x8];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
 };
 static_assert(sizeof(EffectPreviewer) == 0x128, "EffectPreviewer size");
+static_assert(offsetof(EffectPreviewer, m_pUnk0120) == 0x120, "EffectPreviewer::m_pUnk0120");
 
 }  // namespace sow

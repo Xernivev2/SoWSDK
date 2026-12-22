@@ -29,8 +29,9 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_028();  // slot 0x28, 1 implementation; parameters not known
     SOW_UNNAMED_SLOT virtual bool Unk_029();  // slot 0x29, 1 implementation; returns bool: a caller's use
 
-    uint8 _pad_0140[0x8];
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x10dc16, GOG 0x28b1b0
 };
 static_assert(sizeof(CClientCinematicEffect) == 0x148, "CClientCinematicEffect size");
+static_assert(offsetof(CClientCinematicEffect, m_pUnk0140) == 0x140, "CClientCinematicEffect::m_pUnk0140");
 
 }  // namespace sow

@@ -22,8 +22,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_0120[0x8];
+    uint8 m_Unk0120;                             // +0x120  kind not proven: set to 1, Steam 0x1a342b9, GOG 0x1a55e95
+    uint8 _pad_0121[0x7];
 };
 static_assert(sizeof(GameStartPoint) == 0x128, "GameStartPoint size");
+static_assert(offsetof(GameStartPoint, m_Unk0120) == 0x120, "GameStartPoint::m_Unk0120");
 
 }  // namespace sow

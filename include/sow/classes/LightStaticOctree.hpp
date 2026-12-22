@@ -31,8 +31,9 @@ public:
     SOW_UNNAMED_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
     SOW_UNNAMED_SLOT void* Unk_02A(void* pArg1) override;  // slot 0x2A, declared on LightBase
 
-    uint8 _pad_0158[0x8];
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x341c41, GOG 0x133e21
 };
 static_assert(sizeof(LightStaticOctree) == 0x160, "LightStaticOctree size");
+static_assert(offsetof(LightStaticOctree, m_pUnk0158) == 0x158, "LightStaticOctree::m_pUnk0158");
 
 }  // namespace sow

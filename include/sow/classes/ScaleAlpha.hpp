@@ -46,14 +46,32 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of ScaleAlpha store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x18d279, GOG 0x1f982d
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x18d284, GOG 0x1f9838
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1a55c63, GOG 0x1a77647
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x747c6f, GOG 0x744abb
+    uint32 m_Unk0148;                            // +0x148  kind not proven: compared with zero, Steam 0x1a55bc9, GOG 0x1a775ad
     // +0x148 r:i32/w:i32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
+    float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1a55c0a, GOG 0x1a775ee
     // +0x14C r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
+    float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x1a55ba2, GOG 0x1a77586
     // +0x150 r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
+    float m_fUnk0154;                            // +0x154  a float instruction uses it, Steam 0x1a55bac, GOG 0x1a77590
     // +0x154 r:f32/w:i32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
+    float m_fUnk0158;                            // +0x158  a float instruction uses it, Steam 0x1a55b8a, GOG 0x1a7756e
     // +0x158 r:f32/w:f32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
-    uint8 _pad_0128[0x38];
+    uint8 _pad_015C[0x4];
 };
 static_assert(sizeof(ScaleAlpha) == 0x160, "ScaleAlpha size");
 static_assert(offsetof(ScaleAlpha, m_pTable0120) == 0x120, "ScaleAlpha::m_pTable0120");
+static_assert(offsetof(ScaleAlpha, m_pUnk0128) == 0x128, "ScaleAlpha::m_pUnk0128");
+static_assert(offsetof(ScaleAlpha, m_pUnk0130) == 0x130, "ScaleAlpha::m_pUnk0130");
+static_assert(offsetof(ScaleAlpha, m_pUnk0138) == 0x138, "ScaleAlpha::m_pUnk0138");
+static_assert(offsetof(ScaleAlpha, m_pUnk0140) == 0x140, "ScaleAlpha::m_pUnk0140");
+static_assert(offsetof(ScaleAlpha, m_Unk0148) == 0x148, "ScaleAlpha::m_Unk0148");
+static_assert(offsetof(ScaleAlpha, m_fUnk014C) == 0x14C, "ScaleAlpha::m_fUnk014C");
+static_assert(offsetof(ScaleAlpha, m_fUnk0150) == 0x150, "ScaleAlpha::m_fUnk0150");
+static_assert(offsetof(ScaleAlpha, m_fUnk0154) == 0x154, "ScaleAlpha::m_fUnk0154");
+static_assert(offsetof(ScaleAlpha, m_fUnk0158) == 0x158, "ScaleAlpha::m_fUnk0158");
 
 }  // namespace sow

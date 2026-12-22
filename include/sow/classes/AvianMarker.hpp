@@ -45,13 +45,20 @@ public:
         return reinterpret_cast<void (*)(AvianMarker*, void*, GameBase*)>(at)(this, pArg1, pArg2);
     }
 
-    uint8 _pad_0120[0x28];
+    uint32 m_Unk0120;                            // +0x120  only moved: written, Steam 0x1a41e13, GOG 0x1a6382b
+    uint32 m_Unk0124;                            // +0x124  only moved: written, Steam 0x1a41e24, GOG 0x1a6383c
+    uint32 m_Unk0128;                            // +0x128  only moved: written, Steam 0x1a41e30, GOG 0x1a63848
+    uint32 m_Unk012C;                            // +0x12C  only moved: written, Steam 0x1a41e39, GOG 0x1a63851
+    uint8 _pad_0130[0x10];
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 m_bEnabled;                            // +0x148  derived
     //     Lua AvianMarker:GetEnabled, AvianMarker:SetEnabled: this field is the method's only effect on self (through the leaf method 0x1b84e40). Property StartEnabled: its class's reader 0x1a41df4 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     uint8 _pad_0149[0x3];
     float m_fActivationRadius;                   // +0x14C  derived
     //     Property ActivationRadius: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("ActivationRadius"), default).
-    uint8 _pad_0150[0xC];
+    float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x1a41e93, GOG 0x1a638ab
+    float m_fUnk0154;                            // +0x154  a float instruction uses it, Steam 0x1a41eab, GOG 0x1a638c3
+    float m_fUnk0158;                            // +0x158  a float instruction uses it, Steam 0x1a41ed4, GOG 0x1a638ec
     float m_fActivationPercent;                  // +0x15C  derived
     //     Property ActivationPercent: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("ActivationPercent"), default).
     uint8 m_bUnique;                             // +0x160  derived
@@ -60,20 +67,28 @@ public:
     //     Property AlwaysFlying: its class's reader 0x1a41df4 stores here the bool its object's property record holds for it, Get(record, Hash("AlwaysFlying"), default).
     uint8 m_bEating;                             // +0x162  derived
     //     Property Eating: its class's reader 0x1a41df4 stores here the bool its object's property record holds for it, Get(record, Hash("Eating"), default).
-    uint8 _pad_0163[0xD];
+    uint8 _pad_0163[0x1];
+    uint32 m_Unk0164;                            // +0x164  only moved: written, Steam 0x1a41f18, GOG 0x1a63930
+    uint32 m_Unk0168;                            // +0x168  only moved: written, Steam 0x1a41f23, GOG 0x1a6393b
+    uint32 m_Unk016C;                            // +0x16C  only moved: written, Steam 0x1a41f31, GOG 0x1a63949
     float m_fFearDistance;                       // +0x170  derived
     //     Property FearDistance: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("FearDistance"), default).
-    uint8 _pad_0174[0x4];
+    float m_fUnk0174;                            // +0x174  a float instruction uses it, Steam 0x1a41f4b, GOG 0x1a63963
     float m_fFlightBottom;                       // +0x178  derived
     //     Property FlightBottom: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("FlightBottom"), default).
     float m_fFlightTop;                          // +0x17C  derived
     //     Property FlightTop: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("FlightTop"), default).
     float m_fFlightRadius;                       // +0x180  derived
     //     Property FlightRadius: its class's reader 0x1a41df4 stores here the float its object's property record holds for it, Get(record, Hash("FlightRadius"), default).
+    // +0x188  8 bytes moved at once, one field or several: written, Steam 0x1a41fa1, GOG 0x1a639b9
     uint8 _pad_0184[0xC];
     uint64 m_nAvianRenderIDSetup;                // +0x190  derived
     //     Lua AvianMarker:SetAvianRenderIDSetup: this field is the method's only effect on self.
-    uint8 _pad_0198[0x10];
+    uint8 m_bUnk0198;                            // +0x198  set to 1, Steam 0x1a41cbf, GOG 0x1a636d7
+    uint8 _pad_0199[0x3];
+    uint32 m_Unk019C;                            // +0x19C  only moved: written, Steam 0x1a41ca1, GOG 0x1a636b9
+    uint32 m_Unk01A0;                            // +0x1A0  only moved: written, Steam 0x1a41cad, GOG 0x1a636c5
+    uint32 m_Unk01A4;                            // +0x1A4  only moved: written, Steam 0x1a41cb9, GOG 0x1a636d1
     uint8 m_bFlyOff;                             // +0x1A8  derived
     //     Property FlyOff: its class's reader 0x1a41c34 stores here the bool its object's property record holds for it, Get(record, Hash("FlyOff"), default).
     uint8 _pad_01A9[0x3];
@@ -81,23 +96,50 @@ public:
     //     Property FlyOffRange: its class's reader 0x1a41c34 stores here the float its object's property record holds for it, Get(record, Hash("FlyOffRange"), default).
     void* m_pTable01B0;                          // +0x1B0  derived  the table of an object built in place here
     //     The methods of AvianMarker store 0x1daaa20 (unnamed, 1 slot), 0x1fa4ba8 (unnamed, 2 slots), 0x1fa4de8 (unnamed, 2 slots) here.
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x1a41055, GOG 0x1a62a6d
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1a41060, GOG 0x1a62a78
+    void* m_pUnk01C8;                            // +0x1C8  an address is stored in it, Steam 0x1a40f9c, GOG 0x1a629b4
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x11cda6, GOG 0x1f9f71
     // +0x1D0 r:i64: Lua AvianMarker:Script_StartAttack
-    uint8 _pad_01B8[0x28];
+    uint8 _pad_01D8[0x6];
+    uint8 m_Unk01DE;                             // +0x1DE  only moved: set to 0, Steam 0x1a40fb9, GOG 0x1a629d1
+    uint8 _pad_01DF[0x1];
 };
 static_assert(sizeof(AvianMarker) == 0x1E0, "AvianMarker size");
+static_assert(offsetof(AvianMarker, m_Unk0120) == 0x120, "AvianMarker::m_Unk0120");
+static_assert(offsetof(AvianMarker, m_Unk0124) == 0x124, "AvianMarker::m_Unk0124");
+static_assert(offsetof(AvianMarker, m_Unk0128) == 0x128, "AvianMarker::m_Unk0128");
+static_assert(offsetof(AvianMarker, m_Unk012C) == 0x12C, "AvianMarker::m_Unk012C");
+static_assert(offsetof(AvianMarker, m_pUnk0140) == 0x140, "AvianMarker::m_pUnk0140");
 static_assert(offsetof(AvianMarker, m_bEnabled) == 0x148, "AvianMarker::m_bEnabled");
 static_assert(offsetof(AvianMarker, m_fActivationRadius) == 0x14C, "AvianMarker::m_fActivationRadius");
+static_assert(offsetof(AvianMarker, m_fUnk0150) == 0x150, "AvianMarker::m_fUnk0150");
+static_assert(offsetof(AvianMarker, m_fUnk0154) == 0x154, "AvianMarker::m_fUnk0154");
+static_assert(offsetof(AvianMarker, m_fUnk0158) == 0x158, "AvianMarker::m_fUnk0158");
 static_assert(offsetof(AvianMarker, m_fActivationPercent) == 0x15C, "AvianMarker::m_fActivationPercent");
 static_assert(offsetof(AvianMarker, m_bUnique) == 0x160, "AvianMarker::m_bUnique");
 static_assert(offsetof(AvianMarker, m_bAlwaysFlying) == 0x161, "AvianMarker::m_bAlwaysFlying");
 static_assert(offsetof(AvianMarker, m_bEating) == 0x162, "AvianMarker::m_bEating");
+static_assert(offsetof(AvianMarker, m_Unk0164) == 0x164, "AvianMarker::m_Unk0164");
+static_assert(offsetof(AvianMarker, m_Unk0168) == 0x168, "AvianMarker::m_Unk0168");
+static_assert(offsetof(AvianMarker, m_Unk016C) == 0x16C, "AvianMarker::m_Unk016C");
 static_assert(offsetof(AvianMarker, m_fFearDistance) == 0x170, "AvianMarker::m_fFearDistance");
+static_assert(offsetof(AvianMarker, m_fUnk0174) == 0x174, "AvianMarker::m_fUnk0174");
 static_assert(offsetof(AvianMarker, m_fFlightBottom) == 0x178, "AvianMarker::m_fFlightBottom");
 static_assert(offsetof(AvianMarker, m_fFlightTop) == 0x17C, "AvianMarker::m_fFlightTop");
 static_assert(offsetof(AvianMarker, m_fFlightRadius) == 0x180, "AvianMarker::m_fFlightRadius");
 static_assert(offsetof(AvianMarker, m_nAvianRenderIDSetup) == 0x190, "AvianMarker::m_nAvianRenderIDSetup");
+static_assert(offsetof(AvianMarker, m_bUnk0198) == 0x198, "AvianMarker::m_bUnk0198");
+static_assert(offsetof(AvianMarker, m_Unk019C) == 0x19C, "AvianMarker::m_Unk019C");
+static_assert(offsetof(AvianMarker, m_Unk01A0) == 0x1A0, "AvianMarker::m_Unk01A0");
+static_assert(offsetof(AvianMarker, m_Unk01A4) == 0x1A4, "AvianMarker::m_Unk01A4");
 static_assert(offsetof(AvianMarker, m_bFlyOff) == 0x1A8, "AvianMarker::m_bFlyOff");
 static_assert(offsetof(AvianMarker, m_fFlyOffRange) == 0x1AC, "AvianMarker::m_fFlyOffRange");
 static_assert(offsetof(AvianMarker, m_pTable01B0) == 0x1B0, "AvianMarker::m_pTable01B0");
+static_assert(offsetof(AvianMarker, m_pUnk01B8) == 0x1B8, "AvianMarker::m_pUnk01B8");
+static_assert(offsetof(AvianMarker, m_pUnk01C0) == 0x1C0, "AvianMarker::m_pUnk01C0");
+static_assert(offsetof(AvianMarker, m_pUnk01C8) == 0x1C8, "AvianMarker::m_pUnk01C8");
+static_assert(offsetof(AvianMarker, m_pUnk01D0) == 0x1D0, "AvianMarker::m_pUnk01D0");
+static_assert(offsetof(AvianMarker, m_Unk01DE) == 0x1DE, "AvianMarker::m_Unk01DE");
 
 }  // namespace sow

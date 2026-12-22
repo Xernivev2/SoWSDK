@@ -25,8 +25,9 @@ public:
     SOW_UNNAMED_SLOT virtual void* Unk_023();  // slot 0x23, 1 implementation; returns void*: an implementation returns the address of a place in its object
     SOW_UNNAMED_SLOT virtual void* Unk_024();  // slot 0x24, 1 implementation; returns void*: an implementation returns the address of a place in its object
 
-    uint8 _pad_0120[0x8];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x25455d, GOG 0x11049d
 };
 static_assert(sizeof(OutdoorShadowComponent) == 0x128, "OutdoorShadowComponent size");
+static_assert(offsetof(OutdoorShadowComponent, m_pUnk0120) == 0x120, "OutdoorShadowComponent::m_pUnk0120");
 
 }  // namespace sow

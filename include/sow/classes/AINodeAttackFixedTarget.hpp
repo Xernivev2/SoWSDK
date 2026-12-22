@@ -60,16 +60,35 @@ public:
         return reinterpret_cast<void (*)(AINodeAttackFixedTarget*, GameBase*)>(at)(this, pTarget);
     }
 
-    uint8 _pad_02B0[0x10];
+    uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x78eec6, GOG 0x788cce
+    // +0x2B8  8 bytes moved at once, one field or several: read, Steam 0x1acf878, GOG 0x1aeee38
+    uint8 _pad_02B4[0xC];
     float m_fRadius;                             // +0x2C0  derived
     //     Property Radius: its class's reader 0x6f0c7a0 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_02C4[0x4];
     void* m_pTable02C8;                          // +0x2C8  derived  the table of an object built in place here
     //     The methods of AINodeAttackFixedTarget store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_02D0[0x38];
+    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk02D8;                            // +0x2D8  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk02E0;                            // +0x2E0  an address is stored in it, Steam 0x1acf061, GOG 0x1aee621
+    uint64 m_Unk02E8;                            // +0x2E8  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
+    void* m_pUnk02F8;                            // +0x2F8  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e00
+    uint32 m_nUnk0300;                           // +0x300  used as an unsigned number, Steam 0x1100d2, GOG 0x42fac2
+    uint8 m_bUnk0304;                            // +0x304  set to 1, Steam 0x11016d, GOG 0x42fb5d
+    uint8 _pad_0305[0x3];
 };
 static_assert(sizeof(AINodeAttackFixedTarget) == 0x308, "AINodeAttackFixedTarget size");
+static_assert(offsetof(AINodeAttackFixedTarget, m_nUnk02B0) == 0x2B0, "AINodeAttackFixedTarget::m_nUnk02B0");
 static_assert(offsetof(AINodeAttackFixedTarget, m_fRadius) == 0x2C0, "AINodeAttackFixedTarget::m_fRadius");
 static_assert(offsetof(AINodeAttackFixedTarget, m_pTable02C8) == 0x2C8, "AINodeAttackFixedTarget::m_pTable02C8");
+static_assert(offsetof(AINodeAttackFixedTarget, m_pUnk02D0) == 0x2D0, "AINodeAttackFixedTarget::m_pUnk02D0");
+static_assert(offsetof(AINodeAttackFixedTarget, m_pUnk02D8) == 0x2D8, "AINodeAttackFixedTarget::m_pUnk02D8");
+static_assert(offsetof(AINodeAttackFixedTarget, m_pUnk02E0) == 0x2E0, "AINodeAttackFixedTarget::m_pUnk02E0");
+static_assert(offsetof(AINodeAttackFixedTarget, m_Unk02E8) == 0x2E8, "AINodeAttackFixedTarget::m_Unk02E8");
+static_assert(offsetof(AINodeAttackFixedTarget, m_pUnk02F0) == 0x2F0, "AINodeAttackFixedTarget::m_pUnk02F0");
+static_assert(offsetof(AINodeAttackFixedTarget, m_pUnk02F8) == 0x2F8, "AINodeAttackFixedTarget::m_pUnk02F8");
+static_assert(offsetof(AINodeAttackFixedTarget, m_nUnk0300) == 0x300, "AINodeAttackFixedTarget::m_nUnk0300");
+static_assert(offsetof(AINodeAttackFixedTarget, m_bUnk0304) == 0x304, "AINodeAttackFixedTarget::m_bUnk0304");
 
 }  // namespace sow

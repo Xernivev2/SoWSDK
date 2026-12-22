@@ -61,34 +61,120 @@ public:
         return reinterpret_cast<void (*)(FireProp*, void*)>(at)(this, pRenderIDSetup);
     }
 
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x130 r:i64: Lua FireProp:ActivateFakeFire
-    uint8 _pad_0130[0x8];
     void* m_pTable0138;                          // +0x138  derived  the table of an object built in place here
     //     The methods of FireProp store 0x1dca868 (unnamed, 2 slots) here.
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x2b9075, GOG 0x1bacad
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x2b9080, GOG 0x1bacb8
+    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x78352a, GOG 0x7815f6
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1a4ab43, GOG 0x1a6c527
     // +0x158 r:i64: Lua FireProp:DeactivateFakeFire
-    uint8 _pad_0140[0x30];
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x5d8d74, GOG 0x1bc47c
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x2b3f82, GOG 0x364e5c
     void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
     //     The methods of FireProp store 0x1dca858 (unnamed, 2 slots) here.
-    uint8 _pad_0178[0x20];
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x2b90c5, GOG 0x1bacfd
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x2b90d0, GOG 0x1bad08
+    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x783555, GOG 0x781621
+    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x2544f5, GOG 0x110435
     void* m_pTable0198;                          // +0x198  derived  the table of an object built in place here
     //     The methods of FireProp store 0x1daa9d0 (unnamed, 2 slots) here.
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x18d279, GOG 0x1f982d
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x18d284, GOG 0x1f9838
+    void* m_pUnk01B0;                            // +0x1B0  an address is stored in it, Steam 0x783579, GOG 0x781645
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x258790, GOG 0x1146d0
     // +0x1B8 ptr/r:i64: Lua FireProp:ActivateFakeFire, FireProp:ClearRenderIDSetup, FireProp:DeactivateFakeFire, FireProp:SetRenderIDSetup
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x1b4485, GOG 0x2e0a31
     // +0x1C8 ptr/r:i64: Lua FireProp:ActivateFakeFire
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x18d786, GOG 0x1bc344
     // +0x1D0 r:i64: Lua FireProp:DeactivateFakeFire
+    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x18d76c, GOG 0x1f9e00
     // +0x1D8 r:i64: Lua FireProp:DeactivateFakeFire
+    uint32 m_nUnk01E0;                           // +0x1E0  used as an unsigned number, Steam 0x1a45e32, GOG 0x1a6784a
+    uint8 m_bUnk01E4;                            // +0x1E4  set to 1, Steam 0x1a45f3d, GOG 0x1a67955
+    uint8 _pad_01E5[0x3];
+    void* m_pUnk01E8;                            // +0x1E8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    uint32 m_nUnk01F0;                           // +0x1F0  used as an unsigned number, Steam 0x2b921b, GOG 0x1bae53
+    uint8 _pad_01F4[0x4];
+    uint32 m_Unk01F8;                            // +0x1F8  only moved: read, Steam 0x1138410, GOG 0x116feaa
     // +0x1F8 r:i32: Lua FireProp:ActivateFakeFire
+    float m_fUnk01FC;                            // +0x1FC  a float instruction uses it, Steam 0x258c3f, GOG 0x114b7f
+    float m_fUnk0200;                            // +0x200  a float instruction uses it, Steam 0x258c44, GOG 0x114b84
+    float m_fUnk0204;                            // +0x204  a float instruction uses it, Steam 0x258c39, GOG 0x114b79
+    float m_fUnk0208;                            // +0x208  a float instruction uses it, Steam 0x257a4a, GOG 0x11398a
+    float m_fUnk020C;                            // +0x20C  a float instruction uses it, Steam 0x257a69, GOG 0x1139a9
+    float m_fUnk0210;                            // +0x210  a float instruction uses it, Steam 0x257a80, GOG 0x1139c0
+    float m_fUnk0214;                            // +0x214  a float instruction uses it, Steam 0x257a8f, GOG 0x1139cf
+    float m_fUnk0218;                            // +0x218  a float instruction uses it, Steam 0x258c0c, GOG 0x114b4c
+    float m_fUnk021C;                            // +0x21C  a float instruction uses it, Steam 0x258c55, GOG 0x114b95
+    float m_fUnk0220;                            // +0x220  a float instruction uses it, Steam 0x258c5a, GOG 0x114b9a
+    float m_fUnk0224;                            // +0x224  a float instruction uses it, Steam 0x258c4a, GOG 0x114b8a
+    float m_fUnk0228;                            // +0x228  a float instruction uses it, Steam 0x5d72ed, GOG 0x1bc03d
     // +0x228 r:f32: Lua FireProp:ActivateFakeFire
+    float m_fUnk022C;                            // +0x22C  a float instruction uses it, Steam 0x5d72c9, GOG 0x1bc041
     // +0x22C r:f32: Lua FireProp:ActivateFakeFire
+    float m_fUnk0230;                            // +0x230  a float instruction uses it, Steam 0x5d7304, GOG 0x1bc038
     // +0x230 r:f32: Lua FireProp:ActivateFakeFire
+    float m_fUnk0234;                            // +0x234  a float instruction uses it, Steam 0x52a5e4, GOG 0x759d4d
+    float m_fUnk0238;                            // +0x238  a float instruction uses it, Steam 0x75e135, GOG 0x759d45
     // +0x238 w:i32: Lua FireProp:DeactivateFakeFire
+    uint8 m_Unk023C;                             // +0x23C  kind not proven: compared with zero, Steam 0x5d93d5, GOG 0x7a4051
+    uint8 m_Unk023D;                             // +0x23D  kind not proven: compared with zero, Steam 0x75e0cb, GOG 0x759cdb
     // +0x23D r:i8/w:i8: Lua FireProp:ActivateFakeFire, FireProp:DeactivateFakeFire
+    uint8 m_Unk023E;                             // +0x23E  kind not proven: compared with zero, Steam 0x1a465d0, GOG 0x1a67fc0
     // +0x23E r:i8/w:i8: Lua FireProp:DeactivateFakeFire
+    uint8 m_Unk023F;                             // +0x23F  only moved: read, Steam 0x1a465ba, GOG 0x1a67faa
     // +0x23F r:i8: Lua FireProp:ClearRenderIDSetup
-    uint8 _pad_01A0[0xA0];
 };
 static_assert(sizeof(FireProp) == 0x240, "FireProp size");
+static_assert(offsetof(FireProp, m_pUnk0130) == 0x130, "FireProp::m_pUnk0130");
 static_assert(offsetof(FireProp, m_pTable0138) == 0x138, "FireProp::m_pTable0138");
+static_assert(offsetof(FireProp, m_pUnk0140) == 0x140, "FireProp::m_pUnk0140");
+static_assert(offsetof(FireProp, m_pUnk0148) == 0x148, "FireProp::m_pUnk0148");
+static_assert(offsetof(FireProp, m_pUnk0150) == 0x150, "FireProp::m_pUnk0150");
+static_assert(offsetof(FireProp, m_pUnk0158) == 0x158, "FireProp::m_pUnk0158");
+static_assert(offsetof(FireProp, m_pUnk0160) == 0x160, "FireProp::m_pUnk0160");
+static_assert(offsetof(FireProp, m_pUnk0168) == 0x168, "FireProp::m_pUnk0168");
 static_assert(offsetof(FireProp, m_pTable0170) == 0x170, "FireProp::m_pTable0170");
+static_assert(offsetof(FireProp, m_pUnk0178) == 0x178, "FireProp::m_pUnk0178");
+static_assert(offsetof(FireProp, m_pUnk0180) == 0x180, "FireProp::m_pUnk0180");
+static_assert(offsetof(FireProp, m_pUnk0188) == 0x188, "FireProp::m_pUnk0188");
+static_assert(offsetof(FireProp, m_pUnk0190) == 0x190, "FireProp::m_pUnk0190");
 static_assert(offsetof(FireProp, m_pTable0198) == 0x198, "FireProp::m_pTable0198");
+static_assert(offsetof(FireProp, m_pUnk01A0) == 0x1A0, "FireProp::m_pUnk01A0");
+static_assert(offsetof(FireProp, m_pUnk01A8) == 0x1A8, "FireProp::m_pUnk01A8");
+static_assert(offsetof(FireProp, m_pUnk01B0) == 0x1B0, "FireProp::m_pUnk01B0");
+static_assert(offsetof(FireProp, m_pUnk01B8) == 0x1B8, "FireProp::m_pUnk01B8");
+static_assert(offsetof(FireProp, m_pUnk01C0) == 0x1C0, "FireProp::m_pUnk01C0");
+static_assert(offsetof(FireProp, m_pUnk01C8) == 0x1C8, "FireProp::m_pUnk01C8");
+static_assert(offsetof(FireProp, m_pUnk01D0) == 0x1D0, "FireProp::m_pUnk01D0");
+static_assert(offsetof(FireProp, m_pUnk01D8) == 0x1D8, "FireProp::m_pUnk01D8");
+static_assert(offsetof(FireProp, m_nUnk01E0) == 0x1E0, "FireProp::m_nUnk01E0");
+static_assert(offsetof(FireProp, m_bUnk01E4) == 0x1E4, "FireProp::m_bUnk01E4");
+static_assert(offsetof(FireProp, m_pUnk01E8) == 0x1E8, "FireProp::m_pUnk01E8");
+static_assert(offsetof(FireProp, m_nUnk01F0) == 0x1F0, "FireProp::m_nUnk01F0");
+static_assert(offsetof(FireProp, m_Unk01F8) == 0x1F8, "FireProp::m_Unk01F8");
+static_assert(offsetof(FireProp, m_fUnk01FC) == 0x1FC, "FireProp::m_fUnk01FC");
+static_assert(offsetof(FireProp, m_fUnk0200) == 0x200, "FireProp::m_fUnk0200");
+static_assert(offsetof(FireProp, m_fUnk0204) == 0x204, "FireProp::m_fUnk0204");
+static_assert(offsetof(FireProp, m_fUnk0208) == 0x208, "FireProp::m_fUnk0208");
+static_assert(offsetof(FireProp, m_fUnk020C) == 0x20C, "FireProp::m_fUnk020C");
+static_assert(offsetof(FireProp, m_fUnk0210) == 0x210, "FireProp::m_fUnk0210");
+static_assert(offsetof(FireProp, m_fUnk0214) == 0x214, "FireProp::m_fUnk0214");
+static_assert(offsetof(FireProp, m_fUnk0218) == 0x218, "FireProp::m_fUnk0218");
+static_assert(offsetof(FireProp, m_fUnk021C) == 0x21C, "FireProp::m_fUnk021C");
+static_assert(offsetof(FireProp, m_fUnk0220) == 0x220, "FireProp::m_fUnk0220");
+static_assert(offsetof(FireProp, m_fUnk0224) == 0x224, "FireProp::m_fUnk0224");
+static_assert(offsetof(FireProp, m_fUnk0228) == 0x228, "FireProp::m_fUnk0228");
+static_assert(offsetof(FireProp, m_fUnk022C) == 0x22C, "FireProp::m_fUnk022C");
+static_assert(offsetof(FireProp, m_fUnk0230) == 0x230, "FireProp::m_fUnk0230");
+static_assert(offsetof(FireProp, m_fUnk0234) == 0x234, "FireProp::m_fUnk0234");
+static_assert(offsetof(FireProp, m_fUnk0238) == 0x238, "FireProp::m_fUnk0238");
+static_assert(offsetof(FireProp, m_Unk023C) == 0x23C, "FireProp::m_Unk023C");
+static_assert(offsetof(FireProp, m_Unk023D) == 0x23D, "FireProp::m_Unk023D");
+static_assert(offsetof(FireProp, m_Unk023E) == 0x23E, "FireProp::m_Unk023E");
+static_assert(offsetof(FireProp, m_Unk023F) == 0x23F, "FireProp::m_Unk023F");
 
 }  // namespace sow

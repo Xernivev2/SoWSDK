@@ -23,8 +23,43 @@ public:
     SOW_UNNAMED_RESULT void Unk_024(void* pArg1) override;  // slot 0x24, declared on ConstraintBase
     SOW_UNNAMED_RESULT void Unk_025(void* pArg1) override;  // slot 0x25, declared on ConstraintBase
 
-    uint8 _pad_0188[0x48];
+    uint32 m_Unk0188;                            // +0x188  only moved: written, Steam 0x1a5fb07, GOG 0x1a814eb
+    uint32 m_Unk018C;                            // +0x18C  only moved: written, Steam 0x1a5fb10, GOG 0x1a814f4
+    uint32 m_Unk0190;                            // +0x190  only moved: written, Steam 0x1a5fb1d, GOG 0x1a81501
+    uint32 m_Unk0194;                            // +0x194  only moved: written, Steam 0x1a5fb3a, GOG 0x1a8151e
+    uint32 m_Unk0198;                            // +0x198  only moved: written, Steam 0x1a5fb43, GOG 0x1a81527
+    uint32 m_Unk019C;                            // +0x19C  only moved: written, Steam 0x1a5fb56, GOG 0x1a8153a
+    uint32 m_Unk01A0;                            // +0x1A0  only moved: written, Steam 0x1a5fa99, GOG 0x1a8147d
+    uint32 m_Unk01A4;                            // +0x1A4  only moved: written, Steam 0x1a5faa2, GOG 0x1a81486
+    uint32 m_Unk01A8;                            // +0x1A8  only moved: written, Steam 0x1a5faaf, GOG 0x1a81493
+    uint32 m_Unk01AC;                            // +0x1AC  only moved: written, Steam 0x1a5fad0, GOG 0x1a814b4
+    uint32 m_Unk01B0;                            // +0x1B0  only moved: written, Steam 0x1a5fad9, GOG 0x1a814bd
+    uint32 m_Unk01B4;                            // +0x1B4  only moved: written, Steam 0x1a5fae6, GOG 0x1a814ca
+    uint32 m_Unk01B8;                            // +0x1B8  only moved: written, Steam 0x1a5fa3c, GOG 0x1a81420
+    uint32 m_Unk01BC;                            // +0x1BC  only moved: written, Steam 0x1a5fa45, GOG 0x1a81429
+    uint32 m_Unk01C0;                            // +0x1C0  only moved: written, Steam 0x1a5fa51, GOG 0x1a81435
+    uint32 m_Unk01C4;                            // +0x1C4  only moved: written, Steam 0x1a5fa62, GOG 0x1a81446
+    uint32 m_Unk01C8;                            // +0x1C8  only moved: written, Steam 0x1a5fa6b, GOG 0x1a8144f
+    uint32 m_Unk01CC;                            // +0x1CC  only moved: written, Steam 0x1a5fa78, GOG 0x1a8145c
 };
 static_assert(sizeof(ConstraintRagdoll) == 0x1D0, "ConstraintRagdoll size");
+static_assert(offsetof(ConstraintRagdoll, m_Unk0188) == 0x188, "ConstraintRagdoll::m_Unk0188");
+static_assert(offsetof(ConstraintRagdoll, m_Unk018C) == 0x18C, "ConstraintRagdoll::m_Unk018C");
+static_assert(offsetof(ConstraintRagdoll, m_Unk0190) == 0x190, "ConstraintRagdoll::m_Unk0190");
+static_assert(offsetof(ConstraintRagdoll, m_Unk0194) == 0x194, "ConstraintRagdoll::m_Unk0194");
+static_assert(offsetof(ConstraintRagdoll, m_Unk0198) == 0x198, "ConstraintRagdoll::m_Unk0198");
+static_assert(offsetof(ConstraintRagdoll, m_Unk019C) == 0x19C, "ConstraintRagdoll::m_Unk019C");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01A0) == 0x1A0, "ConstraintRagdoll::m_Unk01A0");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01A4) == 0x1A4, "ConstraintRagdoll::m_Unk01A4");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01A8) == 0x1A8, "ConstraintRagdoll::m_Unk01A8");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01AC) == 0x1AC, "ConstraintRagdoll::m_Unk01AC");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01B0) == 0x1B0, "ConstraintRagdoll::m_Unk01B0");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01B4) == 0x1B4, "ConstraintRagdoll::m_Unk01B4");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01B8) == 0x1B8, "ConstraintRagdoll::m_Unk01B8");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01BC) == 0x1BC, "ConstraintRagdoll::m_Unk01BC");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01C0) == 0x1C0, "ConstraintRagdoll::m_Unk01C0");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01C4) == 0x1C4, "ConstraintRagdoll::m_Unk01C4");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01C8) == 0x1C8, "ConstraintRagdoll::m_Unk01C8");
+static_assert(offsetof(ConstraintRagdoll, m_Unk01CC) == 0x1CC, "ConstraintRagdoll::m_Unk01CC");
 
 }  // namespace sow

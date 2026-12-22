@@ -24,9 +24,16 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of StreamingStampController store 0x1daaa20 (unnamed, 1 slot), 0x1dac070 (unnamed, 2 slots), 0x1dac080 (unnamed, 2 slots) here.
-    uint8 _pad_0128[0x20];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1dca7a, GOG 0x406b76
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1c3b68a, GOG 0x1c566ba
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1c3b719, GOG 0x1c56749
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x17a7e2, GOG 0x1b420e
 };
 static_assert(sizeof(StreamingStampController) == 0x148, "StreamingStampController size");
 static_assert(offsetof(StreamingStampController, m_pTable0120) == 0x120, "StreamingStampController::m_pTable0120");
+static_assert(offsetof(StreamingStampController, m_pUnk0128) == 0x128, "StreamingStampController::m_pUnk0128");
+static_assert(offsetof(StreamingStampController, m_pUnk0130) == 0x130, "StreamingStampController::m_pUnk0130");
+static_assert(offsetof(StreamingStampController, m_pUnk0138) == 0x138, "StreamingStampController::m_pUnk0138");
+static_assert(offsetof(StreamingStampController, m_pUnk0140) == 0x140, "StreamingStampController::m_pUnk0140");
 
 }  // namespace sow

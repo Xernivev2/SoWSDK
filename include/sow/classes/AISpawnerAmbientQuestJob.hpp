@@ -32,18 +32,19 @@ public:
     // slots 0x31..0x31: first declared on this class
     SOW_UNNAMED_RESULT virtual void Unk_031();  // slot 0x31, 1 implementation
 
-    uint64 m_nJob;                               // +0x1C0  derived
-    //     Lua AISpawnerAmbientQuestJob:GetJob, AISpawnerAmbientQuestJob:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default).
-    uint64 m_nQuestJobGroup;                     // +0x1C8  derived
-    //     Property QuestJobGroup: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJobGroup"), default).
-    uint8 _pad_01D0[0x1];
+    void* m_pJob;                                // +0x1C0  derived
+    //     Lua AISpawnerAmbientQuestJob:GetJob, AISpawnerAmbientQuestJob:SetJob: this field is the method's only effect on self. Property QuestJob: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJob"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    void* m_pQuestJobGroup;                      // +0x1C8  derived
+    //     Property QuestJobGroup: its class's reader 0x6fbb00 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("QuestJobGroup"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    uint8 m_Unk01D0;                             // +0x1D0  kind not proven: compared with zero, Steam 0x1ac246b, GOG 0x1ae3383
     uint8 m_bCanBeDead;                          // +0x1D1  derived
     //     Property CanBeDead: its class's reader 0x6fbb00 stores here the bool its object's property record holds for it, Get(record, Hash("CanBeDead"), default).
     uint8 _pad_01D2[0x6];
 };
 static_assert(sizeof(AISpawnerAmbientQuestJob) == 0x1D8, "AISpawnerAmbientQuestJob size");
-static_assert(offsetof(AISpawnerAmbientQuestJob, m_nJob) == 0x1C0, "AISpawnerAmbientQuestJob::m_nJob");
-static_assert(offsetof(AISpawnerAmbientQuestJob, m_nQuestJobGroup) == 0x1C8, "AISpawnerAmbientQuestJob::m_nQuestJobGroup");
+static_assert(offsetof(AISpawnerAmbientQuestJob, m_pJob) == 0x1C0, "AISpawnerAmbientQuestJob::m_pJob");
+static_assert(offsetof(AISpawnerAmbientQuestJob, m_pQuestJobGroup) == 0x1C8, "AISpawnerAmbientQuestJob::m_pQuestJobGroup");
+static_assert(offsetof(AISpawnerAmbientQuestJob, m_Unk01D0) == 0x1D0, "AISpawnerAmbientQuestJob::m_Unk01D0");
 static_assert(offsetof(AISpawnerAmbientQuestJob, m_bCanBeDead) == 0x1D1, "AISpawnerAmbientQuestJob::m_bCanBeDead");
 
 }  // namespace sow

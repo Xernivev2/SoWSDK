@@ -42,25 +42,67 @@ public:
         return reinterpret_cast<void (*)(AISpawnVolume*)>(at)(this);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0128;                            // +0x128  kind not proven: used as an integer, Steam 0x71ad27, GOG 0x71e803
+    uint8 _pad_0130[0x4];
+    uint8 m_Unk0134;                             // +0x134  kind not proven: compared with zero, Steam 0x1ab5764, GOG 0x1ad667c
+    uint8 _pad_0135[0x3];
+    float m_fUnk0138;                            // +0x138  a float instruction uses it, Steam 0x71abd7, GOG 0x71e6b3
     // +0x138 w:f32: Lua AISpawnVolume:Reset
+    float m_fUnk013C;                            // +0x13C  a float instruction uses it, Steam 0x71abf5, GOG 0x71e6d1
     // +0x13C w:f32: Lua AISpawnVolume:Reset
+    float m_fUnk0140;                            // +0x140  a float instruction uses it, Steam 0x71ac01, GOG 0x71e6dd
     // +0x140 w:f32: Lua AISpawnVolume:Reset
+    float m_fUnk0144;                            // +0x144  a float instruction uses it, Steam 0x71abe9, GOG 0x71e6c5
     // +0x144 w:f32: Lua AISpawnVolume:Reset
+    float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x71abbe, GOG 0x71e69a
+    uint32 m_Unk014C;                            // +0x14C  only moved: written, Steam 0x71aa8c, GOG 0x71e568
+    float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x71abaf, GOG 0x71e68b
     // +0x150 r:f32: Lua AISpawnVolume:Reset
+    uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x71ab1c, GOG 0x71e5f8
+    uint32 m_Unk0158;                            // +0x158  only moved: written, Steam 0x71ab2a, GOG 0x71e606
+    uint32 m_Unk015C;                            // +0x15C  only moved: written, Steam 0x71ab3e, GOG 0x71e61a
+    uint32 m_Unk0160;                            // +0x160  only moved: written, Steam 0x71ab4a, GOG 0x71e626
+    uint8 _pad_0164[0x4];
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x71ac15, GOG 0x71e6f1
     // +0x170 w:f32: Lua AISpawnVolume:Reset
+    float m_fUnk0174;                            // +0x174  a float instruction uses it, Steam 0x71ab0d, GOG 0x71e5e9
+    float m_fUnk0178;                            // +0x178  a float instruction uses it, Steam 0x71aaf4, GOG 0x71e5d0
     // +0x17C w:i32: Lua AISpawnVolume:Reset
-    uint8 _pad_0120[0x60];
+    uint8 _pad_017C[0x4];
     int32 m_nLayout;                             // +0x180  derived
     //     Lua AISpawnVolume:SetLayoutColumns (1), AISpawnVolume:SetLayoutRows (0): each stores its own constant in this field, its only effect on self; the name is the words they share.
+    uint32 m_Unk0184;                            // +0x184  only moved: written, Steam 0x71aad0, GOG 0x71e5ac
     // +0x184 w:i32: Lua AISpawnVolume:SetDirectionLeftRight, AISpawnVolume:SetDirectionRightLeft
+    uint32 m_Unk0188;                            // +0x188  only moved: written, Steam 0x71aae2, GOG 0x71e5be
     // +0x188 w:i32: Lua AISpawnVolume:SetDirectionBackFront, AISpawnVolume:SetDirectionFrontBack
-    uint8 _pad_0184[0x8];
     uint8 m_bIsEnabled;                          // +0x18C  derived
     //     Lua AISpawnVolume:IsEnabled, AISpawnVolume:SetEnabled: this field is the method's only effect on self (through the leaf method 0x11674cc). Property Enabled: its class's reader 0x71aa24 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
     uint8 _pad_018D[0x3];
 };
 static_assert(sizeof(AISpawnVolume) == 0x190, "AISpawnVolume size");
+static_assert(offsetof(AISpawnVolume, m_pUnk0120) == 0x120, "AISpawnVolume::m_pUnk0120");
+static_assert(offsetof(AISpawnVolume, m_Unk0128) == 0x128, "AISpawnVolume::m_Unk0128");
+static_assert(offsetof(AISpawnVolume, m_Unk0134) == 0x134, "AISpawnVolume::m_Unk0134");
+static_assert(offsetof(AISpawnVolume, m_fUnk0138) == 0x138, "AISpawnVolume::m_fUnk0138");
+static_assert(offsetof(AISpawnVolume, m_fUnk013C) == 0x13C, "AISpawnVolume::m_fUnk013C");
+static_assert(offsetof(AISpawnVolume, m_fUnk0140) == 0x140, "AISpawnVolume::m_fUnk0140");
+static_assert(offsetof(AISpawnVolume, m_fUnk0144) == 0x144, "AISpawnVolume::m_fUnk0144");
+static_assert(offsetof(AISpawnVolume, m_fUnk0148) == 0x148, "AISpawnVolume::m_fUnk0148");
+static_assert(offsetof(AISpawnVolume, m_Unk014C) == 0x14C, "AISpawnVolume::m_Unk014C");
+static_assert(offsetof(AISpawnVolume, m_fUnk0150) == 0x150, "AISpawnVolume::m_fUnk0150");
+static_assert(offsetof(AISpawnVolume, m_Unk0154) == 0x154, "AISpawnVolume::m_Unk0154");
+static_assert(offsetof(AISpawnVolume, m_Unk0158) == 0x158, "AISpawnVolume::m_Unk0158");
+static_assert(offsetof(AISpawnVolume, m_Unk015C) == 0x15C, "AISpawnVolume::m_Unk015C");
+static_assert(offsetof(AISpawnVolume, m_Unk0160) == 0x160, "AISpawnVolume::m_Unk0160");
+static_assert(offsetof(AISpawnVolume, m_pUnk0168) == 0x168, "AISpawnVolume::m_pUnk0168");
+static_assert(offsetof(AISpawnVolume, m_fUnk0170) == 0x170, "AISpawnVolume::m_fUnk0170");
+static_assert(offsetof(AISpawnVolume, m_fUnk0174) == 0x174, "AISpawnVolume::m_fUnk0174");
+static_assert(offsetof(AISpawnVolume, m_fUnk0178) == 0x178, "AISpawnVolume::m_fUnk0178");
 static_assert(offsetof(AISpawnVolume, m_nLayout) == 0x180, "AISpawnVolume::m_nLayout");
+static_assert(offsetof(AISpawnVolume, m_Unk0184) == 0x184, "AISpawnVolume::m_Unk0184");
+static_assert(offsetof(AISpawnVolume, m_Unk0188) == 0x188, "AISpawnVolume::m_Unk0188");
 static_assert(offsetof(AISpawnVolume, m_bIsEnabled) == 0x18C, "AISpawnVolume::m_bIsEnabled");
 
 }  // namespace sow

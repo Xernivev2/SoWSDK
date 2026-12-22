@@ -23,8 +23,23 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    uint8 _pad_0120[0x48];
+    uint32 m_Unk0120;                            // +0x120  only moved: read, Steam 0x306b1c, GOG 0x207bcc
+    uint32 m_Unk0124;                            // +0x124  only moved: read, Steam 0x306b26, GOG 0x207bd6
+    uint32 m_Unk0128;                            // +0x128  only moved: read, Steam 0x306b2c, GOG 0x207bdc
+    uint32 m_Unk012C;                            // +0x12C  only moved: read, Steam 0x306b37, GOG 0x207be7
+    uint8 _pad_0130[0x10];
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
+    // +0x148  8 bytes moved at once, one field or several: written, Steam 0x1c86857, GOG 0x1ca14ef
+    uint8 _pad_0148[0x10];
+    float m_fUnk0158;                            // +0x158  a float instruction uses it, Steam 0x1c86d8f, GOG 0x1ca1a27
+    uint8 _pad_015C[0xC];
 };
 static_assert(sizeof(CGridVisualization) == 0x168, "CGridVisualization size");
+static_assert(offsetof(CGridVisualization, m_Unk0120) == 0x120, "CGridVisualization::m_Unk0120");
+static_assert(offsetof(CGridVisualization, m_Unk0124) == 0x124, "CGridVisualization::m_Unk0124");
+static_assert(offsetof(CGridVisualization, m_Unk0128) == 0x128, "CGridVisualization::m_Unk0128");
+static_assert(offsetof(CGridVisualization, m_Unk012C) == 0x12C, "CGridVisualization::m_Unk012C");
+static_assert(offsetof(CGridVisualization, m_pUnk0140) == 0x140, "CGridVisualization::m_pUnk0140");
+static_assert(offsetof(CGridVisualization, m_fUnk0158) == 0x158, "CGridVisualization::m_fUnk0158");
 
 }  // namespace sow

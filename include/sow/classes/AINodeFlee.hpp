@@ -32,12 +32,24 @@ public:
     SOW_UNKNOWN_SLOT void Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0x10];
+    uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x35b19f, GOG 0x4ccdaf
+    uint8 _pad_02B4[0x4];
+    float m_fUnk02B8;                            // +0x2B8  a float instruction uses it, Steam 0x6bef0d, GOG 0x772011
+    uint8 _pad_02BC[0x4];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeFlee store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_02C8[0x20];
+    void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x6bdba7, GOG 0x7c5803
+    uint64 m_Unk02E0;                            // +0x2E0  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
 };
 static_assert(sizeof(AINodeFlee) == 0x2E8, "AINodeFlee size");
+static_assert(offsetof(AINodeFlee, m_nUnk02B0) == 0x2B0, "AINodeFlee::m_nUnk02B0");
+static_assert(offsetof(AINodeFlee, m_fUnk02B8) == 0x2B8, "AINodeFlee::m_fUnk02B8");
 static_assert(offsetof(AINodeFlee, m_pTable02C0) == 0x2C0, "AINodeFlee::m_pTable02C0");
+static_assert(offsetof(AINodeFlee, m_pUnk02C8) == 0x2C8, "AINodeFlee::m_pUnk02C8");
+static_assert(offsetof(AINodeFlee, m_pUnk02D0) == 0x2D0, "AINodeFlee::m_pUnk02D0");
+static_assert(offsetof(AINodeFlee, m_pUnk02D8) == 0x2D8, "AINodeFlee::m_pUnk02D8");
+static_assert(offsetof(AINodeFlee, m_Unk02E0) == 0x2E0, "AINodeFlee::m_Unk02E0");
 
 }  // namespace sow

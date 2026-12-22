@@ -24,8 +24,23 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    uint8 _pad_0120[0x30];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x159021, GOG 0x18e45d
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x158759, GOG 0x18e45d
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    uint32 m_nUnk0140;                           // +0x140  masked, Steam 0x1aa9a3, GOG 0x28bca3
+    float m_fUnk0144;                            // +0x144  a float instruction uses it, Steam 0x698b57, GOG 0x698ecb
+    float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x698b6c, GOG 0x698ee0
+    float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x698b64, GOG 0x698ed8
 };
 static_assert(sizeof(WeatherCameraFXController) == 0x150, "WeatherCameraFXController size");
+static_assert(offsetof(WeatherCameraFXController, m_pUnk0120) == 0x120, "WeatherCameraFXController::m_pUnk0120");
+static_assert(offsetof(WeatherCameraFXController, m_pUnk0128) == 0x128, "WeatherCameraFXController::m_pUnk0128");
+static_assert(offsetof(WeatherCameraFXController, m_pUnk0130) == 0x130, "WeatherCameraFXController::m_pUnk0130");
+static_assert(offsetof(WeatherCameraFXController, m_pUnk0138) == 0x138, "WeatherCameraFXController::m_pUnk0138");
+static_assert(offsetof(WeatherCameraFXController, m_nUnk0140) == 0x140, "WeatherCameraFXController::m_nUnk0140");
+static_assert(offsetof(WeatherCameraFXController, m_fUnk0144) == 0x144, "WeatherCameraFXController::m_fUnk0144");
+static_assert(offsetof(WeatherCameraFXController, m_fUnk0148) == 0x148, "WeatherCameraFXController::m_fUnk0148");
+static_assert(offsetof(WeatherCameraFXController, m_fUnk014C) == 0x14C, "WeatherCameraFXController::m_fUnk014C");
 
 }  // namespace sow

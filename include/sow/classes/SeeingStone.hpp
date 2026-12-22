@@ -64,20 +64,53 @@ public:
     //     The methods of SeeingStone store 0x200b490 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of SeeingStone store 0x200b700 (unnamed, 3 slots) here.
-    uint8 _pad_0130[0x20];
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1d5e06f, GOG 0x1d77bef
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1d5e07b, GOG 0x1d77bfb
+    uint8 _pad_0140[0x8];
+    uint64 m_Unk0148;                            // +0x148  kind not proven: compared, Steam 0x1d5eb3f, GOG 0x1d786bf
     void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
     //     The methods of SeeingStone store 0x200b718 (unnamed, 3 slots) here.
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1d5e09f, GOG 0x1d77c1f
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x1d5e0ab, GOG 0x1d77c2b
+    uint8 _pad_0168[0x8];
+    uint64 m_Unk0170;                            // +0x170  kind not proven: compared, Steam 0x1d5eb73, GOG 0x1d786f3
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    float m_fUnk0180;                            // +0x180  a float instruction uses it, Steam 0x1d861d4, GOG 0x1d9f578
+    uint8 _pad_0184[0x4];
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0190;                            // +0x190  kind not proven: used as an integer, Steam 0x1d5e149, GOG 0x1d77cc9
+    uint8 _pad_0198[0x4];
+    uint8 m_Unk019C;                             // +0x19C  kind not proven: compared with zero, Steam 0x1d5e162, GOG 0x1d77ce2
+    uint8 _pad_019D[0x3];
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint32 m_nUnk01A8;                           // +0x1A8  used as an unsigned number, Steam 0x1d60009, GOG 0x1d79b89
+    uint8 _pad_01AC[0x4];
+    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled
-    uint8 _pad_0158[0x60];
     void* m_pTable01B8;                          // +0x1B8  derived  the table of an object built in place here
     //     The methods of SeeingStone store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
+    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
+    void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x1d5df2a, GOG 0x1d77aaa
+    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x1D8 r:i64: Lua SeeingStone:SetEnabled
-    uint8 _pad_01C0[0x51];
+    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    uint32 m_Unk01E8;                            // +0x1E8  kind not proven: compared with zero, Steam 0x1d60dea, GOG 0x1d7a96a
+    uint32 m_Unk01EC;                            // +0x1EC  only moved: written, Steam 0x1d6022e, GOG 0x1d79dae
+    float m_fUnk01F0;                            // +0x1F0  a float instruction uses it, Steam 0x1d6088e, GOG 0x1d7a40e
+    float m_fUnk01F4;                            // +0x1F4  a float instruction uses it, Steam 0x1d60880, GOG 0x1d7a400
+    float m_fUnk01F8;                            // +0x1F8  a float instruction uses it, Steam 0x1d6089c, GOG 0x1d7a41c
+    float m_fUnk01FC;                            // +0x1FC  a float instruction uses it, Steam 0x1d5ed20, GOG 0x1d788a0
+    float m_fUnk0200;                            // +0x200  a float instruction uses it, Steam 0x1d5ed76, GOG 0x1d788f6
+    float m_fUnk0204;                            // +0x204  a float instruction uses it, Steam 0x1d5edd2, GOG 0x1d78952
+    int32 m_nUnk0208;                            // +0x208  used as a signed number, Steam 0x1d609ea, GOG 0x1d7a56a
+    int32 m_nUnk020C;                            // +0x20C  used as a signed number, Steam 0x1d609f3, GOG 0x1d7a573
+    uint8 m_Unk0210;                             // +0x210  kind not proven: compared, Steam 0x1d6035c, GOG 0x1d79edc
     uint8 m_bIsPlayerOwned;                      // +0x211  derived
     //     Lua SeeingStone:IsPlayerOwned: this field is the method's only effect on self (through the leaf method 0x1170df4).
     uint8 m_bCanExit;                            // +0x212  derived
     //     Lua SeeingStone:GetCanExit, SeeingStone:SetCanExit: this field is the method's only effect on self (through the leaf method 0x1d5f258).
-    uint8 _pad_0213[0x1];
+    uint8 m_Unk0213;                             // +0x213  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_bEnabled;                            // +0x214  derived
     //     Lua SeeingStone:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1d5f2b0).
     uint8 _pad_0215[0x3];
@@ -85,10 +118,41 @@ public:
 static_assert(sizeof(SeeingStone) == 0x218, "SeeingStone size");
 static_assert(offsetof(SeeingStone, m_pTable0120) == 0x120, "SeeingStone::m_pTable0120");
 static_assert(offsetof(SeeingStone, m_pTable0128) == 0x128, "SeeingStone::m_pTable0128");
+static_assert(offsetof(SeeingStone, m_pUnk0130) == 0x130, "SeeingStone::m_pUnk0130");
+static_assert(offsetof(SeeingStone, m_pUnk0138) == 0x138, "SeeingStone::m_pUnk0138");
+static_assert(offsetof(SeeingStone, m_Unk0148) == 0x148, "SeeingStone::m_Unk0148");
 static_assert(offsetof(SeeingStone, m_pTable0150) == 0x150, "SeeingStone::m_pTable0150");
+static_assert(offsetof(SeeingStone, m_pUnk0158) == 0x158, "SeeingStone::m_pUnk0158");
+static_assert(offsetof(SeeingStone, m_pUnk0160) == 0x160, "SeeingStone::m_pUnk0160");
+static_assert(offsetof(SeeingStone, m_Unk0170) == 0x170, "SeeingStone::m_Unk0170");
+static_assert(offsetof(SeeingStone, m_pUnk0178) == 0x178, "SeeingStone::m_pUnk0178");
+static_assert(offsetof(SeeingStone, m_fUnk0180) == 0x180, "SeeingStone::m_fUnk0180");
+static_assert(offsetof(SeeingStone, m_pUnk0188) == 0x188, "SeeingStone::m_pUnk0188");
+static_assert(offsetof(SeeingStone, m_Unk0190) == 0x190, "SeeingStone::m_Unk0190");
+static_assert(offsetof(SeeingStone, m_Unk019C) == 0x19C, "SeeingStone::m_Unk019C");
+static_assert(offsetof(SeeingStone, m_pUnk01A0) == 0x1A0, "SeeingStone::m_pUnk01A0");
+static_assert(offsetof(SeeingStone, m_nUnk01A8) == 0x1A8, "SeeingStone::m_nUnk01A8");
+static_assert(offsetof(SeeingStone, m_pUnk01B0) == 0x1B0, "SeeingStone::m_pUnk01B0");
 static_assert(offsetof(SeeingStone, m_pTable01B8) == 0x1B8, "SeeingStone::m_pTable01B8");
+static_assert(offsetof(SeeingStone, m_pUnk01C0) == 0x1C0, "SeeingStone::m_pUnk01C0");
+static_assert(offsetof(SeeingStone, m_pUnk01C8) == 0x1C8, "SeeingStone::m_pUnk01C8");
+static_assert(offsetof(SeeingStone, m_pUnk01D0) == 0x1D0, "SeeingStone::m_pUnk01D0");
+static_assert(offsetof(SeeingStone, m_pUnk01D8) == 0x1D8, "SeeingStone::m_pUnk01D8");
+static_assert(offsetof(SeeingStone, m_pUnk01E0) == 0x1E0, "SeeingStone::m_pUnk01E0");
+static_assert(offsetof(SeeingStone, m_Unk01E8) == 0x1E8, "SeeingStone::m_Unk01E8");
+static_assert(offsetof(SeeingStone, m_Unk01EC) == 0x1EC, "SeeingStone::m_Unk01EC");
+static_assert(offsetof(SeeingStone, m_fUnk01F0) == 0x1F0, "SeeingStone::m_fUnk01F0");
+static_assert(offsetof(SeeingStone, m_fUnk01F4) == 0x1F4, "SeeingStone::m_fUnk01F4");
+static_assert(offsetof(SeeingStone, m_fUnk01F8) == 0x1F8, "SeeingStone::m_fUnk01F8");
+static_assert(offsetof(SeeingStone, m_fUnk01FC) == 0x1FC, "SeeingStone::m_fUnk01FC");
+static_assert(offsetof(SeeingStone, m_fUnk0200) == 0x200, "SeeingStone::m_fUnk0200");
+static_assert(offsetof(SeeingStone, m_fUnk0204) == 0x204, "SeeingStone::m_fUnk0204");
+static_assert(offsetof(SeeingStone, m_nUnk0208) == 0x208, "SeeingStone::m_nUnk0208");
+static_assert(offsetof(SeeingStone, m_nUnk020C) == 0x20C, "SeeingStone::m_nUnk020C");
+static_assert(offsetof(SeeingStone, m_Unk0210) == 0x210, "SeeingStone::m_Unk0210");
 static_assert(offsetof(SeeingStone, m_bIsPlayerOwned) == 0x211, "SeeingStone::m_bIsPlayerOwned");
 static_assert(offsetof(SeeingStone, m_bCanExit) == 0x212, "SeeingStone::m_bCanExit");
+static_assert(offsetof(SeeingStone, m_Unk0213) == 0x213, "SeeingStone::m_Unk0213");
 static_assert(offsetof(SeeingStone, m_bEnabled) == 0x214, "SeeingStone::m_bEnabled");
 
 }  // namespace sow

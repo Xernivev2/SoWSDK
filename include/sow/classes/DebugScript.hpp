@@ -18,8 +18,11 @@ protected:
     ~DebugScript() override;
 
 public:
-    uint8 _pad_0120[0x10];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x185803d, GOG 0x187fc99
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x185804f, GOG 0x187fcab
 };
 static_assert(sizeof(DebugScript) == 0x130, "DebugScript size");
+static_assert(offsetof(DebugScript, m_pUnk0120) == 0x120, "DebugScript::m_pUnk0120");
+static_assert(offsetof(DebugScript, m_pUnk0128) == 0x128, "DebugScript::m_pUnk0128");
 
 }  // namespace sow

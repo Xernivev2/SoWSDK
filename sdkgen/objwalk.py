@@ -1,0 +1,862 @@
+# SPDX-License-Identifier: MIT
+"""What a function does with the objects its parameters lead to, itself and through every function it hands
+them, or a value read from them, to (roadmap 3.13 and 3.14; fields.py decides what the uses prove).
+
+A PLACE is a path from an object: (8,) the field at +8, (8, 0x10) the field at +0x10 of what the pointer at
++8 leads to. A VALUE a register or a frame slot holds is (root, path, moved, width, guards): what lies at that
+path from the root, `moved` bytes added to it; the empty path is the root itself (a parameter, as it came).
+Memory at such a value plus a displacement is the place one step further. A function is walked once, its four
+register parameters as roots, and `Reach` puts the places of what it calls onto the caller's: a callee handed
+`this + 0x40` that writes a float at its own +8 writes the object's +0x48, whatever either function is.
+
+GUARDS. Engine code asks an object for its class and goes on as that class's: it walks the object's ClassDef
+chain ([[obj + 0x78]], then the parent at +8) up to one record, calls a helper that does and returns 1 or the
+object, asks a virtual function for a number and compares it, or compares its table, or one entry of it, with an
+address (the compiler's guess at a virtual call's target, whose code follows inline). What it does then holds of
+objects of that class only. A guard is such a condition on one object: (IS, object, record), (SAYS, object, slot
+offset, numbers, whether it is one of them) or (HOLDS, object, slot offset or None for the table itself, address);
+every use and call keeps those its path stands under. `Reach` weighs them against the
+classes the object can be: under one that none meets the code never runs for it, under one that only classes
+below meet the object is theirs. Of an object whose class is not known nothing is taken from under a guard.
+
+BESIDE. One kind of guard is on no class: where a field was compared with a constant other than 0, what lies
+beside it may be a union's part, of this kind only then (a variant's tag; a string's capacity, which says whether its
+text lies in place). A use of a place under a compare of another within NEAR bytes is told apart by a "?".
+"""
+
+from __future__ import annotations
+
+import re
+import types
+from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
+
+from capstone import CS_AC_READ, CS_AC_WRITE
+from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
+
+from .argvalues import compare_use, flags_read
+from .registers import VOLATILE, clobbers
+from .vtables import _norm, mnemonic
+
+BUDGET = 60000                    # instructions one walk reads
+DEEP = 2                          # steps of the longest place kept
+FAR = DEEP + 2                    # and of the longest value followed: an object's ClassDef lies two steps on
+CALLS = 100                       # calls deep, from a class's own function: a walk ends by itself long before
+CLASS_INFO = 0x78                 # BaseClass::m_pClassInfo, whose first qword is the ClassDef
+PARAMS = ("rcx", "rdx", "r8", "r9")
+HOME = 0x20                       # the callee's to write, above the return address
+
+SINGLE = frozenset({"movss", "addss", "subss", "mulss", "divss", "minss", "maxss", "sqrtss", "comiss", "ucomiss", "cvtss2sd",
+                    "cvttss2si", "cvtss2si", "roundss", "rcpss", "rsqrtss", "cmpss", "insertps"})
+DOUBLE = frozenset({"addsd", "subsd", "mulsd", "divsd", "minsd", "maxsd", "sqrtsd", "comisd", "ucomisd", "cvtsd2ss",
+                    "cvttsd2si", "cvtsd2si", "roundsd"})
+PACKED = frozenset({"addps", "subps", "mulps", "divps", "minps", "maxps", "sqrtps", "shufps", "dpps", "cmpps", "rcpps",
+                    "rsqrtps", "cvttps2dq", "haddps"})
+MASKED = re.compile(r"cmp(?:eq|lt|le|unord|neq|nlt|nle|ord)([sp][sd])$")      # cmpss and its kin, by their predicate
+FROM_INT = frozenset({"cvtsi2ss", "cvtsi2sd", "cvtdq2ps", "cvtdq2pd"})
+SIGNED = frozenset({"movsx", "movsxd", "sar", "idiv"})
+UNSIGNED = frozenset({"shr", "div", "mul"})
+BITS = frozenset({"and", "or", "xor", "bt", "bts", "btr", "btc", "not"})
+INTEGER = frozenset({"add", "sub", "inc", "dec", "adc", "sbb", "shl", "imul", "xadd", "cmpxchg", "lea"})
+COMPARE = frozenset({"cmp", "test"})
+MOVES = frozenset({"mov", "movzx", "movd"})
+ROWS = re.compile(r"(?:rep\w* )?(?:movs|stos|lods|scas|cmps)[bwdq]$|prefetch")  # one element of a row, or none
+STORES = frozenset({"pextrd", "pextrq", "pextrw", "pextrb", "extractps"})      # capstone calls their memory read
+# roots that are no parameter: a frame address, a constant, an address in the image, the number a virtual
+# function of an object returned (SLOT, object, its slot's offset), a yes or no (TRUTH, the guards a helper's yes
+# stands under), a field's number with a constant added (TAG, the field's object, its offset)
+FRAME, NUM, IMAGE, SLOT, TRUTH, TAG = "frame", "num", "image", "slot", "truth", "tag"
+OWN = "own "                      # the use of storing a parameter's own value, by its number: an address where it was given one
+IS, SAYS, HOLDS, DEF = "is", "says", "holds", "def"     # DEF: an IS whose object is not known yet, on the ClassDef pointer itself
+BESIDE = "beside"                 # a field was compared with a constant other than 0: (BESIDE, object, its offset, the way taken)
+NEAR = 0x20                       # how far a union's tag lies from what it tells the kind of
+ORDERS = frozenset({"ja", "jae", "jb", "jbe", "jg", "jge", "jl", "jle"})
+NONE: FrozenSet = frozenset()
+
+
+def num(k: int) -> Tuple:
+    return NUM, (), k, 8, NONE
+
+
+def of_object(v: Optional[Tuple]) -> bool:
+    """A value that leads from a parameter."""
+    return v is not None and isinstance(v[0], int)
+
+
+class Walk:
+    """One function's own part. uses: {(root, path, guards): {(use, width): address}}, the path empty for a use
+    of the parameter's own value; calls: {(function, the value in each parameter register, guards)}; checks: the
+    objects whose class it asks, {(root, path, moved)}; returns: [(rax, guards)] at each ret; `cut`: longer than
+    BUDGET."""
+    __slots__ = ("uses", "calls", "checks", "returns", "cut")
+
+    def __init__(self):
+        self.uses: Dict[Tuple, Dict[Tuple[str, int], int]] = {}
+        self.calls: Dict[Tuple, int] = {}
+        self.checks: Set[Tuple] = set()
+        self.returns: List[Tuple] = []
+        self.cut = False
+
+    def use(self, v: Tuple, guards: FrozenSet, kind: str, width: int, at: int):
+        """A use of the value v itself, at its place."""
+        have = self.uses.setdefault((v[0], v[1], about(guards | v[4], v[0], v[1][:-1])), {})
+        have[(kind, width)] = min(at, have.get((kind, width), at))
+
+
+def about(guards: Iterable[Tuple], root: int, path: Tuple) -> FrozenSet:
+    """The guards on the objects a path leads through, the root's first."""
+    return frozenset(g for g in guards if g[0] != DEF and g[1][0] == root and g[1][1] == path[:len(g[1][1])])
+
+
+def of_class(root: int, path: Tuple, record: int) -> Tuple:
+    """The guard `the ClassDef at this place is the record, or has it above`."""
+    if path[-2:] == (CLASS_INFO, 0):
+        return IS, (root, path[:-2], 0), record
+    return DEF, (root, path, 0), record
+
+
+def step(v: Tuple, disp: int, width: int) -> Tuple:
+    """The value at [v + disp]."""
+    return v[0], v[1] + (v[2] + disp,), 0, width, v[4]
+
+
+def beside(v: Tuple, equal: bool = True) -> FrozenSet:
+    """The guard of a compare with a constant other than 0 of the value of the field v, where it is equal or not."""
+    return frozenset({(BESIDE, (v[0], v[1][:-1], 0), v[1][-1], equal)})
+
+
+def constant(k: int, size: int) -> str:
+    """What storing the constant says; of a wider one, which of its bytes are neither 0 nor 1 (`constant@3`), for the
+    others may set flags."""
+    each = (k & (1 << 8 * size) - 1).to_bytes(size, "little")
+    if not any(each):
+        return "clear"
+    other = "".join(str(i) for i, b in enumerate(each) if b > 1)
+    return ("one" if size == 1 else "ones") if not other else "constant" if size == 1 else f"constant@{other}"
+
+
+def meet(a: Dict, ga: FrozenSet, b: Dict, gb: FrozenSet) -> Tuple[Dict, FrozenSet]:
+    """What holds where two paths meet: what both hold, and a value one holds where the other holds 0, a null
+    pointer or a default (what is done with it then is done with the value on that path, under what it knew)."""
+    g, out = ga & gb, {}
+    for k, x in a.items():
+        y = b.get(k)
+        if y is None:
+            continue
+        if x == y:
+            out[k] = x
+        elif x[:4] == y[:4]:
+            out[k] = x[:4] + (x[4] & y[4],)
+        elif x[:3] == (NUM, (), 0) and of_object(y):
+            out[k] = y[:4] + (y[4] | (gb - g),)
+        elif y[:3] == (NUM, (), 0) and of_object(x):
+            out[k] = x[:4] + (x[4] | (ga - g),)
+    return out, g
+
+
+def _order(after, constant: bool) -> str:
+    """What a compare says of a number: the order the flags are read in, or that it is compared at all. The unsigned
+    order against a constant is a number's of either sign (`0 <= x && x < 5` and a switch are written so)."""
+    order = flags_read(after) or "equal"
+    return "integer" if constant and order == "unsigned" else order
+
+
+def _masked(m: str, size: int, imm: Optional[int]) -> str:
+    """`bits`, or for a byte that is flipped, or combined with another value, `joined`: a flag is written so too
+    (`b = !b`, `b |= other`)."""
+    return "joined" if size == 1 and (m == "not" or m in ("and", "or", "xor") and (imm is None or m == "xor" and imm == 1)) else "bits"
+
+
+class ObjWalks:
+    """The walks of functions (reader: a BindingReader, for its image; fg: a FlowGraph; ends(t): a call of t
+    never returns)."""
+
+    def __init__(self, reader, fg, ends=lambda _t: False, block=None, records=frozenset()):
+        self.pe, self.fg, self.ends, self.records = reader.pe, fg, ends, records
+        self.base = reader.pe.image_base
+        self._block = block or reader._block
+        self._decoder = types.SimpleNamespace(_block=self._block)
+        self._clobbers: Dict = {}
+        self.walks: Dict[int, Walk] = {}
+        self._helpers: Dict[int, Optional[Tuple]] = {}
+
+    def walk(self, fn: int) -> Walk:
+        if fn not in self.walks:
+            self.walks[fn] = self._walk(fn)
+        return self.walks[fn]
+
+    def helper(self, fn: int) -> Optional[Tuple]:
+        """What a class check's helper returns: a value of its own parameters' that is nonzero under guards only
+        ((TRUTH, guards) for its 1); None for any other function. One that calls anything is taken for none, which keeps
+        a walk from starting others: measured, no helper of either exe calls another."""
+        if fn not in self._helpers:
+            self._helpers[fn] = None                    # one that calls itself is none
+            if self.pe.is_exec(fn) and self._small(fn):
+                rets = self.walk(fn).returns
+                yes = [(v, g) for v, g in rets if v is None or v[:3] != (NUM, (), 0)]
+                if len(yes) < len(rets) and yes and all(v is not None and v[:4] == yes[0][0][:4] for v, _g in yes):
+                    v, held = yes[0][0], frozenset.intersection(*(g | v[4] for v, g in yes))
+                    if any(g[0] in (IS, DEF) for g in held):
+                        if v[0] == NUM:
+                            self._helpers[fn] = ((TRUTH, held), (), 0, 8, NONE)
+                        elif of_object(v):
+                            self._helpers[fn] = v[:4] + (held,)
+        return self._helpers[fn]
+
+    def _small(self, fn: int) -> bool:
+        """fn is short and names a class record: worth a walk from a caller's."""
+        seen, work, named = set(), [fn], False
+        while work and len(seen) < 24:
+            at = work.pop()
+            if at in seen:
+                continue
+            seen.add(at)
+            blk = self._block(at) or []
+            for insn in blk:
+                if mnemonic(insn) == "call":
+                    return False
+                named = named or self._address(insn) in self.records
+            work.extend(self.fg.successors(blk, self.fg.primary(fn)))
+        return named and not work
+
+    def _address(self, insn) -> Optional[int]:
+        """The image address a `lea r, [rip + x]` makes."""
+        ops = insn.operands
+        if mnemonic(insn) == "lea" and len(ops) == 2 and ops[1].type == X86_OP_MEM and ops[1].mem.base == X86_REG_RIP:
+            return insn.address - self.base + insn.size + ops[1].mem.disp
+        return None
+
+    # -- a function's blocks -------------------------------------------------------------------------
+    def _graph(self, fn: int, prim) -> Tuple[Dict[int, Tuple[List, List[int]]], List[int]]:
+        """({block start: (its instructions, where it goes on)}, the starts with every block after all that
+        lead to it, but by a loop's edge back): fn's code, a block ending where a jump lands."""
+        lands = self.fg.targets(fn)
+        nodes: Dict[int, Tuple[List, List[int]]] = {}
+        done: List[int] = []
+        nodes[fn] = self._node(fn, prim, lands)
+        n = len(nodes[fn][0])
+        stack = [(fn, iter(nodes[fn][1]))]
+        while stack:
+            if n > BUDGET:
+                return {}, []
+            pos, rest = stack[-1]
+            nxt = next(rest, None)
+            if nxt is None:
+                stack.pop()
+                done.append(pos)
+            elif nxt not in nodes:
+                nodes[nxt] = self._node(nxt, prim, lands)
+                n += len(nodes[nxt][0])
+                stack.append((nxt, iter(nodes[nxt][1])))
+        return nodes, done[::-1]
+
+    def _node(self, pos: int, prim, lands) -> Tuple[List, List[int]]:
+        """(the instructions of the block at pos, up to a call that never returns or a place a jump lands,
+        where it goes on). A switch's cases follow its bound check (flowgraph.successors)."""
+        blk = []
+        for insn in self._block(pos) or []:
+            at, m = insn.address - self.base, mnemonic(insn)
+            if blk and at in lands:
+                return blk, [at]
+            blk.append(insn)
+            if m in ("ret", "int3", "ud2", "hlt"):
+                return blk, []
+            if m in ("call", "jmp"):
+                t = self._target(insn)
+                if m == "jmp":
+                    return blk, [t] if t is not None and self.fg.local(t, prim) else []
+                if t is not None and self.ends(t):
+                    return blk, []
+            elif m.startswith("j"):
+                return blk, list(self.fg.successors(blk, prim))
+        return blk, [blk[-1].address - self.base + blk[-1].size] if blk else []
+
+    def _target(self, insn) -> Optional[int]:
+        ops = insn.operands
+        return ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
+
+    def _walk(self, fn: int) -> Walk:
+        """Every block of fn once, with what every path into it brings; where paths meet, only what all of them
+        hold stays known. A loop's edge leads back to a block already read, and takes nothing away: what the
+        first pass does is done. After the loop a register it changes holds what no one pass says, a constant bound
+        deciding how many there are: the walk is made again without those until it finds no more. One that follows a link
+        from object to object may end at any of them, the first too, and stays."""
+        prim = self.fg.primary(fn)
+        nodes, order = self._graph(fn, prim)
+        changed: Dict[int, Set] = {}                    # by a loop's first block, what it changes
+        bodies: Dict[int, Set[int]] = {}
+        while True:
+            out, more = self._pass(fn, prim, nodes, order, changed, bodies)
+            if not more:
+                return out
+
+    def _pass(self, fn: int, prim, nodes, order: List[int], changed: Dict[int, Set], bodies: Dict[int, Set[int]]) -> Tuple[Walk, bool]:
+        """(one walk over fn's blocks, whether a loop was seen to change more than was known)."""
+        out, more = Walk(), False
+        out.cut = not nodes
+        start = {**{r: (i, (), 0, 8, NONE) for i, r in enumerate(PARAMS)}, "rsp": (FRAME, (), 0, 8, NONE)}
+        states: Dict[int, Tuple[Dict, FrozenSet]] = {fn: (start, NONE)}
+        done: Set[int] = set()
+        for pos in order:
+            blk, succ = nodes[pos]
+            vals, guards = dict(states[pos][0]), states[pos][1]
+            done.add(pos)
+            for k, insn in enumerate(blk):
+                m, ops, at = mnemonic(insn).removeprefix("lock "), insn.operands, insn.address - self.base
+                self._uses(insn, m, ops, at, blk[k + 1:] or None, vals, guards, out)
+                if m in ("call", "jmp"):
+                    t = self._target(insn)
+                    if t is not None and not (m == "jmp" and self.fg.local(t, prim)):
+                        given = tuple(v if of_object(v := vals.get(r)) and len(v[1]) <= DEEP else None for r in PARAMS)
+                        if any(given):
+                            held = frozenset().union(*(about(guards | v[4], v[0], v[1]) for v in given if v))
+                            out.calls[(t, given, held)] = min(at, out.calls.get((t, given, held), at))
+                    if m == "call":
+                        left = self._answer(insn, ops, t, vals, out)
+                        self._after_call(t, vals)
+                        if left is not None:
+                            vals["rax"] = left
+                elif m == "ret":
+                    out.returns.append((vals.get("rax"), guards))
+                elif not m.startswith("j"):
+                    flags = self._flags(insn, m, ops, vals, out)
+                    self._step(insn, m, ops, vals)
+                    if flags is not None:
+                        vals["rflags"] = flags
+            for s in succ:
+                known, brings = guards | self._learned(blk, s, succ, vals), dict(vals)
+                zero = self._found_zero(blk, s, succ, vals)
+                if zero is not None:
+                    brings[zero] = num(0)
+                if s in done:                           # a loop's edge
+                    if s not in bodies or pos not in bodies[s]:
+                        bodies.setdefault(s, {s}).update(self._body(nodes, s, pos))
+                        more = True
+                    new = {k for k, v in states[s][0].items() if v[:4] != (y := brings.get(k, (None,)))[:4]
+                           and not (of_object(v) and of_object(y) and v[1] != y[1])} - changed.setdefault(s, set())
+                    if new:
+                        changed[s] |= new
+                        more = True
+                    continue
+                for h, body in bodies.items():
+                    if pos in body and s not in body:
+                        for k in changed.get(h, ()):
+                            brings.pop(k, None)
+                have = states.get(s)
+                states[s] = (brings, known) if have is None else meet(*have, brings, known)
+        return out, more
+
+    @staticmethod
+    def _body(nodes, first: int, last: int) -> Set[int]:
+        """The blocks of the loop that goes back from `last` to `first`: those that lead to its end, not past its start."""
+        into: Dict[int, List[int]] = {}
+        for p, (_blk, succ) in nodes.items():
+            for s in succ:
+                into.setdefault(s, []).append(p)
+        body, work = {first}, [last]
+        while work:
+            p = work.pop()
+            if p not in body:
+                body.add(p)
+                work.extend(into.get(p, []))
+        return body
+
+    # -- what a branch says of an object's class -------------------------------------------------------
+    def _answer(self, insn, ops, t: Optional[int], vals: Dict, rec: Walk) -> Optional[Tuple]:
+        """What a call leaves in rax, where it asks an object what it is: a virtual function's number, called
+        through the object's own table, or a class check helper's 1 or object."""
+        if t is None:
+            op, this = ops[0], vals.get("rcx")
+            table = vals.get(self._reg(insn, op.mem.base)) if op.type == X86_OP_MEM and op.mem.base and not op.mem.index else None
+            if of_object(this) and of_object(table) and table[0] == this[0] and table[1] == this[1] + (this[2],) and not table[2]:
+                return (SLOT, this[:3], op.mem.disp), (), 0, 4, NONE
+            return None
+        h = self.helper(t)
+        if h is None:
+            return None
+        given = tuple(vals.get(r) if of_object(vals.get(r)) else None for r in PARAMS)
+        if isinstance(h[0], tuple):
+            held = carried(h[0][1], given)
+            rec.checks.update(g[1] for g in held if g[0] == IS)
+            return ((TRUTH, held), (), 0, 8, NONE) if held else None
+        v = given[h[0]]
+        return v[:2] + (v[2] + h[2], 8, v[4] | carried(h[4], given)) if v is not None and not h[1] else None
+
+    def _flags(self, insn, m, ops, vals: Dict, rec: Walk) -> Optional[Tuple]:
+        """What `equal` says after an instruction that sets the flags: (guards where it holds, where it does not)."""
+        if m not in ("cmp", "test", "sub", "add", "dec", "inc") or not ops or ops[0].type != X86_OP_REG and m != "cmp":
+            return None
+        a, b = (self._held(insn, op, vals) for op in (ops + ops[:1])[:2])
+        if a is None or m == "test" and (ops[1].type != X86_OP_REG or ops[1].reg != ops[0].reg):
+            return None
+        by = {"test": 0, "dec": 1, "inc": -1}.get(m, None)
+        if by is None:
+            if m == "cmp" and b is not None:
+                for x, y in ((a, b), (b, a)):
+                    if of_object(x) and not x[2] and x[3] == 8 and y[0] == IMAGE and y[2] in self.records:
+                        guard = of_class(x[0], x[1], y[2])
+                        if guard[0] == IS:
+                            rec.checks.add(guard[1])
+                        return "rflags", frozenset({guard}), NONE
+                    if of_object(x) and not x[2] and x[3] == 8 and y[0] == IMAGE and x[1]:
+                        path, entry = (x[1][:-2], x[1][-1]) if len(x[1]) > 1 and x[1][-2] == 0 and self.pe.is_exec(y[2]) else (x[1][:-1], None)
+                        if entry is not None or x[1][-1] == 0:
+                            return "rflags", frozenset({(HOLDS, (x[0], path, 0), entry, y[2])}), NONE
+            if b is None or b[0] != NUM:
+                return None
+            by = -b[2] if m == "add" else b[2] if ops[0].size > 1 else (b[2] & 0xFF ^ 0x80) - 0x80
+        if of_object(a) and a[1] and by:
+            return "rflags", beside(a), beside(a, False)
+        if isinstance(a[0], tuple) and a[0][0] == TAG and by != a[2]:
+            return "rflags", a[4], frozenset(g[:3] + (False,) for g in a[4] if g[0] == BESIDE)
+        if isinstance(a[0], tuple) and a[0][0] == SLOT:
+            said = (SAYS, a[0][1], a[0][2], frozenset({by - a[2] & 0xFFFFFFFF}))
+            return "rflags", frozenset({said + (True,)}), frozenset({said + (False,)})
+        if isinstance(a[0], tuple) and a[0][0] == TRUTH and by == 0:
+            return "rflags", NONE, a[0][1]
+        return None
+
+    def _held(self, insn, op, vals: Dict) -> Optional[Tuple]:
+        """The value of an operand a compare reads."""
+        if op.type == X86_OP_IMM:
+            return num(op.imm)
+        if op.type == X86_OP_REG:
+            return vals.get(self._reg(insn, op.reg))
+        v = vals.get(self._reg(insn, op.mem.base)) if op.mem.base and not op.mem.index else None
+        return step(v, op.mem.disp, op.size) if of_object(v) and v[3] == 8 and len(v[1]) < FAR else None
+
+    def _learned(self, blk, to: int, succ: List[int], vals: Dict) -> FrozenSet:
+        """The guards a block's branch puts on the way to `to`: where a field compared with a constant decides, one on
+        either way."""
+        last = blk[-1] if blk else None
+        m = mnemonic(last) if last is not None else ""
+        if m in ORDERS and "rflags" in vals and len(set(succ)) > 1:
+            way = frozenset(g[:3] + (to == self._target(last),) for g in vals["rflags"][1] if g[0] == BESIDE)
+            if way or len(succ) == 2:
+                return way
+        if m in ("je", "jne", "jz", "jnz") and "rflags" in vals and len(set(succ)) == 2:
+            taken = to == self._target(last)
+            return vals["rflags"][1 if taken == (m in ("je", "jz")) else 2]
+        if m in ("ja", "jae") and len(succ) > 2:
+            at = last.address - self.base
+            table = self.fg.order.get(at, [])
+            for insn in reversed(blk[:-1]):
+                ops = insn.operands
+                v = vals.get(self._reg(insn, ops[0].reg)) if mnemonic(insn) == "cmp" and ops[0].type == X86_OP_REG else None
+                if v is not None and isinstance(v[0], tuple) and v[0][0] == SLOT and to in table and to not in (at + last.size, self._target(last)):
+                    return frozenset({(SAYS, v[0][1], v[0][2], frozenset(i - v[2] & 0xFFFFFFFF for i, t in enumerate(table) if t == to), True)})
+                break
+        return NONE
+
+    def _found_zero(self, blk, to: int, succ: List[int], vals: Dict) -> Optional[str]:
+        """The register a block's test finds zero on the way to `to`: `test r, r` or `cmp r, 0`, then je or jne; one of
+        four bytes where the rest of the register is known to be zero too."""
+        last = blk[-1] if blk else None
+        m = mnemonic(last) if last is not None else ""
+        if m not in ("je", "jne", "jz", "jnz") or len(blk) < 2 or len(set(succ)) != 2 \
+                or (to == self._target(last)) != (m in ("je", "jz")):
+            return None
+        test, ops = mnemonic(blk[-2]), blk[-2].operands
+        if test not in ("test", "cmp") or ops[0].type != X86_OP_REG or \
+                (ops[1].type != X86_OP_REG or ops[1].reg != ops[0].reg if test == "test" else ops[1].type != X86_OP_IMM or ops[1].imm):
+            return None
+        r = self._reg(blk[-2], ops[0].reg)
+        v = vals.get(r)
+        return r if ops[0].size == 8 or ops[0].size == 4 and v is not None and v[3] <= 4 else None
+
+    # -- what an instruction does with a place ---------------------------------------------------------
+    def _uses(self, insn, m, ops, at, after, vals: Dict, guards: FrozenSet, rec: Walk):
+        """Record each place the instruction reaches, and each it uses the value of."""
+        after = after if after is not None else self._block(at + insn.size) or []
+        row = ROWS.match(m) is not None and not any(o.type == X86_OP_REG and insn.reg_name(o.reg).startswith("xmm") for o in ops)
+        for i, op in enumerate(ops):
+            if op.type != X86_OP_MEM or not op.mem.base or m in ("lea", "nop"):
+                continue
+            v = vals.get(self._reg(insn, op.mem.base))
+            if not of_object(v) or v[3] != 8 or len(v[1]) > DEEP:
+                continue
+            if op.mem.index and op.mem.scale == 1 and v[1]:
+                continue                                # either register may hold the address
+            rec.use(v, guards, "pointer", 8, at)
+            if len(v[1]) < DEEP:
+                rec.use(step(v, op.mem.disp, 0), guards,
+                        "array" if op.mem.index or row else self._memory_use(insn, m, ops, i, after, vals),
+                        8 if m in DOUBLE else op.size, at)
+        held: Dict[Tuple, Tuple[Set[str], int]] = {}
+        for op in ops:
+            for r, inside in ([(op.reg, False)] if op.type == X86_OP_REG else
+                              [(op.mem.index, True)] if op.type == X86_OP_MEM and op.mem.index and not self._either(insn, op, vals) else []):
+                name = self._reg(insn, r)
+                v = vals.get(name)
+                if of_object(v) and not v[2] and len(v[1]) <= DEEP and (inside or op.access & CS_AC_READ):
+                    size = 8 if inside else v[3] if name.startswith("xmm") else op.size
+                    if v[1] and size < v[3]:
+                        continue                        # a part of a field's value
+                    regs, had = held.get(v, (set(), 0))
+                    held[v] = (regs | {name}, max(size, had))
+        for v, (regs, size) in held.items():
+            width = v[3] if v[1] else size
+            kind = self._value_use(insn, m, ops, regs, after, width, size > width)
+            if kind is not None:
+                rec.use(v, guards, kind, width, at)
+
+    def _either(self, insn, op, vals: Dict) -> bool:
+        """`[a + b]`, b not scaled: which register holds the address and which the offset the code does not say, unless
+        one is known to be an address."""
+        base = vals.get(self._reg(insn, op.mem.base)) if op.mem.base else (None,)
+        return op.mem.scale == 1 and not (base is not None and (base[0] in (FRAME, IMAGE) or of_object(base) and not base[1]))
+
+    @staticmethod
+    def _memory_use(insn, m, ops, i, after, vals: Dict) -> str:
+        """The use an instruction makes of a place its operand i reaches."""
+        op = ops[i]
+        imm = ops[1].imm if len(ops) == 2 and ops[1].type == X86_OP_IMM else None
+        ones = (1 << (8 * op.size)) - 1
+        if m in ("call", "jmp"):
+            return "pointer"
+        kind = MASKED.match(m)
+        if m in SINGLE and op.size == 4 or kind and kind.group(1) == "ss":
+            return "float"
+        if m in DOUBLE or kind and kind.group(1) == "sd":
+            return "double"
+        if (m in PACKED or kind and kind.group(1) == "ps") and op.size == 16:
+            return "floats"
+        if m in COMPARE:
+            if m == "test":
+                return "zero" if imm is not None and imm & ones == ones else "bits"
+            return "zero" if imm == 0 else _order(after, imm is not None)
+        if m.startswith("set"):
+            return "truth"
+        if m in FROM_INT:
+            return "block" if m.startswith("cvtdq") else "signed"
+        if m in SIGNED:
+            return "signed"
+        if m in UNSIGNED:
+            return "unsigned"
+        if m in BITS:
+            if m == "or" and imm is not None and imm & ones == ones:
+                return constant(imm, op.size)           # -1, in fewer bytes than a mov
+            by = vals.get(_norm(insn.reg_name(ops[1].reg)), (None,)) if len(ops) == 2 and i == 0 and ops[1].type == X86_OP_REG else (None,)
+            return "clear" if m == "and" and (imm == 0 or by[:3] == (NUM, (), 0)) else _masked(m, op.size, imm)
+        if m == "neg":
+            return "integer"
+        if m in INTEGER:
+            return "integer"
+        written = op.access & CS_AC_WRITE and not op.access & CS_AC_READ or m in STORES
+        if written and imm is not None and m not in STORES:
+            return constant(imm, op.size)
+        if len(ops) == 2 and ops[1 - i].type == X86_OP_REG:
+            name = insn.reg_name(ops[1 - i].reg)
+            held = vals.get(_norm(name), (None,))
+            if written and held[0] == NUM:
+                return constant(held[2], op.size)
+            if written and op.size == 1 and isinstance(held[0], tuple) and held[0][0] == TRUTH:
+                return "truth"
+            if written and op.size == 8 and held[0] in (IMAGE, FRAME):
+                return "address"
+            if written and op.size == 8 and of_object(held) and not held[1]:
+                return OWN + str(held[0])
+            if name.startswith(("xmm", "ymm")) and op.size >= 8 and m not in STORES:
+                return "block"
+        return "store" if written else "load"
+
+    @staticmethod
+    def _value_use(insn, m, ops, regs: Set[str], after, width: int, wider: bool) -> Optional[str]:
+        """The use an instruction makes of a whole value, `width` bytes, in the registers `regs` (`wider`: read by a
+        register wider than it, so with zeros above it: a number read so has no sign); None for a move."""
+        imm = ops[1].imm if len(ops) == 2 and ops[1].type == X86_OP_IMM else None
+        if m in COMPARE:
+            got = compare_use(insn, m, ops, regs, after)
+            if got.startswith("condition"):
+                return "zero"
+            if m == "test":
+                return "bits"
+            order = _order(after, imm is not None)
+            return "unsigned" if wider and order != "equal" else order
+        if any(op.type == X86_OP_MEM and op.mem.index and _norm(insn.reg_name(op.mem.index)) in regs for op in ops):
+            return "integer"
+        if m in ("xor", "sub", "sbb") and len(ops) == 2 and ops[0].type == ops[1].type == X86_OP_REG and ops[0].reg == ops[1].reg:
+            return None                                 # a new zero
+        wider = wider or m in FROM_INT and width < 4    # `movzx`, `movd`, `cvtdq2ps`
+        if m in FROM_INT:
+            return "unsigned" if wider else "signed"
+        if m == "neg":                                  # `neg r; sbb s, s` asks whether r is zero
+            return "zero" if after and mnemonic(after[0]) == "sbb" else "integer"
+        if m not in SIGNED | UNSIGNED | BITS | INTEGER:
+            return None
+        if m in BITS:
+            return _masked(m, width, imm)
+        return "integer" if m not in SIGNED | UNSIGNED else "unsigned" if wider or m in UNSIGNED else "signed"
+
+    # -- what the registers and the frame hold ---------------------------------------------------------
+    @staticmethod
+    def _reg(insn, r) -> Optional[str]:
+        return _norm(insn.reg_name(r)) if r else None
+
+    def _place(self, insn, op, vals) -> Optional[Tuple[str, int]]:
+        """The frame slot an operand is, or begins at where it has an index, by its offset from the entry rsp."""
+        if op.type != X86_OP_MEM or not op.mem.base:
+            return None
+        v = vals.get(self._reg(insn, op.mem.base))
+        return (FRAME, v[2] + op.mem.disp) if v is not None and v[0] == FRAME else None
+
+    def _after_call(self, t: Optional[int], vals: Dict):
+        """A call changes the volatile registers its callee is seen to write (registers.clobbers; every one
+        through a pointer), the frame below its home space, and what a frame address it can reach leads to (a
+        register it is given or a frame slot holds one): the rest of the frame above it, up to the return address
+        for a local's, where every local ends."""
+        gone = VOLATILE if t is None else clobbers(self._decoder, self.base, self.fg, self.ends, self._clobbers, t)
+        top = vals.get("rsp")
+        given = [v[2] for k, v in vals.items() if v[0] == FRAME and (k in PARAMS or isinstance(k, tuple))]
+        for k in list(vals):
+            if isinstance(k, tuple):
+                if top is None or k[1] < top[2] + HOME or any(a <= k[1] and (k[1] < 0 or a >= 0) for a in given):
+                    del vals[k]
+            elif k in gone or k in ("rax", "xmm0", "rflags"):
+                del vals[k]
+
+    def _step(self, insn, m, ops, vals: Dict):
+        """What the registers and frame slots hold after an instruction that is no jump or call."""
+        rsp = vals.get("rsp")
+        if m in ("push", "pop"):
+            slot = (FRAME, rsp[2] - (8 if m == "push" else 0)) if rsp is not None else None
+            name = self._reg(insn, ops[0].reg) if ops and ops[0].type == X86_OP_REG else None
+            if m == "push":
+                self._put(vals, slot, vals.get(name) if name else None, 8)
+            elif name:
+                self._put(vals, name, vals.get(slot))
+            if rsp is not None:
+                vals["rsp"] = (FRAME, (), rsp[2] + (8 if m == "pop" else -8), 8, NONE)
+            return
+        dst = self._reg(insn, ops[0].reg) if ops and ops[0].type == X86_OP_REG else None
+        for op in ops:
+            if op.type == X86_OP_MEM and (op.access & CS_AC_WRITE or m in STORES):
+                slot = self._place(insn, op, vals)
+                if slot is not None:
+                    whole = m == "mov" and op.size == 8 and ops[1].type == X86_OP_REG
+                    row = op.mem.index or m.startswith("rep")
+                    self._put(vals, slot, vals.get(self._reg(insn, ops[1].reg)) if whole and not row else None,
+                              op.size if not row else -slot[1] if slot[1] < 0 else 1 << 32)     # a local's row ends with the locals
+        new = self._value(insn, m, ops, vals) if dst is not None and ops else None
+        try:
+            _read, written = insn.regs_access()
+        except Exception:  # noqa: BLE001
+            written = ()
+        for r in written:
+            vals.pop(self._reg(insn, r), None)
+        if new is not None:
+            vals[dst] = new
+
+    def _value(self, insn, m, ops, vals) -> Optional[Tuple]:
+        """What an instruction leaves in its destination register: a value moved on by a constant, the value of a
+        place, or a constant."""
+        dst, src = ops[0], ops[1] if len(ops) == 2 else None
+        if m in ("dec", "inc", "add", "sub"):
+            by = 1 if m in ("dec", "inc") else src.imm if src is not None and src.type == X86_OP_IMM else None
+            return self._moved(vals.get(self._reg(insn, dst.reg)), -by if m in ("dec", "sub") else by, dst.size) if by is not None else None
+        if m.startswith("set"):
+            return (TRUTH, NONE), (), 0, 1, NONE
+        if src is None:
+            return None
+        if m in ("xor", "xorps") and src.type == X86_OP_REG and src.reg == dst.reg:
+            return num(0)
+        if m == "lea":
+            at = self._address(insn)
+            if at is not None:
+                return IMAGE, (), at, 8, NONE
+            return self._moved(vals.get(self._reg(insn, src.mem.base)) if src.mem.base and not src.mem.index else None, src.mem.disp, dst.size)
+        if m not in MOVES:
+            return None
+        if src.type == X86_OP_IMM:
+            return num(src.imm) if dst.size >= 4 else None
+        if src.type == X86_OP_REG:
+            v = vals.get(self._reg(insn, src.reg))
+            if v is None or v[0] == NUM or isinstance(v[0], tuple):
+                return v if m == "mov" and dst.size >= 4 or v is not None and v[:3] == (NUM, (), 0) else None
+            if v[0] in (FRAME, IMAGE) or not v[1] or v[2]:   # a parameter as it came, or an address
+                return v if m == "mov" and dst.size == 8 else None
+            return v if src.size >= v[3] else None      # a part of a field's value is not followed
+        if src.type != X86_OP_MEM or src.mem.index or not src.mem.base:
+            return None
+        v = vals.get(self._reg(insn, src.mem.base))
+        if of_object(v):
+            return step(v, src.mem.disp, src.size) if v[3] == 8 and len(v[1]) < FAR else None
+        slot = self._place(insn, src, vals)
+        return vals.get(slot) if slot is not None and src.size == 8 and m == "mov" else None
+
+    @staticmethod
+    def _moved(v: Optional[Tuple], by: int, size: int) -> Optional[Tuple]:
+        """A value with a constant added: an address (8 bytes wide), a virtual function's number, or a constant."""
+        if v is None:
+            return None
+        if v[0] == NUM:
+            return num(v[2] + by) if size >= 4 else None
+        if isinstance(v[0], tuple):
+            return v[:2] + (v[2] + by,) + v[3:] if v[0][0] in (SLOT, TAG) and size == 4 else None
+        if of_object(v) and v[1] and not v[2] and v[3] <= 4 and size == 4:
+            return (TAG, v[:2]), (), by, 4, beside(v)
+        return v[:2] + (v[2] + by,) + v[3:] if v[3] == size == 8 else None
+
+    @staticmethod
+    def _put(vals: Dict, place, value, size: int = 8):
+        """Store into a register or a frame slot; a slot written loses every value it overlaps."""
+        if place is None:
+            for k in [k for k in vals if isinstance(k, tuple)]:
+                del vals[k]                             # somewhere in a frame not known
+            return
+        if isinstance(place, tuple):
+            for k in [k for k in vals if isinstance(k, tuple) and k[1] < place[1] + size and place[1] < k[1] + 8]:
+                del vals[k]
+        else:
+            vals.pop(place, None)
+        if value is not None:
+            vals[place] = value
+
+
+# -- a function and all it calls ------------------------------------------------------------------------
+def carried(guards: Iterable[Tuple], given: Tuple) -> FrozenSet:
+    """A callee's guards as its caller's, by what each parameter was given; one on an object the caller does not
+    follow is dropped."""
+    out = set()
+    for g in guards:
+        root, path, moved = g[1]
+        v = given[root]
+        if v is None or v[3] != 8:
+            continue
+        if g[0] == DEF:
+            if path or not v[2]:
+                out.add(of_class(v[0], v[1] + (v[2] + path[0],) + path[1:] if path else v[1], g[2]))
+            continue
+        out.add((g[0], (v[0], v[1] + (v[2] + path[0],) + path[1:], moved) if path else (v[0], v[1], v[2] + moved)) + g[2:])
+    return frozenset(out)
+
+
+def bound(given: Optional[Tuple], b: Tuple) -> Optional[Tuple]:
+    """The value a callee is given, `given` by its caller's own parameters, `b` what the caller's were: a value
+    (path, moved, width) from the object; None past DEEP steps or through a value narrower than an address."""
+    if given is None or b[given[0]] is None:
+        return None
+    path, moved, width = b[given[0]]
+    _root, p, d, w = given[:4]
+    if not p:
+        return (path, moved + d, width) if not d or width == 8 else None
+    if width != 8 or len(path) + len(p) > DEEP:
+        return None
+    return path + (moved + p[0],) + p[1:], d, w
+
+
+def placed(root: int, place: Tuple, b: Tuple) -> Optional[Tuple]:
+    """Where a place of a callee's lies in the object, by what its parameters were; () for a parameter that is
+    no field's value as it came."""
+    v = b[root]
+    if v is None:
+        return None
+    path, moved, width = v
+    if not place:
+        return path if not moved else ()
+    return path + (moved + place[0],) + place[1:] if width == 8 and len(path) + len(place) <= DEEP else None
+
+
+def tested(guards: Iterable[Tuple], b: Tuple) -> FrozenSet[Tuple]:
+    """The object's places compared with a constant, by a callee's guards and what its parameters were."""
+    out = set()
+    for g in guards:
+        if g[0] == BESIDE:
+            root, path, moved = g[1]
+            p = placed(root, path + (moved + g[2],) if path else (moved + g[2],), b)
+            if p:
+                out.add(p)
+    return frozenset(out)
+
+
+def in_doubt(p: Tuple, compared: Iterable[Tuple]) -> bool:
+    """A place lies beside one compared with a constant, so what it is then it may not be otherwise."""
+    return any(t[:-1] == p[:-1] and 0 < abs(t[-1] - p[-1]) <= NEAR for t in compared)
+
+
+class Reach:
+    """Every place of an object that a function and all it calls reach. `narrow(cls, guards)`: the class an object
+    of class cls or one below it has where the guards on it hold, None where none can (objclass.py)."""
+
+    def __init__(self, walks: ObjWalks, narrow, depth: int = CALLS):
+        self.walks, self.narrow, self.depth, self.deepest = walks, narrow, depth, 0
+
+    def _class_under(self, cls, guards: FrozenSet, b: Tuple):
+        """(whether the code runs as far as is known, the root object's class there); a guard on an object whose
+        class is not known stops it, but for one that says what the object is not."""
+        mine = []
+        for g in guards:
+            root, path, moved = g[1]
+            v = b[root]
+            if v is None or g[0] == BESIDE:
+                continue
+            at = (v[0] + (v[1] + path[0],) + path[1:], moved) if path else (v[0], v[1] + moved)
+            if at == ((), 0):
+                mine.append(g)
+            elif g[0] != SAYS or g[4]:
+                return False, cls
+        cls = self.narrow(cls, mine) if mine else cls
+        return cls is not None, cls
+
+    def read(self, fn: int, cls, size) -> Tuple[Dict[Tuple, Dict], Dict[Tuple, List[int]], Set[Tuple]]:
+        """({(class, path): {(use, width): (function, address)}}, {(function, class): the offsets outside
+        the class's object it reaches, or below the address inside it that it is handed}, {(class, path)} of pointers whose object is asked for its class) for an object of the
+        class cls fn runs on (size(class): its exact size)."""
+        out: Dict[Tuple, Dict] = {}
+        past: Dict[Tuple, List[int]] = {}
+        asked: Set[Tuple] = set()
+        first = (fn, (((), 0, 8), None, None, None), cls, NONE)
+        seen, layer = {first}, [first]
+        for n in range(self.depth):
+            self.deepest = max(self.deepest, n if layer else 0)
+            nxt = []
+            for f, b, top, under in layer:
+                if not self.walks.pe.is_exec(f):
+                    continue
+                w = self.walks.walk(f)
+                rows = []
+                for (root, place, guards), uses in w.uses.items():
+                    p = placed(root, place, b)
+                    if p == () and not place and b[root][0] and ("pointer", 8) in uses:
+                        p, uses = b[root][0], {("pointer", 8): uses["pointer", 8]}      # an address the field's leads to
+                    if p:
+                        runs, mine = self._class_under(top, guards, b)
+                        if runs:
+                            doubt = "?" if in_doubt(p, under | tested(guards, b)) else ""
+                            rows.append((p, mine, None if place else b[root][2], uses, doubt))
+                for root, path, moved in w.checks:
+                    p = placed(root, path, b) if not moved else None
+                    if p and 0 <= p[0] < size(top):
+                        asked.add((top, p))
+                below = {(top, place[0]) for root, place, _g in w.uses if place and place[0] < 0 and f != fn
+                         and b[root] is not None and not b[root][0]}        # a block's header, not the object's
+                over = below | {(mine, p[0]) for p, mine, _w, uses, _d in rows if len(p) == 1
+                                and (p[0] < 0 or p[0] + min(n for _u, n in uses) > size(mine))}
+                for mine, off in sorted(over):
+                    have = past.setdefault((f, mine), [])
+                    if off not in have:
+                        have.append(off)
+                if any(mine == top for mine, _off in over) and f != fn:
+                    continue                            # called on an object cast down in a way not read
+                for p, mine, width, uses, doubt in rows:
+                    if (mine, p[0]) in over:
+                        continue
+                    for (use, n), at in uses.items():
+                        if use.startswith(OWN):
+                            v = b[int(use[len(OWN):])]
+                            use = "address" if v is not None and not v[0] else "store"
+                        if width is not None and n != width:
+                            continue                    # read wider or narrower than what was handed on
+                        have = out.setdefault((mine, p), {})
+                        have[(use + doubt, n)] = min((f, at), have.get((use + doubt, n), (f, at)))
+                for t, given, guards in w.calls:
+                    runs, mine = self._class_under(top, guards, b)
+                    if not runs:
+                        continue
+                    if t == f:                          # an address it moved is the next one of a row
+                        given = tuple(g if g is None or g[1] or not g[2] else None for g in given)
+                    k = (t, tuple(bound(g, b) for g in given), mine, under | tested(guards, b))
+                    if any(k[1]) and k not in seen:
+                        seen.add(k)
+                        nxt.append(k)
+            layer = nxt
+        return out, past, asked

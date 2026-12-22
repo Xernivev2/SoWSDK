@@ -39,27 +39,53 @@ public:
     //     The methods of CombatProjectileEmitter store 0x1fac298 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of CombatProjectileEmitter store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
+    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1a4e748, GOG 0x1a7012c
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x148 r:i64: Lua CombatProjectileEmitter:FireProjectile
-    uint8 _pad_0130[0x20];
     uint64 m_nDefaultItem;                       // +0x150  derived
     //     Property DefaultItem: its class's reader 0x1a4ef3c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("DefaultItem"), default).
     uint64 m_nItemOverride;                      // +0x158  derived
     //     Lua CombatProjectileEmitter:SetItemOverride: this field is the method's only effect on self.
     void* m_pTable0160;                          // +0x160  derived  the table of an object built in place here
     //     The methods of CombatProjectileEmitter store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x1a4e773, GOG 0x1a70157
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x182110, GOG 0x1ee640
     // +0x180 r:i64: Lua CombatProjectileEmitter:FireProjectile
+    float m_fUnk0188;                            // +0x188  a float instruction uses it, Steam 0x6d9bfa0, GOG 0x1a708a2
     // +0x188 r:f64: Lua CombatProjectileEmitter:FireProjectile
+    float m_fUnk018C;                            // +0x18C  a float instruction uses it, Steam 0x6d9bfca, GOG 0x1a708c9
+    float m_fUnk0190;                            // +0x190  a float instruction uses it, Steam 0x6d9bfe8, GOG 0x1a708e1
     // +0x190 r:i32: Lua CombatProjectileEmitter:FireProjectile
+    float m_fUnk0194;                            // +0x194  a float instruction uses it, Steam 0x1a4e99c, GOG 0x1a70380
     // +0x194 r:f32: Lua CombatProjectileEmitter:FireProjectile
+    float m_fUnk0198;                            // +0x198  a float instruction uses it, Steam 0x1a4e9d7, GOG 0x1a703bb
     // +0x198 r:f32: Lua CombatProjectileEmitter:FireProjectile
+    float m_fUnk019C;                            // +0x19C  a float instruction uses it, Steam 0x1a4e9ff, GOG 0x1a703e3
     // +0x19C r:f32: Lua CombatProjectileEmitter:FireProjectile
-    uint8 _pad_0168[0x38];
 };
 static_assert(sizeof(CombatProjectileEmitter) == 0x1A0, "CombatProjectileEmitter size");
 static_assert(offsetof(CombatProjectileEmitter, m_pTable0120) == 0x120, "CombatProjectileEmitter::m_pTable0120");
 static_assert(offsetof(CombatProjectileEmitter, m_pTable0128) == 0x128, "CombatProjectileEmitter::m_pTable0128");
+static_assert(offsetof(CombatProjectileEmitter, m_pUnk0130) == 0x130, "CombatProjectileEmitter::m_pUnk0130");
+static_assert(offsetof(CombatProjectileEmitter, m_pUnk0138) == 0x138, "CombatProjectileEmitter::m_pUnk0138");
+static_assert(offsetof(CombatProjectileEmitter, m_pUnk0140) == 0x140, "CombatProjectileEmitter::m_pUnk0140");
+static_assert(offsetof(CombatProjectileEmitter, m_pUnk0148) == 0x148, "CombatProjectileEmitter::m_pUnk0148");
 static_assert(offsetof(CombatProjectileEmitter, m_nDefaultItem) == 0x150, "CombatProjectileEmitter::m_nDefaultItem");
 static_assert(offsetof(CombatProjectileEmitter, m_nItemOverride) == 0x158, "CombatProjectileEmitter::m_nItemOverride");
 static_assert(offsetof(CombatProjectileEmitter, m_pTable0160) == 0x160, "CombatProjectileEmitter::m_pTable0160");
+static_assert(offsetof(CombatProjectileEmitter, m_pUnk0168) == 0x168, "CombatProjectileEmitter::m_pUnk0168");
+static_assert(offsetof(CombatProjectileEmitter, m_pUnk0170) == 0x170, "CombatProjectileEmitter::m_pUnk0170");
+static_assert(offsetof(CombatProjectileEmitter, m_pUnk0178) == 0x178, "CombatProjectileEmitter::m_pUnk0178");
+static_assert(offsetof(CombatProjectileEmitter, m_pUnk0180) == 0x180, "CombatProjectileEmitter::m_pUnk0180");
+static_assert(offsetof(CombatProjectileEmitter, m_fUnk0188) == 0x188, "CombatProjectileEmitter::m_fUnk0188");
+static_assert(offsetof(CombatProjectileEmitter, m_fUnk018C) == 0x18C, "CombatProjectileEmitter::m_fUnk018C");
+static_assert(offsetof(CombatProjectileEmitter, m_fUnk0190) == 0x190, "CombatProjectileEmitter::m_fUnk0190");
+static_assert(offsetof(CombatProjectileEmitter, m_fUnk0194) == 0x194, "CombatProjectileEmitter::m_fUnk0194");
+static_assert(offsetof(CombatProjectileEmitter, m_fUnk0198) == 0x198, "CombatProjectileEmitter::m_fUnk0198");
+static_assert(offsetof(CombatProjectileEmitter, m_fUnk019C) == 0x19C, "CombatProjectileEmitter::m_fUnk019C");
 
 }  // namespace sow

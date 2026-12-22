@@ -22,8 +22,9 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0128[0x8];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x25455d, GOG 0x11049d
 };
 static_assert(sizeof(ParticleSurface) == 0x130, "ParticleSurface size");
+static_assert(offsetof(ParticleSurface, m_pUnk0128) == 0x128, "ParticleSurface::m_pUnk0128");
 
 }  // namespace sow

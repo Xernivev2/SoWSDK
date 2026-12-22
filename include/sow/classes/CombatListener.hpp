@@ -51,8 +51,12 @@ public:
         return reinterpret_cast<void (*)(CombatListener*, void*)>(at)(this, pArg1);
     }
 
-    uint8 _pad_0120[0x2D0];
+    uint64 m_Unk0120;                            // +0x120  kind not proven: used as an integer, Steam 0x191837, GOG 0x1fdeb7
+    uint64 m_Unk0128;                            // +0x128  kind not proven: used as an integer, Steam 0x191837, GOG 0x1fdeb7
+    uint8 _pad_0130[0x2C0];
 };
 static_assert(sizeof(CombatListener) == 0x3F0, "CombatListener size");
+static_assert(offsetof(CombatListener, m_Unk0120) == 0x120, "CombatListener::m_Unk0120");
+static_assert(offsetof(CombatListener, m_Unk0128) == 0x128, "CombatListener::m_Unk0128");
 
 }  // namespace sow

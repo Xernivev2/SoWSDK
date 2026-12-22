@@ -37,29 +37,69 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of PhysicsTestRay store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
-    uint8 _pad_0128[0x70];
-    uint64 m_nIncludedCharacterTypeList;         // +0x198  derived
-    //     Property IncludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedCharacterTypeList"), default).
-    uint64 m_nExcludedCharacterTypeList;         // +0x1A0  derived
-    //     Property ExcludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedCharacterTypeList"), default).
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x5041b5, GOG 0x233145
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x5041c0, GOG 0x233150
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1a532c1, GOG 0x1a74ca5
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+    uint32 m_Unk0148;                            // +0x148  only moved: written, Steam 0x182112, GOG 0x1ee642
+    uint32 m_Unk014C;                            // +0x14C  only moved: written, Steam 0x182117, GOG 0x1ee647
+    uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x182122, GOG 0x1ee652
+    uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x302138, GOG 0x203288
+    uint8 _pad_0158[0x10];
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x10de8de, GOG 0x10fb726
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x1a52ad2, GOG 0x1a744b6
+    uint32 m_nUnk0178;                           // +0x178  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
+    uint8 m_bUnk017C;                            // +0x17C  set to 1, Steam 0x1a52b43, GOG 0x1a74527
+    uint8 _pad_017D[0x3];
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x1a52ad2, GOG 0x1a744b6
+    uint32 m_nUnk0190;                           // +0x190  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
+    uint8 m_bUnk0194;                            // +0x194  set to 1, Steam 0x1a52b43, GOG 0x1a74527
+    uint8 _pad_0195[0x3];
+    void* m_pIncludedCharacterTypeList;          // +0x198  derived
+    //     Property IncludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedCharacterTypeList"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    void* m_pExcludedCharacterTypeList;          // +0x1A0  derived
+    //     Property ExcludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ExcludedCharacterTypeList"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
     uint8 m_bEnabled;                            // +0x1A8  derived
     //     Lua PhysicsTestRay:GetEnabled: calls slot 0x24 and does nothing else; its implementation 0x1a534d4 returns this field. Property Enabled: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
     uint8 m_bCollectAllObjectsOnPath;            // +0x1A9  derived
     //     Property CollectAllObjectsOnPath: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("CollectAllObjectsOnPath"), default).
     uint8 m_bUseScript;                          // +0x1AA  derived
     //     Property UseScript: its class's reader 0x6daa250 stores here the bool its object's property record holds for it, Get(record, Hash("UseScript"), default).
-    uint8 _pad_01AB[0x1];
+    uint8 m_Unk01AB;                             // +0x1AB  kind not proven: compared, Steam 0x1a53e80, GOG 0x1a75864
     float m_fRayLength;                          // +0x1AC  derived
     //     Property RayLength: its class's reader 0x6daa250 stores here the float its object's property record holds for it, Get(record, Hash("RayLength"), default).
-    uint8 _pad_01B0[0x18];
+    // +0x1B0  8 bytes moved at once, one field or several: read, Steam 0x1a53d49, GOG 0x1a7572d
+    // +0x1B8  8 bytes moved at once, one field or several: read, Steam 0x1a53d6c, GOG 0x1a75750
+    uint8 _pad_01B0[0x10];
+    uint32 m_Unk01C0;                            // +0x1C0  only moved: read, Steam 0x1a53d77, GOG 0x1a7575b
+    uint8 _pad_01C4[0x4];
 };
 static_assert(sizeof(PhysicsTestRay) == 0x1C8, "PhysicsTestRay size");
 static_assert(offsetof(PhysicsTestRay, m_pTable0120) == 0x120, "PhysicsTestRay::m_pTable0120");
-static_assert(offsetof(PhysicsTestRay, m_nIncludedCharacterTypeList) == 0x198, "PhysicsTestRay::m_nIncludedCharacterTypeList");
-static_assert(offsetof(PhysicsTestRay, m_nExcludedCharacterTypeList) == 0x1A0, "PhysicsTestRay::m_nExcludedCharacterTypeList");
+static_assert(offsetof(PhysicsTestRay, m_pUnk0128) == 0x128, "PhysicsTestRay::m_pUnk0128");
+static_assert(offsetof(PhysicsTestRay, m_pUnk0130) == 0x130, "PhysicsTestRay::m_pUnk0130");
+static_assert(offsetof(PhysicsTestRay, m_pUnk0138) == 0x138, "PhysicsTestRay::m_pUnk0138");
+static_assert(offsetof(PhysicsTestRay, m_pUnk0140) == 0x140, "PhysicsTestRay::m_pUnk0140");
+static_assert(offsetof(PhysicsTestRay, m_Unk0148) == 0x148, "PhysicsTestRay::m_Unk0148");
+static_assert(offsetof(PhysicsTestRay, m_Unk014C) == 0x14C, "PhysicsTestRay::m_Unk014C");
+static_assert(offsetof(PhysicsTestRay, m_Unk0150) == 0x150, "PhysicsTestRay::m_Unk0150");
+static_assert(offsetof(PhysicsTestRay, m_Unk0154) == 0x154, "PhysicsTestRay::m_Unk0154");
+static_assert(offsetof(PhysicsTestRay, m_pUnk0168) == 0x168, "PhysicsTestRay::m_pUnk0168");
+static_assert(offsetof(PhysicsTestRay, m_pUnk0170) == 0x170, "PhysicsTestRay::m_pUnk0170");
+static_assert(offsetof(PhysicsTestRay, m_nUnk0178) == 0x178, "PhysicsTestRay::m_nUnk0178");
+static_assert(offsetof(PhysicsTestRay, m_bUnk017C) == 0x17C, "PhysicsTestRay::m_bUnk017C");
+static_assert(offsetof(PhysicsTestRay, m_pUnk0180) == 0x180, "PhysicsTestRay::m_pUnk0180");
+static_assert(offsetof(PhysicsTestRay, m_pUnk0188) == 0x188, "PhysicsTestRay::m_pUnk0188");
+static_assert(offsetof(PhysicsTestRay, m_nUnk0190) == 0x190, "PhysicsTestRay::m_nUnk0190");
+static_assert(offsetof(PhysicsTestRay, m_bUnk0194) == 0x194, "PhysicsTestRay::m_bUnk0194");
+static_assert(offsetof(PhysicsTestRay, m_pIncludedCharacterTypeList) == 0x198, "PhysicsTestRay::m_pIncludedCharacterTypeList");
+static_assert(offsetof(PhysicsTestRay, m_pExcludedCharacterTypeList) == 0x1A0, "PhysicsTestRay::m_pExcludedCharacterTypeList");
 static_assert(offsetof(PhysicsTestRay, m_bEnabled) == 0x1A8, "PhysicsTestRay::m_bEnabled");
 static_assert(offsetof(PhysicsTestRay, m_bCollectAllObjectsOnPath) == 0x1A9, "PhysicsTestRay::m_bCollectAllObjectsOnPath");
 static_assert(offsetof(PhysicsTestRay, m_bUseScript) == 0x1AA, "PhysicsTestRay::m_bUseScript");
+static_assert(offsetof(PhysicsTestRay, m_Unk01AB) == 0x1AB, "PhysicsTestRay::m_Unk01AB");
 static_assert(offsetof(PhysicsTestRay, m_fRayLength) == 0x1AC, "PhysicsTestRay::m_fRayLength");
+static_assert(offsetof(PhysicsTestRay, m_Unk01C0) == 0x1C0, "PhysicsTestRay::m_Unk01C0");
 
 }  // namespace sow

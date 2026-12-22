@@ -21,15 +21,19 @@ public:
     // overrides: RemoteScript's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    uint8 _pad_0120[0x10];
-    uint64 m_nActivationRecord;                  // +0x130  derived
-    //     Property ActivationRecord: its class's reader 0x60572c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ActivationRecord"), default).
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x6055c2, GOG 0x67b1b2
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x6055cd, GOG 0x67b1bd
+    void* m_pActivationRecord;                   // +0x130  derived
+    //     Property ActivationRecord: its class's reader 0x60572c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("ActivationRecord"), default). Its type by its uses: memory is reached through it, Steam 0x6055dc, GOG 0x67b1cc.
     int32 m_nPriority;                           // +0x138  derived
     //     Property Priority: its class's reader 0x60572c stores here the int its object's property record holds for it, Get(record, Hash("Priority"), default).
-    uint8 _pad_013C[0x4];
+    uint32 m_Unk013C;                            // +0x13C  kind not proven: compared with zero, Steam 0x605a3c, GOG 0x67b62c
 };
 static_assert(sizeof(RemoteScript) == 0x140, "RemoteScript size");
-static_assert(offsetof(RemoteScript, m_nActivationRecord) == 0x130, "RemoteScript::m_nActivationRecord");
+static_assert(offsetof(RemoteScript, m_pUnk0120) == 0x120, "RemoteScript::m_pUnk0120");
+static_assert(offsetof(RemoteScript, m_pUnk0128) == 0x128, "RemoteScript::m_pUnk0128");
+static_assert(offsetof(RemoteScript, m_pActivationRecord) == 0x130, "RemoteScript::m_pActivationRecord");
 static_assert(offsetof(RemoteScript, m_nPriority) == 0x138, "RemoteScript::m_nPriority");
+static_assert(offsetof(RemoteScript, m_Unk013C) == 0x13C, "RemoteScript::m_Unk013C");
 
 }  // namespace sow

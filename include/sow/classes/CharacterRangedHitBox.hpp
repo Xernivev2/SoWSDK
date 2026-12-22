@@ -20,9 +20,15 @@ protected:
 public:
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of CharacterRangedHitBox store 0x1daaa20 (unnamed, 1 slot), 0x1db6be0 (unnamed, 2 slots), 0x1db6bf0 (unnamed, 2 slots) here.
-    uint8 _pad_0128[0x30];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x72aa0d, GOG 0x74c199
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x72aa18, GOG 0x74c1a4
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x72aa8c, GOG 0x2dd6f4
+    uint8 _pad_0140[0x18];
 };
 static_assert(sizeof(CharacterRangedHitBox) == 0x158, "CharacterRangedHitBox size");
 static_assert(offsetof(CharacterRangedHitBox, m_pTable0120) == 0x120, "CharacterRangedHitBox::m_pTable0120");
+static_assert(offsetof(CharacterRangedHitBox, m_pUnk0128) == 0x128, "CharacterRangedHitBox::m_pUnk0128");
+static_assert(offsetof(CharacterRangedHitBox, m_pUnk0130) == 0x130, "CharacterRangedHitBox::m_pUnk0130");
+static_assert(offsetof(CharacterRangedHitBox, m_pUnk0138) == 0x138, "CharacterRangedHitBox::m_pUnk0138");
 
 }  // namespace sow

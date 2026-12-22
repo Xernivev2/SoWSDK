@@ -28,9 +28,10 @@ public:
 
     void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)
     //     The methods of LightPoint store 0x1fe0b28 (second, 7 slots) here.
-    uint8 _pad_0160[0x8];
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x341c41, GOG 0x133e21
 };
 static_assert(sizeof(LightPoint) == 0x168, "LightPoint size");
 static_assert(offsetof(LightPoint, m_pTable0158) == 0x158, "LightPoint::m_pTable0158");
+static_assert(offsetof(LightPoint, m_pUnk0160) == 0x160, "LightPoint::m_pUnk0160");
 
 }  // namespace sow

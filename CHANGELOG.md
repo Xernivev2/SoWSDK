@@ -222,6 +222,21 @@ virtual function is a breaking change.
   AISpawnerAmbientGangMember (+0x200) and AISpawnerAmbientGangSimEvent (+0x1D8), the source's name
   (no release had the old one).
 
+- Item 3.13: every field the classes' own functions use, themselves and through all they hand the object to
+  (`sdkgen/objwalk.py`, `objclass.py`, `fields.py`, `data/<build>/fields.json`).
+  The headers declare 6,075 more fields in 237 classes by their offset, each with the type its uses prove
+  on both builds and the instruction that shows it: `m_pUnk02D0` is a pointer, `m_fUnk02C4` a float,
+  `m_bUnk` a flag, `m_nUnk` an integer, and `m_Unk02B8` a field whose width alone is proven. They were
+  padding before. A place only moved 8 bytes at a time is a comment: it may be two fields. No type is contradicted by
+  the other build or by a member already declared, and three independent audits of earlier states found the rules'
+  faults before anything was published. 235 new mutants: 1,439 in all.
+  **Breaking:** the type of 46 members follows their uses. 44 that were `uint64 m_n...` are pointers, `void* m_p...`;
+  of these release 0.2.0 had 12: AISpawnerAmbientLocation's `m_nLocation`, AISpawnerAmbientQuestJob's `m_nJob`,
+  AISpawnerAmbientSet's `m_nAreaRecord` and `m_nScenarioSetup`, AISpawnerVignetteSet's `m_nGatherParams`,
+  AlarmAreaListener's `m_nAlarmAreaRecord`, CCharacter's `m_nFaction` and `m_nSpawnArea`, CombatProp's
+  `m_nDefaultState`, DynamicObjectGroup's `m_nScriptID`, and Quest's `m_nQuestOverride` and `m_nQuestRecord`.
+  ScriptTimer's `m_nIntervalMax` and `m_nTickLength` are `uint32`. A `m_Unk` name goes away when the field gets a
+  name: do not build on it.
 - Item 0.4: a scan of one build takes 4 GB of memory and under 10 minutes; it took some 47 GB and
   27 minutes. `sdkgen/insns.py` keeps the fields of an instruction the generator reads, not
   capstone's whole record of it, and every one is held to capstone's by a test. The data is the same.

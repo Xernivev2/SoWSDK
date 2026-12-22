@@ -23,8 +23,13 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_00E8[0x18];
+    void* m_pUnk00E8;                            // +0xE8  memory is reached through it, Steam 0x2545e4, GOG 0x110524
+    void* m_pUnk00F0;                            // +0xF0  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    uint64 m_Unk00F8;                            // +0xF8  kind not proven: compared with zero, Steam 0x2b8d64, GOG 0x1bf884
 };
 static_assert(sizeof(WorldInitializer) == 0x100, "WorldInitializer size");
+static_assert(offsetof(WorldInitializer, m_pUnk00E8) == 0xE8, "WorldInitializer::m_pUnk00E8");
+static_assert(offsetof(WorldInitializer, m_pUnk00F0) == 0xF0, "WorldInitializer::m_pUnk00F0");
+static_assert(offsetof(WorldInitializer, m_Unk00F8) == 0xF8, "WorldInitializer::m_Unk00F8");
 
 }  // namespace sow

@@ -34,11 +34,14 @@ public:
         return reinterpret_cast<void* (*)(AlarmAreaListener*)>(at)(this);
     }
 
-    uint8 _pad_0120[0x10];
-    uint64 m_nAlarmAreaRecord;                   // +0x130  derived
-    //     Lua AlarmAreaListener:GetAlarmAreaRecord: this field is the method's only effect on self.
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a62018, GOG 0x1a839fc
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a62023, GOG 0x1a83a07
+    void* m_pAlarmAreaRecord;                    // +0x130  derived
+    //     Lua AlarmAreaListener:GetAlarmAreaRecord: this field is the method's only effect on self. Its type by its uses: memory is reached through it, Steam 0x11fc11, GOG 0x10d756.
 };
 static_assert(sizeof(AlarmAreaListener) == 0x138, "AlarmAreaListener size");
-static_assert(offsetof(AlarmAreaListener, m_nAlarmAreaRecord) == 0x130, "AlarmAreaListener::m_nAlarmAreaRecord");
+static_assert(offsetof(AlarmAreaListener, m_pUnk0120) == 0x120, "AlarmAreaListener::m_pUnk0120");
+static_assert(offsetof(AlarmAreaListener, m_pUnk0128) == 0x128, "AlarmAreaListener::m_pUnk0128");
+static_assert(offsetof(AlarmAreaListener, m_pAlarmAreaRecord) == 0x130, "AlarmAreaListener::m_pAlarmAreaRecord");
 
 }  // namespace sow

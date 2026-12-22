@@ -41,9 +41,11 @@ public:
         return reinterpret_cast<int32 (*)(AISpawnerAmbientGangSimEvent*)>(at)(this);
     }
 
-    uint64 m_nAIType;                            // +0x1C0  derived
-    //     Property AIType: its class's reader 0x6f013a0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default).
-    uint8 _pad_01C8[0x10];
+    void* m_pAIType;                             // +0x1C0  derived
+    //     Property AIType: its class's reader 0x6f013a0 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AIType"), default). Its type by its uses: memory is reached through it, Steam 0x101317, GOG 0x10d756.
+    uint8 _pad_01C8[0x8];
+    uint32 m_nUnk01D0;                           // +0x1D0  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
+    uint8 _pad_01D4[0x4];
     uint8 m_bCanSpawnWithoutTrait;               // +0x1D8  derived
     //     Property CanSpawnWithoutGangLeaderTrait: its class's reader 0x6f013a0 stores here the bool its object's property record holds for it, Get(record, Hash("CanSpawnWithoutGangLeaderTrait"), default). The game's own name: 0x1ac4808 prints a message quoting `m_bCanSpawnWithoutTrait == false` only where this byte is zero.
     uint8 m_bCanSpawnWithoutGangLeader;          // +0x1D9  derived
@@ -51,7 +53,8 @@ public:
     uint8 _pad_01DA[0x6];
 };
 static_assert(sizeof(AISpawnerAmbientGangSimEvent) == 0x1E0, "AISpawnerAmbientGangSimEvent size");
-static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_nAIType) == 0x1C0, "AISpawnerAmbientGangSimEvent::m_nAIType");
+static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_pAIType) == 0x1C0, "AISpawnerAmbientGangSimEvent::m_pAIType");
+static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_nUnk01D0) == 0x1D0, "AISpawnerAmbientGangSimEvent::m_nUnk01D0");
 static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_bCanSpawnWithoutTrait) == 0x1D8, "AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutTrait");
 static_assert(offsetof(AISpawnerAmbientGangSimEvent, m_bCanSpawnWithoutGangLeader) == 0x1D9, "AISpawnerAmbientGangSimEvent::m_bCanSpawnWithoutGangLeader");
 

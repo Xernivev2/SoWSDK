@@ -24,8 +24,15 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
-    uint8 _pad_0128[0x130];
+    uint8 m_Unk0128;                             // +0x128  kind not proven: compared with zero, Steam 0x1bfaed, GOG 0x170855
+    uint8 _pad_0129[0x107];
+    void* m_pUnk0230;                            // +0x230  memory is reached through it, Steam 0x1bb329, GOG 0x1869fa
+    uint8 m_Unk0238;                             // +0x238  kind not proven: compared with zero, Steam 0x1c81af9, GOG 0x1c9c7d1
+    uint8 _pad_0239[0x1F];
 };
 static_assert(sizeof(HostEffectPreviewer) == 0x258, "HostEffectPreviewer size");
+static_assert(offsetof(HostEffectPreviewer, m_Unk0128) == 0x128, "HostEffectPreviewer::m_Unk0128");
+static_assert(offsetof(HostEffectPreviewer, m_pUnk0230) == 0x230, "HostEffectPreviewer::m_pUnk0230");
+static_assert(offsetof(HostEffectPreviewer, m_Unk0238) == 0x238, "HostEffectPreviewer::m_Unk0238");
 
 }  // namespace sow

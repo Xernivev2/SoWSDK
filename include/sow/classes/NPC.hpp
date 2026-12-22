@@ -1027,12 +1027,29 @@ public:
         return reinterpret_cast<void (*)(NPC*, bool)>(at)(this, bArg1);
     }
 
+    // +0x2C60  8 bytes moved at once, one field or several: read, Steam 0x3ef650, GOG 0x37f520
     uint8 _pad_2C60[0x10];
     void* m_pUnk2C70;                            // +0x2C70  derived
     //     NPC's constructor stores in it a new 0x80-byte object (built by Steam 0x70b478, Gog 0x5053b8); what is stored there after that is not read.
     void* m_pUnk2C78;                            // +0x2C78  derived
     //     NPC's constructor stores in it a new 0x188-byte object (built by Steam 0x455448, Gog 0x2dda54); what is stored there after that is not read. Lua NPC:TeleportToNode reach it (r:i64).
-    uint8 _pad_2C80[0x58];
+    uint32 m_Unk2C80;                            // +0x2C80  kind not proven: compared, Steam 0x11af19, GOG 0x2e443d
+    uint32 m_nUnk2C84;                           // +0x2C84  used as an integer, Steam 0x11afcd, GOG 0x2e44f1
+    void* m_pUnk2C88;                            // +0x2C88  an address is stored in it, Steam 0x191577, GOG 0x1fdbf7
+    void* m_pUnk2C90;                            // +0x2C90  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
+    void* m_pUnk2C98;                            // +0x2C98  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk2CA0;                            // +0x2CA0  an address is stored in it, Steam 0x748753, GOG 0x50535f
+    void* m_pUnk2CA8;                            // +0x2CA8  memory is reached through it, Steam 0x15dff4, GOG 0x10ee40
+    uint32 m_Unk2CB0;                            // +0x2CB0  kind not proven: compared with zero, Steam 0x1ad296b, GOG 0x1af1f2b
+    float m_fUnk2CB4;                            // +0x2CB4  a float instruction uses it, Steam 0x3ae158, GOG 0x3dd108
+    float m_fUnk2CB8;                            // +0x2CB8  a float instruction uses it, Steam 0x3ae163, GOG 0x3dd113
+    float m_fUnk2CBC;                            // +0x2CBC  a float instruction uses it, Steam 0x3ae170, GOG 0x3dd120
+    uint8 m_Unk2CC0;                             // +0x2CC0  kind not proven: compared with zero, Steam 0x11b0e4, GOG 0x2e4608
+    uint8 m_Unk2CC1;                             // +0x2CC1  kind not proven: compared with zero, Steam 0x11b0fe, GOG 0x2e4622
+    uint8 _pad_2CC2[0x6];
+    double m_dUnk2CC8;                           // +0x2CC8  a double instruction uses it, Steam 0x11b164, GOG 0x2e4688
+    uint32 m_Unk2CD0;                            // +0x2CD0  only moved: written, Steam 0x1acb23, GOG 0x166067
+    uint32 m_Unk2CD4;                            // +0x2CD4  only moved: read, Steam 0x33fc9c, GOG 0x65a988
     void* m_pUnk2CD8;                            // +0x2CD8  derived
     //     NPC's constructor stores in it a new 0x530-byte object with a table (built by Steam 0x4e5e50, Gog 0x5051fc); what is stored there after that is not read.
     void* m_pUnk2CE0;                            // +0x2CE0  derived
@@ -1157,52 +1174,158 @@ public:
     //     NPC's constructor stores in it a new 0x100-byte object (built by Steam 0x49c1d8, Gog 0x5049e4); what is stored there after that is not read. Lua NPC:ClearThreat, NPC:SetCombatScriptedTarget reach it (r:i64).
     void* m_pUnk2D30;                            // +0x2D30  derived
     //     NPC's constructor stores in it a new 0xf8-byte object (built by Steam 0x49c0b4, Gog 0x5048c0); what is stored there after that is not read. Lua NPC:LeadPlayer reach it (r:i64).
+    void* m_pUnk2D38;                            // +0x2D38  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
     // +0x2D38 ptr/r:i64: Lua NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities
+    void* m_pUnk2D40;                            // +0x2D40  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk2D48;                            // +0x2D48  kind not proven: compared, Steam 0x7a0bd3, GOG 0x79a3a3
+    uint8 _pad_2D50[0x4];
+    uint8 m_Unk2D54;                             // +0x2D54  kind not proven: compared with zero, Steam 0x6825d0, GOG 0x680bd8
+    uint8 _pad_2D55[0x7];
+    uint8 m_Unk2D5C;                             // +0x2D5C  kind not proven: compared, Steam 0x2f943a, GOG 0x1336a6
     // +0x2D5C w:i8: Lua NPC:TeleportToNode
+    uint8 _pad_2D5D[0xF];
+    uint8 m_Unk2D6C;                             // +0x2D6C  only moved: set to 0, Steam 0x3f5a15, GOG 0x2e3e75
     // +0x2D6C w:i8: Lua NPC:TeleportToNode
+    uint8 _pad_2D6D[0xF];
+    float m_fUnk2D7C;                            // +0x2D7C  a float instruction uses it, Steam 0x2f9452, GOG 0x1336be
+    float m_fUnk2D80;                            // +0x2D80  a float instruction uses it, Steam 0x25c2c6, GOG 0x118206
     // +0x2D80 r:f64: Lua NPC:GetJobBattleNode
+    float m_fUnk2D84;                            // +0x2D84  a float instruction uses it, Steam 0x25c2d0, GOG 0x118210
+    float m_fUnk2D88;                            // +0x2D88  a float instruction uses it, Steam 0x25c2db, GOG 0x11821b
     // +0x2D88 r:i32: Lua NPC:GetJobBattleNode
+    uint8 _pad_2D8C[0xC];
+    float m_fUnk2D98;                            // +0x2D98  a float instruction uses it, Steam 0x2fe290, GOG 0x1ff3c0
+    float m_fUnk2D9C;                            // +0x2D9C  a float instruction uses it, Steam 0x2fe299, GOG 0x1ff3c9
+    float m_fUnk2DA0;                            // +0x2DA0  a float instruction uses it, Steam 0x2fe2a2, GOG 0x1ff3d2
+    float m_fUnk2DA4;                            // +0x2DA4  a float instruction uses it, Steam 0x41b9cb, GOG 0x422227
     // +0x2DA4 w:f32: Lua NPC:TeleportToNode
+    float m_fUnk2DA8;                            // +0x2DA8  a float instruction uses it, Steam 0x2f945a, GOG 0x1336c6
     // +0x2DA8 w:f32: Lua NPC:TeleportToNode
+    float m_fUnk2DAC;                            // +0x2DAC  a float instruction uses it, Steam 0x41b9c3, GOG 0x42221f
     // +0x2DAC w:f32: Lua NPC:TeleportToNode
+    uint32 m_Unk2DB0;                            // +0x2DB0  only moved: written, Steam 0x182112, GOG 0x1ee642
+    uint32 m_Unk2DB4;                            // +0x2DB4  only moved: written, Steam 0x182117, GOG 0x1ee647
+    uint32 m_Unk2DB8;                            // +0x2DB8  only moved: written, Steam 0x182122, GOG 0x1ee652
+    uint8 _pad_2DBC[0x10];
+    float m_fUnk2DCC;                            // +0x2DCC  a float instruction uses it, Steam 0x2fe300, GOG 0x1ff430
+    float m_fUnk2DD0;                            // +0x2DD0  a float instruction uses it, Steam 0xf135a, GOG 0x516ff6
+    uint8 m_Unk2DD4;                             // +0x2DD4  kind not proven: compared, Steam 0x35d714, GOG 0x2d8e3a
     // +0x2DD4 r:i8/w:i8: Lua NPC:SetSenses
-    uint8 _pad_2D38[0x9D];
     uint8 m_nSenses;                             // +0x2DD5  derived
     //     Lua NPC:SetSenses: its method 0x35d6d4 stores its argument in this field.
+    uint8 m_Unk2DD6;                             // +0x2DD6  kind not proven: compared, Steam 0x35d72e, GOG 0x41636a
     // +0x2DD6 r:i8: Lua NPC:SetSenses
+    uint8 m_Unk2DD7;                             // +0x2DD7  kind not proven: compared, Steam 0x35d73a, GOG 0x416376
     // +0x2DD7 r:i8: Lua NPC:SetSenses
+    float m_fUnk2DD8;                            // +0x2DD8  a float instruction uses it, Steam 0x45b0b9, GOG 0x41b8b9
+    uint8 m_Unk2DDC;                             // +0x2DDC  kind not proven: compared with zero, Steam 0x33fc7e, GOG 0x65a96a
+    uint8 m_Unk2DDD;                             // +0x2DDD  kind not proven: compared, Steam 0x499360, GOG 0x2d6c4c
     // +0x2DDD r:i8/w:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
+    uint8 m_Unk2DDE;                             // +0x2DDE  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk2DDF;                             // +0x2DDF  kind not proven: compared with zero, Steam 0x7b3477, GOG 0x6e189f
     // +0x2DDF r:i8: Lua NPC:ActivateBrand, NPC:DeactivateBrand
-    uint8 _pad_2DD6[0xA];
     uint8 m_nMandatoryNodeTags;                  // +0x2DE0  derived
     //     Lua NPC:GetMandatoryNodeTags: this field is the method's only effect on self (through the leaf method 0x114a480). Lua NPC:SetMandatoryNodeTags: its method 0x1a8ddb4 stores its argument in this field.
+    uint8 _pad_2DE1[0x7];
+    uint32 m_nUnk2DE8;                           // +0x2DE8  used as an unsigned number, Steam 0x7bc9c3, GOG 0x7b8a93
     // +0x2DE8 r:i32: Lua NPC:HasAnyNodeTags, NPC:HasNodeTag
+    uint8 _pad_2DEC[0x4];
+    uint64 m_Unk2DF0;                            // +0x2DF0  kind not proven: compared, Steam 0x186f7d, GOG 0x1f3605
+    uint8 _pad_2DF8[0x58];
+    uint64 m_Unk2E50;                            // +0x2E50  kind not proven: compared with zero, Steam 0x4a17c5, GOG 0x4d8191
+    uint8 _pad_2E58[0x10];
+    void* m_pUnk2E68;                            // +0x2E68  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    uint8 m_Unk2E70;                             // +0x2E70  kind not proven: compared with zero, Steam 0x4a1c54, GOG 0x4d85f4
+    uint8 m_Unk2E71;                             // +0x2E71  kind not proven: compared with zero, Steam 0x2f9510, GOG 0x1335b8
+    uint8 m_Unk2E72;                             // +0x2E72  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 _pad_2E73[0x2];
+    uint8 m_bUnk2E75;                            // +0x2E75  set to 1, Steam 0x1a8d994, GOG 0x1aaf12c
     // +0x2E75 r:i8/w:i8: Lua NPC:ClearRoute, NPC:Route, NPC:RouteClear
-    uint8 _pad_2DE1[0x96];
+    uint8 _pad_2E76[0x1];
     uint8 m_bCanFleeAlarmWave;                   // +0x2E77  derived
     //     Lua NPC:SetCanFleeAlarmWave: this field is the method's only effect on self.
+    uint8 m_Unk2E78;                             // +0x2E78  kind not proven: compared, Steam 0x2f5aae, GOG 0x135e3e
+    uint8 m_Unk2E79;                             // +0x2E79  kind not proven: compared, Steam 0x2f5ab7, GOG 0x135e47
+    uint8 _pad_2E7A[0x1];
+    uint8 m_Unk2E7B;                             // +0x2E7B  kind not proven: set to 1, Steam 0x4a5b90, GOG 0x620dcc
     // +0x2E7B w:i8: Lua NPC:CopyAutoNodeRestrictedList
-    uint8 _pad_2E78[0x4];
     uint8 m_nBlockMountedBehavior;               // +0x2E7C  derived
     //     Lua NPC:SetBlockMountedBehavior: its method 0x1a8dba4 writes this field and no other of its object, a value made from its argument.
+    uint8 m_Unk2E7D;                             // +0x2E7D  kind not proven: compared, Steam 0x3ef372, GOG 0x37f242
     // +0x2E7D r:i8: Lua NPC:AnimateClear
-    uint8 _pad_2E7D[0x3];
+    uint8 m_Unk2E7E;                             // +0x2E7E  kind not proven: compared, Steam 0x2fb2a6, GOG 0x13cce6
+    uint8 m_Unk2E7F;                             // +0x2E7F  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
     uint8 m_nNeverSimulate;                      // +0x2E80  derived
     //     Lua NPC:SetNeverSimulate: its method 0x1a8de04 stores its argument in this field.
+    uint8 _pad_2E81[0x1];
+    uint8 m_Unk2E82;                             // +0x2E82  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     // +0x2E82 w:i8: Lua NPC:SetRemovalPolicy
+    uint8 _pad_2E83[0xE];
+    uint8 m_Unk2E91;                             // +0x2E91  kind not proven: compared, Steam 0x2dcaae, GOG 0x2c670a
+    uint8 m_Unk2E92;                             // +0x2E92  kind not proven: compared with zero, Steam 0x441741, GOG 0x18a835
+    uint8 m_Unk2E93;                             // +0x2E93  kind not proven: compared with zero, Steam 0x2fbc13, GOG 0x13cfd7
+    uint8 _pad_2E94[0x4];
+    void* m_pUnk2E98;                            // +0x2E98  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
+    void* m_pUnk2EA0;                            // +0x2EA0  memory is reached through it, Steam 0x1913c1, GOG 0x1fda41
+    void* m_pUnk2EA8;                            // +0x2EA8  memory is reached through it, Steam 0x1913cc, GOG 0x1fda4c
+    void* m_pUnk2EB0;                            // +0x2EB0  an address is stored in it, Steam 0x2e2126, GOG 0x32d0ca
+    uint64 m_Unk2EB8;                            // +0x2EB8  kind not proven: compared, Steam 0x2fb978, GOG 0x13cfe0
     // +0x2EC8 w:i64: Lua NPC:DespawnOffscreen
     // +0x2EE0 w:i64: Lua NPC:DeactivateBrand
     // +0x2EE8 w:i64: Lua NPC:DeactivateBrand
+    // +0x2EC8  8 bytes moved at once, one field or several: written, Steam 0x1a8bbcb, GOG 0x1aad327
+    // +0x2EE8  8 bytes moved at once, one field or several: written, Steam 0x1a8bd4c, GOG 0x1aad4a8
+    // +0x2EF0  8 bytes moved at once, one field or several: written, Steam 0x76d73b, GOG 0x54e57b
+    uint8 _pad_2EC0[0x3C];
+    uint32 m_Unk2EFC;                            // +0x2EFC  only moved: written, Steam 0x1a8bbd9, GOG 0x1aad335
     // +0x2EFC w:i32: Lua NPC:DespawnOffscreen
     // +0x2F08 w:i32: Lua NPC:DeactivateBrand
+    uint8 _pad_2F00[0xC];
+    uint32 m_Unk2F0C;                            // +0x2F0C  only moved: written, Steam 0x1a8bd58, GOG 0x1aad4b4
     // +0x2F0C w:i32: Lua NPC:DeactivateBrand
+    uint32 m_Unk2F10;                            // +0x2F10  only moved: written, Steam 0x76d74c, GOG 0x54e58c
+    uint8 _pad_2F14[0x5];
+    uint8 m_Unk2F19;                             // +0x2F19  kind not proven: compared with zero, Steam 0x440f48, GOG 0x18a03c
+    uint8 m_Unk2F1A;                             // +0x2F1A  only moved: written, Steam 0x3f599a, GOG 0x2e3dfa
+    uint8 m_Unk2F1B;                             // +0x2F1B  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
+    uint16 m_nUnk2F1C;                           // +0x2F1C  masked, Steam 0x12328f, GOG 0x13e55f
+    uint8 m_Unk2F1E;                             // +0x2F1E  only moved: set to 0, Steam 0x49bab3, GOG 0x5042bf
     // +0x2F1F w:f64: Lua NPC:TeleportToNode
     // +0x2F27 w:i32: Lua NPC:TeleportToNode
-    uint8 _pad_2E81[0x2FF];
+    uint8 _pad_2F1F[0x11];
+    void* m_pUnk2F30;                            // +0x2F30  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk2F38;                            // +0x2F38  memory is reached through it, Steam 0x4286c0, GOG 0x4a4e84
+    uint32 m_nUnk2F40;                           // +0x2F40  used as an unsigned number, Steam 0x72dd9a, GOG 0x72cf3a
+    uint8 _pad_2F44[0x4];
+    uint64 m_Unk2F48;                            // +0x2F48  kind not proven: compared with zero, Steam 0x72dd83, GOG 0x72cf23
+    uint8 _pad_2F50[0x210];
+    uint32 m_nUnk3160;                           // +0x3160  used as an integer, Steam 0x1a8b3b2, GOG 0x1aacb0e
+    uint8 _pad_3164[0x4];
+    void* m_pUnk3168;                            // +0x3168  memory is reached through it, Steam 0x2f637b, GOG 0x1359e3
+    void* m_pUnk3170;                            // +0x3170  memory is reached through it, Steam 0x49bc5a, GOG 0x504466
+    uint32 m_nUnk3178;                           // +0x3178  used as an unsigned number, Steam 0x49bc4d, GOG 0x504459
+    uint8 m_bUnk317C;                            // +0x317C  set to 1, Steam 0x49bcd0, GOG 0x5044dc
+    uint8 _pad_317D[0x3];
 };
 static_assert(sizeof(NPC) == 0x3180, "NPC size");
 static_assert(offsetof(NPC, m_pUnk2C70) == 0x2C70, "NPC::m_pUnk2C70");
 static_assert(offsetof(NPC, m_pUnk2C78) == 0x2C78, "NPC::m_pUnk2C78");
+static_assert(offsetof(NPC, m_Unk2C80) == 0x2C80, "NPC::m_Unk2C80");
+static_assert(offsetof(NPC, m_nUnk2C84) == 0x2C84, "NPC::m_nUnk2C84");
+static_assert(offsetof(NPC, m_pUnk2C88) == 0x2C88, "NPC::m_pUnk2C88");
+static_assert(offsetof(NPC, m_pUnk2C90) == 0x2C90, "NPC::m_pUnk2C90");
+static_assert(offsetof(NPC, m_pUnk2C98) == 0x2C98, "NPC::m_pUnk2C98");
+static_assert(offsetof(NPC, m_pUnk2CA0) == 0x2CA0, "NPC::m_pUnk2CA0");
+static_assert(offsetof(NPC, m_pUnk2CA8) == 0x2CA8, "NPC::m_pUnk2CA8");
+static_assert(offsetof(NPC, m_Unk2CB0) == 0x2CB0, "NPC::m_Unk2CB0");
+static_assert(offsetof(NPC, m_fUnk2CB4) == 0x2CB4, "NPC::m_fUnk2CB4");
+static_assert(offsetof(NPC, m_fUnk2CB8) == 0x2CB8, "NPC::m_fUnk2CB8");
+static_assert(offsetof(NPC, m_fUnk2CBC) == 0x2CBC, "NPC::m_fUnk2CBC");
+static_assert(offsetof(NPC, m_Unk2CC0) == 0x2CC0, "NPC::m_Unk2CC0");
+static_assert(offsetof(NPC, m_Unk2CC1) == 0x2CC1, "NPC::m_Unk2CC1");
+static_assert(offsetof(NPC, m_dUnk2CC8) == 0x2CC8, "NPC::m_dUnk2CC8");
+static_assert(offsetof(NPC, m_Unk2CD0) == 0x2CD0, "NPC::m_Unk2CD0");
+static_assert(offsetof(NPC, m_Unk2CD4) == 0x2CD4, "NPC::m_Unk2CD4");
 static_assert(offsetof(NPC, m_pUnk2CD8) == 0x2CD8, "NPC::m_pUnk2CD8");
 static_assert(offsetof(NPC, m_pUnk2CE0) == 0x2CE0, "NPC::m_pUnk2CE0");
 static_assert(offsetof(NPC, m_pUnk2CE8) == 0x2CE8, "NPC::m_pUnk2CE8");
@@ -1215,11 +1338,80 @@ static_assert(offsetof(NPC, m_pUnk2D18) == 0x2D18, "NPC::m_pUnk2D18");
 static_assert(offsetof(NPC, m_pUnk2D20) == 0x2D20, "NPC::m_pUnk2D20");
 static_assert(offsetof(NPC, m_pUnk2D28) == 0x2D28, "NPC::m_pUnk2D28");
 static_assert(offsetof(NPC, m_pUnk2D30) == 0x2D30, "NPC::m_pUnk2D30");
+static_assert(offsetof(NPC, m_pUnk2D38) == 0x2D38, "NPC::m_pUnk2D38");
+static_assert(offsetof(NPC, m_pUnk2D40) == 0x2D40, "NPC::m_pUnk2D40");
+static_assert(offsetof(NPC, m_Unk2D48) == 0x2D48, "NPC::m_Unk2D48");
+static_assert(offsetof(NPC, m_Unk2D54) == 0x2D54, "NPC::m_Unk2D54");
+static_assert(offsetof(NPC, m_Unk2D5C) == 0x2D5C, "NPC::m_Unk2D5C");
+static_assert(offsetof(NPC, m_Unk2D6C) == 0x2D6C, "NPC::m_Unk2D6C");
+static_assert(offsetof(NPC, m_fUnk2D7C) == 0x2D7C, "NPC::m_fUnk2D7C");
+static_assert(offsetof(NPC, m_fUnk2D80) == 0x2D80, "NPC::m_fUnk2D80");
+static_assert(offsetof(NPC, m_fUnk2D84) == 0x2D84, "NPC::m_fUnk2D84");
+static_assert(offsetof(NPC, m_fUnk2D88) == 0x2D88, "NPC::m_fUnk2D88");
+static_assert(offsetof(NPC, m_fUnk2D98) == 0x2D98, "NPC::m_fUnk2D98");
+static_assert(offsetof(NPC, m_fUnk2D9C) == 0x2D9C, "NPC::m_fUnk2D9C");
+static_assert(offsetof(NPC, m_fUnk2DA0) == 0x2DA0, "NPC::m_fUnk2DA0");
+static_assert(offsetof(NPC, m_fUnk2DA4) == 0x2DA4, "NPC::m_fUnk2DA4");
+static_assert(offsetof(NPC, m_fUnk2DA8) == 0x2DA8, "NPC::m_fUnk2DA8");
+static_assert(offsetof(NPC, m_fUnk2DAC) == 0x2DAC, "NPC::m_fUnk2DAC");
+static_assert(offsetof(NPC, m_Unk2DB0) == 0x2DB0, "NPC::m_Unk2DB0");
+static_assert(offsetof(NPC, m_Unk2DB4) == 0x2DB4, "NPC::m_Unk2DB4");
+static_assert(offsetof(NPC, m_Unk2DB8) == 0x2DB8, "NPC::m_Unk2DB8");
+static_assert(offsetof(NPC, m_fUnk2DCC) == 0x2DCC, "NPC::m_fUnk2DCC");
+static_assert(offsetof(NPC, m_fUnk2DD0) == 0x2DD0, "NPC::m_fUnk2DD0");
+static_assert(offsetof(NPC, m_Unk2DD4) == 0x2DD4, "NPC::m_Unk2DD4");
 static_assert(offsetof(NPC, m_nSenses) == 0x2DD5, "NPC::m_nSenses");
+static_assert(offsetof(NPC, m_Unk2DD6) == 0x2DD6, "NPC::m_Unk2DD6");
+static_assert(offsetof(NPC, m_Unk2DD7) == 0x2DD7, "NPC::m_Unk2DD7");
+static_assert(offsetof(NPC, m_fUnk2DD8) == 0x2DD8, "NPC::m_fUnk2DD8");
+static_assert(offsetof(NPC, m_Unk2DDC) == 0x2DDC, "NPC::m_Unk2DDC");
+static_assert(offsetof(NPC, m_Unk2DDD) == 0x2DDD, "NPC::m_Unk2DDD");
+static_assert(offsetof(NPC, m_Unk2DDE) == 0x2DDE, "NPC::m_Unk2DDE");
+static_assert(offsetof(NPC, m_Unk2DDF) == 0x2DDF, "NPC::m_Unk2DDF");
 static_assert(offsetof(NPC, m_nMandatoryNodeTags) == 0x2DE0, "NPC::m_nMandatoryNodeTags");
+static_assert(offsetof(NPC, m_nUnk2DE8) == 0x2DE8, "NPC::m_nUnk2DE8");
+static_assert(offsetof(NPC, m_Unk2DF0) == 0x2DF0, "NPC::m_Unk2DF0");
+static_assert(offsetof(NPC, m_Unk2E50) == 0x2E50, "NPC::m_Unk2E50");
+static_assert(offsetof(NPC, m_pUnk2E68) == 0x2E68, "NPC::m_pUnk2E68");
+static_assert(offsetof(NPC, m_Unk2E70) == 0x2E70, "NPC::m_Unk2E70");
+static_assert(offsetof(NPC, m_Unk2E71) == 0x2E71, "NPC::m_Unk2E71");
+static_assert(offsetof(NPC, m_Unk2E72) == 0x2E72, "NPC::m_Unk2E72");
+static_assert(offsetof(NPC, m_bUnk2E75) == 0x2E75, "NPC::m_bUnk2E75");
 static_assert(offsetof(NPC, m_bCanFleeAlarmWave) == 0x2E77, "NPC::m_bCanFleeAlarmWave");
+static_assert(offsetof(NPC, m_Unk2E78) == 0x2E78, "NPC::m_Unk2E78");
+static_assert(offsetof(NPC, m_Unk2E79) == 0x2E79, "NPC::m_Unk2E79");
+static_assert(offsetof(NPC, m_Unk2E7B) == 0x2E7B, "NPC::m_Unk2E7B");
 static_assert(offsetof(NPC, m_nBlockMountedBehavior) == 0x2E7C, "NPC::m_nBlockMountedBehavior");
+static_assert(offsetof(NPC, m_Unk2E7D) == 0x2E7D, "NPC::m_Unk2E7D");
+static_assert(offsetof(NPC, m_Unk2E7E) == 0x2E7E, "NPC::m_Unk2E7E");
+static_assert(offsetof(NPC, m_Unk2E7F) == 0x2E7F, "NPC::m_Unk2E7F");
 static_assert(offsetof(NPC, m_nNeverSimulate) == 0x2E80, "NPC::m_nNeverSimulate");
+static_assert(offsetof(NPC, m_Unk2E82) == 0x2E82, "NPC::m_Unk2E82");
+static_assert(offsetof(NPC, m_Unk2E91) == 0x2E91, "NPC::m_Unk2E91");
+static_assert(offsetof(NPC, m_Unk2E92) == 0x2E92, "NPC::m_Unk2E92");
+static_assert(offsetof(NPC, m_Unk2E93) == 0x2E93, "NPC::m_Unk2E93");
+static_assert(offsetof(NPC, m_pUnk2E98) == 0x2E98, "NPC::m_pUnk2E98");
+static_assert(offsetof(NPC, m_pUnk2EA0) == 0x2EA0, "NPC::m_pUnk2EA0");
+static_assert(offsetof(NPC, m_pUnk2EA8) == 0x2EA8, "NPC::m_pUnk2EA8");
+static_assert(offsetof(NPC, m_pUnk2EB0) == 0x2EB0, "NPC::m_pUnk2EB0");
+static_assert(offsetof(NPC, m_Unk2EB8) == 0x2EB8, "NPC::m_Unk2EB8");
+static_assert(offsetof(NPC, m_Unk2EFC) == 0x2EFC, "NPC::m_Unk2EFC");
+static_assert(offsetof(NPC, m_Unk2F0C) == 0x2F0C, "NPC::m_Unk2F0C");
+static_assert(offsetof(NPC, m_Unk2F10) == 0x2F10, "NPC::m_Unk2F10");
+static_assert(offsetof(NPC, m_Unk2F19) == 0x2F19, "NPC::m_Unk2F19");
+static_assert(offsetof(NPC, m_Unk2F1A) == 0x2F1A, "NPC::m_Unk2F1A");
+static_assert(offsetof(NPC, m_Unk2F1B) == 0x2F1B, "NPC::m_Unk2F1B");
+static_assert(offsetof(NPC, m_nUnk2F1C) == 0x2F1C, "NPC::m_nUnk2F1C");
+static_assert(offsetof(NPC, m_Unk2F1E) == 0x2F1E, "NPC::m_Unk2F1E");
+static_assert(offsetof(NPC, m_pUnk2F30) == 0x2F30, "NPC::m_pUnk2F30");
+static_assert(offsetof(NPC, m_pUnk2F38) == 0x2F38, "NPC::m_pUnk2F38");
+static_assert(offsetof(NPC, m_nUnk2F40) == 0x2F40, "NPC::m_nUnk2F40");
+static_assert(offsetof(NPC, m_Unk2F48) == 0x2F48, "NPC::m_Unk2F48");
+static_assert(offsetof(NPC, m_nUnk3160) == 0x3160, "NPC::m_nUnk3160");
+static_assert(offsetof(NPC, m_pUnk3168) == 0x3168, "NPC::m_pUnk3168");
+static_assert(offsetof(NPC, m_pUnk3170) == 0x3170, "NPC::m_pUnk3170");
+static_assert(offsetof(NPC, m_nUnk3178) == 0x3178, "NPC::m_nUnk3178");
+static_assert(offsetof(NPC, m_bUnk317C) == 0x317C, "NPC::m_bUnk317C");
 static_assert(offsetof(NPC::Unk2CE8View, m_pFAStage) == 0x110, "NPC::Unk2CE8View::m_pFAStage");
 static_assert(offsetof(NPC::Unk2CE8View, m_pRemovalPolicy) == 0x788, "NPC::Unk2CE8View::m_pRemovalPolicy");
 static_assert(offsetof(NPC::Unk2CE8View, m_pDisptachConfig) == 0x7A8, "NPC::Unk2CE8View::m_pDisptachConfig");

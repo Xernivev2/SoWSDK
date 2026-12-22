@@ -20,9 +20,11 @@ protected:
 public:
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of VegetationPlacementOverridable store 0x1dc8bf8 (second, 1 slot) here.
-    uint8 _pad_0128[0x8];
+    uint8 m_Unk0128;                             // +0x128  kind not proven: compared with zero, Steam 0x747d4a, GOG 0x744b86
+    uint8 _pad_0129[0x7];
 };
 static_assert(sizeof(VegetationPlacementOverridable) == 0x130, "VegetationPlacementOverridable size");
 static_assert(offsetof(VegetationPlacementOverridable, m_pTable0120) == 0x120, "VegetationPlacementOverridable::m_pTable0120");
+static_assert(offsetof(VegetationPlacementOverridable, m_Unk0128) == 0x128, "VegetationPlacementOverridable::m_Unk0128");
 
 }  // namespace sow

@@ -55,29 +55,94 @@ public:
         return reinterpret_cast<void (*)(AINodeFixedArcher*, void*)>(at)(this, pSetupRecord);
     }
 
-    uint8 _pad_02B0[0x10];
+    uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x11f193, GOG 0x137f43
+    uint8 _pad_02B4[0x4];
+    float m_fUnk02B8;                            // +0x2B8  a float instruction uses it, Steam 0x25c400, GOG 0x118340
+    uint8 _pad_02BC[0x4];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_02C8[0x28];
+    void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x6be1fe, GOG 0x4136a6
+    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x25c913, GOG 0x118853
+    float m_fUnk02E8;                            // +0x2E8  a float instruction uses it, Steam 0x25c2b5, GOG 0x1181f5
+    uint8 _pad_02EC[0x4];
     void* m_pTable02F0;                          // +0x2F0  derived  the table of an object built in place here
     //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_02F8[0x20];
+    void* m_pUnk02F8;                            // +0x2F8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk0308;                            // +0x308  an address is stored in it, Steam 0x6be210, GOG 0x4136b8
+    void* m_pUnk0310;                            // +0x310  memory is reached through it, Steam 0x25c913, GOG 0x118853
     float m_fRadius;                             // +0x318  derived
     //     Property Radius: its class's reader 0x48b9ec0 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_031C[0x4];
     void* m_pTable0320;                          // +0x320  derived  the table of an object built in place here
     //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_0328[0x27];
+    void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk0330;                            // +0x330  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk0338;                            // +0x338  an address is stored in it, Steam 0x6be234, GOG 0x4136dc
+    uint64 m_Unk0340;                            // +0x340  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    float m_fUnk0348;                            // +0x348  a float instruction uses it, Steam 0x48b9f8d, GOG 0x413d35
+    uint8 m_Unk034C;                             // +0x34C  kind not proven: compared with zero, Steam 0x1ab825c, GOG 0x1ad9174
+    uint8 m_Unk034D;                             // +0x34D  kind not proven: compared with zero, Steam 0x1ab8265, GOG 0x1ad917d
+    uint8 m_Unk034E;                             // +0x34E  kind not proven: compared with zero, Steam 0x11ab3c, GOG 0x179e04
     uint8 m_bIgnoreBoundaryFov;                  // +0x34F  derived
     //     Property IgnoreBoundaryFov: its class's reader 0x528620 stores here the bool its object's property record holds for it, Get(record, Hash("IgnoreBoundaryFov"), default).
+    float m_fUnk0350;                            // +0x350  a float instruction uses it, Steam 0x25c276, GOG 0x1181b6
+    float m_fUnk0354;                            // +0x354  a float instruction uses it, Steam 0x25c269, GOG 0x1181a9
+    float m_fUnk0358;                            // +0x358  a float instruction uses it, Steam 0x257825, GOG 0x113765
+    float m_fUnk035C;                            // +0x35C  a float instruction uses it, Steam 0x25782a, GOG 0x11376a
+    float m_fUnk0360;                            // +0x360  a float instruction uses it, Steam 0x257830, GOG 0x113770
+    float m_fUnk0364;                            // +0x364  a float instruction uses it, Steam 0x257a4a, GOG 0x11398a
+    float m_fUnk0368;                            // +0x368  a float instruction uses it, Steam 0x257a69, GOG 0x1139a9
+    float m_fUnk036C;                            // +0x36C  a float instruction uses it, Steam 0x257a80, GOG 0x1139c0
+    float m_fUnk0370;                            // +0x370  a float instruction uses it, Steam 0x257a8f, GOG 0x1139cf
+    float m_fUnk0374;                            // +0x374  a float instruction uses it, Steam 0x257bc9, GOG 0x113b09
+    float m_fUnk0378;                            // +0x378  a float instruction uses it, Steam 0x257bc4, GOG 0x113b04
+    float m_fUnk037C;                            // +0x37C  a float instruction uses it, Steam 0x257bcd, GOG 0x113b0d
+    // +0x380  8 bytes moved at once, one field or several: read, Steam 0x4a3f8e, GOG 0x54b7b6
+    uint8 _pad_0380[0x8];
+    void* m_pUnk0388;                            // +0x388  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x388 r:i64/w:i64: Lua AINodeFixedArcher:SetSetupRecord
-    uint8 _pad_0350[0x48];
+    uint8 _pad_0390[0x8];
 };
 static_assert(sizeof(AINodeFixedArcher) == 0x398, "AINodeFixedArcher size");
+static_assert(offsetof(AINodeFixedArcher, m_nUnk02B0) == 0x2B0, "AINodeFixedArcher::m_nUnk02B0");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk02B8) == 0x2B8, "AINodeFixedArcher::m_fUnk02B8");
 static_assert(offsetof(AINodeFixedArcher, m_pTable02C0) == 0x2C0, "AINodeFixedArcher::m_pTable02C0");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk02C8) == 0x2C8, "AINodeFixedArcher::m_pUnk02C8");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk02D0) == 0x2D0, "AINodeFixedArcher::m_pUnk02D0");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk02D8) == 0x2D8, "AINodeFixedArcher::m_pUnk02D8");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk02E0) == 0x2E0, "AINodeFixedArcher::m_pUnk02E0");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk02E8) == 0x2E8, "AINodeFixedArcher::m_fUnk02E8");
 static_assert(offsetof(AINodeFixedArcher, m_pTable02F0) == 0x2F0, "AINodeFixedArcher::m_pTable02F0");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk02F8) == 0x2F8, "AINodeFixedArcher::m_pUnk02F8");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk0300) == 0x300, "AINodeFixedArcher::m_pUnk0300");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk0308) == 0x308, "AINodeFixedArcher::m_pUnk0308");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk0310) == 0x310, "AINodeFixedArcher::m_pUnk0310");
 static_assert(offsetof(AINodeFixedArcher, m_fRadius) == 0x318, "AINodeFixedArcher::m_fRadius");
 static_assert(offsetof(AINodeFixedArcher, m_pTable0320) == 0x320, "AINodeFixedArcher::m_pTable0320");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk0328) == 0x328, "AINodeFixedArcher::m_pUnk0328");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk0330) == 0x330, "AINodeFixedArcher::m_pUnk0330");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk0338) == 0x338, "AINodeFixedArcher::m_pUnk0338");
+static_assert(offsetof(AINodeFixedArcher, m_Unk0340) == 0x340, "AINodeFixedArcher::m_Unk0340");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0348) == 0x348, "AINodeFixedArcher::m_fUnk0348");
+static_assert(offsetof(AINodeFixedArcher, m_Unk034C) == 0x34C, "AINodeFixedArcher::m_Unk034C");
+static_assert(offsetof(AINodeFixedArcher, m_Unk034D) == 0x34D, "AINodeFixedArcher::m_Unk034D");
+static_assert(offsetof(AINodeFixedArcher, m_Unk034E) == 0x34E, "AINodeFixedArcher::m_Unk034E");
 static_assert(offsetof(AINodeFixedArcher, m_bIgnoreBoundaryFov) == 0x34F, "AINodeFixedArcher::m_bIgnoreBoundaryFov");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0350) == 0x350, "AINodeFixedArcher::m_fUnk0350");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0354) == 0x354, "AINodeFixedArcher::m_fUnk0354");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0358) == 0x358, "AINodeFixedArcher::m_fUnk0358");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk035C) == 0x35C, "AINodeFixedArcher::m_fUnk035C");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0360) == 0x360, "AINodeFixedArcher::m_fUnk0360");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0364) == 0x364, "AINodeFixedArcher::m_fUnk0364");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0368) == 0x368, "AINodeFixedArcher::m_fUnk0368");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk036C) == 0x36C, "AINodeFixedArcher::m_fUnk036C");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0370) == 0x370, "AINodeFixedArcher::m_fUnk0370");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0374) == 0x374, "AINodeFixedArcher::m_fUnk0374");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk0378) == 0x378, "AINodeFixedArcher::m_fUnk0378");
+static_assert(offsetof(AINodeFixedArcher, m_fUnk037C) == 0x37C, "AINodeFixedArcher::m_fUnk037C");
+static_assert(offsetof(AINodeFixedArcher, m_pUnk0388) == 0x388, "AINodeFixedArcher::m_pUnk0388");
 
 }  // namespace sow

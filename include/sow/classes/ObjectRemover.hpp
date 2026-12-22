@@ -22,8 +22,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x10];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint8 m_nUnk0128;                            // +0x128  used as an unsigned number, Steam 0x1a58c1e, GOG 0x1a7a602
+    uint8 m_nUnk0129;                            // +0x129  used as an unsigned number, Steam 0x6db54d5, GOG 0x1a7b192
+    uint8 _pad_012A[0x6];
 };
 static_assert(sizeof(ObjectRemover) == 0x130, "ObjectRemover size");
+static_assert(offsetof(ObjectRemover, m_pUnk0120) == 0x120, "ObjectRemover::m_pUnk0120");
+static_assert(offsetof(ObjectRemover, m_nUnk0128) == 0x128, "ObjectRemover::m_nUnk0128");
+static_assert(offsetof(ObjectRemover, m_nUnk0129) == 0x129, "ObjectRemover::m_nUnk0129");
 
 }  // namespace sow

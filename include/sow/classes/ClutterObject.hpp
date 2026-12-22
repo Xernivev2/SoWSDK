@@ -23,8 +23,21 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
-    uint8 _pad_0120[0x30];
+    uint32 m_Unk0120;                            // +0x120  kind not proven: compared, Steam 0x48420e, GOG 0x71e30a
+    // +0x128  8 bytes moved at once, one field or several: written, Steam 0x178e7ef, GOG 0x17b9a3f
+    uint8 _pad_0124[0xC];
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1b2588, GOG 0x16c90c
+    uint32 m_nUnk0138;                           // +0x138  used as an unsigned number, Steam 0x178e340, GOG 0x17b94c0
+    uint8 _pad_013C[0x4];
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint32 m_nUnk0148;                           // +0x148  used as an unsigned number, Steam 0x178e2a4, GOG 0x17b9424
+    uint8 _pad_014C[0x4];
 };
 static_assert(sizeof(ClutterObject) == 0x150, "ClutterObject size");
+static_assert(offsetof(ClutterObject, m_Unk0120) == 0x120, "ClutterObject::m_Unk0120");
+static_assert(offsetof(ClutterObject, m_pUnk0130) == 0x130, "ClutterObject::m_pUnk0130");
+static_assert(offsetof(ClutterObject, m_nUnk0138) == 0x138, "ClutterObject::m_nUnk0138");
+static_assert(offsetof(ClutterObject, m_pUnk0140) == 0x140, "ClutterObject::m_pUnk0140");
+static_assert(offsetof(ClutterObject, m_nUnk0148) == 0x148, "ClutterObject::m_nUnk0148");
 
 }  // namespace sow

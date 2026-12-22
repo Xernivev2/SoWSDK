@@ -35,6 +35,9 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 64  |
 | Unnamed slots of which the code proves something else (parameters, return type, proof) | 0 of 346  |
+| Fields the classes' own functions use, the builds against each other (width, kind, sign: roadmap 3.13) | 0 of 6575  |
+| ... one build showing more of the kind than the other | 1 AINodePatrol+0x2d8 |
+| ... whose width one build alone proves | 0  |
 | Address IDs both builds derive alike (roadmap 2.1) | 2668: ClassDef 443, Ctor 510, Dtor 433, Global 4, VTable 511, methods 744, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |

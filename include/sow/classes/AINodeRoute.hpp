@@ -24,16 +24,51 @@ public:
     // slots 0x42..0x42: first declared on this class
     SOW_UNNAMED_SLOT virtual bool Unk_042();  // slot 0x42, 1 implementation; returns bool: every implementation (1) returns 0 or 1, in al
 
-    uint8 _pad_0178[0x5C];
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0xf40da8, GOG 0xf5cb08
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x1ac9383, GOG 0x1ae90af
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x191683, GOG 0x1fdd03
+    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x44563c, GOG 0x6216c0
+    uint32 m_nUnk0198;                           // +0x198  used as an unsigned number, Steam 0x4a5c15, GOG 0x620e51
+    uint8 m_bUnk019C;                            // +0x19C  set to 1, Steam 0x4a5c91, GOG 0x620ecd
+    uint8 _pad_019D[0x3];
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x1fdd33
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1aa15f1, GOG 0x1ac253d
+    uint32 m_nUnk01B0;                           // +0x1B0  used as an unsigned number, Steam 0x1ac90ad, GOG 0x1ae8dd9
+    uint8 m_bUnk01B4;                            // +0x1B4  set to 1, Steam 0x1ac9129, GOG 0x1ae8e55
+    uint8 _pad_01B5[0x3];
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x4d6af5, GOG 0x1fdd33
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1aa15f1, GOG 0x1ac253d
+    uint32 m_nUnk01C8;                           // +0x1C8  used as an unsigned number, Steam 0x1ac90ad, GOG 0x1ae8dd9
+    uint8 m_bUnk01CC;                            // +0x1CC  set to 1, Steam 0x1ac9129, GOG 0x1ae8e55
+    uint8 _pad_01CD[0x3];
+    uint8 m_Unk01D0;                             // +0x1D0  only moved: set to 0, Steam 0x1ac92f2, GOG 0x1ae901e
+    uint8 _pad_01D1[0x3];
     float m_fReachRadius;                        // +0x1D4  derived
     //     Property ReachRadius: its class's reader 0x1ac9c7c stores here the float its object's property record holds for it, Get(record, Hash("ReachRadius"), default).
     uint8 _pad_01D8[0x4];
     int32 m_nCapacity;                           // +0x1DC  derived
     //     Property Capacity: its class's reader 0x1ac9c7c stores here the int its object's property record holds for it, Get(record, Hash("Capacity"), default).
-    uint8 _pad_01E0[0x8];
+    uint32 m_nUnk01E0;                           // +0x1E0  used as an unsigned number, Steam 0x1ad8856, GOG 0x1af7e0e
+    uint8 _pad_01E4[0x4];
 };
 static_assert(sizeof(AINodeRoute) == 0x1E8, "AINodeRoute size");
+static_assert(offsetof(AINodeRoute, m_pUnk0178) == 0x178, "AINodeRoute::m_pUnk0178");
+static_assert(offsetof(AINodeRoute, m_pUnk0180) == 0x180, "AINodeRoute::m_pUnk0180");
+static_assert(offsetof(AINodeRoute, m_pUnk0188) == 0x188, "AINodeRoute::m_pUnk0188");
+static_assert(offsetof(AINodeRoute, m_pUnk0190) == 0x190, "AINodeRoute::m_pUnk0190");
+static_assert(offsetof(AINodeRoute, m_nUnk0198) == 0x198, "AINodeRoute::m_nUnk0198");
+static_assert(offsetof(AINodeRoute, m_bUnk019C) == 0x19C, "AINodeRoute::m_bUnk019C");
+static_assert(offsetof(AINodeRoute, m_pUnk01A0) == 0x1A0, "AINodeRoute::m_pUnk01A0");
+static_assert(offsetof(AINodeRoute, m_pUnk01A8) == 0x1A8, "AINodeRoute::m_pUnk01A8");
+static_assert(offsetof(AINodeRoute, m_nUnk01B0) == 0x1B0, "AINodeRoute::m_nUnk01B0");
+static_assert(offsetof(AINodeRoute, m_bUnk01B4) == 0x1B4, "AINodeRoute::m_bUnk01B4");
+static_assert(offsetof(AINodeRoute, m_pUnk01B8) == 0x1B8, "AINodeRoute::m_pUnk01B8");
+static_assert(offsetof(AINodeRoute, m_pUnk01C0) == 0x1C0, "AINodeRoute::m_pUnk01C0");
+static_assert(offsetof(AINodeRoute, m_nUnk01C8) == 0x1C8, "AINodeRoute::m_nUnk01C8");
+static_assert(offsetof(AINodeRoute, m_bUnk01CC) == 0x1CC, "AINodeRoute::m_bUnk01CC");
+static_assert(offsetof(AINodeRoute, m_Unk01D0) == 0x1D0, "AINodeRoute::m_Unk01D0");
 static_assert(offsetof(AINodeRoute, m_fReachRadius) == 0x1D4, "AINodeRoute::m_fReachRadius");
 static_assert(offsetof(AINodeRoute, m_nCapacity) == 0x1DC, "AINodeRoute::m_nCapacity");
+static_assert(offsetof(AINodeRoute, m_nUnk01E0) == 0x1E0, "AINodeRoute::m_nUnk01E0");
 
 }  // namespace sow

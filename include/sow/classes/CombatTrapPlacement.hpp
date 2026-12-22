@@ -34,16 +34,24 @@ public:
         return reinterpret_cast<void (*)(CombatTrapPlacement*)>(at)(this);
     }
 
-    uint8 _pad_0120[0x8];
-    uint64 m_nAlignment;                         // +0x128  derived
-    //     Property Alignment: its class's reader 0x1a4e464 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Alignment"), default).
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    void* m_pAlignment;                          // +0x128  derived
+    //     Property Alignment: its class's reader 0x1a4e464 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Alignment"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of CombatTrapPlacement store 0x1daaa20 (unnamed, 1 slot), 0x1dbd688 (unnamed, 2 slots), 0x1dbd698 (unnamed, 2 slots) here.
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x19b7e4b, GOG 0x19dbd9b
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x19b7e56, GOG 0x19dbda6
+    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x1a4e34e, GOG 0x1a6fd32
+    uint64 m_Unk0150;                            // +0x150  kind not proven: compared with zero, Steam 0x1a4e2d6, GOG 0x1a6fcba
     // +0x150 r:i64: Lua CombatTrapPlacement:CreateTrapInstance
-    uint8 _pad_0138[0x20];
 };
 static_assert(sizeof(CombatTrapPlacement) == 0x158, "CombatTrapPlacement size");
-static_assert(offsetof(CombatTrapPlacement, m_nAlignment) == 0x128, "CombatTrapPlacement::m_nAlignment");
+static_assert(offsetof(CombatTrapPlacement, m_pUnk0120) == 0x120, "CombatTrapPlacement::m_pUnk0120");
+static_assert(offsetof(CombatTrapPlacement, m_pAlignment) == 0x128, "CombatTrapPlacement::m_pAlignment");
 static_assert(offsetof(CombatTrapPlacement, m_pTable0130) == 0x130, "CombatTrapPlacement::m_pTable0130");
+static_assert(offsetof(CombatTrapPlacement, m_pUnk0138) == 0x138, "CombatTrapPlacement::m_pUnk0138");
+static_assert(offsetof(CombatTrapPlacement, m_pUnk0140) == 0x140, "CombatTrapPlacement::m_pUnk0140");
+static_assert(offsetof(CombatTrapPlacement, m_pUnk0148) == 0x148, "CombatTrapPlacement::m_pUnk0148");
+static_assert(offsetof(CombatTrapPlacement, m_Unk0150) == 0x150, "CombatTrapPlacement::m_Unk0150");
 
 }  // namespace sow

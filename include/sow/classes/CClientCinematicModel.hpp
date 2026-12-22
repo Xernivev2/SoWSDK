@@ -115,15 +115,67 @@ public:
         return reinterpret_cast<void (*)(CClientCinematicModel*)>(at)(this);
     }
 
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1d62add, GOG 0x1d7c65d
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x1d62aef, GOG 0x1d7c66f
+    uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x300c0e, GOG 0x201d5e
+    uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x300c19, GOG 0x201d69
+    uint32 m_Unk0158;                            // +0x158  only moved: written, Steam 0x300c22, GOG 0x201d72
+    uint32 m_Unk015C;                            // +0x15C  only moved: written, Steam 0x300c29, GOG 0x201d79
+    uint8 _pad_0160[0xC];
+    uint32 m_Unk016C;                            // +0x16C  kind not proven: compared, Steam 0x1d68547, GOG 0x1d820c7
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x18077a8, GOG 0x183009c
+    uint8 _pad_0178[0xB0];
+    void* m_pUnk0228;                            // +0x228  memory is reached through it, Steam 0x1d6851f, GOG 0x1d8209f
+    uint8 _pad_0230[0xB0];
+    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x1025a4, GOG 0x10d5f8
     // +0x2E0 ptr/r:i64: Lua CClientCinematicModel:AttachCinemaArmor, CClientCinematicModel:AttachCinemaWeapon
-    uint8 _pad_0140[0x1B8];
+    void* m_pUnk02E8;                            // +0x2E8  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
+    void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pTable02F8;                          // +0x2F8  derived  the table of an object built in place here
     //     The methods of CClientCinematicModel store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here.
+    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x3f5389, GOG 0x2e0999
+    void* m_pUnk0308;                            // +0x308  memory is reached through it, Steam 0x3f5394, GOG 0x2e09a4
+    void* m_pUnk0310;                            // +0x310  an address is stored in it, Steam 0x1d623b2, GOG 0x1d7bf32
+    void* m_pUnk0318;                            // +0x318  memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    void* m_pUnk0320;                            // +0x320  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x3ff8f1, GOG 0x42be89
     // +0x328 r:i64: Lua CClientCinematicModel:DetachCinemaWeapons
+    uint32 m_nUnk0330;                           // +0x330  used as an unsigned number, Steam 0x19b1d1a, GOG 0x19d621a
+    uint8 m_bUnk0334;                            // +0x334  set to 1, Steam 0x19b1da3, GOG 0x19d62a3
+    // +0x338  8 bytes moved at once, one field or several: read, Steam 0x1a74632, GOG 0x1a9628e
+    // +0x348  8 bytes moved at once, one field or several: read, Steam 0x1a74616, GOG 0x1a96272
+    uint8 _pad_0335[0x1B];
+    void* m_pUnk0350;                            // +0x350  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x350 r:i64: Lua CClientCinematicModel:ApplySeverAction
-    uint8 _pad_0300[0x60];
+    uint8 _pad_0358[0x1];
+    uint8 m_Unk0359;                             // +0x359  kind not proven: compared with zero, Steam 0x72728ce, GOG 0x1d81691
+    uint8 _pad_035A[0x2];
+    uint32 m_nUnk035C;                           // +0x35C  used as an integer, Steam 0x727297c, GOG 0x1d8171a
 };
 static_assert(sizeof(CClientCinematicModel) == 0x360, "CClientCinematicModel size");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0140) == 0x140, "CClientCinematicModel::m_pUnk0140");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0148) == 0x148, "CClientCinematicModel::m_pUnk0148");
+static_assert(offsetof(CClientCinematicModel, m_Unk0150) == 0x150, "CClientCinematicModel::m_Unk0150");
+static_assert(offsetof(CClientCinematicModel, m_Unk0154) == 0x154, "CClientCinematicModel::m_Unk0154");
+static_assert(offsetof(CClientCinematicModel, m_Unk0158) == 0x158, "CClientCinematicModel::m_Unk0158");
+static_assert(offsetof(CClientCinematicModel, m_Unk015C) == 0x15C, "CClientCinematicModel::m_Unk015C");
+static_assert(offsetof(CClientCinematicModel, m_Unk016C) == 0x16C, "CClientCinematicModel::m_Unk016C");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0170) == 0x170, "CClientCinematicModel::m_pUnk0170");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0228) == 0x228, "CClientCinematicModel::m_pUnk0228");
+static_assert(offsetof(CClientCinematicModel, m_pUnk02E0) == 0x2E0, "CClientCinematicModel::m_pUnk02E0");
+static_assert(offsetof(CClientCinematicModel, m_pUnk02E8) == 0x2E8, "CClientCinematicModel::m_pUnk02E8");
+static_assert(offsetof(CClientCinematicModel, m_pUnk02F0) == 0x2F0, "CClientCinematicModel::m_pUnk02F0");
 static_assert(offsetof(CClientCinematicModel, m_pTable02F8) == 0x2F8, "CClientCinematicModel::m_pTable02F8");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0300) == 0x300, "CClientCinematicModel::m_pUnk0300");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0308) == 0x308, "CClientCinematicModel::m_pUnk0308");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0310) == 0x310, "CClientCinematicModel::m_pUnk0310");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0318) == 0x318, "CClientCinematicModel::m_pUnk0318");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0320) == 0x320, "CClientCinematicModel::m_pUnk0320");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0328) == 0x328, "CClientCinematicModel::m_pUnk0328");
+static_assert(offsetof(CClientCinematicModel, m_nUnk0330) == 0x330, "CClientCinematicModel::m_nUnk0330");
+static_assert(offsetof(CClientCinematicModel, m_bUnk0334) == 0x334, "CClientCinematicModel::m_bUnk0334");
+static_assert(offsetof(CClientCinematicModel, m_pUnk0350) == 0x350, "CClientCinematicModel::m_pUnk0350");
+static_assert(offsetof(CClientCinematicModel, m_Unk0359) == 0x359, "CClientCinematicModel::m_Unk0359");
+static_assert(offsetof(CClientCinematicModel, m_nUnk035C) == 0x35C, "CClientCinematicModel::m_nUnk035C");
 
 }  // namespace sow

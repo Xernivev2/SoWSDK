@@ -143,36 +143,167 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of KeyFramer store 0x1faeb58 (second, 3 slots) here.
-    uint8 _pad_0128[0x20];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x116e2fc, GOG 0x11a57bc
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1a5cbf9, GOG 0x1a7e5dd
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1a5cc06, GOG 0x1a7e5ea
+    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1a5cc10, GOG 0x1a7e5f4
     void* m_pTable0148;                          // +0x148  derived  the class's second table (a second base's part)
     //     The methods of KeyFramer store 0x1faeb40 (second, 3 slots) here.
-    uint8 _pad_0150[0x20];
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x116e2fc, GOG 0x11a57bc
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1a5cc3e, GOG 0x1a7e622
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1a5cc4f, GOG 0x1a7e633
+    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x1a5cc5d, GOG 0x1a7e641
     void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
     //     The methods of KeyFramer store 0x1faeca0 (unnamed, 3 slots) here.
-    uint8 _pad_0178[0x20];
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x116ffe4, GOG 0x11a7830
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x1a5cc8b, GOG 0x1a7e66f
+    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x1a5cc9c, GOG 0x1a7e680
+    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x1a5ccaa, GOG 0x1a7e68e
     void* m_pTable0198;                          // +0x198  derived  the table of an object built in place here
     //     The methods of KeyFramer store 0x1faecd0 (unnamed, 3 slots) here.
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x11491e8, GOG 0x1196d04
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1a5ccd8, GOG 0x1a7e6bc
+    void* m_pUnk01B0;                            // +0x1B0  an address is stored in it, Steam 0x1a5cce9, GOG 0x1a7e6cd
+    void* m_pUnk01B8;                            // +0x1B8  an address is stored in it, Steam 0x1a5ccf7, GOG 0x1a7e6db
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x762c86, GOG 0x75ea16
+    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x762c7b, GOG 0x75ea0b
+    void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x1c3ed97, GOG 0x1c59dfb
+    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x762c86, GOG 0x75ea16
+    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x762c7b, GOG 0x75ea0b
+    void* m_pUnk01E8;                            // +0x1E8  an address is stored in it, Steam 0x1c3eda5, GOG 0x1c59e09
+    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x1c3ef1b, GOG 0x1c59f7f
+    void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x1c3eedd, GOG 0x1c59f41
+    void* m_pUnk0200;                            // +0x200  an address is stored in it, Steam 0x1c3edb4, GOG 0x1c59e18
+    void* m_pUnk0208;                            // +0x208  memory is reached through it, Steam 0x79f36e, GOG 0x7990ae
+    void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x79f363, GOG 0x7990a3
+    void* m_pUnk0218;                            // +0x218  an address is stored in it, Steam 0x1c3edc3, GOG 0x1c59e27
+    void* m_pUnk0220;                            // +0x220  memory is reached through it, Steam 0xedd3a, GOG 0x50ce1a
+    void* m_pUnk0228;                            // +0x228  memory is reached through it, Steam 0xedd2f, GOG 0x50ce0f
+    void* m_pUnk0230;                            // +0x230  an address is stored in it, Steam 0x1c3edd2, GOG 0x1c59e36
+    void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0xed7b2, GOG 0x1e19bc
+    uint8 _pad_0240[0x10];
+    uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0xedcb4, GOG 0x237035
+    uint64 m_Unk0258;                            // +0x258  kind not proven: used as an unsigned number, Steam 0x2fe8a9, GOG 0x1ff9d9
+    void* m_pUnk0260;                            // +0x260  memory is reached through it, Steam 0xed95b, GOG 0x1135d3
     // +0x260 r:i64: Lua KeyFramer:SetEnabled
+    void* m_pUnk0268;                            // +0x268  memory is reached through it, Steam 0x18d76c, GOG 0x1f9e00
     // +0x268 r:i64: Lua KeyFramer:SetEnabled
-    uint8 _pad_01A0[0xF4];
+    uint32 m_nUnk0270;                           // +0x270  used as an unsigned number, Steam 0x1a5c9a6, GOG 0x1a7e38a
+    uint8 m_bUnk0274;                            // +0x274  set to 1, Steam 0x1a5ca70, GOG 0x1a7e454
+    uint8 _pad_0275[0x3];
+    float m_fUnk0278;                            // +0x278  a float instruction uses it, Steam 0x2577b2, GOG 0x1136f2
+    float m_fUnk027C;                            // +0x27C  a float instruction uses it, Steam 0x2577b7, GOG 0x1136f7
+    float m_fUnk0280;                            // +0x280  a float instruction uses it, Steam 0x2577bd, GOG 0x1136fd
+    float m_fUnk0284;                            // +0x284  a float instruction uses it, Steam 0x2576bc, GOG 0x1135fc
+    float m_fUnk0288;                            // +0x288  a float instruction uses it, Steam 0x2576b7, GOG 0x1135f7
+    float m_fUnk028C;                            // +0x28C  a float instruction uses it, Steam 0x2576a2, GOG 0x1135e2
+    float m_fUnk0290;                            // +0x290  a float instruction uses it, Steam 0x257699, GOG 0x1135d9
     LTVector m_vTargetOffset;                    // +0x294  derived
     //     Lua KeyFramer:SetTargetOffset: stores its three float arguments here, in order, and does nothing else.
+    void* m_pUnk02A0;                            // +0x2A0  an address is stored in it, Steam 0x1c3ee1f, GOG 0x1c59e83
+    void* m_pUnk02A8;                            // +0x2A8  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
+    void* m_pUnk02B0;                            // +0x2B0  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk02B8;                            // +0x2B8  an address is stored in it, Steam 0x1c3ee17, GOG 0x1c59e7b
+    void* m_pUnk02C0;                            // +0x2C0  memory is reached through it, Steam 0x182110, GOG 0x1ee640
+    void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0xedab8, GOG 0x50cb98
+    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0xedac1, GOG 0x50cba1
+    void* m_pUnk02D8;                            // +0x2D8  memory is reached through it, Steam 0xedc2e, GOG 0x50cd0e
+    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0xedc4e, GOG 0x50cd2e
     // +0x2E0 ptr/r:i64: Lua KeyFramer:SetEnabled
+    uint64 m_Unk02E8;                            // +0x2E8  kind not proven: compared with zero, Steam 0x762b4b, GOG 0x75e8db
+    float m_fUnk02F0;                            // +0x2F0  a float instruction uses it, Steam 0xee934, GOG 0x50da14
+    float m_fUnk02F4;                            // +0x2F4  a float instruction uses it, Steam 0xeeb5f, GOG 0x50dc3f
+    float m_fUnk02F8;                            // +0x2F8  a float instruction uses it, Steam 0xed8d0, GOG 0x50c9b0
+    uint8 m_Unk02FC;                             // +0x2FC  kind not proven: compared with zero, Steam 0xed879, GOG 0x50c959
     // +0x2FC r:i8: Lua KeyFramer:GetForward
-    uint8 _pad_02A0[0x60];
+    uint8 m_Unk02FD;                             // +0x2FD  only moved: read, Steam 0xeeb3c, GOG 0x50dc1c
+    uint8 m_Unk02FE;                             // +0x2FE  kind not proven: compared with zero, Steam 0xeda3a, GOG 0x50cb1a
+    uint8 m_nUnk02FF;                            // +0x2FF  used as an unsigned number, Steam 0xedc61, GOG 0x50cd41
     uint8 m_bEnabled;                            // +0x300  derived
     //     Lua KeyFramer:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1a5d3cc).
     uint8 m_nPause;                              // +0x301  derived
     //     Lua KeyFramer:GetPause: this field is the method's only effect on self (through the leaf method 0x1a5d55c).
-    uint8 _pad_0302[0x16];
+    uint8 m_Unk0302;                             // +0x302  kind not proven: compared with zero, Steam 0xed79c, GOG 0x50c87c
+    uint8 m_bUnk0303;                            // +0x303  set to 1, Steam 0x1c3f8d2, GOG 0x1c5a8e2
+    float m_fUnk0304;                            // +0x304  a float instruction uses it, Steam 0xed7a9, GOG 0x50c889
+    void* m_pUnk0308;                            // +0x308  memory is reached through it, Steam 0xeeb34, GOG 0x4fcbf5
+    uint32 m_nUnk0310;                           // +0x310  used as an unsigned number, Steam 0x1c3fdf5, GOG 0x1c5ae05
+    uint8 _pad_0314[0x4];
 };
 static_assert(sizeof(KeyFramer) == 0x318, "KeyFramer size");
 static_assert(offsetof(KeyFramer, m_pTable0120) == 0x120, "KeyFramer::m_pTable0120");
+static_assert(offsetof(KeyFramer, m_pUnk0128) == 0x128, "KeyFramer::m_pUnk0128");
+static_assert(offsetof(KeyFramer, m_pUnk0130) == 0x130, "KeyFramer::m_pUnk0130");
+static_assert(offsetof(KeyFramer, m_pUnk0138) == 0x138, "KeyFramer::m_pUnk0138");
+static_assert(offsetof(KeyFramer, m_pUnk0140) == 0x140, "KeyFramer::m_pUnk0140");
 static_assert(offsetof(KeyFramer, m_pTable0148) == 0x148, "KeyFramer::m_pTable0148");
+static_assert(offsetof(KeyFramer, m_pUnk0150) == 0x150, "KeyFramer::m_pUnk0150");
+static_assert(offsetof(KeyFramer, m_pUnk0158) == 0x158, "KeyFramer::m_pUnk0158");
+static_assert(offsetof(KeyFramer, m_pUnk0160) == 0x160, "KeyFramer::m_pUnk0160");
+static_assert(offsetof(KeyFramer, m_pUnk0168) == 0x168, "KeyFramer::m_pUnk0168");
 static_assert(offsetof(KeyFramer, m_pTable0170) == 0x170, "KeyFramer::m_pTable0170");
+static_assert(offsetof(KeyFramer, m_pUnk0178) == 0x178, "KeyFramer::m_pUnk0178");
+static_assert(offsetof(KeyFramer, m_pUnk0180) == 0x180, "KeyFramer::m_pUnk0180");
+static_assert(offsetof(KeyFramer, m_pUnk0188) == 0x188, "KeyFramer::m_pUnk0188");
+static_assert(offsetof(KeyFramer, m_pUnk0190) == 0x190, "KeyFramer::m_pUnk0190");
 static_assert(offsetof(KeyFramer, m_pTable0198) == 0x198, "KeyFramer::m_pTable0198");
+static_assert(offsetof(KeyFramer, m_pUnk01A0) == 0x1A0, "KeyFramer::m_pUnk01A0");
+static_assert(offsetof(KeyFramer, m_pUnk01A8) == 0x1A8, "KeyFramer::m_pUnk01A8");
+static_assert(offsetof(KeyFramer, m_pUnk01B0) == 0x1B0, "KeyFramer::m_pUnk01B0");
+static_assert(offsetof(KeyFramer, m_pUnk01B8) == 0x1B8, "KeyFramer::m_pUnk01B8");
+static_assert(offsetof(KeyFramer, m_pUnk01C0) == 0x1C0, "KeyFramer::m_pUnk01C0");
+static_assert(offsetof(KeyFramer, m_pUnk01C8) == 0x1C8, "KeyFramer::m_pUnk01C8");
+static_assert(offsetof(KeyFramer, m_pUnk01D0) == 0x1D0, "KeyFramer::m_pUnk01D0");
+static_assert(offsetof(KeyFramer, m_pUnk01D8) == 0x1D8, "KeyFramer::m_pUnk01D8");
+static_assert(offsetof(KeyFramer, m_pUnk01E0) == 0x1E0, "KeyFramer::m_pUnk01E0");
+static_assert(offsetof(KeyFramer, m_pUnk01E8) == 0x1E8, "KeyFramer::m_pUnk01E8");
+static_assert(offsetof(KeyFramer, m_pUnk01F0) == 0x1F0, "KeyFramer::m_pUnk01F0");
+static_assert(offsetof(KeyFramer, m_pUnk01F8) == 0x1F8, "KeyFramer::m_pUnk01F8");
+static_assert(offsetof(KeyFramer, m_pUnk0200) == 0x200, "KeyFramer::m_pUnk0200");
+static_assert(offsetof(KeyFramer, m_pUnk0208) == 0x208, "KeyFramer::m_pUnk0208");
+static_assert(offsetof(KeyFramer, m_pUnk0210) == 0x210, "KeyFramer::m_pUnk0210");
+static_assert(offsetof(KeyFramer, m_pUnk0218) == 0x218, "KeyFramer::m_pUnk0218");
+static_assert(offsetof(KeyFramer, m_pUnk0220) == 0x220, "KeyFramer::m_pUnk0220");
+static_assert(offsetof(KeyFramer, m_pUnk0228) == 0x228, "KeyFramer::m_pUnk0228");
+static_assert(offsetof(KeyFramer, m_pUnk0230) == 0x230, "KeyFramer::m_pUnk0230");
+static_assert(offsetof(KeyFramer, m_pUnk0238) == 0x238, "KeyFramer::m_pUnk0238");
+static_assert(offsetof(KeyFramer, m_Unk0250) == 0x250, "KeyFramer::m_Unk0250");
+static_assert(offsetof(KeyFramer, m_Unk0258) == 0x258, "KeyFramer::m_Unk0258");
+static_assert(offsetof(KeyFramer, m_pUnk0260) == 0x260, "KeyFramer::m_pUnk0260");
+static_assert(offsetof(KeyFramer, m_pUnk0268) == 0x268, "KeyFramer::m_pUnk0268");
+static_assert(offsetof(KeyFramer, m_nUnk0270) == 0x270, "KeyFramer::m_nUnk0270");
+static_assert(offsetof(KeyFramer, m_bUnk0274) == 0x274, "KeyFramer::m_bUnk0274");
+static_assert(offsetof(KeyFramer, m_fUnk0278) == 0x278, "KeyFramer::m_fUnk0278");
+static_assert(offsetof(KeyFramer, m_fUnk027C) == 0x27C, "KeyFramer::m_fUnk027C");
+static_assert(offsetof(KeyFramer, m_fUnk0280) == 0x280, "KeyFramer::m_fUnk0280");
+static_assert(offsetof(KeyFramer, m_fUnk0284) == 0x284, "KeyFramer::m_fUnk0284");
+static_assert(offsetof(KeyFramer, m_fUnk0288) == 0x288, "KeyFramer::m_fUnk0288");
+static_assert(offsetof(KeyFramer, m_fUnk028C) == 0x28C, "KeyFramer::m_fUnk028C");
+static_assert(offsetof(KeyFramer, m_fUnk0290) == 0x290, "KeyFramer::m_fUnk0290");
 static_assert(offsetof(KeyFramer, m_vTargetOffset) == 0x294, "KeyFramer::m_vTargetOffset");
+static_assert(offsetof(KeyFramer, m_pUnk02A0) == 0x2A0, "KeyFramer::m_pUnk02A0");
+static_assert(offsetof(KeyFramer, m_pUnk02A8) == 0x2A8, "KeyFramer::m_pUnk02A8");
+static_assert(offsetof(KeyFramer, m_pUnk02B0) == 0x2B0, "KeyFramer::m_pUnk02B0");
+static_assert(offsetof(KeyFramer, m_pUnk02B8) == 0x2B8, "KeyFramer::m_pUnk02B8");
+static_assert(offsetof(KeyFramer, m_pUnk02C0) == 0x2C0, "KeyFramer::m_pUnk02C0");
+static_assert(offsetof(KeyFramer, m_pUnk02C8) == 0x2C8, "KeyFramer::m_pUnk02C8");
+static_assert(offsetof(KeyFramer, m_pUnk02D0) == 0x2D0, "KeyFramer::m_pUnk02D0");
+static_assert(offsetof(KeyFramer, m_pUnk02D8) == 0x2D8, "KeyFramer::m_pUnk02D8");
+static_assert(offsetof(KeyFramer, m_pUnk02E0) == 0x2E0, "KeyFramer::m_pUnk02E0");
+static_assert(offsetof(KeyFramer, m_Unk02E8) == 0x2E8, "KeyFramer::m_Unk02E8");
+static_assert(offsetof(KeyFramer, m_fUnk02F0) == 0x2F0, "KeyFramer::m_fUnk02F0");
+static_assert(offsetof(KeyFramer, m_fUnk02F4) == 0x2F4, "KeyFramer::m_fUnk02F4");
+static_assert(offsetof(KeyFramer, m_fUnk02F8) == 0x2F8, "KeyFramer::m_fUnk02F8");
+static_assert(offsetof(KeyFramer, m_Unk02FC) == 0x2FC, "KeyFramer::m_Unk02FC");
+static_assert(offsetof(KeyFramer, m_Unk02FD) == 0x2FD, "KeyFramer::m_Unk02FD");
+static_assert(offsetof(KeyFramer, m_Unk02FE) == 0x2FE, "KeyFramer::m_Unk02FE");
+static_assert(offsetof(KeyFramer, m_nUnk02FF) == 0x2FF, "KeyFramer::m_nUnk02FF");
 static_assert(offsetof(KeyFramer, m_bEnabled) == 0x300, "KeyFramer::m_bEnabled");
 static_assert(offsetof(KeyFramer, m_nPause) == 0x301, "KeyFramer::m_nPause");
+static_assert(offsetof(KeyFramer, m_Unk0302) == 0x302, "KeyFramer::m_Unk0302");
+static_assert(offsetof(KeyFramer, m_bUnk0303) == 0x303, "KeyFramer::m_bUnk0303");
+static_assert(offsetof(KeyFramer, m_fUnk0304) == 0x304, "KeyFramer::m_fUnk0304");
+static_assert(offsetof(KeyFramer, m_pUnk0308) == 0x308, "KeyFramer::m_pUnk0308");
+static_assert(offsetof(KeyFramer, m_nUnk0310) == 0x310, "KeyFramer::m_nUnk0310");
 
 }  // namespace sow

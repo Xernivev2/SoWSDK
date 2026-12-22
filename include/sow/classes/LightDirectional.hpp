@@ -42,10 +42,11 @@ public:
 
     void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)
     //     The methods of LightDirectional store 0x1fe0d08 (second, 7 slots) here.
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x341c41, GOG 0x133e21
     // +0x160 ptr/r:i64: Lua LightDirectional:SetProjectionTexture
-    uint8 _pad_0160[0x8];
 };
 static_assert(sizeof(LightDirectional) == 0x168, "LightDirectional size");
 static_assert(offsetof(LightDirectional, m_pTable0158) == 0x158, "LightDirectional::m_pTable0158");
+static_assert(offsetof(LightDirectional, m_pUnk0160) == 0x160, "LightDirectional::m_pUnk0160");
 
 }  // namespace sow

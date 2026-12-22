@@ -47,20 +47,187 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of WorldPerspectivePuzzle store 0x200d028 (unnamed, 3 slots) here.
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x115f21c, GOG 0x1189e14
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1d6f4e7, GOG 0x1d89067
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1d70d41, GOG 0x1d8a8c1
     // +0x138 w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
+    uint64 m_Unk0140;                            // +0x140  kind not proven: compared with zero, Steam 0x1d70d0d, GOG 0x1d8a88d
     // +0x140 r:i64/w:i64: Lua WorldPerspectivePuzzle:StartPuzzle
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x1d861d4, GOG 0x1d9f578
+    uint8 _pad_0154[0x4];
+    void* m_pUnk0158;                            // +0x158  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1cbf44, GOG 0x2ec70e
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+    void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x4dcb31, GOG 0x2ec719
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x1c7eb3, GOG 0x2ecac7
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x1c7ebe, GOG 0x21eb48
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x111096, GOG 0x10df47
+    uint8 m_Unk0190;                             // +0x190  kind not proven: compared, Steam 0x4c6ef3, GOG 0x2ed45f
+    uint8 m_Unk0191;                             // +0x191  kind not proven: compared with zero, Steam 0x4c8d68, GOG 0x1628b0
+    uint8 m_Unk0192;                             // +0x192  kind not proven: compared with zero, Steam 0x4c8d7c, GOG 0x1628c4
+    uint8 _pad_0193[0x2];
+    uint8 m_Unk0195;                             // +0x195  kind not proven: set to 1, Steam 0x4c8d58, GOG 0x1628a0
+    uint8 _pad_0196[0x2];
+    uint8 m_Unk0198;                             // +0x198  only moved: read, Steam 0x110c21, GOG 0x2f076d
+    uint8 m_Unk0199;                             // +0x199  kind not proven: compared, Steam 0x4c8e6f, GOG 0x1629b7
+    uint8 m_Unk019A;                             // +0x19A  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 m_Unk019B;                             // +0x19B  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 _pad_019C[0x4];
+    uint8 m_Unk01A0;                             // +0x1A0  only moved: set to 0, Steam 0x4dcd45, GOG 0x2ec92d
+    uint8 _pad_01A1[0x17];
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x18d908, GOG 0x10ee40
+    // +0x1C0  8 bytes moved at once, one field or several: written, Steam 0x110b75, GOG 0x2f06c1
+    uint8 _pad_01C0[0xC];
+    uint8 m_Unk01CC;                             // +0x1CC  only moved: read, Steam 0x104588, GOG 0x2f0738
+    uint8 _pad_01CD[0x3];
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x4c708e, GOG 0x170c0e
+    void* m_pUnk01D8;                            // +0x1D8  an address is stored in it, Steam 0x4dd5a0, GOG 0x2eca64
+    uint8 _pad_01E0[0x4];
+    uint8 m_Unk01E4;                             // +0x1E4  kind not proven: compared with zero, Steam 0x4dd688, GOG 0x2ecb4c
+    uint8 _pad_01E5[0x13];
+    void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x4c708e, GOG 0x170c0e
+    void* m_pUnk0200;                            // +0x200  an address is stored in it, Steam 0x4dd5af, GOG 0x2eca73
+    uint8 _pad_0208[0x4];
+    uint8 m_Unk020C;                             // +0x20C  kind not proven: compared with zero, Steam 0x4dd688, GOG 0x2ecb4c
+    uint8 _pad_020D[0x13];
+    void* m_pUnk0220;                            // +0x220  memory is reached through it, Steam 0x11069b, GOG 0x10d606
+    void* m_pUnk0228;                            // +0x228  memory is reached through it, Steam 0x317ebd, GOG 0x2baf59
+    void* m_pUnk0230;                            // +0x230  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x1bf53a, GOG 0x207f82
+    void* m_pUnk0240;                            // +0x240  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0248;                            // +0x248  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0258;                            // +0x258  memory is reached through it, Steam 0x110c4f, GOG 0x170208
+    void* m_pUnk0260;                            // +0x260  memory is reached through it, Steam 0x1bd63d, GOG 0x170253
+    uint8 _pad_0268[0xB0];
+    void* m_pUnk0318;                            // +0x318  memory is reached through it, Steam 0x110b31, GOG 0x2ed89b
+    void* m_pUnk0320;                            // +0x320  memory is reached through it, Steam 0x1a9f14, GOG 0x10ea7f
+    void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0330;                            // +0x330  kind not proven: used as an integer, Steam 0x115ee05, GOG 0x118ada9
+    uint8 _pad_0338[0x4];
+    uint8 m_Unk033C;                             // +0x33C  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
+    uint8 _pad_033D[0x3];
+    void* m_pUnk0340;                            // +0x340  an address is stored in it, Steam 0x4dce63, GOG 0x21318b
+    void* m_pUnk0348;                            // +0x348  memory is reached through it, Steam 0x4dd2a9, GOG 0x213195
+    void* m_pUnk0350;                            // +0x350  memory is reached through it, Steam 0x4dd2b4, GOG 0x2131a0
+    void* m_pUnk0358;                            // +0x358  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
+    uint8 _pad_0360[0x8];
+    void* m_pUnk0368;                            // +0x368  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
+    uint64 m_Unk0370;                            // +0x370  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
+    uint8 _pad_0378[0x4];
+    uint8 m_Unk037C;                             // +0x37C  kind not proven: compared with zero, Steam 0x115edd3, GOG 0x118ae0f
+    uint8 _pad_037D[0x13];
+    void* m_pUnk0390;                            // +0x390  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+    void* m_pUnk0398;                            // +0x398  memory is reached through it, Steam 0x1ac80e, GOG 0x10ce64
+    void* m_pUnk03A0;                            // +0x3A0  memory is reached through it, Steam 0x1b1f5a, GOG 0x10df9c
+    uint8 _pad_03A8[0x8];
+    float m_fUnk03B0;                            // +0x3B0  a float instruction uses it, Steam 0x1d6f722, GOG 0x1d892a2
+    float m_fUnk03B4;                            // +0x3B4  a float instruction uses it, Steam 0x1d6f72a, GOG 0x1d892aa
+    float m_fUnk03B8;                            // +0x3B8  a float instruction uses it, Steam 0x1d6f72f, GOG 0x1d892af
+    float m_fUnk03BC;                            // +0x3BC  a float instruction uses it, Steam 0x3703e8, GOG 0x12e9b8
+    float m_fUnk03C0;                            // +0x3C0  a float instruction uses it, Steam 0x3703e0, GOG 0x12e9b0
+    float m_fUnk03C4;                            // +0x3C4  a float instruction uses it, Steam 0x3703f7, GOG 0x12e9c7
+    float m_fUnk03C8;                            // +0x3C8  a float instruction uses it, Steam 0x3703ef, GOG 0x12e9bf
+    uint8 _pad_03CC[0x4];
+    void* m_pUnk03D0;                            // +0x3D0  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x3D0 r:i64: Lua WorldPerspectivePuzzle:StartPuzzle
+    uint32 m_nUnk03D8;                           // +0x3D8  used as an integer, Steam 0x1d6f8ca, GOG 0x1d8944a
     // +0x3D8 r:i32: Lua WorldPerspectivePuzzle:StartPuzzle
+    uint32 m_Unk03DC;                            // +0x3DC  only moved: written, Steam 0x1d70e73, GOG 0x1d8a9f3
+    uint32 m_Unk03E0;                            // +0x3E0  only moved: written, Steam 0x1d70e7c, GOG 0x1d8a9fc
+    uint32 m_Unk03E4;                            // +0x3E4  only moved: written, Steam 0x1d70e85, GOG 0x1d8aa05
+    float m_fUnk03E8;                            // +0x3E8  a float instruction uses it, Steam 0x1d6fa20, GOG 0x1d895a0
+    float m_fUnk03EC;                            // +0x3EC  a float instruction uses it, Steam 0x1d6f982, GOG 0x1d89502
+    float m_fUnk03F0;                            // +0x3F0  a float instruction uses it, Steam 0x1d6f9d4, GOG 0x1d89554
+    float m_fUnk03F4;                            // +0x3F4  a float instruction uses it, Steam 0x1d6f93e, GOG 0x1d894be
+    float m_fUnk03F8;                            // +0x3F8  a float instruction uses it, Steam 0x1d6fb03, GOG 0x1d89683
     // +0x3F8 w:f32: Lua WorldPerspectivePuzzle:StartPuzzle
+    float m_fUnk03FC;                            // +0x3FC  a float instruction uses it, Steam 0x1d6fa81, GOG 0x1d89601
+    float m_fUnk0400;                            // +0x400  a float instruction uses it, Steam 0x1d6fab8, GOG 0x1d89638
     // +0x400 w:f32: Lua WorldPerspectivePuzzle:StartPuzzle
+    uint8 m_bUnk0404;                            // +0x404  set to 1, Steam 0x1d70cfa, GOG 0x1d8a87a
     // +0x404 r:i8/w:i8: Lua WorldPerspectivePuzzle:StartPuzzle
-    uint8 _pad_0128[0x2DD];
     uint8 m_bIsSolved;                           // +0x405  derived
     //     Lua WorldPerspectivePuzzle:IsSolved: this field is the method's only effect on self (through the leaf method 0x1d7060c).
     uint8 _pad_0406[0x2];
 };
 static_assert(sizeof(WorldPerspectivePuzzle) == 0x408, "WorldPerspectivePuzzle size");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pTable0120) == 0x120, "WorldPerspectivePuzzle::m_pTable0120");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0128) == 0x128, "WorldPerspectivePuzzle::m_pUnk0128");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0130) == 0x130, "WorldPerspectivePuzzle::m_pUnk0130");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0138) == 0x138, "WorldPerspectivePuzzle::m_pUnk0138");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0140) == 0x140, "WorldPerspectivePuzzle::m_Unk0140");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0148) == 0x148, "WorldPerspectivePuzzle::m_pUnk0148");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk0150) == 0x150, "WorldPerspectivePuzzle::m_fUnk0150");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0158) == 0x158, "WorldPerspectivePuzzle::m_pUnk0158");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0160) == 0x160, "WorldPerspectivePuzzle::m_pUnk0160");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0168) == 0x168, "WorldPerspectivePuzzle::m_pUnk0168");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0170) == 0x170, "WorldPerspectivePuzzle::m_pUnk0170");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0178) == 0x178, "WorldPerspectivePuzzle::m_pUnk0178");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0180) == 0x180, "WorldPerspectivePuzzle::m_pUnk0180");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0188) == 0x188, "WorldPerspectivePuzzle::m_pUnk0188");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0190) == 0x190, "WorldPerspectivePuzzle::m_Unk0190");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0191) == 0x191, "WorldPerspectivePuzzle::m_Unk0191");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0192) == 0x192, "WorldPerspectivePuzzle::m_Unk0192");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0195) == 0x195, "WorldPerspectivePuzzle::m_Unk0195");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0198) == 0x198, "WorldPerspectivePuzzle::m_Unk0198");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0199) == 0x199, "WorldPerspectivePuzzle::m_Unk0199");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk019A) == 0x19A, "WorldPerspectivePuzzle::m_Unk019A");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk019B) == 0x19B, "WorldPerspectivePuzzle::m_Unk019B");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk01A0) == 0x1A0, "WorldPerspectivePuzzle::m_Unk01A0");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk01B8) == 0x1B8, "WorldPerspectivePuzzle::m_pUnk01B8");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk01CC) == 0x1CC, "WorldPerspectivePuzzle::m_Unk01CC");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk01D0) == 0x1D0, "WorldPerspectivePuzzle::m_pUnk01D0");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk01D8) == 0x1D8, "WorldPerspectivePuzzle::m_pUnk01D8");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk01E4) == 0x1E4, "WorldPerspectivePuzzle::m_Unk01E4");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk01F8) == 0x1F8, "WorldPerspectivePuzzle::m_pUnk01F8");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0200) == 0x200, "WorldPerspectivePuzzle::m_pUnk0200");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk020C) == 0x20C, "WorldPerspectivePuzzle::m_Unk020C");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0220) == 0x220, "WorldPerspectivePuzzle::m_pUnk0220");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0228) == 0x228, "WorldPerspectivePuzzle::m_pUnk0228");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0230) == 0x230, "WorldPerspectivePuzzle::m_pUnk0230");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0238) == 0x238, "WorldPerspectivePuzzle::m_pUnk0238");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0240) == 0x240, "WorldPerspectivePuzzle::m_pUnk0240");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0248) == 0x248, "WorldPerspectivePuzzle::m_pUnk0248");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0250) == 0x250, "WorldPerspectivePuzzle::m_pUnk0250");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0258) == 0x258, "WorldPerspectivePuzzle::m_pUnk0258");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0260) == 0x260, "WorldPerspectivePuzzle::m_pUnk0260");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0318) == 0x318, "WorldPerspectivePuzzle::m_pUnk0318");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0320) == 0x320, "WorldPerspectivePuzzle::m_pUnk0320");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0328) == 0x328, "WorldPerspectivePuzzle::m_pUnk0328");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0330) == 0x330, "WorldPerspectivePuzzle::m_Unk0330");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk033C) == 0x33C, "WorldPerspectivePuzzle::m_Unk033C");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0340) == 0x340, "WorldPerspectivePuzzle::m_pUnk0340");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0348) == 0x348, "WorldPerspectivePuzzle::m_pUnk0348");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0350) == 0x350, "WorldPerspectivePuzzle::m_pUnk0350");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0358) == 0x358, "WorldPerspectivePuzzle::m_pUnk0358");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0368) == 0x368, "WorldPerspectivePuzzle::m_pUnk0368");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0370) == 0x370, "WorldPerspectivePuzzle::m_Unk0370");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk037C) == 0x37C, "WorldPerspectivePuzzle::m_Unk037C");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0390) == 0x390, "WorldPerspectivePuzzle::m_pUnk0390");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0398) == 0x398, "WorldPerspectivePuzzle::m_pUnk0398");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk03A0) == 0x3A0, "WorldPerspectivePuzzle::m_pUnk03A0");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03B0) == 0x3B0, "WorldPerspectivePuzzle::m_fUnk03B0");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03B4) == 0x3B4, "WorldPerspectivePuzzle::m_fUnk03B4");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03B8) == 0x3B8, "WorldPerspectivePuzzle::m_fUnk03B8");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03BC) == 0x3BC, "WorldPerspectivePuzzle::m_fUnk03BC");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03C0) == 0x3C0, "WorldPerspectivePuzzle::m_fUnk03C0");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03C4) == 0x3C4, "WorldPerspectivePuzzle::m_fUnk03C4");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03C8) == 0x3C8, "WorldPerspectivePuzzle::m_fUnk03C8");
+static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk03D0) == 0x3D0, "WorldPerspectivePuzzle::m_pUnk03D0");
+static_assert(offsetof(WorldPerspectivePuzzle, m_nUnk03D8) == 0x3D8, "WorldPerspectivePuzzle::m_nUnk03D8");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk03DC) == 0x3DC, "WorldPerspectivePuzzle::m_Unk03DC");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk03E0) == 0x3E0, "WorldPerspectivePuzzle::m_Unk03E0");
+static_assert(offsetof(WorldPerspectivePuzzle, m_Unk03E4) == 0x3E4, "WorldPerspectivePuzzle::m_Unk03E4");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03E8) == 0x3E8, "WorldPerspectivePuzzle::m_fUnk03E8");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03EC) == 0x3EC, "WorldPerspectivePuzzle::m_fUnk03EC");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03F0) == 0x3F0, "WorldPerspectivePuzzle::m_fUnk03F0");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03F4) == 0x3F4, "WorldPerspectivePuzzle::m_fUnk03F4");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03F8) == 0x3F8, "WorldPerspectivePuzzle::m_fUnk03F8");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk03FC) == 0x3FC, "WorldPerspectivePuzzle::m_fUnk03FC");
+static_assert(offsetof(WorldPerspectivePuzzle, m_fUnk0400) == 0x400, "WorldPerspectivePuzzle::m_fUnk0400");
+static_assert(offsetof(WorldPerspectivePuzzle, m_bUnk0404) == 0x404, "WorldPerspectivePuzzle::m_bUnk0404");
 static_assert(offsetof(WorldPerspectivePuzzle, m_bIsSolved) == 0x405, "WorldPerspectivePuzzle::m_bIsSolved");
 
 }  // namespace sow

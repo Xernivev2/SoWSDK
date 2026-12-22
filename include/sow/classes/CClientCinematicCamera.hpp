@@ -24,12 +24,74 @@ public:
     SOW_UNNAMED_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    uint8 _pad_0140[0x8];
+    float m_fUnk0140;                            // +0x140  a float instruction uses it, Steam 0x1824ffa, GOG 0x184d6e2
+    float m_fUnk0144;                            // +0x144  a float instruction uses it, Steam 0x1824fc0, GOG 0x184d6a8
     uint8 m_bDepthOfFieldEnabled;                // +0x148  derived
     //     Property DepthOfFieldEnabled: its class's reader 0x6ab7cb0 stores here the bool its object's property record holds for it, Get(record, Hash("DepthOfFieldEnabled"), default).
-    uint8 _pad_0149[0xAF];
+    uint8 _pad_0149[0x1B];
+    uint32 m_Unk0164;                            // +0x164  only moved: written, Steam 0x300c0e, GOG 0x201d5e
+    uint32 m_Unk0168;                            // +0x168  only moved: written, Steam 0x300c19, GOG 0x201d69
+    uint32 m_Unk016C;                            // +0x16C  only moved: written, Steam 0x300c22, GOG 0x201d72
+    uint32 m_Unk0170;                            // +0x170  only moved: written, Steam 0x300c29, GOG 0x201d79
+    uint8 _pad_0174[0xC];
+    float m_fUnk0180;                            // +0x180  a float instruction uses it, Steam 0x1baff1, GOG 0x2850d1
+    float m_fUnk0184;                            // +0x184  a float instruction uses it, Steam 0x1baffe, GOG 0x2850de
+    uint8 _pad_0188[0xC];
+    float m_fUnk0194;                            // +0x194  a float instruction uses it, Steam 0x1825057, GOG 0x184d73f
+    float m_fUnk0198;                            // +0x198  a float instruction uses it, Steam 0x1825061, GOG 0x184d749
+    uint8 m_Unk019C;                             // +0x19C  only moved: written, Steam 0x6ab7d61, GOG 0x184df09
+    uint8 m_Unk019D;                             // +0x19D  kind not proven: compared with zero, Steam 0x18259a3, GOG 0x184e08b
+    uint8 _pad_019E[0x2];
+    uint8 m_bUnk01A0;                            // +0x1A0  set to 1, Steam 0x114c548, GOG 0x119c65c
+    uint8 _pad_01A1[0x3];
+    uint32 m_Unk01A4;                            // +0x1A4  only moved: written, Steam 0x2b12b1, GOG 0x491e71
+    uint32 m_Unk01A8;                            // +0x1A8  only moved: written, Steam 0x2b12ba, GOG 0x491e7a
+    uint32 m_Unk01AC;                            // +0x1AC  only moved: written, Steam 0x2b12c0, GOG 0x491e80
+    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x2b1404, GOG 0x491fc4
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x17778ea, GOG 0x17a2b1a
+    uint32 m_nUnk01C0;                           // +0x1C0  used as an unsigned number, Steam 0x17778dd, GOG 0x17a2b0d
+    uint8 m_bUnk01C4;                            // +0x1C4  set to 1, Steam 0x177795d, GOG 0x17a2b8d
+    uint8 _pad_01C5[0x3];
+    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x2b16a7, GOG 0x492267
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x180358e, GOG 0x182be9a
+    uint32 m_nUnk01D8;                           // +0x1D8  used as an unsigned number, Steam 0x1803581, GOG 0x182be8d
+    uint8 m_bUnk01DC;                            // +0x1DC  set to 1, Steam 0x1803601, GOG 0x182bf0d
+    uint8 _pad_01DD[0x3];
+    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x2b14bd, GOG 0x49207d
+    uint64 m_Unk01E8;                            // +0x1E8  kind not proven: used as an integer, Steam 0x320f15, GOG 0x443a8d
+    uint32 m_Unk01F0;                            // +0x1F0  only moved: read, Steam 0x6e358f, GOG 0x6e2b0b
+    uint8 m_Unk01F4;                             // +0x1F4  kind not proven: compared with zero, Steam 0x320f1c, GOG 0x443a94
+    uint8 _pad_01F5[0x3];
 };
 static_assert(sizeof(CClientCinematicCamera) == 0x1F8, "CClientCinematicCamera size");
+static_assert(offsetof(CClientCinematicCamera, m_fUnk0140) == 0x140, "CClientCinematicCamera::m_fUnk0140");
+static_assert(offsetof(CClientCinematicCamera, m_fUnk0144) == 0x144, "CClientCinematicCamera::m_fUnk0144");
 static_assert(offsetof(CClientCinematicCamera, m_bDepthOfFieldEnabled) == 0x148, "CClientCinematicCamera::m_bDepthOfFieldEnabled");
+static_assert(offsetof(CClientCinematicCamera, m_Unk0164) == 0x164, "CClientCinematicCamera::m_Unk0164");
+static_assert(offsetof(CClientCinematicCamera, m_Unk0168) == 0x168, "CClientCinematicCamera::m_Unk0168");
+static_assert(offsetof(CClientCinematicCamera, m_Unk016C) == 0x16C, "CClientCinematicCamera::m_Unk016C");
+static_assert(offsetof(CClientCinematicCamera, m_Unk0170) == 0x170, "CClientCinematicCamera::m_Unk0170");
+static_assert(offsetof(CClientCinematicCamera, m_fUnk0180) == 0x180, "CClientCinematicCamera::m_fUnk0180");
+static_assert(offsetof(CClientCinematicCamera, m_fUnk0184) == 0x184, "CClientCinematicCamera::m_fUnk0184");
+static_assert(offsetof(CClientCinematicCamera, m_fUnk0194) == 0x194, "CClientCinematicCamera::m_fUnk0194");
+static_assert(offsetof(CClientCinematicCamera, m_fUnk0198) == 0x198, "CClientCinematicCamera::m_fUnk0198");
+static_assert(offsetof(CClientCinematicCamera, m_Unk019C) == 0x19C, "CClientCinematicCamera::m_Unk019C");
+static_assert(offsetof(CClientCinematicCamera, m_Unk019D) == 0x19D, "CClientCinematicCamera::m_Unk019D");
+static_assert(offsetof(CClientCinematicCamera, m_bUnk01A0) == 0x1A0, "CClientCinematicCamera::m_bUnk01A0");
+static_assert(offsetof(CClientCinematicCamera, m_Unk01A4) == 0x1A4, "CClientCinematicCamera::m_Unk01A4");
+static_assert(offsetof(CClientCinematicCamera, m_Unk01A8) == 0x1A8, "CClientCinematicCamera::m_Unk01A8");
+static_assert(offsetof(CClientCinematicCamera, m_Unk01AC) == 0x1AC, "CClientCinematicCamera::m_Unk01AC");
+static_assert(offsetof(CClientCinematicCamera, m_pUnk01B0) == 0x1B0, "CClientCinematicCamera::m_pUnk01B0");
+static_assert(offsetof(CClientCinematicCamera, m_pUnk01B8) == 0x1B8, "CClientCinematicCamera::m_pUnk01B8");
+static_assert(offsetof(CClientCinematicCamera, m_nUnk01C0) == 0x1C0, "CClientCinematicCamera::m_nUnk01C0");
+static_assert(offsetof(CClientCinematicCamera, m_bUnk01C4) == 0x1C4, "CClientCinematicCamera::m_bUnk01C4");
+static_assert(offsetof(CClientCinematicCamera, m_pUnk01C8) == 0x1C8, "CClientCinematicCamera::m_pUnk01C8");
+static_assert(offsetof(CClientCinematicCamera, m_pUnk01D0) == 0x1D0, "CClientCinematicCamera::m_pUnk01D0");
+static_assert(offsetof(CClientCinematicCamera, m_nUnk01D8) == 0x1D8, "CClientCinematicCamera::m_nUnk01D8");
+static_assert(offsetof(CClientCinematicCamera, m_bUnk01DC) == 0x1DC, "CClientCinematicCamera::m_bUnk01DC");
+static_assert(offsetof(CClientCinematicCamera, m_pUnk01E0) == 0x1E0, "CClientCinematicCamera::m_pUnk01E0");
+static_assert(offsetof(CClientCinematicCamera, m_Unk01E8) == 0x1E8, "CClientCinematicCamera::m_Unk01E8");
+static_assert(offsetof(CClientCinematicCamera, m_Unk01F0) == 0x1F0, "CClientCinematicCamera::m_Unk01F0");
+static_assert(offsetof(CClientCinematicCamera, m_Unk01F4) == 0x1F4, "CClientCinematicCamera::m_Unk01F4");
 
 }  // namespace sow

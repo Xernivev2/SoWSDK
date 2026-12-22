@@ -56,8 +56,66 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_01E();  // slot 0x1E, 3 implementations; one function with BaseClass's, BrushBase's; takes at least rdx (type not proven), r8 (void*)
     SOW_UNKNOWN_SLOT virtual void Unk_01F();  // slot 0x1F, 3 implementations; one function with BaseClass's, BrushBase's; takes at least rdx (type not proven)
 
-    uint8 _pad_0008[0xE0];
+    void* m_pUnk0008;                            // +0x8  memory is reached through it, Steam 0x1c7eb3, GOG 0x18fbf5
+    void* m_pUnk0010;                            // +0x10  memory is reached through it, Steam 0x1c7ebe, GOG 0x18fbc1
+    void* m_pUnk0018;                            // +0x18  memory is reached through it, Steam 0x4dd028, GOG 0x18fa34
+    void* m_pUnk0020;                            // +0x20  memory is reached through it, Steam 0x4dd033, GOG 0x18fa3f
+    void* m_pUnk0028;                            // +0x28  memory is reached through it, Steam 0x4dd044, GOG 0x18fa50
+    void* m_pUnk0030;                            // +0x30  memory is reached through it, Steam 0x4dd04f, GOG 0x18fa5b
+    uint32 m_Unk0038;                            // +0x38  only moved: written, Steam 0x4dd161, GOG 0x18fb6d
+    uint8 _pad_003C[0x4];
+    void* m_pUnk0040;                            // +0x40  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0048;                            // +0x48  memory is reached through it, Steam 0x10ef899, GOG 0x10d5a5f
+    uint8 _pad_0050[0x10];
+    void* m_pUnk0060;                            // +0x60  memory is reached through it, Steam 0x4dd00c, GOG 0x18fa18
+    void* m_pUnk0068;                            // +0x68  memory is reached through it, Steam 0x4dd017, GOG 0x18fa23
+    void* m_pUnk0070;                            // +0x70  an address is stored in it, Steam 0x4dd39d, GOG 0x213289
+    uint8 _pad_0078[0x8];
+    void* m_pUnk0080;                            // +0x80  memory is reached through it, Steam 0x4dd16e, GOG 0x18fb7a
+    void* m_pUnk0088;                            // +0x88  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+    void* m_pUnk0090;                            // +0x90  memory is reached through it, Steam 0x1c8554, GOG 0x320564
+    void* m_pUnk0098;                            // +0x98  memory is reached through it, Steam 0x34163c, GOG 0x133820
+    void* m_pUnk00A0;                            // +0xA0  memory is reached through it, Steam 0x254305, GOG 0x110245
+    uint8 _pad_00A8[0x4];
+    uint32 m_Unk00AC;                            // +0xAC  only moved: written, Steam 0x3418dd, GOG 0x133abd
+    uint32 m_Unk00B0;                            // +0xB0  only moved: written, Steam 0x3418ed, GOG 0x133acd
+    uint32 m_Unk00B4;                            // +0xB4  only moved: written, Steam 0x3418fb, GOG 0x133adb
+    uint32 m_Unk00B8;                            // +0xB8  only moved: written, Steam 0x34190a, GOG 0x133aea
+    uint8 _pad_00BC[0x18];
+    uint32 m_Unk00D4;                            // +0xD4  only moved: written, Steam 0x71bae3, GOG 0x71f4e3
+    uint8 _pad_00D8[0x2];
+    uint16 m_Unk00DA;                            // +0xDA  kind not proven: compared, Steam 0x4dd05e, GOG 0x18fa6a
+    uint8 _pad_00DC[0x2];
+    uint8 m_Unk00DE;                             // +0xDE  kind not proven: compared with zero, Steam 0x4dd06b, GOG 0x18fa77
+    uint8 _pad_00DF[0x2];
+    uint8 m_Unk00E1;                             // +0xE1  only moved: set to 0, Steam 0x4dd09a, GOG 0x18faa6
+    uint8 _pad_00E2[0x6];
 };
 static_assert(sizeof(BaseLayerClass) == 0xE8, "BaseLayerClass size");
+static_assert(offsetof(BaseLayerClass, m_pUnk0008) == 0x8, "BaseLayerClass::m_pUnk0008");
+static_assert(offsetof(BaseLayerClass, m_pUnk0010) == 0x10, "BaseLayerClass::m_pUnk0010");
+static_assert(offsetof(BaseLayerClass, m_pUnk0018) == 0x18, "BaseLayerClass::m_pUnk0018");
+static_assert(offsetof(BaseLayerClass, m_pUnk0020) == 0x20, "BaseLayerClass::m_pUnk0020");
+static_assert(offsetof(BaseLayerClass, m_pUnk0028) == 0x28, "BaseLayerClass::m_pUnk0028");
+static_assert(offsetof(BaseLayerClass, m_pUnk0030) == 0x30, "BaseLayerClass::m_pUnk0030");
+static_assert(offsetof(BaseLayerClass, m_Unk0038) == 0x38, "BaseLayerClass::m_Unk0038");
+static_assert(offsetof(BaseLayerClass, m_pUnk0040) == 0x40, "BaseLayerClass::m_pUnk0040");
+static_assert(offsetof(BaseLayerClass, m_pUnk0048) == 0x48, "BaseLayerClass::m_pUnk0048");
+static_assert(offsetof(BaseLayerClass, m_pUnk0060) == 0x60, "BaseLayerClass::m_pUnk0060");
+static_assert(offsetof(BaseLayerClass, m_pUnk0068) == 0x68, "BaseLayerClass::m_pUnk0068");
+static_assert(offsetof(BaseLayerClass, m_pUnk0070) == 0x70, "BaseLayerClass::m_pUnk0070");
+static_assert(offsetof(BaseLayerClass, m_pUnk0080) == 0x80, "BaseLayerClass::m_pUnk0080");
+static_assert(offsetof(BaseLayerClass, m_pUnk0088) == 0x88, "BaseLayerClass::m_pUnk0088");
+static_assert(offsetof(BaseLayerClass, m_pUnk0090) == 0x90, "BaseLayerClass::m_pUnk0090");
+static_assert(offsetof(BaseLayerClass, m_pUnk0098) == 0x98, "BaseLayerClass::m_pUnk0098");
+static_assert(offsetof(BaseLayerClass, m_pUnk00A0) == 0xA0, "BaseLayerClass::m_pUnk00A0");
+static_assert(offsetof(BaseLayerClass, m_Unk00AC) == 0xAC, "BaseLayerClass::m_Unk00AC");
+static_assert(offsetof(BaseLayerClass, m_Unk00B0) == 0xB0, "BaseLayerClass::m_Unk00B0");
+static_assert(offsetof(BaseLayerClass, m_Unk00B4) == 0xB4, "BaseLayerClass::m_Unk00B4");
+static_assert(offsetof(BaseLayerClass, m_Unk00B8) == 0xB8, "BaseLayerClass::m_Unk00B8");
+static_assert(offsetof(BaseLayerClass, m_Unk00D4) == 0xD4, "BaseLayerClass::m_Unk00D4");
+static_assert(offsetof(BaseLayerClass, m_Unk00DA) == 0xDA, "BaseLayerClass::m_Unk00DA");
+static_assert(offsetof(BaseLayerClass, m_Unk00DE) == 0xDE, "BaseLayerClass::m_Unk00DE");
+static_assert(offsetof(BaseLayerClass, m_Unk00E1) == 0xE1, "BaseLayerClass::m_Unk00E1");
 
 }  // namespace sow

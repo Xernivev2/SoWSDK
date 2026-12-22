@@ -23,8 +23,22 @@ public:
     SOW_UNNAMED_RESULT void Unk_024(void* pArg1) override;  // slot 0x24, declared on ConstraintBase
     SOW_UNNAMED_RESULT void Unk_025(void* pArg1) override;  // slot 0x25, declared on ConstraintBase
 
-    uint8 _pad_0188[0x20];
+    float m_fUnk0188;                            // +0x188  a float instruction uses it, Steam 0x1a5f30c, GOG 0x1a80cf0
+    float m_fUnk018C;                            // +0x18C  a float instruction uses it, Steam 0x1a5f318, GOG 0x1a80cfc
+    float m_fUnk0190;                            // +0x190  a float instruction uses it, Steam 0x1a5f320, GOG 0x1a80d04
+    float m_fUnk0194;                            // +0x194  a float instruction uses it, Steam 0x1a5f328, GOG 0x1a80d0c
+    float m_fUnk0198;                            // +0x198  a float instruction uses it, Steam 0x1a5f330, GOG 0x1a80d14
+    float m_fUnk019C;                            // +0x19C  a float instruction uses it, Steam 0x1a5f338, GOG 0x1a80d1c
+    float m_fUnk01A0;                            // +0x1A0  a float instruction uses it, Steam 0x1a5ee08, GOG 0x1a80780
+    uint8 _pad_01A4[0x4];
 };
 static_assert(sizeof(ConstraintStiffSpring) == 0x1A8, "ConstraintStiffSpring size");
+static_assert(offsetof(ConstraintStiffSpring, m_fUnk0188) == 0x188, "ConstraintStiffSpring::m_fUnk0188");
+static_assert(offsetof(ConstraintStiffSpring, m_fUnk018C) == 0x18C, "ConstraintStiffSpring::m_fUnk018C");
+static_assert(offsetof(ConstraintStiffSpring, m_fUnk0190) == 0x190, "ConstraintStiffSpring::m_fUnk0190");
+static_assert(offsetof(ConstraintStiffSpring, m_fUnk0194) == 0x194, "ConstraintStiffSpring::m_fUnk0194");
+static_assert(offsetof(ConstraintStiffSpring, m_fUnk0198) == 0x198, "ConstraintStiffSpring::m_fUnk0198");
+static_assert(offsetof(ConstraintStiffSpring, m_fUnk019C) == 0x19C, "ConstraintStiffSpring::m_fUnk019C");
+static_assert(offsetof(ConstraintStiffSpring, m_fUnk01A0) == 0x1A0, "ConstraintStiffSpring::m_fUnk01A0");
 
 }  // namespace sow

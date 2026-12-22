@@ -24,12 +24,26 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x10];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x159021, GOG 0x18e45d
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x159021, GOG 0x18e45d
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of WeatherFXController store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    uint8 _pad_0138[0x30];
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x1c2a81a, GOG 0x1c4584a
+    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x18d91a, GOG 0x1f9fae
+    uint64 m_Unk0158;                            // +0x158  kind not proven: compared with zero, Steam 0x1c2be76, GOG 0x1c46ea6
+    // +0x160  8 bytes moved at once, one field or several: written, Steam 0x1c2be3e, GOG 0x1c46e6e
+    uint8 _pad_0160[0x8];
 };
 static_assert(sizeof(WeatherFXController) == 0x168, "WeatherFXController size");
+static_assert(offsetof(WeatherFXController, m_pUnk0120) == 0x120, "WeatherFXController::m_pUnk0120");
+static_assert(offsetof(WeatherFXController, m_pUnk0128) == 0x128, "WeatherFXController::m_pUnk0128");
 static_assert(offsetof(WeatherFXController, m_pTable0130) == 0x130, "WeatherFXController::m_pTable0130");
+static_assert(offsetof(WeatherFXController, m_pUnk0138) == 0x138, "WeatherFXController::m_pUnk0138");
+static_assert(offsetof(WeatherFXController, m_pUnk0140) == 0x140, "WeatherFXController::m_pUnk0140");
+static_assert(offsetof(WeatherFXController, m_pUnk0148) == 0x148, "WeatherFXController::m_pUnk0148");
+static_assert(offsetof(WeatherFXController, m_pUnk0150) == 0x150, "WeatherFXController::m_pUnk0150");
+static_assert(offsetof(WeatherFXController, m_Unk0158) == 0x158, "WeatherFXController::m_Unk0158");
 
 }  // namespace sow

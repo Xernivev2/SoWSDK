@@ -75,30 +75,50 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of SpecialFX store 0x1dc13a0 (second, 7 slots) here.
-    uint8 _pad_0128[0x18];
+    uint64 m_Unk0128;                            // +0x128  kind not proven: compared with zero, Steam 0x655744, GOG 0x4b76c8
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1119c22, GOG 0x11269c8
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x10d315, GOG 0x28b1b0
     void* m_pTable0140;                          // +0x140  derived  the table of an object built in place here
     //     The methods of SpecialFX store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    uint8 _pad_0148[0x18];
-    uint64 m_nTarget;                            // +0x160  derived
-    //     Lua SpecialFX:SetTarget: its method 0x1b1fb08 stores its argument in this field.
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk0158;                            // +0x158  an address is stored in it, Steam 0x6558d0, GOG 0x4b7854
+    void* m_pTarget;                             // +0x160  derived
+    //     Lua SpecialFX:SetTarget: its method 0x1b1fb08 stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x1b1f7dc, GOG 0x1b3e934.
+    uint16 m_Unk0168;                            // +0x168  only moved: read, Steam 0x3d980a, GOG 0x5f96d6
     // +0x168 r:i16: Lua SpecialFX:SetEnabled
+    uint8 m_bUnk016A;                            // +0x16A  set to 1, Steam 0x722471, GOG 0x5fa011
     // +0x16A r:i8/w:i8: Lua SpecialFX:SetEnabled, SpecialFX:Toggle
+    uint8 m_Unk016B;                             // +0x16B  kind not proven: compared with zero, Steam 0x72245d, GOG 0x5f9ffd
     // +0x16B r:i8: Lua SpecialFX:SetEnabled, SpecialFX:Toggle
-    uint8 _pad_0168[0x4];
     uint8 m_bEnabled;                            // +0x16C  derived
     //     Lua SpecialFX:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b8549c).
+    uint8 m_Unk016D;                             // +0x16D  kind not proven: compared with zero, Steam 0x341c68, GOG 0x133e48
     // +0x16D r:i8: Lua SpecialFX:SetEnabled
-    uint8 _pad_016D[0x1];
     uint8 m_bFaceTarget;                         // +0x16E  derived
     //     Property FaceTarget: its class's reader 0x72235c stores here the bool its object's property record holds for it, Get(record, Hash("FaceTarget"), default).
+    uint8 m_Unk016F;                             // +0x16F  kind not proven: compared with zero, Steam 0x3d98a8, GOG 0x5f9774
     // +0x16F r:i8: Lua SpecialFX:SetEnabled
-    uint8 _pad_016F[0x9];
+    uint8 m_Unk0170;                             // +0x170  kind not proven: compared with zero, Steam 0x10adfc, GOG 0x532b00
+    uint8 _pad_0171[0x7];
 };
 static_assert(sizeof(SpecialFX) == 0x178, "SpecialFX size");
 static_assert(offsetof(SpecialFX, m_pTable0120) == 0x120, "SpecialFX::m_pTable0120");
+static_assert(offsetof(SpecialFX, m_Unk0128) == 0x128, "SpecialFX::m_Unk0128");
+static_assert(offsetof(SpecialFX, m_pUnk0130) == 0x130, "SpecialFX::m_pUnk0130");
+static_assert(offsetof(SpecialFX, m_pUnk0138) == 0x138, "SpecialFX::m_pUnk0138");
 static_assert(offsetof(SpecialFX, m_pTable0140) == 0x140, "SpecialFX::m_pTable0140");
-static_assert(offsetof(SpecialFX, m_nTarget) == 0x160, "SpecialFX::m_nTarget");
+static_assert(offsetof(SpecialFX, m_pUnk0148) == 0x148, "SpecialFX::m_pUnk0148");
+static_assert(offsetof(SpecialFX, m_pUnk0150) == 0x150, "SpecialFX::m_pUnk0150");
+static_assert(offsetof(SpecialFX, m_pUnk0158) == 0x158, "SpecialFX::m_pUnk0158");
+static_assert(offsetof(SpecialFX, m_pTarget) == 0x160, "SpecialFX::m_pTarget");
+static_assert(offsetof(SpecialFX, m_Unk0168) == 0x168, "SpecialFX::m_Unk0168");
+static_assert(offsetof(SpecialFX, m_bUnk016A) == 0x16A, "SpecialFX::m_bUnk016A");
+static_assert(offsetof(SpecialFX, m_Unk016B) == 0x16B, "SpecialFX::m_Unk016B");
 static_assert(offsetof(SpecialFX, m_bEnabled) == 0x16C, "SpecialFX::m_bEnabled");
+static_assert(offsetof(SpecialFX, m_Unk016D) == 0x16D, "SpecialFX::m_Unk016D");
 static_assert(offsetof(SpecialFX, m_bFaceTarget) == 0x16E, "SpecialFX::m_bFaceTarget");
+static_assert(offsetof(SpecialFX, m_Unk016F) == 0x16F, "SpecialFX::m_Unk016F");
+static_assert(offsetof(SpecialFX, m_Unk0170) == 0x170, "SpecialFX::m_Unk0170");
 
 }  // namespace sow

@@ -73,33 +73,71 @@ public:
     //     The methods of DynamicObjectGroupBrush store 0x1dbd418 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc20 (unnamed, 2 slots), 0x1dbcc30 (unnamed, 2 slots) here.
-    uint8 _pad_0130[0x20];
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x5bc4a8, GOG 0x5aff24
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x5bc4b3, GOG 0x5aff2f
+    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x5bd2eb, GOG 0x4a882b
+    uint8 _pad_0148[0x8];
     void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
     //     The methods of DynamicObjectGroupBrush store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
+    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x5bd308, GOG 0x4a8848
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x170 ptr/r:i64: Lua DynamicObjectGroupBrush:ClearRenderIDSetup, DynamicObjectGroupBrush:SetRenderIDSetup
-    uint8 _pad_0158[0x20];
     void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
     //     The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x5bc3fe, GOG 0x5afe7a
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x5bc409, GOG 0x5afe85
+    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x5bd32c, GOG 0x4a886c
+    uint8 _pad_0198[0x8];
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x11054ad, GOG 0x113ff23
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x1A8 r:i64: Lua DynamicObjectGroupBrush:ResetAlignment
-    uint8 _pad_0180[0x48];
+    uint64 m_Unk01B0;                            // +0x1B0  kind not proven: compared with zero, Steam 0x7dc23a, GOG 0x7d8b26
+    // +0x1B8  8 bytes moved at once, one field or several: written, Steam 0x56cbb0, GOG 0x4a8dc0
+    // +0x1C0  8 bytes moved at once, one field or several: written, Steam 0x56cbc3, GOG 0x4a8dd3
+    uint8 _pad_01B8[0x10];
     uint64 m_nAlignment;                         // +0x1C8  derived
     //     Lua DynamicObjectGroupBrush:GetAlignment: this field is the method's only effect on self. Lua DynamicObjectGroupBrush:SetAlignment: its method 0x56d210 writes this field and no other of its object, a value made from its argument.
-    uint8 _pad_01D0[0x8];
+    float m_fUnk01D0;                            // +0x1D0  a float instruction uses it, Steam 0x56ca67, GOG 0x4a8c77
+    float m_fUnk01D4;                            // +0x1D4  a float instruction uses it, Steam 0x56ca6f, GOG 0x4a8c7f
     float m_fMinHealth;                          // +0x1D8  derived
     //     Lua DynamicObjectGroupBrush:SetMinHealth: this field is the method's only effect on self.
+    uint32 m_nUnk01DC;                           // +0x1DC  used as an unsigned number, Steam 0x56d24d, GOG 0x4a92b5
     // +0x1DC r:i32: Lua DynamicObjectGroupBrush:ResetAlignment, DynamicObjectGroupBrush:SetAlignment
-    uint8 _pad_01DC[0x5];
+    uint8 m_Unk01E0;                             // +0x1E0  only moved: read, Steam 0x56cff2, GOG 0x4a8b1e
     uint8 m_bCanTakeDamage;                      // +0x1E1  derived
     //     Lua DynamicObjectGroupBrush:SetCanTakeDamage: this field is the method's only effect on self.
-    uint8 _pad_01E2[0x6];
+    uint8 m_Unk01E2;                             // +0x1E2  kind not proven: compared with zero, Steam 0x7dc263, GOG 0x7d8b4f
+    uint8 m_Unk01E3;                             // +0x1E3  only moved: written, Steam 0x56cbe1, GOG 0x4a8df1
+    uint8 _pad_01E4[0x4];
 };
 static_assert(sizeof(DynamicObjectGroupBrush) == 0x1E8, "DynamicObjectGroupBrush size");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pTable0120) == 0x120, "DynamicObjectGroupBrush::m_pTable0120");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pTable0128) == 0x128, "DynamicObjectGroupBrush::m_pTable0128");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0130) == 0x130, "DynamicObjectGroupBrush::m_pUnk0130");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0138) == 0x138, "DynamicObjectGroupBrush::m_pUnk0138");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0140) == 0x140, "DynamicObjectGroupBrush::m_pUnk0140");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pTable0150) == 0x150, "DynamicObjectGroupBrush::m_pTable0150");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0158) == 0x158, "DynamicObjectGroupBrush::m_pUnk0158");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0160) == 0x160, "DynamicObjectGroupBrush::m_pUnk0160");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0168) == 0x168, "DynamicObjectGroupBrush::m_pUnk0168");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0170) == 0x170, "DynamicObjectGroupBrush::m_pUnk0170");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pTable0178) == 0x178, "DynamicObjectGroupBrush::m_pTable0178");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0180) == 0x180, "DynamicObjectGroupBrush::m_pUnk0180");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0188) == 0x188, "DynamicObjectGroupBrush::m_pUnk0188");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0190) == 0x190, "DynamicObjectGroupBrush::m_pUnk0190");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk01A0) == 0x1A0, "DynamicObjectGroupBrush::m_pUnk01A0");
+static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk01A8) == 0x1A8, "DynamicObjectGroupBrush::m_pUnk01A8");
+static_assert(offsetof(DynamicObjectGroupBrush, m_Unk01B0) == 0x1B0, "DynamicObjectGroupBrush::m_Unk01B0");
 static_assert(offsetof(DynamicObjectGroupBrush, m_nAlignment) == 0x1C8, "DynamicObjectGroupBrush::m_nAlignment");
+static_assert(offsetof(DynamicObjectGroupBrush, m_fUnk01D0) == 0x1D0, "DynamicObjectGroupBrush::m_fUnk01D0");
+static_assert(offsetof(DynamicObjectGroupBrush, m_fUnk01D4) == 0x1D4, "DynamicObjectGroupBrush::m_fUnk01D4");
 static_assert(offsetof(DynamicObjectGroupBrush, m_fMinHealth) == 0x1D8, "DynamicObjectGroupBrush::m_fMinHealth");
+static_assert(offsetof(DynamicObjectGroupBrush, m_nUnk01DC) == 0x1DC, "DynamicObjectGroupBrush::m_nUnk01DC");
+static_assert(offsetof(DynamicObjectGroupBrush, m_Unk01E0) == 0x1E0, "DynamicObjectGroupBrush::m_Unk01E0");
 static_assert(offsetof(DynamicObjectGroupBrush, m_bCanTakeDamage) == 0x1E1, "DynamicObjectGroupBrush::m_bCanTakeDamage");
+static_assert(offsetof(DynamicObjectGroupBrush, m_Unk01E2) == 0x1E2, "DynamicObjectGroupBrush::m_Unk01E2");
+static_assert(offsetof(DynamicObjectGroupBrush, m_Unk01E3) == 0x1E3, "DynamicObjectGroupBrush::m_Unk01E3");
 
 }  // namespace sow

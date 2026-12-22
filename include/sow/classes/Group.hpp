@@ -64,10 +64,25 @@ public:
     // address not every build has, or a name a virtual along this class's line has:
     //   void GetFilteredGroup(void* pArg1, void* pArg2, uint64 nArg3); (unproven)  Lua Group:GetFilteredGroup; Steam 0x1c03258, Gog 0x1c2095c
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
     // +0x120 ptr/r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1154d7, GOG 0x1f9e00
     // +0x128 r:i64: Lua Group:GetFilteredGroup, Group:GetFilteredObjectsWithTag, Group:GetGroup, Group:GetObjectsWithTag (+1 more)
-    uint8 _pad_0120[0x20];
+    uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x1154be, GOG 0x5c77c6
+    uint8 m_bUnk0134;                            // +0x134  set to 1, Steam 0x11555d, GOG 0x5c7865
+    uint8 _pad_0135[0x3];
+    uint8 m_bUnk0138;                            // +0x138  set to 1, Steam 0x2af042, GOG 0x48fc1e
+    uint8 m_bUnk0139;                            // +0x139  set to 1, Steam 0x4a5996, GOG 0x54afb6
+    uint8 m_Unk013A;                             // +0x13A  kind not proven: compared, Steam 0x4a59e4, GOG 0x54b004
+    uint8 _pad_013B[0x5];
 };
 static_assert(sizeof(Group) == 0x140, "Group size");
+static_assert(offsetof(Group, m_pUnk0120) == 0x120, "Group::m_pUnk0120");
+static_assert(offsetof(Group, m_pUnk0128) == 0x128, "Group::m_pUnk0128");
+static_assert(offsetof(Group, m_nUnk0130) == 0x130, "Group::m_nUnk0130");
+static_assert(offsetof(Group, m_bUnk0134) == 0x134, "Group::m_bUnk0134");
+static_assert(offsetof(Group, m_bUnk0138) == 0x138, "Group::m_bUnk0138");
+static_assert(offsetof(Group, m_bUnk0139) == 0x139, "Group::m_bUnk0139");
+static_assert(offsetof(Group, m_Unk013A) == 0x13A, "Group::m_Unk013A");
 
 }  // namespace sow

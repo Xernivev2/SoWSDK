@@ -37,13 +37,26 @@ public:
         return reinterpret_cast<void (*)(AISpawnerVignetteSet*, void*)>(at)(this, pArg1);
     }
 
-    uint8 _pad_0300[0x10];
-    uint64 m_nGatherParams;                      // +0x310  derived
-    //     Lua AISpawnerVignetteSet:SetGatherParams: this field is the method's only effect on self. Property GatherParams: its class's reader 0x1ab8a4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GatherParams"), default).
+    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x1ab84dc, GOG 0x1ad93f4
+    void* m_pUnk0308;                            // +0x308  memory is reached through it, Steam 0x1ab84ee, GOG 0x1ad9406
+    void* m_pGatherParams;                       // +0x310  derived
+    //     Lua AISpawnerVignetteSet:SetGatherParams: this field is the method's only effect on self. Property GatherParams: its class's reader 0x1ab8a4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GatherParams"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    void* m_pUnk0318;                            // +0x318  memory is reached through it, Steam 0x2f2c40, GOG 0x2f6fa8
+    uint64 m_Unk0320;                            // +0x320  kind not proven: compared, Steam 0x1ab86c9, GOG 0x1ad95e1
+    uint8 _pad_0328[0x4];
+    uint8 m_Unk032C;                             // +0x32C  kind not proven: compared with zero, Steam 0x17a131b, GOG 0x17cbf3b
+    uint8 _pad_032D[0x3];
+    uint32 m_nUnk0330;                           // +0x330  used as an integer, Steam 0x1ab885e, GOG 0x1ad9776
     // +0x330 r:i32/w:i32: Lua AISpawnerVignetteSet:GatherAI
-    uint8 _pad_0318[0x20];
+    uint8 _pad_0334[0x4];
 };
 static_assert(sizeof(AISpawnerVignetteSet) == 0x338, "AISpawnerVignetteSet size");
-static_assert(offsetof(AISpawnerVignetteSet, m_nGatherParams) == 0x310, "AISpawnerVignetteSet::m_nGatherParams");
+static_assert(offsetof(AISpawnerVignetteSet, m_pUnk0300) == 0x300, "AISpawnerVignetteSet::m_pUnk0300");
+static_assert(offsetof(AISpawnerVignetteSet, m_pUnk0308) == 0x308, "AISpawnerVignetteSet::m_pUnk0308");
+static_assert(offsetof(AISpawnerVignetteSet, m_pGatherParams) == 0x310, "AISpawnerVignetteSet::m_pGatherParams");
+static_assert(offsetof(AISpawnerVignetteSet, m_pUnk0318) == 0x318, "AISpawnerVignetteSet::m_pUnk0318");
+static_assert(offsetof(AISpawnerVignetteSet, m_Unk0320) == 0x320, "AISpawnerVignetteSet::m_Unk0320");
+static_assert(offsetof(AISpawnerVignetteSet, m_Unk032C) == 0x32C, "AISpawnerVignetteSet::m_Unk032C");
+static_assert(offsetof(AISpawnerVignetteSet, m_nUnk0330) == 0x330, "AISpawnerVignetteSet::m_nUnk0330");
 
 }  // namespace sow

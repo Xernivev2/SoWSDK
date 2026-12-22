@@ -24,12 +24,44 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on WorldMapNavMarker
 
-    uint8 _pad_01D0[0x8];
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x27c8ce
     void* m_pUnk01D8;                            // +0x1D8  derived
     //     WorldUIStore's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
-    uint8 _pad_01E0[0x80];
+    void* m_pUnk01E0;                            // +0x1E0  an address is stored in it, Steam 0x187cfc3, GOG 0x18a435b
+    void* m_pUnk01E8;                            // +0x1E8  memory is reached through it, Steam 0x187cfe1, GOG 0x18a4379
+    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x187cfec, GOG 0x18a4384
+    void* m_pUnk01F8;                            // +0x1F8  an address is stored in it, Steam 0x187cfba, GOG 0x18a4352
+    void* m_pUnk0200;                            // +0x200  memory is reached through it, Steam 0x187daac, GOG 0x18a4e44
+    void* m_pUnk0208;                            // +0x208  an address is stored in it, Steam 0x18874df, GOG 0x18ad87f
+    void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x1886a7b, GOG 0x18ad783
+    void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x1886a86, GOG 0x18ad78e
+    void* m_pUnk0220;                            // +0x220  an address is stored in it, Steam 0x18874d6, GOG 0x18ad876
+    uint64 m_Unk0228;                            // +0x228  kind not proven: compared with zero, Steam 0x18877a2, GOG 0x18ada82
+    void* m_pUnk0230;                            // +0x230  an address is stored in it, Steam 0x1887503, GOG 0x18ad8a3
+    void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x1886b1b, GOG 0x18ad823
+    void* m_pUnk0240;                            // +0x240  memory is reached through it, Steam 0x1886b26, GOG 0x18ad82e
+    void* m_pUnk0248;                            // +0x248  an address is stored in it, Steam 0x18874fa, GOG 0x18ad89a
+    uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0x18877b3, GOG 0x18ada93
+    void* m_pUnk0258;                            // +0x258  memory is reached through it, Steam 0x25180e, GOG 0x10d756
 };
 static_assert(sizeof(WorldUIStore) == 0x260, "WorldUIStore size");
+static_assert(offsetof(WorldUIStore, m_pUnk01D0) == 0x1D0, "WorldUIStore::m_pUnk01D0");
 static_assert(offsetof(WorldUIStore, m_pUnk01D8) == 0x1D8, "WorldUIStore::m_pUnk01D8");
+static_assert(offsetof(WorldUIStore, m_pUnk01E0) == 0x1E0, "WorldUIStore::m_pUnk01E0");
+static_assert(offsetof(WorldUIStore, m_pUnk01E8) == 0x1E8, "WorldUIStore::m_pUnk01E8");
+static_assert(offsetof(WorldUIStore, m_pUnk01F0) == 0x1F0, "WorldUIStore::m_pUnk01F0");
+static_assert(offsetof(WorldUIStore, m_pUnk01F8) == 0x1F8, "WorldUIStore::m_pUnk01F8");
+static_assert(offsetof(WorldUIStore, m_pUnk0200) == 0x200, "WorldUIStore::m_pUnk0200");
+static_assert(offsetof(WorldUIStore, m_pUnk0208) == 0x208, "WorldUIStore::m_pUnk0208");
+static_assert(offsetof(WorldUIStore, m_pUnk0210) == 0x210, "WorldUIStore::m_pUnk0210");
+static_assert(offsetof(WorldUIStore, m_pUnk0218) == 0x218, "WorldUIStore::m_pUnk0218");
+static_assert(offsetof(WorldUIStore, m_pUnk0220) == 0x220, "WorldUIStore::m_pUnk0220");
+static_assert(offsetof(WorldUIStore, m_Unk0228) == 0x228, "WorldUIStore::m_Unk0228");
+static_assert(offsetof(WorldUIStore, m_pUnk0230) == 0x230, "WorldUIStore::m_pUnk0230");
+static_assert(offsetof(WorldUIStore, m_pUnk0238) == 0x238, "WorldUIStore::m_pUnk0238");
+static_assert(offsetof(WorldUIStore, m_pUnk0240) == 0x240, "WorldUIStore::m_pUnk0240");
+static_assert(offsetof(WorldUIStore, m_pUnk0248) == 0x248, "WorldUIStore::m_pUnk0248");
+static_assert(offsetof(WorldUIStore, m_Unk0250) == 0x250, "WorldUIStore::m_Unk0250");
+static_assert(offsetof(WorldUIStore, m_pUnk0258) == 0x258, "WorldUIStore::m_pUnk0258");
 
 }  // namespace sow

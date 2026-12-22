@@ -57,6 +57,17 @@ def test_compare_catches_slot_counts_and_missing_classes():
     assert not r["agree"] and r["only_a"] == ["B"]
 
 
+def test_compare_catches_a_field_decided_two_ways():
+    """Two builds that prove another width of one field disagree; one showing its kind and one not agree
+    (roadmap 3.13)."""
+    def cat(name, width, kind=None):
+        use = ["pointer" if kind else "load", width, "0x1", "0x2"]
+        return dict(_cat(name), fields={"classes": {"A": [{"offset": "0x8", "width": width, "kind": kind, "signed": None, "uses": [use]}]}})
+    assert compare(cat("x", 8, "pointer"), cat("y", 8))["agree"]
+    r = compare(cat("x", 8), cat("y", 4))
+    assert not r["agree"] and r["fields"]["differ"] == ["A+0x8"]
+
+
 def test_compare_catches_destructors_and_overrides():
     def cat(name, leaf_slot0="0x20", dtor=True):
         c = _cat(name)

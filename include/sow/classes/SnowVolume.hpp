@@ -46,10 +46,40 @@ public:
 
     uint8 m_bEnabled;                            // +0x120  derived
     //     Lua SnowVolume:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85420). Lua SnowVolume:SetEnabled: its method 0x1a556c4 stores its argument in this field. Property StartEnabled: its class's reader 0x1a55228 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
+    uint8 _pad_0121[0x3];
+    float m_fUnk0124;                            // +0x124  a float instruction uses it, Steam 0x1a55185, GOG 0x1a76b69
+    float m_fUnk0128;                            // +0x128  a float instruction uses it, Steam 0x1a55191, GOG 0x1a76b75
+    float m_fUnk012C;                            // +0x12C  a float instruction uses it, Steam 0x1a55178, GOG 0x1a76b5c
+    uint32 m_Unk0130;                            // +0x130  only moved: written, Steam 0x1a551c0, GOG 0x1a76ba4
+    uint32 m_Unk0134;                            // +0x134  only moved: written, Steam 0x1a551c9, GOG 0x1a76bad
+    uint32 m_Unk0138;                            // +0x138  only moved: written, Steam 0x1a551d5, GOG 0x1a76bb9
+    uint32 m_Unk013C;                            // +0x13C  only moved: written, Steam 0x1a551df, GOG 0x1a76bc3
+    uint8 _pad_0140[0xC];
+    uint32 m_Unk014C;                            // +0x14C  only moved: written, Steam 0x1a551a7, GOG 0x1a76b8b
+    uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x1a551ad, GOG 0x1a76b91
+    uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x1a551b7, GOG 0x1a76b9b
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
     // +0x158 ptr/r:i64: Lua SnowVolume:SetEnabled
-    uint8 _pad_0121[0x57];
+    // +0x160  8 bytes moved at once, one field or several: read, Steam 0x1a5489a, GOG 0x1a7627e
+    uint8 _pad_0160[0x8];
+    uint32 m_Unk0168;                            // +0x168  only moved: read, Steam 0x1a5490a, GOG 0x1a762ee
+    uint8 _pad_016C[0x4];
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
 };
 static_assert(sizeof(SnowVolume) == 0x178, "SnowVolume size");
 static_assert(offsetof(SnowVolume, m_bEnabled) == 0x120, "SnowVolume::m_bEnabled");
+static_assert(offsetof(SnowVolume, m_fUnk0124) == 0x124, "SnowVolume::m_fUnk0124");
+static_assert(offsetof(SnowVolume, m_fUnk0128) == 0x128, "SnowVolume::m_fUnk0128");
+static_assert(offsetof(SnowVolume, m_fUnk012C) == 0x12C, "SnowVolume::m_fUnk012C");
+static_assert(offsetof(SnowVolume, m_Unk0130) == 0x130, "SnowVolume::m_Unk0130");
+static_assert(offsetof(SnowVolume, m_Unk0134) == 0x134, "SnowVolume::m_Unk0134");
+static_assert(offsetof(SnowVolume, m_Unk0138) == 0x138, "SnowVolume::m_Unk0138");
+static_assert(offsetof(SnowVolume, m_Unk013C) == 0x13C, "SnowVolume::m_Unk013C");
+static_assert(offsetof(SnowVolume, m_Unk014C) == 0x14C, "SnowVolume::m_Unk014C");
+static_assert(offsetof(SnowVolume, m_Unk0150) == 0x150, "SnowVolume::m_Unk0150");
+static_assert(offsetof(SnowVolume, m_Unk0154) == 0x154, "SnowVolume::m_Unk0154");
+static_assert(offsetof(SnowVolume, m_pUnk0158) == 0x158, "SnowVolume::m_pUnk0158");
+static_assert(offsetof(SnowVolume, m_Unk0168) == 0x168, "SnowVolume::m_Unk0168");
+static_assert(offsetof(SnowVolume, m_pUnk0170) == 0x170, "SnowVolume::m_pUnk0170");
 
 }  // namespace sow

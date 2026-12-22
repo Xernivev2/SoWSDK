@@ -90,28 +90,55 @@ public:
 
     int32 m_nMovementSpeed;                      // +0x2B0  derived
     //     Lua AINodeAttract:SetMovementSpeed: its method 0x1acef8c writes this field and no other of its object, a value made from its argument.
-    uint8 _pad_02B4[0x4];
+    uint32 m_nUnk02B4;                           // +0x2B4  used as an unsigned number, Steam 0x5d4656, GOG 0x5c7f36
     float m_fRadius;                             // +0x2B8  derived
     //     Property Radius: its class's reader 0x5d41c4 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_02BC[0x4];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeAttract store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_02C8[0x24];
+    void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x7c651e, GOG 0x7c2012
+    uint64 m_Unk02E0;                            // +0x2E0  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    uint8 _pad_02E8[0x4];
     int32 m_nMaximumCount;                       // +0x2EC  derived
     //     Property MaximumCount: its class's reader 0x5d41c4 stores here the int its object's property record holds for it, Get(record, Hash("MaximumCount"), default).
     uint8 m_nAttractionPaused;                   // +0x2F0  derived
     //     Lua AINodeAttract:GetAttractionPaused, AINodeAttract:SetAttractionPaused: this field is the method's only effect on self (through the leaf method 0x1b84050).
+    uint8 _pad_02F1[0x7];
+    void* m_pUnk02F8;                            // +0x2F8  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
     // +0x2F8 r:i64: Lua AINodeAttract:GetUserCount
+    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x1100eb, GOG 0x1f9e00
     // +0x300 r:i64: Lua AINodeAttract:GetUserCount
+    uint32 m_nUnk0308;                           // +0x308  used as an unsigned number, Steam 0x1100d2, GOG 0x42fac2
+    uint8 m_bUnk030C;                            // +0x30C  set to 1, Steam 0x11016d, GOG 0x42fb5d
+    uint8 _pad_030D[0x3];
+    void* m_pUnk0310;                            // +0x310  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
     // +0x310 r:i64: Lua AINodeAttract:GetApproachingCount
+    void* m_pUnk0318;                            // +0x318  memory is reached through it, Steam 0x1100eb, GOG 0x1f9e00
     // +0x318 r:i64: Lua AINodeAttract:GetApproachingCount
-    uint8 _pad_02F1[0x37];
+    uint32 m_nUnk0320;                           // +0x320  used as an unsigned number, Steam 0x1100d2, GOG 0x42fac2
+    uint8 m_bUnk0324;                            // +0x324  set to 1, Steam 0x11016d, GOG 0x42fb5d
+    uint8 _pad_0325[0x3];
 };
 static_assert(sizeof(AINodeAttract) == 0x328, "AINodeAttract size");
 static_assert(offsetof(AINodeAttract, m_nMovementSpeed) == 0x2B0, "AINodeAttract::m_nMovementSpeed");
+static_assert(offsetof(AINodeAttract, m_nUnk02B4) == 0x2B4, "AINodeAttract::m_nUnk02B4");
 static_assert(offsetof(AINodeAttract, m_fRadius) == 0x2B8, "AINodeAttract::m_fRadius");
 static_assert(offsetof(AINodeAttract, m_pTable02C0) == 0x2C0, "AINodeAttract::m_pTable02C0");
+static_assert(offsetof(AINodeAttract, m_pUnk02C8) == 0x2C8, "AINodeAttract::m_pUnk02C8");
+static_assert(offsetof(AINodeAttract, m_pUnk02D0) == 0x2D0, "AINodeAttract::m_pUnk02D0");
+static_assert(offsetof(AINodeAttract, m_pUnk02D8) == 0x2D8, "AINodeAttract::m_pUnk02D8");
+static_assert(offsetof(AINodeAttract, m_Unk02E0) == 0x2E0, "AINodeAttract::m_Unk02E0");
 static_assert(offsetof(AINodeAttract, m_nMaximumCount) == 0x2EC, "AINodeAttract::m_nMaximumCount");
 static_assert(offsetof(AINodeAttract, m_nAttractionPaused) == 0x2F0, "AINodeAttract::m_nAttractionPaused");
+static_assert(offsetof(AINodeAttract, m_pUnk02F8) == 0x2F8, "AINodeAttract::m_pUnk02F8");
+static_assert(offsetof(AINodeAttract, m_pUnk0300) == 0x300, "AINodeAttract::m_pUnk0300");
+static_assert(offsetof(AINodeAttract, m_nUnk0308) == 0x308, "AINodeAttract::m_nUnk0308");
+static_assert(offsetof(AINodeAttract, m_bUnk030C) == 0x30C, "AINodeAttract::m_bUnk030C");
+static_assert(offsetof(AINodeAttract, m_pUnk0310) == 0x310, "AINodeAttract::m_pUnk0310");
+static_assert(offsetof(AINodeAttract, m_pUnk0318) == 0x318, "AINodeAttract::m_pUnk0318");
+static_assert(offsetof(AINodeAttract, m_nUnk0320) == 0x320, "AINodeAttract::m_nUnk0320");
+static_assert(offsetof(AINodeAttract, m_bUnk0324) == 0x324, "AINodeAttract::m_bUnk0324");
 
 }  // namespace sow

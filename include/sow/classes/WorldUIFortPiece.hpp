@@ -18,12 +18,67 @@ protected:
     ~WorldUIFortPiece() override;
 
 public:
-    uint8 _pad_0120[0xC8];
+    uint64 m_Unk0120;                            // +0x120  kind not proven: compared, Steam 0x62ddd5, GOG 0x5b7aa5
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1762d4, GOG 0x18e01c
+    uint8 _pad_0130[0x28];
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0160;                            // +0x160  kind not proven: used as an integer, Steam 0x62a589, GOG 0x5b4259
+    uint8 _pad_0168[0x4];
+    uint8 m_Unk016C;                             // +0x16C  kind not proven: compared with zero, Steam 0x62a5af, GOG 0x5b427f
+    uint8 _pad_016D[0x3];
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0178;                            // +0x178  kind not proven: used as an integer, Steam 0x62a589, GOG 0x5b4259
+    uint8 _pad_0180[0x4];
+    uint8 m_Unk0184;                             // +0x184  kind not proven: compared with zero, Steam 0x62a5af, GOG 0x5b427f
+    uint8 _pad_0185[0x3];
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0190;                            // +0x190  kind not proven: used as an integer, Steam 0x62a589, GOG 0x5b4259
+    uint8 _pad_0198[0x4];
+    uint8 m_Unk019C;                             // +0x19C  kind not proven: compared with zero, Steam 0x62a5af, GOG 0x5b427f
+    uint8 _pad_019D[0x3];
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk01A8;                            // +0x1A8  kind not proven: used as an integer, Steam 0x1a24399, GOG 0x1a45f45
+    uint8 _pad_01B0[0x4];
+    uint8 m_Unk01B4;                             // +0x1B4  kind not proven: compared with zero, Steam 0x1a243a8, GOG 0x1a45f54
+    uint8 _pad_01B5[0x3];
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk01C0;                            // +0x1C0  kind not proven: used as an integer, Steam 0x1a23ef9, GOG 0x1a45aa5
+    uint8 _pad_01C8[0x4];
+    uint8 m_Unk01CC;                             // +0x1CC  kind not proven: compared with zero, Steam 0x1a23f12, GOG 0x1a45abe
+    uint8 _pad_01CD[0x3];
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x1e4fcc, GOG 0x17f304
+    uint64 m_Unk01D8;                            // +0x1D8  kind not proven: compared, Steam 0x1a23e3f, GOG 0x1a459eb
+    uint8 _pad_01E0[0x4];
+    uint8 m_Unk01E4;                             // +0x1E4  kind not proven: compared with zero, Steam 0x1a23eae, GOG 0x1a45a5a
+    uint8 _pad_01E5[0x3];
     void* m_pUnk01E8;                            // +0x1E8  derived
     //     WorldUIFortPiece's constructor stores in it a new 0x258-byte object (built by Steam 0x1d297ec, Gog 0x1d43338); what is stored there after that is not read.
-    uint8 _pad_01F0[0x20];
+    uint8 _pad_01F0[0x1C];
+    uint8 m_Unk020C;                             // +0x20C  only moved: set to 0, Steam 0x1a23cc3, GOG 0x1a4586f
+    uint8 _pad_020D[0x3];
 };
 static_assert(sizeof(WorldUIFortPiece) == 0x210, "WorldUIFortPiece size");
+static_assert(offsetof(WorldUIFortPiece, m_Unk0120) == 0x120, "WorldUIFortPiece::m_Unk0120");
+static_assert(offsetof(WorldUIFortPiece, m_pUnk0128) == 0x128, "WorldUIFortPiece::m_pUnk0128");
+static_assert(offsetof(WorldUIFortPiece, m_pUnk0158) == 0x158, "WorldUIFortPiece::m_pUnk0158");
+static_assert(offsetof(WorldUIFortPiece, m_Unk0160) == 0x160, "WorldUIFortPiece::m_Unk0160");
+static_assert(offsetof(WorldUIFortPiece, m_Unk016C) == 0x16C, "WorldUIFortPiece::m_Unk016C");
+static_assert(offsetof(WorldUIFortPiece, m_pUnk0170) == 0x170, "WorldUIFortPiece::m_pUnk0170");
+static_assert(offsetof(WorldUIFortPiece, m_Unk0178) == 0x178, "WorldUIFortPiece::m_Unk0178");
+static_assert(offsetof(WorldUIFortPiece, m_Unk0184) == 0x184, "WorldUIFortPiece::m_Unk0184");
+static_assert(offsetof(WorldUIFortPiece, m_pUnk0188) == 0x188, "WorldUIFortPiece::m_pUnk0188");
+static_assert(offsetof(WorldUIFortPiece, m_Unk0190) == 0x190, "WorldUIFortPiece::m_Unk0190");
+static_assert(offsetof(WorldUIFortPiece, m_Unk019C) == 0x19C, "WorldUIFortPiece::m_Unk019C");
+static_assert(offsetof(WorldUIFortPiece, m_pUnk01A0) == 0x1A0, "WorldUIFortPiece::m_pUnk01A0");
+static_assert(offsetof(WorldUIFortPiece, m_Unk01A8) == 0x1A8, "WorldUIFortPiece::m_Unk01A8");
+static_assert(offsetof(WorldUIFortPiece, m_Unk01B4) == 0x1B4, "WorldUIFortPiece::m_Unk01B4");
+static_assert(offsetof(WorldUIFortPiece, m_pUnk01B8) == 0x1B8, "WorldUIFortPiece::m_pUnk01B8");
+static_assert(offsetof(WorldUIFortPiece, m_Unk01C0) == 0x1C0, "WorldUIFortPiece::m_Unk01C0");
+static_assert(offsetof(WorldUIFortPiece, m_Unk01CC) == 0x1CC, "WorldUIFortPiece::m_Unk01CC");
+static_assert(offsetof(WorldUIFortPiece, m_pUnk01D0) == 0x1D0, "WorldUIFortPiece::m_pUnk01D0");
+static_assert(offsetof(WorldUIFortPiece, m_Unk01D8) == 0x1D8, "WorldUIFortPiece::m_Unk01D8");
+static_assert(offsetof(WorldUIFortPiece, m_Unk01E4) == 0x1E4, "WorldUIFortPiece::m_Unk01E4");
 static_assert(offsetof(WorldUIFortPiece, m_pUnk01E8) == 0x1E8, "WorldUIFortPiece::m_pUnk01E8");
+static_assert(offsetof(WorldUIFortPiece, m_Unk020C) == 0x20C, "WorldUIFortPiece::m_Unk020C");
 
 }  // namespace sow

@@ -22,8 +22,19 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    uint8 _pad_0120[0x20];
+    uint32 m_nUnk0120;                           // +0x120  used as an unsigned number, Steam 0x1d77e63, GOG 0x1d911f3
+    uint8 _pad_0124[0x4];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1d772f7, GOG 0x1d90e77
+    uint32 m_nUnk0138;                           // +0x138  used as an unsigned number, Steam 0x1d772df, GOG 0x1d90e5f
+    uint8 m_Unk013C;                             // +0x13C  kind not proven: compared with zero, Steam 0x1d7736b, GOG 0x1d90eeb
+    uint8 _pad_013D[0x3];
 };
 static_assert(sizeof(CinematicDemoUI) == 0x140, "CinematicDemoUI size");
+static_assert(offsetof(CinematicDemoUI, m_nUnk0120) == 0x120, "CinematicDemoUI::m_nUnk0120");
+static_assert(offsetof(CinematicDemoUI, m_pUnk0128) == 0x128, "CinematicDemoUI::m_pUnk0128");
+static_assert(offsetof(CinematicDemoUI, m_pUnk0130) == 0x130, "CinematicDemoUI::m_pUnk0130");
+static_assert(offsetof(CinematicDemoUI, m_nUnk0138) == 0x138, "CinematicDemoUI::m_nUnk0138");
+static_assert(offsetof(CinematicDemoUI, m_Unk013C) == 0x13C, "CinematicDemoUI::m_Unk013C");
 
 }  // namespace sow

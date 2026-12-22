@@ -23,8 +23,38 @@ public:
     SOW_UNNAMED_RESULT void Unk_024(void* pArg1) override;  // slot 0x24, declared on ConstraintBase
     SOW_UNNAMED_RESULT void Unk_025(void* pArg1) override;  // slot 0x25, declared on ConstraintBase
 
-    uint8 _pad_0188[0x40];
+    uint32 m_Unk0188;                            // +0x188  only moved: written, Steam 0x1a5ecb1, GOG 0x1a80695
+    uint32 m_Unk018C;                            // +0x18C  only moved: written, Steam 0x1a5ecba, GOG 0x1a8069e
+    uint32 m_Unk0190;                            // +0x190  only moved: written, Steam 0x1a5ecc7, GOG 0x1a806ab
+    uint32 m_Unk0194;                            // +0x194  only moved: written, Steam 0x1a5ece8, GOG 0x1a806cc
+    uint32 m_Unk0198;                            // +0x198  only moved: written, Steam 0x1a5ecf1, GOG 0x1a806d5
+    uint32 m_Unk019C;                            // +0x19C  only moved: written, Steam 0x1a5ecfe, GOG 0x1a806e2
+    uint32 m_Unk01A0;                            // +0x1A0  only moved: written, Steam 0x1a5ed25, GOG 0x1a80709
+    uint32 m_Unk01A4;                            // +0x1A4  only moved: written, Steam 0x1a5ed2e, GOG 0x1a80712
+    uint32 m_Unk01A8;                            // +0x1A8  only moved: written, Steam 0x1a5ed37, GOG 0x1a8071b
+    uint32 m_Unk01AC;                            // +0x1AC  only moved: written, Steam 0x1a5ec54, GOG 0x1a80638
+    uint32 m_Unk01B0;                            // +0x1B0  only moved: written, Steam 0x1a5ec5d, GOG 0x1a80641
+    uint32 m_Unk01B4;                            // +0x1B4  only moved: written, Steam 0x1a5ec69, GOG 0x1a8064d
+    uint32 m_Unk01B8;                            // +0x1B8  only moved: written, Steam 0x1a5ec7a, GOG 0x1a8065e
+    uint32 m_Unk01BC;                            // +0x1BC  only moved: written, Steam 0x1a5ec83, GOG 0x1a80667
+    uint32 m_Unk01C0;                            // +0x1C0  only moved: written, Steam 0x1a5ec90, GOG 0x1a80674
+    uint8 _pad_01C4[0x4];
 };
 static_assert(sizeof(ConstraintWheel) == 0x1C8, "ConstraintWheel size");
+static_assert(offsetof(ConstraintWheel, m_Unk0188) == 0x188, "ConstraintWheel::m_Unk0188");
+static_assert(offsetof(ConstraintWheel, m_Unk018C) == 0x18C, "ConstraintWheel::m_Unk018C");
+static_assert(offsetof(ConstraintWheel, m_Unk0190) == 0x190, "ConstraintWheel::m_Unk0190");
+static_assert(offsetof(ConstraintWheel, m_Unk0194) == 0x194, "ConstraintWheel::m_Unk0194");
+static_assert(offsetof(ConstraintWheel, m_Unk0198) == 0x198, "ConstraintWheel::m_Unk0198");
+static_assert(offsetof(ConstraintWheel, m_Unk019C) == 0x19C, "ConstraintWheel::m_Unk019C");
+static_assert(offsetof(ConstraintWheel, m_Unk01A0) == 0x1A0, "ConstraintWheel::m_Unk01A0");
+static_assert(offsetof(ConstraintWheel, m_Unk01A4) == 0x1A4, "ConstraintWheel::m_Unk01A4");
+static_assert(offsetof(ConstraintWheel, m_Unk01A8) == 0x1A8, "ConstraintWheel::m_Unk01A8");
+static_assert(offsetof(ConstraintWheel, m_Unk01AC) == 0x1AC, "ConstraintWheel::m_Unk01AC");
+static_assert(offsetof(ConstraintWheel, m_Unk01B0) == 0x1B0, "ConstraintWheel::m_Unk01B0");
+static_assert(offsetof(ConstraintWheel, m_Unk01B4) == 0x1B4, "ConstraintWheel::m_Unk01B4");
+static_assert(offsetof(ConstraintWheel, m_Unk01B8) == 0x1B8, "ConstraintWheel::m_Unk01B8");
+static_assert(offsetof(ConstraintWheel, m_Unk01BC) == 0x1BC, "ConstraintWheel::m_Unk01BC");
+static_assert(offsetof(ConstraintWheel, m_Unk01C0) == 0x1C0, "ConstraintWheel::m_Unk01C0");
 
 }  // namespace sow

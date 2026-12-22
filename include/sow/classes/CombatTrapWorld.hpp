@@ -24,17 +24,51 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of CombatTrapWorld store 0x1db7508 (unnamed, 5 slots), 0x1dcc110 (second, 5 slots) here.
-    uint8 _pad_0128[0x8];
+    uint32 m_Unk0128;                            // +0x128  kind not proven: compared, Steam 0x159e00, GOG 0x5f6428
+    uint32 m_Unk012C;                            // +0x12C  kind not proven: compared, Steam 0x2fa395, GOG 0x13bde1
     void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
     //     The methods of CombatTrapWorld store 0x1daa5f8 (unnamed, 2 slots), 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
-    uint8 _pad_0138[0x58];
-    uint64 m_nAreaOverride;                      // +0x190  derived
-    //     Property AreaOverride: its class's reader 0x696354 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AreaOverride"), default).
-    uint8 _pad_0198[0x8];
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x696a63, GOG 0x5d1437
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x696a6e, GOG 0x5d1442
+    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x7a485e, GOG 0x79e036
+    uint64 m_Unk0150;                            // +0x150  kind not proven: compared, Steam 0x696a52, GOG 0x5d1426
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x1a4d650, GOG 0x1a6f034
+    uint32 m_nUnk0168;                           // +0x168  used as an unsigned number, Steam 0x1a4d643, GOG 0x1a6f027
+    uint8 m_bUnk016C;                            // +0x16C  set to 1, Steam 0x1a4d783, GOG 0x1a6f167
+    uint8 _pad_016D[0x3];
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x18d786, GOG 0x1f9e1a
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x18d76c, GOG 0x1f9e00
+    uint32 m_nUnk0180;                           // +0x180  used as an unsigned number, Steam 0x69672e, GOG 0x5d1102
+    uint8 m_bUnk0184;                            // +0x184  set to 1, Steam 0x6967b3, GOG 0x5d1187
+    uint8 _pad_0185[0xB];
+    void* m_pAreaOverride;                       // +0x190  derived
+    //     Property AreaOverride: its class's reader 0x696354 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AreaOverride"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
+    uint8 m_Unk0198;                             // +0x198  kind not proven: set to 1, Steam 0x696f1a, GOG 0x5d18ee
+    uint8 m_Unk0199;                             // +0x199  kind not proven: compared with zero, Steam 0x696f89, GOG 0x5d195d
+    uint8 m_Unk019A;                             // +0x19A  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
+    uint8 _pad_019B[0x5];
 };
 static_assert(sizeof(CombatTrapWorld) == 0x1A0, "CombatTrapWorld size");
 static_assert(offsetof(CombatTrapWorld, m_pTable0120) == 0x120, "CombatTrapWorld::m_pTable0120");
+static_assert(offsetof(CombatTrapWorld, m_Unk0128) == 0x128, "CombatTrapWorld::m_Unk0128");
+static_assert(offsetof(CombatTrapWorld, m_Unk012C) == 0x12C, "CombatTrapWorld::m_Unk012C");
 static_assert(offsetof(CombatTrapWorld, m_pTable0130) == 0x130, "CombatTrapWorld::m_pTable0130");
-static_assert(offsetof(CombatTrapWorld, m_nAreaOverride) == 0x190, "CombatTrapWorld::m_nAreaOverride");
+static_assert(offsetof(CombatTrapWorld, m_pUnk0138) == 0x138, "CombatTrapWorld::m_pUnk0138");
+static_assert(offsetof(CombatTrapWorld, m_pUnk0140) == 0x140, "CombatTrapWorld::m_pUnk0140");
+static_assert(offsetof(CombatTrapWorld, m_pUnk0148) == 0x148, "CombatTrapWorld::m_pUnk0148");
+static_assert(offsetof(CombatTrapWorld, m_Unk0150) == 0x150, "CombatTrapWorld::m_Unk0150");
+static_assert(offsetof(CombatTrapWorld, m_pUnk0158) == 0x158, "CombatTrapWorld::m_pUnk0158");
+static_assert(offsetof(CombatTrapWorld, m_pUnk0160) == 0x160, "CombatTrapWorld::m_pUnk0160");
+static_assert(offsetof(CombatTrapWorld, m_nUnk0168) == 0x168, "CombatTrapWorld::m_nUnk0168");
+static_assert(offsetof(CombatTrapWorld, m_bUnk016C) == 0x16C, "CombatTrapWorld::m_bUnk016C");
+static_assert(offsetof(CombatTrapWorld, m_pUnk0170) == 0x170, "CombatTrapWorld::m_pUnk0170");
+static_assert(offsetof(CombatTrapWorld, m_pUnk0178) == 0x178, "CombatTrapWorld::m_pUnk0178");
+static_assert(offsetof(CombatTrapWorld, m_nUnk0180) == 0x180, "CombatTrapWorld::m_nUnk0180");
+static_assert(offsetof(CombatTrapWorld, m_bUnk0184) == 0x184, "CombatTrapWorld::m_bUnk0184");
+static_assert(offsetof(CombatTrapWorld, m_pAreaOverride) == 0x190, "CombatTrapWorld::m_pAreaOverride");
+static_assert(offsetof(CombatTrapWorld, m_Unk0198) == 0x198, "CombatTrapWorld::m_Unk0198");
+static_assert(offsetof(CombatTrapWorld, m_Unk0199) == 0x199, "CombatTrapWorld::m_Unk0199");
+static_assert(offsetof(CombatTrapWorld, m_Unk019A) == 0x19A, "CombatTrapWorld::m_Unk019A");
 
 }  // namespace sow

@@ -34,6 +34,8 @@ public:
         return reinterpret_cast<void (*)(Sound*, void*)>(at)(this, pArg1);
     }
 
+    // +0x120  8 bytes moved at once, one field or several: written, Steam 0x782fe3, GOG 0x77c1c7
+    // +0x128  8 bytes moved at once, one field or several: written, Steam 0x783003, GOG 0x77c1e7
     uint8 _pad_0120[0x10];
     float m_fOuterRadius;                        // +0x130  derived
     //     Property OuterRadius: its class's reader 0x782fb4 stores here the float its object's property record holds for it, Get(record, Hash("OuterRadius"), default).
@@ -46,7 +48,16 @@ public:
     uint8 _pad_0137[0x1];
     void* m_pTable0138;                          // +0x138  derived  the table of an object built in place here
     //     The methods of Sound store 0x1dbbe48 (unnamed, 6 slots) here.
-    uint8 _pad_0140[0x38];
+    uint32 m_Unk0140;                            // +0x140  kind not proven: compared, Steam 0x36e2c1, GOG 0x12c891
+    uint32 m_nUnk0144;                           // +0x144  masked, Steam 0x36e2ca, GOG 0x12c89a
+    uint8 m_Unk0148;                             // +0x148  kind not proven: compared, Steam 0x36e297, GOG 0x12c867
+    uint8 m_Unk0149;                             // +0x149  kind not proven: set to 1, Steam 0x2ceb2e, GOG 0x35983e
+    uint8 _pad_014A[0x6];
+    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x78307b, GOG 0x77c25f
+    uint8 _pad_0158[0x18];
+    uint8 m_Unk0170;                             // +0x170  only moved: written, Steam 0x783069, GOG 0x77c24d
+    uint8 m_Unk0171;                             // +0x171  only moved: written, Steam 0x783075, GOG 0x77c259
+    uint8 _pad_0172[0x6];
     uint8 m_nOn;                                 // +0x178  derived
     //     Lua Sound:SetOn: this field is the method's only effect on self. Property StartOn: its class's reader 0x782fb4 stores here the bool its object's property record holds for it, Get(record, Hash("StartOn"), default).
     uint8 _pad_0179[0x7];
@@ -57,6 +68,13 @@ static_assert(offsetof(Sound, m_bApplyOcclusion) == 0x134, "Sound::m_bApplyOcclu
 static_assert(offsetof(Sound, m_bNeedsPositionUpdates) == 0x135, "Sound::m_bNeedsPositionUpdates");
 static_assert(offsetof(Sound, m_bNeedsFrequentUpdates) == 0x136, "Sound::m_bNeedsFrequentUpdates");
 static_assert(offsetof(Sound, m_pTable0138) == 0x138, "Sound::m_pTable0138");
+static_assert(offsetof(Sound, m_Unk0140) == 0x140, "Sound::m_Unk0140");
+static_assert(offsetof(Sound, m_nUnk0144) == 0x144, "Sound::m_nUnk0144");
+static_assert(offsetof(Sound, m_Unk0148) == 0x148, "Sound::m_Unk0148");
+static_assert(offsetof(Sound, m_Unk0149) == 0x149, "Sound::m_Unk0149");
+static_assert(offsetof(Sound, m_pUnk0150) == 0x150, "Sound::m_pUnk0150");
+static_assert(offsetof(Sound, m_Unk0170) == 0x170, "Sound::m_Unk0170");
+static_assert(offsetof(Sound, m_Unk0171) == 0x171, "Sound::m_Unk0171");
 static_assert(offsetof(Sound, m_nOn) == 0x178, "Sound::m_nOn");
 
 }  // namespace sow

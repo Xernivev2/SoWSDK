@@ -25,12 +25,19 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 4 implementations; takes at least rdx (bool)
     SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 5 implementations; parameters not known
 
-    uint8 _pad_0120[0x8];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x108178, GOG 0x166067
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of CWorldUICharacter, CWorldUICollectible, CWorldUIFactionMember and 14 more store 0x1daaa20 (unnamed, 1 slot), 0x1dc0468 (unnamed, 2 slots), 0x1dc05d0 (unnamed, 2 slots) here.
-    uint8 _pad_0130[0x20];
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x60cd33, GOG 0x282d4f
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x60cd3e, GOG 0x282d5a
+    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x60bfd0, GOG 0x34f038
+    uint8 _pad_0148[0x8];
 };
 static_assert(sizeof(WorldMapNavMarker) == 0x150, "WorldMapNavMarker size");
+static_assert(offsetof(WorldMapNavMarker, m_pUnk0120) == 0x120, "WorldMapNavMarker::m_pUnk0120");
 static_assert(offsetof(WorldMapNavMarker, m_pTable0128) == 0x128, "WorldMapNavMarker::m_pTable0128");
+static_assert(offsetof(WorldMapNavMarker, m_pUnk0130) == 0x130, "WorldMapNavMarker::m_pUnk0130");
+static_assert(offsetof(WorldMapNavMarker, m_pUnk0138) == 0x138, "WorldMapNavMarker::m_pUnk0138");
+static_assert(offsetof(WorldMapNavMarker, m_pUnk0140) == 0x140, "WorldMapNavMarker::m_pUnk0140");
 
 }  // namespace sow

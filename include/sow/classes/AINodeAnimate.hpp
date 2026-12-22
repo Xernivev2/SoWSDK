@@ -26,7 +26,7 @@ public:
     SOW_UNNAMED_SLOT void* Unk_03E(void* pArg1) override;  // slot 0x3E, declared on AINodeAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0x4];
+    uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x694f16, GOG 0x697316
     uint8 m_bInteruptWithNewAnimate;             // +0x2B4  derived
     //     Property InteruptWithNewAnimate: its class's reader 0x529194 stores here the bool its object's property record holds for it, Get(record, Hash("InteruptWithNewAnimate"), default).
     uint8 m_bAnimateInPlace;                     // +0x2B5  derived
@@ -34,6 +34,7 @@ public:
     uint8 _pad_02B6[0x2];
 };
 static_assert(sizeof(AINodeAnimate) == 0x2B8, "AINodeAnimate size");
+static_assert(offsetof(AINodeAnimate, m_nUnk02B0) == 0x2B0, "AINodeAnimate::m_nUnk02B0");
 static_assert(offsetof(AINodeAnimate, m_bInteruptWithNewAnimate) == 0x2B4, "AINodeAnimate::m_bInteruptWithNewAnimate");
 static_assert(offsetof(AINodeAnimate, m_bAnimateInPlace) == 0x2B5, "AINodeAnimate::m_bAnimateInPlace");
 

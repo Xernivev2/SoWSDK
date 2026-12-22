@@ -26,9 +26,22 @@ public:
     uint8 _pad_0348[0x8];
     void* m_pTable0350;                          // +0x350  derived  the table of an object built in place here
     //     The methods of AnimatedCameraRig store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    uint8 _pad_0358[0x60];
+    void* m_pUnk0358;                            // +0x358  memory is reached through it, Steam 0x18690e7, GOG 0x1890c0b
+    void* m_pUnk0360;                            // +0x360  memory is reached through it, Steam 0x18690f2, GOG 0x1890c16
+    void* m_pUnk0368;                            // +0x368  an address is stored in it, Steam 0x6b2cb4d, GOG 0x1890d41
+    uint8 _pad_0370[0x8];
+    uint64 m_Unk0378;                            // +0x378  kind not proven: compared, Steam 0x17a420e, GOG 0x17cee5e
+    uint8 m_Unk0380;                             // +0x380  only moved: set to 0, Steam 0x6b2cb61, GOG 0x1890d55
+    uint8 _pad_0381[0x33];
+    uint32 m_Unk03B4;                            // +0x3B4  kind not proven: compared, Steam 0x186966a, GOG 0x189118e
 };
 static_assert(sizeof(AnimatedCameraRig) == 0x3B8, "AnimatedCameraRig size");
 static_assert(offsetof(AnimatedCameraRig, m_pTable0350) == 0x350, "AnimatedCameraRig::m_pTable0350");
+static_assert(offsetof(AnimatedCameraRig, m_pUnk0358) == 0x358, "AnimatedCameraRig::m_pUnk0358");
+static_assert(offsetof(AnimatedCameraRig, m_pUnk0360) == 0x360, "AnimatedCameraRig::m_pUnk0360");
+static_assert(offsetof(AnimatedCameraRig, m_pUnk0368) == 0x368, "AnimatedCameraRig::m_pUnk0368");
+static_assert(offsetof(AnimatedCameraRig, m_Unk0378) == 0x378, "AnimatedCameraRig::m_Unk0378");
+static_assert(offsetof(AnimatedCameraRig, m_Unk0380) == 0x380, "AnimatedCameraRig::m_Unk0380");
+static_assert(offsetof(AnimatedCameraRig, m_Unk03B4) == 0x3B4, "AnimatedCameraRig::m_Unk03B4");
 
 }  // namespace sow

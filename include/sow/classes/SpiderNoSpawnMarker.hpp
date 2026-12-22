@@ -22,8 +22,19 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x18];
+    uint32 m_Unk0120;                            // +0x120  only moved: written, Steam 0x1a370e7, GOG 0x1a58cc3
+    uint32 m_Unk0124;                            // +0x124  only moved: written, Steam 0x1a370f3, GOG 0x1a58ccf
+    uint32 m_Unk0128;                            // +0x128  only moved: written, Steam 0x1a370ff, GOG 0x1a58cdb
+    float m_fUnk012C;                            // +0x12C  a float instruction uses it, Steam 0x1a3714d, GOG 0x1a58d29
+    float m_fUnk0130;                            // +0x130  a float instruction uses it, Steam 0x1a37159, GOG 0x1a58d35
+    float m_fUnk0134;                            // +0x134  a float instruction uses it, Steam 0x1a37192, GOG 0x1a58d6e
 };
 static_assert(sizeof(SpiderNoSpawnMarker) == 0x138, "SpiderNoSpawnMarker size");
+static_assert(offsetof(SpiderNoSpawnMarker, m_Unk0120) == 0x120, "SpiderNoSpawnMarker::m_Unk0120");
+static_assert(offsetof(SpiderNoSpawnMarker, m_Unk0124) == 0x124, "SpiderNoSpawnMarker::m_Unk0124");
+static_assert(offsetof(SpiderNoSpawnMarker, m_Unk0128) == 0x128, "SpiderNoSpawnMarker::m_Unk0128");
+static_assert(offsetof(SpiderNoSpawnMarker, m_fUnk012C) == 0x12C, "SpiderNoSpawnMarker::m_fUnk012C");
+static_assert(offsetof(SpiderNoSpawnMarker, m_fUnk0130) == 0x130, "SpiderNoSpawnMarker::m_fUnk0130");
+static_assert(offsetof(SpiderNoSpawnMarker, m_fUnk0134) == 0x134, "SpiderNoSpawnMarker::m_fUnk0134");
 
 }  // namespace sow

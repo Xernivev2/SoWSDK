@@ -24,8 +24,16 @@ public:
     SOW_UNNAMED_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    uint8 _pad_0140[0x2020];
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x1d611ff, GOG 0x1d7ad7f
+    uint32 m_nUnk0150;                           // +0x150  used as an unsigned number, Steam 0x1d61e3e, GOG 0x1d7b9be
+    uint8 m_Unk0154;                             // +0x154  kind not proven: compared with zero, Steam 0x1d61331, GOG 0x1d7aeb1
+    uint8 _pad_0155[0x200B];
 };
 static_assert(sizeof(CClientCinematicCrowd) == 0x2160, "CClientCinematicCrowd size");
+static_assert(offsetof(CClientCinematicCrowd, m_pUnk0140) == 0x140, "CClientCinematicCrowd::m_pUnk0140");
+static_assert(offsetof(CClientCinematicCrowd, m_pUnk0148) == 0x148, "CClientCinematicCrowd::m_pUnk0148");
+static_assert(offsetof(CClientCinematicCrowd, m_nUnk0150) == 0x150, "CClientCinematicCrowd::m_nUnk0150");
+static_assert(offsetof(CClientCinematicCrowd, m_Unk0154) == 0x154, "CClientCinematicCrowd::m_Unk0154");
 
 }  // namespace sow

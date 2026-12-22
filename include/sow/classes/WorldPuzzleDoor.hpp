@@ -46,22 +46,58 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of WorldPuzzleDoor store 0x1f78a88 (second, 43 slots) here.
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1860eec, GOG 0x1888b48
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1860ef7, GOG 0x1888b53
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1860e18, GOG 0x1888a74
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x182bc24, GOG 0x1854408
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x1860e87, GOG 0x1888ae3
+    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x18618c5, GOG 0x1889521
     // +0x150 w:i64: Lua WorldPuzzleDoor:StartPuzzle
+    uint64 m_Unk0158;                            // +0x158  kind not proven: compared with zero, Steam 0x186188d, GOG 0x18894e9
     // +0x158 r:i64/w:i64: Lua WorldPuzzleDoor:StartPuzzle
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x18d325, GOG 0x1f98d9
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x18d330, GOG 0x1f98e4
+    void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x2e2126, GOG 0x32d0ca
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x1093a6, GOG 0x18937b
+    uint8 m_Unk0188;                             // +0x188  kind not proven: compared with zero, Steam 0x1861236, GOG 0x1888e92
     // +0x188 r:i8: Lua WorldPuzzleDoor:EndPuzzle
-    uint8 _pad_0128[0x61];
     uint8 m_bHidden;                             // +0x189  derived
     //     Lua GameBase:SetHidden: calls slot 0x20 and does nothing else; its implementation 0x6b247a0 stores its argument in this field.
+    uint8 m_Unk018A;                             // +0x18A  kind not proven: compared with zero, Steam 0x186117a, GOG 0x1888dd6
     // +0x18A r:i8/w:i8: Lua WorldPuzzleDoor:EndPuzzle
-    uint8 _pad_018A[0x6];
-    uint64 m_nConfig;                            // +0x190  derived
-    //     Property Config: its class's reader 0x1861694 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Config"), default).
+    uint8 _pad_018B[0x5];
+    void* m_pConfig;                             // +0x190  derived
+    //     Property Config: its class's reader 0x1861694 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Config"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x10d756.
+    void* m_pUnk0198;                            // +0x198  an address is stored in it, Steam 0x191577, GOG 0x174abf
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk01B0;                            // +0x1B0  an address is stored in it, Steam 0x1c3412, GOG 0x174ab6
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
     // +0x1B8 r:i64: Lua WorldPuzzleDoor:EndPuzzle, WorldPuzzleDoor:StartPuzzle
-    uint8 _pad_0198[0x28];
 };
 static_assert(sizeof(WorldPuzzleDoor) == 0x1C0, "WorldPuzzleDoor size");
 static_assert(offsetof(WorldPuzzleDoor, m_pTable0120) == 0x120, "WorldPuzzleDoor::m_pTable0120");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0128) == 0x128, "WorldPuzzleDoor::m_pUnk0128");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0130) == 0x130, "WorldPuzzleDoor::m_pUnk0130");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0138) == 0x138, "WorldPuzzleDoor::m_pUnk0138");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0140) == 0x140, "WorldPuzzleDoor::m_pUnk0140");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0148) == 0x148, "WorldPuzzleDoor::m_pUnk0148");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0150) == 0x150, "WorldPuzzleDoor::m_pUnk0150");
+static_assert(offsetof(WorldPuzzleDoor, m_Unk0158) == 0x158, "WorldPuzzleDoor::m_Unk0158");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0160) == 0x160, "WorldPuzzleDoor::m_pUnk0160");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0168) == 0x168, "WorldPuzzleDoor::m_pUnk0168");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0170) == 0x170, "WorldPuzzleDoor::m_pUnk0170");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0178) == 0x178, "WorldPuzzleDoor::m_pUnk0178");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0180) == 0x180, "WorldPuzzleDoor::m_pUnk0180");
+static_assert(offsetof(WorldPuzzleDoor, m_Unk0188) == 0x188, "WorldPuzzleDoor::m_Unk0188");
 static_assert(offsetof(WorldPuzzleDoor, m_bHidden) == 0x189, "WorldPuzzleDoor::m_bHidden");
-static_assert(offsetof(WorldPuzzleDoor, m_nConfig) == 0x190, "WorldPuzzleDoor::m_nConfig");
+static_assert(offsetof(WorldPuzzleDoor, m_Unk018A) == 0x18A, "WorldPuzzleDoor::m_Unk018A");
+static_assert(offsetof(WorldPuzzleDoor, m_pConfig) == 0x190, "WorldPuzzleDoor::m_pConfig");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk0198) == 0x198, "WorldPuzzleDoor::m_pUnk0198");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk01A0) == 0x1A0, "WorldPuzzleDoor::m_pUnk01A0");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk01A8) == 0x1A8, "WorldPuzzleDoor::m_pUnk01A8");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk01B0) == 0x1B0, "WorldPuzzleDoor::m_pUnk01B0");
+static_assert(offsetof(WorldPuzzleDoor, m_pUnk01B8) == 0x1B8, "WorldPuzzleDoor::m_pUnk01B8");
 
 }  // namespace sow

@@ -24,8 +24,21 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    uint8 _pad_0120[0x30];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1152732, GOG 0x11841ca
+    uint64 m_Unk0128;                            // +0x128  kind not proven: compared with zero, Steam 0x2b8d64, GOG 0x1bf884
+    // +0x130  8 bytes moved at once, one field or several: written, Steam 0x1c2b949, GOG 0x1c46979
+    uint8 _pad_0130[0x8];
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1a5b29, GOG 0x10d756
+    uint8 _pad_0140[0x8];
+    uint8 m_Unk0148;                             // +0x148  kind not proven: compared, Steam 0x705202, GOG 0x70cd36
+    uint8 _pad_0149[0x3];
+    uint32 m_nUnk014C;                           // +0x14C  used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
 };
 static_assert(sizeof(WeatherAreaFXController) == 0x150, "WeatherAreaFXController size");
+static_assert(offsetof(WeatherAreaFXController, m_pUnk0120) == 0x120, "WeatherAreaFXController::m_pUnk0120");
+static_assert(offsetof(WeatherAreaFXController, m_Unk0128) == 0x128, "WeatherAreaFXController::m_Unk0128");
+static_assert(offsetof(WeatherAreaFXController, m_pUnk0138) == 0x138, "WeatherAreaFXController::m_pUnk0138");
+static_assert(offsetof(WeatherAreaFXController, m_Unk0148) == 0x148, "WeatherAreaFXController::m_Unk0148");
+static_assert(offsetof(WeatherAreaFXController, m_nUnk014C) == 0x14C, "WeatherAreaFXController::m_nUnk014C");
 
 }  // namespace sow

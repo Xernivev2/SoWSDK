@@ -28,9 +28,10 @@ public:
 
     void* m_pTable0158;                          // +0x158  derived  the class's second table (a second base's part)
     //     The methods of DecalLightDirectional store 0x1fe0cd0 (second, 7 slots) here.
-    uint8 _pad_0160[0x8];
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x341c41, GOG 0x133e21
 };
 static_assert(sizeof(DecalLightDirectional) == 0x168, "DecalLightDirectional size");
 static_assert(offsetof(DecalLightDirectional, m_pTable0158) == 0x158, "DecalLightDirectional::m_pTable0158");
+static_assert(offsetof(DecalLightDirectional, m_pUnk0160) == 0x160, "DecalLightDirectional::m_pUnk0160");
 
 }  // namespace sow

@@ -24,8 +24,9 @@ public:
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on EffectPreviewer
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on EffectPreviewer
 
-    uint8 _pad_0128[0x8];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1762d4, GOG 0x10439c
 };
 static_assert(sizeof(FireStreamEffectPreviewer) == 0x130, "FireStreamEffectPreviewer size");
+static_assert(offsetof(FireStreamEffectPreviewer, m_pUnk0128) == 0x128, "FireStreamEffectPreviewer::m_pUnk0128");
 
 }  // namespace sow

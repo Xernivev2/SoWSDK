@@ -43,10 +43,14 @@ public:
         return reinterpret_cast<void (*)(Movie*)>(at)(this);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     // +0x120 r:i64: Lua Movie:Cache, Movie:Play
+    uint8 m_Unk0128;                             // +0x128  kind not proven: compared, Steam 0x1a13593, GOG 0x1a352d3
     // +0x128 w:i8: Lua Movie:Play
-    uint8 _pad_0120[0x10];
+    uint8 _pad_0129[0x7];
 };
 static_assert(sizeof(Movie) == 0x130, "Movie size");
+static_assert(offsetof(Movie, m_pUnk0120) == 0x120, "Movie::m_pUnk0120");
+static_assert(offsetof(Movie, m_Unk0128) == 0x128, "Movie::m_Unk0128");
 
 }  // namespace sow

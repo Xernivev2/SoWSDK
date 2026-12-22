@@ -65,20 +65,44 @@ public:
     //   void SetAlpha(uint8 nAlpha); (unproven)  Lua LightBase:SetAlpha; Steam 0x7c0de0, Gog 0x7bcd8c
     //   void SetColor(uint8 nArg1, uint8 nArg2, uint8 nArg3); (unproven)  Lua LightBase:SetColor; Steam 0x1becea0, Gog 0x1c0a754
 
+    uint8 m_Unk0120;                             // +0x120  kind not proven: compared with zero, Steam 0x1a64cae, GOG 0x1a86542
+    uint8 m_Unk0121;                             // +0x121  kind not proven: compared, Steam 0x10aecd, GOG 0x4f4361
+    uint8 _pad_0122[0x6];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x7836dc, GOG 0x77c748
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x7836e7, GOG 0x77c753
     // +0x138 r:i32/w:i32: Lua LightBase:SetAlpha, LightBase:SetColor
-    uint8 _pad_0120[0x1B];
+    // +0x138  4 bytes moved at once, one field or several: read, Steam 0x16da97, GOG 0x4f43eb
+    uint8 _pad_0138[0x3];
     uint8 m_nAlpha;                              // +0x13B  derived
     //     Lua LightBase:SetAlpha: its method 0x7c0de0 stores its argument in this field.
-    uint8 _pad_013C[0x4];
+    uint8 _pad_013C[0x1];
+    uint8 m_Unk013D;                             // +0x13D  only moved: read, Steam 0x16da4e, GOG 0x4f4432
+    uint8 m_Unk013E;                             // +0x13E  only moved: read, Steam 0x16da55, GOG 0x4f4439
+    uint8 m_Unk013F;                             // +0x13F  only moved: set to a constant, Steam 0x1bebaca, GOG 0x1c0937e
     float m_fLightRadius;                        // +0x140  derived
     //     Property LightRadius: its class's reader 0x1bec5f0 stores here the float its object's property record holds for it, Get(record, Hash("LightRadius"), default).
     float m_fIntensity;                          // +0x144  derived
     //     Lua LightBase:GetIntensity: this field is the method's only effect on self. Property IntensityScale: its class's reader 0x1bec5f0 stores here the float its object's property record holds for it, Get(record, Hash("IntensityScale"), default).
-    uint8 _pad_0148[0x10];
+    uint8 _pad_0148[0x4];
+    uint8 m_Unk014C;                             // +0x14C  kind not proven: compared with zero, Steam 0x10aef2, GOG 0x4f42f2
+    uint8 m_Unk014D;                             // +0x14D  kind not proven: compared with zero, Steam 0x16dc86, GOG 0x4f457e
+    uint8 _pad_014E[0x2];
+    uint32 m_Unk0150;                            // +0x150  kind not proven: compared, Steam 0x758782, GOG 0x6bde56
+    uint8 _pad_0154[0x4];
 };
 static_assert(sizeof(LightBase) == 0x158, "LightBase size");
+static_assert(offsetof(LightBase, m_Unk0120) == 0x120, "LightBase::m_Unk0120");
+static_assert(offsetof(LightBase, m_Unk0121) == 0x121, "LightBase::m_Unk0121");
+static_assert(offsetof(LightBase, m_pUnk0128) == 0x128, "LightBase::m_pUnk0128");
+static_assert(offsetof(LightBase, m_pUnk0130) == 0x130, "LightBase::m_pUnk0130");
 static_assert(offsetof(LightBase, m_nAlpha) == 0x13B, "LightBase::m_nAlpha");
+static_assert(offsetof(LightBase, m_Unk013D) == 0x13D, "LightBase::m_Unk013D");
+static_assert(offsetof(LightBase, m_Unk013E) == 0x13E, "LightBase::m_Unk013E");
+static_assert(offsetof(LightBase, m_Unk013F) == 0x13F, "LightBase::m_Unk013F");
 static_assert(offsetof(LightBase, m_fLightRadius) == 0x140, "LightBase::m_fLightRadius");
 static_assert(offsetof(LightBase, m_fIntensity) == 0x144, "LightBase::m_fIntensity");
+static_assert(offsetof(LightBase, m_Unk014C) == 0x14C, "LightBase::m_Unk014C");
+static_assert(offsetof(LightBase, m_Unk014D) == 0x14D, "LightBase::m_Unk014D");
+static_assert(offsetof(LightBase, m_Unk0150) == 0x150, "LightBase::m_Unk0150");
 
 }  // namespace sow

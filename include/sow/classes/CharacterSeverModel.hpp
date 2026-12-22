@@ -22,16 +22,68 @@ public:
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_022() override;  // slot 0x22, declared on GameBase
 
-    uint8 _pad_0120[0x28];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x578f5e, GOG 0x5a28c2
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x578f69, GOG 0x5a28cd
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x110dd0, GOG 0x10d5f8
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x102595, GOG 0x1fe230
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
     //     The methods of CharacterSeverModel store 0x1daaa20 (unnamed, 1 slot), 0x1db6bf0 (unnamed, 2 slots) here.
-    uint8 _pad_0150[0x20];
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1a2630f, GOG 0x1a47ed3
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1a2631a, GOG 0x1a47ede
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x4ca4a2, GOG 0x18f0fe
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc
     void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
     //     The methods of CharacterSeverModel store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here.
-    uint8 _pad_0178[0x98];
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x3f5389, GOG 0x2e0999
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x3f5394, GOG 0x2e09a4
+    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x5bd512, GOG 0x4a859e
+    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    uint8 _pad_01E0[0x18];
+    void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    void* m_pUnk0200;                            // +0x200  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    uint8 _pad_0208[0x4];
+    uint8 m_Unk020C;                             // +0x20C  kind not proven: compared, Steam 0x579009, GOG 0x5a19ed
+    uint8 m_Unk020D;                             // +0x20D  kind not proven: compared, Steam 0x578ffd, GOG 0x5a19e1
+    uint8 _pad_020E[0x2];
 };
 static_assert(sizeof(CharacterSeverModel) == 0x210, "CharacterSeverModel size");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0120) == 0x120, "CharacterSeverModel::m_pUnk0120");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0128) == 0x128, "CharacterSeverModel::m_pUnk0128");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0130) == 0x130, "CharacterSeverModel::m_pUnk0130");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0138) == 0x138, "CharacterSeverModel::m_pUnk0138");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0140) == 0x140, "CharacterSeverModel::m_pUnk0140");
 static_assert(offsetof(CharacterSeverModel, m_pTable0148) == 0x148, "CharacterSeverModel::m_pTable0148");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0150) == 0x150, "CharacterSeverModel::m_pUnk0150");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0158) == 0x158, "CharacterSeverModel::m_pUnk0158");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0160) == 0x160, "CharacterSeverModel::m_pUnk0160");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0168) == 0x168, "CharacterSeverModel::m_pUnk0168");
 static_assert(offsetof(CharacterSeverModel, m_pTable0170) == 0x170, "CharacterSeverModel::m_pTable0170");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0178) == 0x178, "CharacterSeverModel::m_pUnk0178");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0180) == 0x180, "CharacterSeverModel::m_pUnk0180");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0188) == 0x188, "CharacterSeverModel::m_pUnk0188");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0190) == 0x190, "CharacterSeverModel::m_pUnk0190");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0198) == 0x198, "CharacterSeverModel::m_pUnk0198");
+static_assert(offsetof(CharacterSeverModel, m_pUnk01A0) == 0x1A0, "CharacterSeverModel::m_pUnk01A0");
+static_assert(offsetof(CharacterSeverModel, m_pUnk01A8) == 0x1A8, "CharacterSeverModel::m_pUnk01A8");
+static_assert(offsetof(CharacterSeverModel, m_pUnk01B0) == 0x1B0, "CharacterSeverModel::m_pUnk01B0");
+static_assert(offsetof(CharacterSeverModel, m_pUnk01B8) == 0x1B8, "CharacterSeverModel::m_pUnk01B8");
+static_assert(offsetof(CharacterSeverModel, m_pUnk01C0) == 0x1C0, "CharacterSeverModel::m_pUnk01C0");
+static_assert(offsetof(CharacterSeverModel, m_pUnk01C8) == 0x1C8, "CharacterSeverModel::m_pUnk01C8");
+static_assert(offsetof(CharacterSeverModel, m_pUnk01D0) == 0x1D0, "CharacterSeverModel::m_pUnk01D0");
+static_assert(offsetof(CharacterSeverModel, m_pUnk01D8) == 0x1D8, "CharacterSeverModel::m_pUnk01D8");
+static_assert(offsetof(CharacterSeverModel, m_pUnk01F8) == 0x1F8, "CharacterSeverModel::m_pUnk01F8");
+static_assert(offsetof(CharacterSeverModel, m_pUnk0200) == 0x200, "CharacterSeverModel::m_pUnk0200");
+static_assert(offsetof(CharacterSeverModel, m_Unk020C) == 0x20C, "CharacterSeverModel::m_Unk020C");
+static_assert(offsetof(CharacterSeverModel, m_Unk020D) == 0x20D, "CharacterSeverModel::m_Unk020D");
 
 }  // namespace sow

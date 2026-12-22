@@ -91,26 +91,41 @@ public:
         return reinterpret_cast<void (*)(ScriptTimer*)>(at)(this);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x79228c, GOG 0x78cc1c
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x792297, GOG 0x78cc27
+    uint32 m_nUnk0130;                           // +0x130  masked, Steam 0x1a29fb6, GOG 0x1a4bb92
     // +0x130 r:i32/w:i64: Lua ScriptTimer:AddTime, ScriptTimer:SetTickLength, ScriptTimer:Stop
-    uint8 _pad_0120[0x14];
-    int32 m_nIntervalMax;                        // +0x134  derived
-    //     Lua ScriptTimer:GetIntervalMax: this field is the method's only effect on self.
+    uint32 m_nIntervalMax;                       // +0x134  derived
+    //     Lua ScriptTimer:GetIntervalMax: this field is the method's only effect on self. Its type by its uses: used as an unsigned number, Steam 0x1a29f76, GOG 0x1a4bb52.
+    uint32 m_nUnk0138;                           // +0x138  masked, Steam 0x1a29fbf, GOG 0x1a4bb9b
     // +0x138 r:i32/w:i64: Lua ScriptTimer:Pause, ScriptTimer:Resume, ScriptTimer:Stop
-    uint8 _pad_0138[0x8];
-    int32 m_nTickLength;                         // +0x140  derived
-    //     Lua ScriptTimer:GetTickLength: this field is the method's only effect on self.
+    uint32 m_nUnk013C;                           // +0x13C  masked, Steam 0x1a29fc2, GOG 0x1a4bb9e
+    uint32 m_nTickLength;                        // +0x140  derived
+    //     Lua ScriptTimer:GetTickLength: this field is the method's only effect on self. Its type by its uses: used as an unsigned number, Steam 0x1a29ea9, GOG 0x1a4ba85.
+    uint32 m_nUnk0144;                           // +0x144  masked, Steam 0x1a29fc9, GOG 0x1a4bba5
     // +0x144 r:i32: Lua ScriptTimer:Pause, ScriptTimer:Resume
+    uint8 m_nUnk0148;                            // +0x148  masked, Steam 0x1a2a003, GOG 0x1a4bbdf
     // +0x148 r:i8/w:i8: Lua ScriptTimer:Pause, ScriptTimer:Resume
+    uint8 m_Unk0149;                             // +0x149  kind not proven: compared, Steam 0x7b45aa, GOG 0x7af23a
     // +0x149 r:i8/w:i8: Lua ScriptTimer:Start, ScriptTimer:Stop
+    uint8 m_Unk014A;                             // +0x14A  only moved: written, Steam 0x1a2a0ca, GOG 0x1a4bca6
     // +0x14A w:i8: Lua ScriptTimer:Start
-    uint8 _pad_0144[0x7];
     uint8 m_bIsPositive;                         // +0x14B  derived
     //     Lua ScriptTimer:SetIsPositive: this field is the method's only effect on self.
     uint8 _pad_014C[0x4];
 };
 static_assert(sizeof(ScriptTimer) == 0x150, "ScriptTimer size");
+static_assert(offsetof(ScriptTimer, m_pUnk0120) == 0x120, "ScriptTimer::m_pUnk0120");
+static_assert(offsetof(ScriptTimer, m_pUnk0128) == 0x128, "ScriptTimer::m_pUnk0128");
+static_assert(offsetof(ScriptTimer, m_nUnk0130) == 0x130, "ScriptTimer::m_nUnk0130");
 static_assert(offsetof(ScriptTimer, m_nIntervalMax) == 0x134, "ScriptTimer::m_nIntervalMax");
+static_assert(offsetof(ScriptTimer, m_nUnk0138) == 0x138, "ScriptTimer::m_nUnk0138");
+static_assert(offsetof(ScriptTimer, m_nUnk013C) == 0x13C, "ScriptTimer::m_nUnk013C");
 static_assert(offsetof(ScriptTimer, m_nTickLength) == 0x140, "ScriptTimer::m_nTickLength");
+static_assert(offsetof(ScriptTimer, m_nUnk0144) == 0x144, "ScriptTimer::m_nUnk0144");
+static_assert(offsetof(ScriptTimer, m_nUnk0148) == 0x148, "ScriptTimer::m_nUnk0148");
+static_assert(offsetof(ScriptTimer, m_Unk0149) == 0x149, "ScriptTimer::m_Unk0149");
+static_assert(offsetof(ScriptTimer, m_Unk014A) == 0x14A, "ScriptTimer::m_Unk014A");
 static_assert(offsetof(ScriptTimer, m_bIsPositive) == 0x14B, "ScriptTimer::m_bIsPositive");
 
 }  // namespace sow

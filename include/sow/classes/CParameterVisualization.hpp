@@ -24,13 +24,29 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of CParameterVisualization store 0x1ffb740 (unnamed, 3 slots) here.
-    uint8 _pad_0128[0x30];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1c852db, GOG 0x1c9ff73
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1c852e7, GOG 0x1c9ff7f
+    uint8 _pad_0138[0x8];
+    uint64 m_Unk0140;                            // +0x140  kind not proven: compared, Steam 0x1c8550b, GOG 0x1ca01a3
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
+    // +0x150  8 bytes moved at once, one field or several: written, Steam 0x70344d2, GOG 0x1ca0357
+    uint8 _pad_0150[0x8];
     void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
     //     The methods of CParameterVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1ce0 (unnamed, 2 slots), 0x1db1d00 (unnamed, 2 slots) here.
-    uint8 _pad_0160[0x28];
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x1c85340, GOG 0x1c9ffd8
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x1c8534b, GOG 0x1c9ffe3
+    void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x7032fd8, GOG 0x1ca0180
+    uint8 _pad_0178[0x10];
 };
 static_assert(sizeof(CParameterVisualization) == 0x188, "CParameterVisualization size");
 static_assert(offsetof(CParameterVisualization, m_pTable0120) == 0x120, "CParameterVisualization::m_pTable0120");
+static_assert(offsetof(CParameterVisualization, m_pUnk0128) == 0x128, "CParameterVisualization::m_pUnk0128");
+static_assert(offsetof(CParameterVisualization, m_pUnk0130) == 0x130, "CParameterVisualization::m_pUnk0130");
+static_assert(offsetof(CParameterVisualization, m_Unk0140) == 0x140, "CParameterVisualization::m_Unk0140");
+static_assert(offsetof(CParameterVisualization, m_pUnk0148) == 0x148, "CParameterVisualization::m_pUnk0148");
 static_assert(offsetof(CParameterVisualization, m_pTable0158) == 0x158, "CParameterVisualization::m_pTable0158");
+static_assert(offsetof(CParameterVisualization, m_pUnk0160) == 0x160, "CParameterVisualization::m_pUnk0160");
+static_assert(offsetof(CParameterVisualization, m_pUnk0168) == 0x168, "CParameterVisualization::m_pUnk0168");
+static_assert(offsetof(CParameterVisualization, m_pUnk0170) == 0x170, "CParameterVisualization::m_pUnk0170");
 
 }  // namespace sow

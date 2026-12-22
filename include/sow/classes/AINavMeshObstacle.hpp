@@ -23,8 +23,10 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
-    uint8 _pad_0120[0x8];
+    uint8 m_Unk0120;                             // +0x120  kind not proven: compared with zero, Steam 0x5b22ca, GOG 0x4acd9e
+    uint8 _pad_0121[0x7];
 };
 static_assert(sizeof(AINavMeshObstacle) == 0x128, "AINavMeshObstacle size");
+static_assert(offsetof(AINavMeshObstacle, m_Unk0120) == 0x120, "AINavMeshObstacle::m_Unk0120");
 
 }  // namespace sow

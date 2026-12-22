@@ -28,16 +28,21 @@ public:
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x23, Lua PhysicsTestCollect:SetEnabled
     virtual bool GetEnabled();  // slot 0x24, Lua PhysicsTestCollect:GetEnabled
 
-    uint8 _pad_0120[0x8];
+    uint32 m_Unk0120;                            // +0x120  only moved: read, Steam 0x1a53149, GOG 0x1a74b2d
+    // +0x124  4 bytes moved at once, one field or several: read, Steam 0x1a53123, GOG 0x1a74b07
+    uint8 _pad_0124[0x4];
     uint8 m_bEnabled;                            // +0x128  derived
     //     Lua PhysicsTestCollect:GetEnabled: calls slot 0x24 and does nothing else; its implementation 0x1a52e3c returns this field. Property Enabled: its class's reader 0x1a52f38 stores here the bool its object's property record holds for it, Get(record, Hash("Enabled"), default).
     uint8 _pad_0129[0x3];
     float m_fRadius;                             // +0x12C  derived
     //     Property Radius: its class's reader 0x1a52f38 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
-    uint8 _pad_0130[0x8];
+    uint32 m_Unk0130;                            // +0x130  kind not proven: compared with zero, Steam 0x1a53139, GOG 0x1a74b1d
+    uint8 _pad_0134[0x4];
 };
 static_assert(sizeof(PhysicsTestCollect) == 0x138, "PhysicsTestCollect size");
+static_assert(offsetof(PhysicsTestCollect, m_Unk0120) == 0x120, "PhysicsTestCollect::m_Unk0120");
 static_assert(offsetof(PhysicsTestCollect, m_bEnabled) == 0x128, "PhysicsTestCollect::m_bEnabled");
 static_assert(offsetof(PhysicsTestCollect, m_fRadius) == 0x12C, "PhysicsTestCollect::m_fRadius");
+static_assert(offsetof(PhysicsTestCollect, m_Unk0130) == 0x130, "PhysicsTestCollect::m_Unk0130");
 
 }  // namespace sow

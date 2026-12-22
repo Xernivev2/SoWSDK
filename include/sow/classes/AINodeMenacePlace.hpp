@@ -26,16 +26,25 @@ public:
     SOW_UNNAMED_SLOT void* Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0x8];
+    uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x35c37e, GOG 0x414fba
+    uint8 _pad_02B4[0x4];
     float m_fRadius;                             // +0x2B8  derived
     //     Property Radius: its class's reader 0x35c084 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_02BC[0x4];
     void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
     //     The methods of AINodeMenacePlace store 0x1daa9e0 (unnamed, 2 slots) here.
-    uint8 _pad_02C8[0x20];
+    void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
+    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
+    void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x2bfbef, GOG 0x520c13
+    uint64 m_Unk02E0;                            // +0x2E0  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
 };
 static_assert(sizeof(AINodeMenacePlace) == 0x2E8, "AINodeMenacePlace size");
+static_assert(offsetof(AINodeMenacePlace, m_nUnk02B0) == 0x2B0, "AINodeMenacePlace::m_nUnk02B0");
 static_assert(offsetof(AINodeMenacePlace, m_fRadius) == 0x2B8, "AINodeMenacePlace::m_fRadius");
 static_assert(offsetof(AINodeMenacePlace, m_pTable02C0) == 0x2C0, "AINodeMenacePlace::m_pTable02C0");
+static_assert(offsetof(AINodeMenacePlace, m_pUnk02C8) == 0x2C8, "AINodeMenacePlace::m_pUnk02C8");
+static_assert(offsetof(AINodeMenacePlace, m_pUnk02D0) == 0x2D0, "AINodeMenacePlace::m_pUnk02D0");
+static_assert(offsetof(AINodeMenacePlace, m_pUnk02D8) == 0x2D8, "AINodeMenacePlace::m_pUnk02D8");
+static_assert(offsetof(AINodeMenacePlace, m_Unk02E0) == 0x2E0, "AINodeMenacePlace::m_Unk02E0");
 
 }  // namespace sow

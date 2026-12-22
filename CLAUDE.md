@@ -269,7 +269,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   off` to a function whose every write over its own first 8 bytes stores zero or one object a
   builder returned for an allocation of a constant size, which writes through no pointer the walk
   lost and hands its `this` to no call (read as a global's object: `globalobj.table_of`); the
-  member, wholly in the class's own part, past its C++ base: 32 on both builds, 31 declared
+  member, wholly in the class's own part, past its C++ base: 32 on both builds, 30 declared
   `m_pUnk<offset>` pointers. Only that store is claimed: any code holding the object may store into
   the member after it (a move assignment).
 - The class list (`sdkgen/registration.py`, measured 2026-12-18): the class setup stores 435
@@ -322,6 +322,22 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   sets the flags, reads it signed or unsigned, but a value widened with movzx or movsx and then
   compared has its extension's sign. A register only inside an address is read through (the
   base: an address) or an integer (an index); `lea` reaches no memory.
+- Fields (`sdkgen/objwalk.py`, `objclass.py`, `fields.py`, `fields.json`, measured 2026-12-22): a place is a
+  path from an object; each function is walked once with its four register parameters as roots, and `Reach` puts what
+  a callee does with an address or a value it is handed onto the caller's object (24 calls deep, some 19,000 functions). A
+  function several classes hold runs on their nearest common C++ class; a place belongs to the class whose own part
+  holds it. GUARDS: under a class question (a ClassDef chain walk, inline or by a helper, 28 of these; a virtual function's
+  constant answer, `mov al, 1` too; a table or an entry compared) a use counts for the classes that meet it. PREMISES: an
+  answer that is computed meets every question; a callee keeps no frame address after it returns (measured: assuming it
+  does changes nothing).
+- What a field's uses prove: a move of 1, 2 or 4 bytes a width (no such move is wider than its field where other uses
+  prove one), of 8 bytes none (MSVC copies two 4-byte fields with one: nine places); a constant may set several fields;
+  8 bytes compared, masked or added to may be an address. A byte is a flag by a `setcc`, or by 1 beside 0 or a zero test,
+  and by no other constant over it, any of a wider one's bytes included. An unsigned order against a constant shows no sign (a range check); a value widened with
+  zeros has none. A use within 32 bytes of a field compared with a constant other than 0 may be a union's part: in
+  doubt ("pointer?"), it proves nothing. A register a loop changes is not known after it, but where it follows a
+  link (from a widget to its parent). A callee that reaches below the address it is handed reads a block's header (the allocator's three). A field
+  takes both builds' uses together and must be used on both: 6,575 in 237 classes, 0 differ.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class.
 - Class identity (`sdkgen/census.py`, measured 2026-12-16): a table some code stores at `[x + 0]`

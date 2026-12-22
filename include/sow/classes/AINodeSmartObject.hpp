@@ -36,17 +36,38 @@ public:
 
     float m_fReactivationTime;                   // +0x240  derived
     //     Property ReactivationTime: its class's reader 0x3600c8 stores here the float its object's property record holds for it, Get(record, Hash("ReactivationTime"), default).
-    uint8 _pad_0244[0x14];
+    uint8 _pad_0244[0x4];
+    void* m_pUnk0248;                            // +0x248  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
+    void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     void* m_pTable0258;                          // +0x258  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 13 more store 0x1daaa00 (unnamed, 2 slots) here.
-    uint8 _pad_0260[0x28];
+    void* m_pUnk0260;                            // +0x260  memory is reached through it, Steam 0x19168d, GOG 0x1fdd0d
+    void* m_pUnk0268;                            // +0x268  memory is reached through it, Steam 0x191698, GOG 0x1fdd18
+    void* m_pUnk0270;                            // +0x270  an address is stored in it, Steam 0x2bff4c, GOG 0x520f70
+    void* m_pUnk0278;                            // +0x278  memory is reached through it, Steam 0x111e660, GOG 0x115c53a
+    uint8 m_Unk0280;                             // +0x280  kind not proven: compared with zero, Steam 0x120128, GOG 0x139be0
+    uint8 _pad_0281[0x7];
     void* m_pTable0288;                          // +0x288  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 13 more store 0x1db0718 (unnamed, 2 slots) here.
-    uint8 _pad_0290[0x20];
+    void* m_pUnk0290;                            // +0x290  memory is reached through it, Steam 0x697c61, GOG 0x71a825
+    void* m_pUnk0298;                            // +0x298  memory is reached through it, Steam 0x697c6c, GOG 0x71a830
+    void* m_pUnk02A0;                            // +0x2A0  an address is stored in it, Steam 0x2bff70, GOG 0x520f94
+    void* m_pUnk02A8;                            // +0x2A8  memory is reached through it, Steam 0x109ed6, GOG 0x166067
 };
 static_assert(sizeof(AINodeSmartObject) == 0x2B0, "AINodeSmartObject size");
 static_assert(offsetof(AINodeSmartObject, m_fReactivationTime) == 0x240, "AINodeSmartObject::m_fReactivationTime");
+static_assert(offsetof(AINodeSmartObject, m_pUnk0248) == 0x248, "AINodeSmartObject::m_pUnk0248");
+static_assert(offsetof(AINodeSmartObject, m_pUnk0250) == 0x250, "AINodeSmartObject::m_pUnk0250");
 static_assert(offsetof(AINodeSmartObject, m_pTable0258) == 0x258, "AINodeSmartObject::m_pTable0258");
+static_assert(offsetof(AINodeSmartObject, m_pUnk0260) == 0x260, "AINodeSmartObject::m_pUnk0260");
+static_assert(offsetof(AINodeSmartObject, m_pUnk0268) == 0x268, "AINodeSmartObject::m_pUnk0268");
+static_assert(offsetof(AINodeSmartObject, m_pUnk0270) == 0x270, "AINodeSmartObject::m_pUnk0270");
+static_assert(offsetof(AINodeSmartObject, m_pUnk0278) == 0x278, "AINodeSmartObject::m_pUnk0278");
+static_assert(offsetof(AINodeSmartObject, m_Unk0280) == 0x280, "AINodeSmartObject::m_Unk0280");
 static_assert(offsetof(AINodeSmartObject, m_pTable0288) == 0x288, "AINodeSmartObject::m_pTable0288");
+static_assert(offsetof(AINodeSmartObject, m_pUnk0290) == 0x290, "AINodeSmartObject::m_pUnk0290");
+static_assert(offsetof(AINodeSmartObject, m_pUnk0298) == 0x298, "AINodeSmartObject::m_pUnk0298");
+static_assert(offsetof(AINodeSmartObject, m_pUnk02A0) == 0x2A0, "AINodeSmartObject::m_pUnk02A0");
+static_assert(offsetof(AINodeSmartObject, m_pUnk02A8) == 0x2A8, "AINodeSmartObject::m_pUnk02A8");
 
 }  // namespace sow

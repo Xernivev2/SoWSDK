@@ -63,31 +63,129 @@ public:
     //     The methods of WorldFocusPuzzle store 0x200d158 (second, 43 slots) here.
     void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
     //     The methods of WorldFocusPuzzle store 0x200d2b0 (unnamed, 3 slots) here.
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x115f21c, GOG 0x1189e14
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1d7145f, GOG 0x1d8afdf
+    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1d73121, GOG 0x1d8cca1
     // +0x140 w:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
+    uint64 m_Unk0148;                            // +0x148  kind not proven: compared with zero, Steam 0x1d730ed, GOG 0x1d8cc6d
     // +0x148 r:i64/w:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
+    uint32 m_nUnk0150;                           // +0x150  used as an integer, Steam 0x1d73456, GOG 0x1d8cfd6
     // +0x150 r:i32/w:i32: Lua WorldFocusPuzzle:GetEnabled, WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
+    uint8 _pad_0154[0x4];
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    uint8 _pad_0160[0x8];
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x168 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    uint8 _pad_0130[0x40];
     void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
     //     The methods of WorldFocusPuzzle store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
+    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
+    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x1d71385, GOG 0x1d8af05
+    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x190 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    uint8 _pad_0178[0x20];
     void* m_pTable0198;                          // +0x198  derived  the table of an object built in place here
     //     The methods of WorldFocusPuzzle store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x1d7153a, GOG 0x1d8b0ba
+    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1d71545, GOG 0x1d8b0c5
+    void* m_pUnk01B0;                            // +0x1B0  an address is stored in it, Steam 0x1d713a9, GOG 0x1d8af29
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x1a07c96, GOG 0x1a29a3e
     // +0x1B8 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
+    uint32 m_Unk01C8;                            // +0x1C8  kind not proven: compared with zero, Steam 0x1d73606, GOG 0x1d8d186
     // +0x1C8 r:i32/w:i32: Lua WorldFocusPuzzle:Reset
+    uint8 _pad_01CC[0x4];
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x1d737d0, GOG 0x1d8d350
+    uint32 m_nUnk01E0;                           // +0x1E0  used as an unsigned number, Steam 0x1d7366a, GOG 0x1d8d1ea
+    uint8 m_Unk01E4;                             // +0x1E4  kind not proven: compared with zero, Steam 0x1d714da, GOG 0x1d8b05a
+    uint8 _pad_01E5[0x3];
+    uint8 m_Unk01E8;                             // +0x1E8  kind not proven: compared with zero, Steam 0x1d71c71, GOG 0x1d8b7f1
+    uint8 m_bUnk01E9;                            // +0x1E9  set to 1, Steam 0x1d73f14, GOG 0x1d8da94
+    uint8 m_bUnk01EA;                            // +0x1EA  set to 1, Steam 0x1d73eff, GOG 0x1d8da7f
+    uint8 _pad_01EB[0x1];
+    float m_fUnk01EC;                            // +0x1EC  a float instruction uses it, Steam 0x1d71bcb, GOG 0x1d8b74b
+    float m_fUnk01F0;                            // +0x1F0  a float instruction uses it, Steam 0x1d71cb9, GOG 0x1d8b839
+    float m_fUnk01F4;                            // +0x1F4  a float instruction uses it, Steam 0x1d71cc5, GOG 0x1d8b845
+    uint32 m_nUnk01F8;                           // +0x1F8  used as an unsigned number, Steam 0x1d717cb, GOG 0x1d8b34b
+    float m_fUnk01FC;                            // +0x1FC  a float instruction uses it, Steam 0x1d71ea4, GOG 0x1d8ba24
+    float m_fUnk0200;                            // +0x200  a float instruction uses it, Steam 0x1d71eb2, GOG 0x1d8ba32
+    float m_fUnk0204;                            // +0x204  a float instruction uses it, Steam 0x1d71ec3, GOG 0x1d8ba43
+    uint8 _pad_0208[0xB4];
+    uint8 m_Unk02BC;                             // +0x2BC  kind not proven: compared with zero, Steam 0x1d71c71, GOG 0x1d8b7f1
+    uint8 m_bUnk02BD;                            // +0x2BD  set to 1, Steam 0x1d73f14, GOG 0x1d8da94
+    uint8 m_bUnk02BE;                            // +0x2BE  set to 1, Steam 0x1d73eff, GOG 0x1d8da7f
+    uint8 _pad_02BF[0x1];
+    float m_fUnk02C0;                            // +0x2C0  a float instruction uses it, Steam 0x1d71bcb, GOG 0x1d8b74b
+    float m_fUnk02C4;                            // +0x2C4  a float instruction uses it, Steam 0x1d71cb9, GOG 0x1d8b839
+    float m_fUnk02C8;                            // +0x2C8  a float instruction uses it, Steam 0x1d71cc5, GOG 0x1d8b845
+    uint32 m_nUnk02CC;                           // +0x2CC  used as an unsigned number, Steam 0x1d717cb, GOG 0x1d8b34b
+    float m_fUnk02D0;                            // +0x2D0  a float instruction uses it, Steam 0x1d71ea4, GOG 0x1d8ba24
+    float m_fUnk02D4;                            // +0x2D4  a float instruction uses it, Steam 0x1d71eb2, GOG 0x1d8ba32
+    float m_fUnk02D8;                            // +0x2D8  a float instruction uses it, Steam 0x1d71ec3, GOG 0x1d8ba43
+    uint8 _pad_02DC[0xB4];
+    float m_fUnk0390;                            // +0x390  a float instruction uses it, Steam 0x1d734e8, GOG 0x1d8d068
     // +0x390 w:i32: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
+    float m_fUnk0394;                            // +0x394  a float instruction uses it, Steam 0x1d73056, GOG 0x1d8cbd6
     // +0x394 w:f32: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    uint8 _pad_01A0[0x1F8];
     uint8 m_bScriptActivated;                    // +0x398  derived
     //     Property ScriptActivated: its class's reader 0x1d73324 stores here the bool its object's property record holds for it, Get(record, Hash("ScriptActivated"), default).
-    uint8 _pad_0399[0xF];
+    uint8 m_Unk0399;                             // +0x399  kind not proven: compared with zero, Steam 0x1d73aa4, GOG 0x1d8d624
+    uint8 _pad_039A[0x2];
+    float m_fUnk039C;                            // +0x39C  a float instruction uses it, Steam 0x1d73adf, GOG 0x1d8d65f
+    float m_fUnk03A0;                            // +0x3A0  a float instruction uses it, Steam 0x1d73ae7, GOG 0x1d8d667
+    uint8 _pad_03A4[0x4];
 };
 static_assert(sizeof(WorldFocusPuzzle) == 0x3A8, "WorldFocusPuzzle size");
 static_assert(offsetof(WorldFocusPuzzle, m_pTable0120) == 0x120, "WorldFocusPuzzle::m_pTable0120");
 static_assert(offsetof(WorldFocusPuzzle, m_pTable0128) == 0x128, "WorldFocusPuzzle::m_pTable0128");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk0130) == 0x130, "WorldFocusPuzzle::m_pUnk0130");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk0138) == 0x138, "WorldFocusPuzzle::m_pUnk0138");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk0140) == 0x140, "WorldFocusPuzzle::m_pUnk0140");
+static_assert(offsetof(WorldFocusPuzzle, m_Unk0148) == 0x148, "WorldFocusPuzzle::m_Unk0148");
+static_assert(offsetof(WorldFocusPuzzle, m_nUnk0150) == 0x150, "WorldFocusPuzzle::m_nUnk0150");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk0158) == 0x158, "WorldFocusPuzzle::m_pUnk0158");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk0168) == 0x168, "WorldFocusPuzzle::m_pUnk0168");
 static_assert(offsetof(WorldFocusPuzzle, m_pTable0170) == 0x170, "WorldFocusPuzzle::m_pTable0170");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk0178) == 0x178, "WorldFocusPuzzle::m_pUnk0178");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk0180) == 0x180, "WorldFocusPuzzle::m_pUnk0180");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk0188) == 0x188, "WorldFocusPuzzle::m_pUnk0188");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk0190) == 0x190, "WorldFocusPuzzle::m_pUnk0190");
 static_assert(offsetof(WorldFocusPuzzle, m_pTable0198) == 0x198, "WorldFocusPuzzle::m_pTable0198");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk01A0) == 0x1A0, "WorldFocusPuzzle::m_pUnk01A0");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk01A8) == 0x1A8, "WorldFocusPuzzle::m_pUnk01A8");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk01B0) == 0x1B0, "WorldFocusPuzzle::m_pUnk01B0");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk01B8) == 0x1B8, "WorldFocusPuzzle::m_pUnk01B8");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk01C0) == 0x1C0, "WorldFocusPuzzle::m_pUnk01C0");
+static_assert(offsetof(WorldFocusPuzzle, m_Unk01C8) == 0x1C8, "WorldFocusPuzzle::m_Unk01C8");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk01D0) == 0x1D0, "WorldFocusPuzzle::m_pUnk01D0");
+static_assert(offsetof(WorldFocusPuzzle, m_pUnk01D8) == 0x1D8, "WorldFocusPuzzle::m_pUnk01D8");
+static_assert(offsetof(WorldFocusPuzzle, m_nUnk01E0) == 0x1E0, "WorldFocusPuzzle::m_nUnk01E0");
+static_assert(offsetof(WorldFocusPuzzle, m_Unk01E4) == 0x1E4, "WorldFocusPuzzle::m_Unk01E4");
+static_assert(offsetof(WorldFocusPuzzle, m_Unk01E8) == 0x1E8, "WorldFocusPuzzle::m_Unk01E8");
+static_assert(offsetof(WorldFocusPuzzle, m_bUnk01E9) == 0x1E9, "WorldFocusPuzzle::m_bUnk01E9");
+static_assert(offsetof(WorldFocusPuzzle, m_bUnk01EA) == 0x1EA, "WorldFocusPuzzle::m_bUnk01EA");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk01EC) == 0x1EC, "WorldFocusPuzzle::m_fUnk01EC");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk01F0) == 0x1F0, "WorldFocusPuzzle::m_fUnk01F0");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk01F4) == 0x1F4, "WorldFocusPuzzle::m_fUnk01F4");
+static_assert(offsetof(WorldFocusPuzzle, m_nUnk01F8) == 0x1F8, "WorldFocusPuzzle::m_nUnk01F8");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk01FC) == 0x1FC, "WorldFocusPuzzle::m_fUnk01FC");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk0200) == 0x200, "WorldFocusPuzzle::m_fUnk0200");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk0204) == 0x204, "WorldFocusPuzzle::m_fUnk0204");
+static_assert(offsetof(WorldFocusPuzzle, m_Unk02BC) == 0x2BC, "WorldFocusPuzzle::m_Unk02BC");
+static_assert(offsetof(WorldFocusPuzzle, m_bUnk02BD) == 0x2BD, "WorldFocusPuzzle::m_bUnk02BD");
+static_assert(offsetof(WorldFocusPuzzle, m_bUnk02BE) == 0x2BE, "WorldFocusPuzzle::m_bUnk02BE");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk02C0) == 0x2C0, "WorldFocusPuzzle::m_fUnk02C0");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk02C4) == 0x2C4, "WorldFocusPuzzle::m_fUnk02C4");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk02C8) == 0x2C8, "WorldFocusPuzzle::m_fUnk02C8");
+static_assert(offsetof(WorldFocusPuzzle, m_nUnk02CC) == 0x2CC, "WorldFocusPuzzle::m_nUnk02CC");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk02D0) == 0x2D0, "WorldFocusPuzzle::m_fUnk02D0");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk02D4) == 0x2D4, "WorldFocusPuzzle::m_fUnk02D4");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk02D8) == 0x2D8, "WorldFocusPuzzle::m_fUnk02D8");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk0390) == 0x390, "WorldFocusPuzzle::m_fUnk0390");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk0394) == 0x394, "WorldFocusPuzzle::m_fUnk0394");
 static_assert(offsetof(WorldFocusPuzzle, m_bScriptActivated) == 0x398, "WorldFocusPuzzle::m_bScriptActivated");
+static_assert(offsetof(WorldFocusPuzzle, m_Unk0399) == 0x399, "WorldFocusPuzzle::m_Unk0399");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk039C) == 0x39C, "WorldFocusPuzzle::m_fUnk039C");
+static_assert(offsetof(WorldFocusPuzzle, m_fUnk03A0) == 0x3A0, "WorldFocusPuzzle::m_fUnk03A0");
 
 }  // namespace sow

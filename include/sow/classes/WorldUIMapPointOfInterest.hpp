@@ -24,8 +24,37 @@ public:
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0150[0x60];
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1a25986, GOG 0x1a4754a
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1a25991, GOG 0x1a47555
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1a25aa6, GOG 0x1a4766a
+    // +0x168  8 bytes moved at once, one field or several: written, Steam 0x1a25d76, GOG 0x1a4793a
+    uint8 _pad_0168[0x8];
+    uint32 m_Unk0170;                            // +0x170  only moved: written, Steam 0x115eeba, GOG 0x118b076
+    uint32 m_Unk0174;                            // +0x174  only moved: written, Steam 0x115eeba, GOG 0x118b076
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x16db6a, GOG 0x2a13ca
+    uint64 m_Unk0180;                            // +0x180  kind not proven: compared, Steam 0x435b50, GOG 0x68de1c
+    uint8 _pad_0188[0x4];
+    uint8 m_Unk018C;                             // +0x18C  kind not proven: compared, Steam 0x1a7986d, GOG 0x1a9b375
+    uint8 _pad_018D[0x3];
+    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
+    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x10e1974, GOG 0x4fcbf5
+    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x10e19b5, GOG 0x1155b61
+    uint8 _pad_01A8[0x4];
+    uint8 m_Unk01AC;                             // +0x1AC  kind not proven: compared with zero, Steam 0x435c84, GOG 0x68dfd8
+    uint8 _pad_01AD[0x3];
 };
 static_assert(sizeof(WorldUIMapPointOfInterest) == 0x1B0, "WorldUIMapPointOfInterest size");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0150) == 0x150, "WorldUIMapPointOfInterest::m_pUnk0150");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0158) == 0x158, "WorldUIMapPointOfInterest::m_pUnk0158");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0160) == 0x160, "WorldUIMapPointOfInterest::m_pUnk0160");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk0170) == 0x170, "WorldUIMapPointOfInterest::m_Unk0170");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk0174) == 0x174, "WorldUIMapPointOfInterest::m_Unk0174");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0178) == 0x178, "WorldUIMapPointOfInterest::m_pUnk0178");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk0180) == 0x180, "WorldUIMapPointOfInterest::m_Unk0180");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk018C) == 0x18C, "WorldUIMapPointOfInterest::m_Unk018C");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0190) == 0x190, "WorldUIMapPointOfInterest::m_pUnk0190");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0198) == 0x198, "WorldUIMapPointOfInterest::m_pUnk0198");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk01A0) == 0x1A0, "WorldUIMapPointOfInterest::m_pUnk01A0");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk01AC) == 0x1AC, "WorldUIMapPointOfInterest::m_Unk01AC");
 
 }  // namespace sow

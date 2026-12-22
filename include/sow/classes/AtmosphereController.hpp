@@ -39,9 +39,12 @@ public:
 
     uint8 m_bEnabled;                            // +0x120  derived
     //     Lua AtmosphereController:GetEnabled: this field is the method's only effect on self.
-    uint8 _pad_0121[0xF];
+    uint8 _pad_0121[0x3];
+    uint32 m_nUnk0124;                           // +0x124  used as an unsigned number, Steam 0x2b41f1, GOG 0x494db1
+    uint8 _pad_0128[0x8];
 };
 static_assert(sizeof(AtmosphereController) == 0x130, "AtmosphereController size");
 static_assert(offsetof(AtmosphereController, m_bEnabled) == 0x120, "AtmosphereController::m_bEnabled");
+static_assert(offsetof(AtmosphereController, m_nUnk0124) == 0x124, "AtmosphereController::m_nUnk0124");
 
 }  // namespace sow

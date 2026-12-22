@@ -43,7 +43,10 @@ public:
         return reinterpret_cast<void (*)(EventCounter*, int32)>(at)(this, nArg1);
     }
 
-    uint8 _pad_0120[0x78];
+    uint32 m_Unk0120;                            // +0x120  only moved: read, Steam 0x1a5d9aa, GOG 0x1a7f38e
+    uint32 m_Unk0124;                            // +0x124  only moved: read, Steam 0x1a5d922, GOG 0x1a7f306
+    uint32 m_Unk0128;                            // +0x128  kind not proven: compared, Steam 0x1a5d918, GOG 0x1a7f2fc
+    uint8 _pad_012C[0x6C];
     int32 m_nStartingValue;                      // +0x198  derived
     //     Property StartingValue: its class's reader 0x1a5e674 stores here the int its object's property record holds for it, Get(record, Hash("StartingValue"), default).
     uint8 m_nLock;                               // +0x19C  derived
@@ -51,6 +54,9 @@ public:
     uint8 _pad_019D[0x3];
 };
 static_assert(sizeof(EventCounter) == 0x1A0, "EventCounter size");
+static_assert(offsetof(EventCounter, m_Unk0120) == 0x120, "EventCounter::m_Unk0120");
+static_assert(offsetof(EventCounter, m_Unk0124) == 0x124, "EventCounter::m_Unk0124");
+static_assert(offsetof(EventCounter, m_Unk0128) == 0x128, "EventCounter::m_Unk0128");
 static_assert(offsetof(EventCounter, m_nStartingValue) == 0x198, "EventCounter::m_nStartingValue");
 static_assert(offsetof(EventCounter, m_nLock) == 0x19C, "EventCounter::m_nLock");
 

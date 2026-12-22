@@ -22,8 +22,16 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
-    uint8 _pad_0120[0x20];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x19fd154, GOG 0x7f185e
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1a47523, GOG 0x7f1869
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
+    uint8 m_Unk0138;                             // +0x138  only moved: set to 0, Steam 0x1a4759a, GOG 0x1a68f76
+    uint8 _pad_0139[0x7];
 };
 static_assert(sizeof(DynamicObjectGroupPlacement) == 0x140, "DynamicObjectGroupPlacement size");
+static_assert(offsetof(DynamicObjectGroupPlacement, m_pUnk0120) == 0x120, "DynamicObjectGroupPlacement::m_pUnk0120");
+static_assert(offsetof(DynamicObjectGroupPlacement, m_pUnk0128) == 0x128, "DynamicObjectGroupPlacement::m_pUnk0128");
+static_assert(offsetof(DynamicObjectGroupPlacement, m_pUnk0130) == 0x130, "DynamicObjectGroupPlacement::m_pUnk0130");
+static_assert(offsetof(DynamicObjectGroupPlacement, m_Unk0138) == 0x138, "DynamicObjectGroupPlacement::m_Unk0138");
 
 }  // namespace sow

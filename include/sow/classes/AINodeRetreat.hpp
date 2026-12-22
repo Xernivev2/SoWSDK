@@ -25,8 +25,10 @@ public:
     SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
     SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
-    uint8 _pad_02B0[0x8];
+    uint32 m_nUnk02B0;                           // +0x2B0  used as an unsigned number, Steam 0x1aadfa6, GOG 0x1aceeca
+    uint8 _pad_02B4[0x4];
 };
 static_assert(sizeof(AINodeRetreat) == 0x2B8, "AINodeRetreat size");
+static_assert(offsetof(AINodeRetreat, m_nUnk02B0) == 0x2B0, "AINodeRetreat::m_nUnk02B0");
 
 }  // namespace sow

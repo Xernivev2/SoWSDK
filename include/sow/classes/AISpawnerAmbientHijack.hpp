@@ -26,8 +26,11 @@ public:
     SOW_UNNAMED_RESULT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
 
-    uint8 _pad_01C0[0x8];
+    uint32 m_Unk01C0;                            // +0x1C0  kind not proven: compared, Steam 0x1ac2f8c, GOG 0x1ae3ea4
+    float m_fUnk01C4;                            // +0x1C4  a float instruction uses it, Steam 0x1ac300b, GOG 0x1ae3f23
 };
 static_assert(sizeof(AISpawnerAmbientHijack) == 0x1C8, "AISpawnerAmbientHijack size");
+static_assert(offsetof(AISpawnerAmbientHijack, m_Unk01C0) == 0x1C0, "AISpawnerAmbientHijack::m_Unk01C0");
+static_assert(offsetof(AISpawnerAmbientHijack, m_fUnk01C4) == 0x1C4, "AISpawnerAmbientHijack::m_fUnk01C4");
 
 }  // namespace sow

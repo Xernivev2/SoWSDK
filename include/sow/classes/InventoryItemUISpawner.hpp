@@ -23,17 +23,37 @@ public:
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x58];
-    uint64 m_nItem;                              // +0x178  derived
-    //     Property Item: its class's reader 0x1a43518 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Item"), default).
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x7fe6fc, GOG 0x7f9778
+    uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x1a4245e, GOG 0x1a63e76
+    uint8 m_Unk0134;                             // +0x134  kind not proven: compared with zero, Steam 0x1a424eb, GOG 0x1a63f03
+    uint8 _pad_0135[0x3];
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1a422b6, GOG 0x1a63cce
+    uint32 m_nUnk0148;                           // +0x148  used as an unsigned number, Steam 0x1a422a9, GOG 0x1a63cc1
+    uint8 m_Unk014C;                             // +0x14C  kind not proven: compared with zero, Steam 0x1a42311, GOG 0x1a63d29
+    uint8 _pad_014D[0x3];
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1a43a49, GOG 0x1a65461
+    uint8 _pad_0160[0x4];
+    uint8 m_Unk0164;                             // +0x164  kind not proven: compared, Steam 0x1a4280d, GOG 0x1a64225
+    uint8 _pad_0165[0x3];
+    uint64 m_Unk0168;                            // +0x168  kind not proven: compared, Steam 0x1a4278d, GOG 0x1a641a5
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x1a427ed, GOG 0x1a64205
+    void* m_pItem;                               // +0x178  derived
+    //     Property Item: its class's reader 0x1a43518 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Item"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
     uint64 m_nAreaOverride;                      // +0x180  derived
     //     Property AreaOverride: its class's reader 0x1a43518 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AreaOverride"), default).
-    uint8 _pad_0188[0xC];
+    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x108178, GOG 0x198218
+    uint8 m_nUnk0190;                            // +0x190  masked, Steam 0x2afe9e, GOG 0x490a7a
+    uint8 _pad_0191[0x3];
     float m_fRadius;                             // +0x194  derived
     //     Property Radius: its class's reader 0x1a43518 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     float m_fRespawnDelay;                       // +0x198  derived
     //     Property RespawnDelay: its class's reader 0x1a43518 stores here the float its object's property record holds for it, Get(record, Hash("RespawnDelay"), default).
-    uint8 _pad_019C[0x9];
+    uint32 m_nUnk019C;                           // +0x19C  used as an integer, Steam 0x1a439d0, GOG 0x1a653e8
+    uint32 m_nUnk01A0;                           // +0x1A0  used as an integer, Steam 0x1a439d2, GOG 0x1a653ea
+    uint8 m_Unk01A4;                             // +0x1A4  kind not proven: compared with zero, Steam 0x1a42f62, GOG 0x1a6497a
     uint8 m_bSpawnOnNavMesh;                     // +0x1A5  derived
     //     Property SpawnOnNavMesh: its class's reader 0x1a43518 stores here the bool its object's property record holds for it, Get(record, Hash("SpawnOnNavMesh"), default).
     uint8 m_bRespawnWaitForBubbleReset;          // +0x1A6  derived
@@ -41,10 +61,28 @@ public:
     uint8 _pad_01A7[0x1];
 };
 static_assert(sizeof(InventoryItemUISpawner) == 0x1A8, "InventoryItemUISpawner size");
-static_assert(offsetof(InventoryItemUISpawner, m_nItem) == 0x178, "InventoryItemUISpawner::m_nItem");
+static_assert(offsetof(InventoryItemUISpawner, m_pUnk0120) == 0x120, "InventoryItemUISpawner::m_pUnk0120");
+static_assert(offsetof(InventoryItemUISpawner, m_pUnk0128) == 0x128, "InventoryItemUISpawner::m_pUnk0128");
+static_assert(offsetof(InventoryItemUISpawner, m_nUnk0130) == 0x130, "InventoryItemUISpawner::m_nUnk0130");
+static_assert(offsetof(InventoryItemUISpawner, m_Unk0134) == 0x134, "InventoryItemUISpawner::m_Unk0134");
+static_assert(offsetof(InventoryItemUISpawner, m_pUnk0138) == 0x138, "InventoryItemUISpawner::m_pUnk0138");
+static_assert(offsetof(InventoryItemUISpawner, m_pUnk0140) == 0x140, "InventoryItemUISpawner::m_pUnk0140");
+static_assert(offsetof(InventoryItemUISpawner, m_nUnk0148) == 0x148, "InventoryItemUISpawner::m_nUnk0148");
+static_assert(offsetof(InventoryItemUISpawner, m_Unk014C) == 0x14C, "InventoryItemUISpawner::m_Unk014C");
+static_assert(offsetof(InventoryItemUISpawner, m_pUnk0150) == 0x150, "InventoryItemUISpawner::m_pUnk0150");
+static_assert(offsetof(InventoryItemUISpawner, m_pUnk0158) == 0x158, "InventoryItemUISpawner::m_pUnk0158");
+static_assert(offsetof(InventoryItemUISpawner, m_Unk0164) == 0x164, "InventoryItemUISpawner::m_Unk0164");
+static_assert(offsetof(InventoryItemUISpawner, m_Unk0168) == 0x168, "InventoryItemUISpawner::m_Unk0168");
+static_assert(offsetof(InventoryItemUISpawner, m_pUnk0170) == 0x170, "InventoryItemUISpawner::m_pUnk0170");
+static_assert(offsetof(InventoryItemUISpawner, m_pItem) == 0x178, "InventoryItemUISpawner::m_pItem");
 static_assert(offsetof(InventoryItemUISpawner, m_nAreaOverride) == 0x180, "InventoryItemUISpawner::m_nAreaOverride");
+static_assert(offsetof(InventoryItemUISpawner, m_pUnk0188) == 0x188, "InventoryItemUISpawner::m_pUnk0188");
+static_assert(offsetof(InventoryItemUISpawner, m_nUnk0190) == 0x190, "InventoryItemUISpawner::m_nUnk0190");
 static_assert(offsetof(InventoryItemUISpawner, m_fRadius) == 0x194, "InventoryItemUISpawner::m_fRadius");
 static_assert(offsetof(InventoryItemUISpawner, m_fRespawnDelay) == 0x198, "InventoryItemUISpawner::m_fRespawnDelay");
+static_assert(offsetof(InventoryItemUISpawner, m_nUnk019C) == 0x19C, "InventoryItemUISpawner::m_nUnk019C");
+static_assert(offsetof(InventoryItemUISpawner, m_nUnk01A0) == 0x1A0, "InventoryItemUISpawner::m_nUnk01A0");
+static_assert(offsetof(InventoryItemUISpawner, m_Unk01A4) == 0x1A4, "InventoryItemUISpawner::m_Unk01A4");
 static_assert(offsetof(InventoryItemUISpawner, m_bSpawnOnNavMesh) == 0x1A5, "InventoryItemUISpawner::m_bSpawnOnNavMesh");
 static_assert(offsetof(InventoryItemUISpawner, m_bRespawnWaitForBubbleReset) == 0x1A6, "InventoryItemUISpawner::m_bRespawnWaitForBubbleReset");
 

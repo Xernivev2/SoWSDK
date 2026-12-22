@@ -26,9 +26,29 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of GameModeChangeTrigger store 0x1fac8e8 (unnamed, 3 slots) here.
-    uint8 _pad_0128[0x48];
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0xef8796, GOG 0xf0cf66
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0xef87a1, GOG 0xf0cf71
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0xefa2a6, GOG 0xf0ea76
+    uint64 m_Unk0140;                            // +0x140  kind not proven: compared with zero, Steam 0xef8770, GOG 0xf0cf40
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x108178, GOG 0x198a98
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0xef8722, GOG 0xf0cef2
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0xefa00e, GOG 0xf0e7de
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0xd05cb0, GOG 0xce0cc0
+    uint8 m_Unk0168;                             // +0x168  kind not proven: compared with zero, Steam 0xef9b2b, GOG 0xf0e2fb
+    uint8 m_Unk0169;                             // +0x169  kind not proven: compared with zero, Steam 0xef9fa1, GOG 0xf0e771
+    uint8 _pad_016A[0x6];
 };
 static_assert(sizeof(GameModeChangeTrigger) == 0x170, "GameModeChangeTrigger size");
 static_assert(offsetof(GameModeChangeTrigger, m_pTable0120) == 0x120, "GameModeChangeTrigger::m_pTable0120");
+static_assert(offsetof(GameModeChangeTrigger, m_pUnk0128) == 0x128, "GameModeChangeTrigger::m_pUnk0128");
+static_assert(offsetof(GameModeChangeTrigger, m_pUnk0130) == 0x130, "GameModeChangeTrigger::m_pUnk0130");
+static_assert(offsetof(GameModeChangeTrigger, m_pUnk0138) == 0x138, "GameModeChangeTrigger::m_pUnk0138");
+static_assert(offsetof(GameModeChangeTrigger, m_Unk0140) == 0x140, "GameModeChangeTrigger::m_Unk0140");
+static_assert(offsetof(GameModeChangeTrigger, m_pUnk0148) == 0x148, "GameModeChangeTrigger::m_pUnk0148");
+static_assert(offsetof(GameModeChangeTrigger, m_pUnk0150) == 0x150, "GameModeChangeTrigger::m_pUnk0150");
+static_assert(offsetof(GameModeChangeTrigger, m_pUnk0158) == 0x158, "GameModeChangeTrigger::m_pUnk0158");
+static_assert(offsetof(GameModeChangeTrigger, m_pUnk0160) == 0x160, "GameModeChangeTrigger::m_pUnk0160");
+static_assert(offsetof(GameModeChangeTrigger, m_Unk0168) == 0x168, "GameModeChangeTrigger::m_Unk0168");
+static_assert(offsetof(GameModeChangeTrigger, m_Unk0169) == 0x169, "GameModeChangeTrigger::m_Unk0169");
 
 }  // namespace sow

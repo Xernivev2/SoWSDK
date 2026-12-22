@@ -18,8 +18,11 @@ protected:
     ~ScriptObject() override;
 
 public:
-    uint8 _pad_0120[0x8];
+    uint32 m_Unk0120;                            // +0x120  kind not proven: compared with zero, Steam 0x784d71, GOG 0x77e261
+    uint32 m_Unk0124;                            // +0x124  kind not proven: compared with zero, Steam 0x784d7a, GOG 0x77e26a
 };
 static_assert(sizeof(ScriptObject) == 0x128, "ScriptObject size");
+static_assert(offsetof(ScriptObject, m_Unk0120) == 0x120, "ScriptObject::m_Unk0120");
+static_assert(offsetof(ScriptObject, m_Unk0124) == 0x124, "ScriptObject::m_Unk0124");
 
 }  // namespace sow

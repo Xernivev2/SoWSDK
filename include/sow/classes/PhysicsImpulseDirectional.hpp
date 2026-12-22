@@ -52,10 +52,18 @@ public:
         return reinterpret_cast<void (*)(PhysicsImpulseDirectional*, GameBase*)>(at)(this, pObject);
     }
 
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     // +0x120 r:i64: Lua PhysicsImpulseDirectional:Activate
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x4d6af5, GOG 0x2331b9
     // +0x128 r:i64: Lua PhysicsImpulseDirectional:Activate, PhysicsImpulseDirectional:RemoveObject
-    uint8 _pad_0120[0x18];
+    uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x1a57f13, GOG 0x1a798f7
+    uint8 m_bUnk0134;                            // +0x134  set to 1, Steam 0x1a57fb2, GOG 0x1a79996
+    uint8 _pad_0135[0x3];
 };
 static_assert(sizeof(PhysicsImpulseDirectional) == 0x138, "PhysicsImpulseDirectional size");
+static_assert(offsetof(PhysicsImpulseDirectional, m_pUnk0120) == 0x120, "PhysicsImpulseDirectional::m_pUnk0120");
+static_assert(offsetof(PhysicsImpulseDirectional, m_pUnk0128) == 0x128, "PhysicsImpulseDirectional::m_pUnk0128");
+static_assert(offsetof(PhysicsImpulseDirectional, m_nUnk0130) == 0x130, "PhysicsImpulseDirectional::m_nUnk0130");
+static_assert(offsetof(PhysicsImpulseDirectional, m_bUnk0134) == 0x134, "PhysicsImpulseDirectional::m_bUnk0134");
 
 }  // namespace sow

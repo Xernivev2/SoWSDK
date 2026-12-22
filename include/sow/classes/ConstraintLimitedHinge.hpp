@@ -23,8 +23,43 @@ public:
     SOW_UNNAMED_RESULT void Unk_024(void* pArg1) override;  // slot 0x24, declared on ConstraintBase
     SOW_UNNAMED_RESULT void Unk_025(void* pArg1) override;  // slot 0x25, declared on ConstraintBase
 
-    uint8 _pad_0188[0x48];
+    float m_fUnk0188;                            // +0x188  a float instruction uses it, Steam 0x1a60813, GOG 0x1a821f7
+    float m_fUnk018C;                            // +0x18C  a float instruction uses it, Steam 0x1a6081b, GOG 0x1a821ff
+    float m_fUnk0190;                            // +0x190  a float instruction uses it, Steam 0x1a60823, GOG 0x1a82207
+    float m_fUnk0194;                            // +0x194  a float instruction uses it, Steam 0x1a60895, GOG 0x1a82279
+    float m_fUnk0198;                            // +0x198  a float instruction uses it, Steam 0x1a6089d, GOG 0x1a82281
+    float m_fUnk019C;                            // +0x19C  a float instruction uses it, Steam 0x1a608a5, GOG 0x1a82289
+    float m_fUnk01A0;                            // +0x1A0  a float instruction uses it, Steam 0x1a60917, GOG 0x1a822fb
+    float m_fUnk01A4;                            // +0x1A4  a float instruction uses it, Steam 0x1a6091f, GOG 0x1a82303
+    float m_fUnk01A8;                            // +0x1A8  a float instruction uses it, Steam 0x1a60927, GOG 0x1a8230b
+    float m_fUnk01AC;                            // +0x1AC  a float instruction uses it, Steam 0x1a609ac, GOG 0x1a82390
+    float m_fUnk01B0;                            // +0x1B0  a float instruction uses it, Steam 0x1a609b9, GOG 0x1a8239d
+    float m_fUnk01B4;                            // +0x1B4  a float instruction uses it, Steam 0x1a609c6, GOG 0x1a823aa
+    uint32 m_Unk01B8;                            // +0x1B8  only moved: written, Steam 0x1a6075e, GOG 0x1a82142
+    uint32 m_Unk01BC;                            // +0x1BC  only moved: written, Steam 0x1a60767, GOG 0x1a8214b
+    uint32 m_Unk01C0;                            // +0x1C0  only moved: written, Steam 0x1a60773, GOG 0x1a82157
+    uint32 m_Unk01C4;                            // +0x1C4  only moved: written, Steam 0x1a60784, GOG 0x1a82168
+    uint32 m_Unk01C8;                            // +0x1C8  only moved: written, Steam 0x1a6078d, GOG 0x1a82171
+    uint32 m_Unk01CC;                            // +0x1CC  only moved: written, Steam 0x1a6079a, GOG 0x1a8217e
 };
 static_assert(sizeof(ConstraintLimitedHinge) == 0x1D0, "ConstraintLimitedHinge size");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk0188) == 0x188, "ConstraintLimitedHinge::m_fUnk0188");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk018C) == 0x18C, "ConstraintLimitedHinge::m_fUnk018C");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk0190) == 0x190, "ConstraintLimitedHinge::m_fUnk0190");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk0194) == 0x194, "ConstraintLimitedHinge::m_fUnk0194");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk0198) == 0x198, "ConstraintLimitedHinge::m_fUnk0198");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk019C) == 0x19C, "ConstraintLimitedHinge::m_fUnk019C");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk01A0) == 0x1A0, "ConstraintLimitedHinge::m_fUnk01A0");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk01A4) == 0x1A4, "ConstraintLimitedHinge::m_fUnk01A4");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk01A8) == 0x1A8, "ConstraintLimitedHinge::m_fUnk01A8");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk01AC) == 0x1AC, "ConstraintLimitedHinge::m_fUnk01AC");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk01B0) == 0x1B0, "ConstraintLimitedHinge::m_fUnk01B0");
+static_assert(offsetof(ConstraintLimitedHinge, m_fUnk01B4) == 0x1B4, "ConstraintLimitedHinge::m_fUnk01B4");
+static_assert(offsetof(ConstraintLimitedHinge, m_Unk01B8) == 0x1B8, "ConstraintLimitedHinge::m_Unk01B8");
+static_assert(offsetof(ConstraintLimitedHinge, m_Unk01BC) == 0x1BC, "ConstraintLimitedHinge::m_Unk01BC");
+static_assert(offsetof(ConstraintLimitedHinge, m_Unk01C0) == 0x1C0, "ConstraintLimitedHinge::m_Unk01C0");
+static_assert(offsetof(ConstraintLimitedHinge, m_Unk01C4) == 0x1C4, "ConstraintLimitedHinge::m_Unk01C4");
+static_assert(offsetof(ConstraintLimitedHinge, m_Unk01C8) == 0x1C8, "ConstraintLimitedHinge::m_Unk01C8");
+static_assert(offsetof(ConstraintLimitedHinge, m_Unk01CC) == 0x1CC, "ConstraintLimitedHinge::m_Unk01CC");
 
 }  // namespace sow

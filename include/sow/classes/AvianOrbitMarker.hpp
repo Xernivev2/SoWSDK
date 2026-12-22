@@ -22,8 +22,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    uint8 _pad_0120[0x10];
+    uint32 m_Unk0120;                            // +0x120  only moved: written, Steam 0x4d98666, GOG 0x7f17f6
+    uint32 m_Unk0124;                            // +0x124  only moved: written, Steam 0x4d98672, GOG 0x7f1802
+    uint32 m_Unk0128;                            // +0x128  only moved: written, Steam 0x4d9867e, GOG 0x7f180e
+    uint8 _pad_012C[0x4];
 };
 static_assert(sizeof(AvianOrbitMarker) == 0x130, "AvianOrbitMarker size");
+static_assert(offsetof(AvianOrbitMarker, m_Unk0120) == 0x120, "AvianOrbitMarker::m_Unk0120");
+static_assert(offsetof(AvianOrbitMarker, m_Unk0124) == 0x124, "AvianOrbitMarker::m_Unk0124");
+static_assert(offsetof(AvianOrbitMarker, m_Unk0128) == 0x128, "AvianOrbitMarker::m_Unk0128");
 
 }  // namespace sow

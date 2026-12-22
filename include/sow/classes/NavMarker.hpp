@@ -110,10 +110,22 @@ public:
         return reinterpret_cast<void (*)(NavMarker*, float)>(at)(this, fArg1);
     }
 
-    uint8 _pad_0120[0x28];
+    void* m_pUnk0120;                            // +0x120  an address is stored in it, Steam 0x60cea6, GOG 0x282ec2
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1c7eb3, GOG 0x28313b
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1c7ebe, GOG 0x283146
+    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x109ba2, GOG 0x19eaa2
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x109bad, GOG 0x19eaad
     uint8 m_bEnabled;                            // +0x148  derived
     //     Lua NavMarker:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1a22e18).
-    uint8 _pad_0149[0x37];
+    uint8 _pad_0149[0x3];
+    uint32 m_Unk014C;                            // +0x14C  only moved: written, Steam 0x380081, GOG 0x271501
+    uint8 m_Unk0150;                             // +0x150  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
+    uint8 _pad_0151[0x7];
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x60d043, GOG 0x28305f
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x108198, GOG 0x283075
+    void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x60d1a6, GOG 0x2831c2
     // What m_pUnk0180 points to (roadmap 3.4): the fields Lua methods reach through it,
     // named by their accessors. Its class is not declared yet, so this view has no size
     // and cannot be made or copied: use it through the pointer only.
@@ -127,21 +139,169 @@ public:
     };
     Unk0180View* m_pUnk0180;                     // +0x180  derived
     //     Lua NavMarker:SetQuestRecord: a pointer they read and reach the fields of its view through.
-    uint8 _pad_0188[0x48];
-    uint64 m_nTargetObject;                      // +0x1D0  derived
-    //     Lua NavMarker:SetTargetObject: its method 0x1168e0c stores its argument in this field.
-    uint8 _pad_01D8[0x30];
+    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x60cff7, GOG 0x283013
+    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
+    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk01A0;                            // +0x1A0  an address is stored in it, Steam 0x60d1c0, GOG 0x2831dc
+    void* m_pUnk01A8;                            // +0x1A8  an address is stored in it, Steam 0x18d91a, GOG 0x1f9fae
+    void* m_pUnk01B0;                            // +0x1B0  an address is stored in it, Steam 0x60cfac, GOG 0x282fc8
+    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
+    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
+    void* m_pUnk01C8;                            // +0x1C8  an address is stored in it, Steam 0x60d1dd, GOG 0x2831f9
+    void* m_pTargetObject;                       // +0x1D0  derived
+    //     Lua NavMarker:SetTargetObject: its method 0x1168e0c stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc.
+    uint32 m_Unk01D8;                            // +0x1D8  only moved: read, Steam 0x1cd2d7, GOG 0x203186
+    uint32 m_Unk01DC;                            // +0x1DC  only moved: read, Steam 0x3020a0, GOG 0x2031f0
+    uint32 m_Unk01E0;                            // +0x1E0  only moved: read, Steam 0x3020a8, GOG 0x2031f8
+    uint32 m_Unk01E4;                            // +0x1E4  only moved: read, Steam 0x3020b1, GOG 0x203201
+    void* m_pUnk01E8;                            // +0x1E8  memory is reached through it, Steam 0x109ae8, GOG 0x19e9e8
+    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x60cf16, GOG 0x282f32
+    void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+    void* m_pUnk0200;                            // +0x200  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_nQuestRecord;                       // +0x208  derived
     //     Lua NavMarker:GetQuestRecord: this field is the method's only effect on self. Lua NavMarker:SetQuestRecord: its method 0x1a23234 stores its argument in this field.
+    float m_fUnk0210;                            // +0x210  a float instruction uses it, Steam 0x302052, GOG 0x2031a2
+    float m_fUnk0214;                            // +0x214  a float instruction uses it, Steam 0x302065, GOG 0x2031b5
+    float m_fUnk0218;                            // +0x218  a float instruction uses it, Steam 0x302077, GOG 0x2031c7
+    float m_fUnk021C;                            // +0x21C  a float instruction uses it, Steam 0x357d00, GOG 0x613424
+    float m_fUnk0220;                            // +0x220  a float instruction uses it, Steam 0x357cf8, GOG 0x61341c
+    float m_fUnk0224;                            // +0x224  a float instruction uses it, Steam 0x357cf0, GOG 0x613414
+    uint64 m_Unk0228;                            // +0x228  kind not proven: compared with zero, Steam 0x109ce3, GOG 0x19ebe3
+    void* m_pUnk0230;                            // +0x230  memory is reached through it, Steam 0x1bb329, GOG 0x1869fa
+    uint16 m_Unk0238;                            // +0x238  kind not proven: compared, Steam 0x4314be, GOG 0x52f7a6
+    uint8 _pad_023A[0x6];
+    void* m_pUnk0240;                            // +0x240  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0248;                            // +0x248  kind not proven: compared with zero, Steam 0x109c20, GOG 0x19eb20
+    uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0x109c3d, GOG 0x19eb3d
+    uint64 m_Unk0258;                            // +0x258  kind not proven: compared with zero, Steam 0x109c70, GOG 0x19eb70
+    uint64 m_Unk0260;                            // +0x260  kind not proven: compared with zero, Steam 0x109c8c, GOG 0x19eb8c
+    uint64 m_Unk0268;                            // +0x268  kind not proven: compared with zero, Steam 0x109ca9, GOG 0x19eba9
+    uint32 m_Unk0270;                            // +0x270  only moved: read, Steam 0x109de7, GOG 0x19ece7
+    uint8 m_Unk0274;                             // +0x274  only moved: read, Steam 0x109d7b, GOG 0x19ec7b
+    uint8 m_Unk0275;                             // +0x275  only moved: read, Steam 0x109d91, GOG 0x19ec91
+    uint8 m_Unk0276;                             // +0x276  only moved: read, Steam 0x109dfd, GOG 0x19ecfd
+    uint8 m_Unk0277;                             // +0x277  only moved: read, Steam 0x109e13, GOG 0x19ed13
+    uint8 m_Unk0278;                             // +0x278  kind not proven: set to 1, Steam 0x60d268, GOG 0x283284
+    uint8 _pad_0279[0x3];
+    uint32 m_nUnk027C;                           // +0x27C  masked, Steam 0x355ee0, GOG 0x610e90
+    uint8 _pad_0280[0x8];
+    uint8 m_nUnk0288;                            // +0x288  used as an integer, Steam 0x10a8e9, GOG 0x47dded
+    uint8 m_Unk0289;                             // +0x289  kind not proven: set to 1, Steam 0x2eb5e0, GOG 0x499c7c
+    uint8 m_Unk028A;                             // +0x28A  only moved: read, Steam 0x10a8da, GOG 0x47ddde
+    uint8 _pad_028B[0x235];
+    void* m_pUnk04C0;                            // +0x4C0  memory is reached through it, Steam 0x109d0e, GOG 0x19ec0e
+    uint64 m_Unk04C8;                            // +0x4C8  kind not proven: used as an integer, Steam 0x60cf2e, GOG 0x282f4a
+    uint8 _pad_04D0[0x4];
+    uint8 m_Unk04D4;                             // +0x4D4  kind not proven: compared with zero, Steam 0x60cf3a, GOG 0x282f56
+    uint8 _pad_04D5[0x3];
+    uint64 m_Unk04D8;                            // +0x4D8  kind not proven: compared, Steam 0x109ab2, GOG 0x19eeb2
+    uint8 m_Unk04E0;                             // +0x4E0  kind not proven: compared, Steam 0x109abd, GOG 0x19eebd
+    uint8 _pad_04E1[0x7];
+    uint64 m_Unk04E8;                            // +0x4E8  kind not proven: compared with zero, Steam 0x1cd173, GOG 0x325ca7
+    uint64 m_Unk04F0;                            // +0x4F0  kind not proven: compared with zero, Steam 0x1cd185, GOG 0x325cb9
+    uint64 m_Unk04F8;                            // +0x4F8  kind not proven: compared with zero, Steam 0x1cd17c, GOG 0x325cb0
+    uint64 m_Unk0500;                            // +0x500  kind not proven: compared with zero, Steam 0x1cd173, GOG 0x325ca7
+    uint64 m_Unk0508;                            // +0x508  kind not proven: compared with zero, Steam 0x1cd185, GOG 0x325cb9
+    uint64 m_Unk0510;                            // +0x510  kind not proven: compared with zero, Steam 0x1cd17c, GOG 0x325cb0
+    uint64 m_Unk0518;                            // +0x518  kind not proven: compared with zero, Steam 0x1cd173, GOG 0x325ca7
+    uint64 m_Unk0520;                            // +0x520  kind not proven: compared with zero, Steam 0x1cd185, GOG 0x325cb9
+    uint64 m_Unk0528;                            // +0x528  kind not proven: compared with zero, Steam 0x1cd17c, GOG 0x325cb0
+    uint32 m_Unk0530;                            // +0x530  kind not proven: compared, Steam 0x1113ff8, GOG 0x10ee760
+    uint8 m_Unk0534;                             // +0x534  kind not proven: compared with zero, Steam 0x357cda, GOG 0x6133fe
+    uint8 m_Unk0535;                             // +0x535  kind not proven: compared with zero, Steam 0x109ef5, GOG 0x19edf5
+    uint8 m_bUnk0536;                            // +0x536  set to 1, Steam 0x109b13, GOG 0x19ea13
+    uint8 m_Unk0537;                             // +0x537  kind not proven: compared with zero, Steam 0x109efe, GOG 0x19edfe
+    uint8 m_Unk0538;                             // +0x538  kind not proven: compared with zero, Steam 0x109ed6, GOG 0x19edd6
+    uint8 _pad_0539[0x7];
+    uint32 m_nUnk0540;                           // +0x540  used as an integer, Steam 0x43d2c6, GOG 0x18673a
     // +0x540 w:i32: Lua NavMarker:StopScriptTimer
+    uint32 m_nUnk0544;                           // +0x544  used as an integer, Steam 0x43d2c6, GOG 0x18673a
     // +0x544 w:i32: Lua NavMarker:StopScriptTimer
-    uint8 _pad_0210[0x348];
+    uint64 m_Unk0548;                            // +0x548  kind not proven: compared with zero, Steam 0x1a22f40, GOG 0x1a44aec
+    uint8 _pad_0550[0x8];
 };
 static_assert(sizeof(NavMarker) == 0x558, "NavMarker size");
+static_assert(offsetof(NavMarker, m_pUnk0120) == 0x120, "NavMarker::m_pUnk0120");
+static_assert(offsetof(NavMarker, m_pUnk0128) == 0x128, "NavMarker::m_pUnk0128");
+static_assert(offsetof(NavMarker, m_pUnk0130) == 0x130, "NavMarker::m_pUnk0130");
+static_assert(offsetof(NavMarker, m_pUnk0138) == 0x138, "NavMarker::m_pUnk0138");
+static_assert(offsetof(NavMarker, m_pUnk0140) == 0x140, "NavMarker::m_pUnk0140");
 static_assert(offsetof(NavMarker, m_bEnabled) == 0x148, "NavMarker::m_bEnabled");
+static_assert(offsetof(NavMarker, m_Unk014C) == 0x14C, "NavMarker::m_Unk014C");
+static_assert(offsetof(NavMarker, m_Unk0150) == 0x150, "NavMarker::m_Unk0150");
+static_assert(offsetof(NavMarker, m_pUnk0158) == 0x158, "NavMarker::m_pUnk0158");
+static_assert(offsetof(NavMarker, m_pUnk0160) == 0x160, "NavMarker::m_pUnk0160");
+static_assert(offsetof(NavMarker, m_pUnk0168) == 0x168, "NavMarker::m_pUnk0168");
+static_assert(offsetof(NavMarker, m_pUnk0170) == 0x170, "NavMarker::m_pUnk0170");
+static_assert(offsetof(NavMarker, m_pUnk0178) == 0x178, "NavMarker::m_pUnk0178");
 static_assert(offsetof(NavMarker, m_pUnk0180) == 0x180, "NavMarker::m_pUnk0180");
-static_assert(offsetof(NavMarker, m_nTargetObject) == 0x1D0, "NavMarker::m_nTargetObject");
+static_assert(offsetof(NavMarker, m_pUnk0188) == 0x188, "NavMarker::m_pUnk0188");
+static_assert(offsetof(NavMarker, m_pUnk0190) == 0x190, "NavMarker::m_pUnk0190");
+static_assert(offsetof(NavMarker, m_pUnk0198) == 0x198, "NavMarker::m_pUnk0198");
+static_assert(offsetof(NavMarker, m_pUnk01A0) == 0x1A0, "NavMarker::m_pUnk01A0");
+static_assert(offsetof(NavMarker, m_pUnk01A8) == 0x1A8, "NavMarker::m_pUnk01A8");
+static_assert(offsetof(NavMarker, m_pUnk01B0) == 0x1B0, "NavMarker::m_pUnk01B0");
+static_assert(offsetof(NavMarker, m_pUnk01B8) == 0x1B8, "NavMarker::m_pUnk01B8");
+static_assert(offsetof(NavMarker, m_pUnk01C0) == 0x1C0, "NavMarker::m_pUnk01C0");
+static_assert(offsetof(NavMarker, m_pUnk01C8) == 0x1C8, "NavMarker::m_pUnk01C8");
+static_assert(offsetof(NavMarker, m_pTargetObject) == 0x1D0, "NavMarker::m_pTargetObject");
+static_assert(offsetof(NavMarker, m_Unk01D8) == 0x1D8, "NavMarker::m_Unk01D8");
+static_assert(offsetof(NavMarker, m_Unk01DC) == 0x1DC, "NavMarker::m_Unk01DC");
+static_assert(offsetof(NavMarker, m_Unk01E0) == 0x1E0, "NavMarker::m_Unk01E0");
+static_assert(offsetof(NavMarker, m_Unk01E4) == 0x1E4, "NavMarker::m_Unk01E4");
+static_assert(offsetof(NavMarker, m_pUnk01E8) == 0x1E8, "NavMarker::m_pUnk01E8");
+static_assert(offsetof(NavMarker, m_pUnk01F0) == 0x1F0, "NavMarker::m_pUnk01F0");
+static_assert(offsetof(NavMarker, m_pUnk01F8) == 0x1F8, "NavMarker::m_pUnk01F8");
+static_assert(offsetof(NavMarker, m_pUnk0200) == 0x200, "NavMarker::m_pUnk0200");
 static_assert(offsetof(NavMarker, m_nQuestRecord) == 0x208, "NavMarker::m_nQuestRecord");
+static_assert(offsetof(NavMarker, m_fUnk0210) == 0x210, "NavMarker::m_fUnk0210");
+static_assert(offsetof(NavMarker, m_fUnk0214) == 0x214, "NavMarker::m_fUnk0214");
+static_assert(offsetof(NavMarker, m_fUnk0218) == 0x218, "NavMarker::m_fUnk0218");
+static_assert(offsetof(NavMarker, m_fUnk021C) == 0x21C, "NavMarker::m_fUnk021C");
+static_assert(offsetof(NavMarker, m_fUnk0220) == 0x220, "NavMarker::m_fUnk0220");
+static_assert(offsetof(NavMarker, m_fUnk0224) == 0x224, "NavMarker::m_fUnk0224");
+static_assert(offsetof(NavMarker, m_Unk0228) == 0x228, "NavMarker::m_Unk0228");
+static_assert(offsetof(NavMarker, m_pUnk0230) == 0x230, "NavMarker::m_pUnk0230");
+static_assert(offsetof(NavMarker, m_Unk0238) == 0x238, "NavMarker::m_Unk0238");
+static_assert(offsetof(NavMarker, m_pUnk0240) == 0x240, "NavMarker::m_pUnk0240");
+static_assert(offsetof(NavMarker, m_Unk0248) == 0x248, "NavMarker::m_Unk0248");
+static_assert(offsetof(NavMarker, m_Unk0250) == 0x250, "NavMarker::m_Unk0250");
+static_assert(offsetof(NavMarker, m_Unk0258) == 0x258, "NavMarker::m_Unk0258");
+static_assert(offsetof(NavMarker, m_Unk0260) == 0x260, "NavMarker::m_Unk0260");
+static_assert(offsetof(NavMarker, m_Unk0268) == 0x268, "NavMarker::m_Unk0268");
+static_assert(offsetof(NavMarker, m_Unk0270) == 0x270, "NavMarker::m_Unk0270");
+static_assert(offsetof(NavMarker, m_Unk0274) == 0x274, "NavMarker::m_Unk0274");
+static_assert(offsetof(NavMarker, m_Unk0275) == 0x275, "NavMarker::m_Unk0275");
+static_assert(offsetof(NavMarker, m_Unk0276) == 0x276, "NavMarker::m_Unk0276");
+static_assert(offsetof(NavMarker, m_Unk0277) == 0x277, "NavMarker::m_Unk0277");
+static_assert(offsetof(NavMarker, m_Unk0278) == 0x278, "NavMarker::m_Unk0278");
+static_assert(offsetof(NavMarker, m_nUnk027C) == 0x27C, "NavMarker::m_nUnk027C");
+static_assert(offsetof(NavMarker, m_nUnk0288) == 0x288, "NavMarker::m_nUnk0288");
+static_assert(offsetof(NavMarker, m_Unk0289) == 0x289, "NavMarker::m_Unk0289");
+static_assert(offsetof(NavMarker, m_Unk028A) == 0x28A, "NavMarker::m_Unk028A");
+static_assert(offsetof(NavMarker, m_pUnk04C0) == 0x4C0, "NavMarker::m_pUnk04C0");
+static_assert(offsetof(NavMarker, m_Unk04C8) == 0x4C8, "NavMarker::m_Unk04C8");
+static_assert(offsetof(NavMarker, m_Unk04D4) == 0x4D4, "NavMarker::m_Unk04D4");
+static_assert(offsetof(NavMarker, m_Unk04D8) == 0x4D8, "NavMarker::m_Unk04D8");
+static_assert(offsetof(NavMarker, m_Unk04E0) == 0x4E0, "NavMarker::m_Unk04E0");
+static_assert(offsetof(NavMarker, m_Unk04E8) == 0x4E8, "NavMarker::m_Unk04E8");
+static_assert(offsetof(NavMarker, m_Unk04F0) == 0x4F0, "NavMarker::m_Unk04F0");
+static_assert(offsetof(NavMarker, m_Unk04F8) == 0x4F8, "NavMarker::m_Unk04F8");
+static_assert(offsetof(NavMarker, m_Unk0500) == 0x500, "NavMarker::m_Unk0500");
+static_assert(offsetof(NavMarker, m_Unk0508) == 0x508, "NavMarker::m_Unk0508");
+static_assert(offsetof(NavMarker, m_Unk0510) == 0x510, "NavMarker::m_Unk0510");
+static_assert(offsetof(NavMarker, m_Unk0518) == 0x518, "NavMarker::m_Unk0518");
+static_assert(offsetof(NavMarker, m_Unk0520) == 0x520, "NavMarker::m_Unk0520");
+static_assert(offsetof(NavMarker, m_Unk0528) == 0x528, "NavMarker::m_Unk0528");
+static_assert(offsetof(NavMarker, m_Unk0530) == 0x530, "NavMarker::m_Unk0530");
+static_assert(offsetof(NavMarker, m_Unk0534) == 0x534, "NavMarker::m_Unk0534");
+static_assert(offsetof(NavMarker, m_Unk0535) == 0x535, "NavMarker::m_Unk0535");
+static_assert(offsetof(NavMarker, m_bUnk0536) == 0x536, "NavMarker::m_bUnk0536");
+static_assert(offsetof(NavMarker, m_Unk0537) == 0x537, "NavMarker::m_Unk0537");
+static_assert(offsetof(NavMarker, m_Unk0538) == 0x538, "NavMarker::m_Unk0538");
+static_assert(offsetof(NavMarker, m_nUnk0540) == 0x540, "NavMarker::m_nUnk0540");
+static_assert(offsetof(NavMarker, m_nUnk0544) == 0x544, "NavMarker::m_nUnk0544");
+static_assert(offsetof(NavMarker, m_Unk0548) == 0x548, "NavMarker::m_Unk0548");
 static_assert(offsetof(NavMarker::Unk0180View, m_pQuestRecord) == 0x2C8, "NavMarker::Unk0180View::m_pQuestRecord");
 
 }  // namespace sow

@@ -25,12 +25,41 @@ public:
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
-    uint8 _pad_01D0[0x58];
+    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk01D8;                            // +0x1D8  kind not proven: used as an integer, Steam 0x1884f61, GOG 0x18abc99
+    uint8 _pad_01E0[0x4];
+    uint8 m_Unk01E4;                             // +0x1E4  kind not proven: compared with zero, Steam 0x1884f70, GOG 0x18abca8
+    uint8 _pad_01E5[0xB];
+    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk01F8;                            // +0x1F8  kind not proven: used as an integer, Steam 0x1884f61, GOG 0x18abc99
+    uint8 _pad_0200[0x4];
+    uint8 m_Unk0204;                             // +0x204  kind not proven: compared with zero, Steam 0x1884f70, GOG 0x18abca8
+    uint8 _pad_0205[0xB];
+    void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint64 m_Unk0218;                            // +0x218  kind not proven: used as an integer, Steam 0x1884f61, GOG 0x18abc99
+    uint8 _pad_0220[0x4];
+    uint8 m_Unk0224;                             // +0x224  kind not proven: compared with zero, Steam 0x1884f70, GOG 0x18abca8
+    uint8 _pad_0225[0x3];
     void* m_pUnk0228;                            // +0x228  derived
     //     CWorldUIProductDisplay's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
-    uint8 _pad_0230[0x20];
+    void* m_pUnk0230;                            // +0x230  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    uint32 m_nUnk0238;                           // +0x238  used as an integer, Steam 0x18860e7, GOG 0x18acdef
+    uint8 _pad_023C[0xC];
+    void* m_pUnk0248;                            // +0x248  memory is reached through it, Steam 0x25180e, GOG 0x10d756
 };
 static_assert(sizeof(CWorldUIProductDisplay) == 0x250, "CWorldUIProductDisplay size");
+static_assert(offsetof(CWorldUIProductDisplay, m_pUnk01D0) == 0x1D0, "CWorldUIProductDisplay::m_pUnk01D0");
+static_assert(offsetof(CWorldUIProductDisplay, m_Unk01D8) == 0x1D8, "CWorldUIProductDisplay::m_Unk01D8");
+static_assert(offsetof(CWorldUIProductDisplay, m_Unk01E4) == 0x1E4, "CWorldUIProductDisplay::m_Unk01E4");
+static_assert(offsetof(CWorldUIProductDisplay, m_pUnk01F0) == 0x1F0, "CWorldUIProductDisplay::m_pUnk01F0");
+static_assert(offsetof(CWorldUIProductDisplay, m_Unk01F8) == 0x1F8, "CWorldUIProductDisplay::m_Unk01F8");
+static_assert(offsetof(CWorldUIProductDisplay, m_Unk0204) == 0x204, "CWorldUIProductDisplay::m_Unk0204");
+static_assert(offsetof(CWorldUIProductDisplay, m_pUnk0210) == 0x210, "CWorldUIProductDisplay::m_pUnk0210");
+static_assert(offsetof(CWorldUIProductDisplay, m_Unk0218) == 0x218, "CWorldUIProductDisplay::m_Unk0218");
+static_assert(offsetof(CWorldUIProductDisplay, m_Unk0224) == 0x224, "CWorldUIProductDisplay::m_Unk0224");
 static_assert(offsetof(CWorldUIProductDisplay, m_pUnk0228) == 0x228, "CWorldUIProductDisplay::m_pUnk0228");
+static_assert(offsetof(CWorldUIProductDisplay, m_pUnk0230) == 0x230, "CWorldUIProductDisplay::m_pUnk0230");
+static_assert(offsetof(CWorldUIProductDisplay, m_nUnk0238) == 0x238, "CWorldUIProductDisplay::m_nUnk0238");
+static_assert(offsetof(CWorldUIProductDisplay, m_pUnk0248) == 0x248, "CWorldUIProductDisplay::m_pUnk0248");
 
 }  // namespace sow

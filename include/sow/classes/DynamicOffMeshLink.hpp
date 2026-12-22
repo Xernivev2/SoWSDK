@@ -44,21 +44,53 @@ public:
         return reinterpret_cast<void (*)(DynamicOffMeshLink*, bool)>(at)(this, bEnabled);
     }
 
-    uint8 _pad_0120[0x50];
-    uint64 m_nMovementType;                      // +0x170  derived
-    //     Property MovementType: its class's reader 0x6f0ef70 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("MovementType"), default).
+    void* m_pUnk0120;                            // +0x120  an address is stored in it, Steam 0x49c82b, GOG 0x423a0b
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x49c835, GOG 0x423a15
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x49c840, GOG 0x423a20
+    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x49c9ca, GOG 0x423baa
+    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
+    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x49c82b, GOG 0x423a0b
+    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x49c835, GOG 0x423a15
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x49c840, GOG 0x423a20
+    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x49c9ca, GOG 0x423baa
+    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x1ad12cb, GOG 0x1af088b
+    void* m_pMovementType;                       // +0x170  derived
+    //     Property MovementType: its class's reader 0x6f0ef70 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("MovementType"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756.
+    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    uint32 m_nUnk0180;                           // +0x180  used as an unsigned number, Steam 0x71a4c1, GOG 0x71dced
     // +0x180 r:i32: Lua DynamicOffMeshLink:SetEnabled
-    uint8 _pad_0178[0x18];
+    uint32 m_Unk0184;                            // +0x184  only moved: written, Steam 0x6f0efbc, GOG 0x1af153c
+    uint32 m_Unk0188;                            // +0x188  only moved: written, Steam 0x6f0efc5, GOG 0x1af1545
+    uint32 m_Unk018C;                            // +0x18C  only moved: written, Steam 0x6f0efd1, GOG 0x1af1551
     uint8 m_bEnabled;                            // +0x190  derived
     //     Lua DynamicOffMeshLink:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1ad1848). Lua DynamicOffMeshLink:SetEnabled: its method 0x1ad240c stores its argument in this field. Property StartEnabled: its class's reader 0x6f0ef70 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
-    uint8 _pad_0191[0x1];
+    uint8 m_Unk0191;                             // +0x191  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_bAttachToNavMesh;                    // +0x192  derived
     //     Property AttachToNavMesh: its class's reader 0x6f0ef70 stores here the bool its object's property record holds for it, Get(record, Hash("AttachToNavMesh"), default).
-    uint8 _pad_0193[0x5];
+    uint8 _pad_0193[0x2];
+    uint8 m_Unk0195;                             // +0x195  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
+    uint8 _pad_0196[0x2];
 };
 static_assert(sizeof(DynamicOffMeshLink) == 0x198, "DynamicOffMeshLink size");
-static_assert(offsetof(DynamicOffMeshLink, m_nMovementType) == 0x170, "DynamicOffMeshLink::m_nMovementType");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0120) == 0x120, "DynamicOffMeshLink::m_pUnk0120");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0128) == 0x128, "DynamicOffMeshLink::m_pUnk0128");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0130) == 0x130, "DynamicOffMeshLink::m_pUnk0130");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0138) == 0x138, "DynamicOffMeshLink::m_pUnk0138");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0140) == 0x140, "DynamicOffMeshLink::m_pUnk0140");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0148) == 0x148, "DynamicOffMeshLink::m_pUnk0148");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0150) == 0x150, "DynamicOffMeshLink::m_pUnk0150");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0158) == 0x158, "DynamicOffMeshLink::m_pUnk0158");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0160) == 0x160, "DynamicOffMeshLink::m_pUnk0160");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0168) == 0x168, "DynamicOffMeshLink::m_pUnk0168");
+static_assert(offsetof(DynamicOffMeshLink, m_pMovementType) == 0x170, "DynamicOffMeshLink::m_pMovementType");
+static_assert(offsetof(DynamicOffMeshLink, m_pUnk0178) == 0x178, "DynamicOffMeshLink::m_pUnk0178");
+static_assert(offsetof(DynamicOffMeshLink, m_nUnk0180) == 0x180, "DynamicOffMeshLink::m_nUnk0180");
+static_assert(offsetof(DynamicOffMeshLink, m_Unk0184) == 0x184, "DynamicOffMeshLink::m_Unk0184");
+static_assert(offsetof(DynamicOffMeshLink, m_Unk0188) == 0x188, "DynamicOffMeshLink::m_Unk0188");
+static_assert(offsetof(DynamicOffMeshLink, m_Unk018C) == 0x18C, "DynamicOffMeshLink::m_Unk018C");
 static_assert(offsetof(DynamicOffMeshLink, m_bEnabled) == 0x190, "DynamicOffMeshLink::m_bEnabled");
+static_assert(offsetof(DynamicOffMeshLink, m_Unk0191) == 0x191, "DynamicOffMeshLink::m_Unk0191");
 static_assert(offsetof(DynamicOffMeshLink, m_bAttachToNavMesh) == 0x192, "DynamicOffMeshLink::m_bAttachToNavMesh");
+static_assert(offsetof(DynamicOffMeshLink, m_Unk0195) == 0x195, "DynamicOffMeshLink::m_Unk0195");
 
 }  // namespace sow

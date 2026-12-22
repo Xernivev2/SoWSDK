@@ -26,16 +26,33 @@ public:
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
-    uint8 _pad_0120[0x218];
+    uint32 m_Unk0120;                            // +0x120  only moved: read, Steam 0x738904, GOG 0x43ab1c
+    uint8 m_Unk0124;                             // +0x124  kind not proven: compared with zero, Steam 0x423e73, GOG 0x4373a3
+    uint8 m_Unk0125;                             // +0x125  kind not proven: compared with zero, Steam 0x423e9a, GOG 0x4373ca
+    uint8 _pad_0126[0x102];
+    uint32 m_Unk0228;                            // +0x228  kind not proven: compared with zero, Steam 0x7389df, GOG 0x43abf7
+    uint8 m_Unk022C;                             // +0x22C  kind not proven: compared with zero, Steam 0x423e73, GOG 0x4373a3
+    uint8 m_Unk022D;                             // +0x22D  kind not proven: compared with zero, Steam 0x423e9a, GOG 0x4373ca
+    uint8 _pad_022E[0x102];
+    void* m_pUnk0330;                            // +0x330  memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_nCanvasSettingsOverride;            // +0x338  derived
     //     Lua MapCanvas:SetCanvasSettingsOverride: this field is the method's only effect on self.
     uint8 _pad_0340[0x1];
     uint8 m_bInitiallyVisible;                   // +0x341  derived
     //     Property InitiallyVisible: its class's reader 0x738854 stores here the bool its object's property record holds for it, Get(record, Hash("InitiallyVisible"), default).
-    uint8 _pad_0342[0x6];
+    uint8 m_Unk0342;                             // +0x342  kind not proven: compared with zero, Steam 0x32010b, GOG 0x43bfc3
+    uint8 _pad_0343[0x5];
 };
 static_assert(sizeof(MapCanvas) == 0x348, "MapCanvas size");
+static_assert(offsetof(MapCanvas, m_Unk0120) == 0x120, "MapCanvas::m_Unk0120");
+static_assert(offsetof(MapCanvas, m_Unk0124) == 0x124, "MapCanvas::m_Unk0124");
+static_assert(offsetof(MapCanvas, m_Unk0125) == 0x125, "MapCanvas::m_Unk0125");
+static_assert(offsetof(MapCanvas, m_Unk0228) == 0x228, "MapCanvas::m_Unk0228");
+static_assert(offsetof(MapCanvas, m_Unk022C) == 0x22C, "MapCanvas::m_Unk022C");
+static_assert(offsetof(MapCanvas, m_Unk022D) == 0x22D, "MapCanvas::m_Unk022D");
+static_assert(offsetof(MapCanvas, m_pUnk0330) == 0x330, "MapCanvas::m_pUnk0330");
 static_assert(offsetof(MapCanvas, m_nCanvasSettingsOverride) == 0x338, "MapCanvas::m_nCanvasSettingsOverride");
 static_assert(offsetof(MapCanvas, m_bInitiallyVisible) == 0x341, "MapCanvas::m_bInitiallyVisible");
+static_assert(offsetof(MapCanvas, m_Unk0342) == 0x342, "MapCanvas::m_Unk0342");
 
 }  // namespace sow

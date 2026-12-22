@@ -21,8 +21,78 @@ public:
     // overrides: PerspectivePuzzleMgr's table holds its own function in these slots
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
-    uint8 _pad_0120[0xB8];
+    void* m_pUnk0120;                            // +0x120  an address is stored in it, Steam 0x185f2dc, GOG 0x1886f38
+    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x185f49f, GOG 0x18870fb
+    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x185f4ab, GOG 0x1887107
+    uint8 _pad_0138[0x8];
+    uint64 m_Unk0140;                            // +0x140  kind not proven: compared, Steam 0x185fc2f, GOG 0x188788b
+    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x185f534, GOG 0x1887190
+    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x185f2ff, GOG 0x1886f5b
+    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x185f4ed, GOG 0x1887149
+    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x185f4f8, GOG 0x1887154
+    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x185f2f6, GOG 0x1886f52
+    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x18605c4, GOG 0x1888220
+    uint32 m_nUnk0178;                           // +0x178  used as an integer, Steam 0x16db7d, GOG 0x68df61
+    uint32 m_nUnk017C;                           // +0x17C  used as an unsigned number, Steam 0x16db9a, GOG 0x68df7e
+    uint8 m_Unk0180;                             // +0x180  kind not proven: compared with zero, Steam 0x186097d, GOG 0x18885d9
+    uint8 m_bUnk0181;                            // +0x181  set to 1, Steam 0x1860b71, GOG 0x18887cd
+    uint8 _pad_0182[0x2];
+    float m_fUnk0184;                            // +0x184  a float instruction uses it, Steam 0x1860aa0, GOG 0x18886fc
+    float m_fUnk0188;                            // +0x188  a float instruction uses it, Steam 0x1860a98, GOG 0x18886f4
+    float m_fUnk018C;                            // +0x18C  a float instruction uses it, Steam 0x30524a, GOG 0x206bbe
+    float m_fUnk0190;                            // +0x190  a float instruction uses it, Steam 0x305237, GOG 0x206bab
+    float m_fUnk0194;                            // +0x194  a float instruction uses it, Steam 0x305262, GOG 0x206bd6
+    float m_fUnk0198;                            // +0x198  a float instruction uses it, Steam 0x1860aeb, GOG 0x1888747
+    float m_fUnk019C;                            // +0x19C  a float instruction uses it, Steam 0x1860b05, GOG 0x1888761
+    float m_fUnk01A0;                            // +0x1A0  a float instruction uses it, Steam 0x1860afa, GOG 0x1888756
+    float m_fUnk01A4;                            // +0x1A4  a float instruction uses it, Steam 0x181185, GOG 0x103414
+    float m_fUnk01A8;                            // +0x1A8  a float instruction uses it, Steam 0x181195, GOG 0x103423
+    float m_fUnk01AC;                            // +0x1AC  a float instruction uses it, Steam 0x181189, GOG 0x10341b
+    float m_fUnk01B0;                            // +0x1B0  a float instruction uses it, Steam 0x18114b, GOG 0x103432
+    float m_fUnk01B4;                            // +0x1B4  a float instruction uses it, Steam 0x30461c, GOG 0x20581c
+    float m_fUnk01B8;                            // +0x1B8  a float instruction uses it, Steam 0x304636, GOG 0x205836
+    float m_fUnk01BC;                            // +0x1BC  a float instruction uses it, Steam 0x30462b, GOG 0x20582b
+    float m_fUnk01C0;                            // +0x1C0  a float instruction uses it, Steam 0x304652, GOG 0x205852
+    float m_fUnk01C4;                            // +0x1C4  a float instruction uses it, Steam 0x304623, GOG 0x205823
+    float m_fUnk01C8;                            // +0x1C8  a float instruction uses it, Steam 0x30463b, GOG 0x20583b
+    float m_fUnk01CC;                            // +0x1CC  a float instruction uses it, Steam 0x304630, GOG 0x205830
+    float m_fUnk01D0;                            // +0x1D0  a float instruction uses it, Steam 0x304657, GOG 0x205857
+    uint8 _pad_01D4[0x4];
 };
 static_assert(sizeof(PerspectivePuzzleMgr) == 0x1D8, "PerspectivePuzzleMgr size");
+static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0120) == 0x120, "PerspectivePuzzleMgr::m_pUnk0120");
+static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0128) == 0x128, "PerspectivePuzzleMgr::m_pUnk0128");
+static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0130) == 0x130, "PerspectivePuzzleMgr::m_pUnk0130");
+static_assert(offsetof(PerspectivePuzzleMgr, m_Unk0140) == 0x140, "PerspectivePuzzleMgr::m_Unk0140");
+static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0148) == 0x148, "PerspectivePuzzleMgr::m_pUnk0148");
+static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0150) == 0x150, "PerspectivePuzzleMgr::m_pUnk0150");
+static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0158) == 0x158, "PerspectivePuzzleMgr::m_pUnk0158");
+static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0160) == 0x160, "PerspectivePuzzleMgr::m_pUnk0160");
+static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0168) == 0x168, "PerspectivePuzzleMgr::m_pUnk0168");
+static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0170) == 0x170, "PerspectivePuzzleMgr::m_pUnk0170");
+static_assert(offsetof(PerspectivePuzzleMgr, m_nUnk0178) == 0x178, "PerspectivePuzzleMgr::m_nUnk0178");
+static_assert(offsetof(PerspectivePuzzleMgr, m_nUnk017C) == 0x17C, "PerspectivePuzzleMgr::m_nUnk017C");
+static_assert(offsetof(PerspectivePuzzleMgr, m_Unk0180) == 0x180, "PerspectivePuzzleMgr::m_Unk0180");
+static_assert(offsetof(PerspectivePuzzleMgr, m_bUnk0181) == 0x181, "PerspectivePuzzleMgr::m_bUnk0181");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk0184) == 0x184, "PerspectivePuzzleMgr::m_fUnk0184");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk0188) == 0x188, "PerspectivePuzzleMgr::m_fUnk0188");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk018C) == 0x18C, "PerspectivePuzzleMgr::m_fUnk018C");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk0190) == 0x190, "PerspectivePuzzleMgr::m_fUnk0190");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk0194) == 0x194, "PerspectivePuzzleMgr::m_fUnk0194");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk0198) == 0x198, "PerspectivePuzzleMgr::m_fUnk0198");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk019C) == 0x19C, "PerspectivePuzzleMgr::m_fUnk019C");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01A0) == 0x1A0, "PerspectivePuzzleMgr::m_fUnk01A0");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01A4) == 0x1A4, "PerspectivePuzzleMgr::m_fUnk01A4");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01A8) == 0x1A8, "PerspectivePuzzleMgr::m_fUnk01A8");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01AC) == 0x1AC, "PerspectivePuzzleMgr::m_fUnk01AC");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01B0) == 0x1B0, "PerspectivePuzzleMgr::m_fUnk01B0");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01B4) == 0x1B4, "PerspectivePuzzleMgr::m_fUnk01B4");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01B8) == 0x1B8, "PerspectivePuzzleMgr::m_fUnk01B8");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01BC) == 0x1BC, "PerspectivePuzzleMgr::m_fUnk01BC");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01C0) == 0x1C0, "PerspectivePuzzleMgr::m_fUnk01C0");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01C4) == 0x1C4, "PerspectivePuzzleMgr::m_fUnk01C4");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01C8) == 0x1C8, "PerspectivePuzzleMgr::m_fUnk01C8");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01CC) == 0x1CC, "PerspectivePuzzleMgr::m_fUnk01CC");
+static_assert(offsetof(PerspectivePuzzleMgr, m_fUnk01D0) == 0x1D0, "PerspectivePuzzleMgr::m_fUnk01D0");
 
 }  // namespace sow

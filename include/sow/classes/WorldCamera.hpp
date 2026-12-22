@@ -23,8 +23,9 @@ public:
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
-    uint8 _pad_0120[0x8];
+    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x1a2be11, GOG 0x1a4d9ed
 };
 static_assert(sizeof(WorldCamera) == 0x128, "WorldCamera size");
+static_assert(offsetof(WorldCamera, m_pUnk0120) == 0x120, "WorldCamera::m_pUnk0120");
 
 }  // namespace sow

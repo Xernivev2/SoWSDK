@@ -23,8 +23,43 @@ public:
     SOW_UNNAMED_RESULT void Unk_024(void* pArg1) override;  // slot 0x24, declared on ConstraintBase
     SOW_UNNAMED_RESULT void Unk_025(void* pArg1) override;  // slot 0x25, declared on ConstraintBase
 
-    uint8 _pad_0188[0x48];
+    uint32 m_Unk0188;                            // +0x188  only moved: written, Steam 0x6dc699e, GOG 0x1a81a01
+    uint32 m_Unk018C;                            // +0x18C  only moved: written, Steam 0x6dc69a7, GOG 0x1a81a0a
+    uint32 m_Unk0190;                            // +0x190  only moved: written, Steam 0x6dc69b7, GOG 0x1a81a17
+    uint32 m_Unk0194;                            // +0x194  only moved: written, Steam 0x6dc69de, GOG 0x1a81a38
+    uint32 m_Unk0198;                            // +0x198  only moved: written, Steam 0x6dc69e7, GOG 0x1a81a41
+    uint32 m_Unk019C;                            // +0x19C  only moved: written, Steam 0x6dc69f7, GOG 0x1a81a4e
+    uint32 m_Unk01A0;                            // +0x1A0  only moved: written, Steam 0x6dc6a1e, GOG 0x1a81a6f
+    uint32 m_Unk01A4;                            // +0x1A4  only moved: written, Steam 0x6dc6a27, GOG 0x1a81a78
+    uint32 m_Unk01A8;                            // +0x1A8  only moved: written, Steam 0x6dc6a37, GOG 0x1a81a85
+    uint32 m_Unk01AC;                            // +0x1AC  only moved: written, Steam 0x6dc6a57, GOG 0x1a81aa2
+    uint32 m_Unk01B0;                            // +0x1B0  only moved: written, Steam 0x6dc6a60, GOG 0x1a81aab
+    uint32 m_Unk01B4;                            // +0x1B4  only moved: written, Steam 0x6dc6a73, GOG 0x1a81abe
+    uint32 m_Unk01B8;                            // +0x1B8  only moved: written, Steam 0x6dc6935, GOG 0x1a819a4
+    uint32 m_Unk01BC;                            // +0x1BC  only moved: written, Steam 0x6dc693e, GOG 0x1a819ad
+    uint32 m_Unk01C0;                            // +0x1C0  only moved: written, Steam 0x6dc694a, GOG 0x1a819b9
+    uint32 m_Unk01C4;                            // +0x1C4  only moved: written, Steam 0x6dc695e, GOG 0x1a819ca
+    uint32 m_Unk01C8;                            // +0x1C8  only moved: written, Steam 0x6dc6967, GOG 0x1a819d3
+    uint32 m_Unk01CC;                            // +0x1CC  only moved: written, Steam 0x6dc6977, GOG 0x1a819e0
 };
 static_assert(sizeof(ConstraintPrismatic) == 0x1D0, "ConstraintPrismatic size");
+static_assert(offsetof(ConstraintPrismatic, m_Unk0188) == 0x188, "ConstraintPrismatic::m_Unk0188");
+static_assert(offsetof(ConstraintPrismatic, m_Unk018C) == 0x18C, "ConstraintPrismatic::m_Unk018C");
+static_assert(offsetof(ConstraintPrismatic, m_Unk0190) == 0x190, "ConstraintPrismatic::m_Unk0190");
+static_assert(offsetof(ConstraintPrismatic, m_Unk0194) == 0x194, "ConstraintPrismatic::m_Unk0194");
+static_assert(offsetof(ConstraintPrismatic, m_Unk0198) == 0x198, "ConstraintPrismatic::m_Unk0198");
+static_assert(offsetof(ConstraintPrismatic, m_Unk019C) == 0x19C, "ConstraintPrismatic::m_Unk019C");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01A0) == 0x1A0, "ConstraintPrismatic::m_Unk01A0");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01A4) == 0x1A4, "ConstraintPrismatic::m_Unk01A4");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01A8) == 0x1A8, "ConstraintPrismatic::m_Unk01A8");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01AC) == 0x1AC, "ConstraintPrismatic::m_Unk01AC");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01B0) == 0x1B0, "ConstraintPrismatic::m_Unk01B0");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01B4) == 0x1B4, "ConstraintPrismatic::m_Unk01B4");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01B8) == 0x1B8, "ConstraintPrismatic::m_Unk01B8");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01BC) == 0x1BC, "ConstraintPrismatic::m_Unk01BC");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01C0) == 0x1C0, "ConstraintPrismatic::m_Unk01C0");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01C4) == 0x1C4, "ConstraintPrismatic::m_Unk01C4");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01C8) == 0x1C8, "ConstraintPrismatic::m_Unk01C8");
+static_assert(offsetof(ConstraintPrismatic, m_Unk01CC) == 0x1CC, "ConstraintPrismatic::m_Unk01CC");
 
 }  // namespace sow
