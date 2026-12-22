@@ -29,7 +29,8 @@ WHAT A PATH RETURNS:
 
 WHAT A VALUE IS (`kind`): "truth" (0 or 1: a `setcc`, or the constants 0 and 1), "const" (other
 constants), "load" (memory read at a width; "zext" / "sext" for movzx / movsx), "reg" (another
-register: a parameter passed on), "addr" (an address computed with lea), "computed", or, in xmm0,
+register: a parameter passed on), "member" (the address of a place in its object, `lea rax, [this +
+d]`), "static" (of one in the image, `lea rax, [rip + d]`), "addr" (any other lea), "computed", or, in xmm0,
 "float" / "double" by the width of the last write or conversion. Its width is that of the last
 write: one byte for `setne al`, four for `mov eax, 1`.
 
@@ -272,6 +273,7 @@ class Returns:
                 except Exception:  # noqa: BLE001
                     wr = ()
                 written = {_norm(insn.reg_name(w)) for w in wr}
+                where = _address(insn, m, ops, this)
                 if m == "mov" and len(ops) == 2 and ops[0].type == X86_OP_REG and ops[0].size == 8:
                     d = _norm(insn.reg_name(ops[0].reg))
                     src = ops[1]
@@ -291,10 +293,21 @@ class Returns:
                 this -= written
                 vt -= written
                 if "rax" in {_norm(insn.reg_name(w)) for w in wr}:
-                    rax = ("w",) + _widen(insn, ops, _write(insn, m, ops, "rax"), rax) + (False,)
+                    rax = ("w",) + (where or _widen(insn, ops, _write(insn, m, ops, "rax"), rax)) + (False,)
                 if "xmm0" in {_norm(insn.reg_name(w)) for w in wr}:
                     xmm0 = ("w",) + _write(insn, m, ops, "xmm0") + (False,)
         return ends
+
+
+def _address(insn, m: str, ops, this) -> Optional[Tuple[str, int]]:
+    """A `lea` that says what it points at: a place in the object (`lea rax, [this + d]`, d > 0) or one
+    in the image (`lea rax, [rip + d]`). None for any other (arithmetic, a frame address)."""
+    if m != "lea" or len(ops) != 2 or ops[0].size != 8 or ops[1].mem.index or not ops[1].mem.base:
+        return None
+    base = insn.reg_name(ops[1].mem.base)
+    if base == "rip":
+        return "static", 8
+    return ("member", 8) if _norm(base) in this and ops[1].mem.disp > 0 else None
 
 
 def _widen(insn, ops, new: Tuple[str, int], prev) -> Tuple[str, int]:

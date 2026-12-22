@@ -32,6 +32,7 @@ Layouts come from the same source code, so every field below must agree. A disag
 | What each class's table functions read of their parameters, alike per class and slot (roadmap 3.11) | yes |
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 64  |
+| Unnamed slots of which the code proves something else (parameters, return type, proof) | 0 of 346  |
 | Address IDs both builds derive alike (roadmap 2.1) | 2512: ClassDef 443, Ctor 433, Dtor 433, VTable 436, methods 744, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |

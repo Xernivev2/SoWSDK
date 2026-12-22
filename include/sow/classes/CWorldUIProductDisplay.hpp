@@ -19,10 +19,10 @@ protected:
 
 public:
     // overrides: CWorldUIProductDisplay's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
     uint8 _pad_01D0[0x58];

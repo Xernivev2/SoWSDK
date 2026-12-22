@@ -22,11 +22,11 @@ protected:
 
 public:
     // overrides: TriggerSpatialBase's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_001() override;  // slot 0x1, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNNAMED_SLOT bool Unk_001() override;  // slot 0x1, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_014() override;  // slot 0x14, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
@@ -38,11 +38,11 @@ public:
     virtual void DebugEnter(GameBase* pArg1);  // slot 0x27, Lua TriggerSpatialBase:DebugEnter
     virtual void DebugExit(GameBase* pArg1);  // slot 0x28, Lua TriggerSpatialBase:DebugExit
     SOW_UNPROVEN_RESULT virtual void DebugDumpState();  // slot 0x29, Lua TriggerSpatialBase:DebugDumpState
-    SOW_UNKNOWN_SLOT virtual void Unk_02A();
-    SOW_UNKNOWN_SLOT virtual void Unk_02B();
-    SOW_UNKNOWN_SLOT virtual void Unk_02C();
-    SOW_UNKNOWN_SLOT virtual void Unk_02D();
-    SOW_UNKNOWN_SLOT virtual void Unk_02E();
+    SOW_UNKNOWN_SLOT virtual void Unk_02A();  // slot 0x2A, 3 implementations; takes at least rdx (bool)
+    SOW_UNNAMED_SLOT virtual void Unk_02B();  // slot 0x2B, 1 implementation; returns void: 1 of 1 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_02C();  // slot 0x2C, 1 implementation; returns void: 1 of 1 implementations returns nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_02D();  // slot 0x2D, 3 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_02E();  // slot 0x2E, 2 implementations
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of TriggerSpatialBase, TriggerSpatialDims, TriggerSpatialShape store 0x1dc1218 (second, 2 slots), 0x1dc1650 (second, 2 slots), 0x1fad998 (second, 2 slots) here.

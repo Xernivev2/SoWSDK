@@ -21,18 +21,18 @@ protected:
 public:
     // overrides: CCharacterVisualization's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_009() override;  // slot 0x9, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
     // slots 0x23..0x29: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
-    SOW_UNKNOWN_SLOT virtual void Unk_027();
-    SOW_UNKNOWN_SLOT virtual void Unk_028();
-    SOW_UNKNOWN_SLOT virtual void Unk_029();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 1 implementation; parameters not known
+    SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 1 implementation; parameters not known
+    SOW_UNNAMED_SLOT virtual void* Unk_025();  // slot 0x25, 1 implementation; returns void*: an implementation returns the address of a place in the image
+    SOW_UNNAMED_RESULT virtual void Unk_026();  // slot 0x26, 1 implementation
+    SOW_UNNAMED_RESULT virtual void Unk_027();  // slot 0x27, 1 implementation
+    SOW_UNNAMED_RESULT virtual void Unk_028();  // slot 0x28, 1 implementation
+    SOW_UNKNOWN_SLOT virtual void Unk_029();  // slot 0x29, 1 implementation; takes at least rdx (uint32)
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CCharacterVisualization store 0x1ffba60 (second, 43 slots) here.

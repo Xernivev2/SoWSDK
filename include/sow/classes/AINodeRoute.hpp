@@ -22,7 +22,7 @@ public:
     //   (no constructor or destructor stores a table for AINodeAbstract, and the tables below do not tell its functions from its children's)
 
     // slots 0x42..0x42: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_042();
+    SOW_UNNAMED_SLOT virtual bool Unk_042();  // slot 0x42, 1 implementation; returns bool: every implementation (1) returns 0 or 1, in al
 
     uint8 _pad_0178[0x5C];
     float m_fReachRadius;                        // +0x1D4  derived

@@ -21,9 +21,9 @@ public:
     // overrides: LightDirectionalShadow's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on LightBase
-    SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
-    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
+    SOW_UNNAMED_RESULT void Unk_023(void* pArg1, void* pArg2) override;  // slot 0x23, declared on LightBase
+    SOW_UNNAMED_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
+    SOW_UNNAMED_SLOT void* Unk_02A(void* pArg1) override;  // slot 0x2A, declared on LightBase
 
     uint8 _pad_0158[0x8];
 };

@@ -20,8 +20,8 @@ protected:
 public:
     // overrides: CClientCinematicSound's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
 
     void* m_pTable0140;                          // +0x140  derived  the table of an object built in place here

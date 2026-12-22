@@ -20,8 +20,8 @@ protected:
 public:
     // overrides: ConstraintLimitedHinge's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on ConstraintBase
-    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on ConstraintBase
-    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on ConstraintBase
+    SOW_UNNAMED_RESULT void Unk_024(void* pArg1) override;  // slot 0x24, declared on ConstraintBase
+    SOW_UNNAMED_RESULT void Unk_025(void* pArg1) override;  // slot 0x25, declared on ConstraintBase
 
     uint8 _pad_0188[0x48];
 };

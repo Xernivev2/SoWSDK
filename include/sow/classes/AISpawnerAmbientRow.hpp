@@ -23,7 +23,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
-    SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AISpawnerAmbientBase
 
     uint64 m_nRequiredRow;                       // +0x1C0  derived

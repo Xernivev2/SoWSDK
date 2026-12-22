@@ -29,7 +29,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on AISpawnerAmbientBase
-    SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
 

@@ -25,7 +25,7 @@ from .census import Census
 from .fills import base_of_classes, constructors, fill_of, fills_json, read_fills
 from .fills import neutral as fills_neutral
 from . import propnames
-from . import slotparams
+from . import slotcalls, slotparams
 from .functions import functions_json, starts_function, unused_type
 from .retpaths import ReturnPaths, path_of
 from .storepaths import StorePaths
@@ -203,6 +203,7 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
     rows = [to_json(b, af.binding(b), names, extra) for b in sorted(raw_bindings, key=lambda b: (b.cls, b.member))]
     reg = Registry(af).read()                       # the classes' None, as registrations store it
     reg["reads"] = type_reads(rows, reg, names)
+    functions = read_functions(af, raw_bindings, rows, classes, extra)
     counts = collections.Counter(a["status"] for r in rows for a in r["args"].values())
     targets = collections.Counter(f["target"]["kind"] for r in rows for f in r["flows"])
     return {"counts": dict(sorted(counts.items())),
@@ -221,7 +222,9 @@ def read_arguments(reader, raw_bindings, classes: List[Dict]) -> Dict:
             "slot_returns": slot_returns(af, raw_bindings, classes, extra),
             # roadmap 3.11: what every function of the classes' tables reads of its parameters
             "slot_params": slotparams.read(af.r, af.fg, classes),
-            "functions": read_functions(af, raw_bindings, rows, classes, extra),
+            "functions": functions,
+            # and what the callers through an object's own table do with each slot's result
+            "slot_calls": slotcalls.read(af.r, af.fg, extra.calls, classes, functions["functions"]),
             "bindings": rows}
 
 
@@ -239,7 +242,7 @@ def read_functions(af: ArgFlow, raw_bindings, rows: List[Dict], classes: List[Di
         return None if got is None else sorted(got, key=str)
 
     def uses(f: int) -> Dict[str, str]:
-        return {reg: t for reg, t in own_param_types(extra, f).items() if t is not None}
+        return {reg: t for reg, t in own_param_types(extra, f)[0].items() if t is not None}
 
     def start(f: int) -> Optional[str]:
         return starts_function(f, af.r.pe.function_of, af.r._block, af.base)
@@ -351,15 +354,24 @@ def returned_path(rp: "ReturnPaths", f: int, regs: Set[str], read: Set[str]) -> 
     return {"offsets": [f"{o:#x}" for o in offs], "kind": kind, "truth": truth, "conv": conv}
 
 
-def own_param_types(extra: "CallerAndCallee", f: int) -> Dict[str, Optional[str]]:
-    """The C type function f's own code uses each parameter register it reads as (callsites.py,
-    returns.c_type; None: its uses prove none). A register it only hands on whole is not listed."""
+def own_param_types(extra: "CallerAndCallee", f: int) -> Tuple[Dict[str, Optional[str]], Dict[str, int]]:
+    """The C type function f uses each parameter register as (callsites.py, returns.c_type): its own
+    uses, or, where they prove none, those of the functions it hands it on to as well (None: these
+    prove none either); and, for one no use types, the widest read of it (8 where it goes where the
+    walk does not follow). A register it only hands on, to code that does not use it, is not listed."""
     params: Dict[str, Optional[str]] = {}
+    widths: Dict[str, int] = {}
     for reg in SLOT_PARAMS:
-        ev = extra.calls.param_uses(f, reg)
-        if any(u[0] not in HANDED_ON for u in ev):     # a register the function reads
-            params[reg] = returns.c_type("xmm" if reg.startswith("xmm") else "mem", ev)
-    return params
+        kind = "xmm" if reg.startswith("xmm") else "mem"
+        own = [u for u in extra.calls.param_uses(f, reg) if u[0] not in HANDED_ON]
+        t = returns.c_type(kind, own)
+        ev, whole = (own, True) if t is not None else extra.calls.param_evidence(f, reg)
+        if not ev and whole:
+            continue
+        params[reg] = t if t is not None else returns.c_type(kind, ev)
+        if params[reg] is None:
+            widths[reg] = max((w or 8 for _u, w, _c, _p in ev), default=8) if whole else 8 if kind == "mem" else 16
+    return params, widths
 
 
 def slot_reads(af: ArgFlow, raw_bindings, classes: List[Dict]) -> Dict:
@@ -428,25 +440,26 @@ def this_impls(classes: List[Dict]):
 
 
 def slot_returns(af: ArgFlow, raw_bindings, classes: List[Dict], extra: "CallerAndCallee") -> Dict:
-    """What each function slot_reads reads returns, from its own code (roadmap 1.5's limits;
-    implreturns.py, a call through this's table reaching this_impls), and the C type its own uses
-    of each parameter register it reads prove (callsites.py, returns.c_type; one it only hands on
-    whole is not listed):
-    {function: {kind, values, complete, why, params}}."""
-    slots = sorted({b["vslots"][0] for b in thin_virtuals([BindingReader.to_json(x) for x in raw_bindings])})
+    """What each function of the classes' tables returns, from its own code (roadmap 1.5's limits,
+    and item 3.11's unnamed slots: every slot of every table read, 2,001 functions on each build;
+    implreturns.py, a call through this's table reaching this_impls), and the C type its uses of
+    each parameter register prove, with the width read of one they prove none of (own_param_types):
+    {function: {kind, values, complete, why, params, widths}}."""
     r = Returns(af.r, af.fg, this_impls(classes), block=extra.rets._block)
     out: Dict[str, Dict] = {}
     for c in classes:
         vt = c.get("vtable") or {}
         if vt.get("status") != "resolved":
             continue
-        for i in slots:
-            if i < len(vt["slots"]) and vt["slots"][i] not in out:
+        for i in range(len(vt["slots"])):
+            if vt["slots"][i] not in out:
                 f = int(vt["slots"][i], 16)
                 got = r.of(f)
+                params, widths = own_param_types(extra, f)
                 out[vt["slots"][i]] = {"kind": got["kind"], "values": [list(v) for v in got["values"]],
-                                       "complete": got["complete"], "why": got["why"],
-                                       "params": own_param_types(extra, f)}
+                                       "complete": got["complete"], "why": got["why"], "params": params}
+                if widths:
+                    out[vt["slots"][i]]["widths"] = widths
     return {k: out[k] for k in sorted(out, key=lambda x: int(x, 16))}
 
 

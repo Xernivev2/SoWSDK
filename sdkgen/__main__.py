@@ -23,7 +23,7 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, derive, emit_ids, fills, inheritance, pointees, propnames, signatures
+from . import __version__, addresses, derive, emit_ids, fills, inheritance, pointees, propnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -106,6 +106,8 @@ def cmd_compare(_args) -> int:
         if cats[a].get("arguments") and cats[b].get("arguments"):
             r["signatures"] = signatures_differ(cats, a, b)
             r["agree"] = r["agree"] and not r["signatures"]["differ"]
+            r["unnamed"] = unnamed_differ(cats, a, b)
+            r["agree"] = r["agree"] and not r["unnamed"]["differ"]
         r["addresses"] = addresses.pair_ids(cats[a], cats[b])          # roadmap 2.1: paired by ID
         r["agree"] = r["agree"] and addresses.agrees(r["addresses"])
         path = checked_output(os.path.join(DATA, f"compare_{a}_vs_{b}.md"))
@@ -151,7 +153,7 @@ def _merge(curated: Dict[str, List], derived: Dict[str, List]) -> Tuple[Dict[str
 
 def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, floors, sigs=None,
                 confirmed=None, recovered=None, bases=None, functions=None, views=None, filled=None,
-                properties=None) -> str:
+                properties=None, unnamed=None) -> str:
     views = views or {}
     filled = filled or []
     properties = properties or {"rows": [], "refused": []}
@@ -181,6 +183,22 @@ def _derived_md(build: str, slot_names, conflicts, members, refused, dropped, fl
             proofs = ([f"result: {g['ret_proof']}"] if g.get("ret_proof") else []) + g.get("proofs", [])
             lines.append(f"| {c} | 0x{s:X} | `{g['ret'] or 'void'} {g['name']}({params})` | {g['status']} | "
                          f"{'; '.join(proofs) or '-'} | {'; '.join(g['reasons']) or '-'} |")
+    if unnamed:
+        count = collections.Counter(g["status"] for g in unnamed.values())
+        lines += ["", f"## Signatures the code proves of the unnamed slots ({len(unnamed)}: {count['proven']} with "
+                      f"parameters and return type, {count['result']} with parameters alone, {count['partial']} "
+                      "with neither whole)", "",
+                  "Read from the game's code (roadmap 3.11, slotproof.py): what every implementation reads and "
+                  "returns, what callers pass and do with the result. A parameter no implementation reads and no "
+                  "known call passes is not seen.",
+                  "", "| Class | Slot | Signature | Status | Return proven by | Parameters |",
+                  "| --- | --- | --- | --- | --- | --- |"]
+        for (c, s), g in sorted(unnamed.items()):
+            params = ", ".join(f"{t} {n}" for t, n in g["params"]) + (", ..." if g["why"] and g["params"] else
+                                                                      "..." if g["why"] else "")
+            lines.append(f"| {c} | 0x{s:X} | `{g['ret'] or 'void'} Unk_{s:03X}({params})` | {g['status']} | "
+                         f"{g['ret_proof'] if g['ret'] else 'not proven: ' + g['ret_proof']} | "
+                         f"{'open: ' + '; '.join(g['why']) if g['why'] else 'whole: ' + g['params_proof']} |")
     if functions:
         fs = functions["functions"]
         count = collections.Counter(f["status"] for f in fs)
@@ -336,6 +354,18 @@ def _signatures(cats: Dict[str, Dict], build: str) -> Dict:
             for k, g in sigs.items()}
 
 
+def unnamed_differ(cats: Dict[str, Dict], a: str, b: str) -> Dict:
+    """The unnamed slots of which each build's own code proves something else (roadmap 3.11): the
+    parameters, the return type, what proves it, and why a list is left open."""
+    def of(build: str) -> Dict:
+        classes, _, _, _, plan, binds = slot_plan(cats, build)
+        named, _ = derive.slot_names(classes, plan, binds)
+        return slotproof.signatures(classes, plan, named, cats[build].get("arguments"))
+    sa, sb = of(a), of(b)
+    keys = sorted(set(sa) | set(sb))
+    return {"compared": len(keys), "differ": [f"{c} slot 0x{s:X}" for c, s in keys if sa.get((c, s)) != sb.get((c, s))]}
+
+
 def functions_by_class(cats: Dict[str, Dict], primary: str, key: str = "functions") -> Dict[str, List[Dict]]:
     """The primary build's non-virtual methods Lua reaches (roadmap 1.7), or with `key` "statics"
     the free functions static script functions name (roadmap 3.10), by class, each with its
@@ -423,6 +453,8 @@ def cmd_headers(args) -> int:
     field_ev = derive.field_evidence(classes, binds, poly)
     fills.with_leads(members, field_ev, _users)          # a filled member keeps the Lua methods reaching it
     sigs = signatures.signatures(classes, slot_names, cats[args.primary].get("arguments"))
+    # roadmap 3.11: what the code proves of the slots nothing names
+    unnamed = slotproof.signatures(classes, plan, slot_names, cats[args.primary].get("arguments"))
     # roadmap 1.6: names confirmed in game, checked against the tables and the bindings' names
     confirmed, serr = check_slots(load_facts(SLOT_FACTS) if os.path.isfile(SLOT_FACTS) else {},
                                   classes, plan, slot_names)
@@ -436,7 +468,7 @@ def cmd_headers(args) -> int:
                                 if v["status"] not in COMMENT_ONLY and k not in slot_names})
     stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes,
                  functions_by_class(cats, args.primary), address=True, views=views,
-                 statics=functions_by_class(cats, args.primary, "statics"))
+                 statics=functions_by_class(cats, args.primary, "statics"), unnamed=unnamed)
     for build, cat in sorted(cats.items()):              # roadmap 2.1: every build's IDs
         with open(checked_output(os.path.join(DATA, build, "addresses.json")), "w", encoding="utf-8",
                   newline="\n") as f:
@@ -454,7 +486,7 @@ def cmd_headers(args) -> int:
                              if c.get("cpp_base")},
                             (cats[args.primary].get("arguments") or {}).get("functions"), views,
                             filled.get(args.primary, []),
-                            (cats[args.primary].get("arguments") or {}).get("properties")))
+                            (cats[args.primary].get("arguments") or {}).get("properties"), unnamed))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

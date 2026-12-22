@@ -26,11 +26,11 @@ public:
     //   (no constructor or destructor stores a table for CCharacter, and the tables below do not tell its functions from its children's)
 
     // slots 0x85..0x89: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_085();
-    SOW_UNKNOWN_SLOT virtual void Unk_086();
-    SOW_UNKNOWN_SLOT virtual void Unk_087();
-    SOW_UNKNOWN_SLOT virtual void Unk_088();  // called by Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
-    SOW_UNKNOWN_SLOT virtual void Unk_089();
+    SOW_UNKNOWN_SLOT virtual void Unk_085();  // slot 0x85, 1 implementation; takes at least rdx (void*), r8 (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_086();  // slot 0x86, 1 implementation; parameters not known
+    SOW_UNNAMED_SLOT virtual bool Unk_087();  // slot 0x87, 1 implementation; returns bool: every implementation (1) returns 0 or 1, in al
+    SOW_UNNAMED_RESULT virtual void Unk_088(uint64 nArg1);  // slot 0x88, 1 implementation  // called by Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride, CPlayerObj:Script_SetCharacterModelOverride, CPlayerObj:SetPlayAsFactionMemberNPC
+    SOW_UNNAMED_RESULT virtual void Unk_089();  // slot 0x89, 1 implementation
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

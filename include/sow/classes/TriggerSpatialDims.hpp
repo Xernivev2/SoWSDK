@@ -20,7 +20,7 @@ protected:
 public:
     // overrides: TriggerSpatialDims's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on TriggerSpatialBase
-    SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on TriggerSpatialBase
+    SOW_UNNAMED_RESULT void Unk_02D() override;  // slot 0x2D, declared on TriggerSpatialBase
 
 };
 static_assert(sizeof(TriggerSpatialDims) == 0x1D8, "TriggerSpatialDims size");

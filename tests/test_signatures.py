@@ -496,11 +496,11 @@ def test_the_slot_returns_of_the_steam_exe(steam_flow):
         data = json.load(f)["slot_returns"]
     got = slot_returns(steam_flow.af, steam_flow.raw, classes, steam_flow.side)
     assert got == data
-    # 12 fewer since item 3.2: CGridVisualization's and WorldUIZoneMap's slots 0x23..0x2A were an 8-byte class's
-    assert collections.Counter(v["kind"] for v in got.values()) == {"unknown": 313, "value": 82, "void": 55}
+    # every table function since item 3.11's step 4 (the 450 of slots a binding calls before it)
+    assert collections.Counter(v["kind"] for v in got.values()) == {"unknown": 1580, "value": 289, "void": 132}
     assert (got["0x1ac9b14"]["values"], got["0x1ac9b14"]["complete"]) == \
         ([["rax", "const:0", 4], ["rax", "const:1", 4]], True)
-    assert got["0x35dc78"]["params"] == {"rdx": None, "r8": "bool"}
+    assert got["0x35dc78"]["params"] == {"rdx": None, "r8": "bool"} and got["0x35dc78"]["widths"] == {"rdx": 8}
 
 
 def test_what_each_slot_function_reads(steam_flow):

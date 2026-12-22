@@ -47,7 +47,7 @@ MUTANTS = [
      "    if False:",
      [FN, "-k", "typed_by_its_code"], False, None),
     ("functions: the scan reads no function's own uses of its parameters", "sdkgen/arguments.py",
-     "        return {reg: t for reg, t in own_param_types(extra, f).items() if t is not None}",
+     "        return {reg: t for reg, t in own_param_types(extra, f)[0].items() if t is not None}",
      "        return {}",
      [FN, "-k", "functions_of_the_steam_exe"], False, "steam-1.21"),
     ("functions: an address inside a function starts one", "sdkgen/functions.py",

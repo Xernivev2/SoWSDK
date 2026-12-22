@@ -22,8 +22,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
+    SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     uint8 _pad_02B0[0x8];
 };

@@ -35,6 +35,7 @@ from .argvalues import COMPARE, address_use, compare_use
 from .returns import WIDE, proves
 from .vtables import _norm, mnemonic
 
+HAND_DEPTH = 3                      # calls a parameter is followed down that hand it on
 MAX_INSNS = 400                     # instructions followed after one call, over its paths
 REACH_BLOCKS = 4000                 # blocks of a caller's control flow walked to find a site
 VOLATILE = frozenset({"rax", "rcx", "rdx", "r8", "r9", "r10", "r11",
@@ -58,6 +59,8 @@ class CallSites:
         if not getattr(reader, "sites", None):
             reader._call_sites()
         self._confirmed: Dict[int, bool] = {}
+        self._params: Dict[Tuple[int, str], Tuple[List[Tuple], List[Tuple]]] = {}
+        self._evidence: Dict[Tuple[int, str, int], Tuple[List[Tuple], bool]] = {}
 
     def sites(self, f: int) -> List[int]:
         """The confirmed `call f` sites."""
@@ -107,14 +110,51 @@ class CallSites:
     def uses(self, site: int, reg: str = "rax") -> List[Tuple]:
         """[(use, width, conversions, None)] of the result at one site, from `reg` (rax or xmm0):
         evidence as returns.c_type takes it."""
-        return self._follow(site + 5, reg)
+        return self.uses_from(site + 5, reg)
+
+    def uses_from(self, after: int, reg: str) -> List[Tuple]:
+        """The same evidence for the result of the call that ends at `after`: any call's, one through a
+        table included (its length is not a direct call's)."""
+        return self._follow(after, reg)
 
     def param_uses(self, fn: int, reg: str) -> List[Tuple]:
         """The same evidence for one of fn's parameters (rcx, rdx, r8, r9, xmm0-3), from its entry:
         what the function itself does with it (a call it hands it to is "passed")."""
-        return self._follow(fn, reg)
+        return self._param(fn, reg)[0]
 
-    def _follow(self, start: int, reg: str) -> List[Tuple]:
+    def _param(self, fn: int, reg: str) -> Tuple[List[Tuple], List[Tuple]]:
+        """fn's uses of a parameter and where it hands it on, read once."""
+        if (fn, reg) not in self._params:
+            hands: List[Tuple] = []
+            uses = self._follow(fn, reg, hands)
+            self._params[(fn, reg)] = (uses, sorted(set(hands), key=str))
+        return self._params[(fn, reg)]
+
+    def param_hands(self, fn: int, reg: str) -> List[Tuple[Optional[int], str, int, Tuple]]:
+        """The calls and tail jumps fn hands that parameter on to: (the function, None through a
+        pointer; the parameter register it is in there; the width and conversions it has by then)."""
+        return self._param(fn, reg)[1]
+
+    def param_evidence(self, fn: int, reg: str, depth: int = HAND_DEPTH) -> Tuple[List[Tuple], bool]:
+        """What fn does with a parameter and what the functions it hands it to do with it, `depth`
+        calls down (each use once, at the width and with the conversions it reached them with); and
+        whether that is all: not when it goes through a pointer, or further down."""
+        key = (fn, reg, depth)
+        if key not in self._evidence:
+            out = dict.fromkeys(e for e in self.param_uses(fn, reg) if e[0] not in HANDED_ON)
+            whole = True
+            for t, r, width, conv in self.param_hands(fn, reg):
+                if t is None or depth <= 0:
+                    whole = False
+                    continue
+                below, all_of_it = self.param_evidence(t, r, depth - 1)
+                out.update(dict.fromkeys((u, w if w is None else min(w, width), conv + tuple(c), p)
+                                         for u, w, c, p in below))
+                whole = whole and all_of_it
+            self._evidence[key] = (list(out), whole)
+        return self._evidence[key]
+
+    def _follow(self, start: int, reg: str, hands: Optional[List] = None) -> List[Tuple]:
         out: List[Tuple] = []
         work = [(start, frozenset({reg}), 16 if reg.startswith("xmm") else 8, ())]
         seen: Set = set()
@@ -140,6 +180,10 @@ class CallSites:
                     kind, w = got
                     out.append((kind, w, conv + ((CONVS[m],) if kind == "converted" else ()), None))
                 if m in ("call", "jmp") or m.startswith("j"):
+                    if hands is not None and m in ("call", "jmp"):
+                        to = ops[0].imm - self.base if ops and ops[0].type == X86_OP_IMM else None
+                        if m == "call" or to is None or not self.fg.local(to, self.fg.primary(start)):
+                            hands += [(to, p, width, conv) for p in PARAMS if p in held]
                     if m == "call":
                         held -= VOLATILE
                         if insn is blk[-1]:             # a block that ends at the call goes on after it

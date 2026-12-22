@@ -21,11 +21,11 @@ protected:
 public:
     // overrides: TriggerSpatialShape's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNPROVEN_RESULT void SetEnabled(bool bEnabled) override;  // slot 0x25, declared on TriggerSpatialBase
     SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on TriggerSpatialBase
-    SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on TriggerSpatialBase
-    SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on TriggerSpatialBase
+    SOW_UNNAMED_RESULT void Unk_02D() override;  // slot 0x2D, declared on TriggerSpatialBase
+    SOW_UNNAMED_RESULT void Unk_02E() override;  // slot 0x2E, declared on TriggerSpatialBase
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

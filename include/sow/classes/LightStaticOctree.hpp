@@ -24,12 +24,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
-    SOW_UNKNOWN_SLOT void Unk_025() override;  // slot 0x25, declared on LightBase
-    SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on LightBase
+    SOW_UNNAMED_RESULT void Unk_025() override;  // slot 0x25, declared on LightBase
+    SOW_UNNAMED_RESULT void Unk_026() override;  // slot 0x26, declared on LightBase
     SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on LightBase
-    SOW_UNKNOWN_SLOT void Unk_028() override;  // slot 0x28, declared on LightBase
-    SOW_UNKNOWN_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
-    SOW_UNKNOWN_SLOT void Unk_02A() override;  // slot 0x2A, declared on LightBase
+    SOW_UNNAMED_RESULT void Unk_028() override;  // slot 0x28, declared on LightBase
+    SOW_UNNAMED_SLOT void Unk_029() override;  // slot 0x29, declared on LightBase
+    SOW_UNNAMED_SLOT void* Unk_02A(void* pArg1) override;  // slot 0x2A, declared on LightBase
 
     uint8 _pad_0158[0x8];
 };

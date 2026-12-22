@@ -20,9 +20,9 @@ protected:
 
 public:
     // overrides: WorldUIFort's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_033() override;  // slot 0x33, declared on WorldUIInteractable
+    SOW_UNNAMED_RESULT void Unk_033() override;  // slot 0x33, declared on WorldUIInteractable
 
     uint8 _pad_01D0[0x8];
     void* m_pUnk01D8;                            // +0x1D8  derived

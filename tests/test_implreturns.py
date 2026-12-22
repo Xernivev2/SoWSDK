@@ -15,10 +15,13 @@ MD = Cs(CS_ARCH_X86, CS_MODE_64)
 MD.detail = True
 H = bytes.fromhex
 (SETTER, SETNE, LOAD, FLOAT, TAIL, CALL_CONST, KEPT, PASSED, USED, BRANCHES, CRASH, TWO, VTAIL, VCALL, ZREAD,
- CALLED, XZERO, AH, NOTHING, ORNEG, VLOOP, LOOP, PASSF) = (0x1000, 0x1100, 0x1200, 0x1300, 0x1400, 0x1500,
+ CALLED, XZERO, AH, NOTHING, ORNEG, VLOOP, LOOP, PASSF, INSIDE, COPIED, IMAGE, ITSELF, ARITH, FRAME, GONE,
+ LEA32) = (0x1000, 0x1100, 0x1200, 0x1300, 0x1400, 0x1500,
                                                           0x1600, 0x1700, 0x1800, 0x1900, 0x1A00, 0x1B00,
                                                           0x1C00, 0x1D00, 0x1E00, 0x1F00, 0x2000, 0x2100,
-                                                          0x2200, 0x2300, 0x2400, 0x2500, 0x2600)
+                                                          0x2200, 0x2300, 0x2400, 0x2500, 0x2600,
+                                                          0x2700, 0x2800, 0x2900, 0x2A00, 0x2B00, 0x2C00,
+                                                          0x2D00, 0x2E00)
 
 
 def rel(op, at, target):
@@ -59,10 +62,19 @@ FUNCS = {
     # mov eax, 1; L: call LOAD; dec ecx; jne L; ret: each pass a call that returns a value
     LOOP: H("b801000000") + rel(H("e8"), LOOP + 5, LOAD) + H("ffc9" "75f7" "c3"),
     PASSF: rel(H("e8"), PASSF, FLOAT) + H("c3"),                # call FLOAT; ret
+    INSIDE: H("488d4140" "c3"),                                 # lea rax, [rcx + 0x40]; ret: a place in its object
+    COPIED: H("4989c8" "498d4008" "c3"),                        # mov r8, rcx; lea rax, [r8 + 8]; ret
+    IMAGE: H("488d0500100000" "c3"),                            # lea rax, [rip + 0x1000]; ret: a place in the image
+    ITSELF: H("488d01" "c3"),                                   # lea rax, [rcx]; ret
+    ARITH: H("488d4491 40" "c3"),                               # lea rax, [rcx + rdx*4 + 0x40]; ret
+    FRAME: H("488d442408" "c3"),                                # lea rax, [rsp + 8]; ret
+    GONE: H("488b4908" "488d4110" "c3"),                        # mov rcx, [rcx + 8]; lea rax, [rcx + 0x10]; ret
+    LEA32: H("8d4140" "c3"),                                    # lea eax, [rcx + 0x40]; ret: a number
 }
 ENDS = {SETTER: 4, SETNE: 8, LOAD: 4, FLOAT: 6, TAIL: 5, CALL_CONST: 0x13, KEPT: 0xB, PASSED: 6, USED: 5,
         BRANCHES: 0xA, CRASH: 0xB, TWO: 9, VTAIL: 6, VCALL: 0xA, ZREAD: 0xE, CALLED: 0xF, XZERO: 0xA, AH: 3,
-        NOTHING: 0xB, ORNEG: 4, VLOOP: 0xF, LOOP: 0xF, PASSF: 6}
+        NOTHING: 0xB, ORNEG: 4, VLOOP: 0xF, LOOP: 0xF, PASSF: 6, INSIDE: 5, COPIED: 8, IMAGE: 8, ITSELF: 4,
+        ARITH: 6, FRAME: 6, GONE: 9, LEA32: 4}
 
 
 def _returns(this_impls=None):
@@ -82,7 +94,7 @@ def _returns(this_impls=None):
 
     def primary(fn):
         return max(f for f in FUNCS if f <= fn)
-    pe = types.SimpleNamespace(image_base=BASE, is_exec=lambda rva: 0x1000 <= rva < 0x2700)
+    pe = types.SimpleNamespace(image_base=BASE, is_exec=lambda rva: 0x1000 <= rva < 0x2F00)
     reader = types.SimpleNamespace(_block=block, pe=pe)
     fg = types.SimpleNamespace(primary=primary, local=lambda t, p: p <= t < p + ENDS[p])
     return Returns(reader, fg, this_impls), ins
@@ -114,6 +126,23 @@ def test_what_each_function_returns():
     assert all(r.of(f)["complete"] for f in (SETNE, LOAD, BRANCHES, XZERO, SETTER))
     assert r.of(ORNEG)["values"] == [("rax", "const:-1", 4)]
     assert (r.of(VLOOP)["kind"], r.of(VLOOP)["values"]) == ("value", [("rax", "const:1", 4)])
+
+
+def test_an_address_a_function_returns():
+    """An address in its own object (through a copy of `this` too) or in the image is told from any other
+    `lea`: its object's own, one with an index, the frame's, one in what a member points to, a number."""
+    r, ins = _returns()
+    text = {a: f"{i.mnemonic} {i.op_str}" for a, i in ins.items()}
+    assert (text[INSIDE], text[COPIED + 3], text[IMAGE]) == \
+        ("lea rax, [rcx + 0x40]", "lea rax, [r8 + 8]", "lea rax, [rip + 0x1000]")
+    assert (text[ITSELF], text[ARITH], text[FRAME], text[GONE + 4], text[LEA32]) == \
+        ("lea rax, [rcx]", "lea rax, [rcx + rdx*4 + 0x40]", "lea rax, [rsp + 8]", "lea rax, [rcx + 0x10]",
+         "lea eax, [rcx + 0x40]")
+    assert r.of(INSIDE)["values"] == r.of(COPIED)["values"] == [("rax", "member", 8)]
+    assert r.of(IMAGE)["values"] == [("rax", "static", 8)]
+    for f in (ITSELF, ARITH, FRAME, GONE):
+        assert r.of(f)["values"] == [("rax", "addr", 8)], f"{f:#x}"
+    assert r.of(LEA32)["values"] == [("rax", "addr", 4)]
 
 
 def test_a_loop_of_calls_ends():

@@ -23,12 +23,12 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_031() override;  // slot 0x31, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04B() override;  // slot 0x4B, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04D() override;  // slot 0x4D, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04E() override;  // slot 0x4E, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     float m_fReachRadius;                        // +0x240  derived
     //     Property ReachRadius: its class's reader 0x1acb1a4 stores here the float its object's property record holds for it, Get(record, Hash("ReachRadius"), default).

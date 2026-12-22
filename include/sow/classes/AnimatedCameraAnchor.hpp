@@ -19,9 +19,9 @@ protected:
 
 public:
     // overrides: AnimatedCameraAnchor's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_002() override;  // slot 0x2, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_003() override;  // slot 0x3, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNNAMED_SLOT void* Unk_002() override;  // slot 0x2, declared on BaseClass
+    SOW_UNNAMED_SLOT void* Unk_003() override;  // slot 0x3, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
     uint8 _pad_0120[0x258];

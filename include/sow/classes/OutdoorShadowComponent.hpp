@@ -22,8 +22,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
     // slots 0x23..0x24: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNNAMED_SLOT virtual void* Unk_023();  // slot 0x23, 1 implementation; returns void*: an implementation returns the address of a place in its object
+    SOW_UNNAMED_SLOT virtual void* Unk_024();  // slot 0x24, 1 implementation; returns void*: an implementation returns the address of a place in its object
 
     uint8 _pad_0120[0x8];
 };

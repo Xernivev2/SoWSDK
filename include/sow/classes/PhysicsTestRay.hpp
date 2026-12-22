@@ -23,17 +23,17 @@ public:
     // overrides: PhysicsTestRay's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // slots 0x23..0x29: first declared on this class
     SOW_UNPROVEN_RESULT virtual void SetEnabled(bool bEnabled);  // slot 0x23, Lua PhysicsTestRay:SetEnabled
     virtual bool GetEnabled();  // slot 0x24, Lua PhysicsTestRay:GetEnabled
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
+    SOW_UNNAMED_SLOT virtual void Unk_025(uint8 nArg1);  // slot 0x25, 1 implementation; returns void: 1 of 1 implementations returns nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_026();  // slot 0x26, 1 implementation
     virtual BaseClass* GetTriggeringObject();  // slot 0x27, Lua PhysicsTestRay:GetTriggeringObject
     virtual BaseClass* GetTriggeringCharacter();  // slot 0x28, Lua PhysicsTestRay:GetTriggeringCharacter
-    SOW_UNKNOWN_SLOT virtual void Unk_029();
+    SOW_UNNAMED_SLOT virtual void Unk_029();  // slot 0x29, 1 implementation; returns void: 1 of 1 implementations returns nothing, none a value
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of PhysicsTestRay store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.

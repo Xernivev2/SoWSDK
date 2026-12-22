@@ -19,11 +19,11 @@ protected:
 
 public:
     // overrides: InventoryItem's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
     // slots 0x23..0x24: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNNAMED_RESULT virtual void Unk_023(void* pArg1);  // slot 0x23, 2 implementations
+    SOW_UNNAMED_SLOT virtual bool Unk_024();  // slot 0x24, 2 implementations; returns bool: every implementation (2) returns 0 or 1, in al
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of InventoryItem store 0x1daaa20 (unnamed, 1 slot), 0x1dab850 (unnamed, 2 slots) here.

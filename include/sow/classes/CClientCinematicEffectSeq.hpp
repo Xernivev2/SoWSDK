@@ -22,9 +22,9 @@ public:
     //   (no constructor or destructor stores a table for CClientCinematicEffectBase, and the tables below do not tell its functions from its children's)
 
     // slots 0x27..0x29: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_027();
-    SOW_UNKNOWN_SLOT virtual void Unk_028();
-    SOW_UNKNOWN_SLOT virtual void Unk_029();
+    SOW_UNNAMED_RESULT virtual void Unk_027();  // slot 0x27, 1 implementation
+    SOW_UNKNOWN_SLOT virtual void Unk_028();  // slot 0x28, 1 implementation; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_029();  // slot 0x29, 1 implementation
 
     uint8 _pad_0140[0x110];
 };

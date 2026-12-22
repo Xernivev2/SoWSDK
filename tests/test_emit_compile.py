@@ -209,13 +209,17 @@ def test_a_script_namespace_named_like_a_class_still_names_the_class(have_header
 
 def test_unknown_slot_warns_on_use(have_headers):
     """An Unk_ slot holds the later slots in place; calling one must not pass silently either,
-    declared on the class (CCharacter's 0x3E) or overridden there (NPC's 0x9)."""
-    for call in ("p->Unk_03E();", "p->Unk_009();"):
+    declared on the class (CCharacter's 0x23) or overridden there (NPC's 0x9). One whose signature its
+    code proves says so, whole (0x71) or without the return type (0x43, 0x82), and still warns."""
+    for call, said in (("p->Unk_023();", "name and signature unknown"), ("p->Unk_009();", "name and signature unknown"),
+                       ("p->Unk_071(1u);", "name unknown; parameters and return type read from the slot's code"),
+                       ("p->Unk_043(true);", "return type not proven (declared void)"),
+                       ("p->Unk_082(nullptr);", "return type not proven (declared void)")):
         src = ('#include "sow/sow.hpp"\n'
                f"void f(sow::NPC* p) {{ {call} }}\n"
                "int main() { return 0; }\n")
         ok, out = compile_check(INCLUDE, src)
-        assert not ok and "C4996" in out and "name and signature unknown" in out, call
+        assert not ok and "C4996" in out and said in out, call
 
 
 # The named slots in the README status table, measured 2026-12-14. A new name
@@ -240,6 +244,13 @@ def _plan():
     named, _ = derive.slot_names(classes, plan, binds)
     args = cats["steam-1.21"]["arguments"]
     return classes, plan, named, signatures.signatures(classes, named, args), args
+
+
+def _unnamed():
+    """What the code proves of Steam's unnamed slots, for those whose signature the headers declare."""
+    from sdkgen import slotproof
+    classes, plan, named, _sigs, args = _plan()
+    return {k: g for k, g in slotproof.signatures(classes, plan, named, args).items() if g["status"] != "partial"}
 
 
 def _arg(t, j):
@@ -348,10 +359,66 @@ def test_each_argument_goes_where_the_engine_puts_it(have_headers):
     assert _passed(bodies["pass_BaseClass_018"]) == {"rdx": 1}
 
 
+def test_each_unnamed_slot_is_called_as_its_code_reads(have_headers):
+    """Each unnamed slot whose signature the code proves, called through the class that declares it,
+    reads its own table entry and leaves each argument in the very place the slot's implementations
+    read it from (slot_params: rdx, r8, r9, xmm1-3, or s5 on: [rsp+0x20] at the call)."""
+    got = _unnamed()
+    assert len(got) == 177
+    src, want = ['#include "sow/sow.hpp"', "#pragma warning(disable: 4996)"], {}
+    for (c, s), g in sorted(got.items()):
+        call, values = _call(f"Unk_{s:03X}", g)
+        want[f"un_{c}_{s:03X}"] = s * 8, dict(zip((r for r, _t, _k in g["reads"]), values))
+        src.append(f'extern "C" void un_{c}_{s:03X}(sow::{c}* p) {{ p->{call}; }}')
+    ok, asm = compile_asm(INCLUDE, "\n".join(src) + "\n")
+    assert ok, asm[-3000:]
+    reads, bodies = _table_reads(asm), dict(re.findall(r"^(\w+)\s+PROC\b.*?\n(.*?)^\1\s+ENDP", asm, re.M | re.S))
+    wrong = {}
+    for fn, (at, places) in want.items():
+        passed = _passed(bodies[fn])
+        passed = {f"s{int(k[5:-1]) // 8 + 1}" if k.startswith("[rsp+") else k: v for k, v in passed.items()}
+        if reads.get(fn) != [at] or {k: passed.get(k) for k in places} != places:
+            wrong[fn] = (at, places, reads.get(fn), passed)
+    assert not wrong, wrong
+    assert want["un_AINodeAbstract_03D"] == (0x1E8, {"rdx": 0x1234, "r8": 0x1235, "r9": 1})
+
+
+def test_the_declaration_of_an_unnamed_slot():
+    """`Unk_025` with the signature its code proves and the marker that says how much of it; one whose
+    parameters are not proven keeps the bare declaration, and the comment says what is known."""
+    from sdkgen.emit_cpp import slot_decl, unnamed_note
+    sig = {"ret": "bool", "ret_proof": "a caller's use", "why": [], "status": "proven", "reads": [("rdx", "uint8", False)],
+           "params": [("uint8", "nArg1")], "implementations": 1, "same_as": []}
+    assert slot_decl(0x25, None, sig) == "SOW_UNNAMED_SLOT virtual bool Unk_025(uint8 nArg1);"
+    assert slot_decl(0x25, None, sig, override=True) == "SOW_UNNAMED_SLOT bool Unk_025(uint8 nArg1) override;"
+    assert unnamed_note(0x25, sig) == "slot 0x25, 1 implementation; returns bool: a caller's use"
+    alone = dict(sig, ret=None, status="result", implementations=2, same_as=[("BrushBase", 0x25)])
+    assert slot_decl(0x25, None, alone) == "SOW_UNNAMED_RESULT virtual void Unk_025(uint8 nArg1);"
+    assert unnamed_note(0x25, alone) == "slot 0x25, 2 implementations; one function with BrushBase's"
+    part = dict(sig, status="partial", why=["an implementation may read more"], reads=[("rdx", None, False)])
+    assert slot_decl(0x25, None, part) == slot_decl(0x25, None, None) == "SOW_UNKNOWN_SLOT virtual void Unk_025();"
+    assert unnamed_note(0x25, part) == \
+        "slot 0x25, 1 implementation; takes at least rdx (type not proven); returns bool: a caller's use"
+    assert "parameters not known" in unnamed_note(0x25, dict(part, reads=[]))
+
+
+def test_an_unnamed_slot_returns_what_its_code_does(have_headers):
+    """The declared return types compile as they are used: a bool from al, a float from xmm0, a pointer."""
+    src = ('#include <type_traits>\n#include "sow/sow.hpp"\n#pragma warning(disable: 4996)\n'
+           "static_assert(std::is_same_v<decltype(static_cast<sow::CCharacter*>(nullptr)->Unk_055()), float>);\n"
+           "static_assert(std::is_same_v<decltype(static_cast<sow::CCharacter*>(nullptr)->Unk_071(1u)), bool>);\n"
+           "static_assert(std::is_same_v<decltype(static_cast<sow::BaseClass*>(nullptr)->Unk_003()), void*>);\n"
+           "static_assert(std::is_same_v<decltype(static_cast<sow::CCharacter*>(nullptr)->Unk_082(nullptr)), void>);\n"
+           "int main() { return 0; }\n")
+    ok, out = compile_check(INCLUDE, src)
+    assert ok, out[-3000:]
+
+
 def _overrides():
     """(class, slot, call) for every override the headers declare, as emit_cpp lists them."""
     from sdkgen import inheritance
     classes, plan, named, sigs, _a = _plan()
+    unnamed = _unnamed()
     out = []
     for n, slots in inheritance.analyse(classes, plan)["overrides"].items():
         for i in slots:
@@ -359,7 +426,7 @@ def _overrides():
             while i not in plan[d]:
                 d = classes[d]["parent"]
             v = named.get((d, i))
-            call, _v = _call(v["name"], sigs.get((d, i))) if v else (f"Unk_{i:03X}()", [])
+            call, _v = _call(v["name"], sigs.get((d, i))) if v else _call(f"Unk_{i:03X}", unnamed.get((d, i)))
             out.append((n, i, call))
     return sorted(out)
 

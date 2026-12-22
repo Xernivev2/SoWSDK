@@ -22,15 +22,15 @@ public:
     //   (no constructor or destructor stores a table for AtmosphereController, and the tables below do not tell its functions from its children's)
 
     // slots 0x24..0x2C: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
-    SOW_UNKNOWN_SLOT virtual void Unk_027();
-    SOW_UNKNOWN_SLOT virtual void Unk_028();
-    SOW_UNKNOWN_SLOT virtual void Unk_029();
-    SOW_UNKNOWN_SLOT virtual void Unk_02A();
-    SOW_UNKNOWN_SLOT virtual void Unk_02B();
-    SOW_UNKNOWN_SLOT virtual void Unk_02C();
+    SOW_UNNAMED_SLOT virtual void Unk_024();  // slot 0x24, 1 implementation; one function with AtmosphereLinear's; returns void: 1 of 1 implementations returns nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_025(uint64 nArg1);  // slot 0x25, 1 implementation
+    SOW_UNKNOWN_SLOT virtual void Unk_026();  // slot 0x26, 1 implementation; takes at least rdx (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_027();  // slot 0x27, 1 implementation; takes at least xmm1 (type not proven), r8 (void*), s5 (type not proven)
+    SOW_UNNAMED_SLOT virtual bool Unk_028();  // slot 0x28, 1 implementation; returns bool: every implementation (1) returns 0 or 1, in al
+    SOW_UNNAMED_RESULT virtual void Unk_029(uint64 nArg1);  // slot 0x29, 1 implementation
+    SOW_UNKNOWN_SLOT virtual void Unk_02A();  // slot 0x2A, 1 implementation; parameters not known
+    SOW_UNKNOWN_SLOT virtual void Unk_02B();  // slot 0x2B, 1 implementation; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_02C();  // slot 0x2C, 1 implementation
 
     uint8 _pad_0130[0x30];
 };

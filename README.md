@@ -22,7 +22,7 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Lua results traced | all 730 results of the 730 handlers that return one, with their Lua type on every path (where a cast refuses its object, the class's `None`: the userdata its registration stores) and the value each pushes (known on every path for 614: a call's result, what a call left in a frame area it was given, a member, an argument, a constant); the C type of each call result and member a handler uses, where its uses (a push the handler later drops among them), the function's other call sites in the exe, what the function itself returns or what a callee it is handed to does with it prove one (1,115 of 1,160 calls, 25 of 39 members) |
 | Virtual functions named | 64: 56 by the Lua method that calls exactly that slot, and 8 holding the very function one of those holds at that slot (BaseLayerClass's and BrushBase's SetVisible, GetVisible, Remove and RemoveFromWorld, BaseClass's); each receives every argument of its method; names confirmed in game come in through `facts/slots.json`, checked against the tables |
 | Virtual signatures | the 64 named slots: 51 proven whole (33 of their returns `void` because an implementation returns nothing and none a value), 13 with proven parameters (return type unproven), none unproven; every slot a class is proven to override declared with `override` (1,068; the 294 slots no table decides, under abstract classes whose table no constructor or destructor stores or one C++ base no ClassDef record names, listed in each header), and slot 0 as the destructor of every class (proven on all 436 tables read) |
-| Unnamed slots' parameters (item 3.11) | what each of the 2,001 table functions reads of its parameters: of the 346 unnamed slots, 177 parameter lists complete (147 of them `()`), 90 partial, 182 positions proven, alike on both builds (`arguments.json`); declared once item 3.11 decides their returns |
+| Unnamed virtual functions' signatures (item 3.11) | of the 346 unnamed slots, 87 with the parameters and the return type the game's code proves, 90 more with the parameters (declared `void`), 169 open, what is known of each in a comment; from what each of the 2,001 table functions reads and returns and what 265 calls through an object's own table pass and use, alike on both builds; held blind to the 64 named slots, no type or parameter it proves is wrong and 3 of 38 lists are short (a parameter no implementation reads leaves no trace) |
 | Members named | 282: 130 by accessor methods (Get/Set/Is, an Is-predicate and its setter naming one subject; 86 the field that is the accessor's only effect on self, 31 of them through a leaf method that touches the field and nothing else; 20 the field their setter's method stores its argument in; 8 the one field their setter's method writes, of a value made from its argument; 3 the field their method's returned value is read from; 13 by two of these), 148 by the property their class's reader fills them with (`Get(record, Hash("LookAtLocked"), default)` stored there on every path, the name a literal in the exe; 174 fields in all, the 25 an accessor also names keeping its name with the property's proof), 4 hand-named with checked proofs; 196 table pointers, each the first qword of an object built in place or a class's second table (the table its methods store there); and 35 fields of what 8 members point to, in views nested in their classes (CCharacter's `m_pCombat`: health, its maximum and its fraction, the dead flag, the XP level), with 7 pointers no one has named yet (`NPC::m_pUnk2CE8` among them); and 32 members their class's constructor fills through their address (NPC's 14 components among them), the 31 no other rule declares declared `m_pUnk<offset>` pointers that say what the constructor stores there: its size, whether it has a table, the function that builds it on each build |
 | Non-virtual methods named (item 1.7) | 744, each the one function a Lua method's handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters (return type unproven: nothing uses the result, and at 452 none of the function's call sites in the exe reads it), 7 unproven (5 a Lua integer passed one byte wide); each class's header declares its 737 as members that call the running build's address (item 2.4) and lists the 7 unproven, with the proving Lua method and the Steam and GOG addresses |
 | Free functions named (item 3.10, step 1) | 23, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack (`System::GetPlayer`, `Math::GetRandomInt`): 7 signatures proven whole, 8 with proven parameters (return type unproven), 8 unproven; the 15 not unproven declared in `include/sow/script/<Class>.hpp` as calls through the running build's address; 47 more static functions call theirs on an object a global leads to and 8 are shaped as methods, named once item 3.4 names their classes |
@@ -98,8 +98,11 @@ sow::BaseClass* ThePlayer() {
 - A member pointer whose fields Lua methods reach is a pointer to a view of what it points to
   (`CCharacter::CombatView`): those fields at their offsets and nothing else, so it has no size and
   is used through the pointer only. A pointer no one has named yet is `m_pUnk` and its offset.
-- `Unk_0A3()` is virtual slot 0xA3 with unknown name and signature. It is there so that every later
-  slot sits where the engine's table has it, not to be called: calling one produces warning C4996.
+- `Unk_0A3()` is virtual slot 0xA3, whose name is unknown. Marked `SOW_UNNAMED_SLOT`, it has the
+  parameters and the return type the game's code proves (`bool Unk_071(uint32 nArg1)`) and can be
+  called so; `SOW_UNNAMED_RESULT`: the parameters, with the return type not proven and declared
+  `void`; `SOW_UNKNOWN_SLOT`: it only holds every later slot in place and is not to be called.
+  Calling any of them produces warning C4996.
 - A named virtual carries the signature its Lua binding proves. `bool GetVisible()` is proven whole
   and calls cleanly. `SetVisible(bool bVisible)` has proven parameters, but no binding uses its
   result, so it is declared `void` and marked `SOW_UNPROVEN_RESULT`: a call warns (C4996), and is
@@ -195,8 +198,8 @@ python tools/mutation_check.py    # break each rule once; its tests must fail
 sdkgen/        the generator: pe, builds, guard, classdefs, vtables, abstract, hierarchy,
                inheritance, bindings, luahelpers, luastack, luaforms, emulate, argflow, argvalues,
                argcallees, argslots, registry, globalobj, flowgraph, returns, implreturns,
-               callsites, census, methods, arguments, derive, destructor, signatures, facts,
-               emit_cpp, cppcheck, catalog
+               callsites, census, methods, arguments, derive, destructor, signatures, slotparams,
+               slotcalls, slotproof, facts, emit_cpp, cppcheck, catalog
 facts/         hand-named members and slot names with their proofs (the only hand-edited input)
 data/<build>/  classes.json, bindings.json, lua_helpers.json, arguments.json, report.md, derived.md
                (every address is here)
@@ -211,9 +214,12 @@ docs/          lua-internals.md: the engine's Lua taken apart, with both builds'
 
 The plan for each is in [ROADMAP.md](ROADMAP.md).
 
-- Signatures: only the 64 named slots have them; 13 of them lack a proven return type: no binding
-  uses the result, and neither implementation of theirs is read as returning nothing (roadmap item
-  3.4 reads the objects their calls go through; item 3.11 the unnamed slots' signatures).
+- Signatures: 13 of the 64 named slots lack a proven return type: no binding uses the result, and no
+  implementation of theirs is read as returning nothing (roadmap item 3.4 reads the objects their
+  calls go through). 169 of the 346 unnamed slots have no signature: an implementation hands its
+  registers on to code the reader does not follow (item 3.11, step 6). A signature proven of an
+  unnamed slot says how it can be called: a parameter that no implementation reads and no known call
+  passes is not seen.
 - Non-virtual methods: 744 are named and typed, with stable IDs, 737 declared callable through
   the address library (built and tested, not yet run in the game: roadmap 4); 526 lack a proven
   return type (nothing uses the result).

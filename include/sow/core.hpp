@@ -45,9 +45,22 @@ static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 // Calling one compiles with a warning on purpose.
 #define SOW_CONFIRMED_NAME [[deprecated("sow: slot from the engine's table, name confirmed in game; signature not yet proven")]]
 
+// A virtual whose name is unknown (Unk_03A is slot 0x3A) and whose parameters
+// and return type are read from the engine's code: what every implementation of
+// the slot reads and returns, what its callers pass and do with the result. It
+// can be called so. What it does is not known, and a parameter that no
+// implementation reads and no known call passes leaves no trace: the source may
+// declare more. Calling one compiles with a warning on purpose.
+#define SOW_UNNAMED_SLOT [[deprecated("sow: name unknown; parameters and return type read from the slot's code")]]
+
+// The same, except that nothing proves the return type: declared void, which a
+// caller may use safely for a result returned in rax or xmm0.
+#define SOW_UNNAMED_RESULT [[deprecated("sow: name unknown; parameters read from the slot's code; return type not proven (declared void)")]]
+
 // A virtual with unknown name and signature (Unk_0A3 is slot 0xA3). It is
 // declared so that every later slot sits where the engine's table has it, not
-// to be called: calling one compiles with a warning on purpose.
+// to be called: calling one compiles with a warning on purpose. What is known of
+// it is in the comment beside it.
 #define SOW_UNKNOWN_SLOT [[deprecated("sow: slot position from the engine's table; name and signature unknown")]]
 
 // The engine's per-class descriptor (LithTech's ClassDef): one static record

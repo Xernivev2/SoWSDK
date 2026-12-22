@@ -20,13 +20,13 @@ protected:
 
 public:
     // overrides: CBehaviorVisualization's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
     // slots 0x23..0x24: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 1 implementation; takes at least rdx (type not proven)
+    SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 1 implementation; takes at least rdx (type not proven)
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CBehaviorVisualization store 0x1ffbd98 (second, 3 slots) here.

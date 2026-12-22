@@ -19,15 +19,15 @@ protected:
 
 public:
     // overrides: every class below CClientCinematicNonAnimPropEdit holds one function in these slots, other than its parent's (no constructor or destructor stores a table of its own)
-    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
+    SOW_UNNAMED_SLOT void* Unk_006() override;  // slot 0x6, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
 
     // slots 0x23..0x26: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
+    SOW_UNNAMED_SLOT virtual void Unk_023();  // slot 0x23, 1 implementation; one function with CinematicMaterialController's; returns void: 1 of 1 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 7 implementations; takes at least rdx (type not proven)
+    SOW_UNNAMED_RESULT virtual void Unk_025();  // slot 0x25, 1 implementation; one function with CinematicMaterialController's
+    SOW_UNNAMED_RESULT virtual void Unk_026();  // slot 0x26, 1 implementation; one function with CinematicMaterialController's
 
 };
 static_assert(sizeof(CClientCinematicNonAnimPropEdit) == 0x120, "CClientCinematicNonAnimPropEdit size");

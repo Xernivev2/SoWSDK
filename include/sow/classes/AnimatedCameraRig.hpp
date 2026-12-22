@@ -19,7 +19,7 @@ protected:
 
 public:
     // overrides: AnimatedCameraRig's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_013() override;  // slot 0x13, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_020() override;  // slot 0x20, declared on CClientModelBase
 

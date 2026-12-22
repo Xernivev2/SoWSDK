@@ -19,9 +19,9 @@ protected:
 
 public:
     // overrides: InventoryShield's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on InventoryItem
-    SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on InventoryItem
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_023(void* pArg1) override;  // slot 0x23, declared on InventoryItem
+    SOW_UNNAMED_SLOT bool Unk_024() override;  // slot 0x24, declared on InventoryItem
 
     uint8 _pad_01F8[0x18];
 };

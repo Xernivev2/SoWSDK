@@ -167,6 +167,15 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   through `this`'s table passes on slot k's function's reads in each holder class's table. Home
   slots through rsp or a copy of it; a home slot's address holding no saved parameter is a local's.
   Depth 10, order-independent. Builds agree on every definite read.
+- Unnamed slots' signatures (`sdkgen/slotproof.py`, `sdkgen/slotcalls.py`, measured 2026-12-21):
+  parameters from what every implementation reads and what the calls through an object's own table
+  pass (`slot_calls`: 265 sites). PREMISE: a parameter register written on the straight code before a
+  call that nothing reads, the call's operand included, is a parameter (MSVC leaves no write nothing
+  reads); a position whose integer and xmm registers both hold what an earlier call left is none, so
+  the list ends before it. Returns: void, float, `void*` (the address of a place in the object or the
+  image) by one implementation, bool by all, else by the callers' uses; a contradiction leaves the
+  slot undecided. Slots of two declarations holding one function at one index are judged together. 87
+  whole, 90 with parameters, 169 open; blind to the 64 named slots none is wrong, 3 lists are short.
 - Non-virtual methods (`sdkgen/functions.py`, measured 2026-12-18): a handler whose calls on self
   all go to one function that receives every Lua argument (and whose result it pushes) names it
   `Class::Member`; the same call-site rule completes its signature (argflow records `live` at

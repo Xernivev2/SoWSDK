@@ -20,25 +20,25 @@ protected:
 
 public:
     // overrides: LightBase's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase
 
     // slots 0x23..0x2A: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
-    SOW_UNKNOWN_SLOT virtual void Unk_027();
-    SOW_UNKNOWN_SLOT virtual void Unk_028();  // called by Lua LightBase:SetIntensity
-    SOW_UNKNOWN_SLOT virtual void Unk_029();
-    SOW_UNKNOWN_SLOT virtual void Unk_02A();  // called by Lua LightBase:SetAlpha, LightBase:SetColor, LightBase:SetRadius
+    SOW_UNNAMED_RESULT virtual void Unk_023(void* pArg1, void* pArg2);  // slot 0x23, 7 implementations
+    SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 1 implementation; parameters not known
+    SOW_UNNAMED_RESULT virtual void Unk_025();  // slot 0x25, 3 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_026();  // slot 0x26, 4 implementations
+    SOW_UNKNOWN_SLOT virtual void Unk_027();  // slot 0x27, 2 implementations; takes at least rdx (bool); returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_028();  // slot 0x28, 3 implementations  // called by Lua LightBase:SetIntensity
+    SOW_UNNAMED_SLOT virtual void Unk_029();  // slot 0x29, 9 implementations; returns void: 1 of 9 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void* Unk_02A(void* pArg1);  // slot 0x2A, 9 implementations; returns void*: 20 callers' uses  // called by Lua LightBase:SetAlpha, LightBase:SetColor, LightBase:SetRadius
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

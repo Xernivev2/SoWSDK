@@ -21,7 +21,7 @@ public:
     // overrides: MapCanvas's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     void SetHidden(bool bHidden) override;  // slot 0x20, declared on GameBase

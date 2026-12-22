@@ -22,7 +22,7 @@ public:
     //   (no constructor or destructor stores a table for AINodeAbstract, and the tables below do not tell its functions from its children's)
 
     // slots 0x42..0x42: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_042();
+    SOW_UNNAMED_SLOT virtual bool Unk_042();  // slot 0x42, 1 implementation; returns bool: every implementation (1) returns 0 or 1, in al
 
     float m_fRadius;                             // +0x178  derived
     //     Property Radius: its class's reader 0x6bdf58 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).

@@ -1679,7 +1679,7 @@ so these miss their C++ bases' members and slot names, and count their overrides
   tables under them; the build comparison holds both (0 of 443 differ); `derived.md` lists the
   bases. The Lua casts keep the ClassDef line, as the engine's checks walk it.
 
-### 3.11 What the code proves of the slots' signatures (IN PROGRESS: steps 1 and 2 DONE 2026-12-20)
+### 3.11 What the code proves of the slots' signatures (IN PROGRESS: steps 1 to 5 DONE 2026-12-21)
 
 From a reverse-engineering survey of 2026-12-20 (report F, measured on both builds): the headers
 declare 413 slots, 56 named, 3 root destructors and 354 `Unk_` slots on 39 classes, whose 1,437
@@ -1719,14 +1719,53 @@ void returns, the builds agreeing on every position, type and return.
   (GOG's AINode 0x1AD41A8 copies rdx into r9 where Steam's 0x1AB32AC does not; GOG's CPlayerObj 0x68
   and 0x69 call its logger; the rest walks cut by depth), the 346 slots' verdicts alike. 79 new
   mutants.
-- **Step 3, returns from the callers:** the calls through an object's own table in the slot
-  functions, the handlers and the named methods (followed 3 calls deep), typing a slot's result by
-  their uses (report F: `void*` 9, `bool` 4), and step 1's rule over the unnamed slots' own
-  implementations (96 void).
-- **Step 4, the headers:** a complete list with a proven return declared with it and a marker of
-  its own (name unknown, signature proven); a complete list alone declared `void` with
-  `SOW_UNPROVEN_RESULT`; a partial list left `SOW_UNKNOWN_SLOT`, with the proven lower bound as a
-  comment (calling it with too few arguments would hand an implementation garbage).
+- **Step 3, done 2026-12-21: what callers do with a result** (`sdkgen/slotcalls.py`, `slot_calls`
+  in `arguments.json`). The calls through an object's own table (`mov t, [obj]; call [t + 8k]`) in
+  the functions whose object has a known class: the tables' 2,001 and the named methods, and what
+  they hand the object to in rcx, 3 calls deep. A site counts where every path into it brings the
+  object; a volatile register is followed across a call its callee leaves alone
+  (`registers.clobbers`). 265 sites reached from 423 functions on each build, alike, 236 with a use
+  of the result: exactly the sites report F's own reader lists (1,218 of 1,218 function and site
+  pairs).
+- **Step 4, done 2026-12-21: the signatures the code proves, in the headers**
+  (`sdkgen/slotproof.py`). The overrides of a slot share its types, so what one implementation
+  proves holds for all and what another contradicts holds for none. The return: void by an
+  implementation returning nothing (none a value, no caller using one), float or double by one
+  written to xmm0, `void*` by the address of a place in the object or the image (`implreturns.py`'s
+  new `member` and `static`), bool where every implementation returns 0 or 1 with one in al alone,
+  else by the callers' uses. The parameters: the list step 2 reads, each typed by its uses there or
+  in the functions it is handed on to (3 calls down: `callsites.param_evidence`), an untyped integer
+  register a `uint` of the widest read. Slots of two declarations whose tables hold one function at
+  one index are one virtual function and judged together (BaseClass, BaseLayerClass and BrushBase
+  share 31; no function sits at two indices). A slot proven whole is declared `Unk_071(uint32
+  nArg1)` with its return type, marked `SOW_UNNAMED_SLOT`; one with its parameters alone `void`,
+  marked `SOW_UNNAMED_RESULT`; the rest stay `SOW_UNKNOWN_SLOT` with what is known in the comment
+  beside them. (Two markers of their own, not `SOW_UNPROVEN_RESULT` as first planned: that one names
+  a function whose meaning is known.)
+- **Step 5, done 2026-12-21: what callers pass** (`slot_calls`' `passes` and `stale`). A parameter
+  register a caller writes on the straight code before the call and that nothing reads in between,
+  the call's own operand included, is a parameter: nothing after the call can read it, and MSVC
+  leaves no write nothing reads. A position whose integer and xmm registers both hold, on some path,
+  what an earlier call left is none: a caller sets every parameter, so the list ends before it. That
+  closes 40 lists an implementation the walk cannot read whole had left open (BaseClass's 0xB, 0x12
+  and 0x16 among them, which 36, 88 and 20 functions implement).
+- **Measured, both builds alike (2026-12-21):** of the 346 unnamed slots 87 are proven whole, 90 with
+  their parameters, 169 with neither; 28 of the 177 lists hold parameters, 34 in all; 94 returns
+  void, 28 bool, 26 `void*`, 6 float. No evidence contradicts another. Held blind to the 64 slots
+  the bindings prove: 42 return types the same and none different; of the 38 whole lists (36 on GOG)
+  35 the same (33) and 3 short, none with a parameter too many or of another kind. Every register a
+  call passes is one an implementation reads, on every slot. Compiled, each of the 177 reads its own
+  table entry and leaves each argument where its implementations read it. 59 new mutants and 2 for
+  the parameters' types (994 in all).
+- **The limit:** a parameter no implementation reads and no known call passes leaves no trace
+  (DebugEnter, DebugExit and SetDepthOfFieldToDefaults are bare rets: the 3 short lists), so a list
+  proven whole says how the slot can be called, not how the source declares it; the marker's comment
+  in `core.hpp` says so.
+- **Left, step 6:** the 169 open slots. 167 have an implementation that hands a register on to code
+  the walk does not follow (a call through another object's pointer) and no call that closes the
+  list. More callers would close them: the Lua handlers' calls on self (5 of the 169), calls on an
+  object a member or a global of known class leads to (item 3.4's classes), and the engine's own
+  loops over its object lists.
 
 ---
 

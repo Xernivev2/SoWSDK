@@ -21,7 +21,7 @@ protected:
 public:
     // overrides: CComplexAnimVisualization's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of CComplexAnimVisualization store 0x1ffb5d8 (unnamed, 3 slots) here.

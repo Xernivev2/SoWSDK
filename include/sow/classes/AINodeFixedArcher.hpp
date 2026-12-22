@@ -25,23 +25,23 @@ public:
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
     void SetSmartObject(void* pSmartObject) override;  // slot 0x25, declared on AINodeAbstract
     void SetSmartObjectPicker(void* pSmartObjectPicker) override;  // slot 0x26, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT float Unk_02C() override;  // slot 0x2C, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_02D() override;  // slot 0x2D, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_02E() override;  // slot 0x2E, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_039() override;  // slot 0x39, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_03A() override;  // slot 0x3A, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT bool Unk_03A() override;  // slot 0x3A, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_03B() override;  // slot 0x3B, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_03D() override;  // slot 0x3D, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_03E() override;  // slot 0x3E, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_03D(void* pArg1, void* pArg2, bool bArg3) override;  // slot 0x3D, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT void* Unk_03E(void* pArg1) override;  // slot 0x3E, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_043() override;  // slot 0x43, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_044() override;  // slot 0x44, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_047() override;  // slot 0x47, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT void* Unk_046() override;  // slot 0x46, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT void* Unk_047() override;  // slot 0x47, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT void* Unk_049() override;  // slot 0x49, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_051() override;  // slot 0x51, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_052() override;  // slot 0x52, declared on AINodeUsableAbstract
-    SOW_UNKNOWN_SLOT void Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
+    SOW_UNNAMED_SLOT bool Unk_053() override;  // slot 0x53, declared on AINodeUsableAbstract
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

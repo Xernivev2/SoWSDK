@@ -25,44 +25,44 @@ public:
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on WorldMapNavMarker
 
     // slots 0x25..0x4A: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
-    SOW_UNKNOWN_SLOT virtual void Unk_027();
-    SOW_UNKNOWN_SLOT virtual void Unk_028();
-    SOW_UNKNOWN_SLOT virtual void Unk_029();
-    SOW_UNKNOWN_SLOT virtual void Unk_02A();
-    SOW_UNKNOWN_SLOT virtual void Unk_02B();
-    SOW_UNKNOWN_SLOT virtual void Unk_02C();
-    SOW_UNKNOWN_SLOT virtual void Unk_02D();
-    SOW_UNKNOWN_SLOT virtual void Unk_02E();
-    SOW_UNKNOWN_SLOT virtual void Unk_02F();
-    SOW_UNKNOWN_SLOT virtual void Unk_030();
-    SOW_UNKNOWN_SLOT virtual void Unk_031();
-    SOW_UNKNOWN_SLOT virtual void Unk_032();
-    SOW_UNKNOWN_SLOT virtual void Unk_033();
-    SOW_UNKNOWN_SLOT virtual void Unk_034();
-    SOW_UNKNOWN_SLOT virtual void Unk_035();
-    SOW_UNKNOWN_SLOT virtual void Unk_036();
-    SOW_UNKNOWN_SLOT virtual void Unk_037();
-    SOW_UNKNOWN_SLOT virtual void Unk_038();
-    SOW_UNKNOWN_SLOT virtual void Unk_039();
-    SOW_UNKNOWN_SLOT virtual void Unk_03A();
-    SOW_UNKNOWN_SLOT virtual void Unk_03B();
-    SOW_UNKNOWN_SLOT virtual void Unk_03C();
-    SOW_UNKNOWN_SLOT virtual void Unk_03D();
-    SOW_UNKNOWN_SLOT virtual void Unk_03E();
-    SOW_UNKNOWN_SLOT virtual void Unk_03F();
-    SOW_UNKNOWN_SLOT virtual void Unk_040();
-    SOW_UNKNOWN_SLOT virtual void Unk_041();
-    SOW_UNKNOWN_SLOT virtual void Unk_042();
-    SOW_UNKNOWN_SLOT virtual void Unk_043();
-    SOW_UNKNOWN_SLOT virtual void Unk_044();
-    SOW_UNKNOWN_SLOT virtual void Unk_045();
-    SOW_UNKNOWN_SLOT virtual void Unk_046();
-    SOW_UNKNOWN_SLOT virtual void Unk_047();
-    SOW_UNKNOWN_SLOT virtual void Unk_048();
-    SOW_UNKNOWN_SLOT virtual void Unk_049();
-    SOW_UNKNOWN_SLOT virtual void Unk_04A();
+    SOW_UNKNOWN_SLOT virtual void Unk_025();  // slot 0x25, 2 implementations; takes at least rdx (void*); returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_026();  // slot 0x26, 2 implementations; parameters not known; returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void* Unk_027();  // slot 0x27, 5 implementations; returns void*: a caller's use
+    SOW_UNNAMED_RESULT virtual void Unk_028();  // slot 0x28, 5 implementations
+    SOW_UNKNOWN_SLOT virtual void Unk_029();  // slot 0x29, 2 implementations; takes at least rdx (type not proven), r8 (bool); returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_02A();  // slot 0x2A, 3 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_02B();  // slot 0x2B, 3 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_02C();  // slot 0x2C, 3 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_02D();  // slot 0x2D, 3 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_02E();  // slot 0x2E, 3 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_02F();  // slot 0x2F, 3 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_030();  // slot 0x30, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_031();  // slot 0x31, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_032();  // slot 0x32, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_033();  // slot 0x33, 3 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_034();  // slot 0x34, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_035();  // slot 0x35, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_036();  // slot 0x36, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_037();  // slot 0x37, 2 implementations
+    SOW_UNNAMED_SLOT virtual void* Unk_038();  // slot 0x38, 2 implementations; returns void*: an implementation returns the address of a place in the image
+    SOW_UNNAMED_RESULT virtual void Unk_039();  // slot 0x39, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_03A();  // slot 0x3A, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_03B();  // slot 0x3B, 2 implementations
+    SOW_UNNAMED_SLOT virtual void* Unk_03C();  // slot 0x3C, 2 implementations; returns void*: an implementation returns the address of a place in the image
+    SOW_UNNAMED_RESULT virtual void Unk_03D();  // slot 0x3D, 2 implementations
+    SOW_UNNAMED_RESULT virtual void Unk_03E();  // slot 0x3E, 2 implementations
+    SOW_UNNAMED_SLOT virtual void* Unk_03F();  // slot 0x3F, 2 implementations; returns void*: 6 callers' uses
+    SOW_UNNAMED_RESULT virtual void Unk_040();  // slot 0x40, 2 implementations
+    SOW_UNKNOWN_SLOT virtual void Unk_041();  // slot 0x41, 3 implementations; parameters not known; returns void: 2 of 3 implementations return nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_042();  // slot 0x42, 3 implementations; parameters not known; returns void: 2 of 3 implementations return nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_043();  // slot 0x43, 5 implementations; parameters not known; returns void: 1 of 5 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_044();  // slot 0x44, 5 implementations; takes at least r8 (bool); returns void: 2 of 5 implementations return nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_045();  // slot 0x45, 5 implementations; takes at least r8 (bool); returns void: 2 of 5 implementations return nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_046();  // slot 0x46, 5 implementations; parameters not known; returns void: 1 of 5 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_047();  // slot 0x47, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_048();  // slot 0x48, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_049();  // slot 0x49, 5 implementations
+    SOW_UNKNOWN_SLOT virtual void Unk_04A();  // slot 0x4A, 2 implementations; takes at least rdx (void*); returns void: 1 of 2 implementations returns nothing, none a value
 
     uint8 _pad_0150[0x8];
     void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here

@@ -21,12 +21,12 @@ protected:
 
 public:
     // overrides: WorldModel's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_006() override;  // slot 0x6, declared on BaseClass
+    SOW_UNNAMED_SLOT void* Unk_006() override;  // slot 0x6, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_009() override;  // slot 0x9, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_00A() override;  // slot 0xA, declared on BaseClass
+    SOW_UNNAMED_SLOT void* Unk_00A() override;  // slot 0xA, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
 
     // slots 0x23..0x24: first declared on this class
     virtual bool AttachObject(GameBase* pObject);  // slot 0x23, Lua WorldModel:AttachObject

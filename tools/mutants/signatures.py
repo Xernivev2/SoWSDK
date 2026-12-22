@@ -164,7 +164,7 @@ MUTANTS = [
      'MARKERS = {"proven": "",', 'MARKERS = {"proven": "SOW_UNPROVEN_SIGNATURE ",',
      ["tests/test_emit_compile.py", "-k", "proven_signature_compiles_clean"], True, None),
     ("emit: a slot is declared without its parameters", "sdkgen/emit_cpp.py",
-     '    params = ", ".join(f"{t} {n}" for t, n in sig["params"])', '    params = ""',
+     '    return ", ".join(f"{t} {n}" for t, n in sig["params"])', '    return ""',
      ["tests/test_emit_compile.py", "-k", "each_argument_goes"], True, None),
     # roadmap 3.11 step 1: one implementation returning nothing, none a value, decides the slot void
     ("signatures: a slot is void only when every implementation returns nothing", "sdkgen/signatures.py",

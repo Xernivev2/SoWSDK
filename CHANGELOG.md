@@ -182,6 +182,16 @@ virtual function is a breaking change.
   classes), no property count; `classes.json`'s `n_props` is `create_hook`. The property rule's
   record premise is measured: the creation routine copies the create params' +0x198 into the
   object's +0x50.
+- Item 3.11, steps 3 to 5: signatures for the virtual functions without a name. 177 of the 346
+  `Unk_` slots are declared with the parameters the game's code proves (what their implementations
+  read, what the calls through an object's own table pass), 87 of them with their return type too
+  (`bool Unk_071(uint32 nArg1)`, `void* Unk_003()`), alike on both builds; the comment beside each
+  says what proves it, and `derived.md` lists all 346. Two new markers, `SOW_UNNAMED_SLOT` and
+  `SOW_UNNAMED_RESULT`: a call still warns, since what the function does is not known. The other 169
+  keep `SOW_UNKNOWN_SLOT`, now with what is known of them. `arguments.json` gains `slot_calls`, and
+  `slot_returns` covers every table function. 61 new mutants: 994 in all.
+  **Breaking:** an override or a call written against `void Unk_XXX()` of one of these 177 no longer
+  matches its declaration.
 
 ## 0.2.0 (2026-12-18)
 

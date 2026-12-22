@@ -21,6 +21,8 @@ SIGNED, ZEXT, STORED, DEREF, MOVED, RETURNED, KILLED, MIDDLE, PARAM = (0x1100, 0
 VALUE, AT, AGAIN, SIGN, ZERO, UNS, LEA, INDEX = 0x1A00, 0x1B00, 0x1C00, 0x1D00, 0x1E00, 0x1F00, 0x2000, 0x2100
 G1, G2, G3 = 0x2200, 0x2300, 0x2400                 # G's callers
 COLDER = 0x2500                                     # its call to F in a part a jump reaches past junk
+HANDS, TAILS, DEEP1, DEEP2, DEEP3, DEEP4, POINTS, HALF, DEREF8 = (0x2600, 0x2700, 0x2800, 0x2900, 0x2A00, 0x2B00,
+                                                                  0x2C00, 0x2D00, 0x2E00)
 COLD = COLDER + 0xB
 
 
@@ -72,10 +74,20 @@ FUNCS = {
     # decoded straight on); COLD: call F; ret
     COLDER: H("85c9" "0f85") + (COLD - (COLDER + 8)).to_bytes(4, "little", signed=True) + H("c3" "48b8")
     + call(COLD) + H("c3"),
+    # mov r8d, edx; test rdx, rdx; je +6; call PARAM; ret; ret: tested, then handed on as r8, four bytes wide
+    HANDS: H("4189d0" "4885d2" "7406") + call(HANDS + 8, PARAM) + H("c3" "c3"),
+    TAILS: H("e9") + (HANDS - (TAILS + 5)).to_bytes(4, "little", signed=True),       # jmp HANDS
+    DEEP1: call(DEEP1, PARAM) + H("c3"),
+    DEEP2: call(DEEP2, DEEP1) + H("c3"),
+    DEEP3: call(DEEP3, DEEP2) + H("c3"),
+    DEEP4: call(DEEP4, DEEP3) + H("c3"),
+    POINTS: H("4584c0" "ff5108" "c3"),                # test r8b, r8b; call [rcx + 8]; ret: handed to a pointer
+    HALF: H("450fb6c0") + call(HALF + 4, DEREF8) + H("c3"),   # movzx r8d, r8b; call DEREF8; ret
+    DEREF8: H("418b00" "c3"),                         # mov eax, [r8]; ret
 }
 ENDS = {F: 1, G: 1, G1: 0xB, G2: 6, G3: 0xE, SIGNED: 0xA, ZEXT: 0x12, STORED: 0xB, DEREF: 0xB, MOVED: 0x10, RETURNED: 6, KILLED: 8, MIDDLE: 6,
         PARAM: 7, VALUE: 0xB, AT: 0xD, AGAIN: 0xE, SIGN: 0xB, ZERO: 0xC, UNS: 0xC, LEA: 0xB, INDEX: 0xB,
-        COLDER: 0x11}
+        COLDER: 0x11, HANDS: 0xF, TAILS: 5, DEEP1: 6, DEEP2: 6, DEEP3: 6, DEEP4: 6, POINTS: 7, HALF: 0xA, DEREF8: 4}
 
 
 def _sites():
@@ -182,6 +194,42 @@ def test_the_widest_reading_site():
     assert sorted(ev) == sorted([("condition", 1, (), None), ("returned", 8, (), None), ("returned", 8, (), None),
                                  ("returned", 8, (), None), ("passed", 8, (), None)])
     assert cs.evidence(F)[2] == 8                       # DEREF's site reads all of it, as an address
+
+
+def test_the_types_of_a_functions_parameters():
+    """arguments.own_param_types: the C type a function's own uses of a parameter prove, or those of what
+    it hands it on to; with none, the widest read of it, all eight bytes where it goes where the walk
+    does not follow; a parameter neither it nor they use is not listed."""
+    from sdkgen.arguments import own_param_types
+    cs, _ins = _sites()
+
+    def of(fn):
+        return own_param_types(types.SimpleNamespace(calls=cs), fn)
+    assert of(PARAM) == of(DEEP3) == ({"r8": "bool"}, {})
+    assert of(DEREF8) == ({"r8": "void*"}, {})
+    assert of(HALF) == ({"r8": None}, {"r8": 1})                 # a byte of it read as an address: no type
+    typed, widths = of(POINTS)
+    assert (typed["r8"], typed["rdx"], widths["rdx"], widths["xmm1"]) == ("bool", None, 8, 16) and "r8" not in widths
+
+
+def test_what_a_parameter_is_handed_on_to():
+    """A parameter a function hands to another, by a call or a tail jump, whole or a copy of it, is what
+    that one uses it as, three calls down; through a pointer, or further, what it is used as is not all
+    known. Each use has the width and the conversions it was reached with."""
+    cs, ins = _sites()
+    assert f"{ins[HANDS].mnemonic} {ins[HANDS].op_str}" == "mov r8d, edx"
+    test8 = ("condition", 1, (), None)
+    assert cs.param_hands(HANDS, "rdx") == [(PARAM, "r8", 4, ()), (PARAM, "rdx", 4, ())]
+    assert cs.param_uses(HANDS, "rdx") == [("condition", 4, (), None), ("passed", 4, (), None)]
+    assert cs.param_evidence(HANDS, "rdx") == ([("condition", 4, (), None), test8], True)
+    assert cs.param_hands(TAILS, "rdx") == [(HANDS, "rdx", 8, ())]
+    assert cs.param_evidence(TAILS, "rdx") == ([("condition", 4, (), None), test8], True)
+    assert cs.param_evidence(DEEP3, "r8") == ([test8], True)
+    assert cs.param_evidence(DEEP4, "r8") == ([], False)
+    assert cs.param_hands(POINTS, "r8") == [(None, "r8", 8, ())]
+    assert cs.param_evidence(POINTS, "r8") == ([test8], False)
+    assert cs.param_evidence(HALF, "r8") == ([("dereferenced", 1, ("zext",), None)], True)
+    assert cs.param_hands(PARAM, "r8") == [] and cs.param_evidence(PARAM, "r9") == ([], True)
 
 
 def test_what_a_function_does_with_a_parameter():

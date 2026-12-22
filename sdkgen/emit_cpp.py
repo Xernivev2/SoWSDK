@@ -11,8 +11,10 @@ Per class:
   binding's name and the signature signatures.py proves for it: unmarked when
   proven whole, SOW_UNPROVEN_RESULT when its parameters are and its return
   type is not, SOW_UNPROVEN_SIGNATURE otherwise (a call warns, C4996); every
-  other slot is `Unk_0A3` for slot 0xA3, marked SOW_UNKNOWN_SLOT (it holds the
-  later slots in place; nothing about calling it is known, so a call warns too);
+  other slot is `Unk_0A3` for slot 0xA3: with the parameters and the return
+  type its own code proves (slotproof.py), marked SOW_UNNAMED_SLOT, or
+  SOW_UNNAMED_RESULT where the return type is not proven; else marked
+  SOW_UNKNOWN_SLOT (it holds the later slots in place). A call of any warns;
 - slot 0 as the destructor where the root's table proves it (destructor.py),
   protected on every class (the engine makes and destroys its objects);
 - every slot the class's table overrides (signatures.py), declared again with
@@ -102,9 +104,22 @@ static_assert(sizeof(LTRotation) == 16, "LTRotation size");
 // Calling one compiles with a warning on purpose.
 #define SOW_CONFIRMED_NAME [[deprecated("sow: slot from the engine's table, name confirmed in game; signature not yet proven")]]
 
+// A virtual whose name is unknown (Unk_03A is slot 0x3A) and whose parameters
+// and return type are read from the engine's code: what every implementation of
+// the slot reads and returns, what its callers pass and do with the result. It
+// can be called so. What it does is not known, and a parameter that no
+// implementation reads and no known call passes leaves no trace: the source may
+// declare more. Calling one compiles with a warning on purpose.
+#define SOW_UNNAMED_SLOT [[deprecated("sow: name unknown; parameters and return type read from the slot's code")]]
+
+// The same, except that nothing proves the return type: declared void, which a
+// caller may use safely for a result returned in rax or xmm0.
+#define SOW_UNNAMED_RESULT [[deprecated("sow: name unknown; parameters read from the slot's code; return type not proven (declared void)")]]
+
 // A virtual with unknown name and signature (Unk_0A3 is slot 0xA3). It is
 // declared so that every later slot sits where the engine's table has it, not
-// to be called: calling one compiles with a warning on purpose.
+// to be called: calling one compiles with a warning on purpose. What is known of
+// it is in the comment beside it.
 #define SOW_UNKNOWN_SLOT [[deprecated("sow: slot position from the engine's table; name and signature unknown")]]
 
 // The engine's per-class descriptor (LithTech's ClassDef): one static record
@@ -231,20 +246,42 @@ def view_lines(m: Member, v: Dict) -> List[str]:
 
 
 MARKERS = {"proven": "", "result": "SOW_UNPROVEN_RESULT ", "unproven": "SOW_UNPROVEN_SIGNATURE "}
+UNNAMED = {"proven": "SOW_UNNAMED_SLOT ", "result": "SOW_UNNAMED_RESULT "}   # slotproof.py's; not "partial"
+
+
+def _params(sig: Dict) -> str:
+    """A proven signature's parameter list, as C++ declares it."""
+    return ", ".join(f"{t} {n}" for t, n in sig["params"])
 
 
 def slot_decl(slot: int, v: Optional[Dict], sig: Optional[Dict], override: bool = False) -> str:
-    """The declaration of a slot: `Unk_0A3` without a name; the proven signature with one."""
+    """The declaration of a slot: the proven signature with a name; `Unk_0A3` without one, with the
+    signature its code proves (`sig`, slotproof.py's), if it proves the parameters."""
     tail = " override;" if override else ";"
     virt = "" if override else "virtual "
     if v is None:
-        return f"SOW_UNKNOWN_SLOT {virt}void Unk_{slot:03X}(){tail}"
+        if sig is None or sig["status"] not in UNNAMED:
+            return f"SOW_UNKNOWN_SLOT {virt}void Unk_{slot:03X}(){tail}"
+        return f"{UNNAMED[sig['status']]}{virt}{sig['ret'] or 'void'} Unk_{slot:03X}({_params(sig)}){tail}"
     if v.get("status"):                                  # a name confirmed in game (facts/slots.json)
         return f"SOW_CONFIRMED_NAME {virt}void {v['name']}(){tail}"
     if sig is None:
         return f"SOW_UNPROVEN_SIGNATURE {virt}void {v['name']}(){tail}"
-    params = ", ".join(f"{t} {n}" for t, n in sig["params"])
-    return f"{MARKERS[sig['status']]}{virt}{sig['ret'] or 'void'} {v['name']}({params}){tail}"
+    return f"{MARKERS[sig['status']]}{virt}{sig['ret'] or 'void'} {v['name']}({_params(sig)}){tail}"
+
+
+def unnamed_note(slot: int, sig: Dict) -> str:
+    """What the code proves of an unnamed slot, for the comment beside it."""
+    n = sig["implementations"]
+    said = [f"slot {_hx(slot)}, {n} implementation{'s' if n != 1 else ''}"]
+    if sig["same_as"]:
+        said.append("one function with " + ", ".join(f"{c}'s" for c, _s in sig["same_as"]))
+    if sig["status"] == "partial":
+        read = [f"{r} ({t or 'type not proven'})" for r, t, _k in sig["reads"]]
+        said.append(("takes at least " + ", ".join(read)) if read else "parameters not known")
+    if sig["ret"]:
+        said.append(f"returns {sig['ret']}: {sig['ret_proof']}")
+    return "; ".join(said)
 
 
 def _ranges(slots: List[int]) -> str:
@@ -392,7 +429,8 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
                 tail = f"  // called by Lua {_users(users)}" if users else ""
                 if note:
                     tail += f"  // {note['status']}: {note['name']} - {note['evidence']}"
-                lines.append(f"    {slot_decl(i, None, None)}{tail}")
+                sg = sigs.get(i)
+                lines.append(f"    {slot_decl(i, None, sg)}" + (f"  // {unnamed_note(i, sg)}" if sg else "") + tail)
         lines.append("")
 
     if calls:
@@ -522,14 +560,16 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
          slot_notes: Optional[Dict[Tuple[str, int], Dict]] = None,
          functions: Optional[Dict[str, List[Dict]]] = None, address: bool = False,
          views: Optional[Dict[str, Dict[int, Dict]]] = None,
-         statics: Optional[Dict[str, List[Dict]]] = None) -> Dict[str, int]:
+         statics: Optional[Dict[str, List[Dict]]] = None,
+         unnamed: Optional[Dict[Tuple[str, int], Dict]] = None) -> Dict[str, int]:
     """Write core.hpp, one header per class and the umbrella sow.hpp (with the address library,
     sow/address.hpp, when `address`: the caller writes it, emit_ids.py). `slot_names` holds the names
     bindings prove and those people confirmed (with a "status"); `slot_notes` the LEAD and GUESS
     names, written as comments. `views`: what members point to (roadmap 3.4), per class; `statics`:
     the free functions static script functions name (roadmap 3.10), per script class, each written
-    to sow/script/<class>.hpp."""
+    to sow/script/<class>.hpp. `unnamed`: what the code proves of the slots without a name (3.11)."""
     views = views or {}
+    unnamed = unnamed or {}
     statics = statics or {}
     slot_names = slot_names or {}
     slot_notes = slot_notes or {}
@@ -537,6 +577,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
     slot_users = slot_users or {}
     field_ev = field_ev or {}
     sigs = sigs or {}
+    known = {**unnamed, **sigs}                         # every slot's signature, named or not
     sow_dir = os.path.join(include_dir, "sow")
     sixteen = sorted(n for n, c in classes.items() if c.get("unknown30") == 16)
     _w(os.path.join(sow_dir, "core.hpp"), core_header(sixteen))
@@ -558,7 +599,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
         parent = classes[c["parent"]] if c["parent"] else None
         vnames = {s: v for (cls, s), v in slot_names.items() if cls == n}
         vusers = {s: u for (cls, s), u in slot_users.items() if cls == n}
-        mine = {s: g for (cls, s), g in sigs.items() if cls == n}
+        mine = {s: g for (cls, s), g in known.items() if cls == n}
         dtor = None
         if _root(classes, n) in dtor_line:
             dtor = "root" if parent is None else \
@@ -566,7 +607,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
         listed = []
         for i in inh["overrides"].get(n, []):
             d = declaring(n, i)
-            listed.append((i, d, slot_names.get((d, i)), sigs.get((d, i))))
+            listed.append((i, d, slot_names.get((d, i)), known.get((d, i))))
         n_overrides += len(listed)
         undecided = inh["undecided"].get(n, [])
         n_undecided += len(undecided)
@@ -612,6 +653,8 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "undecided": n_undecided,
             "signatures": {k: sum(1 for g in sigs.values() if g["status"] == k)
                            for k in ("proven", "result", "unproven")},
+            "unnamed": {k: sum(1 for g in unnamed.values() if g["status"] == k)
+                        for k in ("proven", "result", "partial")},
             "members_curated": sum(1 for m in pub if not m.derived),
             "members_derived": sum(1 for m in pub if m.derived and not m.source),
             "members_tables": sum(1 for m in pub if m.source == "tables"),

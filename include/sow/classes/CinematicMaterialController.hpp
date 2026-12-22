@@ -22,10 +22,10 @@ public:
     //   (its constructor also stores 0x1f79a88, the table of a C++ base no ClassDef record names, which may lie between it and CinematicEditorBase: these may be that base's functions)
 
     // slots 0x23..0x26: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
-    SOW_UNKNOWN_SLOT virtual void Unk_025();
-    SOW_UNKNOWN_SLOT virtual void Unk_026();
+    SOW_UNNAMED_SLOT virtual void Unk_023();  // slot 0x23, 1 implementation; one function with CClientCinematicNonAnimPropEdit's; returns void: 1 of 1 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 1 implementation; takes at least rdx (type not proven)
+    SOW_UNNAMED_RESULT virtual void Unk_025();  // slot 0x25, 1 implementation; one function with CClientCinematicNonAnimPropEdit's
+    SOW_UNNAMED_RESULT virtual void Unk_026();  // slot 0x26, 1 implementation; one function with CClientCinematicNonAnimPropEdit's
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CinematicMaterialController store 0x1f79a50 (second, 7 slots), 0x200d420 (second, 7 slots) here.

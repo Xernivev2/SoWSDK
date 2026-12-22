@@ -22,11 +22,11 @@ public:
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_026() override;  // slot 0x26, declared on AISpawnerAmbientBase
-    SOW_UNKNOWN_SLOT void Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
+    SOW_UNNAMED_SLOT bool Unk_02B() override;  // slot 0x2B, declared on AISpawnerAmbientBase
     SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AISpawnerAmbientBase
 
     // slots 0x31..0x31: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_031();
+    SOW_UNKNOWN_SLOT virtual void Unk_031();  // slot 0x31, 1 implementation; parameters not known
 
     uint8 _pad_01C0[0x18];
     uint64 m_nFaction;                           // +0x1D8  derived

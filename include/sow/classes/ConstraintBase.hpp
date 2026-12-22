@@ -25,9 +25,9 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
     // slots 0x23..0x25: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();  // called by Lua ConstraintBase:Reset
-    SOW_UNKNOWN_SLOT virtual void Unk_024();  // called by Lua ConstraintBase:Reset
-    SOW_UNKNOWN_SLOT virtual void Unk_025();  // called by Lua ConstraintBase:Reset
+    SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 8 implementations; takes at least rdx (void*), r8 (void*); returns bool: a caller's use  // called by Lua ConstraintBase:Reset
+    SOW_UNNAMED_RESULT virtual void Unk_024(void* pArg1);  // slot 0x24, 8 implementations  // called by Lua ConstraintBase:Reset
+    SOW_UNNAMED_RESULT virtual void Unk_025(void* pArg1);  // slot 0x25, 8 implementations  // called by Lua ConstraintBase:Reset
 
     // non-virtual methods Lua reaches (roadmap 1.7), each named and typed by the Lua method that calls it,
     // called through the running build's address of it (roadmap 2.4: sow::Init first). One whose return

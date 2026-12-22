@@ -23,8 +23,8 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
 
     // slots 0x23..0x24: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_023();
-    SOW_UNKNOWN_SLOT virtual void Unk_024();
+    SOW_UNKNOWN_SLOT virtual void Unk_023();  // slot 0x23, 3 implementations; takes at least rdx (type not proven), r8 (void*), r9 (type not proven), s5 (type not proven)
+    SOW_UNKNOWN_SLOT virtual void Unk_024();  // slot 0x24, 3 implementations; parameters not known
 
     uint8 _pad_0120[0x8];
 };

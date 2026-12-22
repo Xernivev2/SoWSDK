@@ -20,15 +20,15 @@ protected:
 public:
     // overrides: CClientCinematicLightBase's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_012() override;  // slot 0x12, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
+    SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_016() override;  // slot 0x16, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_017() override;  // slot 0x17, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_024() override;  // slot 0x24, declared on CClientCinematicNonAnimPropEdit
 
     // slots 0x27..0x28: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_027();
-    SOW_UNKNOWN_SLOT virtual void Unk_028();
+    SOW_UNNAMED_SLOT virtual void Unk_027();  // slot 0x27, 4 implementations; returns void: 1 of 4 implementations returns nothing, none a value
+    SOW_UNNAMED_SLOT virtual void* Unk_028(void* pArg1);  // slot 0x28, 4 implementations; returns void*: 14 callers' uses
 
 };
 static_assert(sizeof(CClientCinematicLightBase) == 0x140, "CClientCinematicLightBase size");

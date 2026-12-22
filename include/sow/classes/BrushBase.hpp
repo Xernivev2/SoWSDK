@@ -24,37 +24,37 @@ protected:
 
 public:
     // slots 0x1..0x1F: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_001();
-    SOW_UNKNOWN_SLOT virtual void Unk_002();
-    SOW_UNKNOWN_SLOT virtual void Unk_003();
-    SOW_UNKNOWN_SLOT virtual void Unk_004();
-    SOW_UNKNOWN_SLOT virtual void Unk_005();
-    SOW_UNKNOWN_SLOT virtual void Unk_006();
-    SOW_UNKNOWN_SLOT virtual void Unk_007();
-    SOW_UNKNOWN_SLOT virtual void Unk_008();
-    SOW_UNKNOWN_SLOT virtual void Unk_009();
-    SOW_UNKNOWN_SLOT virtual void Unk_00A();
-    SOW_UNKNOWN_SLOT virtual void Unk_00B();
-    SOW_UNKNOWN_SLOT virtual void Unk_00C();
-    SOW_UNKNOWN_SLOT virtual void Unk_00D();
-    SOW_UNKNOWN_SLOT virtual void Unk_00E();
-    SOW_UNKNOWN_SLOT virtual void Unk_00F();
-    SOW_UNKNOWN_SLOT virtual void Unk_010();
-    SOW_UNKNOWN_SLOT virtual void Unk_011();
-    SOW_UNKNOWN_SLOT virtual void Unk_012();
-    SOW_UNKNOWN_SLOT virtual void Unk_013();
-    SOW_UNKNOWN_SLOT virtual void Unk_014();
-    SOW_UNKNOWN_SLOT virtual void Unk_015();
-    SOW_UNKNOWN_SLOT virtual void Unk_016();
-    SOW_UNKNOWN_SLOT virtual void Unk_017();
+    SOW_UNNAMED_SLOT virtual bool Unk_001();  // slot 0x1, 2 implementations; one function with BaseClass's, BaseLayerClass's; returns bool: every implementation (2) returns 0 or 1, in al
+    SOW_UNNAMED_SLOT virtual void* Unk_002();  // slot 0x2, 6 implementations; one function with BaseClass's, BaseLayerClass's; returns void*: an implementation returns the address of a place in its object
+    SOW_UNNAMED_SLOT virtual void* Unk_003();  // slot 0x3, 6 implementations; one function with BaseClass's, BaseLayerClass's; returns void*: an implementation returns the address of a place in its object; 9 callers' uses
+    SOW_UNKNOWN_SLOT virtual void Unk_004();  // slot 0x4, 5 implementations; one function with BaseClass's, BaseLayerClass's; takes at least rdx (void*); returns bool: 2 callers' uses
+    SOW_UNNAMED_RESULT virtual void Unk_005(uint32 nArg1, void* pArg2);  // slot 0x5, 3 implementations; one function with BaseClass's, BaseLayerClass's
+    SOW_UNNAMED_SLOT virtual void* Unk_006();  // slot 0x6, 13 implementations; one function with BaseClass's, BaseLayerClass's; returns void*: an implementation returns the address of a place in the image; 26 callers' uses
+    SOW_UNKNOWN_SLOT virtual void Unk_007();  // slot 0x7, 1 implementation; one function with BaseClass's, BaseLayerClass's; parameters not known
+    SOW_UNKNOWN_SLOT virtual void Unk_008();  // slot 0x8, 1 implementation; one function with BaseClass's, BaseLayerClass's; takes at least rdx (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_009();  // slot 0x9, 4 implementations; one function with BaseClass's, BaseLayerClass's; parameters not known; returns void: 2 of 4 implementations return nothing, none a value
+    SOW_UNNAMED_SLOT virtual void* Unk_00A();  // slot 0xA, 3 implementations; one function with BaseClass's, BaseLayerClass's; returns void*: an implementation returns the address of a place in its object; a caller's use
+    SOW_UNNAMED_SLOT virtual void Unk_00B();  // slot 0xB, 36 implementations; one function with BaseClass's, BaseLayerClass's; returns void: 1 of 36 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_00C();  // slot 0xC, 60 implementations; one function with BaseClass's, BaseLayerClass's; takes at least rdx (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_00D();  // slot 0xD, 4 implementations; one function with BaseClass's, BaseLayerClass's; takes at least rdx (type not proven); returns void: 1 of 4 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_00E();  // slot 0xE, 4 implementations; one function with BaseClass's, BaseLayerClass's; parameters not known; returns void: 1 of 4 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_00F();  // slot 0xF, 2 implementations; one function with BaseClass's, BaseLayerClass's; parameters not known; returns void: 1 of 2 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_010();  // slot 0x10, 188 implementations; one function with BaseClass's, BaseLayerClass's; parameters not known; returns void: 3 of 188 implementations return nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_011();  // slot 0x11, 75 implementations; one function with BaseClass's, BaseLayerClass's; parameters not known; returns void: 4 of 75 implementations return nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_012();  // slot 0x12, 88 implementations; one function with BaseClass's, BaseLayerClass's
+    SOW_UNKNOWN_SLOT virtual void Unk_013();  // slot 0x13, 13 implementations; one function with BaseClass's, BaseLayerClass's; takes at least rdx (void*), r8 (type not proven)
+    SOW_UNKNOWN_SLOT virtual void Unk_014();  // slot 0x14, 3 implementations; one function with BaseClass's, BaseLayerClass's; parameters not known
+    SOW_UNKNOWN_SLOT virtual void Unk_015();  // slot 0x15, 107 implementations; one function with BaseClass's, BaseLayerClass's; parameters not known; returns void: 6 of 107 implementations return nothing, none a value
+    SOW_UNNAMED_SLOT virtual void Unk_016();  // slot 0x16, 20 implementations; one function with BaseClass's, BaseLayerClass's; returns void: 1 of 20 implementations returns nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_017();  // slot 0x17, 38 implementations; one function with BaseClass's, BaseLayerClass's; takes at least rdx (type not proven); returns void: 1 of 38 implementations returns nothing, none a value
     virtual void SetVisible(bool bVisible);  // slot 0x18, BaseClass's function, Lua GameBase:SetVisible
     virtual bool GetVisible();  // slot 0x19, BaseClass's function, Lua GameBase:GetVisible
     virtual void Remove();  // slot 0x1A, BaseClass's function, Lua CCharacter:Remove, GameStartPoint:Remove
     SOW_UNPROVEN_RESULT virtual void RemoveFromWorld();  // slot 0x1B, BaseClass's function, Lua GameBase:RemoveFromWorld
-    SOW_UNKNOWN_SLOT virtual void Unk_01C();
-    SOW_UNKNOWN_SLOT virtual void Unk_01D();
-    SOW_UNKNOWN_SLOT virtual void Unk_01E();
-    SOW_UNKNOWN_SLOT virtual void Unk_01F();
+    SOW_UNKNOWN_SLOT virtual void Unk_01C();  // slot 0x1C, 3 implementations; one function with BaseClass's, BaseLayerClass's; takes at least rdx (type not proven), r8 (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_01D();  // slot 0x1D, 3 implementations; one function with BaseClass's, BaseLayerClass's; takes at least rdx (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_01E();  // slot 0x1E, 3 implementations; one function with BaseClass's, BaseLayerClass's; takes at least rdx (type not proven), r8 (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_01F();  // slot 0x1F, 3 implementations; one function with BaseClass's, BaseLayerClass's; takes at least rdx (type not proven)
 
     uint8 _pad_0008[0xE0];
 };

@@ -522,6 +522,10 @@ def compare_md(r: Dict) -> str:
     if rs:
         lines += [f"| Named slots whose signature differs (return type, parameters, status) | "
                   f"{len(rs['differ'])} of {rs['compared']} {', '.join(rs['differ'][:8])} |"]
+    ru = r.get("unnamed")
+    if ru:
+        lines += [f"| Unnamed slots of which the code proves something else (parameters, return type, proof) | "
+                  f"{len(ru['differ'])} of {ru['compared']} {', '.join(ru['differ'][:8])} |"]
     if r.get("addresses"):
         from .addresses import compare_lines
         lines += compare_lines(r["addresses"], r["a"], r["b"])

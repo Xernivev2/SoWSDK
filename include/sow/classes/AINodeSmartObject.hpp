@@ -22,14 +22,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_023() override;  // slot 0x23, declared on AINodeAbstract
     void ClearReactivationTimer() override;  // slot 0x28, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_02C() override;  // slot 0x2C, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT float Unk_02C() override;  // slot 0x2C, declared on AINodeAbstract
     bool IsAvailable() override;  // slot 0x2F, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_030() override;  // slot 0x30, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_036() override;  // slot 0x36, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_037() override;  // slot 0x37, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
+    SOW_UNNAMED_SLOT bool Unk_030(void* pArg1) override;  // slot 0x30, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_036() override;  // slot 0x36, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_037() override;  // slot 0x37, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_038() override;  // slot 0x38, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_039() override;  // slot 0x39, declared on AINodeAbstract
-    SOW_UNKNOWN_SLOT void Unk_03D() override;  // slot 0x3D, declared on AINodeAbstract
+    SOW_UNNAMED_RESULT void Unk_03D(void* pArg1, void* pArg2, bool bArg3) override;  // slot 0x3D, declared on AINodeAbstract
     SOW_UNKNOWN_SLOT void Unk_048() override;  // slot 0x48, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04A() override;  // slot 0x4A, declared on AINodeUsableAbstract
     SOW_UNKNOWN_SLOT void Unk_04B() override;  // slot 0x4B, declared on AINodeUsableAbstract

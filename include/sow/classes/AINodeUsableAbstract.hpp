@@ -22,24 +22,24 @@ public:
     //   (no constructor or destructor stores a table for AINodeAbstract, and the tables below do not tell its functions from its children's)
 
     // slots 0x42..0x53: first declared on this class
-    SOW_UNKNOWN_SLOT virtual void Unk_042();
-    SOW_UNKNOWN_SLOT virtual void Unk_043();
-    SOW_UNKNOWN_SLOT virtual void Unk_044();
-    SOW_UNKNOWN_SLOT virtual void Unk_045();
-    SOW_UNKNOWN_SLOT virtual void Unk_046();
-    SOW_UNKNOWN_SLOT virtual void Unk_047();
-    SOW_UNKNOWN_SLOT virtual void Unk_048();
-    SOW_UNKNOWN_SLOT virtual void Unk_049();
-    SOW_UNKNOWN_SLOT virtual void Unk_04A();
-    SOW_UNKNOWN_SLOT virtual void Unk_04B();
-    SOW_UNKNOWN_SLOT virtual void Unk_04C();
-    SOW_UNKNOWN_SLOT virtual void Unk_04D();
-    SOW_UNKNOWN_SLOT virtual void Unk_04E();
-    SOW_UNKNOWN_SLOT virtual void Unk_04F();
-    SOW_UNKNOWN_SLOT virtual void Unk_050();
-    SOW_UNKNOWN_SLOT virtual void Unk_051();
-    SOW_UNKNOWN_SLOT virtual void Unk_052();
-    SOW_UNKNOWN_SLOT virtual void Unk_053();
+    SOW_UNNAMED_SLOT virtual bool Unk_042();  // slot 0x42, 5 implementations; returns bool: every implementation (5) returns 0 or 1, in al
+    SOW_UNKNOWN_SLOT virtual void Unk_043();  // slot 0x43, 5 implementations; takes at least rdx (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_044();  // slot 0x44, 5 implementations; parameters not known
+    SOW_UNNAMED_SLOT virtual float Unk_045();  // slot 0x45, 2 implementations; returns float: an implementation returns a float in xmm0
+    SOW_UNNAMED_SLOT virtual void* Unk_046();  // slot 0x46, 7 implementations; returns void*: an implementation returns the address of a place in its object
+    SOW_UNNAMED_SLOT virtual void* Unk_047();  // slot 0x47, 4 implementations; returns void*: an implementation returns the address of a place in its object
+    SOW_UNKNOWN_SLOT virtual void Unk_048();  // slot 0x48, 2 implementations; parameters not known
+    SOW_UNNAMED_SLOT virtual void* Unk_049();  // slot 0x49, 10 implementations; returns void*: an implementation returns the address of a place in its object
+    SOW_UNKNOWN_SLOT virtual void Unk_04A();  // slot 0x4A, 6 implementations; takes at least rdx (void*); returns void: 4 of 6 implementations return nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_04B();  // slot 0x4B, 6 implementations; takes at least rdx (void*); returns void: 4 of 6 implementations return nothing, none a value
+    SOW_UNNAMED_RESULT virtual void Unk_04C();  // slot 0x4C, 3 implementations
+    SOW_UNKNOWN_SLOT virtual void Unk_04D();  // slot 0x4D, 7 implementations; takes at least rdx (void*); returns void: 4 of 7 implementations return nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_04E();  // slot 0x4E, 6 implementations; takes at least rdx (type not proven); returns void: 4 of 6 implementations return nothing, none a value
+    SOW_UNKNOWN_SLOT virtual void Unk_04F();  // slot 0x4F, 1 implementation; takes at least rdx (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_050();  // slot 0x50, 1 implementation; takes at least rdx (void*)
+    SOW_UNKNOWN_SLOT virtual void Unk_051();  // slot 0x51, 5 implementations; parameters not known
+    SOW_UNKNOWN_SLOT virtual void Unk_052();  // slot 0x52, 5 implementations; parameters not known; returns float: an implementation returns a float in xmm0
+    SOW_UNNAMED_SLOT virtual bool Unk_053();  // slot 0x53, 17 implementations; returns bool: every implementation (17) returns 0 or 1, in al
 
     void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
     //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.

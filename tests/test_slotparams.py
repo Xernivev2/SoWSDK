@@ -9,6 +9,7 @@ from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 
 from sdkgen.flowgraph import FlowGraph
 from sdkgen.slotparams import SlotParams, compare, resolve, to_json
+from sdkgen.slotproof import holders, reads
 
 BASE = 0x140000000
 (LEAF, LEAF_W, OPAQUE, SINK, BRANCH_W, BRANCH_R, LOGGER, LOGGED, RELOAD, LOCAL, LEA_STACK, KEPT, KEPT_W, KEPT_MIX,
@@ -577,32 +578,9 @@ def _catalog(build):
     return cats[build]["classes"], view, plan, binds, cats[build]["arguments"]
 
 
-def _holders(view, decl, slot):
-    """(class, function) for every class at or below decl (either line) whose table has the slot."""
-    out, todo, seen = [], [decl], set()
-    while todo:
-        n = todo.pop()
-        if n in seen:
-            continue
-        seen.add(n)
-        vt = view[n].get("vtable") or {}
-        if vt.get("status") == "resolved" and slot < len(vt["slots"]):
-            out.append((n, vt["slots"][slot]))
-        todo.extend(view[n].get("classdef_children", []) + view[n]["children"])
-    return sorted(out)
-
-
 def _slot(resolved, view, decl, slot):
-    """A declared slot's parameters as its implementations read them: the names some reads surely
-    (with whether every such read rests on a kept register), and whether none may read another."""
-    hs = _holders(view, decl, slot)
-    names = {}
-    for c, _f in hs:
-        for n, kept in resolved[(c, slot)]["definite"].items():
-            names[n] = names.get(n, True) and kept
-    whole = all(resolved[(c, slot)]["possible"] is not None and resolved[(c, slot)]["possible"] <= set(names)
-                for c, _f in hs)
-    return names, whole
+    """A declared slot's parameters as its implementations read them (slotproof.reads)."""
+    return reads(resolved, holders(view, decl, slot), slot)
 
 
 def _steam_params(steam_flow):

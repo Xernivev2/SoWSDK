@@ -19,17 +19,17 @@ protected:
 
 public:
     // overrides: CWorldUIStash's table holds its own function in these slots
-    SOW_UNKNOWN_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
+    SOW_UNNAMED_SLOT void Unk_00B() override;  // slot 0xB, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_00C() override;  // slot 0xC, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
     void SetVisible(bool bVisible) override;  // slot 0x18, declared on BaseClass
-    SOW_UNKNOWN_SLOT void Unk_027() override;  // slot 0x27, declared on WorldUIInteractable
-    SOW_UNKNOWN_SLOT void Unk_028() override;  // slot 0x28, declared on WorldUIInteractable
+    SOW_UNNAMED_SLOT void* Unk_027() override;  // slot 0x27, declared on WorldUIInteractable
+    SOW_UNNAMED_RESULT void Unk_028() override;  // slot 0x28, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_043() override;  // slot 0x43, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_044() override;  // slot 0x44, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_045() override;  // slot 0x45, declared on WorldUIInteractable
     SOW_UNKNOWN_SLOT void Unk_046() override;  // slot 0x46, declared on WorldUIInteractable
-    SOW_UNKNOWN_SLOT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
+    SOW_UNNAMED_RESULT void Unk_049() override;  // slot 0x49, declared on WorldUIInteractable
 
     void* m_pUnk01D0;                            // +0x1D0  derived
     //     CWorldUIStash's constructor stores in it a new 0x258-byte object with a table (built by Steam 0x4dccec, Gog 0x2ec8d4); what is stored there after that is not read.
