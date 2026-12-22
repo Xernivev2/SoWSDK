@@ -103,6 +103,8 @@ int main(int nArgs, char** a) {
     Put(s_aCaptains[0] + 0x328, &s_aTribe[0]);
     std::memset(s_aCaptains[1] + 0x498, 'x', 0x20);  // a name as long as its place, with no zero behind it
     Put(s_aCaptains[1] + 0x4B8, 0x01010105);
+    Put(s_aCaptains[0] + 0x508, 1ull << 27);         // the player's
+    Put(s_aCaptains[1] + 0x508, 1ull << 2 | 1ull << 26 | 1ull << 28);   // dead, and flags the mod does not ask for
     Put(s_aPools + 8 + 0x18, &s_apCaptains[0]);
     Put(s_aPools + 8 + 0x20, &s_apCaptains[3]);
     Put(s_aMgr + 0x68, &s_aPools[0]);

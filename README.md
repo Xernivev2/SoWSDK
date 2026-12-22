@@ -29,7 +29,7 @@ Supported builds: Steam 1.21 and GOG Definitive Edition 1.21, each identified by
 | Fields named by the database (item 3.15, step 2) | 118 members of the classes and 124 fields of the views, each filled by one setting of the game's database and by nothing else but constants on both builds, with the setting's own name and type (`CombatProjectile::m_fMaxTurnSpeed`, `m_pRangedWeaponData`; `CCharacter::m_ePlaybackMethod`, an `ERagdollSequencePlaybackMethod`); 207 more say which setting fills them and keep their offset's name, for it fills another field of the object too |
 | The game's database (item 3.15, steps 1 and 2) | the 3,137 types of record the exe declares (`HUDWidget`, `BossInfo`, `QuestAlert`), with their 25,061 settings: the name, the type, the default, and for 11,325 of them the type of record they lead to, in `data/<build>/schemas.json`; and the game's 400 enums with their 3,793 values (`EActions::Jump`), in `include/sow/enums.hpp`; read by running the exe's static initializers on an emulator; and beside each setting the functions that return it, 10,603 on each build for 10,602 of the settings, found by running each on records made up |
 | The game's records as C++ (item 3.15, steps 3 and 4) | a struct for each of the 3,137 types in `include/sow/db/`, with a `Get` and a `Set` for every setting by its own name, 41,029 functions in all: a mod finds a loaded record by its name and type and reads or changes it (`sow::db::Find<sow::db::Inventory_RangedWeaponData>(name)`, then `SetMaxTurnSpeed(180.0f)`); held to the game's own code by running its getters and these structs on the same made-up records; 450 of the types are not in the game's own database but in those of the engine's animation blending, effects and tools, which the headers do not reach yet: finding a record of one does not compile; BUILT, NOT RUN in the game |
-| The objects the game saves (item 3.16) | 26, the Nemesis System's captains, factions and events among them, with 187 values by the names the game's own save code gives them (`FactionMember`: `m_szName`, `m_nXPLevel`, `m_pTribe`, `m_pRole`, `m_nPlayerKills`), in `include/sow/saved.hpp`; `sow::saved::GetFactionMgr()` leads to every captain, `GetQuestMgr()`, `GetInventory()` and `GetGameDataVars()` to the rest; 101 of the values are saved by one function and loaded by another, all 101 at the same place; BUILT, NOT RUN in the game |
+| The objects the game saves (item 3.16) | 26, the Nemesis System's captains, factions and events among them, with 228 values by the names the game's own save code gives them (`FactionMember`: `m_szName`, `m_nXPLevel`, `m_pTribe`, `m_pRole`, `m_nPlayerKills`, and 25 flags: `HasFlag(EFactionMemberFlags::IsDead)`), in `include/sow/saved.hpp`; `sow::saved::GetFactionMgr()` leads to every captain, `GetQuestMgr()`, `GetInventory()` and `GetGameDataVars()` to the rest; 103 of the values and 24 of the flags are saved by one function and loaded by another, each at the same place; BUILT, NOT RUN in the game |
 | What class an object is (item 4.2) | `sow::Cast<sow::NPC>(object)`, by the object's class record and its parents, as the game's own casts ask; for the 7 classes whose C++ base is not their record's parent, by that base. All 374 classes of BaseClass's line asked of an object of each of the 443, in a program whose records are laid out as the exe's: every answer is the headers' own line of bases |
 | An example mod (item 4.2) | [examples/first_mod](examples/first_mod/README.md): a DLL that reads the build, the database, the player's position and health and the captains, and sets one setting if asked to; built by CMake and run by the tests in a program that stands in for each build of the game; BUILT, NOT RUN in the game |
 | Pointers to records (item 3.15, step 3) | 409 members of the classes and views declared as pointers to the struct of the record they lead to (`CombatProjectile::m_pRangedWeaponData`, a `db::Inventory_RangedWeaponData*`), 388 of them to 168 types and 21 to a `db::Record` of a type not known, `BaseClass::m_pUnk0050`, the record every object is made from, among them |
@@ -164,13 +164,15 @@ sow::BaseClass* ThePlayer() {
   ```cpp
   #include "sow/sow.hpp"
 
-  // How many captains are of this level or above.
+  // How many living captains are of this level or above.
   int CaptainsFrom(unsigned level) {
       int count = 0;
       if (sow::saved::FactionMgr* mgr = sow::saved::GetFactionMgr()) {        // null before a game is loaded
           for (auto& pool : mgr->m_aFactionPool) {
               for (sow::saved::FactionMember* captain : pool.m_FactionPool.m_aFactionMember) {
-                  if (captain && captain->m_nXPLevel >= level) ++count;       // ->m_szName, ->m_pTribe, ->m_pRole
+                  if (captain && captain->m_nXPLevel >= level && !captain->HasFlag(sow::EFactionMemberFlags::IsDead)) {
+                      ++count;                                                // ->m_szName, ->m_pTribe, ->m_pRole
+                  }
               }
           }
       }

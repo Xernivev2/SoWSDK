@@ -217,9 +217,11 @@ class Emu:
                 raise EmuError("a division that faults")
             self.flags = {"z": None, "c": None, "s": None, "o": None}
             self.reg["rax"], self.reg["rdx"] = q & _mask(4), (v - q * by) & _mask(4)
-        elif m == "bt" and ops[0].type == X86_OP_REG:
-            n = self.get(insn, ops[1]) % (8 * size)
-            self.flags = {"z": self.flags["z"], "c": bool(self.get(insn, ops[0]) >> n & 1), "s": None, "o": None}
+        elif m in ("bt", "bts", "btr", "btc") and ops[0].type == X86_OP_REG:     # in memory, a bit may lie beyond the operand
+            n, a = self.get(insn, ops[1]) % (8 * size), self.get(insn, ops[0])
+            self.flags = {"z": self.flags["z"], "c": bool(a >> n & 1), "s": None, "o": None}
+            if m != "bt":
+                self.put(insn, ops[0], a | 1 << n if m == "bts" else a & ~(1 << n) & mask if m == "btr" else a ^ 1 << n)
         elif m in ("inc", "dec", "neg"):
             a = self.get(insn, ops[0])
             if m == "neg":

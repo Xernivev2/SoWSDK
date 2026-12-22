@@ -6,7 +6,9 @@ Each object `saved` reads on every build alike becomes a struct in `sow::saved`,
 names the game saves them by, a list one that a range-for walks, elements that lie in the object a C++ array. An element of
 either is a struct `<Name>Entry` of the exact size the game steps by, what a pointer of no object's leads to a `<Name>Data`. An object's size is known only
 where a list holds it in place: the others say so, and a mod reaches them by pointer. A record is a `db::Record*`,
-with the category the game looks it up in: `Is<T>()` and the getters of sow/db/ read it.
+with the category the game looks it up in: `Is<T>()` and the getters of sow/db/ read it. Flags are one number, whose bits
+`HasFlag` and `SetFlag` read and write by the names of the exe's enum. A function the save code asks of an object is named
+with its address in a comment.
 
 The four objects a global leads to have a function each: `sow::saved::GetFactionMgr()`.
 """
@@ -17,7 +19,7 @@ import re
 from typing import Dict, List, Optional, Set, Tuple
 
 from .saved import agreed
-from .savefile import BOOL, FLOAT, INT, RECORD, TEXT, UINT, WORD
+from .savefile import BOOL, ENUM, FLOAT, INT, RECORD, TEXT, UINT, WORD
 
 ID = "Saved"                            # the kind of the IDs of the globals that lead to them
 WHOLE = {1: "uint8", 2: "uint16", 4: "uint32", 8: "uint64"}
@@ -29,6 +31,7 @@ HEAD = r"""
 
 #include "sow/address.hpp"
 #include "sow/db/forward.hpp"
+#include "sow/enums.hpp"
 
 // The objects the game saves, by the names its own save code gives them (roadmap 3.16). Every captain of the
 // Nemesis System is a FactionMember:
@@ -103,8 +106,25 @@ def scalar(r: Dict) -> Tuple[str, str]:
         return "const char*", "sz"
     if kind == FLOAT:
         return "float", "f"
+    if kind == ENUM:
+        return r["enum"], "e"
     whole = WHOLE[width]
     return whole[1:] if kind == INT and r.get("signed") else whole, "b" if kind == BOOL else "n"
+
+
+def flags_of(f: Dict) -> Optional[str]:
+    """What a place of flags is called: as its enum is, without the E in front."""
+    return f["enum"][1:] if f["enum"] else None
+
+
+def flag_functions(f: Dict, called: str) -> List[str]:
+    """The two functions that read and write one flag of a place, by its enum's names."""
+    e, whole = f["enum"], WHOLE[f["width"]]
+    return ["", f"bool HasFlag({e} eFlag) const noexcept {{ return ({called} >> static_cast<int32>(eFlag) & 1) != 0; }}",
+            "// The flag alone: whatever else the game does when it sets it is not done.",
+            f"void SetFlag({e} eFlag, bool bOn) noexcept {{",
+            f"    const {whole} nBit = static_cast<{whole}>({whole}{{1}} << static_cast<int32>(eFlag));",
+            f"    {called} = static_cast<{whole}>(bOn ? {called} | nBit : {called} & ~nBit);", "}"]
 
 
 class Writer:
@@ -146,6 +166,8 @@ class Writer:
         o, size = self.objects[name], self.sizes.get(name)
         at = "; ".join(f"{_label(b)} {', '.join(o['functions'][b])}" for b in self.builds)
         self.lines += ["", f"// {name}, {f'0x{size:X} bytes' if size else 'its size is not known'}; in the save code of {at}"]
+        self.lines += [f"// Its save code gets {a['name']} ({a['kind']}) from the function at "
+                       f"{', '.join(f'{_label(b)} {t}' for b, t in a['function'].items())}, given the object" for a in o["asks"]]
         self.lines += self.struct(name, name, o["fields"], size, "")
 
     def struct(self, name: str, path: str, fields: List[Dict], size: Optional[int], pad: str) -> List[str]:
@@ -153,8 +175,8 @@ class Writer:
         inner: List[str] = []
         body: List[str] = []
         kinds: Dict[str, Tuple[List[Dict], Optional[int]]] = {}
-        taken = [member(f.get("name"), _prefix(f), f["at"]) for f in fields]
-        cursor = 0
+        taken = [member(_called(f), _prefix(f), f["at"]) for f in fields]
+        cursor, after = 0, []
 
         def of_struct(called: Optional[str], at: int, suffix: str, rows: List[Dict], whole: Optional[int]) -> str:
             """The name of a struct inside this one, written once where two are the same."""
@@ -179,7 +201,7 @@ class Writer:
                 of_struct(f.get("name") or called, at, "Entry" if stride else "Data", to["fields"], None) + "*"
 
         for i, f in enumerate(fields):
-            at, called = f["at"], member(f.get("name"), _prefix(f), f["at"])
+            at, called = f["at"], member(_called(f), _prefix(f), f["at"])
             if taken.count(called) > 1:
                 called += f"{at:04X}"
             if at < cursor:
@@ -191,6 +213,10 @@ class Writer:
                 each = [(scalar(x), x) for x in f["of"]]
                 body += ["union {"] + [f"    {t} {member(x['name'], p, at)};{self.note(x, at)}" for (t, p), x in each] + ["};"]
                 called, cursor = member(f["of"][0]["name"], each[0][0][1], at), at + max(x["width"] for _t, x in each)
+            elif f["is"] == "flags":
+                body.append(f"{WHOLE[f['width']]} {called};{self.flags_note(f, at)}")
+                cursor = at + f["width"]
+                after += flag_functions(f, called) if f["enum"] else []
             elif f["is"] == "value" and f["kind"] == TEXT and f["width"] == 1:
                 body.append(f"char {called}[0x{room:X}];{self.note(f, at)}")
                 cursor = at + room
@@ -212,7 +238,7 @@ class Writer:
             if cursor < size:
                 body.append(f"uint8 _pad_{cursor:04X}[0x{size - cursor:X}];")
             self.asserts.append(f'static_assert(sizeof({path}) == 0x{size:X}, "{path}");')
-        return [f"{pad}struct {name} {{", *inner, *(f"{pad}    {x}" for x in body), f"{pad}}};"]
+        return [f"{pad}struct {name} {{", *inner, *(f"{pad}    {x}" if x else "" for x in body + after), f"{pad}}};"]
 
     def least(self, name: str) -> int:
         """The bytes an object's struct takes: its own size, or where its last field ends, aligned as its fields are."""
@@ -226,7 +252,7 @@ class Writer:
     @staticmethod
     def wide(f: Dict) -> int:
         """The bytes of a value, a union's widest, or of a list's pointer."""
-        return f["width"] if f["is"] == "value" else max(x["width"] for x in f["of"]) if f["is"] == "union" else 8
+        return f["width"] if f["is"] in ("value", "flags") else max(x["width"] for x in f["of"]) if f["is"] == "union" else 8
 
     def aligned(self, name: str) -> int:
         """What an object's address is a multiple of: what the widest thing in it is."""
@@ -252,12 +278,27 @@ class Writer:
         return "  // " + "; ".join(said) if len(said) > 1 else f"  // {said[0]}"
 
 
+    def flags_note(self, f: Dict, at: int) -> str:
+        """The comment behind a place of flags: how many the save file names, those it calls otherwise than the enum, or all
+        where no enum has them."""
+        where = ", ".join(f"{_label(b)} {x}" for b, x in zip(self.builds, f["bits"][0]["where"]))
+        said = f"  // +0x{at:X}; {len(f['bits'])} of its bits are saved one by one, the first {where}"
+        if not f["enum"]:
+            return said + ": " + ", ".join(f"{b['bit']} {b['name']}" for b in f["bits"])
+        others = [f'{b["bit"]} as "{b["name"]}"' for b in f["bits"] if b["other"]]
+        return said + f"; {f['enum']} names them" + (f" (saved otherwise: {', '.join(others)})" if others else "")
+
+
+def _called(f: Dict) -> Optional[str]:
+    return flags_of(f) if f["is"] == "flags" else f.get("name")
+
+
 def _label(build: str) -> str:
     return "GOG" if build.startswith("gog") else build.split("-")[0].capitalize()
 
 
 def _prefix(f: Dict) -> str:
-    return {"list": "a", "row": "a", "pointer": "p", "object": ""}.get(f["is"]) if f["is"] != "value" and f["is"] != "union" else \
+    return {"list": "a", "row": "a", "pointer": "p", "object": "", "flags": "n"}.get(f["is"]) if f["is"] not in ("value", "union") else \
         scalar(f)[1] if f["is"] == "value" else "u"
 
 

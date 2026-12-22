@@ -28,8 +28,15 @@ def pointer(at, name, **to):
     return {"at": at, "is": "pointer", "name": name, "to": to}
 
 
-def one(name, *fields, ways=()):
-    return {"name": name, "functions": ["0x10"], "ways": [{"global": g, "path": p} for g, p in ways], "fields": list(fields)}
+def one(name, *fields, ways=(), asks=()):
+    return {"name": name, "functions": ["0x10"], "ways": [{"global": g, "path": p} for g, p in ways],
+            "asks": [{"name": n, "kind": kind, "function": f} for n, kind, f in asks], "fields": list(fields)}
+
+
+def flags(at, *bits, width=8, enum=None):
+    """`bits`: (the bit, its name, whether the enum has another)."""
+    return {"at": at, "is": "flags", "width": width, "enum": enum, "bits": [
+        {"bit": n, "name": name, "saved": True, "loaded": True, "where": f"0x{i + 1}", "other": other} for i, (n, name, other) in enumerate(bits)]}
 
 
 def text(*objects, change=lambda rows: None):
@@ -155,6 +162,39 @@ def test_a_union():
                                             "float m_fSpeed;  // +0x8; saved, Steam 0x2, GOG 0x2", "};", "uint32 m_nYear;  // +0xC; saved, Steam 0x1, GOG 0x1"]
 
 
+STATE = flags(8, (0, "Dead", False), (2, "HasVow", True), (3, "Spy", False), enum="EFactionMemberFlags")
+
+
+def test_flags():
+    """One number called as its enum, with what reads and writes a bit of it behind the fields; without an enum its bits are told."""
+    assert struct("Orc", one("Orc", STATE, value(0x10, "Year", "uint", 4))) == [
+        "    uint8 _pad_0000[0x8];", "    uint64 m_nFactionMemberFlags;  // +0x8; 3 of its bits are saved one by one, the first Steam 0x1, GOG 0x1; "
+        'EFactionMemberFlags names them (saved otherwise: 2 as "HasVow")',
+        "    uint32 m_nYear;  // +0x10; saved, Steam 0x1, GOG 0x1", "",
+        "    bool HasFlag(EFactionMemberFlags eFlag) const noexcept { return (m_nFactionMemberFlags >> static_cast<int32>(eFlag) & 1) != 0; }",
+        "    // The flag alone: whatever else the game does when it sets it is not done.",
+        "    void SetFlag(EFactionMemberFlags eFlag, bool bOn) noexcept {",
+        "        const uint64 nBit = static_cast<uint64>(uint64{1} << static_cast<int32>(eFlag));",
+        "        m_nFactionMemberFlags = static_cast<uint64>(bOn ? m_nFactionMemberFlags | nBit : m_nFactionMemberFlags & ~nBit);", "    }"]
+    assert struct("Orc", one("Orc", flags(4, (0, "Dead", False), (5, "Spy", False), width=1), value(8, "Year", "uint", 4))) == [
+        "    uint8 _pad_0000[0x4];", "    uint8 m_nUnk0004;  // +0x4; 2 of its bits are saved one by one, the first Steam 0x1, GOG 0x1: 0 Dead, 5 Spy",
+        "    uint8 _pad_0005[0x3];", "    uint32 m_nYear;  // +0x8; saved, Steam 0x1, GOG 0x1"]
+    whole = text(one("World", {"at": 0, "is": "object", "name": "Orc", "object": "Orc"}, value(0x10, "Year", "uint", 4)), one("Orc", flags(4, (0, "Dead", False), width=2)))
+    assert "    Orc m_Orc;  // +0x0\n    uint8 _pad_0006[0xA];" in whole, "two bytes that end the object"
+
+
+def test_a_value_of_an_enum():
+    assert struct("Orc", one("Orc", value(0, "BodyType", "enum", 4, enum="ESMCBodyType"))) == ["    ESMCBodyType m_eBodyType;  // +0x0; saved, Steam 0x1, GOG 0x1"]
+
+
+def test_what_the_save_code_asks():
+    """Said before the struct: the function's address on each build. Asked of one build's object alone, the object is no one's."""
+    asked = one("Orc", value(0, "Year", "uint", 4), asks=[("RowNumber", "int", "0x20")])
+    whole = text(asked, change=lambda rows: rows[0]["asks"][0].update(function="0x30"))
+    assert "// Its save code gets RowNumber (int) from the function at Steam 0x20, GOG 0x30, given the object\nstruct Orc {" in whole
+    assert "struct Orc" not in text(asked, change=lambda rows: rows[0].update(asks=[]))
+
+
 @pytest.mark.parametrize("fields, said", [([value(0, "A", "uint64", 8), value(4, "B", "uint", 4)], r"World: \+0x4 lies in the field before it"),
                                           ([listed(0, "Row", {"is": "struct", "fields": [value(0, "A", "uint64", 8)]}, stride=4)], "its fields end past its 0x4 bytes")])
 def test_fields_that_do_not_fit_are_refused(fields, said):
@@ -205,6 +245,15 @@ int main() {
     }
     auto& Second = Mgr.m_aFactionPool[1].m_FactionPool.m_aFactionMember;
     if (nPools != 2 || nSum != 33 || Second.size() != 1 || std::strcmp(Second[0]->m_szName, "Ratbag") != 0) { return 5; }
+    FactionMember& Orc = *Second[0];
+    Orc.m_nFactionMemberFlags = 1ull << 2 | 1ull << 36;                    // as the game keeps them: dead, a prisoner
+    if (!Orc.HasFlag(EFactionMemberFlags::IsDead) || !Orc.HasFlag(EFactionMemberFlags::Prisoner) || Orc.HasFlag(EFactionMemberFlags::Spy)) { return 6; }
+    Orc.SetFlag(EFactionMemberFlags::Spy, true);
+    Orc.SetFlag(EFactionMemberFlags::Prisoner, false);
+    if (Orc.m_nFactionMemberFlags != (1ull << 2 | 1ull << 28)) { return 7; }
+    static SMCStorage Looks{};
+    *reinterpret_cast<int32*>(&Looks) = 5;
+    if (Looks.m_eBodyType != ESMCBodyType::Olog_Base) { return 8; }
     return 0;
 }
 """
@@ -227,7 +276,9 @@ def test_made_up_objects_compile():
         {"at": 0x28, "is": "object", "name": "Zoo", "object": "Zoo"}, value(0x34, "Name", "text", 1), value(0x58, "Row", "int", 1, signed=True),
         {"at": 0x5C, "is": "union", "of": [{"name": "On", "kind": "bool", "width": 1, "where": "0x1"}, {"name": "Speed", "kind": "float", "width": 4, "where": "0x2"}]},
         row(0x60, "Cage", {"is": "struct", "fields": [{"at": 0, "is": "object", "name": "Zoo", "object": "Zoo"}]}, 2, 0x10), row(0x80, "Orc", {
-            "is": "pointer", "name": "Orc", "to": {"object": "Orc"}}, 3), value(0x98, "Year", "uint", 4)))
+            "is": "pointer", "name": "Orc", "to": {"object": "Orc"}}, 3), value(0x98, "Year", "uint", 4)), one(
+        "Elf", STATE, value(0x10, "BodyType", "enum", 4, enum="ESMCBodyType"), asks=[("Row", "int", "0x20")]), *(one(
+            f"Elf{n}", flags(0, (0, "Dead", False), width=n, enum="EFactionMemberFlags")) for n in (1, 2, 4)))
     ok, out = compile_check(INCLUDE, whole.replace("#pragma once", ""))
     assert ok, out[-2000:]
     ok, out = compile_check(INCLUDE, whole.replace("#pragma once", "").replace("_pad_0010[0x8]", "_pad_0010[0x10]"))

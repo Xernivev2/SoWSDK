@@ -11,7 +11,8 @@ one reads it back: `F(entry, "XPLevel")`. Neither has a name in the exe; they ar
 
 `SaveWalks` follows a function's parameters as `objwalk` does and says of each place of an object under which name its value
 is saved or loaded, which entry an object is handed on with, and which lists a loop runs over. A writer or reader the
-compiler wrote out in place counts as one called. `Objects` joins the functions that are of one object."""
+compiler wrote out in place counts as one called. A value a small function picks from the object (picks.py), one bit of a place
+among them, is that place's. `Objects` joins the functions that are of one object."""
 
 from __future__ import annotations
 
@@ -22,19 +23,22 @@ from typing import Dict, List, NamedTuple, Optional, Set, Tuple
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from .database import RECORD as RECORD_AT
-from .objwalk import IMAGE, NONE, NUM, PARAMS, SETTING, ObjWalks, Walk, num, of_object, step
+from .objwalk import IMAGE, NONE, NUM, PARAMS, SET, SETTING, ObjWalks, Walk, num, of_object, step
+from .picks import Picks
 from .vtables import _norm, mnemonic
 
 SMALL = 0x90                      # bytes of the longest writer or reader
 NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
 SAVED = "saved"
 NODE, TEXT, RECORD, WORD, INT, UINT, BOOL, FLOAT = "node", "text", "record", "uint64", "int", "uint", "bool", "float"
-WIDTH = {RECORD: 8, WORD: 8, INT: 4, UINT: 4, BOOL: 1, FLOAT: 4, TEXT: 8}
+FLAG, ENUM = "flag", "enum"       # "saved flag <name> <n>": what is saved is bit n of the place; "saved enum <name> of <enum>": its value's name
+WIDTH = {RECORD: 8, WORD: 8, INT: 4, UINT: 4, BOOL: 1, FLOAT: 4, TEXT: 8, ENUM: 4}
 PRINTED = {"%ld": INT, "%lu": UINT}     # how the file's own printer writes four bytes
 # mov r8d, [r + d]; lea rdx, [a text]
 _PRINTS = re.compile(rb"\x44\x8b[\x40-\x43\x45-\x47](.)\x48\x8d\x15(....)", re.S)
 ENTRY, TIMES, END, SPAN, GLOBAL, MADE = "entry", "times", "end", "span", "global", "made"
 RECORD_NAME = RECORD_AT["name"], RECORD_AT["flags"], 2      # where a record of the database has its name; the byte and bit that say it has
+ANSWER, BITS, BIT = "answer", "bits", "bit"      # what a call returns; a place's value moved down by n bits; its bit n
 ELSEWHERE = "?"                         # the entry a name is looked up in, where the walk does not know it
 
 
@@ -124,8 +128,9 @@ class SaveWalk(Walk):
     is an entry, the name of one made in it): address}; under {(root, path): the names of the entries a value is saved in, None
     for one the function was given}; read {(the entry it is loaded from, a record's name): the categories it is looked up in},
     None for the entry the function was given; looked {a function called: the entries last looked for before}; records
-    {(root, path)}: pointers to what is asked whether it has a name as a record of the database is."""
-    __slots__ = ("given", "likely", "strides", "arrays", "ranges", "rows", "steps", "ends", "lost", "entries", "under", "read", "looked", "records")
+    {(root, path)}: pointers to what is asked whether it has a name as a record of the database is; asked {(kind, name): {(the
+    function whose answer is saved, the object or value it is asked of, the number it is handed)}}, where it picks no place."""
+    __slots__ = ("given", "likely", "strides", "arrays", "ranges", "rows", "steps", "ends", "lost", "entries", "under", "read", "looked", "records", "asked")
 
     def __init__(self):
         super().__init__()
@@ -143,10 +148,20 @@ class SaveWalk(Walk):
         self.read: Dict[Tuple[Optional[str], str], Set[str]] = {}
         self.looked: Dict[int, Set[str]] = {}
         self.records: Set[Tuple] = set()
+        self.asked: Dict[Tuple[str, str], Set[Tuple]] = collections.defaultdict(set)
 
 
 def tagged(*what) -> Tuple:
     return what, (), 0, 8, NONE
+
+
+def unknown(v: Optional[Tuple]) -> bool:
+    return v is None or is_a(v, ANSWER)
+
+
+def picked(of: Tuple, pick) -> Tuple:
+    """The place a function picks from the object it is handed."""
+    return of[0], of[1] + (of[2] + pick.at,), 0, pick.width, NONE
 
 
 def is_a(v: Optional[Tuple], what: str) -> bool:
@@ -157,9 +172,9 @@ class SaveWalks(ObjWalks):
     """objwalk's walks with the names of the save file. With `globals_`, a global's value is a root too, by its address."""
     record = SaveWalk
 
-    def __init__(self, reader, fg, ends, block, form: Format, categories: Dict[int, str], globals_: bool = False):
+    def __init__(self, reader, fg, ends, block, form: Format, categories: Dict[int, str], globals_: bool = False, picks: Optional[Picks] = None):
         super().__init__(reader, fg, ends, block)
-        self.form, self.categories, self.globals = form, categories, globals_
+        self.form, self.categories, self.globals, self.picks = form, categories, globals_, picks or Picks(reader.pe)
 
     def text(self, v: Optional[Tuple]) -> Optional[str]:
         s = self.pe.cstr(v[2]) if v is not None and v[0] == IMAGE else None
@@ -174,9 +189,9 @@ class SaveWalks(ObjWalks):
                     v = vals.get(q)
                     if of_object(v):
                         rec.given.setdefault((t, j, v[:3], i, vals[r][0][1]), at)
-        if is_a(vals.get("node"), ENTRY) and of_object(vals.get("rcx")) and vals.get("rdx") is None and t is not None:
+        if is_a(vals.get("node"), ENTRY) and of_object(vals.get("rcx")) and unknown(vals.get("rdx")) and t is not None:
             rec.likely.setdefault((t, 0, vals["rcx"][:3], 1, vals["node"][0][1]), at)
-        if t is not None and "looking" in vals and any(vals.get(r) is None for r in PARAMS[:2]):
+        if t is not None and "looking" in vals and any(unknown(vals.get(r)) for r in PARAMS[:2]):
             rec.looked.setdefault(t, set()).add(vals["looking"][0][1])
         kind = self.form.writers.get(t, NODE)
         if name is not None and kind != NODE:
@@ -206,10 +221,48 @@ class SaveWalks(ObjWalks):
             if of_object(into) and not into[1] and not into[2]:
                 rec.entries.setdefault((into[0], name), at)
             return {"rax": tagged(ENTRY, name)}
-        return super()._left(insn, ops, t, vals, guards, rec)
+        got, k = super()._left(insn, ops, t, vals, guards, rec), vals.get("rdx")
+        if not got and t is not None and of_object(into):
+            k, value = k[2] if k is not None and k[0] == NUM else None, vals.get("r8")
+            if is_a(value, SETTING) and value[0][1].startswith(f"{SAVED} {BOOL} ") and into[3] == 8:
+                bit = self.picks(t, k, put=True)        # what is loaded is handed to a function that puts it in one bit
+                if bit is not None:
+                    self._flag(value[0][1].split(" ")[2], picked(into, bit), bit.bit, f"{SET} ", guards, rec, at)
+            answer = tagged(ANSWER, t, into[:4], k)
+            return {"rax": answer, "xmm0": answer}
+        return got
 
     @staticmethod
-    def _save(kind: str, name: str, v, into, guards, rec, at: int):
+    def _flag(name: str, place: Tuple, bit: int, how: str, guards, rec, at: int):
+        rec.use(place, guards, f"{how}{SAVED} {FLAG} {name} {bit}", place[3], at)
+
+    def _answered(self, kind: str, name: str, v, guards, rec, at: int) -> Optional[Tuple]:
+        """The place whose value an answer that is saved is, None where it is none's or has been recorded here: one bit of a
+        place, or the name of an enum's value."""
+        if is_a(v, BIT):
+            if kind == BOOL:
+                self._flag(name, (*v[0][1], 0, v[0][2], NONE), v[0][3], "", guards, rec, at)
+            return None
+        _answer, t, of, k = v[0]
+        if of[3] == 8:
+            pick = self.picks(t, k)
+            if pick is not None and pick.how == "bit" and kind == BOOL:
+                self._flag(name, picked(of, pick), pick.bit, "", guards, rec, at)
+                return None
+            if pick is not None and (pick.how == "single" if kind == FLOAT else pick.how == "truth" or pick[1:] == (1, None, "value")
+                                     if kind == BOOL else pick.how == "value"):
+                return picked(of, pick)
+        elif kind == TEXT and of[1] and not of[2] and of[3] == WIDTH[ENUM] and self.picks.enum(t) is not None:
+            rec.use(of + (NONE,), guards, f"{SAVED} {ENUM} {name} of {self.picks.enum(t)}", of[3], at)
+            return None
+        rec.asked[kind, name].add((t, of[:3], k))
+        return None
+
+    def _save(self, kind: str, name: str, v, into, guards, rec, at: int):
+        if is_a(v, ANSWER) or is_a(v, BIT):
+            v = self._answered(kind, name, v, guards, rec, at)
+            if v is None:
+                return
         inside = of_object(v) and kind == TEXT and (v[2] or not v[1])               # the text lies in the object
         if not inside and not (of_object(v) and v[1] and not v[2]):
             rec.lost.setdefault((kind, name), at)
@@ -329,13 +382,25 @@ class SaveWalks(ObjWalks):
             v = vals.get(self._reg(insn, src.mem.base))
             if of_object(v) and v[3] == 8 and len(v[1]) <= 2:
                 return step(v, src.mem.disp, src.size)
-        got = self._times(insn, m, ops, vals)
+        held = vals.get(self._reg(insn, src.reg)) if src.type == X86_OP_REG and m in ("mov", "movzx", "movaps") else None
+        if is_a(held, ANSWER) or is_a(held, BIT):
+            return held                                 # however wide: what is asked is what a writer takes of it
+        got = self._bit_of(insn, m, ops, vals) or self._times(insn, m, ops, vals)
         return got if got is not None else super()._value(insn, m, ops, vals)
+
+    def _bit_of(self, insn, m, ops, vals):
+        """One bit of a place's value, moved down and masked."""
+        v = vals.get(self._reg(insn, ops[0].reg)) if ops[0].type == X86_OP_REG and ops[1].type == X86_OP_IMM else None
+        if m == "shr" and of_object(v) and not v[2] and 0 < ops[1].imm < 8 * v[3]:
+            return tagged(BITS, v[:2], v[3], ops[1].imm)
+        if m == "and" and is_a(v, BITS) and ops[1].imm == 1:
+            return tagged(BIT, *v[0][1:])
+        return None
 
     def _times(self, insn, m, ops, vals):
         """A count times an element's size, the end of an array, or the bytes between two pointers of one object."""
         def times(v, k):
-            if v is None or v[:3] == (NUM, (), 0):
+            if unknown(v) or v[:3] == (NUM, (), 0):
                 return tagged(TIMES, None, k)           # an index times it: an element's distance from the first
             if is_a(v, TIMES):
                 return tagged(TIMES, v[0][1], v[0][2] * k)

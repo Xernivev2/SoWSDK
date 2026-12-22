@@ -123,7 +123,9 @@ void Captains(std::ofstream& Log) {
             ++nCaptains;
             const char* pTribe = pMember->m_pTribe != nullptr ? pMember->m_pTribe->RecordName() : nullptr;
             Log << "captain " << std::string_view(pMember->m_szName, strnlen(pMember->m_szName, sizeof(pMember->m_szName)))
-                << ": level " << pMember->m_nXPLevel << ", tribe " << (pTribe != nullptr ? pTribe : "none") << std::endl;
+                << ": level " << pMember->m_nXPLevel << ", tribe " << (pTribe != nullptr ? pTribe : "none")
+                << (pMember->HasFlag(sow::EFactionMemberFlags::IsDead) ? ", dead" : "")
+                << (pMember->HasFlag(sow::EFactionMemberFlags::PlayerFollower) ? ", the player's" : "") << std::endl;
         }
     }
     Log << "captains: " << nCaptains << " in " << pMgr->m_aFactionPool.size() << " pools" << std::endl;

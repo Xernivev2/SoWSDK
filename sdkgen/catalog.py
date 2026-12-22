@@ -211,7 +211,7 @@ def scan_build(build: str, exe: str) -> Dict:
         "pointers": pointers,
         "schemas": declared,
         "database": held,
-        "saved": saved.read(reader, held["categories"]),        # roadmap 3.16: the objects the game saves
+        "saved": saved.read(reader, held["categories"], declared["enums"]),        # roadmap 3.16: the objects the game saves
     }
 
 

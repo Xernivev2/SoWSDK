@@ -16,6 +16,9 @@ together what they say, as `data/<build>/saved.json`:
 - a LIST: `{first, count}` or `{first, last}`, where a cursor runs from the first to what the two make, and how far apart its
   elements lie; its elements are values, pointers or structs, named as the entries they are saved in;
 - a ROW: elements that lie in the object itself, as many as a loop's count or its cursor's end says;
+- FLAGS: a place whose bits are saved one by one, each under a name; where an enum of the exe's names three of them or more the
+  same, and none of them elsewhere, its values are what the bits are;
+- what the save code ASKS of an object: the function whose answer it saves under a name, where that picks no place of it;
 - what it BEGINS with: where a function saves more of its object than another one it hands it on to, and that one is
   handed objects elsewhere too, the more is of an object that begins with the other's (savefile.Objects);
 - a WAY IN: a global and the pointers that lead from it to an object.
@@ -32,7 +35,8 @@ from .flowgraph import FlowGraph
 from .insns import Decoder
 from .luahelpers import HelperReader
 from .objwalk import PARAMS, SET
-from .savefile import ELSEWHERE, INT, RECORD, RECORD_NAME, SAVED, TEXT, WIDTH, Format, Objects, SaveWalks, form, named_calls
+from .picks import Picks
+from .savefile import ELSEWHERE, ENUM, FLAG, INT, RECORD, RECORD_NAME, SAVED, TEXT, WIDTH, Format, Objects, SaveWalks, form, named_calls
 from .vtables import own_blocks
 
 Path = Tuple[int, ...]
@@ -48,13 +52,16 @@ def plain(names: Iterable[Optional[str]]) -> Set[str]:
 
 
 class Model:
-    """What the save functions of `o` say of each object; `ways`: {an object's key: the globals that lead to it}."""
+    """What the save functions of `o` say of each object; `ways`: {an object's key: the globals that lead to it}. `enums`:
+    schemas.json's."""
 
-    def __init__(self, o: Objects):
+    def __init__(self, o: Objects, enums: Iterable[Dict] = ()):
         self.o, self.groups = o, o.groups()
+        self.enums = {e["name"]: dict(e["values"]) for e in enums}
         self.lists = {k: self._lists(fns) for k, fns in self.groups.items()}
         self.in_place = {k: self._in_place(fns) for k, fns in self.groups.items()}
         self.values = {k: self._values(fns) for k, fns in self.groups.items()}
+        self.flags = {k: self._flags(fns) for k, fns in self.groups.items()}
         self.held: Dict[Tuple, Dict[Path, Set[Tuple]]] = collections.defaultdict(lambda: collections.defaultdict(set))
         self.ways: Dict[Tuple, Set[Tuple]] = collections.defaultdict(set)
         self.given: Dict[Tuple, Set[Tuple]] = collections.defaultdict(set)              # key: (its holder's, the entry's name)
@@ -156,6 +163,8 @@ class Model:
                     if root or not path or not is_one or how not in ("", f"{SET} "):
                         continue
                     kind, name = rest.split(" ")[:2]
+                    if kind == FLAG:                    # _flags'
+                        continue
                     if kind == TEXT and path[-1] == RECORD_NAME[0] and (root, path[:-1]) in w.records:
                         path, kind = path[:-1], RECORD      # a record, by its name
                     row = out.setdefault(path, {"saved": set(), "loaded": set(), "width": set(), "of": set(), "under": set(),
@@ -171,6 +180,20 @@ class Model:
         for path, row in out.items():
             row["signed"] = path in signed
             row["width"] |= wide[path]
+        return out
+
+    def _flags(self, fns: List[int]) -> Dict[Path, Dict]:
+        """{a place: {"width", "bits": {a bit: {whether it is loaded there: {the name it is saved under: where}}}}}."""
+        out: Dict[Path, Dict] = {}
+        for fn in fns:
+            for (root, path, _g), uses in self.o.near.walks[fn].uses.items():
+                for (use, width), at in uses.items():
+                    how, is_one, rest = use.partition(f"{SAVED} {FLAG} ")
+                    if is_one and not root:
+                        name, bit = rest.split(" ")
+                        row = out.setdefault(path, {"width": 0, "bits": {}})
+                        row["width"] = max(row["width"], width)
+                        row["bits"].setdefault(int(bit), {True: {}, False: {}})[bool(how)].setdefault(name, at)
         return out
 
     # -- what they are called ---------------------------------------------------------------------------
@@ -218,7 +241,7 @@ class Model:
         """The fields of what lies at `at` of an object, by offset: those of the object k itself (), of an element of a list
         (its place, 0 left out) or of what a pointer leads to."""
         places: Dict[int, List[Path]] = collections.defaultdict(list)
-        for path in {*self.lists[k], *self.held.get(k, ()), *self.values[k], *self.unread.get(k, ())}:
+        for path in {*self.lists[k], *self.held.get(k, ()), *self.values[k], *self.flags[k], *self.unread.get(k, ())}:
             if len(path) > len(at) and path[:len(at)] == at:
                 places[path[len(at)]].append(path)
         inside = {off for off in places if any(i for _k, i, _at in self.held.get(k, {}).get(at + (off,), ()))}
@@ -229,6 +252,10 @@ class Model:
                 out += [{**f, "at": off + f["at"]} for f in row["fields"]]
             elif row is not None:
                 out.append({"at": off, **row})
+        for r in [r for r in out if r["is"] == "flags"]:
+            if any(r["at"] < x["at"] < r["at"] + r["width"] or x["at"] < r["at"] < x["at"] + x.get("width", 0) for x in out):
+                self.refused.append(f"{self.names.get(k)} {place(at + (r['at'],))}: flags, and a field that lies in them")
+                out.remove(r)
         return self._once(k, at, self._arrays(k, at, out))
 
     def _arrays(self, k: Tuple, at: Path, rows: List[Dict]) -> List[Dict]:
@@ -277,7 +304,11 @@ class Model:
             return {"is": "list", "name": self._entry(k, path + (0,), path), "how": row["how"], "end": row["end"] - path[-1],
                     "stride": row["stride"], "of": of} if of else None
         if path in self.values[k]:
+            if path in self.flags[k]:
+                self.refused.append(f"{self.names.get(k)} {place(path)}: flags, and a value of its own")
             return self._value(self.values[k][path], path, k)
+        if path in self.flags[k]:
+            return self._bits(self.flags[k][path], path, k)
         if path in self.unread.get(k, {}):
             called = plain(self.unread[k][path])
             return {"is": "pointer", "name": called.pop(), "to": {}} if len(called) == 1 else None
@@ -313,6 +344,25 @@ class Model:
             called = {f["name"] for p, rows in self.held.get(k, {}).items() if p == path for x, _i, _at in rows for f in self.struct(x)}
         return called.pop() if len(called) == 1 else None
 
+    def _bits(self, row: Dict, path: Path, k: Tuple) -> Optional[Dict]:
+        """A place of flags: its bits by the names they are saved under, or, where none is, loaded by."""
+        bits = []
+        for n, by in sorted(row["bits"].items()):
+            names = {**by[True], **by[False]}           # what is saved comes back under the same name
+            other = [m for m, x in row["bits"].items() if m != n and {**x[True], **x[False]}.keys() & names.keys()]
+            if len(names) > 1 or other:
+                self.refused.append(f"{self.names.get(k)} {place(path)} bit {n}: {', '.join(sorted(names))}{f', which bit {other[0]} is too' if other else ''}")
+                continue
+            (name, at), = names.items()
+            bits.append({"bit": n, "name": name, "saved": bool(by[False]), "loaded": bool(by[True]), "where": f"0x{at:x}"})
+        same = {e: sum(values.get(b["name"]) == b["bit"] for b in bits) for e, values in self.enums.items()
+                if all(values.get(b["name"], b["bit"]) == b["bit"] for b in bits)}
+        most = [e for e, n in same.items() if n > 2 and n == max(same.values()) and {b["bit"] for b in bits} <= {*self.enums[e].values()}]
+        enum = most[0] if len(most) == 1 else None
+        for b in bits:
+            b["other"] = enum is not None and b["name"] not in self.enums[enum]        # the enum has another name for it
+        return {"is": "flags", "width": row["width"], "enum": enum, "bits": bits} if bits else None
+
     def _value(self, row: Dict, path: Path, k: Tuple) -> Optional[Dict]:
         names = sorted(row["saved"] or row["loaded"])
         looked = {n: row["of"] or {p for e in row["under"] - {None} for p in self.read.get((e, n), ())} for n, _kind in names}
@@ -321,6 +371,8 @@ class Model:
         for r in one:
             if r["kind"] == RECORD:
                 r["category"] = sorted(looked[r["name"]])
+            elif r["kind"] == ENUM:
+                r["enum"], = row["of"]
             elif r["kind"] == INT and (r["width"] == 4 or row["signed"]):               # a narrower one is printed as an int
                 r["signed"] = True
         if len(one) == 1:
@@ -333,8 +385,17 @@ class Model:
     def rows(self) -> List[Dict]:
         """Every object with a name, with its save functions, its fields and the ways in to it."""
         return [{"name": name, "functions": [f"0x{f:x}" for f in self.groups[k]],
-                 "ways": [{"global": f"0x{g:x}", "path": list(p)} for g, p in sorted(self.ways.get(k, ()))], "fields": self.struct(k)}
+                 "ways": [{"global": f"0x{g:x}", "path": list(p)} for g, p in sorted(self.ways.get(k, ()))],
+                 "asks": self._asks(k), "fields": self.struct(k)}
                 for name, k in sorted((n, k) for k, n in self.names.items())]
+
+    def _asks(self, k: Tuple) -> List[Dict]:
+        """What the save code asks functions of the object itself, by the one name each answer is saved under."""
+        asked: Dict[Tuple[str, str], Set[int]] = collections.defaultdict(set)
+        for fn in self.groups[k]:
+            for (kind, name), answers in self.o.near.walks[fn].asked.items():
+                asked[name, kind] |= {t for t, of, number in answers if of == (0, (), 0) and number is None}
+        return [{"name": name, "kind": kind, "function": f"0x{t:x}"} for (name, kind), ts in sorted(asked.items()) if len(ts) == 1 for t in ts]
 
 
 def place(path: Path) -> str:
@@ -342,9 +403,9 @@ def place(path: Path) -> str:
 
 
 # -- one build, and both ---------------------------------------------------------------------------------
-def read(reader, categories: Dict[str, str]) -> Dict:
-    """saved.json of one exe. `reader`: a BindingReader; `categories`: database.json's."""
-    return document(*modeled(reader, HelperReader(reader).stack.raises, own_blocks(reader), {int(g, 16): path for path, g in categories.items()}))
+def read(reader, categories: Dict[str, str], enums: Iterable[Dict]) -> Dict:
+    """saved.json of one exe. `reader`: a BindingReader; `categories`: database.json's; `enums`: schemas.json's."""
+    return document(*modeled(reader, HelperReader(reader).stack.raises, own_blocks(reader), {int(g, 16): path for path, g in categories.items()}, enums))
 
 
 def document(f: Format, model: Model) -> Dict:
@@ -354,7 +415,7 @@ def document(f: Format, model: Model) -> Dict:
             "objects": model.rows(), "refused": sorted(set(model.refused))}
 
 
-def modeled(reader, ends, blocks, of: Dict[int, str]) -> Tuple[Format, Model]:
+def modeled(reader, ends, blocks, of: Dict[int, str], enums: Iterable[Dict] = ()) -> Tuple[Format, Model]:
     """The save format of one exe, and what its code says of the objects. `ends`(t): a call of t never returns; `of`:
     {a category's pointer: its path}."""
     pe, fg, decoder = reader.pe, FlowGraph(reader), Decoder()
@@ -369,12 +430,13 @@ def modeled(reader, ends, blocks, of: Dict[int, str]) -> Tuple[Format, Model]:
     functions = {holds(at) for t, _name, at in calls if t in format_} - apart
     sites = CallSites(reader, fg, blocks)
     callers = {holds(at) for fn in sorted(functions) for at in sites.sites(fn)} - apart
-    far, near = (SaveWalks(reader, fg, ends, blocks, f, of, g) for g in (True, False))
+    picks = Picks(pe, enums)
+    far, near = (SaveWalks(reader, fg, ends, blocks, f, of, g, picks) for g in (True, False))
     for fn in sorted(functions | callers):
         far.walk(fn)
     for fn in sorted(functions):
         near.walk(fn)
-    return f, Model(Objects(far, near, functions))
+    return f, Model(Objects(far, near, functions), enums)
 
 
 def dump(doc: Dict, head: Dict) -> str:
@@ -422,10 +484,13 @@ def agreed(docs: Dict[str, Dict]) -> Tuple[List[Dict], List[str]]:
         rows = [d.get(name) for d in by.values()]
         ways = [[w["path"] for w in o["ways"]] for o in rows if o]
         fields = one_field([{"fields": o["fields"]} if o else None for o in rows])
-        if fields is None or any(w != ways[0] for w in ways):
+        asks = [[(a["name"], a["kind"]) for a in o["asks"]] for o in rows if o]
+        if fields is None or any(w != ways[0] for w in ways) or any(a != asks[0] for a in asks):
             differ.append(name)
             continue
         out.append({"name": name, "functions": {b: d[name]["functions"] for b, d in by.items()}, "fields": fields["fields"],
+                    "asks": [{"name": n, "kind": kind, "function": {b: d[name]["asks"][i]["function"] for b, d in by.items()}}
+                             for i, (n, kind) in enumerate(asks[0])],
                     "ways": [{"path": p, "global": {b: d[name]["ways"][i]["global"] for b, d in by.items()}} for i, p in enumerate(ways[0])]})
     return out, differ
 
@@ -434,7 +499,8 @@ def count(fields: List[Dict]) -> int:
     """The named values among fields, those of lists' elements and of what pointers lead to included."""
     n = 0
     for f in fields:
-        n += {"value": 1, "union": len(f.get("of", ()))}.get(f["is"], 0) + count(f.get("to", {}).get("fields", [])) + count(f.get("fields", []))
+        n += {"value": 1, "union": len(f.get("of", ())), "flags": len(f.get("bits", ()))}.get(f["is"], 0)
+        n += count(f.get("to", {}).get("fields", [])) + count(f.get("fields", []))
         if f["is"] in ("list", "row"):
             n += count([f["of"]]) if f["of"]["is"] != "struct" else count(f["of"]["fields"])
     return n

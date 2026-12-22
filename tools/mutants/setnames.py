@@ -50,7 +50,7 @@ g("a float is followed in rax", '"float": ("xmm0", 4)', '"float": ("rax", 4)', _
 g("cdq is zero", 'self.reg["rdx"] = _mask(4) if self.reg["rax"] >> 31 & 1 else 0', 'self.reg["rdx"] = 0', "signed_division", EM)
 g("idiv rounds down", "q = abs(v) // abs(by) * (1 if (v < 0) == (by < 0) else -1) if by else 1 << 31", "q = v // by if by else 1 << 31", "signed_division", EM)
 g("idiv never faults", "if not -(1 << 31) <= q < 1 << 31:", "if False:", "division_that_faults", EM)
-g("bt drops the zero flag", '{"z": self.flags["z"], "c": bool(self.get(insn, ops[0]) >> n & 1)', '{"z": None, "c": bool(self.get(insn, ops[0]) >> n & 1)',
+g("bt drops the zero flag", '{"z": self.flags["z"], "c": bool(a >> n & 1)', '{"z": None, "c": bool(a >> n & 1)',
   "signed_division", EM)
 
 # the walk

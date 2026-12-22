@@ -33,9 +33,9 @@
  },
  "refused": [],
  "objects": [
- {"name": "AmbushMgr", "functions": ["0x1c5e8c4", "0x1c5eda0"], "ways": [], "fields": [
+ {"name": "AmbushMgr", "functions": ["0x1c5e8c4", "0x1c5eda0"], "ways": [], "asks": [], "fields": [
   {"at": 56, "is": "list", "name": "Chance", "how": "array", "end": 8, "stride": 48, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "AmbushChanceRecord", "kind": "record", "width": 8, "where": "0x1c5ee0b", "category": ["Faction/Definition"]}, {"at": 40, "is": "value", "saved": true, "name": "UseCount", "kind": "uint", "width": 4, "where": "0x1c5ee1e"}]}}]},
- {"name": "Equipment", "functions": ["0x1bf3474", "0x1bf3dc4"], "ways": [], "fields": [
+ {"name": "Equipment", "functions": ["0x1bf3474", "0x1bf3dc4"], "ways": [], "asks": [], "fields": [
   {"at": 32, "is": "value", "saved": true, "name": "ID", "kind": "uint", "width": 4, "where": "0x1bf3df0"},
   {"at": 36, "is": "value", "saved": true, "name": "iLvl", "kind": "uint", "width": 4, "where": "0x1bf3e03"},
   {"at": 40, "is": "value", "saved": true, "name": "iUpg", "kind": "int", "width": 1, "where": "0x1bf3e17"},
@@ -51,15 +51,15 @@
   {"at": 208, "is": "value", "saved": true, "name": "GUID64B", "kind": "uint64", "width": 8, "where": "0x1bf3e7c"},
   {"at": 216, "is": "value", "saved": true, "name": "UnpackSlug", "kind": "text", "width": 1, "where": "0x1bf3e92"},
   {"at": 248, "is": "value", "saved": true, "name": "iNgUpgLvl", "kind": "int", "width": 1, "where": "0x1bf3ea9"},
-  {"at": 249, "is": "value", "saved": false, "name": "IsNemesisGear", "kind": "bool", "width": 1, "where": "0x1bf3599"}]},
- {"name": "Faction", "functions": ["0x1c24a64", "0x1c24fc8", "0x1c2749c", "0x1c276d0", "0x1c277d0"], "ways": [], "fields": [
+  {"at": 249, "is": "value", "saved": true, "name": "IsNemesisGear", "kind": "bool", "width": 1, "where": "0x1bf3ec7"}]},
+ {"name": "Faction", "functions": ["0x1c24a64", "0x1c24fc8", "0x1c2749c", "0x1c276d0", "0x1c277d0"], "ways": [], "asks": [], "fields": [
   {"at": 64, "is": "pointer", "name": "FortUpgrades", "to": {"object": "FortUpgrades"}},
   {"at": 144, "is": "list", "name": "SimEvent", "how": "range", "end": 8, "stride": 8, "of": {"is": "pointer", "name": "SimEvent", "to": {"object": "SimEvent"}}},
   {"at": 476, "is": "value", "saved": true, "name": "NextSimEventID", "kind": "uint", "width": 4, "where": "0x1c274e2"},
   {"at": 480, "is": "value", "saved": true, "name": "TimeOutSimEventCount", "kind": "uint", "width": 4, "where": "0x1c274f8"},
   {"at": 491, "is": "value", "saved": true, "name": "HasInitialized", "kind": "bool", "width": 1, "where": "0x1c274cc"},
   {"at": 608, "is": "value", "saved": true, "name": "OverlordIsPlayerFollower", "kind": "bool", "width": 1, "where": "0x1c27513"}]},
- {"name": "FactionMember", "functions": ["0x1bc159c", "0x1bc20b0", "0x1bc45a8"], "ways": [], "fields": [
+ {"name": "FactionMember", "functions": ["0x1bc159c", "0x1bc20b0", "0x1bc45a8"], "ways": [], "asks": [{"name": "CanSave", "kind": "bool", "function": "0x595890"}, {"name": "MaxRewardXPLevel", "kind": "uint", "function": "0xf847a0"}, {"name": "RowNumber", "kind": "int", "function": "0x1e4d90"}], "fields": [
   {"at": 80, "is": "object", "name": "Inventory", "object": "FactionMemberInventory"},
   {"at": 336, "is": "pointer", "name": "PIS", "to": {}},
   {"at": 344, "is": "pointer", "name": "SimEventTag", "to": {"fields": [{"at": 0, "is": "list", "name": "SimEventTag", "how": "range", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "Tag", "kind": "record", "width": 8, "where": "0x1c66e52", "category": []}, {"at": 8, "is": "value", "saved": true, "name": "Count", "kind": "int", "width": 4, "where": "0x1c66e65", "signed": true}, {"at": 12, "is": "value", "saved": true, "name": "CanRemove", "kind": "bool", "width": 1, "where": "0x1c66e95"}, {"at": 13, "is": "value", "saved": true, "name": "CanAdd", "kind": "bool", "width": 1, "where": "0x1c66e7d"}]}}]}},
@@ -105,21 +105,22 @@
   {"at": 1264, "is": "pointer", "name": "SimEvent", "to": {"object": "SimEvent"}},
   {"at": 1276, "is": "value", "saved": true, "name": "PurposeStringIDHash", "kind": "uint", "width": 4, "where": "0x1bc4b4f"},
   {"at": 1280, "is": "value", "saved": true, "name": "ResurrectionCount", "kind": "uint", "width": 4, "where": "0x1bc4a81"},
+  {"at": 1288, "is": "flags", "width": 8, "enum": "EFactionMemberFlags", "bits": [{"bit": 0, "name": "IsResurrected", "saved": true, "loaded": true, "where": "0x1bc490d", "other": false}, {"bit": 2, "name": "IsDead", "saved": true, "loaded": true, "where": "0x1bc4875", "other": false}, {"bit": 3, "name": "KilledByPlayer", "saved": true, "loaded": true, "where": "0x1bc4894", "other": false}, {"bit": 4, "name": "CanResurrect", "saved": true, "loaded": false, "where": "0x1bc492c", "other": false}, {"bit": 5, "name": "PresentedToPlayer", "saved": true, "loaded": true, "where": "0x1bc4aa0", "other": false}, {"bit": 7, "name": "IdentityPresented", "saved": true, "loaded": true, "where": "0x1bc4b0d", "other": false}, {"bit": 9, "name": "HasEverSpawned", "saved": true, "loaded": true, "where": "0x1bc496a", "other": false}, {"bit": 10, "name": "IgnorePlayerLevelRestriction", "saved": true, "loaded": true, "where": "0x1bc4c7c", "other": false}, {"bit": 12, "name": "HasVow", "saved": true, "loaded": true, "where": "0x1bc48d2", "other": true}, {"bit": 17, "name": "SeveredHead", "saved": true, "loaded": true, "where": "0x1bc4a07", "other": false}, {"bit": 21, "name": "IsMockDead", "saved": true, "loaded": true, "where": "0x1bc48b3", "other": true}, {"bit": 22, "name": "CanInterrogateAbout", "saved": true, "loaded": true, "where": "0x1bc4a6b", "other": false}, {"bit": 24, "name": "RevengeTarget", "saved": true, "loaded": true, "where": "0x1bc48f1", "other": false}, {"bit": 25, "name": "WasEverPreset", "saved": true, "loaded": true, "where": "0x1bc494b", "other": true}, {"bit": 27, "name": "PlayerFollower", "saved": true, "loaded": true, "where": "0x1bc4aba", "other": false}, {"bit": 28, "name": "Spy", "saved": true, "loaded": true, "where": "0x1bc4ad4", "other": false}, {"bit": 32, "name": "Builder_CanNotSave", "saved": true, "loaded": true, "where": "0x1bc4b6e", "other": false}, {"bit": 33, "name": "Builder_DisableSimEvents", "saved": true, "loaded": true, "where": "0x1bc4b8d", "other": false}, {"bit": 36, "name": "Prisoner", "saved": true, "loaded": true, "where": "0x1bc4aee", "other": false}, {"bit": 38, "name": "DisableTraitChanges", "saved": true, "loaded": true, "where": "0x1bc4bac", "other": false}, {"bit": 39, "name": "DisableRelationships", "saved": true, "loaded": true, "where": "0x1bc4bcb", "other": false}, {"bit": 40, "name": "CanNotDropLoot", "saved": true, "loaded": true, "where": "0x1bc4c28", "other": false}, {"bit": 41, "name": "CanNotChangeXPLevel", "saved": true, "loaded": true, "where": "0x1bc4bea", "other": false}, {"bit": 42, "name": "CanNotApplyContract", "saved": true, "loaded": true, "where": "0x1bc4c09", "other": false}, {"bit": 44, "name": "CalcXPLevelOnAssignToRow", "saved": true, "loaded": true, "where": "0x1bc4c47", "other": false}]},
   {"at": 1298, "is": "value", "saved": true, "name": "PurposeTimeOut", "kind": "int", "width": 2, "where": "0x1bc4a4c"},
   {"at": 1300, "is": "value", "saved": true, "name": "CurEncounterIndex", "kind": "int", "width": 2, "where": "0x1bc4a1e"},
   {"at": 1302, "is": "value", "saved": true, "name": "PrevEncounterIndex", "kind": "int", "width": 2, "where": "0x1bc4a35"},
   {"at": 1306, "is": "value", "saved": true, "name": "IntelDataLevel", "kind": "int", "width": 1, "where": "0x1bc4826"},
   {"at": 1307, "is": "value", "saved": true, "name": "ColumnNumber", "kind": "int", "width": 1, "where": "0x1bc46a5"},
   {"at": 1312, "is": "value", "saved": true, "name": "InitializationType", "kind": "int", "width": 1, "where": "0x1bc4756"}]},
- {"name": "FactionMemberInventory", "functions": ["0x1c116c8"], "ways": [], "fields": [
+ {"name": "FactionMemberInventory", "functions": ["0x1c116c8"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "row", "name": "Equipment", "count": 10, "stride": 8, "of": {"is": "pointer", "name": "Equipment", "to": {"object": "FactionMemberInventoryEquipment"}}},
   {"at": 80, "is": "row", "name": "Equipment", "count": 15, "stride": 8, "of": {"is": "pointer", "name": "Equipment", "to": {"object": "FactionMemberInventoryEquipment"}}},
   {"at": 200, "is": "list", "name": "FlairColor", "how": "range", "end": 8, "stride": 8, "of": {"is": "pointer", "name": "FlairColor", "to": {"fields": [{"at": 0, "is": "value", "saved": true, "name": "Source", "kind": "int", "width": 1, "where": "0x1c11795"}, {"at": 4, "is": "value", "saved": true, "name": "Type", "kind": "int", "width": 1, "where": "0x1c117a9"}, {"at": 8, "is": "value", "saved": true, "name": "Value", "kind": "uint", "width": 4, "where": "0x1c117bc"}]}}},
   {"at": 224, "is": "list", "name": "NonEquipmentItem", "how": "range", "end": 8, "stride": 8, "of": {"is": "value", "saved": true, "name": "NonEquipmentItem", "kind": "record", "width": 8, "where": "0x1c117ec", "category": []}}]},
- {"name": "FactionMemberInventoryEquipment", "functions": ["0x1c115fc"], "ways": [], "fields": [
+ {"name": "FactionMemberInventoryEquipment", "functions": ["0x1c115fc"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "object", "name": "Equipment", "object": "Equipment"},
   {"at": 256, "is": "value", "saved": true, "name": "Source", "kind": "int", "width": 1, "where": "0x1c1161e"}]},
- {"name": "FactionMgr", "functions": ["0x1b5d254", "0x1b5ea0c"], "ways": [{"global": "0x26ffaa8", "path": [27752]}], "fields": [
+ {"name": "FactionMgr", "functions": ["0x1b5d254", "0x1b5ea0c"], "ways": [{"global": "0x26ffaa8", "path": [27752]}], "asks": [], "fields": [
   {"at": 48, "is": "pointer", "name": "AmbushMgr", "to": {"object": "AmbushMgr"}},
   {"at": 64, "is": "pointer", "name": "GauntletMgr", "to": {"object": "GauntletMgr"}},
   {"at": 72, "is": "pointer", "name": "MonumentMgr", "to": {"object": "MonumentMgr"}},
@@ -128,22 +129,22 @@
   {"at": 176, "is": "list", "name": "FactionRole", "how": "array", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "Role", "kind": "record", "width": 8, "where": "0x1b5eb39", "category": ["Faction/Roles/Definitions"]}, {"at": 8, "is": "value", "saved": true, "name": "NumUses", "kind": "uint", "width": 4, "where": "0x1b5eb4c"}, {"at": 12, "is": "value", "saved": true, "name": "WeightAdjustment", "kind": "float", "width": 4, "where": "0x1b5eb60"}]}},
   {"at": 536, "is": "value", "saved": true, "name": "TimeStamp", "kind": "int", "width": 2, "where": "0x1b5ea38"},
   {"at": 540, "is": "value", "saved": true, "name": "Resurrected", "kind": "uint", "width": 4, "where": "0x1b5ea4e"}]},
- {"name": "FactionPool", "functions": ["0x1bd4e64"], "ways": [], "fields": [
+ {"name": "FactionPool", "functions": ["0x1bd4e64"], "ways": [], "asks": [], "fields": [
   {"at": 24, "is": "list", "name": "FactionMember", "how": "range", "end": 8, "stride": 8, "of": {"is": "pointer", "name": "FactionMember", "to": {"object": "FactionMember"}}},
   {"at": 120, "is": "list", "name": "Area", "how": "array", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "AreaRecord", "kind": "record", "width": 8, "where": "0x1bd4fa8", "category": ["AI/SpawnAmbient/Areas"]}]}}]},
- {"name": "FortUpgrades", "functions": ["0x1bf6e00", "0x1bf72b8"], "ways": [], "fields": [
+ {"name": "FortUpgrades", "functions": ["0x1bf6e00", "0x1bf72b8"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "list", "name": "FortEquipment", "how": "array", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 8, "is": "value", "saved": true, "name": "FortEquipment", "kind": "record", "width": 8, "where": "0x1bf7321", "category": []}]}},
   {"at": 24, "is": "list", "name": "FortUpgrade", "how": "range", "end": 8, "stride": 8, "of": {"is": "value", "saved": true, "name": "FortUpgrade", "kind": "record", "width": 8, "where": "0x1bf72f1", "category": []}}]},
- {"name": "GameDataVars", "functions": ["0x1b47344"], "ways": [{"global": "0x26ffaa8", "path": [27736]}], "fields": [
+ {"name": "GameDataVars", "functions": ["0x1b47344"], "ways": [{"global": "0x26ffaa8", "path": [27736]}], "asks": [], "fields": [
   {"at": 0, "is": "list", "name": "Variable", "how": "array", "end": 8, "stride": 24, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "VariableRecord", "kind": "record", "width": 8, "where": "0x1b473a9", "category": ["GameData/Variables"]}, {"at": 8, "is": "union", "of": [{"name": "Bool", "kind": "bool", "width": 1, "where": "0x1b473fc"}, {"name": "Float", "kind": "float", "width": 4, "where": "0x1b473d6"}, {"name": "Int", "kind": "int", "width": 4, "where": "0x1b473e9", "signed": true}]}]}}]},
- {"name": "GauntletMgr", "functions": ["0x1a824e4", "0x1a825ec"], "ways": [], "fields": [
+ {"name": "GauntletMgr", "functions": ["0x1a824e4", "0x1a825ec"], "ways": [], "asks": [], "fields": [
   {"at": 72, "is": "list", "name": "GauntletTier", "how": "array", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "TierRecord", "kind": "record", "width": 8, "where": "0x1a82653", "category": ["Faction/SimEvent/GauntletTier"]}, {"at": 8, "is": "value", "saved": true, "name": "NumCompletes", "kind": "uint", "width": 4, "where": "0x1a82666"}]}}]},
- {"name": "HierarchyMenuOverrides", "functions": ["0x1c67c60", "0x1c67d58"], "ways": [], "fields": [
+ {"name": "HierarchyMenuOverrides", "functions": ["0x1c67c60", "0x1c67d58"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "pointer", "name": "SMCStorage", "to": {"object": "SMCStorage"}},
   {"at": 8, "is": "pointer", "name": "Inventory", "to": {"object": "FactionMemberInventory"}},
   {"at": 16, "is": "value", "saved": true, "name": "Role", "kind": "record", "width": 8, "where": "0x1c67dbc", "category": ["Faction/Roles/Definitions"]},
   {"at": 24, "is": "value", "saved": true, "name": "PlayerFollower", "kind": "bool", "width": 1, "where": "0x1c67de2"}]},
- {"name": "Inventory", "functions": ["0xf939b0", "0x1bcd7e4"], "ways": [{"global": "0x26ffa98", "path": [2184, 9032]}], "fields": [
+ {"name": "Inventory", "functions": ["0xf939b0", "0x1bcd7e4"], "ways": [{"global": "0x26ffa98", "path": [2184, 9032]}], "asks": [], "fields": [
   {"at": 1112, "is": "pointer", "name": "SocketMgr", "to": {"object": "SocketMgr"}},
   {"at": 1120, "is": "list", "name": "Sequence", "how": "range", "end": 8, "stride": 8, "of": {"is": "pointer", "name": "Sequence", "to": {"fields": [{"at": 16, "is": "value", "saved": true, "name": "ItemSequence", "kind": "record", "width": 8, "where": "0xf94bac", "category": []}]}}},
   {"at": 1144, "is": "list", "name": "Combined", "how": "range", "end": 8, "stride": 8, "of": {"is": "pointer", "name": "Combined", "to": {"fields": [{"at": 0, "is": "value", "saved": true, "name": "CombineData", "kind": "record", "width": 8, "where": "0xf94df8", "category": []}, {"at": 8, "is": "value", "saved": true, "name": "CombineCount", "kind": "uint", "width": 4, "where": "0xf94eaa"}]}}},
@@ -154,29 +155,29 @@
   {"at": 1880, "is": "value", "saved": true, "name": "NextEquipmentID", "kind": "uint", "width": 4, "where": "0xf94220"},
   {"at": 1888, "is": "value", "saved": false, "name": "RandomSeed", "kind": "uint64", "width": 8, "where": "0x1bcd82e"},
   {"at": 1912, "is": "list", "name": "AppliedLoadout", "how": "range", "end": 8, "stride": 8, "of": {"is": "value", "saved": true, "name": "AppliedLoadout", "kind": "record", "width": 8, "where": "0xf94efd", "category": []}}]},
- {"name": "Item", "functions": ["0x1c687c8"], "ways": [], "fields": [
+ {"name": "Item", "functions": ["0x1c687c8"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "value", "saved": true, "name": "ItemRecord", "kind": "record", "width": 8, "where": "0x1c687ea", "category": []},
   {"at": 8, "is": "list", "name": "EquipmentIds", "how": "range", "end": 8, "stride": 4, "of": {"is": "value", "saved": true, "name": "EquipmentIds", "kind": "uint", "width": 4, "where": "0x1c6882f"}},
   {"at": 32, "is": "value", "saved": true, "name": "Quantity", "kind": "uint", "width": 4, "where": "0x1c687fd"},
   {"at": 44, "is": "value", "saved": true, "name": "Interacted", "kind": "uint", "width": 4, "where": "0x1c68810"}]},
- {"name": "LootTags", "functions": ["0x1c3c2fc"], "ways": [], "fields": [
+ {"name": "LootTags", "functions": ["0x1c3c2fc"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "list", "name": "FactionLootTag", "how": "range", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "Tag", "kind": "record", "width": 8, "where": "0x1c3c33e", "category": []}, {"at": 8, "is": "value", "saved": true, "name": "Weight", "kind": "float", "width": 4, "where": "0x1c3c352"}, {"at": 12, "is": "value", "saved": true, "name": "Index", "kind": "uint", "width": 4, "where": "0x1c3c365"}]}}]},
- {"name": "MonumentMgr", "functions": ["0x1c5fc8c", "0x1c5fd50"], "ways": [], "fields": [
+ {"name": "MonumentMgr", "functions": ["0x1c5fc8c", "0x1c5fd50"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "list", "name": "Monument", "how": "array", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "Record", "kind": "record", "width": 8, "where": "0x1c5fdb6", "category": ["Faction/Monuments"]}, {"at": 8, "is": "value", "saved": true, "name": "IsAlive", "kind": "bool", "width": 1, "where": "0x1c5fdce"}]}}]},
- {"name": "NemesisGearName", "functions": ["0x1c019f8", "0x1c0267c"], "ways": [], "fields": [
+ {"name": "NemesisGearName", "functions": ["0x1c019f8", "0x1c0267c"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "value", "saved": true, "name": "GearRecord", "kind": "record", "width": 8, "where": "0x1c02699", "category": ["Faction/Loot/NemesisGear"]},
   {"at": 8, "is": "value", "saved": true, "name": "DescOverride", "kind": "record", "width": 8, "where": "0x1c026ac", "category": ["Faction/Loot/NemesisGearDescription"]},
   {"at": 16, "is": "value", "saved": true, "name": "Role", "kind": "record", "width": 8, "where": "0x1c026bf", "category": ["Faction/Roles/Definitions"]},
   {"at": 24, "is": "value", "saved": true, "name": "NameHash", "kind": "uint", "width": 4, "where": "0x1c026d2"},
   {"at": 28, "is": "value", "saved": true, "name": "RarityHash", "kind": "uint", "width": 4, "where": "0x1c026ef"}]},
- {"name": "NemesisGearUnlock", "functions": ["0x1c01c88", "0x1c02808"], "ways": [], "fields": [
+ {"name": "NemesisGearUnlock", "functions": ["0x1c01c88", "0x1c02808"], "ways": [], "asks": [], "fields": [
   {"at": 8, "is": "pointer", "name": "ChallengeEval", "to": {"fields": [{"at": 40, "is": "value", "saved": true, "name": "ChallengeEval", "kind": "record", "width": 8, "where": "0x1c0289e", "category": []}, {"at": 48, "is": "value", "saved": true, "name": "Progress", "kind": "uint", "width": 4, "where": "0x1c028b1"}]}},
   {"at": 16, "is": "pointer", "name": "LootTags", "to": {"object": "LootTags"}},
   {"at": 32, "is": "value", "saved": true, "name": "GearRecord", "kind": "record", "width": 8, "where": "0x1c02830", "category": ["Faction/Loot/NemesisGear"]},
   {"at": 40, "is": "value", "saved": true, "name": "TierRecord", "kind": "record", "width": 8, "where": "0x1c02843", "category": ["Faction/Loot/NemesisGearUpgradeTier"]},
   {"at": 48, "is": "value", "saved": true, "name": "ArtRecord", "kind": "record", "width": 8, "where": "0x1c02856", "category": ["Faction/Loot/NemesisGearArt"]},
   {"at": 56, "is": "value", "saved": true, "name": "IsNew", "kind": "bool", "width": 1, "where": "0x1c02869"}]},
- {"name": "Participant", "functions": ["0x1bf0fec", "0x1bf1114"], "ways": [], "fields": [
+ {"name": "Participant", "functions": ["0x1bf0fec", "0x1bf1114"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "value", "saved": true, "name": "Participant", "kind": "record", "width": 8, "where": "0x1bf115d", "category": ["Faction/Events/SimEventParticipant"]},
   {"at": 8, "is": "value", "saved": true, "name": "Job", "kind": "record", "width": 8, "where": "0x1bf1137", "category": ["Quest/Jobs/Definition"]},
   {"at": 24, "is": "value", "saved": true, "name": "Reward", "kind": "record", "width": 8, "where": "0x1bf1170", "category": ["Faction/Rewards/Definitions"]},
@@ -186,7 +187,7 @@
   {"at": 56, "is": "value", "saved": true, "name": "Row", "kind": "int", "width": 1, "where": "0x1bf11da"},
   {"at": 57, "is": "value", "saved": true, "name": "Column", "kind": "int", "width": 1, "where": "0x1bf11ee"},
   {"at": 58, "is": "value", "saved": true, "name": "Flags", "kind": "int", "width": 1, "where": "0x1bf114b"}]},
- {"name": "QuestData", "functions": ["0x1b56104", "0x1b57be4"], "ways": [], "fields": [
+ {"name": "QuestData", "functions": ["0x1b56104", "0x1b57be4"], "ways": [], "asks": [], "fields": [
   {"at": 44, "is": "value", "saved": true, "name": "NumCompletes", "kind": "int", "width": 1, "where": "0x1b57c08"},
   {"at": 46, "is": "value", "saved": true, "name": "Presented", "kind": "bool", "width": 1, "where": "0x1b57c36"},
   {"at": 47, "is": "value", "saved": true, "name": "NewOnMap", "kind": "bool", "width": 1, "where": "0x1b57c4c"},
@@ -197,7 +198,7 @@
   {"at": 52, "is": "value", "saved": true, "name": "QuestXPGranted", "kind": "bool", "width": 1, "where": "0x1b57ca4"},
   {"at": 53, "is": "value", "saved": true, "name": "QuestItemsGranted", "kind": "bool", "width": 1, "where": "0x1b57cba"},
   {"at": 54, "is": "value", "saved": true, "name": "AmbientQuestUnlocked", "kind": "bool", "width": 1, "where": "0x1b57cdf"}]},
- {"name": "QuestMgr", "functions": ["0x1b55e5c", "0x1b57940"], "ways": [{"global": "0x26ffaa8", "path": [27744]}], "fields": [
+ {"name": "QuestMgr", "functions": ["0x1b55e5c", "0x1b57940"], "ways": [{"global": "0x26ffaa8", "path": [27744]}], "asks": [], "fields": [
   {"at": 24, "is": "list", "name": "QuestData", "how": "array", "end": 8, "stride": 64, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "Record", "kind": "record", "width": 8, "where": "0x1b579c5", "category": ["Quest/Quests"]}, {"at": 8, "is": "object", "name": "QuestData", "object": "QuestData"}]}},
   {"at": 48, "is": "list", "name": "LimitGroup", "how": "array", "end": 8, "stride": 24, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "Record", "kind": "record", "width": 8, "where": "0x1b57a7c", "category": ["Quest/LimitGroups"]}, {"at": 8, "is": "value", "saved": true, "name": "CompletedCount", "kind": "uint", "width": 4, "where": "0x1b57a8f"}, {"at": 12, "is": "value", "saved": true, "name": "ActiveCount", "kind": "uint", "width": 4, "where": "0x1b57aa2"}, {"at": 16, "is": "value", "saved": true, "name": "AvailableCount", "kind": "uint", "width": 4, "where": "0x1b57ab4"}, {"at": 20, "is": "value", "saved": true, "name": "AssignedCount", "kind": "uint", "width": 4, "where": "0x1b57ac7"}]}},
   {"at": 96, "is": "list", "name": "UIProgressGroup", "how": "array", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "Record", "kind": "record", "width": 8, "where": "0x1b57a17", "category": ["Quest/UIProgressGroups"]}, {"at": 8, "is": "value", "saved": true, "name": "CompletedCount", "kind": "uint", "width": 4, "where": "0x1b57a2a"}]}},
@@ -205,14 +206,30 @@
   {"at": 168, "is": "list", "name": "RecentQuests", "how": "range", "end": 8, "stride": 8, "of": {"is": "value", "saved": true, "name": "RecentQuests", "kind": "record", "width": 8, "where": "0x1b57bbe", "category": []}},
   {"at": 240, "is": "value", "saved": true, "name": "LastQuest", "kind": "record", "width": 8, "where": "0x1b5796f", "category": ["Quest/Quests"]},
   {"at": 248, "is": "value", "saved": true, "name": "LastQuestNumRetries", "kind": "uint", "width": 4, "where": "0x1b57985"}]},
- {"name": "Relationship", "functions": ["0x1c047c8"], "ways": [], "fields": [
+ {"name": "Relationship", "functions": ["0x1c047c8"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "value", "saved": true, "name": "Record", "kind": "record", "width": 8, "where": "0x1c047e5", "category": []},
   {"at": 88, "is": "value", "saved": true, "name": "SourceID", "kind": "uint", "width": 4, "where": "0x1c047f8"},
   {"at": 104, "is": "value", "saved": true, "name": "OtherID", "kind": "uint", "width": 4, "where": "0x1c04815"}]},
- {"name": "SMCStorage", "functions": ["0x1c0546c", "0x1c06444", "0x1c67858", "0x1c67a04"], "ways": [], "fields": [
+ {"name": "SMCStorage", "functions": ["0x1c0546c", "0x1c06444", "0x1c67858", "0x1c67a04"], "ways": [], "asks": [], "fields": [
+  {"at": 0, "is": "value", "saved": true, "name": "BodyType", "kind": "enum", "width": 4, "where": "0x1c67aa3", "enum": "ESMCBodyType"},
   {"at": 8, "is": "list", "name": "AppearanceTag", "how": "range", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 0, "is": "value", "saved": true, "name": "AppearanceTag", "kind": "record", "width": 8, "where": "0x1c67a58", "category": []}]}},
   {"at": 32, "is": "value", "saved": true, "name": "BaseModel", "kind": "record", "width": 8, "where": "0x1c0646c", "category": ["Model"]},
-  {"at": 40, "is": "value", "saved": false, "name": "BodyModel", "kind": "record", "width": 8, "where": "0x1c054dd", "category": ["Model/SimpleModelPieces"]},
+  {"at": 40, "is": "value", "saved": true, "name": "BodyModel", "kind": "record", "width": 8, "where": "0x1c0649e", "category": ["Model/SimpleModelPieces"]},
+  {"at": 48, "is": "value", "saved": true, "name": "HeadModel", "kind": "record", "width": 8, "where": "0x1c064dc", "category": ["Model/SimpleModelPieces"]},
+  {"at": 56, "is": "value", "saved": true, "name": "HairModel", "kind": "record", "width": 8, "where": "0x1c064fb", "category": ["Model/SimpleModelPieces"]},
+  {"at": 64, "is": "value", "saved": true, "name": "AccessoryModel1", "kind": "record", "width": 8, "where": "0x1c065f3", "category": ["Model/SimpleModelPieces"]},
+  {"at": 72, "is": "value", "saved": true, "name": "AccessoryModel2", "kind": "record", "width": 8, "where": "0x1c06612", "category": ["Model/SimpleModelPieces"]},
+  {"at": 80, "is": "value", "saved": true, "name": "BodyFlairModel", "kind": "record", "width": 8, "where": "0x1c064bd", "category": ["Model/SimpleModelPieces"]},
+  {"at": 88, "is": "value", "saved": true, "name": "BodyScarModel", "kind": "record", "width": 8, "where": "0x1c0666f", "category": ["Model/SimpleModelPieces"]},
+  {"at": 96, "is": "value", "saved": true, "name": "HelmetModel", "kind": "record", "width": 8, "where": "0x1c0651a", "category": ["Model/SimpleModelPieces"]},
+  {"at": 104, "is": "value", "saved": true, "name": "ArmorShoulder", "kind": "record", "width": 8, "where": "0x1c06539", "category": ["Model/SimpleModelPieces"]},
+  {"at": 112, "is": "value", "saved": true, "name": "ArmorChest", "kind": "record", "width": 8, "where": "0x1c06558", "category": ["Model/SimpleModelPieces"]},
+  {"at": 120, "is": "value", "saved": true, "name": "ArmorArms", "kind": "record", "width": 8, "where": "0x1c06577", "category": ["Model/SimpleModelPieces"]},
+  {"at": 128, "is": "value", "saved": true, "name": "ArmorPants", "kind": "record", "width": 8, "where": "0x1c06596", "category": ["Model/SimpleModelPieces"]},
+  {"at": 136, "is": "value", "saved": true, "name": "ArmorLegs", "kind": "record", "width": 8, "where": "0x1c065b5", "category": ["Model/SimpleModelPieces"]},
+  {"at": 144, "is": "value", "saved": true, "name": "LowLOD", "kind": "record", "width": 8, "where": "0x1c065d4", "category": ["Model/SimpleModelPieces"]},
+  {"at": 152, "is": "value", "saved": true, "name": "HeadScarModel", "kind": "record", "width": 8, "where": "0x1c06631", "category": ["Model/SimpleModelPieces"]},
+  {"at": 160, "is": "value", "saved": true, "name": "HeadAccessory1", "kind": "record", "width": 8, "where": "0x1c06650", "category": ["Model/SimpleModelPieces"]},
   {"at": 344, "is": "list", "name": "MaterialOverride", "how": "range", "end": 8, "stride": 8, "of": {"is": "value", "saved": true, "name": "MaterialOverride", "kind": "record", "width": 8, "where": "0x1c067e3", "category": []}},
   {"at": 368, "is": "value", "saved": true, "name": "HeadSimpleModel", "kind": "record", "width": 8, "where": "0x1c06482", "category": ["Model/SimpleModelHeads"]},
   {"at": 376, "is": "value", "saved": true, "name": "SkinTint", "kind": "uint", "width": 4, "where": "0x1c06685"},
@@ -230,7 +247,7 @@
   {"at": 424, "is": "value", "saved": true, "name": "FactionClothColor", "kind": "uint", "width": 4, "where": "0x1c0678d"},
   {"at": 428, "is": "value", "saved": true, "name": "FactionBoneColor", "kind": "uint", "width": 4, "where": "0x1c067a3"},
   {"at": 432, "is": "value", "saved": true, "name": "FactionTrimColor", "kind": "uint", "width": 4, "where": "0x1c067b9"}]},
- {"name": "SimEvent", "functions": ["0x1befd6c", "0x1bf05d8"], "ways": [], "fields": [
+ {"name": "SimEvent", "functions": ["0x1befd6c", "0x1bf05d8"], "ways": [], "asks": [], "fields": [
   {"at": 24, "is": "list", "name": "Participant", "how": "range", "end": 8, "stride": 64, "of": {"is": "object", "name": "Participant", "object": "Participant"}},
   {"at": 48, "is": "value", "saved": true, "name": "GUID_Part_1", "kind": "uint64", "width": 8, "where": "0x1bf06dd"},
   {"at": 56, "is": "value", "saved": true, "name": "GUID_Part_2", "kind": "uint64", "width": 8, "where": "0x1bf06f0"},
@@ -245,9 +262,9 @@
   {"at": 136, "is": "value", "saved": true, "name": "SequenceItem", "kind": "record", "width": 8, "where": "0x1bf06ca", "category": ["Faction/SimEvent/SequenceItem"]},
   {"at": 148, "is": "value", "saved": true, "name": "SimEventID", "kind": "uint", "width": 4, "where": "0x1bf0603"},
   {"at": 152, "is": "value", "saved": true, "name": "LifeSpanTimeStamp", "kind": "uint", "width": 4, "where": "0x1bf0665"}]},
- {"name": "Socket", "functions": ["0x1bfbbdc"], "ways": [], "fields": [
+ {"name": "Socket", "functions": ["0x1bfbbdc"], "ways": [], "asks": [], "fields": [
   {"at": 24, "is": "value", "saved": true, "name": "SocketedItem", "kind": "record", "width": 8, "where": "0x1bfbc17", "category": []},
   {"at": 32, "is": "value", "saved": true, "name": "SocketType", "kind": "record", "width": 8, "where": "0x1bfbbfa", "category": []}]},
- {"name": "SocketMgr", "functions": ["0x1c683a4"], "ways": [], "fields": [
+ {"name": "SocketMgr", "functions": ["0x1c683a4"], "ways": [], "asks": [], "fields": [
   {"at": 0, "is": "list", "name": "Socket", "how": "array", "end": 8, "stride": 16, "of": {"is": "struct", "fields": [{"at": 8, "is": "pointer", "name": "Socket", "to": {"object": "Socket"}}]}}]}]
 }

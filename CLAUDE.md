@@ -405,10 +405,15 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   on with an entry is called as it. A 4-byte place printed `%ld` is signed, `%lu` not; a narrower value is promoted to int, so only a `movsx`
   shows its sign, and one read with zeros above it may be wider. Functions of one object: handed one thing, or three names or more at equal
   places and none at another; one that saves more than what it hands its object on to (itself handed objects elsewhere) is of an object that
-  begins with that one's. An array in the object is as long as its loop's count or its cursor's end says. 26 objects, 187 values.
-  CONTROL: 101 values on each build are saved and loaded, all at one place. A text at +0x20 behind `test byte [r + 1], 2` is a record's name:
+  begins with that one's. An array in the object is as long as its loop's count or its cursor's end says. 26 objects, 228 values.
+  CONTROL: 103 values on each build are saved and loaded, all at one place, and 24 of the 25 flags. A text at +0x20 behind `test byte [r + 1], 2` is a record's name:
   the value is the record. A category's name is no type's path (447 of 1,260 are). A list handed whole to a function says nothing of its own.
   PREMISE: the last entry made is the one a save function is handed where the compiler lost sight of rdx (`likely`).
+- Values picked by a function (`sdkgen/picks.py`, measured 2026-12-22): a value the save code asks `F(object, n)` for is the place F, run on
+  a made-up object, reads and returns whatever its bytes are, its truth, or its one bit (each bit asked alone and beside all the others);
+  a loaded bool handed to `G(object, n, value)` is the bit G sets for 1 and clears for 0. A bit saved under one name and loaded under
+  another is no one's. An enum names flags where three bits or more have its names, none contradicts and no other enum fits as well. A
+  function that names every value of one enum makes its operand that enum's. An answer that picks no place names the function (`asks`).
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

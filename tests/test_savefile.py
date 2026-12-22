@@ -45,7 +45,7 @@ def writer(tag, keep=(), store=(), first=()):
 
 
 FORMAT = {
-    "make": ["488BC1", RET], "find": ["488BC2", RET],
+    "make": ["488BC1", "33D2", RET], "find": ["488BC2", "33D2", RET],       # the name in rdx is gone after them, as in the game
     "node": writer(11, store=["488D4068"]),
     "text": writer(6, ["498BD8"], ["488BD3"], ["4D85C0", "41803800"]),
     "int": writer(4, ["418BD8"], ["89585C"]), "uint": writer(3, ["418BD8"], ["895858"]),
@@ -106,10 +106,10 @@ GAME = {
 }
 
 
-def model(functions=(), of=None):
+def model(functions=(), of=None, enums=()):
     reader, sym = made({**GAME, **dict(functions)}, const=T.raw.ljust(0x400, b"\0"))
     BindingReader._call_sites(reader)
-    f, m = saved.modeled(reader, lambda _t: False, reader._block, OF if of is None else of)
+    f, m = saved.modeled(reader, lambda _t: False, reader._block, OF if of is None else of, enums)
     return f, m, sym
 
 
@@ -120,8 +120,8 @@ def bare(x):
     return [bare(v) for v in x] if isinstance(x, list) else x
 
 
-def objects(functions=(), of=None):
-    return {o["name"]: o for o in bare(model(functions, of)[1].rows())}
+def objects(functions=(), of=None, enums=()):
+    return {o["name"]: o for o in bare(model(functions, of, enums)[1].rows())}
 
 
 def value(at, called, kind, width, **more):
@@ -204,6 +204,130 @@ def test_a_writer_written_out_in_place():
     assert purse("8B6B04", *out, "C6406403", "896858") == [value(4, "Gems", "uint", 4)]
     assert purse("8B6B04", *out, "C6406404", "89685C") == [value(4, "Gems", "int", 4, signed=True)]
     assert purse("8B6B04", *out, "C6406404", "896850", *put("uint", "Gold", ["448B4300"])) == [GOLD], "no place of a value"
+
+
+# -- values that a function picks (picks.py) ----------------------------------------------------------------
+SMALL = {"has": ["488B4110", "480FA3D0", "0F92C0", RET],                # bit rdx of [rcx + 0x10]
+         "let": ["4C8B4910", "4584C0", "7406", "490FABD1", "EB04", "490FB3D1", "4C894910", RET],       # and what sets it to r8b
+         "nth": ["488B44D128", RET],                                    # the record at rcx + 0x28 + 8 * rdx
+         "size": ["8B4104", RET], "mass": ["F30F104108", RET], "open": ["80790C00", "0F95C0", RET],
+         "level": ["8B4120", "03C0", RET]}                              # twice a place: it picks none
+
+
+def asks(function, k=None, of="488BCB"):
+    """What `function(the object, k)` returns, in eax or xmm0."""
+    return [*([f"BA{k:02X}000000"] if k is not None else []), of, ("E8", function)]
+
+
+def flag(called, n):
+    return put("bool", called, [*asks("has", n), "448AC0"])
+
+
+def let(called, n):
+    return [name(called), TO_ENTRY, ("E8", "get_bool"), "448AC0", *asks("let", n)]
+
+
+def picked(*body, load=(), enums=(), **more):
+    """(the purse's fields but for its gold, what is refused) of the functions that save and load it."""
+    m = model({**SMALL, "save_purse": [*IN, *put("uint", "Gold", ["448B4300"]), *body, *OUT, RET],
+               "load_purse": [*IN, *get("int", "Gold", "8903"), *load, *OUT, RET], "save_world": [
+                   *IN, *(x for f in ("save_purse", "load_purse") for x in [*node("Purse"), "488D4B40", "488BD0", ("E8", f)]), *OUT, RET], **more}, enums=enums)[1]
+    (o,) = [o for o in m.rows() if o["name"] == "Purse"]
+    assert bare(o["fields"][0]) == GOLD
+    return bare(o["fields"][1:]), m.refused
+
+
+def bit(n, called, **more):
+    return {"bit": n, "name": called, "saved": True, "loaded": False, "other": False, **more}
+
+
+def flags(*bits, enum=None, at=0x10, width=8):
+    return {"at": at, "is": "flags", "width": width, "enum": enum, "bits": list(bits)}
+
+
+def test_a_value_a_function_returns_is_the_place_it_reads():
+    """By its number, as a float, as a truth; one it works out, or handed another kind of value, is no field but asked for."""
+    got, _refused = picked(*put("record", "Coin", [*asks("nth", 1), "4C8BC0"]), *put("uint", "Size", [*asks("size"), "448BC0"]),
+                           *put("float", "Mass", [*asks("mass"), "0F28D0"]), *put("bool", "Open", [*asks("open"), "448AC0"]))
+    assert got == [value(4, "Size", "uint", 4), value(8, "Mass", "float", 4), value(0xC, "Open", "bool", 1), value(0x30, "Coin", "record", 8, category=[])]
+    for load in (("float", [*asks("size"), "0F28D0"]), ("uint", [*asks("level"), "448BC0"]), ("uint", [*asks("open"), "440FB6C0"]),
+                 ("bool", [*asks("size"), "448AC0"]), ("uint", [*asks("has", 2), "440FB6C0"])):
+        assert picked(*put(load[0], "Size", load[1])) == ([], [])
+
+
+def test_what_the_save_code_asks_of_an_object():
+    """The function and the name its answer is saved under, where it picks no place; not what is asked of what it points to,
+    nor by a number, nor one name of two functions."""
+    def asked(*body):
+        _f, m, sym = model({**SMALL, "save_purse": [*IN, *put("uint", "Gold", ["448B4300"]), *body, *OUT, RET]})
+        (o,) = [o for o in m.rows() if o["name"] == "Purse"]
+        names = {f"0x{at:x}": called for called, at in sym.items()}
+        return [(a["name"], a["kind"], names[a["function"]]) for a in o["asks"]]
+    level = put("uint", "Level", [*asks("level"), "448BC0"])
+    assert asked(*level) == [("Level", "uint", "level")] and asked(*put("uint", "Size", [*asks("size"), "448BC0"])) == []
+    assert asked(*put("uint", "Level", [*asks("level", of="488B4B18"), "448BC0"])) == asked(*put("uint", "Level", [*asks("level", 3), "448BC0"])) == []
+    assert asked(*level, *put("uint", "Level", [*asks("nth"), "448BC0"])) == []
+
+
+def test_flags_are_bits_a_function_picks():
+    """Each by its number, saved and loaded, and read out of the place by the code itself."""
+    got, refused = picked(*flag("Full", 2), *flag("Lost", 36), load=[*let("Full", 2), *let("Torn", 5)])
+    assert got == [flags(bit(2, "Full", loaded=True), bit(5, "Torn", saved=False, loaded=True), bit(36, "Lost"))] and not refused
+    itself = put("bool", "Lost", ["488B4310", "48C1E824", "2401", "448AC0"])                    # (x >> 36) & 1
+    assert picked(*itself) == ([flags(bit(36, "Lost"))], [])
+    for other in (["488B4310", "48C1E824", "2403", "448AC0"], ["488B4310", "2401", "448AC0"], ["488BC3", "48C1E824", "2401", "448AC0"],
+                  ["488B4310", "4883C008", "48C1E824", "2401", "448AC0"]):
+        assert picked(*put("bool", "Lost", other)) == ([], []), "two bits, the lowest, the object's address's, an address's in it"
+    assert picked(*put("uint", "Lost", ["488B4310", "48C1E824", "2401", "440FB6C0"])) == ([], []), "a number that is one bit"
+    count = [name("Lost"), TO_ENTRY, ("E8", "get_int"), "448BC0", *asks("let", 2)]
+    assert picked(load=count) == ([], []), "a number's low byte, put in a bit"
+
+
+def test_a_bit_has_one_name_and_a_name_one_bit():
+    """What is saved under one name comes back under it."""
+    assert picked(*flag("Full", 2), load=let("Torn", 2)) == ([], ["Purse 0x10 bit 2: Full, Torn"])
+    assert picked(*flag("Full", 2), *flag("Full", 3), *flag("Lost", 4)) == (
+        [flags(bit(4, "Lost"))], ["Purse 0x10 bit 2: Full, which bit 3 is too", "Purse 0x10 bit 3: Full, which bit 2 is too"])
+
+
+def test_flags_and_a_field_in_one_place():
+    """One that lies in their bytes, or where they begin: the flags are withdrawn, what is saved as a number stays."""
+    inside = value(0x14, "Size", "uint", 4)
+    assert picked(*flag("Full", 2), *put("uint", "Size", ["448B4314"])) == ([inside], ["Purse 0x10: flags, and a field that lies in them"])
+    assert picked(*flag("Full", 2), *put("uint", "Size", ["448B4310"])) == ([{**inside, "at": 0x10}], ["Purse 0x10: flags, and a value of its own"])
+    around = put("uint64", "Seed", ["4C8B430C"])
+    assert picked(*flag("Full", 2), *around) == ([value(0xC, "Seed", "uint64", 8)], ["Purse 0x10: flags, and a field that lies in them"])
+    assert picked(*flag("Full", 2), *put("uint", "Size", ["448B4318"]))[0] == [flags(bit(2, "Full")), {**inside, "at": 0x18}]
+
+
+def test_the_enum_that_names_the_flags():
+    """Three names of its own at the same bits, none at another, every bit one of its values, and no other enum as many."""
+    state = {"name": "EState", "values": [["Full", 2], ["Torn", 3], ["Lost", 36], ["Found", 5], ["Empty", 6]]}
+    saves = [*flag("Full", 2), *flag("Torn", 3), *flag("Lost", 36)]
+
+    def enum(body, *enums):
+        (row,), _refused = picked(*body, enums=enums)
+        return row["enum"], [b["name"] for b in row["bits"] if b["other"]]
+    assert enum(saves, state) == ("EState", []) and enum([*saves, *flag("IsEmpty", 6)], state) == ("EState", ["IsEmpty"])
+    assert enum(saves[len(saves) // 3:], state) == (None, []), "two names"
+    assert enum([*saves, *flag("Found", 6)], state) == (None, []), "one at another bit"
+    assert enum([*saves, *flag("Worn", 9)], state) == (None, []), "a bit that is none of its values"
+    assert enum(saves, state, {**state, "name": "EOther"}) == (None, [])
+    assert enum(saves, state, {"name": "ELess", "values": [["Full", 2], ["Torn", 3], ["Gone", 36]]}) == ("EState", [])
+    assert enum([*saves, *flag("Found", 5)], state, {"name": "ELess", "values": [["Full", 2], ["Torn", 3], ["Lost", 36], ["Gone", 5]]}) == ("EState", [])
+
+
+def test_a_value_saved_by_its_enum_s_name():
+    """What a function that names the values of an enum makes of a place, as a text."""
+    size = {"name": "ESize", "values": [["Slim", 0], ["Buff", 1], ["Stocky", 2]]}
+    texts = [T(s) for s in ("Slim", "Buff", "Stocky")]
+    # xor eax, eax; for each: lea rdx, [a text]; cmp ecx, i; cmove rax, rdx
+    called = {"called": ["33C0", *(x for i, t in enumerate(texts) for x in (("488D15", t), f"83F9{i:02X}", "480F44C2")), RET]}
+
+    def body(load="8B4B10"):
+        return put("text", "Shape", [load, ("E8", "called"), "4C8BC0"])
+    assert picked(*body(), enums=[size], **called) == ([value(0x10, "Shape", "enum", 4, enum="ESize")], [])
+    assert picked(*body(), **called) == picked(*body("0FB74B10"), enums=[size], **called) == ([], []), "no enum's, or of two bytes"
 
 
 def test_two_places_of_one_name_are_no_one_s():

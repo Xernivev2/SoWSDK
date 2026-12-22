@@ -311,6 +311,11 @@ virtual function is a breaking change.
   scars and kills. `GetFactionMgr()`, `GetQuestMgr()`, `GetGameDataVars()` and `GetInventory()` lead to them, by the new IDs
   `Saved:` (2,673 IDs on each build). The example mod logs every captain. Not yet run in the game.
   108 new mutants: 2,080 in all.
+- Item 3.16, step 2: what the save code asks a function for (`sdkgen/picks.py`: a small function is run on a made-up object, which
+  shows the place or the bit it picks). A captain's 25 flags, `HasFlag(EFactionMemberFlags::IsDead)` and `SetFlag`, by an enum of the
+  exe's own; 15 more of the models a captain is made of and `SMCStorage::m_eBodyType`; the functions behind `RowNumber`,
+  `MaxRewardXPLevel` and `CanSave`, in comments. 228 named values. The example mod says which captains are dead and which the player's.
+  59 new mutants: 2,139 in all.
 
 ## 0.2.0 (2026-12-18)
 

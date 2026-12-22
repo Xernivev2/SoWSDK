@@ -191,14 +191,14 @@ The game's database lies at `[0x2a68368]` once loaded. 6 modules list the record
 
 ## The objects the game saves (roadmap 3.16)
 
-26 objects the save code names, 187 named values; 0 places refused.
+26 objects the save code names, 228 named values; 0 places refused.
 
 | Object | Save functions | Named values |
 |---|---|---|
 | AmbushMgr | 0x1c5e8c4, 0x1c5eda0 | 2 |
 | Equipment | 0x1bf3474, 0x1bf3dc4 | 13 |
 | Faction | 0x1c24a64, 0x1c24fc8, 0x1c2749c, 0x1c276d0, 0x1c277d0 | 4 |
-| FactionMember | 0x1bc159c, 0x1bc20b0, 0x1bc45a8 | 48 |
+| FactionMember | 0x1bc159c, 0x1bc20b0, 0x1bc45a8 | 73 |
 | FactionMemberInventory | 0x1c116c8 | 4 |
 | FactionMemberInventoryEquipment | 0x1c115fc | 1 |
 | FactionMgr | 0x1b5d254, 0x1b5ea0c | 7 |
@@ -217,7 +217,7 @@ The game's database lies at `[0x2a68368]` once loaded. 6 modules list the record
 | QuestData | 0x1b56104, 0x1b57be4 | 10 |
 | QuestMgr | 0x1b55e5c, 0x1b57940 | 13 |
 | Relationship | 0x1c047c8 | 3 |
-| SMCStorage | 0x1c0546c, 0x1c06444, 0x1c67858, 0x1c67a04 | 20 |
+| SMCStorage | 0x1c0546c, 0x1c06444, 0x1c67858, 0x1c67a04 | 36 |
 | SimEvent | 0x1befd6c, 0x1bf05d8 | 13 |
 | Socket | 0x1bfbbdc | 2 |
 | SocketMgr | 0x1c683a4 | 0 |

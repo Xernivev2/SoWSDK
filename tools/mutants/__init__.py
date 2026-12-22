@@ -40,9 +40,10 @@ from .setnames import MUTANTS as _setnames
 from .database import MUTANTS as _database
 from .example import MUTANTS as _example
 from .saved import MUTANTS as _saved
+from .picks import MUTANTS as _picks
 
 MUTANTS = (_core + _lua + _arguments + _returns + _signatures + _tables + _limits14 + _bases + _both_sides
            + _limits + _second + _names + _naming + _functions + _addresses + _registration + _pointees + _fills + _registers
            + _propnames + _slotparams + _slotproof
            + _accessors + _diagnostics + _insns + _imports + _objwalk + _fields + _pointed + _schemas + _setnames + _database + _example
-           + _saved)
+           + _saved + _picks)

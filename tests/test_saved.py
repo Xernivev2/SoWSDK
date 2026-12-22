@@ -36,7 +36,7 @@ def leaves(x):
 def test_the_builds_save_the_same_objects():
     docs = {b: committed(b) for b in BUILDS}
     objects, differ = saved.agreed(docs)
-    assert not differ and sum(saved.count(o["fields"]) for o in objects) == 187
+    assert not differ and sum(saved.count(o["fields"]) for o in objects) == 228
     assert [o["name"] for o in objects] == [
         "AmbushMgr", "Equipment", "Faction", "FactionMember", "FactionMemberInventory", "FactionMemberInventoryEquipment", "FactionMgr", "FactionPool", "FortUpgrades",
         "GameDataVars", "GauntletMgr", "HierarchyMenuOverrides", "Inventory", "Item", "LootTags", "MonumentMgr", "NemesisGearName",
@@ -47,7 +47,7 @@ def test_the_builds_save_the_same_objects():
 
 def test_a_captain():
     """What a member of the Nemesis System is known by: its name, its level, its tribe, its role, what it wears."""
-    fields = {f["name"]: f for f in both()["FactionMember"]["fields"]}
+    fields = {f["name"]: f for f in both()["FactionMember"]["fields"] if f["is"] != "flags"}
     got = {n: (f["at"], f.get("kind"), f.get("width")) for n, f in fields.items()}
     assert [got[n] for n in ("Name", "XPLevel", "Tribe", "Role", "FactionID", "RandomSeed", "PurposeTimeOut")] == [
         (0x498, "text", 1), (0x4B8, "uint", 4), (0x328, "record", 8), (0x318, "record", 8), (0x174, "uint", 4), (0x168, "uint64", 8), (0x512, "int", 2)]
@@ -70,6 +70,37 @@ def test_what_is_worn():
     assert max(f["at"] for f in objects["Equipment"]["fields"]) < 0x100
 
 
+def test_a_captain_s_flags():
+    """Dead, a spy, a follower: 25 bits of the eight bytes at +0x508, each saved by the function that reads a bit and loaded
+    by the one that sets it, under one name (the loader, Steam 0x1BC159C, never asks for CanResurrect). The exe's own enum has
+    the same names at 22 of them and like ones at the rest."""
+    (row,) = [f for f in both()["FactionMember"]["fields"] if f["is"] == "flags"]
+    assert (row["at"], row["width"], row["enum"], len(row["bits"])) == (0x508, 8, "EFactionMemberFlags", 25)
+    assert all(b["saved"] for b in row["bits"]) and [b["name"] for b in row["bits"] if not b["loaded"]] == ["CanResurrect"]
+    of = {v: n for e in committed("steam-1.21", "schemas")["enums"] if e["name"] == row["enum"] for n, v in e["values"]}
+    assert {b["name"]: of[b["bit"]] for b in row["bits"] if b["other"]} == {
+        "HasVow": "Vow", "IsMockDead": "IsDeadMockMember", "WasEverPreset": "WasEverPresetFactionMember"}
+    assert all(of[b["bit"]] == b["name"] for b in row["bits"] if not b["other"])
+    assert {b["name"]: b["bit"] for b in row["bits"] if b["name"] in ("IsDead", "PlayerFollower", "Spy", "Prisoner")} == {
+        "IsDead": 2, "PlayerFollower": 27, "Spy": 28, "Prisoner": 36}
+
+
+def test_what_the_save_code_asks_a_captain():
+    """Its row, the level its reward is of, and whether it is saved: worked out by functions of it, at no place of it."""
+    assert [(a["name"], a["kind"], *a["function"].values()) for a in both()["FactionMember"]["asks"]] == [
+        ("CanSave", "bool", "0x595890", "0x4a133c"), ("MaxRewardXPLevel", "uint", "0xf847a0", "0xfa9320"), ("RowNumber", "int", "0x1e4d90", "0x17f630")]
+    assert not any(o["asks"] for name, o in both().items() if name != "FactionMember")
+
+
+def test_how_a_captain_looks():
+    """The kind of its body, saved by its name, and 16 records in a row, each got by its number."""
+    fields = [f for f in both()["SMCStorage"]["fields"] if f["is"] == "value"]
+    assert [(f["at"], f["name"], f["enum"]) for f in fields if f["kind"] == "enum"] == [(0, "BodyType", "ESMCBodyType")]
+    assert [(f["at"], f["name"]) for f in fields if 0x28 <= f["at"] <= 0xA0] == [(0x28 + 8 * i, name) for i, name in enumerate((
+        "BodyModel", "HeadModel", "HairModel", "AccessoryModel1", "AccessoryModel2", "BodyFlairModel", "BodyScarModel", "HelmetModel", "ArmorShoulder",
+        "ArmorChest", "ArmorArms", "ArmorPants", "ArmorLegs", "LowLOD", "HeadScarModel", "HeadAccessory1"))]
+
+
 def test_the_ways_in():
     """The inventory is reached through the player: the pointer there is the one CCharacter's own code names (item 3.3)."""
     ways = {o["name"]: [(tuple(w["path"]), *w["global"].values()) for w in o["ways"]] for o in both().values() if o["ways"]}
@@ -89,7 +120,7 @@ def test_the_comparison():
     """A field one build shows elsewhere is a disagreement."""
     cats = [{"build": {"name": b}, "classes": [], "saved": committed(b)} for b in BUILDS]
     r = compare_builds(*cats)
-    assert r["agree"] and "26 alike, 187 named values, 0 differ" in r["saved"] and r["saved"] in compare_md(r)
+    assert r["agree"] and "26 alike, 228 named values, 0 differ" in r["saved"] and r["saved"] in compare_md(r)
     cats[1]["saved"]["objects"][0]["fields"][0]["at"] += 4
     r = compare_builds(*cats)
     assert not r["agree"] and "1 differ: AmbushMgr" in r["saved"]
@@ -108,7 +139,8 @@ def modeled(request):
             from sdkgen.vtables import own_blocks
             reader = BindingReader(request.getfixturevalue(f"{build.split('-')[0]}_table"))
             held[build] = saved.modeled(reader, HelperReader(reader).stack.raises, own_blocks(reader),
-                                        {int(g, 16): path for path, g in committed(build, "database")["categories"].items()})
+                                        {int(g, 16): path for path, g in committed(build, "database")["categories"].items()},
+                                        committed(build, "schemas")["enums"])
         return held[build]
     return of
 
@@ -132,4 +164,4 @@ def test_control_what_is_saved_is_loaded_into_the_same_place(modeled, build):
         for where, p in places.items():
             assert not (p["saved"] and p["loaded"]) or p["saved"] == p["loaded"], where
             same += bool(p["saved"] and p["loaded"])
-    assert same == 101
+    assert same == 103

@@ -63,7 +63,7 @@ MUTANTS = [(f"save file: {label}", SF, old, new, [*_RULES, select], False, None)
     ("a value fills any element", '''fields[0]["is"] == "value" and stride == fields[0]["width"] or''', '''fields[0]["is"] == "value" or''', "list_of_records"),
     ("a pointer that names nothing is nothing", '''return {"is": "pointer", "name": called.pop(), "to": {}} if len(called) == 1 else None''', "return None", "names_nothing"),
     ("what a pointer leads to is not asked", '''return {"is": "pointer", "name": self._entry(k, path), "to": {"fields": behind}} if behind else None''', "return None", "pointer_of_no_object"),
-    ("the builds need not agree", "        if fields is None or any(w != ways[0] for w in ways):", "        if fields is None:", "show_differently"),
+    ("the builds need not agree", "        if fields is None or any(w != ways[0] for w in ways) or any(a != asks[0] for a in asks):", "        if fields is None:", "show_differently"),
     ("a value may differ", '''            out[key] = v if all(e == v for e in every) else None if v is not None else ()''', '''            out[key] = v''', "show_differently"),
     ("a field may lack on one build", "if len({len(e) for e in every}) == 1 else None", "", "show_differently"),
     ("a key may lack on one build", "    if first is None or any(r is None or r.keys() ^ first.keys() for r in rows):", "    if first is None or any(r is None for r in rows):", "show_differently"),
@@ -114,5 +114,5 @@ MUTANTS = [(f"save file: {label}", SF, old, new, [*_RULES, select], False, None)
     ("addresses: a way in lies anywhere", "sdkgen/addresses.py", '        elif kind in ("Global", "Saved"):', '        elif kind == "Global":', ["tests/test_addresses.py", "-k", "way_in_to_an_object"], False, None),
     ("addresses: a way in has no ID", "sdkgen/addresses.py", '''    out.update({f"Saved:{o['name']}": o["ways"][0]["global"] for o in cat.get("saved", {}).get("objects", []) if o["ways"]})\n''', "", ["tests/test_addresses.py", "-k", "way_in_to_an_object"], False, None),
     ("saved: what is loaded lands elsewhere", SA, '''row["loaded" if how else "saved"].add((name, kind))''', '''(row if not how else out.setdefault(path[:-1] + (path[-1] + 1,), {**row, "saved": set(), "loaded": set(), "at": {}}))["loaded" if how else "saved"].add((name, kind))''', [*_DATA, "control_what_is_saved"], False, "steam-1.21"),
-    ("saved: the exe is not read again", SF, "        self.form, self.categories, self.globals = form, categories, globals_", "        self.form, self.categories, self.globals = form, {}, globals_", [*_DATA, "exe_gives_the_committed_objects"], False, "gog-1.21"),
+    ("saved: the exe is not read again", SF, "        self.form, self.categories, self.globals, self.picks = form, categories, globals_,", "        self.form, self.categories, self.globals, self.picks = form, {}, globals_,", [*_DATA, "exe_gives_the_committed_objects"], False, "gog-1.21"),
 ]

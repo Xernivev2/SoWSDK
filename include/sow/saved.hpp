@@ -8,6 +8,7 @@
 
 #include "sow/address.hpp"
 #include "sow/db/forward.hpp"
+#include "sow/enums.hpp"
 
 // The objects the game saves, by the names its own save code gives them (roadmap 3.16). Every captain of the
 // Nemesis System is a FactionMember:
@@ -128,7 +129,7 @@ struct Equipment {
     uint64 m_nGUID64B;  // +0xD0; saved, Steam 0x1bf3e7c, GOG 0x1c11730
     char m_szUnpackSlug[0x20];  // +0xD8; saved, Steam 0x1bf3e92, GOG 0x1c11746
     uint8 m_nNgUpgLvl;  // +0xF8; saved as "iNgUpgLvl", Steam 0x1bf3ea9, GOG 0x1c1175d
-    uint8 m_bIsNemesisGear;  // +0xF9; loaded, Steam 0x1bf3599, GOG 0x1c10e4d
+    uint8 m_bIsNemesisGear;  // +0xF9; saved, Steam 0x1bf3ec7, GOG 0x1c1177b
 };
 
 // Faction, its size is not known; in the save code of Steam 0x1c24a64, 0x1c24fc8, 0x1c2749c, 0x1c276d0, 0x1c277d0; GOG 0x1c3fb38, 0x1c4009c, 0x1c424d4, 0x1c42708, 0x1c42808
@@ -163,6 +164,9 @@ struct FactionMemberInventory {
 };
 
 // FactionMember, its size is not known; in the save code of Steam 0x1bc159c, 0x1bc20b0, 0x1bc45a8; GOG 0x1bdf784, 0x1be0298, 0x1be2640
+// Its save code gets CanSave (bool) from the function at Steam 0x595890, GOG 0x4a133c, given the object
+// Its save code gets MaxRewardXPLevel (uint) from the function at Steam 0xf847a0, GOG 0xfa9320, given the object
+// Its save code gets RowNumber (int) from the function at Steam 0x1e4d90, GOG 0x17f630, given the object
 struct FactionMember {
     struct SimEventTagData {
         struct SimEventTagEntry {
@@ -241,7 +245,9 @@ struct FactionMember {
     uint8 _pad_04F8[0x4];
     uint32 m_nPurposeStringIDHash;  // +0x4FC; saved, Steam 0x1bc4b4f, GOG 0x1be2be7
     uint32 m_nResurrectionCount;  // +0x500; saved, Steam 0x1bc4a81, GOG 0x1be2b19
-    uint8 _pad_0504[0xE];
+    uint8 _pad_0504[0x4];
+    uint64 m_nFactionMemberFlags;  // +0x508; 25 of its bits are saved one by one, the first Steam 0x1bc490d, GOG 0x1be29a5; EFactionMemberFlags names them (saved otherwise: 12 as "HasVow", 21 as "IsMockDead", 25 as "WasEverPreset")
+    uint8 _pad_0510[0x2];
     uint16 m_nPurposeTimeOut;  // +0x512; saved, Steam 0x1bc4a4c, GOG 0x1be2ae4
     uint16 m_nCurEncounterIndex;  // +0x514; saved, Steam 0x1bc4a1e, GOG 0x1be2ab6
     uint16 m_nPrevEncounterIndex;  // +0x516; saved (its low 16 bits: it may be wider), Steam 0x1bc4a35, GOG 0x1be2acd
@@ -250,6 +256,13 @@ struct FactionMember {
     uint8 m_nColumnNumber;  // +0x51B; saved (its low 8 bits: it may be wider), Steam 0x1bc46a5, GOG 0x1be273d
     uint8 _pad_051C[0x4];
     uint8 m_nInitializationType;  // +0x520; saved (its low 8 bits: it may be wider), Steam 0x1bc4756, GOG 0x1be27ee
+
+    bool HasFlag(EFactionMemberFlags eFlag) const noexcept { return (m_nFactionMemberFlags >> static_cast<int32>(eFlag) & 1) != 0; }
+    // The flag alone: whatever else the game does when it sets it is not done.
+    void SetFlag(EFactionMemberFlags eFlag, bool bOn) noexcept {
+        const uint64 nBit = static_cast<uint64>(uint64{1} << static_cast<int32>(eFlag));
+        m_nFactionMemberFlags = static_cast<uint64>(bOn ? m_nFactionMemberFlags | nBit : m_nFactionMemberFlags & ~nBit);
+    }
 };
 
 // FactionMemberInventoryEquipment, its size is not known; in the save code of Steam 0x1c115fc; GOG 0x1c2ed0c
@@ -524,12 +537,28 @@ struct SMCStorage {
         db::Record* m_pAppearanceTag;  // +0x0; saved, Steam 0x1c67a58, GOG 0x1c82924
         uint8 _pad_0008[0x8];
     };
-    uint8 _pad_0000[0x8];
+    ESMCBodyType m_eBodyType;  // +0x0; saved, Steam 0x1c67aa3, GOG 0x1c8296f
+    uint8 _pad_0004[0x4];
     Range<AppearanceTagEntry> m_aAppearanceTag;  // +0x8
     uint8 _pad_0018[0x8];
     db::Record* m_pBaseModel;  // +0x20; a record of Model; saved, Steam 0x1c0646c, GOG 0x1c23bb4
-    db::Record* m_pBodyModel;  // +0x28; a record of Model/SimpleModelPieces; loaded, Steam 0x1c054dd, GOG 0x1c22c25
-    uint8 _pad_0030[0x128];
+    db::Record* m_pBodyModel;  // +0x28; a record of Model/SimpleModelPieces; saved, Steam 0x1c0649e, GOG 0x1c23be6
+    db::Record* m_pHeadModel;  // +0x30; a record of Model/SimpleModelPieces; saved, Steam 0x1c064dc, GOG 0x1c23c24
+    db::Record* m_pHairModel;  // +0x38; a record of Model/SimpleModelPieces; saved, Steam 0x1c064fb, GOG 0x1c23c43
+    db::Record* m_pAccessoryModel1;  // +0x40; a record of Model/SimpleModelPieces; saved, Steam 0x1c065f3, GOG 0x1c23d3b
+    db::Record* m_pAccessoryModel2;  // +0x48; a record of Model/SimpleModelPieces; saved, Steam 0x1c06612, GOG 0x1c23d5a
+    db::Record* m_pBodyFlairModel;  // +0x50; a record of Model/SimpleModelPieces; saved, Steam 0x1c064bd, GOG 0x1c23c05
+    db::Record* m_pBodyScarModel;  // +0x58; a record of Model/SimpleModelPieces; saved, Steam 0x1c0666f, GOG 0x1c23db7
+    db::Record* m_pHelmetModel;  // +0x60; a record of Model/SimpleModelPieces; saved, Steam 0x1c0651a, GOG 0x1c23c62
+    db::Record* m_pArmorShoulder;  // +0x68; a record of Model/SimpleModelPieces; saved, Steam 0x1c06539, GOG 0x1c23c81
+    db::Record* m_pArmorChest;  // +0x70; a record of Model/SimpleModelPieces; saved, Steam 0x1c06558, GOG 0x1c23ca0
+    db::Record* m_pArmorArms;  // +0x78; a record of Model/SimpleModelPieces; saved, Steam 0x1c06577, GOG 0x1c23cbf
+    db::Record* m_pArmorPants;  // +0x80; a record of Model/SimpleModelPieces; saved, Steam 0x1c06596, GOG 0x1c23cde
+    db::Record* m_pArmorLegs;  // +0x88; a record of Model/SimpleModelPieces; saved, Steam 0x1c065b5, GOG 0x1c23cfd
+    db::Record* m_pLowLOD;  // +0x90; a record of Model/SimpleModelPieces; saved, Steam 0x1c065d4, GOG 0x1c23d1c
+    db::Record* m_pHeadScarModel;  // +0x98; a record of Model/SimpleModelPieces; saved, Steam 0x1c06631, GOG 0x1c23d79
+    db::Record* m_pHeadAccessory1;  // +0xA0; a record of Model/SimpleModelPieces; saved, Steam 0x1c06650, GOG 0x1c23d98
+    uint8 _pad_00A8[0xB0];
     Range<db::Record*> m_aMaterialOverride;  // +0x158
     uint8 _pad_0168[0x8];
     db::Record* m_pHeadSimpleModel;  // +0x170; a record of Model/SimpleModelHeads; saved, Steam 0x1c06482, GOG 0x1c23bca
@@ -695,6 +724,7 @@ static_assert(offsetof(FactionMember, m_nPlayerFleeCount) == 0x4C8, "FactionMemb
 static_assert(offsetof(FactionMember, m_pSimEvent) == 0x4F0, "FactionMember::m_pSimEvent");
 static_assert(offsetof(FactionMember, m_nPurposeStringIDHash) == 0x4FC, "FactionMember::m_nPurposeStringIDHash");
 static_assert(offsetof(FactionMember, m_nResurrectionCount) == 0x500, "FactionMember::m_nResurrectionCount");
+static_assert(offsetof(FactionMember, m_nFactionMemberFlags) == 0x508, "FactionMember::m_nFactionMemberFlags");
 static_assert(offsetof(FactionMember, m_nPurposeTimeOut) == 0x512, "FactionMember::m_nPurposeTimeOut");
 static_assert(offsetof(FactionMember, m_nCurEncounterIndex) == 0x514, "FactionMember::m_nCurEncounterIndex");
 static_assert(offsetof(FactionMember, m_nPrevEncounterIndex) == 0x516, "FactionMember::m_nPrevEncounterIndex");
@@ -827,11 +857,27 @@ static_assert(offsetof(QuestMgr, m_nLastQuestNumRetries) == 0xF8, "QuestMgr::m_n
 static_assert(offsetof(Relationship, m_pRecord) == 0x0, "Relationship::m_pRecord");
 static_assert(offsetof(Relationship, m_nSourceID) == 0x58, "Relationship::m_nSourceID");
 static_assert(offsetof(Relationship, m_nOtherID) == 0x68, "Relationship::m_nOtherID");
+static_assert(offsetof(SMCStorage, m_eBodyType) == 0x0, "SMCStorage::m_eBodyType");
 static_assert(offsetof(SMCStorage::AppearanceTagEntry, m_pAppearanceTag) == 0x0, "SMCStorage::AppearanceTagEntry::m_pAppearanceTag");
 static_assert(sizeof(SMCStorage::AppearanceTagEntry) == 0x10, "SMCStorage::AppearanceTagEntry");
 static_assert(offsetof(SMCStorage, m_aAppearanceTag) == 0x8, "SMCStorage::m_aAppearanceTag");
 static_assert(offsetof(SMCStorage, m_pBaseModel) == 0x20, "SMCStorage::m_pBaseModel");
 static_assert(offsetof(SMCStorage, m_pBodyModel) == 0x28, "SMCStorage::m_pBodyModel");
+static_assert(offsetof(SMCStorage, m_pHeadModel) == 0x30, "SMCStorage::m_pHeadModel");
+static_assert(offsetof(SMCStorage, m_pHairModel) == 0x38, "SMCStorage::m_pHairModel");
+static_assert(offsetof(SMCStorage, m_pAccessoryModel1) == 0x40, "SMCStorage::m_pAccessoryModel1");
+static_assert(offsetof(SMCStorage, m_pAccessoryModel2) == 0x48, "SMCStorage::m_pAccessoryModel2");
+static_assert(offsetof(SMCStorage, m_pBodyFlairModel) == 0x50, "SMCStorage::m_pBodyFlairModel");
+static_assert(offsetof(SMCStorage, m_pBodyScarModel) == 0x58, "SMCStorage::m_pBodyScarModel");
+static_assert(offsetof(SMCStorage, m_pHelmetModel) == 0x60, "SMCStorage::m_pHelmetModel");
+static_assert(offsetof(SMCStorage, m_pArmorShoulder) == 0x68, "SMCStorage::m_pArmorShoulder");
+static_assert(offsetof(SMCStorage, m_pArmorChest) == 0x70, "SMCStorage::m_pArmorChest");
+static_assert(offsetof(SMCStorage, m_pArmorArms) == 0x78, "SMCStorage::m_pArmorArms");
+static_assert(offsetof(SMCStorage, m_pArmorPants) == 0x80, "SMCStorage::m_pArmorPants");
+static_assert(offsetof(SMCStorage, m_pArmorLegs) == 0x88, "SMCStorage::m_pArmorLegs");
+static_assert(offsetof(SMCStorage, m_pLowLOD) == 0x90, "SMCStorage::m_pLowLOD");
+static_assert(offsetof(SMCStorage, m_pHeadScarModel) == 0x98, "SMCStorage::m_pHeadScarModel");
+static_assert(offsetof(SMCStorage, m_pHeadAccessory1) == 0xA0, "SMCStorage::m_pHeadAccessory1");
 static_assert(offsetof(SMCStorage, m_aMaterialOverride) == 0x158, "SMCStorage::m_aMaterialOverride");
 static_assert(offsetof(SMCStorage, m_pHeadSimpleModel) == 0x170, "SMCStorage::m_pHeadSimpleModel");
 static_assert(offsetof(SMCStorage, m_nSkinTint) == 0x178, "SMCStorage::m_nSkinTint");

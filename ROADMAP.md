@@ -19,7 +19,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Virtual functions without a name | 327: 114 signatures proven whole by the game's code, 114 with proven parameters, 99 open; 41 more callable since the calls on every object of a known class are read (item 3.11, step 7) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
-| The objects the game saves | 26, with 187 values by the names the game's own save code gives them: the Nemesis System's captains, factions, events and gear, the quests' state, the player's inventory; 4 reached from a global (`sow::saved::GetFactionMgr()`), in `include/sow/saved.hpp` (item 3.16); BUILT, NOT RUN in the game |
+| The objects the game saves | 26, with 228 values by the names the game's own save code gives them: the Nemesis System's captains (25 flags of theirs too: dead, a spy, the player's), factions, events and gear, the quests' state, the player's inventory; 4 reached from a global (`sow::saved::GetFactionMgr()`), in `include/sow/saved.hpp` (item 3.16); BUILT, NOT RUN in the game |
 | Address IDs | 2,673 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12), the pointer to the game's database (item 3.15), and the ways in to 4 saved objects (item 3.16) |
 | Classes outside the ClassDef line | 73 the exe's own texts name, with their size, table, slot count and constructor, and 4 singletons with the global that holds each (2 of them with a size), declared in `include/sow/named_classes.hpp`; 11 texts refused (item 3.12) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
@@ -32,7 +32,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 187 / 187 named values, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums, 415 / 415 pointers to records |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 1,075 passing (132 read the Steam exe and 29 the GOG exe, so CI skips them); 2,080 / 2,080 mutants killed |
+| Tests | 1,101 passing (132 read the Steam exe and 29 the GOG exe, so CI skips them); 2,139 / 2,139 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -1303,7 +1303,7 @@ default, and for a link the type of record it leads to.
   (`AI/Factions`), whose type only the game's data files say. Whether an object's own record (`BaseClass +0x50`) has a
   category is not known. To be confirmed in the game: that the shipped records are laid out so, and what a `Set` does.
 
-### 3.16 The objects the game saves (step 1 DONE 2026-12-22)
+### 3.16 The objects the game saves (steps 1 and 2 DONE 2026-12-22)
 
 The Nemesis System's captains, their factions, events and gear, and the state of the quests are no classes of the engine's
 table (item 3.12 found no text that names them either). But the game saves them, and a save file is a tree of named entries: the code that
@@ -1335,10 +1335,16 @@ writes one hands each value over with its name (`"XPLevel"`), and each object wi
     `Source` given to every `Equipment` (whose destructor frees 0x100 bytes; it lies at +0x100), addresses in the comments that
     were the loading code's, "saved and loaded by" where only one was seen, and a number read as a byte that may be wider,
     which its comment now says.
-- **Step 2, next: what is saved through a function.** Some values the code asks a function for: a flag (`IsDead` is bit 2 of
-  `FactionMember +0x508`, as the exe's own enum `EFactionMemberFlags` says), a model (`HeadModel` of `SMCStorage`, one of a row of
-  records), or a number worked out (`RowNumber`, `CanSave`: which names the function itself).
-- **Step 3: from a character to its captain.** The function that takes a `CCharacter` to its `FactionMember` (Steam `0x1E6474`).
+- **Step 2, done 2026-12-22: what is saved through a function** (`sdkgen/picks.py`). The code asks some values of a small function;
+  running it on a made-up object says which place it returns, or which bit of one, and what loads a bit sets it through another.
+  - 25 flags of a captain, bits of the 8 bytes at `FactionMember +0x508`: `HasFlag(EFactionMemberFlags::IsDead)` and `SetFlag`. The enum
+    is the exe's own, found by the names: 22 of the 25 are the same at the same bits, the other 3 like it. 24 are saved and loaded at one bit;
+    `CanResurrect` is only saved.
+  - `SMCStorage`: 15 more of a captain's models, a row of 16 records asked for by number, and `m_eBodyType`, saved as the name of its
+    `ESMCBodyType`. In all 228 named values; 103 of the values that are no flags are saved and loaded, all at one place.
+  - Three functions of a captain, named by what their answer is saved as: `RowNumber`, `MaxRewardXPLevel`, `CanSave` (a comment gives their
+    addresses).
+- **Step 3, next: from a character to its captain.** The function that takes a `CCharacter` to its `FactionMember` (Steam `0x1E6474`).
 - **Left.** The type of a record that a getter shows, as at item 3.15's step 3. Three lists of `FactionPool` whose elements link to one
   another. Lists the save code hands on through a copy (`FactionMember`'s `Marker`, `Picker` and `RewardSetup`, `QuestMgr`'s
   `QuestRelatedItems`). The code that loads eight of the objects is written out in place, hash and all, and is not read.
