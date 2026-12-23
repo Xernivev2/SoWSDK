@@ -69,17 +69,9 @@ public:
     SOW_UNNAMED_SLOT virtual void Unk_04A(void* pArg1);  // slot 0x4A, 2 implementations; returns void: 1 of 2 implementations returns nothing, none a value
 
     struct Unk0150View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x656482, GOG 0x2801a2
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x65648c, GOG 0x2801ac
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x656497, GOG 0x2801b7
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x2cf527, GOG 0x28029b
+        Reference<WorldUIInteractable> m_refUnk0000; // +0x0  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820; what it leads to, at its +0x20: memory is reached through it, Steam 0x2cf527, GOG 0x28029b
         void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x10eab2, GOG 0x18e45d
-        void* m_pUnk0030;                        // +0x30  an address is stored in it, Steam 0x656429, GOG 0x280149
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x65643b, GOG 0x28015b
-        void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x656446, GOG 0x280166
-        uint8 _pad_0048[0x8];
-        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x4c847a, GOG 0x27b572
+        Reference<void> m_refUnk0030;            // +0x30  a reference: the table of one lies in it, its type's function Steam 0x655d80, GOG 0x4b7350; what it leads to, at its +0x20: memory is reached through it, Steam 0x4c847a, GOG 0x27b572
         uint8 _pad_0058[0x10];
         void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_0070[0x18];
@@ -129,15 +121,9 @@ static_assert(offsetof(WorldUIInteractable, m_nUnk01C8) == 0x1C8, "WorldUIIntera
 static_assert(offsetof(WorldUIInteractable, m_Unk01CC) == 0x1CC, "WorldUIInteractable::m_Unk01CC");
 static_assert(offsetof(WorldUIInteractable, m_Unk01CD) == 0x1CD, "WorldUIInteractable::m_Unk01CD");
 static_assert(offsetof(WorldUIInteractable, m_Unk01CE) == 0x1CE, "WorldUIInteractable::m_Unk01CE");
-static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0000) == 0x0, "WorldUIInteractable::Unk0150View::m_pUnk0000");
-static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0008) == 0x8, "WorldUIInteractable::Unk0150View::m_pUnk0008");
-static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0010) == 0x10, "WorldUIInteractable::Unk0150View::m_pUnk0010");
-static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0020) == 0x20, "WorldUIInteractable::Unk0150View::m_pUnk0020");
+static_assert(offsetof(WorldUIInteractable::Unk0150View, m_refUnk0000) == 0x0, "WorldUIInteractable::Unk0150View::m_refUnk0000");
 static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0028) == 0x28, "WorldUIInteractable::Unk0150View::m_pUnk0028");
-static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0030) == 0x30, "WorldUIInteractable::Unk0150View::m_pUnk0030");
-static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0038) == 0x38, "WorldUIInteractable::Unk0150View::m_pUnk0038");
-static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0040) == 0x40, "WorldUIInteractable::Unk0150View::m_pUnk0040");
-static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0050) == 0x50, "WorldUIInteractable::Unk0150View::m_pUnk0050");
+static_assert(offsetof(WorldUIInteractable::Unk0150View, m_refUnk0030) == 0x30, "WorldUIInteractable::Unk0150View::m_refUnk0030");
 static_assert(offsetof(WorldUIInteractable::Unk0150View, m_pUnk0068) == 0x68, "WorldUIInteractable::Unk0150View::m_pUnk0068");
 static_assert(offsetof(WorldUIInteractable::Unk0150View, m_Unk0088) == 0x88, "WorldUIInteractable::Unk0150View::m_Unk0088");
 static_assert(offsetof(WorldUIInteractable::Unk0150View, m_Unk0090) == 0x90, "WorldUIInteractable::Unk0150View::m_Unk0090");

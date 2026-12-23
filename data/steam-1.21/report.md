@@ -168,7 +168,7 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | --- | --- |
 | Pointers followed | 2396, to 1349 kinds of object |
 | ... to an object of a ClassDef class | 131 |
-| References to objects that may go (roadmap 3.18) | 302, of 80 types |
+| References to objects that may go (roadmap 3.18) | 593, of 111 types |
 | Lists that grow (roadmap 3.18) | 486, of 185 types |
 | Places used of what they lead to | 12649 |
 | ... whose width is proven | 10819 |
@@ -226,7 +226,7 @@ The game's database lies at `[0x2a68368]` once loaded. 6 modules list the record
 
 ## The code that works on the saved objects (roadmap 3.16)
 
-5912 functions work on one, 107 of them return one. 1089 places touched, 998 with a proven width. 68 lists are walked that the save code does not name, 7 arrays in place indexed; 27 references to objects and 41 heads or nodes of linked lists.
+5912 functions work on one, 107 of them return one. 1106 places touched, 1008 with a proven width. 71 lists are walked that the save code does not name, 7 arrays in place indexed; 31 references to objects and 41 heads or nodes of linked lists.
 
 - a FactionMember is looked up by its key by 0x18d93c: a FactionMgr in, a record at +0x0 of the key and a number at +0x8
 - key: AISpawnerAmbientGangSimEvent+0x1c8

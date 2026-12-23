@@ -170,9 +170,7 @@ public:
         uint8 m_Unk0010;                         // +0x10  kind not proven: compared, Steam 0x36e297, GOG 0x12c867
         uint8 m_Unk0011;                         // +0x11  kind not proven: set to 1, Steam 0x2ceb2e, GOG 0x35983e
         uint8 _pad_0012[0x6];
-        void* m_pUnk0018;                        // +0x18  an address is stored in it, Steam 0x1a4b571, GOG 0x1a6cf55
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1a4b57c, GOG 0x1a6cf60
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1a4b587, GOG 0x1a6cf6b
+        Reference<void> m_refUnk0018;            // +0x18  a reference: the table of one lies in it, its type's function Steam 0x7f5400, GOG 0x7f1180
     };
     Unk03E0View* m_pUnk03E0;                     // +0x3E0  memory is reached through it, Steam 0x2ceaff, GOG 0x12c867
     Reference<CCharacterUnk22E0View> m_refUnk03E8; // +0x3E8  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at its +0x20: memory is reached through it, Steam 0x172c54, GOG 0x1314dc
@@ -264,8 +262,6 @@ static_assert(offsetof(FactionMemberProp::Unk03E0View, m_Unk0008) == 0x8, "Facti
 static_assert(offsetof(FactionMemberProp::Unk03E0View, m_nUnk000C) == 0xC, "FactionMemberProp::Unk03E0View::m_nUnk000C");
 static_assert(offsetof(FactionMemberProp::Unk03E0View, m_Unk0010) == 0x10, "FactionMemberProp::Unk03E0View::m_Unk0010");
 static_assert(offsetof(FactionMemberProp::Unk03E0View, m_Unk0011) == 0x11, "FactionMemberProp::Unk03E0View::m_Unk0011");
-static_assert(offsetof(FactionMemberProp::Unk03E0View, m_pUnk0018) == 0x18, "FactionMemberProp::Unk03E0View::m_pUnk0018");
-static_assert(offsetof(FactionMemberProp::Unk03E0View, m_pUnk0020) == 0x20, "FactionMemberProp::Unk03E0View::m_pUnk0020");
-static_assert(offsetof(FactionMemberProp::Unk03E0View, m_pUnk0028) == 0x28, "FactionMemberProp::Unk03E0View::m_pUnk0028");
+static_assert(offsetof(FactionMemberProp::Unk03E0View, m_refUnk0018) == 0x18, "FactionMemberProp::Unk03E0View::m_refUnk0018");
 
 }  // namespace sow

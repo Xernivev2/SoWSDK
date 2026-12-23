@@ -270,6 +270,11 @@ def test_what_the_pointers_lead_to_has_arrays_too():
     assert common["pointers"] == ["Prop::Unk0020Entry::m_pUnk0000", "Prop::m_pUnk0050"] and views["Prop"][0x20]["moved"] == {8: "said"}
     assert [x.partition(":")[0] for x in out] == ["PropUnk0020View.m_aUnk0008 +0x8", "Prop", "Prop", "Other.m_aUnk0000 +0x0", "Prop.m_aUnk0020 +0x20"] and refused == []
     assert out[1:3] == ["Prop::Unk0040View.m_aUnk0010 +0x10: float[2], 0x4 bytes each", "Prop::Unk0040View.m_aUnk0020 +0x20: uint64[2], 0x8 bytes each"]
+    here = {"name": "Unk0060View", "object": "Prop+0x60", "fields": [member(8, "m_refUnk0008", "ref:PropUnk0020View", 0x28, "Reference<PropUnk0020View>")], "touched": {}}
+    common["pointers"] = ["Prop::Unk0060View::m_refUnk0008", "PropUnk0020View::m_pUnk0010"]
+    common["fields"] = [member(0x10, "m_pUnk0010", "ptr", 8, "void*")]
+    arrays.declare_all({}, {"Prop": {0x60: here}}, [common], {}, {"Prop+0x60": {Row(8, 2, 0x30): AT}, "Prop+0x20": {Row(0x10, 2, 8): AT}}, {})
+    assert common["pointers"] == ["Prop::Unk0060View::Unk0008Entry::m_refUnk0000", "PropUnk0020View::m_aUnk0010"], "those of a view, too"
     assert "## Arrays in place (5)" in arrays.report(out) and arrays.report(out)[-1] == f"- {out[-1]}"
 
 
@@ -357,7 +362,7 @@ def test_the_headers_declare_them():
     assert "        Reference<LightBase> m_refUnk0000; " in light and "    Unk0120Entry m_aUnk0120[4]; " in light
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         text = f.read()
-    assert "## Arrays in place (66)" in text and "- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<void>>[22], 0x18 bytes each\n" in text and "elements of 0x" not in text
+    assert "## Arrays in place (66)" in text and "- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<AINodeSmartObjectUnk0278View>>[22], 0x18 bytes each\n" in text and "elements of 0x" not in text
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")

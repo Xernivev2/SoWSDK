@@ -7,7 +7,8 @@ What T is, is said of a type, by all that is known of any list of it:
   (references.py), and the lists;
 - one field as wide as the element is that field's type: a pointer (to an object of a class where functions of that class are handed it), a
   number, a `Reference<T>`, a list;
-- several are a struct as long as the element: nested where one list holds such, else shared, in sow/views/, named after the first;
+- several are a struct as long as the element: nested where one list holds such, else shared, in sow/views/, named after the first, a class's
+  before one's behind a pointer (`CPlayerObjUnk2FC0Unk0498Entry`);
 - a pointer to a record is a `db::Record*`: the engine has one type for all of them, so what is said of a type says no more. Of which type
   a list's records are its own elements say, handed to getters of that type's settings on every build (recordtypes.py);
 - an element of 1, 2, 4 or 8 bytes nothing is known of is a number of its size, any other `Bytes<N>`; one whose size is not known, `void`.
@@ -16,6 +17,7 @@ What T is, is said of a type, by all that is known of any list of it:
 from __future__ import annotations
 
 import re
+from types import MappingProxyType
 from typing import Dict, List, NamedTuple, Optional, Set, Tuple
 
 from . import pointed, recordtypes, references
@@ -57,7 +59,8 @@ def elements(lists: Dict[Place, Grown], objects: Dict[str, Dict]) -> Dict[Place,
         (cls, off), found = ats[0], lists[ats[0]]
         name, obj = f"Unk{off:04X}Entry", next((of[a] for a in ats if a in of), None)
         nested = len(ats) == 1
-        scope = f"{cls}::{name}" if nested else f"{cls}{name}"
+        first = re.sub(r"\+0x(\w+)", lambda x: f"Unk{int(x[1], 16):04X}", cls)            # a class, or what a pointer of one leads to
+        scope = f"{first}::{name}" if nested else f"{first}{name}"
         o = objects[obj] if obj is not None else {"fields": {}, "moved": {}}
         members = pointed._view_fields(scope, (), {x: r for x, r in o["fields"].items() if 0 <= x and x + r["width"] <= found.size})
         for m in members:
@@ -68,15 +71,27 @@ def elements(lists: Dict[Place, Grown], objects: Dict[str, Dict]) -> Dict[Place,
     return out
 
 
+def beside(views: Dict[str, Dict[int, Dict]], shared: List[Dict]) -> List[Tuple[str, Dict]]:
+    """[(what a view is called, the view)] of what the pointers lead to, each once."""
+    return [(v["name"], v) for v in shared] + [(f"{cls}::{v['name']}", v) for cls, mine in sorted(views.items()) for _off, v in sorted(mine.items())
+                                               if not v.get("shared")]
+
+
 def with_references(members: Dict[str, List[Member]], views: Dict[str, Dict[int, Dict]], shared: List[Dict], refs: Dict[Place, Dict],
-                    lists: Dict[Place, Grown], made: Dict[Place, Element]) -> Tuple[List[str], List[str]]:
-    """references.declare's for the classes and the lists' elements at once: a reference in an element leads where those of its type in
-    the classes do, and they where it does. Its lines, those of the classes' own references alone."""
-    scopes = {_scope(t): (t, e) for t, e in made.items()}
-    more = {(s, x): by for s, (t, _e) in scopes.items() for x, by in lists[t].references.items()}
-    for s, (_t, e) in scopes.items():
-        members[s], views[s] = e.members, e.views
-    told, refused = references.declare(members, views, shared, {**refs, **more})
+                    lists: Dict[Place, Grown], made: Dict[Place, Element], leads: Dict[Tuple, str] = MappingProxyType({})) -> Tuple[List[str], List[str]]:
+    """references.declare's for the classes, the views of what their pointers lead to and the lists' elements at once: a reference in one leads where
+    those of its type in the others do. `refs`: by class, or by object behind pointers, and offset. Its lines, but for the elements' references."""
+    scopes = {_scope(t): (e.members, e.views) for t, e in made.items()}
+    here = {at: by for at, by in refs.items() if "+" not in at[0]}
+    here.update({(_scope(t), x): by for t in made for x, by in lists[t].references.items()})
+    for name, v in beside(views, shared):
+        mine = {(name, off): by for (of, off), by in refs.items() if of == v.get("object") and off >= (v.get("from") or 0)}
+        if mine:
+            scopes[name] = v["fields"], v.setdefault("views", {})
+            here.update(mine)
+    for s, (have, theirs) in scopes.items():
+        members[s], views[s] = have, theirs
+    told, refused = references.declare(members, views, shared, here, leads)
     for s in scopes:
         del members[s], views[s]
     return [x for x in told if x[0] != "["], refused
@@ -156,9 +171,8 @@ def declare(members: Dict[str, List[Member]], views: Dict[str, Dict[int, Dict]],
             made: Dict[Place, Element], types: Optional[recordtypes.Types] = None) -> Tuple[List[str], List[str]]:
     """Declare every list, in the classes and in the views of what their pointers lead to. ([a line of each], [those refused])."""
     all_ = Lists(shared, lists, made, types)
-    beside = [("", v) for v in shared] + [(f"{cls}::", v) for cls, mine in sorted(views.items()) for _off, v in sorted(mine.items()) if not v.get("shared")]
-    for scope, v in beside:
-        all_.put(scope + v["name"], v["fields"], v.setdefault("views", {}), v.get("object"), v.get("from") or 0)
+    for scope, v in beside(views, shared):
+        all_.put(scope, v["fields"], v.setdefault("views", {}), v.get("object"), v.get("from") or 0)
     for cls in sorted(n for n in all_.by if n in members):
         all_.put(cls, members[cls], views.setdefault(cls, {}), cls)
     for v in shared:

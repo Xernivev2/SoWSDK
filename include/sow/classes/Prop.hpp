@@ -153,9 +153,7 @@ public:
         uint8 m_Unk0010;                         // +0x10  kind not proven: compared, Steam 0x36e297, GOG 0x12c867
         uint8 m_Unk0011;                         // +0x11  kind not proven: set to 1, Steam 0x2ceb2e, GOG 0x35983e
         uint8 _pad_0012[0x6];
-        void* m_pUnk0018;                        // +0x18  an address is stored in it, Steam 0x1a561f5, GOG 0x1a77bd9
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1a56200, GOG 0x1a77be4
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1a5620b, GOG 0x1a77bef
+        Reference<Prop> m_refUnk0018;            // +0x18  a reference: the table of one lies in it, its type's function Steam 0x7f5b90, GOG 0x7f1910
     };
     Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x2ceaff, GOG 0x12c867
     Reference<CCharacterUnk22E0View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at its +0x20: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
@@ -297,9 +295,7 @@ static_assert(offsetof(Prop::Unk0140View, m_Unk0008) == 0x8, "Prop::Unk0140View:
 static_assert(offsetof(Prop::Unk0140View, m_nUnk000C) == 0xC, "Prop::Unk0140View::m_nUnk000C");
 static_assert(offsetof(Prop::Unk0140View, m_Unk0010) == 0x10, "Prop::Unk0140View::m_Unk0010");
 static_assert(offsetof(Prop::Unk0140View, m_Unk0011) == 0x11, "Prop::Unk0140View::m_Unk0011");
-static_assert(offsetof(Prop::Unk0140View, m_pUnk0018) == 0x18, "Prop::Unk0140View::m_pUnk0018");
-static_assert(offsetof(Prop::Unk0140View, m_pUnk0020) == 0x20, "Prop::Unk0140View::m_pUnk0020");
-static_assert(offsetof(Prop::Unk0140View, m_pUnk0028) == 0x28, "Prop::Unk0140View::m_pUnk0028");
+static_assert(offsetof(Prop::Unk0140View, m_refUnk0018) == 0x18, "Prop::Unk0140View::m_refUnk0018");
 static_assert(offsetof(Prop::Unk03C8View, m_Unk0000) == 0x0, "Prop::Unk03C8View::m_Unk0000");
 static_assert(offsetof(Prop::Unk03C8View, m_Unk0001) == 0x1, "Prop::Unk03C8View::m_Unk0001");
 

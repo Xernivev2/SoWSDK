@@ -129,6 +129,16 @@ def test_an_element_of_many_lists():
     assert views["Prop"][0x20]["shared"] and views["Npc"][0x240]["name"] == "NpcUnk0240Entry" and behind["views"][0x20]["shared"] and "Zoo" not in views
 
 
+def test_an_element_of_many_lists_behind_pointers():
+    """Its struct's name has the place of the pointer that leads to the first of them."""
+    t = ("Npc+0x10", 0x20)
+    behind = {"name": "Unk0010View", "object": "Npc+0x10", "from": 0, "fields": [*four(0x20), *four(0x40)], "touched": {}}
+    out, refused, _views, shared = all_of({"Npc": [ptr(0x10, cls="Npc")]}, {("Npc+0x10", x): grown(t, 8) for x in (0x20, 0x40)},
+                                          {"Npc+0x10+0x20": obj(("Npc+0x10", 0x20), ("Npc+0x10", 0x40), x0=field(), x4=field())}, views={"Npc": {0x10: behind}})
+    assert out == [f"Npc::Unk0010View.m_aUnk{x:04X} +{x:#x}: DynArray<NpcUnk0010Unk0020Entry>" for x in (0x20, 0x40)] and refused == []
+    assert [(v["name"], v["pointers"]) for v in shared] == [("NpcUnk0010Unk0020Entry", ["Npc::Unk0010View::m_aUnk0020", "Npc::Unk0010View::m_aUnk0040"])]
+
+
 def test_a_view_that_derives_from_a_class():
     """It declares its own lists, those of its base the class does."""
     behind = {"name": "Unk0010View", "object": "Npc+0x10", "from": 0x100, "fields": four(0x120), "touched": {}}
@@ -163,6 +173,32 @@ def test_references_in_elements():
     members, views = {"Prop": [ptr(0x80 + d) for d in (0, 8, 0x10, 0x18, 0x20)]}, {}
     told, refused = lists.with_references(members, views, [], {("Prop", 0x80): refs["Prop", 0x80]}, found, lists.elements(found, objects))
     assert told == ["Prop.m_refUnk0080 +0x80: Reference<void>"] and refused == [] and set(members) == {"Prop"} and set(views) <= {"Prop"}, "the classes' own alone"
+
+
+def test_references_in_views():
+    """One in what a pointer leads to is a member of the view of it, at the object's own offset, past what a class it is of has, and leads where those
+    of its type do; the views and the classes get back what is theirs, and a view that holds none is left as it was."""
+    s, g = {"steam-1.21": "0x5", "gog-1.21": "0x6"}, {"steam-1.21": "0x7", "gog-1.21": "0x8"}
+
+    def five(off, cpp="void*", **more):
+        return [*(ptr(off + d) for d in (0, 8, 0x10, 0x18)), ptr(off + 0x20, cpp, **more)]
+    nested = {"name": "Unk0010View", "object": "Prop+0x10", "from": 0, "fields": [member(0, "m_fUnk0000", "float"), *five(8)]}
+    below = {"name": "PropUnk0018View", "object": "Prop+0x18", "from": 0x40, "fields": [*five(0x40, "Npc*", points_to="Npc"), *five(0x80)],
+             "views": {0xA0: {"name": "Unk00A0View"}}, "pointers": []}
+    alone = {"name": "Unk0020View", "object": "Prop+0x20", "fields": [ptr(0)]}
+    views = {"Prop": {0x10: nested, 0x18: {"name": "PropUnk0018View", "shared": True}, 0x20: alone}}
+    members = {"Prop": [ptr(0x10), ptr(0x18), ptr(0x20), *five(0x80)]}
+    refs = {("Prop", 0x80): s, ("Prop+0x10", 8): s, ("Prop+0x18", 0x40): s, ("Prop+0x18", 0x80): g, ("Prop+0x18", 8): s, ("Prop+0x30", 8): s}
+    assert [name for name, _v in lists.beside(views, [below])] == ["PropUnk0018View", "Prop::Unk0010View", "Prop::Unk0020View"]
+    told, refused = lists.with_references(members, views, [below], refs, {}, {})
+    assert told == ["Prop.m_refUnk0080 +0x80: Reference<Npc>", "Prop::Unk0010View.m_refUnk0008 +0x8: Reference<Npc>",
+                    "PropUnk0018View.m_refUnk0040 +0x40: Reference<Npc>", "PropUnk0018View.m_refUnk0080 +0x80: Reference<Unk00A0View>"] and refused == []
+    assert says(nested["fields"]) == [(0, "float", "m_fUnk0000", 4), (8, "Reference<Npc>", "m_refUnk0008", 0x28)] and nested["fields"][1].cls == "Prop::Unk0010View"
+    assert [m.offset for m in below["fields"]] == [0x40, 0x80] and below["views"] == {0x80: {"name": "Unk00A0View"}} and nested["views"] == {}
+    assert set(members) == {"Prop"} == set(views) and says(members["Prop"])[3:] == [(0x80, "Reference<Npc>", "m_refUnk0080", 0x28)] and "views" not in alone
+    nested["fields"] = five(8)
+    told, _refused = lists.with_references({}, {"Prop": {0x10: nested}}, [], {("Prop+0x10", 8): g}, {}, {}, {tuple(sorted(g.items())): "Quest"})
+    assert told == ["Prop::Unk0010View.m_refUnk0008 +0x8: Reference<Quest>"], "shown to be so on every build"
 
 
 def test_a_shared_view_names_an_element():

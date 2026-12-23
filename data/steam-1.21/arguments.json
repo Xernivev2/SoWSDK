@@ -236479,7 +236479,6 @@
     "0x109a96a",
     "0x178e50b",
     "0x1823b6d",
-    "0x1834551",
     "0x19c1dc4",
     "0x1a16f77",
     "0x1c81202"
@@ -238123,6 +238122,7 @@
    ],
    "WorldUIInteractable": [
     "0x628887",
+    "0x1834551",
     "0x1a2126d"
    ],
    "WorldUIInteractionPoint": [

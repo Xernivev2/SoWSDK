@@ -88,11 +88,7 @@ public:
     // +0x120 r:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
     // +0x128 ptr/r:i64/w:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
     struct Unk0138View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x180b5ee, GOG 0x1833d16
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x180b5f8, GOG 0x1833d20
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x180b603, GOG 0x1833d2b
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x3ae158, GOG 0x3dd108
+        Reference<void> m_refUnk0000;            // +0x0  a reference: the table of one lies in it, its type's function Steam 0x7f35f0, GOG 0x7ef3b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x3ae158, GOG 0x3dd108
         float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x3ae15c, GOG 0x3dd10c
         float m_fUnk002C;                        // +0x2C  a float instruction uses it, Steam 0x3ae168, GOG 0x3dd118
         float m_fUnk0030;                        // +0x30  a float instruction uses it, Steam 0x3ae175, GOG 0x3dd125
@@ -125,10 +121,7 @@ static_assert(offsetof(MobController, m_pUnk0138) == 0x138, "MobController::m_pU
 static_assert(offsetof(MobController, m_nUnk0140) == 0x140, "MobController::m_nUnk0140");
 static_assert(offsetof(MobController, m_nLocator) == 0x148, "MobController::m_nLocator");
 static_assert(offsetof(MobController, m_bUnk0150) == 0x150, "MobController::m_bUnk0150");
-static_assert(offsetof(MobController::Unk0138View, m_pUnk0000) == 0x0, "MobController::Unk0138View::m_pUnk0000");
-static_assert(offsetof(MobController::Unk0138View, m_pUnk0008) == 0x8, "MobController::Unk0138View::m_pUnk0008");
-static_assert(offsetof(MobController::Unk0138View, m_pUnk0010) == 0x10, "MobController::Unk0138View::m_pUnk0010");
-static_assert(offsetof(MobController::Unk0138View, m_pUnk0020) == 0x20, "MobController::Unk0138View::m_pUnk0020");
+static_assert(offsetof(MobController::Unk0138View, m_refUnk0000) == 0x0, "MobController::Unk0138View::m_refUnk0000");
 static_assert(offsetof(MobController::Unk0138View, m_fUnk0028) == 0x28, "MobController::Unk0138View::m_fUnk0028");
 static_assert(offsetof(MobController::Unk0138View, m_fUnk002C) == 0x2C, "MobController::Unk0138View::m_fUnk002C");
 static_assert(offsetof(MobController::Unk0138View, m_fUnk0030) == 0x30, "MobController::Unk0138View::m_fUnk0030");

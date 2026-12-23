@@ -87,6 +87,27 @@ def test_a_function_that_frees_no_list():
     assert grows(*ENTER, "807B1400", "7408", "488BCB", ("E8", "free"), *LEAVE, **MORE) is None, "it hands the list on"
 
 
+def refers(at=0, wide=0x28, table=("4C8D0D", DATA + 0x10), links=(8, 8), itself=0, hidden=False):
+    """A function that adds an element of `wide` bytes with a reference at `at` of it: a table, two links, its own address. `hidden`: it asks
+    where in a way that a walk of its code does not follow (not rax, twice)."""
+    place = lambda off: f"{at + off:02X}"                                                       # noqa: E731
+    return [END, *["48F7D0"] * 2 * hidden, "4C8BC0", "4C2B01", f"446B4910{wide:02X}", "453BC1", "732F" if isinstance(table, tuple) else "732B",      # room for (bytes / wide) more?
+            table, f"4C8948{place(0)}", f"4C8D48{place(links[0])}", f"4C8948{place(8)}", f"4C8D48{place(links[1])}", f"4C8948{place(0x10)}",
+            f"4C8D48{place(itself)}", f"4C8948{place(0x18)}", "4C8B4A20", f"4C8948{place(0x20)}", f"48834108{wide:02X}", RET, *MOVE]
+
+
+def test_a_function_that_adds_a_reference():
+    """Its table, where the element has it, both links and its own address there; not one that lacks any, nor a function that adds something
+    shorter, frees, or is none."""
+    def makes(body, **more):
+        pe, sym = image({"f": list(body), **more}, data=bytes(0x40))
+        return Growers(pe).makes(sym["f"])
+    assert makes(refers()) == makes(refers(hidden=True)) == {0: DATA + 0x10} and makes(refers(at=8, wide=0x30)) == makes(refers(at=8, wide=0x38)) == {8: DATA + 0x10}
+    assert makes(refers(links=(0, 8))) == makes(refers(links=(8, 0))) == makes(refers(links=(0, 0))) == makes(refers(itself=8)) == {}
+    assert makes(refers(table="4C8B4A20")) == {}, "no table: what the other element has there"
+    assert makes([END, *COUNT, *FULL, *ADD, *MOVE]) == makes([*ENTER, *OWNS, *LEAVE], **MORE) == makes([RET]) == {}
+
+
 def test_no_function():
     """An address no code lies at, bytes that read as such a function among them."""
     pe, sym = image({"f": [RET]}, data=bytes.fromhex("".join([END, *COUNT, *FULL, *ADD, *MOVE])))
@@ -225,6 +246,16 @@ def test_a_build_s_lists():
     assert g["images"] == {("Npc", (0x20, 0)): {9}}
 
 
+def test_the_references_made_in_an_element():
+    """Those of every function that adds to a list of the type, handed it first, wherever such a list lies."""
+    g = got({("Prop", (0x20,)): {(ADDS32, 0), (ADDS, 1), (OTHER, 0)}, ("Prop", (0x40, 8)): {(FREES, 0), (ADDS32, 0)}, ("Npc", (0x240,)): {(ADDS4, 0)}, ("Prop", (0x60,)): {(OTHER, 0)}},
+            {"Prop": {}, "Npc": {}})
+    makes = {ADDS32: {0: REF}, FREES: {0: ELSE, 0x28: REF}, ADDS: {8: REF}, OTHER: {0x30: REF}}
+    growing.read(g, {ADDS32: 0x50, FREES: 0, ADDS4: 4}.get, Known.owner, lambda f: makes.get(f, {}))
+    assert g["makes"] == {FREES: {0: {REF, ELSE}, 0x28: {REF}, 0x30: {REF}}} and growing.tables_in(g) == {REF, ELSE}
+    assert growing.tables_in(got({})) == frozenset()
+
+
 def test_what_an_element_s_arrays_hold():
     """What the code does with any of their elements is done to the first's, in any element of the list."""
     g = got({("Prop", (0x20,)): {(ADDS32, 0)}}, {"Prop": {(0x20, 0x10): {("array 2", 8): (5, 5)}, (0x28, -4): {("float", 4): (6, 6)}}})
@@ -277,6 +308,14 @@ def test_what_a_list_s_elements_hold():
     of = rows(g, lists, shown=lambda at: shown.get(at, {}))
     one = {"type": "0x1", "size": 0x30, "leads": {"0x28": "Quest"}, "references": {"0x0": "0x77"}, "read": {}}
     assert of == {"Prop+0x20": one, "Npc+0x240": one, "Prop+0x40": {"type": "0x2", "size": 0, "leads": {"0x0": "Prop"}, "references": {}, "read": {}}}
+
+
+def test_the_references_that_adding_makes():
+    """They lie in the elements of every list of the type, be it behind pointers, and say their type with the tables stored there."""
+    lists = {("Prop", (0x20,)): Found(1, 0x50, 1), ("Prop", (0x60, 8)): Found(1, 0x50, 1), ("Prop", (0x40,)): Found(2, 0x28, 2)}
+    g = got({}, makes={1: {0: {REF}, 0x28: {REF + 2}}}, images={("Prop", (0x20, 0x28)): {REF}, ("Prop", (0x40, 0)): {ELSE}})
+    of = rows(g, lists, where=lambda c, p: (c, p[0]) if len(p) == 1 else ("Prop+0x60", p[1]))
+    assert [of[at]["references"] for at in ("Prop+0x20", "Prop+0x60+0x8", "Prop+0x40")] == [{"0x0": "0x77", "0x28": "0x77"}] * 2 + [{}]
 
 
 def test_a_list_found_through_a_pointer():
@@ -350,7 +389,7 @@ def test_the_lists_of_the_committed_builds(data, lists):
     types, mine = {f.type: f for f in lists.values()}, [cls for cls, _off in lists if "+" not in cls]
     assert (len(lists), len(mine), len(set(mine)), len(types)) == (486, 224, 76, 185)
     assert [at for at, f in lists.items() if not f.size] == [("WorldFocusPuzzle", 0x1D0)]
-    assert (sum(bool(f.references) for f in types.values()), sum(bool(f.leads) for f in types.values())) == (60, 11)
+    assert (sum(bool(f.references) for f in types.values()), sum(bool(f.leads) for f in types.values())) == (71, 11)
 
 
 def test_control_the_other_two_parts_of_a_list(data, lists):
@@ -378,10 +417,10 @@ def test_control_the_lists_of_the_saved_objects(data, lists):
     with open(os.path.join(ROOT, "include", "sow", "saved.hpp"), encoding="utf-8") as f:
         text = f.read()
     theirs = {(s, int(off, 16)): t for s, body in re.findall(r"^struct (\w+)[^\n]*\{\n(.*?)^\};", text, re.S | re.M)
-              for t, off in re.findall(r"^    (Range<.+>|EquipmentEntry) m_\w+(?:\[\d+\])?; +// \+0x(\w+)", body, re.M)}
+              for t, off in re.findall(r"^    (DynArray<.+>|EquipmentEntry) m_\w+(?:\[\d+\])?; +// \+0x(\w+)", body, re.M)}
     assert len(found) == 11 and set(found) <= set(theirs)
     for at, sizes in found.items():
-        size = re.search(rf"sizeof\({at[0]}::{theirs[at][6:-1]}\) == 0x(\w+)", text)          # no pointer, number or list of pointers
+        size = re.search(rf"sizeof\({at[0]}::{theirs[at][9:-1]}\) == 0x(\w+)", text)          # no pointer, number or list of pointers
         assert sizes == {int(size[1], 16) if size else 8}, (at, theirs[at])
 
 
@@ -397,7 +436,7 @@ def test_the_lists_in_the_headers():
     assert "    DynArray<void> m_aUnk01D0; " in header("WorldFocusPuzzle") and "nothing shows how long an element is" in header("WorldFocusPuzzle")
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         text = f.read()
-    assert "## Lists that grow (448)" in text and "Of 158 what they hold is known." in text and "\n- Quest.m_aUnk0190 +0x190: DynArray<Unk0190Entry>\n" in text
+    assert "## Lists that grow (448)" in text and "Of 181 what they hold is known." in text and "\n- Quest.m_aUnk0190 +0x190: DynArray<Unk0190Entry>\n" in text
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")
@@ -418,7 +457,8 @@ int main() {{ return 0; }}
 @pytest.mark.parametrize("build", BUILDS)
 def test_the_functions_of_an_exe(build):
     """The function each type's lists share does to a made-up list what the engine's do, 160 of the 185 saying how long an element is; of
-    every 101st function of the exe, whose lists are not the classes' alone, one in 40 or fewer."""
+    every 101st function of the exe, whose lists are not the classes' alone, one in 40 or fewer. What one makes in the element it adds, of 55
+    types (53 on GOG), is a reference of the type the data has there."""
     exe, _why = find_exe(build)
     if exe is None:
         pytest.skip(f"no {build} exe")
@@ -427,5 +467,11 @@ def test_the_functions_of_an_exe(build):
     said = {fn: grown(fn) for fn in shared}
     assert None not in said.values() and all(size in (0, shared[fn]) for fn, size in said.items())
     assert (len(said), sum(map(bool, said.values()))) == (185, 160)
+    types, held = {int(r["type"], 16): r["references"] for r in committed(build, "pointers")["lists"]}, 0
+    for fn, theirs in types.items():
+        made = {f"{x:#x}": f"{pe.va_to_rva(pe.u64(t + 8)):#x}" for x, t in grown.makes(fn).items()}
+        assert made.items() <= theirs.items(), f"{fn:#x}"
+        held += bool(made)
+    assert held == {"steam-1.21": 55, "gog-1.21": 53}[build]
     other = [grown(fn) for fn in pe.function_entries()[::101]]
     assert (sum(size is not None for size in other), len(other) // 100) == ({"steam-1.21": 26, "gog-1.21": 41}[build], 16)

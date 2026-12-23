@@ -4,6 +4,8 @@
 #pragma once
 
 #include "sow/classes/AINodeAbstract.hpp"
+#include "sow/views/AINodeSmartObjectUnk0278View.hpp"
+#include "sow/views/AINodeUsableAbstractUnk0228View.hpp"
 
 namespace sow {
 
@@ -30,9 +32,9 @@ public:
     };
     Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0xf40da8, GOG 0xf5cb08
     void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x1ac9383, GOG 0x1ae90af
-    DynArray<Reference<void>> m_aUnk0188;        // +0x188  a list that grows: what adds to one or frees it is handed this, Steam 0x498fec, GOG 0x2d68d8
-    DynArray<Reference<void>> m_aUnk01A0;        // +0x1A0  a list that grows: what adds to one or frees it is handed this, Steam 0x1ac9088, GOG 0x1ae8db4
-    DynArray<Reference<void>> m_aUnk01B8;        // +0x1B8  a list that grows: what adds to one or frees it is handed this, Steam 0x1ac9088, GOG 0x1ae8db4
+    DynArray<Reference<AINodeSmartObjectUnk0278View>> m_aUnk0188; // +0x188  a list that grows: what adds to one or frees it is handed this, Steam 0x498fec, GOG 0x2d68d8
+    DynArray<Reference<AINodeUsableAbstractUnk0228View>> m_aUnk01A0; // +0x1A0  a list that grows: what adds to one or frees it is handed this, Steam 0x1ac9088, GOG 0x1ae8db4
+    DynArray<Reference<AINodeUsableAbstractUnk0228View>> m_aUnk01B8; // +0x1B8  a list that grows: what adds to one or frees it is handed this, Steam 0x1ac9088, GOG 0x1ae8db4
     uint8 m_Unk01D0;                             // +0x1D0  only moved: set to 0, Steam 0x1ac92f2, GOG 0x1ae901e
     uint8 _pad_01D1[0x3];
     float m_fReachRadius;                        // +0x1D4  derived

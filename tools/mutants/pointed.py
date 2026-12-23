@@ -75,7 +75,15 @@ m("a member past the class's end is one", "for c, o in places if 0 <= o + d < si
 m("a member is the holder's, not its base's", "{(owner(c, o + d), o + d) for c, o in places", "{(c, o + d) for c, o in places", _O)
 m("a member is one with none", "            same[y] = x\n", "            pass\n", _O)
 m("another rule's members are apart", "    for those in more:\n        join(sorted(those))\n", "", _O)
-m("references of one type lead to objects of their own", "references.one_type(refs) + growing.one_type(got[\"lists\"]))", "growing.one_type(got[\"lists\"]))", "references_of_one_type")
+m("references of one type lead to objects of their own", "list(references.by_type(refs).values()) + growing.one_type(got[\"lists\"]))", "growing.one_type(got[\"lists\"]))", "references_of_one_type")
+_R = "references_in_what_the_pointers"
+m("what one behind a pointer leads to is not looked at", " + [behind[fn] for fn in sorted({of_type[at] for at in those if at in of_type})]:", ":", _R)
+m("one behind a pointer of no known type proves a class", ".items() if fn is not None else ():\n            behind", ".items():\n            behind", _R)
+m("one behind a pointer leads where its own address does", "shown((cls, at, off + references.TARGET), got, functions)", "shown((cls, at, off + references.ITSELF), got, functions)", _R)
+m("what the classes' own lead to is not said of the others", "    leads.update({fn: objects", "    dict().update({fn: objects", _R)
+m("one behind a pointer that shows nothing leads to nothing", "{fn: cls for fn, cls in leads.items() if cls is not None}", "leads", _R)
+m("one that a class's own functions show is told twice", ' if r["at"] not in have]\n', "]\n", _R)
+m("those behind pointers are not told", "    refs += [r for r in references.behind(", "    _none = [r for r in references.behind(", _R)
 m("the references are not told", 'return {"references": refs, "lists"', 'return {"references": [], "lists"', "references_of_one_type")
 
 # the class of an object
@@ -101,7 +109,7 @@ m("a flag used as a number is another field", '{r["kind"], o["kind"]} - {None, "
 m("a kind one alone shows is another", '{r["kind"], o["kind"]} - {None, "flag"}', '{r["kind"], o["kind"]} - {"flag"}', _G)
 _W = "test_what_the_pointers_point_to or uses_speak_against"
 m("each pointer has a type of its own", "        groups[first.get(at, at)].add(at)\n", "        groups[at].add(at)\n", _W)
-m("only the first pointer proves the class", "            for cls, how in shown(at, got, functions).items():\n", "            for cls, how in shown(min(those), got, functions).items():\n", _W)
+m("only the first pointer proves the class", "[shown(at, got, functions) for at in sorted(those)] +", "[shown(min(those), got, functions)] +", _W)
 m("a class its fields speak against stands", "            if bad:\n", "            if False:\n", _W)
 m("why the proofs show no class is not told", '**({"refused": refused} if refused else {})}', "}", _W)
 m("what is done through a pointer is not done to the class", "                        have = also[known.owner(cls, off)].setdefault(off, {})\n", "                        have = {}\n", _W)
@@ -151,7 +159,8 @@ m("a view has the known class's fields too", 'return {off: r for off, r in o["fi
 m("a view of the table alone is declared", "if not ats or not have and not any(off > 0 for off in rows):", "if not ats or not have and not rows:", _V)
 m("a shared view is not named after the pointer its fields are named through", 'key=lambda x: (all(x[0] != h[0] for h in have), "Unk"', 'key=lambda x: ("Unk"', "which_pointer_names")
 m("a shared view is not named after a pointer with a name", '"Unk" in x[1].name,', "", "which_pointer_names")
-m("a shared view is declared in each class", '        once = len(o["pointers"]) == 1\n', "        once = True\n", _V)
+m("a shared view is declared in each class", '        once = len(o["pointers"]) == 1 and obj not in elsewhere\n', "        once = True\n", _V)
+m("what something else leads to as well is one member's", ' and obj not in elsewhere\n', "\n", "something_else_leads_to")
 m("a view's accessors' names are lost", 'fs += [f for f in v["fields"] if f.offset >= end', 'fs += [f for f in [] if f.offset >= end', _V)
 m("what Lua reaches in a shared view is not told", "                touched[k] |= set(users) if k >= end else set()\n", "                pass\n", _V)
 m("a field an accessor names is declared twice", 'if any(x.offset < off + r["width"] and off < x.end for x in out):', "if False:", _V)

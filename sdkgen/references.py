@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
-"""The references the engine's classes hold (roadmap 3.18, step 1): `CombatProp`'s to a quest trigger is a `Reference<QuestTrigger>`.
+"""The references the engine's classes hold, and what their pointers lead to (roadmap 3.18, steps 1 and 4): `CombatProp`'s to a quest trigger is a
+`Reference<QuestTrigger>`.
 
 A reference is how the game refers to an object that may go: 0x28 bytes, a table, a place in the list the object keeps of the references to
 it, its own address, and the object's (+0x20), which the game clears when the object goes. savedwork.py proves the layout in the objects the
@@ -14,23 +15,29 @@ game saves, by the code that stores a reference's own address in it, and which t
 - WHAT IT LEADS TO is what any reference of its type is shown to lead to: a class (pointed.py, over all their pointers together), an object
   the game saves (savedptrs.py), or a view of what is done with it.
 
+- BEHIND A POINTER of a class one is found the same way (`deeper`): by the tables stored at a place of the object, whatever class's code stores them. It is
+  told in the object, or in the class's part where the object is of a class (`behind`); one in an element of a list is the list's (growing.py). What code
+  does with the object of one is said of its type, so a reference in a class is shown what it leads to by those of its type anywhere, and they by it.
+
 In the headers a reference is one member in place of the five that were read there: a table, two links, two pointers. Where its pointer has a
 name (`m_pCombat`) that stays a pointer, and what is before it is one member, a `ReferenceLink`.
 CONTROLS: no reference lies across two classes' parts, and nothing else that is read of its place contradicts it; the 96 whose own pointers show a
 class (22 types, to 12 classes, before those of one type are put together) show one a type, where each of 1,000 other deals of the types has 5 to 17
 that show two (measured 2026-12-22); those of a type the saved objects' own references have lead where those do; the builds agree on every place and
-which are of one type."""
+which are of one type. Of the 288 behind pointers (2026-12-23) no two lie over each other and none is contradicted; the 6 types that both the classes' own and
+these, or those in lists' elements, show a class of are shown one line of classes by both."""
 
 from __future__ import annotations
 
 import collections
 import re
+from types import MappingProxyType
 from typing import Callable, Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
 from .facts import Member
 
 At = Tuple[str, int]                            # (a class, an offset)
-ITSELF, TARGET, SIZE = 0x18, 0x20, 0x28         # where a reference has its own address and the object's, and its size
+LINK, ITSELF, TARGET, SIZE = 8, 0x18, 0x20, 0x28        # where a reference has its place in the object's list, its own address and the object's, and its size
 
 
 def _place(text: str) -> At:
@@ -62,14 +69,43 @@ def places(held: Dict[At, Set[int]], of_refs: FrozenSet[int], slots: Callable[[i
             for (c, off), ts in sorted(found.items())]
 
 
-def one_type(rows: Iterable[Dict]) -> List[Set[At]]:
-    """The places of the pointers to the object, those of one type together."""
-    out: Dict[str, Set[At]] = collections.defaultdict(set)
+def deeper(got: Dict, of_refs: FrozenSet[int], slots: Callable[[int], List[int]]) -> Dict[Tuple[str, Tuple[int, int]], Tuple[Optional[int], Set[int]]]:
+    """{(class, (the offset of its pointer, or of its list; the place there)): (its type's function or None, the tables)} of the references in what
+    the classes' pointers lead to, of fields.places_of's result: by the class whose own part has the pointer."""
+    owner, size = got["known"].owner, got["known"].size
+    out: Dict[Tuple[str, Tuple[int, int]], Set[int]] = collections.defaultdict(set)
+    for (cls, p), tables in got["images"].items():
+        if len(p) == 2 and p[1] >= 0 and of_refs & tables and cls in size and 0 <= p[0] < size[cls]:
+            out[owner(cls, p[0]), p] |= tables
+    return {k: (typed(ts, slots), ts) for k, ts in sorted(out.items())}
+
+
+def behind(deep: Dict, where: Callable[[str, Tuple[int, int]], Optional[At]], lists: Iterable[Dict], leads: Dict[int, str]) -> List[Dict]:
+    """places' rows of `deeper`'s that lie in an object behind pointers, each where `where` says (None: nothing is known of the object); those in
+    an element of one of `lists` are told there (growing.rows). "leads": the class a pointer of the type is shown to lead to (`leads`), where one is."""
+    found: Dict[At, Set[int]] = collections.defaultdict(set)
+    of: Dict[At, Set[Optional[int]]] = collections.defaultdict(set)
+    listed = {_place(r["at"]) for r in lists}
+    for (cls, p), (fn, tables) in deep.items():
+        if (cls, p[0]) not in listed and (at := where(cls, p)) is not None:
+            found[at] |= tables
+            of[at].add(fn)
+    out = []
+    for (name, off), tables in sorted(found.items()):
+        fn = next(iter(of[name, off])) if len(of[name, off]) == 1 else None
+        out.append({"at": f"{name}+{off:#x}", "type": f"{fn:#x}" if fn is not None else None, "tables": [f"{t:#x}" for t in sorted(tables)],
+                    **({"leads": leads[fn]} if fn in leads else {})})
+    return out
+
+
+def by_type(rows: Iterable[Dict]) -> Dict[int, Set[At]]:
+    """{a type's function: the places of the pointers to the object, of `places`' rows}."""
+    out: Dict[int, Set[At]] = collections.defaultdict(set)
     for r in rows:
         if r["type"] is not None:
             cls, off = _place(r["at"])
-            out[r["type"]].add((cls, off + TARGET))
-    return [out[k] for k in sorted(out)]
+            out[int(r["type"], 16)].add((cls, off + TARGET))
+    return dict(sorted(out.items()))
 
 
 # -- every build -------------------------------------------------------------------------------------------------------
@@ -118,6 +154,36 @@ def led_to(objects: Dict[str, Dict], refs: Dict[At, Dict[str, Optional[str]]]) -
     return out
 
 
+def led_elsewhere(objects: Dict[str, Dict], own: Dict[At, Dict], others: Iterable[Dict[str, Optional[str]]]) -> FrozenSet[str]:
+    """The `objects` that references of the types `others` lead to beside the classes' `own`."""
+    kinds = {_type(by) for by in others} - {None}
+    return frozenset(n for n, o in objects.items() if any((c, off - TARGET) in own and _type(own[c, off - TARGET]) in kinds for c, off in o["pointers"]))
+
+
+def shown_to(docs: Dict[str, List[Dict]]) -> Dict[Tuple, str]:
+    """{a type: the class every build's references of it that lie behind pointers are shown to lead to}."""
+    each = [{_place(r["at"]): r.get("leads") for r in rows} for rows in docs.values()]
+    out: Dict[Tuple, Set[Optional[str]]] = collections.defaultdict(set)
+    for at, by in agreed(docs).items():
+        if _type(by) is not None and (said := {e[at] for e in each}) != {None}:         # a class's own says nothing here: pointed.py does
+            out[_type(by)] |= said
+    return {t: next(iter(cs)) for t, cs in out.items() if len(cs) == 1 and None not in cs}
+
+
+def classes_of(objects: Dict[str, Dict], own: Dict[At, Dict[str, Optional[str]]], shown: Dict[Tuple, str]) -> Dict[Tuple[str, str], str]:
+    """{(a build, a type): the class its references lead to}: what the pointers of the classes' `own` show of one of `objects` (led_to's), and what
+    those that lie elsewhere do (shown_to's), where they say one."""
+    out: Dict[Tuple[str, str], Set[str]] = collections.defaultdict(set)
+    for o in objects.values():
+        for cls, off in o["pointers"] if o["is"] is not None else ():
+            for b, t in own.get((cls, off - TARGET), {}).items():
+                out[b, t].add(o["is"])
+    for types, cls in shown.items():
+        for by in types:
+            out[by].add(cls)
+    return {(b, t): next(iter(cs)) for (b, t), cs in sorted(out.items(), key=str) if t is not None and len(cs) == 1}
+
+
 # -- the headers -------------------------------------------------------------------------------------------------------
 def _said(by: Dict[str, Optional[str]]) -> str:
     """`Steam 0x12, GOG 0x34`."""
@@ -141,11 +207,12 @@ def _leads_to(members: List[Member], views: Dict[int, Dict], off: int) -> Tuple[
 
 
 def declare(members: Dict[str, List[Member]], views: Dict[str, Dict[int, Dict]], shared: List[Dict],
-            refs: Dict[At, Dict[str, Optional[str]]]) -> Tuple[List[str], List[str]]:
+            refs: Dict[At, Dict[str, Optional[str]]], leads: Dict[Tuple, str] = MappingProxyType({})) -> Tuple[List[str], List[str]]:
     """Put one member, a `Reference<T>`, in place of those a reference was read as. T is what its pointer was declared to lead to: a class, an
     object of the saves, a view (moved to the reference's own offset in `views`), or void; one whose pointer shows nothing, or is not
     declared, leads where the others of its type do, and so does one shown to lead to an object of a class where another's is of a class below
-    it. A pointer with a name stays one, behind a `ReferenceLink`. `shared`: the views several members share (pointed.views), which name them.
+    it. A pointer with a name stays one, behind a `ReferenceLink`. `shared`: the views several members share (pointed.views), which name them;
+    `leads`: shown_to's.
     ([a line of each], [those refused]): one whose place another member lies across, or that holds another one with a name, is left as it was."""
     found = {(cls, off): _leads_to(members.get(cls, []), views.get(cls, {}), off) for cls, off in refs}
     of_type: Dict[Optional[Tuple], Set[str]] = collections.defaultdict(set)
@@ -154,6 +221,8 @@ def declare(members: Dict[str, List[Member]], views: Dict[str, Dict[int, Dict]],
         v = views.get(cls, {}).get(off + TARGET)
         if v is None or v.get("shared"):                    # a view of one member's is declared in its class
             of_type[_type(refs[cls, off])].add(to)
+    for t in set(leads) & set(of_type):
+        of_type[t].add(leads[t])
     for those in of_type.values():                          # an object of a class, and one of a class below it (a view of such): that one
         those -= {common[to].get("base") for to in those if to in common}
     out, refused = [], []

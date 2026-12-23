@@ -7,7 +7,7 @@
 #include "sow/views/CCharacterUnk19D0Entry.hpp"
 #include "sow/views/CCharacterUnk1EA0View.hpp"
 #include "sow/views/QuestUnk01D8Entry.hpp"
-#include "sow/views/WorldMapUnk04F0View.hpp"
+#include "sow/views/WorldUIMenuManagerUnk0338View.hpp"
 
 namespace sow {
 
@@ -28,6 +28,8 @@ struct SimEvent;
 class BaseClass;
 class CWorldUICharacter;
 class CWorldUICollectible;
+class Quest;
+class WorldUIInteractable;
 
 // WorldUIMenuManager
 //   size 0x430 (1072 bytes), concrete, ClassDef flags 0x0
@@ -135,11 +137,7 @@ public:
         uint8 m_Unk001C;                         // +0x1C  kind not proven: compared, Steam 0xe81b5f, GOG 0xe7126f
         uint8 _pad_001D[0x3];
         void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x19c1d48, GOG 0x19e5508
-        void* m_pUnk0028;                        // +0x28  an address is stored in it, Steam 0x19c125b, GOG 0x19e4feb
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x19c1266, GOG 0x19e4ff6
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x19c1271, GOG 0x19e5001
-        uint8 _pad_0040[0x8];
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x16ecc2, GOG 0x10af92
+        Reference<void> m_refUnk0028;            // +0x28  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at its +0x20: memory is reached through it, Steam 0x16ecc2, GOG 0x10af92
     };
     Unk02B8View* m_pUnk02B8;                     // +0x2B8  memory is reached through it, Steam 0x16f80c, GOG 0x4992d8
     uint32 m_nUnk02C0;                           // +0x2C0  used as an unsigned number, Steam 0x455f26, GOG 0x2dec1a
@@ -154,12 +152,7 @@ public:
     uint8 _pad_02DC[0xC];
     void* m_pUnk02E8;                            // +0x2E8  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a
     Reference<void> m_refUnk02F0;                // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x7f5360, GOG 0x7f10e0; what it leads to, at its +0x20: kind not proven: compared, Steam 0x19c3819, GOG 0x19e6fd9
-    struct Unk0338View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x19c1d92, GOG 0x19e5552
-        uint8 _pad_0008[0x220];
-        void* m_pUnk0228;                        // +0x228  memory is reached through it, Steam 0x6bf925, GOG 0x5e0ead
-    };
-    Reference<Unk0338View> m_refUnk0318;         // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7f3d40, GOG 0x7efb00; what it leads to, at its +0x20: memory is reached through it, Steam 0x6bf9e8, GOG 0x5e0f70
+    Reference<WorldUIMenuManagerUnk0338View> m_refUnk0318; // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7f3d40, GOG 0x7efb00; what it leads to, at its +0x20: memory is reached through it, Steam 0x6bf9e8, GOG 0x5e0f70
     struct Unk0340View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x2fa3a6, GOG 0x13bdf2
         uint32 m_Unk0008;                        // +0x8  kind not proven: compared, Steam 0x60f39b, GOG 0x497fd7
@@ -359,18 +352,10 @@ public:
     Reference<CWorldUICollectible> m_refUnk0348; // +0x348  a reference: the table of one lies in it, its type's function Steam 0x7f2ac0, GOG 0x7ee880; what it leads to, at its +0x20: memory is reached through it, Steam 0x145569, GOG 0x10cc1c; a CWorldUICollectible: a function it is handed to uses that class's own part, Steam 0x1850fd0, GOG 0x1879164
     Reference<CWorldUICharacter> m_refUnk0370;   // +0x370  a reference: the table of one lies in it, its type's function Steam 0x7f2660, GOG 0x7ee420
     struct Unk0398View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x60e6df, GOG 0x28418b
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x60e6f4, GOG 0x2841a0
-        uint8 _pad_0018[0x8];
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared, Steam 0x675c8e, GOG 0x683b9e
+        Reference<BaseClass> m_refUnk0000;       // +0x0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared, Steam 0x675c8e, GOG 0x683b9e
         uint32 m_Unk0028;                        // +0x28  only moved: written, Steam 0x60e4c1, GOG 0x284019
         uint8 _pad_002C[0x4];
-        void* m_pUnk0030;                        // +0x30  an address is stored in it, Steam 0x60e696, GOG 0x284142
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
-        void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x60e6b3, GOG 0x28415f
-        uint8 _pad_0048[0x8];
-        uint64 m_Unk0050;                        // +0x50  kind not proven: compared, Steam 0x675c8e, GOG 0x683b9e
+        Reference<BaseClass> m_refUnk0030;       // +0x30  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared, Steam 0x675c8e, GOG 0x683b9e
         uint32 m_Unk0058;                        // +0x58  only moved: written, Steam 0x60e4ce, GOG 0x284026
         // +0x60: 8 bytes moved at once, one field or several: written, Steam 0x60e4d6, GOG 0x28402e
         // +0x68: 8 bytes moved at once, one field or several: written, Steam 0x60e4de, GOG 0x284036
@@ -405,31 +390,14 @@ public:
     };
     Unk03A8View* m_pUnk03A8;                     // +0x3A8  memory is reached through it, Steam 0x16f5c1, GOG 0x22eb12
     Reference<BaseClass> m_refUnk03B0;           // +0x3B0  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1454f0, GOG 0x1612c0; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
-    DynArray<Reference<WorldMapUnk04F0View>> m_aUnk03D8; // +0x3D8  a list that grows: what adds to one or frees it is handed this, Steam 0x2f3254, GOG 0x118ce84
+    DynArray<Reference<WorldUIInteractable>> m_aUnk03D8; // +0x3D8  a list that grows: what adds to one or frees it is handed this, Steam 0x2f3254, GOG 0x118ce84
     struct Unk03F0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5bdbdd, GOG 0x34e89d
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5bdbe7, GOG 0x34e8a7
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x5bdbf2, GOG 0x34e8b2
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x656198, GOG 0x27ffca
-        void* m_pUnk0028;                        // +0x28  an address is stored in it, Steam 0x5bdb94, GOG 0x34e854
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x5bdb9f, GOG 0x280038
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x5bdbaa, GOG 0x280043
-        uint8 _pad_0040[0x8];
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x6577c3, GOG 0x72881b
-        void* m_pUnk0050;                        // +0x50  an address is stored in it, Steam 0x5bdb4b, GOG 0x34e80b
-        void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x5bdb56, GOG 0x34e816
-        void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x5bdb61, GOG 0x34e821
-        uint8 _pad_0068[0x10];
-        void* m_pUnk0078;                        // +0x78  an address is stored in it, Steam 0x5bdaff, GOG 0x34e7bf
-        void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x5bdb0a, GOG 0x34e7ca
-        void* m_pUnk0088;                        // +0x88  memory is reached through it, Steam 0x5bdb15, GOG 0x34e7d5
-        uint8 _pad_0090[0x10];
-        void* m_pUnk00A0;                        // +0xA0  an address is stored in it, Steam 0x5bdaaa, GOG 0x34e76a
-        void* m_pUnk00A8;                        // +0xA8  memory is reached through it, Steam 0x5bdab8, GOG 0x34e778
-        void* m_pUnk00B0;                        // +0xB0  memory is reached through it, Steam 0x5bdac3, GOG 0x34e783
-        uint8 _pad_00B8[0x10];
-        DynArray<Reference<WorldMapUnk04F0View>> m_aUnk00C8; // +0xC8  a list that grows: what adds to one or frees it is handed this, Steam 0x2f3254, GOG 0x118ce84
+        Reference<void> m_refUnk0000;            // +0x0  a reference: the table of one lies in it, its type's function Steam 0x7f3a30, GOG 0x7ef7f0; what it leads to, at its +0x20: memory is reached through it, Steam 0x656198, GOG 0x27ffca
+        Reference<void> m_refUnk0028;            // +0x28  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at its +0x20: memory is reached through it, Steam 0x6577c3, GOG 0x72881b
+        Reference<Quest> m_refUnk0050;           // +0x50  a reference: the table of one lies in it, its type's function Steam 0x7f20b0, GOG 0x7ede70
+        Reference<saved::SimEvent> m_refUnk0078; // +0x78  a reference: the table of one lies in it, its type's function Steam 0x7f37d0, GOG 0x7ef590
+        Reference<void> m_refUnk00A0;            // +0xA0  a reference: the table of one lies in it, its type's function Steam 0x7f37e0, GOG 0x7ef5a0
+        DynArray<Reference<WorldUIInteractable>> m_aUnk00C8; // +0xC8  a list that grows: what adds to one or frees it is handed this, Steam 0x2f3254, GOG 0x118ce84
         void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x4d6af5, GOG 0x27ff73
         uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared, Steam 0x65613a, GOG 0x27ff6a
         uint8 _pad_00F0[0x4];
@@ -554,13 +522,8 @@ static_assert(offsetof(WorldUIMenuManager::Unk02B8View, m_pUnk0008) == 0x8, "Wor
 static_assert(offsetof(WorldUIMenuManager::Unk02B8View, m_Unk0010) == 0x10, "WorldUIMenuManager::Unk02B8View::m_Unk0010");
 static_assert(offsetof(WorldUIMenuManager::Unk02B8View, m_Unk001C) == 0x1C, "WorldUIMenuManager::Unk02B8View::m_Unk001C");
 static_assert(offsetof(WorldUIMenuManager::Unk02B8View, m_pUnk0020) == 0x20, "WorldUIMenuManager::Unk02B8View::m_pUnk0020");
-static_assert(offsetof(WorldUIMenuManager::Unk02B8View, m_pUnk0028) == 0x28, "WorldUIMenuManager::Unk02B8View::m_pUnk0028");
-static_assert(offsetof(WorldUIMenuManager::Unk02B8View, m_pUnk0030) == 0x30, "WorldUIMenuManager::Unk02B8View::m_pUnk0030");
-static_assert(offsetof(WorldUIMenuManager::Unk02B8View, m_pUnk0038) == 0x38, "WorldUIMenuManager::Unk02B8View::m_pUnk0038");
-static_assert(offsetof(WorldUIMenuManager::Unk02B8View, m_pUnk0048) == 0x48, "WorldUIMenuManager::Unk02B8View::m_pUnk0048");
+static_assert(offsetof(WorldUIMenuManager::Unk02B8View, m_refUnk0028) == 0x28, "WorldUIMenuManager::Unk02B8View::m_refUnk0028");
 static_assert(offsetof(WorldUIMenuManager::Unk02D0View, m_pUnk0008) == 0x8, "WorldUIMenuManager::Unk02D0View::m_pUnk0008");
-static_assert(offsetof(WorldUIMenuManager::Unk0338View, m_pUnk0000) == 0x0, "WorldUIMenuManager::Unk0338View::m_pUnk0000");
-static_assert(offsetof(WorldUIMenuManager::Unk0338View, m_pUnk0228) == 0x228, "WorldUIMenuManager::Unk0338View::m_pUnk0228");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_pUnk0000) == 0x0, "WorldUIMenuManager::Unk0340View::m_pUnk0000");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk0008) == 0x8, "WorldUIMenuManager::Unk0340View::m_Unk0008");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk000C) == 0xC, "WorldUIMenuManager::Unk0340View::m_Unk000C");
@@ -688,15 +651,9 @@ static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk0FF5) == 0xFF5, "Wo
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk0FF6) == 0xFF6, "WorldUIMenuManager::Unk0340View::m_Unk0FF6");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk0FF7) == 0xFF7, "WorldUIMenuManager::Unk0340View::m_Unk0FF7");
 static_assert(offsetof(WorldUIMenuManager::Unk0340View, m_Unk0FF8) == 0xFF8, "WorldUIMenuManager::Unk0340View::m_Unk0FF8");
-static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_pUnk0000) == 0x0, "WorldUIMenuManager::Unk0398View::m_pUnk0000");
-static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_pUnk0008) == 0x8, "WorldUIMenuManager::Unk0398View::m_pUnk0008");
-static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_pUnk0010) == 0x10, "WorldUIMenuManager::Unk0398View::m_pUnk0010");
-static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_Unk0020) == 0x20, "WorldUIMenuManager::Unk0398View::m_Unk0020");
+static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_refUnk0000) == 0x0, "WorldUIMenuManager::Unk0398View::m_refUnk0000");
 static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_Unk0028) == 0x28, "WorldUIMenuManager::Unk0398View::m_Unk0028");
-static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_pUnk0030) == 0x30, "WorldUIMenuManager::Unk0398View::m_pUnk0030");
-static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_pUnk0038) == 0x38, "WorldUIMenuManager::Unk0398View::m_pUnk0038");
-static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_pUnk0040) == 0x40, "WorldUIMenuManager::Unk0398View::m_pUnk0040");
-static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_Unk0050) == 0x50, "WorldUIMenuManager::Unk0398View::m_Unk0050");
+static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_refUnk0030) == 0x30, "WorldUIMenuManager::Unk0398View::m_refUnk0030");
 static_assert(offsetof(WorldUIMenuManager::Unk0398View, m_Unk0058) == 0x58, "WorldUIMenuManager::Unk0398View::m_Unk0058");
 static_assert(offsetof(WorldUIMenuManager::Unk03A0View, m_pUnk0000) == 0x0, "WorldUIMenuManager::Unk03A0View::m_pUnk0000");
 static_assert(offsetof(WorldUIMenuManager::Unk03A0View, m_pUnk0008) == 0x8, "WorldUIMenuManager::Unk03A0View::m_pUnk0008");
@@ -712,23 +669,11 @@ static_assert(offsetof(WorldUIMenuManager::Unk03A8View, m_fUnk0118) == 0x118, "W
 static_assert(offsetof(WorldUIMenuManager::Unk03A8View, m_Unk011C) == 0x11C, "WorldUIMenuManager::Unk03A8View::m_Unk011C");
 static_assert(offsetof(WorldUIMenuManager::Unk03A8View, m_fUnk0120) == 0x120, "WorldUIMenuManager::Unk03A8View::m_fUnk0120");
 static_assert(offsetof(WorldUIMenuManager::Unk03A8View, m_Unk0128) == 0x128, "WorldUIMenuManager::Unk03A8View::m_Unk0128");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0000) == 0x0, "WorldUIMenuManager::Unk03F0View::m_pUnk0000");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0008) == 0x8, "WorldUIMenuManager::Unk03F0View::m_pUnk0008");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0010) == 0x10, "WorldUIMenuManager::Unk03F0View::m_pUnk0010");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0020) == 0x20, "WorldUIMenuManager::Unk03F0View::m_pUnk0020");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0028) == 0x28, "WorldUIMenuManager::Unk03F0View::m_pUnk0028");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0030) == 0x30, "WorldUIMenuManager::Unk03F0View::m_pUnk0030");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0038) == 0x38, "WorldUIMenuManager::Unk03F0View::m_pUnk0038");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0048) == 0x48, "WorldUIMenuManager::Unk03F0View::m_pUnk0048");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0050) == 0x50, "WorldUIMenuManager::Unk03F0View::m_pUnk0050");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0058) == 0x58, "WorldUIMenuManager::Unk03F0View::m_pUnk0058");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0060) == 0x60, "WorldUIMenuManager::Unk03F0View::m_pUnk0060");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0078) == 0x78, "WorldUIMenuManager::Unk03F0View::m_pUnk0078");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0080) == 0x80, "WorldUIMenuManager::Unk03F0View::m_pUnk0080");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk0088) == 0x88, "WorldUIMenuManager::Unk03F0View::m_pUnk0088");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk00A0) == 0xA0, "WorldUIMenuManager::Unk03F0View::m_pUnk00A0");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk00A8) == 0xA8, "WorldUIMenuManager::Unk03F0View::m_pUnk00A8");
-static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk00B0) == 0xB0, "WorldUIMenuManager::Unk03F0View::m_pUnk00B0");
+static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_refUnk0000) == 0x0, "WorldUIMenuManager::Unk03F0View::m_refUnk0000");
+static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_refUnk0028) == 0x28, "WorldUIMenuManager::Unk03F0View::m_refUnk0028");
+static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_refUnk0050) == 0x50, "WorldUIMenuManager::Unk03F0View::m_refUnk0050");
+static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_refUnk0078) == 0x78, "WorldUIMenuManager::Unk03F0View::m_refUnk0078");
+static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_refUnk00A0) == 0xA0, "WorldUIMenuManager::Unk03F0View::m_refUnk00A0");
 static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_aUnk00C8) == 0xC8, "WorldUIMenuManager::Unk03F0View::m_aUnk00C8");
 static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_pUnk00E0) == 0xE0, "WorldUIMenuManager::Unk03F0View::m_pUnk00E0");
 static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_Unk00E8) == 0xE8, "WorldUIMenuManager::Unk03F0View::m_Unk00E8");

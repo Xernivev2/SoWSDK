@@ -140,11 +140,16 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
         for p, uses in places.items():
             if len(p) == 2:
                 lead[cls, p[0]][p[1]] = uses
-    inner, tables = got["inner"], got["tables"]
+    inner, tables, of_refs = got["inner"], got["tables"], of_refs | growing.tables_in(got)
 
-    refs = references.places(got["held"], of_refs, inner.slots, known.owner, known.size)
+    refs, deep = references.places(got["held"], of_refs, inner.slots, known.owner, known.size), references.deeper(got, of_refs, inner.slots)
+    of_type = {at: fn for fn, ats in references.by_type(refs).items() for at in ats}
+    behind: Dict[int, Dict[str, Set]] = collections.defaultdict(lambda: collections.defaultdict(set))
+    for (cls, (at, off)), (fn, _tables) in deep.items():        # what the references of a type that lie in such an object are shown to lead to
+        for c, how in shown((cls, at, off + references.TARGET), got, functions).items() if fn is not None else ():
+            behind[fn][c] |= how
     first = alike(got["held"], lambda t: {p[0] for p in inner.read(t)["places"]}, known.owner, known.size,
-                  references.one_type(refs) + growing.one_type(got["lists"]))
+                  list(references.by_type(refs).values()) + growing.one_type(got["lists"]))
     groups: Dict[At, Set[At]] = collections.defaultdict(set)
     for at in set(lead) | {(c, p[0]) for name in ("handed", "asked") for c, p in got[name] if len(p) == 1}:
         if at[1] and at not in tables:                  # a table's place leads to no object
@@ -157,9 +162,10 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
         name = key(min(those))
         proofs: Dict[str, Set] = collections.defaultdict(set)
         places: Dict[int, Dict] = {}
-        for at in sorted(those):
-            for cls, how in shown(at, got, functions).items():
+        for how_shown in [shown(at, got, functions) for at in sorted(those)] + [behind[fn] for fn in sorted({of_type[at] for at in those if at in of_type})]:
+            for cls, how in how_shown.items():
                 proofs[cls] |= how
+        for at in sorted(those):
             for off, uses in lead.get(at, {}).items():
                 have = places.setdefault(off, {})
                 for use, where in uses.items():
@@ -197,6 +203,10 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
         of = objects.get(name, {}).get("is")
         return None if name is None else (known.owner(of, p[1]), p[1]) if of is not None and p[1] < known.size[of] else (name, p[1])
     lists = growing.rows(got, where, lambda at: shown(at, got, functions), lambda cs: nearest(cs, known.line), of_refs, inner.slots)
+    leads = {fn: nearest(cs, known.line) for fn, cs in behind.items()}
+    leads.update({fn: objects[named[at]]["is"] for at, fn in of_type.items() if named.get(at) in objects})      # one group has all that any code uses
+    have = {r["at"] for r in refs}                      # an object of a class has its own functions' above
+    refs += [r for r in references.behind(deep, where, lists, {fn: cls for fn, cls in leads.items() if cls is not None}) if r["at"] not in have]
     return {"references": refs, "lists": lists, "objects": objects, "classes": classes}, also
 
 
@@ -342,11 +352,12 @@ def _view_fields(view: str, named: Iterable[Member], rows: Dict[int, Dict]) -> L
     return sorted(out, key=lambda m: m.offset)
 
 
-def views(objects: Dict[str, Dict], members: Dict[str, List[Member]], named: Dict[str, Dict[int, Dict]],
-          size: Dict[str, int], in_place: Dict[str, Iterable[arrays.Row]] = MappingProxyType({})) -> Tuple[Dict[str, Dict[int, Dict]], List[Dict]]:
+def views(objects: Dict[str, Dict], members: Dict[str, List[Member]], named: Dict[str, Dict[int, Dict]], size: Dict[str, int],
+          in_place: Dict[str, Iterable[arrays.Row]] = MappingProxyType({}), elsewhere: FrozenSet[str] = frozenset()) -> Tuple[Dict[str, Dict[int, Dict]], List[Dict]]:
     """({class: {member offset: a view}}, the shared views) of what the pointers lead to where no declared class says it;
     `named`: the views the accessors name fields of (pointees.views), whose fields keep their names; `size`: every class's; `in_place`:
-    the classes' arrays, a member of whose elements names a view only where no other does.
+    the classes' arrays, a member of whose elements names a view only where no other does; `elsewhere`: the objects that a reference in another
+    object or in a list's element leads to too.
     A view of an object of a class below a known one derives from that ("base"). A view is a struct nested in
     the class of its one pointer; the view of what several members point to is declared once, named after the
     class and the member an accessor names it through, or else the first (`CCharacterCombatView`), and the class
@@ -362,7 +373,7 @@ def views(objects: Dict[str, Dict], members: Dict[str, List[Member]], named: Dic
         (cls, off), m = min(ats, key=lambda x: (all(x[0] != h[0] for h in have), "Unk" in x[1].name,
                                                 any(r.at <= x[0][1] < r.end for r in in_place.get(x[0][0], ())), x[0]))
         mine = view_name(m.name)
-        once = len(o["pointers"]) == 1
+        once = len(o["pointers"]) == 1 and obj not in elsewhere
         name = mine if once else f"{cls}{mine}"
         if name in taken:
             continue

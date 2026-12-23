@@ -59,7 +59,7 @@ MUTANTS = [(f"inplace: {label}", IP, old, new, [*_RUN, select], False, None) for
     ("a reference whose tables say two is the first", "            if to is not None or len(by) == 1:", "            if to is not None or by:", "tables_say_two"),
     # both builds
     ("where a reference leads both must show", 'if "to" in r.get(at, ())}\n            if len(to) > 1:', 'if all("to" in x.get(at, ()) for x in rows.values())}\n            if len(to) > 1:', "references_lead_on_both"),
-    ("two builds' classes are the first's", '**({"to": to.pop()} if len(to) == 1 else {}), "by": by})', '**({"to": to.pop()} if to else {}), "by": by})', "references_lead_on_both"),
+    ("two builds' classes are the first's", '**({"to": to.pop()} if len(to) == 1 else {}), **({"types"', '**({"to": to.pop()} if to else {}), **({"types"', "references_lead_on_both"),
     ("two builds' classes do not differ", '''                out["differ"].append(f"{kind} {at} {' '.join(sorted(to))}")''', "                pass", "references_lead_on_both"),
     ("an array is as long on one build", '("arrays", ("count", "stride")), ("sizes", ("size",))', '("arrays", ()), ("sizes", ("size",))', "only_what_both_builds_show"),
     ("an object is as large on one build", '("arrays", ("count", "stride")), ("sizes", ("size",))', '("arrays", ("count", "stride")), ("sizes", ())', "only_what_both_builds_show"),

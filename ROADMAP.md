@@ -19,22 +19,22 @@ goal, its method, what it produces and the measurable checks that close it.
 | Virtual functions without a name | 327: 114 signatures proven whole by the game's code, 114 with proven parameters, 99 open; 41 more callable since the calls on every object of a known class are read (item 3.11, step 7) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
-| The objects the game saves | 26, with 228 values by the names the game's own save code gives them: the Nemesis System's captains (25 flags of theirs too: dead, a spy, the player's), factions, events and gear, the quests' state, the player's inventory; 66 lists, 28 references and lists of them, 7 arrays, 16 linked lists' places and 10 objects' sizes that the code shows; 7 fields, and the functions behind 16 more names, by what the game reports (item 3.17); 11 pointers and 4 keys of the engine's classes lead to them; 4 reached from a global (`sow::saved::GetFactionMgr()`), in `include/sow/saved.hpp` (item 3.16); BUILT, NOT RUN in the game |
+| The objects the game saves | 26, with 228 values by the names the game's own save code gives them: the Nemesis System's captains (25 flags of theirs too: dead, a spy, the player's), factions, events and gear, the quests' state, the player's inventory; 71 lists beside the save code's own, 70 of all of them the engine's list that grows, 31 references and lists of them, 7 arrays, 16 linked lists' places and 10 objects' sizes that the code shows; 7 fields, and the functions behind 16 more names, by what the game reports (item 3.17); 11 pointers and 4 keys of the engine's classes lead to them; 4 reached from a global (`sow::saved::GetFactionMgr()`), in `include/sow/saved.hpp` (item 3.16); BUILT, NOT RUN in the game |
 | Address IDs | 2,673 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12), the pointer to the game's database (item 3.15), and the ways in to 4 saved objects (item 3.16) |
 | Classes outside the ClassDef line | 73 the exe's own texts name, with their size, table, slot count and constructor, and 4 singletons with the global that holds each (2 of them with a size), declared in `include/sow/named_classes.hpp`; 11 texts refused (item 3.12) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
 | Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs); 67 table pointers (item 3.1; 129 more are references'); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 30 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
 | Fields declared by offset | 4,231 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 7,029 fields in 237 classes are proven so (3,446 pointers, 857 floats, 25 doubles, 410 integers, 147 flags, 2,144 of a proven width alone), and none of the 359 members already declared at one is contradicted (items 3.13, 3.14) |
-| What the pointers point to | 2,395 pointers lead to 1,348 kinds of object, 42 of them of a ClassDef class (131 pointers); 10,818 fields of them on both builds; 604 views declared, 44 shared by several members (item 3.14); 302 are the references' in 107 classes, of 80 types, 259 of which say what they lead to (item 3.18); 11 lead to objects the game saves, whose structs they have (item 3.16); 145 more were a record's, which has its type's struct now (item 3.15) |
+| What the pointers point to | 2,395 pointers lead to 1,348 kinds of object, 42 of them of a ClassDef class (131 pointers); 10,818 fields of them on both builds; 603 views declared, 47 of them named by several members (item 3.14); 305 are the references' in 107 classes, and 288 more references lie in 76 kinds of object behind the pointers: 593 of 111 types, 425 of which say what they lead to (item 3.18); 11 lead to objects the game saves, whose structs they have (item 3.16); 145 more were a record's, which has its type's struct now (item 3.15) |
 | Arrays in place | 47 in 32 classes and 42 in 22 kinds of object their pointers lead to, by the code that indexes or builds them, alike on both builds; 66 declared, 25 of them with a struct of their elements; the rest lie in objects the game saves (item 3.18) |
-| Lists that grow | 486, of 185 types, by the functions that add to one or free it, run on made-up lists; alike on both builds; 448 declared `DynArray<T>`, 224 of them in 76 classes; what an element holds is known of 158; the other 38 lie in objects the game saves (item 3.18) |
+| Lists that grow | 486, of 185 types, by the functions that add to one or free it, run on made-up lists; alike on both builds; 448 declared `DynArray<T>`, 224 of them in 76 classes; what an element holds is known of 181; the other 38 lie in objects the game saves, whose own code shows 70 (item 3.18) |
 | Fields named by the database | 113 members of classes and 131 fields of views and elements, by the one setting that fills each on both builds; 458 places so filled in all, 2 of them named by another rule too, by the same words (item 3.15) |
 | The game's database | 3,137 types of record with 25,061 settings (11,325 of them links to other records), each with its name, type and default, and 400 enums with 3,793 values (`include/sow/enums.hpp`), as the exe declares them; every setting's hash is its name's; 10,603 functions on each build that return one setting (item 3.15) |
 | The database's records as C++ | 3,137 structs with 41,029 functions, one to read and one to change each setting, and the count of each list; what they read of made-up records, 130,666 results, is right in every one, and so is what the game's own getters return of them, 21,994 calls on each build; 402 pointers lead to records, 381 of them of 168 types, and the elements of 37 lists (item 3.15); BUILT, NOT RUN in the game |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 228 / 228 named values, 17 / 17 places and 16 / 16 functions the game's reports name, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,029 / 7,029 fields' widths, kinds and signs, 1,348 / 1,348 kinds of object behind the pointers, 302 / 302 references, 89 / 89 arrays in place, 486 / 486 lists that grow, 3,137 / 3,137 types of record and 400 / 400 enums, 413 / 413 pointers to records |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 228 / 228 named values, 17 / 17 places and 16 / 16 functions the game's reports name, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,029 / 7,029 fields' widths, kinds and signs, 1,348 / 1,348 kinds of object behind the pointers, 590 / 590 references, 89 / 89 arrays in place, 486 / 486 lists that grow, 3,137 / 3,137 types of record and 400 / 400 enums, 413 / 413 pointers to records |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 1,468 passing (136 read the Steam exe and 33 the GOG exe, so CI skips them); 2,769 / 2,769 mutants killed |
+| Tests | 1,476 passing (136 read the Steam exe and 33 the GOG exe, so CI skips them); 2,812 / 2,812 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -90,107 +90,17 @@ for facts: MEASURED, IN-GAME CONFIRMED, LEAD, GUESS (see CLAUDE.md).
 
 ## Milestone 0: project hygiene (0.1.x)
 
-### 0.1 Continuous integration (DONE 2026-12-14, `15029b7`)
+Done. Its record is in [docs/milestone-0.md](docs/milestone-0.md):
 
-- **Goal:** every push and pull request runs the checks that do not need the game.
-- **Built:** `.github/workflows/ci.yml`, on `windows-latest` (it has MSVC) with Python 3.10 (the
-  README's minimum then) and 3.14; since 2026-12-16 the README requires Python 3.14 or newer and
-  CI runs on 3.14 alone. Actions are pinned by commit (checkout v7.0.1, setup-python v7.1.0)
-  and the packages by version (`requirements.txt`). Steps:
-  1. `pip install -r requirements.txt`.
-  2. Generated files: delete `include/sow`, run `python -m sdkgen headers` and
-     `python -m sdkgen compare` from the committed `data/`, then fail on any line of
-     `git status --porcelain --untracked-files=all -- include data`. `git diff --exit-code include/`
-     would miss two cases: a new file the generator writes (untracked) and a stale header it no
-     longer writes (still committed). Deleting first turns the stale header into a deletion.
-  3. `python -m sdkgen check` (MSVC, every static_assert).
-  4. `python tools/check_skips.py`: the whole suite, then the skips held to `tests/exe_tests.txt`.
-  5. `python tools/mutation_check.py --jobs 4`, in four parts since 2026-12-22 (below).
-- **Skips, measured** on a replay of these steps (a copy of the tree without `local.json`, fresh
-  virtual environments holding only `requirements.txt`, Python 3.10.22 and 3.14.8): 78 passed,
-  16 skipped, all with "steam-1.21 exe not available". The 16 are exactly the list in
-  `tests/exe_tests.txt`: every test in `test_bindings.py` (7), `test_classdefs.py` (4) and
-  `test_vtables.py` (5). `check_skips.py` fails on a skip the list does not name, a listed skip
-  whose reason does not name its build, a listed test that runs without its exe or never runs,
-  and a listed test that skips while its exe is present. It compares names, not a count, so one
-  test starting to skip while another stops cannot cancel out.
-- **Mutants, measured:** in CI 11 are killed and 3 are "not run" (forget `rcx` at calls, self =
-  first cast, returns not compared): their tests all read the Steam exe. Each mutant names the exe
-  its tests need (`needs`); "not run" is accepted only for those, and only where that exe is
-  missing. With the exe (locally) all 14 are killed. The replay took 35 seconds.
-- **Controls seen failing** on the replay: a hand-broken header (CCharacter's size), a stale
-  header, a hand-edited `derived.md` (step 2); a new unlisted skip, an exe test taken off the
-  list, a listed test renamed, a failing test (step 4); a `needs` mark removed (step 5).
-- **Seen on GitHub (2026-12-14).** Green on `main` at `15029b7`, both jobs and every step
-  (Python 3.14 in 52 seconds, 3.10 in 1 minute 55 seconds):
-  https://github.com/Xernivev2/SoWSDK/actions/runs/49459361431. Red on the push of branch
-  `ci-control/broken-header` (`2c9e84e`, CCharacter's size assertion changed by hand): both jobs
-  fail at "Generated files are what the generator makes" with that step's error annotation, and
-  the later steps are skipped: https://github.com/Xernivev2/SoWSDK/actions/runs/49459936309.
-  Job logs need admin rights to read, so the counts above are known from the exit codes: on a
-  runner without `local.json`, `check_skips.py` passes only when exactly the 16 listed tests skip,
-  and the mutation check only with 11 killed and the 3 Steam-exe mutants not run.
-- **Red on a pull request.** Pull request #1 from that branch: both jobs fail at "Generated files
-  are what the generator makes" with the step's own annotation ("include/ or data/ differs from
-  what python -m sdkgen headers / compare writes"), and the later steps are skipped:
-  https://github.com/Xernivev2/SoWSDK/actions/runs/49466223179. The pull request was closed
-  unmerged by deleting its branch.
-- **Side by side (2026-12-21).** The mutation check had grown to 27 of the 29 minutes CI took (816
-  mutants, one after another, under a 30-minute limit). `--jobs N` runs N at a time, each in its own
-  copy, those that read an exe that is here one at a time beside them, the report in the mutants'
-  order; CI uses 4. Every anchor is checked before the first run. 4 new mutants of the check itself.
-- **In parts (2026-12-22).** With 1,618 mutants the job for `cc6215c` reached the 30 minutes again and GitHub
-  cancelled it 27 minutes into the mutation check, every step before it green
-  (https://github.com/Xernivev2/SoWSDK/actions/runs/51072511145). `--part K/N` runs every N-th mutant from the
-  K-th on; the workflow's new job `mutants` takes parts 1 to 4 of 4 on a runner each, beside `checks`. A test
-  holds the workflow's parts to 1..N of the N its command names, so no part can be left out unseen. 4 new mutants.
-- **What fails is said in public (2026-12-22).** Part 3 failed on `f97572b` alone
-  (https://github.com/Xernivev2/SoWSDK/actions/runs/51150492701); every replay of it passed, and the log needs a sign-in.
-  LEAD: a text copied without its end was caught only where the heap held no zero behind it (with zeros there that mutant
-  survives: seen). The test's `malloc` is filled now. A mutant that fails is an annotation, which anyone may read, and a copy
-  that cannot be made is that mutant's error, no end of the check. 6 new mutants.
+| Item | Done |
+| --- | --- |
+| 0.1 Continuous integration | 2026-12-14, `15029b7`; the mutants in four parts since 2026-12-22 |
+| 0.2 Releases | 2026-12-15, tag `v0.1.0` on `b9ee980`; 0.2.0 on 2026-12-18 |
+| 0.3 Contribution intake | 2026-12-14, `382888f` |
+| 0.4 A scan that fits any PC | 2026-12-21 |
 
-### 0.2 Releases (DONE 2026-12-15, tag `v0.1.0` on `b9ee980`)
-
-- `CHANGELOG.md` has the 0.1.0 entry. Tag `v0.1.0` and publish a GitHub release when the user asks.
-- Done: the annotated tag `v0.1.0` is on `b9ee980`, the commit the 0.1.0 entry describes (its
-  message is that entry), and the release "SoWSDK 0.1.0" was published on 2026-12-15:
-  https://github.com/Xernivev2/SoWSDK/releases/tag/v0.1.0. Everything since is under
-  "Unreleased" in `CHANGELOG.md`.
-- From then on: Semantic Versioning. A minor version for each milestone item that changes headers,
-  a patch for fixes. Renaming or removing a member or virtual is a breaking change: say so in the
-  changelog.
-- 0.2.0, Milestone 1, released 2026-12-18 when the user asked (tag `v0.2.0`, annotated, on the
-  release commit; the GitHub release "SoWSDK 0.2.0"). Before tagging, everything was regenerated
-  from both exes with the version raised, and only the version strings changed.
-
-### 0.3 Contribution intake (DONE 2026-12-14, `382888f`)
-
-- Issue forms in `.github/ISSUE_TEMPLATE/`: "Name a member" (class, offset, type, name, proof
-  bindings, evidence, status, builds checked) and "Generator bug" (build, commit, command,
-  expected, got, environment). Both ask the reporter to confirm the issue holds no game code or
-  assets. Validated against the SchemaStore issue-forms schema: 0 errors, and a copy with one
-  field's label removed is rejected.
-- `.github/pull_request_template.md`: the working protocol above as a checklist.
-
-### 0.4 A scan that fits any PC (DONE 2026-12-21)
-
-- **Why:** a scan of one build took about 27 minutes and some 47 GB of memory, so only a PC with
-  64 GB and nothing else open could regenerate the SDK or run the whole test suite. capstone's
-  instruction object holds its full detail record, about 5 KB, and reads every field through ctypes
-  each time it is asked; the scan keeps every block its walks read.
-- **Built:** `sdkgen/insns.py`. A `Decoder` gives instructions with the fields the generator reads and
-  the values capstone gives, their text and operands shared by every instruction of the same bytes; a
-  relative branch and an operand relative to rip are kept without their number, which is put in
-  where they lie. capstone decodes each distinct encoding once. Two searches over the whole code
-  (`globalobj.py`: every jump to a place, every operand that reaches a global) ask an index built once
-  instead of reading the code again each time; three others look for the encoding first.
-- **Measured:** Steam 8 minutes 32 seconds and 3.7 GB at its peak, GOG 6 minutes 15 seconds and 3.2 GB,
-  both at the lowest priority with the game open.
-- **Checks:** every field against capstone's own, 0 differences over 200,000 random bytes and every 97th
-  function of both exes in the tests, and over about 2 million instructions (every 7th function) once.
-  Both builds' data came out the same as the old decoder's, but for 17 proof sentences of
-  `arguments.json` that item 3.11's step 4 had changed since they were last written. 21 new mutants.
+Versions follow Semantic Versioning: a minor version for each milestone item that changes headers, a patch for fixes. Renaming or
+removing a member or a virtual function is a breaking change, which the changelog says. A release is made when the user asks.
 
 ---
 
@@ -284,81 +194,17 @@ complete (2026-12-18): released as 0.2.0.
 
 **Goal:** a mod calls an engine function by a stable name on any supported build.
 
-### 2.1 Stable IDs (DONE 2026-12-18)
+Built on 2026-12-18, and BUILT, NOT RUN until a mod that uses it runs in the game (milestone 4). Its record is in
+[docs/milestone-2.md](docs/milestone-2.md):
 
-- **Method:** IDs are names, never addresses: `CCharacter::GetHealth` for the implementation a
-  handler reaches, `ClassDef:CCharacter`, `Ctor:NPC`, `VTable:NPC`. Steam and GOG are paired by ID:
-  a pair exists only when both builds derive it from the same handler or record.
-- **Produces:** `data/<build>/addresses.json` (ID to RVA), plus a report of IDs one build lacks.
-  GOG's compiler inlines some functions that Steam keeps, so expect some.
-- **Checks:** both RVAs of every pair are function starts in their exe's function table (`.pdata`,
-  following chained entries); a mutant that pairs by address instead of by handler.
-- **Done 2026-12-18** (`sdkgen/addresses.py`, `data/<build>/addresses.json` with the build's exe
-  identity): `ClassDef:`, `Ctor:`, `Dtor:` and `VTable:` IDs for every class the build knows them
-  for, and item 1.7's `Class::Method` IDs, 2,489 on each build (443, 433, 433, 436, 744), every
-  one paired: a class's IDs by name, a method's by name and the Lua handlers that name it. A class
-  ID only one build derives, or a method the builds name from other handlers, makes the builds
-  disagree; a method only one names is reported (none now). Each ID is held to its exe (both
-  builds): a method, constructor or destructor starts a function (a `.pdata` row's primary entry,
-  or a leaf no row holds), a table's slot 0 starts one, a ClassDef record's first field points at
-  the class's name, each in code where code is meant; a control of wrong IDs fails every check.
+| Item | Done |
+| --- | --- |
+| 2.1 Stable IDs | 2026-12-18 |
+| 2.2 Tables and lookup | 2026-12-18; BUILT, NOT RUN in the game |
+| 2.3 Runtime build detection | 2026-12-18; BUILT, NOT RUN in the game |
+| 2.4 Typed calls | 2026-12-18; BUILT, NOT RUN in the game |
 
-### 2.2 Tables and lookup (DONE 2026-12-18; BUILT, NOT RUN in the game)
-
-- **Produces:** generated `include/sow/ids.hpp` (one constexpr per ID) and `include/sow/address.hpp`,
-  where `sow::Address(id)` returns module base + RVA for the running build.
-- **Rule:** always module base + RVA. GOG can move (ASLR), so a stored absolute address is wrong
-  there.
-- **Rule:** resolve once. A start-up call (`sow::Init()`, run once by the mod before it calls into
-  the engine) detects the build (2.3) and fills one table of absolute addresses, which IDs index.
-  `sow::Address(id)` is then a single indexed read. Before `Init`, or on an unknown build, the
-  table holds nulls. The table is written once, before other threads read it, so a lookup needs no
-  lock. A lookup that hashes, searches or reads the PE header on every call would make calling the
-  engine's own functions slow, which is the usual argument for rewriting them instead.
-- **Checks:** an assembly test that `sow::Address(id)` with a constant ID compiles to one memory
-  read (no call, no loop); a test that a lookup before `Init` returns null; a mutant that detects
-  the build inside every lookup.
-- **Done 2026-12-18** (`sdkgen/emit_ids.py`): `include/sow/ids.hpp` has one constant per ID
-  (`sow::ids::GameBase::HasScriptTag`, `sow::ids::VTable::NPC`: 2,489), an index for this version
-  of the SDK; `include/sow/address.hpp` has each known build's RVAs in ID order (0 where a build
-  lacks the ID), `sow::Init(module)` and `sow::Address(id)`. `Init` takes the game's module base
-  from the mod (what `GetModuleHandleW(nullptr)` returns in the game's process), so the SDK
-  includes no Windows header. Compiled, `sow::Address(sow::ids::GameBase::HasScriptTag)` is
-  `mov rax, QWORD PTR g_address+off` and `ret`; a program run against made-up headers returns
-  null before `Init`, on an unknown header and for an ID a build lacks.
-
-### 2.3 Runtime build detection (DONE 2026-12-18; BUILT, NOT RUN in the game)
-
-- **Method:** read the running module's PE header (TimeDateStamp, SizeOfImage and a hash of the
-  header page) and match it against the known builds. On an unknown build every lookup returns null,
-  and one diagnostic says which build was seen.
-- **Checks:** a unit test with each known header; a test with an unknown header returns null.
-- **Done 2026-12-18:** `Init` checks the MZ and PE signatures and matches TimeDateStamp and
-  SizeOfImage (`sdkgen/builds.py`: Steam `0x5B7F5782`, `0x73FD000`; GOG `0x631BB422`,
-  `0x2E3D000`, each held to its exe by a test). No hash of the header page: the Steam exe is
-  protected, and what its protection leaves in memory is not measured; the two values already
-  tell the builds apart. A known stamp with another size, a missing signature and a null module
-  are refused; `sow::BuildName()` says which build `Init` found. Not yet run in the game.
-
-### 2.4 Typed calls (DONE 2026-12-18; BUILT, NOT RUN in the game)
-
-- `sow::Call<Id>(args...)` only for IDs whose signature milestone 1 proved; the rest are addresses
-  only.
-- **Status after milestone 2:** BUILT, NOT RUN until a mod using it runs in the game (milestone 4).
-- **Done 2026-12-18:** each class declares the non-virtual methods item 1.7 names as members that
-  call through the running build's address (`this` first, as the x64 ABI passes it): 737 of 744.
-  One whose return type is unproven is declared `void` and marked `SOW_UNPROVEN_RESULT`, as a
-  virtual's is (a caller may ignore rax); the 7 with an unproven signature, and any named as a
-  virtual along the class's line (a member of that name would override it; none now), stay
-  comments. Compiled, `g->HasScriptTag(t)` reads its address once and jumps through it.
-- **Corrected 2026-12-18 (a code review):** a call went through its address unchecked, so before a
-  successful `Init` or on an unknown build it jumped to address 0. Each call now tests its address
-  and, where it is null, calls `sow::OnUnavailable(id)` (a mod's handler: log, throw) and then
-  `std::abort`; a method is declared only where every known build has its address (`everywhere`).
-
-**Milestone 2 is built (2026-12-18):** a mod calls an engine function by a stable name on either
-supported build. Every item is BUILT, NOT RUN until a mod using it runs in the game (milestone 4);
-tagging 0.3.0 is the maintainer's call.
+Tagging 0.3.0 is the maintainer's call.
 
 ---
 
@@ -1229,63 +1075,9 @@ default, and for a link the type of record it leads to.
 
 ### 3.16 The objects the game saves (steps 1 to 5 DONE 2026-12-22)
 
-The Nemesis System's captains, their factions, events and gear, and the state of the quests are no classes of the engine's
-table (item 3.12 found no text that names them either). But the game saves them, and a save file is a tree of named entries: the code that
-writes one hands each value over with its name (`"XPLevel"`), and each object with the name of the entry it goes in
-(`"FactionMember"`). Output: `data/<build>/saved.json`, `savedwork.json`, `include/sow/saved.hpp`.
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 26 objects, with 228 values by the names the game's own save code gives them, their lists, references and
+arrays, the functions that work on them, and the classes' pointers that lead to them.
 
-- **Step 1, done 2026-12-22: the objects and their named values** (`sdkgen/savefile.py`, `saved.py`, `emit_saved.py`).
-  - The format's functions, found by their shape: one a kind of value writes an entry (its first call makes it, a tag
-    says the kind), one reads it back; what a number is printed as says its sign. 8 writers and 5 or 6 readers a build.
-  - A value handed on with a name names the place it was read from, an object handed on with an entry is called as the entry (walked as
-    item 3.13's). Functions handed one object are of one object, and so are two that save or load three names or more at the same places and
-    none at another. A function that saves more than one it hands its object on to is of an object that begins with that one's.
-  - 26 objects, alike on both builds: `FactionMember` (48 names), `Faction`, `FactionPool`, `FactionMgr`, `SimEvent` and its
-    `Participant`s, `Equipment`, the player's `Inventory`, `QuestMgr`, `GameDataVars`. A list is `{first, count}` or `{first, last}`.
-    Ways in from a global (IDs `Saved:`): `GetFactionMgr()`, `GetQuestMgr()`, `GetGameDataVars()`, `GetInventory()`.
-  - CONTROLS: what is both saved and loaded is so at one place, all 103 values on each build; the way in to `Inventory` goes through
-    the player's `+0x2348`, where `CCharacter` has its `m_pInventory`. A category's name is not its type's path (447 of 1,260 are).
-  - AUDIT: no wrong place and no wrong name; five faults of other kinds, fixed before this was published.
-- **Step 2, done 2026-12-22: what is saved through a function** (`sdkgen/picks.py`). Running a small function on a made-up object says which
-  place it returns, or which bit of one. A captain's 25 flags at `FactionMember +0x508` by the exe's own enum (22 of the names are the
-  same, 3 like it), 15 more of a captain's models, 228 named values in all; three functions of a captain named by what they answer.
-- **Step 3, done 2026-12-22: from a character to its captain, and a captain's other places** (`sdkgen/savedwork.py`).
-  - Who works on the objects: the functions a global, a list or another object leads to one, whatever they hand it on to, and the callers of
-    the 106 (GOG 107) small functions that return one: 5,852 functions on Steam, 5,855 on GOG.
-  - THE LOOKUP: the game keeps a captain by a KEY, its faction's record and its number in that faction's pool. The function that finds one
-    (Steam `0x18D93C`, GOG `0x1F9FD0`) was found by its shape and proven by running it on made-up factions. Every place whose address it is
-    handed holds a key: `GetFactionMember(pNpc)`, `GetBoss(pMember)`, `GetSource` and `GetOther` of a `Relationship`.
-  - What the code does with the places no save code names, some of them named by the setting that fills them; the types of the records.
-  - CONTROLS: of the 228 named values the uses alone decide 147, none otherwise than it is saved.
-  - AUDIT: the 20 pointers, the lookup, the 9 keys, the 41 types and 55 fields drawn at random are right. One false comment, published since
-    step 1: `AmbushMgr`'s chances are records of `Faction/Ambush/Chance`, but the game's own loading code looks them up in
-    `Faction/Definition` (LEAD: so their use counts are not loaded back).
-- **Step 4, done 2026-12-22: the lists no save code names, the game's references, arrays in place and sizes** (`sdkgen/savedwork.py`, `inplace.py`).
-  - A list is one where every function that walks it reads its end at one place and steps by one width: 68 on each build, all 68 alike, 66 of
-    them declared (`Range<db::Faction_Trait*> FactionMember::m_aUnk0198`, a captain's traits). What the code does with an element is
-    filed under it, and what an element leads to is followed: 987 places alike on both builds, none against another.
-  - A step is what a pointer moves between two rounds of a loop; MSVC also adds a constant once before one (8 on GOG, 24 the step).
-  - A list whose elements begin with a key is one of captains by their keys: `FactionMember::m_aUnk02E8`, who guards one (the
-    game reports how many as `current_bodyguards`, item 3.17). `FactionMemberKey`, and `GetFactionMember(Key)`.
-  - A REFERENCE to an object that may go is `{table, next, prev, its own address, target}`, 0x28 bytes, and hangs in a list the object keeps:
-    shown by its own address at +0x18, by a function that takes several, and by its table of functions, which each kind of reference has of its
-    own: so 26 of the 28 say what they lead to (`Reference<Quest>`, `Reference<CCharacter>`). 5 in the objects, 23 lists of them. A linked list's
-    head or node (16) is made to lead to itself, both ways. Three pointers of step 3 were references' own addresses.
-  - AN ARRAY IN PLACE is indexed through a small function of its own that stops the game past the last element, or built by the compiler's array
-    constructor; both are proven by running them, and say how many elements and how wide. 7: `QuestMgr::m_aUnk01A8[7]`, three lists of quests for
-    each way a quest starts (`EQuestActivationType`), `Inventory`'s 10 and 15 references. What is done with any element is filed under the first.
-  - An object is as large as the size the game frees it with: 10 (`FactionMember` 0x528).
-  - AUDIT, before this was published: of 74 lists, 25 references, 47 heads, 8 types and 33 places of elements, 2 lists were wrong (each the first
-    of an array of them), the references in `Inventory` and three sizes were missing, and one word misled. All are fixed above.
-- **Step 5, done 2026-12-22: the same objects from the classes' side** (`sdkgen/savedptrs.py`).
-  - 11 pointers of the classes lead to one and are declared so, on both builds: `CCharacter::m_pInventory` is a `saved::Inventory*`, `Quest +0x210` a
-    `saved::SimEvent*`, `FactionMemberProp +0x3A0` a `saved::FactionMember*`. Their views are gone; a pointer nothing names keeps its offset's name.
-  - What the classes' code does through them joins what the saved objects' own code does, build by build, before a field is decided: of
-    `Inventory`, `SimEvent` and `FactionMemberInventory`, 9 fields have a stronger type and 8 are new.
-  - The four keys the classes hold are typed: the faction's record and the captain's number in its pool (`CCharacter +0x2708`, `+0x2710`).
-  - CONTROLS: at 318 places the classes' code alone and the objects' own code alone say the same width and kind, at none another; with the pointers
-    of the other objects 56 of 178 disagree. Quest's accessors return an event's `SimEvent` and `SubjectTrait`, as the save code calls them.
-  - References in the classes: item 3.18, step 1.
 - **Left.** LEADs of the audit, each to be proven: the quest lists' roles by the log texts of the functions that fill them (`QuestMgr +0x3D8` active,
   `+0x428` activating, `+0x478` all); `+0x158`, `+0x170`, `+0x188` a game variable's record and its value; a captain's +0x2C8 the key of whom it
   guards, +0x228 its severed parts' effects; `Faction +0x68` its overlord. The word at +0x10 of an array whose elements begin with a record is the
@@ -1297,33 +1089,9 @@ writes one hands each value over with its name (`"XPLevel"`), and each object wi
 
 ### 3.17 Names from the game's reports (DONE 2026-12-22)
 
-The game reports what happens to its makers' server, and its code hands each value on with a name, as the save code does:
-`F(report, "created_at", value)`. Only the names and the places they are read from are taken; nothing is sent and nothing of a report is kept.
-Output: `told` and `answers` in `data/<build>/savedwork.json`, `include/sow/saved.hpp`.
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 7 fields of the saved objects, and the functions behind 16 more names; of the engine's
+classes the reports say nothing new.
 
-- **Step 1, done 2026-12-22: the objects the game saves** (`sdkgen/telemetry.py`, `rooms.py`).
-  - Every report says `schemaName` and `schemaVersion`: the functions called with both lead to the one that puts a value under a name (Steam
-    `0x2CEC18`, GOG `0x359928`). 8 functions write a value with a name, 17 make one of a value (how they read it says its kind), 73 report, the same
-    on both builds. CONTROL: two names the save code hands on, both to the same two functions, lead to no report.
-  - 17 places have a name, 10 of them one the save code gives already; 7 are new: `FactionMember::m_szGUID`, `m_szUnpackSlug`,
-    `m_nCreatedAt`, `m_nStateID`, `Faction::m_szGUID`, `m_nCreatedAt`, `m_nStateID`. A name most reports give wins; one that says the object's part in
-    the report (`npc_guid`) counts for the shorter; a tie names nothing; a report never renames.
-  - 16 more names have a function that answers them of an object (`is_spy`, `rarity`, `turns_remaining`, `warchief_slots_unlocked`): it stands as a
-    comment with both addresses, what else it is handed, and the bit of the object it answers with (5). Whether they become callable is item 2.4's
-    question.
-  - THE ROOM OF A TEXT: the next field used is only a bound, so a text's length is the one the game's own copying code is told (4: a captain's name
-    and GUID, a fort's GUID, an `Equipment`'s slug), else not known. A text of two bytes a letter is told from one of one byte by how it is read.
-  - CONTROLS: of the 10 places the save code names too, 6 have the same words (personality, role, tribe, purpose, location, preset record) and the
-    other 4 have other words for the same record (`faction`, `FactionRecord`; `event_quest`, `Quest`; `class`, `CombatTree`); `is_spy` and `was_ever_preset` answer with bits 28 and 25
-    of a captain's flags, which the exe's own enum calls `Spy` and `WasEverPresetFactionMember`.
-  - AUDIT, before this was published: every name was right. Two lengths of texts were wrong (the distance to the next field), three answers were
-    the manager's instead of a faction's, a text of two bytes a letter was not told from one of one byte, and some comments cited a function that
-    gives the place another name. All are fixed above.
-- **Step 2, done 2026-12-22: the engine's classes, of which the reports say nothing new.** The LEAD that `player_guid`, `session_id`, `frames` and
-  their like are read from `CPlayerObj` was WRONG: those functions' first parameter is an object of the reports' own, in the game's state at +0x6D18
-  (Steam `[0x26FFAA8]`). Of the 73 functions that report, the classes' functions lead to 9, and those tell one thing of a class's object:
-  `Quest +0x210`'s `turns_remaining`, which the saved objects' step has already. The same on both builds (336 of the 351 values reported come from
-  the same place; the other 15 are constant texts, whose addresses differ). So no rule reads the reports for the classes.
 - **Left.** `FactionMember +0x510` is a second byte of flags: bit 0 its name is unlocked, 4 its strengths, 5 its weaknesses (by the functions that answer);
   not declared so yet.
   LEADs of the audit: THE PACKED READER. A second reader takes the whole Nemesis state from a stream of bits (manager Steam `0xF665F0`, captain
@@ -1331,7 +1099,7 @@ Output: `told` and `answers` in `data/<build>/savedwork.json`, `include/sow/save
   and shows `m_szUnpackSlug` 0x20 bytes and a text of 0x22 at `FactionMember +0x476`. `SimEvent +0x98` the turn it ends, `+0x94` its number;
   `FactionMgr +0x218` the turn it is; a faction's overlord by `0x1E484C`, GOG `0x17FEA8`; `rank` `0x4F82F8`, `full_name` `0x471DD4`, `title` `0x471ED8`.
 
-### 3.18 References and arrays in place in the engine's classes (IN PROGRESS: steps 1 to 3 DONE 2026-12-23)
+### 3.18 References and arrays in place in the engine's classes (IN PROGRESS: steps 1 to 5 DONE 2026-12-23)
 
 1. **The references to objects that may go (DONE 2026-12-22, `sdkgen/references.py`).** The game refers to an object that may go through 0x28
    bytes: a table, a place in the list the object keeps of them, the reference's own address, and the object's, which the game clears when the
@@ -1368,9 +1136,28 @@ Output: `told` and `answers` in `data/<build>/savedwork.json`, `include/sow/save
      what is stored there. Without that rule the two names `Quest::Unk0190Entry` has from the database would be lost; it changed four places.
    - CONTROLS: what no proof asks of the 486 fits at every one (a pointer first, 8 bytes at +8, a uint32 or nothing at +0x10, a byte at +0x14), as at 103 of the
      8,110 other pointers. The 11 lists of the saved objects reached from the classes lie where their own save code has them, and are as long.
-4. **The saved objects' own.** Their lists are a `Range<T>` still, by the loops that go over them: `DynArray<T>` where a function that adds or frees shows it;
-   and their references by the tables that the classes' own have shown (`saved::Inventory`'s 25 in place among them).
-5. **Lists freed in place (LEAD).** Some 30 more places have the four fields (`CPlayerObj` +0x3E38, `NavMarker` +0x4C0, `InventoryModel` +0x170), but the compiler wrote
+4. **The references behind the classes' pointers (DONE 2026-12-23, `sdkgen/references.py`).** What an object behind a pointer holds is known by the tables
+   stored in it, as in a class, whatever class's code stores them: 288 references in 76 kinds of object (68 in what `CPlayerObj` +0x2FC8 leads to, 51 in what
+   `NPC` +0x2CE8 does), of 59 types, 31 of which no class's own reference is of. With the classes' own that is 590 of 111 types.
+   - What code does with the object of any one of a type is said of the type: 16 types have such proof behind pointers or in a list's elements, and 10 of those no other. 422 now say
+     what they lead to: 233 a class or a saved object (`NPC::Unk2CE8View::m_refUnk0540`, an `AINodePatrol`), 189 a view. Of the lists that hold
+     references 69 say to what, where 63 did: an NPC's 22 lists at `NPC::m_aUnk2F50` lead to AI nodes.
+   - CONTROLS: no two lie over each other, and no member contradicts one. 6 types are shown a class both by the classes' own and by these, each time on one
+     line of classes. The builds agree on every place and which are of one type.
+5. **What is added to a list, and the saved objects' own (DONE 2026-12-23, `sdkgen/growing.py`, `savedwork.py`).** Run on a made-up list, a function that
+   adds an element writes it whole, a reference with its table, its links to itself and its own address too, so it says where one lies in an element.
+   - 55 types of list (53 on GOG) make one: 45 (44) just where the walk already knew one, the others where nothing did, and none is known that the adding
+     function does not make. 23 more lists hold references, 9 of them in a struct of the element, and a table so made shows 3 more in a class
+     (`CBehaviorVisualization` +0x6FC0): 593 of 111 types.
+   - The code that works on the saved objects hands 70 of their lists to such functions, 22 of them lists the save code names: each is a `DynArray<T>` in place
+     of a `Range<T>` and the two members after it. 7 of `QuestMgr`'s do so on Steam alone (GOG's compiler wrote the functions out in place): a list grows
+     where one build shows it. 3 lists are new, for a step inside an element is a loop over an array in it, and does not say how long the element is.
+   - Two of their lists hold references of types the classes know: a captain's of characters, and the manager's of `StreamingStamp`s.
+   - CONTROL: the proof asks nothing of a list's other two parts; at all 70 the code uses a byte at +0x14, and at 65 a number of 4 bytes at +0x10.
+6. **What builds an object.** A pointer's object is most often made where it is stored: memory allocated for a constant size, handed to a constructor. That
+   says how large it is, whose table it has, what it begins with and which references and lists it holds, of kinds no code of the classes shows
+   (`saved::Inventory`'s two arrays of 10 and 15 elements of 0x28 bytes have a place in a list and a pointer each, and only its constructor stores their tables).
+7. **Lists freed in place (LEAD).** Some 30 more places have the four fields (`CPlayerObj` +0x3E38, `NavMarker` +0x4C0, `InventoryModel` +0x170), but the compiler wrote
    the freeing out where it is done, so no function is handed them. A loop that frees what the byte at +0x14 says is owned would show them.
 
 ---

@@ -7,6 +7,7 @@
 
 namespace sow {
 
+class GameBase;
 // What 16 members point to (roadmap 3.14):
 //   AnimatedCameraAnchor::m_pUnk0208, AvianObject::m_pUnk0218, CAnimatedExtra::m_pUnk0258, CBehaviorVisualization::m_pUnkF618,
 //   CCharacterVisualization::m_pUnk0250, CClientModelBase::m_pUnk01D0, CGlyphItemModel::m_pUnk0420, CWorldUICharacter::m_pUnk0898,
@@ -14,12 +15,8 @@ namespace sow {
 //   InventoryModelProjectile::m_pUnk0208, Prop::m_pUnk0258, SpiderObject::m_pUnk0620, WorldPerspectivePuzzle::m_pUnk0240
 struct AnimatedCameraAnchorUnk0208View : ObjectView {
     uint8 _pad_0000[0x50];
-    void* m_pUnk0050;                        // +0x50  an address is stored in it, Steam 0x703817, GOG 0x70b2f3
-    void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x703822, GOG 0x70b2fe
-    void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x70382d, GOG 0x70b309
+    Reference<GameBase> m_refUnk0050;        // +0x50  a reference: the table of one lies in it, its type's function Steam 0x7ab3a0, GOG 0x7a5c10
 };
-static_assert(offsetof(AnimatedCameraAnchorUnk0208View, m_pUnk0050) == 0x50, "AnimatedCameraAnchorUnk0208View::m_pUnk0050");
-static_assert(offsetof(AnimatedCameraAnchorUnk0208View, m_pUnk0058) == 0x58, "AnimatedCameraAnchorUnk0208View::m_pUnk0058");
-static_assert(offsetof(AnimatedCameraAnchorUnk0208View, m_pUnk0060) == 0x60, "AnimatedCameraAnchorUnk0208View::m_pUnk0060");
+static_assert(offsetof(AnimatedCameraAnchorUnk0208View, m_refUnk0050) == 0x50, "AnimatedCameraAnchorUnk0208View::m_refUnk0050");
 
 }  // namespace sow

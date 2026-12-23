@@ -11,6 +11,8 @@ namespace db {
 struct Fire_FireStreamFX;
 }  // namespace db
 
+class BaseClass;
+
 // FireStreamEffectPreviewer
 //   size 0x130 (304 bytes), concrete, ClassDef flags 0x8000
 //   parent: EffectPreviewer; 37 virtual slots
@@ -31,16 +33,8 @@ public:
     struct Unk0128View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1bb329, GOG 0x1869fa
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x176305, GOG 0x1e2859
-        void* m_pUnk0010;                        // +0x10  an address is stored in it, Steam 0x668464, GOG 0x660234
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x66846f, GOG 0x66023f
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x66847a, GOG 0x66024a
-        uint8 _pad_0028[0x8];
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x252ef8, GOG 0x10ee40
-        void* m_pUnk0038;                        // +0x38  an address is stored in it, Steam 0x66841c, GOG 0x6601ec
-        void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x668427, GOG 0x6601f7
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x668432, GOG 0x660202
-        uint8 _pad_0050[0x8];
-        uint64 m_Unk0058;                        // +0x58  kind not proven: compared with zero, Steam 0x197fa0, GOG 0x21b520
+        Reference<BaseClass> m_refUnk0010;       // +0x10  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x252ef8, GOG 0x10ee40
+        Reference<void> m_refUnk0038;            // +0x38  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x197fa0, GOG 0x21b520
         DynArray<Bytes<0x18>> m_aUnk0060;        // +0x60  a list that grows: what adds to one or frees it is handed this, Steam 0x1d79068, GOG 0x1d923f8
         DynArray<Bytes<0xC>> m_aUnk0078;         // +0x78  a list that grows: what adds to one or frees it is handed this, Steam 0x198d28, GOG 0x21c2a8
         void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x198810, GOG 0x21bd90
@@ -82,14 +76,8 @@ static_assert(sizeof(FireStreamEffectPreviewer) == 0x130, "FireStreamEffectPrevi
 static_assert(offsetof(FireStreamEffectPreviewer, m_pUnk0128) == 0x128, "FireStreamEffectPreviewer::m_pUnk0128");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0000) == 0x0, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0000");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0008) == 0x8, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0008");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0010) == 0x10, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0010");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0018) == 0x18, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0018");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0020) == 0x20, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0020");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0030) == 0x30, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0030");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0038) == 0x38, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0038");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0040) == 0x40, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0040");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0048) == 0x48, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0048");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_Unk0058) == 0x58, "FireStreamEffectPreviewer::Unk0128View::m_Unk0058");
+static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_refUnk0010) == 0x10, "FireStreamEffectPreviewer::Unk0128View::m_refUnk0010");
+static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_refUnk0038) == 0x38, "FireStreamEffectPreviewer::Unk0128View::m_refUnk0038");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_aUnk0060) == 0x60, "FireStreamEffectPreviewer::Unk0128View::m_aUnk0060");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_aUnk0078) == 0x78, "FireStreamEffectPreviewer::Unk0128View::m_aUnk0078");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0090) == 0x90, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0090");

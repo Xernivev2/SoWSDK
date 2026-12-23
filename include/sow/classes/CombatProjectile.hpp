@@ -5,7 +5,9 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/classes/BaseClass.hpp"
+#include "sow/views/AvianObjectUnk04D0Unk0400Entry.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
+#include "sow/views/CCharacterUnk21B0View.hpp"
 #include "sow/enums.hpp"
 
 namespace sow {
@@ -62,15 +64,9 @@ public:
         db::Combat_Tree* m_pUnk0058;             // +0x58  it leads to a Combat.Tree record: a getter of its settings is handed it, Steam 0x4efdd0, GOG 0x51b70c; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 _pad_0060[0x20];
         void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x113bf66, GOG 0x1172efe
-        void* m_pUnk0088;                        // +0x88  an address is stored in it, Steam 0x76d297, GOG 0x7672df
-        void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x76d2a1, GOG 0x7672e9
-        void* m_pUnk0098;                        // +0x98  memory is reached through it, Steam 0x76d2ac, GOG 0x7672f4
-        uint8 _pad_00A0[0x8];
-        void* m_pUnk00A8;                        // +0xA8  memory is reached through it, Steam 0x6e3ad6, GOG 0x6e3086
-        void* m_pUnk00B0;                        // +0xB0  an address is stored in it, Steam 0x76d24e, GOG 0x767296
-        void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x76d260, GOG 0x7672a8
-        void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x76d26b, GOG 0x7672b3
-        uint8 _pad_00C8[0x18];
+        Reference<CCharacterCombatView> m_refUnk0088; // +0x88  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0x6e3ad6, GOG 0x6e3086
+        Reference<CCharacterCombatView> m_refUnk00B0; // +0xB0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760
+        uint8 _pad_00D8[0x8];
         db::Combat_Attack* m_pUnk00E0;           // +0xE0  it leads to a Combat.Attack record: a getter of its settings is handed it, Steam 0x698394, GOG 0x698708; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_00E8[0x38];
         void* m_pUnk0120;                        // +0x120  memory is reached through it, Steam 0x15c621, GOG 0x4cfec5
@@ -87,18 +83,9 @@ public:
         void* m_pUnk0200;                        // +0x200  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         uint32 m_Unk0208;                        // +0x208  kind not proven: compared with zero, Steam 0x6ca858, GOG 0x6cc628
         uint8 _pad_020C[0xC];
-        void* m_pUnk0218;                        // +0x218  an address is stored in it, Steam 0x43fea3, GOG 0x18937b
-        void* m_pUnk0220;                        // +0x220  memory is reached through it, Steam 0x43fead, GOG 0x189385
-        void* m_pUnk0228;                        // +0x228  memory is reached through it, Steam 0x43feb8, GOG 0x189390
-        uint8 _pad_0230[0x10];
-        void* m_pUnk0240;                        // +0x240  an address is stored in it, Steam 0x15c927, GOG 0x4cdfff
-        void* m_pUnk0248;                        // +0x248  memory is reached through it, Steam 0x15c931, GOG 0x4ce009
-        void* m_pUnk0250;                        // +0x250  memory is reached through it, Steam 0x15c93c, GOG 0x4ce014
-        uint8 _pad_0258[0x10];
-        void* m_pUnk0268;                        // +0x268  an address is stored in it, Steam 0xe898db, GOG 0xe793ab
-        void* m_pUnk0270;                        // +0x270  memory is reached through it, Steam 0xe898e5, GOG 0xe793b5
-        void* m_pUnk0278;                        // +0x278  memory is reached through it, Steam 0xe898f0, GOG 0xe793c0
-        uint8 _pad_0280[0x10];
+        Reference<CCharacterUnk21B0View> m_refUnk0218; // +0x218  a reference: the table of one lies in it, its type's function Steam 0x4401c0, GOG 0x1896a0
+        Reference<void> m_refUnk0240;            // +0x240  a reference: the table of one lies in it, its type's function Steam 0x7f53b0, GOG 0x7f1130
+        Reference<void> m_refUnk0268;            // +0x268  a reference: the table of one lies in it, its type's function Steam 0xe91330, GOG 0xe80e10
         void* m_pUnk0290;                        // +0x290  memory is reached through it, Steam 0x176305, GOG 0x1e2859
         uint8 _pad_0298[0x8];
         DynArray<uint64> m_aUnk02A0;             // +0x2A0  a list that grows: what adds to one or frees it is handed this, Steam 0x2ebc00, GOG 0x49a29c
@@ -139,12 +126,10 @@ public:
         DynArray<uint64> m_aUnk03D8;             // +0x3D8  a list that grows: what adds to one or frees it is handed this, Steam 0x71b73c, GOG 0x71f138
         void* m_pUnk03F0;                        // +0x3F0  memory is reached through it, Steam 0x114e74, GOG 0x190ea8
         void* m_pUnk03F8;                        // +0x3F8  memory is reached through it, Steam 0x15c82f, GOG 0x4cf77b
-        DynArray<Bytes<0x30>> m_aUnk0400;        // +0x400  a list that grows: what adds to one or frees it is handed this, Steam 0x6e39bc, GOG 0x6e2f6c
+        DynArray<AvianObjectUnk04D0Unk0400Entry> m_aUnk0400; // +0x400  a list that grows: what adds to one or frees it is handed this, Steam 0x6e39bc, GOG 0x6e2f6c
         uint8 _pad_0418[0x30];
-        void* m_pUnk0448;                        // +0x448  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
-        void* m_pUnk0450;                        // +0x450  memory is reached through it, Steam 0x1913c1, GOG 0x1fda41
-        void* m_pUnk0458;                        // +0x458  memory is reached through it, Steam 0x1913cc, GOG 0x1fda4c
-        uint8 _pad_0460[0x58];
+        Reference<CCharacterCombatView> m_refUnk0448; // +0x448  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760
+        uint8 _pad_0470[0x48];
         uint32 m_Unk04B8;                        // +0x4B8  kind not proven: compared with zero, Steam 0x115f3b0, GOG 0x1182c10
         uint8 _pad_04BC[0xC];
         DynArray<uint64> m_aUnk04C8;             // +0x4C8  a list that grows: what adds to one or frees it is handed this, Steam 0x1cbe08, GOG 0x324538
@@ -457,13 +442,8 @@ static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0048) == 0x48, "Comb
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0050) == 0x50, "CombatProjectile::Unk01B0View::m_pUnk0050");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0058) == 0x58, "CombatProjectile::Unk01B0View::m_pUnk0058");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0080) == 0x80, "CombatProjectile::Unk01B0View::m_pUnk0080");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0088) == 0x88, "CombatProjectile::Unk01B0View::m_pUnk0088");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0090) == 0x90, "CombatProjectile::Unk01B0View::m_pUnk0090");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0098) == 0x98, "CombatProjectile::Unk01B0View::m_pUnk0098");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk00A8) == 0xA8, "CombatProjectile::Unk01B0View::m_pUnk00A8");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk00B0) == 0xB0, "CombatProjectile::Unk01B0View::m_pUnk00B0");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk00B8) == 0xB8, "CombatProjectile::Unk01B0View::m_pUnk00B8");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk00C0) == 0xC0, "CombatProjectile::Unk01B0View::m_pUnk00C0");
+static_assert(offsetof(CombatProjectile::Unk01B0View, m_refUnk0088) == 0x88, "CombatProjectile::Unk01B0View::m_refUnk0088");
+static_assert(offsetof(CombatProjectile::Unk01B0View, m_refUnk00B0) == 0xB0, "CombatProjectile::Unk01B0View::m_refUnk00B0");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk00E0) == 0xE0, "CombatProjectile::Unk01B0View::m_pUnk00E0");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0120) == 0x120, "CombatProjectile::Unk01B0View::m_pUnk0120");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0128) == 0x128, "CombatProjectile::Unk01B0View::m_pUnk0128");
@@ -476,15 +456,9 @@ static_assert(offsetof(CombatProjectile::Unk01B0View, m_aUnk01D0) == 0x1D0, "Com
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_aUnk01E8) == 0x1E8, "CombatProjectile::Unk01B0View::m_aUnk01E8");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0200) == 0x200, "CombatProjectile::Unk01B0View::m_pUnk0200");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_Unk0208) == 0x208, "CombatProjectile::Unk01B0View::m_Unk0208");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0218) == 0x218, "CombatProjectile::Unk01B0View::m_pUnk0218");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0220) == 0x220, "CombatProjectile::Unk01B0View::m_pUnk0220");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0228) == 0x228, "CombatProjectile::Unk01B0View::m_pUnk0228");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0240) == 0x240, "CombatProjectile::Unk01B0View::m_pUnk0240");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0248) == 0x248, "CombatProjectile::Unk01B0View::m_pUnk0248");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0250) == 0x250, "CombatProjectile::Unk01B0View::m_pUnk0250");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0268) == 0x268, "CombatProjectile::Unk01B0View::m_pUnk0268");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0270) == 0x270, "CombatProjectile::Unk01B0View::m_pUnk0270");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0278) == 0x278, "CombatProjectile::Unk01B0View::m_pUnk0278");
+static_assert(offsetof(CombatProjectile::Unk01B0View, m_refUnk0218) == 0x218, "CombatProjectile::Unk01B0View::m_refUnk0218");
+static_assert(offsetof(CombatProjectile::Unk01B0View, m_refUnk0240) == 0x240, "CombatProjectile::Unk01B0View::m_refUnk0240");
+static_assert(offsetof(CombatProjectile::Unk01B0View, m_refUnk0268) == 0x268, "CombatProjectile::Unk01B0View::m_refUnk0268");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0290) == 0x290, "CombatProjectile::Unk01B0View::m_pUnk0290");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_aUnk02A0) == 0x2A0, "CombatProjectile::Unk01B0View::m_aUnk02A0");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_aUnk02B8) == 0x2B8, "CombatProjectile::Unk01B0View::m_aUnk02B8");
@@ -525,9 +499,7 @@ static_assert(offsetof(CombatProjectile::Unk01B0View, m_aUnk03D8) == 0x3D8, "Com
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk03F0) == 0x3F0, "CombatProjectile::Unk01B0View::m_pUnk03F0");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk03F8) == 0x3F8, "CombatProjectile::Unk01B0View::m_pUnk03F8");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_aUnk0400) == 0x400, "CombatProjectile::Unk01B0View::m_aUnk0400");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0448) == 0x448, "CombatProjectile::Unk01B0View::m_pUnk0448");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0450) == 0x450, "CombatProjectile::Unk01B0View::m_pUnk0450");
-static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk0458) == 0x458, "CombatProjectile::Unk01B0View::m_pUnk0458");
+static_assert(offsetof(CombatProjectile::Unk01B0View, m_refUnk0448) == 0x448, "CombatProjectile::Unk01B0View::m_refUnk0448");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_Unk04B8) == 0x4B8, "CombatProjectile::Unk01B0View::m_Unk04B8");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_aUnk04C8) == 0x4C8, "CombatProjectile::Unk01B0View::m_aUnk04C8");
 static_assert(offsetof(CombatProjectile::Unk01B0View, m_pUnk04E0) == 0x4E0, "CombatProjectile::Unk01B0View::m_pUnk04E0");

@@ -8,6 +8,8 @@
 
 namespace sow {
 
+class BaseClass;
+
 // AINodeSet
 //   size 0x178 (376 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -68,7 +70,7 @@ public:
         return reinterpret_cast<void (*)(AINodeSet*, void*)>(at)(this, pSmartObjectPickerOverride);
     }
 
-    DynArray<Reference<void>> m_aUnk0120;        // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x1ac83f4, GOG 0x1ae8120
+    DynArray<Reference<BaseClass>> m_aUnk0120;   // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x1ac83f4, GOG 0x1ae8120
     // +0x120 ptr/r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
     // +0x128 r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
     uint8 m_bEnabled;                            // +0x138  derived

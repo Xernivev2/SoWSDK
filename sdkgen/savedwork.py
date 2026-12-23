@@ -23,6 +23,10 @@ on until no function is handed anything new.
   a class check. One of a class's own pointers leads to an object here by the second rule of a link.
 - AN ARRAY IN PLACE is one whose address is handed to a function that indexes it, or builds it element by element (inplace.py): how long
   it is and how wide an element. What the code does with any element is filed under the first.
+- A LIST THAT GROWS (roadmap 3.18, step 5) is one whose address is handed to a function that adds an element to such a list or frees it (growing.py): the
+  function says how wide an element is, and which references it makes in each. One build shows it for both, whose lists lie alike: the
+  other's compiler may have written the function out in place. A step that the element's length is a multiple of goes over an array in it.
+- A REFERENCE leads where its target is shown to; where nothing shows that, where the classes' references of its type do (`lead`).
 - An object's SIZE is what the game's free is handed with its address (`operator delete(p, size)`, which the classes' destructors call).
 - A function that reaches below the address it is handed reads a block's header (the allocator's free): it is left out, as in fields.py.
 - THE LOOKUP: a captain is found by a KEY, its faction's record and its number in that faction's list. The function is one of two
@@ -47,6 +51,7 @@ from .database import CATEGORY, RECORD as RECORD_AT
 from .emulate import EmuError, Program
 from .flowgraph import FlowGraph
 from .globalobj import PlacesByTarget
+from .growing import Growers
 from .inplace import MOST, Builders, Indexers
 from .insns import Decoder
 from .luahelpers import HelperReader
@@ -261,7 +266,7 @@ class WorkWalks(Telling, SaveWalks):
         self.askers: Dict[int, Set[int]] = collections.defaultdict(set)            # who asked for that
         self.met: Dict[Where, Set[int]] = collections.defaultdict(set)             # {a pointer that leads to nothing known: who reads past it}
         self.went: Dict[str, Set[int]] = collections.defaultdict(set)              # {an object: who follows a value through it}
-        self.indexers, self.builders, self.rooms = Indexers(self.pe), Builders(self.pe), Rooms(self.pe)
+        self.indexers, self.builders, self.rooms, self.growers = Indexers(self.pe), Builders(self.pe), Rooms(self.pe), Growers(self.pe)
         self.free: Optional[int] = None                 # the game's `operator delete(p, size)`
         self.params = SlotParams(reader, fg, block)     # which parameters a function reads
         self.fn, self.nested, self.deepest = 0, 0, 0
@@ -532,8 +537,9 @@ class Work:
         return out
 
     def _lists(self) -> Dict[Where, Dict]:
-        """{the place of a list's first pointer: {"how", "end", "stride", "by": a function that walks it}}, of those not known yet: one whose
-        end every function that walks it reads at one place, and whose elements all find equally wide."""
+        """{the place of a list's first pointer: {"how", "end", "stride", "by": a function that adds to it, or walks it}}, of those not known yet:
+        one whose end every function that walks it reads at one place, and whose elements all find equally wide, what adds to it included. A
+        step an element is a multiple of, by what adds one, goes over an array in it."""
         ends: Dict[Where, Set[Tuple[str, int]]] = collections.defaultdict(set)
         steps: Dict[Where, Set[int]] = collections.defaultdict(set)
         by: Dict[Where, int] = {}
@@ -549,8 +555,28 @@ class Work:
             for (root, path), wide in w.strides.items():
                 for at, _doubt in self._places(fn, root, path):
                     steps[at.object, at.path + (at.moved,)] |= wide
+        for k, fns in self.grown().items():
+            if wide := set(fns.values()) - {0}:
+                ends[k].add(("range", LIST // 2))
+                steps[k] = wide | {n for n in steps[k] if any(w % n for w in wide)}
+                by[k] = min(fn for fn, n in fns.items() if n)
         return {k: {"how": min(e)[0], "end": min(e)[1], "stride": min(steps[k]), "by": by[k]} for k, e in sorted(ends.items())
                 if len(e) == 1 and len(steps[k]) == 1 and not self._known(*k)}
+
+    def grown(self) -> Dict[Where, Dict[int, int]]:
+        """{the place of a list the game grows: {a function that adds to it or frees it: how wide it finds an element, 0 where it does not say}}: one
+        whose address such a function is handed (growing.py)."""
+        out: Dict[Where, Dict[int, int]] = collections.defaultdict(dict)
+        for (fn, j), given in self.given.items():
+            if not j and given and (wide := self.walks.growers(fn)) is not None:
+                for at, _doubt in given:
+                    out[at.object, at.path + (at.moved,)][fn] = wide
+        return out
+
+    def makes(self) -> List[Tuple[Where, int, int]]:
+        """[(a place of a list's elements, a function that adds one, the table of the reference it makes there)]."""
+        return [((name, path + (x,)), fn, table) for (name, path), fns in sorted(self.grown().items()) for fn in sorted(fns, reverse=True)
+                for x, table in sorted(self.walks.growers.makes(fn).items())]
 
     def _arrays(self) -> Dict[Where, Dict]:
         """{the place of an array's first element: {"count", "stride", "by": a function that has it indexed or built}}, of those not known yet: one no
@@ -677,8 +703,11 @@ class Work:
         return sorted(self.walks.params.record(fn)["definite"])
 
     def tables(self) -> Dict[Where, Dict[int, int]]:
-        """{a place: {an address in the image that is stored there: a function that does}}, tables of functions among them."""
+        """{a place: {an address in the image that is stored there: a function that does}}, tables of functions among them, those of what it adds
+        to a list included."""
         out: Dict[Where, Dict[int, int]] = collections.defaultdict(dict)
+        for at, fn, table in self.makes():
+            out[at][table] = fn
         for fn in sorted(self.done, reverse=True):
             for (root, path, _g), addresses in self.walks.walk(fn).images.items():
                 for at, _doubt in self._places(fn, root, path) if path else ():
@@ -687,9 +716,9 @@ class Work:
 
     def references(self, tables: Optional[Dict[Where, Dict[int, int]]] = None) -> Dict[Where, int]:
         """{the place of a reference: a function that shows it}: it holds its own address, or a table that one of those does, or a function
-        that takes one reads the same of it. `tables`: self.tables()."""
+        that takes one reads the same of it, or what adds to a list makes one in each element. `tables`: self.tables()."""
         tables = self.tables() if tables is None else tables
-        out, more = {}, self.own(ITSELF)
+        out, more = {}, {**{at: fn for at, fn, _table in self.makes()}, **self.own(ITSELF)}
         while more:
             out.update(more)
             theirs = {a for at in out for a in tables.get(at, ())}
@@ -1059,6 +1088,7 @@ def document(work: Work, got: Dict, functions: Dict[int, Set[str]], records: Dic
                             **({"type": f"0x{of:x}"} if (of := typed(tables.get(at, ()), slots)) is not None else {})} for at, fn in sorted(refs.items())],
             "heads": [{"at": placed(*at), "by": f"0x{fn:x}"} for at, fn in sorted(work.heads().items())],
             "lists": [{"at": placed(*at), **row, "by": f"0x{work.why[at]:x}"} for at, row in sorted(work.shapes.lists.items())],
+            "grown": [{"at": placed(*at), "size": max(fns.values()), "by": f"0x{min(fns):x}"} for at, fns in sorted(work.grown().items())],
             "arrays": [{"at": placed(*at), **row, "by": f"0x{work.why[at]:x}"} for at, row in sorted(work.shapes.arrays.items())],
             "behind": classes, "held": held(work, got), "lookup": find,
             "keys": keys(work, int(find["function"], 16), find["key"], got["known"], functions) if find else [],
@@ -1126,8 +1156,8 @@ def control(saved: Dict, rows: Dict[str, Dict[int, Dict]]) -> Tuple[int, List[st
 def agreed(docs: Dict[str, Dict]) -> Dict:
     """What every build shows of the links, the lists, the pointers to and from classes, the lookup and the keys: a row of each, with "by"
     the function of each build; "differ": what one shows and another does not; "one": a class of what a pointer leads to that one build
-    shows, by a method called on it, where the other shows none (its compiler wrote the method out in place), or a reference or a head.
-    A list's elements are references where one build shows it: the list is as wide on both."""
+    shows, by a method called on it, where the other shows none (its compiler wrote the method out in place), a list that grows, a reference or
+    a head. A list grows, and its elements are references, where one build shows it: it lies at one place on both, and is as wide."""
     out: Dict = {"differ": [], "one": []}
     for kind, names in (("links", ("to",)), ("lists", ("how", "end", "stride")), ("arrays", ("count", "stride")), ("sizes", ("size",)), ("rooms", ("size",)),
                         ("behind", ("is",)), ("held", ("to",)), ("keys", ("is",))):
@@ -1148,9 +1178,13 @@ def agreed(docs: Dict[str, Dict]) -> Dict:
             if len(to) > 1:
                 out["differ"].append(f"{kind} {at} {' '.join(sorted(to))}")
             if len(by) == len(docs) or kind == "references" and at in wide:
-                out[kind].append({"at": at, **({"to": to.pop()} if len(to) == 1 else {}), "by": by})
+                types = {b: t for b, r in rows.items() if (t := r.get(at, {}).get("type")) is not None}
+                out[kind].append({"at": at, **({"to": to.pop()} if len(to) == 1 else {}), **({"types": types} if types else {}), "by": by})
             else:
                 out["one"].append(f"{kind} {at}")
+    rows = {b: {r["at"]: r for r in d["grown"]} for b, d in docs.items()}
+    out["grown"] = [{"at": at, "by": {b: r[at]["by"] for b, r in rows.items() if at in r}} for at in sorted(set().union(*rows.values()))]
+    out["one"] += [f"grown {r['at']}" for r in out["grown"] if len(r["by"]) < len(docs)]
     finds = {b: d["lookup"] for b, d in docs.items()}
     alike = {json.dumps({k: v for k, v in (f or {}).items() if k != "function"}, sort_keys=True) for f in finds.values()}
     out["told"], out["answers"] = _told_alike(docs)
@@ -1158,6 +1192,15 @@ def agreed(docs: Dict[str, Dict]) -> Dict:
     if out["lookup"] is None and any(finds.values()):
         out["differ"].append("lookup")
     return out
+
+
+def lead(references: List[Dict], classes: Dict[Tuple[str, str], str]) -> None:
+    """Say of `agreed`'s references that nothing says it of what they lead to: where those of their types in the engine's classes do
+    (`classes`: references.classes_of's)."""
+    for r in references:
+        to = {classes.get(t) for t in r.get("types", {}).items()} if "to" not in r else set()
+        if len(to) == 1 and None not in to:
+            r.update({"to": to.pop(), "alike": True})
 
 
 def _told_alike(docs: Dict[str, Dict]) -> Tuple[List[Dict], List[Dict]]:
@@ -1179,14 +1222,14 @@ def compare(a: Dict, b: Dict) -> Dict:
     """fields.compare's of the places, with what one build shows and the other does not of the rest among "differ"."""
     got, places = agreed({"a": a, "b": b}), fields.compare(a, b)
     return {**places, "ways": sum(len(got[k]) for k in ("links", "behind", "held", "keys")),
-            **{k: len(got[k]) for k in ("lists", "arrays", "sizes", "rooms", "references", "heads", "told", "answers")},
+            **{k: len(got[k]) for k in ("lists", "grown", "arrays", "sizes", "rooms", "references", "heads", "told", "answers")},
             "differ": got["differ"] + places["differ"], "one": got["one"] + places["one"]}
 
 
 def compare_line(c: Dict) -> str:
     n = c["alike"] + len(c["fuller"])
     return (f"| What the code that works on the saved objects shows (roadmap 3.16) | {n} places alike, {len(c['one'])} on one build only, {c['ways']} "
-            f"pointers and keys, {c['lists']} lists, {c['arrays']} arrays in place, {c['sizes']} sizes, {c['rooms']} rooms of texts, {c['references']} references and "
+            f"pointers and keys, {c['lists']} lists, {c['grown']} that grow, {c['arrays']} arrays in place, {c['sizes']} sizes, {c['rooms']} rooms of texts, {c['references']} references and "
             f"{c['heads']} heads of linked lists alike, {c['told']} places and {c['answers']} functions the reports name, {len(c['differ'])} differ{': ' if c['differ'] else ''}{', '.join(c['differ'][:8])} |")
 
 

@@ -498,7 +498,10 @@ def cmd_headers(args) -> int:
     leads = savedptrs.held(savedwork.agreed(sdocs)) if sdocs else {}
     # roadmap 3.18: the references in the classes
     refs = references.agreed({b: odocs[b]["references"] for b in first}) if odocs else {}
-    objects = references.led_to(objects, refs)
+    own_refs = {at: by for at, by in refs.items() if at[0] in size}
+    objects = references.led_to(objects, own_refs)
+    shown_there = references.shown_to({b: odocs[b]["references"] for b in first}) if odocs else {}
+    ref_classes = references.classes_of(objects, own_refs, shown_there)
     same = savedptrs.behind(objects, leads)
     objects = {n: o for n, o in objects.items() if n not in same}
     behind = setnames.mark({n: o["fields"] for n, o in objects.items()}, odocs, declared) if declared else {}
@@ -528,6 +531,8 @@ def cmd_headers(args) -> int:
     named_views = views
     saved = {b: cats[b].get("saved", {"objects": []}) for b in first}
     work = savedwork.proven(savedptrs.pooled(sdocs, odocs, same), declared, searches) if sdocs else None
+    if work:
+        savedwork.lead(work["references"], ref_classes)
     to_saved = savedptrs.declare(members, leads)
     keyed = savedptrs.give_keys(members, work["keys"], work["lookup"], emit_saved.faction_type(saved, work)) if work and work["lookup"] else []
     recordtypes.annotate(records, pointed.named_behind(objects, named_views))
@@ -537,8 +542,10 @@ def cmd_headers(args) -> int:
     in_classes = arrays.agreed({b: fdocs[b] for b in first}) if fdocs else {}
     held_in = lists.elements(grown, objects)
     of_lists = {e.object for e in held_in.values()}
-    views, shared = pointed.views({n: o for n, o in objects.items() if n not in of_lists}, members, named_views, size, in_classes)
-    in_refs, not_refs = lists.with_references(members, views, shared, refs, grown, held_in)
+    elsewhere = references.led_elsewhere(objects, own_refs, [by for at, by in refs.items() if at not in own_refs] +
+                                         [by for found in grown.values() for by in found.references.values()])
+    views, shared = pointed.views({n: o for n, o in objects.items() if n not in of_lists}, members, named_views, size, in_classes, elsewhere)
+    in_refs, not_refs = lists.with_references(members, views, shared, refs, grown, held_in, shown_there)
     in_lists, not_lists = lists.declare(members, views, shared, grown, held_in, record_types)
     refused += not_alike + not_refs + not_lists
     only_moved = fields.leads(fdocs) if fdocs else {}

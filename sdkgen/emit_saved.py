@@ -3,7 +3,8 @@
 factions, pools and events, what they wear, the quests' state.
 
 Each object `saved` reads on every build alike becomes a struct in `sow::saved`, its fields at their offsets under the
-names the game saves them by, a list one that a range-for walks, elements that lie in the object a C++ array. An element of
+names the game saves them by, a list one that a range-for walks (a `DynArray`, the engine's own, where the code grows it, else a `Range`), elements that
+lie in the object a C++ array. An element of
 either is a struct `<Name>Entry` of the exact size the game steps by, what a pointer of no object's leads to a `<Name>Data`. An object's size is known only
 where a list holds it in place: the others say so, and a mod reaches them by pointer. A record is a `db::Record*`,
 with the category the game looks it up in: `Is<T>()` and the getters of sow/db/ read it. What the code that works on an object shows of its other places (savedwork.py)
@@ -23,6 +24,7 @@ from typing import Dict, List, Optional, Sequence, Set, Tuple
 from . import telemetry
 from .facts import parse_type
 from .fields import declare, member_type
+from .growing import SIZE as GROWN
 from .recordtypes import said as leads_to
 from .saved import agreed
 from .savedwork import REFERENCE, TARGET
@@ -33,7 +35,8 @@ KEY, KEY_FIELDS = (0, 8), ("m_pFactionRecord", "m_nFactionID")          # where 
 WHOLE = {1: "uint8", 2: "uint16", 4: "uint32", 8: "uint64"}
 LISTS = "list", "row"
 UNTOLD = "how long it may be is not known"     # of a text that no call shows the room of
-LIST = 16                               # bytes a list takes: two pointers, or a pointer and a count with what aligns it
+LIST = 16                               # bytes a list takes: two pointers, or a pointer and a count with what aligns it;
+                                        # one the game grows (growing.SIZE) has how many elements there is room for and whether it owns them
 HEAD = r"""
 #include <cstddef>
 #include <initializer_list>
@@ -181,7 +184,7 @@ def by_element(work: Dict, named: Sequence[Dict] = ()) -> Dict:
             key, off = moved(key, int(off, 16))
             return f"{key}+0x{off:x}"
         arrays = [at if j == i else place(at) for j, at in enumerate(arrays)]
-        for kind in ("links", "behind", "lists", "rooms", "references", "heads"):
+        for kind in ("links", "behind", "lists", "grown", "rooms", "references", "heads"):
             out[kind] = [{**x, "at": place(x["at"])} for x in out.get(kind, ())]
         held = [moved(k["in"], int(k["at"], 16)) if k["is"] == "object" else None for k in out["keys"]]
         out["keys"] = [{**k, "in": to[0], "at": f"0x{to[1]:x}"} if to is not None else k for k, to in zip(out["keys"], held)]
@@ -206,6 +209,7 @@ class Writer:
         self.links = {r["at"]: r for r in self.work["links"]}
         self.behind = {r["at"]: r for r in self.work["behind"]}
         self.lists = {r["at"]: r for r in self.work.get("lists", ())}
+        self.grown = {r["at"] for r in self.work.get("grown", ())}
         self.arrays = {r["at"]: r for r in self.work.get("arrays", ())}
         self.freed = {r["at"]: r for r in self.work.get("sizes", ())}
         self.rooms = {r["at"]: r["size"] for r in self.work.get("rooms", ())}
@@ -240,6 +244,8 @@ class Writer:
         for f in rows:
             if _in_place(f):
                 f["room"] = self.rooms.get(f"{key}+0x{f['at']:x}")
+            if f["is"] == "list":
+                f["grown"] = f"{key}+0x{f['at']:x}" in self.grown
             of = f["of"] if f["is"] in LISTS else f
             inside = f"{key}{{0x{f['at']:x}}}" if f["is"] == "row" else f"{key}[0x{f['at']:x}]"
             for r in [f, of] if of is not f else [f]:
@@ -287,9 +293,9 @@ class Writer:
         for place, r in self.lists.items():
             within, _plus, at = place.rpartition("+")
             at = int(at, 16)
-            if within == key and r["end"] == LIST // 2 and not any(lo < at + LIST and at < hi for lo, hi in taken):
-                out.append({"at": at, "is": "list", "how": r["how"], "stride": r["stride"], "of": self._element(f"{key}[0x{at:x}]", r["stride"]),
-                            "found": self._where(r["by"])})
+            f = {"at": at, "is": "list", "how": r["how"], "grown": place in self.grown, "stride": r["stride"], "found": self._where(r["by"])}
+            if within == key and r["end"] == LIST // 2 and not any(lo < at + _long(f) and at < hi for lo, hi in taken):
+                out.append({**f, "of": self._element(f"{key}[0x{at:x}]", r["stride"])})
         return out
 
     def _referred(self, key: str, rows: List[Dict]) -> List[Dict]:
@@ -311,7 +317,7 @@ class Writer:
                 alone = to in self.objects and sum(self._target(p) == to for p in self.refs if p.rpartition("+")[0] == key) == 1
                 called = f"m_ref{to}" if alone else f"m_refUnk{at:04X}"
                 out.append({"at": at, "is": "used", "called": called, "type": f"Reference<{to or 'void'}>", "count": None, "width": size, "align": 8,
-                            "target": to, "why": f"a reference to {_a(to) if to else 'an object'}, {where}"})
+                            "target": to, "why": f"a reference to {_a(to) if to else 'an object'}, {'as those of its type in the classes are; ' if r.get('alike') else ''}{where}"})
         return out
 
     def _target(self, place: str) -> Optional[str]:
@@ -336,7 +342,7 @@ class Writer:
         if _in_place(f) and f.get("room") is None:
             return after - f["at"] if after is not None else 1
         return self.least(f["object"]) if f["is"] == "object" else f["stride"] * f["count"] if f["is"] == "row" else \
-            LIST if f["is"] == "list" else self.wide(f)
+            _long(f) if f["is"] == "list" else self.wide(f)
 
     def _used(self, key: str, at: int, row: Optional[Dict], names: Set[str], rows: List[Dict], keyed: Optional[Tuple]) -> Dict:
         """The field at a place no save code names: {"at", "is": "used", "called", "type", "count", "width", "align", "why"}."""
@@ -477,9 +483,9 @@ class Writer:
                 body.append(f"{typed(f['of'], at, f.get('name'), f['stride'])} {called}[{f['count']}];{self.note(f, at)}")
                 cursor = at + f["stride"] * f["count"]
             elif f["is"] == "list":
-                shape = "Array" if f["how"] == "array" else "Range"
+                shape = "DynArray" if f["grown"] else "Array" if f["how"] == "array" else "Range"
                 body.append(f"{shape}<{typed(f['of'], at, f.get('name'), f['stride'])}> {called};{self.note(f, at)}")
-                cursor = at + LIST
+                cursor = at + _long(f)
             else:
                 last = i + 1 == len(fields) and not size
                 body.append(f"{typed(f, at, f.get('name'), None)} {called};{self.note(f, at, 8 if last else room)}")
@@ -500,7 +506,7 @@ class Writer:
             return self.sizes[name]
         last, by = self.objects[name]["fields"][-1], self.aligned(name)
         end = last["at"] + (self.least(last["object"]) if last["is"] == "object" else last["stride"] * last["count"] if last["is"] == "row"
-                            else self.wide(last) * (2 if last["is"] == "list" else 1))
+                            else _long(last) if last["is"] == "list" else self.wide(last))
         return -(-end // by) * by
 
     @staticmethod
@@ -617,6 +623,11 @@ class Writer:
 def _in_place(f: Dict) -> bool:
     """A text that lies in the object itself."""
     return f["is"] == "value" and f["kind"] == TEXT and f["width"] == 1
+
+
+def _long(f: Dict) -> int:
+    """The bytes a list takes."""
+    return GROWN if f["grown"] else LIST
 
 
 def _a(name: str) -> str:

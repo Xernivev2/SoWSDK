@@ -166,17 +166,17 @@ def test_which_members_are_one_member():
     assert more == {**{at: ("Left", 0x138) for at in twenty | eight}, ("Mid", 0x100): ("Mid", 0x100), ("Other", 0x68): ("Mid", 0x100)}, "another rule's join them"
 
 
-SLOTS = {0x70: [1], 0x71: [2, 0x500], 0x72: [3, 0x500], 0x73: [4, 0x501]}       # tables of references, by their functions: the common one's alone
+SLOTS = {0x70: [1], 0x71: [2, 0x500], 0x72: [3, 0x500], 0x73: [4, 0x501], 0x74: [5, 0x502], 0x75: [6, 0x503]}       # tables of references, by their functions: the common one's alone
 
 
 def _uses(text):
     return {(u.split()[0], int(u.split()[1])): (0x1, 0x2) for u in text.split(", ")}
 
 
-def _got(places, handed=None, asked=None, needs=None, held=None, inner=None, tables=(), lua=None, past=(), lists=None):
+def _got(places, handed=None, asked=None, needs=None, held=None, inner=None, tables=(), lua=None, past=(), lists=None, images=None):
     """fields.places_of's result: places {"Left+130>10": "float 4"}, handed and asked by member."""
     out = {"places": collections.defaultdict(dict), "handed": {}, "asked": {}, "needs": needs or {}, "held": held or {}, "known": _known(),
-           "tables": set(tables), "lists": lists or {}, "images": {}, "lua": lua or {}, "past": {f: {} for f in past},
+           "tables": set(tables), "lists": lists or {}, "images": images or {}, "lua": lua or {}, "past": {f: {} for f in past},
            "inner": types.SimpleNamespace(read=lambda t: {"places": {(o,): {} for o in (inner or {}).get(t, ())}}, slots=lambda t: SLOTS.get(t, []))}
     for at, text in places.items():
         cls, _plus, path = at.partition("+")
@@ -260,6 +260,28 @@ def test_references_of_one_type_lead_to_one_object():
     assert doc["references"] == [{"at": "Left+0x130", "type": "0x500", "tables": ["0x70", "0x71"]}, {"at": "Other+0x10", "type": "0x500", "tables": ["0x70", "0x72"]},
                                  {"at": "Right+0x150", "type": "0x501", "tables": ["0x70", "0x73"]}]
     assert pointed.read(_got(uses, held=held, inner=dict.fromkeys(SLOTS, ())), METHODS)[0]["references"] == []
+
+
+def test_references_in_what_the_pointers_lead_to():
+    """What code does with the object of one is said of its type, so of the classes' references of the type, and theirs of it; each is told in the
+    object it lies in, in the part of its class where it is of one. What a class's own functions show there is told once."""
+    held = {("Left", 0x130): {0x70, 0x71}, ("Right", 0x150): {0x70, 0x73}, ("Mid", 0xF0): {0x70}}
+    images = {("Other", (0x30, 0x40)): {0x70, 0x71}, ("Other", (0x40, 0x80)): {0x70, 0x73}, ("Other", (0x40, 0xF0)): {0x70, 0x72}, ("Other", (0x50, 8)): {0x70, 0x71},
+              ("Other", (0x30, 0x80)): {0x70, 0x74}, ("Other", (0x30, 0xB0)): {0x70, 0x75}, ("Other", (0x30, 0xE0)): {0x70}}
+    uses = {"Left+150>8": "float 4", "Other+30>8": "load 4", "Right+170>8": "load 4"}
+    handed = {"Other+30>60": {(0x11, 0)}, "Other+40": {(0x10, 0)}, "Right+170": {(0x13, 0), (0x14, 0)}, "Other+30>a0": {(0x12, 0)}, "Other+30>d0": {(0x11, 0), (0x12, 0)},
+              "Other+30>100": {(0x11, 0)}}
+
+    def read(**more):
+        return pointed.read(_got(uses, {**handed, **more.get("handed", {})}, held=held, inner=dict.fromkeys(SLOTS, ()), images=images), METHODS, frozenset({0x70}))[0]
+    doc = read()
+    assert {n: o["is"] for n, o in doc["objects"].items()} == {"Left+0x150": "Right", "Right+0x170": "Root", "Other+0x30": None, "Other+0x40": "Mid"}
+    assert [(r["at"], r["type"], r.get("leads")) for r in doc["references"]] == [
+        ("Left+0x130", "0x500", None), ("Mid+0xf0", None, None), ("Right+0x150", "0x501", None), ("Other+0x30+0x40", "0x500", "Right"),
+        ("Other+0x30+0x80", "0x502", "Left"), ("Other+0x30+0xb0", "0x503", None), ("Other+0x30+0xe0", None, None), ("Root+0x80", "0x501", "Root")]
+    doc = read(handed={"Left+150": {(0x12, 0)}})
+    assert (doc["objects"]["Left+0x150"]["is"], doc["objects"]["Left+0x150"]["refused"]) == (None, "shown to be of classes on no one line: Left, Right")
+    assert [r["at"] for r in doc["references"] if "leads" in r] == ["Other+0x30+0x80", "Root+0x80"], "what the classes' own contradict is not said"
 
 
 def test_what_the_lists_hold():
@@ -456,6 +478,15 @@ def test_which_pointer_names_a_shared_view():
     assert name({"Left+0x130": _object(("Left", 0x130), ("Left", 0x138), at=[8])}, {}) == ["LeftUnk0130View"]
 
 
+def test_a_view_something_else_leads_to_as_well():
+    """What a reference in another object leads to too is declared once, where all can name it."""
+    ms = {"Left": [_member("Left", 0x130, "m_pUnk0130"), _member("Left", 0x138, "m_pUnk0138")]}
+    objects = {f"Left+{o:#x}": _object(("Left", o), at=[8]) for o in (0x130, 0x138)}
+    got, shared = pointed.views(objects, ms, {}, SIZE, elsewhere=frozenset({"Left+0x138"}))
+    assert {o: (v["name"], v.get("shared")) for o, v in got["Left"].items()} == {0x130: ("Unk0130View", None), 0x138: ("LeftUnk0138View", True)}
+    assert [(v["name"], v["pointers"]) for v in shared] == [("LeftUnk0138View", ["Left::m_pUnk0138"])]
+
+
 def test_a_shared_view_no_class_is_named_like():
     """A view is not declared under a class's name."""
     ms = {"Left": [_member("Left", 0x130, "m_pUnk0130"), _member("Left", 0x138, "m_pUnk0138")]}
@@ -547,17 +578,17 @@ def _committed(build):
         return json.load(f)
 
 
-KINDS = {"BaseClass": 13, "CPlayerObj": 4, "CCharacter": 3, "CWorldUICharacter": 3, "QuestTrigger": 2, "WorldCamera": 2, **dict.fromkeys(
+KINDS = {"BaseClass": 12, "CPlayerObj": 4, "CCharacter": 3, "CWorldUICharacter": 3, "QuestTrigger": 2, "WorldCamera": 2, **dict.fromkeys(
     ("AINodePatrol", "CWorldUICollectible", "DynamicObjectGroup", "DynamicOffMeshLink", "LightBase", "NavMarker", "Prop", "Quest",
      "SeeingStone", "StreamingStamp", "VegetationPlacementOverridable", "WorldCameraController", "WorldFocusPuzzle", "WorldPerspectivePuzzle",
-     "WorldPuzzleDoor"), 1)}
+     "WorldPuzzleDoor", "WorldUIInteractable"), 1)}
 
 
 def test_the_pointers_of_both_builds():
     """Measured 2026-12-22: 2,395 pointers lead to 1,348 kinds of object, the same on both builds, 42 of them of a ClassDef
     class (131 pointers) and none refused; 10,818 fields in 1,090 of them (43 more places lie before the address the
     pointer holds), none decided two ways and two on one build alone, one of an object the GOG build shows nothing else of.
-    The control: the 814 fields those 42 show that the class's own functions show too are the same."""
+    The control: the 815 fields those 42 show that the class's own functions show too are the same."""
     docs = {b: _committed(b) for b in ("steam-1.21", "gog-1.21")}
     r = pointed.compare(docs["steam-1.21"], docs["gog-1.21"])
     assert (r["objects"], r["differ"], len(r["fuller"])) == ([], [], 13)
@@ -567,7 +598,7 @@ def test_the_pointers_of_both_builds():
         objs = d["objects"].values()
         assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1348 + only, 2395 + only) and not [o for o in objs if "refused" in o]
         known = [o for o in objs if o["is"]]
-        assert (len(known), sum(len(o["pointers"]) for o in known), sum(o["alike"] for o in known)) == (42, 131, 814)
+        assert (len(known), sum(len(o["pointers"]) for o in known), sum(o["alike"] for o in known)) == (42, 131, 815)
         assert collections.Counter(o["is"] for o in known) == KINDS
         with open(os.path.join(ROOT, "data", d["build"]["name"], "report.md"), encoding="utf-8") as f:
             text = f.read()
@@ -597,8 +628,8 @@ def test_the_pointers_in_the_headers():
     for p in glob.glob(os.path.join(ROOT, "include", "sow", "classes", "*.hpp")):
         with open(p, encoding="utf-8") as f:
             used |= set(re.findall(r'#include "sow/views/(\w+)\.hpp"', f.read()))
-    assert used == views and len(views) == 48 and sum(v.endswith("Entry") for v in views) == 4
+    assert used == views and len(views) == 53 and sum(v.endswith("Entry") for v in views) == 6
     for v in sorted(views):
         n, those = re.search(r"^// What (\d+) (?:members point to \(roadmap 3.14|lists hold \(roadmap 3.18)\):\n((?://   .*\n)+)", read(f"views/{v}.hpp"), re.M).groups()
-        members = re.findall(r"(\w+)::(?:\w+(?:Entry|View)::)?(\w+)", those)
-        assert len(members) == int(n) and all(re.search(rf" {m}(?:\[\d+\])?; ", read(f"classes/{c}.hpp")) for c, m in members), v
+        members = re.findall(r"(\w+)::(?:\w+(?:Entry|View)::)*(\w+)", those)
+        assert len(members) == int(n) and all(re.search(rf" {m}(?:\[\d+\])?; ", read(f"{'views' if c in views else 'classes'}/{c}.hpp")) for c, m in members), v

@@ -30,6 +30,7 @@ struct Model;
 }  // namespace db
 
 class BaseClass;
+class GameBase;
 
 // CCharacterVisualization
 //   size 0x578 (1400 bytes), concrete, ClassDef flags 0x1
@@ -230,17 +231,11 @@ public:
     Reference<BaseClass> m_refUnk0438;           // +0x438  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x18d264, GOG 0x1f9818
     struct Unk0460Entry {
         struct Unk0000View : ObjectView {
-            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x4c488d, GOG 0x2df371
-            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4c4897, GOG 0x2df37b
-            void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4c48a2, GOG 0x2df386
-            uint8 _pad_0018[0x8];
-            void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc
+            Reference<BaseClass> m_refUnk0000;       // +0x0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc
             void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
             uint32 m_nUnk0030;                       // +0x30  used as an unsigned number, Steam 0x4c7385, GOG 0x2df46d
             uint8 _pad_0034[0x34];
-            void* m_pUnk0068;                        // +0x68  an address is stored in it, Steam 0x4c4831, GOG 0x2df315
-            void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x4c4843, GOG 0x2df327
-            void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x4c484e, GOG 0x2df332
+            Reference<GameBase> m_refUnk0068;        // +0x68  a reference: the table of one lies in it, its type's function Steam 0x7ab3a0, GOG 0x7a5c10
         };
         Unk0000View* m_pUnk0000;                 // +0x0  memory is reached through it, Steam 0x4c4831, GOG 0x164cf5
         uint8 _pad_0008[0x18];
@@ -379,14 +374,9 @@ static_assert(offsetof(CCharacterVisualization::Unk0430View, m_nUnk0008) == 0x8,
 static_assert(offsetof(CCharacterVisualization::Unk0430View, m_Unk0010) == 0x10, "CCharacterVisualization::Unk0430View::m_Unk0010");
 static_assert(sizeof(CCharacterVisualization::Unk0460Entry) == 0x20, "CCharacterVisualization::Unk0460Entry size");
 static_assert(offsetof(CCharacterVisualization::Unk0460Entry, m_pUnk0000) == 0x0, "CCharacterVisualization::Unk0460Entry::m_pUnk0000");
-static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0000) == 0x0, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0000");
-static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0008) == 0x8, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0008");
-static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0010) == 0x10, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0010");
-static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0020) == 0x20, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0020");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_refUnk0000) == 0x0, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_refUnk0000");
 static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0028) == 0x28, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0028");
 static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_nUnk0030) == 0x30, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_nUnk0030");
-static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0068) == 0x68, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0068");
-static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0070) == 0x70, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0070");
-static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0078) == 0x78, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0078");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_refUnk0068) == 0x68, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_refUnk0068");
 
 }  // namespace sow

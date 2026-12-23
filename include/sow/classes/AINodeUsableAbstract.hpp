@@ -5,6 +5,7 @@
 
 #include "sow/classes/AINodeAbstract.hpp"
 #include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
+#include "sow/views/AINodeUsableAbstractUnk0228View.hpp"
 
 namespace sow {
 
@@ -46,20 +47,7 @@ public:
     Reference<AINodeUsableAbstractUnk0198View> m_refUnk01A0; // +0x1A0  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e340, GOG 0x416f7c; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
     Reference<AINodeUsableAbstractUnk0198View> m_refUnk01C8; // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x11acdc, GOG 0x179fa4; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
     DynArray<uint64> m_aUnk01F0;                 // +0x1F0  a list that grows: what adds to one or frees it is handed this, Steam 0x1acce18, GOG 0x1aec398
-    struct Unk0228View : ObjectView {
-        uint8 _pad_0000[0x10];
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1aa15fc, GOG 0x1ac2548
-        uint8 _pad_0018[0x188];
-        void* m_pUnk01A0;                        // +0x1A0  memory is reached through it, Steam 0x1ad8a5e, GOG 0x1af8016
-        uint64 m_Unk01A8;                        // +0x1A8  kind not proven: compared, Steam 0x1ad8a59, GOG 0x1af8011
-        uint8 _pad_01B0[0x20];
-        uint8 m_Unk01D0;                         // +0x1D0  kind not proven: compared with zero, Steam 0x1ac958c, GOG 0x1ae92b8
-        uint8 _pad_01D1[0x7];
-        uint32 m_nUnk01D8;                       // +0x1D8  used as an unsigned number, Steam 0x1ac9581, GOG 0x1ae92ad
-        uint32 m_nUnk01DC;                       // +0x1DC  used as an unsigned number, Steam 0x1ac9581, GOG 0x1ae92ad
-        uint32 m_nUnk01E0;                       // +0x1E0  used as an unsigned number, Steam 0x1ad8af7, GOG 0x1af80af
-    };
-    Reference<Unk0228View> m_refUnk0208;         // +0x208  a reference: the table of one lies in it, its type's function Steam 0x7f63a0, GOG 0x7f2120; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e3b2, GOG 0x416fee
+    Reference<AINodeUsableAbstractUnk0228View> m_refUnk0208; // +0x208  a reference: the table of one lies in it, its type's function Steam 0x7f63a0, GOG 0x7f2120; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e3b2, GOG 0x416fee
     uint8 m_Unk0230;                             // +0x230  kind not proven: compared, Steam 0x7795eb, GOG 0x1a2c9e
     uint8 m_Unk0231;                             // +0x231  kind not proven: compared with zero, Steam 0xf3b2b6, GOG 0xf55cf6
     uint8 m_Unk0232;                             // +0x232  kind not proven: compared with zero, Steam 0x1ab32b2, GOG 0x1ad41ae
@@ -88,12 +76,5 @@ static_assert(offsetof(AINodeUsableAbstract, m_Unk0234) == 0x234, "AINodeUsableA
 static_assert(offsetof(AINodeUsableAbstract, m_Unk0235) == 0x235, "AINodeUsableAbstract::m_Unk0235");
 static_assert(offsetof(AINodeUsableAbstract, m_fAutoNodePriority) == 0x238, "AINodeUsableAbstract::m_fAutoNodePriority");
 static_assert(offsetof(AINodeUsableAbstract, m_bAutoEngageOnly) == 0x23C, "AINodeUsableAbstract::m_bAutoEngageOnly");
-static_assert(offsetof(AINodeUsableAbstract::Unk0228View, m_pUnk0010) == 0x10, "AINodeUsableAbstract::Unk0228View::m_pUnk0010");
-static_assert(offsetof(AINodeUsableAbstract::Unk0228View, m_pUnk01A0) == 0x1A0, "AINodeUsableAbstract::Unk0228View::m_pUnk01A0");
-static_assert(offsetof(AINodeUsableAbstract::Unk0228View, m_Unk01A8) == 0x1A8, "AINodeUsableAbstract::Unk0228View::m_Unk01A8");
-static_assert(offsetof(AINodeUsableAbstract::Unk0228View, m_Unk01D0) == 0x1D0, "AINodeUsableAbstract::Unk0228View::m_Unk01D0");
-static_assert(offsetof(AINodeUsableAbstract::Unk0228View, m_nUnk01D8) == 0x1D8, "AINodeUsableAbstract::Unk0228View::m_nUnk01D8");
-static_assert(offsetof(AINodeUsableAbstract::Unk0228View, m_nUnk01DC) == 0x1DC, "AINodeUsableAbstract::Unk0228View::m_nUnk01DC");
-static_assert(offsetof(AINodeUsableAbstract::Unk0228View, m_nUnk01E0) == 0x1E0, "AINodeUsableAbstract::Unk0228View::m_nUnk01E0");
 
 }  // namespace sow

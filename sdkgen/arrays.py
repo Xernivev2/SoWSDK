@@ -266,9 +266,10 @@ def declare_all(members: Dict[str, List[Member]], views: Dict[str, Dict[int, Dic
 
     def of_view(scope: str, v: Dict) -> None:
         found = {r: at for r, at in objects.get(v.get("object"), {}).items() if r.at >= v.get("from", 0)}
-        some, bad, _now = declare(f"{scope}{v['name']}", v["fields"], v.setdefault("views", {}), found, v.get("moved"))
+        some, bad, now = declare(f"{scope}{v['name']}", v["fields"], v.setdefault("views", {}), found, v.get("moved"))
         out.extend(some)
         refused.extend(bad)
+        renamed.update(now)
     for v in shared:
         of_view("", v)
     for cls, mine in sorted(views.items()):

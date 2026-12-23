@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/AINodeUsableAbstract.hpp"
+#include "sow/views/AINodeSmartObjectUnk0278View.hpp"
 
 namespace sow {
 
@@ -46,18 +47,7 @@ public:
     uint8 _pad_0244[0x4];
     db::AI_SmartObjects* m_pUnk0248;             // +0x248  it leads to a AI.SmartObjects record: a getter of its settings is handed it, Steam 0x4a3478, GOG 0x54c2b8; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     db::AI_SmartObjectPicker* m_pUnk0250;        // +0x250  it leads to a AI.SmartObjectPicker record: a getter of its settings is handed it, Steam 0x70ceac, GOG 0x712874; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-    struct Unk0278View : ObjectView {
-        uint8 _pad_0000[0xAC];
-        float m_fUnk00AC;                        // +0xAC  a float instruction uses it, Steam 0x1ae80b1, GOG 0x1b07669
-        float m_fUnk00B0;                        // +0xB0  a float instruction uses it, Steam 0x1ae80bb, GOG 0x1b07673
-        float m_fUnk00B4;                        // +0xB4  a float instruction uses it, Steam 0x1ae80c7, GOG 0x1b0767f
-        uint8 _pad_00B8[0xE0];
-        void* m_pUnk0198;                        // +0x198  memory is reached through it, Steam 0x111e670, GOG 0x115c54a
-        uint8 _pad_01A0[0x50];
-        void* m_pUnk01F0;                        // +0x1F0  memory is reached through it, Steam 0x1acd176, GOG 0x1aec6f6
-        void* m_pUnk01F8;                        // +0x1F8  memory is reached through it, Steam 0x1acd18d, GOG 0x1aec70d
-    };
-    Reference<Unk0278View> m_refUnk0258;         // +0x258  a reference: the table of one lies in it, its type's function Steam 0x7f6030, GOG 0x7f1db0; what it leads to, at its +0x20: memory is reached through it, Steam 0x111e660, GOG 0x115c53a
+    Reference<AINodeSmartObjectUnk0278View> m_refUnk0258; // +0x258  a reference: the table of one lies in it, its type's function Steam 0x7f6030, GOG 0x7f1db0; what it leads to, at its +0x20: memory is reached through it, Steam 0x111e660, GOG 0x115c53a
     uint8 m_Unk0280;                             // +0x280  kind not proven: compared with zero, Steam 0x120128, GOG 0x139be0
     uint8 _pad_0281[0x7];
     Reference<NavMarker> m_refUnk0288;           // +0x288  a reference: the table of one lies in it, its type's function Steam 0x7f32d0, GOG 0x7ef090; what it leads to, at its +0x20: memory is reached through it, Steam 0x109ed6, GOG 0x166067; a NavMarker: its method is called on it, Steam 0x1162dbc, GOG 0x1188328
@@ -69,11 +59,5 @@ static_assert(offsetof(AINodeSmartObject, m_pUnk0250) == 0x250, "AINodeSmartObje
 static_assert(offsetof(AINodeSmartObject, m_refUnk0258) == 0x258, "AINodeSmartObject::m_refUnk0258");
 static_assert(offsetof(AINodeSmartObject, m_Unk0280) == 0x280, "AINodeSmartObject::m_Unk0280");
 static_assert(offsetof(AINodeSmartObject, m_refUnk0288) == 0x288, "AINodeSmartObject::m_refUnk0288");
-static_assert(offsetof(AINodeSmartObject::Unk0278View, m_fUnk00AC) == 0xAC, "AINodeSmartObject::Unk0278View::m_fUnk00AC");
-static_assert(offsetof(AINodeSmartObject::Unk0278View, m_fUnk00B0) == 0xB0, "AINodeSmartObject::Unk0278View::m_fUnk00B0");
-static_assert(offsetof(AINodeSmartObject::Unk0278View, m_fUnk00B4) == 0xB4, "AINodeSmartObject::Unk0278View::m_fUnk00B4");
-static_assert(offsetof(AINodeSmartObject::Unk0278View, m_pUnk0198) == 0x198, "AINodeSmartObject::Unk0278View::m_pUnk0198");
-static_assert(offsetof(AINodeSmartObject::Unk0278View, m_pUnk01F0) == 0x1F0, "AINodeSmartObject::Unk0278View::m_pUnk01F0");
-static_assert(offsetof(AINodeSmartObject::Unk0278View, m_pUnk01F8) == 0x1F8, "AINodeSmartObject::Unk0278View::m_pUnk01F8");
 
 }  // namespace sow

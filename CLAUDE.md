@@ -446,9 +446,11 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   saved objects of one kind (`held`) has that struct's type and no view; pointers.json's uses of the object behind it join savedwork.json's, build
   by build, before fields.decide. CONTROL: 318 places decided by either alone, none otherwise (another object's: 56 of 178). A pointer's type is no name: it keeps its offset's.
 - References in the classes (`sdkgen/references.py`, measured 2026-12-22): a place one of whose tables lies in a proven reference of a saved object is one
-  (302 in 107 classes); the second function of its own table is its type's (80, each `xor eax, eax; ret`), so those with one function lead to one
+  (305 in 107 classes); the second function of its own table is its type's (80, each `xor eax, eax; ret`), so those with one function lead to one
   class, and what any pointer of a type shows is every one's. In the headers `Reference<T>` replaces the five members it was read as; a pointer with a name
   stays one, behind a `ReferenceLink`. CONTROL: the 96 whose own pointers show a class show one a type; 1,000 random deals leave 5 to 17 that show two.
+  BEHIND POINTERS (2026-12-23) the same tables show 288 more in 76 objects (`references.deeper`, `behind`; 593 of 111 types): what code does with the object
+  of one is proof for every reference of its type, the classes' own too (`leads` in pointers.json). An object that such a one leads to as well has a shared view.
 - Arrays in the classes (`sdkgen/arrays.py`, measured 2026-12-22): the field walk notes a call of inplace.py's indexers and iterators as the use `array 30` of the
   place it is handed (the element's size its width), and follows the first element. What is done to any element is the first's (`arrays.fold`, before anything is
   decided), one array in an element of another included; one said two ways or lying across another is none. 47 in 32 classes, 42 in 22 objects, alike. In the headers a
@@ -462,6 +464,12 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   An element that leads to a record leads to one of any type (`listed` in recordtypes.py); each list's own readers say which. In the headers `DynArray<T>`
   replaces the four fields: one field as long as the element is T, several a struct (`Entry`: nested in the one class that has such a list, else in
   sow/views/). CONTROL: at all 486 the parts no proof asks for fit; at 103 of 8,110 other pointers do.
+  WHAT IS ADDED (2026-12-23): the function writes the element whole, so on the made-up list a reference in it shows (`Growers.makes`: a table, two links to
+  themselves, its own address): 55 types on Steam, 53 on GOG, none known otherwise, 10 (9) known by this alone. The tables so made are references' everywhere.
+- The saved objects' lists that grow (`Work.grown` in `sdkgen/savedwork.py`, measured 2026-12-23): 70 places are handed to such a function, on Steam all of them, on
+  GOG 63 (7 of QuestMgr's were compiled in place): one build is enough where both have the list. A loop's step that divides the element's length goes over an array in
+  the element. A reference nothing says the target of leads where the classes' of its type do (`lead`, `references.classes_of`). CONTROL: at all 70 a byte is used
+  at +0x14, at 65 four bytes at +0x10, which no proof asks for.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

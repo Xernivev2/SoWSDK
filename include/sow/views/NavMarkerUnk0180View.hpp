@@ -7,8 +7,9 @@
 
 namespace sow {
 
-// What 4 members point to (roadmap 3.14):
-//   CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8
+// What 6 members point to (roadmap 3.14):
+//   CPlayerObj::Unk2FC8View::m_refUnk04F8, CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, InventoryItemUISpawner::Unk0188View::m_refUnk00A0,
+//   NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8
 struct NavMarkerUnk0180View : ObjectView {
     uint8 _pad_0000[0x28];
     DynArray<Bytes<0x10>> m_aUnk0028;        // +0x28  a list that grows: what adds to one or frees it is handed this, Steam 0x6a99c8, GOG 0x282264

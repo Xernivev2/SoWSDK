@@ -2072,7 +2072,7 @@ Named members whose type their uses give (48):
 - WorldPuzzleDoor.m_nConfig +0x190: void* m_pConfig
 - WorldUIRegionPoint.m_nRegion +0x188: void* m_pRegion
 
-## What the pointers point to (10419 fields of 1174 kinds of object)
+## What the pointers point to (10419 fields of 1172 kinds of object)
 
 What the classes' functions, and all they call, do with what a pointer of a class leads to (roadmap 3.14, sdkgen/pointed.py), alike on every build. `pointers.json` lists it all, with every use.
 
@@ -2198,7 +2198,7 @@ Pointers to an object of a ClassDef class (133):
 - WorldMap.m_pUnk03A8 +0x3A8: BaseClass*
 - WorldMap.m_pUnk0458 +0x458: BaseClass*
 - WorldMap.m_pUnk0498 +0x498: CWorldUICharacter*
-- WorldMap.m_pUnk04F0 +0x4F0: of a class below BaseClass
+- WorldMap.m_pUnk04F0 +0x4F0: WorldUIInteractable*
 - WorldMap.m_pUnk0580 +0x580: BaseClass*
 - WorldMap.m_pUnk05F8 +0x5F8: of a class below BaseClass
 - WorldMap.m_pUnk0620 +0x620: of a class below BaseClass
@@ -2220,13 +2220,15 @@ Fields of a class named by accessors that reach them through such a pointer (5):
 - Quest.m_nPlayerDeathFailureReason +0x298: m_pPlayerDeathFailureReason, by lua:QuestRelay.SetPlayerDeathFailureReason
 - Quest.m_nClearSimEventOnCleanup +0x491: m_bClearSimEventOnCleanup, by lua:QuestRelay.SetClearSimEventOnCleanup
 
-Views several members share (48, in `include/sow/views/`):
+Views several members share (53, in `include/sow/views/`):
 
 | View | Fields | Members |
 | --- | --- | --- |
 | AINodeBattleUnk0268View | 2 | AINodeAnimatedAttack::m_refUnk02C8, AINodeAnimatedAttack::m_refUnk02F8, AINodeAnimatedAttack::m_refUnk0328, AINodeAttackFixedTarget::m_refUnk02C8, AINodeAttract::m_refUnk02C0, AINodeBattle::m_refUnk0248, AINodeBattle::m_refUnk0278, AINodeConfinement::m_refUnk0180, AINodeDetour::m_refUnk02C0, AINodeDetour::m_refUnk02F0, AINodeElevateTransientAlarm::m_refUnk02C0, AINodeElevateTransientAlarm::m_refUnk02F0, AINodeFixedArcher::m_refUnk02C0, AINodeFixedArcher::m_refUnk02F0, AINodeFixedArcher::m_refUnk0320, AINodeFlee::m_refUnk02C0, AINodeGather::m_refUnk0250, AINodeGather::m_refUnk0280, AINodeGoto::m_refUnk0248, AINodeMenacePlace::m_refUnk02C0, AINodeRangedAttack::m_refUnk02C8, AINodeRangedAttack::m_refUnk02F8, AINodeRangedAttack::m_refUnk0328 |
-| AINodeUsableAbstractUnk0198View | 2 | AINodeUsableAbstract::m_refUnk0178, AINodeUsableAbstract::m_refUnk01A0, AINodeUsableAbstract::m_refUnk01C8, AISpawnCloset::m_aUnk0210[i], AISpawnerVignetteSet::m_aUnk0318[i], SpiderObject::m_refUnk0910 |
-| CCharacterUnk21B0View | 1 | AIStimulusEmitterPersistent::m_refUnk0120, CCharacter::m_refUnk2190, CCharacter::m_refUnk21B8, CCharacter::m_refUnk21E0, CCharacter::m_refUnk2208, CCharacter::m_refUnk2230, CPlayerObj::m_refUnk2F28, CPlayerObj::m_refUnk2F50 |
+| AINodeSmartObjectUnk0278View | 6 | AINodeRoute::m_aUnk0188[i], AINodeSmartObject::m_refUnk0258, NPC::Unk2CE8View::m_refUnk03E8 |
+| AINodeUsableAbstractUnk0198View | 2 | AINodeUsableAbstract::m_refUnk0178, AINodeUsableAbstract::m_refUnk01A0, AINodeUsableAbstract::m_refUnk01C8, AISpawnCloset::m_aUnk0210[i], AISpawnerVignetteSet::m_aUnk0318[i], NPC::Unk2D28View::m_aUnk00B8[i].m_refUnk0000, SpiderObject::m_refUnk0910 |
+| AINodeUsableAbstractUnk0228View | 7 | AINodeRoute::m_aUnk01A0[i], AINodeUsableAbstract::m_refUnk0208, NPC::Unk2CE8View::m_refUnk0C90 |
+| CCharacterUnk21B0View | 1 | AIStimulusEmitterPersistent::m_refUnk0120, CCharacter::m_refUnk2190, CCharacter::m_refUnk21B8, CCharacter::m_refUnk21E0, CCharacter::m_refUnk2208, CCharacter::m_refUnk2230, CCharacterCombatView::m_refUnk0218, CPlayerObj::m_refUnk2F28, CPlayerObj::m_refUnk2F50, CombatProjectile::Unk01B0View::m_refUnk0218, NPC::Unk2C70View::m_aUnk0010[i] |
 | AnimatedCameraAnchorUnk0130View | 2 | AnimatedCameraAnchor::m_pUnk0130, AvianObject::m_pUnk0140, CAnimatedExtra::m_pUnk0180, CBehaviorVisualization::m_pUnkF540, CCharacterVisualization::m_pUnk0178, CClientModelBase::m_pUnk00F8, CGlyphItemModel::m_pUnk0348, CWorldUICharacter::m_pUnk07C0, CWorldUICollectible::m_pUnk0230, CombatProp::m_pUnk0160, FactionMemberProp::m_pUnk0138, InventoryItemUI::m_pUnk0148, InventoryModelProjectile::m_pUnk0130, Prop::m_pUnk0180, SpiderObject::m_pUnk0548, WorldPerspectivePuzzle::m_pUnk0168 |
 | AnimatedCameraAnchorUnk0148View | 2 | AnimatedCameraAnchor::m_pUnk0148, AvianObject::m_pUnk0158, CAnimatedExtra::m_pUnk0198, CBehaviorVisualization::m_pUnkF558, CCharacterVisualization::m_pUnk0190, CClientModelBase::m_pUnk0110, CGlyphItemModel::m_pUnk0360, CWorldUICharacter::m_pUnk07D8, CWorldUICollectible::m_pUnk0248, CombatProp::m_pUnk0178, FactionMemberProp::m_pUnk0150, InventoryItemUI::m_pUnk0160, InventoryModelProjectile::m_pUnk0148, Prop::m_pUnk0198, SpiderObject::m_pUnk0560, WorldPerspectivePuzzle::m_pUnk0180 |
 | AnimatedCameraAnchorUnk0150View | 4 | AnimatedCameraAnchor::m_pUnk0150, AvianObject::m_pUnk0160, CAnimatedExtra::m_pUnk01A0, CBehaviorVisualization::m_pUnkF560, CCharacterVisualization::m_pUnk0198, CClientModelBase::m_pUnk0118, CGlyphItemModel::m_pUnk0368, CWorldUICharacter::m_pUnk07E0, CWorldUICollectible::m_pUnk0250, CombatProp::m_pUnk0180, FactionMemberProp::m_pUnk0158, InventoryItemUI::m_pUnk0168, InventoryModelProjectile::m_pUnk0150, Prop::m_pUnk01A0, SpiderObject::m_pUnk0568, WorldPerspectivePuzzle::m_pUnk0188 |
@@ -2234,7 +2236,7 @@ Views several members share (48, in `include/sow/views/`):
 | AnimatedCameraAnchorUnk01F0View | 12 | AnimatedCameraAnchor::m_pUnk01F0, AvianObject::m_pUnk0200, CAnimatedExtra::m_pUnk0240, CBehaviorVisualization::m_pUnkF600, CCharacterVisualization::m_pUnk0238, CClientModelBase::m_pUnk01B8, CGlyphItemModel::m_pUnk0408, CWorldUICharacter::m_pUnk0880, CWorldUICollectible::m_pUnk02F0, CombatProp::m_pUnk0220, FactionMemberProp::m_pUnk01F8, InventoryItemUI::m_pUnk0208, InventoryModelProjectile::m_pUnk01F0, Prop::m_pUnk0240, SpiderObject::m_pUnk0608, WorldPerspectivePuzzle::m_pUnk0228 |
 | AnimatedCameraAnchorUnk01F8View | 9 | AnimatedCameraAnchor::m_pUnk01F8, AvianObject::m_pUnk0208, CAnimatedExtra::m_pUnk0248, CBehaviorVisualization::m_pUnkF608, CCharacterVisualization::m_pUnk0240, CClientModelBase::m_pUnk01C0, CGlyphItemModel::m_pUnk0410, CWorldUICharacter::m_pUnk0888, CWorldUICollectible::m_pUnk02F8, CombatProp::m_pUnk0228, FactionMemberProp::m_pUnk0200, InventoryItemUI::m_pUnk0210, InventoryModelProjectile::m_pUnk01F8, Prop::m_pUnk0248, SpiderObject::m_pUnk0610, WorldPerspectivePuzzle::m_pUnk0230 |
 | AnimatedCameraAnchorUnk0200View | 6 | AnimatedCameraAnchor::m_pUnk0200, AvianObject::m_pUnk0210, CAnimatedExtra::m_pUnk0250, CBehaviorVisualization::m_pUnkF610, CCharacterVisualization::m_pUnk0248, CClientModelBase::m_pUnk01C8, CGlyphItemModel::m_pUnk0418, CWorldUICharacter::m_pUnk0890, CWorldUICollectible::m_pUnk0300, CombatProp::m_pUnk0230, FactionMemberProp::m_pUnk0208, InventoryItemUI::m_pUnk0218, InventoryModelProjectile::m_pUnk0200, Prop::m_pUnk0250, SpiderObject::m_pUnk0618, WorldPerspectivePuzzle::m_pUnk0238 |
-| AnimatedCameraAnchorUnk0208View | 3 | AnimatedCameraAnchor::m_pUnk0208, AvianObject::m_pUnk0218, CAnimatedExtra::m_pUnk0258, CBehaviorVisualization::m_pUnkF618, CCharacterVisualization::m_pUnk0250, CClientModelBase::m_pUnk01D0, CGlyphItemModel::m_pUnk0420, CWorldUICharacter::m_pUnk0898, CWorldUICollectible::m_pUnk0308, CombatProp::m_pUnk0238, FactionMemberProp::m_pUnk0210, InventoryItemUI::m_pUnk0220, InventoryModelProjectile::m_pUnk0208, Prop::m_pUnk0258, SpiderObject::m_pUnk0620, WorldPerspectivePuzzle::m_pUnk0240 |
+| AnimatedCameraAnchorUnk0208View | 1 | AnimatedCameraAnchor::m_pUnk0208, AvianObject::m_pUnk0218, CAnimatedExtra::m_pUnk0258, CBehaviorVisualization::m_pUnkF618, CCharacterVisualization::m_pUnk0250, CClientModelBase::m_pUnk01D0, CGlyphItemModel::m_pUnk0420, CWorldUICharacter::m_pUnk0898, CWorldUICollectible::m_pUnk0308, CombatProp::m_pUnk0238, FactionMemberProp::m_pUnk0210, InventoryItemUI::m_pUnk0220, InventoryModelProjectile::m_pUnk0208, Prop::m_pUnk0258, SpiderObject::m_pUnk0620, WorldPerspectivePuzzle::m_pUnk0240 |
 | AnimatedCameraAnchorUnk0220View | 15 | AnimatedCameraAnchor::m_pUnk0220, AvianObject::m_pUnk0230, CAnimatedExtra::m_pUnk0270, CBehaviorVisualization::m_pUnkF630, CCharacterVisualization::m_pUnk0268, CClientModelBase::m_pUnk01E8, CGlyphItemModel::m_pUnk0438, CWorldUICharacter::m_pUnk08B0, CWorldUICollectible::m_pUnk0320, CombatProp::m_pUnk0250, FactionMemberProp::m_pUnk0228, InventoryItemUI::m_pUnk0238, InventoryModelProjectile::m_pUnk0220, Prop::m_pUnk0270, SpiderObject::m_pUnk0638, WorldPerspectivePuzzle::m_pUnk0258 |
 | AnimatedCameraAnchorUnk0228View | 12 | AnimatedCameraAnchor::m_aUnk0228, AvianObject::m_aUnk0238, CAnimatedExtra::m_aUnk0278, CBehaviorVisualization::m_aUnkF638, CCharacterVisualization::m_aUnk0270, CClientModelBase::m_aUnk01F0, CGlyphItemModel::m_aUnk0440, CWorldUICharacter::m_aUnk08B8, CWorldUICollectible::m_aUnk0328, CombatProp::m_aUnk0258, FactionMemberProp::m_aUnk0230, InventoryItemUI::m_aUnk0240, InventoryModelProjectile::m_aUnk0228, Prop::m_aUnk0278, SpiderObject::m_aUnk0640, WorldPerspectivePuzzle::m_aUnk0260 |
 | AnimatedCameraAnchorUnk02E0View | 10 | AnimatedCameraAnchor::m_pUnk02E0, AvianObject::m_pUnk02F0, CAnimatedExtra::m_pUnk0330, CBehaviorVisualization::m_pUnkF6F0, CCharacterVisualization::m_pUnk0328, CClientModelBase::m_pUnk02A8, CGlyphItemModel::m_pUnk04F8, CWorldUICharacter::m_pUnk0970, CWorldUICollectible::m_pUnk03E0, CombatProp::m_pUnk0310, FactionMemberProp::m_pUnk02E8, InventoryItemUI::m_pUnk02F8, InventoryModelProjectile::m_pUnk02E0, Prop::m_pUnk0330, SpiderObject::m_pUnk06F8, WorldPerspectivePuzzle::m_pUnk0318 |
@@ -2243,20 +2245,20 @@ Views several members share (48, in `include/sow/views/`):
 | AnimatedCameraAnchorUnk0368View | 3 | AnimatedCameraAnchor::m_pUnk0368, AvianObject::m_pUnk0378, CAnimatedExtra::m_pUnk03B8, CBehaviorVisualization::m_pUnkF778, CCharacterVisualization::m_pUnk03B0, CClientModelBase::m_pUnk0330, CGlyphItemModel::m_pUnk0580, CWorldUICharacter::m_pUnk09F8, CWorldUICollectible::m_pUnk0468, CombatProp::m_pUnk0398, FactionMemberProp::m_pUnk0370, InventoryItemUI::m_pUnk0380, InventoryModelProjectile::m_pUnk0368, Prop::m_pUnk03B8, SpiderObject::m_pUnk0780, WorldPerspectivePuzzle::m_pUnk03A0 |
 | AtmosphereLinearUnk0160View | 7 | AtmosphereLinear::m_refUnk0140, AtmosphereLinear::m_refUnk0168, AtmosphereSpatialBlend::m_refUnk0150, AtmosphereSpatialBlend::m_refUnk0178 |
 | AvianObjectUnk03C8View | 8 | AvianObject::m_pUnk03C8, CClientCinematicSound::m_pUnk0158, Sound::m_pUnk0150, SpiderObject::m_pUnk07C8 |
-| CCharacterCombatView | 261 | AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600, CCharacter::m_refUnk2958, CCharacterVisualization::m_refUnk03E8, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::m_refUnk04A8, CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::m_refUnk2E98, SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160 |
+| CCharacterCombatView | 244 | AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600, CCharacter::m_refUnk2958, CCharacterCombatView::m_aUnk0400[i].m_refUnk0000, CCharacterCombatView::m_refUnk0088, CCharacterCombatView::m_refUnk00B0, CCharacterCombatView::m_refUnk0448, CCharacterVisualization::m_refUnk03E8, CPlayerObj::Unk2FA0View::m_aUnk04B0[i], CPlayerObj::Unk2FA0View::m_refUnk01C8, CPlayerObj::Unk2FA0View::m_refUnk01F0, CPlayerObj::Unk2FA0View::m_refUnk0698, CPlayerObj::Unk2FA0View::m_refUnk06C0, CPlayerObj::Unk2FA0View::m_refUnk0B80, CPlayerObj::Unk2FA0View::m_refUnk0E48, CPlayerObj::Unk2FA0View::m_refUnk0E70, CPlayerObj::Unk2FA0View::m_refUnk0E98, CPlayerObj::Unk2FA0View::m_refUnk0EC0, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::Unk0770View::m_refUnk0000, CWorldUICharacter::m_refUnk04A8, CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::Unk01B0View::m_refUnk0088, CombatProjectile::Unk01B0View::m_refUnk00B0, CombatProjectile::Unk01B0View::m_refUnk0448, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::Unk2CD8View::m_refUnk0468, NPC::Unk2CE8View::m_refUnk0008, NPC::Unk2CE8View::m_refUnk0030, NPC::Unk2CE8View::m_refUnk0070, NPC::Unk2CE8View::m_refUnk06E0, NPC::Unk2CE8View::m_refUnk07B0, NPC::Unk2CE8View::m_refUnk0BA8, NPC::Unk2CE8View::m_refUnk0CF0, NPC::Unk2CE8View::m_refUnk0D60, NPC::Unk2CE8View::m_refUnk0E10, NPC::Unk2CE8View::m_refUnk0E58, NPC::Unk2CE8View::m_refUnk0EB0, NPC::Unk2D08View::m_refUnk0060, NPC::Unk2D18View::Unk05B0Entry::m_refUnk0000, NPC::Unk2D18View::m_refUnk06F8, NPC::Unk2D28View::m_aUnk0020[i].m_refUnk0000, NPC::Unk2D28View::m_refUnk00D0, NPC::m_refUnk2E98, ResurrectionTower::Unk0178View::m_refUnk0010, SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160 |
 | CAnimatedExtraUnk0168View | 2 | CAnimatedExtra::m_refUnk0148, CCharacter::m_refUnk2358 |
 | CBehaviorVisualizationUnk0678View | 112 | CBehaviorVisualization::m_refUnk0658, CBehaviorVisualization::m_refUnk07D0 |
 | CCharacterUnk1EA0View | 8 | CBehaviorVisualization::Unk6FC0Entry::m_pUnk0110, CCharacter::m_pUnk1EA0, CCharacter::m_pUnk1F40, CPlayerObj::m_pUnk3368, CPlayerObj::m_pUnk3870, CPlayerObj::m_pUnk3938, CPlayerObj::m_pUnk3968, CinemaPlayer::m_pUnk0180, CinemaPlayer::m_pUnk0190, ScriptRelay::m_pUnk0140, WorldUIMenuManager::m_pUnk0240, WorldUIMenuManager::m_pUnk0270, WorldUIMenuManager::m_pUnk02A0 |
-| CCharacterUnk1970View | 29 | CBehaviorVisualization::m_refUnk0628, CCharacter::m_refUnk1950, CCharacter::m_refUnk22E8, CCharacter::m_refUnk2310 |
-| CCharacterUnk22E0View | 47 | CCharacter::m_refUnk22C0, CCharacterVisualization::m_refUnk03C0, CClientCinematicModel::m_refUnk02F8, CWorldUICharacter::m_refUnk0780, CharacterSeverModel::m_refUnk0170, CombatCompanionModelInstance::m_refUnk0130, CombatProp::m_refUnk0400, FactionMemberProp::m_refUnk03E8, Prop::m_refUnk0148 |
-| CCharacterUnk05C8View | 4 | AnimatedCameraAnchor::m_refUnk0308, AvianObject::m_refUnk0318, CAnimatedExtra::m_refUnk0358, CBehaviorVisualization::m_refUnkF718, CCharacter::Unk22B0View::m_aUnk0210[i], CCharacter::m_refUnk05A8, CCharacterVisualization::m_refUnk0350, CClientModelBase::m_refUnk02D0, CGlyphItemModel::m_refUnk0520, CWorldUICharacter::m_refUnk0998, CWorldUICollectible::m_refUnk0408, CombatProp::m_refUnk0338, FactionMemberProp::m_refUnk0310, GameBase::m_refUnk00F0, InventoryItemUI::m_refUnk0320, InventoryModelProjectile::m_refUnk0308, Prop::m_refUnk0358, SpiderObject::m_refUnk0720, WorldPerspectivePuzzle::m_refUnk0340 |
+| CCharacterUnk1970View | 29 | CBehaviorVisualization::m_refUnk0628, CCharacter::m_refUnk1950, CCharacter::m_refUnk22E8, CCharacter::m_refUnk2310, CPlayerObj::Unk2FA0View::m_refUnk0250, NPC::Unk2C78View::m_refUnk00F0 |
+| CCharacterUnk22E0View | 41 | CCharacter::m_refUnk22C0, CCharacterVisualization::m_refUnk03C0, CClientCinematicModel::m_refUnk02F8, CWorldUICharacter::m_refUnk0780, CharacterSeverModel::m_refUnk0170, CombatCompanionModelInstance::m_refUnk0130, CombatProp::m_refUnk0400, FactionMemberProp::m_refUnk03E8, Prop::m_refUnk0148 |
+| CCharacterUnk05C8View | 4 | AnimatedCameraAnchor::m_refUnk0308, AvianObject::m_refUnk0318, CAnimatedExtra::m_refUnk0358, CBehaviorVisualization::m_refUnkF718, CCharacter::Unk22B0View::m_aUnk0210[i], CCharacter::Unk22B0View::m_refUnk01E8, CCharacter::m_refUnk05A8, CCharacterUnk22E0View::m_refUnk0040, CCharacterVisualization::m_refUnk0350, CClientCinematicModel::Unk02E0View::m_refUnk01E8, CClientModelBase::m_refUnk02D0, CGlyphItemModel::m_refUnk0520, CWorldUICharacter::m_refUnk0998, CWorldUICollectible::m_refUnk0408, CWorldUIGarrison::Unk01D0View::m_refUnk01E8, CWorldUIProductDisplay::Unk0228View::m_refUnk01E8, CWorldUIStash::Unk01D0View::m_refUnk01E8, CharacterSeverModel::Unk0130View::m_refUnk01E8, CombatCompanionModelInstance::Unk0120View::m_refUnk01E8, CombatProp::m_refUnk0338, FactionMemberProp::m_refUnk0310, GameBase::m_refUnk00F0, InventoryItemUI::m_refUnk0320, InventoryModelProjectile::m_refUnk0308, Prop::m_refUnk0358, SpiderObject::m_refUnk0720, WorldPerspectivePuzzle::m_refUnk0340, WorldUIFort::Unk01E0View::m_refUnk01E8, WorldUIStore::Unk01D8View::m_refUnk01E8 |
 | CClientCinematicEffectSeqUnk0158View | 2 | CClientCinematicEffectSeq::m_pUnk0158, CGlyphItemModel::m_pUnk0138, CGlyphItemModel::m_pUnk0240, Camera::m_pUnk0188, InventoryItemUI::m_pUnk03A8, ResurrectionTower::m_pUnk0198, ResurrectionTower::m_pUnk02A0, ResurrectionTower::m_pUnk03A8, SpecialFXSeq::m_pUnk0150, WorldMap::m_pUnk0238, WorldMap::m_pUnk0340, WorldUIRegionPoint::m_pUnk01B0 |
 | CClientCinematicEffectSeqUnk0160View | 20 | CClientCinematicEffectSeq::m_pUnk0160, CGlyphItemModel::m_pUnk0140, CGlyphItemModel::m_pUnk0248, Camera::m_pUnk0190, InventoryItemUI::m_pUnk03B0, ResurrectionTower::m_pUnk01A0, ResurrectionTower::m_pUnk02A8, ResurrectionTower::m_pUnk03B0, SpecialFXSeq::m_pUnk0158, WorldMap::m_pUnk0240, WorldMap::m_pUnk0348, WorldUIRegionPoint::m_pUnk01B8 |
 | CClientCinematicEffectSeqUnk0168View | 20 | CClientCinematicEffectSeq::m_pUnk0168, CGlyphItemModel::m_pUnk0148, CGlyphItemModel::m_pUnk0250, Camera::m_pUnk0198, InventoryItemUI::m_pUnk03B8, ResurrectionTower::m_pUnk01A8, ResurrectionTower::m_pUnk02B0, ResurrectionTower::m_pUnk03B8, SpecialFXSeq::m_pUnk0160, WorldMap::m_pUnk0248, WorldMap::m_pUnk0350, WorldUIRegionPoint::m_pUnk01C0 |
 | CClientCinematicEffectSeqUnk0170View | 20 | CClientCinematicEffectSeq::m_pUnk0170, CGlyphItemModel::m_pUnk0150, CGlyphItemModel::m_pUnk0258, Camera::m_pUnk01A0, InventoryItemUI::m_pUnk03C0, ResurrectionTower::m_pUnk01B0, ResurrectionTower::m_pUnk02B8, ResurrectionTower::m_pUnk03C0, SpecialFXSeq::m_pUnk0168, WorldMap::m_pUnk0250, WorldMap::m_pUnk0358, WorldUIRegionPoint::m_pUnk01C8 |
 | CPlayerObjUnk3AA8View | 1 | CPlayerObj::m_pUnk3AA8, InventoryItemUI::m_pUnk04B0, NavMarker::m_pUnk0130, TravelPoint::m_pUnk0178 |
 | CPlayerObjUnk3AB0View | 1 | CPlayerObj::m_pUnk3AB0, InventoryItemUI::m_pUnk04B8, NavMarker::m_pUnk0138, TravelPoint::m_pUnk0180 |
-| NavMarkerUnk0180View | 19 | CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8 |
+| NavMarkerUnk0180View | 19 | CPlayerObj::Unk2FC8View::m_refUnk04F8, CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, InventoryItemUISpawner::Unk0188View::m_refUnk00A0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8 |
 | CPlayerObjUnk3B60View | 1 | CPlayerObj::m_pUnk3B60, InventoryItemUI::m_pUnk0568, NavMarker::m_pUnk01E8, TravelPoint::m_pUnk0230 |
 | CPlayerObjUnk3B70View | 10 | CPlayerObj::m_pUnk3B70, InventoryItemUI::m_pUnk0578, NavMarker::m_pUnk01F8, TravelPoint::m_pUnk0240 |
 | CPlayerObjUnk3BB8View | 1 | CPlayerObj::m_pUnk3BB8, InventoryItemUI::m_pUnk05C0, NavMarker::m_pUnk0240, TravelPoint::m_pUnk0288 |
@@ -2265,61 +2267,64 @@ Views several members share (48, in `include/sow/views/`):
 | CombatPropUnk04B0View | 12 | CPlayerObj::m_refUnk38B8, CPlayerObj::m_refUnk38E0, CombatProp::m_refUnk0490, CombatTrapPlacement::m_refUnk0130 |
 | DynamicObjectGroupUnk0188View | 47 | DynamicObjectGroup::m_aUnk0190[i], DynamicObjectGroup::m_refUnk0168, DynamicObjectGroupBrush::m_refUnk0128 |
 | ResurrectionTowerUnk0158View | 3 | AISpawnCloset::m_refUnk0148, DynamicObjectGroupState::m_aUnk01A0[i], ResurrectionTower::m_refUnk0138, ResurrectionTower::m_refUnk04B0, WorldUIFortPiece::m_aUnk0158[i] |
-| WorldMapUnk04F0View | 1 | WorldMap::m_refUnk04A8, WorldMap::m_refUnk04D0, WorldUIInteractionPoint::m_refUnk01D0, WorldUIMenuManager::Unk03F0View::m_aUnk00C8[i] |
 | WorldMapUnk05F8View | 1 | WorldMap::m_aUnk0630[i], WorldMap::m_refUnk05B0, WorldMap::m_refUnk05D8, WorldMap::m_refUnk0600 |
+| WorldUIFactionHierarchyUnk01E8View | 9 | WorldMap::m_aUnk01F8[i], WorldUIFactionHierarchy::m_refUnk01C8, WorldUIFort::Unk01D0View::m_refUnk0000 |
+| WorldUIMenuManagerUnk0338View | 2 | WorldUIMenuManager::m_refUnk0318, WorldUIStore::Unk01D0View::m_refUnk0000 |
 | WorldUIStoreUnk0200View | 1 | CWorldUIGarrison::m_refUnk0208, CWorldUIStash::m_refUnk01E8, WorldUIStore::m_refUnk01E0 |
+| AvianObjectUnk04D0Unk0400Entry | 1 | CCharacterCombatView::m_aUnk0400, CombatProjectile::Unk01B0View::m_aUnk0400 |
+| CPlayerObjUnk2FC0Unk0498Entry | 2 | CPlayerObj::Unk2FC0View::m_aUnk0498, CPlayerObj::Unk2FC0View::m_aUnk04B0, CPlayerObj::Unk2FC0View::m_aUnk04E0 |
 | QuestUnk01D8Entry | 1 | Quest::m_aUnk01D8, WorldUIMenuManager::Unk0340View::m_aUnk0E60, WorldUIMenuManager::Unk0340View::m_aUnk0E78, WorldUIMenuManager::Unk0340View::m_aUnk0E90, WorldUIMenuManager::Unk0340View::m_aUnk0EA8, WorldUIMenuManager::Unk0340View::m_aUnk0EC0 |
 | CCharacterUnk19D0Entry | 2 | CCharacter::m_aUnk19D0, WorldUIMenuManager::m_aUnk0120 |
 | CCharacterUnk1AD8Entry | 10 | CCharacter::m_aUnk1AD8, WorldModel::m_aUnk0138 |
 | CClientKeyframerUnk0238Entry | 10 | CClientKeyframer::m_aUnk0238, KeyFramer::m_aUnk0260 |
 
-Views of one member's object (584), nested in its class:
+Views of one member's object (580), nested in its class:
 
 | Class | Views | Fields |
 | --- | --- | --- |
-| CBehaviorVisualization | 138 | 749 |
-| CPlayerObj | 42 | 1953 |
-| CCharacter | 39 | 428 |
+| CBehaviorVisualization | 138 | 729 |
+| CPlayerObj | 42 | 1740 |
+| CCharacter | 39 | 420 |
 | KeyFramer | 21 | 49 |
 | CClientKeyframer | 19 | 46 |
-| CWorldUICharacter | 17 | 215 |
-| NPC | 17 | 973 |
-| CWorldUICollectible | 10 | 110 |
+| CWorldUICharacter | 17 | 164 |
+| NPC | 17 | 781 |
+| CWorldUICollectible | 10 | 78 |
 | CCharacterVisualization | 9 | 52 |
-| Quest | 9 | 55 |
-| WorldUIMenuManager | 8 | 192 |
+| Quest | 9 | 47 |
 | AINodeBattle | 7 | 69 |
 | BaseClass | 7 | 18 |
-| CombatProjectile | 7 | 201 |
+| CombatProjectile | 7 | 188 |
 | CombatProp | 7 | 107 |
+| WorldUIMenuManager | 7 | 169 |
 | AISpawnerAmbientSet | 6 | 9 |
-| CClientCinematicModel | 6 | 85 |
+| CClientCinematicModel | 6 | 83 |
 | InventoryModel | 6 | 29 |
-| PortraitLocation | 6 | 14 |
+| PortraitLocation | 6 | 11 |
 | SpiderObject | 6 | 36 |
-| WorldUIFactionHierarchy | 6 | 140 |
 | AtmosphereSpatialBlend | 5 | 23 |
 | FireVolume | 5 | 26 |
 | InventoryItemUI | 5 | 66 |
-| WorldUIFort | 5 | 154 |
+| WorldUIFactionHierarchy | 5 | 127 |
+| WorldUIFort | 5 | 150 |
 | AISpawnerAmbientBase | 4 | 8 |
 | BaseLayerClass | 4 | 7 |
 | BrushBase | 4 | 7 |
-| CharacterSeverModel | 4 | 48 |
+| CharacterSeverModel | 4 | 38 |
 | FireProp | 4 | 24 |
 | GameModeChangeTrigger | 4 | 67 |
 | QuestTrigger | 4 | 10 |
-| ResurrectionTower | 4 | 32 |
+| ResurrectionTower | 4 | 26 |
 | TravelPoint | 4 | 28 |
-| WorldUIFortPiece | 4 | 16 |
+| WorldUIFortPiece | 4 | 14 |
 | WorldUIZoneMap | 4 | 26 |
-| CWorldUIGarrison | 3 | 90 |
-| CWorldUIStash | 3 | 90 |
+| CWorldUIGarrison | 3 | 70 |
+| CWorldUIStash | 3 | 70 |
 | CinemaPlayer | 3 | 12 |
 | CombatTrapWorld | 3 | 19 |
 | DynamicObjectGroup | 3 | 5 |
-| InventoryItemUISpawner | 3 | 78 |
-| Prop | 3 | 27 |
+| InventoryItemUISpawner | 3 | 69 |
+| Prop | 3 | 25 |
 | ScenarioOverrideVolume | 3 | 10 |
 | VolumeController | 3 | 13 |
 | WorldCameraController | 3 | 22 |
@@ -2336,21 +2341,19 @@ Views of one member's object (584), nested in its class:
 | DisableAIDetectionVolume | 2 | 2 |
 | DynamicObjectGroupBrush | 2 | 4 |
 | DynamicObjectGroupPlacement | 2 | 3 |
-| FactionMemberProp | 2 | 27 |
+| FactionMemberProp | 2 | 25 |
 | PerspectivePuzzleMgr | 2 | 10 |
 | RemoteScript | 2 | 2 |
-| SeeingStone | 2 | 4 |
+| SeeingStone | 2 | 2 |
 | ShadowVolume | 2 | 2 |
 | StreamingStamp | 2 | 12 |
 | WeatherCameraFXController | 2 | 20 |
 | WorldInitializer | 2 | 5 |
 | WorldPuzzleDoor | 2 | 2 |
 | WorldUIMapPointOfInterest | 2 | 14 |
-| WorldUIStore | 2 | 45 |
+| WorldUIStore | 2 | 41 |
 | AINodePatrol | 1 | 3 |
 | AINodeRoute | 1 | 1 |
-| AINodeSmartObject | 1 | 6 |
-| AINodeUsableAbstract | 1 | 7 |
 | AIRegion | 1 | 1 |
 | AISpawnerAmbientLocation | 1 | 2 |
 | AvianMarker | 1 | 5 |
@@ -2360,23 +2363,23 @@ Views of one member's object (584), nested in its class:
 | CParameterVisualization | 1 | 3 |
 | CShaderTreeEditGeometry | 1 | 1 |
 | CShaderTreeEditGlobalOptions | 1 | 1 |
-| CWorldUIProductDisplay | 1 | 39 |
+| CWorldUIProductDisplay | 1 | 37 |
 | CharacterProp | 1 | 7 |
 | CinematicDemoUI | 1 | 3 |
-| CombatCompanionModelInstance | 1 | 35 |
+| CombatCompanionModelInstance | 1 | 33 |
 | CombatTeleportPoint | 1 | 2 |
 | CombatTrapPlacement | 1 | 2 |
 | EffectPreviewer | 1 | 10 |
 | EventCounter | 1 | 3 |
 | FactionSimEventGauntlet | 1 | 1 |
-| FireStreamEffectPreviewer | 1 | 40 |
+| FireStreamEffectPreviewer | 1 | 34 |
 | HostEffectPreviewer | 1 | 18 |
 | InventoryItem | 1 | 5 |
 | InventoryModelProjectile | 1 | 2 |
 | LightBase | 1 | 1 |
 | LightController | 1 | 4 |
 | MapMarker | 1 | 63 |
-| MobController | 1 | 15 |
+| MobController | 1 | 12 |
 | NavMarker | 1 | 18 |
 | PerspectivePuzzle | 1 | 1 |
 | ResurrectionPoint | 1 | 1 |
@@ -2392,7 +2395,7 @@ Views of one member's object (584), nested in its class:
 | WorldPerspectivePuzzle | 1 | 1 |
 | WorldUICameraPoint | 1 | 1 |
 | WorldUICursorVolume | 1 | 1 |
-| WorldUIInteractable | 1 | 21 |
+| WorldUIInteractable | 1 | 15 |
 | WorldUIMapZoneInfoNode | 1 | 1 |
 
 ## Fields a setting of the database fills (458)
@@ -3301,9 +3304,9 @@ Each pointer leads to an object of `include/sow/saved.hpp`: a function that work
 - CCharacter +0x2708: a captain's key
 - InventoryItemUI +0x8C0: a captain's key
 
-## References to objects that may go (302, of 80 types)
+## References to objects that may go (593, of 111 types)
 
-Each is one object in place, by its tables, and leads to what every reference of its type is shown to lead to (roadmap 3.18, sdkgen/references.py). 259 say what that is.
+Each is one object in place, by its tables, and leads to what every reference of its type is shown to lead to (roadmap 3.18, sdkgen/references.py). 425 say what that is.
 
 - AINodeAnimatedAttack.m_refUnk02C8 +0x2C8: Reference<AINodeBattleUnk0268View>
 - AINodeAnimatedAttack.m_refUnk02F8 +0x2F8: Reference<AINodeBattleUnk0268View>
@@ -3330,12 +3333,12 @@ Each is one object in place, by its tables, and leads to what every reference of
 - AINodeRangedAttack.m_refUnk02C8 +0x2C8: Reference<AINodeBattleUnk0268View>
 - AINodeRangedAttack.m_refUnk02F8 +0x2F8: Reference<AINodeBattleUnk0268View>
 - AINodeRangedAttack.m_refUnk0328 +0x328: Reference<AINodeBattleUnk0268View>
-- AINodeSmartObject.m_refUnk0258 +0x258: Reference<Unk0278View>
+- AINodeSmartObject.m_refUnk0258 +0x258: Reference<AINodeSmartObjectUnk0278View>
 - AINodeSmartObject.m_refUnk0288 +0x288: Reference<NavMarker>
 - AINodeUsableAbstract.m_refUnk0178 +0x178: Reference<AINodeUsableAbstractUnk0198View>
 - AINodeUsableAbstract.m_refUnk01A0 +0x1A0: Reference<AINodeUsableAbstractUnk0198View>
 - AINodeUsableAbstract.m_refUnk01C8 +0x1C8: Reference<AINodeUsableAbstractUnk0198View>
-- AINodeUsableAbstract.m_refUnk0208 +0x208: Reference<Unk0228View>
+- AINodeUsableAbstract.m_refUnk0208 +0x208: Reference<AINodeUsableAbstractUnk0228View>
 - AISpawnCloset.m_refUnk0148 +0x148: Reference<ResurrectionTowerUnk0158View>
 - AISpawnCloset.m_refUnk0170 +0x170: Reference<Prop>
 - AISpawnerAmbientBodyGuard.m_refUnk01C0 +0x1C0: Reference<void>
@@ -3344,6 +3347,7 @@ Each is one object in place, by its tables, and leads to what every reference of
 - AISpawnerAmbientSimEvent.m_refUnk01C0 +0x1C0: Reference<Quest>
 - AIStimulusEmitterPersistent.m_refUnk0120 +0x120: Reference<CCharacterUnk21B0View>
 - AnimatedCameraAnchor.m_refUnk0308 +0x308: Reference<CCharacterUnk05C8View>
+- AnimatedCameraAnchorUnk0208View.m_refUnk0050 +0x50: Reference<GameBase>
 - AnimatedCameraRig.m_refUnk0350 +0x350: Reference<BaseClass>
 - AtmosphereLinear.m_refUnk0140 +0x140: Reference<AtmosphereLinearUnk0160View>
 - AtmosphereLinear.m_refUnk0168 +0x168: Reference<AtmosphereLinearUnk0160View>
@@ -3362,8 +3366,16 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CBehaviorVisualization.m_refUnk07D0 +0x7D0: Reference<CBehaviorVisualizationUnk0678View>
 - CBehaviorVisualization.m_refUnk0878 +0x878: Reference<void>
 - CBehaviorVisualization.m_refUnk0C70 +0xC70: Reference<void>
+- CBehaviorVisualization.m_refUnk6FC0 +0x6FC0: Reference<BaseClass>
+- CBehaviorVisualization.m_refUnk6FF0 +0x6FF0: Reference<BaseClass>
+- CBehaviorVisualization.m_refUnk7020 +0x7020: Reference<BaseClass>
 - CBehaviorVisualization.m_refUnkE918 +0xE918: Reference<void>
 - CBehaviorVisualization.m_refUnkF718 +0xF718: Reference<CCharacterUnk05C8View>
+- CBehaviorVisualization::Unk08B8View.m_refUnk0018 +0x18: Reference<void>
+- CBehaviorVisualization::Unk0BA8View.m_refUnk0058 +0x58: Reference<void>
+- CBehaviorVisualization::Unk0BA8View.m_refUnk0080 +0x80: Reference<void>
+- CBehaviorVisualization::Unk0BD8View.m_refUnk0020 +0x20: Reference<void>
+- CBehaviorVisualization::Unk0BD8View.m_refUnk0048 +0x48: Reference<void>
 - CCharacter.m_refUnk0580 +0x580: Reference<CCharacter>
 - CCharacter.m_refUnk05A8 +0x5A8: Reference<CCharacterUnk05C8View>
 - CCharacter.m_refUnk1950 +0x1950: Reference<CCharacterUnk1970View>
@@ -3392,14 +3404,30 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CCharacter.m_refUnk2958 +0x2958: Reference<CCharacterCombatView>
 - CCharacter.m_refUnk29B0 +0x29B0: Reference<BaseClass>
 - CCharacter.m_pObjectAttachedTo +0x2B08: BaseClass*, in a reference
+- CCharacter::Unk22B0View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
+- CCharacter::Unk2808View.m_refUnk0018 +0x18: Reference<CCharacter>
+- CCharacter::Unk2808View.m_refUnk0040 +0x40: Reference<CWorldUICharacter>
+- CCharacter::Unk29D8View.m_refUnk0000 +0x0: Reference<BaseClass>
+- CCharacter::Unk29D8View.m_refUnk0068 +0x68: Reference<GameBase>
+- CCharacterCombatView.m_refUnk0088 +0x88: Reference<CCharacterCombatView>
+- CCharacterCombatView.m_refUnk00B0 +0xB0: Reference<CCharacterCombatView>
+- CCharacterCombatView.m_refUnk0218 +0x218: Reference<CCharacterUnk21B0View>
+- CCharacterCombatView.m_refUnk0240 +0x240: Reference<void>
+- CCharacterCombatView.m_refUnk0268 +0x268: Reference<void>
+- CCharacterCombatView.m_refUnk0448 +0x448: Reference<CCharacterCombatView>
+- CCharacterUnk22E0View.m_refUnk0040 +0x40: Reference<CCharacterUnk05C8View>
+- CCharacterUnk22E0View.m_refUnk0088 +0x88: Reference<BaseClass>
 - CCharacterVisualization.m_refUnk0350 +0x350: Reference<CCharacterUnk05C8View>
 - CCharacterVisualization.m_refUnk03C0 +0x3C0: Reference<CCharacterUnk22E0View>
 - CCharacterVisualization.m_refUnk03E8 +0x3E8: Reference<CCharacterCombatView>
 - CCharacterVisualization.m_refUnk0438 +0x438: Reference<BaseClass>
+- CCharacterVisualization::Unk0460View.m_refUnk0000 +0x0: Reference<BaseClass>
+- CCharacterVisualization::Unk0460View.m_refUnk0068 +0x68: Reference<GameBase>
 - CClientCinematicEffectSeq.m_refUnk0178 +0x178: Reference<BaseClass>
 - CClientCinematicEffectSeq.m_refUnk01A0 +0x1A0: Reference<BaseClass>
 - CClientCinematicEffectSeq.m_refUnk01E8 +0x1E8: Reference<void>
 - CClientCinematicModel.m_refUnk02F8 +0x2F8: Reference<CCharacterUnk22E0View>
+- CClientCinematicModel::Unk02E0View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
 - CClientKeyframer.m_refUnk0278 +0x278: Reference<BaseClass>
 - CClientModelBase.m_refUnk02D0 +0x2D0: Reference<CCharacterUnk05C8View>
 - CComplexAnimVisualization.m_refUnk0148 +0x148: Reference<Unk0168View>
@@ -3425,6 +3453,97 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CPlayerObj.m_refUnk3AD8 +0x3AD8: Reference<NavMarkerUnk0180View>
 - CPlayerObj.m_refUnk3B00 +0x3B00: Reference<BaseClass>
 - CPlayerObj.m_refUnk3B28 +0x3B28: Reference<BaseClass>
+- CPlayerObj::Unk2F90View.m_refUnk0088 +0x88: Reference<BaseClass>
+- CPlayerObj::Unk2FA0View.m_refUnk01C8 +0x1C8: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FA0View.m_refUnk01F0 +0x1F0: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FA0View.m_refUnk0250 +0x250: Reference<CCharacterUnk1970View>
+- CPlayerObj::Unk2FA0View.m_refUnk0698 +0x698: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FA0View.m_refUnk06C0 +0x6C0: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FA0View.m_refUnk0730 +0x730: Reference<BaseClass>
+- CPlayerObj::Unk2FA0View.m_refUnk07B0 +0x7B0: Reference<BaseClass>
+- CPlayerObj::Unk2FA0View.m_refUnk0860 +0x860: Reference<void>
+- CPlayerObj::Unk2FA0View.m_refUnk0890 +0x890: Reference<BaseClass>
+- CPlayerObj::Unk2FA0View.m_refUnk0B80 +0xB80: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FA0View.m_refUnk0E48 +0xE48: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FA0View.m_refUnk0E70 +0xE70: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FA0View.m_refUnk0E98 +0xE98: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FA0View.m_refUnk0EC0 +0xEC0: Reference<CCharacterCombatView>
+- CPlayerObj::Unk2FC8View.m_refUnk0440 +0x440: Reference<CCharacter>
+- CPlayerObj::Unk2FC8View.m_refUnk0468 +0x468: Reference<CCharacter>
+- CPlayerObj::Unk2FC8View.m_refUnk0490 +0x490: Reference<CWorldUICharacter>
+- CPlayerObj::Unk2FC8View.m_refUnk04F8 +0x4F8: Reference<NavMarkerUnk0180View>
+- CPlayerObj::Unk2FC8View.m_refUnk0520 +0x520: Reference<BaseClass>
+- CPlayerObj::Unk2FC8View.m_refUnk0548 +0x548: Reference<BaseClass>
+- CPlayerObj::Unk2FC8View.m_refUnk0AD0 +0xAD0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk0D08 +0xD08: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk0DA8 +0xDA8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk0E68 +0xE68: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk10A0 +0x10A0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1140 +0x1140: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1200 +0x1200: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1438 +0x1438: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk14D8 +0x14D8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1598 +0x1598: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk17D0 +0x17D0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1870 +0x1870: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1930 +0x1930: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1B68 +0x1B68: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1C08 +0x1C08: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1CC8 +0x1CC8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1F00 +0x1F00: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk1FA0 +0x1FA0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2060 +0x2060: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2298 +0x2298: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2338 +0x2338: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk23F8 +0x23F8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2630 +0x2630: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk26D0 +0x26D0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2790 +0x2790: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk29C8 +0x29C8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2A68 +0x2A68: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2B28 +0x2B28: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2D60 +0x2D60: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2E00 +0x2E00: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2EC0 +0x2EC0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2F60 +0x2F60: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk2FA0 +0x2FA0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3000 +0x3000: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3048 +0x3048: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3140 +0x3140: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk32A8 +0x32A8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3410 +0x3410: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3578 +0x3578: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk36E0 +0x36E0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3848 +0x3848: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk39B0 +0x39B0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3A70 +0x3A70: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3B30 +0x3B30: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3BF0 +0x3BF0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3CE8 +0x3CE8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3E50 +0x3E50: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk3FB8 +0x3FB8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk4120 +0x4120: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk4288 +0x4288: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk43F0 +0x43F0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk4558 +0x4558: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk4618 +0x4618: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk46D8 +0x46D8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk4C68 +0x4C68: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk4DD0 +0x4DD0: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk4F38 +0x4F38: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk4FD8 +0x4FD8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk5140 +0x5140: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk52A8 +0x52A8: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk5348 +0x5348: Reference<void>
+- CPlayerObj::Unk2FC8View.m_refUnk53E8 +0x53E8: Reference<void>
+- CPlayerObj::Unk2FD8View.m_refUnk0030 +0x30: Reference<void>
+- CPlayerObj::Unk2FD8View.m_refUnk0058 +0x58: Reference<void>
+- CPlayerObj::Unk2FE0View.m_refUnk0198 +0x198: Reference<BaseClass>
+- CPlayerObj::Unk2FE0View.m_refUnk01C0 +0x1C0: Reference<BaseClass>
+- CPlayerObj::Unk2FE0View.m_refUnk0208 +0x208: Reference<void>
+- CPlayerObj::Unk2FE8View.m_refUnk00A0 +0xA0: Reference<BaseClass>
+- CPlayerObj::Unk2FE8View.m_refUnk00C8 +0xC8: Reference<BaseClass>
+- CPlayerObj::Unk2FE8View.m_refUnk0110 +0x110: Reference<void>
 - CWorldUICharacter.m_refUnk0388 +0x388: Reference<CCharacter>
 - CWorldUICharacter.m_refUnk0468 +0x468: Reference<BaseClass>
 - CWorldUICharacter.m_refUnk04A8 +0x4A8: Reference<CCharacterCombatView>
@@ -3439,17 +3558,79 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CWorldUICharacter.m_refUnk0998 +0x998: Reference<CCharacterUnk05C8View>
 - CWorldUICharacter.m_refUnk0A48 +0xA48: Reference<CCharacter>
 - CWorldUICharacter.m_refUnk0A70 +0xA70: Reference<CWorldUICharacter>
+- CWorldUICharacter::Unk0710View.m_refUnk0000 +0x0: Reference<GameBase>
+- CWorldUICharacter::Unk0710View.m_refUnk0030 +0x30: Reference<BaseClass>
+- CWorldUICharacter::Unk0710View.m_refUnk0058 +0x58: Reference<BaseClass>
+- CWorldUICharacter::Unk0738View.m_refUnk0080 +0x80: Reference<WorldUIInteractable>
+- CWorldUICharacter::Unk0740View.m_refUnk0000 +0x0: Reference<WorldUIInteractable>
+- CWorldUICharacter::Unk0740View.m_refUnk0028 +0x28: Reference<CWorldUICharacter>
+- CWorldUICharacter::Unk0740View.m_refUnk0050 +0x50: Reference<void>
+- CWorldUICharacter::Unk0740View.m_refUnk0078 +0x78: Reference<void>
+- CWorldUICharacter::Unk0740View.m_refUnk00A0 +0xA0: Reference<void>
+- CWorldUICharacter::Unk0740View.m_refUnk00C8 +0xC8: Reference<void>
+- CWorldUICharacter::Unk0740View.m_refUnk04D8 +0x4D8: Reference<void>
+- CWorldUICharacter::Unk0748View.m_refUnk0040 +0x40: Reference<BaseClass>
+- CWorldUICharacter::Unk0748View.m_refUnk0068 +0x68: Reference<BaseClass>
+- CWorldUICharacter::Unk0748View.m_refUnk00B0 +0xB0: Reference<void>
+- CWorldUICharacter::Unk0748View.m_refUnk0118 +0x118: Reference<WorldUIInteractable>
+- CWorldUICharacter::Unk0750View.m_refUnk0098 +0x98: Reference<WorldUIInteractable>
+- CWorldUICharacter::Unk0758View.m_refUnk0008 +0x8: Reference<WorldUIInteractable>
+- CWorldUICharacter::Unk0770View.m_refUnk0000 +0x0: Reference<CCharacterCombatView>
+- CWorldUICharacter::Unk0770View.m_refUnk0058 +0x58: Reference<BaseClass>
+- CWorldUICharacter::Unk0770View.m_refUnk00B0 +0xB0: Reference<CWorldUICharacter>
+- CWorldUICharacter::Unk0AF0View.m_refUnk0000 +0x0: Reference<CWorldUICharacter>
 - CWorldUICollectible.m_refUnk0408 +0x408: Reference<CCharacterUnk05C8View>
+- CWorldUICollectible::Unk01D0View.m_refUnk0000 +0x0: Reference<CWorldUICollectible>
+- CWorldUICollectible::Unk01E8View.m_refUnk0040 +0x40: Reference<BaseClass>
+- CWorldUICollectible::Unk01E8View.m_refUnk0068 +0x68: Reference<BaseClass>
+- CWorldUICollectible::Unk01E8View.m_refUnk00B0 +0xB0: Reference<void>
+- CWorldUICollectible::Unk01E8View.m_refUnk0118 +0x118: Reference<WorldUIInteractable>
+- CWorldUICollectible::Unk01F0View.m_refUnk0098 +0x98: Reference<WorldUIInteractable>
+- CWorldUICollectible::Unk01F8View.m_refUnk0008 +0x8: Reference<WorldUIInteractable>
+- CWorldUICollectible::Unk0200View.m_refUnk0000 +0x0: Reference<WorldUIInteractable>
+- CWorldUICollectible::Unk0200View.m_refUnk0028 +0x28: Reference<CWorldUICharacter>
+- CWorldUICollectible::Unk0200View.m_refUnk0050 +0x50: Reference<void>
+- CWorldUICollectible::Unk0200View.m_refUnk0078 +0x78: Reference<void>
+- CWorldUICollectible::Unk0200View.m_refUnk00A0 +0xA0: Reference<void>
+- CWorldUICollectible::Unk0200View.m_refUnk00C8 +0xC8: Reference<void>
+- CWorldUICollectible::Unk0200View.m_refUnk04D8 +0x4D8: Reference<void>
+- CWorldUICollectible::Unk0208View.m_refUnk0080 +0x80: Reference<WorldUIInteractable>
 - CWorldUIGarrison.m_refUnk0208 +0x208: Reference<WorldUIStoreUnk0200View>
+- CWorldUIGarrison::Unk01D0View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
+- CWorldUIGarrison::Unk01D8View.m_refUnk0000 +0x0: Reference<WorldUIInteractable>
+- CWorldUIGarrison::Unk01D8View.m_refUnk0028 +0x28: Reference<CWorldUICharacter>
+- CWorldUIGarrison::Unk01D8View.m_refUnk0050 +0x50: Reference<void>
+- CWorldUIGarrison::Unk01D8View.m_refUnk0078 +0x78: Reference<void>
+- CWorldUIGarrison::Unk01D8View.m_refUnk00A0 +0xA0: Reference<void>
+- CWorldUIGarrison::Unk01D8View.m_refUnk00C8 +0xC8: Reference<void>
+- CWorldUIGarrison::Unk01D8View.m_refUnk04D8 +0x4D8: Reference<void>
+- CWorldUIGarrison::Unk01E0View.m_refUnk0080 +0x80: Reference<WorldUIInteractable>
+- CWorldUIProductDisplay::Unk0228View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
 - CWorldUIStash.m_refUnk01E8 +0x1E8: Reference<WorldUIStoreUnk0200View>
+- CWorldUIStash::Unk01D0View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
+- CWorldUIStash::Unk01D8View.m_refUnk0000 +0x0: Reference<WorldUIInteractable>
+- CWorldUIStash::Unk01D8View.m_refUnk0028 +0x28: Reference<CWorldUICharacter>
+- CWorldUIStash::Unk01D8View.m_refUnk0050 +0x50: Reference<void>
+- CWorldUIStash::Unk01D8View.m_refUnk0078 +0x78: Reference<void>
+- CWorldUIStash::Unk01D8View.m_refUnk00A0 +0xA0: Reference<void>
+- CWorldUIStash::Unk01D8View.m_refUnk00C8 +0xC8: Reference<void>
+- CWorldUIStash::Unk01D8View.m_refUnk04D8 +0x4D8: Reference<void>
+- CWorldUIStash::Unk01E0View.m_refUnk0080 +0x80: Reference<WorldUIInteractable>
 - Camera.m_refUnk01A8 +0x1A8: Reference<BaseClass>
 - Camera.m_refUnk01D0 +0x1D0: Reference<BaseClass>
 - Camera.m_refUnk0218 +0x218: Reference<void>
 - CharacterProp.m_refUnk03D8 +0x3D8: Reference<BaseClass>
+- CharacterProp::Unk0400View.m_refUnk0000 +0x0: Reference<BaseClass>
+- CharacterProp::Unk0400View.m_refUnk0068 +0x68: Reference<GameBase>
 - CharacterRangedHitBox.m_refUnk0120 +0x120: Reference<CCharacter>
 - CharacterSeverModel.m_refUnk0148 +0x148: Reference<CCharacter>
 - CharacterSeverModel.m_refUnk0170 +0x170: Reference<CCharacterUnk22E0View>
+- CharacterSeverModel::Unk0130View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
+- CharacterSeverModel::Unk0140View.m_refUnk0000 +0x0: Reference<CCharacter>
+- CharacterSeverModel::Unk0140View.m_refUnk0028 +0x28: Reference<void>
+- CharacterSeverModel::Unk0140View.m_refUnk0050 +0x50: Reference<saved::FactionMember>
 - CombatCompanionModelInstance.m_refUnk0130 +0x130: Reference<CCharacterUnk22E0View>
+- CombatCompanionModelInstance::Unk0120View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
 - CombatExplosion.m_refUnk0120 +0x120: Reference<CCharacterCombatView>
 - CombatExplosion.m_refUnk0148 +0x148: Reference<CombatExplosionUnk0168View>
 - CombatProjectile.m_refUnk0128 +0x128: Reference<CCharacterCombatView>
@@ -3459,6 +3640,12 @@ Each is one object in place, by its tables, and leads to what every reference of
 - CombatProjectile.m_refUnk0278 +0x278: Reference<BaseClass>
 - CombatProjectile.m_refUnk02A0 +0x2A0: Reference<void>
 - CombatProjectile.m_refUnk02C8 +0x2C8: Reference<void>
+- CombatProjectile::Unk01B0View.m_refUnk0088 +0x88: Reference<CCharacterCombatView>
+- CombatProjectile::Unk01B0View.m_refUnk00B0 +0xB0: Reference<CCharacterCombatView>
+- CombatProjectile::Unk01B0View.m_refUnk0218 +0x218: Reference<CCharacterUnk21B0View>
+- CombatProjectile::Unk01B0View.m_refUnk0240 +0x240: Reference<void>
+- CombatProjectile::Unk01B0View.m_refUnk0268 +0x268: Reference<void>
+- CombatProjectile::Unk01B0View.m_refUnk0448 +0x448: Reference<CCharacterCombatView>
 - CombatProjectileEmitter.m_refUnk0128 +0x128: Reference<CCharacterCombatView>
 - CombatProjectileEmitter.m_refUnk0160 +0x160: Reference<BaseClass>
 - CombatProp.m_refUnk0338 +0x338: Reference<CCharacterUnk05C8View>
@@ -3486,10 +3673,13 @@ Each is one object in place, by its tables, and leads to what every reference of
 - FactionMemberProp.m_refUnk0380 +0x380: Reference<saved::FactionMember>
 - FactionMemberProp.m_refUnk03B0 +0x3B0: Reference<CCharacterCombatView>
 - FactionMemberProp.m_refUnk03E8 +0x3E8: Reference<CCharacterUnk22E0View>
+- FactionMemberProp::Unk03E0View.m_refUnk0018 +0x18: Reference<void>
 - FactionSimEventGauntlet.m_refUnk0120 +0x120: Reference<Quest>
 - FireProp.m_refUnk0138 +0x138: Reference<VegetationPlacementOverridable>
 - FireProp.m_refUnk0170 +0x170: Reference<Unk0190View>
 - FireProp.m_refUnk0198 +0x198: Reference<BaseClass>
+- FireStreamEffectPreviewer::Unk0128View.m_refUnk0010 +0x10: Reference<BaseClass>
+- FireStreamEffectPreviewer::Unk0128View.m_refUnk0038 +0x38: Reference<void>
 - FireVolume.m_refUnk0150 +0x150: Reference<void>
 - FireVolume.m_refUnk0178 +0x178: Reference<void>
 - GameBase.m_refUnk00F0 +0xF0: Reference<CCharacterUnk05C8View>
@@ -3504,6 +3694,9 @@ Each is one object in place, by its tables, and leads to what every reference of
 - InventoryItemUI.m_refUnk0530 +0x530: Reference<BaseClass>
 - InventoryItemUI.m_refUnk08F8 +0x8F8: Reference<CCharacterCombatView>
 - InventoryItemUI.m_refUnk0920 +0x920: Reference<Unk0940View>
+- InventoryItemUISpawner::Unk0188View.m_refUnk00A0 +0xA0: Reference<NavMarkerUnk0180View>
+- InventoryItemUISpawner::Unk0188View.m_refUnk00C8 +0xC8: Reference<BaseClass>
+- InventoryItemUISpawner::Unk0188View.m_refUnk00F0 +0xF0: Reference<BaseClass>
 - InventoryModel.m_refUnk0130 +0x130: Reference<BaseClass>
 - InventoryModelProjectile.m_refUnk0308 +0x308: Reference<CCharacterUnk05C8View>
 - KeyFramer.m_refUnk02A0 +0x2A0: Reference<BaseClass>
@@ -3511,8 +3704,81 @@ Each is one object in place, by its tables, and leads to what every reference of
 - LookAtTrigger.m_refUnk0128 +0x128: Reference<BaseClass>
 - LookAtTrigger.m_refUnk0150 +0x150: Reference<BaseClass>
 - MapMarker.m_refUnk0128 +0x128: Reference<NavMarker>
+- MobController::Unk0138View.m_refUnk0000 +0x0: Reference<void>
 - NPC.m_refUnk2C88 +0x2C88: Reference<BaseClass>
 - NPC.m_refUnk2E98 +0x2E98: Reference<CCharacterCombatView>
+- NPC::Unk2C70View.m_refUnk0050 +0x50: Reference<void>
+- NPC::Unk2C78View.m_refUnk00F0 +0xF0: Reference<CCharacterUnk1970View>
+- NPC::Unk2CD8View.m_refUnk0418 +0x418: Reference<CCharacter>
+- NPC::Unk2CD8View.m_refUnk0468 +0x468: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0008 +0x8: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0030 +0x30: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0070 +0x70: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0128 +0x128: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0180 +0x180: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk01D8 +0x1D8: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0230 +0x230: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0288 +0x288: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk02E0 +0x2E0: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0338 +0x338: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk03E8 +0x3E8: Reference<AINodeSmartObjectUnk0278View>
+- NPC::Unk2CE8View.m_refUnk0410 +0x410: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0478 +0x478: Reference<void>
+- NPC::Unk2CE8View.m_refUnk04A0 +0x4A0: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0508 +0x508: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0540 +0x540: Reference<AINodePatrol>
+- NPC::Unk2CE8View.m_refUnk0568 +0x568: Reference<AINodePatrol>
+- NPC::Unk2CE8View.m_refUnk0590 +0x590: Reference<AINodeFixedArcher>
+- NPC::Unk2CE8View.m_refUnk05E0 +0x5E0: Reference<void>
+- NPC::Unk2CE8View.m_refUnk06A0 +0x6A0: Reference<void>
+- NPC::Unk2CE8View.m_refUnk06E0 +0x6E0: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0718 +0x718: Reference<CCharacter>
+- NPC::Unk2CE8View.m_refUnk07B0 +0x7B0: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk07F0 +0x7F0: Reference<void>
+- NPC::Unk2CE8View.m_refUnk0830 +0x830: Reference<void>
+- NPC::Unk2CE8View.m_pSpawnSet +0x878: AISpawnerAmbientSet*, in a reference
+- NPC::Unk2CE8View.m_refUnk0880 +0x880: Reference<void>
+- NPC::Unk2CE8View.m_refUnk08B0 +0x8B0: Reference<void>
+- NPC::Unk2CE8View.m_refUnk0948 +0x948: Reference<CCharacter>
+- NPC::Unk2CE8View.m_refUnk0970 +0x970: Reference<void>
+- NPC::Unk2CE8View.m_refUnk09E0 +0x9E0: Reference<CCharacter>
+- NPC::Unk2CE8View.m_refUnk0A10 +0xA10: Reference<CCharacter>
+- NPC::Unk2CE8View.m_refUnk0A38 +0xA38: Reference<CCharacter>
+- NPC::Unk2CE8View.m_refUnk0A70 +0xA70: Reference<CCharacter>
+- NPC::Unk2CE8View.m_refUnk0B28 +0xB28: Reference<GameBase>
+- NPC::Unk2CE8View.m_refUnk0B50 +0xB50: Reference<GameBase>
+- NPC::Unk2CE8View.m_refUnk0B78 +0xB78: Reference<GameBase>
+- NPC::Unk2CE8View.m_refUnk0BA8 +0xBA8: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0C10 +0xC10: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0C50 +0xC50: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0C90 +0xC90: Reference<AINodeUsableAbstractUnk0228View>
+- NPC::Unk2CE8View.m_refUnk0CF0 +0xCF0: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0D60 +0xD60: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0DA8 +0xDA8: Reference<BaseClass>
+- NPC::Unk2CE8View.m_refUnk0E10 +0xE10: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0E58 +0xE58: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0EB0 +0xEB0: Reference<CCharacterCombatView>
+- NPC::Unk2CE8View.m_refUnk0F10 +0xF10: Reference<void>
+- NPC::Unk2CE8View.m_refUnk0F48 +0xF48: Reference<CCharacter>
+- NPC::Unk2CE8View.m_refUnk0F70 +0xF70: Reference<void>
+- NPC::Unk2CE8View.m_refUnk0FC8 +0xFC8: Reference<void>
+- NPC::Unk2CF8View.m_refUnk0188 +0x188: Reference<DynamicOffMeshLink>
+- NPC::Unk2CF8View.m_refUnk01B0 +0x1B0: Reference<DynamicOffMeshLink>
+- NPC::Unk2CF8View.m_refUnk01D8 +0x1D8: Reference<DynamicOffMeshLink>
+- NPC::Unk2CF8View.m_refUnk0200 +0x200: Reference<DynamicOffMeshLink>
+- NPC::Unk2CF8View.m_refUnk0228 +0x228: Reference<DynamicOffMeshLink>
+- NPC::Unk2CF8View.m_refUnk03A0 +0x3A0: Reference<void>
+- NPC::Unk2CF8View.m_refUnk03E8 +0x3E8: Reference<BaseClass>
+- NPC::Unk2CF8View.m_refUnk0410 +0x410: Reference<GameBase>
+- NPC::Unk2D08View.m_refUnk0060 +0x60: Reference<CCharacterCombatView>
+- NPC::Unk2D18View.m_refUnk05B0 +0x5B0: Reference<CCharacterCombatView>
+- NPC::Unk2D18View.m_refUnk06F8 +0x6F8: Reference<CCharacterCombatView>
+- NPC::Unk2D20View.m_refUnk0048 +0x48: Reference<CCharacter>
+- NPC::Unk2D20View.m_refUnk0070 +0x70: Reference<CCharacter>
+- NPC::Unk2D28View.m_refUnk0038 +0x38: Reference<void>
+- NPC::Unk2D28View.m_refUnk0078 +0x78: Reference<void>
+- NPC::Unk2D28View.m_refUnk00D0 +0xD0: Reference<CCharacterCombatView>
+- NPC::Unk2D30View.m_refUnk0010 +0x10: Reference<BaseClass>
 - NavMarker.m_refUnk0160 +0x160: Reference<NavMarkerUnk0180View>
 - NavMarker.m_refUnk0188 +0x188: Reference<BaseClass>
 - NavMarker.m_pTargetObject +0x1D0: BaseClass*, in a reference
@@ -3521,11 +3787,16 @@ Each is one object in place, by its tables, and leads to what every reference of
 - PhysicsTestRay.m_refUnk0120 +0x120: Reference<BaseClass>
 - PortraitLocation.m_refUnk0318 +0x318: Reference<CWorldUICharacter>
 - PortraitLocation.m_refUnk0340 +0x340: Reference<void>
+- PortraitLocation::Unk0188View.m_refUnk0020 +0x20: Reference<BaseClass>
 - Prop.m_refUnk0148 +0x148: Reference<CCharacterUnk22E0View>
 - Prop.m_refUnk0358 +0x358: Reference<CCharacterUnk05C8View>
+- Prop::Unk0140View.m_refUnk0018 +0x18: Reference<Prop>
 - Quest.m_refUnk0160 +0x160: Reference<QuestTrigger>
 - Quest.m_refUnk01F0 +0x1F0: Reference<saved::SimEvent>
 - Quest.m_pNavMarkerTarget +0x468: BaseClass*, in a reference
+- Quest::Unk0428View.m_refUnk0000 +0x0: Reference<CCharacter>
+- Quest::Unk0430View.m_refUnk0000 +0x0: Reference<saved::FactionMember>
+- Quest::Unk0438View.m_refUnk0000 +0x0: Reference<BaseClass>
 - QuestRelay.m_refUnk0120 +0x120: Reference<Quest>
 - QuestTrigger.m_refUnk0148 +0x148: Reference<Quest>
 - QuestTrigger.m_refUnk0170 +0x170: Reference<Unk0190View>
@@ -3543,8 +3814,11 @@ Each is one object in place, by its tables, and leads to what every reference of
 - ResurrectionTower.m_refUnk0438 +0x438: Reference<void>
 - ResurrectionTower.m_refUnk04B0 +0x4B0: Reference<ResurrectionTowerUnk0158View>
 - ResurrectionTower.m_refUnk04D8 +0x4D8: Reference<void>
+- ResurrectionTower::Unk0178View.m_refUnk0010 +0x10: Reference<CCharacterCombatView>
+- ResurrectionTower::Unk0178View.m_refUnk0038 +0x38: Reference<BaseClass>
 - ScaleAlpha.m_refUnk0120 +0x120: Reference<BaseClass>
 - SeeingStone.m_refUnk01B8 +0x1B8: Reference<CCharacterCombatView>
+- SeeingStone::Unk0188View.m_refUnk0000 +0x0: Reference<void>
 - SpecialFX.m_pTarget +0x160: BaseClass*, in a reference
 - SpecialFXSeq.m_refUnk0170 +0x170: Reference<BaseClass>
 - SpecialFXSeq.m_refUnk0198 +0x198: Reference<BaseClass>
@@ -3575,8 +3849,8 @@ Each is one object in place, by its tables, and leads to what every reference of
 - WorldMap.m_refUnk03D0 +0x3D0: Reference<void>
 - WorldMap.m_refUnk0438 +0x438: Reference<BaseClass>
 - WorldMap.m_refUnk0478 +0x478: Reference<CWorldUICharacter>
-- WorldMap.m_refUnk04A8 +0x4A8: Reference<WorldMapUnk04F0View>
-- WorldMap.m_refUnk04D0 +0x4D0: Reference<WorldMapUnk04F0View>
+- WorldMap.m_refUnk04A8 +0x4A8: Reference<WorldUIInteractable>
+- WorldMap.m_refUnk04D0 +0x4D0: Reference<WorldUIInteractable>
 - WorldMap.m_refUnk0560 +0x560: Reference<BaseClass>
 - WorldMap.m_refUnk05B0 +0x5B0: Reference<WorldMapUnk05F8View>
 - WorldMap.m_refUnk05D8 +0x5D8: Reference<WorldMapUnk05F8View>
@@ -3587,19 +3861,37 @@ Each is one object in place, by its tables, and leads to what every reference of
 - WorldPuzzleDoor.m_refUnk0160 +0x160: Reference<CCharacterCombatView>
 - WorldPuzzleDoor.m_refUnk0198 +0x198: Reference<BaseClass>
 - WorldUIFactionHierarchy.m_refUnk0138 +0x138: Reference<void>
-- WorldUIFactionHierarchy.m_refUnk01C8 +0x1C8: Reference<Unk01E8View>
+- WorldUIFactionHierarchy.m_refUnk01C8 +0x1C8: Reference<WorldUIFactionHierarchyUnk01E8View>
 - WorldUIFactionHierarchy.m_refUnk01F0 +0x1F0: Reference<void>
 - WorldUIFactionHierarchy.m_refUnk0218 +0x218: Reference<void>
 - WorldUIFactionHierarchy.m_refUnk0240 +0x240: Reference<void>
+- WorldUIFactionHierarchy::Unk0198View.m_refUnk0000 +0x0: Reference<CWorldUICharacter>
+- WorldUIFactionHierarchy::Unk01A8View.m_refUnk0000 +0x0: Reference<CWorldUICharacter>
+- WorldUIFort::Unk01D0View.m_refUnk0000 +0x0: Reference<WorldUIFactionHierarchyUnk01E8View>
+- WorldUIFort::Unk01E0View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
+- WorldUIFortPiece::Unk0128View.m_refUnk0060 +0x60: Reference<BaseClass>
+- WorldUIFortPiece::Unk0128View.m_refUnk0088 +0x88: Reference<BaseClass>
+- WorldUIFortPiece::Unk0128View.m_refUnk00D0 +0xD0: Reference<void>
+- WorldUIFortPiece::Unk01B8View.m_refUnk0000 +0x0: Reference<void>
 - WorldUIInteractable.m_refUnk0158 +0x158: Reference<void>
 - WorldUIInteractable.m_refUnk0180 +0x180: Reference<void>
-- WorldUIInteractionPoint.m_refUnk01D0 +0x1D0: Reference<WorldMapUnk04F0View>
+- WorldUIInteractable::Unk0150View.m_refUnk0000 +0x0: Reference<WorldUIInteractable>
+- WorldUIInteractable::Unk0150View.m_refUnk0030 +0x30: Reference<void>
+- WorldUIInteractionPoint.m_refUnk01D0 +0x1D0: Reference<WorldUIInteractable>
 - WorldUIMenuManager.m_refUnk02F0 +0x2F0: Reference<void>
-- WorldUIMenuManager.m_refUnk0318 +0x318: Reference<Unk0338View>
+- WorldUIMenuManager.m_refUnk0318 +0x318: Reference<WorldUIMenuManagerUnk0338View>
 - WorldUIMenuManager.m_refUnk0348 +0x348: Reference<CWorldUICollectible>
 - WorldUIMenuManager.m_refUnk0370 +0x370: Reference<CWorldUICharacter>
 - WorldUIMenuManager.m_refUnk03B0 +0x3B0: Reference<BaseClass>
 - WorldUIMenuManager.m_refUnk0408 +0x408: Reference<saved::SimEvent>
+- WorldUIMenuManager::Unk02B8View.m_refUnk0028 +0x28: Reference<void>
+- WorldUIMenuManager::Unk0398View.m_refUnk0000 +0x0: Reference<BaseClass>
+- WorldUIMenuManager::Unk0398View.m_refUnk0030 +0x30: Reference<BaseClass>
+- WorldUIMenuManager::Unk03F0View.m_refUnk0000 +0x0: Reference<void>
+- WorldUIMenuManager::Unk03F0View.m_refUnk0028 +0x28: Reference<void>
+- WorldUIMenuManager::Unk03F0View.m_refUnk0050 +0x50: Reference<Quest>
+- WorldUIMenuManager::Unk03F0View.m_refUnk0078 +0x78: Reference<saved::SimEvent>
+- WorldUIMenuManager::Unk03F0View.m_refUnk00A0 +0xA0: Reference<void>
 - WorldUIRegionPoint.m_refUnk01D0 +0x1D0: Reference<BaseClass>
 - WorldUIRegionPoint.m_refUnk01F8 +0x1F8: Reference<BaseClass>
 - WorldUIRegionPoint.m_refUnk0240 +0x240: Reference<void>
@@ -3607,10 +3899,12 @@ Each is one object in place, by its tables, and leads to what every reference of
 - WorldUIStore.m_refUnk01E0 +0x1E0: Reference<WorldUIStoreUnk0200View>
 - WorldUIStore.m_refUnk0208 +0x208: Reference<void>
 - WorldUIStore.m_refUnk0230 +0x230: Reference<void>
+- WorldUIStore::Unk01D0View.m_refUnk0000 +0x0: Reference<WorldUIMenuManagerUnk0338View>
+- WorldUIStore::Unk01D8View.m_refUnk01E8 +0x1E8: Reference<CCharacterUnk05C8View>
 
 ## Lists that grow (448)
 
-Each is handed to functions that, run on a made-up list, add an element to it or free it, on every build (roadmap 3.18, sdkgen/growing.py). Of 158 what they hold is known.
+Each is handed to functions that, run on a made-up list, add an element to it or free it, on every build (roadmap 3.18, sdkgen/growing.py). Of 181 what they hold is known.
 
 - AINodeAttackFixedTarget.m_aUnk02F0 +0x2F0: DynArray<Reference<BaseClass>>
 - AINodeAttract.m_aUnk02F8 +0x2F8: DynArray<Reference<BaseClass>>
@@ -3618,10 +3912,10 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - AINodeBattle.m_aUnk02A8 +0x2A8: DynArray<Reference<AINodeBattle>>
 - AINodeBattle.m_aUnk02C0 +0x2C0: DynArray<uint32>
 - AINodeBattle.m_aUnk02D8 +0x2D8: DynArray<Reference<AINodeBattle>>
-- AINodeRoute.m_aUnk0188 +0x188: DynArray<Reference<void>>
-- AINodeRoute.m_aUnk01A0 +0x1A0: DynArray<Reference<void>>
-- AINodeRoute.m_aUnk01B8 +0x1B8: DynArray<Reference<void>>
-- AINodeSet.m_aUnk0120 +0x120: DynArray<Reference<void>>
+- AINodeRoute.m_aUnk0188 +0x188: DynArray<Reference<AINodeSmartObjectUnk0278View>>
+- AINodeRoute.m_aUnk01A0 +0x1A0: DynArray<Reference<AINodeUsableAbstractUnk0228View>>
+- AINodeRoute.m_aUnk01B8 +0x1B8: DynArray<Reference<AINodeUsableAbstractUnk0228View>>
+- AINodeSet.m_aUnk0120 +0x120: DynArray<Reference<BaseClass>>
 - AINodeUsableAbstract.m_aUnk01F0 +0x1F0: DynArray<uint64>
 - AISpawnCloset.m_aUnk0198 +0x198: DynArray<Reference<void>>
 - AISpawnCloset.m_aUnk01C8 +0x1C8: DynArray<db::Record*>
@@ -3644,7 +3938,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - AnimatedCameraAnchor.m_aUnk0330 +0x330: DynArray<Reference<CCharacterUnk05C8View>>
 - AnimatedCameraAnchorUnk01E8View.m_aUnk0120 +0x120: DynArray<uint64>
 - AnimatedCameraAnchorUnk01F0View.m_aUnk0050 +0x50: DynArray<Bytes<0x10>>
-- AnimatedCameraAnchorUnk0200View.m_aUnk0010 +0x10: DynArray<Bytes<0x70>>
+- AnimatedCameraAnchorUnk0200View.m_aUnk0010 +0x10: DynArray<Unk0010Entry>
 - AnimatedCameraAnchorUnk02E0View.m_aUnk0008 +0x8: DynArray<Bytes<0xA0>>
 - AtmosphereVolume.m_aUnk0140 +0x140: DynArray<Reference<void>>
 - AvianObject.m_aUnk01A8 +0x1A8: DynArray<uint32>
@@ -3693,7 +3987,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CCharacterCombatView.m_aUnk02A0 +0x2A0: DynArray<uint64>
 - CCharacterCombatView.m_aUnk02B8 +0x2B8: DynArray<db::Record*>
 - CCharacterCombatView.m_aUnk03D8 +0x3D8: DynArray<uint64>
-- CCharacterCombatView.m_aUnk0400 +0x400: DynArray<Bytes<0x30>>
+- CCharacterCombatView.m_aUnk0400 +0x400: DynArray<AvianObjectUnk04D0Unk0400Entry>
 - CCharacterCombatView.m_aUnk04C8 +0x4C8: DynArray<uint64>
 - CCharacterCombatView.m_aUnk05A8 +0x5A8: DynArray<uint64>
 - CCharacterCombatView.m_aUnk05C0 +0x5C0: DynArray<uint64>
@@ -3726,7 +4020,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CClientModelBase.m_aUnk02B8 +0x2B8: DynArray<uint64>
 - CClientModelBase.m_aUnk02F8 +0x2F8: DynArray<Reference<CCharacterUnk05C8View>>
 - CComplexAnimVisualization.m_aUnk0178 +0x178: DynArray<Reference<BaseClass>>
-- CComplexAnimVisualization::Unk0138View.m_aUnk0178 +0x178: DynArray<Bytes<0x28>>
+- CComplexAnimVisualization::Unk0138View.m_aUnk0178 +0x178: DynArray<Reference<BaseClass>>
 - CGlyphItemModel.m_aUnk03B0 +0x3B0: DynArray<uint32>
 - CGlyphItemModel.m_aUnk03D8 +0x3D8: DynArray<uint32>
 - CGlyphItemModel.m_aUnk0508 +0x508: DynArray<uint64>
@@ -3745,14 +4039,14 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CPlayerObj::Unk2FA0View.m_aUnk0148 +0x148: DynArray<uint32>
 - CPlayerObj::Unk2FA0View.m_aUnk0160 +0x160: DynArray<uint32>
 - CPlayerObj::Unk2FA0View.m_aUnk0178 +0x178: DynArray<uint32>
-- CPlayerObj::Unk2FA0View.m_aUnk04B0 +0x4B0: DynArray<Bytes<0x28>>
-- CPlayerObj::Unk2FA0View.m_aUnk04C8 +0x4C8: DynArray<Bytes<0x28>>
-- CPlayerObj::Unk2FA0View.m_aUnk04E0 +0x4E0: DynArray<Bytes<0x28>>
-- CPlayerObj::Unk2FA0View.m_aUnk04F8 +0x4F8: DynArray<Bytes<0x28>>
-- CPlayerObj::Unk2FA0View.m_aUnk0528 +0x528: DynArray<Bytes<0x28>>
-- CPlayerObj::Unk2FA0View.m_aUnk0540 +0x540: DynArray<Bytes<0x28>>
-- CPlayerObj::Unk2FA0View.m_aUnk0570 +0x570: DynArray<Bytes<0x28>>
-- CPlayerObj::Unk2FA0View.m_aUnk0588 +0x588: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk04B0 +0x4B0: DynArray<Reference<CCharacterCombatView>>
+- CPlayerObj::Unk2FA0View.m_aUnk04C8 +0x4C8: DynArray<Reference<CCharacterCombatView>>
+- CPlayerObj::Unk2FA0View.m_aUnk04E0 +0x4E0: DynArray<Reference<CCharacterCombatView>>
+- CPlayerObj::Unk2FA0View.m_aUnk04F8 +0x4F8: DynArray<Reference<CCharacterCombatView>>
+- CPlayerObj::Unk2FA0View.m_aUnk0528 +0x528: DynArray<Reference<CCharacterCombatView>>
+- CPlayerObj::Unk2FA0View.m_aUnk0540 +0x540: DynArray<Reference<CCharacterCombatView>>
+- CPlayerObj::Unk2FA0View.m_aUnk0570 +0x570: DynArray<Reference<CCharacterCombatView>>
+- CPlayerObj::Unk2FA0View.m_aUnk0588 +0x588: DynArray<Reference<CCharacterCombatView>>
 - CPlayerObj::Unk2FA0View.m_aUnk05D8 +0x5D8: DynArray<Bytes<0x80>>
 - CPlayerObj::Unk2FA0View.m_aUnk05F0 +0x5F0: DynArray<Bytes<0x108>>
 - CPlayerObj::Unk2FA0View.m_aUnk0620 +0x620: DynArray<uint64>
@@ -3762,7 +4056,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CPlayerObj::Unk2FA0View.m_aUnk0BB0 +0xBB0: DynArray<uint64>
 - CPlayerObj::Unk2FA0View.m_aUnk0C00 +0xC00: DynArray<uint64>
 - CPlayerObj::Unk2FA0View.m_aUnk0C18 +0xC18: DynArray<Bytes<0x218>>
-- CPlayerObj::Unk2FA0View.m_aUnk0C30 +0xC30: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0C30 +0xC30: DynArray<Reference<CCharacterCombatView>>
 - CPlayerObj::Unk2FA0View.m_aUnk0C98 +0xC98: DynArray<uint64>
 - CPlayerObj::Unk2FA0View.m_aUnk0CB0 +0xCB0: DynArray<Bytes<0x50>>
 - CPlayerObj::Unk2FA0View.m_aUnk0D80 +0xD80: DynArray<Bytes<0x28>>
@@ -3776,10 +4070,10 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CPlayerObj::Unk2FA8View.m_aUnk0010 +0x10: DynArray<Bytes<0x28>>
 - CPlayerObj::Unk2FC0View.m_aUnk0198 +0x198: DynArray<db::Record*>
 - CPlayerObj::Unk2FC0View.m_aUnk03C0 +0x3C0: DynArray<uint64>
-- CPlayerObj::Unk2FC0View.m_aUnk0498 +0x498: DynArray<Bytes<0xA0>>
-- CPlayerObj::Unk2FC0View.m_aUnk04B0 +0x4B0: DynArray<Bytes<0xA0>>
-- CPlayerObj::Unk2FC0View.m_aUnk04C8 +0x4C8: DynArray<Bytes<0xA0>>
-- CPlayerObj::Unk2FC0View.m_aUnk04E0 +0x4E0: DynArray<Bytes<0xA0>>
+- CPlayerObj::Unk2FC0View.m_aUnk0498 +0x498: DynArray<CPlayerObjUnk2FC0Unk0498Entry>
+- CPlayerObj::Unk2FC0View.m_aUnk04B0 +0x4B0: DynArray<CPlayerObjUnk2FC0Unk0498Entry>
+- CPlayerObj::Unk2FC0View.m_aUnk04C8 +0x4C8: DynArray<Unk04C8Entry>
+- CPlayerObj::Unk2FC0View.m_aUnk04E0 +0x4E0: DynArray<CPlayerObjUnk2FC0Unk0498Entry>
 - CPlayerObj::Unk2FC0View.m_aUnk04F8 +0x4F8: DynArray<db::Record*>
 - CPlayerObj::Unk2FC0View.m_aUnk0528 +0x528: DynArray<Bytes<0x18>>
 - CPlayerObj::Unk2FC0View.m_aUnk0540 +0x540: DynArray<db::Record*>
@@ -3802,7 +4096,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CPlayerObj::Unk2FC8View.m_aUnk45D0 +0x45D0: DynArray<Bytes<0x80>>
 - CPlayerObj::Unk2FC8View.m_aUnk4690 +0x4690: DynArray<Bytes<0x80>>
 - CPlayerObj::Unk2FC8View.m_aUnk4750 +0x4750: DynArray<Bytes<0x80>>
-- CPlayerObj::Unk2FC8View.m_aUnk48C0 +0x48C0: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FC8View.m_aUnk48C0 +0x48C0: DynArray<Reference<void>>
 - CPlayerObj::Unk3340View.m_aUnk0010 +0x10: DynArray<uint64>
 - CPlayerObj::Unk3340View.m_aUnk0040 +0x40: DynArray<db::Record*>
 - CWorldUICharacter.m_aUnk0248 +0x248: DynArray<Bytes<0x14>>
@@ -3868,7 +4162,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - CombatProjectile::Unk01B0View.m_aUnk02A0 +0x2A0: DynArray<uint64>
 - CombatProjectile::Unk01B0View.m_aUnk02B8 +0x2B8: DynArray<db::Record*>
 - CombatProjectile::Unk01B0View.m_aUnk03D8 +0x3D8: DynArray<uint64>
-- CombatProjectile::Unk01B0View.m_aUnk0400 +0x400: DynArray<Bytes<0x30>>
+- CombatProjectile::Unk01B0View.m_aUnk0400 +0x400: DynArray<AvianObjectUnk04D0Unk0400Entry>
 - CombatProjectile::Unk01B0View.m_aUnk04C8 +0x4C8: DynArray<uint64>
 - CombatProjectile::Unk01B0View.m_aUnk05A8 +0x5A8: DynArray<uint64>
 - CombatProjectile::Unk01B0View.m_aUnk05C0 +0x5C0: DynArray<uint64>
@@ -3937,20 +4231,20 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - KeyFramer.m_aUnk0260 +0x260: DynArray<CClientKeyframerUnk0238Entry>
 - MobController.m_aUnk0120 +0x120: DynArray<uint64>
 - NPC.m_aUnk2D40 +0x2D40: DynArray<uint64>
-- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<void>>
+- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<AINodeSmartObjectUnk0278View>>
 - NPC.m_aUnk3168 +0x3168: DynArray<Unk3168Entry>
-- NPC::Unk2C70View.m_aUnk0010 +0x10: DynArray<Bytes<0x28>>
+- NPC::Unk2C70View.m_aUnk0010 +0x10: DynArray<Reference<CCharacterUnk21B0View>>
 - NPC::Unk2CE8View.m_aUnk03B8 +0x3B8: DynArray<uint64>
 - NPC::Unk2CE8View.m_aUnk03D0 +0x3D0: DynArray<uint64>
-- NPC::Unk2CE8View.m_aUnk0B00 +0xB00: DynArray<Bytes<0x28>>
+- NPC::Unk2CE8View.m_aUnk0B00 +0xB00: DynArray<Reference<CCharacterUnk21B0View>>
 - NPC::Unk2CF0View.m_aUnk0080 +0x80: DynArray<Bytes<0x138>>
 - NPC::Unk2CF0View.m_aUnk0178 +0x178: DynArray<uint64>
 - NPC::Unk2CF0View.m_aUnk0190 +0x190: DynArray<uint64>
 - NPC::Unk2D00View.m_aUnk0008 +0x8: DynArray<Bytes<0x18>>
 - NPC::Unk2D00View.m_aUnk0020 +0x20: DynArray<Bytes<0x18>>
 - NPC::Unk2D10View.m_aUnk0010 +0x10: DynArray<uint64>
-- NPC::Unk2D28View.m_aUnk0020 +0x20: DynArray<Bytes<0x58>>
-- NPC::Unk2D28View.m_aUnk00B8 +0xB8: DynArray<Bytes<0x30>>
+- NPC::Unk2D28View.m_aUnk0020 +0x20: DynArray<Unk0020Entry>
+- NPC::Unk2D28View.m_aUnk00B8 +0xB8: DynArray<Unk00B8Entry>
 - NPC::Unk2D30View.m_aUnk0048 +0x48: DynArray<Bytes<0x14>>
 - NPC::Unk2D30View.m_aUnk0060 +0x60: DynArray<Bytes<0x14>>
 - NPC::Unk2D38View.m_aUnk0018 +0x18: DynArray<Bytes<0x18>>
@@ -4004,7 +4298,7 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - WorldMap.m_aUnk0128 +0x128: DynArray<db::Record*>
 - WorldMap.m_aUnk0180 +0x180: DynArray<void*>
 - WorldMap.m_aUnk01B8 +0x1B8: DynArray<db::Region_CameraSequence*>
-- WorldMap.m_aUnk01F8 +0x1F8: DynArray<Reference<void>>
+- WorldMap.m_aUnk01F8 +0x1F8: DynArray<Reference<WorldUIFactionHierarchyUnk01E8View>>
 - WorldMap.m_aUnk0630 +0x630: DynArray<Reference<WorldMapUnk05F8View>>
 - WorldMap::Unk0210View.m_aUnk0018 +0x18: DynArray<Bytes<0x14>>
 - WorldMap::Unk0210View.m_aUnk0030 +0x30: DynArray<Bytes<0x14>>
@@ -4028,8 +4322,8 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - WorldUIFactionHierarchy::Unk01C0View.m_aUnk0030 +0x30: DynArray<uint64>
 - WorldUIFactionHierarchy::Unk01C0View.m_aUnk0048 +0x48: DynArray<uint64>
 - WorldUIFactionHierarchy::Unk01C0View.m_aUnk0060 +0x60: DynArray<uint64>
-- WorldUIFactionHierarchy::Unk01E8View.m_aUnk01F0 +0x1F0: DynArray<Reference<void>>
-- WorldUIFactionHierarchy::Unk01E8View.m_aUnk0208 +0x208: DynArray<Bytes<0x28>>
+- WorldUIFactionHierarchyUnk01E8View.m_aUnk01F0 +0x1F0: DynArray<Reference<void>>
+- WorldUIFactionHierarchyUnk01E8View.m_aUnk0208 +0x208: DynArray<Reference<void>>
 - WorldUIFort.m_aUnk01F0 +0x1F0: DynArray<Reference<void>>
 - WorldUIFort.m_aUnk0208 +0x208: DynArray<Reference<void>>
 - WorldUIFort::Unk01E0View.m_aUnk0078 +0x78: DynArray<uint32>
@@ -4049,13 +4343,13 @@ Each is handed to functions that, run on a made-up list, add an element to it or
 - WorldUIFortPiece::Unk0128View.m_aUnk0010 +0x10: DynArray<uint16>
 - WorldUIMapPointOfInterest.m_aUnk0198 +0x198: DynArray<void*>
 - WorldUIMenuManager.m_aUnk0120 +0x120: DynArray<CCharacterUnk19D0Entry>
-- WorldUIMenuManager.m_aUnk03D8 +0x3D8: DynArray<Reference<WorldMapUnk04F0View>>
+- WorldUIMenuManager.m_aUnk03D8 +0x3D8: DynArray<Reference<WorldUIInteractable>>
 - WorldUIMenuManager::Unk0340View.m_aUnk0E60 +0xE60: DynArray<QuestUnk01D8Entry>
 - WorldUIMenuManager::Unk0340View.m_aUnk0E78 +0xE78: DynArray<QuestUnk01D8Entry>
 - WorldUIMenuManager::Unk0340View.m_aUnk0E90 +0xE90: DynArray<QuestUnk01D8Entry>
 - WorldUIMenuManager::Unk0340View.m_aUnk0EA8 +0xEA8: DynArray<QuestUnk01D8Entry>
 - WorldUIMenuManager::Unk0340View.m_aUnk0EC0 +0xEC0: DynArray<QuestUnk01D8Entry>
-- WorldUIMenuManager::Unk03F0View.m_aUnk00C8 +0xC8: DynArray<Reference<WorldMapUnk04F0View>>
+- WorldUIMenuManager::Unk03F0View.m_aUnk00C8 +0xC8: DynArray<Reference<WorldUIInteractable>>
 - WorldUIStore::Unk01D8View.m_aUnk0078 +0x78: DynArray<uint32>
 - WorldUIStore::Unk01D8View.m_aUnk00A0 +0xA0: DynArray<uint32>
 - WorldUIStore::Unk01D8View.m_aUnk01D0 +0x1D0: DynArray<uint64>
@@ -4122,7 +4416,7 @@ What the classes, and what their pointers lead to, hold a fixed number of (roadm
 - InventoryItemUI.m_aUnk0240 +0x240: void*[23], 0x8 bytes each
 - InventoryModelProjectile.m_aUnk0228 +0x228: void*[23], 0x8 bytes each
 - LightController.m_aUnk0120 +0x120: Unk0120Entry[4], 0x38 bytes each
-- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<void>>[22], 0x18 bytes each
+- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<AINodeSmartObjectUnk0278View>>[22], 0x18 bytes each
 - Prop.m_aUnk0278 +0x278: void*[23], 0x8 bytes each
 - SpiderObject.m_aUnk0448 +0x448: Unk0448Entry[3], 0x1C bytes each
 - SpiderObject.m_aUnk013C +0x13C: Unk013CEntry[6], 0x10 bytes each

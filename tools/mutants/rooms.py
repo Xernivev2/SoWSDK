@@ -32,5 +32,5 @@ MUTANTS = [(f"rooms: {label}", RO, old, new, test, False, None) for label, old, 
     ("a text of no known room is one letter", '        if _in_place(f) and f.get("room") is None:\n            return after - f["at"] if after is not None else 1\n', "", "gaps_are_filled"),
     ("a text's room is one letter", 'return f.get("room") or f["width"]', 'return f["width"]', "room_a_call_shows"),
     ("a room not known is not said of a text saved", "{'' if f.get('room') else f'; {UNTOLD}'}", "", "values_by_kind"),
-    ("a text in an array's element has no room", '("links", "behind", "lists", "rooms", "references", "heads"):', '("links", "behind", "lists", "references", "heads"):', "room_a_call_shows"),
+    ("a text in an array's element has no room", '("links", "behind", "lists", "grown", "rooms", "references", "heads"):', '("links", "behind", "lists", "grown", "references", "heads"):', "room_a_call_shows"),
 ]]

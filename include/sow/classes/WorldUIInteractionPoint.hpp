@@ -4,9 +4,10 @@
 #pragma once
 
 #include "sow/classes/WorldUIInteractable.hpp"
-#include "sow/views/WorldMapUnk04F0View.hpp"
 
 namespace sow {
+
+class WorldUIInteractable;
 
 // WorldUIInteractionPoint
 //   size 0x210 (528 bytes), concrete, ClassDef flags 0x0
@@ -22,7 +23,7 @@ public:
     // overrides: WorldUIInteractionPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    Reference<WorldMapUnk04F0View> m_refUnk01D0; // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820
+    Reference<WorldUIInteractable> m_refUnk01D0; // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820
     uint64 m_nIncludedReplayType;                // +0x1F8  derived
     //     Property IncludedReplayType: its class's reader 0x1a221f8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedReplayType"), default).
     uint64 m_nExcludedReplayType;                // +0x200  derived

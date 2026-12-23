@@ -88,9 +88,7 @@ public:
     float m_fUnk0180;                            // +0x180  a float instruction uses it, Steam 0x1d861d4, GOG 0x1d9f578
     uint8 _pad_0184[0x4];
     struct Unk0188View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1d5de06, GOG 0x1d77986
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1d5de11, GOG 0x1d77991
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1d5de1c, GOG 0x1d7799c
+        Reference<void> m_refUnk0000;            // +0x0  a reference: the table of one lies in it, its type's function Steam 0x7e0e90, GOG 0x7dd110
     };
     Unk0188View* m_pUnk0188;                     // +0x188  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk0190;                            // +0x190  kind not proven: used as an integer, Steam 0x1d5e149, GOG 0x1d77cc9
@@ -163,8 +161,6 @@ static_assert(offsetof(SeeingStone, m_bCanExit) == 0x212, "SeeingStone::m_bCanEx
 static_assert(offsetof(SeeingStone, m_Unk0213) == 0x213, "SeeingStone::m_Unk0213");
 static_assert(offsetof(SeeingStone, m_bEnabled) == 0x214, "SeeingStone::m_bEnabled");
 static_assert(offsetof(SeeingStone::Unk0168View, m_bUnk0213) == 0x213, "SeeingStone::Unk0168View::m_bUnk0213");
-static_assert(offsetof(SeeingStone::Unk0188View, m_pUnk0000) == 0x0, "SeeingStone::Unk0188View::m_pUnk0000");
-static_assert(offsetof(SeeingStone::Unk0188View, m_pUnk0008) == 0x8, "SeeingStone::Unk0188View::m_pUnk0008");
-static_assert(offsetof(SeeingStone::Unk0188View, m_pUnk0010) == 0x10, "SeeingStone::Unk0188View::m_pUnk0010");
+static_assert(offsetof(SeeingStone::Unk0188View, m_refUnk0000) == 0x0, "SeeingStone::Unk0188View::m_refUnk0000");
 
 }  // namespace sow

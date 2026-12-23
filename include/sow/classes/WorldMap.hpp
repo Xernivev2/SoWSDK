@@ -8,8 +8,8 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0160View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
-#include "sow/views/WorldMapUnk04F0View.hpp"
 #include "sow/views/WorldMapUnk05F8View.hpp"
+#include "sow/views/WorldUIFactionHierarchyUnk01E8View.hpp"
 
 namespace sow {
 
@@ -29,6 +29,7 @@ struct Region_Region;
 
 class BaseClass;
 class CWorldUICharacter;
+class WorldUIInteractable;
 
 // WorldMap
 //   size 0x6D8 (1752 bytes), concrete, ClassDef flags 0x0
@@ -87,7 +88,7 @@ public:
     db::Inventory_Item* m_pFinishItem;           // +0x1E0  the setting Region.CameraSequence.FinishItem fills it, a record of type Inventory.Item, Steam 0x1a1c80e, GOG 0x1a3e55a; it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     db::GameData_Variable* m_pFinishGameDataVar; // +0x1E8  the setting Region.CameraSequence.FinishGameDataVar fills it, a record of type GameData.Variable, Steam 0x1a1c82a, GOG 0x1a3e576; it leads to a GameData.Variable (GameDataVariable) record: a getter of its settings is handed it, Steam 0x1dfd58, GOG 0x409b54; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     const char* m_szFinishVideoBundle;           // +0x1F0  the setting Region.CameraSequence.FinishVideoBundle fills it, Steam 0x1a1c7f2, GOG 0x1a3e53e; an address is stored in it, Steam 0x1a1c7f2, GOG 0x1a3e53e
-    DynArray<Reference<void>> m_aUnk01F8;        // +0x1F8  a list that grows: what adds to one or frees it is handed this, Steam 0x438218, GOG 0x68c4e4
+    DynArray<Reference<WorldUIFactionHierarchyUnk01E8View>> m_aUnk01F8; // +0x1F8  a list that grows: what adds to one or frees it is handed this, Steam 0x438218, GOG 0x68c4e4
     struct Unk0210View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x16cefa, GOG 0x49eed2
         // +0x8: 8 bytes moved at once, one field or several: read, Steam 0x1a7aa8f, GOG 0x1a9c597
@@ -201,8 +202,8 @@ public:
     Reference<CWorldUICharacter> m_refUnk0478;   // +0x478  a reference: the table of one lies in it, its type's function Steam 0x7f2660, GOG 0x7ee420; what it leads to, at its +0x20: memory is reached through it, Steam 0x102581, GOG 0x10cc1c; a CWorldUICharacter: its method is called on it, Steam 0x3680b0, GOG 0x17d8a0
     uint8 m_Unk04A0;                             // +0x4A0  kind not proven: compared with zero, Steam 0x1a1ff60, GOG 0x1a41cac
     uint8 _pad_04A1[0x7];
-    Reference<WorldMapUnk04F0View> m_refUnk04A8; // +0x4A8  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x437fac, GOG 0x283e28
-    Reference<WorldMapUnk04F0View> m_refUnk04D0; // +0x4D0  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d5b8, GOG 0x1f9c4c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x7cad9c, GOG 0x7c6e1c
+    Reference<WorldUIInteractable> m_refUnk04A8; // +0x4A8  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x437fac, GOG 0x283e28
+    Reference<WorldUIInteractable> m_refUnk04D0; // +0x4D0  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d5b8, GOG 0x1f9c4c; a WorldUIInteractable: a function it is handed to uses that class's own part, Steam 0x30f014, GOG 0x17cbf8
     float m_fUnk04F8;                            // +0x4F8  a float instruction uses it, Steam 0x1a1ed1a, GOG 0x1a40a66
     float m_fUnk04FC;                            // +0x4FC  a float instruction uses it, Steam 0x1a1ed29, GOG 0x1a40a75
     float m_fUnk0500;                            // +0x500  a float instruction uses it, Steam 0x1a1ed38, GOG 0x1a40a84

@@ -16,6 +16,10 @@ linker folds no functions, so each type of list has its own. What is found of on
 their first elements are one object to pointed.py, which reads what lies there). What the code does with any element is the first's, by the
 place's distance from the first or from the last modulo an element (`folding`).
 
+WHAT IS ADDED. In the same run the function makes the new element. Where it makes a reference in it, all of one is there to be read (references.py):
+a table, the two links that lead to themselves, its own address (`Growers.makes`). So the table says which type of reference, whatever else the
+code does with the list.
+
 A loop that goes over a list moves its pointer by an element each time (objwalk's use `steps`): it says how long one is where no function does.
 
 CONTROLS (tests): where two sources say how long an element is they agree; the fields the code uses at a list's +0x10 and +0x14, which the
@@ -78,6 +82,7 @@ class Growers:
 
     def __init__(self, pe):
         self.pe, self.known, self.insns = pe, {}, {}
+        self.made: Dict[int, Dict[int, int]] = {}
 
     def __call__(self, fn: int) -> Optional[int]:
         if fn not in self.known:
@@ -87,6 +92,10 @@ class Growers:
     def _run(self, fn: int, used: int, room: int, owned: int) -> Tuple[Optional[Tuple[int, ...]], int, Set[int]]:
         """(the list's parts after fn, handed it with `used` bytes of elements and room for `room`, None where the run ends otherwise,
         how many calls had its elements' address, the numbers those were handed with it, or that it left in its caller's part of the frame)."""
+        parts, p = self._ran(fn, used, room, owned)
+        return parts, len(p.with_), {*p.with_} | {int.from_bytes(bytes(p.mem.get(_STACK + 8 * i + k) or 0 for k in range(8)), "little") for i in range(1, 5)}
+
+    def _ran(self, fn: int, used: int, room: int, owned: int) -> Tuple[Optional[Tuple[int, ...]], _Run]:
         p = _Run(self.pe, self.insns)
         for off, size, v in ((FIRST, 8, ELEMENTS), (LAST, 8, ELEMENTS + used), (ROOM, 4, room), (OWNED, 1, owned)):
             p.give(MADE + off, size, v)
@@ -99,7 +108,21 @@ class Growers:
             parts = tuple(p.load(MADE + off, size) for off, size in ((FIRST, 8), (LAST, 8), (ROOM, 4), (OWNED, 1)))
         except EmuError:
             pass
-        return parts, len(p.with_), {*p.with_} | {int.from_bytes(bytes(p.mem.get(_STACK + 8 * i + k) or 0 for k in range(8)), "little") for i in range(1, 5)}
+        return parts, p
+
+    def makes(self, fn: int) -> Dict[int, int]:
+        """{a place of the element that fn adds: the table of the reference it makes there}, {} of one that adds none."""
+        if fn not in self.made:
+            out, wide = {}, self(fn) or 0
+            mem = self._ran(fn, wide, 9, 0)[1].mem if wide >= references.SIZE else {}
+            for x in range(0, wide - references.SIZE + 1, 8):
+                at = ELEMENTS + wide + x                # the element after the one that is there
+                table, after, before, itself = (int.from_bytes(bytes(mem.get(at + off + k) or 0 for k in range(8)), "little")
+                                                for off in (0, references.LINK, references.LINK + 8, references.ITSELF))
+                if after == before == at + references.LINK and itself == at and (t := self.pe.va_to_rva(table)) is not None:
+                    out[x] = t
+            self.made[fn] = out
+        return self.made[fn]
 
     def _read(self, fn: int) -> Optional[int]:
         kept, calls, _left = self._run(fn, 0, 9, 0)
@@ -170,14 +193,18 @@ def whole(copied: Dict[Tuple[int, int], bool], size: int) -> bool:
     return all(copied.values()) and size - end < 8
 
 
-def read(got: Dict, growers: Callable[[int], Optional[int]], owner: Callable[[str, int], str]) -> None:
-    """Put what is done to any element of a list on its first, in fields.places_of's result, and the lists into it ("lists"). What a function
-    that copies a whole element stores there says nothing (COPY): it is what lay there in another; elsewhere it is `set`."""
+def read(got: Dict, growers: Callable[[int], Optional[int]], owner: Callable[[str, int], str], makes: Callable[[int], Dict[int, int]] = lambda _f: {}) -> None:
+    """Put what is done to any element of a list on its first, in fields.places_of's result, and the lists into it ("lists"), with the references
+    that what adds to one makes in an element (`makes`: Growers.makes; "makes": {a list's type: {a place of its element: the tables}}). What a
+    function that copies a whole element stores there says nothing (COPY): it is what lay there in another; elsewhere it is `set`."""
     arrays.move(got, folding(find(got, growers), owner))
     arrays.fold(got, owner)                             # an element may hold arrays
     got["lists"] = find(got, growers)
+    got["makes"] = {}
     for (cls, p), found in got["lists"].items():
         got["places"][cls].setdefault(p, {})[LIST, found.size] = (found.by, found.by)
+        for x, t in [made for f, i in got["given"][cls, p] if not i for made in makes(f).items()]:
+            got["makes"].setdefault(found.type, {}).setdefault(x, set()).add(t)
     for cls, ps in got["places"].items():
         for p, uses in ps.items():
             for u, w in [k for k in uses if k[0].startswith(COPY)]:
@@ -185,6 +212,11 @@ def read(got: Dict, growers: Callable[[int], Optional[int]], owner: Callable[[st
                 if found is None or not found.size or not whole(got["walks"][int(u[len(COPY):], 16)].copied, found.size):
                     k = u.split(" ")[0], w
                     uses[k] = min(where, uses.get(k, where))
+
+
+def tables_in(got: Dict) -> FrozenSet[int]:
+    """The tables of the references that what adds to a list makes in an element, of read's result."""
+    return frozenset(t for by in got.get("makes", {}).values() for ts in by.values() for t in ts)
 
 
 def one_type(lists: Dict[At, Found]) -> List[Set[Tuple[str, int]]]:
@@ -219,6 +251,9 @@ def rows(got: Dict, where: Callable[[str, Path], Optional[Tuple[str, int]]], sho
     for (cls, p), ts in got["images"].items():          # by the class whose function stores them, which may be below the one that has the list
         if len(p) == 2 and cls in size and 0 <= p[0] < size[cls] and (f := found.get((owner(cls, p[0]), p[0]))) is not None:
             tables[f.type][within(f, p[1])] |= ts
+    for t, by in got.get("makes", {}).items():
+        for x, ts in by.items():
+            tables[t][x] |= ts
     out = []
     for (name, off), f in sorted(found.items()):
         own = got["places"].get(name, {}).get((off, 0), {}) if f.size == 8 else {}

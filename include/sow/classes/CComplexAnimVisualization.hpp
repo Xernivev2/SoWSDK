@@ -37,7 +37,7 @@ public:
         uint64 m_Unk0168;                        // +0x168  kind not proven: compared, Steam 0x1c8404e, GOG 0x1c9ece6
         float m_fUnk0170;                        // +0x170  a float instruction uses it, Steam 0x1c844de, GOG 0x1c9f176
         uint8 _pad_0174[0x4];
-        DynArray<Bytes<0x28>> m_aUnk0178;        // +0x178  a list that grows: what adds to one or frees it is handed this, Steam 0x43de18, GOG 0x1872d8
+        DynArray<Reference<BaseClass>> m_aUnk0178; // +0x178  a list that grows: what adds to one or frees it is handed this, Steam 0x43de18, GOG 0x1872d8
         uint8 _pad_0190[0x1A8];
         void* m_pUnk0338;                        // +0x338  memory is reached through it, Steam 0x1043ff, GOG 0x10d756
     };

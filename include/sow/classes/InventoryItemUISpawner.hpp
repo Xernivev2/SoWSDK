@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/NavMarkerUnk0180View.hpp"
 
 namespace sow {
 
@@ -11,6 +12,8 @@ namespace db {
 struct Interface_NavMarkerType;
 struct Inventory_Item;
 }  // namespace db
+
+class BaseClass;
 
 // InventoryItemUISpawner
 //   size 0x1A8 (424 bytes), concrete, ClassDef flags 0x0
@@ -66,21 +69,9 @@ public:
         uint8 m_Unk0090;                         // +0x90  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
         uint8 _pad_0091[0x7];
         db::Interface_NavMarkerType* m_pUnk0098; // +0x98  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x6d98c4, GOG 0x6d7980; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
-        void* m_pUnk00A0;                        // +0xA0  an address is stored in it, Steam 0x60d043, GOG 0x28305f
-        void* m_pUnk00A8;                        // +0xA8  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
-        void* m_pUnk00B0;                        // +0xB0  memory is reached through it, Steam 0x108198, GOG 0x283075
-        uint8 _pad_00B8[0x8];
-        void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x108154, GOG 0x19e746
-        void* m_pUnk00C8;                        // +0xC8  an address is stored in it, Steam 0x60cff7, GOG 0x283013
-        void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x60d002, GOG 0x28301e
-        void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x60d00d, GOG 0x283029
-        uint8 _pad_00E0[0x8];
-        uint64 m_Unk00E8;                        // +0xE8  kind not proven: compared with zero, Steam 0x30209b, GOG 0x2031eb
-        void* m_pUnk00F0;                        // +0xF0  an address is stored in it, Steam 0x60cfac, GOG 0x282fc8
-        void* m_pUnk00F8;                        // +0xF8  memory is reached through it, Steam 0x60cfba, GOG 0x282fd6
-        void* m_pUnk0100;                        // +0x100  memory is reached through it, Steam 0x60cfc5, GOG 0x282fe1
-        uint8 _pad_0108[0x8];
-        void* m_pUnk0110;                        // +0x110  memory is reached through it, Steam 0xd105e9, GOG 0xceb5f9
+        Reference<NavMarkerUnk0180View> m_refUnk00A0; // +0xA0  a reference: the table of one lies in it, its type's function Steam 0x7f34a0, GOG 0x7ef260; what it leads to, at its +0x20: memory is reached through it, Steam 0x108154, GOG 0x19e746
+        Reference<BaseClass> m_refUnk00C8;       // +0xC8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x30209b, GOG 0x2031eb
+        Reference<BaseClass> m_refUnk00F0;       // +0xF0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0xd105e9, GOG 0xceb5f9
         uint32 m_Unk0118;                        // +0x118  only moved: read, Steam 0x1cd2d7, GOG 0x203186
         uint32 m_Unk011C;                        // +0x11C  only moved: read, Steam 0x3020a0, GOG 0x2031f0
         uint32 m_Unk0120;                        // +0x120  only moved: read, Steam 0x3020a8, GOG 0x2031f8
@@ -192,18 +183,9 @@ static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk0088) == 0x88, 
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk008C) == 0x8C, "InventoryItemUISpawner::Unk0188View::m_Unk008C");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk0090) == 0x90, "InventoryItemUISpawner::Unk0188View::m_Unk0090");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk0098) == 0x98, "InventoryItemUISpawner::Unk0188View::m_pUnk0098");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk00A0) == 0xA0, "InventoryItemUISpawner::Unk0188View::m_pUnk00A0");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk00A8) == 0xA8, "InventoryItemUISpawner::Unk0188View::m_pUnk00A8");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk00B0) == 0xB0, "InventoryItemUISpawner::Unk0188View::m_pUnk00B0");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk00C0) == 0xC0, "InventoryItemUISpawner::Unk0188View::m_pUnk00C0");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk00C8) == 0xC8, "InventoryItemUISpawner::Unk0188View::m_pUnk00C8");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk00D0) == 0xD0, "InventoryItemUISpawner::Unk0188View::m_pUnk00D0");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk00D8) == 0xD8, "InventoryItemUISpawner::Unk0188View::m_pUnk00D8");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk00E8) == 0xE8, "InventoryItemUISpawner::Unk0188View::m_Unk00E8");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk00F0) == 0xF0, "InventoryItemUISpawner::Unk0188View::m_pUnk00F0");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk00F8) == 0xF8, "InventoryItemUISpawner::Unk0188View::m_pUnk00F8");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk0100) == 0x100, "InventoryItemUISpawner::Unk0188View::m_pUnk0100");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk0110) == 0x110, "InventoryItemUISpawner::Unk0188View::m_pUnk0110");
+static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_refUnk00A0) == 0xA0, "InventoryItemUISpawner::Unk0188View::m_refUnk00A0");
+static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_refUnk00C8) == 0xC8, "InventoryItemUISpawner::Unk0188View::m_refUnk00C8");
+static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_refUnk00F0) == 0xF0, "InventoryItemUISpawner::Unk0188View::m_refUnk00F0");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk0118) == 0x118, "InventoryItemUISpawner::Unk0188View::m_Unk0118");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk011C) == 0x11C, "InventoryItemUISpawner::Unk0188View::m_Unk011C");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk0120) == 0x120, "InventoryItemUISpawner::Unk0188View::m_Unk0120");

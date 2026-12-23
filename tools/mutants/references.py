@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Mutants for the references in the engine's classes (roadmap 3.18, step 1: tests/test_references.py)."""
+"""Mutants for the references in the engine's classes, and in what their pointers lead to (roadmap 3.18, steps 1 and 4: tests/test_references.py)."""
 
 RF = "sdkgen/references.py"
 _RULES = ["tests/test_references.py", "-k"]
+_DEEP, _IN, _SHOWN = "those_in_what_the_pointers", "objects_they_lie_in", "others_are_shown_to_lead"
 
 MUTANTS = [(f"references: {label}", RF, old, new, [*_RULES, select], False, None) for label, old, new, select in [
     ("a kind's destructor is its type", "fns = {fs[1] for t in tables", "fns = {fs[0] for t in tables", "function_of_a_type"),
@@ -11,8 +12,29 @@ MUTANTS = [(f"references: {label}", RF, old, new, [*_RULES, select], False, None
     ("any object in place is a reference", "if of_refs & tables and off + SIZE", "if off + SIZE", "places_in_the_classes"),
     ("one past a class's end is its own", " and off + SIZE <= size[cls]:", ":", "places_in_the_classes"),
     ("a reference is of the class whose function stores it", "found[owner(cls, off), off] |= tables", "found[cls, off] |= tables", "places_in_the_classes"),
-    ("those of no known type are of one", '        if r["type"] is not None:\n', "        if True:\n", "places_in_the_classes"),
-    ("its own address is the object's", "out[r[\"type\"]].add((cls, off + TARGET))", "out[r[\"type\"]].add((cls, off + ITSELF))", "places_in_the_classes"),
+    ("those of no known type are of one", '        if r["type"] is not None:\n', "        if True:\n", "builds_agree_on or places_in_the_classes"),
+    ("its own address is the object's", 'out[int(r["type"], 16)].add((cls, off + TARGET))', 'out[int(r["type"], 16)].add((cls, off + ITSELF))', "places_in_the_classes"),
+    ("the types come as the places do", "    return dict(sorted(out.items()))\n\n\n# -- every build", "    return dict(out)\n\n\n# -- every build", "places_in_the_classes"),
+    ("one in an object in place is behind a pointer", "if len(p) == 2 and p[1] >= 0", "if len(p) >= 1 and p[-1] >= 0", _DEEP),
+    ("one before what the pointer holds is one", "if len(p) == 2 and p[1] >= 0 and", "if len(p) == 2 and", _DEEP),
+    ("any object in place behind a pointer is a reference", " and of_refs & tables and cls in size", " and cls in size", _DEEP),
+    ("one of no class is one", " and cls in size and 0 <= p[0] < size[cls]:", " and 0 <= p[0] < size.get(cls, 0x1000):", _DEEP),
+    ("a pointer past a class's end is its own", " and 0 <= p[0] < size[cls]:", " and 0 <= p[0]:", _DEEP),
+    ("a pointer before a class's beginning is its own", " and 0 <= p[0] < size[cls]:", " and p[0] < size[cls]:", _DEEP),
+    ("one behind a pointer is of the class whose function stores it", "out[owner(cls, p[0]), p] |= tables", "out[cls, p] |= tables", _DEEP),
+    ("one in an element is told twice", "if (cls, p[0]) not in listed and (at", "if (at", _IN),
+    ("one of an object nothing is known of is told", " and (at := where(cls, p)) is not None:", " and (at := where(cls, p) or (cls, p[1])):", _IN),
+    ("the tables of one pointer's are all", "            found[at] |= tables\n            of[at]", "            found[at] = tables\n            of[at]", _IN),
+    ("one pointer's type is every one's", "fn = next(iter(of[name, off])) if len(of[name, off]) == 1 else None", "fn = max(of[name, off], key=lambda f: f or 0)", _IN),
+    ("what the type leads to is not told", '**({"leads": leads[fn]} if fn in leads else {})', "**{}", _IN),
+    ("any reference leads there as well", " and _type(own[c, off - TARGET]) in kinds for c, off", " for c, off", "something_else_leads"),
+    ("those of no known type lead there as well", "kinds = {_type(by) for by in others} - {None}", "kinds = {_type(by) for by in others}", "something_else_leads"),
+    ("the place of a reference is the pointer's", "any((c, off - TARGET) in own and _type(own[c, off - TARGET]) in kinds", "any((c, off) in own and _type(own[c, off]) in kinds", "something_else_leads"),
+    ("one of no known type is shown to lead somewhere", "if _type(by) is not None and (said :=", "if (said :=", _SHOWN),
+    ("one that says nothing says nothing is known", " and (said := {e[at] for e in each}) != {None}:", " and (said := {e[at] for e in each}):", _SHOWN),
+    ("one build says it for all", "if len(cs) == 1 and None not in cs}", "if len(cs - {None}) == 1}", _SHOWN),
+    ("two classes are the first", "return {t: next(iter(cs)) for t, cs in out.items() if len(cs) == 1 and None not in cs}", "return {t: min(cs) for t, cs in out.items() if None not in cs}", _SHOWN),
+    ("what one behind a pointer is shown to lead to is its own alone", "        of_type[t].add(leads[t])\n", "        pass\n", "somewhere_else_is_shown"),
     ("the builds must agree on what is not known", 'frozenset(of[r["type"]] if r["type"] is not None else ())', 'frozenset(of[r["type"]])', "builds_agree_on"),
     ("one build alone is enough", "len({g.get(at) for g in each}) > 1", "len({g[at] for g in each if at in g}) > 1", "builds_agree_on"),
     ("what differs is agreed", ' if r["at"] not in bad}', "}", "builds_agree_on"),
@@ -60,6 +82,12 @@ MUTANTS = [(f"references: {label}", RF, old, new, [*_RULES, select], False, None
     ("a view names every one a reference", 'f"{cls}::{target.name}" if said else f"{cls}::{name}")}', 'f"{cls}::{name}")}', "several_share"),
     ("its class does not know which member has the view", '            mine[off + TARGET]["member"] = target.name if said else name\n', "            pass\n", "several_share"),
     ("the report gives a named pointer's own type", """f'{f"{to}*" if view else target.cpp_type}, in a reference'""", "f'{target.cpp_type}, in a reference'", "keeps_its_view"),
+    # what the classes' references say of a type to the saved objects' own
+    ("an object of no known class is of one", """for cls, off in o["pointers"] if o["is"] is not None else ():""", """for cls, off in o["pointers"]:""", "class_a_type_leads_to"),
+    ("the pointer of one lies at its start", "own.get((cls, off - TARGET), {}).items():", "own.get((cls, off), {}).items():", "class_a_type_leads_to"),
+    ("those behind pointers say no type's class", "            out[by].add(cls)\n    return", "            pass\n    return", "class_a_type_leads_to"),
+    ("a type of two classes leads to one", "if t is not None and len(cs) == 1}", "if t is not None}", "class_a_type_leads_to"),
+    ("no known type leads to a class", "if t is not None and len(cs) == 1}", "if len(cs) == 1}", "class_a_type_leads_to"),
     ("those of no known type are a type", "for t in refs.values() if any(t.values())}", "for t in refs.values()}", "what_the_report_says"),
     ("one that leads to nothing says what", 'if not re.search(r"<void>$|: void\\*, in a reference$", x)]', "]", "what_the_report_says"),
     ("a pointer to nothing known says what", 'r"<void>$|: void\\*, in a reference$"', 'r"<void>$"', "what_the_report_says"),
@@ -68,5 +96,9 @@ MUTANTS = [(f"references: {label}", RF, old, new, [*_RULES, select], False, None
     ("one has no view", 'return m.type in ("ptr", "entry", "list") or m.type.startswith("ref:")', 'return m.type in ("ptr", "entry", "list")', "header_declares_it"),
     ("one is a pointer to its view", '    if v and m.type == "ptr":\n        decl =', "    if v:\n        decl =", "header_declares_it"),
 ]] + [(f"headers: {label}", "sdkgen/__main__.py", old, new, [*_RULES, select], True, None) for label, old, new, select in [
-    ("no reference is declared", "in_refs, not_refs = lists.with_references(members, views, shared, refs, grown, held_in)", "in_refs, not_refs = [], []", "headers_say_so"),
+    ("no reference is declared", "    in_refs, not_refs = lists.with_references(members, views, shared, refs, grown, held_in, shown_there)\n", "    in_refs, not_refs = [], []\n", "headers_say_so"),
+    ("those behind pointers are not declared", "lists.with_references(members, views, shared, refs, grown, held_in, shown_there)", "lists.with_references(members, views, shared, own_refs, grown, held_in, shown_there)", "headers_say_so"),
+    ("what those behind pointers are shown to lead to is not known", "shared, refs, grown, held_in, shown_there)", "shared, refs, grown, held_in, {})", "headers_say_so"),
+    ("the saved objects' references lead where nothing says", '        savedwork.lead(work["references"], ref_classes)\n', "        pass\n", "headers_say_so"),
+    ("a view that another object leads to is one member's", "members, named_views, size, in_classes, elsewhere)", "members, named_views, size, in_classes)", "headers_say_so"),
 ]]

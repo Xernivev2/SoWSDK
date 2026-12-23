@@ -187,7 +187,7 @@ def test_the_headers_say_so():
     character, quest, saved = header("classes/CCharacter.hpp"), header("classes/Quest.hpp"), header("saved.hpp")
     assert re.search(r"^    saved::Inventory\* m_pInventory; +// \+0x2348  MEASURED", character, re.M) and "InventoryView" not in character
     assert re.search(r"^    db::Faction_Definition\* m_pFaction; +// \+0x2708", character, re.M) and "with +0x2708 the key" in character
-    assert re.search(r"^    Reference<saved::SimEvent> m_refUnk01F0; ", quest, re.M) and "Unk0210View" not in quest and "namespace saved {\nstruct SimEvent;\n}" in quest
+    assert re.search(r"^    Reference<saved::SimEvent> m_refUnk01F0; ", quest, re.M) and "Unk0210View" not in quest and "namespace saved {\nstruct FactionMember;\nstruct SimEvent;\n}" in quest
     assert re.search(r"^    void\* m_pUnk0498;  // \+0x498; memory is reached through it", saved, re.M)
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         derived = f.read()

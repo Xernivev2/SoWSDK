@@ -226,7 +226,7 @@ def used(uses, more=()):
     return rows
 
 
-def worked(*objects, name="Orc", rows=(), records=(), links=(), behind=(), keys=(), find=None, lists=(), references=(), heads=(), arrays=(), sizes=(), answers=(), rooms=()):
+def worked(*objects, name="Orc", rows=(), records=(), links=(), behind=(), keys=(), find=None, lists=(), references=(), heads=(), arrays=(), sizes=(), answers=(), rooms=(), grown=()):
     """(the header, the lines of one struct) where savedwork.proven gives these."""
     by = {"steam-1.21": "0x7", "gog-1.21": "0x8"}
     record = {"type": "Orc/Tribe", "struct": "Orc_Tribe", "how": "a getter of its settings is handed it", "at": by, "setting": None}
@@ -235,8 +235,8 @@ def worked(*objects, name="Orc", rows=(), records=(), links=(), behind=(), keys=
             "keys": [{"in": n, "is": is_, "at": at, "by": by} for n, is_, at in keys], "lookup": find,
             "lists": [{"at": at, "how": how, "end": end, "stride": stride, "by": other[0] if other else by} for at, how, end, stride, *other in lists],
             "arrays": [{"at": at, "count": n, "stride": stride, "by": by} for at, n, stride in arrays], "sizes": [{"at": n, "size": size, "by": by} for n, size in sizes],
-            "rooms": [{"at": at, "size": size, "by": by} for at, size in rooms],
-            "references": [{"at": at, "by": by, **({"to": to[0]} if to else {})} for at, *to in ([r] if isinstance(r, str) else r for r in references)], "heads": [{"at": at, "by": by} for at in heads],
+            "rooms": [{"at": at, "size": size, "by": by} for at, size in rooms], "grown": [{"at": at, "by": by} for at in grown],
+            "references": [{"at": at, "by": by, **({"to": to[0]} if to else {}), **({"alike": True} if to[1:] else {})} for at, *to in ([r] if isinstance(r, str) else r for r in references)], "heads": [{"at": at, "by": by} for at in heads],
             "answers": [{"in": n, "name": said, "kind": kind, "given": given, "reads": reads, "beside": beside, "function": by, "bit": bit[0] if bit else None}
                         for n, said, kind, given, reads, beside, *bit in answers]}
     whole = emit_saved.saved_hpp({b: {"objects": copy.deepcopy(list(objects))} for b in by}, "// test\n", work)[0]
@@ -398,6 +398,8 @@ def test_a_reference():
                    "Reference<NPC> m_refUnk0030": "+0x30; a reference to a NPC, as shown at Steam 0x7, GOG 0x8",
                    "Reference<void> m_refUnk0058": "+0x58; a reference to an object, as shown at Steam 0x7, GOG 0x8",
                    "Reference<void> m_refUnk0080": "+0x80; a reference to an object, as shown at Steam 0x7, GOG 0x8"}
+    assert walked(references=[("Orc+0x8", "NPC", "alike")])["Reference<NPC> m_refUnk0008"] == "+0x8; a reference to a NPC, as those of its type in the " \
+        "classes are; as shown at Steam 0x7, GOG 0x8"
     both = walked(references=three[:2], links=[("Orc+0x28", "Den"), ("Orc+0x50", "Den")])
     assert list(both)[1:] == ["Reference<Den> m_refUnk0008", "Reference<Den> m_refUnk0030"]
     assert "Reference<Den> m_refDen" in walked(references=three[:1], links=[("Orc+0x28", "Den"), ("Orc+0x50", "Den")])
@@ -421,6 +423,30 @@ def fields_of(whole, name):
     """The fields of one struct written inside another, as "type name", those of the structs inside it left out."""
     edge, inside = re.search(rf"^( +)struct {name} \{{\n(.*?)\n\1\}};", whole, re.S | re.M).groups()
     return [x.split(";")[0].strip() for x in inside.split("\n") if re.match(rf"{edge}    \w[^{{]*;", x) and "_pad_" not in x]
+
+
+def test_a_list_that_grows():
+    """Eight bytes more than another: the room and who owns the elements, which are no fields of their own; be it named, found by the code or in an
+    element, or the last field of an object that lies in another."""
+    rows = {"Orc": {at: SHOWN for at in (0x10, 0x18, 0x28, 0x40)} | {0x2C: ("one", 1)}, "Orc[0x18]": {0: NUMBER}}
+    orcs = {"is": "pointer", "name": "Orc", "to": {"object": "Orc"}}
+    whole, got = worked(one("Orc", listed(0, "Kin", orcs)), rows=rows, grown=["Orc+0x0", "Orc+0x18"], lists=[("Orc+0x18", "range", 8, 4)])
+    assert [x.partition(";  //")[0].strip() for x in got] == ["DynArray<Orc*> m_aKin", "DynArray<uint32> m_aUnk0018", "uint8 _pad_0030[0x10];", "uint32 m_Unk0040"]
+    assert "Range<Orc*> m_aKin;" in worked(one("Orc", listed(0, "Kin", orcs)), rows=rows)[0]
+    inside = {"is": "struct", "fields": [listed(0, "Kin", orcs)]}
+    assert "DynArray<Orc*> m_aKin;" in worked(one("Orc", listed(0, "Item", inside, stride=0x18)), grown=["Orc[0x0]+0x0"])[0]
+    den, orc = one("Den", {"at": 0, "is": "object", "name": "Kin", "object": "Orc"}), one("Orc", listed(0, "Kin", orcs))
+    _whole, got = worked(den, orc, name="Den", rows={"Orc": {0x10: SHOWN}, "Den": {0x18: FLOAT, 0x1C: SHOWN}}, grown=["Orc+0x0"])
+    assert [x.partition(";  //")[0].strip() for x in got] == ["Orc m_Kin", "float m_fUnk0018", "uint32 m_Unk001C"]
+    with pytest.raises(ValueError, match="lies in the field before it"):
+        worked(one("Orc", listed(0, "Kin", orcs), value(0x10, "Level", "uint", 4)), grown=["Orc+0x0"])
+
+
+def test_a_list_found_that_grows_takes_no_field_s_place():
+    """One the code uses, where a field that has a name begins in its last 8 bytes, is not declared."""
+    for grown, shown in (((), True), (["Orc+0x0"], False)):
+        whole, _got = worked(one("Orc", value(0x10, "Level", "uint", 4)), lists=[("Orc+0x0", "range", 8, 4)], grown=grown)
+        assert ("m_aUnk0000;" in whole) == shown
 
 
 def test_an_array_in_place():
@@ -456,15 +482,15 @@ def test_what_lies_in_an_array_is_its_first_element_s():
     got = emit_saved.by_element({
         "rows": {"Orc": {0xC: row, 0x10: row, 0x22: row, 0x28: row}, "Orc[0x18]": {4: row}, "Orc[0x18][0x20]": {8: row}, "Orc[0x28]": {4: row}, "OrcDen": {0x14: row}, "Den[0x18]": {4: row}},
         "records": {("Orc", 0x20): record, ("Orc[0x18]", 0): record, ("OrcDen", 0x10): record}, "lookup": None,
-        "links": [{"at": "Orc+0x10", "to": "Den"}], "behind": [{"at": "OrcDen+0x10", "is": "NPC"}], "lists": [{"at": "Orc+0x18"}, {"at": "Orc[0x18]+0x20"}],
+        "links": [{"at": "Orc+0x10", "to": "Den"}], "behind": [{"at": "OrcDen+0x10", "is": "NPC"}], "lists": [{"at": "Orc+0x18"}, {"at": "Orc[0x18]+0x20"}], "grown": [{"at": "Orc+0x18"}],
         "references": [{"at": "Orc+0x28"}], "heads": [{"at": "Orc+0x20"}],
         "keys": [{"in": "Orc", "is": "object", "at": "0x18"}, {"in": "Orc[0x18]", "is": "object", "at": "0x0"}, {"in": "Orc", "is": "class", "at": "0x18"}],
         "arrays": [{"at": "Orc+0x20", "count": 2, "stride": 4}, {"at": "Orc+0x10", "count": 2, "stride": 0x18}, {"at": "Orc+0x40", "count": 2, "stride": 4}]})
     assert {k: sorted(by) for k, by in got["rows"].items()} == {
         "Orc": [0xC, 0x28], "Orc{0x10}": [0], "Orc{0x10}{0x10}": [2], "Orc{0x10}[0x8]": [4], "Orc{0x10}[0x8][0x20]": [8], "Orc[0x28]": [4], "OrcDen": [0x14], "Den[0x18]": [4]}
     assert set(got["records"]) == {("Orc{0x10}{0x10}", 0), ("Orc{0x10}[0x8]", 0), ("OrcDen", 0x10)}
-    assert [[r["at"] for r in got[kind]] for kind in ("links", "behind", "lists", "references", "heads", "arrays")] == [
-        ["Orc{0x10}+0x0"], ["OrcDen+0x10"], ["Orc{0x10}+0x8", "Orc{0x10}[0x8]+0x20"], ["Orc+0x28"], ["Orc{0x10}{0x10}+0x0"], ["Orc{0x10}+0x10", "Orc+0x10", "Orc+0x40"]]
+    assert [[r["at"] for r in got[kind]] for kind in ("links", "behind", "lists", "grown", "references", "heads", "arrays")] == [
+        ["Orc{0x10}+0x0"], ["OrcDen+0x10"], ["Orc{0x10}+0x8", "Orc{0x10}[0x8]+0x20"], ["Orc{0x10}+0x8"], ["Orc+0x28"], ["Orc{0x10}{0x10}+0x0"], ["Orc{0x10}+0x10", "Orc+0x10", "Orc+0x40"]]
     assert [(k["in"], k["at"]) for k in got["keys"]] == [("Orc{0x10}", "0x8"), ("Orc{0x10}[0x8]", "0x0"), ("Orc", "0x18")]
 
 
@@ -641,6 +667,15 @@ int main() {
     db::Faction_Trait* aTraits[] = {reinterpret_cast<db::Faction_Trait*>(aBytes[2])};
     aMembers[0].m_aUnk0198 = {aTraits, aTraits + 1};
     if (nGuards != 3 || aMembers[0].m_aUnk0198.size() != 1 || aMembers[0].m_aUnk0198[0] != aTraits[0]) { return 20; }
+
+    // a list of either kind: one whose room nothing shows, and one that grows
+    uint32 aNumbers[] = {7, 8, 9}, nAll = 0;
+    const Range<uint32> Known{aNumbers, aNumbers + 3};
+    const DynArray<uint32> Grows{aNumbers, aNumbers + 3, 8, true};
+    for (uint32 n : Known) { nAll += n; }
+    if (nAll != 24 || Known.size() != 3 || Known[2] != 9) { return 21; }
+    for (uint32 n : Grows) { nAll += n; }
+    if (nAll != 48 || Grows.size() != 3 || Grows[2] != 9 || Grows.empty() || !DynArray<uint32>{}.empty()) { return 22; }
     return 0;
 }
 """

@@ -7,6 +7,7 @@
 
 namespace sow {
 
+class BaseClass;
 // What 16 members point to (roadmap 3.14):
 //   AnimatedCameraAnchor::m_pUnk0200, AvianObject::m_pUnk0210, CAnimatedExtra::m_pUnk0250, CBehaviorVisualization::m_pUnkF610,
 //   CCharacterVisualization::m_pUnk0248, CClientModelBase::m_pUnk01C8, CGlyphItemModel::m_pUnk0418, CWorldUICharacter::m_pUnk0890,
@@ -15,7 +16,11 @@ namespace sow {
 struct AnimatedCameraAnchorUnk0200View : ObjectView {
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4c1bed, GOG 0x21e6ed
     uint8 _pad_0008[0x8];
-    DynArray<Bytes<0x70>> m_aUnk0010;        // +0x10  a list that grows: what adds to one or frees it is handed this, Steam 0x4c17d8, GOG 0x21ee5c
+    struct Unk0010Entry {
+        Reference<BaseClass> m_refUnk0000;       // +0x0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
+        uint8 _pad_0028[0x48];
+    };
+    DynArray<Unk0010Entry> m_aUnk0010;       // +0x10  a list that grows: what adds to one or frees it is handed this, Steam 0x4c17d8, GOG 0x21ee5c
     uint8 _pad_0028[0x8];
     uint64 m_Unk0030;                        // +0x30  kind not proven: compared, Steam 0x4c168f, GOG 0x21f03f
     void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x10df78a, GOG 0x10e0a1a
@@ -28,5 +33,7 @@ static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_Unk0030) == 0x30, "Ani
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_pUnk0038) == 0x38, "AnimatedCameraAnchorUnk0200View::m_pUnk0038");
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_pUnk0040) == 0x40, "AnimatedCameraAnchorUnk0200View::m_pUnk0040");
 static_assert(offsetof(AnimatedCameraAnchorUnk0200View, m_Unk0048) == 0x48, "AnimatedCameraAnchorUnk0200View::m_Unk0048");
+static_assert(sizeof(AnimatedCameraAnchorUnk0200View::Unk0010Entry) == 0x70, "AnimatedCameraAnchorUnk0200View::Unk0010Entry size");
+static_assert(offsetof(AnimatedCameraAnchorUnk0200View::Unk0010Entry, m_refUnk0000) == 0x0, "AnimatedCameraAnchorUnk0200View::Unk0010Entry::m_refUnk0000");
 
 }  // namespace sow

@@ -89,3 +89,52 @@ m("what one build says of a pointer is so", "said = {x: c for x, c in leads[0].i
 m("a reference on one build is one", "if len(by) == len(each)},", "},", select=_B)
 m("records are read alike of all lists of a type", "found._replace(read={b: e[at][\"read\"] for b, e in each.items()})", "found._replace(read={b: e[ats[0]][\"read\"] for b, e in each.items()})", select=_B)
 m("a reference on one build alone is no disagreement", "                if any(x not in r[\"references\"] for r in here)]\n", "                if False]\n", select=_B)
+# -- what is added to one
+_A = "adds_a_reference"
+m("an element holds nothing past its first bytes", "for x in range(0, wide - references.SIZE + 1, 8):", "for x in range(0, 1, 8):", select=_A)
+m("a reference at the end of an element is none", "for x in range(0, wide - references.SIZE + 1, 8):", "for x in range(0, wide - references.SIZE, 8):", select=_A)
+m("the element that was there is the one added", "at = ELEMENTS + wide + x ", "at = ELEMENTS + x ", select=_A)
+m("a reference's first link may lead elsewhere", "if after == before == at + references.LINK and", "if before == at + references.LINK and", select=_A)
+m("a reference's second link may lead elsewhere", "if after == before == at + references.LINK and", "if after == at + references.LINK and", select=_A)
+m("a reference need not have its own address", " and itself == at and (t :=", " and (t :=", select=_A)
+m("a reference needs no table", "(t := self.pe.va_to_rva(table)) is not None:", "(t := self.pe.va_to_rva(table)) != 0:", select=_A)
+m("what a function makes is not kept", "            self.made[fn] = out\n", "            self.made[fn] = {}\n", select=_A)
+_M = "references_made_in or references_that_adding"
+m("what a function handed the list beside another adds is the list's", "for f, i in got[\"given\"][cls, p] if not i for made", "for f, _i in got[\"given\"][cls, p] for made", select=_M)
+m("two tables of one place are the last's", ".setdefault(x, set()).add(t)\n", "[x] = {t}\n", select=_M)
+m("what is added to a list is not its elements'", "            tables[t][x] |= ts\n    out = []", "            pass\n    out = []", select=_M)
+m("a list keeps no other table of its elements", "            tables[t][x] |= ts\n    out = []", "            tables[t][x] = ts\n    out = []", select=_M)
+m("no table is known by what is added", "    return frozenset(t for by in got.get(\"makes\", {}).values() for ts in by.values() for t in ts)\n", "    return frozenset()\n", select=_M)
+# -- the lists of the saved objects
+SW, ES, SV = "sdkgen/savedwork.py", "sdkgen/emit_saved.py", "tests/test_savedwork.py"
+_G, _E = "list_the_game_grows or step_in_an_element or list_that_grows or grows_where", "list_that_grows or list_found_that_grows or first_element_s"
+for label, old, new in [
+    ("a function handed the place beside another works on it", "if not j and given and (wide := self.walks.growers(fn)) is not None:", "if given and (wide := self.walks.growers(fn)) is not None:"),
+    ("any function works on a list", "if not j and given and (wide := self.walks.growers(fn)) is not None:", "if not j and given and (wide := self.walks.growers(fn) or 0) is not None:"),
+    ("a list that is only added to is none", "            if wide := set(fns.values()) - {0}:\n", "            if False:\n"),
+    ("an element of no known length has none", "if wide := set(fns.values()) - {0}:", "if wide := set(fns.values()):"),
+    ("a step in an element is its length", "steps[k] = wide | {n for n in steps[k] if any(w % n for w in wide)}", "steps[k] = wide | steps[k]"),
+    ("a loop's step says nothing beside what is added", "steps[k] = wide | {n for n in steps[k] if any(w % n for w in wide)}", "steps[k] = wide"),
+    ("a list ends where another function says", "                ends[k].add((\"range\", LIST // 2))\n", "                ends[k] = {(\"range\", LIST // 2)}\n"),
+    ("a list is shown by what does not say how long an element is", "by[k] = min(fn for fn, n in fns.items() if n)", "by[k] = min(fns)"),
+    ("what walks a list shows it before what adds to it", "by[k] = min(fn for fn, n in fns.items() if n)", "by.setdefault(k, min(fn for fn, n in fns.items() if n))"),
+    ("the reference that is added is not seen", "**{at: fn for at, fn, _table in self.makes()}, **self.own(ITSELF)}", "**self.own(ITSELF)}"),
+    ("the table of what is added is not kept", "            out[at][table] = fn\n", "            out[at] = {}\n"),
+    ("what is added lies in the list", "return [((name, path + (x,)), fn, table)", "return [((name, path[:-1] + (path[-1] + x,)), fn, table)"),
+    ("the shortest element is told", "\"size\": max(fns.values()), \"by\"", "\"size\": min(fns.values()), \"by\""),
+    ("a list grows where every build shows it", "for at in sorted(set().union(*rows.values()))]\n    out[\"one\"] += [f\"grown", "for at in sorted(set.intersection(*map(set, rows.values())))]\n    out[\"one\"] += [f\"grown"),
+    ("a list that one build shows to grow is not told", "    out[\"one\"] += [f\"grown {r['at']}\" for r in out[\"grown\"] if len(r[\"by\"]) < len(docs)]\n", ""),
+]:
+    m(f"savedwork: {label}", old, new, SW, SV, _G)
+for label, old, new in [
+    ("a list that grows is as long as another", "    return GROWN if f[\"grown\"] else LIST\n", "    return LIST\n"),
+    ("every list grows", "    return GROWN if f[\"grown\"] else LIST\n", "    return GROWN\n"),
+    ("a list that grows has another's type", "shape = \"DynArray\" if f[\"grown\"] else \"Array\"", "shape = \"Array\""),
+    ("a list the save code names does not grow", "                f[\"grown\"] = f\"{key}+0x{f['at']:x}\" in self.grown\n", "                f[\"grown\"] = False\n"),
+    ("a list the code finds does not grow", "\"how\": r[\"how\"], \"grown\": place in self.grown,", "\"how\": r[\"how\"], \"grown\": False,"),
+    ("a list found is as long as another", "not any(lo < at + _long(f) and at < hi for lo, hi in taken):", "not any(lo < at + LIST and at < hi for lo, hi in taken):"),
+    ("an object ends in its last list", "else _long(last) if last[\"is\"] == \"list\" else self.wide(last))", "else LIST if last[\"is\"] == \"list\" else self.wide(last))"),
+    ("the room of a list is a field", "            _long(f) if f[\"is\"] == \"list\" else self.wide(f)\n", "            LIST if f[\"is\"] == \"list\" else self.wide(f)\n"),
+    ("a list in an array's element does not grow", "(\"links\", \"behind\", \"lists\", \"grown\", \"rooms\",", "(\"links\", \"behind\", \"lists\", \"rooms\","),
+]:
+    m(f"saved.hpp: {label}", old, new, ES, "tests/test_emit_saved.py", _E)

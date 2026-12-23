@@ -15,6 +15,7 @@ from sdkgen.bindings import BindingReader
 from sdkgen.callsites import CallSites
 from sdkgen.catalog import compare as compare_builds, compare_md
 from sdkgen.savedwork import Place, Shapes
+from test_growing import ADD, COUNT, END, ENTER, FULL, LEAVE, MORE, MOVE, OWNS, refers
 from test_savefile import GAME, OF, T, WORLD, loop
 from test_setnames import made
 from test_startup import CONST, RET
@@ -394,6 +395,49 @@ def test_an_array_in_place():
     assert arrays(jumps) == arrays(work), "asked for by a jump"
 
 
+ADDS = {"adds": [END, *COUNT, *FULL, *ADD, *MOVE]}       # adds an element of 8 bytes to a list
+
+
+def handed(at, to="adds", arg="rcx"):
+    """The address of a place of the World handed to a function."""
+    return fn(*WORLD_IN, lea(arg, "rax", at), ("E8", to))
+
+
+def test_a_list_the_game_grows():
+    """One whose address is handed first to a function that adds to one is a list, as wide as that adds; to one that frees it, not saying how wide an
+    element is, only where something else shows it. So is one the save code goes over."""
+    work, sym = work_of({**ADDS, "main": handed(0xA0), "second": handed(0xC0, arg="rdx"), "named": handed(0x20)})
+    assert lists(work) == {("World", (0xA0,)): {"how": "range", "end": 8, "stride": 8}} and work.why["World", (0xA0,)] == sym["adds"]
+    assert work.grown() == {("World", (0xA0,)): {sym["adds"]: 8}, ("World", (0x20,)): {sym["adds"]: 8}} and work.makes() == []
+    frees = {"frees": [*ENTER, *OWNS, *LEAVE], **MORE, "main": handed(0xA0, "frees")}
+    work, sym = work_of(frees)
+    assert lists(work) == {} and work.grown() == {("World", (0xA0,)): {sym["frees"]: 0}}
+    work, sym = work_of({"list": walks(0xA0, 0x18), **frees})
+    assert lists(work) == {("World", (0xA0,)): {"how": "range", "end": 8, "stride": 0x18}} and work.why["World", (0xA0,)] == sym["list"]
+    work, sym = work_of({"list": walks(0xA0, 8), **frees, **ADDS, "more": handed(0xA0)})
+    assert lists(work)["World", (0xA0,)]["stride"] == 8 and work.grown() == {("World", (0xA0,)): {sym["frees"]: 0, sym["adds"]: 8}}
+    assert sym["list"] < sym["frees"] < sym["adds"] == work.why["World", (0xA0,)]
+    assert savedwork.document(work, GOT, {})["grown"] == [{"at": "World+0xa0", "size": 8, "by": f"0x{sym['frees']:x}"}]
+
+
+def test_a_step_in_an_element():
+    """What adds one says how long an element is: a step it is a multiple of goes over an array in it, any other contradicts it."""
+    def after(step, **more):
+        return lists(work_of({**ADDS, "main": handed(0xA0), "list": walks(0xA0, step), **more})[0])
+    assert after(4) == after(8) == {("World", (0xA0,)): {"how": "range", "end": 8, "stride": 8}}
+    assert after(0x18) == after(5) == {}
+    counted = [*WORLD_IN, ld("rcx", "rax", 0xA0), ld4("rdx", "rax", 0xB0), "8BD2", "488D14D1", "483BCA", RET]            # rdx = rcx + 8 * edx
+    assert after(8, other=counted) == {}, "nor does one that ends elsewhere"
+
+
+def test_the_references_of_a_list_that_grows():
+    """What adds one makes a reference in it: it lies in every element, with its table, whatever a walk of the code sees."""
+    work, sym = work_of({"adds": refers(at=8, wide=0x30, table=("4C8D0D", T(" strncpy_s")), hidden=True), "main": handed(0xA0)})
+    at = "World", (0xA0, 8)
+    assert lists(work)["World", (0xA0,)]["stride"] == 0x30 and work.makes() == [(at, sym["adds"], T(" strncpy_s"))]
+    assert work.own(savedwork.ITSELF) == {} and work.references() == {at: sym["adds"]} and work.tables()[at] == {T(" strncpy_s"): sym["adds"]}
+
+
 def test_what_is_no_array_of_an_object():
     """Two functions that index a place otherwise, one over a field that has a name, and one in such a field: a list's end."""
     more = {"five": ["4883FA05", *STOP, "48C1E204", "488D0411", RET], "main": fn(*ASKS)}
@@ -642,7 +686,7 @@ def test_one_build_s_document():
 # -- both builds -----------------------------------------------------------------------------------------
 def shows(**more):
     """What one build shows: a link, a key and the lookup, and a place 4 bytes wide."""
-    return {"links": [{"at": "A+0x8", "to": "B", "by": "0x10"}], "lists": [], "arrays": [], "sizes": [], "rooms": [], "references": [], "heads": [],
+    return {"links": [{"at": "A+0x8", "to": "B", "by": "0x10"}], "lists": [], "grown": [], "arrays": [], "sizes": [], "rooms": [], "references": [], "heads": [],
             "behind": [], "held": [], "keys": [{"in": "A", "is": "object", "at": "0x20", "by": "0x18"}], "told": [], "answers": [],
             "lookup": {"function": "0x30", "of": "Mgr", "to": "A", "path": [0], "key": 1, "record": 0, "number": 8}, "functions": 3, "getters": {},
             "classes": {"A": fields.to_json({0x40: {("float", 4): (0x50, 0x51)}})}, **more}
@@ -653,7 +697,7 @@ def test_only_what_both_builds_show_counts():
     got = savedwork.agreed({"s": shows(), "g": other})
     assert got["links"] == [{"at": "A+0x8", "to": "B", "by": {"s": "0x10", "g": "0x11"}}] and got["lookup"]["function"] == {"s": "0x30", "g": "0x31"}
     assert got["differ"] == [] and savedwork.compare(shows(), other) == {
-        "alike": 1, "fuller": [], "differ": [], "one": [], "ways": 2, "lists": 0, "arrays": 0, "sizes": 0, "rooms": 0, "references": 0, "heads": 0, "told": 0, "answers": 0}
+        "alike": 1, "fuller": [], "differ": [], "one": [], "ways": 2, "lists": 0, "grown": 0, "arrays": 0, "sizes": 0, "rooms": 0, "references": 0, "heads": 0, "told": 0, "answers": 0}
     moved = shows(links=[{"at": "A+0x8", "to": "C", "by": "0x11"}], keys=[], lookup={**shows()["lookup"], "record": 8})
     got = savedwork.agreed({"s": shows(), "g": moved})
     assert (got["links"], got["keys"], got["lookup"]) == ([], [], None) and got["differ"] == ["links A+0x8 B", "links A+0x8 C", "keys A 0x20 object", "lookup"]
@@ -688,6 +732,14 @@ def test_what_one_build_shows_and_the_other_only_does_not():
     assert both["references"] == both["heads"] == [{"at": "A+0x80", "by": {"s": "0x7", "g": "0x7"}}]
 
 
+def test_a_list_grows_where_one_build_shows_it():
+    """The other's compiler wrote the function out in place."""
+    s, g = shows(grown=[{"at": "A+0x40", "size": 8, "by": "0x1"}, {"at": "A+0x60", "size": 0, "by": "0x2"}]), shows(grown=[{"at": "A+0x60", "size": 4, "by": "0x3"}])
+    got = savedwork.agreed({"s": s, "g": g})
+    assert got["grown"] == [{"at": "A+0x40", "by": {"s": "0x1"}}, {"at": "A+0x60", "by": {"s": "0x2", "g": "0x3"}}]
+    assert got["one"] == ["grown A+0x40"] and got["differ"] == [] and savedwork.compare(s, g)["grown"] == 2
+
+
 def test_what_the_reports_of_both_builds_tell():
     """A place by its name, a function by what it answers and is given; two of one build that answer the same are neither."""
     place = {"at": "A+0x40", "name": "level", "said": "npc_level", "kind": "number", "width": 4}
@@ -717,11 +769,27 @@ def test_where_references_lead_on_both_builds():
     assert got["references"] == [{"at": "A+0x80", "by": {"s": "0x7", "g": "0x7"}}] and got["differ"] == ["references A+0x80 B C"]
 
 
+def test_where_the_classes_references_of_a_type_lead():
+    """What a list's elements lead to where nothing of the saved objects' says it: on every build that shows their type. One whose own pointer says it
+    keeps that; one of no known type, or whose builds' types lead to two classes or to none known, stays as it was."""
+    def typed(**types):
+        return [{"at": f"{a}+0x0", **({"type": t} if t else {}), **({"to": "Den"} if a == "B" else {}), "by": "0x7"} for a, t in types.items()]
+    lists = [{"at": "O+0x8", "how": "range", "end": 8, "stride": 0x28, "by": "0x7"}]
+    only = {"at": "O[0x8]+0x0", "type": "0x9", "by": "0x7"}                                  # one build's compiler wrote it out in place
+    got = savedwork.agreed({"s": shows(lists=lists, references=typed(A="0x1", B="0x1", C=None, D="0x2", E="0x3")),
+                            "g": shows(lists=lists, references=[*typed(A="0x4", B="0x4", C=None, D="0x5", E="0x6"), only])})["references"]
+    assert {r["at"]: r.get("types") for r in got} == {"A+0x0": {"s": "0x1", "g": "0x4"}, "B+0x0": {"s": "0x1", "g": "0x4"}, "C+0x0": None,
+                                                      "D+0x0": {"s": "0x2", "g": "0x5"}, "E+0x0": {"s": "0x3", "g": "0x6"}, "O[0x8]+0x0": {"g": "0x9"}}
+    savedwork.lead(got, {("s", "0x1"): "NPC", ("g", "0x4"): "NPC", ("s", "0x2"): "NPC", ("g", "0x5"): "Quest", ("s", "0x3"): "NPC", ("g", "0x9"): "Quest"})
+    assert {r["at"]: (r.get("to"), r.get("alike")) for r in got} == {"A+0x0": ("NPC", True), "B+0x0": ("Den", None), "C+0x0": (None, None), "D+0x0": (None, None),
+                                                                     "E+0x0": (None, None), "O[0x8]+0x0": ("Quest", True)}
+
+
 def test_a_disagreement_fails_the_comparison():
     cats = [{"build": {"name": b}, "classes": [], "savedwork": shows()} for b in BUILDS]
     r = compare_builds(*cats)
     line = "| What the code that works on the saved objects shows (roadmap 3.16) | 1 places alike, 0 on one build only, " \
-           "2 pointers and keys, 0 lists, 0 arrays in place, 0 sizes, 0 rooms of texts, 0 references and 0 heads of linked lists alike, " \
+           "2 pointers and keys, 0 lists, 0 that grow, 0 arrays in place, 0 sizes, 0 rooms of texts, 0 references and 0 heads of linked lists alike, " \
            "0 places and 0 functions the reports name, 0 differ |"
     assert r["agree"] and line in compare_md(r).split("\n")
     cats[1]["savedwork"] = shows(keys=[])
@@ -791,8 +859,9 @@ def together(docs):
 def test_the_builds_show_the_same(docs):
     c = savedwork.compare(*docs.values())
     assert (c["alike"], len(c["fuller"]), c["differ"], c["one"], c["ways"]) == (
-        977, 10, [], ["behind QuestMgr[0x3d8]+0x20 Quest", "heads FactionMember[0x3b8]+0x8", "heads GauntletMgr[0x28]+0x8", *c["one"][3:]], 31)
-    assert len(c["one"]) == 27 and [c[k] for k in ("lists", "arrays", "sizes", "references", "heads")] == [68, 7, 10, 29, 41]
+        987, 10, [], ["behind QuestMgr[0x3d8]+0x20 Quest", "heads FactionMember[0x3b8]+0x8", "heads GauntletMgr[0x28]+0x8", *c["one"][3:]], 31)
+    assert [x for x in c["one"] if x.startswith("grown")] == [f"grown QuestMgr{at}" for at in ("+0x1a8", "+0x3d8", "+0x428", "+0x478", "+0x4c8", "+0x530", "[0x518]+0x8")]
+    assert len(c["one"]) == 34 and [c[k] for k in ("lists", "grown", "arrays", "sizes", "references", "heads")] == [71, 70, 7, 10, 31, 41]
     assert all(d["functions"] > 5800 and len(d["getters"]) > 100 for d in docs.values())
 
 
@@ -848,9 +917,25 @@ def test_the_lists_and_references_the_exes_agree_on(together):
     to = {r["at"]: r.get("to") for r in together["references"]}
     assert {k: v for k, v in to.items() if not k.startswith("QuestMgr")} == {
         "Faction+0x0": "FactionPool", "Faction+0x68": "FactionMember", "FactionMember+0x28": "CCharacter", "FactionMember+0x4d0": "SimEvent",
-        "FactionMember[0x3b8]+0x0": "Quest", "GauntletMgr+0x0": None, "GauntletMgr[0x28]+0x0": None, "QuestData+0x0": "Quest"}
+        "FactionMember[0x210]+0x0": None, "FactionMember[0x3b8]+0x0": "Quest", "FactionMgr[0x258]+0x0": None, "GauntletMgr+0x0": None,
+        "GauntletMgr[0x28]+0x0": None, "QuestData+0x0": "Quest"}
     assert [v for k, v in to.items() if k.startswith("QuestMgr")] == ["Quest"] * 21
     assert {"FactionPool+0x30", "FactionPool+0x48", "FactionPool+0x60"} <= {r["at"] for r in together["heads"]}
+
+
+def test_control_the_lists_that_grow(together):
+    """70, 22 of them lists the save code names. The proof asks nothing of what the engine does with the other two parts of one: at all 70 the code
+    uses a byte 0x14 on, and where it uses what lies before that, at 65, a number of 4 bytes. No list whose loops find it otherwise is one."""
+    found, grown = {r["at"]: r for r in together["lists"]}, {r["at"] for r in together["grown"]}
+    named = {f"{o['name']}+0x{f['at']:x}" for o in committed(BUILDS[0], "saved")["objects"] for f in o["fields"] if f["is"] == "list"}
+    assert len(grown) == 70 and len(grown - set(found)) == 22 and grown - set(found) - named == {"FactionMember[0x158]+0x0"}, "in what a named list holds"
+    assert all((found[at]["how"], found[at]["end"]) == ("range", 8) for at in grown & set(found))
+    parts = []
+    for at in grown:
+        name, _plus, off = at.rpartition("+")
+        parts.append([together["rows"][name].get(int(off, 16) + x) for x in (0x10, 0x14)])
+    assert all(owns["width"] == 1 for _room, owns in parts) and [r["width"] for r, _o in parts if r is not None] == [4] * 65
+    assert {r["kind"] for r, _o in parts if r is not None} <= {None, "integer"}
 
 
 def test_what_the_exes_reports_tell(together):

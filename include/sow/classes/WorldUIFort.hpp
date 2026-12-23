@@ -5,6 +5,7 @@
 
 #include "sow/classes/WorldUIInteractable.hpp"
 #include "sow/views/CCharacterUnk05C8View.hpp"
+#include "sow/views/WorldUIFactionHierarchyUnk01E8View.hpp"
 
 namespace sow {
 
@@ -26,10 +27,7 @@ public:
     SOW_UNNAMED_RESULT void Unk_033() override;  // slot 0x33, declared on WorldUIInteractable
 
     struct Unk01D0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x6123bc, GOG 0x27e1dc
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x6123c6, GOG 0x27e1e6
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x6123d1, GOG 0x27e1f1
-        uint8 _pad_0018[0x10];
+        Reference<WorldUIFactionHierarchyUnk01E8View> m_refUnk0000; // +0x0  a reference: the table of one lies in it, its type's function Steam 0x7f3d30, GOG 0x7efaf0
         void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x176316, GOG 0x1e286a
         uint8 _pad_0030[0x58];
         uint8 m_Unk0088;                         // +0x88  only moved: set to 0, Steam 0x111497e, GOG 0x10ee40a
@@ -78,10 +76,7 @@ public:
         void* m_pUnk01C0;                        // +0x1C0  memory is reached through it, Steam 0x1094c20, GOG 0x2ed89b
         void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x1a9f14, GOG 0x10ea7f
         DynArray<uint64> m_aUnk01D0;             // +0x1D0  a list that grows: what adds to one or frees it is handed this, Steam 0x115edf8, GOG 0x118ad9c
-        void* m_pUnk01E8;                        // +0x1E8  an address is stored in it, Steam 0x4dd29f, GOG 0x21318b
-        void* m_pUnk01F0;                        // +0x1F0  memory is reached through it, Steam 0x4dd2a9, GOG 0x213195
-        void* m_pUnk01F8;                        // +0x1F8  memory is reached through it, Steam 0x4dd2b4, GOG 0x2131a0
-        uint8 _pad_0200[0x10];
+        Reference<CCharacterUnk05C8View> m_refUnk01E8; // +0x1E8  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
         DynArray<Reference<CCharacterUnk05C8View>> m_aUnk0210; // +0x210  a list that grows: what adds to one or frees it is handed this, Steam 0x115eda0, GOG 0x118addc
         uint8 _pad_0228[0x10];
         void* m_pUnk0238;                        // +0x238  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
@@ -338,9 +333,7 @@ static_assert(offsetof(WorldUIFort, m_Unk024C) == 0x24C, "WorldUIFort::m_Unk024C
 static_assert(offsetof(WorldUIFort, m_pUnk0250) == 0x250, "WorldUIFort::m_pUnk0250");
 static_assert(offsetof(WorldUIFort, m_pUnk0260) == 0x260, "WorldUIFort::m_pUnk0260");
 static_assert(offsetof(WorldUIFort, m_Unk0268) == 0x268, "WorldUIFort::m_Unk0268");
-static_assert(offsetof(WorldUIFort::Unk01D0View, m_pUnk0000) == 0x0, "WorldUIFort::Unk01D0View::m_pUnk0000");
-static_assert(offsetof(WorldUIFort::Unk01D0View, m_pUnk0008) == 0x8, "WorldUIFort::Unk01D0View::m_pUnk0008");
-static_assert(offsetof(WorldUIFort::Unk01D0View, m_pUnk0010) == 0x10, "WorldUIFort::Unk01D0View::m_pUnk0010");
+static_assert(offsetof(WorldUIFort::Unk01D0View, m_refUnk0000) == 0x0, "WorldUIFort::Unk01D0View::m_refUnk0000");
 static_assert(offsetof(WorldUIFort::Unk01D0View, m_pUnk0028) == 0x28, "WorldUIFort::Unk01D0View::m_pUnk0028");
 static_assert(offsetof(WorldUIFort::Unk01D0View, m_Unk0088) == 0x88, "WorldUIFort::Unk01D0View::m_Unk0088");
 static_assert(offsetof(WorldUIFort::Unk01D0View, m_Unk0490) == 0x490, "WorldUIFort::Unk01D0View::m_Unk0490");
@@ -372,9 +365,7 @@ static_assert(offsetof(WorldUIFort::Unk01E0View, m_aUnk0108) == 0x108, "WorldUIF
 static_assert(offsetof(WorldUIFort::Unk01E0View, m_pUnk01C0) == 0x1C0, "WorldUIFort::Unk01E0View::m_pUnk01C0");
 static_assert(offsetof(WorldUIFort::Unk01E0View, m_pUnk01C8) == 0x1C8, "WorldUIFort::Unk01E0View::m_pUnk01C8");
 static_assert(offsetof(WorldUIFort::Unk01E0View, m_aUnk01D0) == 0x1D0, "WorldUIFort::Unk01E0View::m_aUnk01D0");
-static_assert(offsetof(WorldUIFort::Unk01E0View, m_pUnk01E8) == 0x1E8, "WorldUIFort::Unk01E0View::m_pUnk01E8");
-static_assert(offsetof(WorldUIFort::Unk01E0View, m_pUnk01F0) == 0x1F0, "WorldUIFort::Unk01E0View::m_pUnk01F0");
-static_assert(offsetof(WorldUIFort::Unk01E0View, m_pUnk01F8) == 0x1F8, "WorldUIFort::Unk01E0View::m_pUnk01F8");
+static_assert(offsetof(WorldUIFort::Unk01E0View, m_refUnk01E8) == 0x1E8, "WorldUIFort::Unk01E0View::m_refUnk01E8");
 static_assert(offsetof(WorldUIFort::Unk01E0View, m_aUnk0210) == 0x210, "WorldUIFort::Unk01E0View::m_aUnk0210");
 static_assert(offsetof(WorldUIFort::Unk01E0View, m_pUnk0238) == 0x238, "WorldUIFort::Unk01E0View::m_pUnk0238");
 static_assert(offsetof(WorldUIFort::Unk01E0View, m_pUnk0240) == 0x240, "WorldUIFort::Unk01E0View::m_pUnk0240");

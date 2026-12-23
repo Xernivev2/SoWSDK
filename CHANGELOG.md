@@ -372,6 +372,19 @@ virtual function is a breaking change.
   them: `Quest::Unk0190View`'s `m_nInitialProgress` and `m_nCompleteProgress` are `Quest::Unk0190Entry`'s, with its `m_pObjective` and `m_bRequired`. An
   array of lists is one (`CombatListener::m_aUnk0120`, a `DynArray<db::Record*>[30]`, had elements of a struct `Unk0120Entry`).
   128 new mutants: 2,769 in all.
+- Item 3.18, step 4: the references in what the classes' pointers lead to. 288 more members, in 76 kinds of object, are a `Reference<T>`: to a
+  character's combat state in what the player leads to (`player->m_pUnk2FA0->m_refUnk01C8->m_fHealth`), to an `AINodePatrol` in what an NPC does
+  (`NPC::Unk2CE8View::m_refUnk0540`). What code does with one says what every reference of its type leads to, so six more lists say what they hold (`NPC::m_aUnk2F50`).
+  CHANGED: the members of 76 views that a reference was read as are one member, none of them with a name of its own. Four views are declared once now
+  (`AINodeSmartObject::Unk0278View` is `AINodeSmartObjectUnk0278View`; so `AINodeUsableAbstractUnk0228View`, `WorldUIFactionHierarchyUnk01E8View`,
+  `WorldUIMenuManagerUnk0338View`), and `WorldMapUnk04F0View` is gone: the object is a `WorldUIInteractable`.
+  43 new mutants: 2,812 in all.
+- Item 3.18, step 5: the saved objects' own lists and references. 70 lists of `sow/saved.hpp` are a `DynArray<T>`, the engine's list that grows, where they were
+  a `Range<T>` and the two members after it, and 3 are new (`FactionMember::m_aUnk0210`, `Faction::m_aUnk0128`, `FactionMgr::m_aUnk01F0`). Run on a made-up
+  list, a function that adds an element to one says what references it makes there: 14 more lists of the classes hold references, 12 of them with what these lead
+  to, 9 more a struct that has some, and 2 of the saved objects' do (`FactionMember::m_aUnk0210`, to a `CCharacter`; `FactionMgr::m_aUnk0258`, to a `StreamingStamp`).
+  CHANGED: the members that are a list's room and whether it owns its elements are parts of it (`Faction::m_nUnk00A0`, `m_bUnk00A4`), none with a name of its own.
+  54 new mutants: 2,866 in all.
 
 ## 0.2.0 (2026-12-18)
 

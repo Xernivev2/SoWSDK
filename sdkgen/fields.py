@@ -294,7 +294,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
     got = {"places": places, "past": past, "asked": asked, "handed": handed, "given": given, "images": images, "needs": needs, "held": held, "tables": inner.tables,
            "lua": lua, "inner": inner, "spilled": spilled, "through": through, "known": known, "walks": walks.walks}
     arrays.fold(got, known.owner)
-    growing.read(got, growing.Growers(reader.pe), known.owner)
+    growing.read(got, (growers := growing.Growers(reader.pe)), known.owner, growers.makes)
     return got
 
 

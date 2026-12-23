@@ -81,7 +81,7 @@ MUTANTS = [(f"save file: {label}", SF, old, new, [*_RULES, select], False, None)
     ("the end of an element is not filled", '''            if cursor < size:\n                body.append(''', '''            if False:\n                body.append(''', "test_lists"),
     ("a list held in place says no size", '''                self.sizes[of["object"]] = f["stride"]''', "                pass", "test_lists"),
     ("an object is as wide as eight bytes ask", '''        return self._widest(self.objects[name]["fields"])''', "        return 8", "held_in_place_comes_first"),
-    ("a list with a count has a last pointer", '''shape = "Array" if f["how"] == "array" else "Range"''', '''shape = "Range"''', "test_lists"),
+    ("a list with a count has a last pointer", '''else "Array" if f["how"] == "array" else "Range"''', '''else "Range"''', "test_lists"),
     ("every way in is written", '''        for way in o["ways"][:1]:''', '''        for way in o["ways"]:''', "test_the_way_in"),
 ]] + [(f"saved: {label}", SA, old, new, [*_RULES, select], False, None) for label, old, new, select in [
     ("an array ends between two steps", "if end - start > by and not (end - start) % by}", "if end - start > by}", "ends_where_its_cursor_does"),
@@ -109,6 +109,11 @@ MUTANTS = [(f"save file: {label}", SF, old, new, [*_RULES, select], False, None)
     ("no game is a crash", "        p = p != nullptr ? *reinterpret_cast<void**>(static_cast<uint8*>(p) + nOffset) : nullptr;", "        p = *reinterpret_cast<void**>(static_cast<uint8*>(p) + nOffset);"),
     ("a list ends one early", "    T* end() const noexcept { return m_pFirst + m_nCount; }", "    T* end() const noexcept { return m_pFirst + m_nCount - 1; }"),
     ("a range has one too many", "return static_cast<std::size_t>(m_pLast - m_pFirst); }", "return static_cast<std::size_t>(m_pLast - m_pFirst) + 1; }"),
+    ("a range ends one early", "    T* end() const noexcept { return m_pLast; }", "    T* end() const noexcept { return m_pLast - 1; }"),
+]] + [(f"lists that grow: {label}", "sdkgen/emit_cpp.py", old, new, [*_WRITTEN, "mod_walks_the_lists"], True, None) for label, old, new in [
+    ("one has one too many", "return static_cast<std::size_t>(m_pLast - m_pFirst); }}", "return static_cast<std::size_t>(m_pLast - m_pFirst) + 1; }}"),
+    ("one ends one early", "    T* end() const noexcept {{ return m_pLast; }}", "    T* end() const noexcept {{ return m_pLast - 1; }}"),
+    ("one with elements is empty", "    bool empty() const noexcept {{ return m_pFirst == m_pLast; }}\n    T& operator", "    bool empty() const noexcept {{ return m_pFirst != m_pLast; }}\n    T& operator"),
 ]] + [
     ("compare: the saved objects may differ", "sdkgen/catalog.py", '''        out["agree"] = out["agree"] and not saved.agreed({"a": a["saved"], "b": b["saved"]})[1]\n''', "", [*_DATA, "test_the_comparison"], False, None),
     ("addresses: a way in lies anywhere", "sdkgen/addresses.py", '        elif kind in ("Global", "Saved"):', '        elif kind == "Global":', ["tests/test_addresses.py", "-k", "way_in_to_an_object"], False, None),

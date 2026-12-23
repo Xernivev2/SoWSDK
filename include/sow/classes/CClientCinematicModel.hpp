@@ -189,10 +189,7 @@ public:
         void* m_pUnk01C0;                        // +0x1C0  memory is reached through it, Steam 0x1094c20, GOG 0x16206c
         void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x1a9f14, GOG 0x10ea7f
         DynArray<uint64> m_aUnk01D0;             // +0x1D0  a list that grows: what adds to one or frees it is handed this, Steam 0x115edf8, GOG 0x118ad9c
-        void* m_pUnk01E8;                        // +0x1E8  an address is stored in it, Steam 0x4dd29f, GOG 0x21318b
-        void* m_pUnk01F0;                        // +0x1F0  memory is reached through it, Steam 0x4dd2a9, GOG 0x213195
-        void* m_pUnk01F8;                        // +0x1F8  memory is reached through it, Steam 0x4dd2b4, GOG 0x2131a0
-        uint8 _pad_0200[0x10];
+        Reference<CCharacterUnk05C8View> m_refUnk01E8; // +0x1E8  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
         DynArray<Reference<CCharacterUnk05C8View>> m_aUnk0210; // +0x210  a list that grows: what adds to one or frees it is handed this, Steam 0x115eda0, GOG 0x118addc
         uint8 _pad_0228[0x10];
         void* m_pUnk0238;                        // +0x238  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
@@ -327,9 +324,7 @@ static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_aUnk0108) == 0x108,
 static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01C0) == 0x1C0, "CClientCinematicModel::Unk02E0View::m_pUnk01C0");
 static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01C8) == 0x1C8, "CClientCinematicModel::Unk02E0View::m_pUnk01C8");
 static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_aUnk01D0) == 0x1D0, "CClientCinematicModel::Unk02E0View::m_aUnk01D0");
-static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01E8) == 0x1E8, "CClientCinematicModel::Unk02E0View::m_pUnk01E8");
-static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01F0) == 0x1F0, "CClientCinematicModel::Unk02E0View::m_pUnk01F0");
-static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk01F8) == 0x1F8, "CClientCinematicModel::Unk02E0View::m_pUnk01F8");
+static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_refUnk01E8) == 0x1E8, "CClientCinematicModel::Unk02E0View::m_refUnk01E8");
 static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_aUnk0210) == 0x210, "CClientCinematicModel::Unk02E0View::m_aUnk0210");
 static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0238) == 0x238, "CClientCinematicModel::Unk02E0View::m_pUnk0238");
 static_assert(offsetof(CClientCinematicModel::Unk02E0View, m_pUnk0240) == 0x240, "CClientCinematicModel::Unk02E0View::m_pUnk0240");

@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/CCharacterCombatView.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0158View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0160View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
@@ -98,16 +99,8 @@ public:
     struct Unk0178View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x58b7d0, GOG 0x27a253
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x58b7db, GOG 0x27a25e
-        void* m_pUnk0010;                        // +0x10  an address is stored in it, Steam 0x757a3c, GOG 0x7cb844
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x757a47, GOG 0x7cb84f
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x757a52, GOG 0x7cb85a
-        uint8 _pad_0028[0x8];
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x1c06e8, GOG 0x171d8c
-        void* m_pUnk0038;                        // +0x38  an address is stored in it, Steam 0x7579ec, GOG 0x7cb7f4
-        void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x7579fe, GOG 0x7cb806
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x757a09, GOG 0x7cb811
-        uint8 _pad_0050[0x8];
-        void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x274b8b, GOG 0x2aef27
+        Reference<CCharacterCombatView> m_refUnk0010; // +0x10  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0x1c06e8, GOG 0x171d8c
+        Reference<BaseClass> m_refUnk0038;       // +0x38  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274b8b, GOG 0x2aef27
         db::Combat_MaterialOverrideSetup* m_pTowerMaterialControllerSetup; // +0x60  the setting Region.ResurrectionTowerSetup.TowerMaterialControllerSetup fills it, a record of type Combat.MaterialOverrideSetup, Steam 0x739bf2, GOG 0x5bfc32; it leads to a Combat.MaterialOverrideSetup record: a getter of its settings is handed it, Steam 0x58ea78, GOG 0x5c0be4; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
         DynArray<uint64> m_aUnk0068;             // +0x68  a list that grows: what adds to one or frees it is handed this, Steam 0x2ebc00, GOG 0x49a29c
         uint64 m_Unk0080;                        // +0x80  kind not proven: compared with zero, Steam 0x58e3c5, GOG 0x5c1239
@@ -323,14 +316,8 @@ static_assert(offsetof(ResurrectionTower::Unk0168View, m_pUnk0000) == 0x0, "Resu
 static_assert(offsetof(ResurrectionTower::Unk0168View, m_Unk0008) == 0x8, "ResurrectionTower::Unk0168View::m_Unk0008");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0000) == 0x0, "ResurrectionTower::Unk0178View::m_pUnk0000");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0008) == 0x8, "ResurrectionTower::Unk0178View::m_pUnk0008");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0010) == 0x10, "ResurrectionTower::Unk0178View::m_pUnk0010");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0018) == 0x18, "ResurrectionTower::Unk0178View::m_pUnk0018");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0020) == 0x20, "ResurrectionTower::Unk0178View::m_pUnk0020");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0030) == 0x30, "ResurrectionTower::Unk0178View::m_pUnk0030");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0038) == 0x38, "ResurrectionTower::Unk0178View::m_pUnk0038");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0040) == 0x40, "ResurrectionTower::Unk0178View::m_pUnk0040");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0048) == 0x48, "ResurrectionTower::Unk0178View::m_pUnk0048");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0058) == 0x58, "ResurrectionTower::Unk0178View::m_pUnk0058");
+static_assert(offsetof(ResurrectionTower::Unk0178View, m_refUnk0010) == 0x10, "ResurrectionTower::Unk0178View::m_refUnk0010");
+static_assert(offsetof(ResurrectionTower::Unk0178View, m_refUnk0038) == 0x38, "ResurrectionTower::Unk0178View::m_refUnk0038");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pTowerMaterialControllerSetup) == 0x60, "ResurrectionTower::Unk0178View::m_pTowerMaterialControllerSetup");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_aUnk0068) == 0x68, "ResurrectionTower::Unk0178View::m_aUnk0068");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_Unk0080) == 0x80, "ResurrectionTower::Unk0178View::m_Unk0080");

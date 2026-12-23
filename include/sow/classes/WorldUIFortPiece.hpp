@@ -12,6 +12,8 @@ namespace db {
 struct Faction_Definition;
 }  // namespace db
 
+class BaseClass;
+
 // WorldUIFortPiece
 //   size 0x210 (528 bytes), concrete, ClassDef flags 0x1
 //   parent: GameBase; 35 virtual slots
@@ -37,18 +39,11 @@ public:
             void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
             void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
             void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-            void* m_pUnk0060;                        // +0x60  an address is stored in it, Steam 0x4edeb1, GOG 0x18e11d
-            void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x4edebc, GOG 0x18e128
-            void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x4edec7, GOG 0x18e133
-            uint8 _pad_0078[0x10];
-            void* m_pUnk0088;                        // +0x88  an address is stored in it, Steam 0x4ede6c, GOG 0x18e0d8
-            void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x4ede77, GOG 0x18e0e3
-            void* m_pUnk0098;                        // +0x98  memory is reached through it, Steam 0x4ede82, GOG 0x18e0ee
-            uint8 _pad_00A0[0x30];
-            void* m_pUnk00D0;                        // +0xD0  an address is stored in it, Steam 0x4ede21, GOG 0x18e08d
-            void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x4ede2f, GOG 0x18e09b
-            void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x4ede3a, GOG 0x18e0a6
-            uint8 _pad_00E8[0x30];
+            Reference<BaseClass> m_refUnk0060;       // +0x60  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
+            Reference<BaseClass> m_refUnk0088;       // +0x88  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
+            uint8 _pad_00B0[0x20];
+            Reference<void> m_refUnk00D0;            // +0xD0  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950
+            uint8 _pad_00F8[0x20];
             uint32 m_Unk0118;                        // +0x118  kind not proven: compared with zero, Steam 0x4eddf8, GOG 0x18e064
         };
         Unk0008View* m_pUnk0008;                 // +0x8  memory is reached through it, Steam 0x1762d4, GOG 0x18e01c
@@ -61,9 +56,7 @@ public:
     DynArray<Reference<ResurrectionTowerUnk0158View>> m_aUnk0188; // +0x188  a list that grows: what adds to one or frees it is handed this, Steam 0x62a57c, GOG 0x5b424c
     DynArray<void*> m_aUnk01A0;                  // +0x1A0  a list that grows: what adds to one or frees it is handed this, Steam 0x1a2438c, GOG 0x1a45f38
     struct Unk01B8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x744e24, GOG 0x744180
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x744e2e, GOG 0x74418a
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x744e39, GOG 0x744195
+        Reference<void> m_refUnk0000;            // +0x0  a reference: the table of one lies in it, its type's function Steam 0x7f57a0, GOG 0x7f1520
     };
     Unk01B8View* m_pUnk01B8;                     // +0x1B8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk01C0;                            // +0x1C0  kind not proven: used as an integer, Steam 0x1a23ef9, GOG 0x1a45aa5
@@ -126,19 +119,11 @@ static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0040) 
 static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0048) == 0x48, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk0048");
 static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0050) == 0x50, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk0050");
 static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0058) == 0x58, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk0058");
-static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0060) == 0x60, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk0060");
-static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0068) == 0x68, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk0068");
-static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0070) == 0x70, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk0070");
-static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0088) == 0x88, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk0088");
-static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0090) == 0x90, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk0090");
-static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk0098) == 0x98, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk0098");
-static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk00D0) == 0xD0, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk00D0");
-static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk00D8) == 0xD8, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk00D8");
-static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_pUnk00E0) == 0xE0, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_pUnk00E0");
+static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_refUnk0060) == 0x60, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_refUnk0060");
+static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_refUnk0088) == 0x88, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_refUnk0088");
+static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_refUnk00D0) == 0xD0, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_refUnk00D0");
 static_assert(offsetof(WorldUIFortPiece::Unk0120Entry::Unk0008View, m_Unk0118) == 0x118, "WorldUIFortPiece::Unk0120Entry::Unk0008View::m_Unk0118");
-static_assert(offsetof(WorldUIFortPiece::Unk01B8View, m_pUnk0000) == 0x0, "WorldUIFortPiece::Unk01B8View::m_pUnk0000");
-static_assert(offsetof(WorldUIFortPiece::Unk01B8View, m_pUnk0008) == 0x8, "WorldUIFortPiece::Unk01B8View::m_pUnk0008");
-static_assert(offsetof(WorldUIFortPiece::Unk01B8View, m_pUnk0010) == 0x10, "WorldUIFortPiece::Unk01B8View::m_pUnk0010");
+static_assert(offsetof(WorldUIFortPiece::Unk01B8View, m_refUnk0000) == 0x0, "WorldUIFortPiece::Unk01B8View::m_refUnk0000");
 static_assert(offsetof(WorldUIFortPiece::Unk01D0View, m_pUnk0000) == 0x0, "WorldUIFortPiece::Unk01D0View::m_pUnk0000");
 static_assert(offsetof(WorldUIFortPiece::Unk01D0View, m_nUnk0008) == 0x8, "WorldUIFortPiece::Unk01D0View::m_nUnk0008");
 static_assert(offsetof(WorldUIFortPiece::Unk01D0View, m_Unk0009) == 0x9, "WorldUIFortPiece::Unk01D0View::m_Unk0009");

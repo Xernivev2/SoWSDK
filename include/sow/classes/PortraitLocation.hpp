@@ -12,6 +12,7 @@ struct FactionMemberInventory;
 struct SMCStorage;
 }  // namespace saved
 
+class BaseClass;
 class CWorldUICharacter;
 
 // PortraitLocation
@@ -58,11 +59,7 @@ public:
         uint8 _pad_000C[0xC];
         uint32 m_Unk0018;                        // +0x18  only moved: read, Steam 0x4b4fc3, GOG 0x1b280b
         uint8 _pad_001C[0x4];
-        void* m_pUnk0020;                        // +0x20  an address is stored in it, Steam 0x2edb5b, GOG 0x49c193
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x2edb66, GOG 0x49c19e
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x2edb71, GOG 0x49c1a9
-        uint8 _pad_0038[0x8];
-        void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+        Reference<BaseClass> m_refUnk0020;       // +0x20  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
     };
     Unk0188View* m_pUnk0188;                     // +0x188  memory is reached through it, Steam 0x2ed905, GOG 0x1b27f4
     void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x2ed8ce, GOG 0x49bf06
@@ -107,7 +104,7 @@ public:
     uint8 m_Unk0313;                             // +0x313  only moved: set to 0, Steam 0x169c36, GOG 0x2c9ece
     uint8 m_Unk0314;                             // +0x314  only moved: set to 0, Steam 0x169b0b, GOG 0x2c9da3
     uint8 _pad_0315[0x3];
-    Reference<CWorldUICharacter> m_refUnk0318;   // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7d86f0, GOG 0x7d4c40; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d310, GOG 0x17d8ea; a CWorldUICharacter: a function it is handed to uses that class's own part, Steam 0x62d628, GOG 0x5b72f8
+    Reference<CWorldUICharacter> m_refUnk0318;   // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7d86f0, GOG 0x7d4c40; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d310, GOG 0x17d8ea; a CWorldUICharacter: a function it is handed to uses that class's own part, Steam 0x4c82f0, GOG 0x27b3e8
     Reference<void> m_refUnk0340;                // +0x340  a reference: the table of one lies in it, its type's function Steam 0x7f31a0, GOG 0x7eef60; what it leads to, at its +0x20: kind not proven: compared, Steam 0x628092, GOG 0x5b1e02
     // +0x368  8 bytes moved at once, one field or several: written, Steam 0x17e222b, GOG 0x180ac17
     uint8 _pad_0368[0x8];
@@ -145,10 +142,7 @@ static_assert(offsetof(PortraitLocation::Unk0130View, m_pUnk0010) == 0x10, "Port
 static_assert(offsetof(PortraitLocation::Unk0180View, m_pUnk0010) == 0x10, "PortraitLocation::Unk0180View::m_pUnk0010");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_Unk0008) == 0x8, "PortraitLocation::Unk0188View::m_Unk0008");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_Unk0018) == 0x18, "PortraitLocation::Unk0188View::m_Unk0018");
-static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0020) == 0x20, "PortraitLocation::Unk0188View::m_pUnk0020");
-static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0028) == 0x28, "PortraitLocation::Unk0188View::m_pUnk0028");
-static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0030) == 0x30, "PortraitLocation::Unk0188View::m_pUnk0030");
-static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0040) == 0x40, "PortraitLocation::Unk0188View::m_pUnk0040");
+static_assert(offsetof(PortraitLocation::Unk0188View, m_refUnk0020) == 0x20, "PortraitLocation::Unk0188View::m_refUnk0020");
 static_assert(offsetof(PortraitLocation::Unk01A8View, m_Unk0004) == 0x4, "PortraitLocation::Unk01A8View::m_Unk0004");
 static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0008) == 0x8, "PortraitLocation::Unk01B0View::m_aUnk0008");
 static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0158) == 0x158, "PortraitLocation::Unk01B0View::m_aUnk0158");

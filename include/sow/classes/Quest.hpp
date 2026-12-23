@@ -24,10 +24,12 @@ struct Record;
 }  // namespace db
 
 namespace saved {
+struct FactionMember;
 struct SimEvent;
 }  // namespace saved
 
 class BaseClass;
+class CCharacter;
 class GameBase;
 class NPC;
 class QuestTrigger;
@@ -862,25 +864,15 @@ public:
     uint64 m_Unk0328;                            // +0x328  kind not proven: compared, Steam 0x366b6f, GOG 0x31b867
     uint8 _pad_0330[0xF8];
     struct Unk0428View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19f00f3, GOG 0x1a120c7
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4607bd, GOG 0x40c8d1
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4607c8, GOG 0x40c8dc
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x10b01c, GOG 0x13cd32
+        Reference<CCharacter> m_refUnk0000;      // +0x0  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020; what it leads to, at its +0x20: memory is reached through it, Steam 0x10b01c, GOG 0x13cd32
     };
     Unk0428View* m_pUnk0428;                     // +0x428  memory is reached through it, Steam 0x4607a8, GOG 0x40c8bc
     struct Unk0430View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19f0223, GOG 0x1a121f7
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x19f022d, GOG 0x1a12201
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x19f0238, GOG 0x1a1220c
+        Reference<saved::FactionMember> m_refUnk0000; // +0x0  a reference: the table of one lies in it, its type's function Steam 0x7f2480, GOG 0x7ee240
     };
     Unk0430View* m_pUnk0430;                     // +0x430  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     struct Unk0438View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19f01bb, GOG 0x1a1218f
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d8a3, GOG 0x1f9f37
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x18d8ae, GOG 0x1f9f42
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x7145f9, GOG 0x238095
+        Reference<BaseClass> m_refUnk0000;       // +0x0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x7145f9, GOG 0x238095
         db::Quest_Quest* m_pUnk0028;             // +0x28  it leads to a Quest.Quest record: a getter of its settings is handed it, Steam 0x16d2cc, GOG 0x49f690; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
         db::Quest_Objective* m_pUnk0030;         // +0x30  it leads to a Quest.Objective record: a getter of its settings is handed it, Steam 0x4aedb4, GOG 0x5e55cc; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x71445e, GOG 0x237efa
@@ -1041,17 +1033,9 @@ static_assert(offsetof(Quest::Unk01D0View, m_nUnk0298) == 0x298, "Quest::Unk01D0
 static_assert(offsetof(Quest::Unk01D0View, m_pCharacterType) == 0x430, "Quest::Unk01D0View::m_pCharacterType");
 static_assert(offsetof(Quest::Unk0250View, m_Unk0020) == 0x20, "Quest::Unk0250View::m_Unk0020");
 static_assert(offsetof(Quest::Unk0318View, m_Unk0020) == 0x20, "Quest::Unk0318View::m_Unk0020");
-static_assert(offsetof(Quest::Unk0428View, m_pUnk0000) == 0x0, "Quest::Unk0428View::m_pUnk0000");
-static_assert(offsetof(Quest::Unk0428View, m_pUnk0008) == 0x8, "Quest::Unk0428View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk0428View, m_pUnk0010) == 0x10, "Quest::Unk0428View::m_pUnk0010");
-static_assert(offsetof(Quest::Unk0428View, m_pUnk0020) == 0x20, "Quest::Unk0428View::m_pUnk0020");
-static_assert(offsetof(Quest::Unk0430View, m_pUnk0000) == 0x0, "Quest::Unk0430View::m_pUnk0000");
-static_assert(offsetof(Quest::Unk0430View, m_pUnk0008) == 0x8, "Quest::Unk0430View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk0430View, m_pUnk0010) == 0x10, "Quest::Unk0430View::m_pUnk0010");
-static_assert(offsetof(Quest::Unk0438View, m_pUnk0000) == 0x0, "Quest::Unk0438View::m_pUnk0000");
-static_assert(offsetof(Quest::Unk0438View, m_pUnk0008) == 0x8, "Quest::Unk0438View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk0438View, m_pUnk0010) == 0x10, "Quest::Unk0438View::m_pUnk0010");
-static_assert(offsetof(Quest::Unk0438View, m_pUnk0020) == 0x20, "Quest::Unk0438View::m_pUnk0020");
+static_assert(offsetof(Quest::Unk0428View, m_refUnk0000) == 0x0, "Quest::Unk0428View::m_refUnk0000");
+static_assert(offsetof(Quest::Unk0430View, m_refUnk0000) == 0x0, "Quest::Unk0430View::m_refUnk0000");
+static_assert(offsetof(Quest::Unk0438View, m_refUnk0000) == 0x0, "Quest::Unk0438View::m_refUnk0000");
 static_assert(offsetof(Quest::Unk0438View, m_pUnk0028) == 0x28, "Quest::Unk0438View::m_pUnk0028");
 static_assert(offsetof(Quest::Unk0438View, m_pUnk0030) == 0x30, "Quest::Unk0438View::m_pUnk0030");
 static_assert(offsetof(Quest::Unk0438View, m_fUnk0038) == 0x38, "Quest::Unk0438View::m_fUnk0038");

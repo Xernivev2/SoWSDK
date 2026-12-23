@@ -6,6 +6,7 @@ import itertools
 import json
 import os
 import re
+import types
 
 import pytest
 
@@ -73,7 +74,31 @@ def test_the_places_in_the_classes():
     assert got == [{"at": "Npc+0x120", "type": "0xc8", "tables": ["0x10", "0x40"]}, {"at": "Npc+0x1b0", "type": None, "tables": ["0x10"]},
                    {"at": "Npc+0x1d8", "type": None, "tables": ["0x10", "0x30", "0x40"]},
                    {"at": "Prop+0x40", "type": "0x64", "tables": ["0x10", "0x20", "0x30"]}, {"at": "Prop+0xd8", "type": "0x64", "tables": ["0x10", "0x20"]}]
-    assert references.one_type(got) == [{("Prop", 0x60), ("Prop", 0xF8)}, {("Npc", 0x140)}]
+    assert references.by_type(got) == {0x64: {("Prop", 0x60), ("Prop", 0xF8)}, 0xC8: {("Npc", 0x140)}} and [*references.by_type(got)] == [0x64, 0xC8]
+
+
+def test_those_in_what_the_pointers_lead_to():
+    """By the class whose part has the pointer, with every table stored there: at most one pointer away, at or past the object's beginning; nothing
+    of a pointer that lies past its class's end, nor of what is no class."""
+    images = {("Npc", (0x40, 8)): {BASE, KIND}, ("Prop", (0x40, 8)): {OWN, BASE}, ("Npc", (0x120, 0)): {OTHER, BASE}, ("Npc", (0x120, 0x28)): {BASE},
+              ("Npc", (0x120, 0x60)): {WHOLE}, ("Npc", (0x120, -8)): {BASE}, ("Npc", (0x120,)): {BASE}, ("Npc", (0x120, 8, 8)): {BASE},
+              ("Npc", (0x200, 8)): {BASE}, ("Npc", (-8, 8)): {BASE}, ("Gone", (8, 8)): {BASE}}
+    got = {"known": types.SimpleNamespace(owner=owner, size=SIZE), "images": images}
+    assert references.deeper(got, frozenset({BASE, KIND}), slots) == {
+        ("Prop", (0x40, 8)): (100, {BASE, KIND, OWN}), ("Npc", (0x120, 0)): (200, {OTHER, BASE}), ("Npc", (0x120, 0x28)): (None, {BASE})}
+
+
+def test_the_objects_they_lie_in():
+    """Each is told once, in the object the pointers are known to lead to, by its type where every pointer says one; those in an element of a list
+    are told there, and those of an object nothing is known of nowhere."""
+    deep = {("Prop", (0x40, 8)): (100, {BASE, KIND}), ("Npc", (0x120, 8)): (100, {OWN}), ("Prop", (0x50, 8)): (200, {OTHER}), ("Npc", (0x130, 8)): (100, {KIND}),
+            ("Prop", (0x60, 0)): (100, {KIND}), ("Prop", (0x70, 0)): (100, {KIND}), ("Prop", (0x80, 0x10)): (300, {BASE}), ("Prop", (0x80, 0x40)): (None, {BASE})}
+    named = {("Prop", 0x40): "Prop+0x40", ("Npc", 0x120): "Prop+0x40", ("Prop", 0x50): "Prop+0x50", ("Npc", 0x130): "Prop+0x50", ("Prop", 0x60): "Prop+0x60",
+             ("Prop", 0x80): "Npc"}
+    got = references.behind(deep, lambda cls, p: (named[cls, p[0]], p[1]) if (cls, p[0]) in named else None, [{"at": "Prop+0x60"}, {"at": "Prop+0x40+0x8"}], {100: "Npc"})
+    assert got == [{"at": "Npc+0x10", "type": "0x12c", "tables": ["0x10"]}, {"at": "Npc+0x40", "type": None, "tables": ["0x10"]},
+                   {"at": "Prop+0x40+0x8", "type": "0x64", "tables": ["0x10", "0x20", "0x30"], "leads": "Npc"},
+                   {"at": "Prop+0x50+0x8", "type": None, "tables": ["0x20", "0x40"]}]
 
 
 # -- every build ---------------------------------------------------------------------------------------
@@ -106,7 +131,35 @@ def test_an_object_is_led_to_by_every_reference_of_a_type():
     assert references.led_to(objects, refs) == {**objects, "a": {"pointers": [("Npc", 0x60), ("Prop", 0x20), ("Prop", 0x60)], "is": "Quest"}}
 
 
+def test_the_objects_something_else_leads_to_as_well():
+    """A reference in another object, or in an element of a list, of a type that a class's own is of; one of no known type says nothing."""
+    own = {("Prop", 0): S, ("Prop", 0x40): G, ("Prop", 0x80): {"steam": "0x9", "gog": "0xa"}}
+    objects = {"a": {"pointers": [("Npc", 8), ("Prop", 0x20)]}, "b": {"pointers": [("Prop", 0x60)]}, "c": {"pointers": [("Prop", 0xA0)]}, "d": {"pointers": [("Npc", 0x20)]}}
+    assert references.led_elsewhere(objects, own, [dict(S), G]) == {"a"} and references.led_elsewhere(objects, own, []) == frozenset()
+
+
+def test_the_class_the_others_are_shown_to_lead_to():
+    """Of a type, where every build's references of it that lie behind pointers say one; of those a build says nothing of, or another class, none.
+    A class's own reference says nothing here, and what no build says of takes nothing from what the others do."""
+    def of(**at):
+        return [{"at": k.replace("_", "+0x"), "type": t, "tables": [], **({"leads": c} if c else {})} for k, (t, c) in at.items()]
+    steam = of(A_10=("0x1", "Npc"), A_40=("0x1", None), B_10=("0x2", "Npc"), B_40=("0x3", "Npc"), B_80=("0x4", None), C_10=(None, "Npc"), C_40=("0x5", "Npc"))
+    gog = of(A_10=("0x9", "Npc"), A_40=("0x9", None), B_10=("0x8", "Quest"), B_40=("0x7", None), B_80=("0x6", None), C_10=(None, "Npc"))
+    assert references.shown_to({"steam": steam, "gog": gog}) == {(("gog", "0x9"), ("steam", "0x1")): "Npc"}
+
+
 # -- the headers ---------------------------------------------------------------------------------------
+def test_the_class_a_type_leads_to():
+    """By the object the classes' own references of it lead to, and by those behind pointers, on each build; where these say two, or an object is
+    of no known class, none does. A pointer that is no reference's says nothing, nor does a reference of no known type."""
+    own = {("Prop", 0): S, ("Prop", 0x40): {"steam": "0x9", "gog": "0xa"}, ("Prop", 0x80): G, ("Npc", 0): {"steam": "0xb", "gog": "0xc"}}
+    objects = {"a": {"pointers": [("Npc", 0x90), ("Prop", 0x20)], "is": "Quest"}, "b": {"pointers": [("Prop", 0x60)], "is": None},
+               "c": {"pointers": [("Prop", 0xA0)], "is": "Den"}, "d": {"pointers": [("Npc", 0x20)], "is": "Npc"}}
+    shown = {(("gog", "0xc"), ("steam", "0xb")): "Den", (("gog", "0xe"), ("steam", "0xd")): "Orc", (("gog", None), ("steam", "0xf")): "Orc"}
+    assert references.classes_of(objects, own, shown) == {("gog", "0x65"): "Quest", ("steam", "0x64"): "Quest", ("gog", "0xe"): "Orc", ("steam", "0xd"): "Orc",
+                                                          ("steam", "0xf"): "Orc"}
+
+
 def test_one_member_in_place_of_five():
     """What the pointer was declared to lead to is what the reference does; one no code reads leads where the others of its type do."""
     members = {"Prop": [member(0, "m_nUnk0000"), *five(8, "NPC*"), *five(0x30, "saved::Bag*"), *five(0x58)[:-1], *five(0x80, "NPC*")[:1],
@@ -139,6 +192,17 @@ def test_what_the_others_of_a_type_say():
     refs = {("Prop", 0): S, ("Prop", 0x28): S, ("Prop", 0x50): G, ("Prop", 0x78): G, ("Prop", 0xA0): ninth, ("Prop", 0xC8): ninth, ("Prop", 0x100): S}
     out, _refused = references.declare(members, {"Prop": {0xC0: {"name": "Unk00C0View"}}}, [], refs)
     assert [x.split(": ")[1] for x in out] == [f"Reference<{to}>" for to in ("NPC", "NPC", "NPC", "void", "Unk00C0View", "void", "void")]
+
+
+def test_what_one_somewhere_else_is_shown_to_lead_to():
+    """Those of the type lead there too where their own pointers show nothing; where one shows something else, which it is is not known. Of a type
+    no reference here is of it says nothing."""
+    members = {"Prop": [*five(0), *five(0x28)[:-1], *five(0x50, "NPC*"), *five(0x78)]}
+    refs = {("Prop", 0): S, ("Prop", 0x28): S, ("Prop", 0x50): G, ("Prop", 0x78): G}
+    leads = {tuple(sorted(S.items())): "Quest", tuple(sorted(G.items())): "Zone", (("gog", "0x1"), ("steam", "0x2")): "Prop"}
+    out, _refused = references.declare(members, {}, [], refs, leads)
+    assert [x.split(": ")[1] for x in out] == ["Reference<Quest>", "Reference<Quest>", "Reference<NPC>", "Reference<void>"]
+    assert [m.points_to for m in members["Prop"]] == ["Quest", "Quest", "NPC", None]
 
 
 def test_a_view_a_pointer_has_is_kept():
@@ -270,32 +334,37 @@ def _of(doc):
 
 def test_the_classes_references(data):
     refs = references.agreed({b: d["references"] for b, d in data.items()})
-    assert references.differ({b: d["references"] for b, d in data.items()}) == [] and len(refs) == 302
+    assert references.differ({b: d["references"] for b, d in data.items()}) == [] and len(refs) == 593
     for b, d in data.items():
         kinds = collections.Counter(r["type"] for r in d["references"])
-        assert len(kinds) == 81 and [r["at"] for r in d["references"] if r["type"] is None] == ["CBehaviorVisualization+0x878", "LookAtTrigger+0x150"]
-        assert sorted(kinds.values())[-3:] == [23, 24, 59]
+        assert len(kinds) == 112 and [r["at"] for r in d["references"] if r["type"] is None] == ["CBehaviorVisualization+0x878", "LookAtTrigger+0x150"]
+        assert sorted(kinds.values())[-3:] == [57, 60, 100]
+        deep = [r for r in d["references"] if r["at"].count("+") > 1]
+        assert (len(deep), len({r["at"].rpartition("+")[0] for r in deep}), sum("leads" in r for r in deep)) == (288, 76, 107), "those behind pointers"
 
 
 def test_each_lies_in_one_class_s_part(data):
-    """CONTROL: whole in the part its class adds, and no two over each other: nothing in the search asks for either."""
+    """CONTROL: whole in the part its class adds, and no two over each other, there or in an object behind pointers: nothing in the search asks for
+    either."""
     for b, d in data.items():
         classes = view({c["name"]: c for c in committed(b, "classes")["classes"]})
         where = collections.defaultdict(list)
         for r in d["references"]:
-            cls, _plus, off = r["at"].partition("+")
-            lo, hi = classes[classes[cls]["parent"]]["size"] if classes[cls]["parent"] else 0, classes[cls]["size"]
-            assert lo <= int(off, 16) and int(off, 16) + references.SIZE <= hi, r["at"]
+            cls, _plus, off = r["at"].rpartition("+")
+            if cls in classes:
+                lo, hi = classes[classes[cls]["parent"]]["size"] if classes[cls]["parent"] else 0, classes[cls]["size"]
+                assert lo <= int(off, 16) and int(off, 16) + references.SIZE <= hi, r["at"]
             where[cls].append(int(off, 16))
         assert all(b - a >= references.SIZE for at in where.values() for a, b in itertools.pairwise(sorted(at)))
 
 
 def test_a_type_leads_to_one_class(data):
-    """The pointers of one type's references, whatever tables these have, lead to one object, and no proofs of its class disagree."""
+    """The pointers of one type's references, whatever tables these have, lead to one object, and no proofs of its class disagree: those of
+    references behind pointers are proofs of it too, and 16 types have such."""
     for d in data.values():
         of, objects = _of(d), collections.defaultdict(set)
         for r in d["references"]:
-            cls, _plus, off = r["at"].partition("+")
+            cls, _plus, off = r["at"].rpartition("+")
             got = of.get(f"{cls}+{int(off, 16) + references.TARGET:#x}")
             if r["type"] and got is not None:
                 objects[r["type"]].add(got["pointers"][0])
@@ -313,24 +382,24 @@ def test_control_the_saved_objects_references_lead_where_theirs_do():
         held, of = {r["at"]: r["to"] for r in committed(b, "savedwork")["held"]}, _of(pointers)
         got = {}
         for r in pointers["references"]:
-            cls, _plus, off = r["at"].partition("+")
+            cls, _plus, off = r["at"].rpartition("+")
             at = f"{cls}+{int(off, 16) + references.TARGET:#x}"
             if r["type"] in saved:
-                got[r["at"]] = (saved[r["type"]], held.get(at) or (of.get(at) or {}).get("is"))
-        assert collections.Counter(a for a, _b in got.values()) == {"CCharacter": 12, "Quest": 7, "FactionMember": 1, "SimEvent": 1}
+                got[r["at"]] = (saved[r["type"]], held.get(at) or (of.get(at) or {}).get("is") or r.get("leads"))
+        assert collections.Counter(a for a, _b in got.values()) == {"CCharacter": 27, "Quest": 8, "FactionMember": 3, "SimEvent": 1}
         assert got["FactionMemberProp+0x380"] == ("FactionMember",) * 2 and got["Quest+0x1f0"] == ("SimEvent",) * 2 and got["CCharacter+0x2558"] == ("CCharacter",) * 2
-        assert {k: v for k, v in got.items() if v[0] != v[1] and v[1] is not None} == {} and sum(b is None for _a, b in got.values()) == 8, "what no code reads"
+        assert {k: v for k, v in got.items() if v[0] != v[1] and v[1] is not None} == {} and sum(b is None for _a, b in got.values()) == 10, "what no code reads"
 
 
 @pytest.mark.parametrize("build", BUILDS)
 def test_a_type_s_function_returns_0(build):
-    """`xor eax, eax; ret`, 80 times: were the linker to fold functions, one would do for all."""
+    """`xor eax, eax; ret`, 111 times: were the linker to fold functions, one would do for all."""
     exe, _why = find_exe(build)
     if exe is None:
         pytest.skip(f"needs {build}, which is not here")
     pe = PEImage(exe)
     types = {int(r["type"], 16) for r in committed(build, "pointers")["references"] if r["type"]}
-    assert len(types) == 80 and {bytes(pe.read(t, 3)) for t in types} == {b"\x33\xC0\xC3"}
+    assert len(types) == 111 and {bytes(pe.read(t, 3)) for t in types} == {b"\x33\xC0\xC3"}
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")
@@ -343,6 +412,8 @@ sow::saved::SimEvent* Event(const sow::Quest* quest) {{ return quest->m_refUnk01
 bool Noted(const sow::WorldNote* note, const sow::BaseClass* object) {{ return note->m_pTargetObject == object; }}
 bool Carries(const sow::InventoryItem* item) {{ return item->m_refUnk0160 && item->m_refUnk0160->m_pUnk0010 != nullptr; }}
 float Health(const sow::CCharacter* character) {{ return character->m_pCombat != nullptr ? character->m_pCombat->m_fHealth : 0.0f; }}
+float FoeHealth(const sow::CPlayerObj* player) {{ return player->m_pUnk2FA0->m_refUnk01C8 ? player->m_pUnk2FA0->m_refUnk01C8->m_fHealth : 0.0f; }}
+sow::saved::FactionMember* Who(const sow::CharacterSeverModel* model) {{ return model->m_pUnk0140->m_refUnk0050.get(); }}
 int main() {{ return 0; }}
 """)
     assert ok == compiles and (compiles or "C2440" in out), out[-2000:]
@@ -354,6 +425,12 @@ def test_the_headers_say_so():
     assert re.search(r"^    ReferenceLink m_refUnk0120; +// \+0x120  .*; its pointer is m_pTargetObject, .*\n    BaseClass\* m_pTargetObject; +// \+0x140  derived\n",
                      note, re.M)
     assert "struct Reference {" not in saved and "    Reference<FactionMember> m_refFactionMember;" in saved and "struct Reference {" in header("core.hpp")
+    assert re.search(r"^    DynArray<Reference<StreamingStamp>> m_aUnk0258; .*; each: a reference to a StreamingStamp, as those of its type in the classes are; ", saved, re.M)
+    assert re.search(r"^    DynArray<Reference<CCharacter>> m_aUnk0210; .* as those of its type", saved, re.M) and "class StreamingStamp;" in saved
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         derived = f.read()
-    assert "## References to objects that may go (302, of 80 types)" in derived and "- CCharacter.m_pCombat +0x26A8: CCharacterCombatView*, in a reference\n" in derived and "- Quest.m_refUnk01F0 +0x1F0: Reference<saved::SimEvent>\n" in derived
+    assert "## References to objects that may go (593, of 111 types)" in derived and "- CCharacter.m_pCombat +0x26A8: CCharacterCombatView*, in a reference\n" in derived and "- Quest.m_refUnk01F0 +0x1F0: Reference<saved::SimEvent>\n" in derived
+    assert "- CharacterSeverModel::Unk0140View.m_refUnk0050 +0x50: Reference<saved::FactionMember>\n" in derived, "in what a pointer leads to"
+    assert "- NPC::Unk2CE8View.m_refUnk0540 +0x540: Reference<AINodePatrol>\n" in derived, "no class's own is of this type"
+    assert "    DynArray<Reference<WorldUIFactionHierarchyUnk01E8View>> m_aUnk01F8; " in header("classes/WorldMap.hpp"), "what an element leads to as well"
+    assert re.search(r"^        Reference<saved::FactionMember> m_refUnk0050; +// \+0x50  a reference: ", header("classes/CharacterSeverModel.hpp"), re.M)

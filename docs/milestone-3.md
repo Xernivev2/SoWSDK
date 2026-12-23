@@ -1,6 +1,6 @@
 # Milestone 3: coverage, the record of its closed items
 
-Moved here whole from [ROADMAP.md](../ROADMAP.md) on 2026-12-22, whose other items stay there. Each states its goal, its
+Moved here whole from [ROADMAP.md](../ROADMAP.md) on 2026-12-22 (items 3.16 and 3.17 on 2026-12-23, but for what they left), whose other items stay there. Each states its goal, its
 method, what it produced and what it measured. The counts are those of the day each was closed: the roadmap's status
 table has today's.
 
@@ -242,3 +242,93 @@ each; the headers declare what both builds prove.
 - **Left:** a float vector copied as 8 and 4 bytes is not told from two fields; the members of strings and variants
   built in place are read as their owner's; the rule for unions costs some 44 fields that are no union's part, until
   those types are told by their shape (item 3.14, step 4); what the pointers lead to (item 3.14).
+
+### 3.16 The objects the game saves (steps 1 to 5 DONE 2026-12-22)
+
+The Nemesis System's captains, their factions, events and gear, and the state of the quests are no classes of the engine's
+table (item 3.12 found no text that names them either). But the game saves them, and a save file is a tree of named entries: the code that
+writes one hands each value over with its name (`"XPLevel"`), and each object with the name of the entry it goes in
+(`"FactionMember"`). Output: `data/<build>/saved.json`, `savedwork.json`, `include/sow/saved.hpp`.
+
+- **Step 1, done 2026-12-22: the objects and their named values** (`sdkgen/savefile.py`, `saved.py`, `emit_saved.py`).
+  - The format's functions, found by their shape: one a kind of value writes an entry (its first call makes it, a tag
+    says the kind), one reads it back; what a number is printed as says its sign. 8 writers and 5 or 6 readers a build.
+  - A value handed on with a name names the place it was read from, an object handed on with an entry is called as the entry (walked as
+    item 3.13's). Functions handed one object are of one object, and so are two that save or load three names or more at the same places and
+    none at another. A function that saves more than one it hands its object on to is of an object that begins with that one's.
+  - 26 objects, alike on both builds: `FactionMember` (48 names), `Faction`, `FactionPool`, `FactionMgr`, `SimEvent` and its
+    `Participant`s, `Equipment`, the player's `Inventory`, `QuestMgr`, `GameDataVars`. A list is `{first, count}` or `{first, last}`.
+    Ways in from a global (IDs `Saved:`): `GetFactionMgr()`, `GetQuestMgr()`, `GetGameDataVars()`, `GetInventory()`.
+  - CONTROLS: what is both saved and loaded is so at one place, all 103 values on each build; the way in to `Inventory` goes through
+    the player's `+0x2348`, where `CCharacter` has its `m_pInventory`. A category's name is not its type's path (447 of 1,260 are).
+  - AUDIT: no wrong place and no wrong name; five faults of other kinds, fixed before this was published.
+- **Step 2, done 2026-12-22: what is saved through a function** (`sdkgen/picks.py`). Running a small function on a made-up object says which
+  place it returns, or which bit of one. A captain's 25 flags at `FactionMember +0x508` by the exe's own enum (22 of the names are the
+  same, 3 like it), 15 more of a captain's models, 228 named values in all; three functions of a captain named by what they answer.
+- **Step 3, done 2026-12-22: from a character to its captain, and a captain's other places** (`sdkgen/savedwork.py`).
+  - Who works on the objects: the functions a global, a list or another object leads to one, whatever they hand it on to, and the callers of
+    the 106 (GOG 107) small functions that return one: 5,852 functions on Steam, 5,855 on GOG.
+  - THE LOOKUP: the game keeps a captain by a KEY, its faction's record and its number in that faction's pool. The function that finds one
+    (Steam `0x18D93C`, GOG `0x1F9FD0`) was found by its shape and proven by running it on made-up factions. Every place whose address it is
+    handed holds a key: `GetFactionMember(pNpc)`, `GetBoss(pMember)`, `GetSource` and `GetOther` of a `Relationship`.
+  - What the code does with the places no save code names, some of them named by the setting that fills them; the types of the records.
+  - CONTROLS: of the 228 named values the uses alone decide 147, none otherwise than it is saved.
+  - AUDIT: the 20 pointers, the lookup, the 9 keys, the 41 types and 55 fields drawn at random are right. One false comment, published since
+    step 1: `AmbushMgr`'s chances are records of `Faction/Ambush/Chance`, but the game's own loading code looks them up in
+    `Faction/Definition` (LEAD: so their use counts are not loaded back).
+- **Step 4, done 2026-12-22: the lists no save code names, the game's references, arrays in place and sizes** (`sdkgen/savedwork.py`, `inplace.py`).
+  - A list is one where every function that walks it reads its end at one place and steps by one width: 68 on each build, all 68 alike, 66 of
+    them declared (`Range<db::Faction_Trait*> FactionMember::m_aUnk0198`, a captain's traits). What the code does with an element is
+    filed under it, and what an element leads to is followed: 987 places alike on both builds, none against another.
+  - A step is what a pointer moves between two rounds of a loop; MSVC also adds a constant once before one (8 on GOG, 24 the step).
+  - A list whose elements begin with a key is one of captains by their keys: `FactionMember::m_aUnk02E8`, who guards one (the
+    game reports how many as `current_bodyguards`, item 3.17). `FactionMemberKey`, and `GetFactionMember(Key)`.
+  - A REFERENCE to an object that may go is `{table, next, prev, its own address, target}`, 0x28 bytes, and hangs in a list the object keeps:
+    shown by its own address at +0x18, by a function that takes several, and by its table of functions, which each kind of reference has of its
+    own: so 26 of the 28 say what they lead to (`Reference<Quest>`, `Reference<CCharacter>`). 5 in the objects, 23 lists of them. A linked list's
+    head or node (16) is made to lead to itself, both ways. Three pointers of step 3 were references' own addresses.
+  - AN ARRAY IN PLACE is indexed through a small function of its own that stops the game past the last element, or built by the compiler's array
+    constructor; both are proven by running them, and say how many elements and how wide. 7: `QuestMgr::m_aUnk01A8[7]`, three lists of quests for
+    each way a quest starts (`EQuestActivationType`), `Inventory`'s 10 and 15 references. What is done with any element is filed under the first.
+  - An object is as large as the size the game frees it with: 10 (`FactionMember` 0x528).
+  - AUDIT, before this was published: of 74 lists, 25 references, 47 heads, 8 types and 33 places of elements, 2 lists were wrong (each the first
+    of an array of them), the references in `Inventory` and three sizes were missing, and one word misled. All are fixed above.
+- **Step 5, done 2026-12-22: the same objects from the classes' side** (`sdkgen/savedptrs.py`).
+  - 11 pointers of the classes lead to one and are declared so, on both builds: `CCharacter::m_pInventory` is a `saved::Inventory*`, `Quest +0x210` a
+    `saved::SimEvent*`, `FactionMemberProp +0x3A0` a `saved::FactionMember*`. Their views are gone; a pointer nothing names keeps its offset's name.
+  - What the classes' code does through them joins what the saved objects' own code does, build by build, before a field is decided: of
+    `Inventory`, `SimEvent` and `FactionMemberInventory`, 9 fields have a stronger type and 8 are new.
+  - The four keys the classes hold are typed: the faction's record and the captain's number in its pool (`CCharacter +0x2708`, `+0x2710`).
+  - CONTROLS: at 318 places the classes' code alone and the objects' own code alone say the same width and kind, at none another; with the pointers
+    of the other objects 56 of 178 disagree. Quest's accessors return an event's `SimEvent` and `SubjectTrait`, as the save code calls them.
+  - References in the classes: item 3.18, step 1.
+
+### 3.17 Names from the game's reports (DONE 2026-12-22)
+
+The game reports what happens to its makers' server, and its code hands each value on with a name, as the save code does:
+`F(report, "created_at", value)`. Only the names and the places they are read from are taken; nothing is sent and nothing of a report is kept.
+Output: `told` and `answers` in `data/<build>/savedwork.json`, `include/sow/saved.hpp`.
+
+- **Step 1, done 2026-12-22: the objects the game saves** (`sdkgen/telemetry.py`, `rooms.py`).
+  - Every report says `schemaName` and `schemaVersion`: the functions called with both lead to the one that puts a value under a name (Steam
+    `0x2CEC18`, GOG `0x359928`). 8 functions write a value with a name, 17 make one of a value (how they read it says its kind), 73 report, the same
+    on both builds. CONTROL: two names the save code hands on, both to the same two functions, lead to no report.
+  - 17 places have a name, 10 of them one the save code gives already; 7 are new: `FactionMember::m_szGUID`, `m_szUnpackSlug`,
+    `m_nCreatedAt`, `m_nStateID`, `Faction::m_szGUID`, `m_nCreatedAt`, `m_nStateID`. A name most reports give wins; one that says the object's part in
+    the report (`npc_guid`) counts for the shorter; a tie names nothing; a report never renames.
+  - 16 more names have a function that answers them of an object (`is_spy`, `rarity`, `turns_remaining`, `warchief_slots_unlocked`): it stands as a
+    comment with both addresses, what else it is handed, and the bit of the object it answers with (5). Whether they become callable is item 2.4's
+    question.
+  - THE ROOM OF A TEXT: the next field used is only a bound, so a text's length is the one the game's own copying code is told (4: a captain's name
+    and GUID, a fort's GUID, an `Equipment`'s slug), else not known. A text of two bytes a letter is told from one of one byte by how it is read.
+  - CONTROLS: of the 10 places the save code names too, 6 have the same words (personality, role, tribe, purpose, location, preset record) and the
+    other 4 have other words for the same record (`faction`, `FactionRecord`; `event_quest`, `Quest`; `class`, `CombatTree`); `is_spy` and `was_ever_preset` answer with bits 28 and 25
+    of a captain's flags, which the exe's own enum calls `Spy` and `WasEverPresetFactionMember`.
+  - AUDIT, before this was published: every name was right. Two lengths of texts were wrong (the distance to the next field), three answers were
+    the manager's instead of a faction's, a text of two bytes a letter was not told from one of one byte, and some comments cited a function that
+    gives the place another name. All are fixed above.
+- **Step 2, done 2026-12-22: the engine's classes, of which the reports say nothing new.** The LEAD that `player_guid`, `session_id`, `frames` and
+  their like are read from `CPlayerObj` was WRONG: those functions' first parameter is an object of the reports' own, in the game's state at +0x6D18
+  (Steam `[0x26FFAA8]`). Of the 73 functions that report, the classes' functions lead to 9, and those tell one thing of a class's object:
+  `Quest +0x210`'s `turns_remaining`, which the saved objects' step has already. The same on both builds (336 of the 351 values reported come from
+  the same place; the other 15 are constant texts, whose addresses differ). So no rule reads the reports for the classes.

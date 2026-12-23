@@ -7,9 +7,10 @@
 
 namespace sow {
 
-// What 8 members point to (roadmap 3.14):
+// What 11 members point to (roadmap 3.14):
 //   AIStimulusEmitterPersistent::m_refUnk0120, CCharacter::m_refUnk2190, CCharacter::m_refUnk21B8, CCharacter::m_refUnk21E0,
-//   CCharacter::m_refUnk2208, CCharacter::m_refUnk2230, CPlayerObj::m_refUnk2F28, CPlayerObj::m_refUnk2F50
+//   CCharacter::m_refUnk2208, CCharacter::m_refUnk2230, CCharacterCombatView::m_refUnk0218, CPlayerObj::m_refUnk2F28,
+//   CPlayerObj::m_refUnk2F50, CombatProjectile::Unk01B0View::m_refUnk0218, NPC::Unk2C70View::m_aUnk0010[i]
 struct CCharacterUnk21B0View : ObjectView {
     uint8 _pad_0000[0x20];
     uint64 m_Unk0020;                        // +0x20  kind not proven: compared, Steam 0x4411a9, GOG 0x18a29d
