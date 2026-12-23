@@ -419,8 +419,20 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   follow leads to the object whose address alone is stored there, or that a function it is handed to is otherwise handed alone and reads a named
   place of, past its start. THE LOOKUP (Steam 0x18D93C, GOG 0x1F9FD0): a captain's KEY is `{its faction's record, its number in the faction's
   pool at +8}` (several factions may share a pool); the function is proven by running it on made-up factions; a place whose address it is handed is a key. PREMISE: a register a
-  callee does not read is no parameter. CONTROL: 136 named places decided by their uses alone, none otherwise than it is saved.
+  callee does not read is no parameter. CONTROL: 147 named places decided by their uses alone, none otherwise than it is saved.
   The category the loading code looks a record up in is no proof of what it is (`AmbushMgr`'s chances: the game looks in the wrong one).
+- The saved objects' other lists (`Work._lists` in `sdkgen/savedwork.py`, measured 2026-12-22): one whose end every function that walks it reads
+  at one place and whose step all find alike. A STEP is what a pointer moved between a loop's beginning and its coming back (`_again_at`): MSVC may add
+  a constant once before the loop. A REFERENCE is 0x28 bytes, `{table, next, prev, its own address +0x18, target +0x20}`: shown where a function stores
+  a parameter's own address so (one read out of an object may be another of its kind), then for whatever else a function that reads its +0x18 or +0x20
+  takes. A linked list's head or node is made to lead to itself at +0 and +8. An address stored in the struct it lies in says nothing of a link.
+  One build alone may show a class behind a pointer, a head or a reference (its compiler wrote the function out in place), never a list otherwise.
+  Each kind of reference has a table of its own beside its bases': places that hold one are references, to what the others that hold it lead to.
+- Arrays in place and sizes (`sdkgen/inplace.py`, measured 2026-12-22): a function handed an array's address and an index returns the element's address,
+  and past the last stores to address 0 or returns null: run for every index until it refuses, it says how many and how wide (189 on Steam, 188 on
+  GOG). MSVC's array constructor and destructor iterators `(address, size, count, element's function)` are proven by running them too. What is done with
+  any element is the first's (`Shapes.folded`); an array takes what was found of another element back. A size is what `operator delete(p, size)`,
+  the one function all the classes' destructors call, is handed. CONTROL: the arrays the save code's own loops show have the same lengths.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

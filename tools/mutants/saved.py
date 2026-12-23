@@ -21,7 +21,7 @@ MUTANTS = [(f"save file: {label}", SF, old, new, [*_RULES, select], False, None)
     ("an entry holds values anywhere", "        if kind is not None and of_object(v):", "        if of_object(v):", "written_out_in_place"),
     ("any tag makes an entry for more", "ops[1].type == X86_OP_IMM and ops[1].imm == self.form.node else None", "ops[1].type == X86_OP_IMM else None", "entry_made_in_place"),
     ("the last entry is handed to no one", '            rec.likely.setdefault((t, 0, vals["rcx"][:3], 1, vals["node"][0][1]), at)', "            pass", "entry_made_in_place"),
-    ("a cursor takes no step", '            by = ops[1].imm if m == "add" and', '            by = None if m == "add" and', "holds_lists_and_objects"),
+    ("an array's cursor takes no step", '            by = ops[1].imm if m == "add" and', '            by = None if m == "add" and', "ends_where_its_cursor_does"),
     ("a call compares nothing", '        if m == "call" and len(ops) == 1 and ops[0].type == X86_OP_IMM:                # `it != end`', '        if False:                # `it != end`', "walked_by_an_iterator"),
     ("bytes shifted are no length", "                rec.ranges.setdefault(v[0][1], set()).add((v[0][2][1], 1 << ops[1].imm))", "                pass", "worked_out_other_ways"),
     ("a multiplication is not followed", 'if m == "imul" and len(ops) == 3', 'if m == "imul" and len(ops) == 4', "worked_out_other_ways"),

@@ -226,13 +226,16 @@ def used(uses, more=()):
     return rows
 
 
-def worked(*objects, name="Orc", rows=(), records=(), links=(), behind=(), keys=(), find=None):
+def worked(*objects, name="Orc", rows=(), records=(), links=(), behind=(), keys=(), find=None, lists=(), references=(), heads=(), arrays=(), sizes=()):
     """(the header, the lines of one struct) where savedwork.proven gives these."""
     by = {"steam-1.21": "0x7", "gog-1.21": "0x8"}
     record = {"type": "Orc/Tribe", "struct": "Orc_Tribe", "how": "a getter of its settings is handed it", "at": by, "setting": None}
-    work = {"rows": rows if any("width" in r for by in dict(rows).values() for r in by.values()) else used(dict(rows)), "records": {at: record for at in records}, "links": [{"at": a, "to": to, "by": by, **({"own": True} if own else {})} for a, to, *own in links],
+    work = {"rows": rows if any("width" in r for by in dict(rows).values() for r in by.values()) else used(dict(rows)), "records": {at: record for at in records}, "links": [{"at": a, "to": to, "by": by} for a, to in links],
             "behind": [{"at": a, "is": c, "by": {b: [["method", x, 0]] for b, x in by.items()}} for a, c in behind],
-            "keys": [{"in": n, "is": is_, "at": at, "by": by} for n, is_, at in keys], "lookup": find}
+            "keys": [{"in": n, "is": is_, "at": at, "by": by} for n, is_, at in keys], "lookup": find,
+            "lists": [{"at": at, "how": how, "end": end, "stride": stride, "by": other[0] if other else by} for at, how, end, stride, *other in lists],
+            "arrays": [{"at": at, "count": n, "stride": stride, "by": by} for at, n, stride in arrays], "sizes": [{"at": n, "size": size, "by": by} for n, size in sizes],
+            "references": [{"at": at, "by": by, **({"to": to[0]} if to else {})} for at, *to in ([r] if isinstance(r, str) else r for r in references)], "heads": [{"at": at, "by": by} for at in heads]}
     whole = emit_saved.saved_hpp({b: {"objects": copy.deepcopy(list(objects))} for b in by}, "// test\n", work)[0]
     return whole, re.search(rf"^struct {name} \{{\n(.*?)^\}};", whole, re.S | re.M)[1].split("\n")[:-1]
 
@@ -259,8 +262,6 @@ def test_a_link_types_a_pointer():
                        "    Pit* m_pUnk0020;  // +0x20; it leads to a Pit, as shown at Steam 0x7, GOG 0x8",
                        "    Orc* m_pUnk0028;  // +0x28; it leads to an Orc, as shown at Steam 0x7, GOG 0x8",
                        "    NPC* m_pUnk0030;  // +0x30; it leads to a NPC, as shown at Steam 0x7, GOG 0x8"]
-    own = [("Orc+0x28", "Orc", True)]
-    assert worked(*objects, rows=rows, links=own)[1][6] == "    Orc* m_pUnk0028;  // +0x28; the Orc's own address, as shown at Steam 0x7, GOG 0x8"
     assert "namespace sow {\n\nclass NPC;\n\n}  // namespace sow" in whole and "class Lair;" not in whole
     called = worked(one("Orc", {"at": 8, "is": "pointer", "name": "Lair", "to": {}}), objects[1], rows=rows, links=[("Orc+0x10", "Lair")])[1]
     assert called[1:3] == ["    void* m_pLair;  // +0x8", "    Lair* m_pUnk0010;  // +0x10; it leads to a Lair, as shown at Steam 0x7, GOG 0x8"]
@@ -291,6 +292,149 @@ def test_what_an_object_held_in_place_shows_takes_its_room():
     assert [x.partition(";  //")[0].strip() for x in got] == ["Pit m_Pit", "uint8 _pad_000C[0x4];", "uint32 m_nUnk0010"]
 
 
+def walked(*lists, more=(), **shown):
+    """The members of an Orc with these lists: {a type and a name: its comment}, the structs in it left out."""
+    _whole, got = worked(one("Orc", value(0, "Level", "uint", 4), *more), one("Den", value(0, "Depth", "uint", 4)), lists=lists, **shown)
+    return {x.partition(";  //")[0].strip(): x.partition(";  // ")[2] for x in got if ";  //" in x and not x.startswith("        ")}
+
+
+def test_a_list_the_code_walks():
+    """With its elements' one value, or a struct of what they hold; one of no known kind has the size of a step."""
+    rows = {"Orc[0x10]": {0: POINTER}, "Orc[0x20]": {0: FLOAT, 8: NUMBER}, "Orc[0x50]": {4: NUMBER}, "Orc[0x70]": {0: POINTER}, "Orc[0x90]": {0: FLOAT}}
+    got = walked(("Orc+0x10", "range", 8, 8), ("Orc+0x20", "array", 8, 0x10), ("Orc+0x30", "range", 8, 4), ("Orc+0x40", "range", 8, 0x18),
+                 ("Orc+0x50", "range", 8, 8), ("Orc+0x60", "range", 0x10, 8), ("Orc+0x70", "array", 8, 8), ("Orc+0x90", "range", 8, 0x10),
+                 rows=rows, links=[("Orc[0x70]+0x0", "Den")])
+    assert list(got) == ["uint32 m_nLevel", "Range<void*> m_aUnk0010", "Array<Unk0020Entry> m_aUnk0020", "Range<uint32> m_aUnk0030",
+                         "Range<Unk0040Entry> m_aUnk0040", "Range<Unk0050Entry> m_aUnk0050", "Array<Den*> m_aUnk0070", "Range<Unk0090Entry> m_aUnk0090"]
+    assert got["Range<uint32> m_aUnk0030"] == "+0x30; a list the code uses, Steam 0x7, GOG 0x8; each: nothing shows its kind"
+    assert got["Range<Unk0040Entry> m_aUnk0040"] == "+0x40; a list the code uses, Steam 0x7, GOG 0x8"
+    assert got["Range<void*> m_aUnk0010"].startswith("+0x10; a list the code uses, Steam 0x7, GOG 0x8; each: memory is reached through it, ")
+
+
+def test_a_list_lies_over_no_named_field():
+    """Not over the whole of one nor half of it; one that begins where it ends is the list's own."""
+    named = value(0x18, "Rank", "uint", 4), listed(0x40, "Kin", {"is": "value", "kind": "uint", "width": 4})
+    got = walked(("Orc+0x10", "range", 8, 8), ("Orc+0x20", "range", 8, 8), ("Orc+0x30", "range", 8, 8), ("Orc+0x48", "range", 8, 8), ("Orc+0x50", "range", 8, 8),
+                 ("Den+0x60", "range", 8, 8), more=named)
+    assert [x.split()[1] for x in got] == ["m_nLevel", "m_nRank", "m_aUnk0020", "m_aUnk0030", "m_aKin", "m_aUnk0050"]
+
+
+def test_a_list_in_an_element_of_one():
+    whole, _got = worked(one("Orc", value(0, "Level", "uint", 4)), lists=[("Orc+0x10", "range", 8, 0x18), ("Orc[0x10]+0x8", "range", 8, 4)])
+    assert "        Range<uint32> m_aUnk0008;  // +0x8; " in whole and 'sizeof(Orc::Unk0010Entry) == 0x18, "Orc::Unk0010Entry"' in whole
+    row = {"is": "pointer", "name": "Kin", "to": {"fields": ROW["fields"]}}                  # one struct, whoever walks the lists in it
+    _whole, got = worked(one("Orc", listed(0, "Kin", copy.deepcopy(row)), listed(0x18, "Kin", copy.deepcopy(row))),
+                         lists=[("Orc[0x0][0x0]+0x20", "range", 8, 4), ("Orc[0x18][0x0]+0x20", "range", 8, 4, {"steam-1.21": "0x9", "gog-1.21": "0x9"})])
+    assert sum("struct KinEntry" in x for x in got) == 1 and any("Range<uint32> m_aUnk0020;" in x for x in got)
+
+
+def test_a_reference():
+    """Named after the object it alone refers to; the engine's class or nothing where that is what is shown."""
+    three = ["Orc+0x8", "Orc+0x30", "Orc+0x58"]
+    got = walked(references=[*three, "Orc+0x80"], links=[("Orc+0x28", "Den")], behind=[("Orc+0x50", "NPC")])
+    assert got == {"uint32 m_nLevel": "+0x0; " + SAID, "Reference<Den> m_refDen": "+0x8; a reference to a Den, as shown at Steam 0x7, GOG 0x8",
+                   "Reference<NPC> m_refUnk0030": "+0x30; a reference to a NPC, as shown at Steam 0x7, GOG 0x8",
+                   "Reference<void> m_refUnk0058": "+0x58; a reference to an object, as shown at Steam 0x7, GOG 0x8",
+                   "Reference<void> m_refUnk0080": "+0x80; a reference to an object, as shown at Steam 0x7, GOG 0x8"}
+    both = walked(references=three[:2], links=[("Orc+0x28", "Den"), ("Orc+0x50", "Den")])
+    assert list(both)[1:] == ["Reference<Den> m_refUnk0008", "Reference<Den> m_refUnk0030"]
+    assert "Reference<Den> m_refDen" in walked(references=three[:1], links=[("Orc+0x28", "Den"), ("Orc+0x50", "Den")])
+    assert list(walked(references=["Orc+0x10"], more=[value(0x20, "Rank", "uint", 4)])) == ["uint32 m_nLevel", "uint32 m_nRank"]
+
+
+def test_a_list_of_references():
+    got = walked(("Orc+0x10", "range", 8, 0x28), references=["Orc[0x10]+0x0"], behind=[("Orc[0x10]+0x20", "NPC")])
+    assert got["Range<Reference<NPC>> m_aUnk0010"].endswith("; each: a reference to a NPC, as shown at Steam 0x7, GOG 0x8")
+
+
+def test_what_a_kind_of_reference_leads_to():
+    """Its class is declared where the header has no struct of it; what the place itself shows goes first."""
+    whole, got = worked(one("Orc", value(0, "Level", "uint", 4)), one("Den", value(0, "Depth", "uint", 4)), references=[("Orc+0x8", "Quest"), ("Orc+0x30", "Den"), ("Orc+0x58", "Den")],
+                        behind=[("Orc+0x78", "NPC")])
+    assert [x.split(";")[0].strip() for x in got if "Reference" in x] == ["Reference<Quest> m_refUnk0008", "Reference<Den> m_refDen", "Reference<NPC> m_refUnk0058"]
+    assert "class NPC;\nclass Quest;\n" in whole and "class Den;" not in whole
+
+
+def fields_of(whole, name):
+    """The fields of one struct written inside another, as "type name", those of the structs inside it left out."""
+    edge, inside = re.search(rf"^( +)struct {name} \{{\n(.*?)\n\1\}};", whole, re.S | re.M).groups()
+    return [x.split(";")[0].strip() for x in inside.split("\n") if re.match(rf"{edge}    \w[^{{]*;", x) and "_pad_" not in x]
+
+
+def test_an_array_in_place():
+    """Of what its elements are; where no field that has a name lies in it."""
+    rows = {"Orc": {0x14: NUMBER, 0x40: FLOAT, 0x64: NUMBER}, "Orc[0x18]": {4: FLOAT}}
+    got = walked(arrays=[("Orc+0x10", 3, 0x10), ("Orc+0x40", 4, 4), ("Orc+0x50", 2, 8), ("Orc+0x60", 2, 0x30), ("Orc+0xc0", 2, 8)],
+                 references=["Orc+0x68"], more=[value(0xC8, "Rank", "uint", 4)], rows=rows)
+    assert list(got) == ["uint32 m_nLevel", "Unk0010Entry m_aUnk0010[3]", "float m_aUnk0040[4]", "uint64 m_aUnk0050[2]", "Unk0060Entry m_aUnk0060[2]", "uint32 m_nRank"]
+    assert got["Unk0010Entry m_aUnk0010[3]"] == "+0x10; 3 of them: the code has them indexed or built, as at Steam 0x7, GOG 0x8"
+    assert got["float m_aUnk0040[4]"].startswith("+0x40; 4 of them: the code has them indexed or built, as at Steam 0x7, GOG 0x8; each: a float instruction uses it, ")
+    whole, _got = worked(one("Orc", value(0, "Level", "uint", 4)), lists=[("Orc+0x18", "range", 8, 8)], references=["Orc+0x68"], rows=rows,
+                         arrays=[("Orc+0x10", 3, 0x18), ("Orc+0x60", 2, 0x30)])
+    assert fields_of(whole, "Unk0010Entry") == ["uint32 m_nUnk0004", "Range<Unk0008Entry> m_aUnk0008"]
+    assert fields_of(whole, "Unk0060Entry") == ["uint32 m_nUnk0004", "Reference<void> m_refUnk0008"]
+    assert 'static_assert(sizeof(Orc::Unk0010Entry) == 0x18, "Orc::Unk0010Entry");' in whole
+    assert 'static_assert(sizeof(Orc::Unk0060Entry) == 0x30, "Orc::Unk0060Entry");' in whole
+
+
+def test_an_array_in_an_array():
+    whole, _got = worked(one("Orc", value(0, "Level", "uint", 4)), arrays=[("Orc+0x10", 3, 0x10), ("Orc+0x18", 2, 4)], rows={"Orc": {0x18: FLOAT}})
+    assert fields_of(whole, "Unk0010Entry") == ["float m_aUnk0008[2]"] and "Unk0010Entry m_aUnk0010[3];" in whole
+
+
+def test_an_element_that_leads_to_one_like_it():
+    """The pointer is not named after the object that holds the array."""
+    whole, _got = worked(one("Orc", value(0, "Level", "uint", 4)), arrays=[("Orc+0x10", 2, 0x10)], links=[("Orc+0x18", "Orc")], rows={"Orc": {0x18: POINTER}})
+    assert fields_of(whole, "Unk0010Entry") == ["Orc* m_pUnk0008"]
+
+
+def test_what_lies_in_an_array_is_its_first_element_s():
+    """Each kind of thing found, filed under the element; what lies past it, in another object or in one whose name begins alike stays."""
+    row, record = {"width": 4}, {"type": "Orc/Tribe"}
+    got = emit_saved.by_element({
+        "rows": {"Orc": {0xC: row, 0x10: row, 0x22: row, 0x28: row}, "Orc[0x18]": {4: row}, "Orc[0x18][0x20]": {8: row}, "Orc[0x28]": {4: row}, "OrcDen": {0x14: row}, "Den[0x18]": {4: row}},
+        "records": {("Orc", 0x20): record, ("Orc[0x18]", 0): record, ("OrcDen", 0x10): record}, "lookup": None,
+        "links": [{"at": "Orc+0x10", "to": "Den"}], "behind": [{"at": "OrcDen+0x10", "is": "NPC"}], "lists": [{"at": "Orc+0x18"}, {"at": "Orc[0x18]+0x20"}],
+        "references": [{"at": "Orc+0x28"}], "heads": [{"at": "Orc+0x20"}],
+        "keys": [{"in": "Orc", "is": "object", "at": "0x18"}, {"in": "Orc[0x18]", "is": "object", "at": "0x0"}, {"in": "Orc", "is": "class", "at": "0x18"}],
+        "arrays": [{"at": "Orc+0x20", "count": 2, "stride": 4}, {"at": "Orc+0x10", "count": 2, "stride": 0x18}, {"at": "Orc+0x40", "count": 2, "stride": 4}]})
+    assert {k: sorted(by) for k, by in got["rows"].items()} == {
+        "Orc": [0xC, 0x28], "Orc{0x10}": [0], "Orc{0x10}{0x10}": [2], "Orc{0x10}[0x8]": [4], "Orc{0x10}[0x8][0x20]": [8], "Orc[0x28]": [4], "OrcDen": [0x14], "Den[0x18]": [4]}
+    assert set(got["records"]) == {("Orc{0x10}{0x10}", 0), ("Orc{0x10}[0x8]", 0), ("OrcDen", 0x10)}
+    assert [[r["at"] for r in got[kind]] for kind in ("links", "behind", "lists", "references", "heads", "arrays")] == [
+        ["Orc{0x10}+0x0"], ["OrcDen+0x10"], ["Orc{0x10}+0x8", "Orc{0x10}[0x8]+0x20"], ["Orc+0x28"], ["Orc{0x10}{0x10}+0x0"], ["Orc{0x10}+0x10", "Orc+0x10", "Orc+0x40"]]
+    assert [(k["in"], k["at"]) for k in got["keys"]] == [("Orc{0x10}", "0x8"), ("Orc{0x10}[0x8]", "0x0"), ("Orc", "0x18")]
+
+
+def test_the_elements_of_an_array_the_save_code_names():
+    """What the code uses of them besides; so for one in a list's elements, and what a pointer that fills them leads to."""
+    cage = {"is": "struct", "fields": [value(0, "Beast", "record", 8)]}
+    yard = {"is": "struct", "fields": [value(0, "Size", "uint", 4), row(8, "Den", {"is": "struct", "fields": [value(4, "Depth", "uint", 4)]}, 2, 8)]}
+    whole, got = worked(one("Orc", row(0, "Cage", cage, 2, 0x10), row(0x20, "Tribe", {"is": "value", "name": "Tribe", "kind": "record", "width": 8, "where": "0x1"}, 2),
+                            row(0x30, "Way", pointer(0, "Way", fields=[value(0, "Name", "uint", 4)]), 2), listed(0x40, "Yard", yard, stride=0x18)),
+                        rows={"Orc": {8: NUMBER}, "Orc[0x40]": {8: FLOAT}, "Orc[0x30]": {4: FLOAT}}, records=[("Orc", 0), ("Orc", 0x20)])
+    assert fields_of(whole, "CageEntry") == ["db::Orc_Tribe* m_pBeast", "uint32 m_nUnk0008"]
+    assert fields_of(whole, "DenEntry") == ["float m_fUnk0000", "uint32 m_nDepth"] and fields_of(whole, "WayEntry") == ["uint32 m_nName", "float m_fUnk0004"]
+    assert any(x.startswith("    db::Orc_Tribe* m_aTribe[2];") for x in got)
+
+
+def test_an_object_as_large_as_it_is_freed():
+    whole, got = worked(one("Orc", value(0, "Level", "uint", 4)), one("Den", value(0, "Depth", "uint", 4)), sizes=[("Orc", 0x20)])
+    assert "// Orc, 0x20 bytes (freed at Steam 0x7, GOG 0x8); in the save code of" in whole and "// Den, its size is not known;" in whole
+    assert got[-1].strip() == "uint8 _pad_0004[0x1C];" and 'static_assert(sizeof(Orc) == 0x20, "Orc");' in whole
+    holds = [one("Orc", value(0, "Level", "uint", 4)), one("Den", listed(0, "Orc", {"is": "object", "name": "Orc", "object": "Orc"}, stride=0x20))]
+    assert worked(*holds, sizes=[("Orc", 0x20)])[1] == got
+    with pytest.raises(ValueError, match="Orc: a list's elements are 0x20 bytes apart, and it is freed as 0x28"):
+        worked(*holds, sizes=[("Orc", 0x28)])
+
+
+def test_a_place_in_a_linked_list():
+    """Its two pointers; a reference holds one of its own, and a list of no more than two pointers beside it is not it."""
+    got = walked(("Orc+0x60", "range", 8, 8), references=["Orc+0x8"], heads=["Orc+0x10", "Orc+0x30", "Orc+0x58", "Orc+0x70"])
+    assert [x for x in got if "Link" in x] == ["Link m_Unk0030", "Link m_Unk0070"]
+    assert got["Link m_Unk0030"] == "+0x30; a place in a linked list, as shown at Steam 0x7, GOG 0x8"
+
+
 FIND = {"function": {"steam-1.21": "0x70", "gog-1.21": "0x80"}, "of": "Mgr", "to": "Orc", "path": [8, 0x10, 0x18, 0], "key": 1, "record": 0, "number": 8}
 CLANS = [one("Mgr", listed(8, "Clan", {"is": "struct", "fields": [value(0, "ClanRecord", "record", 8), {"at": 8, "is": "object", "name": "Clan", "object": "Clan"}]},
                            "array", 0x20), ways=[("0x100", [8])]), one("Clan", value(0, "Size", "uint", 4)),
@@ -316,11 +460,38 @@ def test_a_key_s_two_places():
 def test_the_functions_that_find_one():
     """By the two; by an object of a class or one here that holds them, called as the save code calls the number; none without a name."""
     whole, _got = clans([("NPC", "class", "0x700"), ("Orc", "object", "0x20"), ("Orc", "object", "0x38"), ("Raid", "object", "0x0")])
+    assert "const Den* pPool = Entry.m_Clan.m_pDen;" in whole
     assert "inline Orc* GetOrc(const db::Record* pFaction, uint32 nFactionID) noexcept {" in whole and "(Steam 0x70, GOG 0x80)" in whole
-    assert re.findall(r"^inline Orc\* (.*)$", whole, re.M)[1:] == [
+    assert re.findall(r"^inline Orc\* (.*)$", whole, re.M)[1:] == ["GetOrc(const OrcKey& Key) noexcept {",
         "GetOrc(const NPC* p) noexcept { return detail::ByKey(p, 0x700); }", "GetBoss(const Orc* p) noexcept { return detail::ByKey(p, 0x20); }",
         "GetOrc(const Raid* p) noexcept { return detail::ByKey(p, 0x0); }"]
     assert "class NPC;" in whole and "ByKey" not in worked(*CLANS)[0]
+
+
+def test_a_key_as_a_list_holds_it():
+    """A list whose elements begin with one is of keys, where it steps by a key's size; a lookup that has the two elsewhere has no such struct."""
+    lists, keys = [("Orc+0x60", "range", 8, 0x10), ("Orc+0x70", "range", 8, 0x18), ("Orc+0x80", "range", 8, 0x10)], ["Orc[0x60]", "Orc[0x70]", "Den[0x60]"]
+
+    def got(find=FIND, at="0x0"):
+        return worked(*CLANS, rows={"Clan": {8: POINTER}}, records=[("Mgr[0x8]", 0)], links=[("Clan+0x8", "Den")], keys=[(k, "object", at) for k in keys], find=find, lists=lists)
+    whole, members = got()
+    assert "struct OrcKey {\n    db::Orc_Tribe* m_pFactionRecord;  // +0x0\n    uint32 m_nFactionID;  // +0x8; " in whole
+    assert "static_assert(offsetof(OrcKey, m_nFactionID) == 0x8, " in whole and 'static_assert(sizeof(OrcKey) == 0x10, "OrcKey");' in whole
+    assert "    return GetOrc(reinterpret_cast<const db::Record*>(Key.m_pFactionRecord), Key.m_nFactionID);" in whole
+    lines = [x.strip() for x in members if x.startswith("    Range<")]
+    assert lines[0] == "Range<OrcKey> m_aUnk0060;  // +0x60; captains by their keys: a list the code uses, Steam 0x7, GOG 0x8"
+    assert [x.split(";")[0] for x in lines[1:]] == ["Range<Unk0070Entry> m_aUnk0070", "Range<Unk0080Entry> m_aUnk0080"]
+    assert "Range<Unk0060Entry> m_aUnk0060" in got(at="0x4")[0]
+    whole, _members = got({**FIND, "key": 0, "record": 8, "number": 0})
+    assert "OrcKey" not in whole and "Range<Unk0060Entry> m_aUnk0060" in whole
+
+
+def test_a_lookup_through_a_reference():
+    """The pool a faction refers to is asked for what it refers to."""
+    mgr = copy.deepcopy(CLANS[0])
+    mgr["fields"][0]["stride"] = 0x40
+    whole, _got = worked(mgr, *CLANS[1:], records=[("Mgr[0x8]", 0)], references=["Clan+0x8"], links=[("Clan+0x28", "Den")], find={**FIND, "path": [8, 0x30, 0x18, 0]})
+    assert "const Den* pPool = Entry.m_Clan.m_refDen.m_pTarget;" in whole
 
 
 GAME = r"""
@@ -378,9 +549,11 @@ int main() {
     aFactions[0].m_pFactionRecord = pFirst;
     aFactions[1].m_pFactionRecord = pSecond;
     if (GetFactionMember(aRecord[1], 0) != nullptr) { return 10; }       // nor a pool
-    aFactions[0].m_Faction.m_pFactionPool = &aPools[0].m_FactionPool;
-    aFactions[1].m_Faction.m_pFactionPool = &aPools[1].m_FactionPool;
-    aFactions[2].m_Faction.m_pFactionPool = &aPools[1].m_FactionPool;
+    if (aFactions[0].m_Faction.m_refFactionPool || aFactions[0].m_Faction.m_refFactionPool.get() != nullptr) { return 17; }
+    aFactions[0].m_Faction.m_refFactionPool.m_pTarget = &aPools[0].m_FactionPool;
+    aFactions[1].m_Faction.m_refFactionPool.m_pTarget = &aPools[1].m_FactionPool;
+    aFactions[2].m_Faction.m_refFactionPool.m_pTarget = &aPools[1].m_FactionPool;
+    if (!aFactions[1].m_Faction.m_refFactionPool || aFactions[1].m_Faction.m_refFactionPool->m_aFactionMember.size() != 1) { return 18; }
     if (GetFactionMember(aRecord[1], 0) != &aMembers[2] || GetFactionMember(aRecord[0], 1) != &aMembers[1]) { return 11; }
     if (GetFactionMember(aRecord[1], 1) != nullptr || GetFactionMember(aRecord[0], 0xFFFFFFFF) != nullptr) { return 12; }
     if (GetFactionMember(aRecord[2], 0) != nullptr || GetFactionMember(static_cast<const db::Record*>(nullptr), 0) != nullptr) { return 13; }
@@ -393,6 +566,19 @@ int main() {
     *reinterpret_cast<uint32*>(aNpc + @KEY@ + 8) = 1;
     const auto* pNpc = reinterpret_cast<const NPC*>(aNpc);
     if (GetFactionMember(pNpc) != &aMembers[1]) { return 16; }
+
+    // the captains that guard one, and its traits
+    FactionMemberKey aGuards[] = {{pSecond, 0}, {pFirst, 1}, {pFirst, 7}};
+    aMembers[0].m_aUnk02E8 = {aGuards, aGuards + 3};
+    uint32 nGuards = 0;
+    for (const FactionMemberKey& Key : aMembers[0].m_aUnk02E8) {
+        FactionMember* pGuard = GetFactionMember(Key);
+        if (pGuard != (nGuards == 0 ? &aMembers[2] : nGuards == 1 ? &aMembers[1] : nullptr)) { return 19; }
+        ++nGuards;
+    }
+    db::Faction_Trait* aTraits[] = {reinterpret_cast<db::Faction_Trait*>(aBytes[2])};
+    aMembers[0].m_aUnk0198 = {aTraits, aTraits + 1};
+    if (nGuards != 3 || aMembers[0].m_aUnk0198.size() != 1 || aMembers[0].m_aUnk0198[0] != aTraits[0]) { return 20; }
     return 0;
 }
 """

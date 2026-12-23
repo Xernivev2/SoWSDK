@@ -402,6 +402,8 @@ def test_a_list_needs_its_end_and_its_step():
     row = [*node("Tribe"), *put("record", "Tribe", ["4C8B06"], "488BC8")]
     for body in ([*FIRST_LAST, *loop([*row, "4883C608"], "483BF7")], [*FIRST_LAST, *loop([*row, "833B00", "7406", "4883C608", "EB04", "4883C610"])]):
         assert not [f for f in world(*body, *put("uint", "Year", ["448B4308"])) if f["is"] == "list"]
+    twice = [*FIRST_LAST, *loop([*row, "4883C608"]), *FIRST_LAST, *loop([*row, "4883C610"])]
+    assert not [f for f in world(*twice, *put("uint", "Year", ["448B4308"])) if f["is"] == "list"], "one loop steps by 8, another by 16"
 
 
 def test_two_pointers_of_one_object_are_no_list():
@@ -425,8 +427,8 @@ def test_a_list_s_end_worked_out_other_ways():
 
 def test_a_list_walked_by_an_iterator():
     """`it != end`, a call of both, which lie in the frame."""
-    body = [*FIRST_LAST, "4889742440", "48896C2448", "488D4C2440", "488D542448", ("E8", "find"), *node("Tribe"),
-            *put("record", "Tribe", ["4C8B06"], "488BC8"), "4883C608"]
+    body = [*FIRST_LAST, *loop(["4889742440", "48896C2448", "488D4C2440", "488D542448", ("E8", "find"), *node("Tribe"),
+                                *put("record", "Tribe", ["4C8B06"], "488BC8"), "4883C608"], test="84C0")]
     frame = [x if x != "4883EC20" else "4883EC60" for x in IN], [x if x != "4883C420" else "4883C460" for x in OUT]
     got = objects({"save_world": [*frame[0], *body, *frame[1], RET]})["World"]["fields"]
     assert [(f["name"], f["how"], f["stride"]) for f in got] == [("Tribe", "range", 8)]

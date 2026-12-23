@@ -314,9 +314,7 @@ class SaveWalks(ObjWalks):
                         rec.strides.setdefault(p[:2], set()).add(n[0][2])
             by = ops[1].imm if m == "add" and ops[1].type == X86_OP_IMM else ops[1].mem.disp if m == "lea" and not ops[1].mem.index \
                 and ops[1].mem.base == ops[0].reg else None
-            if by and of_object(v) and v[1] and not v[2] and v[3] == 8:
-                rec.strides.setdefault(v[:2], set()).add(by)
-            elif by and by > 0 and of_object(v) and v[3] == 8:      # an address in the object: an array's that lies there
+            if by and by > 0 and of_object(v) and v[3] == 8 and (not v[1] or v[2]):     # an address in the object: an array's that lies there
                 rec.steps.setdefault(v[:3], set()).add(by)
                 times = self._rounds(insn, after, vals)
                 if times:
@@ -338,6 +336,13 @@ class SaveWalks(ObjWalks):
             v = vals.get(self._reg(insn, ops[0].reg))
             if is_a(v, SPAN):
                 rec.ranges.setdefault(v[0][1], set()).add((v[0][2][1], 1 << ops[1].imm))
+
+    def _again_at(self, first, back, rec):
+        """A pointer a loop moves on steps by an element; one moved before the loop only begins elsewhere in the first."""
+        for k, v in first.items():
+            now = back.get(k)
+            if of_object(v) and of_object(now) and v[1] and v[:2] == now[:2] and v[2] != now[2] and v[3] == now[3] == 8:
+                rec.strides.setdefault(v[:2], set()).add(now[2] - v[2])
 
     def _rounds(self, insn, after, vals) -> int:
         """How often the loop runs that ends with this block: what its count, less one each time, began as. 0: not known."""

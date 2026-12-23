@@ -333,6 +333,9 @@ class ObjWalks:
             if not more:
                 return out
 
+    def _again_at(self, first: Dict, back: Dict, rec: Walk):
+        """A loop comes back to its first block: what the registers held as it began, and hold now."""
+
     def _pass(self, fn: int, prim, nodes, order: List[int], changed: Dict[int, Set], links: Dict[int, Set],
               bodies: Dict[int, Set[int]]) -> Tuple[Walk, bool]:
         """(one walk over fn's blocks, whether a loop was seen to change more than was known)."""
@@ -379,6 +382,7 @@ class ObjWalks:
                 if zero is not None:
                     brings[zero] = num(0)
                 if s in done:                           # a loop's edge
+                    self._again_at(states[s][0], brings, out)
                     if s not in bodies or pos not in bodies[s]:
                         bodies.setdefault(s, {s}).update(self._body(nodes, s, pos))
                         more = True

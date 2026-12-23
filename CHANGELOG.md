@@ -327,6 +327,14 @@ virtual function is a breaking change.
 - Correction (found by an audit of both exes): a record's comment in `sow/saved.hpp` said "a record of X", X being the category the loading code
   looks it up in. For `AmbushMgr::ChanceEntry::m_pAmbushChanceRecord` that is not what it is (a record of `Faction/Ambush/Chance`): the game's
   own code looks in the wrong category. The comments now say "looked up in X as it is loaded". No name, type or offset changed.
+- Item 3.16, step 4: the lists no save code names, the game's references, arrays and sizes. 66 more lists in `sow/saved.hpp` that a range-for walks, with
+  what their elements hold: a captain's traits (`FactionMember::m_aUnk0198`, `db::Faction_Trait*`), the captains that guard one by their keys
+  (`m_aUnk02E8`; `GetFactionMember(Key)` finds each), a faction's rows, the quests' items. `Reference<T>`, how the game refers to an object that
+  may go: 5 of them and 23 lists, 26 with what they lead to (`Reference<Quest>`). `Link`, a place in a linked list: 16. Arrays in place, by the
+  functions that index and build them: 7 (`QuestMgr::m_aUnk01A8[7]`, three lists of quests for each way a quest starts). The sizes of 10 objects.
+  CHANGED: `Faction::m_pFactionPool` is `m_refFactionPool` (the pool is its `m_pTarget`), `Faction::m_pFactionMember` is `m_refFactionMember`, and
+  members that are part of a list, a reference or an array are no longer members of their own (`m_pUnk0018` of `Faction`, `GauntletMgr` and `QuestData`).
+  110 new mutants: 2,354 in all.
 
 ## 0.2.0 (2026-12-18)
 

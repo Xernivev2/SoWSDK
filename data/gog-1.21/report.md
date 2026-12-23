@@ -224,7 +224,7 @@ The game's database lies at `[0x2a89688]` once loaded. 6 modules list the record
 
 ## The code that works on the saved objects (roadmap 3.16)
 
-5846 functions work on one, 107 of them return one. 913 places touched, 831 with a proven width.
+5915 functions work on one, 108 of them return one. 1090 places touched, 1000 with a proven width. 68 lists are walked that the save code does not name, 7 arrays in place indexed; 29 references to objects and 43 heads or nodes of linked lists.
 
 - a FactionMember is looked up by its key by 0x1f9fd0: a FactionMgr in, a record at +0x0 of the key and a number at +0x8
 - key: AISpawnerAmbientGangSimEvent+0x1c8
@@ -233,18 +233,38 @@ The game's database lies at `[0x2a89688]` once loaded. 6 modules list the record
 - key: InventoryItemUI+0x8c0
 - key: Faction+0x160
 - key: FactionMember+0x2c8
+- key: FactionMember[0x2e8]+0x0
+- key: FactionMgr[0x110]+0x0
 - key: Participant+0x28
 - key: Relationship+0x50
 - key: Relationship+0x60
-- Faction+0x18 holds its object's own address
+- AmbushMgr+0x50: an array of 30, 0x18 bytes each
+- FactionPool+0xb4: an array of 4, 0x1 bytes each
+- GameDataVars+0x20: an array of 3, 0x8 bytes each
+- Inventory+0x18: an array of 10, 0x28 bytes each
+- Inventory+0x1a8: an array of 15, 0x28 bytes each
+- QuestMgr+0x1a8: an array of 7, 0x50 bytes each
+- SMCStorage+0xe0: an array of 15, 0x8 bytes each
+- FactionMember: 0x528 bytes, freed so by 0xf8a390
+- FactionMemberInventory: 0x100 bytes, freed so by 0x49bf6c
+- FactionMemberInventoryEquipment: 0x110 bytes, freed so by 0x31fca0
+- FortUpgrades: 0x48 bytes, freed so by 0x1c35f20
+- HierarchyMenuOverrides: 0x20 bytes, freed so by 0x26d290
+- Item: 0x30 bytes, freed so by 0x51d678
+- LootTags: 0x18 bytes, freed so by 0x60d774
+- NemesisGearName: 0x20 bytes, freed so by 0x222274
+- SMCStorage: 0x1c0 bytes, freed so by 0x49c024
+- SocketMgr: 0x18 bytes, freed so by 0x1be6c40
 - Faction+0x20 leads to FactionPool
 - Faction+0x88 leads to FactionMember
 - FactionMember+0x4f0 leads to SimEvent
-- GauntletMgr+0x18 holds its object's own address
+- FactionMgr[0x80]+0x8 leads to FactionPool
+- Inventory+0x1c8 leads to Equipment
 - NemesisGearUnlock+0x18 leads to Equipment
-- QuestData+0x18 holds its object's own address
 - FactionMember+0x48 leads to CCharacter
 - Inventory+0x38 leads to InventoryItem
+- QuestMgr[0x1a8]+0x20 leads to Quest
+- QuestMgr[0x3d8]+0x20 leads to Quest
 - CCharacter+0x2348 leads to Inventory
 - CPlayerObj+0x2ec8 leads to SMCStorage
 - CWorldUICharacter+0x768 leads to Inventory

@@ -560,7 +560,7 @@ def cmd_headers(args) -> int:
     first = sorted(cats, key=lambda b: b != args.primary)
     objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(
         {b: cats[b].get("saved", {"objects": []}) for b in first}, BANNER.format(ver=__version__), savedwork.proven(
-            {b: cats[b]["savedwork"] for b in first}, cats[args.primary]["saved"], declared, searches) if declared and all(
+            {b: cats[b]["savedwork"] for b in first}, declared, searches) if declared and all(
             "savedwork" in c for c in cats.values()) else None)
     _w(os.path.join(INCLUDE, "sow", "saved.hpp"), objects_hpp)
     # roadmap 3.15: the enums the database's settings hold values of

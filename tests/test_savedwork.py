@@ -15,7 +15,7 @@ from sdkgen.bindings import BindingReader
 from sdkgen.callsites import CallSites
 from sdkgen.catalog import compare as compare_builds, compare_md
 from sdkgen.savedwork import Place, Shapes
-from test_savefile import GAME, OF, T, WORLD
+from test_savefile import GAME, OF, T, WORLD, loop
 from test_setnames import made
 from test_startup import RET
 
@@ -79,7 +79,7 @@ def work_of(functions, shape=None, settings=None, leaves=()):
     pe._fn_begin, pe._fn_end = [pe._fn_begin[i] for i in keep], [pe._fn_end[i] for i in keep]
     pe._fn_unwind = [0] * len(keep)
     return savedwork.worked_on(reader, never, reader._block, doc, {p: f"0x{g:x}" for g, p in OF.items()}, (),
-                               {sym[n]: s for n, s in (settings or {}).items()}), sym
+                               {sym[n]: s for n, s in (settings or {}).items()}, sym.get("free")), sym
 
 
 def places(functions, name="Captain", past=0x50, way=(), **more):
@@ -134,9 +134,9 @@ def test_where_a_path_leads(path, moved, leads):
 
 def test_a_link_leads_on():
     s = of_objects(**MADE)
-    s.links["Mgr", 0x70] = "Pool"
+    s.links["Mgr", (0x70,)] = "Pool"
     assert s.lead("Mgr", (0x70,), 4) == Place("Pool", (), 4) and s.lead("Mgr", (0x70, 8)) == Place("Mgr")
-    s.links["Pool", 0x18 + 0x10] = "Pool"           # past a Pool's named fields, so not where one lies in place
+    s.links["Pool", (0x18 + 0x10,)] = "Pool"           # past a Pool's named fields, so not where one lies in place
     assert s.lead("Mgr", (0, 0x28)) == Place("Pool")
 
 
@@ -252,7 +252,7 @@ def test_a_record_s_getter():
     """A place whose value a getter of a type's settings is handed, by its worker or by one it hands it on to."""
     game = {"main": fn(*CAPTAIN, ld("rcx", "rcx", 0x60), ("E8", "hop")), "hop": [("E9", "get")], "get": ["33C0", RET]}
     work, sym = work_of(game)
-    assert ("record Orc/Kind", 8) in work.uses({sym["get"]: "Orc/Kind"})["Captain"][0x60,]
+    assert set(work.uses({sym["get"]: "Orc/Kind"})["Captain"][0x60,]) >= {("record Orc/Kind", 8), ("pointer", 8)}          # it reads the record through it
     assert not any(u.startswith("record") for by in work.uses().values() for uses in by.values() for u, _w in uses)
     second = {**game, "main": fn(*CAPTAIN, ld("rdx", "rcx", 0x60), ("E8", "hop"))}             # handed as another parameter
     work, sym = work_of(second)
@@ -271,28 +271,244 @@ def test_a_pointer_an_object_s_address_is_stored_in():
     """And of no other: then what is read past it is that object's."""
     puts = [*LAIR, st("rax", 0x90, "rcx"), RET]
     work, sym = work_of({"puts": puts, "reads": READS_LINK})
-    assert links(work) == {("World", 0x90): "Lair"} and (0x28,) in work.uses()["Lair"] and work.why == {("World", 0x90): sym["puts"]}
+    assert links(work) == {("World", (0x90,)): "Lair"} and (0x28,) in work.uses()["Lair"] and work.why == {("World", (0x90,)): sym["puts"]}
     assert links(work_of({"puts": puts, "more": [*CAPTAIN, st("rax", 0x90, "rcx"), RET], "reads": READS_LINK})[0]) == {}
     assert links(work_of({"puts": puts, "more": [*LAIR, "4883C108", st("rax", 0x90, "rcx"), RET], "reads": READS_LINK})[0]) == {}
 
 
-KEEPS = {"keep": [st("rcx", 0x90, "rcx"), RET], "keeps": fn(*WORLD_IN, mv("rcx", "rax"), ("E8", "keep")), "reads": READS_LINK}
+# -- lists, references and links ------------------------------------------------------------------------
+def walks(at, step, *body, end=8, before=()):
+    """While (cursor != last) body, over the World's list at `at`."""
+    return [*WORLD_IN, ld("rcx", "rax", at), ld("rdx", "rax", at + end), *before, *loop([*body, f"4883C1{step:02X}"], test="483BCA"), RET]
 
 
-def test_an_object_s_own_address():
-    """Stored in the parameter it is the address of, also at the start of an object that lies in it; one read out of an object may be another's."""
-    assert work_of(KEEPS)[0].own() == {("World", 0x90)}
-    other = fn(*WORLD_IN, ld("rdx", "rax", 0x90), st("rdx", 0x90, "rax"))                    # the next one's is this one
-    work = work_of({**KEEPS, "other": other})[0]
-    assert links(work) == {("World", 0x90): "World"} and work.own() == set()
-    assert work_of({**KEEPS, "keep": [lea("rdx", "rcx", 8), st("rcx", 0x90, "rdx"), RET]})[0].own() == set()
+COUNTED = ["8BD2", "486BD218", "4803D1"]                 # the end of an array: rcx + 0x18 * edx
+
+
+def lists(work):
+    return dict(work.shapes.lists)
+
+
+def test_a_list_the_code_walks():
+    """From the first to the last, or as many as there are; what is read of its elements is filed under it."""
+    work, sym = work_of({"main": walks(0xA0, 0x18, ld4("rbx", "rcx", 4), before=[mv("rsi", "rcx")])})         # rsi stands still: no step
+    row = {"how": "range", "end": 8, "stride": 0x18}
+    assert lists(work) == {("World", (0xA0,)): row} and work.why["World", (0xA0,)] == sym["main"]
+    assert work._known("World", (0xA0,)) and work._known("World", (0xA8,)) and not work._known("World", (0xB0,))             # its end is its own
+    assert [p for p in work.uses()["World"] if len(p) == 2 and p[0] == 0xA0] == [(0xA0, 4)]
+    counted = [*WORLD_IN, ld("rcx", "rax", 0xA0), ld4("rdx", "rax", 0xA8), *COUNTED, *loop([ld4("rbx", "rcx", 4), "4883C118"], test="483BCA"), RET]
+    assert lists(work_of({"main": counted})[0]) == {("World", (0xA0,)): {**row, "how": "array"}}
+    assert lists(work_of({"main": walks(0x20, 8)})[0]) == {}                                   # the save code names that one
+
+
+def test_an_element_is_handed_on():
+    """Once the list is known: what the function it is handed to reads is the element's."""
+    game = {"main": ["4883EC28", *walks(0xA0, 0x18, ("E8", "reads"))[:-1], "4883C428", RET], "reads": [ld4("rax", "rcx", 0xC), RET]}
+    assert (0xA0, 0xC) in work_of(game)[0].uses()["World"]
+
+
+def test_a_list_all_find_alike():
+    """One that two find of other widths, or whose end two read at other places, is none."""
+    one = walks(0xA0, 0x18, ld4("rbx", "rcx", 4))
+    assert lists(work_of({"main": one, "more": walks(0xA0, 0x20)})[0]) == {}
+    assert lists(work_of({"main": one, "more": [*WORLD_IN, ld("rcx", "rax", 0xA0), ld4("rdx", "rax", 0xB0), *COUNTED, "483BCA", RET]})[0]) == {}
+
+
+def test_a_cursor_moved_before_the_loop_is_no_step():
+    """It begins 8 bytes into the first element: MSVC adds that once."""
+    moved = [*WORLD_IN, ld("rcx", "rax", 0xA0), "4883C108", *loop([ld4("rbx", "rcx", 4), "4883C118"], test="85D2"), RET]
+    work = work_of({"main": walks(0xA0, 0x18), "moved": moved})[0]
+    assert [r["stride"] for r in lists(work).values()] == [0x18] and (0xA0, 0xC) in work.uses()["World"]
+
+
+def test_a_list_in_an_element():
+    """And what an element's pointer leads to: a Lair's address is stored there."""
+    inner = [ld("rsi", "rcx", 0), ld("rdi", "rcx", 8), *loop([ld("rbx", "rsi", 0), "4883C610"], test="483BF7")]
+    work = work_of({"main": walks(0xA0, 0x18, *inner)})[0]
+    assert lists(work)["World", (0xA0, 0)] == {"how": "range", "end": 8, "stride": 0x10}
+    puts = [*LAIR, ld("rdx", "rax", 0xA0), st("rdx", 0x10, "rcx"), RET]
+    reads = walks(0xA0, 0x18, ld("rsi", "rcx", 0x10), ld4("rbx", "rsi", 0x28))
+    work = work_of({"puts": puts, "reads": reads})[0]
+    assert links(work) == {("World", (0xA0, 0x10)): "Lair"} and (0x28,) in work.uses()["Lair"]
+
+
+def test_what_a_found_list_leads_through():
+    s = of_objects(**MADE)
+    s.lists["Mgr", (0x100, 0x30)] = {"how": "range", "end": 8, "stride": 0x10}
+    assert s.lead("Mgr", (0x100, 0x30), 0x24) == Place("Mgr", (0x100, 0x30), 4) == s.lead("Mgr", (0x100, 0x38), -0xC)
+    assert s.slot("Mgr", (0x100, 0)) == (MADE["Mgr"][-1]["of"]["fields"][0], 0) and s.slot("Mgr", (0x100, 0x30, 4)) == (None, 4)
+    s.lists["Mgr", (0x60,)] = {"how": "array", "end": 8, "stride": 0x10}
+    assert s.lead("Mgr", (0x60,), 0x14) == Place("Mgr", (0x60,), 4) and not s.lead("Mgr", (0x68,), 4).known          # its count leads nowhere
+    assert s.is_one("Mgr", (0x100, 0)) and not s.is_one("Mgr", (0x44,)) and not s.is_one("Mgr", (0x70, 4))          # in a Pool; through what is not known
+
+
+KEEPS = {"keep": [st("rcx", 0x18, "rcx"), RET], "keeps": fn(*WORLD_IN, lea("rcx", "rax", 0xC0), ("E8", "keep"))}
+
+
+def test_a_reference_holds_its_own_address():
+    """0x18 bytes on, stored in what the function is handed: one read out of an object may be another of its kind."""
+    work, sym = work_of(KEEPS)
+    assert work.references() == {("World", (0xC0,)): sym["keep"]}
+    assert work_of({**KEEPS, "keep": [lea("rdx", "rcx", 8), st("rcx", 0x18, "rdx"), RET]})[0].references() == {}
+    work, _sym = work_of({"main": fn(*WORLD_IN, st("rax", 0x18, "rax"))})
+    assert work.references() == {} and links(work_of({"main": fn(*WORLD_IN, st("rax", 0x90, "rax"))})[0]) == {}         # nor does it lead to another World
+
+
+def test_a_function_that_takes_a_reference_takes_no_other_thing():
+    """What it reads where a reference has its target it reads of each it is handed."""
+    both = {**KEEPS, "one": fn(*WORLD_IN, lea("rcx", "rax", 0xC0), ("E8", "gets")), "two": fn(*WORLD_IN, lea("rcx", "rax", 0xF0), ("E8", "gets"))}
+    assert set(work_of({**both, "gets": [ld("rax", "rcx", 0x20), RET]})[0].references()) == {("World", (0xC0,)), ("World", (0xF0,))}
+    assert set(work_of({**both, "gets": [ld("rax", "rcx", 0x10), RET]})[0].references()) == {("World", (0xC0,))}
+
+
+def test_a_linked_list_s_head_leads_to_itself():
+    """Both ways."""
+    def head(*body):
+        return work_of({"clear": [*body, RET], "main": fn(*WORLD_IN, lea("rcx", "rax", 0xC0), ("E8", "clear"))})
+    work, sym = head(st("rcx", 0, "rcx"), st("rcx", 8, "rcx"))
+    assert work.heads() == {("World", (0xC0,)): sym["clear"]}
+    assert head(st("rcx", 0, "rcx"))[0].heads() == head(st("rcx", 8, "rcx"))[0].heads() == {}
+
+
+# -- arrays in place, and sizes ---------------------------------------------------------------------------
+STOP = ["7302", "EB0B", "C704250000000000000000"]        # past the last the game stops
+NTH = {"nth": ["4883FA03", *STOP, "48C1E204", "488D0411", RET]}            # 3 elements of 0x10 bytes
+ASKS = [*WORLD_IN, lea("rcx", "rax", 0x100), "33D2", ("E8", "nth"), ld4("rbx", "rax", 4)]
+
+
+def arrays(work):
+    return {at: (r["count"], r["stride"]) for at, r in work.shapes.arrays.items()}
+
+
+def test_an_array_in_place():
+    """What is done to any element is filed under the first; past the last nothing is."""
+    reads = [*WORLD_IN, ld4("rbx", "rax", 0x118), ld4("rbx", "rax", 0x13C), RET]
+    work, sym = work_of({**NTH, "main": fn(*ASKS), "reads": reads})
+    assert arrays(work) == {("World", (0x100,)): (3, 0x10)} and work.why["World", (0x100,)] == sym["main"]
+    assert {p for p in work.uses()["World"] if 0x100 <= p[0] < 0x140} == {(0x104,), (0x108,), (0x13C,)}
+    jumps = work_of({**NTH, "main": [*WORLD_IN, lea("rcx", "rax", 0x100), "33D2", ("E9", "nth")], "reads": reads})[0]
+    assert arrays(jumps) == arrays(work), "asked for by a jump"
+
+
+def test_what_is_no_array_of_an_object():
+    """Two functions that index a place otherwise, one over a field that has a name, and one in such a field: a list's end."""
+    more = {"five": ["4883FA05", *STOP, "48C1E204", "488D0411", RET], "main": fn(*ASKS)}
+    also = fn(*WORLD_IN, lea("rcx", "rax", 0x100), "33D2", ("E8", "five"))
+    assert arrays(work_of({**NTH, **more, "also": also})[0]) == {}
+    assert arrays(work_of({**NTH, "main": fn(*WORLD_IN, lea("rcx", "rax", 0), "33D2", ("E8", "nth"))})[0]) == {}
+    two = ["4883FA02", *STOP, "488D0491", RET]
+    assert arrays(work_of({"two": two, "main": fn(*WORLD_IN, lea("rcx", "rax", 0x28), "33D2", ("E8", "two"))})[0]) == {}
+
+
+def test_an_array_of_another_object():
+    """An offset is in it only in the object that has it, and in what the same path leads to."""
+    s = of_objects(**MADE)
+    s.arrays["Mgr", (0x100, 0x30)] = {"count": 2, "stride": 8}
+    assert [s.folded("Mgr", (0x100,), off) for off in (0x2C, 0x34, 0x3C, 0x40)] == [0x2C, 0x34, 0x34, 0x40]
+    assert s.folded("Mgr", (), 0x3C) == s.folded("Pool", (0x100,), 0x3C) == 0x3C
+    assert s.lead("Mgr", (0x100,), 0x3C) == Place("Mgr", (0x100,), 0x34) and s.lead("Mgr", (), 0x3C) == Place("Mgr", (), 0x3C)
+    s.links["Mgr", (0x100, 0x30)] = "Box"
+    assert s.lead("Mgr", (0x100, 0x38)) == Place("Box"), "a pointer in the second, in an element of a list"
+
+
+def test_an_array_that_begins_past_the_address():
+    """The function is handed the address of what holds it."""
+    past = ["4883FA03", *STOP, "48C1E204", "488D441110", RET]                # lea rax, [rcx + rdx + 0x10]
+    work, _sym = work_of({"nth": past, "main": fn(*ASKS)})
+    assert arrays(work) == {("World", (0x110,)): (3, 0x10)} and (0x114,) in work.uses()["World"]
+
+
+def test_an_array_in_an_array():
+    """Whole in an element, the second's too; not over the edge of one."""
+    def inner(at):
+        return {**NTH, "two": ["4883FA02", *STOP, "488D0491", RET], "main": fn(*ASKS), "in": fn(*WORLD_IN, lea("rcx", "rax", at), "33D2", ("E8", "two"))}
+    assert arrays(work_of(inner(0x118))[0]) == {("World", (0x100,)): (3, 0x10), ("World", (0x108,)): (2, 4)}
+    assert arrays(work_of(inner(0x10C))[0]) == {("World", (0x100,)): (3, 0x10)}
+
+
+def test_an_array_built_by_the_compiler_s_function():
+    """What builds an element is handed each of them: what it does is done to the first."""
+    build = ["53", "56", "57", "55", "4883EC28", "488BD9", "488BF2", "498BF8", "498BE9", "488BCB", "FFD5", "4803DE", "48FFCF", "75F3",
+             "4883C428", "5D", "5F", "5E", "5B", RET]
+    main = fn(*WORLD_IN, lea("rcx", "rax", 0x100), "BA10000000", "41B803000000", ("4C8D0D", "one"), ("E8", "build"))
+    work, _sym = work_of({"build": build, "one": [ld4("rax", "rcx", 0xC), RET], "main": main})
+    assert arrays(work) == {("World", (0x100,)): (3, 0x10)} and (0x10C,) in work.uses()["World"]
+    not_so = work_of({"build": [RET], "one": [ld4("rax", "rcx", 0xC), RET], "main": main})[0]
+    assert arrays(not_so) == {} and (0x10C,) not in not_so.uses()["World"]
+
+
+def test_what_was_found_of_another_element_is_the_first_s():
+    """A pointer in the second leads to a Lair before the array is known: it is seen only where a World is known to be."""
+    puts = [*LAIR, st("rax", 0x118, "rcx"), st("rax", 0x90, "rax"), RET]
+    other = fn(*WORLD_IN, lea("rcx", "rax", 0x118), ("E8", "takes"))
+    later = {**NTH, "puts": puts, "other": other, "takes": [ld4("rax", "rcx", 4), RET], "bears": [*CAPTAIN, st("rcx", 0x78, "rax"), RET],
+             "main": fn(*CAPTAIN, ld("rax", "rcx", 0x78), *ASKS[2:])}
+    work, sym = work_of(later)
+    assert arrays(work) == {("World", (0x100,)): (3, 0x10)}
+    assert links(work) == {("World", (0x108,)): "Lair", ("Captain", (0x78,)): "World"} and set(work.why) == {*links(work), ("World", (0x100,))}
+    assert work.given[sym["takes"], 0] == {(Place("World", (), 0x108), frozenset())}
+
+
+def test_a_pointer_in_an_element_known_after_the_array():
+    """Who read one through the third element is read again, once with the array and once with where the pointer leads: to a Lair, on to its
+    World and to that one's Lair, further than a path is followed that begins at the first World."""
+    work = work_of({**NTH, "main": fn(*ASKS), "puts": [*LAIR, st("rax", 0x118, "rcx"), st("rcx", 0x18, "rax"), RET],
+                    "reads": [*WORLD_IN, ld("rcx", "rax", 0x128), ld("rcx", "rcx", 0x18), ld("rcx", "rcx", 0x128), ld4("rbx", "rcx", 0x2C), RET]})[0]
+    assert links(work) == {("World", (0x108,)): "Lair", ("Lair", (0x18,)): "World"} and (0x2C,) in work.uses()["Lair"]
+
+
+def test_the_size_an_object_is_freed_with():
+    """One, which its named fields fit in; an element of a list has none of its own here."""
+    def freed(*sizes, way=LAIR):
+        work, sym = work_of({"free": [RET], **{f"main{i}": fn(*way, "BA" + struct.pack("<i", n).hex(), ("E8", "free")) for i, n in enumerate(sizes)}})
+        assert all(fn_ == sym["main0"] for _n, fn_ in work.sizes().values())
+        return {name: n for name, (n, _fn) in work.sizes().items()}
+    assert freed(0x80) == {"Lair": 0x80} == freed(0x80, 0x80) and freed(0x80, 0x88) == {} == freed(4)
+    assert freed(0x80, way=[*LAIR, "4883C108"]) == {}, "a place in it"
+
+
+def test_what_is_handed_a_size_that_is_not_freed():
+    """By another function than the one that all the classes' destructors call."""
+    assert work_of({"free": [RET], "other": [RET], "main": fn(*LAIR, "BA80000000", ("E8", "other"))})[0].sizes() == {}
+
+
+def test_the_function_the_classes_free_with():
+    def row(at):
+        return {"vtable": {"destructor": {"frees": "0x80", "delete": at} if at else None}}
+    assert savedwork.free_of([row("0x10"), row(None), {"vtable": {}}, row("0x10")]) == 0x10
+    assert savedwork.free_of([row("0x10"), row("0x20")]) is None is savedwork.free_of([row(None)])
+
+
+def test_a_reference_whose_tables_say_two():
+    """It holds a table of each of two kinds: what it leads to is not known."""
+    a, b, both = (("World", (at,)) for at in (0xC0, 0xF0, 0x120))
+    leads = {("World", (0xE0,)): "Lair", ("World", (0x110,)): "Captain"}
+    assert savedwork.Work.targets([a, b, both], {a: {1: 0}, b: {2: 0}, both: {1: 0, 2: 0}}, leads) == {a: "Lair", b: "Captain"}
+
+
+def test_a_table_of_references():
+    """A place that holds a table a reference does is one, and leads where the others that hold it do; a table that two kinds hold says nothing."""
+    def holds(at, *names):
+        return [x for n in names for x in (("488D15", T(n)), st("rax", at, "rdx"))]
+    keep = [st("rcx", 0x18, "rcx"), RET]
+    game = {"keep": keep, "main": fn(*WORLD_IN, *holds(0xC0, "all", "lairs"), *holds(0xF0, "lairs"), *holds(0x120, "all"), *holds(0x150, "more"),
+                                     lea("rcx", "rax", 0xC0), ("E8", "keep")),
+            "puts": [*LAIR, st("rax", 0xE0, "rcx"), RET], "bears": [*CAPTAIN, ("488B05", WORLD), ld("rax", "rax", 0x68), st("rax", 0x140, "rcx"), RET]}
+    work, _sym = work_of(game)
+    tables = work.tables()
+    refs = work.references(tables)
+    assert {p[0] for _n, p in refs} == {0xC0, 0xF0, 0x120}
+    assert links(work) == {("World", (0xE0,)): "Lair", ("World", (0x140,)): "Captain"}
+    assert {p[0]: to for (_n, p), to in work.targets(refs, tables, links(work)).items()} == {0xC0: "Lair", 0xF0: "Lair", 0x120: "Captain"}
+    alone = {("World", (0xC0,)): "Lair", ("World", (0x120,)): "Captain"}
+    assert work.targets(refs, {at: {1: 2} for at in refs}, {(n, (p[0] + 0x20,)): to for (n, p), to in alone.items()}) == alone
 
 
 def test_a_pointer_handed_to_an_object_s_function():
     """One that reads a named place of the only object it is otherwise handed; the start is any object's."""
     def game(off):
         return {"digs": [ld4("rax", "rcx", off), RET], "main": fn(*LAIR, ("E8", "digs")), "hands": fn(*WORLD_IN, ld("rcx", "rax", 0x90), ("E8", "digs"))}
-    assert links(work_of(game(0x10))[0]) == {("World", 0x90): "Lair"} and links(work_of(game(0x18))[0]) == {}
+    assert links(work_of(game(0x10))[0]) == {("World", (0x90,)): "Lair"} and links(work_of(game(0x18))[0]) == {}
     both = {**game(0x10), "third": fn(*WORLD_IN, mv("rcx", "rax"), ("E8", "digs"))}          # a World has a named place at +0x10 too
     assert links(work_of(both)[0]) == {}
 
@@ -392,14 +608,20 @@ def test_one_build_s_document():
     doc = savedwork.document(work, GOT, {})
     assert doc["lookup"]["function"] == f"0x{sym['looks']:x}" and [k["at"] for k in doc["keys"]] == ["0x80"]
     assert doc["getters"][f"0x{sym['first']:x}"] == "Captain" and doc["functions"] == len(work.done) and doc["workers"][f"0x{sym['looks']:x}"]["0"] == "World"
-    assert [("own" in r, r["to"]) for r in savedwork.document(work_of({**KEYED, **KEEPS}, with_pools)[0], GOT, {})["links"]] == [(True, "World")]
+    keeps = fn(*WORLD_IN, mv("rcx", "rax"), ("E8", "keep"))
+    more = {"keep": [st("rcx", 0x18, "rcx"), st("rcx", 0, "rcx"), st("rcx", 8, "rcx"), RET], "keeps": keeps, "list": walks(0xA0, 0x18)}
+    doc, sym = (got := work_of({**KEYED, **more}, with_pools)) and savedwork.document(got[0], GOT, {}), got[1]
+    by = {"by": f"0x{sym['keep']:x}"}
+    assert doc["links"] == [] and doc["references"] == [{"at": "World+0x0", **by}] == doc["heads"]        # its own address leads to no other
+    assert doc["lists"] == [{"at": "World+0xa0", "how": "range", "end": 8, "stride": 0x18, "by": f"0x{sym['list']:x}"}]
     assert json.loads(savedwork.dump(doc, {"generator": "g", "build": "b"})) == {"generator": "g", "build": "b", **json.loads(json.dumps(doc))}
 
 
 # -- both builds -----------------------------------------------------------------------------------------
 def shows(**more):
     """What one build shows: a link, a key and the lookup, and a place 4 bytes wide."""
-    return {"links": [{"at": "A+0x8", "to": "B", "by": "0x10"}], "behind": [], "held": [], "keys": [{"in": "A", "is": "object", "at": "0x20", "by": "0x18"}],
+    return {"links": [{"at": "A+0x8", "to": "B", "by": "0x10"}], "lists": [], "arrays": [], "sizes": [], "references": [], "heads": [],
+            "behind": [], "held": [], "keys": [{"in": "A", "is": "object", "at": "0x20", "by": "0x18"}],
             "lookup": {"function": "0x30", "of": "Mgr", "to": "A", "path": [0], "key": 1, "record": 0, "number": 8}, "functions": 3, "getters": {},
             "classes": {"A": fields.to_json({0x40: {("float", 4): (0x50, 0x51)}})}, **more}
 
@@ -408,20 +630,56 @@ def test_only_what_both_builds_show_counts():
     other = shows(links=[{"at": "A+0x8", "to": "B", "by": "0x11"}], lookup={**shows()["lookup"], "function": "0x31"})
     got = savedwork.agreed({"s": shows(), "g": other})
     assert got["links"] == [{"at": "A+0x8", "to": "B", "by": {"s": "0x10", "g": "0x11"}}] and got["lookup"]["function"] == {"s": "0x30", "g": "0x31"}
-    assert got["differ"] == [] and savedwork.compare(shows(), other) == {"alike": 1, "fuller": [], "differ": [], "one": [], "ways": 2}
+    assert got["differ"] == [] and savedwork.compare(shows(), other) == {
+        "alike": 1, "fuller": [], "differ": [], "one": [], "ways": 2, "lists": 0, "arrays": 0, "sizes": 0, "references": 0, "heads": 0}
     moved = shows(links=[{"at": "A+0x8", "to": "C", "by": "0x11"}], keys=[], lookup={**shows()["lookup"], "record": 8})
     got = savedwork.agreed({"s": shows(), "g": moved})
     assert (got["links"], got["keys"], got["lookup"]) == ([], [], None) and got["differ"] == ["links A+0x8 B", "links A+0x8 C", "keys A 0x20 object", "lookup"]
     assert savedwork.compare(shows(), shows(lookup=None))["differ"] == ["lookup"]
-    own = [{"at": "A+0x8", "to": "A", "own": True, "by": "0x10"}]
-    assert savedwork.agreed({"s": shows(links=own), "g": shows(links=own)})["links"] == [{**own[0], "by": {"s": "0x10", "g": "0x10"}}]
-    assert savedwork.agreed({"s": shows(links=own), "g": shows(links=[{"at": "A+0x8", "to": "A", "by": "0x10"}])})["links"] == []
+    row = {"at": "A+0x40", "count": 3, "stride": 8, "by": "0x1"}
+    one, other = (shows(arrays=[{**row, "count": n}], sizes=[{"at": "A", "size": 0x60 + n, "by": "0x2"}]) for n in (3, 4))
+    assert savedwork.compare(one, other)["differ"] == ["arrays A+0x40 3 8", "arrays A+0x40 4 8", "sizes A 100", "sizes A 99"]
+    got = savedwork.agreed({"s": one, "g": one})
+    assert got["arrays"] == [{**row, "by": {"s": "0x1", "g": "0x1"}}] and got["sizes"] == [{"at": "A", "size": 0x63, "by": {"s": "0x2", "g": "0x2"}}]
+
+
+def test_a_list_is_as_wide_on_both_builds():
+    row = {"at": "A+0x40", "how": "range", "end": 8, "stride": 0x28, "by": "0x1"}
+    assert savedwork.agreed({"s": shows(lists=[row]), "g": shows(lists=[row])})["lists"] == [{**row, "by": {"s": "0x1", "g": "0x1"}}]
+    got = savedwork.agreed({"s": shows(lists=[row]), "g": shows(lists=[{**row, "stride": 8}])})
+    assert got["lists"] == [] and got["differ"] == ["lists A+0x40 range 8 40", "lists A+0x40 range 8 8"]
+
+
+def test_what_one_build_shows_and_the_other_only_does_not():
+    """A class is shown by a method called on it, a reference by the function that makes it one: a compiler may write either out in place.
+    That is no disagreement, but two classes are. A list's elements of a reference's size are references where one build shows it."""
+    ways = [{"at": "A+0x8", "is": "B", "by": [["method", "0x1", 0]]}]
+    got = savedwork.agreed({"s": shows(behind=ways), "g": shows()})
+    assert (got["behind"], got["differ"], got["one"]) == ([], [], ["behind A+0x8 B"])
+    assert savedwork.agreed({"s": shows(behind=ways), "g": shows(behind=[{**ways[0], "is": "C"}])})["differ"] == ["behind A+0x8 B", "behind A+0x8 C"]
+    refs = [{"at": "A[0x40]+0x0", "by": "0x5"}, {"at": "A[0x60]+0x0", "by": "0x6"}, {"at": "A+0x80", "by": "0x7"}]
+    rows = [{"at": f"A+0x{at:x}", "how": "range", "end": 8, "stride": wide, "by": "0x1"} for at, wide in ((0x40, 0x28), (0x60, 0x30))]
+    got = savedwork.agreed({"s": shows(lists=rows, references=refs, heads=refs[:1]), "g": shows(lists=rows)})
+    assert got["references"] == [{"at": "A[0x40]+0x0", "by": {"s": "0x5"}}] and got["heads"] == [] and got["differ"] == []
+    assert got["one"] == ["references A+0x80", "references A[0x60]+0x0", "heads A[0x40]+0x0"]
+    both = savedwork.agreed({"s": shows(references=refs[2:], heads=refs[2:]), "g": shows(references=refs[2:], heads=refs[2:])})
+    assert both["references"] == both["heads"] == [{"at": "A+0x80", "by": {"s": "0x7", "g": "0x7"}}]
+
+
+def test_where_references_lead_on_both_builds():
+    """One build may show it alone; two classes are a disagreement."""
+    refs = {to: [{"at": "A+0x80", **({"to": to} if to else {}), "by": "0x7"}] for to in ("B", "C", "")}
+    got = savedwork.agreed({"s": shows(references=refs["B"]), "g": shows(references=refs[""])})
+    assert got["references"] == [{"at": "A+0x80", "to": "B", "by": {"s": "0x7", "g": "0x7"}}] and got["differ"] == []
+    got = savedwork.agreed({"s": shows(references=refs["B"]), "g": shows(references=refs["C"])})
+    assert got["references"] == [{"at": "A+0x80", "by": {"s": "0x7", "g": "0x7"}}] and got["differ"] == ["references A+0x80 B C"]
 
 
 def test_a_disagreement_fails_the_comparison():
     cats = [{"build": {"name": b}, "classes": [], "savedwork": shows()} for b in BUILDS]
     r = compare_builds(*cats)
-    line = "| What the code that works on the saved objects shows (roadmap 3.16) | 1 places alike, 0 on one build only, 2 pointers and keys alike, 0 differ |"
+    line = "| What the code that works on the saved objects shows (roadmap 3.16) | 1 places alike, 0 on one build only, " \
+           "2 pointers and keys, 0 lists, 0 arrays in place, 0 sizes, 0 references and 0 heads of linked lists alike, 0 differ |"
     assert r["agree"] and line in compare_md(r).split("\n")
     cats[1]["savedwork"] = shows(keys=[])
     r = compare_builds(*cats)
@@ -435,7 +693,11 @@ def test_the_report():
     assert "3 functions work on one, 0 of them return one. 1 places touched, 1 with a proven width." in text
     assert "- a A is looked up by its key by 0x30: a Mgr in, a record at +0x0 of the key and a number at +0x8" in text and "- key: A+0x20\n- A+0x8 leads to B" in text
     assert "- no lookup by key" in savedwork.report_lines(shows(lookup=None))
-    assert "- A+0x8 holds its object's own address" in savedwork.report_lines(shows(links=[{"at": "A+0x8", "to": "A", "own": True, "by": "0x10"}]))
+    row = {"at": "A+0x40", "how": "range", "end": 8, "stride": 8, "by": "0x1"}
+    said = "\n".join(savedwork.report_lines(shows(lists=[row, row], references=[{"at": "A+0x50", "by": "0x1"}], sizes=[{"at": "A", "size": 0x60, "by": "0x2"}],
+                                                arrays=[{"at": "A+0x58", "count": 2, "stride": 4, "by": "0x1"}])))
+    assert "2 lists are walked that the save code does not name, 1 arrays in place indexed; 1 references to objects and 0 heads or nodes of linked lists." in said
+    assert "- A+0x58: an array of 2, 0x4 bytes each\n- A: 0x60 bytes, freed so by 0x2" in said
 
 
 SAVED = {"objects": [{"name": "A", "fields": [
@@ -448,8 +710,8 @@ SAVED = {"objects": [{"name": "A", "fields": [
 
 def test_the_places_that_have_a_name():
     got = savedwork.named(SAVED)
-    assert {n: sorted(v) for n, v in got.items()} == {"A": [0, 8, 0xC, 0x30], "A[0x10]": [4]}
-    assert savedwork.named(SAVED, True)["A[0x20]"] == {0: {"is": "value", "kind": "record", "width": 8}}
+    assert {n: sorted(v) for n, v in got.items()} == {"A": [0, 8, 0xC, 0x30], "A[0x10]": [4], "A[0x20]": [0]}
+    assert got["A[0x20]"] == {0: {"is": "value", "kind": "record", "width": 8}}
 
 
 @pytest.mark.parametrize("name, at, row, ok", [
@@ -477,12 +739,14 @@ def docs():
 @pytest.fixture(scope="module")
 def together(docs):
     search = {b: committed(b, "arguments")["properties"]["machinery"]["lookup"] for b in BUILDS}
-    return savedwork.proven(docs, committed(BUILDS[0], "saved"), {b: committed(b, "schemas") for b in BUILDS}, search)
+    return savedwork.proven(docs, {b: committed(b, "schemas") for b in BUILDS}, search)
 
 
 def test_the_builds_show_the_same(docs):
     c = savedwork.compare(*docs.values())
-    assert (c["alike"], len(c["fuller"]), c["differ"], c["one"], c["ways"]) == (824, 7, [], [], 29)
+    assert (c["alike"], len(c["fuller"]), c["differ"], c["one"], c["ways"]) == (
+        977, 10, [], ["behind QuestMgr[0x3d8]+0x20 Quest", "heads FactionMember[0x3b8]+0x8", "heads GauntletMgr[0x28]+0x8", *c["one"][3:]], 31)
+    assert len(c["one"]) == 27 and [c[k] for k in ("lists", "arrays", "sizes", "references", "heads")] == [68, 7, 10, 29, 41]
     assert all(d["functions"] > 5800 and len(d["getters"]) > 100 for d in docs.values())
 
 
@@ -492,7 +756,7 @@ def test_how_the_game_finds_a_captain(together):
                     "path": [0x98, 0x28, 0x18, 0], "key": 1, "record": 0, "number": 8}
     assert [(k["in"], k["at"]) for k in together["keys"]] == [
         ("AISpawnerAmbientGangSimEvent", "0x1c8"), ("AISpawnerAmbientNemesis", "0x1c0"), ("CCharacter", "0x2708"), ("Faction", "0x160"),
-        ("FactionMember", "0x2c8"), ("InventoryItemUI", "0x8c0"), ("Participant", "0x28"), ("Relationship", "0x50"), ("Relationship", "0x60")]
+        ("FactionMember", "0x2c8"), ("FactionMember[0x2e8]", "0x0"), ("FactionMgr[0x110]", "0x0"), ("InventoryItemUI", "0x8c0"), ("Participant", "0x28"), ("Relationship", "0x50"), ("Relationship", "0x60")]
 
 
 def test_a_captain_s_boss_is_a_key(together):
@@ -503,9 +767,10 @@ def test_a_captain_s_boss_is_a_key(together):
 
 def test_what_leads_where(together):
     assert [(r["at"], r["to"]) for r in together["links"]] == [
-        ("Faction+0x18", "Faction"), ("Faction+0x20", "FactionPool"), ("Faction+0x88", "FactionMember"), ("FactionMember+0x4f0", "SimEvent"),
-        ("GauntletMgr+0x18", "GauntletMgr"), ("NemesisGearUnlock+0x18", "Equipment"), ("QuestData+0x18", "QuestData")]
-    assert [(r["at"], r["is"]) for r in together["behind"]] == [("FactionMember+0x48", "CCharacter"), ("Inventory+0x38", "InventoryItem")]
+        ("Faction+0x20", "FactionPool"), ("Faction+0x88", "FactionMember"), ("FactionMember+0x4f0", "SimEvent"), ("FactionMgr[0x80]+0x8", "FactionPool"),
+        ("Inventory+0x1c8", "Equipment"), ("NemesisGearUnlock+0x18", "Equipment")]
+    assert [(r["at"], r["is"]) for r in together["behind"]] == [
+        ("FactionMember+0x48", "CCharacter"), ("Inventory+0x38", "InventoryItem"), ("QuestMgr[0x1a8]+0x20", "Quest")]
     assert [(r["at"], r["to"]) for r in together["held"]] == [
         ("CCharacter+0x2348", "Inventory"), ("CPlayerObj+0x2ec8", "SMCStorage"), ("CWorldUICharacter+0x768", "Inventory"), ("CombatProp+0x3f8", "Inventory"),
         ("FactionMemberProp+0x3a0", "FactionMember"), ("FactionMemberProp+0x3d8", "Inventory"), ("InventoryItem+0x180", "Inventory"),
@@ -520,14 +785,37 @@ def test_the_inventory_is_where_the_way_in_says(together):
 
 
 def test_control_what_the_uses_prove_of_named_places(together):
-    """None of the 136 named places that they decide too is decided otherwise than it is saved."""
-    assert savedwork.control(committed(BUILDS[0], "saved"), together["rows"]) == (136, [])
+    """None of the 147 named places that they decide too is decided otherwise than it is saved."""
+    assert savedwork.control(committed(BUILDS[0], "saved"), together["rows"]) == (147, [])
 
 
 def test_the_records_of_known_types(together):
     got = {f"{n}+0x{at:x}": r["struct"] for (n, at), r in together["records"].items()}
-    assert len(got) == 41 and [got[f"FactionMember+0x{at:x}"] for at in (0x188, 0x318, 0x328)] == ["Combat_Tree", "Faction_Role", "Faction_Tribe"]
-    assert got["FactionMgr[0x98]+0x0"] == got["Faction+0xd8"] == "Faction_Definition"
+    assert len(got) == 72 and [got[f"FactionMember+0x{at:x}"] for at in (0x188, 0x318, 0x328)] == ["Combat_Tree", "Faction_Role", "Faction_Tribe"]
+    assert got["FactionMgr[0x98]+0x0"] == got["Faction+0xd8"] == "Faction_Definition" and got["FactionMember[0x198]+0x0"] == "Faction_Trait"
+
+
+def test_the_lists_and_references_the_exes_agree_on(together):
+    """A captain's traits, and the captains that guard one: a list of keys; what a reference leads to, its table says."""
+    rows = {r["at"]: (r["how"], r["stride"]) for r in together["lists"]}
+    assert rows["FactionMember+0x198"] == ("range", 8) and rows["FactionMember+0x2e8"] == ("range", 16) and rows["QuestMgr+0x1a8"] == ("range", 0x28)
+    to = {r["at"]: r.get("to") for r in together["references"]}
+    assert {k: v for k, v in to.items() if not k.startswith("QuestMgr")} == {
+        "Faction+0x0": "FactionPool", "Faction+0x68": "FactionMember", "FactionMember+0x28": "CCharacter", "FactionMember+0x4d0": "SimEvent",
+        "FactionMember[0x3b8]+0x0": "Quest", "GauntletMgr+0x0": None, "GauntletMgr[0x28]+0x0": None, "QuestData+0x0": "Quest"}
+    assert [v for k, v in to.items() if k.startswith("QuestMgr")] == ["Quest"] * 21
+    assert {"FactionPool+0x30", "FactionPool+0x48", "FactionPool+0x60"} <= {r["at"] for r in together["heads"]}
+
+
+def test_the_arrays_and_sizes_the_exes_agree_on(together):
+    """QuestMgr has three lists of quests for each of the ways a quest starts (EQuestActivationType: 7)."""
+    assert [(r["at"], r["count"], r["stride"]) for r in together["arrays"]] == [
+        ("AmbushMgr+0x50", 30, 0x18), ("FactionPool+0xb4", 4, 1), ("GameDataVars+0x20", 3, 8), ("Inventory+0x18", 10, 0x28), ("Inventory+0x1a8", 15, 0x28),
+        ("QuestMgr+0x1a8", 7, 0x50), ("SMCStorage+0xe0", 15, 8)]
+    assert len(next(e for e in committed(BUILDS[0], "schemas")["enums"] if e["name"] == "EQuestActivationType")["values"]) == 7
+    assert {r["at"]: r["size"] for r in together["sizes"]} == {
+        "FactionMember": 0x528, "FactionMemberInventory": 0x100, "FactionMemberInventoryEquipment": 0x110, "FortUpgrades": 0x48, "HierarchyMenuOverrides": 0x20,
+        "Item": 0x30, "LootTags": 0x18, "NemesisGearName": 0x20, "SMCStorage": 0x1C0, "SocketMgr": 0x18}
 
 
 # -- the exes --------------------------------------------------------------------------------------------
@@ -536,7 +824,7 @@ def test_the_exe_s_own_lookup_finds_captains(request, docs, build):
     """The function is run on made-up factions; and with the key's two places taken the other way round, it finds none."""
     pe, find = request.getfixturevalue(f"{build.split('-')[0]}_table").pe, docs[build]["lookup"]
     shapes = Shapes(committed(build, "saved"))
-    shapes.links.update({(at["at"].partition("+")[0], int(at["at"].partition("+")[2], 16)): at["to"] for at in docs[build]["links"]})
+    shapes.links.update({(at["at"].partition("+")[0], (int(at["at"].partition("+")[2], 16),)): at["to"] for at in docs[build]["links"]})
     made_up = savedwork.Factions(shapes, find["of"], tuple(find["path"]))
     assert made_up.finds(pe, int(find["function"], 16), 0, find["key"], (find["record"], find["number"]))
     assert not made_up.finds(pe, int(find["function"], 16), 0, find["key"], (find["record"], find["number"] + 4))

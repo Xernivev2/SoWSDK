@@ -21,6 +21,9 @@ on until no function is handed anything new.
   its start (any object has a start).
 - A pointer to an object of a CLASS is shown as pointed.py shows one: by what a function it is handed to uses of the class's own part, or by
   a class check. One of a class's own pointers leads to an object here by the second rule of a link.
+- AN ARRAY IN PLACE is one whose address is handed to a function that indexes it, or builds it element by element (inplace.py): how long
+  it is and how wide an element. What the code does with any element is filed under the first.
+- An object's SIZE is what the game's free is handed with its address (`operator delete(p, size)`, which the classes' destructors call).
 - A function that reaches below the address it is handed reads a block's header (the allocator's free): it is left out, as in fields.py.
 - THE LOOKUP: a captain is found by a KEY, its faction's record and its number in that faction's list. The function is one of two
   parameters that returns a FactionMember of the FactionMgr it is given; where its key has the two, running it on made-up factions
@@ -44,10 +47,11 @@ from .database import CATEGORY, RECORD as RECORD_AT
 from .emulate import EmuError, Program
 from .flowgraph import FlowGraph
 from .globalobj import PlacesByTarget
+from .inplace import MOST, Builders, Indexers
 from .insns import Decoder
 from .luahelpers import HelperReader
 from .objclass import ObjectClasses
-from .objwalk import BESIDE, DEEP, FAR, NONE, NUM, OWN, PARAMS, SET, in_doubt, of_object, step
+from .objwalk import BESIDE, DEEP, FAR, IMAGE, NONE, NUM, OWN, PARAMS, SET, in_doubt, of_object, step
 from .picks import Picks
 from .recordtypes import READ_AS
 from .savefile import ANSWER, FLOAT, INT, RECORD, SAVED, TEXT, TIMES, UINT, SaveWalk, SaveWalks, form, is_a, named_calls
@@ -60,7 +64,9 @@ LIST = 16                         # bytes of a list: its first pointer, and its 
 LEAF = 0x100                      # and of the longest function .pdata does not list
 MADE, APART, STEPS = 0x5_0000_0000, 0x10000, 2000       # where the made-up factions lie, how far apart, and the instructions a run may take
 FACTIONS, MEMBERS, NOBODY = 3, 4, 0xFFFFFFFF            # how many of each; the number no captain has
+ITSELF, TARGET, REFERENCE = 0x18, 0x20, 0x28   # a reference to an object that may go: where it has its own address and the object's, and its size
 Path = Tuple[int, ...]
+Where = Tuple[str, Path]          # a place: the object it lies in, the way to the list's element it lies in, and its offset there
 
 
 class Place(NamedTuple):
@@ -79,7 +85,10 @@ class Shapes:
         self.fields = {o["name"]: o["fields"] for o in doc["objects"]}
         self.names = sorted(self.fields)
         self.ways = {(int(w["global"], 16), tuple(w["path"])): o["name"] for o in doc["objects"] for w in o["ways"]}
-        self.links: Dict[Tuple[str, int], str] = {}
+        self.links: Dict[Where, str] = {}               # {a pointer's place: the object it leads to}
+        self.lists: Dict[Where, Dict] = {}              # {the place of a list's first pointer: its "how", "end" and "stride"}
+        self.arrays: Dict[Where, Dict] = {}             # {the place of an array's first element: its "count" and "stride"}
+        self.through: Set[str] = set()                  # the objects the paths asked about lead through, until it is emptied
 
     def root(self, name: str) -> int:
         return OBJECT + self.names.index(name)
@@ -93,17 +102,20 @@ class Shapes:
         f = max((f for f in fields if f["at"] <= off), key=lambda f: f["at"], default=None)
         return f, off - f["at"] if f else off
 
+    def size(self, f: Dict) -> int:
+        """The bytes of a named field."""
+        return {"object": lambda: self.least(f["object"]), "row": lambda: f["stride"] * f["count"], "list": lambda: LIST, "pointer": lambda: 8,
+                "union": lambda: max(x["width"] for x in f["of"])}.get(f["is"], lambda: f["width"])()
+
     def least(self, name: str) -> int:
         """Where an object's last named field ends."""
-        def size(f: Dict) -> int:
-            return {"object": lambda: self.least(f["object"]), "row": lambda: f["stride"] * f["count"], "list": lambda: LIST, "pointer": lambda: 8,
-                    "union": lambda: max(x["width"] for x in f["of"])}.get(f["is"], lambda: f["width"])()
-        return max((f["at"] + size(f) for f in self.fields[name]), default=0)
+        return max((f["at"] + self.size(f) for f in self.fields[name]), default=0)
 
     def inside(self, name: str, off: int) -> Tuple[str, int]:
         """The object in place that an offset of an object lies in, as far as its named fields go, and where in it; in a row of
         elements, the first one's."""
         while True:
+            off = self.folded(name, (), off)
             f, d = self.field(self.fields[name], off)
             if f is not None and f["is"] == "row" and d < f["stride"] * f["count"]:
                 d %= f["stride"]
@@ -114,6 +126,20 @@ class Shapes:
                 name, off = f["object"], d
             else:
                 return name, off
+
+    def folded(self, name: str, left: Path, off: int) -> int:
+        """An offset in an array in place as that in its first element."""
+        for (n, path), row in self.arrays.items():
+            if n == name and path[:-1] == left and 0 <= off - path[-1] < row["stride"] * row["count"]:
+                off = path[-1] + (off - path[-1]) % row["stride"]
+        return off
+
+    def first(self, name: str, path: Path) -> Where:
+        """A place, with that in the first element of each array on the way."""
+        out: Path = ()
+        for off in path:
+            out += (self.folded(name, out, off),)
+        return name, out
 
     def _within(self, of: Dict, off: int) -> Optional[Tuple[str, int]]:
         """The object that an offset of a list's element, or of what a pointer leads to, lies in, and where in it."""
@@ -136,18 +162,51 @@ class Shapes:
             return None
         return {"is": "object", "object": f["to"]["object"]} if "object" in f["to"] else {"is": "struct", "fields": f["to"]["fields"]}
 
+    @staticmethod
+    def _rows(at: Dict) -> List[Dict]:
+        """The rows of a list's element, or of what a pointer leads to."""
+        return at["fields"] if at["is"] == "struct" else [{**at, "at": 0}]
+
+    def _follow(self, name: str, left: Path, off: int, rows: List[Dict]) -> Optional[Dict]:
+        """What the 8 bytes at a place lead to, by what was found of it or by the rows there."""
+        if (name, left + (off,)) in self.links:
+            return {"is": "object", "object": self.links[name, left + (off,)]}
+        for back in (0, LIST // 2):
+            row = self.lists.get((name, left + (off - back,)))
+            if row is not None and (not back or row["how"] == "range"):
+                return {"is": "struct", "fields": [], "stride": row["stride"], "back": back}
+        return self._leads(*self.field(rows, off))
+
+    def rows(self, name: str, left: Path) -> List[Dict]:
+        """The rows saved.json has of an object, or of what a path of its pointers leads to."""
+        rows = self.fields[name]
+        for i, off in enumerate(left):
+            got = self._follow(name, left[:i], off, rows)
+            rows = self._rows(got) if got is not None and got["is"] != "object" else []
+        return rows
+
+    def slot(self, name: str, path: Path) -> Tuple[Optional[Dict], int]:
+        """The row saved.json has of a place, or the last before it, and how far on the place is."""
+        return self.field(self.rows(name, path[:-1]), path[-1])
+
+    def is_one(self, name: str, path: Path) -> bool:
+        """A path that all is known of but its end, and that is no other place's."""
+        got = self.place(name, path)
+        return got.known and (got.object, got.path + (got.moved,)) == (name, path)
+
     def lead(self, name: str, path: Path, moved: int = 0) -> Place:
         """Where a path from an object leads; an offset in a list is that in its element."""
         left: Path = ()
         at: Optional[Dict] = {"is": "object", "object": name}
         for i, off in enumerate(path):
             off = off % at["stride"] if at.get("stride") else off
+            self.through.add(name)
             held = self._within(at, off)
             if held is not None:
                 (name, off), left = held, ()
-                got = {"is": "object", "object": self.links[held]} if held in self.links else self._leads(*self.field(self.fields[name], off))
             else:
-                got = self._leads(*self.field(at["fields"], off)) if at["is"] == "struct" else self._leads({**at, "at": 0}, off)
+                off = self.folded(name, left, off)
+            got = self._follow(name, left, off, self._rows(at) if held is None else self.fields[name])
             left += (off - (got or {}).get("back", 0),)
             if got is None:
                 return Place(name, left + path[i + 1:], moved, False)
@@ -156,8 +215,9 @@ class Shapes:
                 name, left = at["object"], ()
         if "stride" in at:
             moved = moved % at["stride"] if at["stride"] else moved
+        self.through.add(name)
         held = self._within(at, moved) if moved or at["is"] != "object" or "stride" in at else (name, 0)
-        return Place(held[0], (), held[1]) if held is not None else Place(name, left, moved)
+        return Place(held[0], (), held[1]) if held is not None else Place(name, left, self.folded(name, left, moved))
 
     def place(self, name: str, path: Path) -> Place:
         """The place at the end of a path: its object, the way to the list's element or the struct it lies in where that is no object, and its
@@ -171,12 +231,15 @@ class Shapes:
 
 
 class WorkWalk(SaveWalk):
-    """A walk that also says which addresses are stored: puts {(root, path): {(root, path, moved)}}."""
-    __slots__ = ("puts",)
+    """A walk that also says which addresses are stored: puts {(root, path): {(root, path, moved)}}, and which arrays in place are indexed or
+    built: indexed {(root, path, moved): {(how many elements, how wide)}}, and what is freed: freed {(root, path, moved): {how many bytes}}."""
+    __slots__ = ("puts", "indexed", "freed")
 
     def __init__(self):
         super().__init__()
         self.puts: Dict[Tuple, Set[Tuple]] = collections.defaultdict(set)
+        self.indexed: Dict[Tuple, Set[Tuple[int, int]]] = collections.defaultdict(set)
+        self.freed: Dict[Tuple, Set[int]] = collections.defaultdict(set)
 
 
 class WorkWalks(SaveWalks):
@@ -190,7 +253,10 @@ class WorkWalks(SaveWalks):
         self.settings = settings or self.settings
         self.gets: Dict[int, Optional[Tuple]] = {}      # {a small function: the one value it returns}
         self.askers: Dict[int, Set[int]] = collections.defaultdict(set)            # who asked for that
-        self.met: Dict[Tuple[str, int], Set[int]] = collections.defaultdict(set)   # {a pointer that leads to nothing known: who reads past it}
+        self.met: Dict[Where, Set[int]] = collections.defaultdict(set)             # {a pointer that leads to nothing known: who reads past it}
+        self.went: Dict[str, Set[int]] = collections.defaultdict(set)              # {an object: who follows a value through it}
+        self.indexers, self.builders = Indexers(self.pe), Builders(self.pe)
+        self.free: Optional[int] = None                 # the game's `operator delete(p, size)`
         self.fn, self.nested, self.deepest = 0, 0, 0
 
     def _walk(self, fn: int):
@@ -227,9 +293,13 @@ class WorkWalks(SaveWalks):
             name = self.shapes.name(root)
         if name is None or not path and root >= OBJECT:
             return v
+        self.shapes.through.clear()
         at = self.shapes.lead(name, path, moved)
+        for n in self.shapes.through:
+            self.went[n].add(self.fn)
         if not at.known:
-            self.met[at.object, at.path[0]].add(self.fn)
+            for n in range(len(at.path)):
+                self.met[at.object, at.path[:n + 1]].add(self.fn)
         return self.shapes.root(at.object), at.path, at.moved, width, guards
 
     def composed(self, got: Tuple, vals: Dict) -> Optional[Tuple]:
@@ -250,9 +320,32 @@ class WorkWalks(SaveWalks):
         got = super()._left(insn, ops, t, vals, guards, rec)
         if t is None or got and not is_a(got.get("rax"), ANSWER) or t in self.form.writers or t in self.form.readers:
             return got
+        first = self._indexed(t, vals, rec)
+        if first is not None:
+            return {"rax": first}
+        this = vals.get("rcx")
+        if of_object(this) and this[3] == 8:
+            wide, count, each = (vals.get(r) for r in ("rdx", "r8", "r9"))
+            if all(v is not None and v[0] == NUM for v in (wide, count)) and each is not None and each[0] == IMAGE and 1 < count[2] <= MOST and \
+                    wide[2] > 0 and self.pe.is_exec(each[2]) and self.builders(t):
+                rec.indexed[this[:3]].add((count[2], wide[2]))
+                k = each[2], (this[:4] + (NONE,), None, None, None), NONE, ()      # what builds an element is handed the first
+                rec.calls[k] = min(insn.address - self.base, rec.calls.get(k, insn.address))
         value = self.returned(t)
         value = self.composed(value, vals) if value is not None else None
         return got if value is None else {"rax": value}
+
+    def _indexed(self, t: int, vals: Dict, rec: WorkWalk) -> Optional[Tuple]:
+        """The address of an element that t is asked for: the first's stands for every one. What t frees is noted."""
+        this, size = vals.get("rcx"), vals.get("rdx")
+        if t == self.free and of_object(this) and this[3] == 8 and size is not None and size[0] == NUM:
+            rec.freed[this[:3]].add(size[2])
+        one = self.indexers(t) if of_object(this) and this[3] == 8 else None
+        if one is None:
+            return None
+        first = self.typed(this[:2] + (this[2] + one.offset, 8, this[4]))
+        rec.indexed[first[:3]].add((one.count, one.stride))
+        return first
 
     def _uses(self, insn, m, ops, at, after, vals, guards, rec):
         super()._uses(insn, m, ops, at, after, vals, guards, rec)
@@ -261,8 +354,10 @@ class WorkWalks(SaveWalks):
             if of_object(into) and into[3] == 8 and of_object(what) and what[3] == 8:
                 rec.puts[step(into, ops[0].mem.disp, 8)[:2]].add(what[:3])
         if m == "jmp" and (t := self._target(insn)) is not None and not self.fg.local(t, self.fg.primary(self.fn)):
-            value = self.returned(t)                    # a tail jump returns what it returns
-            rec.returns.append((self.composed(value, vals) if value is not None else None, guards))
+            value = self._indexed(t, vals, rec)         # a tail jump returns what it returns
+            if value is None and (got := self.returned(t)) is not None:
+                value = self.composed(got, vals)
+            rec.returns.append((value, guards))
 
     def _value(self, insn, m, ops, vals):
         v = super()._value(insn, m, ops, vals)
@@ -299,12 +394,19 @@ class Work:
         for fn, name in start.items():
             if name is not None:
                 self.given[fn, 0].add((Place(name), NONE))
-        self.why: Dict[Tuple[str, int], int] = {}       # {a link: the function that shows it}
+        self.why: Dict[Where, int] = {}                 # {a link, a list or an array: the function that shows it}
         self._spread(set(start))
-        while more := self._links():
-            self.why.update({at: fn for at, (_name, fn) in more.items()})
-            self.shapes.links.update({at: name for at, (name, _fn) in more.items()})
-            self._spread(self._again(more))
+        while (arrays := self._arrays()) or (more := self._links()) or (lists := self._lists()):
+            if arrays:
+                self._spread(self._again(self._one_for_all(arrays)))
+            elif more:
+                self.why.update({at: fn for at, (_name, fn) in more.items()})
+                self.shapes.links.update({at: name for at, (name, _fn) in more.items()})
+                self._spread(self._again(self._past(more)))
+            else:
+                self.why.update({at: row.pop("by") for at, row in lists.items()})
+                self.shapes.lists.update(lists)
+                self._spread(self._again(self._past([*lists, *((name, path[:-1] + (path[-1] + row["end"],)) for (name, path), row in lists.items())])))
 
     # -- who works on them -------------------------------------------------------------------------------------
     def resolve(self, fn: int, v: Optional[Tuple]) -> List[Given]:
@@ -391,42 +493,168 @@ class Work:
         return out
 
     # -- what a pointer leads to ---------------------------------------------------------------------------------
-    def _links(self) -> Dict[Tuple[str, int], Tuple[str, int]]:
+    def _links(self) -> Dict[Where, Tuple[str, int]]:
         """{a pointer's place: (the object it leads to, the function that shows it)}, of those not known yet."""
         out = {at: next(iter(said.items())) for at, said in self._stored().items() if len(said) == 1 and None not in said and not self._known(*at)}
-        for (name, path), to in sorted(self.handed.items()):
-            if len(path) == 1 and (name, path[0]) not in out and not self._known(name, path[0]):
+        for at, to in sorted(self.handed.items()):
+            if at not in out and self.shapes.is_one(*at) and not self._known(*at):
                 said = {self.only(t): t for t, j in sorted(to, reverse=True) if j == 0 and self.only(t)}
                 if len(said) == 1:
-                    out[name, path[0]] = next(iter(said.items()))
+                    out[at] = next(iter(said.items()))
         return out
 
-    def _known(self, name: str, off: int) -> bool:
-        """What lies there is known to lead to an object, or is a list's."""
-        f, d = self.shapes.field(self.shapes.fields[name], off)
-        return (name, off) in self.shapes.links or f is not None and f["is"] == "list" and d < LIST
+    def _lists(self) -> Dict[Where, Dict]:
+        """{the place of a list's first pointer: {"how", "end", "stride", "by": a function that walks it}}, of those not known yet: one whose
+        end every function that walks it reads at one place, and whose elements all find equally wide."""
+        ends: Dict[Where, Set[Tuple[str, int]]] = collections.defaultdict(set)
+        steps: Dict[Where, Set[int]] = collections.defaultdict(set)
+        by: Dict[Where, int] = {}
+        for fn in sorted(self.done, reverse=True):
+            w = self.walks.walk(fn)
+            for how, rows in (("array", w.arrays), ("range", w.ranges)):
+                for (root, path), got in rows.items():
+                    for at, _doubt in self._places(fn, root, path):
+                        k = at.object, at.path + (at.moved,)
+                        ends[k] |= {(how, end[-1] - path[-1]) for end, _size in got}
+                        steps[k] |= {size for _end, size in got} - {None}
+                        by[k] = fn
+            for (root, path), wide in w.strides.items():
+                for at, _doubt in self._places(fn, root, path):
+                    steps[at.object, at.path + (at.moved,)] |= wide
+        return {k: {"how": min(e)[0], "end": min(e)[1], "stride": min(steps[k]), "by": by[k]} for k, e in sorted(ends.items())
+                if len(e) == 1 and len(steps[k]) == 1 and not self._known(*k)}
 
-    def _stored(self) -> Dict[Tuple[str, int], Dict[Optional[str], int]]:
-        """{a place in an object: {the object whose address is stored there, None for another address: a function that does}}."""
-        out: Dict[Tuple[str, int], Dict[Optional[str], int]] = collections.defaultdict(dict)
+    def _arrays(self) -> Dict[Where, Dict]:
+        """{the place of an array's first element: {"count", "stride", "by": a function that has it indexed or built}}, of those not known yet: one no
+        field that has a name lies in, and all who index it agree on; one in an element of another lies in it whole."""
+        said: Dict[Where, Set[Tuple[int, int]]] = collections.defaultdict(set)
+        by: Dict[Where, int] = {}
+        for fn in sorted(self.done, reverse=True):
+            for v, sizes in self.walks.walk(fn).indexed.items():
+                for at, _doubt in self.resolve(fn, v + (8,)):
+                    if at.known:
+                        k = at.object, at.path + (at.moved,)
+                        said[k] |= sizes
+                        by[k] = fn
+        out: Dict[Where, Dict] = {}
+        for (name, path), sizes in sorted(said.items(), key=lambda x: (-max(n * s for n, s in x[1]), x[0])):
+            count, stride = min(sizes)
+            lo, hi = path[-1], path[-1] + count * stride
+            others = [(p[-1], r["stride"], r["count"]) for (n, p), r in {**self.shapes.arrays, **out}.items() if (n, p[:-1]) == (name, path[:-1])]
+            if len(sizes) == 1 and (name, path) not in self.shapes.arrays and not self._named(name, path, hi - lo) and \
+                    not any(lo < a + s * n and a < hi and not a <= lo < hi <= a + s for a, s, n in others):
+                out[name, path] = {"count": count, "stride": stride, "by": by[name, path]}
+        return out
+
+    def _named(self, name: str, path: Path, size: int) -> bool:
+        """A field that has a name lies in the `size` bytes from a place."""
+        rows = self.shapes.rows(name, path[:-1])
+        f, d = self.shapes.field(rows, path[-1])
+        return any(path[-1] <= r["at"] < path[-1] + size for r in rows) or f is not None and d < self.shapes.size(f)
+
+    def _one_for_all(self, arrays: Dict[Where, Dict]) -> Set[int]:
+        """Take these arrays: what was found of another element is forgotten, to be found of the first. The functions to read again."""
+        self.why.update({at: row.pop("by") for at, row in arrays.items()})
+        self.shapes.arrays.update(arrays)
+        for known in (self.shapes.links, self.shapes.lists):
+            for at in [at for at in known if self.shapes.first(*at) != at]:
+                del known[at], self.why[at]
+        for k, given in self.given.items():
+            self.given[k] = {(self._first(at), frozenset(self._first(p) for p in doubt)) for at, doubt in given}
+        for at in [at for at in self.handed if self.shapes.first(*at) != at]:
+            self.handed[self.shapes.first(*at)] |= self.handed.pop(at)
+        return {fn for name, _path in arrays for fn in self.walks.went[name]}
+
+    def _first(self, at: Place) -> Place:
+        name, path = self.shapes.first(at.object, at.path + (at.moved,))
+        return Place(name, path[:-1], path[-1], at.known)
+
+    def _known(self, name: str, path: Path) -> bool:
+        """What lies there is known to lead to an object, or is a list's."""
+        f, d = self.shapes.slot(name, path)
+        before = name, path[:-1] + (path[-1] - LIST // 2,)
+        return (name, path) in self.shapes.links or (name, path) in self.shapes.lists or before in self.shapes.lists or \
+            f is not None and f["is"] == "list" and d < LIST
+
+    def _stored(self) -> Dict[Where, Dict[Optional[str], int]]:
+        """{a place: {the object whose address is stored there, None for another address: a function that does}}. What lies in the same object is a
+        list's head or a reference, which leads to itself: it says nothing of what else may be stored there."""
+        out: Dict[Where, Dict[Optional[str], int]] = collections.defaultdict(dict)
         for fn in sorted(self.done, reverse=True):
             for (root, path), values in self.walks.walk(fn).puts.items():
-                what = {(at.object if not at.path and not at.moved else None) for v in values for at, _doubt in self.resolve(fn, v) if at.known}
+                what = {(at.object if not at.path and not at.moved else None) for v in values if v[:2] != (root, path[:-1])
+                        for at, _doubt in self.resolve(fn, v) if at.known}
                 for at, _doubt in self._places(fn, root, path) if what else ():
-                    if not at.path:
-                        out[at.object, at.moved].update({name: fn for name in what})
+                    out[at.object, at.path + (at.moved,)].update({name: fn for name in what})
         return out
 
-    def own(self) -> Set[Tuple]:
-        """The places of an object where its own address is stored, and no other known: in a parameter, one object all along (what is read
-        out of an object may be another of its kind)."""
-        own, other = set(), set()
-        for fn in self.done:
+    def own(self, off: int) -> Dict[Where, int]:
+        """{a place whose address is stored `off` bytes on: a function that does}. In what a parameter leads to, which is one thing all along:
+        what is read out of an object may be another of its kind."""
+        out: Dict[Where, int] = {}
+        for fn in sorted(self.done, reverse=True):
             for (root, path), values in self.walks.walk(fn).puts.items():
+                if root < len(PARAMS) and (root, path[:-1], path[-1] - off) in values:
+                    out.update({(at.object, at.path + (at.moved - off,)): fn for at, _doubt in self._places(fn, root, path)})
+        return out
+
+    def sizes(self) -> Dict[str, Tuple[int, int]]:
+        """{an object: (its bytes, a function that frees one)}, of those always freed with one size, which its named fields fit in."""
+        said: Dict[str, Dict[int, int]] = collections.defaultdict(dict)
+        for fn in sorted(self.done, reverse=True):
+            for v, sizes in self.walks.walk(fn).freed.items():
+                for at, _doubt in self.resolve(fn, v + (8,)):
+                    if at.known and not at.path and not at.moved:
+                        said[at.object].update({n: fn for n in sizes})
+        return {name: next(iter(by.items())) for name, by in sorted(said.items()) if len(by) == 1 and min(by) >= self.shapes.least(name)}
+
+    def tables(self) -> Dict[Where, Dict[int, int]]:
+        """{a place: {an address in the image that is stored there: a function that does}}, tables of functions among them."""
+        out: Dict[Where, Dict[int, int]] = collections.defaultdict(dict)
+        for fn in sorted(self.done, reverse=True):
+            for (root, path, _g), addresses in self.walks.walk(fn).images.items():
                 for at, _doubt in self._places(fn, root, path) if path else ():
-                    for v in values:
-                        (own if root < len(PARAMS) and not at.path and v == (root, path[:-1], path[-1] - at.moved) else other).add((at.object, at.moved))
-        return own - other
+                    out[at.object, at.path + (at.moved,)].update({a: fn for a in addresses})
+        return out
+
+    def references(self, tables: Optional[Dict[Where, Dict[int, int]]] = None) -> Dict[Where, int]:
+        """{the place of a reference: a function that shows it}: it holds its own address, or a table that one of those does, or a function
+        that takes one reads the same of it. `tables`: self.tables()."""
+        tables = self.tables() if tables is None else tables
+        out, more = {}, self.own(ITSELF)
+        while more:
+            out.update(more)
+            theirs = {a for at in out for a in tables.get(at, ())}
+            more = {at: min(fn for a, fn in held.items() if a in theirs) for at, held in tables.items() if at not in out and theirs & set(held)}
+            for fn in sorted(self.done, reverse=True):
+                for root, path in {(root, path) for root, path, _g in self.walks.walk(fn).uses if root < len(PARAMS) and path}:
+                    places = [at for at, _doubt in self._places(fn, root, path)]
+                    for off in (ITSELF, TARGET) if len(places) > 1 else ():
+                        those = {(at.object, at.path + (at.moved - off,)) for at in places}
+                        if not those.isdisjoint(out):
+                            more.update({at: fn for at in those - set(out)})
+        return out
+
+    @staticmethod
+    def targets(references: Iterable[Where], tables: Dict[Where, Dict[int, int]], leads: Dict[Where, str]) -> Dict[Where, str]:
+        """{a reference: what it leads to}. Each kind of reference has a table of its own, beside those of what it derives from: where the
+        ones that hold a table and are shown to lead somewhere all lead to one class, all that hold it do. `leads`: {a pointer: its class}."""
+        shown = {at: leads.get((at[0], at[1][:-1] + (at[1][-1] + TARGET,))) for at in references}
+        said: Dict[int, Set[str]] = collections.defaultdict(set)
+        for at, to in shown.items():
+            for a in tables.get(at, ()) if to is not None else ():
+                said[a].add(to)
+        out = {}
+        for at, to in shown.items():
+            by = {min(said[a]) for a in tables.get(at, ()) if len(said.get(a, ())) == 1}
+            if to is not None or len(by) == 1:
+                out[at] = to if to is not None else by.pop()
+        return out
+
+    def heads(self) -> Dict[Where, int]:
+        """{the place of a linked list's head, or of a node of one: a function that makes it lead to itself, both ways}."""
+        after, before = self.own(0), self.own(LIST // 2)
+        return {at: fn for at, fn in after.items() if at in before}
 
     def only(self, fn: int, j: int = 0) -> Optional[str]:
         """The one object a function's parameter is, where it reads a place of it that has a name, past its start."""
@@ -436,10 +664,13 @@ class Work:
         named = {f["at"] for f in self.shapes.fields[at.object]} - {0}
         return at.object if any(root == j and path and path[0] in named for root, path, _g in self.walks.walk(fn).uses) else None
 
-    def _again(self, more: Iterable[Tuple[str, int]]) -> Set[int]:
-        """The functions whose values go through a pointer now known to lead to an object: their walks are forgotten, and those of the callers
-        of a getter that returns something else for it."""
-        todo, out = {fn for at in more for fn in self.walks.met.pop(at, ())}, set()
+    def _past(self, more: Iterable[Where]) -> Set[int]:
+        """The functions whose values go through a pointer now known to lead to an object."""
+        return {fn for at in more for fn in self.walks.met.pop(at, ())}
+
+    def _again(self, todo: Set[int]) -> Set[int]:
+        """Of functions that now read otherwise: their walks are forgotten, and those of the callers of a getter that returns something else."""
+        out: Set[int] = set()
         while todo:
             out |= todo
             asked = {fn: self.walks.gets.pop(fn) for fn in todo if fn in self.walks.gets}
@@ -469,8 +700,8 @@ class Work:
                             have[k] = min((fn, where), have.get(k, (fn, where)))
         for (name, path), to in self.handed.items() if records else ():
             for f in sorted(f for f, j in self.passed(to) if j == 0 and f in records):
-                k = f"{READ_AS} {records[f]}", 8
-                out[name][path][k] = min((f, f), out[name][path].get(k, (f, f)))
+                for k in ((f"{READ_AS} {records[f]}", 8), ("pointer", 8)):         # it reads the record through it
+                    out[name][path][k] = min((f, f), out[name][path].get(k, (f, f)))
         return self._tails(out)
 
     def passed(self, to: Iterable[Tuple[int, int]]) -> Set[Tuple[int, int]]:
@@ -631,6 +862,11 @@ def spelled(name: str, path: Path) -> str:
     return name + "".join(f"[0x{x:x}]" for x in path)
 
 
+def placed(name: str, path: Path) -> str:
+    """A place: `FactionMgr[0x98]+0x8`."""
+    return pointed.key((spelled(name, path[:-1]), path[-1]))
+
+
 def tail_jumps(pe) -> PlacesByTarget:
     """Every `jmp rel32` of the code that may be one, by where it goes."""
     def pairs():
@@ -658,21 +894,20 @@ def loads(pe, globals_: Iterable[int]) -> Set[int]:
 
 def behind(work: Work, got: Dict, functions: Dict[int, Set[str]]) -> List[Dict]:
     """The objects' pointers that lead to an object of a class (pointed.shown). `got`: fields.places_of's, `functions`: fields.functions_of's."""
-    asked: Dict[Tuple[str, Path], Set[int]] = collections.defaultdict(set)
+    asked: Dict[Tuple[str, Tuple[Path]], Set[int]] = collections.defaultdict(set)       # as pointed.shown reads them, a path for an offset
     for fn in work.done:
         for (root, path, moved), records in work.walks.walk(fn).checks.items():
             for at, _doubt in work._places(fn, root, path) if path and not moved else ():
-                if not at.path:
-                    asked[at.object, (at.moved,)] |= records
-    out = []
-    for name, path in sorted(set(work.handed) | set(asked)):
-        f, d = work.shapes.field(work.shapes.fields[name], path[0])
-        if len(path) > 1 or work._known(name, path[0]) or f is not None and not d and f["is"] != "pointer":
+                asked[at.object, (at.path + (at.moved,),)] |= records
+    out, handed = [], {(name, (path,)): to for (name, path), to in work.handed.items()}
+    for name, (path,) in sorted(set(handed) | set(asked)):
+        f, d = work.shapes.slot(name, path)
+        if not work.shapes.is_one(name, path) or work._known(name, path) or f is not None and not d and f["is"] != "pointer":
             continue
-        proofs = pointed.shown((name, path[0]), {**got, "handed": work.handed, "asked": asked}, functions)
+        proofs = pointed.shown((name, path), {**got, "handed": handed, "asked": asked}, functions)
         cls = pointed.nearest(proofs, got["known"].line)
         if cls is not None:
-            out.append({"at": pointed.key((name, path[0])), "is": cls, "by": [[how, f"0x{f:x}", i] for how, f, i in sorted(proofs[cls])]})
+            out.append({"at": placed(name, path), "is": cls, "by": [[how, f"0x{f:x}", i] for how, f, i in sorted(proofs[cls])]})
     return out
 
 
@@ -687,16 +922,24 @@ def held(work: Work, got: Dict) -> List[Dict]:
     return out
 
 
-def worked(reader, doc: Dict, categories: Dict[str, str], enums: Iterable[Dict], settings=None) -> Work:
-    """Work of one exe. `doc`: its saved.json; `categories`: database.json's; `enums`: schemas.json's; `settings`: getters.returns'."""
-    return worked_on(reader, HelperReader(reader).stack.raises, own_blocks(reader), doc, categories, enums, settings)
+def free_of(classes: Iterable[Dict]) -> Optional[int]:
+    """The function the classes' destructors free an object with (classes.json's rows), where all call one."""
+    of = {d["delete"] for c in classes if (d := c["vtable"].get("destructor"))}
+    return int(of.pop(), 16) if len(of) == 1 else None
 
 
-def worked_on(reader, ends, blocks, doc: Dict, categories: Dict[str, str], enums: Iterable[Dict], settings=None) -> Work:
+def worked(reader, doc: Dict, categories: Dict[str, str], enums: Iterable[Dict], settings=None, free: Optional[int] = None) -> Work:
+    """Work of one exe. `doc`: its saved.json; `categories`: database.json's; `enums`: schemas.json's; `settings`: getters.returns'; `free`:
+    free_of's."""
+    return worked_on(reader, HelperReader(reader).stack.raises, own_blocks(reader), doc, categories, enums, settings, free)
+
+
+def worked_on(reader, ends, blocks, doc: Dict, categories: Dict[str, str], enums: Iterable[Dict], settings=None, free: Optional[int] = None) -> Work:
     """`ends(t)`: a call to t does not return; `blocks`: a decoder of the reader's code, with a cache."""
     pe, fg, decoder, shapes = reader.pe, FlowGraph(reader), Decoder(), Shapes(doc)
     walks = WorkWalks(reader, fg, ends, blocks, form(pe, decoder, named_calls(pe, decoder)),
                       {int(g, 16): path for path, g in categories.items()}, Picks(pe, enums), shapes, settings)
+    walks.free = free
     sites = CallSites(reader, fg, blocks)
     start: Dict[int, Optional[str]] = {fg.primary(fn): None for fn in loads(pe, {g for g, _path in shapes.ways})}
     start.update({int(fn, 16): o["name"] for o in doc["objects"] for fn in o["functions"]})
@@ -704,17 +947,25 @@ def worked_on(reader, ends, blocks, doc: Dict, categories: Dict[str, str], enums
 
 
 def document(work: Work, got: Dict, functions: Dict[int, Set[str]], records: Dict[int, str] = MappingProxyType({})) -> Dict:
-    """savedwork.json: {"functions": how many were read, "links", "behind", "held", "lookup", "keys", "getters": {a function: the object it returns},
+    """savedwork.json: {"functions": how many were read, "links", "sizes", "references", "heads", "lists", "arrays", "behind", "held",
+    "lookup", "keys", "getters": {a function: the object it returns},
     "workers": {a function: {its parameter: the object that is}}, "classes": {an object, or a list's elements: fields.to_json's rows}}."""
     places: Dict[str, Dict[int, Dict]] = collections.defaultdict(dict)
     for name, by in work.uses(records).items():
         for path, uses in by.items():
             if uses:
                 places[spelled(name, path[:-1])][path[-1]] = uses
-    find, own = lookup(work), work.own()
+    find, classes, tables = lookup(work), behind(work, got, functions), work.tables()
+    refs, ways = work.references(tables), {placed(*at): at for at in work.handed}
+    to = work.targets(refs, tables, {**work.shapes.links, **{ways[r["at"]]: r["is"] for r in classes if r["at"] in ways}})
     return {"functions": len(work.done),
-            "links": [{"at": pointed.key(at), "to": name, **({"own": True} if at in own else {}), "by": f"0x{work.why[at]:x}"} for at, name in sorted(work.shapes.links.items())],
-            "behind": behind(work, got, functions), "held": held(work, got), "lookup": find,
+            "links": [{"at": placed(*at), "to": name, "by": f"0x{work.why[at]:x}"} for at, name in sorted(work.shapes.links.items())],
+            "sizes": [{"at": name, "size": n, "by": f"0x{fn:x}"} for name, (n, fn) in work.sizes().items()],
+            "references": [{"at": placed(*at), **({"to": to[at]} if at in to else {}), "by": f"0x{fn:x}"} for at, fn in sorted(refs.items())],
+            "heads": [{"at": placed(*at), "by": f"0x{fn:x}"} for at, fn in sorted(work.heads().items())],
+            "lists": [{"at": placed(*at), **row, "by": f"0x{work.why[at]:x}"} for at, row in sorted(work.shapes.lists.items())],
+            "arrays": [{"at": placed(*at), **row, "by": f"0x{work.why[at]:x}"} for at, row in sorted(work.shapes.arrays.items())],
+            "behind": classes, "held": held(work, got), "lookup": find,
             "keys": keys(work, int(find["function"], 16), find["key"], got["known"], functions) if find else [],
             "getters": {f"0x{fn:x}": name for fn, name in work.getters().items()},
             "workers": {f"0x{fn:x}": {str(j): name for j, name in by.items()} for fn, by in work.workers().items()},
@@ -722,8 +973,8 @@ def document(work: Work, got: Dict, functions: Dict[int, Set[str]], records: Dic
 
 
 # -- both builds -----------------------------------------------------------------------------------------------------
-def named(doc: Dict, values: bool = False) -> Dict[str, Dict[int, Dict]]:
-    """{an object, or a list's elements: {offset: saved.json's row of a value there}}; with `values`, of lists of values too."""
+def named(doc: Dict) -> Dict[str, Dict[int, Dict]]:
+    """{an object, or a list's elements: {offset: saved.json's row of a value there}}."""
     out: Dict[str, Dict[int, Dict]] = {}
 
     def add(name: str, rows: List[Dict]):
@@ -731,22 +982,20 @@ def named(doc: Dict, values: bool = False) -> Dict[str, Dict[int, Dict]]:
         for f in rows:
             if f["is"] == "list" and f["of"]["is"] == "struct":
                 add(f"{name}[0x{f['at']:x}]", f["of"]["fields"])
-            elif f["is"] == "list" and f["of"]["is"] == "value" and values:
+            elif f["is"] == "list" and f["of"]["is"] == "value":
                 out[f"{name}[0x{f['at']:x}]"] = {0: f["of"]}
     for o in doc["objects"]:
         add(o["name"], o["fields"])
     return out
 
 
-def proven(docs: Dict[str, Dict], saved: Dict, schemas: Dict[str, Dict], search: Dict[str, str]) -> Dict:
+def proven(docs: Dict[str, Dict], schemas: Dict[str, Dict], search: Dict[str, str]) -> Dict:
     """What the header takes (emit_saved.py): `agreed` and {"rows": {an object, or a list's elements: fields.agreed's rows}, "records": {(such
-    a name, an offset): recordtypes.mark's row}, of the values that have a name too}. `saved`: one build's saved.json; `schemas`: each build's
-    schemas.json; `search`: recordtypes.mark's."""
+    a name, an offset): recordtypes.mark's row}, of the values that have a name too}. `schemas`: each build's schemas.json; `search`:
+    recordtypes.mark's."""
     out, rows = agreed(docs), fields.agreed(docs)
     setnames.mark(rows, docs, schemas)
     leading = {name: {off: r for off, r in fs.items() if r["kind"] == "pointer"} for name, fs in rows.items()}
-    for name, values in named(saved, True).items():
-        leading.setdefault(name, {}).update({at: {"kind": "pointer"} for at, f in values.items() if f.get("kind") == RECORD})
     objects = {(at["at"].partition("+")[0], int(at["at"].partition("+")[2], 16)) for at in out["links"] + out["behind"]}
     marked, _refused, _both = recordtypes.mark(leading, {b: d["classes"] for b, d in docs.items()}, {}, objects, setnames.declared(schemas),
                                                recordtypes.Types(next(iter(schemas.values()))["types"]), search)
@@ -771,15 +1020,33 @@ def control(saved: Dict, rows: Dict[str, Dict[int, Dict]]) -> Tuple[int, List[st
 
 
 def agreed(docs: Dict[str, Dict]) -> Dict:
-    """What every build shows of the links, the pointers to and from classes, the lookup and the keys: a row of each, with "by" the
-    function of each build; "differ": what one shows and another does not."""
-    out: Dict = {"differ": []}
-    for kind, name in (("links", "to"), ("behind", "is"), ("held", "to"), ("keys", "is")):
-        rows = {b: {(r.get("in"), r["at"], r[name], "own" if r.get("own") else None): r for r in d[kind]} for b, d in docs.items()}
+    """What every build shows of the links, the lists, the pointers to and from classes, the lookup and the keys: a row of each, with "by"
+    the function of each build; "differ": what one shows and another does not; "one": a class of what a pointer leads to that one build
+    shows, by a method called on it, where the other shows none (its compiler wrote the method out in place), or a reference or a head.
+    A list's elements are references where one build shows it: the list is as wide on both."""
+    out: Dict = {"differ": [], "one": []}
+    for kind, names in (("links", ("to",)), ("lists", ("how", "end", "stride")), ("arrays", ("count", "stride")), ("sizes", ("size",)),
+                        ("behind", ("is",)), ("held", ("to",)), ("keys", ("is",))):
+        rows = {b: {(r.get("in"), r["at"], *(r[n] for n in names)): r for r in d[kind]} for b, d in docs.items()}
         every = set().union(*rows.values()) if rows else set()
         both = {k for k in every if all(k in r for r in rows.values())}
         out[kind] = [{**next(iter(rows.values()))[k], "by": {b: r[k]["by"] for b, r in rows.items()}} for k in sorted(both, key=str)]
-        out["differ"] += [f"{kind} {' '.join(str(x) for x in k if x)}" for k in sorted(every - both, key=str)]
+        for k in sorted(every - both, key=str):
+            alone = kind == "behind" and sum(k[:2] in {x[:2] for x in r} for r in rows.values()) == 1
+            out["one" if alone else "differ"].append(f"{kind} {' '.join(str(x) for x in k if x)}")
+    wide = {f"{name}[{at}]+0x0" for r in out["lists"] if r["stride"] == REFERENCE for name, _plus, at in (r["at"].rpartition("+"),)}
+    for kind in ("references", "heads"):
+        rows = {b: {r["at"]: r for r in d[kind]} for b, d in docs.items()}
+        out[kind] = []
+        for at in sorted(set().union(*rows.values())):
+            by = {b: r[at]["by"] for b, r in rows.items() if at in r}
+            to = {r[at]["to"] for r in rows.values() if "to" in r.get(at, ())}
+            if len(to) > 1:
+                out["differ"].append(f"{kind} {at} {' '.join(sorted(to))}")
+            if len(by) == len(docs) or kind == "references" and at in wide:
+                out[kind].append({"at": at, **({"to": to.pop()} if len(to) == 1 else {}), "by": by})
+            else:
+                out["one"].append(f"{kind} {at}")
     finds = {b: d["lookup"] for b, d in docs.items()}
     alike = {json.dumps({k: v for k, v in (f or {}).items() if k != "function"}, sort_keys=True) for f in finds.values()}
     out["lookup"] = {**next(iter(finds.values())), "function": {b: f["function"] for b, f in finds.items()}} if len(alike) == 1 and all(finds.values()) else None
@@ -791,13 +1058,16 @@ def agreed(docs: Dict[str, Dict]) -> Dict:
 def compare(a: Dict, b: Dict) -> Dict:
     """fields.compare's of the places, with what one build shows and the other does not of the rest among "differ"."""
     got, places = agreed({"a": a, "b": b}), fields.compare(a, b)
-    return {**places, "ways": sum(len(got[k]) for k in ("links", "behind", "held", "keys")), "differ": got["differ"] + places["differ"]}
+    return {**places, "ways": sum(len(got[k]) for k in ("links", "behind", "held", "keys")),
+            **{k: len(got[k]) for k in ("lists", "arrays", "sizes", "references", "heads")},
+            "differ": got["differ"] + places["differ"], "one": got["one"] + places["one"]}
 
 
 def compare_line(c: Dict) -> str:
     n = c["alike"] + len(c["fuller"])
     return (f"| What the code that works on the saved objects shows (roadmap 3.16) | {n} places alike, {len(c['one'])} on one build only, {c['ways']} "
-            f"pointers and keys alike, {len(c['differ'])} differ{': ' if c['differ'] else ''}{', '.join(c['differ'][:8])} |")
+            f"pointers and keys, {c['lists']} lists, {c['arrays']} arrays in place, {c['sizes']} sizes, {c['references']} references and "
+            f"{c['heads']} heads of linked lists alike, {len(c['differ'])} differ{': ' if c['differ'] else ''}{', '.join(c['differ'][:8])} |")
 
 
 def report_lines(doc: Dict) -> List[str]:
@@ -806,11 +1076,15 @@ def report_lines(doc: Dict) -> List[str]:
     find = doc["lookup"]
     lines = ["", "## The code that works on the saved objects (roadmap 3.16)", "",
              f"{doc['functions']} functions work on one, {len(doc['getters'])} of them return one. {len(rows)} places touched, "
-             f"{sum('why' not in r for r in rows)} with a proven width.", "",
+             f"{sum('why' not in r for r in rows)} with a proven width. {len(doc['lists'])} lists are walked that the save code does not name, "
+             f"{len(doc['arrays'])} arrays in place indexed; "
+             f"{len(doc['references'])} references to objects and {len(doc['heads'])} heads or nodes of linked lists.", "",
              f"- a {find['to']} is looked up by its key by {find['function']}: a {find['of']} in, a record at +0x{find['record']:x} of the key and a "
              f"number at +0x{find['number']:x}" if find else "- no lookup by key"]
     lines += [f"- key: {k['in']}+{k['at']}" for k in doc["keys"]]
-    lines += [f"- {r['at']} " + ("holds its object's own address" if r.get("own") else f"leads to {r.get('to') or r['is']}") for kind in ("links", "behind", "held") for r in doc[kind]]
+    lines += [f"- {r['at']}: an array of {r['count']}, 0x{r['stride']:x} bytes each" for r in doc["arrays"]]
+    lines += [f"- {r['at']}: 0x{r['size']:x} bytes, freed so by {r['by']}" for r in doc["sizes"]]
+    lines += [f"- {r['at']} leads to {r.get('to') or r['is']}" for kind in ("links", "behind", "held") for r in doc[kind]]
     return lines
 
 

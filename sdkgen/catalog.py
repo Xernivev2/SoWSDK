@@ -164,7 +164,7 @@ def scan_build(build: str, exe: str) -> Dict:
     arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
     # roadmap 3.16: the objects the game saves, and what the code that works on them says of their other places
     keeps = saved.read(reader, held["categories"], declared["enums"])
-    works = savedwork.document(savedwork.worked(reader, keeps, held["categories"], declared["enums"], loads), got, uses_of, takes)
+    works = savedwork.document(savedwork.worked(reader, keeps, held["categories"], declared["enums"], loads, savedwork.free_of(classes)), got, uses_of, takes)
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
