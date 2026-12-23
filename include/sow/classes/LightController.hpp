@@ -54,31 +54,25 @@ public:
         return reinterpret_cast<void (*)(LightController*, float)>(at)(this, fArg1);
     }
 
-    uint8 _pad_0120[0x8];
-    struct Unk0128View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1a49802, GOG 0x1a6b1de
+    struct Unk0120Entry {
+        Reference<LightBase> m_refUnk0000;       // +0x0  a reference: the table of one lies in it, its type's function Steam 0x7f5b80, GOG 0x7f1900; what it leads to, at its +0x20: memory is reached through it, Steam 0x16dab8, GOG 0x4f44c4; a LightBase: its method is called on it, Steam 0x16dab8, GOG 0x4f44c4
+        float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x1c35dbd, GOG 0x1c50ded
+        float m_fUnk002C;                        // +0x2C  a float instruction uses it, Steam 0x1c35db3, GOG 0x1c50de3
+        float m_fUnk0030;                        // +0x30  a float instruction uses it, Steam 0x1c35db8, GOG 0x1c50de8
+        uint8 _pad_0034[0x4];
     };
-    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1a49802, GOG 0x1a6b1de
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1c35d8a, GOG 0x1c50dba
-    uint8 _pad_0138[0x8];
-    LightBase* m_pUnk0140;                       // +0x140  memory is reached through it, Steam 0x16dab8, GOG 0x4f44c4; a LightBase: its method is called on it, Steam 0x16dab8, GOG 0x4f44c4
-    float m_fUnk0148;                            // +0x148  a float instruction uses it, Steam 0x1c35dbd, GOG 0x1c50ded
-    float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1c35db3, GOG 0x1c50de3
-    float m_fUnk0150;                            // +0x150  a float instruction uses it, Steam 0x1c35db8, GOG 0x1c50de8
-    uint8 _pad_0154[0xAC];
+    Unk0120Entry m_aUnk0120[4];                  // +0x120  4 of them: the code has them indexed or built, as at Steam 0x1c35b26, GOG 0x1c50b56
     uint32 m_nUnk0200;                           // +0x200  used as an integer, Steam 0x16db7d, GOG 0x68df61
     uint32 m_nUnk0204;                           // +0x204  used as an unsigned number, Steam 0x16db9a, GOG 0x68df7e
 };
 static_assert(sizeof(LightController) == 0x208, "LightController size");
-static_assert(offsetof(LightController, m_pUnk0128) == 0x128, "LightController::m_pUnk0128");
-static_assert(offsetof(LightController, m_pUnk0130) == 0x130, "LightController::m_pUnk0130");
-static_assert(offsetof(LightController, m_pUnk0140) == 0x140, "LightController::m_pUnk0140");
-static_assert(offsetof(LightController, m_fUnk0148) == 0x148, "LightController::m_fUnk0148");
-static_assert(offsetof(LightController, m_fUnk014C) == 0x14C, "LightController::m_fUnk014C");
-static_assert(offsetof(LightController, m_fUnk0150) == 0x150, "LightController::m_fUnk0150");
+static_assert(offsetof(LightController, m_aUnk0120) == 0x120, "LightController::m_aUnk0120");
 static_assert(offsetof(LightController, m_nUnk0200) == 0x200, "LightController::m_nUnk0200");
 static_assert(offsetof(LightController, m_nUnk0204) == 0x204, "LightController::m_nUnk0204");
-static_assert(offsetof(LightController::Unk0128View, m_pUnk0008) == 0x8, "LightController::Unk0128View::m_pUnk0008");
+static_assert(sizeof(LightController::Unk0120Entry) == 0x38, "LightController::Unk0120Entry size");
+static_assert(offsetof(LightController::Unk0120Entry, m_refUnk0000) == 0x0, "LightController::Unk0120Entry::m_refUnk0000");
+static_assert(offsetof(LightController::Unk0120Entry, m_fUnk0028) == 0x28, "LightController::Unk0120Entry::m_fUnk0028");
+static_assert(offsetof(LightController::Unk0120Entry, m_fUnk002C) == 0x2C, "LightController::Unk0120Entry::m_fUnk002C");
+static_assert(offsetof(LightController::Unk0120Entry, m_fUnk0030) == 0x30, "LightController::Unk0120Entry::m_fUnk0030");
 
 }  // namespace sow

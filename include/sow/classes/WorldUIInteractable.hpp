@@ -97,8 +97,8 @@ public:
         uint8 m_Unk00D9;                         // +0xD9  kind not proven: compared with zero, Steam 0x65671d, GOG 0x280269
     };
     Unk0150View* m_pUnk0150;                     // +0x150  memory is reached through it, Steam 0x159018, GOG 0x18e454
-    Reference<void> m_refUnk0158;                // +0x158  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at +0x178: memory is reached through it, Steam 0x6b066c, GOG 0x17d894
-    Reference<void> m_refUnk0180;                // +0x180  a reference: the table of one lies in it, its type's function Steam 0x7f31a0, GOG 0x7eef60; what it leads to, at +0x1A0: kind not proven: compared with zero, Steam 0x30f3d9, GOG 0x17cfbd
+    Reference<void> m_refUnk0158;                // +0x158  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at its +0x20: memory is reached through it, Steam 0x6b066c, GOG 0x17d894
+    Reference<void> m_refUnk0180;                // +0x180  a reference: the table of one lies in it, its type's function Steam 0x7f31a0, GOG 0x7eef60; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x30f3d9, GOG 0x17cfbd
     float m_fUnk01A8;                            // +0x1A8  a float instruction uses it, Steam 0x183acc, GOG 0x1efffc
     float m_fUnk01AC;                            // +0x1AC  a float instruction uses it, Steam 0x183adb, GOG 0x1f000b
     float m_fUnk01B0;                            // +0x1B0  a float instruction uses it, Steam 0x183ae9, GOG 0x1f0019

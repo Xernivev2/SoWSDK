@@ -88,9 +88,9 @@ public:
     uint8 _pad_0160[0x8];
     db::WorldPuzzle_Focus* m_pUnk0168;           // +0x168  it leads to a WorldPuzzle.Focus record: a getter of its settings is handed it, Steam 0x1d7229c, GOG 0x1d8be1c; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x168 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    Reference<CCharacterCombatView> m_refUnk0170; // +0x170  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x190: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk0170; // +0x170  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x190 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    Reference<QuestTrigger> m_refUnk0198;        // +0x198  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at +0x1B8: memory is reached through it, Steam 0x1a07c96, GOG 0x1a29a3e; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
+    Reference<QuestTrigger> m_refUnk0198;        // +0x198  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1a07c96, GOG 0x1a29a3e; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     // +0x1B8 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     uint32 m_Unk01C8;                            // +0x1C8  kind not proven: compared with zero, Steam 0x1d73606, GOG 0x1d8d186

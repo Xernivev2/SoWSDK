@@ -71,13 +71,17 @@ def test_an_object_in_place_is_read_through_its_table(walks):  # noqa: F811
 def test_the_tables_of_the_objects_in_place(walks):  # noqa: F811
     """A table stored past the object's start is an object's in place, and so is one that object's functions store in
     themselves; an address no table begins at is none. Two tables at one place are a class's and its base's where one is
-    stored wherever the other is and code ties them; two that are not are a variant's storage, and neither is read."""
-    inner = Inner(walks, lambda t: {0xA0: [KEEPS, OTHER], 0xB0: [HELPER, OTHER], 0xC0: [HELPER], TABLE: [DEEPER]}.get(t, []))
+    stored wherever the other is and code ties them; two that are not are a variant's storage, and neither is read. A place
+    of one table alone, whose destructor no one saw, says nothing against its bases."""
+    inner = Inner(walks, lambda t: {0xA0: [KEEPS, OTHER], 0xB0: [HELPER, OTHER], 0xC0: [HELPER], 0xD0: [KEEPS], 0xE0: [HELPER],
+                                    TABLE: [DEEPER]}.get(t, []))
     assert inner.held({("C", (0x20,)): {0xA0, 0x7777}, ("C", (0,)): {0xB0}, ("C", (0x30, 0x8)): {0xB0}}) == \
         {("C", 0x20): {0xA0}, ("C", 0x28): {TABLE}}
     base = {("C", (0x20,)): {0xA0, 0xB0}, ("D", (0x40,)): {0xB0}}
     assert inner.held(base)["C", 0x20] == {0xA0, 0xB0}
-    assert ("C", 0x20) not in inner.held({**base, ("D", (0x60,)): {0xA0}}) and ("D", 0x60) in inner.held({**base, ("D", (0x60,)): {0xA0}})
+    assert inner.held({**base, ("D", (0x60,)): {0xA0}})["C", 0x20] == {0xA0, 0xB0}
+    apart = {**base, ("D", (0x60,)): {0xA0, 0xD0}}
+    assert ("C", 0x20) in inner.held(apart) and ("C", 0x20) not in inner.held({**apart, ("D", (0x70,)): {0xB0, 0xE0}})
     assert inner.held({("C", (0x20,)): {0xA0, 0xC0}, ("D", (0x40,)): {0xC0}}) == {("C", 0x28): {TABLE}, ("D", 0x40): {0xC0}}
     assert inner.tables == {("C", 0x20), ("C", 0x28), ("D", 0x40)}, "a table's place, read or not"
 
@@ -532,28 +536,28 @@ KINDS = {"BaseClass": 13, "CPlayerObj": 4, "CCharacter": 3, "CWorldUICharacter":
 
 
 def test_the_pointers_of_both_builds():
-    """Measured 2026-12-22: 2,469 pointers lead to 1,474 kinds of object, the same on both builds, 42 of them of a ClassDef
-    class (131 pointers) and none refused; 10,969 fields in 1,185 of them (87 more places lie before the address the
+    """Measured 2026-12-22: 2,479 pointers lead to 1,479 kinds of object, the same on both builds, 42 of them of a ClassDef
+    class (131 pointers) and none refused; 11,054 fields in 1,186 of them (87 more places lie before the address the
     pointer holds), none decided two ways and two on one build alone, one of an object the GOG build shows nothing else of.
     The control: the 814 fields those 42 show that the class's own functions show too are the same."""
     docs = {b: _committed(b) for b in ("steam-1.21", "gog-1.21")}
     r = pointed.compare(docs["steam-1.21"], docs["gog-1.21"])
     assert (r["objects"], r["differ"], len(r["fuller"])) == ([], [], 13)
-    assert (r["alike"], r["one"]) == (11042, ["AINodeUsableAbstract+0x1f0+0x0", "WorldUIMenuManager+0x3f0+0xd8"])
+    assert (r["alike"], r["one"]) == (11127, ["AINodeUsableAbstract+0x1f0+0x0", "WorldUIMenuManager+0x3f0+0xd8"])
     assert set(docs["steam-1.21"]["objects"]) - set(docs["gog-1.21"]["objects"]) == {"AINodeUsableAbstract+0x1f0"}
     for d, only in zip(docs.values(), (1, 0)):
         objs = d["objects"].values()
-        assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1474 + only, 2469 + only) and not [o for o in objs if "refused" in o]
+        assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1479 + only, 2479 + only) and not [o for o in objs if "refused" in o]
         known = [o for o in objs if o["is"]]
         assert (len(known), sum(len(o["pointers"]) for o in known), sum(o["alike"] for o in known)) == (42, 131, 814)
         assert collections.Counter(o["is"] for o in known) == KINDS
         with open(os.path.join(ROOT, "data", d["build"]["name"], "report.md"), encoding="utf-8") as f:
             text = f.read()
-        assert f"| Pointers followed | {2469 + only}, to {1474 + only} kinds of object |\n| ... to an object of a ClassDef class | 131 |" in text
+        assert f"| Pointers followed | {2479 + only}, to {1479 + only} kinds of object |\n| ... to an object of a ClassDef class | 131 |" in text
         assert "| Proofs of a class that do not agree | 0 |" in text
     got = pointed.together(docs)
     at = [[off for off in o["fields"] if off >= 0] for o in got.values()]
-    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (10969, 1185, 11056)
+    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (11054, 1186, 11141)
     assert collections.Counter(o["by"][0] for o in got.values() if o["by"]) == {"uses": 32, "method": 10}
 
 
@@ -578,5 +582,5 @@ def test_the_pointers_in_the_headers():
     assert used == views and len(views) == 47
     for v in sorted(views):
         n, those = re.search(r"^// What (\d+) members point to \(roadmap 3.14\):\n((?://   .*\n)+)", read(f"views/{v}.hpp"), re.M).groups()
-        members = re.findall(r"(\w+)::(\w+)", those)
-        assert len(members) == int(n) and all(re.search(rf" {m}; ", read(f"classes/{c}.hpp")) for c, m in members), v
+        members = re.findall(r"(\w+)::(?:\w+Entry::)?(\w+)", those)
+        assert len(members) == int(n) and all(re.search(rf" {m}(?:\[\d+\])?; ", read(f"classes/{c}.hpp")) for c, m in members), v

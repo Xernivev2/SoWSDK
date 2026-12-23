@@ -34,7 +34,7 @@ public:
     float m_fReachRadius;                        // +0x240  derived
     //     Property ReachRadius: its class's reader 0x1acb1a4 stores here the float its object's property record holds for it, Get(record, Hash("ReachRadius"), default).
     uint8 _pad_0244[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk0248; // +0x248  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x268: memory is reached through it, Steam 0x35e980, GOG 0x4175bc
+    Reference<AINodeBattleUnk0268View> m_refUnk0248; // +0x248  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e980, GOG 0x4175bc
     uint32 m_nUnk0270;                           // +0x270  used as an unsigned number, Steam 0x1aade6e, GOG 0x1aced92
     uint8 m_bForceUsage;                         // +0x274  derived
     //     Property ForceUsage: its class's reader 0x1acb28c stores here the bool its object's property record holds for it, Get(record, Hash("ForceUsage"), default).

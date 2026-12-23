@@ -51,12 +51,21 @@ public:
         return reinterpret_cast<void (*)(CombatListener*, void*)>(at)(this, pArg1);
     }
 
-    uint64 m_Unk0120;                            // +0x120  kind not proven: used as an integer, Steam 0x191837, GOG 0x1fdeb7
-    uint64 m_Unk0128;                            // +0x128  kind not proven: used as an integer, Steam 0x191837, GOG 0x1fdeb7
-    uint8 _pad_0130[0x2C0];
+    struct Unk0120Entry {
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
+        uint32 m_nUnk0010;                       // +0x10  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
+        uint8 m_bUnk0014;                        // +0x14  set to 1, Steam 0x59d732, GOG 0x57c11e
+        uint8 _pad_0015[0x3];
+    };
+    Unk0120Entry m_aUnk0120[30];                 // +0x120  30 of them: the code has them indexed or built, as at Steam 0x1a6162c, GOG 0x1a83010
 };
 static_assert(sizeof(CombatListener) == 0x3F0, "CombatListener size");
-static_assert(offsetof(CombatListener, m_Unk0120) == 0x120, "CombatListener::m_Unk0120");
-static_assert(offsetof(CombatListener, m_Unk0128) == 0x128, "CombatListener::m_Unk0128");
+static_assert(offsetof(CombatListener, m_aUnk0120) == 0x120, "CombatListener::m_aUnk0120");
+static_assert(sizeof(CombatListener::Unk0120Entry) == 0x18, "CombatListener::Unk0120Entry size");
+static_assert(offsetof(CombatListener::Unk0120Entry, m_pUnk0000) == 0x0, "CombatListener::Unk0120Entry::m_pUnk0000");
+static_assert(offsetof(CombatListener::Unk0120Entry, m_pUnk0008) == 0x8, "CombatListener::Unk0120Entry::m_pUnk0008");
+static_assert(offsetof(CombatListener::Unk0120Entry, m_nUnk0010) == 0x10, "CombatListener::Unk0120Entry::m_nUnk0010");
+static_assert(offsetof(CombatListener::Unk0120Entry, m_bUnk0014) == 0x14, "CombatListener::Unk0120Entry::m_bUnk0014");
 
 }  // namespace sow

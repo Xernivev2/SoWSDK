@@ -61,7 +61,7 @@ public:
     uint32 m_nUnk0170;                           // +0x170  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
     uint8 m_bUnk0174;                            // +0x174  set to 1, Steam 0x1a52b43, GOG 0x1a74527
     uint8 _pad_0175[0x3];
-    Reference<BaseClass> m_refUnk0178;           // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x198: memory is reached through it, Steam 0x274a5f, GOG 0x22066f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0178;           // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x22066f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     float m_fTriggeringObjectX;                  // +0x1A0  derived
     //     Lua TriggerSpatialBase:GetTriggeringObjectX: this field is the method's only effect on self.
     float m_fTriggeringObjectY;                  // +0x1A4  derived

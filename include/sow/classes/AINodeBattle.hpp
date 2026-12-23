@@ -141,10 +141,10 @@ public:
     float m_fReachRadius;                        // +0x240  derived
     //     Property ReachRadius: its class's reader 0x4a62c4 stores here the float its object's property record holds for it, Get(record, Hash("ReachRadius"), default).
     uint8 _pad_0244[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk0248; // +0x248  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x268: memory is reached through it, Steam 0x25c913, GOG 0x118853
+    Reference<AINodeBattleUnk0268View> m_refUnk0248; // +0x248  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: memory is reached through it, Steam 0x25c913, GOG 0x118853
     float m_fUnk0270;                            // +0x270  a float instruction uses it, Steam 0x1914fc, GOG 0x1fdb7c
     uint8 _pad_0274[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk0278; // +0x278  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x298: memory is reached through it, Steam 0x6beddd, GOG 0x4135d9
+    Reference<AINodeBattleUnk0268View> m_refUnk0278; // +0x278  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: memory is reached through it, Steam 0x6beddd, GOG 0x4135d9
     uint32 m_nUnk02A0;                           // +0x2A0  used as an unsigned number, Steam 0x4481cc, GOG 0x32ff48
     uint8 _pad_02A4[0x4];
     struct Unk02A8View : ObjectView {

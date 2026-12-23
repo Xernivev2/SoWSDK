@@ -310,6 +310,6 @@ def test_the_headers_declare_the_views():
     assert "    Unk2CE8View* m_pUnk2CE8;                     // +0x2CE8  derived" in npc
     assert ": a pointer they read and reach the fields of its view through." in \
         npc[npc.index("Unk2CE8View* m_pUnk2CE8;"):].split("\n", 2)[1]
-    assert re.search(r"^    Reference<Quest> m_refUnk0120; +// \+0x120  a reference: .*; what it leads to, at \+0x140: ", relay, re.M)
+    assert re.search(r"^    Reference<Quest> m_refUnk0120; +// \+0x120  a reference: .*; what it leads to, at its \+0x20: ", relay, re.M)
     assert 'static_assert(offsetof(NPC::Unk2CE8View, m_bPathfindingVIP) == 0xFF0, ' \
            '"NPC::Unk2CE8View::m_bPathfindingVIP");' in npc

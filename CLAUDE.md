@@ -175,7 +175,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   No call site of either exe (2,033 and 1,920) contradicts a prototype.
 - Unnamed slots' signatures (`sdkgen/slotproof.py`, `sdkgen/slotcalls.py`, measured 2026-12-22):
   parameters from what every implementation reads and what the calls through the tables of objects of a
-  known class pass (`slot_calls`: 1,212 sites, seen by the object walk). A function that hands registers
+  known class pass (`slot_calls`: 1,213 sites, seen by the object walk). A function that hands registers
   on to such a call reads what the slot called takes, lists closing lists until none is new (`settled`). A
   position is in one kind of register; none is a parameter from the first a call leaves unset on; one on
   the stack needs no type. PREMISE: one call in C++ is one virtual function's, so a slot called on an
@@ -343,10 +343,10 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   zeros has none. A use within 32 bytes of a field compared with a constant other than 0 may be a union's part: in
   doubt ("pointer?"), it proves nothing. A register a loop changes is not known after it, but where it follows a
   link (from a widget to its parent). A callee that reaches below the address it is handed reads a block's header (the allocator's three). A field
-  takes both builds' uses together and must be used on both: 7,010 in 237 classes, 0 differ.
+  takes both builds' uses together and must be used on both: 7,029 in 237 classes, 0 differ.
 - Pointers (`sdkgen/pointed.py`, `pointers.json`, measured 2026-12-22): the field walk one step further, at what
   a field points to. A place's own table is, of those stored there, the one stored at the fewest places; places
-  with one own table hold one class, so their pointers at one offset have one type (2,469 pointers, 1,474 kinds
+  with one own table hold one class, so their pointers at one offset have one type (2,479 pointers, 1,479 kinds
   of object). Its class is shown by a METHOD called on it, by a function that USES the class's own part
   (elsewhere handed that object, reaching past the class's base) or by a class check (ASKED); BaseClass's only
   from +0x78 on: below it lies a C++ base other classes may share. Classes on no one line, or fields that
@@ -397,7 +397,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
 - Pointers to records (`sdkgen/recordtypes.py`, measured 2026-12-22): one handed to getters of a type (`record Path/Name` in
   `fields.json`) or filled by a setting that leads to one, on both builds, is a pointer to the lowest type shown, or to the lowest
   that several derive from; what a setting shows counts only where nothing else is stored there (four pointers have no type for
-  it); one handed to the game's search for a setting (`lookup` in `arguments.json`) is a `db::Record*`. 411. CONTROLS: at 78 both
+  it); one handed to the game's search for a setting (`lookup` in `arguments.json`) is a `db::Record*`. 411. CONTROLS: at 79 both
   show a type and agree; no such object is used past 0x28 bytes.
 - The objects the game saves (`sdkgen/savefile.py`, `saved.py`, `emit_saved.py`, measured 2026-12-22): a save file is a tree of named
   entries. A writer `F(entry, name, value in r8 or xmm2)` makes the entry (Steam 0x1878CF0), a tag at +0x64 says the kind, the value lies
@@ -444,11 +444,16 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   than a bound, so any other text is declared `[0x1]`, its room not known.
 - The saved objects from the classes (`sdkgen/savedptrs.py`, measured 2026-12-22): a class's pointer that is handed, alone, to a function working on
   saved objects of one kind (`held`) has that struct's type and no view; pointers.json's uses of the object behind it join savedwork.json's, build
-  by build, before fields.decide. CONTROL: 282 places decided by either alone, none otherwise (another object's: 46 of 152). A pointer's type is no name: it keeps its offset's.
+  by build, before fields.decide. CONTROL: 318 places decided by either alone, none otherwise (another object's: 56 of 178). A pointer's type is no name: it keeps its offset's.
 - References in the classes (`sdkgen/references.py`, measured 2026-12-22): a place one of whose tables lies in a proven reference of a saved object is one
-  (301 in 106 classes); the second function of its own table is its type's (79, each `xor eax, eax; ret`), so those with one function lead to one
+  (302 in 107 classes); the second function of its own table is its type's (80, each `xor eax, eax; ret`), so those with one function lead to one
   class, and what any pointer of a type shows is every one's. In the headers `Reference<T>` replaces the five members it was read as; a pointer with a name
   stays one, behind a `ReferenceLink`. CONTROL: the 96 whose own pointers show a class show one a type; 1,000 random deals leave 5 to 17 that show two.
+- Arrays in the classes (`sdkgen/arrays.py`, measured 2026-12-22): the field walk notes a call of inplace.py's indexers and iterators as the use `array 30` of the
+  place it is handed (the element's size its width), and follows the first element. What is done to any element is the first's (`arrays.fold`, before anything is
+  decided), one array in an element of another included; one said two ways or lying across another is none. 47 in 32 classes, 42 in 22 objects, alike. In the headers a
+  one-field element is a C++ array, any other a nested struct (`entry`), named by its place in the object, its fields by theirs in the element. Tables at one place are
+  judged (inner.py) only where several are stored: an element shows its constructor's alone.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

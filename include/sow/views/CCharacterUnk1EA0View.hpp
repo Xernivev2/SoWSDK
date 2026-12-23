@@ -7,10 +7,11 @@
 
 namespace sow {
 
-// What 12 members point to (roadmap 3.14):
-//   CCharacter::m_pUnk1EA0, CCharacter::m_pUnk1F40, CPlayerObj::m_pUnk3368, CPlayerObj::m_pUnk3870,
-//   CPlayerObj::m_pUnk3938, CPlayerObj::m_pUnk3968, CinemaPlayer::m_pUnk0180, CinemaPlayer::m_pUnk0190,
-//   ScriptRelay::m_pUnk0140, WorldUIMenuManager::m_pUnk0240, WorldUIMenuManager::m_pUnk0270, WorldUIMenuManager::m_pUnk02A0
+// What 13 members point to (roadmap 3.14):
+//   CBehaviorVisualization::Unk6FC0Entry::m_pUnk0110, CCharacter::m_pUnk1EA0, CCharacter::m_pUnk1F40, CPlayerObj::m_pUnk3368,
+//   CPlayerObj::m_pUnk3870, CPlayerObj::m_pUnk3938, CPlayerObj::m_pUnk3968, CinemaPlayer::m_pUnk0180,
+//   CinemaPlayer::m_pUnk0190, ScriptRelay::m_pUnk0140, WorldUIMenuManager::m_pUnk0240, WorldUIMenuManager::m_pUnk0270,
+//   WorldUIMenuManager::m_pUnk02A0
 struct CCharacterUnk1EA0View : ObjectView {
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x17630f, GOG 0x1e2863
     uint32 m_nUnk0008;                       // +0x8  used as an unsigned number, Steam 0x176316, GOG 0x1e286a

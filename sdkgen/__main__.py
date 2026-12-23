@@ -23,7 +23,7 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, inheritance, \
+from . import __version__, addresses, arrays, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, inheritance, \
     pointed, pointees, propnames, recordtypes, references, savedptrs, savedwork, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
@@ -533,9 +533,13 @@ def cmd_headers(args) -> int:
     of_class = pointed.give_classes(objects, members, size)
     carried, crefused = pointed.carry_names(objects, members, named_views, layout.owner_of)
     refused += crefused
-    views, shared = pointed.views(objects, members, named_views, size)
+    in_classes = arrays.agreed({b: fdocs[b] for b in first}) if fdocs else {}
+    views, shared = pointed.views(objects, members, named_views, size, in_classes)
     in_refs, not_refs = references.declare(members, views, shared, refs)
     refused += not_refs
+    only_moved = fields.leads(fdocs) if fdocs else {}
+    in_place, not_whole = arrays.declare_all(members, views, shared, in_classes, arrays.agreed({b: odocs[b] for b in first}), only_moved) if odocs else ([], [])
+    refused += not_whole
     slot_names, conflicts = derive.slot_names(classes, plan, binds)
     slot_users = derive.slot_users(classes, plan, binds)
     field_ev = derive.field_evidence(classes, binds, poly)
@@ -557,7 +561,7 @@ def cmd_headers(args) -> int:
     stats = emit(INCLUDE, classes, topo, totals, members, named, slot_users, field_ev, sigs, notes,
                  functions_by_class(cats, args.primary), address=True, views=views,
                  statics=functions_by_class(cats, args.primary, "statics"), unnamed=unnamed,
-                 moved=fields.leads(fdocs) if fdocs else None, shared=shared)
+                 moved=only_moved, shared=shared)
     for build, cat in sorted(cats.items()):              # roadmap 2.1: every build's IDs
         with open(checked_output(os.path.join(DATA, build, "addresses.json")), "w", encoding="utf-8",
                   newline="\n") as f:
@@ -599,7 +603,7 @@ def cmd_headers(args) -> int:
                             found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)
                             + setnames.report(by_setting, behind, named_twice)
                             + recordtypes.report(records, rrefused, rboth) + savedptrs.report(to_saved, keyed, same)
-                            + references.report(in_refs, refs)))
+                            + references.report(in_refs, refs) + arrays.report(in_place)))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

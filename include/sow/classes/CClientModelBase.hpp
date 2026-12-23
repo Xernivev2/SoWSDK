@@ -97,8 +97,7 @@ public:
     void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk01E8; // +0x1E8  memory is reached through it, Steam 0x111888, GOG 0x17009a
-    AnimatedCameraAnchorUnk0228View* m_pUnk01F0; // +0x1F0  memory is reached through it, Steam 0x111940, GOG 0x1711f4
-    uint8 _pad_01F8[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk01F0[23]; // +0x1F0  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x1711f4
     AnimatedCameraAnchorUnk02E0View* m_pUnk02A8; // +0x2A8  memory is reached through it, Steam 0x1094c20, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk02B0; // +0x2B0  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk02B8;                            // +0x2B8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -156,7 +155,7 @@ static_assert(offsetof(CClientModelBase, m_pUnk01D0) == 0x1D0, "CClientModelBase
 static_assert(offsetof(CClientModelBase, m_pUnk01D8) == 0x1D8, "CClientModelBase::m_pUnk01D8");
 static_assert(offsetof(CClientModelBase, m_pUnk01E0) == 0x1E0, "CClientModelBase::m_pUnk01E0");
 static_assert(offsetof(CClientModelBase, m_pUnk01E8) == 0x1E8, "CClientModelBase::m_pUnk01E8");
-static_assert(offsetof(CClientModelBase, m_pUnk01F0) == 0x1F0, "CClientModelBase::m_pUnk01F0");
+static_assert(offsetof(CClientModelBase, m_aUnk01F0) == 0x1F0, "CClientModelBase::m_aUnk01F0");
 static_assert(offsetof(CClientModelBase, m_pUnk02A8) == 0x2A8, "CClientModelBase::m_pUnk02A8");
 static_assert(offsetof(CClientModelBase, m_pUnk02B0) == 0x2B0, "CClientModelBase::m_pUnk02B0");
 static_assert(offsetof(CClientModelBase, m_pUnk02B8) == 0x2B8, "CClientModelBase::m_pUnk02B8");

@@ -40,13 +40,13 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of CombatProjectileEmitter store 0x1fac298 (second, 43 slots) here.
-    Reference<CCharacterCombatView> m_refUnk0128; // +0x128  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x148: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk0128; // +0x128  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x148 r:i64: Lua CombatProjectileEmitter:FireProjectile
     uint64 m_nDefaultItem;                       // +0x150  derived
     //     Property DefaultItem: its class's reader 0x1a4ef3c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("DefaultItem"), default).
     uint64 m_nItemOverride;                      // +0x158  derived
     //     Lua CombatProjectileEmitter:SetItemOverride: this field is the method's only effect on self.
-    Reference<BaseClass> m_refUnk0160;           // +0x160  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x180: memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0160;           // +0x160  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x180 r:i64: Lua CombatProjectileEmitter:FireProjectile
     float m_fUnk0188;                            // +0x188  a float instruction uses it, Steam 0x6d9bfa0, GOG 0x1a708a2
     // +0x188 r:f64: Lua CombatProjectileEmitter:FireProjectile

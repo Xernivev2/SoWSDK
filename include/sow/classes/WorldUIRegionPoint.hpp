@@ -62,13 +62,13 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk01B8; // +0x1B8  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk01C0; // +0x1C0  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk01C8; // +0x1C8  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
-    Reference<BaseClass> m_refUnk01D0;           // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x1F0: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    Reference<BaseClass> m_refUnk01F8;           // +0x1F8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x218: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk01D0;           // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk01F8;           // +0x1F8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     float m_fUnk0220;                            // +0x220  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk0224;                            // +0x224  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk0228;                            // +0x228  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788
     uint8 _pad_022C[0x14];
-    Reference<void> m_refUnk0240;                // +0x240  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at +0x260: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
+    Reference<void> m_refUnk0240;                // +0x240  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
     db::Client_ClientFXSequence* m_pUnk0268;     // +0x268  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0270;                            // +0x270  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0278;                            // +0x278  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
@@ -83,7 +83,7 @@ public:
     uint32 m_Unk0298;                            // +0x298  only moved: read, Steam 0x10eb38, GOG 0x42dde8
     uint8 m_Unk029C;                             // +0x29C  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_029D[0x3];
-    Reference<void> m_refUnk02A0;                // +0x2A0  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at +0x2C0: kind not proven: compared with zero, Steam 0x1a352bf, GOG 0x1a56e9b
+    Reference<void> m_refUnk02A0;                // +0x2A0  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x1a352bf, GOG 0x1a56e9b
     void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x4b5bff, GOG 0x1b16a3
     struct Unk02D0View : ObjectView {
         // code reads below this address too (it lies in an object, or past an array's last element): -0x38, -0x4

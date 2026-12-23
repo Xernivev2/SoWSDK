@@ -80,8 +80,7 @@ public:
         void* m_pUnk00F0;                        // +0xF0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk00F8;                        // +0xF8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk0100;                        // +0x100  memory is reached through it, Steam 0x110c4f, GOG 0x170208
-        void* m_pUnk0108;                        // +0x108  memory is reached through it, Steam 0x1bef13, GOG 0x170253
-        uint8 _pad_0110[0xB0];
+        void* m_aUnk0108[23];                    // +0x108  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x1bef13, GOG 0x170253
         void* m_pUnk01C0;                        // +0x1C0  memory is reached through it, Steam 0x110b31, GOG 0x2ed89b
         void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x1a9f14, GOG 0x10ea7f
         void* m_pUnk01D0;                        // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -187,7 +186,7 @@ public:
         void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x72a95c, GOG 0x72994c
     };
     Unk01E0View* m_pUnk01E0;                     // +0x1E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    Reference<WorldUIStoreUnk0200View> m_refUnk01E8; // +0x1E8  a reference: the table of one lies in it, its type's function Steam 0x7f4000, GOG 0x7efdc0; what it leads to, at +0x208: kind not proven: compared, Steam 0x187d0e0, GOG 0x18a4478
+    Reference<WorldUIStoreUnk0200View> m_refUnk01E8; // +0x1E8  a reference: the table of one lies in it, its type's function Steam 0x7f4000, GOG 0x7efdc0; what it leads to, at its +0x20: kind not proven: compared, Steam 0x187d0e0, GOG 0x18a4478
     db::WorldUI_Stash* m_pUnk0210;               // +0x210  it leads to a WorldUI.Stash (WorldUIStash) record: a getter of its settings is handed it, Steam 0x187d5dc, GOG 0x18a4974; memory is reached through it, Steam 0x25180e, GOG 0x10d756
 };
 static_assert(sizeof(CWorldUIStash) == 0x218, "CWorldUIStash size");
@@ -228,7 +227,7 @@ static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk00E8) == 0xE8, "CWorldU
 static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk00F0) == 0xF0, "CWorldUIStash::Unk01D0View::m_pUnk00F0");
 static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk00F8) == 0xF8, "CWorldUIStash::Unk01D0View::m_pUnk00F8");
 static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk0100) == 0x100, "CWorldUIStash::Unk01D0View::m_pUnk0100");
-static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk0108) == 0x108, "CWorldUIStash::Unk01D0View::m_pUnk0108");
+static_assert(offsetof(CWorldUIStash::Unk01D0View, m_aUnk0108) == 0x108, "CWorldUIStash::Unk01D0View::m_aUnk0108");
 static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk01C0) == 0x1C0, "CWorldUIStash::Unk01D0View::m_pUnk01C0");
 static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk01C8) == 0x1C8, "CWorldUIStash::Unk01D0View::m_pUnk01C8");
 static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk01D0) == 0x1D0, "CWorldUIStash::Unk01D0View::m_pUnk01D0");

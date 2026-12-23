@@ -297,7 +297,7 @@ public:
         uint8 _pad_0000[0x154];
         uint16 m_nUnk0154;                       // +0x154  used as an unsigned number, Steam 0x1ac0d20, GOG 0x1ae1c38
     };
-    Reference<Unk01F0View> m_refUnk01D0;         // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x7f63e0, GOG 0x7f2160; what it leads to, at +0x1F0: memory is reached through it, Steam 0x1ac0d19, GOG 0x1ae1c31
+    Reference<Unk01F0View> m_refUnk01D0;         // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x7f63e0, GOG 0x7f2160; what it leads to, at its +0x20: memory is reached through it, Steam 0x1ac0d19, GOG 0x1ae1c31
     void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk0200;                            // +0x200  kind not proven: used as an integer, Steam 0x198e6c, GOG 0x21c3ec
     uint8 _pad_0208[0x4];

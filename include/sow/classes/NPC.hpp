@@ -1143,7 +1143,7 @@ public:
     //     NPC's constructor stores in it a new 0x188-byte object (built by Steam 0x455448, Gog 0x2dda54); what is stored there after that is not read. Lua NPC:TeleportToNode reach it (r:i64).
     uint32 m_Unk2C80;                            // +0x2C80  kind not proven: compared, Steam 0x11af19, GOG 0x2e443d
     uint32 m_nUnk2C84;                           // +0x2C84  used as an integer, Steam 0x11afcd, GOG 0x2e44f1
-    Reference<BaseClass> m_refUnk2C88;           // +0x2C88  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x2CA8: memory is reached through it, Steam 0x15dff4, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk2C88;           // +0x2C88  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15dff4, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     uint32 m_Unk2CB0;                            // +0x2CB0  kind not proven: compared with zero, Steam 0x1ad296b, GOG 0x1af1f2b
     float m_fUnk2CB4;                            // +0x2CB4  a float instruction uses it, Steam 0x3ae158, GOG 0x3dd108
     float m_fUnk2CB8;                            // +0x2CB8  a float instruction uses it, Steam 0x3ae163, GOG 0x3dd113
@@ -2247,15 +2247,19 @@ public:
         uint32 m_Unk0120;                        // +0x120  only moved: written, Steam 0x11cd62, GOG 0x33124e
         uint32 m_Unk0124;                        // +0x124  only moved: written, Steam 0x11cd69, GOG 0x331255
         uint32 m_Unk0128;                        // +0x128  only moved: written, Steam 0x11cd70, GOG 0x33125c
-        uint8 _pad_012C[0x48C];
-        void* m_pUnk05B8;                        // +0x5B8  memory is reached through it, Steam 0x11cdbf, GOG 0x1f9f82
-        void* m_pUnk05C0;                        // +0x5C0  memory is reached through it, Steam 0x11cdca, GOG 0x3312b6
-        uint8 _pad_05C8[0x8];
-        void* m_pUnk05D0;                        // +0x5D0  memory is reached through it, Steam 0x18d8e0, GOG 0x1f9f74
-        float m_fUnk05D8;                        // +0x5D8  a float instruction uses it, Steam 0x11cd10, GOG 0x3311fc
-        float m_fUnk05DC;                        // +0x5DC  a float instruction uses it, Steam 0x11cd1f, GOG 0x33120b
-        float m_fUnk05E0;                        // +0x5E0  a float instruction uses it, Steam 0x11cd1b, GOG 0x331207
-        uint8 _pad_05E4[0xE4];
+        uint8 _pad_012C[0x484];
+        struct Unk05B0Entry {
+            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x11cdbf, GOG 0x1f9f82
+            void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x11cdca, GOG 0x1fda4c
+            uint8 _pad_0018[0x8];
+            void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d8e0, GOG 0x1f9f74
+            float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x11cd10, GOG 0x3311fc
+            float m_fUnk002C;                        // +0x2C  a float instruction uses it, Steam 0x11cd1f, GOG 0x33120b
+            float m_fUnk0030;                        // +0x30  a float instruction uses it, Steam 0x11cd1b, GOG 0x331207
+            uint8 _pad_0034[0x4];
+        };
+        Unk05B0Entry m_aUnk05B0[5];              // +0x5B0  5 of them: the code has them indexed or built, as at Steam 0x49e9d8, GOG 0x4da84c
         float m_fUnk06C8;                        // +0x6C8  a float instruction uses it, Steam 0x6e0a1a, GOG 0x6d80ea
         uint8 _pad_06CC[0x4];
         db::AI_Alertness_Level* m_pUnk06D0;      // +0x6D0  it leads to a AI.Alertness.Level (AlertnessLevel) record: a getter of its settings is handed it, Steam 0x498f80, GOG 0x2d686c; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
@@ -2542,7 +2546,7 @@ public:
     uint8 m_Unk2E92;                             // +0x2E92  kind not proven: compared with zero, Steam 0x441741, GOG 0x18a835
     uint8 m_Unk2E93;                             // +0x2E93  kind not proven: compared with zero, Steam 0x2fbc13, GOG 0x13cfd7
     uint8 _pad_2E94[0x4];
-    Reference<CCharacterCombatView> m_refUnk2E98; // +0x2E98  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x2EB8: kind not proven: compared, Steam 0x2fb978, GOG 0x13cfe0
+    Reference<CCharacterCombatView> m_refUnk2E98; // +0x2E98  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: kind not proven: compared, Steam 0x2fb978, GOG 0x13cfe0
     void* m_pUnk2EC0;                            // +0x2EC0  an address is stored in it, Steam 0x18bf16, GOG 0x1f8436
     db::Character_Alignments* m_pDespawnOffscreenAlignment; // +0x2EC8  the setting AI.CharacterTypes.DespawnOffscreenAlignment fills it, a record of type Character.Alignments, Steam 0x1a8bbcb, GOG 0x1aad327; an address is stored in it, Steam 0x1a8bbcb, GOG 0x1aad327
     // +0x2EC8 w:i64: Lua NPC:DespawnOffscreen
@@ -2594,7 +2598,19 @@ public:
     uint32 m_nUnk2F40;                           // +0x2F40  used as an unsigned number, Steam 0x72dd9a, GOG 0x72cf3a
     uint8 _pad_2F44[0x4];
     uint64 m_Unk2F48;                            // +0x2F48  kind not proven: compared with zero, Steam 0x72dd83, GOG 0x72cf23
-    uint8 _pad_2F50[0x210];
+    struct Unk2F50Entry {
+        struct Unk0000View : ObjectView {
+            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x191683, GOG 0x1fdd03
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x19168d, GOG 0x1fdd0d
+            void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x191698, GOG 0x1fdd18
+        };
+        Unk0000View* m_pUnk0000;                 // +0x0  memory is reached through it, Steam 0x191683, GOG 0x1fdd03
+        uint64 m_Unk0008;                        // +0x8  kind not proven: used as an integer, Steam 0x499001, GOG 0x2d68ed
+        uint8 _pad_0010[0x4];
+        uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x499027, GOG 0x2d6913
+        uint8 _pad_0015[0x3];
+    };
+    Unk2F50Entry m_aUnk2F50[22];                 // +0x2F50  22 of them: the code has them indexed or built, as at Steam 0x49baf7, GOG 0x4db681
     uint32 m_nUnk3160;                           // +0x3160  used as an integer, Steam 0x1a8b3b2, GOG 0x1aacb0e
     uint8 _pad_3164[0x4];
     struct Unk3168View : ObjectView {
@@ -2708,6 +2724,7 @@ static_assert(offsetof(NPC, m_pUnk2F30) == 0x2F30, "NPC::m_pUnk2F30");
 static_assert(offsetof(NPC, m_pUnk2F38) == 0x2F38, "NPC::m_pUnk2F38");
 static_assert(offsetof(NPC, m_nUnk2F40) == 0x2F40, "NPC::m_nUnk2F40");
 static_assert(offsetof(NPC, m_Unk2F48) == 0x2F48, "NPC::m_Unk2F48");
+static_assert(offsetof(NPC, m_aUnk2F50) == 0x2F50, "NPC::m_aUnk2F50");
 static_assert(offsetof(NPC, m_nUnk3160) == 0x3160, "NPC::m_nUnk3160");
 static_assert(offsetof(NPC, m_pUnk3168) == 0x3168, "NPC::m_pUnk3168");
 static_assert(offsetof(NPC, m_pUnk3170) == 0x3170, "NPC::m_pUnk3170");
@@ -3564,12 +3581,7 @@ static_assert(offsetof(NPC::Unk2D18View, m_Unk0118) == 0x118, "NPC::Unk2D18View:
 static_assert(offsetof(NPC::Unk2D18View, m_Unk0120) == 0x120, "NPC::Unk2D18View::m_Unk0120");
 static_assert(offsetof(NPC::Unk2D18View, m_Unk0124) == 0x124, "NPC::Unk2D18View::m_Unk0124");
 static_assert(offsetof(NPC::Unk2D18View, m_Unk0128) == 0x128, "NPC::Unk2D18View::m_Unk0128");
-static_assert(offsetof(NPC::Unk2D18View, m_pUnk05B8) == 0x5B8, "NPC::Unk2D18View::m_pUnk05B8");
-static_assert(offsetof(NPC::Unk2D18View, m_pUnk05C0) == 0x5C0, "NPC::Unk2D18View::m_pUnk05C0");
-static_assert(offsetof(NPC::Unk2D18View, m_pUnk05D0) == 0x5D0, "NPC::Unk2D18View::m_pUnk05D0");
-static_assert(offsetof(NPC::Unk2D18View, m_fUnk05D8) == 0x5D8, "NPC::Unk2D18View::m_fUnk05D8");
-static_assert(offsetof(NPC::Unk2D18View, m_fUnk05DC) == 0x5DC, "NPC::Unk2D18View::m_fUnk05DC");
-static_assert(offsetof(NPC::Unk2D18View, m_fUnk05E0) == 0x5E0, "NPC::Unk2D18View::m_fUnk05E0");
+static_assert(offsetof(NPC::Unk2D18View, m_aUnk05B0) == 0x5B0, "NPC::Unk2D18View::m_aUnk05B0");
 static_assert(offsetof(NPC::Unk2D18View, m_fUnk06C8) == 0x6C8, "NPC::Unk2D18View::m_fUnk06C8");
 static_assert(offsetof(NPC::Unk2D18View, m_pUnk06D0) == 0x6D0, "NPC::Unk2D18View::m_pUnk06D0");
 static_assert(offsetof(NPC::Unk2D18View, m_Unk06E0) == 0x6E0, "NPC::Unk2D18View::m_Unk06E0");
@@ -3589,6 +3601,14 @@ static_assert(offsetof(NPC::Unk2D18View, m_Unk072F) == 0x72F, "NPC::Unk2D18View:
 static_assert(offsetof(NPC::Unk2D18View, m_bUnk0730) == 0x730, "NPC::Unk2D18View::m_bUnk0730");
 static_assert(offsetof(NPC::Unk2D18View, m_Unk0731) == 0x731, "NPC::Unk2D18View::m_Unk0731");
 static_assert(offsetof(NPC::Unk2D18View, m_bUnk0732) == 0x732, "NPC::Unk2D18View::m_bUnk0732");
+static_assert(sizeof(NPC::Unk2D18View::Unk05B0Entry) == 0x38, "NPC::Unk2D18View::Unk05B0Entry size");
+static_assert(offsetof(NPC::Unk2D18View::Unk05B0Entry, m_pUnk0000) == 0x0, "NPC::Unk2D18View::Unk05B0Entry::m_pUnk0000");
+static_assert(offsetof(NPC::Unk2D18View::Unk05B0Entry, m_pUnk0008) == 0x8, "NPC::Unk2D18View::Unk05B0Entry::m_pUnk0008");
+static_assert(offsetof(NPC::Unk2D18View::Unk05B0Entry, m_pUnk0010) == 0x10, "NPC::Unk2D18View::Unk05B0Entry::m_pUnk0010");
+static_assert(offsetof(NPC::Unk2D18View::Unk05B0Entry, m_pUnk0020) == 0x20, "NPC::Unk2D18View::Unk05B0Entry::m_pUnk0020");
+static_assert(offsetof(NPC::Unk2D18View::Unk05B0Entry, m_fUnk0028) == 0x28, "NPC::Unk2D18View::Unk05B0Entry::m_fUnk0028");
+static_assert(offsetof(NPC::Unk2D18View::Unk05B0Entry, m_fUnk002C) == 0x2C, "NPC::Unk2D18View::Unk05B0Entry::m_fUnk002C");
+static_assert(offsetof(NPC::Unk2D18View::Unk05B0Entry, m_fUnk0030) == 0x30, "NPC::Unk2D18View::Unk05B0Entry::m_fUnk0030");
 static_assert(offsetof(NPC::Unk2D20View, m_pUnk0000) == 0x0, "NPC::Unk2D20View::m_pUnk0000");
 static_assert(offsetof(NPC::Unk2D20View, m_pUnk0008) == 0x8, "NPC::Unk2D20View::m_pUnk0008");
 static_assert(offsetof(NPC::Unk2D20View, m_pUnk0010) == 0x10, "NPC::Unk2D20View::m_pUnk0010");
@@ -3732,6 +3752,13 @@ static_assert(offsetof(NPC::Unk2F30View, m_pUnk0218) == 0x218, "NPC::Unk2F30View
 static_assert(offsetof(NPC::Unk2F30View, m_Unk0228) == 0x228, "NPC::Unk2F30View::m_Unk0228");
 static_assert(offsetof(NPC::Unk2F30View, m_nUnk025C) == 0x25C, "NPC::Unk2F30View::m_nUnk025C");
 static_assert(offsetof(NPC::Unk2F30View, m_Unk0260) == 0x260, "NPC::Unk2F30View::m_Unk0260");
+static_assert(sizeof(NPC::Unk2F50Entry) == 0x18, "NPC::Unk2F50Entry size");
+static_assert(offsetof(NPC::Unk2F50Entry, m_pUnk0000) == 0x0, "NPC::Unk2F50Entry::m_pUnk0000");
+static_assert(offsetof(NPC::Unk2F50Entry, m_Unk0008) == 0x8, "NPC::Unk2F50Entry::m_Unk0008");
+static_assert(offsetof(NPC::Unk2F50Entry, m_Unk0014) == 0x14, "NPC::Unk2F50Entry::m_Unk0014");
+static_assert(offsetof(NPC::Unk2F50Entry::Unk0000View, m_pUnk0000) == 0x0, "NPC::Unk2F50Entry::Unk0000View::m_pUnk0000");
+static_assert(offsetof(NPC::Unk2F50Entry::Unk0000View, m_pUnk0008) == 0x8, "NPC::Unk2F50Entry::Unk0000View::m_pUnk0008");
+static_assert(offsetof(NPC::Unk2F50Entry::Unk0000View, m_pUnk0010) == 0x10, "NPC::Unk2F50Entry::Unk0000View::m_pUnk0010");
 static_assert(offsetof(NPC::Unk3168View, m_pUnk0000) == 0x0, "NPC::Unk3168View::m_pUnk0000");
 static_assert(offsetof(NPC::Unk3168View, m_Unk0008) == 0x8, "NPC::Unk3168View::m_Unk0008");
 static_assert(offsetof(NPC::Unk3170View, m_Unk0008) == 0x8, "NPC::Unk3170View::m_Unk0008");

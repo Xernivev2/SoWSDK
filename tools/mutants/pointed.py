@@ -46,6 +46,7 @@ m("a table stored through a pointer is in place", "for (c, p), ts in images.item
 m("any address stored is a table", "if t in out.get((c, o), ()) or not self.slots(t):", "if t in out.get((c, o), ()):", _T, IN)
 m("an object in place holds none", '            work.extend((c, o + p[0], t2) for p, ts in self.read(t)["images"].items() if len(p) == 1 and p[0] > 0 for t2 in ts)\n', "", _T, IN)
 m("a variant's storage is one object", " and all(at[a] <= at[b] or at[b] <= at[a] for a, b in itertools.combinations(ts, 2))}", "}", _T, IN)
+m("a place of one table alone says it has no bases", "for t in ts if len(ts) > 1 else ():", "for t in ts:", _T, IN)
 m("two tables no code ties are one object's", "if self.one_line(ts) and all(", "if all(", _T, IN)
 m("a place of two objects' tables holds no table", "        self.tables = set(out)\n        at: Dict", "        self.tables = {k for k in out if self.one_line(out[k])}\n        at: Dict", _T, IN)
 _I = "what_ties_two_tables"
@@ -149,7 +150,7 @@ _V = "views_of_what_pointers"
 m("a view has the known class's fields too", 'return {off: r for off, r in o["fields"].items() if off >= end}', 'return dict(o["fields"])', _V)
 m("a view of the table alone is declared", "if not ats or not have and not any(off > 0 for off in rows):", "if not ats or not have and not rows:", _V)
 m("a shared view is not named after the pointer its fields are named through", 'key=lambda x: (all(x[0] != h[0] for h in have), "Unk"', 'key=lambda x: ("Unk"', "which_pointer_names")
-m("a shared view is not named after a pointer with a name", '"Unk" in x[1].name, x[0]))', "x[0]))", "which_pointer_names")
+m("a shared view is not named after a pointer with a name", '"Unk" in x[1].name,', "", "which_pointer_names")
 m("a shared view is declared in each class", '        once = len(o["pointers"]) == 1\n', "        once = True\n", _V)
 m("a view's accessors' names are lost", 'fs += [f for f in v["fields"] if f.offset >= end', 'fs += [f for f in [] if f.offset >= end', _V)
 m("what Lua reaches in a shared view is not told", "                touched[k] |= set(users) if k >= end else set()\n", "                pass\n", _V)
@@ -176,8 +177,8 @@ m("a shared view's class is not included", '''f'#include "sow/classes/{v["base"]
 m("a shared view does not say whose it is", '                            + ["  " + ", ".join(ps[i:i + 4]) + ("," if i + 4 < len(ps) else "") for i in range(0, len(ps), 4)], indent="")', '                            , indent="")', _Y, EM)
 m("a shared view's offsets are not asserted", 'view_lines(v, "") + view_asserts("", v) +', 'view_lines(v, "") +', _Y, EM)
 m("a class does not include the views it shares", '''    lines += [f'#include "sow/views/{n}.hpp"' for n in sorted({v["name"] for v in views.values() if v.get("shared")})]\n''', "", _Y, EM)
-m("the class that names a shared view has no short name for it", '        elif v and v.get("alias"):\n', "        elif False:\n", _Y, EM)
-m("a shared view is declared again in the class", '        if v and not v.get("shared"):\n            lines.extend(view_lines(v))\n        elif', '        if v:\n            lines.extend(view_lines(v))\n        elif', _Y, EM)
+m("the class that names a shared view has no short name for it", 'if v and v.get("alias") else [], decl', "if False else [], decl", _Y, EM)
+m("a shared view is declared again in the class", '    if v and not v.get("shared"):\n        return view_lines(', "    if v:\n        return view_lines(", _Y, EM)
 m("a nested view's class is not included", '''    lines += [f'#include "sow/classes/{n}.hpp"' for n in sorted({v.get("base") for v in views.values()} - line)]\n''', "", "derives_from_is_included", EM)
 m("the base's header is included twice", 'for v in views.values()} - line)]', "for v in views.values()} - {None})]", "derives_from_is_included", EM)
 _Z = "no_member_needs_is_removed"

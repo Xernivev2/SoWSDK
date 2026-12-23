@@ -38,14 +38,11 @@ public:
     uint8 _pad_0158[0x14];
     uint8 m_Unk016C;                             // +0x16C  only moved: set to 0, Steam 0x17fefbf, GOG 0x18278cb
     uint8 _pad_016D[0x103];
-    float m_fUnk0270;                            // +0x270  a float instruction uses it, Steam 0x18017a4, GOG 0x182a0b0
-    float m_fUnk0274;                            // +0x274  a float instruction uses it, Steam 0x18017b1, GOG 0x182a0bd
-    float m_fUnk0278;                            // +0x278  a float instruction uses it, Steam 0x18017d5, GOG 0x182a0e1
-    float m_fUnk027C;                            // +0x27C  a float instruction uses it, Steam 0x18017be, GOG 0x182a0ca
-    float m_fUnk0280;                            // +0x280  a float instruction uses it, Steam 0x18017f4, GOG 0x182a100
-    float m_fUnk0284;                            // +0x284  a float instruction uses it, Steam 0x18017ec, GOG 0x182a0f8
-    float m_fUnk0288;                            // +0x288  a float instruction uses it, Steam 0x1801809, GOG 0x182a115
-    float m_fUnk028C;                            // +0x28C  a float instruction uses it, Steam 0x1801812, GOG 0x182a11e
+    struct Unk0270Entry {
+        float m_fUnk0000;                        // +0x0  a float instruction uses it, Steam 0x18017a4, GOG 0x182a0b0
+        float m_fUnk0004;                        // +0x4  a float instruction uses it, Steam 0x18017b1, GOG 0x182a0bd
+    };
+    Unk0270Entry m_aUnk0270[4];                  // +0x270  4 of them: the code has them indexed or built, as at Steam 0x17e2605, GOG 0x180aff1
     float m_fUnk0290;                            // +0x290  a float instruction uses it, Steam 0x1801724, GOG 0x182a030
     float m_fUnk0294;                            // +0x294  a float instruction uses it, Steam 0x180172d, GOG 0x182a039
     float m_fUnk0298;                            // +0x298  a float instruction uses it, Steam 0x1801736, GOG 0x182a042
@@ -132,14 +129,7 @@ static_assert(offsetof(WorldUIZoneMap, m_pUnk0148) == 0x148, "WorldUIZoneMap::m_
 static_assert(offsetof(WorldUIZoneMap, m_Unk0150) == 0x150, "WorldUIZoneMap::m_Unk0150");
 static_assert(offsetof(WorldUIZoneMap, m_Unk0154) == 0x154, "WorldUIZoneMap::m_Unk0154");
 static_assert(offsetof(WorldUIZoneMap, m_Unk016C) == 0x16C, "WorldUIZoneMap::m_Unk016C");
-static_assert(offsetof(WorldUIZoneMap, m_fUnk0270) == 0x270, "WorldUIZoneMap::m_fUnk0270");
-static_assert(offsetof(WorldUIZoneMap, m_fUnk0274) == 0x274, "WorldUIZoneMap::m_fUnk0274");
-static_assert(offsetof(WorldUIZoneMap, m_fUnk0278) == 0x278, "WorldUIZoneMap::m_fUnk0278");
-static_assert(offsetof(WorldUIZoneMap, m_fUnk027C) == 0x27C, "WorldUIZoneMap::m_fUnk027C");
-static_assert(offsetof(WorldUIZoneMap, m_fUnk0280) == 0x280, "WorldUIZoneMap::m_fUnk0280");
-static_assert(offsetof(WorldUIZoneMap, m_fUnk0284) == 0x284, "WorldUIZoneMap::m_fUnk0284");
-static_assert(offsetof(WorldUIZoneMap, m_fUnk0288) == 0x288, "WorldUIZoneMap::m_fUnk0288");
-static_assert(offsetof(WorldUIZoneMap, m_fUnk028C) == 0x28C, "WorldUIZoneMap::m_fUnk028C");
+static_assert(offsetof(WorldUIZoneMap, m_aUnk0270) == 0x270, "WorldUIZoneMap::m_aUnk0270");
 static_assert(offsetof(WorldUIZoneMap, m_fUnk0290) == 0x290, "WorldUIZoneMap::m_fUnk0290");
 static_assert(offsetof(WorldUIZoneMap, m_fUnk0294) == 0x294, "WorldUIZoneMap::m_fUnk0294");
 static_assert(offsetof(WorldUIZoneMap, m_fUnk0298) == 0x298, "WorldUIZoneMap::m_fUnk0298");
@@ -163,6 +153,9 @@ static_assert(offsetof(WorldUIZoneMap, m_Unk0630) == 0x630, "WorldUIZoneMap::m_U
 static_assert(offsetof(WorldUIZoneMap, m_Unk074C) == 0x74C, "WorldUIZoneMap::m_Unk074C");
 static_assert(offsetof(WorldUIZoneMap, m_Unk0854) == 0x854, "WorldUIZoneMap::m_Unk0854");
 static_assert(offsetof(WorldUIZoneMap::Unk0120View, m_pUnk0008) == 0x8, "WorldUIZoneMap::Unk0120View::m_pUnk0008");
+static_assert(sizeof(WorldUIZoneMap::Unk0270Entry) == 0x8, "WorldUIZoneMap::Unk0270Entry size");
+static_assert(offsetof(WorldUIZoneMap::Unk0270Entry, m_fUnk0000) == 0x0, "WorldUIZoneMap::Unk0270Entry::m_fUnk0000");
+static_assert(offsetof(WorldUIZoneMap::Unk0270Entry, m_fUnk0004) == 0x4, "WorldUIZoneMap::Unk0270Entry::m_fUnk0004");
 static_assert(offsetof(WorldUIZoneMap::Unk02D0View, m_pUnk0000) == 0x0, "WorldUIZoneMap::Unk02D0View::m_pUnk0000");
 static_assert(offsetof(WorldUIZoneMap::Unk02D0View, m_pUnk0008) == 0x8, "WorldUIZoneMap::Unk02D0View::m_pUnk0008");
 static_assert(offsetof(WorldUIZoneMap::Unk02D0View, m_pUnk0018) == 0x18, "WorldUIZoneMap::Unk02D0View::m_pUnk0018");

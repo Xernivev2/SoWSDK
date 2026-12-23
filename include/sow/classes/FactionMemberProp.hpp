@@ -121,8 +121,7 @@ public:
     void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0220;                            // +0x220  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk0228; // +0x228  memory is reached through it, Steam 0x111888, GOG 0x17009a
-    AnimatedCameraAnchorUnk0228View* m_pUnk0230; // +0x230  memory is reached through it, Steam 0x111940, GOG 0x1711f4
-    uint8 _pad_0238[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk0230[23]; // +0x230  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x1711f4
     AnimatedCameraAnchorUnk02E0View* m_pUnk02E8; // +0x2E8  memory is reached through it, Steam 0x1094c20, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk02F0; // +0x2F0  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk02F8;                            // +0x2F8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -141,7 +140,7 @@ public:
     AnimatedCameraAnchorUnk0360View* m_pUnk0368; // +0x368  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnk0370; // +0x370  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
     uint8 _pad_0378[0x8];
-    Reference<saved::FactionMember> m_refUnk0380; // +0x380  a reference: the table of one lies in it, its type's function Steam 0x7f2480, GOG 0x7ee240; what it leads to, at +0x3A0: memory is reached through it, Steam 0x114e020, GOG 0x118291c. It leads to a FactionMember, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x114e020, GOG 0x118291c.
+    Reference<saved::FactionMember> m_refUnk0380; // +0x380  a reference: the table of one lies in it, its type's function Steam 0x7f2480, GOG 0x7ee240; what it leads to, at its +0x20: memory is reached through it, Steam 0x114e020, GOG 0x118291c. It leads to a FactionMember, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x114e020, GOG 0x118291c.
     struct Unk03A8View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x10259d, GOG 0x551e25
         uint8 _pad_0008[0x8];
@@ -176,7 +175,7 @@ public:
     };
     Unk03A8View* m_pUnk03A8;                     // +0x3A8  memory is reached through it, Steam 0x102595, GOG 0x170f8f
     // +0x3A8 r:i64: Lua FactionMemberProp:SetRenderID
-    Reference<CCharacterCombatView> m_refUnk03B0; // +0x3B0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x3D0: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk03B0; // +0x3B0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     saved::Inventory* m_pUnk03D8;                // +0x3D8  memory is reached through it, Steam 0x10c1fe, GOG 0x109de4. It leads to a Inventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x10c290, GOG 0x109dd8.
     struct Unk03E0View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x2ceb08, GOG 0x359818
@@ -190,7 +189,7 @@ public:
         void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1a4b587, GOG 0x1a6cf6b
     };
     Unk03E0View* m_pUnk03E0;                     // +0x3E0  memory is reached through it, Steam 0x2ceaff, GOG 0x12c867
-    Reference<CCharacterUnk22E0View> m_refUnk03E8; // +0x3E8  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at +0x408: memory is reached through it, Steam 0x172c54, GOG 0x1314dc
+    Reference<CCharacterUnk22E0View> m_refUnk03E8; // +0x3E8  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at its +0x20: memory is reached through it, Steam 0x172c54, GOG 0x1314dc
     uint64 m_Unk0410;                            // +0x410  kind not proven: compared with zero, Steam 0x1a4b5e2, GOG 0x1a6cfc6
     void* m_pUnk0418;                            // +0x418  memory is reached through it, Steam 0x1a4b620, GOG 0x1a6d004
     uint64 m_Unk0420;                            // +0x420  kind not proven: compared with zero, Steam 0x6d97a78, GOG 0x1a6eaed
@@ -237,7 +236,7 @@ static_assert(offsetof(FactionMemberProp, m_pUnk0210) == 0x210, "FactionMemberPr
 static_assert(offsetof(FactionMemberProp, m_pUnk0218) == 0x218, "FactionMemberProp::m_pUnk0218");
 static_assert(offsetof(FactionMemberProp, m_pUnk0220) == 0x220, "FactionMemberProp::m_pUnk0220");
 static_assert(offsetof(FactionMemberProp, m_pUnk0228) == 0x228, "FactionMemberProp::m_pUnk0228");
-static_assert(offsetof(FactionMemberProp, m_pUnk0230) == 0x230, "FactionMemberProp::m_pUnk0230");
+static_assert(offsetof(FactionMemberProp, m_aUnk0230) == 0x230, "FactionMemberProp::m_aUnk0230");
 static_assert(offsetof(FactionMemberProp, m_pUnk02E8) == 0x2E8, "FactionMemberProp::m_pUnk02E8");
 static_assert(offsetof(FactionMemberProp, m_pUnk02F0) == 0x2F0, "FactionMemberProp::m_pUnk02F0");
 static_assert(offsetof(FactionMemberProp, m_pUnk02F8) == 0x2F8, "FactionMemberProp::m_pUnk02F8");

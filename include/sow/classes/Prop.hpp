@@ -159,7 +159,7 @@ public:
         void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1a5620b, GOG 0x1a77bef
     };
     Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x2ceaff, GOG 0x12c867
-    Reference<CCharacterUnk22E0View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at +0x168: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    Reference<CCharacterUnk22E0View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at its +0x20: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
     void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
     void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x1cbf44, GOG 0x2ec70e
     AnimatedCameraAnchorUnk0130View* m_pUnk0180; // +0x180  memory is reached through it, Steam 0x176305, GOG 0x1e2859
@@ -208,8 +208,7 @@ public:
     void* m_pUnk0260;                            // +0x260  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0268;                            // +0x268  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk0270; // +0x270  memory is reached through it, Steam 0x110c4f, GOG 0x17009a
-    AnimatedCameraAnchorUnk0228View* m_pUnk0278; // +0x278  memory is reached through it, Steam 0x111940, GOG 0x170253
-    uint8 _pad_0280[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk0278[23]; // +0x278  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x170253
     AnimatedCameraAnchorUnk02E0View* m_pUnk0330; // +0x330  memory is reached through it, Steam 0x110b31, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk0338; // +0x338  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk0340;                            // +0x340  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -285,7 +284,7 @@ static_assert(offsetof(Prop, m_pUnk0258) == 0x258, "Prop::m_pUnk0258");
 static_assert(offsetof(Prop, m_pUnk0260) == 0x260, "Prop::m_pUnk0260");
 static_assert(offsetof(Prop, m_pUnk0268) == 0x268, "Prop::m_pUnk0268");
 static_assert(offsetof(Prop, m_pUnk0270) == 0x270, "Prop::m_pUnk0270");
-static_assert(offsetof(Prop, m_pUnk0278) == 0x278, "Prop::m_pUnk0278");
+static_assert(offsetof(Prop, m_aUnk0278) == 0x278, "Prop::m_aUnk0278");
 static_assert(offsetof(Prop, m_pUnk0330) == 0x330, "Prop::m_pUnk0330");
 static_assert(offsetof(Prop, m_pUnk0338) == 0x338, "Prop::m_pUnk0338");
 static_assert(offsetof(Prop, m_pUnk0340) == 0x340, "Prop::m_pUnk0340");

@@ -73,8 +73,7 @@ public:
         void* m_pUnk00F0;                        // +0xF0  memory is reached through it, Steam 0x3067a5, GOG 0x207855
         void* m_pUnk00F8;                        // +0xF8  memory is reached through it, Steam 0xef677, GOG 0x10cc27
         void* m_pUnk0100;                        // +0x100  memory is reached through it, Steam 0x10a08c2, GOG 0x206f28
-        void* m_pUnk0108;                        // +0x108  memory is reached through it, Steam 0x115e571, GOG 0x118ae99
-        uint8 _pad_0110[0xB0];
+        void* m_aUnk0108[23];                    // +0x108  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x10a08c2, GOG 0x10f6f00
         void* m_pUnk01C0;                        // +0x1C0  memory is reached through it, Steam 0x1094c20, GOG 0x10ce44
         void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x185fe2, GOG 0x10e135
         void* m_pUnk01D0;                        // +0x1D0  memory is reached through it, Steam 0x187bb9, GOG 0x1f40d5
@@ -118,8 +117,8 @@ public:
         void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x57ce8e, GOG 0x7acd02
     };
     Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    Reference<CCharacter> m_refUnk0148;          // +0x148  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020; what it leads to, at +0x168: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a CCharacter: its method is called on it, Steam 0x190f1c, GOG 0x1fd59c
-    Reference<CCharacterUnk22E0View> m_refUnk0170; // +0x170  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at +0x190: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    Reference<CCharacter> m_refUnk0148;          // +0x148  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a CCharacter: its method is called on it, Steam 0x190f1c, GOG 0x1fd59c
+    Reference<CCharacterUnk22E0View> m_refUnk0170; // +0x170  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at its +0x20: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
     void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
@@ -186,7 +185,7 @@ static_assert(offsetof(CharacterSeverModel::Unk0130View, m_pUnk00E8) == 0xE8, "C
 static_assert(offsetof(CharacterSeverModel::Unk0130View, m_pUnk00F0) == 0xF0, "CharacterSeverModel::Unk0130View::m_pUnk00F0");
 static_assert(offsetof(CharacterSeverModel::Unk0130View, m_pUnk00F8) == 0xF8, "CharacterSeverModel::Unk0130View::m_pUnk00F8");
 static_assert(offsetof(CharacterSeverModel::Unk0130View, m_pUnk0100) == 0x100, "CharacterSeverModel::Unk0130View::m_pUnk0100");
-static_assert(offsetof(CharacterSeverModel::Unk0130View, m_pUnk0108) == 0x108, "CharacterSeverModel::Unk0130View::m_pUnk0108");
+static_assert(offsetof(CharacterSeverModel::Unk0130View, m_aUnk0108) == 0x108, "CharacterSeverModel::Unk0130View::m_aUnk0108");
 static_assert(offsetof(CharacterSeverModel::Unk0130View, m_pUnk01C0) == 0x1C0, "CharacterSeverModel::Unk0130View::m_pUnk01C0");
 static_assert(offsetof(CharacterSeverModel::Unk0130View, m_pUnk01C8) == 0x1C8, "CharacterSeverModel::Unk0130View::m_pUnk01C8");
 static_assert(offsetof(CharacterSeverModel::Unk0130View, m_pUnk01D0) == 0x1D0, "CharacterSeverModel::Unk0130View::m_pUnk01D0");

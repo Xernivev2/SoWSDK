@@ -61,7 +61,7 @@ public:
         return reinterpret_cast<void (*)(AISpawnerAmbientGangMember*, AISpawnerAmbientBase*)>(at)(this, pReferenceSpawner);
     }
 
-    Reference<void> m_refUnk01C0;                // +0x1C0  a reference: the table of one lies in it, its type's function Steam 0x7f54b0, GOG 0x7f1230; what it leads to, at +0x1E0: kind not proven: compared, Steam 0x16763e, GOG 0x19c91a
+    Reference<void> m_refUnk01C0;                // +0x1C0  a reference: the table of one lies in it, its type's function Steam 0x7f54b0, GOG 0x7f1230; what it leads to, at its +0x20: kind not proven: compared, Steam 0x16763e, GOG 0x19c91a
     // +0x1E0 ptr/r:i64: Lua AISpawnerAmbientGangMember:GetGangSize
     // +0x1E8 w:i64: Lua AISpawnerAmbientGangMember:SetGangLeader
     uint8 _pad_01E8[0x8];

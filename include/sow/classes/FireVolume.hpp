@@ -92,7 +92,7 @@ public:
         uint8 m_Unk0024;                         // +0x24  kind not proven: compared, Steam 0x5d6abb, GOG 0x1be8ab
     };
     Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x47bfab, GOG 0x1be8ab
-    Reference<void> m_refUnk0150;                // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f5860, GOG 0x7f15e0; what it leads to, at +0x170: kind not proven: compared with zero, Steam 0x5d60dc, GOG 0x1c008c
+    Reference<void> m_refUnk0150;                // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f5860, GOG 0x7f15e0; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x5d60dc, GOG 0x1c008c
     Reference<void> m_refUnk0178;                // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7aa3b0, GOG 0x7a4f10
     struct Unk01A0View : ObjectView {
         uint8 m_bUnk0000;                        // +0x0  set to 1, Steam 0x5d65c4, GOG 0x7ba65c

@@ -44,14 +44,14 @@ public:
     uint8 _pad_02B5[0xB];
     float m_fUnk02C0;                            // +0x2C0  a float instruction uses it, Steam 0x1acc275, GOG 0x1aeb7f5
     uint8 _pad_02C4[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk02C8; // +0x2C8  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2E8: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02C8; // +0x2C8  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     float m_fUnk02F0;                            // +0x2F0  a float instruction uses it, Steam 0x1acc10d, GOG 0x1aeb68d
     uint8 _pad_02F4[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk02F8; // +0x2F8  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x318: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02F8; // +0x2F8  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     float m_fRadius;                             // +0x320  derived
     //     Property Radius: its class's reader 0x1accc14 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_0324[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk0328; // +0x328  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x348: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk0328; // +0x328  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     float m_fOnAcquireRadius;                    // +0x350  derived
     //     Property OnAcquireRadius: its class's reader 0x1acccd4 stores here the float its object's property record holds for it, Get(record, Hash("OnAcquireRadius"), default).
     uint8 _pad_0354[0x4];

@@ -82,8 +82,8 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of DynamicObjectGroupBrush store 0x1dbd418 (second, 43 slots) here.
-    Reference<DynamicObjectGroupUnk0188View> m_refUnk0128; // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7cc460, GOG 0x7c88f0; what it leads to, at +0x148: memory is reached through it, Steam 0x2c7d81, GOG 0x4cfdf9
-    Reference<CCharacterCombatView> m_refUnk0150; // +0x150  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x170: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<DynamicObjectGroupUnk0188View> m_refUnk0128; // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7cc460, GOG 0x7c88f0; what it leads to, at its +0x20: memory is reached through it, Steam 0x2c7d81, GOG 0x4cfdf9
+    Reference<CCharacterCombatView> m_refUnk0150; // +0x150  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x170 ptr/r:i64: Lua DynamicObjectGroupBrush:ClearRenderIDSetup, DynamicObjectGroupBrush:SetRenderIDSetup
     Reference<QuestTrigger> m_refUnk0178;        // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0
     struct Unk01A0View : ObjectView {

@@ -28,7 +28,7 @@ public:
     float m_fRadius;                             // +0x178  derived
     //     Property Radius: its class's reader 0x6bdf58 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_017C[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk0180; // +0x180  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x1A0: memory is reached through it, Steam 0x35e980, GOG 0x4175bc
+    Reference<AINodeBattleUnk0268View> m_refUnk0180; // +0x180  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e980, GOG 0x4175bc
     uint8 m_bConfineCombat;                      // +0x1A8  derived
     //     Property ConfineCombat: its class's reader 0x5290e0 stores here the bool its object's property record holds for it, Get(record, Hash("ConfineCombat"), default).
     uint8 _pad_01A9[0x7];

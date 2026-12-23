@@ -772,7 +772,7 @@ public:
     uint32 m_nUnk0158;                           // +0x158  used as an unsigned number, Steam 0x4b0dd3, GOG 0x5e3b67
     uint8 m_bUnk015C;                            // +0x15C  set to 1, Steam 0x4b0e46, GOG 0x5e3bda
     uint8 _pad_015D[0x3];
-    Reference<QuestTrigger> m_refUnk0160;        // +0x160  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at +0x180: memory is reached through it, Steam 0x10fe8d, GOG 0x10a4d8; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
+    Reference<QuestTrigger> m_refUnk0160;        // +0x160  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x10fe8d, GOG 0x10a4d8; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     // +0x180 r:i64: Lua Quest:ScriptLaunchQuest
     db::Record* m_pUnk0188;                      // +0x188  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     struct Unk0190View : ObjectView {
@@ -864,7 +864,7 @@ public:
     uint32 m_nUnk01E8;                           // +0x1E8  used as an unsigned number, Steam 0x1bed099, GOG 0x1c0a94d
     uint8 m_bUnk01EC;                            // +0x1EC  set to 1, Steam 0x1bed106, GOG 0x1c0a9ba
     uint8 _pad_01ED[0x3];
-    Reference<saved::SimEvent> m_refUnk01F0;     // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dc0c0, GOG 0x40faf0; what it leads to, at +0x210: Lua Quest:GetSimEventRecord, Quest:GetSimEventUnlockSubjectTrait: a pointer they read and reach its fields through. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x34fb7c, GOG 0x273cb8.
+    Reference<saved::SimEvent> m_refUnk01F0;     // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dc0c0, GOG 0x40faf0; what it leads to, at its +0x20: Lua Quest:GetSimEventRecord, Quest:GetSimEventUnlockSubjectTrait: a pointer they read and reach its fields through. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x34fb7c, GOG 0x273cb8.
     // +0x210 ptr/r:i64: Lua Quest:ApplyFactionEvent, Quest:GetIsSimEventRecordOnSimEventList, Quest:GetRewardForJob, Quest:GetSimEventRecord (+3 more)
     void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x61dad0, GOG 0x5aa9a8
     // +0x218 ptr/r:i64: Lua Quest:SetSimEventResultType, Quest:SimulateSimEvent

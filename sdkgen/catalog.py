@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, database, fields, getters, pointed, references, saved, savedwork, schemas, startup
+from . import __version__, arrays, database, fields, getters, pointed, references, saved, savedwork, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -533,6 +533,9 @@ def compare(a: Dict, b: Dict) -> Dict:
     if "pointers" in a and "pointers" in b:
         out["pointers"] = pointed.compare(a["pointers"], b["pointers"])
         out["agree"] = out["agree"] and not any(out["pointers"][k] for k in ("differ", "objects", "references"))
+    if "fields" in out and "pointers" in out:
+        out["arrays"] = [x for k in ("fields", "pointers") for x in arrays.differ({"a": a[k], "b": b[k]})]
+        out["agree"] = out["agree"] and not out["arrays"]
     if "schemas" in a and "schemas" in b:
         out["schemas"] = schemas.compare(a["schemas"], b["schemas"])
         out["agree"] = out["agree"] and not out["schemas"]["differ"]
@@ -618,6 +621,8 @@ def compare_md(r: Dict) -> str:
                   f"| References on one build alone, or of another type (roadmap 3.18) | {len(rp['references'])} {', '.join(rp['references'][:8])} |",
                   f"| Fields of what they lead to, the builds against each other | {len(rp['differ'])} of "
                   f"{rp['alike'] + len(rp['fuller']) + len(rp['differ'])} {', '.join(rp['differ'][:8])} |"]
+    if "arrays" in r:
+        lines.append(f"| Arrays in place on one build alone, or of another length or width (roadmap 3.18) | {len(r['arrays'])} {', '.join(r['arrays'][:8])} |")
     if r.get("schemas"):
         lines += schemas.compare_lines(r["schemas"])
     if r.get("database"):

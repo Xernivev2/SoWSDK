@@ -144,7 +144,7 @@ public:
         void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x19c1266, GOG 0x19e4ff6
         void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x19c1271, GOG 0x19e5001
         uint8 _pad_0040[0x8];
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x16ecc2, GOG 0x1ee640
+        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x16ecc2, GOG 0x10af92
     };
     Unk02B8View* m_pUnk02B8;                     // +0x2B8  memory is reached through it, Steam 0x16f80c, GOG 0x4992d8
     uint32 m_nUnk02C0;                           // +0x2C0  used as an unsigned number, Steam 0x455f26, GOG 0x2dec1a
@@ -158,13 +158,13 @@ public:
     uint32 m_Unk02D8;                            // +0x2D8  kind not proven: compared with zero, Steam 0x19c12c8, GOG 0x19e5058
     uint8 _pad_02DC[0xC];
     void* m_pUnk02E8;                            // +0x2E8  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a
-    Reference<void> m_refUnk02F0;                // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x7f5360, GOG 0x7f10e0; what it leads to, at +0x310: kind not proven: compared, Steam 0x19c3819, GOG 0x19e6fd9
+    Reference<void> m_refUnk02F0;                // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x7f5360, GOG 0x7f10e0; what it leads to, at its +0x20: kind not proven: compared, Steam 0x19c3819, GOG 0x19e6fd9
     struct Unk0338View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x19c1d92, GOG 0x19e5552
         uint8 _pad_0008[0x220];
         void* m_pUnk0228;                        // +0x228  memory is reached through it, Steam 0x6bf925, GOG 0x5e0ead
     };
-    Reference<Unk0338View> m_refUnk0318;         // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7f3d40, GOG 0x7efb00; what it leads to, at +0x338: memory is reached through it, Steam 0x6bf9e8, GOG 0x5e0f70
+    Reference<Unk0338View> m_refUnk0318;         // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7f3d40, GOG 0x7efb00; what it leads to, at its +0x20: memory is reached through it, Steam 0x6bf9e8, GOG 0x5e0f70
     struct Unk0340View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x2fa3a6, GOG 0x13bdf2
         uint32 m_Unk0008;                        // +0x8  kind not proven: compared, Steam 0x60f39b, GOG 0x497fd7
@@ -380,7 +380,7 @@ public:
     };
     Unk0340View* m_pUnk0340;                     // +0x340  derived
     //     WorldUIMenuManager's constructor stores in it a new 0x1000-byte object with a table (built by Steam 0x182facc, Gog 0x1857f18); what is stored there after that is not read.
-    Reference<CWorldUICollectible> m_refUnk0348; // +0x348  a reference: the table of one lies in it, its type's function Steam 0x7f2ac0, GOG 0x7ee880; what it leads to, at +0x368: memory is reached through it, Steam 0x145569, GOG 0x10cc1c; a CWorldUICollectible: a function it is handed to uses that class's own part, Steam 0x1850fd0, GOG 0x1879164
+    Reference<CWorldUICollectible> m_refUnk0348; // +0x348  a reference: the table of one lies in it, its type's function Steam 0x7f2ac0, GOG 0x7ee880; what it leads to, at its +0x20: memory is reached through it, Steam 0x145569, GOG 0x10cc1c; a CWorldUICollectible: a function it is handed to uses that class's own part, Steam 0x1850fd0, GOG 0x1879164
     Reference<CWorldUICharacter> m_refUnk0370;   // +0x370  a reference: the table of one lies in it, its type's function Steam 0x7f2660, GOG 0x7ee420
     struct Unk0398View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x60e6df, GOG 0x28418b
@@ -428,7 +428,7 @@ public:
         // +0x130: 8 bytes moved at once, one field or several: read, Steam 0x16f786, GOG 0x499252
     };
     Unk03A8View* m_pUnk03A8;                     // +0x3A8  memory is reached through it, Steam 0x16f5c1, GOG 0x22eb12
-    Reference<BaseClass> m_refUnk03B0;           // +0x3B0  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x3D0: memory is reached through it, Steam 0x1454f0, GOG 0x1612c0; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk03B0;           // +0x3B0  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1454f0, GOG 0x1612c0; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     struct Unk03D8View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18c6f4, GOG 0x1f8ca8
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18c6fe, GOG 0x1f8cb2
@@ -489,7 +489,7 @@ public:
     uint8 m_Unk0401;                             // +0x401  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk0402;                             // +0x402  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_0403[0x5];
-    Reference<saved::SimEvent> m_refUnk0408;     // +0x408  a reference: the table of one lies in it, its type's function Steam 0x7f37d0, GOG 0x7ef590; what it leads to, at +0x428: memory is reached through it, Steam 0x16f4ee, GOG 0x498fba. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x61d260, GOG 0x5a95b8.
+    Reference<saved::SimEvent> m_refUnk0408;     // +0x408  a reference: the table of one lies in it, its type's function Steam 0x7f37d0, GOG 0x7ef590; what it leads to, at its +0x20: memory is reached through it, Steam 0x16f4ee, GOG 0x498fba. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x61d260, GOG 0x5a95b8.
 };
 static_assert(sizeof(WorldUIMenuManager) == 0x430, "WorldUIMenuManager size");
 static_assert(offsetof(WorldUIMenuManager, m_pUnk0120) == 0x120, "WorldUIMenuManager::m_pUnk0120");

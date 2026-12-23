@@ -41,9 +41,10 @@ from __future__ import annotations
 
 import collections
 import re
+from types import MappingProxyType
 from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
-from . import fields, references
+from . import arrays, fields, references
 from .facts import Member, parse_type
 from .objwalk import CLASS_INFO
 from .pointees import view_name
@@ -161,6 +162,7 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
                 have = places.setdefault(off, {})
                 for use, where in uses.items():
                     have[use] = min(where, have.get(use, where))
+        places = arrays.onto_first(places)
         cls = nearest(proofs, known.line)
         refused = "shown to be of classes on no one line: " + ", ".join(sorted(proofs)) if proofs and cls is None else None
         alike_ = 0
@@ -328,22 +330,24 @@ def _view_fields(view: str, named: Iterable[Member], rows: Dict[int, Dict]) -> L
 
 
 def views(objects: Dict[str, Dict], members: Dict[str, List[Member]], named: Dict[str, Dict[int, Dict]],
-          size: Dict[str, int]) -> Tuple[Dict[str, Dict[int, Dict]], List[Dict]]:
+          size: Dict[str, int], in_place: Dict[str, Iterable[arrays.Row]] = MappingProxyType({})) -> Tuple[Dict[str, Dict[int, Dict]], List[Dict]]:
     """({class: {member offset: a view}}, the shared views) of what the pointers lead to where no declared class says it;
-    `named`: the views the accessors name fields of (pointees.views), whose fields keep their names; `size`: every class's.
+    `named`: the views the accessors name fields of (pointees.views), whose fields keep their names; `size`: every class's; `in_place`:
+    the classes' arrays, a member of whose elements names a view only where no other does.
     A view of an object of a class below a known one derives from that ("base"). A view is a struct nested in
     the class of its one pointer; the view of what several members point to is declared once, named after the
     class and the member an accessor names it through, or else the first (`CCharacterCombatView`), and the class
     that names it has its short name too. One with no field but the first eight bytes, its object's table, is not declared."""
     out: Dict[str, Dict[int, Dict]] = {c: dict(vs) for c, vs in named.items()}
     shared, taken = [], set(size)
-    for _name, o in sorted(objects.items()):
+    for obj, o in sorted(objects.items()):                # "object": which of them a view is of
         ats = [(at, m) for at in o["pointers"] if (m := _at(members, at)) is not None and view_name(m.name)]
         have = [(at, m, named[at[0]][at[1]]) for at, m in ats if at[1] in named.get(at[0], {})]
         rows, end = past(o, size), size[o["is"]] if o["is"] else 0
         if not ats or not have and not any(off > 0 for off in rows):
             continue
-        (cls, off), m = min(ats, key=lambda x: (all(x[0] != h[0] for h in have), "Unk" in x[1].name, x[0]))
+        (cls, off), m = min(ats, key=lambda x: (all(x[0] != h[0] for h in have), "Unk" in x[1].name,
+                                                any(r.at <= x[0][1] < r.end for r in in_place.get(x[0][0], ())), x[0]))
         mine = view_name(m.name)
         once = len(o["pointers"]) == 1
         name = mine if once else f"{cls}{mine}"
@@ -356,7 +360,7 @@ def views(objects: Dict[str, Dict], members: Dict[str, List[Member]], named: Dic
         for _a, _m, v in have:
             for k, users in v["touched"].items():
                 touched[k] |= set(users) if k >= end else set()
-        view = {"name": name, "member": m.name, "touched": {k: sorted(u) for k, u in touched.items() if u}, "base": o["is"],
+        view = {"name": name, "object": obj, "member": m.name, "touched": {k: sorted(u) for k, u in touched.items() if u}, "base": o["is"],
                 "from": end, "fields": _view_fields(name if not once else f"{cls}::{mine}", fs, rows),
                 "moved": {k: t for k, t in o["moved"].items() if k >= end},
                 "below": sorted(k for k in {**o["fields"], **o["moved"]} if k < 0)}

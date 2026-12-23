@@ -103,8 +103,7 @@ public:
     void* m_pUnk0220;                            // +0x220  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0228;                            // +0x228  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk0230; // +0x230  memory is reached through it, Steam 0x110c4f, GOG 0x17009a
-    AnimatedCameraAnchorUnk0228View* m_pUnk0238; // +0x238  memory is reached through it, Steam 0x111940, GOG 0x1711f4
-    uint8 _pad_0240[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk0238[23]; // +0x238  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x1711f4
     AnimatedCameraAnchorUnk02E0View* m_pUnk02F0; // +0x2F0  memory is reached through it, Steam 0x110b31, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -234,8 +233,8 @@ public:
     float m_fUnk04A4;                            // +0x4A4  a float instruction uses it, Steam 0x181195, GOG 0x1ed6c5
     float m_fUnk04A8;                            // +0x4A8  a float instruction uses it, Steam 0x181189, GOG 0x1ed6b9
     float m_fUnk04AC;                            // +0x4AC  a float instruction uses it, Steam 0x18114b, GOG 0x1ed67b
-    Reference<CCharacterCombatView> m_refUnk04B0; // +0x4B0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x4D0: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
-    Reference<CCharacterCombatView> m_refUnk04D8; // +0x4D8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x4F8: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk04B0; // +0x4B0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk04D8; // +0x4D8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     db::Combat_Attack* m_pUnk0500;               // +0x500  it leads to a Combat.Attack record: a getter of its settings is handed it, Steam 0x6b8328, GOG 0x6b801c; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     db::Combat_Node* m_pUnk0508;                 // +0x508  it leads to a Combat.Node record: a getter of its settings is handed it, Steam 0x278480, GOG 0x2b5a28; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     uint8 m_Unk0510;                             // +0x510  kind not proven: compared with zero, Steam 0x1a5ab0d, GOG 0x1a7c4f1
@@ -282,7 +281,7 @@ static_assert(offsetof(AvianObject, m_pUnk0218) == 0x218, "AvianObject::m_pUnk02
 static_assert(offsetof(AvianObject, m_pUnk0220) == 0x220, "AvianObject::m_pUnk0220");
 static_assert(offsetof(AvianObject, m_pUnk0228) == 0x228, "AvianObject::m_pUnk0228");
 static_assert(offsetof(AvianObject, m_pUnk0230) == 0x230, "AvianObject::m_pUnk0230");
-static_assert(offsetof(AvianObject, m_pUnk0238) == 0x238, "AvianObject::m_pUnk0238");
+static_assert(offsetof(AvianObject, m_aUnk0238) == 0x238, "AvianObject::m_aUnk0238");
 static_assert(offsetof(AvianObject, m_pUnk02F0) == 0x2F0, "AvianObject::m_pUnk02F0");
 static_assert(offsetof(AvianObject, m_pUnk02F8) == 0x2F8, "AvianObject::m_pUnk02F8");
 static_assert(offsetof(AvianObject, m_pUnk0300) == 0x300, "AvianObject::m_pUnk0300");

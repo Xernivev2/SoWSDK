@@ -312,8 +312,7 @@ public:
     void* m_pUnk0310;                            // +0x310  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0318;                            // +0x318  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk0320; // +0x320  memory is reached through it, Steam 0x111888, GOG 0x17009a
-    AnimatedCameraAnchorUnk0228View* m_pUnk0328; // +0x328  memory is reached through it, Steam 0x111940, GOG 0x170d5d
-    uint8 _pad_0330[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk0328[23]; // +0x328  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x170d5d
     AnimatedCameraAnchorUnk02E0View* m_pUnk03E0; // +0x3E0  memory is reached through it, Steam 0x1094c20, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk03E8; // +0x3E8  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk03F0;                            // +0x3F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -389,7 +388,7 @@ static_assert(offsetof(CWorldUICollectible, m_pUnk0308) == 0x308, "CWorldUIColle
 static_assert(offsetof(CWorldUICollectible, m_pUnk0310) == 0x310, "CWorldUICollectible::m_pUnk0310");
 static_assert(offsetof(CWorldUICollectible, m_pUnk0318) == 0x318, "CWorldUICollectible::m_pUnk0318");
 static_assert(offsetof(CWorldUICollectible, m_pUnk0320) == 0x320, "CWorldUICollectible::m_pUnk0320");
-static_assert(offsetof(CWorldUICollectible, m_pUnk0328) == 0x328, "CWorldUICollectible::m_pUnk0328");
+static_assert(offsetof(CWorldUICollectible, m_aUnk0328) == 0x328, "CWorldUICollectible::m_aUnk0328");
 static_assert(offsetof(CWorldUICollectible, m_pUnk03E0) == 0x3E0, "CWorldUICollectible::m_pUnk03E0");
 static_assert(offsetof(CWorldUICollectible, m_pUnk03E8) == 0x3E8, "CWorldUICollectible::m_pUnk03E8");
 static_assert(offsetof(CWorldUICollectible, m_pUnk03F0) == 0x3F0, "CWorldUICollectible::m_pUnk03F0");

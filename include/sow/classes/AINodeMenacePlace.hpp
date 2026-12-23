@@ -32,7 +32,7 @@ public:
     float m_fRadius;                             // +0x2B8  derived
     //     Property Radius: its class's reader 0x35c084 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_02BC[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2E0: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
 };
 static_assert(sizeof(AINodeMenacePlace) == 0x2E8, "AINodeMenacePlace size");
 static_assert(offsetof(AINodeMenacePlace, m_nUnk02B0) == 0x2B0, "AINodeMenacePlace::m_nUnk02B0");

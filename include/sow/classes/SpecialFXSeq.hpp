@@ -123,14 +123,14 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk0158; // +0x158  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk0160; // +0x160  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk0168; // +0x168  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
-    Reference<BaseClass> m_refUnk0170;           // +0x170  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x190: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    Reference<BaseClass> m_refUnk0198;           // +0x198  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x1B8: memory is reached through it, Steam 0x109a967, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0170;           // +0x170  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0198;           // +0x198  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x109a967, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     float m_fUnk01C0;                            // +0x1C0  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk01C4;                            // +0x1C4  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk01C8;                            // +0x1C8  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788
     uint32 m_Unk01CC;                            // +0x1CC  only moved: written, Steam 0x311aab, GOG 0x465adb
     uint8 _pad_01D0[0x10];
-    Reference<void> m_refUnk01E0;                // +0x1E0  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at +0x200: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
+    Reference<void> m_refUnk01E0;                // +0x1E0  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
     db::Client_ClientFXSequence* m_pUnk0208;     // +0x208  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0210;                            // +0x210  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0218;                            // +0x218  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
@@ -159,7 +159,7 @@ public:
     uint8 m_bFaceTarget;                         // +0x24D  derived
     //     Property FaceTarget: its class's reader 0x3d8dbc stores here the bool its object's property record holds for it, Get(record, Hash("FaceTarget"), default).
     uint8 _pad_024E[0x2];
-    Reference<BaseClass> m_refUnk0250;           // +0x250  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x270: memory is reached through it, Steam 0x115277, GOG 0x69a86b; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0250;           // +0x250  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at its +0x20: memory is reached through it, Steam 0x115277, GOG 0x69a86b; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     uint8 m_Unk0278;                             // +0x278  kind not proven: compared with zero, Steam 0x1b20452, GOG 0x1b3f5aa
     // +0x278 r:i8: Lua SpecialFXSeq:SetEnabled
     uint8 m_Unk0279;                             // +0x279  kind not proven: compared with zero, Steam 0x1b204b1, GOG 0x1b3f609

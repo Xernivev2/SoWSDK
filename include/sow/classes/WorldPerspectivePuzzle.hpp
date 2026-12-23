@@ -132,8 +132,7 @@ public:
     void* m_pUnk0248;                            // +0x248  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk0258; // +0x258  memory is reached through it, Steam 0x110c4f, GOG 0x17009a
-    AnimatedCameraAnchorUnk0228View* m_pUnk0260; // +0x260  memory is reached through it, Steam 0x111940, GOG 0x170253
-    uint8 _pad_0268[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk0260[23]; // +0x260  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x170253
     AnimatedCameraAnchorUnk02E0View* m_pUnk0318; // +0x318  memory is reached through it, Steam 0x110b31, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk0320; // +0x320  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -227,7 +226,7 @@ static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0240) == 0x240, "WorldPersp
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0248) == 0x248, "WorldPerspectivePuzzle::m_pUnk0248");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0250) == 0x250, "WorldPerspectivePuzzle::m_pUnk0250");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0258) == 0x258, "WorldPerspectivePuzzle::m_pUnk0258");
-static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0260) == 0x260, "WorldPerspectivePuzzle::m_pUnk0260");
+static_assert(offsetof(WorldPerspectivePuzzle, m_aUnk0260) == 0x260, "WorldPerspectivePuzzle::m_aUnk0260");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0318) == 0x318, "WorldPerspectivePuzzle::m_pUnk0318");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0320) == 0x320, "WorldPerspectivePuzzle::m_pUnk0320");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0328) == 0x328, "WorldPerspectivePuzzle::m_pUnk0328");

@@ -41,7 +41,7 @@ public:
     // +0x120 r:i32: Lua StreamingStamp:UseAlternateStampGeom
     uint32 m_Unk0124;                            // +0x124  only moved: read, Steam 0x1de7cd, GOG 0x408609
     // +0x124 r:i32: Lua StreamingStamp:UseAlternateStampGeom
-    Reference<void> m_refUnk0128;                // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7f5be0, GOG 0x7f1960; what it leads to, at +0x148: memory is reached through it, Steam 0x10a2913, GOG 0x1112f0f
+    Reference<void> m_refUnk0128;                // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7f5be0, GOG 0x7f1960; what it leads to, at its +0x20: memory is reached through it, Steam 0x10a2913, GOG 0x1112f0f
     // +0x148 ptr/r:i64: Lua StreamingStamp:UseAlternateStampGeom
     uint8 m_Unk0150;                             // +0x150  kind not proven: compared with zero, Steam 0x10a290c, GOG 0x1112f08
     // +0x150 r:i8/w:i8: Lua StreamingStamp:UseAlternateStampGeom

@@ -156,7 +156,7 @@ public:
     uint8 m_Unk00EC;                             // +0xEC  kind not proven: compared with zero, Steam 0x4dce72, GOG 0x18f902
     // +0xEC r:i8: Lua GameBase:HasScriptTag, GameBase:RemoveScriptTag
     uint8 _pad_00ED[0x3];
-    Reference<CCharacterUnk05C8View> m_refUnk00F0; // +0xF0  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0; what it leads to, at +0x110: memory is reached through it, Steam 0x1acbb8, GOG 0x1660fc
+    Reference<CCharacterUnk05C8View> m_refUnk00F0; // +0xF0  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1acbb8, GOG 0x1660fc
     // +0x110 r:i64: Lua GameBase:SetPinRigidBody
     uint32 m_Unk0118;                            // +0x118  only moved: written, Steam 0x5e841e, GOG 0x4fd10a
     uint8 _pad_011C[0x4];

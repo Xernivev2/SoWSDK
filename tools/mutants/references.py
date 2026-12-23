@@ -64,9 +64,9 @@ MUTANTS = [(f"references: {label}", RF, old, new, [*_RULES, select], False, None
     ("one that leads to nothing says what", 'if not re.search(r"<void>$|: void\\*, in a reference$", x)]', "]", "what_the_report_says"),
     ("a pointer to nothing known says what", 'r"<void>$|: void\\*, in a reference$"', 'r"<void>$"', "what_the_report_says"),
 ]] + [(f"references: {label}", "sdkgen/emit_cpp.py", old, new, [*_RULES, select], False, None) for label, old, new, select in [
-    ("what is moved inside one is a field", '    whole = taken + [(m.offset, m.end) for m in published if m.type.startswith("ref:")]', "    whole = taken", "header_declares_it"),
-    ("one has no view", 'return m.type == "ptr" or m.type.startswith("ref:")', 'return m.type == "ptr"', "header_declares_it"),
-    ("one is a pointer to its view", 'if v and m.type == "ptr" else _member_decl(m)', "if v else _member_decl(m)", "header_declares_it"),
+    ("what is moved inside one is a field", 'if m.type.startswith("ref:") or m.count and', "if m.count and", "header_declares_it"),
+    ("one has no view", 'return m.type in ("ptr", "entry") or m.type.startswith("ref:")', 'return m.type in ("ptr", "entry")', "header_declares_it"),
+    ("one is a pointer to its view", '    if v and m.type == "ptr":\n        decl =', "    if v:\n        decl =", "header_declares_it"),
 ]] + [(f"headers: {label}", "sdkgen/__main__.py", old, new, [*_RULES, select], True, None) for label, old, new, select in [
     ("no reference is declared", "in_refs, not_refs = references.declare(members, views, shared, refs)", "in_refs, not_refs = [], []", "headers_say_so"),
 ]]

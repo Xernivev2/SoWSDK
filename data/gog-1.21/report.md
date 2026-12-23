@@ -148,15 +148,15 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 20586 |
+| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 20697 |
 | CONTROL: functions reaching outside their class's exact size, left out | 6: 0x4fcbc0 (433 classes, at -0x10, -0x8); 0x7efd10 (1 class, at 0x12b); 0x815dec (433 classes, at -0x10, -0x8); 0x816294 (433 classes, at -0x10, -0x8); 0x189e9c0 (1 class, at 0x12a, 0x138); 0x189ecec (1 class, at 0x128, 0x129) |
 | Functions cut (longer than the walk reads) | 0 |
-| Places touched | 8091 in 238 classes |
-| ... whose width is proven | 7010: 3423 pointers, 862 floats, 25 doubles, 147 flags, 409 integers, 2144 of a kind not proven |
-| ... undecided: only set to constants, or copied with what lies beside it | 874 |
-| ... undecided: 8 bytes moved at once: one field or several | 141 |
-| ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 52 |
-| ... undecided: an array begins there | 4 |
+| Places touched | 8149 in 238 classes |
+| ... whose width is proven | 7029: 3446 pointers, 857 floats, 25 doubles, 147 flags, 410 integers, 2144 of a kind not proven |
+| ... undecided: only set to constants, or copied with what lies beside it | 912 |
+| ... undecided: 8 bytes moved at once: one field or several | 140 |
+| ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 51 |
+| ... undecided: an array begins there | 7 |
 | ... undecided: only one byte masked: a field of its own or a part of a wider one | 4 |
 | ... undecided: 4 bytes moved at once: one field or several | 3 |
 | ... undecided: used at 4 and at 8 bytes | 2 |
@@ -166,11 +166,11 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Pointers followed | 2469, to 1474 kinds of object |
+| Pointers followed | 2479, to 1479 kinds of object |
 | ... to an object of a ClassDef class | 131 |
-| References to objects that may go (roadmap 3.18) | 301, of 79 types |
-| Places used of what they lead to | 12960 |
-| ... whose width is proven | 10968 |
+| References to objects that may go (roadmap 3.18) | 302, of 80 types |
+| Places used of what they lead to | 13070 |
+| ... whose width is proven | 11053 |
 | Proofs of a class that do not agree | 0 |
 
 ## The game database (schemas.json)

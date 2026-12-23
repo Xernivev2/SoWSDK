@@ -65,7 +65,7 @@ public:
         void* m_pUnk0140;                        // +0x140  memory is reached through it, Steam 0x1c543a3, GOG 0x1c6f387
         uint32 m_nUnk0148;                       // +0x148  used as an integer, Steam 0x1c543a6, GOG 0x1c6f38a
     };
-    Reference<Unk0168View> m_refUnk0148;         // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f94c0, GOG 0x7f5240; what it leads to, at +0x168: memory is reached through it, Steam 0x1be88a4, GOG 0x1c06158
+    Reference<Unk0168View> m_refUnk0148;         // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f94c0, GOG 0x7f5240; what it leads to, at its +0x20: memory is reached through it, Steam 0x1be88a4, GOG 0x1c06158
     float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x1c84c42, GOG 0x1c9f8da
     uint8 _pad_0174[0x4];
     struct Unk0178View : ObjectView {

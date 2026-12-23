@@ -136,8 +136,8 @@ public:
     uint8 _pad_0151[0x7];
     db::Interface_NavMarkerType* m_pUnk0158;     // +0x158  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     using Unk0180View = NavMarkerUnk0180View;
-    Reference<NavMarkerUnk0180View> m_refUnk0160; // +0x160  a reference: the table of one lies in it, its type's function Steam 0x7f34a0, GOG 0x7ef260; what it leads to, at +0x180: Lua NavMarker:SetQuestRecord: a pointer they read and reach the fields of its view through.
-    Reference<BaseClass> m_refUnk0188;           // +0x188  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x1A8: an address is stored in it, Steam 0x18d91a, GOG 0x1f9fae; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<NavMarkerUnk0180View> m_refUnk0160; // +0x160  a reference: the table of one lies in it, its type's function Steam 0x7f34a0, GOG 0x7ef260; what it leads to, at its +0x20: Lua NavMarker:SetQuestRecord: a pointer they read and reach the fields of its view through.
+    Reference<BaseClass> m_refUnk0188;           // +0x188  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: an address is stored in it, Steam 0x18d91a, GOG 0x1f9fae; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     ReferenceLink m_refUnk01B0;                  // +0x1B0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; its pointer is m_pTargetObject, which the game clears when the object goes
     BaseClass* m_pTargetObject;                  // +0x1D0  derived
     //     Lua NavMarker:SetTargetObject: its method 0x1168e0c stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc. It points to a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18.

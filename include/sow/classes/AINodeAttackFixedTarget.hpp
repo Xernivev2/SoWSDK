@@ -67,7 +67,7 @@ public:
     float m_fRadius;                             // +0x2C0  derived
     //     Property Radius: its class's reader 0x6f0c7a0 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_02C4[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk02C8; // +0x2C8  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2E8: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02C8; // +0x2C8  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     struct Unk02F0View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x10ce9c, GOG 0x28eaac
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10cea6, GOG 0x28eab6

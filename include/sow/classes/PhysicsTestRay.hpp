@@ -39,7 +39,7 @@ public:
     virtual BaseClass* GetTriggeringCharacter();  // slot 0x28, Lua PhysicsTestRay:GetTriggeringCharacter
     SOW_UNNAMED_SLOT virtual void Unk_029();  // slot 0x29, 1 implementation; returns void: 1 of 1 implementations returns nothing, none a value
 
-    Reference<BaseClass> m_refUnk0120;           // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x140: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0120;           // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     uint32 m_Unk0148;                            // +0x148  only moved: written, Steam 0x182112, GOG 0x1ee642
     uint32 m_Unk014C;                            // +0x14C  only moved: written, Steam 0x182117, GOG 0x1ee647
     uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x182122, GOG 0x1ee652

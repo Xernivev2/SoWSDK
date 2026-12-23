@@ -39,6 +39,7 @@ from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 from capstone import CS_AC_READ, CS_AC_WRITE
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
+from . import arrays
 from .argvalues import compare_use, flags_read
 from .registers import VOLATILE, clobbers
 from .vtables import _norm, mnemonic
@@ -207,11 +208,14 @@ def _masked(m: str, size: int, imm: Optional[int]) -> str:
 
 class ObjWalks:
     """The walks of functions (reader: a BindingReader, for its image; fg: a FlowGraph; ends(t): a call of t
-    never returns; settings: {a getter: (its setting's name, the register it returns in, how wide)})."""
+    never returns; settings: {a getter: (its setting's name, the register it returns in, how wide)}; indexed(t), built(t): inplace.py's
+    Indexers and Builders)."""
 
     record = Walk                                       # what a walk is written into
 
-    def __init__(self, reader, fg, ends=lambda _t: False, block=None, records=frozenset(), settings=types.MappingProxyType({})):
+    def __init__(self, reader, fg, ends=lambda _t: False, block=None, records=frozenset(), settings=types.MappingProxyType({}),
+                 indexed=lambda _t: None, built=lambda _t: False):
+        self.indexed, self.built = indexed, built
         self.pe, self.fg, self.ends, self.records = reader.pe, fg, ends, records
         self.base = reader.pe.image_base
         self._block = block or reader._block
@@ -431,7 +435,10 @@ class ObjWalks:
             rec.through.setdefault(where, set()).add((v[1][-1] // 8, at, insn.size, tail))
 
     def _left(self, insn, ops, t: Optional[int], vals: Dict, guards: FrozenSet, rec: Walk) -> Dict:
-        """What a call leaves, by register: an object's answer, or a setting's value."""
+        """What a call leaves, by register: an object's answer, a setting's value, or an array's element, taken for the first."""
+        first = self._arrayed(insn, t, vals, guards, rec) if t is not None else None
+        if first is not None:
+            return {"rax": first}
         got = self._answer(insn, ops, t, vals, rec)
         if got is not None:
             return {"rax": got}
@@ -439,6 +446,25 @@ class ObjWalks:
             name, where, width = self.settings[t]
             return {where: ((SETTING, name), (), 0, width, NONE)}
         return {}
+
+    def _arrayed(self, insn, t: int, vals: Dict, guards: FrozenSet, rec: Walk) -> Optional[Tuple]:
+        """Note the array in place a call is handed: one it indexes, whose first element is returned, or one it builds or destroys,
+        calling a function for each element, noted as called for the first."""
+        this, at = vals.get("rcx"), insn.address - self.base
+        if not of_object(this) or this[3] != 8:
+            return None
+        one = self.indexed(t)
+        if one is not None:
+            first = this[:2] + (this[2] + one.offset, 8, this[4])
+            rec.use(step(first, 0, 0), guards, arrays.use(one.count), one.stride, at)
+            return first
+        wide, n, each = (vals.get(r) for r in PARAMS[1:])
+        if wide and n and wide[0] == n[0] == NUM and n[2] > 0 and self.built(t):
+            rec.use(step(this, 0, 0), guards, arrays.use(n[2]), wide[2], at)
+            if each and each[0] == IMAGE and len(this[1]) <= DEEP:
+                k = each[2], (this, None, None, None), about(guards | this[4], this[0], this[1]), ()
+                rec.calls[k] = min(at, rec.calls.get(k, at))
+        return None
 
     # -- what a branch says of an object's class -------------------------------------------------------
     def _answer(self, insn, ops, t: Optional[int], vals: Dict, rec: Walk) -> Optional[Tuple]:
@@ -1004,7 +1030,7 @@ class Reach:
                             continue                    # read wider or narrower than what was handed on
                         if use.startswith(SET):
                             use = self._told(use, n, tell)
-                        else:
+                        elif arrays.sized(use) is None:
                             use += doubt
                         have = out.places.setdefault((mine, p), {})
                         have[(use, n)] = min((f, at), have.get((use, n), (f, at)))

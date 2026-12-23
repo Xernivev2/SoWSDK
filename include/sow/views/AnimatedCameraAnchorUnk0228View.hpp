@@ -8,12 +8,12 @@
 namespace sow {
 
 // What 16 members point to (roadmap 3.14):
-//   AnimatedCameraAnchor::m_pUnk0228, AvianObject::m_pUnk0238, CAnimatedExtra::m_pUnk0278, CBehaviorVisualization::m_pUnkF638,
-//   CCharacterVisualization::m_pUnk0270, CClientModelBase::m_pUnk01F0, CGlyphItemModel::m_pUnk0440, CWorldUICharacter::m_pUnk08B8,
-//   CWorldUICollectible::m_pUnk0328, CombatProp::m_pUnk0258, FactionMemberProp::m_pUnk0230, InventoryItemUI::m_pUnk0240,
-//   InventoryModelProjectile::m_pUnk0228, Prop::m_pUnk0278, SpiderObject::m_pUnk0640, WorldPerspectivePuzzle::m_pUnk0260
+//   AnimatedCameraAnchor::m_aUnk0228, AvianObject::m_aUnk0238, CAnimatedExtra::m_aUnk0278, CBehaviorVisualization::m_aUnkF638,
+//   CCharacterVisualization::m_aUnk0270, CClientModelBase::m_aUnk01F0, CGlyphItemModel::m_aUnk0440, CWorldUICharacter::m_aUnk08B8,
+//   CWorldUICollectible::m_aUnk0328, CombatProp::m_aUnk0258, FactionMemberProp::m_aUnk0230, InventoryItemUI::m_aUnk0240,
+//   InventoryModelProjectile::m_aUnk0228, Prop::m_aUnk0278, SpiderObject::m_aUnk0640, WorldPerspectivePuzzle::m_aUnk0260
 struct AnimatedCameraAnchorUnk0228View : ObjectView {
-    void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x115e579, GOG 0x118aea1
+    void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x10a08ca, GOG 0x10f6f08
     uint8 _pad_0008[0x34];
     uint8 m_Unk003C;                         // +0x3C  kind not proven: set to 1, Steam 0x4c5ef6, GOG 0x705afa
     uint8 _pad_003D[0xB];

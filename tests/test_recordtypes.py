@@ -10,7 +10,7 @@ import re
 import pytest
 
 from made_records import RECORD
-from sdkgen import emit_cpp, fields, pointed, recordtypes, setnames
+from sdkgen import arrays, emit_cpp, fields, pointed, recordtypes, setnames
 from sdkgen.cppcheck import compile_check, find_vcvars
 from sdkgen.facts import Member, parse_type
 from sdkgen.flowgraph import FlowGraph
@@ -282,17 +282,17 @@ def test_the_builds_show_the_same_types(found):
     for b in BUILDS:
         got = {(k, r["offset"]): shown(r["uses"], settings, types) for k, rs in docs[b].items() for r in rs}
         each.append({at: (sorted(read), sorted((t, s) for t, (s, _at) in filled.items()), other) for at, (read, filled, other) in got.items() if read or filled})
-    assert each[0] == each[1] and len(each[0]) == 413
+    assert each[0] == each[1] and len(each[0]) == 414
 
 
 def test_the_pointers_to_records(found):
-    """411; four that settings fill hold something else too; CONTROL: at 78 a getter and a setting both show a type, and
+    """411; four that settings fill hold something else too; CONTROL: at 79 a getter and a setting both show a type, and
     their types share a line."""
     _objects, _docs, types, _settings, (got, refused, both) = found
-    assert (len(got), both) == (411, 78)
+    assert (len(got), both) == (411, 79)
     assert [r.partition(": a setting leads to a record, but")[0] for r in refused] == ["AnimatedCameraAnchor+0x1f0+0x8", "NPC+0x2EC0", "NPC+0x2d18+0x6E8", "Quest+0x318"]
     kinds = collections.Counter(r["how"].split(" ", 1)[0] if r["how"].startswith("records") else r["how"].partition(" setting")[0] for r in got.values())
-    assert kinds == {"a getter of its": 257, "the": 132, "the game's search for a": 21, "records": 1}
+    assert kinds == {"a getter of its": 258, "the": 132, "the game's search for a": 20, "records": 1}
     several = [at for at, r in got.items() if r["how"].startswith("records")]
     assert several == [("CinematicDemoUI+0x128", 8)] and got[several[0]]["type"] == "Interface.Movies.Events/MovieBaseEvent"
     assert got["BaseClass", 0x50]["struct"] == "Record" and got["CombatProjectile", 0x318]["type"] == "Inventory.RangedWeaponData/RangedWeaponData"
@@ -318,8 +318,8 @@ def _headers():
 
 
 def test_the_members_in_the_headers(found):
-    """Each pointer is declared as one to its record's struct, which its header declares."""
-    text = dict(_headers())
+    """Each pointer is declared as one to its record's struct, which its header declares, one in an array's element there."""
+    text, rows = dict(_headers()), arrays.agreed(read_data("fields"))
     for n, s in text.items():
         used = set(re.findall(r"^ +db::(\w+)\* m_\w+;", s, re.M))
         head = re.search(r"^namespace db \{\n((?:struct \w+;\n)+)\}  // namespace db$", s, re.M)
@@ -330,7 +330,10 @@ def test_the_members_in_the_headers(found):
     for (cls, off), r in found[4][0].items():
         if "+" not in cls:
             struct = "Faction_Definition" if (cls, off) == ("CCharacter", 0x2708) else r["struct"]      # half of a captain's key (savedptrs.py)
-            assert re.search(rf"^    db::{struct}\* m_\w+; +// \+0x{off:X}  ", text[f"{cls}.hpp"], re.M), (cls, off)
+            where, row = text[f"{cls}.hpp"], next((r for r in rows.get(cls, ()) if r.at <= off < r.end), None)
+            if row is not None:
+                where, off = where.split(f"    struct Unk{row.at:04X}Entry {{\n")[1].split("\n    };\n")[0].replace("\n    ", "\n"), off - row.at
+            assert re.search(rf"^    db::{struct}\* m_\w+; +// \+0x{off:X}  ", where, re.M), (cls, off)
 
 
 NAMED = {                                           # by the game's Lua names and its editor's properties

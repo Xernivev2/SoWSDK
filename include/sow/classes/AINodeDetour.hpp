@@ -36,10 +36,10 @@ public:
     float m_fRadius;                             // +0x2B8  derived
     //     Property Radius: its class's reader 0x1acbe7c stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_02BC[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2E0: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     float m_fUnk02E8;                            // +0x2E8  a float instruction uses it, Steam 0x1acb94d, GOG 0x1aeaecd
     uint8 _pad_02EC[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk02F0; // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x310: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02F0; // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     // +0x318  8 bytes moved at once, one field or several: written, Steam 0x1acbf96, GOG 0x1aeb516
     uint8 _pad_0318[0x8];
 };

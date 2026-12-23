@@ -112,7 +112,7 @@ public:
         // +0x500: 8 bytes moved at once, one field or several: written, Steam 0x1a5b229, GOG 0x1a7cc0d
         // +0x508: 8 bytes moved at once, one field or several: written, Steam 0x1a5b233, GOG 0x1a7cc17
     };
-    Reference<Unk01D0View> m_refUnk01B0;         // +0x1B0  a reference: the table of one lies in it, its type's function Steam 0x7f5a50, GOG 0x7f17d0; what it leads to, at +0x1D0: memory is reached through it, Steam 0x11cda6, GOG 0x1f9f71
+    Reference<Unk01D0View> m_refUnk01B0;         // +0x1B0  a reference: the table of one lies in it, its type's function Steam 0x7f5a50, GOG 0x7f17d0; what it leads to, at its +0x20: memory is reached through it, Steam 0x11cda6, GOG 0x1f9f71
     // +0x1D0 r:i64: Lua AvianMarker:Script_StartAttack
     uint8 _pad_01D8[0x6];
     uint8 m_Unk01DE;                             // +0x1DE  only moved: set to 0, Steam 0x1a40fb9, GOG 0x1a629d1

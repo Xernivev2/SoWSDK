@@ -43,10 +43,12 @@ public:
         return reinterpret_cast<void (*)(EventCounter*, int32)>(at)(this, nArg1);
     }
 
-    uint32 m_Unk0120;                            // +0x120  only moved: read, Steam 0x1a5d9aa, GOG 0x1a7f38e
-    uint32 m_Unk0124;                            // +0x124  only moved: read, Steam 0x1a5d922, GOG 0x1a7f306
-    uint32 m_Unk0128;                            // +0x128  kind not proven: compared, Steam 0x1a5d918, GOG 0x1a7f2fc
-    uint8 _pad_012C[0x6C];
+    struct Unk0120Entry {
+        uint32 m_Unk0000;                        // +0x0  only moved: read, Steam 0x1a5d9aa, GOG 0x1a7f38e
+        uint32 m_Unk0004;                        // +0x4  only moved: read, Steam 0x1a5d922, GOG 0x1a7f306
+        uint32 m_Unk0008;                        // +0x8  kind not proven: compared, Steam 0x1a5d918, GOG 0x1a7f2fc
+    };
+    Unk0120Entry m_aUnk0120[10];                 // +0x120  10 of them: the code has them indexed or built, as at Steam 0x6db8d56, GOG 0x1a7f287
     int32 m_nStartingValue;                      // +0x198  derived
     //     Property StartingValue: its class's reader 0x1a5e674 stores here the int its object's property record holds for it, Get(record, Hash("StartingValue"), default).
     uint8 m_nLock;                               // +0x19C  derived
@@ -54,10 +56,12 @@ public:
     uint8 _pad_019D[0x3];
 };
 static_assert(sizeof(EventCounter) == 0x1A0, "EventCounter size");
-static_assert(offsetof(EventCounter, m_Unk0120) == 0x120, "EventCounter::m_Unk0120");
-static_assert(offsetof(EventCounter, m_Unk0124) == 0x124, "EventCounter::m_Unk0124");
-static_assert(offsetof(EventCounter, m_Unk0128) == 0x128, "EventCounter::m_Unk0128");
+static_assert(offsetof(EventCounter, m_aUnk0120) == 0x120, "EventCounter::m_aUnk0120");
 static_assert(offsetof(EventCounter, m_nStartingValue) == 0x198, "EventCounter::m_nStartingValue");
 static_assert(offsetof(EventCounter, m_nLock) == 0x19C, "EventCounter::m_nLock");
+static_assert(sizeof(EventCounter::Unk0120Entry) == 0xC, "EventCounter::Unk0120Entry size");
+static_assert(offsetof(EventCounter::Unk0120Entry, m_Unk0000) == 0x0, "EventCounter::Unk0120Entry::m_Unk0000");
+static_assert(offsetof(EventCounter::Unk0120Entry, m_Unk0004) == 0x4, "EventCounter::Unk0120Entry::m_Unk0004");
+static_assert(offsetof(EventCounter::Unk0120Entry, m_Unk0008) == 0x8, "EventCounter::Unk0120Entry::m_Unk0008");
 
 }  // namespace sow

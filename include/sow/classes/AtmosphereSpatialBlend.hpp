@@ -58,8 +58,8 @@ public:
         uint8 m_Unk0024;                         // +0x24  kind not proven: compared, Steam 0x1c2eb86, GOG 0x1c49bb6
     };
     Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x1163393, GOG 0x119463f
-    Reference<AtmosphereLinearUnk0160View> m_refUnk0150; // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at +0x170: memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
-    Reference<AtmosphereLinearUnk0160View> m_refUnk0178; // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at +0x198: memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
+    Reference<AtmosphereLinearUnk0160View> m_refUnk0150; // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
+    Reference<AtmosphereLinearUnk0160View> m_refUnk0178; // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
     struct Unk01A0View : ObjectView {
         float m_fUnk0000;                        // +0x0  a float instruction uses it, Steam 0x1c2ec3a, GOG 0x1c49c6a
         float m_fUnk0004;                        // +0x4  a float instruction uses it, Steam 0x1c2ec48, GOG 0x1c49c78

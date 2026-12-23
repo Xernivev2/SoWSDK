@@ -27,7 +27,7 @@ public:
     //     The methods of CombatTrapWorld store 0x1db7508 (unnamed, 5 slots), 0x1dcc110 (second, 5 slots) here.
     uint32 m_Unk0128;                            // +0x128  kind not proven: compared, Steam 0x159e00, GOG 0x5f6428
     uint32 m_Unk012C;                            // +0x12C  kind not proven: compared, Steam 0x2fa395, GOG 0x13bde1
-    Reference<CombatExplosionUnk0168View> m_refUnk0130; // +0x130  a reference: the table of one lies in it, its type's function Steam 0x7f5bc0, GOG 0x7f1940; what it leads to, at +0x150: kind not proven: compared, Steam 0x696a52, GOG 0x5d1426
+    Reference<CombatExplosionUnk0168View> m_refUnk0130; // +0x130  a reference: the table of one lies in it, its type's function Steam 0x7f5bc0, GOG 0x7f1940; what it leads to, at its +0x20: kind not proven: compared, Steam 0x696a52, GOG 0x5d1426
     struct Unk0158View : ObjectView {
         // +0x0: 8 bytes moved at once, one field or several: read, Steam 0x1a4d6db, GOG 0x1a6f0bf
         uint8 _pad_0000[0x8];

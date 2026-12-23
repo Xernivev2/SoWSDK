@@ -28,7 +28,12 @@ public:
     };
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1c82422, GOG 0x1c9d112
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1c8248f, GOG 0x1c9d17f
-    uint8 _pad_0130[0x78];
+    uint32 m_aUnk0130[8];                        // +0x130  8 of them: the code has them indexed or built, as at Steam 0x1c82375, GOG 0x1c9d065; each: nothing shows its kind
+    uint8 _pad_0150[0x10];
+    uint32 m_aUnk0160[8];                        // +0x160  8 of them: the code has them indexed or built, as at Steam 0x1c82375, GOG 0x1c9d065; each: nothing shows its kind
+    uint8 _pad_0180[0x4];
+    uint32 m_aUnk0184[8];                        // +0x184  8 of them: the code has them indexed or built, as at Steam 0x1c82375, GOG 0x1c9d065; each: nothing shows its kind
+    uint8 _pad_01A4[0x4];
     void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
     void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
     void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
@@ -39,6 +44,9 @@ public:
 static_assert(sizeof(CShaderTreeEditGeometry) == 0x1D0, "CShaderTreeEditGeometry size");
 static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk0120) == 0x120, "CShaderTreeEditGeometry::m_pUnk0120");
 static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk0128) == 0x128, "CShaderTreeEditGeometry::m_pUnk0128");
+static_assert(offsetof(CShaderTreeEditGeometry, m_aUnk0130) == 0x130, "CShaderTreeEditGeometry::m_aUnk0130");
+static_assert(offsetof(CShaderTreeEditGeometry, m_aUnk0160) == 0x160, "CShaderTreeEditGeometry::m_aUnk0160");
+static_assert(offsetof(CShaderTreeEditGeometry, m_aUnk0184) == 0x184, "CShaderTreeEditGeometry::m_aUnk0184");
 static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01A8) == 0x1A8, "CShaderTreeEditGeometry::m_pUnk01A8");
 static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01B0) == 0x1B0, "CShaderTreeEditGeometry::m_pUnk01B0");
 static_assert(offsetof(CShaderTreeEditGeometry, m_pUnk01B8) == 0x1B8, "CShaderTreeEditGeometry::m_pUnk01B8");

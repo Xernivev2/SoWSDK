@@ -57,10 +57,10 @@ public:
         void* m_pUnk01F0;                        // +0x1F0  memory is reached through it, Steam 0x1acd176, GOG 0x1aec6f6
         void* m_pUnk01F8;                        // +0x1F8  memory is reached through it, Steam 0x1acd18d, GOG 0x1aec70d
     };
-    Reference<Unk0278View> m_refUnk0258;         // +0x258  a reference: the table of one lies in it, its type's function Steam 0x7f6030, GOG 0x7f1db0; what it leads to, at +0x278: memory is reached through it, Steam 0x111e660, GOG 0x115c53a
+    Reference<Unk0278View> m_refUnk0258;         // +0x258  a reference: the table of one lies in it, its type's function Steam 0x7f6030, GOG 0x7f1db0; what it leads to, at its +0x20: memory is reached through it, Steam 0x111e660, GOG 0x115c53a
     uint8 m_Unk0280;                             // +0x280  kind not proven: compared with zero, Steam 0x120128, GOG 0x139be0
     uint8 _pad_0281[0x7];
-    Reference<NavMarker> m_refUnk0288;           // +0x288  a reference: the table of one lies in it, its type's function Steam 0x7f32d0, GOG 0x7ef090; what it leads to, at +0x2A8: memory is reached through it, Steam 0x109ed6, GOG 0x166067; a NavMarker: its method is called on it, Steam 0x1162dbc, GOG 0x1188328
+    Reference<NavMarker> m_refUnk0288;           // +0x288  a reference: the table of one lies in it, its type's function Steam 0x7f32d0, GOG 0x7ef090; what it leads to, at its +0x20: memory is reached through it, Steam 0x109ed6, GOG 0x166067; a NavMarker: its method is called on it, Steam 0x1162dbc, GOG 0x1188328
 };
 static_assert(sizeof(AINodeSmartObject) == 0x2B0, "AINodeSmartObject size");
 static_assert(offsetof(AINodeSmartObject, m_fReactivationTime) == 0x240, "AINodeSmartObject::m_fReactivationTime");

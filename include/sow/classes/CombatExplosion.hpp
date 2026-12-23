@@ -67,9 +67,9 @@ public:
         return reinterpret_cast<void (*)(CombatExplosion*, GameBase*)>(at)(this, pOwner);
     }
 
-    Reference<CCharacterCombatView> m_refUnk0120; // +0x120  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x140: memory is reached through it, Steam 0x10ea64, GOG 0x13d190
+    Reference<CCharacterCombatView> m_refUnk0120; // +0x120  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0x10ea64, GOG 0x13d190
     // +0x140 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
-    Reference<CombatExplosionUnk0168View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f5bc0, GOG 0x7f1940; what it leads to, at +0x168: memory is reached through it, Steam 0x69620a, GOG 0x4b75aa
+    Reference<CombatExplosionUnk0168View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f5bc0, GOG 0x7f1940; what it leads to, at its +0x20: memory is reached through it, Steam 0x69620a, GOG 0x4b75aa
     // +0x168 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
     db::Combat_AOE* m_pCombatSpecialAttack;      // +0x170  derived
     //     Property CombatSpecialAttack: its class's reader 0x3da438 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("CombatSpecialAttack"), default). Its type by its uses: memory is reached through it, Steam 0xfe2e7, GOG 0x10d756. It leads to a Combat.AOE record: a getter of its settings is handed it, Steam 0x15bb88, GOG 0x5f7a98.

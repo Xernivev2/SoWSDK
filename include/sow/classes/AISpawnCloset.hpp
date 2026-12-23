@@ -53,7 +53,7 @@ public:
     uint8 m_Unk0140;                             // +0x140  only moved: set to 0, Steam 0x1ab5a5b, GOG 0x1ad6973
     uint8 _pad_0141[0x7];
     Reference<ResurrectionTowerUnk0158View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f5710, GOG 0x7f1490
-    Reference<Prop> m_refUnk0170;                // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5b90, GOG 0x7f1910; what it leads to, at +0x190: memory is reached through it, Steam 0x1139a8, GOG 0x1623ee; a Prop: its method is called on it, Steam 0x6d38ec, GOG 0x6d285c
+    Reference<Prop> m_refUnk0170;                // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5b90, GOG 0x7f1910; what it leads to, at its +0x20: memory is reached through it, Steam 0x1139a8, GOG 0x1623ee; a Prop: its method is called on it, Steam 0x6d38ec, GOG 0x6d285c
     struct Unk0198View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e

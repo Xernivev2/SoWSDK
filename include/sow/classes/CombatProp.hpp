@@ -182,8 +182,7 @@ public:
     void* m_pUnk0240;                            // +0x240  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0248;                            // +0x248  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk0250; // +0x250  memory is reached through it, Steam 0x110c4f, GOG 0x16ef15
-    AnimatedCameraAnchorUnk0228View* m_pUnk0258; // +0x258  memory is reached through it, Steam 0x111940, GOG 0x16ef15
-    uint8 _pad_0260[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk0258[23]; // +0x258  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x16ef15
     AnimatedCameraAnchorUnk02E0View* m_pUnk0310; // +0x310  memory is reached through it, Steam 0x110b31, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk0318; // +0x318  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk0320;                            // +0x320  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -220,7 +219,7 @@ public:
         uint32 m_Unk00B8;                        // +0xB8  only moved: read, Steam 0x182128, GOG 0x1ee658
     };
     Unk03C0View* m_pUnk03C0;                     // +0x3C0  memory is reached through it, Steam 0x182110, GOG 0x1ee640
-    Reference<CCharacterCombatView> m_refUnk03C8; // +0x3C8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x3E8: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk03C8; // +0x3C8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x3E8 ptr/r:i64: Lua CombatProp:ApplyCombatState, CombatProp:ClearRenderIDSetup, CombatProp:PlayAttack, CombatProp:SetHiddenIgnoreWorldModel (+1 more)
     struct Unk03F0View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x10259d, GOG 0x551e25
@@ -257,8 +256,8 @@ public:
     Unk03F0View* m_pUnk03F0;                     // +0x3F0  memory is reached through it, Steam 0x102595, GOG 0x1f2512
     saved::Inventory* m_pUnk03F8;                // +0x3F8  memory is reached through it, Steam 0x10c1fe, GOG 0x109de4. It leads to a Inventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x10c290, GOG 0x109dd8.
     // +0x3F8 r:i64: Lua CombatProp:SetHiddenIgnoreWorldModel
-    Reference<CCharacterUnk22E0View> m_refUnk0400; // +0x400  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at +0x420: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
-    Reference<void> m_refUnk0428;                // +0x428  a reference: the table of one lies in it, its type's function Steam 0x7dfd30, GOG 0x7dbf10; what it leads to, at +0x448: kind not proven: compared with zero, Steam 0x7cd3e1, GOG 0x7c9259
+    Reference<CCharacterUnk22E0View> m_refUnk0400; // +0x400  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at its +0x20: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    Reference<void> m_refUnk0428;                // +0x428  a reference: the table of one lies in it, its type's function Steam 0x7dfd30, GOG 0x7dbf10; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x7cd3e1, GOG 0x7c9259
     void* m_pUnk0450;                            // +0x450  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     float m_fUnk0458;                            // +0x458  a float instruction uses it, Steam 0x56d986, GOG 0x4a7892
     float m_fUnk045C;                            // +0x45C  a float instruction uses it, Steam 0x56d974, GOG 0x4a7880
@@ -291,8 +290,8 @@ public:
         uint8 m_bUnk069C;                        // +0x69C  set to 1, Steam 0x7ba39b, GOG 0x7b650f
         uint8 m_Unk069D;                         // +0x69D  kind not proven: compared with zero, Steam 0x188877c, GOG 0x18ae9bc
     };
-    Reference<Unk0488View> m_refUnk0468;         // +0x468  a reference: the table of one lies in it, its type's function Steam 0x7f5810, GOG 0x7f1590; what it leads to, at +0x488: memory is reached through it, Steam 0x1128286, GOG 0x10f6c64
-    Reference<CombatPropUnk04B0View> m_refUnk0490; // +0x490  a reference: the table of one lies in it, its type's function Steam 0x7f51e0, GOG 0x7f0f60; what it leads to, at +0x4B0: memory is reached through it, Steam 0x24f130, GOG 0x10af90
+    Reference<Unk0488View> m_refUnk0468;         // +0x468  a reference: the table of one lies in it, its type's function Steam 0x7f5810, GOG 0x7f1590; what it leads to, at its +0x20: memory is reached through it, Steam 0x1128286, GOG 0x10f6c64
+    Reference<CombatPropUnk04B0View> m_refUnk0490; // +0x490  a reference: the table of one lies in it, its type's function Steam 0x7f51e0, GOG 0x7f0f60; what it leads to, at its +0x20: memory is reached through it, Steam 0x24f130, GOG 0x10af90
     Reference<QuestTrigger> m_refUnk04B8;        // +0x4B8  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0
     struct Unk04E0View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x10fea9, GOG 0x42f871
@@ -446,7 +445,7 @@ static_assert(offsetof(CombatProp, m_pUnk0238) == 0x238, "CombatProp::m_pUnk0238
 static_assert(offsetof(CombatProp, m_pUnk0240) == 0x240, "CombatProp::m_pUnk0240");
 static_assert(offsetof(CombatProp, m_pUnk0248) == 0x248, "CombatProp::m_pUnk0248");
 static_assert(offsetof(CombatProp, m_pUnk0250) == 0x250, "CombatProp::m_pUnk0250");
-static_assert(offsetof(CombatProp, m_pUnk0258) == 0x258, "CombatProp::m_pUnk0258");
+static_assert(offsetof(CombatProp, m_aUnk0258) == 0x258, "CombatProp::m_aUnk0258");
 static_assert(offsetof(CombatProp, m_pUnk0310) == 0x310, "CombatProp::m_pUnk0310");
 static_assert(offsetof(CombatProp, m_pUnk0318) == 0x318, "CombatProp::m_pUnk0318");
 static_assert(offsetof(CombatProp, m_pUnk0320) == 0x320, "CombatProp::m_pUnk0320");

@@ -150,9 +150,9 @@ def test_control_the_classes_use_the_objects_as_their_own_code_does(data):
     leads, own = savedptrs.held(together), fields.agreed(work)
     same = savedptrs.behind(objects, leads)
     got = {name: unlike(objects[name]["fields"], own[to]) for name, to in same.items()}
-    assert (sum(n for n, _bad in got.values()), sum(bad for _n, bad in got.values())) == (282, 0)
+    assert (sum(n for n, _bad in got.values()), sum(bad for _n, bad in got.values())) == (318, 0)
     others = [unlike(objects[name]["fields"], own[to]) for name, mine in same.items() for to in set(same.values()) - {mine}]
-    assert (sum(n for n, _bad in others), sum(bad for _n, bad in others)) == (152, 46)
+    assert (sum(n for n, _bad in others), sum(bad for _n, bad in others)) == (178, 56)
 
 
 def test_control_the_accessors_name_an_event_s_places_as_the_save_code_does(data):

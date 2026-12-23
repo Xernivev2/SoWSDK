@@ -120,8 +120,8 @@ public:
     uint8 m_Unk0313;                             // +0x313  only moved: set to 0, Steam 0x169c36, GOG 0x2c9ece
     uint8 m_Unk0314;                             // +0x314  only moved: set to 0, Steam 0x169b0b, GOG 0x2c9da3
     uint8 _pad_0315[0x3];
-    Reference<CWorldUICharacter> m_refUnk0318;   // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7d86f0, GOG 0x7d4c40; what it leads to, at +0x338: memory is reached through it, Steam 0x18d310, GOG 0x17d8ea; a CWorldUICharacter: a function it is handed to uses that class's own part, Steam 0x62d628, GOG 0x5b72f8
-    Reference<void> m_refUnk0340;                // +0x340  a reference: the table of one lies in it, its type's function Steam 0x7f31a0, GOG 0x7eef60; what it leads to, at +0x360: kind not proven: compared, Steam 0x628092, GOG 0x5b1e02
+    Reference<CWorldUICharacter> m_refUnk0318;   // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7d86f0, GOG 0x7d4c40; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d310, GOG 0x17d8ea; a CWorldUICharacter: a function it is handed to uses that class's own part, Steam 0x62d628, GOG 0x5b72f8
+    Reference<void> m_refUnk0340;                // +0x340  a reference: the table of one lies in it, its type's function Steam 0x7f31a0, GOG 0x7eef60; what it leads to, at its +0x20: kind not proven: compared, Steam 0x628092, GOG 0x5b1e02
     // +0x368  8 bytes moved at once, one field or several: written, Steam 0x17e222b, GOG 0x180ac17
     uint8 _pad_0368[0x8];
 };

@@ -137,7 +137,7 @@ public:
     };
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x108178, GOG 0x166067
     // +0x120 ptr/r:i64/w:i64: Lua MapMarker:SetNavMarkerObject
-    Reference<NavMarker> m_refUnk0128;           // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7f32d0, GOG 0x7ef090; what it leads to, at +0x148: memory is reached through it, Steam 0x108178, GOG 0x198218; a NavMarker: its method is called on it, Steam 0x1162dbc, GOG 0x1188328
+    Reference<NavMarker> m_refUnk0128;           // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7f32d0, GOG 0x7ef090; what it leads to, at its +0x20: memory is reached through it, Steam 0x108178, GOG 0x198218; a NavMarker: its method is called on it, Steam 0x1162dbc, GOG 0x1188328
     // +0x148 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject
     db::Record* m_pUnk0150;                      // +0x150  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     // +0x150 r:i64: Lua MapMarker:ClearNavMarkerObject, MapMarker:SetNavMarkerObject

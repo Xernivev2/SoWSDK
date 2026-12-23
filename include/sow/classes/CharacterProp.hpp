@@ -8,6 +8,10 @@
 
 namespace sow {
 
+namespace db {
+struct Character_Models_Skeletons_TrackerNodes;
+}  // namespace db
+
 class BaseClass;
 class GameBase;
 
@@ -54,92 +58,112 @@ public:
         return reinterpret_cast<void (*)(CharacterProp*, void*, GameBase*, const char*)>(at)(this, pArg1, pArg2, pszArg3);
     }
 
-    Reference<BaseClass> m_refUnk03D8;           // +0x3D8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x3F8: memory is reached through it, Steam 0x190f3c, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    struct Unk0400View : ObjectView {
-        uint8 _pad_0000[0x20];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x190f3c, GOG 0x10ee40
-        uint8 _pad_0028[0xC];
-        float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x3406fa, GOG 0x1327be
-        uint32 m_Unk0038;                        // +0x38  kind not proven: compared, Steam 0x34078f, GOG 0x132853
-        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x257a27, GOG 0x113967
-        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x257a2c, GOG 0x11396c
-        float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x257a32, GOG 0x113972
-        uint8 m_Unk0048;                         // +0x48  kind not proven: compared, Steam 0x340990, GOG 0x132a54
-        uint8 _pad_0049[0x3];
-        float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x341089, GOG 0x13314d
-        float m_fUnk0050;                        // +0x50  a float instruction uses it, Steam 0x341063, GOG 0x133127
-        float m_fUnk0054;                        // +0x54  a float instruction uses it, Steam 0x34109b, GOG 0x13315f
-        float m_fUnk0058;                        // +0x58  a float instruction uses it, Steam 0x34107a, GOG 0x13313e
-        float m_fUnk005C;                        // +0x5C  a float instruction uses it, Steam 0x340abb, GOG 0x132b7f
-        float m_fUnk0060;                        // +0x60  a float instruction uses it, Steam 0x340a9b, GOG 0x132b5f
-        uint32 m_Unk0064;                        // +0x64  kind not proven: compared with zero, Steam 0x341205, GOG 0x1332c9
-        uint8 _pad_0068[0x20];
-        void* m_pUnk0088;                        // +0x88  memory is reached through it, Steam 0x182110, GOG 0x10ee40
-        uint32 m_Unk0090;                        // +0x90  kind not proven: compared, Steam 0x300c3e, GOG 0x201d8e
-        float m_fUnk0094;                        // +0x94  a float instruction uses it, Steam 0x257a27, GOG 0x113967
-        float m_fUnk0098;                        // +0x98  a float instruction uses it, Steam 0x257a2c, GOG 0x11396c
-        float m_fUnk009C;                        // +0x9C  a float instruction uses it, Steam 0x257a32, GOG 0x113972
-        uint8 m_Unk00A0;                         // +0xA0  kind not proven: compared, Steam 0x340794, GOG 0x132858
-        uint8 m_Unk00A1;                         // +0xA1  kind not proven: compared, Steam 0x340c6c, GOG 0x132d30
-        uint8 m_Unk00A2;                         // +0xA2  kind not proven: compared, Steam 0x340c63, GOG 0x132d27
-        uint8 _pad_00A3[0x11];
-        float m_fUnk00B4;                        // +0xB4  a float instruction uses it, Steam 0x303aa4, GOG 0x204ca4
-        float m_fUnk00B8;                        // +0xB8  a float instruction uses it, Steam 0x303ad3, GOG 0x204cd3
-        float m_fUnk00BC;                        // +0xBC  a float instruction uses it, Steam 0x303af3, GOG 0x204cf3
-        float m_fUnk00C0;                        // +0xC0  a float instruction uses it, Steam 0x303afe, GOG 0x204cfe
-        float m_fUnk00C4;                        // +0xC4  a float instruction uses it, Steam 0x257a27, GOG 0x113967
-        float m_fUnk00C8;                        // +0xC8  a float instruction uses it, Steam 0x257a2c, GOG 0x11396c
-        float m_fUnk00CC;                        // +0xCC  a float instruction uses it, Steam 0x257a32, GOG 0x113972
+    Reference<BaseClass> m_refUnk03D8;           // +0x3D8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    struct Unk0400Entry {
+        struct Unk0000View : ObjectView {
+            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x4c488d, GOG 0x2df371
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4c4897, GOG 0x2df37b
+            void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4c48a2, GOG 0x2df386
+            uint8 _pad_0018[0x8];
+            void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x190f3c, GOG 0x10ee40
+            void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+            uint32 m_nUnk0030;                       // +0x30  used as an unsigned number, Steam 0x4c7385, GOG 0x2df46d
+            float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x3406fa, GOG 0x1327be
+            uint32 m_Unk0038;                        // +0x38  kind not proven: compared, Steam 0x34078f, GOG 0x132853
+            float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x257a27, GOG 0x113967
+            float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x257a2c, GOG 0x11396c
+            float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x257a32, GOG 0x113972
+            uint8 m_Unk0048;                         // +0x48  kind not proven: compared, Steam 0x340990, GOG 0x132a54
+            uint8 _pad_0049[0x3];
+            float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x341089, GOG 0x13314d
+            float m_fUnk0050;                        // +0x50  a float instruction uses it, Steam 0x341063, GOG 0x133127
+            float m_fUnk0054;                        // +0x54  a float instruction uses it, Steam 0x34109b, GOG 0x13315f
+            float m_fUnk0058;                        // +0x58  a float instruction uses it, Steam 0x34107a, GOG 0x13313e
+            float m_fUnk005C;                        // +0x5C  a float instruction uses it, Steam 0x340abb, GOG 0x132b7f
+            float m_fUnk0060;                        // +0x60  a float instruction uses it, Steam 0x340a9b, GOG 0x132b5f
+            uint32 m_Unk0064;                        // +0x64  kind not proven: compared with zero, Steam 0x341205, GOG 0x1332c9
+            void* m_pUnk0068;                        // +0x68  an address is stored in it, Steam 0x4c4831, GOG 0x2df315
+            void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x15e002, GOG 0x2df327
+            void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x33cd0e, GOG 0x2df332
+            uint8 _pad_0080[0x8];
+            void* m_pUnk0088;                        // +0x88  memory is reached through it, Steam 0x182110, GOG 0x10ee40
+            uint32 m_Unk0090;                        // +0x90  kind not proven: compared, Steam 0x300c3e, GOG 0x201d8e
+            float m_fUnk0094;                        // +0x94  a float instruction uses it, Steam 0x257a27, GOG 0x113967
+            float m_fUnk0098;                        // +0x98  a float instruction uses it, Steam 0x257a2c, GOG 0x11396c
+            float m_fUnk009C;                        // +0x9C  a float instruction uses it, Steam 0x257a32, GOG 0x113972
+            uint8 m_Unk00A0;                         // +0xA0  kind not proven: compared, Steam 0x340794, GOG 0x132858
+            uint8 m_Unk00A1;                         // +0xA1  kind not proven: compared, Steam 0x340c6c, GOG 0x132d30
+            uint8 m_Unk00A2;                         // +0xA2  kind not proven: compared, Steam 0x340c63, GOG 0x132d27
+            uint8 _pad_00A3[0x11];
+            float m_fUnk00B4;                        // +0xB4  a float instruction uses it, Steam 0x303aa4, GOG 0x204ca4
+            float m_fUnk00B8;                        // +0xB8  a float instruction uses it, Steam 0x303ad3, GOG 0x204cd3
+            float m_fUnk00BC;                        // +0xBC  a float instruction uses it, Steam 0x303af3, GOG 0x204cf3
+            float m_fUnk00C0;                        // +0xC0  a float instruction uses it, Steam 0x303afe, GOG 0x204cfe
+            float m_fUnk00C4;                        // +0xC4  a float instruction uses it, Steam 0x257a27, GOG 0x113967
+            float m_fUnk00C8;                        // +0xC8  a float instruction uses it, Steam 0x257a2c, GOG 0x11396c
+            float m_fUnk00CC;                        // +0xCC  a float instruction uses it, Steam 0x257a32, GOG 0x113972
+        };
+        Unk0000View* m_pUnk0000;                 // +0x0  memory is reached through it, Steam 0x15dff1, GOG 0x113967
+        db::Character_Models_Skeletons_TrackerNodes* m_pUnk0008; // +0x8  it leads to a Character.Models.Skeletons.TrackerNodes (ModelsSkeletonsTrackerNodes) record: a getter of its settings is handed it, Steam 0x4c78f0, GOG 0x164ba0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        uint32 m_Unk0010;                        // +0x10  kind not proven: compared with zero, Steam 0x340667, GOG 0x13272b
+        uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x3405d9, GOG 0x13269d
+        uint8 m_Unk0015;                         // +0x15  kind not proven: compared with zero, Steam 0x3405d3, GOG 0x132697
+        uint8 _pad_0016[0x2];
+        float m_fUnk0018;                        // +0x18  a float instruction uses it, Steam 0x3405ee, GOG 0x1326b2
+        float m_fUnk001C;                        // +0x1C  a float instruction uses it, Steam 0x3405e6, GOG 0x1326aa
     };
-    Unk0400View* m_pUnk0400;                     // +0x400  memory is reached through it, Steam 0x257a27, GOG 0x113967
-    uint8 _pad_0408[0x8];
-    uint32 m_Unk0410;                            // +0x410  kind not proven: compared with zero, Steam 0x340667, GOG 0x13272b
-    uint8 m_Unk0414;                             // +0x414  kind not proven: compared with zero, Steam 0x3405d9, GOG 0x13269d
-    uint8 m_Unk0415;                             // +0x415  kind not proven: compared with zero, Steam 0x3405d3, GOG 0x132697
-    uint8 _pad_0416[0x2];
-    float m_fUnk0418;                            // +0x418  a float instruction uses it, Steam 0x3405ee, GOG 0x1326b2
-    float m_fUnk041C;                            // +0x41C  a float instruction uses it, Steam 0x3405e6, GOG 0x1326aa
-    uint8 _pad_0420[0xE0];
+    Unk0400Entry m_aUnk0400[8];                  // +0x400  8 of them: the code has them indexed or built, as at Steam 0x2c3a3c, GOG 0x1653bf
     uint32 m_nUnk0500;                           // +0x500  masked, Steam 0x4c47cf, GOG 0x2df2b3
     uint8 _pad_0504[0x4];
 };
 static_assert(sizeof(CharacterProp) == 0x508, "CharacterProp size");
 static_assert(offsetof(CharacterProp, m_refUnk03D8) == 0x3D8, "CharacterProp::m_refUnk03D8");
-static_assert(offsetof(CharacterProp, m_pUnk0400) == 0x400, "CharacterProp::m_pUnk0400");
-static_assert(offsetof(CharacterProp, m_Unk0410) == 0x410, "CharacterProp::m_Unk0410");
-static_assert(offsetof(CharacterProp, m_Unk0414) == 0x414, "CharacterProp::m_Unk0414");
-static_assert(offsetof(CharacterProp, m_Unk0415) == 0x415, "CharacterProp::m_Unk0415");
-static_assert(offsetof(CharacterProp, m_fUnk0418) == 0x418, "CharacterProp::m_fUnk0418");
-static_assert(offsetof(CharacterProp, m_fUnk041C) == 0x41C, "CharacterProp::m_fUnk041C");
+static_assert(offsetof(CharacterProp, m_aUnk0400) == 0x400, "CharacterProp::m_aUnk0400");
 static_assert(offsetof(CharacterProp, m_nUnk0500) == 0x500, "CharacterProp::m_nUnk0500");
-static_assert(offsetof(CharacterProp::Unk0400View, m_pUnk0020) == 0x20, "CharacterProp::Unk0400View::m_pUnk0020");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk0034) == 0x34, "CharacterProp::Unk0400View::m_fUnk0034");
-static_assert(offsetof(CharacterProp::Unk0400View, m_Unk0038) == 0x38, "CharacterProp::Unk0400View::m_Unk0038");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk003C) == 0x3C, "CharacterProp::Unk0400View::m_fUnk003C");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk0040) == 0x40, "CharacterProp::Unk0400View::m_fUnk0040");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk0044) == 0x44, "CharacterProp::Unk0400View::m_fUnk0044");
-static_assert(offsetof(CharacterProp::Unk0400View, m_Unk0048) == 0x48, "CharacterProp::Unk0400View::m_Unk0048");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk004C) == 0x4C, "CharacterProp::Unk0400View::m_fUnk004C");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk0050) == 0x50, "CharacterProp::Unk0400View::m_fUnk0050");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk0054) == 0x54, "CharacterProp::Unk0400View::m_fUnk0054");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk0058) == 0x58, "CharacterProp::Unk0400View::m_fUnk0058");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk005C) == 0x5C, "CharacterProp::Unk0400View::m_fUnk005C");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk0060) == 0x60, "CharacterProp::Unk0400View::m_fUnk0060");
-static_assert(offsetof(CharacterProp::Unk0400View, m_Unk0064) == 0x64, "CharacterProp::Unk0400View::m_Unk0064");
-static_assert(offsetof(CharacterProp::Unk0400View, m_pUnk0088) == 0x88, "CharacterProp::Unk0400View::m_pUnk0088");
-static_assert(offsetof(CharacterProp::Unk0400View, m_Unk0090) == 0x90, "CharacterProp::Unk0400View::m_Unk0090");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk0094) == 0x94, "CharacterProp::Unk0400View::m_fUnk0094");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk0098) == 0x98, "CharacterProp::Unk0400View::m_fUnk0098");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk009C) == 0x9C, "CharacterProp::Unk0400View::m_fUnk009C");
-static_assert(offsetof(CharacterProp::Unk0400View, m_Unk00A0) == 0xA0, "CharacterProp::Unk0400View::m_Unk00A0");
-static_assert(offsetof(CharacterProp::Unk0400View, m_Unk00A1) == 0xA1, "CharacterProp::Unk0400View::m_Unk00A1");
-static_assert(offsetof(CharacterProp::Unk0400View, m_Unk00A2) == 0xA2, "CharacterProp::Unk0400View::m_Unk00A2");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk00B4) == 0xB4, "CharacterProp::Unk0400View::m_fUnk00B4");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk00B8) == 0xB8, "CharacterProp::Unk0400View::m_fUnk00B8");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk00BC) == 0xBC, "CharacterProp::Unk0400View::m_fUnk00BC");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk00C0) == 0xC0, "CharacterProp::Unk0400View::m_fUnk00C0");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk00C4) == 0xC4, "CharacterProp::Unk0400View::m_fUnk00C4");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk00C8) == 0xC8, "CharacterProp::Unk0400View::m_fUnk00C8");
-static_assert(offsetof(CharacterProp::Unk0400View, m_fUnk00CC) == 0xCC, "CharacterProp::Unk0400View::m_fUnk00CC");
+static_assert(sizeof(CharacterProp::Unk0400Entry) == 0x20, "CharacterProp::Unk0400Entry size");
+static_assert(offsetof(CharacterProp::Unk0400Entry, m_pUnk0000) == 0x0, "CharacterProp::Unk0400Entry::m_pUnk0000");
+static_assert(offsetof(CharacterProp::Unk0400Entry, m_pUnk0008) == 0x8, "CharacterProp::Unk0400Entry::m_pUnk0008");
+static_assert(offsetof(CharacterProp::Unk0400Entry, m_Unk0010) == 0x10, "CharacterProp::Unk0400Entry::m_Unk0010");
+static_assert(offsetof(CharacterProp::Unk0400Entry, m_Unk0014) == 0x14, "CharacterProp::Unk0400Entry::m_Unk0014");
+static_assert(offsetof(CharacterProp::Unk0400Entry, m_Unk0015) == 0x15, "CharacterProp::Unk0400Entry::m_Unk0015");
+static_assert(offsetof(CharacterProp::Unk0400Entry, m_fUnk0018) == 0x18, "CharacterProp::Unk0400Entry::m_fUnk0018");
+static_assert(offsetof(CharacterProp::Unk0400Entry, m_fUnk001C) == 0x1C, "CharacterProp::Unk0400Entry::m_fUnk001C");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0000) == 0x0, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0000");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0008) == 0x8, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0008");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0010) == 0x10, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0010");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0020) == 0x20, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0020");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0028) == 0x28, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0028");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_nUnk0030) == 0x30, "CharacterProp::Unk0400Entry::Unk0000View::m_nUnk0030");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0034) == 0x34, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0034");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_Unk0038) == 0x38, "CharacterProp::Unk0400Entry::Unk0000View::m_Unk0038");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk003C) == 0x3C, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk003C");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0040) == 0x40, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0040");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0044) == 0x44, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0044");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_Unk0048) == 0x48, "CharacterProp::Unk0400Entry::Unk0000View::m_Unk0048");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk004C) == 0x4C, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk004C");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0050) == 0x50, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0050");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0054) == 0x54, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0054");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0058) == 0x58, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0058");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk005C) == 0x5C, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk005C");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0060) == 0x60, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0060");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_Unk0064) == 0x64, "CharacterProp::Unk0400Entry::Unk0000View::m_Unk0064");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0068) == 0x68, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0068");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0070) == 0x70, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0070");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0078) == 0x78, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0078");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0088) == 0x88, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0088");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_Unk0090) == 0x90, "CharacterProp::Unk0400Entry::Unk0000View::m_Unk0090");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0094) == 0x94, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0094");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0098) == 0x98, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0098");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk009C) == 0x9C, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk009C");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_Unk00A0) == 0xA0, "CharacterProp::Unk0400Entry::Unk0000View::m_Unk00A0");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_Unk00A1) == 0xA1, "CharacterProp::Unk0400Entry::Unk0000View::m_Unk00A1");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_Unk00A2) == 0xA2, "CharacterProp::Unk0400Entry::Unk0000View::m_Unk00A2");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk00B4) == 0xB4, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk00B4");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk00B8) == 0xB8, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk00B8");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk00BC) == 0xBC, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk00BC");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk00C0) == 0xC0, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk00C0");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk00C4) == 0xC4, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk00C4");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk00C8) == 0xC8, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk00C8");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk00CC) == 0xCC, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk00CC");
 
 }  // namespace sow

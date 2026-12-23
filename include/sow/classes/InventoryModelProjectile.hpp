@@ -93,8 +93,7 @@ public:
     void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk0220; // +0x220  memory is reached through it, Steam 0x110c4f, GOG 0x17009a
-    AnimatedCameraAnchorUnk0228View* m_pUnk0228; // +0x228  memory is reached through it, Steam 0x111940, GOG 0x170253
-    uint8 _pad_0230[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk0228[23]; // +0x228  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x170253
     AnimatedCameraAnchorUnk02E0View* m_pUnk02E0; // +0x2E0  memory is reached through it, Steam 0x110b31, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk02E8; // +0x2E8  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -159,7 +158,7 @@ static_assert(offsetof(InventoryModelProjectile, m_pUnk0208) == 0x208, "Inventor
 static_assert(offsetof(InventoryModelProjectile, m_pUnk0210) == 0x210, "InventoryModelProjectile::m_pUnk0210");
 static_assert(offsetof(InventoryModelProjectile, m_pUnk0218) == 0x218, "InventoryModelProjectile::m_pUnk0218");
 static_assert(offsetof(InventoryModelProjectile, m_pUnk0220) == 0x220, "InventoryModelProjectile::m_pUnk0220");
-static_assert(offsetof(InventoryModelProjectile, m_pUnk0228) == 0x228, "InventoryModelProjectile::m_pUnk0228");
+static_assert(offsetof(InventoryModelProjectile, m_aUnk0228) == 0x228, "InventoryModelProjectile::m_aUnk0228");
 static_assert(offsetof(InventoryModelProjectile, m_pUnk02E0) == 0x2E0, "InventoryModelProjectile::m_pUnk02E0");
 static_assert(offsetof(InventoryModelProjectile, m_pUnk02E8) == 0x2E8, "InventoryModelProjectile::m_pUnk02E8");
 static_assert(offsetof(InventoryModelProjectile, m_pUnk02F0) == 0x2F0, "InventoryModelProjectile::m_pUnk02F0");

@@ -45,6 +45,7 @@ from .inplace import MUTANTS as _inplace
 from .telemetry import MUTANTS as _telemetry
 from .savedptrs import MUTANTS as _savedptrs
 from .references import MUTANTS as _references
+from .arrays import MUTANTS as _arrays
 from .picks import MUTANTS as _picks
 from .rooms import MUTANTS as _rooms
 
@@ -52,4 +53,4 @@ MUTANTS = (_core + _lua + _arguments + _returns + _signatures + _tables + _limit
            + _limits + _second + _names + _naming + _functions + _addresses + _registration + _pointees + _fills + _registers
            + _propnames + _slotparams + _slotproof
            + _accessors + _diagnostics + _insns + _imports + _objwalk + _fields + _pointed + _schemas + _setnames + _database + _example
-           + _saved + _savedwork + _picks + _inplace + _telemetry + _rooms + _savedptrs + _references)
+           + _saved + _savedwork + _picks + _inplace + _telemetry + _rooms + _savedptrs + _references + _arrays)

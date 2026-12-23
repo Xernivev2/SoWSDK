@@ -238185,6 +238185,7 @@
     "0x115e579"
    ],
    "AnimatedCameraAnchor+0x228": [
+    "0x10a08ca",
     "0x115e579"
    ],
    "AnimatedCameraAnchor+0x2e0": [
@@ -238419,6 +238420,9 @@
     "0x17630f",
     "0x416928"
    ],
+   "CBehaviorVisualization+0x70d0": [
+    "0x17630f"
+   ],
    "CBehaviorVisualization+0x7488": [
     "0x24817f",
     "0x3f19d4"
@@ -238490,9 +238494,6 @@
    "CCharacter+0x1988": [
     "0x3dd6fb",
     "0x3dd720"
-   ],
-   "CCharacter+0x1ea0": [
-    "0x17630f"
    ],
    "CCharacter+0x1ee8": [
     "0x1c855a"
@@ -238650,9 +238651,11 @@
     "0x17630f"
    ],
    "CClientCinematicModel+0x170": [
+    "0x1d629f0",
     "0x1d6890e"
    ],
    "CClientCinematicModel+0x228": [
+    "0x1d629f0",
     "0x1d6890e"
    ],
    "CClientCinematicPointLight+0x140": [
@@ -254721,6 +254724,27 @@
      "rdx": 4
     },
     "stale": 3
+   },
+   "0x1d629f0": {
+    "slot": 0,
+    "tail": false,
+    "rax": [
+     [
+      "returned",
+      8,
+      []
+     ]
+    ],
+    "xmm0": [
+     [
+      "returned",
+      16,
+      []
+     ]
+    ],
+    "passes": {
+     "rdx": 4
+    }
    },
    "0x1d6890e": {
     "slot": 0,

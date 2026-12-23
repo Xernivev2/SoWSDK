@@ -35,12 +35,13 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 64  |
 | Unnamed slots of which the code proves something else (parameters, return type, proof) | 0 of 327  |
-| Fields the classes' own functions use, the builds against each other (width, kind, sign: roadmap 3.13) | 0 of 7010  |
+| Fields the classes' own functions use, the builds against each other (width, kind, sign: roadmap 3.13) | 0 of 7029  |
 | ... one build showing more of the kind than the other | 3 AINodePatrol+0x2d8, CPlayerObj+0x2d08, CPlayerObj+0x2d0c |
 | ... whose width one build alone proves | 0  |
 | Pointers that lead to another object, or one of another class (roadmap 3.14) | 0  |
 | References on one build alone, or of another type (roadmap 3.18) | 0  |
-| Fields of what they lead to, the builds against each other | 0 of 11055  |
+| Fields of what they lead to, the builds against each other | 0 of 11140  |
+| Arrays in place on one build alone, or of another length or width (roadmap 3.18) | 0  |
 | Record types and enums of the database that the exes declare otherwise (roadmap 3.15) | 0 of 3537 (27701 settings, 3793 values)  |
 | Functions that return one setting (each build's own) | 10603 and 10603 |
 | The database's modules, the types they list and its kept categories (roadmap 3.15) | alike: 6 modules, 3151 types, 1260 categories |

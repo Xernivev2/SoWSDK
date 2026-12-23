@@ -251,16 +251,16 @@ def _committed(build):
 
 
 def test_the_fields_of_both_builds():
-    """Measured 2026-12-22: 7,010 fields in 237 classes, none decided two ways and none on one build alone: 7,007 alike on
-    each, and three of which one build shows more. The controls of the whole reading: of some 20,600 functions,
+    """Measured 2026-12-22: 7,029 fields in 237 classes, none decided two ways and none on one build alone: 7,026 alike on
+    each, and three of which one build shows more. The controls of the whole reading: of some 20,700 functions,
     24 calls deep, 6 reach outside their class's exact size (which the walk does not know), the same six on both builds: three
     of the allocator's, handed an object to free, read the block's header before it, and three ask a GameBase for its class in
-    a way not read; and what the 1,058 objects in place show of themselves (inner.py) lies within their class's size, all of it."""
+    a way not read; and what the 1,065 objects in place show of themselves (inner.py) lies within their class's size, all of it."""
     steam, gog = _committed("steam-1.21"), _committed("gog-1.21")
     r = fields.compare(steam, gog)
-    assert (r["alike"], r["fuller"], r["differ"], r["one"]) == (7007, ["AINodePatrol+0x2d8", "CPlayerObj+0x2d08", "CPlayerObj+0x2d0c"], [], [])
-    assert (steam["functions"], gog["functions"]) == (20612, 20586) and steam["cut"] == gog["cut"] == []
-    assert (steam["in_place"], steam["spilled"]) == (gog["in_place"], gog["spilled"]) == (1058, [])
+    assert (r["alike"], r["fuller"], r["differ"], r["one"]) == (7026, ["AINodePatrol+0x2d8", "CPlayerObj+0x2d08", "CPlayerObj+0x2d0c"], [], [])
+    assert (steam["functions"], gog["functions"]) == (20723, 20697) and steam["cut"] == gog["cut"] == []
+    assert (steam["in_place"], steam["spilled"]) == (gog["in_place"], gog["spilled"]) == (1065, [])
     header = {"offsets": ["-0x10", "-0x8"], "classes": 433}
     past = [header, {"offsets": ["0x12b"], "classes": 1}, header, header, {"offsets": ["0x12a", "0x138"], "classes": 1},
             {"offsets": ["0x128", "0x129"], "classes": 1}]
@@ -268,8 +268,8 @@ def test_the_fields_of_both_builds():
     docs = {"steam-1.21": steam, "gog-1.21": gog}
     got = fields.agreed(docs)
     assert (len(got), collections.Counter(x["kind"] for fs in got.values() for x in fs.values())) == \
-        (237, {"pointer": 3423, None: 2144, "float": 862, "integer": 409, "flag": 147, "double": 25})
-    assert sum(len(v) for v in fields.leads(docs).values()) == 144
+        (237, {"pointer": 3446, None: 2144, "float": 857, "integer": 410, "flag": 147, "double": 25})
+    assert sum(len(v) for v in fields.leads(docs).values()) == 143
 
 
 def test_what_the_second_audit_found():
@@ -357,7 +357,7 @@ def test_the_named_members_have_the_types_their_uses_prove():
 def test_the_fields_in_the_headers():
     """A field no one named is one line of its class, its offset asserted, with what proves it on each build;
     the Lua methods that reach it keep their comment under it. A place only moved is a comment beside its padding
-    where no other rule declares it: 121 of the 144 (a reference has the places of its own: references.py). The fields a setting names are test_setnames.py's."""
+    where no other rule declares it: 119 of the 143 (a reference has the places of its own: references.py). The fields a setting names are test_setnames.py's."""
     with open(os.path.join(ROOT, "include", "sow", "classes", "BaseClass.hpp"), encoding="utf-8") as f:
         text = f.read()
     at = text.index("    db::Record* m_pUnk0050;")
@@ -373,7 +373,7 @@ def test_the_fields_in_the_headers():
             text = f.read()
         n += len(rx.findall(text))
         moved += len(re.findall(r"^    // \+0x[0-9A-F]+  [48] bytes moved at once, one field or several: ", text, re.M))
-    assert (n, moved) == (5076, 121)
+    assert (n, moved) == (5001, 119)
 
 
 @pytest.mark.parametrize("build, table", [("steam-1.21", "steam_table"), ("gog-1.21", "gog_table")])

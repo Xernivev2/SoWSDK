@@ -70,7 +70,7 @@ public:
     // +0x150 w:i64: Lua WorldPuzzleDoor:StartPuzzle
     uint64 m_Unk0158;                            // +0x158  kind not proven: compared with zero, Steam 0x186188d, GOG 0x18894e9
     // +0x158 r:i64/w:i64: Lua WorldPuzzleDoor:StartPuzzle
-    Reference<CCharacterCombatView> m_refUnk0160; // +0x160  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x180: memory is reached through it, Steam 0x1093a6, GOG 0x18937b
+    Reference<CCharacterCombatView> m_refUnk0160; // +0x160  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0x1093a6, GOG 0x18937b
     uint8 m_Unk0188;                             // +0x188  kind not proven: compared with zero, Steam 0x1861236, GOG 0x1888e92
     // +0x188 r:i8: Lua WorldPuzzleDoor:EndPuzzle
     uint8 m_bHidden;                             // +0x189  derived
@@ -80,7 +80,7 @@ public:
     uint8 _pad_018B[0x5];
     db::WorldPuzzle_Door* m_pConfig;             // +0x190  derived
     //     Property Config: its class's reader 0x1861694 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Config"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x10d756. It leads to a WorldPuzzle.Door record: a getter of its settings is handed it, Steam 0x17dd2f0, GOG 0x1805cdc.
-    Reference<BaseClass> m_refUnk0198;           // +0x198  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x1B8: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0198;           // +0x198  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x1B8 r:i64: Lua WorldPuzzleDoor:EndPuzzle, WorldPuzzleDoor:StartPuzzle
 };
 static_assert(sizeof(WorldPuzzleDoor) == 0x1C0, "WorldPuzzleDoor size");

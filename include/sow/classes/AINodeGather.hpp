@@ -36,10 +36,10 @@ public:
     float m_fGatherRadius;                       // +0x248  derived
     //     Property GatherRadius: its class's reader 0x1acb758 stores here the float its object's property record holds for it, Get(record, Hash("GatherRadius"), default).
     uint8 _pad_024C[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk0250; // +0x250  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x270: memory is reached through it, Steam 0x35e980, GOG 0x4175bc
+    Reference<AINodeBattleUnk0268View> m_refUnk0250; // +0x250  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e980, GOG 0x4175bc
     float m_fUnk0278;                            // +0x278  a float instruction uses it, Steam 0x1acb361, GOG 0x1aea8e1
     uint8 _pad_027C[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk0280; // +0x280  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2A0: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk0280; // +0x280  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
 };
 static_assert(sizeof(AINodeGather) == 0x2A8, "AINodeGather size");
 static_assert(offsetof(AINodeGather, m_nUnk0240) == 0x240, "AINodeGather::m_nUnk0240");

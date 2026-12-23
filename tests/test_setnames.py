@@ -285,7 +285,7 @@ def test_the_committed_fields_the_settings_fill():
 
     def every(doc):
         return {(k, r["offset"], u, w) for k, rs in doc["classes"].items() for r in rs for u, w, *_at in r["uses"] if u.startswith("set ")}
-    for name, count in (("fields", 169), ("pointers", 421)):
+    for name, count in (("fields", 176), ("pointers", 421)):
         a, b = (every(ds[x][name]) for x in BUILDS)
         assert a == b and len(a) == count
         assert {u[4:] for _k, _o, u, _w in a} <= {f"{t['path']}.{s['name']}" for t in ds[BUILDS[0]]["schemas"]["types"] for s in t["settings"]}
@@ -298,11 +298,11 @@ def test_the_committed_fields_the_settings_fill():
 
 
 def test_the_names_in_the_headers():
-    """A setting's name, its type and what fills it; an enum's own type, whose header is included wherever one is used."""
+    """A setting's name, its type and what fills it; an enum's own type (in an array's element), whose header is included wherever one is used."""
     text = _header("classes", "CombatProjectile.hpp")
     assert re.search(r"^    float m_fMaxTurnSpeed; +// \+0x3AC  the setting Inventory\.RangedWeaponData\.MaxTurnSpeed fills it, "
                      r"Steam 0x[0-9a-f]+, GOG 0x[0-9a-f]+; a float", text, re.M)
-    assert re.search(r"^    ERagdollSequencePlaybackMethod m_ePlaybackMethod; ", _header("classes", "CCharacter.hpp"), re.M)
+    assert re.search(r"^        ERagdollSequencePlaybackMethod m_ePlaybackMethod; ", _header("classes", "CCharacter.hpp"), re.M)
     enums = set(re.findall(r"^enum class (\w+)", _header("enums.hpp"), re.M))
     seen = 0
     for folder in ("classes", "views"):

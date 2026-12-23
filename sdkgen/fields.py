@@ -76,8 +76,9 @@ import re
 from types import MappingProxyType
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from . import setnames
+from . import arrays, setnames
 from .inner import Inner
+from .inplace import Builders, Indexers
 from .objclass import ObjectClasses
 from .objwalk import CLASS_INFO, SET as STORED, ObjWalks, Reach
 from .recordtypes import READ_AS, said as leads_to
@@ -98,7 +99,7 @@ def plain(use: str) -> str:
 def shown(use: str, width: int) -> Optional[str]:
     """The use that proves something: what a store puts there says no more than the store, but for a setting of 8 bytes,
     which is an address. What a pointer leads to says nothing of the place."""
-    if use.startswith(READ_AS + " "):
+    if use.startswith(READ_AS + " ") or arrays.sized(use) is not None:
         return None
     return plain(use) if not use.startswith(STORED) else "address" if use != STORED and width == 8 else None
 
@@ -231,7 +232,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
     from .arguments import base_of_classes
     blocks = own_blocks(reader)
     known = ObjectClasses(classes, base_of_classes({c["name"]: c for c in classes}), blocks)
-    walks = ObjWalks(reader, fg, ends, blocks, frozenset(known.records), settings)
+    walks = ObjWalks(reader, fg, ends, blocks, frozenset(known.records), settings, Indexers(reader.pe), Builders(reader.pe))
     reach = Reach(walks, known.narrow)
     places: Dict[str, Dict[Tuple, Dict]] = collections.defaultdict(dict)
     past: Dict[int, Dict[str, List[int]]] = collections.defaultdict(dict)
@@ -289,8 +290,10 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
         for f, i in those:
             if i == 0 and f in records:
                 add(cls, p, {(f"{READ_AS} {records[f]}", 8): (f, f)})
-    return {"places": places, "past": past, "asked": asked, "handed": handed, "needs": needs, "held": held, "tables": inner.tables,
-            "lua": lua, "inner": inner, "spilled": spilled, "through": through, "known": known, "walks": walks.walks}
+    got = {"places": places, "past": past, "asked": asked, "handed": handed, "needs": needs, "held": held, "tables": inner.tables,
+           "lua": lua, "inner": inner, "spilled": spilled, "through": through, "known": known, "walks": walks.walks}
+    arrays.fold(got, known.owner)
+    return got
 
 
 def read(got: Dict, classes: List[Dict], also: Dict[str, Dict[int, Dict]]) -> Dict:
@@ -304,7 +307,7 @@ def read(got: Dict, classes: List[Dict], also: Dict[str, Dict[int, Dict]]) -> Di
             have = out.setdefault(off, {})
             for use, where in uses.items():
                 have[use] = min(where, have.get(use, where))
-        return out
+        return arrays.onto_first(out)
     return {"functions": len(got["walks"]), "cut": sorted(f"{f:#x}" for f, w in got["walks"].items() if w.cut),
             "past": {f"{f:#x}": {"offsets": sorted({f"{o:#x}" for v in by.values() for o in v}), "classes": len(by)}
                      for f, by in sorted(got["past"].items())},

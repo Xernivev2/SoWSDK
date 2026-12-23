@@ -36,7 +36,7 @@ from __future__ import annotations
 import os
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from . import __version__, recordtypes, savedptrs
+from . import __version__, arrays, recordtypes, savedptrs
 from .facts import Member
 from .guard import checked_output
 from .inheritance import analyse
@@ -189,8 +189,19 @@ def _member_decl(m: Member) -> str:
 
 
 def _has_view(m: Member) -> bool:
-    """Whether what a member leads to may have a view: a pointer's, or a reference's (references.py)."""
-    return m.type == "ptr" or m.type.startswith("ref:")
+    """Whether a struct may be declared beside a member: a view of what a pointer or a reference (references.py) leads to, or an array's element
+    (arrays.py)."""
+    return m.type in ("ptr", "entry") or m.type.startswith("ref:")
+
+
+def _beside(m: Member, views: Dict[int, Dict], indent: str) -> Tuple[List[str], str]:
+    """(the lines a member needs before it, its declaration)."""
+    v, decl = views.get(m.offset) if _has_view(m) else None, _member_decl(m)
+    if v and m.type == "ptr":
+        decl = f"{v['name']}* {m.name}{f'[{m.count}]' if m.count else ''};"
+    if v and not v.get("shared"):
+        return view_lines(v, indent), decl
+    return [f"{indent}using {v['alias']} = {v['name']};"] if v and v.get("alias") else [], decl
 
 
 def _comment_block(lines: Iterable[str], indent: str = "    ") -> List[str]:
@@ -263,8 +274,10 @@ def script_header(cls: str, statics: List[Dict]) -> str:
 def view_lines(v: Dict, indent: str = "    ") -> List[str]:
     """The view of an object no declared class is (roadmap 3.4 and 3.14, sdkgen/pointees.py and pointed.py): a struct
     with what is known of it at its offsets, padding between them, and a comment for every other offset known to
-    be reached; no size, and no way to make or copy one."""
-    out = [f"{indent}struct {v['name']} : {v.get('base') or 'ObjectView'} {{"]
+    be reached; no size, and no way to make or copy one. The struct of an array's element (arrays.py) has its size."""
+    if "entry" in v and not v["fields"] and not v["moved"]:
+        return [f"{indent}struct {v['name']} {{", f"{indent}    uint8 _pad_0000[{_hx(v['entry'])}];{'':<17}// nothing shows what lies in it", f"{indent}}};"]
+    out = [f"{indent}struct {v['name']}" + ("" if "entry" in v else f" : {v.get('base') or 'ObjectView'}") + " {"]
     inner = indent + "    "
     if v.get("base"):
         out.append(f"{inner}// of a class below {v['base']} that nothing names, or of several: what lies past its end")
@@ -287,20 +300,27 @@ def view_lines(v: Dict, indent: str = "    ") -> List[str]:
         note(cursor, f.offset)
         if f.offset > cursor:
             out.append(f"{inner}uint8 _pad_{cursor:04X}[{_hx(f.offset - cursor)}];")
+        before, decl = _beside(f, v.get("views", {}), inner)
+        out.extend(before)
         if f.source == "fields":                        # one line: no one named it
-            out.append(f"{inner}{_member_decl(f):<40} // +{_hx(f.offset)}  {f.evidence}")
+            out.append(f"{inner}{decl:<40} // +{_hx(f.offset)}  {f.evidence}")
         else:
-            out.append(f"{inner}{_member_decl(f):<40} // +{_hx(f.offset)}  derived")
+            out.append(f"{inner}{decl:<40} // +{_hx(f.offset)}  derived")
             out.extend(_comment_block([f"    {f.evidence}"], inner))
         cursor = f.end
     note(cursor, None)
+    if v.get("entry", 0) > cursor:
+        out.append(f"{inner}uint8 _pad_{cursor:04X}[{_hx(v['entry'] - cursor)}];")
     return out + [f"{indent}}};"]
 
 
 def view_asserts(scope: str, v: Dict) -> List[str]:
-    """The compiler's check of each field's offset in a view, named from `scope` (`NPC::` for one nested in NPC)."""
+    """The compiler's check of each field's offset in a view, named from `scope` (`NPC::` for one nested in NPC), and of an element's size."""
     n = f"{scope}{v['name']}"
-    return [f'static_assert(offsetof({n}, {f.name}) == {_hx(f.offset)}, "{n}::{f.name}");' for f in v["fields"]]
+    out = [f'static_assert(sizeof({n}) == {_hx(v["entry"])}, "{n} size");'] if "entry" in v else []
+    out += [f'static_assert(offsetof({n}, {f.name}) == {_hx(f.offset)}, "{n}::{f.name}");' for f in v["fields"]]
+    return out + [line for f in v["fields"] if _has_view(f) and f.offset in v.get("views", {}) and not v["views"][f.offset].get("shared")
+                  for line in view_asserts(f"{n}::", v["views"][f.offset])]
 
 
 def _enums(members: List[Member]) -> List[str]:
@@ -312,7 +332,7 @@ def view_header(v: Dict) -> str:
     """sow/views/<name>.hpp: the view of an object that members of several classes, or several members, point to."""
     lines = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
              f'#include "sow/classes/{v["base"]}.hpp"' if v.get("base") else '#include "sow/core.hpp"',
-             *_enums(v["fields"]), "", "namespace sow {", "", *recordtypes.structs(v["fields"])]
+             *_enums(arrays.every_field([], {0: v})), "", "namespace sow {", "", *recordtypes.structs(arrays.every_field([], {0: v}))]
     ps = v["pointers"]
     lines += _comment_block([f"What {len(ps)} members point to (roadmap 3.14):"]
                             + ["  " + ", ".join(ps[i:i + 4]) + ("," if i + 4 < len(ps) else "") for i in range(0, len(ps), 4)], indent="")
@@ -424,14 +444,15 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     line = {parent["name"] if parent else None, None}
     lines += [f'#include "sow/classes/{n}.hpp"' for n in sorted({v.get("base") for v in views.values()} - line)]
     lines += [f'#include "sow/views/{n}.hpp"' for n in sorted({v["name"] for v in views.values() if v.get("shared")})]
-    lines += _enums(members + [f for v in views.values() for f in v["fields"]])
+    every = arrays.every_field(members, views)
+    lines += _enums(every)
     lines += ["", "namespace sow {", ""]
-    lines += recordtypes.structs(members + [f for v in views.values() for f in v["fields"]]) + savedptrs.structs(members)
+    lines += recordtypes.structs(every) + savedptrs.structs(every)
 
     used = [sg for sg in sigs.values()] + [sg for *_x, sg in overridden if sg] + calls
     named_types = {t[:-1] for sg in used for t in [sg["ret"] or ""] + [p for p, _n in sg["params"]]
                    if t.endswith("*") and t[:-1].isidentifier() and t[:-1] not in ("void", "char")}
-    fwd = sorted(({m.points_to for m in members if m.points_to} | named_types) - {name})
+    fwd = sorted(({m.points_to for m in every if m.points_to} | named_types) - {name})
     for f in fwd:
         lines.append(f"class {f};")
     if fwd:
@@ -553,7 +574,8 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     published = [m for m in members if m.published]
     notes = [m for m in members if not m.published]
     taken = [(m.offset, m.end) for m in published if m.source != "fields"]
-    whole = taken + [(m.offset, m.end) for m in published if m.type.startswith("ref:")]     # what else a reference holds is its own
+    # what else a reference or an array holds is its own
+    whole = taken + [(m.offset, m.end) for m in published if m.type.startswith("ref:") or m.count and m.source == "fields"]
 
     def leads(lo: int, hi: int) -> None:
         """What is known, without a member that says it, of the bytes from lo to hi."""
@@ -579,12 +601,8 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
 
     for m in published:
         pad_to(m.offset)
-        v = views.get(m.offset) if _has_view(m) else None
-        if v and not v.get("shared"):
-            lines.extend(view_lines(v))
-        elif v and v.get("alias"):
-            lines.append(f"    using {v['alias']} = {v['name']};")
-        decl = f"{v['name']}* {m.name};" if v and m.type == "ptr" else _member_decl(m)
+        before, decl = _beside(m, views, "    ")
+        lines.extend(before)
         if m.source == "fields":                        # one line: no one named it (roadmap 3.13)
             lines.append(f"    {decl:<44} // +{_hx(m.offset)}  {m.evidence}")
             leads(m.offset, m.end)
@@ -746,10 +764,11 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
         _w(os.path.join(script_dir, f"{cls}.hpp"), script_header(cls, fs))
         umbrella.append(f'#include "sow/script/{cls}.hpp"')
     _w(os.path.join(sow_dir, "sow.hpp"), "\n".join(umbrella) + "\n")
-    pub = [m for ms in members.values() for m in ms if m.published]
-    lead = [v for n, vs in views.items() for off, v in vs.items()
-            if any(m.offset == off and m.published and _has_view(m) for m in members.get(n, []))]
+    placed = [(m, vs) for n, ms in members.items() for m, vs in arrays.in_place(ms, views.get(n, {})) if m.published]
+    pub = [m for m, _vs in placed]
+    lead = [vs[m.offset] for m, vs in placed if _has_view(m) and m.type != "entry" and m.offset in vs]
     every = [v for v in lead if not v.get("shared")] + shared
+    seen = [f for v in every for f, _vs in arrays.in_place(v["fields"], v.get("views", {}))]
     return {"classes": len(topo),
             "virtuals_declared": sum(len(r) for r in plan.values()),
             "virtuals_named": sum(1 for (c, s) in slot_names if s in plan.get(c, range(0))),
@@ -779,5 +798,6 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
                                     if f["status"] in ("proven", "result") and f.get("everywhere", True)),
             "members_of_a_class": sum(1 for m in pub if m.points_to),
             "views": len(every), "views_shared": len(shared), "view_pointers": len(lead),
-            "view_fields_named": sum(1 for v in every for f in v["fields"] if f.source != "fields"),
-            "view_fields": sum(1 for v in every for f in v["fields"] if f.source == "fields")}
+            "view_fields_named": sum(1 for f in seen if f.source != "fields"),
+            "view_fields": sum(1 for f in seen if f.source == "fields"),
+            "arrays": sum(1 for f in pub + seen if f.name.startswith("m_aUnk"))}

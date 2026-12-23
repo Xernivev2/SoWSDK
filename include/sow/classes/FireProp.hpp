@@ -70,7 +70,7 @@ public:
 
     db::Fire_FireProp* m_pUnk0130;               // +0x130  it leads to a Fire.FireProp record: a getter of its settings is handed it, Steam 0x52a63c, GOG 0x5c0c94; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x130 r:i64: Lua FireProp:ActivateFakeFire
-    Reference<VegetationPlacementOverridable> m_refUnk0138; // +0x138  a reference: the table of one lies in it, its type's function Steam 0x7f5ac0, GOG 0x7f1840; what it leads to, at +0x158: memory is reached through it, Steam 0x1a4ab43, GOG 0x1a6c527; a VegetationPlacementOverridable: a function it is handed to uses that class's own part, Steam 0x1a4ab20, GOG 0x1a6c504
+    Reference<VegetationPlacementOverridable> m_refUnk0138; // +0x138  a reference: the table of one lies in it, its type's function Steam 0x7f5ac0, GOG 0x7f1840; what it leads to, at its +0x20: memory is reached through it, Steam 0x1a4ab43, GOG 0x1a6c527; a VegetationPlacementOverridable: a function it is handed to uses that class's own part, Steam 0x1a4ab20, GOG 0x1a6c504
     // +0x158 r:i64: Lua FireProp:DeactivateFakeFire
     void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x5d8d74, GOG 0x1bc47c
     struct Unk0168View : ObjectView {
@@ -92,8 +92,8 @@ public:
         uint8 _pad_00CC[0x5C];
         void* m_pUnk0128;                        // +0x128  memory is reached through it, Steam 0x254579, GOG 0x1104b9
     };
-    Reference<Unk0190View> m_refUnk0170;         // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5ab0, GOG 0x7f1830; what it leads to, at +0x190: memory is reached through it, Steam 0x2544f5, GOG 0x110435
-    Reference<BaseClass> m_refUnk0198;           // +0x198  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x1B8: memory is reached through it, Steam 0x258790, GOG 0x1146d0; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<Unk0190View> m_refUnk0170;         // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5ab0, GOG 0x7f1830; what it leads to, at its +0x20: memory is reached through it, Steam 0x2544f5, GOG 0x110435
+    Reference<BaseClass> m_refUnk0198;           // +0x198  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x258790, GOG 0x1146d0; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x1B8 ptr/r:i64: Lua FireProp:ActivateFakeFire, FireProp:ClearRenderIDSetup, FireProp:DeactivateFakeFire, FireProp:SetRenderIDSetup
     void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
     void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x1b4485, GOG 0x2e0a31

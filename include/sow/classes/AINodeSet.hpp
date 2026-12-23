@@ -91,7 +91,7 @@ public:
     // +0x148 r:i64: Lua AINodeSet:SetSmartObjectPickerOverride
     uint64 m_nAutoNodeTag;                       // +0x150  derived
     //     Property AutoNodeTag: its class's reader 0x788b04 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("AutoNodeTag"), default).
-    uint8 _pad_0158[0x20];
+    uint64 m_aUnk0158[4];                        // +0x158  4 of them: the code has them indexed or built, as at Steam 0x73dfb9, GOG 0x73a0e5; each: nothing shows its kind
 };
 static_assert(sizeof(AINodeSet) == 0x178, "AINodeSet size");
 static_assert(offsetof(AINodeSet, m_pUnk0120) == 0x120, "AINodeSet::m_pUnk0120");
@@ -101,6 +101,7 @@ static_assert(offsetof(AINodeSet, m_bEnabled) == 0x138, "AINodeSet::m_bEnabled")
 static_assert(offsetof(AINodeSet, m_nSmartObjectOverride) == 0x140, "AINodeSet::m_nSmartObjectOverride");
 static_assert(offsetof(AINodeSet, m_Unk0148) == 0x148, "AINodeSet::m_Unk0148");
 static_assert(offsetof(AINodeSet, m_nAutoNodeTag) == 0x150, "AINodeSet::m_nAutoNodeTag");
+static_assert(offsetof(AINodeSet, m_aUnk0158) == 0x158, "AINodeSet::m_aUnk0158");
 static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0000) == 0x0, "AINodeSet::Unk0120View::m_pUnk0000");
 static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0008) == 0x8, "AINodeSet::Unk0120View::m_pUnk0008");
 static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0010) == 0x10, "AINodeSet::Unk0120View::m_pUnk0010");

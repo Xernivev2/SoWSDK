@@ -44,7 +44,7 @@ public:
         return reinterpret_cast<void (*)(AIStimulusEmitterPersistent*, bool)>(at)(this, bEnabled);
     }
 
-    Reference<CCharacterUnk21B0View> m_refUnk0120; // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4401c0, GOG 0x1896a0; what it leads to, at +0x140: kind not proven: compared with zero, Steam 0x43e254, GOG 0x187714
+    Reference<CCharacterUnk21B0View> m_refUnk0120; // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4401c0, GOG 0x1896a0; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x43e254, GOG 0x187714
     // +0x140 r:i64: Lua AIStimulusEmitterPersistent:GetEnabled, AIStimulusEmitterPersistent:SetEnabled
 };
 static_assert(sizeof(AIStimulusEmitterPersistent) == 0x148, "AIStimulusEmitterPersistent size");

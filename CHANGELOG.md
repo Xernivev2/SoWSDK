@@ -259,7 +259,7 @@ virtual function is a breaking change.
   21 new mutants: 1,186 in all.
 - Item 3.11, step 7: 41 more of the virtual functions without a name can be called with proven parameters,
   on both builds alike: 228 of 327 now (114 with their return type too, 88 before), 99 open. The generator
-  reads the calls the game makes on every object whose class it knows (1,212, 265 before), what each passes
+  reads the calls the game makes on every object whose class it knows (1,213, 265 before), what each passes
   and does with the result, and holds a function that passes its parameters on to such a call to what the
   slot called takes. A parameter on the stack no longer needs a proven type to be declared (its place there
   is the same for any). BREAKING: `Unk_085` to `Unk_088` are declared by CCharacter, no longer by NPC and
@@ -358,6 +358,13 @@ virtual function is a breaking change.
   pointers: `CCharacter::m_nActiveQuest` is `m_pActiveQuest`, `m_nObjectAttachedTo` is `m_pObjectAttachedTo`, `CPlayerObj::m_nCheckpointRespawnObject` is
   `m_pCheckpointRespawnObject`, `TeleportPoint::m_nRelativeObject` is `m_pRelativeObject`. Views several members share may be named after another of them.
   69 new mutants: 2,559 in all.
+- Item 3.18, step 2: the arrays in place. 66 members are arrays, as long as the game's code has them (`sdkgen/arrays.py`): one field each a C++ array of
+  it (`WorldPerspectivePuzzle::m_aUnk0260`, 23 pointers), any other a struct of its own (`CombatListener::m_aUnk0120`, 30 of `Unk0120Entry`), whose fields
+  have the uses of every element. `for (auto& entry : lights->m_aUnk0120)` walks a `LightController`'s 4 lights.
+  CHANGED: 80 members of 32 classes that lay in one are in its element: `CCharacter::m_ePlaybackMethod`, `m_fMinPlaybackRate`, `m_fMaxPlaybackRate`,
+  `m_fTargetPlaybackRate` and `m_fMinTime` are `CCharacter::m_aUnk1B40[i]`'s, one in each of 8, beside the `Ragdoll.Sequence` record it plays. The views
+  such members led to are the element's too (`WorldUIFortPiece::Unk0120Entry::Unk0008View`).
+  82 new mutants: 2,641 in all.
 
 ## 0.2.0 (2026-12-18)
 

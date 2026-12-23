@@ -60,12 +60,15 @@ public:
     };
     Unk0230View* m_pUnk0230;                     // +0x230  memory is reached through it, Steam 0x1bb329, GOG 0x1869fa
     uint8 m_Unk0238;                             // +0x238  kind not proven: compared with zero, Steam 0x1c81af9, GOG 0x1c9c7d1
-    uint8 _pad_0239[0x1F];
+    uint8 _pad_0239[0x1];
+    uint16 m_aUnk023A[12];                       // +0x23A  12 of them: the code has them indexed or built, as at Steam 0x114d165, GOG 0x118e4d5; each: nothing shows its kind
+    uint8 _pad_0252[0x6];
 };
 static_assert(sizeof(HostEffectPreviewer) == 0x258, "HostEffectPreviewer size");
 static_assert(offsetof(HostEffectPreviewer, m_Unk0128) == 0x128, "HostEffectPreviewer::m_Unk0128");
 static_assert(offsetof(HostEffectPreviewer, m_pUnk0230) == 0x230, "HostEffectPreviewer::m_pUnk0230");
 static_assert(offsetof(HostEffectPreviewer, m_Unk0238) == 0x238, "HostEffectPreviewer::m_Unk0238");
+static_assert(offsetof(HostEffectPreviewer, m_aUnk023A) == 0x23A, "HostEffectPreviewer::m_aUnk023A");
 static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_pUnk0078) == 0x78, "HostEffectPreviewer::Unk0230View::m_pUnk0078");
 static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_Unk0080) == 0x80, "HostEffectPreviewer::Unk0230View::m_Unk0080");
 static_assert(offsetof(HostEffectPreviewer::Unk0230View, m_nUnk01C0) == 0x1C0, "HostEffectPreviewer::Unk0230View::m_nUnk01C0");

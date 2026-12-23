@@ -87,8 +87,7 @@ public:
         void* m_pUnk00F0;                        // +0xF0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk00F8;                        // +0xF8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk0100;                        // +0x100  memory is reached through it, Steam 0x110c4f, GOG 0x170208
-        void* m_pUnk0108;                        // +0x108  memory is reached through it, Steam 0x1bef13, GOG 0x170253
-        uint8 _pad_0110[0xB0];
+        void* m_aUnk0108[23];                    // +0x108  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x1bef13, GOG 0x170253
         void* m_pUnk01C0;                        // +0x1C0  memory is reached through it, Steam 0x110b31, GOG 0x2ed89b
         void* m_pUnk01C8;                        // +0x1C8  memory is reached through it, Steam 0x1a9f14, GOG 0x10ea7f
         void* m_pUnk01D0;                        // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -162,7 +161,7 @@ static_assert(offsetof(CWorldUIProductDisplay::Unk0228View, m_pUnk00E8) == 0xE8,
 static_assert(offsetof(CWorldUIProductDisplay::Unk0228View, m_pUnk00F0) == 0xF0, "CWorldUIProductDisplay::Unk0228View::m_pUnk00F0");
 static_assert(offsetof(CWorldUIProductDisplay::Unk0228View, m_pUnk00F8) == 0xF8, "CWorldUIProductDisplay::Unk0228View::m_pUnk00F8");
 static_assert(offsetof(CWorldUIProductDisplay::Unk0228View, m_pUnk0100) == 0x100, "CWorldUIProductDisplay::Unk0228View::m_pUnk0100");
-static_assert(offsetof(CWorldUIProductDisplay::Unk0228View, m_pUnk0108) == 0x108, "CWorldUIProductDisplay::Unk0228View::m_pUnk0108");
+static_assert(offsetof(CWorldUIProductDisplay::Unk0228View, m_aUnk0108) == 0x108, "CWorldUIProductDisplay::Unk0228View::m_aUnk0108");
 static_assert(offsetof(CWorldUIProductDisplay::Unk0228View, m_pUnk01C0) == 0x1C0, "CWorldUIProductDisplay::Unk0228View::m_pUnk01C0");
 static_assert(offsetof(CWorldUIProductDisplay::Unk0228View, m_pUnk01C8) == 0x1C8, "CWorldUIProductDisplay::Unk0228View::m_pUnk01C8");
 static_assert(offsetof(CWorldUIProductDisplay::Unk0228View, m_pUnk01D0) == 0x1D0, "CWorldUIProductDisplay::Unk0228View::m_pUnk01D0");

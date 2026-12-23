@@ -47,7 +47,7 @@ public:
         void* m_pUnk0158;                        // +0x158  memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_bUnk0160;                        // +0x160  set to 1, Steam 0x18609c0, GOG 0x188861c
     };
-    Reference<Unk0170View> m_refUnk0150;         // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f3d90, GOG 0x7efb50; what it leads to, at +0x170: memory is reached through it, Steam 0x18605c4, GOG 0x1888220
+    Reference<Unk0170View> m_refUnk0150;         // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f3d90, GOG 0x7efb50; what it leads to, at its +0x20: memory is reached through it, Steam 0x18605c4, GOG 0x1888220
     uint32 m_nUnk0178;                           // +0x178  used as an integer, Steam 0x16db7d, GOG 0x68df61
     uint32 m_nUnk017C;                           // +0x17C  used as an unsigned number, Steam 0x16db9a, GOG 0x68df7e
     uint8 m_Unk0180;                             // +0x180  kind not proven: compared with zero, Steam 0x186097d, GOG 0x18885d9

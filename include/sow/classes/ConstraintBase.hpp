@@ -46,9 +46,9 @@ public:
     void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x3edc4d, GOG 0x372291
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1ce411, GOG 0x3af8d9
     // +0x128 r:i64: Lua ConstraintBase:Reset
-    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x150: memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x150 ptr/r:i64: Lua ConstraintBase:Reset
-    Reference<BaseClass> m_refUnk0158;           // +0x158  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x178: memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0158;           // +0x158  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x178 ptr/r:i64: Lua ConstraintBase:Reset
     uint8 m_Unk0180;                             // +0x180  kind not proven: compared with zero, Steam 0x1a6155a, GOG 0x1a82e9d
     // +0x180 r:i8: Lua ConstraintBase:Reset

@@ -180,7 +180,7 @@ def declare(members: Dict[str, List[Member]], views: Dict[str, Dict[int, Dict]],
             cpp, size, a_class = "ReferenceLink", TARGET, None
             why += f"; its pointer is {target.name}, which the game clears when the object goes"
         elif target is not None:
-            why += f"; what it leads to, at +0x{off + TARGET:X}: {target.evidence}"
+            why += f"; what it leads to, at its +0x{TARGET:X}: {target.evidence}"
         if view and to in common:
             whose[to] |= {(cls, off + TARGET, f"{cls}::{target.name}" if said else f"{cls}::{name}")}
             mine[off + TARGET]["member"] = target.name if said else name

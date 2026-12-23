@@ -102,7 +102,7 @@ public:
     uint8 _pad_01AC[0x4];
     db::WorldPuzzle_SeeingStone* m_pUnk01B0;     // +0x1B0  it leads to a WorldPuzzle.SeeingStone record: a getter of its settings is handed it, Steam 0x1d5f264, GOG 0x1d78de4; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled
-    Reference<CCharacterCombatView> m_refUnk01B8; // +0x1B8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x1D8: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk01B8; // +0x1B8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at its +0x20: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x1D8 r:i64: Lua SeeingStone:SetEnabled
     void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     uint32 m_Unk01E8;                            // +0x1E8  kind not proven: compared with zero, Steam 0x1d60dea, GOG 0x1d7a96a

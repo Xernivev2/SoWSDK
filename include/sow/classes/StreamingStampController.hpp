@@ -24,7 +24,7 @@ public:
     SOW_UNKNOWN_SLOT void Unk_011() override;  // slot 0x11, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    Reference<StreamingStamp> m_refUnk0120;      // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7f51f0, GOG 0x7f0f70; what it leads to, at +0x140: memory is reached through it, Steam 0x17a7e2, GOG 0x1b420e; a StreamingStamp: a function it is handed to uses that class's own part, Steam 0x1dca84, GOG 0x406b80
+    Reference<StreamingStamp> m_refUnk0120;      // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7f51f0, GOG 0x7f0f70; what it leads to, at its +0x20: memory is reached through it, Steam 0x17a7e2, GOG 0x1b420e; a StreamingStamp: a function it is handed to uses that class's own part, Steam 0x1dca84, GOG 0x406b80
 };
 static_assert(sizeof(StreamingStampController) == 0x148, "StreamingStampController size");
 static_assert(offsetof(StreamingStampController, m_refUnk0120) == 0x120, "StreamingStampController::m_refUnk0120");

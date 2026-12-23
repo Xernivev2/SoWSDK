@@ -119,7 +119,7 @@ def test_one_member_in_place_of_five():
     assert [m.offset for m in ms] == [0, 8, 0x30, 0x58, 0x80, 0xA8, 0xD0] and {(m.size, m.align) for m in ms[1:-1]} == {(0x28, 8)}
     assert [m.type for m in ms[1:-1]] == ["ref:NPC", "ref:saved::Bag", "ref:NPC", "ref:void", "ref:void"]
     assert [m.points_to for m in ms] == [None, "NPC", None, "NPC", None, None, None]
-    assert ms[1].evidence == "a reference: the table of one lies in it, its type's function Steam 0x64, GOG 0x65; what it leads to, at +0x28: said of +0x28"
+    assert ms[1].evidence == "a reference: the table of one lies in it, its type's function Steam 0x64, GOG 0x65; what it leads to, at its +0x20: said of +0x28"
     assert ms[4].evidence == "a reference: the table of one lies in it"
     assert savedptrs.structs(ms) == ["namespace saved {", "struct Bag;", "}  // namespace saved", ""]
 
@@ -256,10 +256,10 @@ def _of(doc):
 
 def test_the_classes_references(data):
     refs = references.agreed({b: d["references"] for b, d in data.items()})
-    assert references.differ({b: d["references"] for b, d in data.items()}) == [] and len(refs) == 301
+    assert references.differ({b: d["references"] for b, d in data.items()}) == [] and len(refs) == 302
     for b, d in data.items():
         kinds = collections.Counter(r["type"] for r in d["references"])
-        assert len(kinds) == 80 and [r["at"] for r in d["references"] if r["type"] is None] == ["CBehaviorVisualization+0x878", "LookAtTrigger+0x150"]
+        assert len(kinds) == 81 and [r["at"] for r in d["references"] if r["type"] is None] == ["CBehaviorVisualization+0x878", "LookAtTrigger+0x150"]
         assert sorted(kinds.values())[-3:] == [23, 24, 59]
 
 
@@ -310,13 +310,13 @@ def test_control_the_saved_objects_references_lead_where_theirs_do():
 
 @pytest.mark.parametrize("build", BUILDS)
 def test_a_type_s_function_returns_0(build):
-    """`xor eax, eax; ret`, 79 times: were the linker to fold functions, one would do for all."""
+    """`xor eax, eax; ret`, 80 times: were the linker to fold functions, one would do for all."""
     exe, _why = find_exe(build)
     if exe is None:
         pytest.skip(f"needs {build}, which is not here")
     pe = PEImage(exe)
     types = {int(r["type"], 16) for r in committed(build, "pointers")["references"] if r["type"]}
-    assert len(types) == 79 and {bytes(pe.read(t, 3)) for t in types} == {b"\x33\xC0\xC3"}
+    assert len(types) == 80 and {bytes(pe.read(t, 3)) for t in types} == {b"\x33\xC0\xC3"}
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")
@@ -342,4 +342,4 @@ def test_the_headers_say_so():
     assert "struct Reference {" not in saved and "    Reference<FactionMember> m_refFactionMember;" in saved and "struct Reference {" in header("core.hpp")
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         derived = f.read()
-    assert "## References to objects that may go (301, of 79 types)" in derived and "- CCharacter.m_pCombat +0x26A8: CCharacterCombatView*, in a reference\n" in derived and "- Quest.m_refUnk01F0 +0x1F0: Reference<saved::SimEvent>\n" in derived
+    assert "## References to objects that may go (302, of 80 types)" in derived and "- CCharacter.m_pCombat +0x26A8: CCharacterCombatView*, in a reference\n" in derived and "- Quest.m_refUnk01F0 +0x1F0: Reference<saved::SimEvent>\n" in derived

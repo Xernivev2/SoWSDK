@@ -39,14 +39,10 @@ public:
     uint8 m_Unk0138;                             // +0x138  kind not proven: compared, Steam 0x187760a, GOG 0x189e9ca
     uint8 _pad_0139[0x7];
     void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
-    uint32 m_nUnk0148;                           // +0x148  used as an integer, Steam 0x423e8c, GOG 0x4373bc
-    uint8 _pad_014C[0x14];
-    uint32 m_nUnk0160;                           // +0x160  used as an integer, Steam 0x423e8c, GOG 0x4373bc
-    uint8 _pad_0164[0x14];
-    uint32 m_nUnk0178;                           // +0x178  used as an integer, Steam 0x423e8c, GOG 0x4373bc
-    uint8 _pad_017C[0x14];
-    uint32 m_nUnk0190;                           // +0x190  used as an integer, Steam 0x423e8c, GOG 0x4373bc
-    uint8 _pad_0194[0x14];
+    uint32 m_aUnk0148[6];                        // +0x148  6 of them: the code has them indexed or built, as at Steam 0x1d74036, GOG 0x1d8dbb6; each: used as an integer, Steam 0x423e8c, GOG 0x4373bc
+    uint32 m_aUnk0160[6];                        // +0x160  6 of them: the code has them indexed or built, as at Steam 0x1d7404e, GOG 0x1d8dbce; each: used as an integer, Steam 0x423e8c, GOG 0x4373bc
+    uint32 m_aUnk0178[6];                        // +0x178  6 of them: the code has them indexed or built, as at Steam 0x1d74066, GOG 0x1d8dbe6; each: used as an integer, Steam 0x423e8c, GOG 0x4373bc
+    uint32 m_aUnk0190[6];                        // +0x190  6 of them: the code has them indexed or built, as at Steam 0x1d7407e, GOG 0x1d8dbfe; each: used as an integer, Steam 0x423e8c, GOG 0x4373bc
     void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1d74159, GOG 0x1d8dcd9
 };
 static_assert(sizeof(CinematicMaterialController) == 0x1B0, "CinematicMaterialController size");
@@ -60,10 +56,10 @@ static_assert(offsetof(CinematicMaterialController, m_Unk0130) == 0x130, "Cinema
 static_assert(offsetof(CinematicMaterialController, m_Unk0134) == 0x134, "CinematicMaterialController::m_Unk0134");
 static_assert(offsetof(CinematicMaterialController, m_Unk0138) == 0x138, "CinematicMaterialController::m_Unk0138");
 static_assert(offsetof(CinematicMaterialController, m_pUnk0140) == 0x140, "CinematicMaterialController::m_pUnk0140");
-static_assert(offsetof(CinematicMaterialController, m_nUnk0148) == 0x148, "CinematicMaterialController::m_nUnk0148");
-static_assert(offsetof(CinematicMaterialController, m_nUnk0160) == 0x160, "CinematicMaterialController::m_nUnk0160");
-static_assert(offsetof(CinematicMaterialController, m_nUnk0178) == 0x178, "CinematicMaterialController::m_nUnk0178");
-static_assert(offsetof(CinematicMaterialController, m_nUnk0190) == 0x190, "CinematicMaterialController::m_nUnk0190");
+static_assert(offsetof(CinematicMaterialController, m_aUnk0148) == 0x148, "CinematicMaterialController::m_aUnk0148");
+static_assert(offsetof(CinematicMaterialController, m_aUnk0160) == 0x160, "CinematicMaterialController::m_aUnk0160");
+static_assert(offsetof(CinematicMaterialController, m_aUnk0178) == 0x178, "CinematicMaterialController::m_aUnk0178");
+static_assert(offsetof(CinematicMaterialController, m_aUnk0190) == 0x190, "CinematicMaterialController::m_aUnk0190");
 static_assert(offsetof(CinematicMaterialController, m_pUnk01A8) == 0x1A8, "CinematicMaterialController::m_pUnk01A8");
 
 }  // namespace sow

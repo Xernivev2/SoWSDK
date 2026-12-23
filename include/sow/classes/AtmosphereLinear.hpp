@@ -40,8 +40,8 @@ public:
         void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x1c2fa1d, GOG 0x1c4aa4d
     };
     Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x5c3d40, GOG 0x5932f0
-    Reference<AtmosphereLinearUnk0160View> m_refUnk0140; // +0x140  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at +0x160: memory is reached through it, Steam 0x1c2f69a, GOG 0x1c4a6ca
-    Reference<AtmosphereLinearUnk0160View> m_refUnk0168; // +0x168  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at +0x188: memory is reached through it, Steam 0x1c2f6b2, GOG 0x1c4a6e2
+    Reference<AtmosphereLinearUnk0160View> m_refUnk0140; // +0x140  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1c2f69a, GOG 0x1c4a6ca
+    Reference<AtmosphereLinearUnk0160View> m_refUnk0168; // +0x168  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1c2f6b2, GOG 0x1c4a6e2
     // +0x190  8 bytes moved at once, one field or several: read, Steam 0x7f8ab0, GOG 0x7f4830
     uint8 _pad_0190[0x8];
 };

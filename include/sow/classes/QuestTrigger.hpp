@@ -40,7 +40,7 @@ public:
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x5bbcf7, GOG 0x5af707
     QuestTrigger* m_pUnk0138;                    // +0x138  memory is reached through it, Steam 0x3214d4, GOG 0x1b4341; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared with zero, Steam 0x1a06868, GOG 0x1a28610
-    Reference<Quest> m_refUnk0148;               // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f20b0, GOG 0x7ede70; what it leads to, at +0x168: memory is reached through it, Steam 0x3214e0, GOG 0x193993; a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88
+    Reference<Quest> m_refUnk0148;               // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f20b0, GOG 0x7ede70; what it leads to, at its +0x20: memory is reached through it, Steam 0x3214e0, GOG 0x193993; a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88
     struct Unk0190View : ObjectView {
         uint8 _pad_0000[0x178];
         void* m_pUnk0178;                        // +0x178  memory is reached through it, Steam 0x18d325, GOG 0x1f98d9
@@ -53,7 +53,7 @@ public:
         uint8 _pad_01B0[0x8];
         void* m_pUnk01B8;                        // +0x1B8  an address is stored in it, Steam 0x5bc21a, GOG 0x5afbe6
     };
-    Reference<Unk0190View> m_refUnk0170;         // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5540, GOG 0x7f12c0; what it leads to, at +0x190: memory is reached through it, Steam 0x11cda6, GOG 0x1f98c4
+    Reference<Unk0190View> m_refUnk0170;         // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5540, GOG 0x7f12c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x11cda6, GOG 0x1f98c4
     void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x108178, GOG 0x166067
     void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a
     struct Unk01A8View : ObjectView {
@@ -68,8 +68,8 @@ public:
     Unk01B0View* m_pUnk01B0;                     // +0x1B0  memory is reached through it, Steam 0x4b0233, GOG 0x588467
     db::Quest_CannotTriggerReason* m_pUnk01B8;   // +0x1B8  it leads to a Quest.CannotTriggerReason record: a getter of its settings is handed it, Steam 0xca40a0, GOG 0xc76c40; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk01C0;                            // +0x1C0  kind not proven: compared with zero, Steam 0x4afcf3, GOG 0x587f27
-    Reference<void> m_refUnk01C8;                // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7e0ea0, GOG 0x7dd120; what it leads to, at +0x1E8: memory is reached through it, Steam 0x56de95, GOG 0x4a7da1
-    Reference<DynamicObjectGroup> m_refUnk01F0;  // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620; what it leads to, at +0x210: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a DynamicObjectGroup: its method is called on it, Steam 0x5adf0c, GOG 0x589370
+    Reference<void> m_refUnk01C8;                // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7e0ea0, GOG 0x7dd120; what it leads to, at its +0x20: memory is reached through it, Steam 0x56de95, GOG 0x4a7da1
+    Reference<DynamicObjectGroup> m_refUnk01F0;  // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a DynamicObjectGroup: its method is called on it, Steam 0x5adf0c, GOG 0x589370
     uint64 m_Unk0218;                            // +0x218  kind not proven: compared, Steam 0x5aeaf7, GOG 0x589f6f
     uint64 m_Unk0220;                            // +0x220  kind not proven: compared with zero, Steam 0x5bbe74, GOG 0x5af884
     uint64 m_Unk0228;                            // +0x228  kind not proven: compared, Steam 0x5aeaf7, GOG 0x589f6f

@@ -61,13 +61,13 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk0140; // +0x140  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk0148; // +0x148  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk0150; // +0x150  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
-    Reference<BaseClass> m_refUnk0158;           // +0x158  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x178: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    Reference<BaseClass> m_refUnk0180;           // +0x180  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x1A0: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0158;           // +0x158  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0180;           // +0x180  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     float m_fUnk01A8;                            // +0x1A8  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk01AC;                            // +0x1AC  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk01B0;                            // +0x1B0  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788
     uint8 _pad_01B4[0x14];
-    Reference<void> m_refUnk01C8;                // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at +0x1E8: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
+    Reference<void> m_refUnk01C8;                // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
     db::Client_ClientFXSequence* m_pUnk01F0;     // +0x1F0  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk01F8;                            // +0x1F8  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0200;                            // +0x200  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
@@ -91,13 +91,13 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk0248; // +0x248  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk0250; // +0x250  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk0258; // +0x258  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
-    Reference<BaseClass> m_refUnk0260;           // +0x260  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x280: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    Reference<BaseClass> m_refUnk0288;           // +0x288  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x2A8: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0260;           // +0x260  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0288;           // +0x288  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     float m_fUnk02B0;                            // +0x2B0  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk02B4;                            // +0x2B4  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk02B8;                            // +0x2B8  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788
     uint8 _pad_02BC[0x14];
-    Reference<void> m_refUnk02D0;                // +0x2D0  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at +0x2F0: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
+    Reference<void> m_refUnk02D0;                // +0x2D0  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
     db::Client_ClientFXSequence* m_pUnk02F8;     // +0x2F8  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0300;                            // +0x300  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0308;                            // +0x308  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
@@ -162,8 +162,7 @@ public:
     void* m_pUnk0428;                            // +0x428  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0430;                            // +0x430  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk0438; // +0x438  memory is reached through it, Steam 0x110c4f, GOG 0x17009a
-    AnimatedCameraAnchorUnk0228View* m_pUnk0440; // +0x440  memory is reached through it, Steam 0x111940, GOG 0x1711f4
-    uint8 _pad_0448[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk0440[23]; // +0x440  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x1711f4
     AnimatedCameraAnchorUnk02E0View* m_pUnk04F8; // +0x4F8  memory is reached through it, Steam 0x110b31, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk0500; // +0x500  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk0508;                            // +0x508  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -182,7 +181,7 @@ public:
     AnimatedCameraAnchorUnk0360View* m_pUnk0578; // +0x578  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnk0580; // +0x580  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
     uint8 _pad_0588[0x8];
-    Reference<BaseClass> m_refUnk0590;           // +0x590  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x5B0: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0590;           // +0x590  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     db::Model* m_pUnk05B8;                       // +0x5B8  it leads to a Model record: a getter of its settings is handed it, Steam 0x1cb584, GOG 0x3235d0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint8 _pad_05C0[0xC];
     uint8 m_Unk05CC;                             // +0x5CC  kind not proven: set to 1, Steam 0x1d6e5da, GOG 0x1d8815a
@@ -275,7 +274,7 @@ static_assert(offsetof(CGlyphItemModel, m_pUnk0420) == 0x420, "CGlyphItemModel::
 static_assert(offsetof(CGlyphItemModel, m_pUnk0428) == 0x428, "CGlyphItemModel::m_pUnk0428");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0430) == 0x430, "CGlyphItemModel::m_pUnk0430");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0438) == 0x438, "CGlyphItemModel::m_pUnk0438");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0440) == 0x440, "CGlyphItemModel::m_pUnk0440");
+static_assert(offsetof(CGlyphItemModel, m_aUnk0440) == 0x440, "CGlyphItemModel::m_aUnk0440");
 static_assert(offsetof(CGlyphItemModel, m_pUnk04F8) == 0x4F8, "CGlyphItemModel::m_pUnk04F8");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0500) == 0x500, "CGlyphItemModel::m_pUnk0500");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0508) == 0x508, "CGlyphItemModel::m_pUnk0508");

@@ -90,7 +90,7 @@ public:
     uint64 m_Unk0160;                            // +0x160  kind not proven: compared with zero, Steam 0x5b0290, GOG 0x4ab420
     // +0x160 w:i64: Lua DynamicObjectGroup:Script_SetState
     using Unk0188View = DynamicObjectGroupUnk0188View;
-    Reference<DynamicObjectGroupUnk0188View> m_refUnk0168; // +0x168  a reference: the table of one lies in it, its type's function Steam 0x7cc460, GOG 0x7c88f0; what it leads to, at +0x188: Lua DynamicObjectGroup:GetStateRecord: a pointer they read and reach the fields of its view through.
+    Reference<DynamicObjectGroupUnk0188View> m_refUnk0168; // +0x168  a reference: the table of one lies in it, its type's function Steam 0x7cc460, GOG 0x7c88f0; what it leads to, at its +0x20: Lua DynamicObjectGroup:GetStateRecord: a pointer they read and reach the fields of its view through.
     // +0x188 ptr/r:i64: Lua DynamicObjectGroup:GetStateRecord, DynamicObjectGroup:Script_SetState, DynamicObjectGroup:SetDOGVisible
     struct Unk0190View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5b00a4, GOG 0x4ab234
@@ -113,9 +113,9 @@ public:
     uint32 m_nUnk01A0;                           // +0x1A0  used as an unsigned number, Steam 0x5aff96, GOG 0x4ab126
     uint8 m_bUnk01A4;                            // +0x1A4  set to 1, Steam 0x5b0023, GOG 0x4ab1b3
     uint8 _pad_01A5[0x3];
-    Reference<DynamicObjectGroup> m_refUnk01A8;  // +0x1A8  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620; what it leads to, at +0x1C8: memory is reached through it, Steam 0x185fe2, GOG 0x1f2512; a DynamicObjectGroup: its method is called on it, Steam 0x5adf0c, GOG 0x589370
+    Reference<DynamicObjectGroup> m_refUnk01A8;  // +0x1A8  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620; what it leads to, at its +0x20: memory is reached through it, Steam 0x185fe2, GOG 0x1f2512; a DynamicObjectGroup: its method is called on it, Steam 0x5adf0c, GOG 0x589370
     // +0x1C8 ptr/r:i64: Lua DynamicObjectGroup:Script_SetState
-    Reference<QuestTrigger> m_refUnk01D0;        // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at +0x1F0: memory is reached through it, Steam 0x5bc208, GOG 0x5afbd4; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
+    Reference<QuestTrigger> m_refUnk01D0;        // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x5bc208, GOG 0x5afbd4; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     struct Unk01F8View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5afd50, GOG 0x4aaee0
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5afd5a, GOG 0x4aaeea

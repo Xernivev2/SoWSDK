@@ -132,8 +132,7 @@ public:
     void* m_pUnk0258;                            // +0x258  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     void* m_pUnk0260;                            // +0x260  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     AnimatedCameraAnchorUnk0220View* m_pUnk0268; // +0x268  memory is reached through it, Steam 0x111888, GOG 0x17009a
-    AnimatedCameraAnchorUnk0228View* m_pUnk0270; // +0x270  memory is reached through it, Steam 0x111940, GOG 0x1711f4
-    uint8 _pad_0278[0xB0];
+    AnimatedCameraAnchorUnk0228View* m_aUnk0270[23]; // +0x270  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x1711f4
     AnimatedCameraAnchorUnk02E0View* m_pUnk0328; // +0x328  memory is reached through it, Steam 0x1094c20, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk0330; // +0x330  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
     void* m_pUnk0338;                            // +0x338  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -152,7 +151,7 @@ public:
     AnimatedCameraAnchorUnk0360View* m_pUnk03A8; // +0x3A8  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnk03B0; // +0x3B0  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
     uint8 _pad_03B8[0x8];
-    Reference<CCharacterUnk22E0View> m_refUnk03C0; // +0x3C0  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at +0x3E0: memory is reached through it, Steam 0x172c54, GOG 0x1314dc
+    Reference<CCharacterUnk22E0View> m_refUnk03C0; // +0x3C0  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at its +0x20: memory is reached through it, Steam 0x172c54, GOG 0x1314dc
     Reference<CCharacterCombatView> m_refUnk03E8; // +0x3E8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760
     struct Unk0410View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x17630f, GOG 0x1e2863
@@ -161,9 +160,22 @@ public:
         void* m_pUnk0220;                        // +0x220  memory is reached through it, Steam 0x10252c, GOG 0x1fe230
         uint8 _pad_0228[0x18];
         void* m_pUnk0240;                        // +0x240  memory is reached through it, Steam 0x4f3c78, GOG 0x51f6a8
-        uint8 _pad_0248[0x20];
-        void* m_pUnk0268;                        // +0x268  memory is reached through it, Steam 0x120434, GOG 0x139eec
-        uint8 _pad_0270[0x3C0];
+        struct Unk0248Entry {
+            uint8 _pad_0000[0x8];
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x6d2135, GOG 0x6d09a9
+            void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x6d2140, GOG 0x6d09b4
+            uint8 _pad_0018[0x8];
+            void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x120434, GOG 0x139eec
+        };
+        Unk0248Entry m_aUnk0248[10];             // +0x248  10 of them: the code has them indexed or built, as at Steam 0x1c0af2, GOG 0x172196
+        struct Unk03D8Entry {
+            uint8 _pad_0000[0x8];
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1c1c63, GOG 0x173307
+            void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1c1c6e, GOG 0x173312
+            uint8 _pad_0018[0x8];
+            void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x40001b, GOG 0x2208c3
+        };
+        Unk03D8Entry m_aUnk03D8[15];             // +0x3D8  15 of them: the code has them indexed or built, as at Steam 0x3fff2b, GOG 0x2207d3
         uint8 m_Unk0630;                         // +0x630  only moved: read, Steam 0x4002b3, GOG 0x220b4b
         uint8 _pad_0631[0x7];
         void* m_pUnk0638;                        // +0x638  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -193,12 +205,22 @@ public:
         void* m_pUnk06E8;                        // +0x6E8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk06F0;                        // +0x6F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk06F8;                        // +0x6F8  memory is reached through it, Steam 0x42bcae, GOG 0x639266
-        void* m_pUnk0700;                        // +0x700  memory is reached through it, Steam 0x4f378a, GOG 0x51f1b2
-        uint64 m_Unk0708;                        // +0x708  kind not proven: compared, Steam 0xf93627, GOG 0xfb7c27
-        uint8 _pad_0710[0xE0];
-        void* m_pUnk07F0;                        // +0x7F0  memory is reached through it, Steam 0xf937a0, GOG 0xfb7da0
-        uint64 m_Unk07F8;                        // +0x7F8  kind not proven: compared, Steam 0xf93797, GOG 0xfb7d97
-        uint8 _pad_0800[0x158];
+        struct Unk0700Entry {
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4f2462, GOG 0x51de7a
+            uint32 m_nUnk0010;                       // +0x10  used as an unsigned number, Steam 0x4f23cd, GOG 0x51dde5
+            uint8 m_bUnk0014;                        // +0x14  set to 1, Steam 0x4f243b, GOG 0x51de53
+            uint8 _pad_0015[0x3];
+        };
+        Unk0700Entry m_aUnk0700[10];             // +0x700  10 of them: the code has them indexed or built, as at Steam 0x4f1f1d, GOG 0x51d935
+        struct Unk07F0Entry {
+            void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4f2462, GOG 0x51de7a
+            uint32 m_nUnk0010;                       // +0x10  used as an unsigned number, Steam 0x4f23cd, GOG 0x51dde5
+            uint8 m_bUnk0014;                        // +0x14  set to 1, Steam 0x4f243b, GOG 0x51de53
+            uint8 _pad_0015[0x3];
+        };
+        Unk07F0Entry m_aUnk07F0[15];             // +0x7F0  15 of them: the code has them indexed or built, as at Steam 0x3ffe89, GOG 0x220731
         uint32 m_nUnk0958;                       // +0x958  masked, Steam 0x1234e3, GOG 0x13e7b3
         uint8 _pad_095C[0x4];
         db::Character_Models* m_pUnk0960;        // +0x960  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x16679c, GOG 0x197d0c; memory is reached through it, Steam 0x25180e, GOG 0x10d756
@@ -248,9 +270,25 @@ public:
         uint64 m_Unk0010;                        // +0x10  kind not proven: compared with zero, Steam 0x1c8774f, GOG 0x1ca23e7
     };
     Unk0430View* m_pUnk0430;                     // +0x430  memory is reached through it, Steam 0x176305, GOG 0x1e2859
-    Reference<BaseClass> m_refUnk0438;           // +0x438  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x458: kind not proven: compared with zero, Steam 0x18d264, GOG 0x1f9818
-    uint64 m_Unk0460;                            // +0x460  kind not proven: compared with zero, Steam 0x4c4764, GOG 0x2df248
-    uint8 _pad_0468[0xF8];
+    Reference<BaseClass> m_refUnk0438;           // +0x438  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x18d264, GOG 0x1f9818
+    struct Unk0460Entry {
+        struct Unk0000View : ObjectView {
+            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x4c488d, GOG 0x2df371
+            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4c4897, GOG 0x2df37b
+            void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4c48a2, GOG 0x2df386
+            uint8 _pad_0018[0x8];
+            void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc
+            void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+            uint32 m_nUnk0030;                       // +0x30  used as an unsigned number, Steam 0x4c7385, GOG 0x2df46d
+            uint8 _pad_0034[0x34];
+            void* m_pUnk0068;                        // +0x68  an address is stored in it, Steam 0x4c4831, GOG 0x2df315
+            void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x4c4843, GOG 0x2df327
+            void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x4c484e, GOG 0x2df332
+        };
+        Unk0000View* m_pUnk0000;                 // +0x0  memory is reached through it, Steam 0x4c4831, GOG 0x164cf5
+        uint8 _pad_0008[0x18];
+    };
+    Unk0460Entry m_aUnk0460[8];                  // +0x460  8 of them: the code has them indexed or built, as at Steam 0x4c4771, GOG 0x2df255
     uint32 m_nUnk0560;                           // +0x560  masked, Steam 0x4c47cf, GOG 0x2df2b3
     uint8 _pad_0564[0x4];
     uint8 m_Unk0568;                             // +0x568  kind not proven: compared with zero, Steam 0x1c872d0, GOG 0x1ca1f68
@@ -304,7 +342,7 @@ static_assert(offsetof(CCharacterVisualization, m_pUnk0250) == 0x250, "CCharacte
 static_assert(offsetof(CCharacterVisualization, m_pUnk0258) == 0x258, "CCharacterVisualization::m_pUnk0258");
 static_assert(offsetof(CCharacterVisualization, m_pUnk0260) == 0x260, "CCharacterVisualization::m_pUnk0260");
 static_assert(offsetof(CCharacterVisualization, m_pUnk0268) == 0x268, "CCharacterVisualization::m_pUnk0268");
-static_assert(offsetof(CCharacterVisualization, m_pUnk0270) == 0x270, "CCharacterVisualization::m_pUnk0270");
+static_assert(offsetof(CCharacterVisualization, m_aUnk0270) == 0x270, "CCharacterVisualization::m_aUnk0270");
 static_assert(offsetof(CCharacterVisualization, m_pUnk0328) == 0x328, "CCharacterVisualization::m_pUnk0328");
 static_assert(offsetof(CCharacterVisualization, m_pUnk0330) == 0x330, "CCharacterVisualization::m_pUnk0330");
 static_assert(offsetof(CCharacterVisualization, m_pUnk0338) == 0x338, "CCharacterVisualization::m_pUnk0338");
@@ -325,7 +363,7 @@ static_assert(offsetof(CCharacterVisualization, m_pUnk0420) == 0x420, "CCharacte
 static_assert(offsetof(CCharacterVisualization, m_pUnk0428) == 0x428, "CCharacterVisualization::m_pUnk0428");
 static_assert(offsetof(CCharacterVisualization, m_pUnk0430) == 0x430, "CCharacterVisualization::m_pUnk0430");
 static_assert(offsetof(CCharacterVisualization, m_refUnk0438) == 0x438, "CCharacterVisualization::m_refUnk0438");
-static_assert(offsetof(CCharacterVisualization, m_Unk0460) == 0x460, "CCharacterVisualization::m_Unk0460");
+static_assert(offsetof(CCharacterVisualization, m_aUnk0460) == 0x460, "CCharacterVisualization::m_aUnk0460");
 static_assert(offsetof(CCharacterVisualization, m_nUnk0560) == 0x560, "CCharacterVisualization::m_nUnk0560");
 static_assert(offsetof(CCharacterVisualization, m_Unk0568) == 0x568, "CCharacterVisualization::m_Unk0568");
 static_assert(offsetof(CCharacterVisualization, m_Unk0569) == 0x569, "CCharacterVisualization::m_Unk0569");
@@ -340,7 +378,8 @@ static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0000) == 0x0,
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_nUnk0008) == 0x8, "CCharacterVisualization::Unk0410View::m_nUnk0008");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0220) == 0x220, "CCharacterVisualization::Unk0410View::m_pUnk0220");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0240) == 0x240, "CCharacterVisualization::Unk0410View::m_pUnk0240");
-static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0268) == 0x268, "CCharacterVisualization::Unk0410View::m_pUnk0268");
+static_assert(offsetof(CCharacterVisualization::Unk0410View, m_aUnk0248) == 0x248, "CCharacterVisualization::Unk0410View::m_aUnk0248");
+static_assert(offsetof(CCharacterVisualization::Unk0410View, m_aUnk03D8) == 0x3D8, "CCharacterVisualization::Unk0410View::m_aUnk03D8");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_Unk0630) == 0x630, "CCharacterVisualization::Unk0410View::m_Unk0630");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0638) == 0x638, "CCharacterVisualization::Unk0410View::m_pUnk0638");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0640) == 0x640, "CCharacterVisualization::Unk0410View::m_pUnk0640");
@@ -366,10 +405,8 @@ static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk06E0) == 0x6E
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk06E8) == 0x6E8, "CCharacterVisualization::Unk0410View::m_pUnk06E8");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk06F0) == 0x6F0, "CCharacterVisualization::Unk0410View::m_pUnk06F0");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk06F8) == 0x6F8, "CCharacterVisualization::Unk0410View::m_pUnk06F8");
-static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0700) == 0x700, "CCharacterVisualization::Unk0410View::m_pUnk0700");
-static_assert(offsetof(CCharacterVisualization::Unk0410View, m_Unk0708) == 0x708, "CCharacterVisualization::Unk0410View::m_Unk0708");
-static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk07F0) == 0x7F0, "CCharacterVisualization::Unk0410View::m_pUnk07F0");
-static_assert(offsetof(CCharacterVisualization::Unk0410View, m_Unk07F8) == 0x7F8, "CCharacterVisualization::Unk0410View::m_Unk07F8");
+static_assert(offsetof(CCharacterVisualization::Unk0410View, m_aUnk0700) == 0x700, "CCharacterVisualization::Unk0410View::m_aUnk0700");
+static_assert(offsetof(CCharacterVisualization::Unk0410View, m_aUnk07F0) == 0x7F0, "CCharacterVisualization::Unk0410View::m_aUnk07F0");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_nUnk0958) == 0x958, "CCharacterVisualization::Unk0410View::m_nUnk0958");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0960) == 0x960, "CCharacterVisualization::Unk0410View::m_pUnk0960");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0970) == 0x970, "CCharacterVisualization::Unk0410View::m_pUnk0970");
@@ -384,6 +421,24 @@ static_assert(offsetof(CCharacterVisualization::Unk0410View, m_Unk099F) == 0x99F
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_Unk09A0) == 0x9A0, "CCharacterVisualization::Unk0410View::m_Unk09A0");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_Unk0A65) == 0xA65, "CCharacterVisualization::Unk0410View::m_Unk0A65");
 static_assert(offsetof(CCharacterVisualization::Unk0410View, m_pUnk0A90) == 0xA90, "CCharacterVisualization::Unk0410View::m_pUnk0A90");
+static_assert(sizeof(CCharacterVisualization::Unk0410View::Unk0248Entry) == 0x28, "CCharacterVisualization::Unk0410View::Unk0248Entry size");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk0248Entry, m_pUnk0008) == 0x8, "CCharacterVisualization::Unk0410View::Unk0248Entry::m_pUnk0008");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk0248Entry, m_pUnk0010) == 0x10, "CCharacterVisualization::Unk0410View::Unk0248Entry::m_pUnk0010");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk0248Entry, m_pUnk0020) == 0x20, "CCharacterVisualization::Unk0410View::Unk0248Entry::m_pUnk0020");
+static_assert(sizeof(CCharacterVisualization::Unk0410View::Unk03D8Entry) == 0x28, "CCharacterVisualization::Unk0410View::Unk03D8Entry size");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk03D8Entry, m_pUnk0008) == 0x8, "CCharacterVisualization::Unk0410View::Unk03D8Entry::m_pUnk0008");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk03D8Entry, m_pUnk0010) == 0x10, "CCharacterVisualization::Unk0410View::Unk03D8Entry::m_pUnk0010");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk03D8Entry, m_pUnk0020) == 0x20, "CCharacterVisualization::Unk0410View::Unk03D8Entry::m_pUnk0020");
+static_assert(sizeof(CCharacterVisualization::Unk0410View::Unk0700Entry) == 0x18, "CCharacterVisualization::Unk0410View::Unk0700Entry size");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk0700Entry, m_pUnk0000) == 0x0, "CCharacterVisualization::Unk0410View::Unk0700Entry::m_pUnk0000");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk0700Entry, m_pUnk0008) == 0x8, "CCharacterVisualization::Unk0410View::Unk0700Entry::m_pUnk0008");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk0700Entry, m_nUnk0010) == 0x10, "CCharacterVisualization::Unk0410View::Unk0700Entry::m_nUnk0010");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk0700Entry, m_bUnk0014) == 0x14, "CCharacterVisualization::Unk0410View::Unk0700Entry::m_bUnk0014");
+static_assert(sizeof(CCharacterVisualization::Unk0410View::Unk07F0Entry) == 0x18, "CCharacterVisualization::Unk0410View::Unk07F0Entry size");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk07F0Entry, m_pUnk0000) == 0x0, "CCharacterVisualization::Unk0410View::Unk07F0Entry::m_pUnk0000");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk07F0Entry, m_pUnk0008) == 0x8, "CCharacterVisualization::Unk0410View::Unk07F0Entry::m_pUnk0008");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk07F0Entry, m_nUnk0010) == 0x10, "CCharacterVisualization::Unk0410View::Unk07F0Entry::m_nUnk0010");
+static_assert(offsetof(CCharacterVisualization::Unk0410View::Unk07F0Entry, m_bUnk0014) == 0x14, "CCharacterVisualization::Unk0410View::Unk07F0Entry::m_bUnk0014");
 static_assert(offsetof(CCharacterVisualization::Unk0418View, m_pUnk0000) == 0x0, "CCharacterVisualization::Unk0418View::m_pUnk0000");
 static_assert(offsetof(CCharacterVisualization::Unk0418View, m_nUnk0008) == 0x8, "CCharacterVisualization::Unk0418View::m_nUnk0008");
 static_assert(offsetof(CCharacterVisualization::Unk0418View, m_Unk0220) == 0x220, "CCharacterVisualization::Unk0418View::m_Unk0220");
@@ -395,5 +450,16 @@ static_assert(offsetof(CCharacterVisualization::Unk0428View, m_Unk0220) == 0x220
 static_assert(offsetof(CCharacterVisualization::Unk0430View, m_pUnk0000) == 0x0, "CCharacterVisualization::Unk0430View::m_pUnk0000");
 static_assert(offsetof(CCharacterVisualization::Unk0430View, m_nUnk0008) == 0x8, "CCharacterVisualization::Unk0430View::m_nUnk0008");
 static_assert(offsetof(CCharacterVisualization::Unk0430View, m_Unk0010) == 0x10, "CCharacterVisualization::Unk0430View::m_Unk0010");
+static_assert(sizeof(CCharacterVisualization::Unk0460Entry) == 0x20, "CCharacterVisualization::Unk0460Entry size");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry, m_pUnk0000) == 0x0, "CCharacterVisualization::Unk0460Entry::m_pUnk0000");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0000) == 0x0, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0000");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0008) == 0x8, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0008");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0010) == 0x10, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0010");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0020) == 0x20, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0020");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0028) == 0x28, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0028");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_nUnk0030) == 0x30, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_nUnk0030");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0068) == 0x68, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0068");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0070) == 0x70, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0070");
+static_assert(offsetof(CCharacterVisualization::Unk0460Entry::Unk0000View, m_pUnk0078) == 0x78, "CCharacterVisualization::Unk0460Entry::Unk0000View::m_pUnk0078");
 
 }  // namespace sow

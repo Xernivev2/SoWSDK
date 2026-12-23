@@ -28,7 +28,7 @@ public:
 
     void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x159021, GOG 0x18e45d
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x159021, GOG 0x18e45d
-    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x150: an address is stored in it, Steam 0x18d91a, GOG 0x1f9fae; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: an address is stored in it, Steam 0x18d91a, GOG 0x1f9fae; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     uint64 m_Unk0158;                            // +0x158  kind not proven: compared with zero, Steam 0x1c2be76, GOG 0x1c46ea6
     // +0x160  8 bytes moved at once, one field or several: written, Steam 0x1c2be3e, GOG 0x1c46e6e
     uint8 _pad_0160[0x8];

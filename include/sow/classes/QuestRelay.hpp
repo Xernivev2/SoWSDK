@@ -758,7 +758,7 @@ public:
         return reinterpret_cast<void (*)(QuestRelay*)>(at)(this);
     }
 
-    Reference<Quest> m_refUnk0120;               // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7f20b0, GOG 0x7ede70; what it leads to, at +0x140: Lua QuestRelay:GetAreaRecord, QuestRelay:GetQuestOverride, QuestRelay:GetQuestRecord, QuestRelay:SetAllowWarchiefReplay, QuestRelay:SetCanAwardItems, QuestRelay:SetCanAwardPower, QuestRelay:SetClearSimEventOnCleanup, QuestRelay:SetDistanceFailureReason, QuestRelay:SetFailureReason, QuestRelay:SetNavMarkerTarget, QuestRelay:SetPlayerDeathFailureReason: a pointer they read and reach the fields of its view through. It points to a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88.
+    Reference<Quest> m_refUnk0120;               // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7f20b0, GOG 0x7ede70; what it leads to, at its +0x20: Lua QuestRelay:GetAreaRecord, QuestRelay:GetQuestOverride, QuestRelay:GetQuestRecord, QuestRelay:SetAllowWarchiefReplay, QuestRelay:SetCanAwardItems, QuestRelay:SetCanAwardPower, QuestRelay:SetClearSimEventOnCleanup, QuestRelay:SetDistanceFailureReason, QuestRelay:SetFailureReason, QuestRelay:SetNavMarkerTarget, QuestRelay:SetPlayerDeathFailureReason: a pointer they read and reach the fields of its view through. It points to a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88.
     // +0x140 ptr/r:i64: Lua QuestRelay:Activate, QuestRelay:ActivateBypassTrigger, QuestRelay:AddQuestItem, QuestRelay:AddStateTag (+87 more)
 };
 static_assert(sizeof(QuestRelay) == 0x148, "QuestRelay size");

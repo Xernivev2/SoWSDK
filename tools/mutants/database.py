@@ -206,7 +206,7 @@ _all("record pointers", RT, "test_recordtypes", [
 _all("record pointers", FI, "test_recordtypes", [
     ("a getter takes its record anywhere", "            if i == 0 and f in records:", "            if f in records:", "handed_to_a_getter"),
     ("the walk says nothing of the getters", "            if i == 0 and f in records:", "            if False:", "handed_to_a_getter"),
-    ("the use proves an address", "    if use.startswith(READ_AS + \" \"):\n        return None\n", "", "proves_nothing_of_the_place"),
+    ("the use proves an address", "if use.startswith(READ_AS + \" \") or ", "if ", "proves_nothing_of_the_place"),
     ("a text's pointer is a record's", "if record is not None and typ == \"ptr\":", "if record is not None:", _DECLARED),
     ("the declaration forgets the type", "        typ = f\"record:{record['struct']}\"\n", "", _DECLARED),
     ("a setting is said twice", "if record[\"setting\"] is None or got is None or got[\"settings\"] != [record[\"setting\"]]:", "if True:", _DECLARED),
@@ -215,6 +215,6 @@ _all("record pointers", FI, "test_recordtypes", [
 _all("record pointers", "sdkgen/facts.py", "test_recordtypes", [
     ("a record needs no type", "        if target is None:\n            raise ValueError(f\"a record of which type? {text!r}\")\n", "", _DECLARED)])
 _all("record pointers", "sdkgen/emit_cpp.py", "test_recordtypes", [
-    ("a view's header declares no record", "\"namespace sow {\", \"\", *recordtypes.structs(v[\"fields\"])]", "\"namespace sow {\", \"\"]", _HEADER)])
+    ("a view's header declares no record", "\"namespace sow {\", \"\", *recordtypes.structs(arrays.every_field([], {0: v}))]", "\"namespace sow {\", \"\"]", _HEADER)])
 _all("record pointers", "sdkgen/pointed.py", "test_recordtypes", [
     ("one pointer's view is typed", "            out[name] += named.get(cls, {})", "            out[name] = named.get(cls, {})", _BEHIND)])

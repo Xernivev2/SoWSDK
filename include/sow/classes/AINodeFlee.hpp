@@ -37,7 +37,7 @@ public:
     uint8 _pad_02B4[0x4];
     float m_fUnk02B8;                            // +0x2B8  a float instruction uses it, Steam 0x6bef0d, GOG 0x772011
     uint8 _pad_02BC[0x4];
-    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2E0: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
 };
 static_assert(sizeof(AINodeFlee) == 0x2E8, "AINodeFlee size");
 static_assert(offsetof(AINodeFlee, m_nUnk02B0) == 0x2B0, "AINodeFlee::m_nUnk02B0");

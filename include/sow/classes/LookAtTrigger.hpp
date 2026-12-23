@@ -58,8 +58,8 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of LookAtTrigger store 0x1faeb08 (unnamed, 2 slots) here.
-    Reference<BaseClass> m_refUnk0128;           // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x148: memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
-    Reference<BaseClass> m_refUnk0150;           // +0x150  a reference: the table of one lies in it; what it leads to, at +0x170: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x440478, GOG 0x370d50
+    Reference<BaseClass> m_refUnk0128;           // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at its +0x20: memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0150;           // +0x150  a reference: the table of one lies in it; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x440478, GOG 0x370d50
     void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x1a5bda5, GOG 0x1a7d789
     uint8 _pad_0180[0x8];
     void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x248179, GOG 0x1043a9

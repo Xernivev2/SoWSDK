@@ -13,9 +13,10 @@ function of C's own touches, and settle kinds C's own leave open.
   not (objwalk's rule for every object whose class is not known).
 - T's functions store tables too (a member's member): those lie in C's object as well.
 - ONE OBJECT A PLACE. A constructor stores its own table alone (the compiler drops the stores of its bases'), and the
-  destructor its bases' on the way down, so several tables at one place are one class's and its bases': each is
-  stored at every place the one below it is, and code ties them (one_line). Where two are not so nested or tied (a
-  variant's storage), none is read. PREMISE: two tables tied so are a class's and its base's, not two of one base's.
+  destructor its bases' on the way down, so several tables at one place are one class's and its bases': of the places
+  several are stored at, each is stored at every one the one below it is, and code ties them (one_line). Where two are not
+  so nested or tied (a variant's storage), none is read. A place of one table alone says nothing of its bases: an array's
+  elements are built through their constructor, and MSVC may write out the loop that destroys them. PREMISE: two tables tied so are a class's and its base's, not two of one base's.
 CONTROL: every place found so lies inside the class's exact size, which no part of the walk knows.
 """
 
@@ -73,7 +74,7 @@ class Inner:
         self.tables = set(out)
         at: Dict[int, Set[At]] = {}
         for k, ts in out.items():
-            for t in ts:
+            for t in ts if len(ts) > 1 else ():
                 at.setdefault(t, set()).add(k)
         return {k: ts for k, ts in out.items()
                 if self.one_line(ts) and all(at[a] <= at[b] or at[b] <= at[a] for a, b in itertools.combinations(ts, 2))}
