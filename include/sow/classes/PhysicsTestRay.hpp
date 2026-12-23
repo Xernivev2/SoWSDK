@@ -45,16 +45,8 @@ public:
     uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x182122, GOG 0x1ee652
     uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x302138, GOG 0x203288
     uint8 _pad_0158[0x10];
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x10de8de, GOG 0x10fb726
-    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x1a52ad2, GOG 0x1a744b6
-    uint32 m_nUnk0178;                           // +0x178  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
-    uint8 m_bUnk017C;                            // +0x17C  set to 1, Steam 0x1a52b43, GOG 0x1a74527
-    uint8 _pad_017D[0x3];
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x1a52ad2, GOG 0x1a744b6
-    uint32 m_nUnk0190;                           // +0x190  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
-    uint8 m_bUnk0194;                            // +0x194  set to 1, Steam 0x1a52b43, GOG 0x1a74527
-    uint8 _pad_0195[0x3];
+    DynArray<uint32> m_aUnk0168;                 // +0x168  a list that grows: what adds to one or frees it is handed this, Steam 0x1166fe8, GOG 0x1194a30
+    DynArray<uint32> m_aUnk0180;                 // +0x180  a list that grows: what adds to one or frees it is handed this, Steam 0x1166fe8, GOG 0x1194a30
     db::Record* m_pIncludedCharacterTypeList;    // +0x198  derived
     //     Property IncludedCharacterTypeList: its class's reader 0x1a53a0c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedCharacterTypeList"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754.
     db::Record* m_pExcludedCharacterTypeList;    // +0x1A0  derived
@@ -80,14 +72,8 @@ static_assert(offsetof(PhysicsTestRay, m_Unk0148) == 0x148, "PhysicsTestRay::m_U
 static_assert(offsetof(PhysicsTestRay, m_Unk014C) == 0x14C, "PhysicsTestRay::m_Unk014C");
 static_assert(offsetof(PhysicsTestRay, m_Unk0150) == 0x150, "PhysicsTestRay::m_Unk0150");
 static_assert(offsetof(PhysicsTestRay, m_Unk0154) == 0x154, "PhysicsTestRay::m_Unk0154");
-static_assert(offsetof(PhysicsTestRay, m_pUnk0168) == 0x168, "PhysicsTestRay::m_pUnk0168");
-static_assert(offsetof(PhysicsTestRay, m_pUnk0170) == 0x170, "PhysicsTestRay::m_pUnk0170");
-static_assert(offsetof(PhysicsTestRay, m_nUnk0178) == 0x178, "PhysicsTestRay::m_nUnk0178");
-static_assert(offsetof(PhysicsTestRay, m_bUnk017C) == 0x17C, "PhysicsTestRay::m_bUnk017C");
-static_assert(offsetof(PhysicsTestRay, m_pUnk0180) == 0x180, "PhysicsTestRay::m_pUnk0180");
-static_assert(offsetof(PhysicsTestRay, m_pUnk0188) == 0x188, "PhysicsTestRay::m_pUnk0188");
-static_assert(offsetof(PhysicsTestRay, m_nUnk0190) == 0x190, "PhysicsTestRay::m_nUnk0190");
-static_assert(offsetof(PhysicsTestRay, m_bUnk0194) == 0x194, "PhysicsTestRay::m_bUnk0194");
+static_assert(offsetof(PhysicsTestRay, m_aUnk0168) == 0x168, "PhysicsTestRay::m_aUnk0168");
+static_assert(offsetof(PhysicsTestRay, m_aUnk0180) == 0x180, "PhysicsTestRay::m_aUnk0180");
 static_assert(offsetof(PhysicsTestRay, m_pIncludedCharacterTypeList) == 0x198, "PhysicsTestRay::m_pIncludedCharacterTypeList");
 static_assert(offsetof(PhysicsTestRay, m_pExcludedCharacterTypeList) == 0x1A0, "PhysicsTestRay::m_pExcludedCharacterTypeList");
 static_assert(offsetof(PhysicsTestRay, m_bEnabled) == 0x1A8, "PhysicsTestRay::m_bEnabled");

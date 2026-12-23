@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 // UISceneCamera
 //   size 0x1E8 (488 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -23,21 +27,13 @@ public:
 
     uint8 m_Unk0120;                             // +0x120  only moved: set to 0, Steam 0x17e263e, GOG 0x180b02a
     uint8 _pad_0121[0xF];
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x17778ea, GOG 0x17a2b1a
-    uint32 m_nUnk0140;                           // +0x140  used as an unsigned number, Steam 0x17778dd, GOG 0x17a2b0d
-    uint8 m_bUnk0144;                            // +0x144  set to 1, Steam 0x177795d, GOG 0x17a2b8d
-    uint8 _pad_0145[0x3];
+    DynArray<uint64> m_aUnk0130;                 // +0x130  a list that grows: what adds to one or frees it is handed this, Steam 0x17778b0, GOG 0x17a2ae0
     void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk0150;                            // +0x150  kind not proven: used as an integer, Steam 0x180349b, GOG 0x182bda7
     uint8 _pad_0158[0x4];
     uint8 m_Unk015C;                             // +0x15C  kind not proven: compared with zero, Steam 0x18034a2, GOG 0x182bdae
     uint8 _pad_015D[0x3];
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk0168;                            // +0x168  kind not proven: used as an integer, Steam 0x320f15, GOG 0x443a8d
-    uint8 _pad_0170[0x4];
-    uint8 m_Unk0174;                             // +0x174  kind not proven: compared with zero, Steam 0x320f1c, GOG 0x443a94
-    uint8 _pad_0175[0x3];
+    DynArray<db::Record*> m_aUnk0160;            // +0x160  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x3d70d8, GOG 0x5cf3b4
     // +0x180  8 bytes moved at once, one field or several: written, Steam 0x1a229de, GOG 0x1a4470a
     // +0x188  8 bytes moved at once, one field or several: written, Steam 0x1a229ed, GOG 0x1a44719
@@ -57,16 +53,11 @@ public:
 };
 static_assert(sizeof(UISceneCamera) == 0x1E8, "UISceneCamera size");
 static_assert(offsetof(UISceneCamera, m_Unk0120) == 0x120, "UISceneCamera::m_Unk0120");
-static_assert(offsetof(UISceneCamera, m_pUnk0130) == 0x130, "UISceneCamera::m_pUnk0130");
-static_assert(offsetof(UISceneCamera, m_pUnk0138) == 0x138, "UISceneCamera::m_pUnk0138");
-static_assert(offsetof(UISceneCamera, m_nUnk0140) == 0x140, "UISceneCamera::m_nUnk0140");
-static_assert(offsetof(UISceneCamera, m_bUnk0144) == 0x144, "UISceneCamera::m_bUnk0144");
+static_assert(offsetof(UISceneCamera, m_aUnk0130) == 0x130, "UISceneCamera::m_aUnk0130");
 static_assert(offsetof(UISceneCamera, m_pUnk0148) == 0x148, "UISceneCamera::m_pUnk0148");
 static_assert(offsetof(UISceneCamera, m_Unk0150) == 0x150, "UISceneCamera::m_Unk0150");
 static_assert(offsetof(UISceneCamera, m_Unk015C) == 0x15C, "UISceneCamera::m_Unk015C");
-static_assert(offsetof(UISceneCamera, m_pUnk0160) == 0x160, "UISceneCamera::m_pUnk0160");
-static_assert(offsetof(UISceneCamera, m_Unk0168) == 0x168, "UISceneCamera::m_Unk0168");
-static_assert(offsetof(UISceneCamera, m_Unk0174) == 0x174, "UISceneCamera::m_Unk0174");
+static_assert(offsetof(UISceneCamera, m_aUnk0160) == 0x160, "UISceneCamera::m_aUnk0160");
 static_assert(offsetof(UISceneCamera, m_pUnk0178) == 0x178, "UISceneCamera::m_pUnk0178");
 static_assert(offsetof(UISceneCamera, m_Unk01B8) == 0x1B8, "UISceneCamera::m_Unk01B8");
 static_assert(offsetof(UISceneCamera, m_Unk01BC) == 0x1BC, "UISceneCamera::m_Unk01BC");

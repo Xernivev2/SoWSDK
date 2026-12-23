@@ -7,8 +7,8 @@
 
 namespace sow {
 
-// What 3 members point to (roadmap 3.14):
-//   WorldMap::m_refUnk04A8, WorldMap::m_refUnk04D0, WorldUIInteractionPoint::m_refUnk01D0
+// What 4 members point to (roadmap 3.14):
+//   WorldMap::m_refUnk04A8, WorldMap::m_refUnk04D0, WorldUIInteractionPoint::m_refUnk01D0, WorldUIMenuManager::Unk03F0View::m_aUnk00C8[i]
 struct WorldMapUnk04F0View : BaseClass {
     // of a class below BaseClass that nothing names, or of several: what lies past its end
     uint8 _pad_00E8[0xE5];

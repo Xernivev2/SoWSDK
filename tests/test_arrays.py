@@ -118,10 +118,12 @@ def test_places_are_the_first_element_s():
     got = {"places": {"Base": {(0x20,): dict(row), (0x38,): {("load", 4): (3, 4)}, (0x28,): dict(w), (0x34, 0x8): dict(row), (0x24, 0x1C): dict(w),
                               (0x34, 0x2C): {("load", 4): (2, 2)}}, "Child": {(0x80,): dict(w)}},
            "asked": {("Child", (0x38,)): {1}, ("Base", (0x28,)): {2}}, "handed": {("Base", (0x48, 0x18)): {(7, 0)}}, "through": {},
+           "given": {("Child", (0x48,)): {(8, 0)}}, "images": {("Child", (0x48, 0x18)): {0xD}},
            "held": {("Base", 0x30): {0xA}, ("Base", 0x20): {0xB}, ("Child", 0x90): {0xC}}, "tables": {("Base", 0x50), ("Child", 0x90)}}
     arrays.fold(got, lambda cls, off: "Base" if off < 0x80 else cls)
     assert got["places"]["Base"] == {(0x20,): row, (0x28,): {("load", 4): (3, 4)}, (0x24, 0x8): row, (0x24, 0xC): {("load", 4): (2, 2)}} and got["places"]["Child"] == {(0x80,): w}
     assert got["asked"] == {("Child", (0x28,)): {1}, ("Base", (0x28,)): {2}} and got["handed"] == {("Base", (0x28, 0x18)): {(7, 0)}}
+    assert got["given"] == {("Child", (0x28,)): {(8, 0)}} and got["images"] == {("Child", (0x28, 0x18)): {0xD}}
     assert got["held"] == {("Base", 0x20): {0xA, 0xB}, ("Child", 0x90): {0xC}} and got["tables"] == {("Base", 0x20), ("Child", 0x90)}
 
 
@@ -151,7 +153,7 @@ def test_what_the_builds_agree_on():
 
 def test_two_builds_that_differ_do_not_agree():
     def cat(name, rows=(), behind=()):
-        none = {"references": [], "objects": {}}
+        none = {"references": [], "lists": [], "objects": {}}
         return {"build": {"name": name}, "classes": [], "stats": {}, "fields": doc(A=dict(rows)), "pointers": {**none, **doc(**{"A+0x8": dict(behind)})}}
     row, other = {0x20: (4, 8, "0x1")}, {0x20: (5, 8, "0x1")}
     assert catalog.compare(cat("x", row, row), cat("y", row, row))["agree"]
@@ -351,11 +353,11 @@ def test_the_headers_declare_them():
         with open(os.path.join(ROOT, "include", "sow", "classes", f"{name}.hpp"), encoding="utf-8") as f:
             return f.read()
     listener, light = header("CombatListener"), header("LightController")
-    assert "    Unk0120Entry m_aUnk0120[30]; " in listener and "static_assert(sizeof(CombatListener::Unk0120Entry) == 0x18, " in listener
+    assert "    DynArray<db::Record*> m_aUnk0120[30]; " in listener, "an array of lists that grow"
     assert "        Reference<LightBase> m_refUnk0000; " in light and "    Unk0120Entry m_aUnk0120[4]; " in light
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         text = f.read()
-    assert "## Arrays in place (66)" in text and "- NPC.m_aUnk2F50 +0x2F50: Unk2F50Entry[22], 0x18 bytes each\n" in text and "elements of 0x" not in text
+    assert "## Arrays in place (66)" in text and "- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<void>>[22], 0x18 bytes each\n" in text and "elements of 0x" not in text
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")

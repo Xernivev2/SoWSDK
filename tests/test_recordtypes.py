@@ -78,15 +78,15 @@ def count(at, f, width=1):
     return {"offset": f"{at:#x}", "uses": [["load", width, f, "0x99"]]}
 
 
-def marked(steam, gog, objects=None, barred=(), kinds=("pointer",) * 9, behind=None):
+def marked(steam, gog, objects=None, barred=(), kinds=("pointer",) * 9, behind=None, listed=frozenset()):
     """mark's result for places of a class C and of an object C+0x8 behind a pointer, `steam` and `gog` {(name, offset): uses}.
-    `objects`: {an object: the pointers to it}; `behind`: {build: {an object: its places}}."""
+    `objects`: {an object: the pointers to it}; `behind`: {build: {an object: its places}}; `listed`: elements of lists."""
     docs = {b: {**{k: [place(off, *u) for (n, off), u in d.items() if n == k] for k in ("C", "D", "C+0x8")}, **(behind or {}).get(b, {})}
             for b, d in zip(BUILDS, (steam, gog))}
     rows = {}
     for i, (n, off) in enumerate(sorted(set(steam) | set(gog))):
         rows.setdefault(n, {})[off] = {"kind": kinds[i], "width": 8}
-    got, refused, both = mark(rows, docs, objects or {}, set(barred), SETTINGS, TYPES, SEARCH)
+    got, refused, both = mark(rows, docs, objects or {}, set(barred), SETTINGS, TYPES, SEARCH, listed)
     assert {(n, off): r["record"] for n, fs in rows.items() for off, r in fs.items() if "record" in r} == got
     return got, refused, both
 
@@ -149,6 +149,19 @@ def test_a_place_of_several_types_takes_the_one_they_derive_from():
     got = marked({("C", 8): [(HIT, "0x1")]}, {("C", 8): [("record Combat.Hit/Blow", "0x2")]})[0]["C", 8]
     assert (got["type"], got["struct"]) == (None, "Record") and "of 2 types" in got["how"]
     assert TYPES.shared(["Combat.Low/Low", "Combat.Hit/Hit"]) == "Combat.Hit/Hit"
+
+
+def test_a_lists_records_are_of_any_type():
+    """What one list's are read as says nothing of another's: the element of all those of its type leads to a record. One of no type, or
+    that is none, stays what it is."""
+    uses = {("C+0x8", 0): [(HIT, "0x9")], ("C", 8): [(HIT, "0x9")], ("D", 0): [("load", "0x9")]}
+    got, refused, _both = marked(uses, uses, listed={("C+0x8", 0), ("D", 0)})
+    assert got["C+0x8", 0] == {"type": None, "struct": "Record", "how": "getters of a record's settings are handed those of one list or more",
+                               "at": {"steam-1.21": "0x9", "gog-1.21": "0x9"}, "setting": None}
+    assert got["C", 8]["type"] == "Combat.Hit/Hit" and set(got) == {("C+0x8", 0), ("C", 8)} and refused == []
+    ways = {b: {"C+0x8": [POINTER, count(0, f)]} for b, f in SEARCH.items()}                     # one the search alone shows says so
+    got, _refused, _both = marked({("C", 8): [("load", "0x1")]}, {("C", 8): [("load", "0x2")]}, {"C+0x8": [("C", 8)]}, behind=ways, listed={("C", 8)})
+    assert got["C", 8]["how"] == "the game's search for a setting is handed it" and got["C", 8]["at"] == SEARCH
 
 
 def test_the_games_search_shows_a_record_of_no_type():
@@ -239,6 +252,9 @@ def test_a_field_an_accessor_names_behind_a_pointer_takes_the_type():
 def test_the_header_declares_the_records_it_leads_to():
     ms = [member("m_pB", 8, "record:Combat_Hit"), member("m_pA", 0x10, "record:Alone"), member("m_pC", 0x18, "record:Alone"), member("m_p", 0x20)]
     assert structs(ms) == ["namespace db {", "struct Alone;", "struct Combat_Hit;", "}  // namespace db", ""] and structs(ms[3:]) == []
+    one = member("m_aB", 8, "record:Alone")
+    one.type, one.cpp_type = "list", "DynArray<db::Record*>"
+    assert structs([one]) == ["namespace db {", "struct Record;", "}  // namespace db", ""]
     text = emit_cpp.view_header({"name": "V", "fields": ms, "pointers": ["C::m_p"], "moved": {}, "below": [], "base": None, "member": "m_p", "touched": {}, "from": 0})
     assert "namespace sow {\n\nnamespace db {\nstruct Alone;\nstruct Combat_Hit;\n}  // namespace db\n\n" in text and "db::Combat_Hit* m_pB;" in text
 
@@ -282,14 +298,14 @@ def test_the_builds_show_the_same_types(found):
     for b in BUILDS:
         got = {(k, r["offset"]): shown(r["uses"], settings, types) for k, rs in docs[b].items() for r in rs}
         each.append({at: (sorted(read), sorted((t, s) for t, (s, _at) in filled.items()), other) for at, (read, filled, other) in got.items() if read or filled})
-    assert each[0] == each[1] and len(each[0]) == 414
+    assert each[0] == each[1] and len(each[0]) == 413
 
 
 def test_the_pointers_to_records(found):
-    """411; four that settings fill hold something else too; CONTROL: at 79 a getter and a setting both show a type, and
+    """411; four that settings fill hold something else too; CONTROL: at 80 a getter and a setting both show a type, and
     their types share a line."""
     _objects, _docs, types, _settings, (got, refused, both) = found
-    assert (len(got), both) == (411, 79)
+    assert (len(got), both) == (411, 80)
     assert [r.partition(": a setting leads to a record, but")[0] for r in refused] == ["AnimatedCameraAnchor+0x1f0+0x8", "NPC+0x2EC0", "NPC+0x2d18+0x6E8", "Quest+0x318"]
     kinds = collections.Counter(r["how"].split(" ", 1)[0] if r["how"].startswith("records") else r["how"].partition(" setting")[0] for r in got.values())
     assert kinds == {"a getter of its": 258, "the": 132, "the game's search for a": 20, "records": 1}
@@ -318,10 +334,10 @@ def _headers():
 
 
 def test_the_members_in_the_headers(found):
-    """Each pointer is declared as one to its record's struct, which its header declares, one in an array's element there."""
+    """Each pointer is declared as one to its record's struct, which its header declares, one in an array's element there, one that is a list's element in the list's type."""
     text, rows = dict(_headers()), arrays.agreed(read_data("fields"))
     for n, s in text.items():
-        used = set(re.findall(r"^ +db::(\w+)\* m_\w+;", s, re.M))
+        used = set(re.findall(r"^ +(?:DynArray<)?db::(\w+)\*>? m_\w+(?:\[\d+\])?;", s, re.M))
         head = re.search(r"^namespace db \{\n((?:struct \w+;\n)+)\}  // namespace db$", s, re.M)
         assert used == set(re.findall(r"struct (\w+);", head[1]) if head else ()), n
     assert sum(len(re.findall(r"^ +db::\w+\* m_\w+;", s, re.M)) for s in text.values()) == 403

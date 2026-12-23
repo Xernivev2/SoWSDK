@@ -14,11 +14,8 @@ namespace sow {
 //   InventoryModelProjectile::m_pUnk02E0, Prop::m_pUnk0330, SpiderObject::m_pUnk06F8, WorldPerspectivePuzzle::m_pUnk0318
 struct AnimatedCameraAnchorUnk02E0View : ObjectView {
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x110b39, GOG 0x1e1c60
-    void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x111f2c, GOG 0x1e1a6e
-    void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1129c5, GOG 0x2f2191
-    uint32 m_nUnk0018;                       // +0x18  used as an unsigned number, Steam 0x1129ae, GOG 0x2f217a
-    uint8 m_bUnk001C;                        // +0x1C  set to 1, Steam 0x112b13, GOG 0x2f22df
-    uint8 _pad_001D[0x2B];
+    DynArray<Bytes<0xA0>> m_aUnk0008;        // +0x8  a list that grows: what adds to one or frees it is handed this, Steam 0x112950, GOG 0x2f211c
+    uint8 _pad_0020[0x28];
     uint32 m_Unk0048;                        // +0x48  only moved: read, Steam 0x112803, GOG 0x2f1fcf
     uint8 _pad_004C[0x4];
     void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x111e60, GOG 0x2f19d4
@@ -34,10 +31,7 @@ struct AnimatedCameraAnchorUnk02E0View : ObjectView {
     uint8 m_bUnk012C;                        // +0x12C  set to a test's result, Steam 0x4c1d9c, GOG 0x51784c
 };
 static_assert(offsetof(AnimatedCameraAnchorUnk02E0View, m_pUnk0000) == 0x0, "AnimatedCameraAnchorUnk02E0View::m_pUnk0000");
-static_assert(offsetof(AnimatedCameraAnchorUnk02E0View, m_pUnk0008) == 0x8, "AnimatedCameraAnchorUnk02E0View::m_pUnk0008");
-static_assert(offsetof(AnimatedCameraAnchorUnk02E0View, m_pUnk0010) == 0x10, "AnimatedCameraAnchorUnk02E0View::m_pUnk0010");
-static_assert(offsetof(AnimatedCameraAnchorUnk02E0View, m_nUnk0018) == 0x18, "AnimatedCameraAnchorUnk02E0View::m_nUnk0018");
-static_assert(offsetof(AnimatedCameraAnchorUnk02E0View, m_bUnk001C) == 0x1C, "AnimatedCameraAnchorUnk02E0View::m_bUnk001C");
+static_assert(offsetof(AnimatedCameraAnchorUnk02E0View, m_aUnk0008) == 0x8, "AnimatedCameraAnchorUnk02E0View::m_aUnk0008");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E0View, m_Unk0048) == 0x48, "AnimatedCameraAnchorUnk02E0View::m_Unk0048");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E0View, m_pUnk0050) == 0x50, "AnimatedCameraAnchorUnk02E0View::m_pUnk0050");
 static_assert(offsetof(AnimatedCameraAnchorUnk02E0View, m_pUnk0058) == 0x58, "AnimatedCameraAnchorUnk02E0View::m_pUnk0058");

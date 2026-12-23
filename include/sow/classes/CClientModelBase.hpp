@@ -16,7 +16,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
 #include "sow/views/CCharacterUnk05C8View.hpp"
@@ -79,16 +78,10 @@ public:
     uint8 _pad_0158[0x4];
     uint8 m_Unk015C;                             // +0x15C  only moved: read, Steam 0x319386, GOG 0x7aee8a
     uint8 _pad_015D[0x3];
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x4dd5a0, GOG 0x2eca64
-    uint8 _pad_0170[0x4];
-    uint8 m_Unk0174;                             // +0x174  kind not proven: compared with zero, Steam 0x4dd688, GOG 0x2ecb4c
-    uint8 _pad_0175[0x13];
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x4dd5af, GOG 0x2eca73
-    uint8 _pad_0198[0x4];
-    uint8 m_Unk019C;                             // +0x19C  kind not proven: compared with zero, Steam 0x4dd688, GOG 0x2ecb4c
-    uint8 _pad_019D[0x13];
+    DynArray<uint32> m_aUnk0160;                 // +0x160  a list that grows: what adds to one or frees it is handed this, Steam 0x4dd674, GOG 0x2ecb38
+    uint8 _pad_0178[0x10];
+    DynArray<uint32> m_aUnk0188;                 // +0x188  a list that grows: what adds to one or frees it is handed this, Steam 0x4dd674, GOG 0x2ecb38
+    uint8 _pad_01A0[0x10];
     AnimatedCameraAnchorUnk01E8View* m_pUnk01B0; // +0x1B0  memory is reached through it, Steam 0x110619, GOG 0x10d606
     AnimatedCameraAnchorUnk01F0View* m_pUnk01B8; // +0x1B8  memory is reached through it, Steam 0x151aa3, GOG 0x279300
     AnimatedCameraAnchorUnk01F8View* m_pUnk01C0; // +0x1C0  memory is reached through it, Steam 0x258790, GOG 0x1146d0
@@ -100,18 +93,11 @@ public:
     AnimatedCameraAnchorUnk0228View* m_aUnk01F0[23]; // +0x1F0  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x1711f4
     AnimatedCameraAnchorUnk02E0View* m_pUnk02A8; // +0x2A8  memory is reached through it, Steam 0x1094c20, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk02B0; // +0x2B0  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
-    void* m_pUnk02B8;                            // +0x2B8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk02C0;                            // +0x2C0  kind not proven: used as an integer, Steam 0x115ee05, GOG 0x118ada9
-    uint8 _pad_02C8[0x4];
-    uint8 m_Unk02CC;                             // +0x2CC  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
-    uint8 _pad_02CD[0x3];
+    DynArray<uint64> m_aUnk02B8;                 // +0x2B8  a list that grows: what adds to one or frees it is handed this, Steam 0x115edf8, GOG 0x118ad9c
     Reference<CCharacterUnk05C8View> m_refUnk02D0; // +0x2D0  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
-    AnimatedCameraAnchorUnk0330View* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
-    uint64 m_Unk0300;                            // +0x300  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
-    uint8 _pad_0308[0x4];
-    uint8 m_Unk030C;                             // +0x30C  kind not proven: compared with zero, Steam 0x115edd3, GOG 0x118ae0f
+    DynArray<Reference<CCharacterUnk05C8View>> m_aUnk02F8; // +0x2F8  a list that grows: what adds to one or frees it is handed this, Steam 0x115eda0, GOG 0x118addc
     // +0x310  8 bytes moved at once, one field or several: read, Steam 0x1117d3, GOG 0x2f131f
-    uint8 _pad_030D[0x13];
+    uint8 _pad_0310[0x10];
     void* m_pUnk0320;                            // +0x320  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
     AnimatedCameraAnchorUnk0360View* m_pUnk0328; // +0x328  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnk0330; // +0x330  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
@@ -141,12 +127,8 @@ static_assert(offsetof(CClientModelBase, m_Unk0140) == 0x140, "CClientModelBase:
 static_assert(offsetof(CClientModelBase, m_pUnk0148) == 0x148, "CClientModelBase::m_pUnk0148");
 static_assert(offsetof(CClientModelBase, m_pUnk0150) == 0x150, "CClientModelBase::m_pUnk0150");
 static_assert(offsetof(CClientModelBase, m_Unk015C) == 0x15C, "CClientModelBase::m_Unk015C");
-static_assert(offsetof(CClientModelBase, m_pUnk0160) == 0x160, "CClientModelBase::m_pUnk0160");
-static_assert(offsetof(CClientModelBase, m_pUnk0168) == 0x168, "CClientModelBase::m_pUnk0168");
-static_assert(offsetof(CClientModelBase, m_Unk0174) == 0x174, "CClientModelBase::m_Unk0174");
-static_assert(offsetof(CClientModelBase, m_pUnk0188) == 0x188, "CClientModelBase::m_pUnk0188");
-static_assert(offsetof(CClientModelBase, m_pUnk0190) == 0x190, "CClientModelBase::m_pUnk0190");
-static_assert(offsetof(CClientModelBase, m_Unk019C) == 0x19C, "CClientModelBase::m_Unk019C");
+static_assert(offsetof(CClientModelBase, m_aUnk0160) == 0x160, "CClientModelBase::m_aUnk0160");
+static_assert(offsetof(CClientModelBase, m_aUnk0188) == 0x188, "CClientModelBase::m_aUnk0188");
 static_assert(offsetof(CClientModelBase, m_pUnk01B0) == 0x1B0, "CClientModelBase::m_pUnk01B0");
 static_assert(offsetof(CClientModelBase, m_pUnk01B8) == 0x1B8, "CClientModelBase::m_pUnk01B8");
 static_assert(offsetof(CClientModelBase, m_pUnk01C0) == 0x1C0, "CClientModelBase::m_pUnk01C0");
@@ -158,13 +140,9 @@ static_assert(offsetof(CClientModelBase, m_pUnk01E8) == 0x1E8, "CClientModelBase
 static_assert(offsetof(CClientModelBase, m_aUnk01F0) == 0x1F0, "CClientModelBase::m_aUnk01F0");
 static_assert(offsetof(CClientModelBase, m_pUnk02A8) == 0x2A8, "CClientModelBase::m_pUnk02A8");
 static_assert(offsetof(CClientModelBase, m_pUnk02B0) == 0x2B0, "CClientModelBase::m_pUnk02B0");
-static_assert(offsetof(CClientModelBase, m_pUnk02B8) == 0x2B8, "CClientModelBase::m_pUnk02B8");
-static_assert(offsetof(CClientModelBase, m_Unk02C0) == 0x2C0, "CClientModelBase::m_Unk02C0");
-static_assert(offsetof(CClientModelBase, m_Unk02CC) == 0x2CC, "CClientModelBase::m_Unk02CC");
+static_assert(offsetof(CClientModelBase, m_aUnk02B8) == 0x2B8, "CClientModelBase::m_aUnk02B8");
 static_assert(offsetof(CClientModelBase, m_refUnk02D0) == 0x2D0, "CClientModelBase::m_refUnk02D0");
-static_assert(offsetof(CClientModelBase, m_pUnk02F8) == 0x2F8, "CClientModelBase::m_pUnk02F8");
-static_assert(offsetof(CClientModelBase, m_Unk0300) == 0x300, "CClientModelBase::m_Unk0300");
-static_assert(offsetof(CClientModelBase, m_Unk030C) == 0x30C, "CClientModelBase::m_Unk030C");
+static_assert(offsetof(CClientModelBase, m_aUnk02F8) == 0x2F8, "CClientModelBase::m_aUnk02F8");
 static_assert(offsetof(CClientModelBase, m_pUnk0320) == 0x320, "CClientModelBase::m_pUnk0320");
 static_assert(offsetof(CClientModelBase, m_pUnk0328) == 0x328, "CClientModelBase::m_pUnk0328");
 static_assert(offsetof(CClientModelBase, m_pUnk0330) == 0x330, "CClientModelBase::m_pUnk0330");

@@ -98,30 +98,14 @@ public:
     void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
     void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x1b4485, GOG 0x2e0a31
     // +0x1C8 ptr/r:i64: Lua FireProp:ActivateFakeFire
-    struct Unk01D0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1152868, GOG 0x1183e8c
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1152873, GOG 0x1183e97
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x115287e, GOG 0x1183ea2
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+    struct Unk01D0Entry {
+        Reference<BaseClass> m_refUnk0000;       // +0x0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
         float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x1a45d0d, GOG 0x1a67725
+        uint8 _pad_002C[0x4];
     };
-    Unk01D0View* m_pUnk01D0;                     // +0x1D0  memory is reached through it, Steam 0x18d786, GOG 0x1bc344
+    DynArray<Unk01D0Entry> m_aUnk01D0;           // +0x1D0  a list that grows: what adds to one or frees it is handed this, Steam 0x1152828, GOG 0x1183e4c
     // +0x1D0 r:i64: Lua FireProp:DeactivateFakeFire
-    struct Unk01D8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18d77f, GOG 0x1f9e13
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x18d76c, GOG 0x1f9e00
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x18d782, GOG 0x1f9e16
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x18d91a, GOG 0x1f9fae
-        uint8 _pad_0010[0x18];
-        uint32 m_Unk0028;                        // +0x28  only moved: written, Steam 0x1a4602e, GOG 0x1a67a1e
-    };
-    Unk01D8View* m_pUnk01D8;                     // +0x1D8  memory is reached through it, Steam 0x18d76c, GOG 0x1f9e00
     // +0x1D8 r:i64: Lua FireProp:DeactivateFakeFire
-    uint32 m_nUnk01E0;                           // +0x1E0  used as an unsigned number, Steam 0x1a45e32, GOG 0x1a6784a
-    uint8 m_bUnk01E4;                            // +0x1E4  set to 1, Steam 0x1a45f3d, GOG 0x1a67955
-    uint8 _pad_01E5[0x3];
     struct Unk01E8View : ObjectView {
         uint8 _pad_0000[0x10];
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4ee18a, GOG 0x692952
@@ -183,10 +167,7 @@ static_assert(offsetof(FireProp, m_refUnk0170) == 0x170, "FireProp::m_refUnk0170
 static_assert(offsetof(FireProp, m_refUnk0198) == 0x198, "FireProp::m_refUnk0198");
 static_assert(offsetof(FireProp, m_pUnk01C0) == 0x1C0, "FireProp::m_pUnk01C0");
 static_assert(offsetof(FireProp, m_pUnk01C8) == 0x1C8, "FireProp::m_pUnk01C8");
-static_assert(offsetof(FireProp, m_pUnk01D0) == 0x1D0, "FireProp::m_pUnk01D0");
-static_assert(offsetof(FireProp, m_pUnk01D8) == 0x1D8, "FireProp::m_pUnk01D8");
-static_assert(offsetof(FireProp, m_nUnk01E0) == 0x1E0, "FireProp::m_nUnk01E0");
-static_assert(offsetof(FireProp, m_bUnk01E4) == 0x1E4, "FireProp::m_bUnk01E4");
+static_assert(offsetof(FireProp, m_aUnk01D0) == 0x1D0, "FireProp::m_aUnk01D0");
 static_assert(offsetof(FireProp, m_pUnk01E8) == 0x1E8, "FireProp::m_pUnk01E8");
 static_assert(offsetof(FireProp, m_nUnk01F0) == 0x1F0, "FireProp::m_nUnk01F0");
 static_assert(offsetof(FireProp, m_Unk01F8) == 0x1F8, "FireProp::m_Unk01F8");
@@ -222,14 +203,9 @@ static_assert(offsetof(FireProp::Unk0190View, m_fUnk00C0) == 0xC0, "FireProp::Un
 static_assert(offsetof(FireProp::Unk0190View, m_fUnk00C4) == 0xC4, "FireProp::Unk0190View::m_fUnk00C4");
 static_assert(offsetof(FireProp::Unk0190View, m_fUnk00C8) == 0xC8, "FireProp::Unk0190View::m_fUnk00C8");
 static_assert(offsetof(FireProp::Unk0190View, m_pUnk0128) == 0x128, "FireProp::Unk0190View::m_pUnk0128");
-static_assert(offsetof(FireProp::Unk01D0View, m_pUnk0000) == 0x0, "FireProp::Unk01D0View::m_pUnk0000");
-static_assert(offsetof(FireProp::Unk01D0View, m_pUnk0008) == 0x8, "FireProp::Unk01D0View::m_pUnk0008");
-static_assert(offsetof(FireProp::Unk01D0View, m_pUnk0010) == 0x10, "FireProp::Unk01D0View::m_pUnk0010");
-static_assert(offsetof(FireProp::Unk01D0View, m_pUnk0020) == 0x20, "FireProp::Unk01D0View::m_pUnk0020");
-static_assert(offsetof(FireProp::Unk01D0View, m_fUnk0028) == 0x28, "FireProp::Unk01D0View::m_fUnk0028");
-static_assert(offsetof(FireProp::Unk01D8View, m_pUnk0000) == 0x0, "FireProp::Unk01D8View::m_pUnk0000");
-static_assert(offsetof(FireProp::Unk01D8View, m_pUnk0008) == 0x8, "FireProp::Unk01D8View::m_pUnk0008");
-static_assert(offsetof(FireProp::Unk01D8View, m_Unk0028) == 0x28, "FireProp::Unk01D8View::m_Unk0028");
+static_assert(sizeof(FireProp::Unk01D0Entry) == 0x30, "FireProp::Unk01D0Entry size");
+static_assert(offsetof(FireProp::Unk01D0Entry, m_refUnk0000) == 0x0, "FireProp::Unk01D0Entry::m_refUnk0000");
+static_assert(offsetof(FireProp::Unk01D0Entry, m_fUnk0028) == 0x28, "FireProp::Unk01D0Entry::m_fUnk0028");
 static_assert(offsetof(FireProp::Unk01E8View, m_pUnk0010) == 0x10, "FireProp::Unk01E8View::m_pUnk0010");
 static_assert(offsetof(FireProp::Unk01E8View, m_pUnk0018) == 0x18, "FireProp::Unk01E8View::m_pUnk0018");
 static_assert(offsetof(FireProp::Unk01E8View, m_Unk0020) == 0x20, "FireProp::Unk01E8View::m_Unk0020");

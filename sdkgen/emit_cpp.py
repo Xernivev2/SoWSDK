@@ -161,6 +161,40 @@ struct ReferenceLink {{
 }};
 static_assert(sizeof(Link) == 0x10 && sizeof(Reference<void>) == 0x28 && sizeof(ReferenceLink) == 0x20, "Reference");
 
+// What is known of an element by its size alone.
+template <std::size_t N>
+struct Bytes {{
+    uint8 m_Bytes[N];
+}};
+
+// A list the game grows (roadmap 3.18): its elements lie one after another in memory of the game's. Read it, and change an element in
+// place; a mod must not add, remove or copy, for the memory is the game's allocator's.
+template <class T>
+struct DynArray {{
+    T*     m_pFirst;        // null in one that never held any
+    T*     m_pLast;         // one past the last
+    uint32 m_nRoom;         // how many elements fit before the game moves them
+    bool   m_bOwned;        // whether the list frees that memory
+
+    T* begin() const noexcept {{ return m_pFirst; }}
+    T* end() const noexcept {{ return m_pLast; }}
+    std::size_t size() const noexcept {{ return static_cast<std::size_t>(m_pLast - m_pFirst); }}
+    bool empty() const noexcept {{ return m_pFirst == m_pLast; }}
+    T& operator[](std::size_t i) const noexcept {{ return m_pFirst[i]; }}
+}};
+
+// The same, where nothing shows how long an element is.
+template <>
+struct DynArray<void> {{
+    void*  m_pFirst;
+    void*  m_pLast;
+    uint32 m_nRoom;
+    bool   m_bOwned;
+
+    bool empty() const noexcept {{ return m_pFirst == m_pLast; }}
+}};
+static_assert(sizeof(DynArray<void*>) == 0x18 && sizeof(DynArray<void>) == 0x18, "DynArray");
+
 // The engine's per-class descriptor (LithTech's ClassDef): one static record
 // per game-object class. data/<build>/classes.json lists every record.
 struct ClassDef {{
@@ -189,9 +223,9 @@ def _member_decl(m: Member) -> str:
 
 
 def _has_view(m: Member) -> bool:
-    """Whether a struct may be declared beside a member: a view of what a pointer or a reference (references.py) leads to, or an array's element
-    (arrays.py)."""
-    return m.type in ("ptr", "entry") or m.type.startswith("ref:")
+    """Whether a struct may be declared beside a member: a view of what a pointer or a reference (references.py) leads to, or an array's or a
+    list's element (arrays.py, lists.py)."""
+    return m.type in ("ptr", "entry", "list") or m.type.startswith("ref:")
 
 
 def _beside(m: Member, views: Dict[int, Dict], indent: str) -> Tuple[List[str], str]:
@@ -332,9 +366,11 @@ def view_header(v: Dict) -> str:
     """sow/views/<name>.hpp: the view of an object that members of several classes, or several members, point to."""
     lines = [BANNER.format(ver=__version__).rstrip("\n"), "#pragma once", "",
              f'#include "sow/classes/{v["base"]}.hpp"' if v.get("base") else '#include "sow/core.hpp"',
-             *_enums(arrays.every_field([], {0: v})), "", "namespace sow {", "", *recordtypes.structs(arrays.every_field([], {0: v}))]
+             *_enums(inside := arrays.every_field([], {0: v})), "", "namespace sow {", "", *recordtypes.structs(inside), *savedptrs.structs(inside)]
+    lines += [f"class {n};" for n in sorted({m.points_to for m in inside if m.points_to})]
+    lines += [f"struct {n};" for n in sorted({x["name"] for x in arrays.every_view(v.get("views", {})) if x.get("shared")} - {v["name"]})]
     ps = v["pointers"]
-    lines += _comment_block([f"What {len(ps)} members point to (roadmap 3.14):"]
+    lines += _comment_block([f"What {len(ps)} members point to (roadmap 3.14):" if "entry" not in v else f"What {len(ps)} lists hold (roadmap 3.18):"]
                             + ["  " + ", ".join(ps[i:i + 4]) + ("," if i + 4 < len(ps) else "") for i in range(0, len(ps), 4)], indent="")
     return "\n".join(lines + view_lines(v, "") + view_asserts("", v) + ["", "}  // namespace sow", ""])
 
@@ -443,7 +479,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
         lines.append('#include "sow/address.hpp"')
     line = {parent["name"] if parent else None, None}
     lines += [f'#include "sow/classes/{n}.hpp"' for n in sorted({v.get("base") for v in views.values()} - line)]
-    lines += [f'#include "sow/views/{n}.hpp"' for n in sorted({v["name"] for v in views.values() if v.get("shared")})]
+    lines += [f'#include "sow/views/{n}.hpp"' for n in sorted({v["name"] for v in arrays.every_view(views) if v.get("shared")})]
     every = arrays.every_field(members, views)
     lines += _enums(every)
     lines += ["", "namespace sow {", ""]
@@ -574,8 +610,8 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     published = [m for m in members if m.published]
     notes = [m for m in members if not m.published]
     taken = [(m.offset, m.end) for m in published if m.source != "fields"]
-    # what else a reference or an array holds is its own
-    whole = taken + [(m.offset, m.end) for m in published if m.type.startswith("ref:") or m.count and m.source == "fields"]
+    # what else a reference, a list or an array holds is its own
+    whole = taken + [(m.offset, m.end) for m in published if m.type == "list" or m.type.startswith("ref:") or m.count and m.source == "fields"]
 
     def leads(lo: int, hi: int) -> None:
         """What is known, without a member that says it, of the bytes from lo to hi."""
@@ -800,4 +836,5 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
             "views": len(every), "views_shared": len(shared), "view_pointers": len(lead),
             "view_fields_named": sum(1 for f in seen if f.source != "fields"),
             "view_fields": sum(1 for f in seen if f.source == "fields"),
-            "arrays": sum(1 for f in pub + seen if f.name.startswith("m_aUnk"))}
+            "arrays": sum(1 for f in pub + seen if f.count and f.name.startswith("m_aUnk")),
+            "lists": sum(1 for f in pub + seen if f.type == "list")}

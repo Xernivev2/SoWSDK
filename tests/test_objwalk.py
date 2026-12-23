@@ -347,7 +347,7 @@ def _reader():
         f = max((f for f in CODE if f <= rva), default=None)
         return (f, ends[f]) if f is not None and rva < ends[f] else None
     pe = types.SimpleNamespace(image_base=BASE, function_of=function_of, is_exec=lambda f: f in CODE and f != TABLE,
-                               section_of=lambda rva: types.SimpleNamespace(executable=0x1000 <= rva and rva & ~0xFF != TABLE, writable=False),
+                               section_of=lambda rva: types.SimpleNamespace(executable=0x1000 <= rva and rva & ~0xFF != TABLE, writable=False, flags=0),
                                read=lambda rva, n: bytes(code[rva - 0x1000:rva - 0x1000 + n]))
     return types.SimpleNamespace(pe=pe, _block=block, entries=set(CODE), sites={})
 

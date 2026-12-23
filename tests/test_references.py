@@ -162,6 +162,20 @@ def test_a_view_that_several_share():
     assert [x["pointers"] for x in shared] == [["Npc::m_pUnk0120", "Prop::m_pRelativeObject", "Prop::m_refUnk0000", "Prop::m_refUnk0028"], ["Npc::m_pUnk0010"]]
 
 
+def test_an_object_of_a_class_and_one_of_a_class_below_it():
+    """Two of one type say the same then: both lead to what is of the class below, which has a view of its own. A view of an object of no
+    known class, or of another, is something else."""
+    def said(base):
+        members = {"Prop": [*five(0, "BaseClass*", points_to="BaseClass"), *five(0x28), *five(0x50)[:-1]]}
+        views = {"Prop": {0x48: {"name": "PropUnk0048View", "shared": True, "member": "m_pUnk0048", "fields": [], "touched": {}, "alias": None}}}
+        shared = [{"name": "PropUnk0048View", "base": base, "fields": [], "pointers": ["Prop::m_pUnk0048"]}]
+        out, _refused = references.declare(members, views, shared, {("Prop", at): S for at in (0, 0x28, 0x50)})
+        return [x.split(": ")[1] for x in out], shared[0]["pointers"], members["Prop"][0].points_to
+    assert said("BaseClass") == (["Reference<PropUnk0048View>"] * 3, ["Prop::m_refUnk0000", "Prop::m_refUnk0028", "Prop::m_refUnk0050"], None)
+    for other in (None, "Quest"):
+        assert said(other) == (["Reference<BaseClass>", "Reference<PropUnk0048View>", "Reference<void>"], ["Prop::m_refUnk0028"], "BaseClass")
+
+
 def test_a_class_is_more_than_a_view_of_it():
     """Accessors that reach an object's fields through the pointer name a view of it (pointees.py); where its class is known, that is what it leads to."""
     members, views = {"Prop": five(0x10, "Quest*", typ="ptr:Quest")}, {"Prop": {0x30: {"name": "Unk0030View"}}}

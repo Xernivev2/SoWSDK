@@ -190,7 +190,7 @@ _L = "leaves_the_object"
 m("a callee that leaves the object is read", "                if any(mine == top for mine, _off in over) and f != fn:\n                    continue ",
   "                if False:\n                    continue ", _L)
 m("a place past the end is the class's", "                    if (mine, p[0]) in over:\n                        continue\n", "", _L)
-m("a field ending past the object is its own", "p[0] + min(n for _u, n in uses) > size(mine)", "p[0] >= size(mine)", _L)
+m("a field ending past the object is its own", "p[0] + min(growing.widths(uses)) > size(mine)", "p[0] >= size(mine)", _L)
 m("a place before the object is its own", "(p[0] < 0 or p[0] + min", "(p[0] + min", _L)
 m("a place below an address handed on is the object's", "                over = below | {", "                over = {", _L)
 _HD = "reads_a_blocks_header"

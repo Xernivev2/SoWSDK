@@ -532,7 +532,7 @@ def compare(a: Dict, b: Dict) -> Dict:
         out["agree"] = out["agree"] and not out["fields"]["differ"]
     if "pointers" in a and "pointers" in b:
         out["pointers"] = pointed.compare(a["pointers"], b["pointers"])
-        out["agree"] = out["agree"] and not any(out["pointers"][k] for k in ("differ", "objects", "references"))
+        out["agree"] = out["agree"] and not any(out["pointers"][k] for k in ("differ", "objects", "references", "lists"))
     if "fields" in out and "pointers" in out:
         out["arrays"] = [x for k in ("fields", "pointers") for x in arrays.differ({"a": a[k], "b": b[k]})]
         out["agree"] = out["agree"] and not out["arrays"]
@@ -619,6 +619,7 @@ def compare_md(r: Dict) -> str:
         lines += [f"| Pointers that lead to another object, or one of another class (roadmap 3.14) | "
                   f"{len(rp['objects'])} {', '.join(rp['objects'][:8])} |",
                   f"| References on one build alone, or of another type (roadmap 3.18) | {len(rp['references'])} {', '.join(rp['references'][:8])} |",
+                  f"| Lists that grow, read otherwise on one build (roadmap 3.18) | {len(rp['lists'])} {'; '.join(rp['lists'][:8])} |",
                   f"| Fields of what they lead to, the builds against each other | {len(rp['differ'])} of "
                   f"{rp['alike'] + len(rp['fuller']) + len(rp['differ'])} {', '.join(rp['differ'][:8])} |"]
     if "arrays" in r:

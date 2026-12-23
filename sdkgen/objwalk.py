@@ -27,7 +27,9 @@ SETTINGS (roadmap 3.15). What a getter of a database record returns (`settings`:
 as it came, through the registers, the frame and the calls it is handed to in one of the four integer or the
 first four float registers. Beside the use a store is, one that is no constant's says what it puts there: `set
 Models.Bundle`, a setting as wide as the store (an int's or an enum's lowest bytes too), or `set`, anything else.
-Where two paths meet, a setting on one and a constant on the other are the setting and its default.
+Where two paths meet, a setting on one and a constant on the other are the setting and its default. `set` by a function
+that puts nothing in what rcx leads to but constants and the same places of what rdx leads to is told apart, `set copy
+0x12` (its address): what lay there in an object of the same type, where the function writes the whole of one (growing.py).
 """
 
 from __future__ import annotations
@@ -39,7 +41,7 @@ from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 from capstone import CS_AC_READ, CS_AC_WRITE
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
-from . import arrays
+from . import arrays, growing
 from .argvalues import compare_use, flags_read
 from .registers import VOLATILE, clobbers
 from .vtables import _norm, mnemonic
@@ -100,8 +102,9 @@ class Walk:
     and the function's own parameters handed on as they came, by position as in "set <i>", () for none; checks: the
     objects whose class it asks, {(root, path, moved): the ClassDef records it asks for}; images: {(root, path, guards): the addresses in the image
     stored there}, a class's table among them; through: {(root, a table's path, guards): the calls through that table on
-    its object, (slot, address, size, whether a tail jump)}; returns: [(rax, guards)] at each ret; `cut`: longer than BUDGET."""
-    __slots__ = ("uses", "calls", "checks", "images", "through", "returns", "cut")
+    its object, (slot, address, size, whether a tail jump)}; returns: [(rax, guards)] at each ret; copied: {(offset, width) of each
+    store into what rcx leads to: whether it puts a constant there or the same place of what rdx leads to}; `cut`: longer than BUDGET."""
+    __slots__ = ("uses", "calls", "checks", "images", "through", "returns", "copied", "cut")
 
     def __init__(self):
         self.uses: Dict[Tuple, Dict[Tuple[str, int], int]] = {}
@@ -110,6 +113,7 @@ class Walk:
         self.images: Dict[Tuple, Set[int]] = {}
         self.through: Dict[Tuple, Set[Tuple[int, int, int, bool]]] = {}
         self.returns: List[Tuple] = []
+        self.copied: Dict[Tuple[int, int], bool] = {}
         self.cut = False
 
     def use(self, v: Tuple, guards: FrozenSet, kind: str, width: int, at: int):
@@ -337,8 +341,13 @@ class ObjWalks:
             if not more:
                 return out
 
-    def _again_at(self, first: Dict, back: Dict, rec: Walk):
-        """A loop comes back to its first block: what the registers held as it began, and hold now."""
+    def _again_at(self, first: Dict, back: Dict, guards: FrozenSet, at: int, rec: Walk):
+        """A loop comes back to its first block, at `at`: what the registers and the frame held as it began, and hold now. A pointer read
+        from the object that it moved on walks what that leads to, a step at a time."""
+        for k, v in first.items():
+            now = back.get(k)
+            if of_object(v) and v[1] and of_object(now) and v[:2] == now[:2] and v[3] == now[3] == 8 and v[2] != now[2]:
+                rec.use(v[:2] + (0, 8, v[4]), guards, growing.STEPS, abs(now[2] - v[2]), at)
 
     def _pass(self, fn: int, prim, nodes, order: List[int], changed: Dict[int, Set], links: Dict[int, Set],
               bodies: Dict[int, Set[int]]) -> Tuple[Walk, bool]:
@@ -386,7 +395,7 @@ class ObjWalks:
                 if zero is not None:
                     brings[zero] = num(0)
                 if s in done:                           # a loop's edge
-                    self._again_at(states[s][0], brings, out)
+                    self._again_at(states[s][0], brings, known, s, out)
                     if s not in bodies or pos not in bodies[s]:
                         bodies.setdefault(s, {s}).update(self._body(nodes, s, pos))
                         more = True
@@ -596,8 +605,14 @@ class ObjWalks:
                 place = step(v, op.mem.disp, 0)
                 use = "array" if op.mem.index or row else self._memory_use(insn, m, ops, i, after, vals)
                 rec.use(place, guards, use, 8 if m in DOUBLE else op.size, at)
-                if (op.access & CS_AC_WRITE or m in STORES) and (what := self._stored(insn, m, ops, i, vals)) is not None:
-                    rec.use(place, guards, what, op.size, at)
+                if op.access & CS_AC_WRITE or m in STORES:
+                    if (what := self._stored(insn, m, ops, i, vals)) is not None:
+                        rec.use(place, guards, what, op.size, at)
+                    if v[:2] == (0, ()):
+                        k, src = (place[1][0], op.size), ops[1] if len(ops) == 2 and m in MOVES else None
+                        same = what == SET and src is not None and src.type == X86_OP_REG and \
+                            (vals.get(self._reg(insn, src.reg)) or ())[:4] == (1, place[1], 0, op.size)
+                        rec.copied[k] = rec.copied.get(k, True) and (what is None or same)
                 if use == "address" and (what := vals[self._reg(insn, ops[1].reg)])[0] == IMAGE:
                     rec.images.setdefault((v[0], place[1], about(guards | v[4], v[0], v[1])), set()).add(what[2])
         held: Dict[Tuple, Tuple[Set[str], int]] = {}
@@ -929,16 +944,18 @@ class Reached:
     {(use, width): (function, address)}}; past {(function, class): the offsets outside the class's object the function
     reaches, or below the address inside it that it is handed}; asked {(class, path): the ClassDef records the object
     behind the pointer there is asked for}; handed {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it
-    came; images {(class, path): the addresses in the image stored there}; through {(class, a table's path): the calls
+    came; given {(class, path): {(function, parameter)}}, those handed the address of a place in the object; images
+    {(class, path): the addresses in the image stored there}; through {(class, a table's path): the calls
     through it, (function, slot, address, size, whether a tail jump)}; whole {(function, parameter, class): the last
     offset of it the function itself uses}, for each parameter given the object itself."""
-    __slots__ = ("places", "past", "asked", "handed", "images", "through", "whole")
+    __slots__ = ("places", "past", "asked", "handed", "given", "images", "through", "whole")
 
     def __init__(self):
         self.places: Dict[Tuple, Dict] = {}
         self.past: Dict[Tuple, List[int]] = {}
         self.asked: Dict[Tuple, Set[int]] = {}
         self.handed: Dict[Tuple, Set[Tuple[int, int]]] = {}
+        self.given: Dict[Tuple, Set[Tuple[int, int]]] = {}
         self.images: Dict[Tuple, Set[int]] = {}
         self.through: Dict[Tuple, Set[Tuple[int, int, int, int, bool]]] = {}
         self.whole: Dict[Tuple, int] = {}
@@ -1001,15 +1018,16 @@ class Reach:
                         runs, mine = self._class_under(top, guards, b)
                         if runs:
                             doubt = "?" if in_doubt(p, under | tested(guards, b)) else ""
-                            rows.append((p, mine, None if place else b[root][2], uses, doubt))
+                            copies = bool(place) and root == 0 and all(w.copied.values())
+                            rows.append((p, mine, None if place else b[root][2], uses, doubt, copies))
                             if place and mine == top and b[root] == ((), 0, 8) and p[0] >= 0:
                                 whole[root] = max(p[0], whole.get(root, 0))
                 for (root, path, moved), records in w.checks.items():
                     p = placed(root, path, there) if not moved else None
                     if p and 0 <= p[0] < size(top):
                         out.asked.setdefault((top, p), set()).update(records)
-                over = below | {(mine, p[0]) for p, mine, _w, uses, _d in rows if len(p) == 1
-                                and (p[0] < 0 or p[0] + min(n for _u, n in uses) > size(mine))}
+                over = below | {(mine, p[0]) for p, mine, _w, uses, _d, _c in rows if len(p) == 1
+                                and (p[0] < 0 or p[0] + min(growing.widths(uses)) > size(mine))}
                 for mine, off in sorted(over):
                     have = out.past.setdefault((f, mine), [])
                     if off not in have:
@@ -1019,7 +1037,7 @@ class Reach:
                 for root, last in whole.items():
                     if last < size(top):
                         out.whole[f, root, top] = max(last, out.whole.get((f, root, top), 0))
-                for p, mine, width, uses, doubt in rows:
+                for p, mine, width, uses, doubt, copies in rows:
                     if (mine, p[0]) in over:
                         continue
                     for (use, n), at in uses.items():
@@ -1029,8 +1047,8 @@ class Reach:
                         if width is not None and n != width:
                             continue                    # read wider or narrower than what was handed on
                         if use.startswith(SET):
-                            use = self._told(use, n, tell)
-                        elif arrays.sized(use) is None:
+                            use = self._told(use, n, tell) if not copies or use != SET else f"{growing.COPY}{f:#x}"
+                        elif arrays.sized(use) is None and use != growing.STEPS:
                             use += doubt
                         have = out.places.setdefault((mine, p), {})
                         have[(use, n)] = min((f, at), have.get((use, n), (f, at)))
@@ -1055,6 +1073,8 @@ class Reach:
                     for i, v in enumerate(k[1]):
                         if v is not None and v[0] and not v[1] and v[2] == 8:
                             out.handed.setdefault((mine, v[0]), set()).add((t, i))
+                        elif v is not None and v[1] and v[2] == 8:
+                            out.given.setdefault((mine, v[0] + (v[1],)), set()).add((t, i))
                     if any(k[1]) and k not in seen:
                         seen.add(k)
                         nxt.append(k)

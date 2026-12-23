@@ -1049,11 +1049,7 @@ public:
     struct Unk2C70View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x11acdc, GOG 0x136313
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1898f6, GOG 0x10d756
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x43e064, GOG 0x187524
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x43fef5, GOG 0x1893cd
-        uint32 m_nUnk0020;                       // +0x20  used as an unsigned number, Steam 0x440905, GOG 0x1899f9
-        uint8 m_bUnk0024;                        // +0x24  set to 1, Steam 0x440981, GOG 0x189a75
-        uint8 _pad_0025[0x3];
+        DynArray<Bytes<0x28>> m_aUnk0010;        // +0x10  a list that grows: what adds to one or frees it is handed this, Steam 0x4408e0, GOG 0x1899d4
         uint8 m_Unk0028;                         // +0x28  kind not proven: compared, Steam 0x11b6b7, GOG 0x1368c3
         uint8 _pad_0029[0x7];
         uint64 m_Unk0030;                        // +0x30  kind not proven: compared, Steam 0x11be41, GOG 0x2d4439
@@ -1401,16 +1397,8 @@ public:
         uint8 _pad_03A8[0x4];
         uint32 m_Unk03AC;                        // +0x3AC  only moved: written, Steam 0x1a8db8a, GOG 0x1aaf322
         uint8 _pad_03B0[0x8];
-        void* m_pUnk03B8;                        // +0x3B8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk03C0;                        // +0x3C0  memory is reached through it, Steam 0x73e602, GOG 0x73a776
-        uint32 m_nUnk03C8;                       // +0x3C8  used as an unsigned number, Steam 0x73e56d, GOG 0x73a6e1
-        uint8 m_bUnk03CC;                        // +0x3CC  set to 1, Steam 0x73e5db, GOG 0x73a74f
-        uint8 _pad_03CD[0x3];
-        void* m_pUnk03D0;                        // +0x3D0  memory is reached through it, Steam 0x1172393, GOG 0x11a9c37
-        void* m_pUnk03D8;                        // +0x3D8  memory is reached through it, Steam 0x2f6340, GOG 0x135aa0
-        uint32 m_nUnk03E0;                       // +0x3E0  used as an unsigned number, Steam 0x7498f5, GOG 0x746a4d
-        uint8 m_bUnk03E4;                        // +0x3E4  set to 1, Steam 0x749963, GOG 0x746abb
-        uint8 _pad_03E5[0x3];
+        DynArray<uint64> m_aUnk03B8;             // +0x3B8  a list that grows: what adds to one or frees it is handed this, Steam 0x73e540, GOG 0x4dbd3c
+        DynArray<uint64> m_aUnk03D0;             // +0x3D0  a list that grows: what adds to one or frees it is handed this, Steam 0x7498c8, GOG 0x4dbd4c
         void* m_pUnk03E8;                        // +0x3E8  an address is stored in it, Steam 0x191683, GOG 0x1fdd03
         void* m_pUnk03F0;                        // +0x3F0  memory is reached through it, Steam 0x19168d, GOG 0x1fdd0d
         void* m_pUnk03F8;                        // +0x3F8  memory is reached through it, Steam 0x191698, GOG 0x1fdd18
@@ -1617,11 +1605,7 @@ public:
         uint8 _pad_0AF1[0x3];
         uint32 m_Unk0AF4;                        // +0xAF4  only moved: read, Steam 0x2f5bba, GOG 0x135f4a
         uint8 _pad_0AF8[0x8];
-        void* m_pUnk0B00;                        // +0xB00  memory is reached through it, Steam 0x440864, GOG 0x18997c
-        uint64 m_Unk0B08;                        // +0xB08  kind not proven: used as an integer, Steam 0x48f585, GOG 0x53b215
-        uint8 _pad_0B10[0x4];
-        uint8 m_Unk0B14;                         // +0xB14  kind not proven: compared with zero, Steam 0x48f5ab, GOG 0x53b23b
-        uint8 _pad_0B15[0x3];
+        DynArray<Bytes<0x28>> m_aUnk0B00;        // +0xB00  a list that grows: what adds to one or frees it is handed this, Steam 0x4408e0, GOG 0x1899d4
         uint32 m_Unk0B18;                        // +0xB18  kind not proven: compared, Steam 0x5d1043, GOG 0x5a6ee3
         uint32 m_Unk0B1C;                        // +0xB1C  kind not proven: compared, Steam 0x5d1087, GOG 0x5a6f27
         uint32 m_Unk0B20;                        // +0xB20  kind not proven: compared, Steam 0x110dda0, GOG 0x113f470
@@ -1841,11 +1825,7 @@ public:
         void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x49a621, GOG 0x2d7f11
         uint32 m_nUnk0078;                       // +0x78  used as an unsigned number, Steam 0x49a615, GOG 0x2d7f05
         uint8 _pad_007C[0x4];
-        void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x43fea3, GOG 0x18937b
-        uint64 m_Unk0088;                        // +0x88  kind not proven: used as an integer, Steam 0x74bd85, GOG 0x74971d
-        uint8 _pad_0090[0x4];
-        uint8 m_Unk0094;                         // +0x94  kind not proven: compared with zero, Steam 0x74bdab, GOG 0x749743
-        uint8 _pad_0095[0x3];
+        DynArray<Bytes<0x138>> m_aUnk0080;       // +0x80  a list that grows: what adds to one or frees it is handed this, Steam 0x49de1c, GOG 0x4db598
         db::AI_Perception_PerceptionWeatherMod* m_pUnk0098; // +0x98  it leads to a AI.Perception.PerceptionWeatherMod (PerceptionWeatherModifier) record: a getter of its settings is handed it, Steam 0x49a334, GOG 0x2d7c24; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         // +0xA0: 8 bytes moved at once, one field or several: read, Steam 0x3f893d, GOG 0x2d961d
         uint8 _pad_00A0[0x8];
@@ -1894,16 +1874,8 @@ public:
         void* m_pUnk0168;                        // +0x168  memory is reached through it, Steam 0x499b73, GOG 0x2d7463
         uint32 m_nUnk0170;                       // +0x170  used as an unsigned number, Steam 0x499bfa, GOG 0x2d74ea
         uint8 _pad_0174[0x4];
-        void* m_pUnk0178;                        // +0x178  memory is reached through it, Steam 0x49a180, GOG 0x2d7a70
-        void* m_pUnk0180;                        // +0x180  memory is reached through it, Steam 0x1a8e65e, GOG 0x1aafdf6
-        uint32 m_nUnk0188;                       // +0x188  used as an unsigned number, Steam 0x1a8e651, GOG 0x1aafde9
-        uint8 m_bUnk018C;                        // +0x18C  set to 1, Steam 0x1a8e6d1, GOG 0x1aafe69
-        uint8 _pad_018D[0x3];
-        void* m_pUnk0190;                        // +0x190  memory is reached through it, Steam 0x49a1c3, GOG 0x2d7ab3
-        void* m_pUnk0198;                        // +0x198  memory is reached through it, Steam 0x717df2, GOG 0x71b3a6
-        uint32 m_nUnk01A0;                       // +0x1A0  used as an unsigned number, Steam 0x717de5, GOG 0x71b399
-        uint8 m_bUnk01A4;                        // +0x1A4  set to 1, Steam 0x717e7a, GOG 0x71b42e
-        uint8 _pad_01A5[0x3];
+        DynArray<uint64> m_aUnk0178;             // +0x178  a list that grows: what adds to one or frees it is handed this, Steam 0x49de34, GOG 0x4db5b0
+        DynArray<uint64> m_aUnk0190;             // +0x190  a list that grows: what adds to one or frees it is handed this, Steam 0x49de3c, GOG 0x4db5b8
         float m_fUnk01A8;                        // +0x1A8  a float instruction uses it, Steam 0x4998aa, GOG 0x2d7196
         uint8 m_bUseSneakingPerceptionDistanceFactor; // +0x1AC  the setting AI.Alertness.Level.UseSneakingPerceptionDistanceFactor fills it, Steam 0x499771, GOG 0x2d705d; only moved: written, Steam 0x499771, GOG 0x2d705d
         uint8 _pad_01AD[0x3];
@@ -2142,15 +2114,8 @@ public:
     struct Unk2D00View : ObjectView {
         // +0x0: 8 bytes moved at once, one field or several: read, Steam 0x45b335, GOG 0x41bb35
         uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x2fd991, GOG 0x1feac1
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x45b467, GOG 0x41bc67
-        uint32 m_nUnk0018;                       // +0x18  used as an unsigned number, Steam 0x45b459, GOG 0x41bc59
-        uint8 m_bUnk001C;                        // +0x1C  set to 1, Steam 0x45b518, GOG 0x41bd18
-        uint8 _pad_001D[0x3];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x45b467, GOG 0x41bc67
-        uint32 m_nUnk0030;                       // +0x30  used as an unsigned number, Steam 0x45b459, GOG 0x41bc59
-        uint8 m_bUnk0034;                        // +0x34  set to 1, Steam 0x45b518, GOG 0x41bd18
+        DynArray<Bytes<0x18>> m_aUnk0008;        // +0x8  a list that grows: what adds to one or frees it is handed this, Steam 0x45af84, GOG 0x41b784
+        DynArray<Bytes<0x18>> m_aUnk0020;        // +0x20  a list that grows: what adds to one or frees it is handed this, Steam 0x45af84, GOG 0x41b784
     };
     Unk2D00View* m_pUnk2D00;                     // +0x2D00  derived
     //     NPC's constructor stores in it a new 0x38-byte object (built by Steam 0x49c4d0, Gog 0x504ca4); what is stored there after that is not read.
@@ -2194,11 +2159,7 @@ public:
     struct Unk2D10View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x186f58, GOG 0x1f35e0
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x2fae45, GOG 0x13c885
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x3615fd, GOG 0x224986
-        uint64 m_Unk0018;                        // +0x18  kind not proven: compared, Steam 0x361581, GOG 0x2248f1
-        uint8 _pad_0020[0x4];
-        uint8 m_Unk0024;                         // +0x24  kind not proven: compared with zero, Steam 0x60ab74, GOG 0x545df4
-        uint8 _pad_0025[0x3];
+        DynArray<uint64> m_aUnk0010;             // +0x10  a list that grows: what adds to one or frees it is handed this, Steam 0x60ab60, GOG 0x545de0
         uint8 m_Unk0028;                         // +0x28  kind not proven: compared, Steam 0x3772ce, GOG 0x2248de
         uint8 m_Unk0029;                         // +0x29  kind not proven: compared, Steam 0x3772d3, GOG 0x2248e3
         uint8 m_Unk002A;                         // +0x2A  only moved: set to 0, Steam 0x608b04, GOG 0x5442b4
@@ -2333,11 +2294,7 @@ public:
         uint8 m_Unk0011;                         // +0x11  kind not proven: compared with zero, Steam 0x1c1f51, GOG 0x1735f5
         uint8 _pad_0012[0x6];
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x11972c, GOG 0x17b46c
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x11acc8, GOG 0x13627c
-        void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x18d850, GOG 0x1f9ee4
-        uint32 m_nUnk0030;                       // +0x30  used as an unsigned number, Steam 0x6d2c91, GOG 0x6f6d05
-        uint8 m_bUnk0034;                        // +0x34  set to 1, Steam 0x6d2d0a, GOG 0x6f6d7e
-        uint8 _pad_0035[0x3];
+        DynArray<Bytes<0x58>> m_aUnk0020;        // +0x20  a list that grows: what adds to one or frees it is handed this, Steam 0x6d2c58, GOG 0x6f6ccc
         void* m_pUnk0038;                        // +0x38  an address is stored in it, Steam 0xf3cebb, GOG 0xf58bdb
         void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0xf3cec5, GOG 0xf58be5
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0xf3ced0, GOG 0xf58bf0
@@ -2359,11 +2316,7 @@ public:
         uint32 m_Unk00AC;                        // +0xAC  only moved: written, Steam 0xf3da99, GOG 0xf597b9
         uint32 m_Unk00B0;                        // +0xB0  only moved: written, Steam 0xf3daa3, GOG 0xf597c3
         uint32 m_Unk00B4;                        // +0xB4  only moved: written, Steam 0xf3daad, GOG 0xf597cd
-        void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x2f2d2f, GOG 0x2f7097
-        void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x2f2cec, GOG 0x2f7054
-        uint32 m_nUnk00C8;                       // +0xC8  used as an unsigned number, Steam 0x605bbd, GOG 0x6e9679
-        uint8 m_bUnk00CC;                        // +0xCC  set to 1, Steam 0x605c39, GOG 0x6e96f5
-        uint8 _pad_00CD[0x3];
+        DynArray<Bytes<0x30>> m_aUnk00B8;        // +0xB8  a list that grows: what adds to one or frees it is handed this, Steam 0x605b84, GOG 0x4da790
         void* m_pUnk00D0;                        // +0xD0  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
         void* m_pUnk00D8;                        // +0xD8  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
         void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
@@ -2384,16 +2337,8 @@ public:
         uint32 m_nUnk0038;                       // +0x38  used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
         uint32 m_nUnk003C;                       // +0x3C  used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
         void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x176305, GOG 0x1e2859
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x41af54, GOG 0x4230f4
-        uint64 m_Unk0050;                        // +0x50  kind not proven: compared, Steam 0x1ae70cc, GOG 0x1b06684
-        uint8 _pad_0058[0x4];
-        uint8 m_Unk005C;                         // +0x5C  kind not proven: compared with zero, Steam 0x116c9db, GOG 0x1196237
-        uint8 _pad_005D[0x3];
-        void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x118b6ea, GOG 0x11d25da
-        uint32 m_nUnk0070;                       // +0x70  used as an unsigned number, Steam 0x118b6d8, GOG 0x11d25c8
-        uint8 m_bUnk0074;                        // +0x74  set to 1, Steam 0x118b787, GOG 0x11d2677
-        uint8 _pad_0075[0x3];
+        DynArray<Bytes<0x14>> m_aUnk0048;        // +0x48  a list that grows: what adds to one or frees it is handed this, Steam 0x116c9b0, GOG 0x119620c
+        DynArray<Bytes<0x14>> m_aUnk0060;        // +0x60  a list that grows: what adds to one or frees it is handed this, Steam 0x116c9b0, GOG 0x119620c
         float m_fUnk0078;                        // +0x78  a float instruction uses it, Steam 0x1ae7ccc, GOG 0x1b07284
         float m_fUnk007C;                        // +0x7C  a float instruction uses it, Steam 0x1ae7c71, GOG 0x1b07229
         float m_fUnk0080;                        // +0x80  a float instruction uses it, Steam 0x1ae7cd1, GOG 0x1b07289
@@ -2439,16 +2384,8 @@ public:
         uint8 _pad_0000[0x8];
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x123288, GOG 0x13e558
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x191087, GOG 0x1fd707
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x3eb9d7, GOG 0x525627
-        uint32 m_nUnk0028;                       // +0x28  used as an unsigned number, Steam 0x4457b1, GOG 0x545071
-        uint8 m_bUnk002C;                        // +0x2C  set to 1, Steam 0x445874, GOG 0x545134
-        uint8 _pad_002D[0x3];
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
-        uint64 m_Unk0038;                        // +0x38  kind not proven: used as an integer, Steam 0x3eb93d, GOG 0x52558d
-        uint8 _pad_0040[0x4];
-        uint8 m_Unk0044;                         // +0x44  kind not proven: compared with zero, Steam 0x3eb94c, GOG 0x52559c
-        uint8 _pad_0045[0x3];
+        DynArray<Bytes<0x18>> m_aUnk0018;        // +0x18  a list that grows: what adds to one or frees it is handed this, Steam 0x3eb6b4, GOG 0x525254
+        DynArray<Bytes<0x10>> m_aUnk0030;        // +0x30  a list that grows: what adds to one or frees it is handed this, Steam 0x3eb930, GOG 0x41eddc
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x191683, GOG 0x1fdd03
         uint8 m_Unk0050;                         // +0x50  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 m_Unk0051;                         // +0x51  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
@@ -2457,11 +2394,8 @@ public:
     };
     Unk2D38View* m_pUnk2D38;                     // +0x2D38  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
     // +0x2D38 ptr/r:i64: Lua NPC:ClearOffMeshCapabilities, NPC:SetOffMeshCapabilities
-    void* m_pUnk2D40;                            // +0x2D40  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk2D48;                            // +0x2D48  kind not proven: compared, Steam 0x7a0bd3, GOG 0x79a3a3
-    uint8 _pad_2D50[0x4];
-    uint8 m_Unk2D54;                             // +0x2D54  kind not proven: compared with zero, Steam 0x6825d0, GOG 0x680bd8
-    uint8 _pad_2D55[0x7];
+    DynArray<uint64> m_aUnk2D40;                 // +0x2D40  a list that grows: what adds to one or frees it is handed this, Steam 0x2ebc00, GOG 0x49a29c
+    uint8 _pad_2D58[0x4];
     uint8 m_Unk2D5C;                             // +0x2D5C  kind not proven: compared, Steam 0x2f943a, GOG 0x1336a6
     // +0x2D5C w:i8: Lua NPC:TeleportToNode
     uint8 _pad_2D5D[0xF];
@@ -2598,35 +2532,15 @@ public:
     uint32 m_nUnk2F40;                           // +0x2F40  used as an unsigned number, Steam 0x72dd9a, GOG 0x72cf3a
     uint8 _pad_2F44[0x4];
     uint64 m_Unk2F48;                            // +0x2F48  kind not proven: compared with zero, Steam 0x72dd83, GOG 0x72cf23
-    struct Unk2F50Entry {
-        struct Unk0000View : ObjectView {
-            void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x191683, GOG 0x1fdd03
-            void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x19168d, GOG 0x1fdd0d
-            void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x191698, GOG 0x1fdd18
-        };
-        Unk0000View* m_pUnk0000;                 // +0x0  memory is reached through it, Steam 0x191683, GOG 0x1fdd03
-        uint64 m_Unk0008;                        // +0x8  kind not proven: used as an integer, Steam 0x499001, GOG 0x2d68ed
-        uint8 _pad_0010[0x4];
-        uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x499027, GOG 0x2d6913
-        uint8 _pad_0015[0x3];
-    };
-    Unk2F50Entry m_aUnk2F50[22];                 // +0x2F50  22 of them: the code has them indexed or built, as at Steam 0x49baf7, GOG 0x4db681
+    DynArray<Reference<void>> m_aUnk2F50[22];    // +0x2F50  22 of them: the code has them indexed or built, as at Steam 0x49baf7, GOG 0x4db681; each: a list that grows: what adds to one or frees it is handed this, Steam 0x498fec, GOG 0x2d68d8
     uint32 m_nUnk3160;                           // +0x3160  used as an integer, Steam 0x1a8b3b2, GOG 0x1aacb0e
     uint8 _pad_3164[0x4];
-    struct Unk3168View : ObjectView {
+    struct Unk3168Entry {
         db::Inventory_Item* m_pUnk0000;          // +0x0  it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x7da240, GOG 0x7d68c4; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
         uint8 m_Unk0008;                         // +0x8  kind not proven: compared, Steam 0x2f6398, GOG 0x135a00
+        uint8 _pad_0009[0x7];
     };
-    Unk3168View* m_pUnk3168;                     // +0x3168  memory is reached through it, Steam 0x2f637b, GOG 0x1359e3
-    struct Unk3170View : ObjectView {
-        // +0x0: 8 bytes moved at once, one field or several: written, Steam 0x49bc5a, GOG 0x504466
-        uint8 _pad_0000[0x8];
-        uint8 m_Unk0008;                         // +0x8  only moved: set to 0, Steam 0x49bc5d, GOG 0x504469
-    };
-    Unk3170View* m_pUnk3170;                     // +0x3170  memory is reached through it, Steam 0x49bc5a, GOG 0x504466
-    uint32 m_nUnk3178;                           // +0x3178  used as an unsigned number, Steam 0x49bc4d, GOG 0x504459
-    uint8 m_bUnk317C;                            // +0x317C  set to 1, Steam 0x49bcd0, GOG 0x5044dc
-    uint8 _pad_317D[0x3];
+    DynArray<Unk3168Entry> m_aUnk3168;           // +0x3168  a list that grows: what adds to one or frees it is handed this, Steam 0x49bc04, GOG 0x4da650
 };
 static_assert(sizeof(NPC) == 0x3180, "NPC size");
 static_assert(offsetof(NPC, m_pUnk2C70) == 0x2C70, "NPC::m_pUnk2C70");
@@ -2656,9 +2570,7 @@ static_assert(offsetof(NPC, m_pUnk2D20) == 0x2D20, "NPC::m_pUnk2D20");
 static_assert(offsetof(NPC, m_pUnk2D28) == 0x2D28, "NPC::m_pUnk2D28");
 static_assert(offsetof(NPC, m_pUnk2D30) == 0x2D30, "NPC::m_pUnk2D30");
 static_assert(offsetof(NPC, m_pUnk2D38) == 0x2D38, "NPC::m_pUnk2D38");
-static_assert(offsetof(NPC, m_pUnk2D40) == 0x2D40, "NPC::m_pUnk2D40");
-static_assert(offsetof(NPC, m_Unk2D48) == 0x2D48, "NPC::m_Unk2D48");
-static_assert(offsetof(NPC, m_Unk2D54) == 0x2D54, "NPC::m_Unk2D54");
+static_assert(offsetof(NPC, m_aUnk2D40) == 0x2D40, "NPC::m_aUnk2D40");
 static_assert(offsetof(NPC, m_Unk2D5C) == 0x2D5C, "NPC::m_Unk2D5C");
 static_assert(offsetof(NPC, m_Unk2D6C) == 0x2D6C, "NPC::m_Unk2D6C");
 static_assert(offsetof(NPC, m_fUnk2D7C) == 0x2D7C, "NPC::m_fUnk2D7C");
@@ -2726,16 +2638,10 @@ static_assert(offsetof(NPC, m_nUnk2F40) == 0x2F40, "NPC::m_nUnk2F40");
 static_assert(offsetof(NPC, m_Unk2F48) == 0x2F48, "NPC::m_Unk2F48");
 static_assert(offsetof(NPC, m_aUnk2F50) == 0x2F50, "NPC::m_aUnk2F50");
 static_assert(offsetof(NPC, m_nUnk3160) == 0x3160, "NPC::m_nUnk3160");
-static_assert(offsetof(NPC, m_pUnk3168) == 0x3168, "NPC::m_pUnk3168");
-static_assert(offsetof(NPC, m_pUnk3170) == 0x3170, "NPC::m_pUnk3170");
-static_assert(offsetof(NPC, m_nUnk3178) == 0x3178, "NPC::m_nUnk3178");
-static_assert(offsetof(NPC, m_bUnk317C) == 0x317C, "NPC::m_bUnk317C");
+static_assert(offsetof(NPC, m_aUnk3168) == 0x3168, "NPC::m_aUnk3168");
 static_assert(offsetof(NPC::Unk2C70View, m_pUnk0000) == 0x0, "NPC::Unk2C70View::m_pUnk0000");
 static_assert(offsetof(NPC::Unk2C70View, m_pUnk0008) == 0x8, "NPC::Unk2C70View::m_pUnk0008");
-static_assert(offsetof(NPC::Unk2C70View, m_pUnk0010) == 0x10, "NPC::Unk2C70View::m_pUnk0010");
-static_assert(offsetof(NPC::Unk2C70View, m_pUnk0018) == 0x18, "NPC::Unk2C70View::m_pUnk0018");
-static_assert(offsetof(NPC::Unk2C70View, m_nUnk0020) == 0x20, "NPC::Unk2C70View::m_nUnk0020");
-static_assert(offsetof(NPC::Unk2C70View, m_bUnk0024) == 0x24, "NPC::Unk2C70View::m_bUnk0024");
+static_assert(offsetof(NPC::Unk2C70View, m_aUnk0010) == 0x10, "NPC::Unk2C70View::m_aUnk0010");
 static_assert(offsetof(NPC::Unk2C70View, m_Unk0028) == 0x28, "NPC::Unk2C70View::m_Unk0028");
 static_assert(offsetof(NPC::Unk2C70View, m_Unk0030) == 0x30, "NPC::Unk2C70View::m_Unk0030");
 static_assert(offsetof(NPC::Unk2C70View, m_nUnk0038) == 0x38, "NPC::Unk2C70View::m_nUnk0038");
@@ -2987,14 +2893,8 @@ static_assert(offsetof(NPC::Unk2CE8View, m_Unk039C) == 0x39C, "NPC::Unk2CE8View:
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk03A0) == 0x3A0, "NPC::Unk2CE8View::m_Unk03A0");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk03A4) == 0x3A4, "NPC::Unk2CE8View::m_Unk03A4");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk03AC) == 0x3AC, "NPC::Unk2CE8View::m_Unk03AC");
-static_assert(offsetof(NPC::Unk2CE8View, m_pUnk03B8) == 0x3B8, "NPC::Unk2CE8View::m_pUnk03B8");
-static_assert(offsetof(NPC::Unk2CE8View, m_pUnk03C0) == 0x3C0, "NPC::Unk2CE8View::m_pUnk03C0");
-static_assert(offsetof(NPC::Unk2CE8View, m_nUnk03C8) == 0x3C8, "NPC::Unk2CE8View::m_nUnk03C8");
-static_assert(offsetof(NPC::Unk2CE8View, m_bUnk03CC) == 0x3CC, "NPC::Unk2CE8View::m_bUnk03CC");
-static_assert(offsetof(NPC::Unk2CE8View, m_pUnk03D0) == 0x3D0, "NPC::Unk2CE8View::m_pUnk03D0");
-static_assert(offsetof(NPC::Unk2CE8View, m_pUnk03D8) == 0x3D8, "NPC::Unk2CE8View::m_pUnk03D8");
-static_assert(offsetof(NPC::Unk2CE8View, m_nUnk03E0) == 0x3E0, "NPC::Unk2CE8View::m_nUnk03E0");
-static_assert(offsetof(NPC::Unk2CE8View, m_bUnk03E4) == 0x3E4, "NPC::Unk2CE8View::m_bUnk03E4");
+static_assert(offsetof(NPC::Unk2CE8View, m_aUnk03B8) == 0x3B8, "NPC::Unk2CE8View::m_aUnk03B8");
+static_assert(offsetof(NPC::Unk2CE8View, m_aUnk03D0) == 0x3D0, "NPC::Unk2CE8View::m_aUnk03D0");
 static_assert(offsetof(NPC::Unk2CE8View, m_pUnk03E8) == 0x3E8, "NPC::Unk2CE8View::m_pUnk03E8");
 static_assert(offsetof(NPC::Unk2CE8View, m_pUnk03F0) == 0x3F0, "NPC::Unk2CE8View::m_pUnk03F0");
 static_assert(offsetof(NPC::Unk2CE8View, m_pUnk03F8) == 0x3F8, "NPC::Unk2CE8View::m_pUnk03F8");
@@ -3135,9 +3035,7 @@ static_assert(offsetof(NPC::Unk2CE8View, m_pUnk0A80) == 0xA80, "NPC::Unk2CE8View
 static_assert(offsetof(NPC::Unk2CE8View, m_pUnk0A90) == 0xA90, "NPC::Unk2CE8View::m_pUnk0A90");
 static_assert(offsetof(NPC::Unk2CE8View, m_bUnk0AF0) == 0xAF0, "NPC::Unk2CE8View::m_bUnk0AF0");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0AF4) == 0xAF4, "NPC::Unk2CE8View::m_Unk0AF4");
-static_assert(offsetof(NPC::Unk2CE8View, m_pUnk0B00) == 0xB00, "NPC::Unk2CE8View::m_pUnk0B00");
-static_assert(offsetof(NPC::Unk2CE8View, m_Unk0B08) == 0xB08, "NPC::Unk2CE8View::m_Unk0B08");
-static_assert(offsetof(NPC::Unk2CE8View, m_Unk0B14) == 0xB14, "NPC::Unk2CE8View::m_Unk0B14");
+static_assert(offsetof(NPC::Unk2CE8View, m_aUnk0B00) == 0xB00, "NPC::Unk2CE8View::m_aUnk0B00");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0B18) == 0xB18, "NPC::Unk2CE8View::m_Unk0B18");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0B1C) == 0xB1C, "NPC::Unk2CE8View::m_Unk0B1C");
 static_assert(offsetof(NPC::Unk2CE8View, m_Unk0B20) == 0xB20, "NPC::Unk2CE8View::m_Unk0B20");
@@ -3275,9 +3173,7 @@ static_assert(offsetof(NPC::Unk2CF0View, m_pUnk0060) == 0x60, "NPC::Unk2CF0View:
 static_assert(offsetof(NPC::Unk2CF0View, m_nUnk0068) == 0x68, "NPC::Unk2CF0View::m_nUnk0068");
 static_assert(offsetof(NPC::Unk2CF0View, m_pUnk0070) == 0x70, "NPC::Unk2CF0View::m_pUnk0070");
 static_assert(offsetof(NPC::Unk2CF0View, m_nUnk0078) == 0x78, "NPC::Unk2CF0View::m_nUnk0078");
-static_assert(offsetof(NPC::Unk2CF0View, m_pUnk0080) == 0x80, "NPC::Unk2CF0View::m_pUnk0080");
-static_assert(offsetof(NPC::Unk2CF0View, m_Unk0088) == 0x88, "NPC::Unk2CF0View::m_Unk0088");
-static_assert(offsetof(NPC::Unk2CF0View, m_Unk0094) == 0x94, "NPC::Unk2CF0View::m_Unk0094");
+static_assert(offsetof(NPC::Unk2CF0View, m_aUnk0080) == 0x80, "NPC::Unk2CF0View::m_aUnk0080");
 static_assert(offsetof(NPC::Unk2CF0View, m_pUnk0098) == 0x98, "NPC::Unk2CF0View::m_pUnk0098");
 static_assert(offsetof(NPC::Unk2CF0View, m_pPerceptionOverride) == 0xA8, "NPC::Unk2CF0View::m_pPerceptionOverride");
 static_assert(offsetof(NPC::Unk2CF0View, m_fUnk00D0) == 0xD0, "NPC::Unk2CF0View::m_fUnk00D0");
@@ -3318,14 +3214,8 @@ static_assert(offsetof(NPC::Unk2CF0View, m_Unk0160) == 0x160, "NPC::Unk2CF0View:
 static_assert(offsetof(NPC::Unk2CF0View, m_Unk0164) == 0x164, "NPC::Unk2CF0View::m_Unk0164");
 static_assert(offsetof(NPC::Unk2CF0View, m_pUnk0168) == 0x168, "NPC::Unk2CF0View::m_pUnk0168");
 static_assert(offsetof(NPC::Unk2CF0View, m_nUnk0170) == 0x170, "NPC::Unk2CF0View::m_nUnk0170");
-static_assert(offsetof(NPC::Unk2CF0View, m_pUnk0178) == 0x178, "NPC::Unk2CF0View::m_pUnk0178");
-static_assert(offsetof(NPC::Unk2CF0View, m_pUnk0180) == 0x180, "NPC::Unk2CF0View::m_pUnk0180");
-static_assert(offsetof(NPC::Unk2CF0View, m_nUnk0188) == 0x188, "NPC::Unk2CF0View::m_nUnk0188");
-static_assert(offsetof(NPC::Unk2CF0View, m_bUnk018C) == 0x18C, "NPC::Unk2CF0View::m_bUnk018C");
-static_assert(offsetof(NPC::Unk2CF0View, m_pUnk0190) == 0x190, "NPC::Unk2CF0View::m_pUnk0190");
-static_assert(offsetof(NPC::Unk2CF0View, m_pUnk0198) == 0x198, "NPC::Unk2CF0View::m_pUnk0198");
-static_assert(offsetof(NPC::Unk2CF0View, m_nUnk01A0) == 0x1A0, "NPC::Unk2CF0View::m_nUnk01A0");
-static_assert(offsetof(NPC::Unk2CF0View, m_bUnk01A4) == 0x1A4, "NPC::Unk2CF0View::m_bUnk01A4");
+static_assert(offsetof(NPC::Unk2CF0View, m_aUnk0178) == 0x178, "NPC::Unk2CF0View::m_aUnk0178");
+static_assert(offsetof(NPC::Unk2CF0View, m_aUnk0190) == 0x190, "NPC::Unk2CF0View::m_aUnk0190");
 static_assert(offsetof(NPC::Unk2CF0View, m_fUnk01A8) == 0x1A8, "NPC::Unk2CF0View::m_fUnk01A8");
 static_assert(offsetof(NPC::Unk2CF0View, m_bUseSneakingPerceptionDistanceFactor) == 0x1AC, "NPC::Unk2CF0View::m_bUseSneakingPerceptionDistanceFactor");
 static_assert(offsetof(NPC::Unk2CF0View, m_fRecognizeDuration) == 0x1B0, "NPC::Unk2CF0View::m_fRecognizeDuration");
@@ -3510,14 +3400,8 @@ static_assert(offsetof(NPC::Unk2CF8View, m_fUnk0494) == 0x494, "NPC::Unk2CF8View
 static_assert(offsetof(NPC::Unk2CF8View, m_fUnk0498) == 0x498, "NPC::Unk2CF8View::m_fUnk0498");
 static_assert(offsetof(NPC::Unk2CF8View, m_Unk049C) == 0x49C, "NPC::Unk2CF8View::m_Unk049C");
 static_assert(offsetof(NPC::Unk2CF8View, m_bUnk049D) == 0x49D, "NPC::Unk2CF8View::m_bUnk049D");
-static_assert(offsetof(NPC::Unk2D00View, m_pUnk0008) == 0x8, "NPC::Unk2D00View::m_pUnk0008");
-static_assert(offsetof(NPC::Unk2D00View, m_pUnk0010) == 0x10, "NPC::Unk2D00View::m_pUnk0010");
-static_assert(offsetof(NPC::Unk2D00View, m_nUnk0018) == 0x18, "NPC::Unk2D00View::m_nUnk0018");
-static_assert(offsetof(NPC::Unk2D00View, m_bUnk001C) == 0x1C, "NPC::Unk2D00View::m_bUnk001C");
-static_assert(offsetof(NPC::Unk2D00View, m_pUnk0020) == 0x20, "NPC::Unk2D00View::m_pUnk0020");
-static_assert(offsetof(NPC::Unk2D00View, m_pUnk0028) == 0x28, "NPC::Unk2D00View::m_pUnk0028");
-static_assert(offsetof(NPC::Unk2D00View, m_nUnk0030) == 0x30, "NPC::Unk2D00View::m_nUnk0030");
-static_assert(offsetof(NPC::Unk2D00View, m_bUnk0034) == 0x34, "NPC::Unk2D00View::m_bUnk0034");
+static_assert(offsetof(NPC::Unk2D00View, m_aUnk0008) == 0x8, "NPC::Unk2D00View::m_aUnk0008");
+static_assert(offsetof(NPC::Unk2D00View, m_aUnk0020) == 0x20, "NPC::Unk2D00View::m_aUnk0020");
 static_assert(offsetof(NPC::Unk2D08View, m_pUnk0000) == 0x0, "NPC::Unk2D08View::m_pUnk0000");
 static_assert(offsetof(NPC::Unk2D08View, m_pMoraleProfile) == 0x8, "NPC::Unk2D08View::m_pMoraleProfile");
 static_assert(offsetof(NPC::Unk2D08View, m_fUnk0018) == 0x18, "NPC::Unk2D08View::m_fUnk0018");
@@ -3545,9 +3429,7 @@ static_assert(offsetof(NPC::Unk2D08View, m_nUnk0098) == 0x98, "NPC::Unk2D08View:
 static_assert(offsetof(NPC::Unk2D08View, m_pUnk00A0) == 0xA0, "NPC::Unk2D08View::m_pUnk00A0");
 static_assert(offsetof(NPC::Unk2D10View, m_pUnk0000) == 0x0, "NPC::Unk2D10View::m_pUnk0000");
 static_assert(offsetof(NPC::Unk2D10View, m_pUnk0008) == 0x8, "NPC::Unk2D10View::m_pUnk0008");
-static_assert(offsetof(NPC::Unk2D10View, m_pUnk0010) == 0x10, "NPC::Unk2D10View::m_pUnk0010");
-static_assert(offsetof(NPC::Unk2D10View, m_Unk0018) == 0x18, "NPC::Unk2D10View::m_Unk0018");
-static_assert(offsetof(NPC::Unk2D10View, m_Unk0024) == 0x24, "NPC::Unk2D10View::m_Unk0024");
+static_assert(offsetof(NPC::Unk2D10View, m_aUnk0010) == 0x10, "NPC::Unk2D10View::m_aUnk0010");
 static_assert(offsetof(NPC::Unk2D10View, m_Unk0028) == 0x28, "NPC::Unk2D10View::m_Unk0028");
 static_assert(offsetof(NPC::Unk2D10View, m_Unk0029) == 0x29, "NPC::Unk2D10View::m_Unk0029");
 static_assert(offsetof(NPC::Unk2D10View, m_Unk002A) == 0x2A, "NPC::Unk2D10View::m_Unk002A");
@@ -3644,10 +3526,7 @@ static_assert(offsetof(NPC::Unk2D28View, m_pUnk0008) == 0x8, "NPC::Unk2D28View::
 static_assert(offsetof(NPC::Unk2D28View, m_Unk0010) == 0x10, "NPC::Unk2D28View::m_Unk0010");
 static_assert(offsetof(NPC::Unk2D28View, m_Unk0011) == 0x11, "NPC::Unk2D28View::m_Unk0011");
 static_assert(offsetof(NPC::Unk2D28View, m_pUnk0018) == 0x18, "NPC::Unk2D28View::m_pUnk0018");
-static_assert(offsetof(NPC::Unk2D28View, m_pUnk0020) == 0x20, "NPC::Unk2D28View::m_pUnk0020");
-static_assert(offsetof(NPC::Unk2D28View, m_pUnk0028) == 0x28, "NPC::Unk2D28View::m_pUnk0028");
-static_assert(offsetof(NPC::Unk2D28View, m_nUnk0030) == 0x30, "NPC::Unk2D28View::m_nUnk0030");
-static_assert(offsetof(NPC::Unk2D28View, m_bUnk0034) == 0x34, "NPC::Unk2D28View::m_bUnk0034");
+static_assert(offsetof(NPC::Unk2D28View, m_aUnk0020) == 0x20, "NPC::Unk2D28View::m_aUnk0020");
 static_assert(offsetof(NPC::Unk2D28View, m_pUnk0038) == 0x38, "NPC::Unk2D28View::m_pUnk0038");
 static_assert(offsetof(NPC::Unk2D28View, m_pUnk0040) == 0x40, "NPC::Unk2D28View::m_pUnk0040");
 static_assert(offsetof(NPC::Unk2D28View, m_pUnk0048) == 0x48, "NPC::Unk2D28View::m_pUnk0048");
@@ -3665,10 +3544,7 @@ static_assert(offsetof(NPC::Unk2D28View, m_Unk00A8) == 0xA8, "NPC::Unk2D28View::
 static_assert(offsetof(NPC::Unk2D28View, m_Unk00AC) == 0xAC, "NPC::Unk2D28View::m_Unk00AC");
 static_assert(offsetof(NPC::Unk2D28View, m_Unk00B0) == 0xB0, "NPC::Unk2D28View::m_Unk00B0");
 static_assert(offsetof(NPC::Unk2D28View, m_Unk00B4) == 0xB4, "NPC::Unk2D28View::m_Unk00B4");
-static_assert(offsetof(NPC::Unk2D28View, m_pUnk00B8) == 0xB8, "NPC::Unk2D28View::m_pUnk00B8");
-static_assert(offsetof(NPC::Unk2D28View, m_pUnk00C0) == 0xC0, "NPC::Unk2D28View::m_pUnk00C0");
-static_assert(offsetof(NPC::Unk2D28View, m_nUnk00C8) == 0xC8, "NPC::Unk2D28View::m_nUnk00C8");
-static_assert(offsetof(NPC::Unk2D28View, m_bUnk00CC) == 0xCC, "NPC::Unk2D28View::m_bUnk00CC");
+static_assert(offsetof(NPC::Unk2D28View, m_aUnk00B8) == 0xB8, "NPC::Unk2D28View::m_aUnk00B8");
 static_assert(offsetof(NPC::Unk2D28View, m_pUnk00D0) == 0xD0, "NPC::Unk2D28View::m_pUnk00D0");
 static_assert(offsetof(NPC::Unk2D28View, m_pUnk00D8) == 0xD8, "NPC::Unk2D28View::m_pUnk00D8");
 static_assert(offsetof(NPC::Unk2D28View, m_pUnk00E0) == 0xE0, "NPC::Unk2D28View::m_pUnk00E0");
@@ -3683,13 +3559,8 @@ static_assert(offsetof(NPC::Unk2D30View, m_pUnk0030) == 0x30, "NPC::Unk2D30View:
 static_assert(offsetof(NPC::Unk2D30View, m_nUnk0038) == 0x38, "NPC::Unk2D30View::m_nUnk0038");
 static_assert(offsetof(NPC::Unk2D30View, m_nUnk003C) == 0x3C, "NPC::Unk2D30View::m_nUnk003C");
 static_assert(offsetof(NPC::Unk2D30View, m_pUnk0040) == 0x40, "NPC::Unk2D30View::m_pUnk0040");
-static_assert(offsetof(NPC::Unk2D30View, m_pUnk0048) == 0x48, "NPC::Unk2D30View::m_pUnk0048");
-static_assert(offsetof(NPC::Unk2D30View, m_Unk0050) == 0x50, "NPC::Unk2D30View::m_Unk0050");
-static_assert(offsetof(NPC::Unk2D30View, m_Unk005C) == 0x5C, "NPC::Unk2D30View::m_Unk005C");
-static_assert(offsetof(NPC::Unk2D30View, m_pUnk0060) == 0x60, "NPC::Unk2D30View::m_pUnk0060");
-static_assert(offsetof(NPC::Unk2D30View, m_pUnk0068) == 0x68, "NPC::Unk2D30View::m_pUnk0068");
-static_assert(offsetof(NPC::Unk2D30View, m_nUnk0070) == 0x70, "NPC::Unk2D30View::m_nUnk0070");
-static_assert(offsetof(NPC::Unk2D30View, m_bUnk0074) == 0x74, "NPC::Unk2D30View::m_bUnk0074");
+static_assert(offsetof(NPC::Unk2D30View, m_aUnk0048) == 0x48, "NPC::Unk2D30View::m_aUnk0048");
+static_assert(offsetof(NPC::Unk2D30View, m_aUnk0060) == 0x60, "NPC::Unk2D30View::m_aUnk0060");
 static_assert(offsetof(NPC::Unk2D30View, m_fUnk0078) == 0x78, "NPC::Unk2D30View::m_fUnk0078");
 static_assert(offsetof(NPC::Unk2D30View, m_fUnk007C) == 0x7C, "NPC::Unk2D30View::m_fUnk007C");
 static_assert(offsetof(NPC::Unk2D30View, m_fUnk0080) == 0x80, "NPC::Unk2D30View::m_fUnk0080");
@@ -3730,13 +3601,8 @@ static_assert(offsetof(NPC::Unk2D30View, m_Unk00F0) == 0xF0, "NPC::Unk2D30View::
 static_assert(offsetof(NPC::Unk2D30View, m_Unk00F1) == 0xF1, "NPC::Unk2D30View::m_Unk00F1");
 static_assert(offsetof(NPC::Unk2D38View, m_pUnk0008) == 0x8, "NPC::Unk2D38View::m_pUnk0008");
 static_assert(offsetof(NPC::Unk2D38View, m_pUnk0010) == 0x10, "NPC::Unk2D38View::m_pUnk0010");
-static_assert(offsetof(NPC::Unk2D38View, m_pUnk0018) == 0x18, "NPC::Unk2D38View::m_pUnk0018");
-static_assert(offsetof(NPC::Unk2D38View, m_pUnk0020) == 0x20, "NPC::Unk2D38View::m_pUnk0020");
-static_assert(offsetof(NPC::Unk2D38View, m_nUnk0028) == 0x28, "NPC::Unk2D38View::m_nUnk0028");
-static_assert(offsetof(NPC::Unk2D38View, m_bUnk002C) == 0x2C, "NPC::Unk2D38View::m_bUnk002C");
-static_assert(offsetof(NPC::Unk2D38View, m_pUnk0030) == 0x30, "NPC::Unk2D38View::m_pUnk0030");
-static_assert(offsetof(NPC::Unk2D38View, m_Unk0038) == 0x38, "NPC::Unk2D38View::m_Unk0038");
-static_assert(offsetof(NPC::Unk2D38View, m_Unk0044) == 0x44, "NPC::Unk2D38View::m_Unk0044");
+static_assert(offsetof(NPC::Unk2D38View, m_aUnk0018) == 0x18, "NPC::Unk2D38View::m_aUnk0018");
+static_assert(offsetof(NPC::Unk2D38View, m_aUnk0030) == 0x30, "NPC::Unk2D38View::m_aUnk0030");
 static_assert(offsetof(NPC::Unk2D38View, m_pUnk0048) == 0x48, "NPC::Unk2D38View::m_pUnk0048");
 static_assert(offsetof(NPC::Unk2D38View, m_Unk0050) == 0x50, "NPC::Unk2D38View::m_Unk0050");
 static_assert(offsetof(NPC::Unk2D38View, m_Unk0051) == 0x51, "NPC::Unk2D38View::m_Unk0051");
@@ -3752,15 +3618,8 @@ static_assert(offsetof(NPC::Unk2F30View, m_pUnk0218) == 0x218, "NPC::Unk2F30View
 static_assert(offsetof(NPC::Unk2F30View, m_Unk0228) == 0x228, "NPC::Unk2F30View::m_Unk0228");
 static_assert(offsetof(NPC::Unk2F30View, m_nUnk025C) == 0x25C, "NPC::Unk2F30View::m_nUnk025C");
 static_assert(offsetof(NPC::Unk2F30View, m_Unk0260) == 0x260, "NPC::Unk2F30View::m_Unk0260");
-static_assert(sizeof(NPC::Unk2F50Entry) == 0x18, "NPC::Unk2F50Entry size");
-static_assert(offsetof(NPC::Unk2F50Entry, m_pUnk0000) == 0x0, "NPC::Unk2F50Entry::m_pUnk0000");
-static_assert(offsetof(NPC::Unk2F50Entry, m_Unk0008) == 0x8, "NPC::Unk2F50Entry::m_Unk0008");
-static_assert(offsetof(NPC::Unk2F50Entry, m_Unk0014) == 0x14, "NPC::Unk2F50Entry::m_Unk0014");
-static_assert(offsetof(NPC::Unk2F50Entry::Unk0000View, m_pUnk0000) == 0x0, "NPC::Unk2F50Entry::Unk0000View::m_pUnk0000");
-static_assert(offsetof(NPC::Unk2F50Entry::Unk0000View, m_pUnk0008) == 0x8, "NPC::Unk2F50Entry::Unk0000View::m_pUnk0008");
-static_assert(offsetof(NPC::Unk2F50Entry::Unk0000View, m_pUnk0010) == 0x10, "NPC::Unk2F50Entry::Unk0000View::m_pUnk0010");
-static_assert(offsetof(NPC::Unk3168View, m_pUnk0000) == 0x0, "NPC::Unk3168View::m_pUnk0000");
-static_assert(offsetof(NPC::Unk3168View, m_Unk0008) == 0x8, "NPC::Unk3168View::m_Unk0008");
-static_assert(offsetof(NPC::Unk3170View, m_Unk0008) == 0x8, "NPC::Unk3170View::m_Unk0008");
+static_assert(sizeof(NPC::Unk3168Entry) == 0x10, "NPC::Unk3168Entry size");
+static_assert(offsetof(NPC::Unk3168Entry, m_pUnk0000) == 0x0, "NPC::Unk3168Entry::m_pUnk0000");
+static_assert(offsetof(NPC::Unk3168Entry, m_Unk0008) == 0x8, "NPC::Unk3168Entry::m_Unk0008");
 
 }  // namespace sow

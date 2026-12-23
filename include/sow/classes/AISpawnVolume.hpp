@@ -47,11 +47,7 @@ public:
         return reinterpret_cast<void (*)(AISpawnVolume*)>(at)(this);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk0128;                            // +0x128  kind not proven: used as an integer, Steam 0x71ad27, GOG 0x71e803
-    uint8 _pad_0130[0x4];
-    uint8 m_Unk0134;                             // +0x134  kind not proven: compared with zero, Steam 0x1ab5764, GOG 0x1ad667c
-    uint8 _pad_0135[0x3];
+    DynArray<Bytes<0x10>> m_aUnk0120;            // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x1ab56f0, GOG 0x1ad6608
     float m_fUnk0138;                            // +0x138  a float instruction uses it, Steam 0x71abd7, GOG 0x71e6b3
     // +0x138 w:f32: Lua AISpawnVolume:Reset
     float m_fUnk013C;                            // +0x13C  a float instruction uses it, Steam 0x71abf5, GOG 0x71e6d1
@@ -87,9 +83,7 @@ public:
     uint8 _pad_018D[0x3];
 };
 static_assert(sizeof(AISpawnVolume) == 0x190, "AISpawnVolume size");
-static_assert(offsetof(AISpawnVolume, m_pUnk0120) == 0x120, "AISpawnVolume::m_pUnk0120");
-static_assert(offsetof(AISpawnVolume, m_Unk0128) == 0x128, "AISpawnVolume::m_Unk0128");
-static_assert(offsetof(AISpawnVolume, m_Unk0134) == 0x134, "AISpawnVolume::m_Unk0134");
+static_assert(offsetof(AISpawnVolume, m_aUnk0120) == 0x120, "AISpawnVolume::m_aUnk0120");
 static_assert(offsetof(AISpawnVolume, m_fUnk0138) == 0x138, "AISpawnVolume::m_fUnk0138");
 static_assert(offsetof(AISpawnVolume, m_fUnk013C) == 0x13C, "AISpawnVolume::m_fUnk013C");
 static_assert(offsetof(AISpawnVolume, m_fUnk0140) == 0x140, "AISpawnVolume::m_fUnk0140");

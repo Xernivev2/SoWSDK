@@ -13,6 +13,8 @@ struct Weather_Forecast;
 struct Weather_SystemPattern;
 }  // namespace db
 
+class AtmosphereController;
+
 // WeatherAtmosphereController
 //   size 0x150 (336 bytes), concrete, ClassDef flags 0x40
 //   parent: GameBase; 35 virtual slots
@@ -31,43 +33,16 @@ public:
     SOW_UNNAMED_RESULT void Unk_012() override;  // slot 0x12, declared on BaseClass
     SOW_UNKNOWN_SLOT void Unk_015() override;  // slot 0x15, declared on BaseClass
 
-    struct Unk0120View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1c2a488, GOG 0x1c454b8
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1c2a492, GOG 0x1c454c2
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1c2a49d, GOG 0x1c454cd
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1a342c, GOG 0x2855ea
-    };
-    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1a3c0d, GOG 0x2855e1
-    struct Unk0128View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1c2a01b, GOG 0x1c4504b
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1c2b302, GOG 0x1c46332
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1c2a008, GOG 0x1c45038
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1c2a01e, GOG 0x1c4504e
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1c2b306, GOG 0x1c46336
-    };
-    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1c2a008, GOG 0x1c45038
-    uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x1c29dba, GOG 0x1c44dea
-    uint8 m_bUnk0134;                            // +0x134  set to 1, Steam 0x1c29e5a, GOG 0x1c44e8a
-    uint8 _pad_0135[0x3];
+    DynArray<Reference<AtmosphereController>> m_aUnk0120; // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x1c29d74, GOG 0x1c44da4
     db::Weather_SystemPattern* m_pUnk0138;       // +0x138  it leads to a Weather.SystemPattern record: a getter of its settings is handed it, Steam 0x1a6964, GOG 0x287ec4; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     db::Weather_Forecast* m_pForecast;           // +0x140  derived
     //     Property Forecast: its class's reader 0x1c2b9e4 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Forecast"), default). Its type by its uses: memory is reached through it, Steam 0x1a68c7, GOG 0x10d756. It leads to a Weather.Forecast record: a getter of its settings is handed it, Steam 0x1a7a10, GOG 0x288f44.
     db::Weather_AtmosphereControllerPredicate* m_pUnk0148; // +0x148  it leads to a Weather.AtmosphereControllerPredicate record: a getter of its settings is handed it, Steam 0x1a3824, GOG 0x2851f8; memory is reached through it, Steam 0x25180e, GOG 0x10d756
 };
 static_assert(sizeof(WeatherAtmosphereController) == 0x150, "WeatherAtmosphereController size");
-static_assert(offsetof(WeatherAtmosphereController, m_pUnk0120) == 0x120, "WeatherAtmosphereController::m_pUnk0120");
-static_assert(offsetof(WeatherAtmosphereController, m_pUnk0128) == 0x128, "WeatherAtmosphereController::m_pUnk0128");
-static_assert(offsetof(WeatherAtmosphereController, m_nUnk0130) == 0x130, "WeatherAtmosphereController::m_nUnk0130");
-static_assert(offsetof(WeatherAtmosphereController, m_bUnk0134) == 0x134, "WeatherAtmosphereController::m_bUnk0134");
+static_assert(offsetof(WeatherAtmosphereController, m_aUnk0120) == 0x120, "WeatherAtmosphereController::m_aUnk0120");
 static_assert(offsetof(WeatherAtmosphereController, m_pUnk0138) == 0x138, "WeatherAtmosphereController::m_pUnk0138");
 static_assert(offsetof(WeatherAtmosphereController, m_pForecast) == 0x140, "WeatherAtmosphereController::m_pForecast");
 static_assert(offsetof(WeatherAtmosphereController, m_pUnk0148) == 0x148, "WeatherAtmosphereController::m_pUnk0148");
-static_assert(offsetof(WeatherAtmosphereController::Unk0120View, m_pUnk0000) == 0x0, "WeatherAtmosphereController::Unk0120View::m_pUnk0000");
-static_assert(offsetof(WeatherAtmosphereController::Unk0120View, m_pUnk0008) == 0x8, "WeatherAtmosphereController::Unk0120View::m_pUnk0008");
-static_assert(offsetof(WeatherAtmosphereController::Unk0120View, m_pUnk0010) == 0x10, "WeatherAtmosphereController::Unk0120View::m_pUnk0010");
-static_assert(offsetof(WeatherAtmosphereController::Unk0120View, m_pUnk0020) == 0x20, "WeatherAtmosphereController::Unk0120View::m_pUnk0020");
-static_assert(offsetof(WeatherAtmosphereController::Unk0128View, m_pUnk0000) == 0x0, "WeatherAtmosphereController::Unk0128View::m_pUnk0000");
-static_assert(offsetof(WeatherAtmosphereController::Unk0128View, m_pUnk0008) == 0x8, "WeatherAtmosphereController::Unk0128View::m_pUnk0008");
 
 }  // namespace sow

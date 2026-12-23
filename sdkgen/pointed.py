@@ -44,7 +44,7 @@ import re
 from types import MappingProxyType
 from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
-from . import arrays, fields, references
+from . import arrays, fields, growing, references
 from .facts import Member, parse_type
 from .objwalk import CLASS_INFO
 from .pointees import view_name
@@ -90,10 +90,11 @@ def alike(held: Dict[At, Set[int]], offsets, owner, size: Dict[str, int], more: 
     return {a: first(a) for a in same}
 
 
-def shown(at: At, got: Dict, functions: Dict[int, Set[str]]) -> Dict[str, Set[Tuple[str, int, int]]]:
-    """class -> {(how, function, parameter)}: what the uses of the pointer in a member show its object to be."""
+def shown(at: Tuple, got: Dict, functions: Dict[int, Set[str]]) -> Dict[str, Set[Tuple[str, int, int]]]:
+    """class -> {(how, function, parameter)}: what the uses of the pointer in a member show its object to be, or of one in an element of a
+    list: (class, the list's offset, the offset in the element)."""
     known, out = got["known"], collections.defaultdict(set)
-    for f, i in got["handed"].get((at[0], (at[1],)), ()):
+    for f, i in got["handed"].get((at[0], at[1:]), ()):
         needs = got["needs"].get((f, i), {})
         own = {c for c, last in needs.items() if last >= (known.size[known.base(c)] if known.base(c) else CLASS_INFO)}
         if own and len(needs) == 1 and f not in got["past"]:
@@ -101,7 +102,7 @@ def shown(at: At, got: Dict, functions: Dict[int, Set[str]]) -> Dict[str, Set[Tu
         cls = known.common(functions[f]) if i == 0 and f in functions else None
         if cls is not None and cls in got["lua"].get(f, {cls}):
             out[cls].add((METHOD, f, 0))
-    asked = {known.records.get(r) for r in got["asked"].get((at[0], (at[1],)), ())}
+    asked = {known.records.get(r) for r in got["asked"].get((at[0], at[1:]), ())}
     if asked and None not in asked and len(top := {known.line(c)[-1] for c in asked}) == 1:
         out[top.pop()].add((ASKED, 0, 0))
     return out
@@ -129,7 +130,7 @@ def against(rows: Dict[int, Dict], own: Dict[int, Dict]) -> List[int]:
 def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = frozenset()) -> Tuple[Dict, Dict[str, Dict[int, Dict]]]:
     """(pointers.json, {class: {offset: the uses of it through the pointers to its objects}}), from fields.places_of's
     result; `of_refs`: the tables that lie in references (references.tables_in). The document: {"references": references.places',
-    "objects": {name: {"pointers": the members of one type, "is": the class of what they lead to or
+    "lists": growing.rows', "objects": {name: {"pointers": the members of one type, "is": the class of what they lead to or
     None, "by": [how, function, parameter] of each proof of that class, "alike": how many of the class's fields the
     pointers' uses show as its own functions do, "refused": why the proofs show none}}, "classes": {name: what lies
     there (fields.to_json)}}, each object named by its first pointer."""
@@ -142,7 +143,8 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
     inner, tables = got["inner"], got["tables"]
 
     refs = references.places(got["held"], of_refs, inner.slots, known.owner, known.size)
-    first = alike(got["held"], lambda t: {p[0] for p in inner.read(t)["places"]}, known.owner, known.size, references.one_type(refs))
+    first = alike(got["held"], lambda t: {p[0] for p in inner.read(t)["places"]}, known.owner, known.size,
+                  references.one_type(refs) + growing.one_type(got["lists"]))
     groups: Dict[At, Set[At]] = collections.defaultdict(set)
     for at in set(lead) | {(c, p[0]) for name in ("handed", "asked") for c, p in got[name] if len(p) == 1}:
         if at[1] and at not in tables:                  # a table's place leads to no object
@@ -175,7 +177,7 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
             else:
                 alike_ = len(theirs)
                 for off, uses in places.items():
-                    if 0 <= off and off + max(w for _u, w in uses) <= known.size[cls]:
+                    if 0 <= off and off + max(growing.widths(uses)) <= known.size[cls]:
                         have = also[known.owner(cls, off)].setdefault(off, {})
                         for use, where in uses.items():
                             have[use] = min(where, have.get(use, where))
@@ -185,7 +187,17 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
                          "by": [[how, f"{f:#x}", i] for how, f, i in sorted(proofs[cls])] if cls else [],
                          **({"alike": alike_} if cls else {}), **({"refused": refused} if refused else {})}
         classes[name] = fields.to_json(places)
-    return {"references": refs, "objects": objects, "classes": classes}, also
+    named = {at: key(min(those)) for those in groups.values() for at in those}
+
+    def where(cls: str, p: Tuple) -> Optional[At]:
+        """The class, or the object behind a pointer, whose own part holds the place."""
+        if len(p) == 1:
+            return cls, p[0]
+        name = named.get((cls, p[0])) if len(p) == 2 else None
+        of = objects.get(name, {}).get("is")
+        return None if name is None else (known.owner(of, p[1]), p[1]) if of is not None and p[1] < known.size[of] else (name, p[1])
+    lists = growing.rows(got, where, lambda at: shown(at, got, functions), lambda cs: nearest(cs, known.line), of_refs, inner.slots)
+    return {"references": refs, "lists": lists, "objects": objects, "classes": classes}, also
 
 
 def leads_of(doc: Dict, owner):
@@ -227,7 +239,8 @@ def compare(a: Dict, b: Dict) -> Dict:
 
     def alone(o: Dict, other: Dict[str, Dict]) -> bool:
         return o["is"] is not None or any(p in q["pointers"] for q in other.values() for p in o["pointers"])
-    return {**fields.compare(a, b), "references": references.differ({"a": a["references"], "b": b["references"]}), "objects": sorted(
+    return {**fields.compare(a, b), "references": references.differ({"a": a["references"], "b": b["references"]}),
+            "lists": growing.differ({"a": a["lists"], "b": b["lists"]}), "objects": sorted(
         n for n in set(x) | set(y)
         if (alone(x[n], y) if n not in y else alone(y[n], x) if n not in x else
             (x[n]["pointers"], x[n]["is"]) != (y[n]["pointers"], y[n]["is"])))}
@@ -385,6 +398,7 @@ def report_lines(doc: Dict) -> List[str]:
             f"| Pointers followed | {sum(len(o['pointers']) for o in objs)}, to {len(objs)} kinds of object |",
             f"| ... to an object of a ClassDef class | {sum(len(o['pointers']) for o in objs if o['is'])} |",
             f"| References to objects that may go (roadmap 3.18) | {len(doc['references'])}, of {len({r['type'] for r in doc['references']} - {None})} types |",
+            f"| Lists that grow (roadmap 3.18) | {len(doc['lists'])}, of {len({r['type'] for r in doc['lists']})} types |",
             f"| Places used of what they lead to | {len(rows)} |",
             f"| ... whose width is proven | {sum(1 for r in rows if 'why' not in r)} |",
             f"| Proofs of a class that do not agree | {len(refused)}{': ' if refused else ''}{'; '.join(refused)} |"]

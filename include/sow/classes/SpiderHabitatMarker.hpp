@@ -40,16 +40,8 @@ public:
     uint32 m_Unk0128;                            // +0x128  only moved: written, Steam 0x1a36d13, GOG 0x1a588ef
     // +0x130  8 bytes moved at once, one field or several: written, Steam 0x1a36d72, GOG 0x1a5894e
     uint8 _pad_012C[0xC];
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x1a35572, GOG 0x1a5714e
-    uint32 m_nUnk0148;                           // +0x148  used as an unsigned number, Steam 0x1a35565, GOG 0x1a57141
-    uint8 m_Unk014C;                             // +0x14C  kind not proven: compared with zero, Steam 0x1a355cd, GOG 0x1a571a9
-    uint8 _pad_014D[0x3];
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1a353da, GOG 0x1a56fb6
-    uint32 m_nUnk0160;                           // +0x160  used as an unsigned number, Steam 0x1a353cd, GOG 0x1a56fa9
-    uint8 m_Unk0164;                             // +0x164  kind not proven: compared with zero, Steam 0x1a35435, GOG 0x1a57011
-    uint8 _pad_0165[0x3];
+    DynArray<void*> m_aUnk0138;                  // +0x138  a list that grows: what adds to one or frees it is handed this, Steam 0x1a35538, GOG 0x1a57114
+    DynArray<uint64> m_aUnk0150;                 // +0x150  a list that grows: what adds to one or frees it is handed this, Steam 0x1a353a0, GOG 0x1a56f7c
     float m_fUnk0168;                            // +0x168  a float instruction uses it, Steam 0x25954e, GOG 0x11548e
     float m_fUnk016C;                            // +0x16C  a float instruction uses it, Steam 0x259535, GOG 0x115475
     float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x259530, GOG 0x115470
@@ -84,24 +76,15 @@ public:
     uint8 m_bEnabled;                            // +0x1E0  derived
     //     Lua SpiderHabitatMarker:GetEnabled, SpiderHabitatMarker:SetEnabled: this field is the method's only effect on self (through the leaf method 0x1b85594). Property StartEnabled: its class's reader 0x1a36ce0 stores here the bool its object's property record holds for it, Get(record, Hash("StartEnabled"), default).
     uint8 _pad_01E1[0x17];
-    void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk0200;                            // +0x200  kind not proven: used as an integer, Steam 0x575915, GOG 0x644af9
-    uint8 _pad_0208[0x4];
-    uint8 m_Unk020C;                             // +0x20C  kind not proven: compared with zero, Steam 0x57591c, GOG 0x644b00
-    uint8 _pad_020D[0xB];
+    DynArray<uint64> m_aUnk01F8;                 // +0x1F8  a list that grows: what adds to one or frees it is handed this, Steam 0x575908, GOG 0x644aec
+    uint8 _pad_0210[0x8];
 };
 static_assert(sizeof(SpiderHabitatMarker) == 0x218, "SpiderHabitatMarker size");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk0120) == 0x120, "SpiderHabitatMarker::m_Unk0120");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk0124) == 0x124, "SpiderHabitatMarker::m_Unk0124");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk0128) == 0x128, "SpiderHabitatMarker::m_Unk0128");
-static_assert(offsetof(SpiderHabitatMarker, m_pUnk0138) == 0x138, "SpiderHabitatMarker::m_pUnk0138");
-static_assert(offsetof(SpiderHabitatMarker, m_pUnk0140) == 0x140, "SpiderHabitatMarker::m_pUnk0140");
-static_assert(offsetof(SpiderHabitatMarker, m_nUnk0148) == 0x148, "SpiderHabitatMarker::m_nUnk0148");
-static_assert(offsetof(SpiderHabitatMarker, m_Unk014C) == 0x14C, "SpiderHabitatMarker::m_Unk014C");
-static_assert(offsetof(SpiderHabitatMarker, m_pUnk0150) == 0x150, "SpiderHabitatMarker::m_pUnk0150");
-static_assert(offsetof(SpiderHabitatMarker, m_pUnk0158) == 0x158, "SpiderHabitatMarker::m_pUnk0158");
-static_assert(offsetof(SpiderHabitatMarker, m_nUnk0160) == 0x160, "SpiderHabitatMarker::m_nUnk0160");
-static_assert(offsetof(SpiderHabitatMarker, m_Unk0164) == 0x164, "SpiderHabitatMarker::m_Unk0164");
+static_assert(offsetof(SpiderHabitatMarker, m_aUnk0138) == 0x138, "SpiderHabitatMarker::m_aUnk0138");
+static_assert(offsetof(SpiderHabitatMarker, m_aUnk0150) == 0x150, "SpiderHabitatMarker::m_aUnk0150");
 static_assert(offsetof(SpiderHabitatMarker, m_fUnk0168) == 0x168, "SpiderHabitatMarker::m_fUnk0168");
 static_assert(offsetof(SpiderHabitatMarker, m_fUnk016C) == 0x16C, "SpiderHabitatMarker::m_fUnk016C");
 static_assert(offsetof(SpiderHabitatMarker, m_fUnk0170) == 0x170, "SpiderHabitatMarker::m_fUnk0170");
@@ -126,8 +109,6 @@ static_assert(offsetof(SpiderHabitatMarker, m_pUnk01C8) == 0x1C8, "SpiderHabitat
 static_assert(offsetof(SpiderHabitatMarker, m_Unk01D0) == 0x1D0, "SpiderHabitatMarker::m_Unk01D0");
 static_assert(offsetof(SpiderHabitatMarker, m_Unk01DC) == 0x1DC, "SpiderHabitatMarker::m_Unk01DC");
 static_assert(offsetof(SpiderHabitatMarker, m_bEnabled) == 0x1E0, "SpiderHabitatMarker::m_bEnabled");
-static_assert(offsetof(SpiderHabitatMarker, m_pUnk01F8) == 0x1F8, "SpiderHabitatMarker::m_pUnk01F8");
-static_assert(offsetof(SpiderHabitatMarker, m_Unk0200) == 0x200, "SpiderHabitatMarker::m_Unk0200");
-static_assert(offsetof(SpiderHabitatMarker, m_Unk020C) == 0x20C, "SpiderHabitatMarker::m_Unk020C");
+static_assert(offsetof(SpiderHabitatMarker, m_aUnk01F8) == 0x1F8, "SpiderHabitatMarker::m_aUnk01F8");
 
 }  // namespace sow

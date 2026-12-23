@@ -5,6 +5,7 @@
 
 #include "sow/classes/AISpawnerAmbientSet.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
 
 namespace sow {
 
@@ -45,18 +46,7 @@ public:
     void* m_pUnk0308;                            // +0x308  memory is reached through it, Steam 0x1ab84ee, GOG 0x1ad9406
     db::AI_GatherParams* m_pGatherParams;        // +0x310  derived
     //     Lua AISpawnerVignetteSet:SetGatherParams: this field is the method's only effect on self. Property GatherParams: its class's reader 0x1ab8a4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GatherParams"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a AI.GatherParams record: a getter of its settings is handed it, Steam 0x1ab88dc, GOG 0x1ad97f4.
-    struct Unk0318View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x2f2c40, GOG 0x2f6fa8
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x2f2c4a, GOG 0x2f6fb2
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x2f2c55, GOG 0x2f6fbd
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
-    };
-    Unk0318View* m_pUnk0318;                     // +0x318  memory is reached through it, Steam 0x2f2c40, GOG 0x2f6fa8
-    uint64 m_Unk0320;                            // +0x320  kind not proven: compared, Steam 0x1ab86c9, GOG 0x1ad95e1
-    uint8 _pad_0328[0x4];
-    uint8 m_Unk032C;                             // +0x32C  kind not proven: compared with zero, Steam 0x17a131b, GOG 0x17cbf3b
-    uint8 _pad_032D[0x3];
+    DynArray<Reference<AINodeUsableAbstractUnk0198View>> m_aUnk0318; // +0x318  a list that grows: what adds to one or frees it is handed this, Steam 0x2f2bb0, GOG 0x2f6f18
     uint32 m_nUnk0330;                           // +0x330  used as an integer, Steam 0x1ab885e, GOG 0x1ad9776
     // +0x330 r:i32/w:i32: Lua AISpawnerVignetteSet:GatherAI
     uint8 _pad_0334[0x4];
@@ -65,13 +55,7 @@ static_assert(sizeof(AISpawnerVignetteSet) == 0x338, "AISpawnerVignetteSet size"
 static_assert(offsetof(AISpawnerVignetteSet, m_pUnk0300) == 0x300, "AISpawnerVignetteSet::m_pUnk0300");
 static_assert(offsetof(AISpawnerVignetteSet, m_pUnk0308) == 0x308, "AISpawnerVignetteSet::m_pUnk0308");
 static_assert(offsetof(AISpawnerVignetteSet, m_pGatherParams) == 0x310, "AISpawnerVignetteSet::m_pGatherParams");
-static_assert(offsetof(AISpawnerVignetteSet, m_pUnk0318) == 0x318, "AISpawnerVignetteSet::m_pUnk0318");
-static_assert(offsetof(AISpawnerVignetteSet, m_Unk0320) == 0x320, "AISpawnerVignetteSet::m_Unk0320");
-static_assert(offsetof(AISpawnerVignetteSet, m_Unk032C) == 0x32C, "AISpawnerVignetteSet::m_Unk032C");
+static_assert(offsetof(AISpawnerVignetteSet, m_aUnk0318) == 0x318, "AISpawnerVignetteSet::m_aUnk0318");
 static_assert(offsetof(AISpawnerVignetteSet, m_nUnk0330) == 0x330, "AISpawnerVignetteSet::m_nUnk0330");
-static_assert(offsetof(AISpawnerVignetteSet::Unk0318View, m_pUnk0000) == 0x0, "AISpawnerVignetteSet::Unk0318View::m_pUnk0000");
-static_assert(offsetof(AISpawnerVignetteSet::Unk0318View, m_pUnk0008) == 0x8, "AISpawnerVignetteSet::Unk0318View::m_pUnk0008");
-static_assert(offsetof(AISpawnerVignetteSet::Unk0318View, m_pUnk0010) == 0x10, "AISpawnerVignetteSet::Unk0318View::m_pUnk0010");
-static_assert(offsetof(AISpawnerVignetteSet::Unk0318View, m_pUnk0020) == 0x20, "AISpawnerVignetteSet::Unk0318View::m_pUnk0020");
 
 }  // namespace sow

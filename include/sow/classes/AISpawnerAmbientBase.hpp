@@ -82,26 +82,7 @@ public:
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x35dbbc, GOG 0x4167f8
     uint32 m_Unk0138;                            // +0x138  kind not proven: compared with zero, Steam 0x35dbac, GOG 0x4167e8
     uint8 _pad_013C[0x4];
-    struct Unk0140View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0xef677, GOG 0x1ee640
-    };
-    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0148View : ObjectView {
-        // code reads below this address too (it lies in an object, or past an array's last element): -0x28, -0x20, -0x18, -0x8
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x65926f, GOG 0x5a5a57
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x6592b2, GOG 0x5a5a9a
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x65925c, GOG 0x5a5a44
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x659272, GOG 0x5a5a5a
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x6592b6, GOG 0x5a5a9e
-    };
-    Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint32 m_nUnk0150;                           // +0x150  used as an unsigned number, Steam 0x65917d, GOG 0x5a5965
-    uint8 m_bUnk0154;                            // +0x154  set to 1, Steam 0x6591f9, GOG 0x5a59e1
-    uint8 _pad_0155[0x3];
+    DynArray<Reference<void>> m_aUnk0140;        // +0x140  a list that grows: what adds to one or frees it is handed this, Steam 0x659144, GOG 0x5a592c
     struct AreaView : ObjectView {
         uint8 _pad_0000[0x1];
         uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
@@ -169,10 +150,7 @@ static_assert(offsetof(AISpawnerAmbientBase, m_pUnk0120) == 0x120, "AISpawnerAmb
 static_assert(offsetof(AISpawnerAmbientBase, m_pUnk0128) == 0x128, "AISpawnerAmbientBase::m_pUnk0128");
 static_assert(offsetof(AISpawnerAmbientBase, m_pUnk0130) == 0x130, "AISpawnerAmbientBase::m_pUnk0130");
 static_assert(offsetof(AISpawnerAmbientBase, m_Unk0138) == 0x138, "AISpawnerAmbientBase::m_Unk0138");
-static_assert(offsetof(AISpawnerAmbientBase, m_pUnk0140) == 0x140, "AISpawnerAmbientBase::m_pUnk0140");
-static_assert(offsetof(AISpawnerAmbientBase, m_pUnk0148) == 0x148, "AISpawnerAmbientBase::m_pUnk0148");
-static_assert(offsetof(AISpawnerAmbientBase, m_nUnk0150) == 0x150, "AISpawnerAmbientBase::m_nUnk0150");
-static_assert(offsetof(AISpawnerAmbientBase, m_bUnk0154) == 0x154, "AISpawnerAmbientBase::m_bUnk0154");
+static_assert(offsetof(AISpawnerAmbientBase, m_aUnk0140) == 0x140, "AISpawnerAmbientBase::m_aUnk0140");
 static_assert(offsetof(AISpawnerAmbientBase, m_pArea) == 0x158, "AISpawnerAmbientBase::m_pArea");
 static_assert(offsetof(AISpawnerAmbientBase, m_pUnk0160) == 0x160, "AISpawnerAmbientBase::m_pUnk0160");
 static_assert(offsetof(AISpawnerAmbientBase, m_nPredicate) == 0x168, "AISpawnerAmbientBase::m_nPredicate");
@@ -199,12 +177,6 @@ static_assert(offsetof(AISpawnerAmbientBase, m_bFortAssaultInitialSpawner) == 0x
 static_assert(offsetof(AISpawnerAmbientBase, m_bFortAssaultCaptureSpawner) == 0x1B7, "AISpawnerAmbientBase::m_bFortAssaultCaptureSpawner");
 static_assert(offsetof(AISpawnerAmbientBase, m_Unk01B8) == 0x1B8, "AISpawnerAmbientBase::m_Unk01B8");
 static_assert(offsetof(AISpawnerAmbientBase::Unk0120View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0120View::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0140View, m_pUnk0000) == 0x0, "AISpawnerAmbientBase::Unk0140View::m_pUnk0000");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0140View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0140View::m_pUnk0008");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0140View, m_pUnk0010) == 0x10, "AISpawnerAmbientBase::Unk0140View::m_pUnk0010");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0140View, m_pUnk0020) == 0x20, "AISpawnerAmbientBase::Unk0140View::m_pUnk0020");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0148View, m_pUnk0000) == 0x0, "AISpawnerAmbientBase::Unk0148View::m_pUnk0000");
-static_assert(offsetof(AISpawnerAmbientBase::Unk0148View, m_pUnk0008) == 0x8, "AISpawnerAmbientBase::Unk0148View::m_pUnk0008");
 static_assert(offsetof(AISpawnerAmbientBase::AreaView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::AreaView::m_nUnk0001");
 static_assert(offsetof(AISpawnerAmbientBase::AreaView, m_pUnk0018) == 0x18, "AISpawnerAmbientBase::AreaView::m_pUnk0018");
 static_assert(offsetof(AISpawnerAmbientBase::FortAssaultSideView, m_nUnk0001) == 0x1, "AISpawnerAmbientBase::FortAssaultSideView::m_nUnk0001");

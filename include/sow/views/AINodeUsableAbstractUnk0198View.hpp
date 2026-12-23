@@ -7,8 +7,9 @@
 
 namespace sow {
 
-// What 4 members point to (roadmap 3.14):
-//   AINodeUsableAbstract::m_refUnk0178, AINodeUsableAbstract::m_refUnk01A0, AINodeUsableAbstract::m_refUnk01C8, SpiderObject::m_refUnk0910
+// What 6 members point to (roadmap 3.14):
+//   AINodeUsableAbstract::m_refUnk0178, AINodeUsableAbstract::m_refUnk01A0, AINodeUsableAbstract::m_refUnk01C8, AISpawnCloset::m_aUnk0210[i],
+//   AISpawnerVignetteSet::m_aUnk0318[i], SpiderObject::m_refUnk0910
 struct AINodeUsableAbstractUnk0198View : CCharacter {
     // of a class below CCharacter that nothing names, or of several: what lies past its end
     uint8 _pad_2C60[0x88];

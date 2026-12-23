@@ -96,11 +96,7 @@ public:
     uint32 m_Unk01C8;                            // +0x1C8  kind not proven: compared with zero, Steam 0x1d73606, GOG 0x1d8d186
     // +0x1C8 r:i32/w:i32: Lua WorldFocusPuzzle:Reset
     uint8 _pad_01CC[0x4];
-    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x1d737d0, GOG 0x1d8d350
-    uint32 m_nUnk01E0;                           // +0x1E0  used as an unsigned number, Steam 0x1d7366a, GOG 0x1d8d1ea
-    uint8 m_Unk01E4;                             // +0x1E4  kind not proven: compared with zero, Steam 0x1d714da, GOG 0x1d8b05a
-    uint8 _pad_01E5[0x3];
+    DynArray<void> m_aUnk01D0;                   // +0x1D0  a list that grows: what adds to one or frees it is handed this, Steam 0x1d73648, GOG 0x1d8d1c8; nothing shows how long an element is
     uint8 m_Unk01E8;                             // +0x1E8  kind not proven: compared with zero, Steam 0x1d71c71, GOG 0x1d8b7f1
     uint8 m_bUnk01E9;                            // +0x1E9  set to 1, Steam 0x1d73f14, GOG 0x1d8da94
     uint8 m_bUnk01EA;                            // +0x1EA  set to 1, Steam 0x1d73eff, GOG 0x1d8da7f
@@ -151,10 +147,7 @@ static_assert(offsetof(WorldFocusPuzzle, m_refUnk0170) == 0x170, "WorldFocusPuzz
 static_assert(offsetof(WorldFocusPuzzle, m_refUnk0198) == 0x198, "WorldFocusPuzzle::m_refUnk0198");
 static_assert(offsetof(WorldFocusPuzzle, m_pUnk01C0) == 0x1C0, "WorldFocusPuzzle::m_pUnk01C0");
 static_assert(offsetof(WorldFocusPuzzle, m_Unk01C8) == 0x1C8, "WorldFocusPuzzle::m_Unk01C8");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk01D0) == 0x1D0, "WorldFocusPuzzle::m_pUnk01D0");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk01D8) == 0x1D8, "WorldFocusPuzzle::m_pUnk01D8");
-static_assert(offsetof(WorldFocusPuzzle, m_nUnk01E0) == 0x1E0, "WorldFocusPuzzle::m_nUnk01E0");
-static_assert(offsetof(WorldFocusPuzzle, m_Unk01E4) == 0x1E4, "WorldFocusPuzzle::m_Unk01E4");
+static_assert(offsetof(WorldFocusPuzzle, m_aUnk01D0) == 0x1D0, "WorldFocusPuzzle::m_aUnk01D0");
 static_assert(offsetof(WorldFocusPuzzle, m_Unk01E8) == 0x1E8, "WorldFocusPuzzle::m_Unk01E8");
 static_assert(offsetof(WorldFocusPuzzle, m_bUnk01E9) == 0x1E9, "WorldFocusPuzzle::m_bUnk01E9");
 static_assert(offsetof(WorldFocusPuzzle, m_bUnk01EA) == 0x1EA, "WorldFocusPuzzle::m_bUnk01EA");

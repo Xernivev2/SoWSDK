@@ -105,7 +105,11 @@ def _folded(of: Dict[Tuple[str, Path], List[Row]], cls: str, p: Path) -> Path:
 
 def fold(got: Dict, owner: Callable[[str, int], str]) -> None:
     """Put every place of fields.places_of's result that lies in an array on its first element, in place."""
-    at = folding(got["places"], owner)
+    move(got, folding(got["places"], owner))
+
+
+def move(got: Dict, at: Callable[[str, Path], Path]) -> None:
+    """Put what fields.places_of's result says of every place on the place it is, at(class, path), in place."""
     for cls, ps in got["places"].items():
         out: Dict[Path, Dict] = {}
         for p, uses in ps.items():
@@ -113,7 +117,7 @@ def fold(got: Dict, owner: Callable[[str, int], str]) -> None:
             for u, where in uses.items():
                 have[u] = min(where, have.get(u, where))
         got["places"][cls] = out
-    for name in ("asked", "handed", "through"):
+    for name in ("asked", "handed", "given", "images", "through"):
         those: Dict[Tuple[str, Path], Set] = {}
         for (cls, p), more in got[name].items():
             those.setdefault((cls, at(cls, p)), set()).update(more)
@@ -178,6 +182,11 @@ def every_field(members: Iterable[Member], views: Dict[int, Dict]) -> List[Membe
     for v in views.values():
         out += every_field(v["fields"], v.get("views", {}))
     return out
+
+
+def every_view(views: Dict[int, Dict]) -> List[Dict]:
+    """The views, and those declared in them."""
+    return [x for v in views.values() for x in [v] + every_view(v.get("views", {}))]
 
 
 def in_place(members: Iterable[Member], views: Dict[int, Dict]) -> List[Tuple[Member, Dict[int, Dict]]]:

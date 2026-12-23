@@ -337,7 +337,7 @@ class SaveWalks(ObjWalks):
             if is_a(v, SPAN):
                 rec.ranges.setdefault(v[0][1], set()).add((v[0][2][1], 1 << ops[1].imm))
 
-    def _again_at(self, first, back, rec):
+    def _again_at(self, first, back, _guards, _at, rec):
         """A pointer a loop moves on steps by an element; one moved before the loop only begins elsewhere in the first."""
         for k, v in first.items():
             now = back.get(k)

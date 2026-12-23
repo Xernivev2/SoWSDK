@@ -9,6 +9,8 @@
 
 namespace sow {
 
+class BaseClass;
+
 // AINodeAttract
 //   size 0x328 (808 bytes), concrete, ClassDef flags 0x0
 //   parent: AINodeSmartObject; 84 virtual slots
@@ -102,48 +104,12 @@ public:
     uint8 m_nAttractionPaused;                   // +0x2F0  derived
     //     Lua AINodeAttract:GetAttractionPaused, AINodeAttract:SetAttractionPaused: this field is the method's only effect on self (through the leaf method 0x1b84050).
     uint8 _pad_02F1[0x7];
-    struct Unk02F8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x10ce9c, GOG 0x28eaac
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10cea6, GOG 0x28eab6
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x10ceb1, GOG 0x28eac1
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
-    };
-    Unk02F8View* m_pUnk02F8;                     // +0x2F8  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
+    DynArray<Reference<BaseClass>> m_aUnk02F8;   // +0x2F8  a list that grows: what adds to one or frees it is handed this, Steam 0x110078, GOG 0x42fa68
     // +0x2F8 r:i64: Lua AINodeAttract:GetUserCount
-    struct Unk0300View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1100eb, GOG 0x1f9e13
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x18d76c, GOG 0x1f9e00
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x18d782, GOG 0x1f9e16
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x18d91a, GOG 0x1f9fae
-    };
-    Unk0300View* m_pUnk0300;                     // +0x300  memory is reached through it, Steam 0x1100eb, GOG 0x1f9e00
     // +0x300 r:i64: Lua AINodeAttract:GetUserCount
-    uint32 m_nUnk0308;                           // +0x308  used as an unsigned number, Steam 0x1100d2, GOG 0x42fac2
-    uint8 m_bUnk030C;                            // +0x30C  set to 1, Steam 0x11016d, GOG 0x42fb5d
-    uint8 _pad_030D[0x3];
-    struct Unk0310View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x10ce9c, GOG 0x28eaac
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10cea6, GOG 0x28eab6
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x10ceb1, GOG 0x28eac1
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
-    };
-    Unk0310View* m_pUnk0310;                     // +0x310  memory is reached through it, Steam 0x10ce9c, GOG 0x1f9e1a
+    DynArray<Reference<BaseClass>> m_aUnk0310;   // +0x310  a list that grows: what adds to one or frees it is handed this, Steam 0x110078, GOG 0x42fa68
     // +0x310 r:i64: Lua AINodeAttract:GetApproachingCount
-    struct Unk0318View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1100eb, GOG 0x1f9e13
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x18d76c, GOG 0x1f9e00
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x18d782, GOG 0x1f9e16
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x18d91a, GOG 0x1f9fae
-    };
-    Unk0318View* m_pUnk0318;                     // +0x318  memory is reached through it, Steam 0x1100eb, GOG 0x1f9e00
     // +0x318 r:i64: Lua AINodeAttract:GetApproachingCount
-    uint32 m_nUnk0320;                           // +0x320  used as an unsigned number, Steam 0x1100d2, GOG 0x42fac2
-    uint8 m_bUnk0324;                            // +0x324  set to 1, Steam 0x11016d, GOG 0x42fb5d
-    uint8 _pad_0325[0x3];
 };
 static_assert(sizeof(AINodeAttract) == 0x328, "AINodeAttract size");
 static_assert(offsetof(AINodeAttract, m_nMovementSpeed) == 0x2B0, "AINodeAttract::m_nMovementSpeed");
@@ -152,25 +118,7 @@ static_assert(offsetof(AINodeAttract, m_fRadius) == 0x2B8, "AINodeAttract::m_fRa
 static_assert(offsetof(AINodeAttract, m_refUnk02C0) == 0x2C0, "AINodeAttract::m_refUnk02C0");
 static_assert(offsetof(AINodeAttract, m_nMaximumCount) == 0x2EC, "AINodeAttract::m_nMaximumCount");
 static_assert(offsetof(AINodeAttract, m_nAttractionPaused) == 0x2F0, "AINodeAttract::m_nAttractionPaused");
-static_assert(offsetof(AINodeAttract, m_pUnk02F8) == 0x2F8, "AINodeAttract::m_pUnk02F8");
-static_assert(offsetof(AINodeAttract, m_pUnk0300) == 0x300, "AINodeAttract::m_pUnk0300");
-static_assert(offsetof(AINodeAttract, m_nUnk0308) == 0x308, "AINodeAttract::m_nUnk0308");
-static_assert(offsetof(AINodeAttract, m_bUnk030C) == 0x30C, "AINodeAttract::m_bUnk030C");
-static_assert(offsetof(AINodeAttract, m_pUnk0310) == 0x310, "AINodeAttract::m_pUnk0310");
-static_assert(offsetof(AINodeAttract, m_pUnk0318) == 0x318, "AINodeAttract::m_pUnk0318");
-static_assert(offsetof(AINodeAttract, m_nUnk0320) == 0x320, "AINodeAttract::m_nUnk0320");
-static_assert(offsetof(AINodeAttract, m_bUnk0324) == 0x324, "AINodeAttract::m_bUnk0324");
-static_assert(offsetof(AINodeAttract::Unk02F8View, m_pUnk0000) == 0x0, "AINodeAttract::Unk02F8View::m_pUnk0000");
-static_assert(offsetof(AINodeAttract::Unk02F8View, m_pUnk0008) == 0x8, "AINodeAttract::Unk02F8View::m_pUnk0008");
-static_assert(offsetof(AINodeAttract::Unk02F8View, m_pUnk0010) == 0x10, "AINodeAttract::Unk02F8View::m_pUnk0010");
-static_assert(offsetof(AINodeAttract::Unk02F8View, m_pUnk0020) == 0x20, "AINodeAttract::Unk02F8View::m_pUnk0020");
-static_assert(offsetof(AINodeAttract::Unk0300View, m_pUnk0000) == 0x0, "AINodeAttract::Unk0300View::m_pUnk0000");
-static_assert(offsetof(AINodeAttract::Unk0300View, m_pUnk0008) == 0x8, "AINodeAttract::Unk0300View::m_pUnk0008");
-static_assert(offsetof(AINodeAttract::Unk0310View, m_pUnk0000) == 0x0, "AINodeAttract::Unk0310View::m_pUnk0000");
-static_assert(offsetof(AINodeAttract::Unk0310View, m_pUnk0008) == 0x8, "AINodeAttract::Unk0310View::m_pUnk0008");
-static_assert(offsetof(AINodeAttract::Unk0310View, m_pUnk0010) == 0x10, "AINodeAttract::Unk0310View::m_pUnk0010");
-static_assert(offsetof(AINodeAttract::Unk0310View, m_pUnk0020) == 0x20, "AINodeAttract::Unk0310View::m_pUnk0020");
-static_assert(offsetof(AINodeAttract::Unk0318View, m_pUnk0000) == 0x0, "AINodeAttract::Unk0318View::m_pUnk0000");
-static_assert(offsetof(AINodeAttract::Unk0318View, m_pUnk0008) == 0x8, "AINodeAttract::Unk0318View::m_pUnk0008");
+static_assert(offsetof(AINodeAttract, m_aUnk02F8) == 0x2F8, "AINodeAttract::m_aUnk02F8");
+static_assert(offsetof(AINodeAttract, m_aUnk0310) == 0x310, "AINodeAttract::m_aUnk0310");
 
 }  // namespace sow

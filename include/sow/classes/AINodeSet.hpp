@@ -68,20 +68,9 @@ public:
         return reinterpret_cast<void (*)(AINodeSet*, void*)>(at)(this, pSmartObjectPickerOverride);
     }
 
-    struct Unk0120View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
-    };
-    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x1916b3, GOG 0x1fdd33
+    DynArray<Reference<void>> m_aUnk0120;        // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x1ac83f4, GOG 0x1ae8120
     // +0x120 ptr/r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
-    uint64 m_Unk0128;                            // +0x128  kind not proven: compared, Steam 0x35a442, GOG 0x4cc052
     // +0x128 r:i64: Lua AINodeSet:GetNodes, AINodeSet:SetEnabled, AINodeSet:SetSmartObjectOverride, AINodeSet:SetSmartObjectPickerOverride
-    uint8 _pad_0130[0x4];
-    uint8 m_Unk0134;                             // +0x134  kind not proven: compared with zero, Steam 0x1ac860f, GOG 0x1ae833b
-    uint8 _pad_0135[0x3];
     uint8 m_bEnabled;                            // +0x138  derived
     //     Lua AINodeSet:GetEnabled: this field is the method's only effect on self (through the leaf method 0x1b84c68). Lua AINodeSet:SetEnabled: its method 0x35a420 writes this field and no other of its object, a value made from its argument.
     uint8 _pad_0139[0x7];
@@ -94,17 +83,11 @@ public:
     uint64 m_aUnk0158[4];                        // +0x158  4 of them: the code has them indexed or built, as at Steam 0x73dfb9, GOG 0x73a0e5; each: nothing shows its kind
 };
 static_assert(sizeof(AINodeSet) == 0x178, "AINodeSet size");
-static_assert(offsetof(AINodeSet, m_pUnk0120) == 0x120, "AINodeSet::m_pUnk0120");
-static_assert(offsetof(AINodeSet, m_Unk0128) == 0x128, "AINodeSet::m_Unk0128");
-static_assert(offsetof(AINodeSet, m_Unk0134) == 0x134, "AINodeSet::m_Unk0134");
+static_assert(offsetof(AINodeSet, m_aUnk0120) == 0x120, "AINodeSet::m_aUnk0120");
 static_assert(offsetof(AINodeSet, m_bEnabled) == 0x138, "AINodeSet::m_bEnabled");
 static_assert(offsetof(AINodeSet, m_nSmartObjectOverride) == 0x140, "AINodeSet::m_nSmartObjectOverride");
 static_assert(offsetof(AINodeSet, m_Unk0148) == 0x148, "AINodeSet::m_Unk0148");
 static_assert(offsetof(AINodeSet, m_nAutoNodeTag) == 0x150, "AINodeSet::m_nAutoNodeTag");
 static_assert(offsetof(AINodeSet, m_aUnk0158) == 0x158, "AINodeSet::m_aUnk0158");
-static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0000) == 0x0, "AINodeSet::Unk0120View::m_pUnk0000");
-static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0008) == 0x8, "AINodeSet::Unk0120View::m_pUnk0008");
-static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0010) == 0x10, "AINodeSet::Unk0120View::m_pUnk0010");
-static_assert(offsetof(AINodeSet::Unk0120View, m_pUnk0020) == 0x20, "AINodeSet::Unk0120View::m_pUnk0020");
 
 }  // namespace sow

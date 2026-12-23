@@ -51,16 +51,8 @@ public:
     uint8 _pad_0134[0x4];
     void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x3f38af, GOG 0x37d397
     uint64 m_Unk0140;                            // +0x140  kind not proven: used as an integer, Steam 0xefa80d, GOG 0xf0efdd
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1a52ad2, GOG 0x1a744b6
-    uint32 m_nUnk0158;                           // +0x158  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
-    uint8 m_bUnk015C;                            // +0x15C  set to 1, Steam 0x1a52b43, GOG 0x1a74527
-    uint8 _pad_015D[0x3];
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x1a52ad2, GOG 0x1a744b6
-    uint32 m_nUnk0170;                           // +0x170  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
-    uint8 m_bUnk0174;                            // +0x174  set to 1, Steam 0x1a52b43, GOG 0x1a74527
-    uint8 _pad_0175[0x3];
+    DynArray<uint32> m_aUnk0148;                 // +0x148  a list that grows: what adds to one or frees it is handed this, Steam 0x1166fe8, GOG 0x1194a30
+    DynArray<uint32> m_aUnk0160;                 // +0x160  a list that grows: what adds to one or frees it is handed this, Steam 0x1166fe8, GOG 0x1194a30
     Reference<BaseClass> m_refUnk0178;           // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x22066f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     float m_fTriggeringObjectX;                  // +0x1A0  derived
     //     Lua TriggerSpatialBase:GetTriggeringObjectX: this field is the method's only effect on self.
@@ -89,14 +81,8 @@ static_assert(offsetof(TriggerSpatialBase, m_pUnk0128) == 0x128, "TriggerSpatial
 static_assert(offsetof(TriggerSpatialBase, m_nUnk0130) == 0x130, "TriggerSpatialBase::m_nUnk0130");
 static_assert(offsetof(TriggerSpatialBase, m_pUnk0138) == 0x138, "TriggerSpatialBase::m_pUnk0138");
 static_assert(offsetof(TriggerSpatialBase, m_Unk0140) == 0x140, "TriggerSpatialBase::m_Unk0140");
-static_assert(offsetof(TriggerSpatialBase, m_pUnk0148) == 0x148, "TriggerSpatialBase::m_pUnk0148");
-static_assert(offsetof(TriggerSpatialBase, m_pUnk0150) == 0x150, "TriggerSpatialBase::m_pUnk0150");
-static_assert(offsetof(TriggerSpatialBase, m_nUnk0158) == 0x158, "TriggerSpatialBase::m_nUnk0158");
-static_assert(offsetof(TriggerSpatialBase, m_bUnk015C) == 0x15C, "TriggerSpatialBase::m_bUnk015C");
-static_assert(offsetof(TriggerSpatialBase, m_pUnk0160) == 0x160, "TriggerSpatialBase::m_pUnk0160");
-static_assert(offsetof(TriggerSpatialBase, m_pUnk0168) == 0x168, "TriggerSpatialBase::m_pUnk0168");
-static_assert(offsetof(TriggerSpatialBase, m_nUnk0170) == 0x170, "TriggerSpatialBase::m_nUnk0170");
-static_assert(offsetof(TriggerSpatialBase, m_bUnk0174) == 0x174, "TriggerSpatialBase::m_bUnk0174");
+static_assert(offsetof(TriggerSpatialBase, m_aUnk0148) == 0x148, "TriggerSpatialBase::m_aUnk0148");
+static_assert(offsetof(TriggerSpatialBase, m_aUnk0160) == 0x160, "TriggerSpatialBase::m_aUnk0160");
 static_assert(offsetof(TriggerSpatialBase, m_refUnk0178) == 0x178, "TriggerSpatialBase::m_refUnk0178");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectX) == 0x1A0, "TriggerSpatialBase::m_fTriggeringObjectX");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectY) == 0x1A4, "TriggerSpatialBase::m_fTriggeringObjectY");

@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/CClientKeyframerUnk0238Entry.hpp"
 
 namespace sow {
 
@@ -265,42 +266,9 @@ public:
     uint8 _pad_0240[0x10];
     uint64 m_Unk0250;                            // +0x250  kind not proven: compared with zero, Steam 0xedcb4, GOG 0x237035
     uint64 m_Unk0258;                            // +0x258  kind not proven: used as an unsigned number, Steam 0x2fe8a9, GOG 0x1ff9d9
-    struct Unk0260View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a5caa6, GOG 0x1a7e48a
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a5cab1, GOG 0x1a7e495
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a5cabc, GOG 0x1a7e4a0
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0xed9f8, GOG 0x10cc1c
-        float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x257a27, GOG 0x113967
-        float m_fUnk002C;                        // +0x2C  a float instruction uses it, Steam 0x257a2c, GOG 0x11396c
-        float m_fUnk0030;                        // +0x30  a float instruction uses it, Steam 0x257a32, GOG 0x113972
-        float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x257693, GOG 0x1135d3
-        float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x2576a8, GOG 0x1135e8
-        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x2576c3, GOG 0x113603
-        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x2576ae, GOG 0x1135ee
-        uint8 _pad_0044[0x8];
-        uint32 m_Unk004C;                        // +0x4C  only moved: read, Steam 0x1154a67, GOG 0x1185a1b
-    };
-    Unk0260View* m_pUnk0260;                     // +0x260  memory is reached through it, Steam 0xed95b, GOG 0x1135d3
+    DynArray<CClientKeyframerUnk0238Entry> m_aUnk0260; // +0x260  a list that grows: what adds to one or frees it is handed this, Steam 0x1a5c95c, GOG 0x1a7e340
     // +0x260 r:i64: Lua KeyFramer:SetEnabled
-    struct Unk0268View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18d77f, GOG 0x1f9e13
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x18d76c, GOG 0x1f9e00
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x18d782, GOG 0x1f9e16
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x18d91a, GOG 0x1f9fae
-        uint8 _pad_0010[0x20];
-        uint32 m_Unk0030;                        // +0x30  only moved: written, Steam 0x7fd982, GOG 0x7f96c2
-        uint32 m_Unk0034;                        // +0x34  only moved: written, Steam 0x7fe6fc, GOG 0x7f9778
-        uint8 _pad_0038[0x14];
-        uint32 m_Unk004C;                        // +0x4C  only moved: written, Steam 0x7fd982, GOG 0x7f96c2
-        uint32 m_Unk0050;                        // +0x50  only moved: written, Steam 0x7fe6fc, GOG 0x7f9778
-    };
-    Unk0268View* m_pUnk0268;                     // +0x268  memory is reached through it, Steam 0x18d76c, GOG 0x1f9e00
     // +0x268 r:i64: Lua KeyFramer:SetEnabled
-    uint32 m_nUnk0270;                           // +0x270  used as an unsigned number, Steam 0x1a5c9a6, GOG 0x1a7e38a
-    uint8 m_bUnk0274;                            // +0x274  set to 1, Steam 0x1a5ca70, GOG 0x1a7e454
-    uint8 _pad_0275[0x3];
     float m_fUnk0278;                            // +0x278  a float instruction uses it, Steam 0x2577b2, GOG 0x1136f2
     float m_fUnk027C;                            // +0x27C  a float instruction uses it, Steam 0x2577b7, GOG 0x1136f7
     float m_fUnk0280;                            // +0x280  a float instruction uses it, Steam 0x2577bd, GOG 0x1136fd
@@ -414,10 +382,7 @@ static_assert(offsetof(KeyFramer, m_pUnk0230) == 0x230, "KeyFramer::m_pUnk0230")
 static_assert(offsetof(KeyFramer, m_pUnk0238) == 0x238, "KeyFramer::m_pUnk0238");
 static_assert(offsetof(KeyFramer, m_Unk0250) == 0x250, "KeyFramer::m_Unk0250");
 static_assert(offsetof(KeyFramer, m_Unk0258) == 0x258, "KeyFramer::m_Unk0258");
-static_assert(offsetof(KeyFramer, m_pUnk0260) == 0x260, "KeyFramer::m_pUnk0260");
-static_assert(offsetof(KeyFramer, m_pUnk0268) == 0x268, "KeyFramer::m_pUnk0268");
-static_assert(offsetof(KeyFramer, m_nUnk0270) == 0x270, "KeyFramer::m_nUnk0270");
-static_assert(offsetof(KeyFramer, m_bUnk0274) == 0x274, "KeyFramer::m_bUnk0274");
+static_assert(offsetof(KeyFramer, m_aUnk0260) == 0x260, "KeyFramer::m_aUnk0260");
 static_assert(offsetof(KeyFramer, m_fUnk0278) == 0x278, "KeyFramer::m_fUnk0278");
 static_assert(offsetof(KeyFramer, m_fUnk027C) == 0x27C, "KeyFramer::m_fUnk027C");
 static_assert(offsetof(KeyFramer, m_fUnk0280) == 0x280, "KeyFramer::m_fUnk0280");
@@ -472,24 +437,6 @@ static_assert(offsetof(KeyFramer::Unk0228View, m_pUnk0008) == 0x8, "KeyFramer::U
 static_assert(offsetof(KeyFramer::Unk0238View, m_pUnk0050) == 0x50, "KeyFramer::Unk0238View::m_pUnk0050");
 static_assert(offsetof(KeyFramer::Unk0238View, m_pUnk0058) == 0x58, "KeyFramer::Unk0238View::m_pUnk0058");
 static_assert(offsetof(KeyFramer::Unk0238View, m_pUnk0088) == 0x88, "KeyFramer::Unk0238View::m_pUnk0088");
-static_assert(offsetof(KeyFramer::Unk0260View, m_pUnk0000) == 0x0, "KeyFramer::Unk0260View::m_pUnk0000");
-static_assert(offsetof(KeyFramer::Unk0260View, m_pUnk0008) == 0x8, "KeyFramer::Unk0260View::m_pUnk0008");
-static_assert(offsetof(KeyFramer::Unk0260View, m_pUnk0010) == 0x10, "KeyFramer::Unk0260View::m_pUnk0010");
-static_assert(offsetof(KeyFramer::Unk0260View, m_pUnk0020) == 0x20, "KeyFramer::Unk0260View::m_pUnk0020");
-static_assert(offsetof(KeyFramer::Unk0260View, m_fUnk0028) == 0x28, "KeyFramer::Unk0260View::m_fUnk0028");
-static_assert(offsetof(KeyFramer::Unk0260View, m_fUnk002C) == 0x2C, "KeyFramer::Unk0260View::m_fUnk002C");
-static_assert(offsetof(KeyFramer::Unk0260View, m_fUnk0030) == 0x30, "KeyFramer::Unk0260View::m_fUnk0030");
-static_assert(offsetof(KeyFramer::Unk0260View, m_fUnk0034) == 0x34, "KeyFramer::Unk0260View::m_fUnk0034");
-static_assert(offsetof(KeyFramer::Unk0260View, m_fUnk0038) == 0x38, "KeyFramer::Unk0260View::m_fUnk0038");
-static_assert(offsetof(KeyFramer::Unk0260View, m_fUnk003C) == 0x3C, "KeyFramer::Unk0260View::m_fUnk003C");
-static_assert(offsetof(KeyFramer::Unk0260View, m_fUnk0040) == 0x40, "KeyFramer::Unk0260View::m_fUnk0040");
-static_assert(offsetof(KeyFramer::Unk0260View, m_Unk004C) == 0x4C, "KeyFramer::Unk0260View::m_Unk004C");
-static_assert(offsetof(KeyFramer::Unk0268View, m_pUnk0000) == 0x0, "KeyFramer::Unk0268View::m_pUnk0000");
-static_assert(offsetof(KeyFramer::Unk0268View, m_pUnk0008) == 0x8, "KeyFramer::Unk0268View::m_pUnk0008");
-static_assert(offsetof(KeyFramer::Unk0268View, m_Unk0030) == 0x30, "KeyFramer::Unk0268View::m_Unk0030");
-static_assert(offsetof(KeyFramer::Unk0268View, m_Unk0034) == 0x34, "KeyFramer::Unk0268View::m_Unk0034");
-static_assert(offsetof(KeyFramer::Unk0268View, m_Unk004C) == 0x4C, "KeyFramer::Unk0268View::m_Unk004C");
-static_assert(offsetof(KeyFramer::Unk0268View, m_Unk0050) == 0x50, "KeyFramer::Unk0268View::m_Unk0050");
 static_assert(offsetof(KeyFramer::Unk02C8View, m_fUnk0004) == 0x4, "KeyFramer::Unk02C8View::m_fUnk0004");
 static_assert(offsetof(KeyFramer::Unk02C8View, m_fUnk0008) == 0x8, "KeyFramer::Unk02C8View::m_fUnk0008");
 static_assert(offsetof(KeyFramer::Unk02C8View, m_fUnk000C) == 0xC, "KeyFramer::Unk02C8View::m_fUnk000C");

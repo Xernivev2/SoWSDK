@@ -36,41 +36,15 @@ public:
         void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x116339e, GOG 0x1194656
     };
     Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x1163393, GOG 0x119463f
-    struct Unk0140View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1bf1500, GOG 0x1c0edb4
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1bf150a, GOG 0x1c0edbe
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1bf1515, GOG 0x1c0edc9
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1bf18dc, GOG 0x1c0f190
-    };
-    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0148View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1bf1357, GOG 0x1c0ec0b
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1bf18ea, GOG 0x1c0f19e
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1bf1344, GOG 0x1c0ebf8
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1bf135a, GOG 0x1c0ec0e
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1bf18ee, GOG 0x1c0f1a2
-    };
-    Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x1bf1344, GOG 0x1c0ebf8
-    uint32 m_nUnk0150;                           // +0x150  used as an unsigned number, Steam 0x1bf124a, GOG 0x1c0eafe
-    uint8 m_bUnk0154;                            // +0x154  set to 1, Steam 0x1bf12ea, GOG 0x1c0eb9e
+    DynArray<Reference<void>> m_aUnk0140;        // +0x140  a list that grows: what adds to one or frees it is handed this, Steam 0x1bf1204, GOG 0x1c0eab8
     // +0x158  8 bytes moved at once, one field or several: read, Steam 0x7644e0, GOG 0x75f780
-    uint8 _pad_0155[0xB];
+    uint8 _pad_0158[0x8];
 };
 static_assert(sizeof(AtmosphereVolume) == 0x160, "AtmosphereVolume size");
 static_assert(offsetof(AtmosphereVolume, m_pUnk0130) == 0x130, "AtmosphereVolume::m_pUnk0130");
 static_assert(offsetof(AtmosphereVolume, m_pUnk0138) == 0x138, "AtmosphereVolume::m_pUnk0138");
-static_assert(offsetof(AtmosphereVolume, m_pUnk0140) == 0x140, "AtmosphereVolume::m_pUnk0140");
-static_assert(offsetof(AtmosphereVolume, m_pUnk0148) == 0x148, "AtmosphereVolume::m_pUnk0148");
-static_assert(offsetof(AtmosphereVolume, m_nUnk0150) == 0x150, "AtmosphereVolume::m_nUnk0150");
-static_assert(offsetof(AtmosphereVolume, m_bUnk0154) == 0x154, "AtmosphereVolume::m_bUnk0154");
+static_assert(offsetof(AtmosphereVolume, m_aUnk0140) == 0x140, "AtmosphereVolume::m_aUnk0140");
 static_assert(offsetof(AtmosphereVolume::Unk0130View, m_pUnk96090) == 0x96090, "AtmosphereVolume::Unk0130View::m_pUnk96090");
 static_assert(offsetof(AtmosphereVolume::Unk0138View, m_pUnk0018) == 0x18, "AtmosphereVolume::Unk0138View::m_pUnk0018");
-static_assert(offsetof(AtmosphereVolume::Unk0140View, m_pUnk0000) == 0x0, "AtmosphereVolume::Unk0140View::m_pUnk0000");
-static_assert(offsetof(AtmosphereVolume::Unk0140View, m_pUnk0008) == 0x8, "AtmosphereVolume::Unk0140View::m_pUnk0008");
-static_assert(offsetof(AtmosphereVolume::Unk0140View, m_pUnk0010) == 0x10, "AtmosphereVolume::Unk0140View::m_pUnk0010");
-static_assert(offsetof(AtmosphereVolume::Unk0140View, m_pUnk0020) == 0x20, "AtmosphereVolume::Unk0140View::m_pUnk0020");
-static_assert(offsetof(AtmosphereVolume::Unk0148View, m_pUnk0000) == 0x0, "AtmosphereVolume::Unk0148View::m_pUnk0000");
-static_assert(offsetof(AtmosphereVolume::Unk0148View, m_pUnk0008) == 0x8, "AtmosphereVolume::Unk0148View::m_pUnk0008");
 
 }  // namespace sow

@@ -109,24 +109,12 @@ public:
         uint8 _pad_0050[0x8];
         void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x274b8b, GOG 0x2aef27
         db::Combat_MaterialOverrideSetup* m_pTowerMaterialControllerSetup; // +0x60  the setting Region.ResurrectionTowerSetup.TowerMaterialControllerSetup fills it, a record of type Combat.MaterialOverrideSetup, Steam 0x739bf2, GOG 0x5bfc32; it leads to a Combat.MaterialOverrideSetup record: a getter of its settings is handed it, Steam 0x58ea78, GOG 0x5c0be4; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
-        void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x6f3912, GOG 0x6f94f2
-        uint32 m_nUnk0078;                       // +0x78  used as an unsigned number, Steam 0x6f3905, GOG 0x6f94e5
-        uint8 m_bUnk007C;                        // +0x7C  set to 1, Steam 0x6f3986, GOG 0x6f9566
-        uint8 _pad_007D[0x3];
+        DynArray<uint64> m_aUnk0068;             // +0x68  a list that grows: what adds to one or frees it is handed this, Steam 0x2ebc00, GOG 0x49a29c
         uint64 m_Unk0080;                        // +0x80  kind not proven: compared with zero, Steam 0x58e3c5, GOG 0x5c1239
         void* m_pUnk0088;                        // +0x88  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
         void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
-        void* m_pUnk0098;                        // +0x98  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk00A0;                        // +0xA0  memory is reached through it, Steam 0x73a698, GOG 0x5bfb92
-        uint32 m_nUnk00A8;                       // +0xA8  used as an unsigned number, Steam 0x73a87a, GOG 0x5bf87a
-        uint8 m_Unk00AC;                         // +0xAC  kind not proven: compared with zero, Steam 0x73ab55, GOG 0x5bf8d9
-        uint8 _pad_00AD[0x3];
-        void* m_pUnk00B0;                        // +0xB0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk00B8;                        // +0xB8  memory is reached through it, Steam 0x73a698, GOG 0x5bfb92
-        uint32 m_nUnk00C0;                       // +0xC0  used as an unsigned number, Steam 0x73a87a, GOG 0x5bf87a
-        uint8 m_Unk00C4;                         // +0xC4  kind not proven: compared with zero, Steam 0x73ab55, GOG 0x5bf8d9
-        uint8 _pad_00C5[0x3];
+        DynArray<Bytes<0x40>> m_aUnk0098;        // +0x98  a list that grows: what adds to one or frees it is handed this, Steam 0x73a858, GOG 0x5bf85c
+        DynArray<Bytes<0x40>> m_aUnk00B0;        // +0xB0  a list that grows: what adds to one or frees it is handed this, Steam 0x73a858, GOG 0x5bf85c
         void* m_pUnk00C8;                        // +0xC8  an address is stored in it, Steam 0x1752ad, GOG 0x1e1969
         void* m_pUnk00D0;                        // +0xD0  memory is reached through it, Steam 0x176305, GOG 0x1e2859
         float m_fUnk00D8;                        // +0xD8  a float instruction uses it, Steam 0x58b4a1, GOG 0x27a3cd
@@ -141,10 +129,7 @@ public:
         uint8 _pad_00EE[0x2];
         db::Combat_MaterialTransform* m_pUnk00F0; // +0xF0  it leads to a Combat.MaterialTransform record: a getter of its settings is handed it, Steam 0x58b94c, GOG 0x27a878; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 _pad_00F8[0x8];
-        void* m_pUnk0100;                        // +0x100  memory is reached through it, Steam 0x4d6af5, GOG 0x27a63a
-        void* m_pUnk0108;                        // +0x108  memory is reached through it, Steam 0x58e849, GOG 0x5c1051
-        uint32 m_nUnk0110;                       // +0x110  used as an unsigned number, Steam 0x58e838, GOG 0x5c1040
-        uint8 m_bUnk0114;                        // +0x114  set to 1, Steam 0x58e8d3, GOG 0x5c10db
+        DynArray<uint64> m_aUnk0100;             // +0x100  a list that grows: what adds to one or frees it is handed this, Steam 0x58e7f8, GOG 0x5c1000
     };
     Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0x1752ad, GOG 0x1e1969
     // +0x178 r:i64: Lua ResurrectionTower:OverrideCombatMaterialTransform
@@ -238,25 +223,7 @@ public:
     uint32 m_Unk0490;                            // +0x490  only moved: read, Steam 0x10eb38, GOG 0x42dde8
     uint8 m_Unk0494;                             // +0x494  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_0495[0x3];
-    struct Unk0498View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x10ce9c, GOG 0x28eaac
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x10cea6, GOG 0x28eab6
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x10ceb1, GOG 0x28eac1
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x403e6f, GOG 0x22066f
-    };
-    Unk0498View* m_pUnk0498;                     // +0x498  memory is reached through it, Steam 0x10ce9c, GOG 0x28eaac
-    struct Unk04A0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1100eb, GOG 0x1f9e13
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x18d76c, GOG 0x1f9e00
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x18d782, GOG 0x1f9e16
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x18d91a, GOG 0x1f9fae
-    };
-    Unk04A0View* m_pUnk04A0;                     // +0x4A0  memory is reached through it, Steam 0x1100eb, GOG 0x1f9e00
-    uint32 m_nUnk04A8;                           // +0x4A8  used as an unsigned number, Steam 0x1100d2, GOG 0x42fac2
-    uint8 m_bUnk04AC;                            // +0x4AC  set to 1, Steam 0x11016d, GOG 0x42fb5d
-    uint8 _pad_04AD[0x3];
+    DynArray<Reference<BaseClass>> m_aUnk0498;   // +0x498  a list that grows: what adds to one or frees it is handed this, Steam 0x110078, GOG 0x42fa68
     Reference<ResurrectionTowerUnk0158View> m_refUnk04B0; // +0x4B0  a reference: the table of one lies in it, its type's function Steam 0x7f5710, GOG 0x7f1490; what it leads to, at its +0x20: memory is reached through it, Steam 0x1a159a8, GOG 0x1a376e8
     Reference<void> m_refUnk04D8;                // +0x4D8  a reference: the table of one lies in it, its type's function Steam 0x7f5700, GOG 0x7f1480; what it leads to, at its +0x20: kind not proven: compared, Steam 0x1a13bc6, GOG 0x1a35906
 };
@@ -347,10 +314,7 @@ static_assert(offsetof(ResurrectionTower, m_Unk048D) == 0x48D, "ResurrectionTowe
 static_assert(offsetof(ResurrectionTower, m_nUnk048E) == 0x48E, "ResurrectionTower::m_nUnk048E");
 static_assert(offsetof(ResurrectionTower, m_Unk0490) == 0x490, "ResurrectionTower::m_Unk0490");
 static_assert(offsetof(ResurrectionTower, m_Unk0494) == 0x494, "ResurrectionTower::m_Unk0494");
-static_assert(offsetof(ResurrectionTower, m_pUnk0498) == 0x498, "ResurrectionTower::m_pUnk0498");
-static_assert(offsetof(ResurrectionTower, m_pUnk04A0) == 0x4A0, "ResurrectionTower::m_pUnk04A0");
-static_assert(offsetof(ResurrectionTower, m_nUnk04A8) == 0x4A8, "ResurrectionTower::m_nUnk04A8");
-static_assert(offsetof(ResurrectionTower, m_bUnk04AC) == 0x4AC, "ResurrectionTower::m_bUnk04AC");
+static_assert(offsetof(ResurrectionTower, m_aUnk0498) == 0x498, "ResurrectionTower::m_aUnk0498");
 static_assert(offsetof(ResurrectionTower, m_refUnk04B0) == 0x4B0, "ResurrectionTower::m_refUnk04B0");
 static_assert(offsetof(ResurrectionTower, m_refUnk04D8) == 0x4D8, "ResurrectionTower::m_refUnk04D8");
 static_assert(offsetof(ResurrectionTower::Unk0120View, m_pUnk0008) == 0x8, "ResurrectionTower::Unk0120View::m_pUnk0008");
@@ -368,21 +332,12 @@ static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0040) == 0x40, "Res
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0048) == 0x48, "ResurrectionTower::Unk0178View::m_pUnk0048");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0058) == 0x58, "ResurrectionTower::Unk0178View::m_pUnk0058");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pTowerMaterialControllerSetup) == 0x60, "ResurrectionTower::Unk0178View::m_pTowerMaterialControllerSetup");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0068) == 0x68, "ResurrectionTower::Unk0178View::m_pUnk0068");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0070) == 0x70, "ResurrectionTower::Unk0178View::m_pUnk0070");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_nUnk0078) == 0x78, "ResurrectionTower::Unk0178View::m_nUnk0078");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_bUnk007C) == 0x7C, "ResurrectionTower::Unk0178View::m_bUnk007C");
+static_assert(offsetof(ResurrectionTower::Unk0178View, m_aUnk0068) == 0x68, "ResurrectionTower::Unk0178View::m_aUnk0068");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_Unk0080) == 0x80, "ResurrectionTower::Unk0178View::m_Unk0080");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0088) == 0x88, "ResurrectionTower::Unk0178View::m_pUnk0088");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0090) == 0x90, "ResurrectionTower::Unk0178View::m_pUnk0090");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0098) == 0x98, "ResurrectionTower::Unk0178View::m_pUnk0098");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk00A0) == 0xA0, "ResurrectionTower::Unk0178View::m_pUnk00A0");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_nUnk00A8) == 0xA8, "ResurrectionTower::Unk0178View::m_nUnk00A8");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_Unk00AC) == 0xAC, "ResurrectionTower::Unk0178View::m_Unk00AC");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk00B0) == 0xB0, "ResurrectionTower::Unk0178View::m_pUnk00B0");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk00B8) == 0xB8, "ResurrectionTower::Unk0178View::m_pUnk00B8");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_nUnk00C0) == 0xC0, "ResurrectionTower::Unk0178View::m_nUnk00C0");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_Unk00C4) == 0xC4, "ResurrectionTower::Unk0178View::m_Unk00C4");
+static_assert(offsetof(ResurrectionTower::Unk0178View, m_aUnk0098) == 0x98, "ResurrectionTower::Unk0178View::m_aUnk0098");
+static_assert(offsetof(ResurrectionTower::Unk0178View, m_aUnk00B0) == 0xB0, "ResurrectionTower::Unk0178View::m_aUnk00B0");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk00C8) == 0xC8, "ResurrectionTower::Unk0178View::m_pUnk00C8");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk00D0) == 0xD0, "ResurrectionTower::Unk0178View::m_pUnk00D0");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_fUnk00D8) == 0xD8, "ResurrectionTower::Unk0178View::m_fUnk00D8");
@@ -393,15 +348,6 @@ static_assert(offsetof(ResurrectionTower::Unk0178View, m_bUnk00EA) == 0xEA, "Res
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_bUnk00EC) == 0xEC, "ResurrectionTower::Unk0178View::m_bUnk00EC");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_Unk00ED) == 0xED, "ResurrectionTower::Unk0178View::m_Unk00ED");
 static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk00F0) == 0xF0, "ResurrectionTower::Unk0178View::m_pUnk00F0");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0100) == 0x100, "ResurrectionTower::Unk0178View::m_pUnk0100");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_pUnk0108) == 0x108, "ResurrectionTower::Unk0178View::m_pUnk0108");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_nUnk0110) == 0x110, "ResurrectionTower::Unk0178View::m_nUnk0110");
-static_assert(offsetof(ResurrectionTower::Unk0178View, m_bUnk0114) == 0x114, "ResurrectionTower::Unk0178View::m_bUnk0114");
-static_assert(offsetof(ResurrectionTower::Unk0498View, m_pUnk0000) == 0x0, "ResurrectionTower::Unk0498View::m_pUnk0000");
-static_assert(offsetof(ResurrectionTower::Unk0498View, m_pUnk0008) == 0x8, "ResurrectionTower::Unk0498View::m_pUnk0008");
-static_assert(offsetof(ResurrectionTower::Unk0498View, m_pUnk0010) == 0x10, "ResurrectionTower::Unk0498View::m_pUnk0010");
-static_assert(offsetof(ResurrectionTower::Unk0498View, m_pUnk0020) == 0x20, "ResurrectionTower::Unk0498View::m_pUnk0020");
-static_assert(offsetof(ResurrectionTower::Unk04A0View, m_pUnk0000) == 0x0, "ResurrectionTower::Unk04A0View::m_pUnk0000");
-static_assert(offsetof(ResurrectionTower::Unk04A0View, m_pUnk0008) == 0x8, "ResurrectionTower::Unk04A0View::m_pUnk0008");
+static_assert(offsetof(ResurrectionTower::Unk0178View, m_aUnk0100) == 0x100, "ResurrectionTower::Unk0178View::m_aUnk0100");
 
 }  // namespace sow

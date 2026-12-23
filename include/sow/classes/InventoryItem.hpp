@@ -49,11 +49,7 @@ public:
         void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x3fd2ac, GOG 0x429d64
     };
     Reference<Unk0140View> m_refUnk0120;         // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7956b0, GOG 0x78f9c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x120440, GOG 0x139ef8
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x10de1d, GOG 0x170eec
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x3ff5a1, GOG 0x42bb39
-    uint32 m_nUnk0158;                           // +0x158  used as an unsigned number, Steam 0x3fdb7d, GOG 0x42a635
-    uint8 m_Unk015C;                             // +0x15C  kind not proven: compared with zero, Steam 0x37bf14, GOG 0x42a69e
-    uint8 _pad_015D[0x3];
+    DynArray<void*> m_aUnk0148;                  // +0x148  a list that grows: what adds to one or frees it is handed this, Steam 0x3fdb60, GOG 0x42a618
     Reference<saved::Inventory> m_refUnk0160;    // +0x160  a reference: the table of one lies in it, its type's function Steam 0x4f3be0, GOG 0x51f610; what it leads to, at its +0x20: memory is reached through it, Steam 0x10c2a7, GOG 0x109de4. It leads to a Inventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x10c290, GOG 0x109dd8.
     db::Combat_WeaponType* m_pWeaponType;        // +0x188  the setting Inventory.Item.WeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfa9, GOG 0x429a61; an address is stored in it, Steam 0x3fcfa9, GOG 0x429a61
     db::Combat_WeaponType* m_pSecondaryWeaponType; // +0x190  the setting Inventory.EquippedItemData.SecondaryWeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfbc, GOG 0x429a74; an address is stored in it, Steam 0x3fcfbc, GOG 0x429a74
@@ -61,11 +57,7 @@ public:
     db::Combat_Buff* m_pActiveAndUnsheathedWeaponBuff; // +0x1A0  the setting Inventory.Item.ActiveAndUnsheathedWeaponBuff fills it, a record of type Combat.Buff, Steam 0x3fd0eb, GOG 0x429ba3; it leads to a Combat.Buff record: a getter of its settings is handed it, Steam 0x36ad8c, GOG 0x510280; memory is reached through it, Steam 0x106a3b, GOG 0x10d756
     uint64 m_Unk01A8;                            // +0x1A8  kind not proven: compared with zero, Steam 0x3fefd3, GOG 0x42b56b
     uint64 m_Unk01B0;                            // +0x1B0  kind not proven: compared with zero, Steam 0x3fe06a, GOG 0x42c3ee
-    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x10cf554, GOG 0x4fcbf5
-    uint64 m_Unk01C0;                            // +0x1C0  kind not proven: compared, Steam 0x37be85, GOG 0x55196d
-    uint8 _pad_01C8[0x4];
-    uint8 m_Unk01CC;                             // +0x1CC  kind not proven: compared with zero, Steam 0x37d7e4, GOG 0x551c14
-    uint8 _pad_01CD[0x3];
+    DynArray<void*> m_aUnk01B8;                  // +0x1B8  a list that grows: what adds to one or frees it is handed this, Steam 0x37d7c8, GOG 0x551bf8
     uint16 m_nUnk01D0;                           // +0x1D0  masked, Steam 0x3e4a5f, GOG 0x4f391f
     uint16 m_nUnk01D2;                           // +0x1D2  masked, Steam 0x3e4a5f, GOG 0x4f391f
     uint8 m_Unk01D4;                             // +0x1D4  only moved: read, Steam 0x3fefbd, GOG 0x42b555
@@ -94,10 +86,7 @@ public:
 };
 static_assert(sizeof(InventoryItem) == 0x1F8, "InventoryItem size");
 static_assert(offsetof(InventoryItem, m_refUnk0120) == 0x120, "InventoryItem::m_refUnk0120");
-static_assert(offsetof(InventoryItem, m_pUnk0148) == 0x148, "InventoryItem::m_pUnk0148");
-static_assert(offsetof(InventoryItem, m_pUnk0150) == 0x150, "InventoryItem::m_pUnk0150");
-static_assert(offsetof(InventoryItem, m_nUnk0158) == 0x158, "InventoryItem::m_nUnk0158");
-static_assert(offsetof(InventoryItem, m_Unk015C) == 0x15C, "InventoryItem::m_Unk015C");
+static_assert(offsetof(InventoryItem, m_aUnk0148) == 0x148, "InventoryItem::m_aUnk0148");
 static_assert(offsetof(InventoryItem, m_refUnk0160) == 0x160, "InventoryItem::m_refUnk0160");
 static_assert(offsetof(InventoryItem, m_pWeaponType) == 0x188, "InventoryItem::m_pWeaponType");
 static_assert(offsetof(InventoryItem, m_pSecondaryWeaponType) == 0x190, "InventoryItem::m_pSecondaryWeaponType");
@@ -105,9 +94,7 @@ static_assert(offsetof(InventoryItem, m_Unk0198) == 0x198, "InventoryItem::m_Unk
 static_assert(offsetof(InventoryItem, m_pActiveAndUnsheathedWeaponBuff) == 0x1A0, "InventoryItem::m_pActiveAndUnsheathedWeaponBuff");
 static_assert(offsetof(InventoryItem, m_Unk01A8) == 0x1A8, "InventoryItem::m_Unk01A8");
 static_assert(offsetof(InventoryItem, m_Unk01B0) == 0x1B0, "InventoryItem::m_Unk01B0");
-static_assert(offsetof(InventoryItem, m_pUnk01B8) == 0x1B8, "InventoryItem::m_pUnk01B8");
-static_assert(offsetof(InventoryItem, m_Unk01C0) == 0x1C0, "InventoryItem::m_Unk01C0");
-static_assert(offsetof(InventoryItem, m_Unk01CC) == 0x1CC, "InventoryItem::m_Unk01CC");
+static_assert(offsetof(InventoryItem, m_aUnk01B8) == 0x1B8, "InventoryItem::m_aUnk01B8");
 static_assert(offsetof(InventoryItem, m_nUnk01D0) == 0x1D0, "InventoryItem::m_nUnk01D0");
 static_assert(offsetof(InventoryItem, m_nUnk01D2) == 0x1D2, "InventoryItem::m_nUnk01D2");
 static_assert(offsetof(InventoryItem, m_Unk01D4) == 0x1D4, "InventoryItem::m_Unk01D4");

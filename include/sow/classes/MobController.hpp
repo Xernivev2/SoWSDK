@@ -84,13 +84,9 @@ public:
         return reinterpret_cast<void (*)(MobController*, void*)>(at)(this, pMoodList);
     }
 
-    void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    DynArray<uint64> m_aUnk0120;                 // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x180ab20, GOG 0x1833414
     // +0x120 r:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x180ab5a, GOG 0x183344e
     // +0x128 ptr/r:i64/w:i64: Lua MobController:ActivateMob, MobController:ActivateMobWithSeed, MobController:RemoveMoodList
-    uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x180ab4d, GOG 0x1833441
-    uint8 m_bUnk0134;                            // +0x134  set to 1, Steam 0x180abcd, GOG 0x18334c1
-    uint8 _pad_0135[0x3];
     struct Unk0138View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x180b5ee, GOG 0x1833d16
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x180b5f8, GOG 0x1833d20
@@ -124,10 +120,7 @@ public:
     uint8 _pad_0151[0xF];
 };
 static_assert(sizeof(MobController) == 0x160, "MobController size");
-static_assert(offsetof(MobController, m_pUnk0120) == 0x120, "MobController::m_pUnk0120");
-static_assert(offsetof(MobController, m_pUnk0128) == 0x128, "MobController::m_pUnk0128");
-static_assert(offsetof(MobController, m_nUnk0130) == 0x130, "MobController::m_nUnk0130");
-static_assert(offsetof(MobController, m_bUnk0134) == 0x134, "MobController::m_bUnk0134");
+static_assert(offsetof(MobController, m_aUnk0120) == 0x120, "MobController::m_aUnk0120");
 static_assert(offsetof(MobController, m_pUnk0138) == 0x138, "MobController::m_pUnk0138");
 static_assert(offsetof(MobController, m_nUnk0140) == 0x140, "MobController::m_nUnk0140");
 static_assert(offsetof(MobController, m_nLocator) == 0x148, "MobController::m_nLocator");

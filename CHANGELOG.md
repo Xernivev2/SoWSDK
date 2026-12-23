@@ -365,6 +365,13 @@ virtual function is a breaking change.
   `m_fTargetPlaybackRate` and `m_fMinTime` are `CCharacter::m_aUnk1B40[i]`'s, one in each of 8, beside the `Ragdoll.Sequence` record it plays. The views
   such members led to are the element's too (`WorldUIFortPiece::Unk0120Entry::Unk0008View`).
   82 new mutants: 2,641 in all.
+- Item 3.18, step 3: the lists that grow. 448 members are a `DynArray<T>` (`sow/core.hpp`) in place of the four fields each was read as (`sdkgen/growing.py`),
+  224 in 76 classes and 224 in the views of what pointers lead to: `for (auto& objective : quest->m_aUnk0190)` goes over a quest's objectives. 99 hold
+  references, 37 pointers to records, 22 a struct with the uses of every element; the rest say how long an element is, but for one.
+  CHANGED: 770 members of 75 classes, none of them with a name of its own, are parts of a list, and the views of a list's first element are gone with
+  them: `Quest::Unk0190View`'s `m_nInitialProgress` and `m_nCompleteProgress` are `Quest::Unk0190Entry`'s, with its `m_pObjective` and `m_bRequired`. An
+  array of lists is one (`CombatListener::m_aUnk0120`, a `DynArray<db::Record*>[30]`, had elements of a struct `Unk0120Entry`).
+  128 new mutants: 2,769 in all.
 
 ## 0.2.0 (2026-12-18)
 

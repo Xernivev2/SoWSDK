@@ -14,6 +14,7 @@ import pytest
 
 from sdkgen import emit_cpp, fields, pointed
 from sdkgen.facts import Member
+from sdkgen.growing import Found
 from sdkgen.flowgraph import FlowGraph
 from sdkgen.inner import Inner, tables_of
 from sdkgen.objclass import ObjectClasses
@@ -172,10 +173,10 @@ def _uses(text):
     return {(u.split()[0], int(u.split()[1])): (0x1, 0x2) for u in text.split(", ")}
 
 
-def _got(places, handed=None, asked=None, needs=None, held=None, inner=None, tables=(), lua=None, past=()):
+def _got(places, handed=None, asked=None, needs=None, held=None, inner=None, tables=(), lua=None, past=(), lists=None):
     """fields.places_of's result: places {"Left+130>10": "float 4"}, handed and asked by member."""
     out = {"places": collections.defaultdict(dict), "handed": {}, "asked": {}, "needs": needs or {}, "held": held or {}, "known": _known(),
-           "tables": set(tables), "lua": lua or {}, "past": {f: {} for f in past},
+           "tables": set(tables), "lists": lists or {}, "images": {}, "lua": lua or {}, "past": {f: {} for f in past},
            "inner": types.SimpleNamespace(read=lambda t: {"places": {(o,): {} for o in (inner or {}).get(t, ())}}, slots=lambda t: SLOTS.get(t, []))}
     for at, text in places.items():
         cls, _plus, path = at.partition("+")
@@ -261,6 +262,21 @@ def test_references_of_one_type_lead_to_one_object():
     assert pointed.read(_got(uses, held=held, inner=dict.fromkeys(SLOTS, ())), METHODS)[0]["references"] == []
 
 
+def test_what_the_lists_hold():
+    """The first elements of lists of one type are one object's, and what their pointers are shown to lead to is said of the type; a list
+    in an object of a class, reached through a pointer, lies in the class."""
+    lists = {("Left", (0x130,)): Found(1, 16, 1), ("Other", (0x10,)): Found(1, 16, 1), ("Other", (0x40, 0x100)): Found(1, 16, 1), ("Other", (0x40, 0x130)): Found(2, 8, 2),
+             ("Other", (0x50, 8)): Found(3, 8, 3), ("Other", (0x58, 8)): Found(3, 8, 3), ("Other", (0x50, 8, 0x10)): Found(3, 8, 3)}
+    got = _got({"Left+130>8": "float 4", "Other+10>0": "load 8", "Other+50>20": "float 4", "Other+30>8": "load 4"}, {"Other+10>0": {(0x11, 0)}, "Other+40": {(0x10, 0)}}, lists=lists)
+    doc, _also = pointed.read(got, METHODS)
+    assert {n: o["pointers"] for n, o in doc["objects"].items()} == {
+        "Left+0x130": ["Left+0x130", "Other+0x10"], "Other+0x30": ["Other+0x30"], "Other+0x40": ["Other+0x40"], "Other+0x50": ["Other+0x50"]}
+    assert [(r["at"], r["size"], r["leads"]) for r in doc["lists"]] == [
+        ("Left+0x130", 16, {"0x0": "Right"}), ("Mid+0x100", 16, {"0x0": "Right"}), ("Other+0x10", 16, {"0x0": "Right"}), ("Other+0x40+0x130", 8, {}),
+        ("Other+0x50+0x8", 8, {})], "one past the class's end is of the object's own, and one behind a pointer nothing is known of is left out"
+    assert "| Lists that grow (roadmap 3.18) | 5, of 3 types |" in pointed.report_lines(doc)
+
+
 def test_a_class_the_uses_speak_against():
     """Proofs of two classes on no one line, and one whose own fields are not what the pointers' uses say, prove none, and
     the document says why; what is done through such a pointer is done to no class."""
@@ -276,7 +292,7 @@ def test_a_class_the_uses_speak_against():
 def _doc(is_="Mid", by=(("method", "0x10", 0),), pointers=("Left+0x150",), use="float", **more):
     rows = [{"offset": "0x8", "width": 4, "kind": use, "signed": None, "uses": [[use, 4, "0x1", "0x2"]]},
             {"offset": "0x10", "why": "", "uses": [["load", 8, "0x1", "0x3"]]}]
-    return {"references": [], "objects": {pointers[0]: {"pointers": list(pointers), "is": is_, "by": [list(x) for x in by], "alike": 1}, **more},
+    return {"references": [], "lists": [], "objects": {pointers[0]: {"pointers": list(pointers), "is": is_, "by": [list(x) for x in by], "alike": 1}, **more},
             "classes": {pointers[0]: rows}}
 
 
@@ -319,6 +335,8 @@ def test_two_builds_pointers_compared():
     assert pointed.compare(a, _doc(use="integer"))["differ"] == ["Left+0x150+0x8"]
     refs = [{"at": "Left+0x130", "type": "0x500", "tables": ["0x71"]}]
     assert pointed.compare(a, a)["references"] == [] and pointed.compare(a, {**a, "references": refs})["references"] == ["Left+0x130"]
+    one = [{"at": "Left+0x130", "type": "0x1", "size": 8, "leads": {}, "references": {}}]
+    assert pointed.compare(a, a)["lists"] == [] and pointed.compare(a, {**a, "lists": one})["lists"] == ["Left+0x130: a list on one build only"]
 
 
 # -- the members and the views ----------------------------------------------------------------------------
@@ -516,7 +534,7 @@ def test_the_fields_the_reports_count():
     """What lies before the address a pointer holds is listed, and counted as no field of what it leads to."""
     rows = [{"offset": o, "width": 4} for o in ("-0x8", "0x8")] + [{"offset": "0x10", "why": ""}]
     refs = [{"at": "A+0x8", "type": "0x1", "tables": []}, {"at": "A+0x40", "type": "0x1", "tables": []}, {"at": "B+0x8", "type": None, "tables": []}]
-    text = pointed.report_lines({"references": refs, "objects": {"a": {"pointers": ["a"], "is": None}}, "classes": {"a": rows}})
+    text = pointed.report_lines({"references": refs, "lists": [], "objects": {"a": {"pointers": ["a"], "is": None}}, "classes": {"a": rows}})
     assert "| References to objects that may go (roadmap 3.18) | 3, of 1 types |" in text
     assert "| Places used of what they lead to | 2 |" in text and "| ... whose width is proven | 1 |" in text
     assert pointed.derived_lines({"a": _object(("Left", 0x130), at=[-8, 0, 8])}, [], [], {}, [])[1] == \
@@ -536,28 +554,28 @@ KINDS = {"BaseClass": 13, "CPlayerObj": 4, "CCharacter": 3, "CWorldUICharacter":
 
 
 def test_the_pointers_of_both_builds():
-    """Measured 2026-12-22: 2,479 pointers lead to 1,479 kinds of object, the same on both builds, 42 of them of a ClassDef
-    class (131 pointers) and none refused; 11,054 fields in 1,186 of them (87 more places lie before the address the
+    """Measured 2026-12-22: 2,395 pointers lead to 1,348 kinds of object, the same on both builds, 42 of them of a ClassDef
+    class (131 pointers) and none refused; 10,818 fields in 1,090 of them (43 more places lie before the address the
     pointer holds), none decided two ways and two on one build alone, one of an object the GOG build shows nothing else of.
     The control: the 814 fields those 42 show that the class's own functions show too are the same."""
     docs = {b: _committed(b) for b in ("steam-1.21", "gog-1.21")}
     r = pointed.compare(docs["steam-1.21"], docs["gog-1.21"])
     assert (r["objects"], r["differ"], len(r["fuller"])) == ([], [], 13)
-    assert (r["alike"], r["one"]) == (11127, ["AINodeUsableAbstract+0x1f0+0x0", "WorldUIMenuManager+0x3f0+0xd8"])
+    assert (r["alike"], r["one"]) == (10847, ["AINodeUsableAbstract+0x1f0+0x0", "WorldUIMenuManager+0x3f0+0xd8"])
     assert set(docs["steam-1.21"]["objects"]) - set(docs["gog-1.21"]["objects"]) == {"AINodeUsableAbstract+0x1f0"}
     for d, only in zip(docs.values(), (1, 0)):
         objs = d["objects"].values()
-        assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1479 + only, 2479 + only) and not [o for o in objs if "refused" in o]
+        assert (len(objs), sum(len(o["pointers"]) for o in objs)) == (1348 + only, 2395 + only) and not [o for o in objs if "refused" in o]
         known = [o for o in objs if o["is"]]
         assert (len(known), sum(len(o["pointers"]) for o in known), sum(o["alike"] for o in known)) == (42, 131, 814)
         assert collections.Counter(o["is"] for o in known) == KINDS
         with open(os.path.join(ROOT, "data", d["build"]["name"], "report.md"), encoding="utf-8") as f:
             text = f.read()
-        assert f"| Pointers followed | {2479 + only}, to {1479 + only} kinds of object |\n| ... to an object of a ClassDef class | 131 |" in text
+        assert f"| Pointers followed | {2395 + only}, to {1348 + only} kinds of object |\n| ... to an object of a ClassDef class | 131 |" in text
         assert "| Proofs of a class that do not agree | 0 |" in text
     got = pointed.together(docs)
     at = [[off for off in o["fields"] if off >= 0] for o in got.values()]
-    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (11054, 1186, 11141)
+    assert (sum(map(len, at)), sum(map(bool, at)), sum(len(o["fields"]) for o in got.values())) == (10818, 1090, 10861)
     assert collections.Counter(o["by"][0] for o in got.values() if o["by"]) == {"uses": 32, "method": 10}
 
 
@@ -579,8 +597,8 @@ def test_the_pointers_in_the_headers():
     for p in glob.glob(os.path.join(ROOT, "include", "sow", "classes", "*.hpp")):
         with open(p, encoding="utf-8") as f:
             used |= set(re.findall(r'#include "sow/views/(\w+)\.hpp"', f.read()))
-    assert used == views and len(views) == 47
+    assert used == views and len(views) == 48 and sum(v.endswith("Entry") for v in views) == 4
     for v in sorted(views):
-        n, those = re.search(r"^// What (\d+) members point to \(roadmap 3.14\):\n((?://   .*\n)+)", read(f"views/{v}.hpp"), re.M).groups()
-        members = re.findall(r"(\w+)::(?:\w+Entry::)?(\w+)", those)
+        n, those = re.search(r"^// What (\d+) (?:members point to \(roadmap 3.14|lists hold \(roadmap 3.18)\):\n((?://   .*\n)+)", read(f"views/{v}.hpp"), re.M).groups()
+        members = re.findall(r"(\w+)::(?:\w+(?:Entry|View)::)?(\w+)", those)
         assert len(members) == int(n) and all(re.search(rf" {m}(?:\[\d+\])?; ", read(f"classes/{c}.hpp")) for c, m in members), v

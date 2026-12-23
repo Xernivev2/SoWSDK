@@ -4,10 +4,17 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/CombatExplosionUnk0168View.hpp"
+#include "sow/views/ResurrectionTowerUnk0158View.hpp"
 
 namespace sow {
 
+class AISpawnerAmbientSet;
 class DynamicObjectGroup;
+class DynamicOffMeshLink;
+class LightBase;
+class NavMarker;
+class Prop;
 
 // DynamicObjectGroupState
 //   size 0x3C8 (968 bytes), concrete, ClassDef flags 0x0
@@ -31,680 +38,59 @@ public:
     Reference<DynamicObjectGroup> m_refUnk0158;  // +0x158  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620
     // +0x180  8 bytes moved at once, one field or several: written, Steam 0x72685a, GOG 0x72677a
     uint8 _pad_0180[0x8];
-    struct Unk0188View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a49594, GOG 0x1a6af70
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a4959e, GOG 0x1a6af7a
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a495a9, GOG 0x1a6af85
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1a49844, GOG 0x1a6b220
-    };
-    Unk0188View* m_pUnk0188;                     // +0x188  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0190View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a48703, GOG 0x1a6a0df
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a49852, GOG 0x1a6b22e
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1a486f0, GOG 0x1a6a0cc
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1a48706, GOG 0x1a6a0e2
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1a49856, GOG 0x1a6b232
-    };
-    Unk0190View* m_pUnk0190;                     // +0x190  memory is reached through it, Steam 0x1a486f0, GOG 0x1a6a0cc
-    uint32 m_nUnk0198;                           // +0x198  used as an unsigned number, Steam 0x1a4812b, GOG 0x1a69b07
-    uint8 m_Unk019C;                             // +0x19C  kind not proven: compared with zero, Steam 0x1a481c5, GOG 0x1a69ba1
-    uint8 _pad_019D[0x3];
-    struct Unk01A0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x722a68, GOG 0x720d58
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x722a72, GOG 0x720d62
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x722a7d, GOG 0x720d6d
-    };
-    Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk01A8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a2380b, GOG 0x1a453b7
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a15686, GOG 0x1a373c6
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1a1567c, GOG 0x1a373bc
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1a2380e, GOG 0x1a453ba
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1a1568a, GOG 0x1a373ca
-    };
-    Unk01A8View* m_pUnk01A8;                     // +0x1A8  memory is reached through it, Steam 0x1a15675, GOG 0x1a373b5
-    uint32 m_nUnk01B0;                           // +0x1B0  used as an unsigned number, Steam 0x1a4824a, GOG 0x1a69c26
-    uint8 m_Unk01B4;                             // +0x1B4  kind not proven: compared with zero, Steam 0x1a482ba, GOG 0x1a69c96
-    uint8 _pad_01B5[0x3];
-    struct Unk01B8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x74bf10, GOG 0x7497d8
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x74bf1a, GOG 0x7497e2
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x74bf25, GOG 0x7497ed
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x74c148, GOG 0x749a10
-    };
-    Unk01B8View* m_pUnk01B8;                     // +0x1B8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk01C0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x74c087, GOG 0x74994f
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x74c156, GOG 0x749a1e
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x74c074, GOG 0x74993c
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x74c08a, GOG 0x749952
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x74c15a, GOG 0x749a22
-    };
-    Unk01C0View* m_pUnk01C0;                     // +0x1C0  memory is reached through it, Steam 0x74c074, GOG 0x74993c
-    uint32 m_nUnk01C8;                           // +0x1C8  used as an unsigned number, Steam 0x74bfc2, GOG 0x74988a
-    uint8 m_Unk01CC;                             // +0x1CC  kind not proven: compared with zero, Steam 0x74c023, GOG 0x7498eb
-    uint8 _pad_01CD[0x3];
-    struct Unk01D0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x7372a8, GOG 0x734bc4
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x7372b2, GOG 0x734bce
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x7372bd, GOG 0x734bd9
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x7373a0, GOG 0x734cbc
-    };
-    Unk01D0View* m_pUnk01D0;                     // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk01D8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x73731b, GOG 0x734c37
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x7373ae, GOG 0x734cca
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x737308, GOG 0x734c24
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x73731e, GOG 0x734c3a
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x7373b2, GOG 0x734cce
-    };
-    Unk01D8View* m_pUnk01D8;                     // +0x1D8  memory is reached through it, Steam 0x737308, GOG 0x734c24
-    uint32 m_nUnk01E0;                           // +0x1E0  used as an unsigned number, Steam 0x737196, GOG 0x734ab2
-    uint8 m_Unk01E4;                             // +0x1E4  kind not proven: compared with zero, Steam 0x73720a, GOG 0x734b26
-    uint8 _pad_01E5[0x3];
-    struct Unk01E8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x703a8c, GOG 0x70b568
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x703a96, GOG 0x70b572
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x703aa1, GOG 0x70b57d
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x703b84, GOG 0x70b660
-    };
-    Unk01E8View* m_pUnk01E8;                     // +0x1E8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk01F0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x703aff, GOG 0x70b5db
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x703b92, GOG 0x70b66e
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x703aec, GOG 0x70b5c8
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x703b02, GOG 0x70b5de
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x703b96, GOG 0x70b672
-    };
-    Unk01F0View* m_pUnk01F0;                     // +0x1F0  memory is reached through it, Steam 0x703aec, GOG 0x70b5c8
-    uint32 m_nUnk01F8;                           // +0x1F8  used as an unsigned number, Steam 0x70397e, GOG 0x70b45a
-    uint8 m_Unk01FC;                             // +0x1FC  kind not proven: compared with zero, Steam 0x7039f2, GOG 0x70b4ce
-    uint8 _pad_01FD[0x3];
-    struct Unk0200View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a49098, GOG 0x1a6aa74
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a490a2, GOG 0x1a6aa7e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a490ad, GOG 0x1a6aa89
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1a497a4, GOG 0x1a6b180
-    };
-    Unk0200View* m_pUnk0200;                     // +0x200  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0208View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a483db, GOG 0x1a69db7
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a497b2, GOG 0x1a6b18e
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1a483c8, GOG 0x1a69da4
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1a483de, GOG 0x1a69dba
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1a497b6, GOG 0x1a6b192
-    };
-    Unk0208View* m_pUnk0208;                     // +0x208  memory is reached through it, Steam 0x1a483c8, GOG 0x1a69da4
-    uint32 m_nUnk0210;                           // +0x210  used as an unsigned number, Steam 0x1a47747, GOG 0x1a69123
-    uint8 m_Unk0214;                             // +0x214  kind not proven: compared with zero, Steam 0x1a477e1, GOG 0x1a691bd
-    uint8 _pad_0215[0x3];
-    struct Unk0218View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a49180, GOG 0x1a6ab5c
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a4918a, GOG 0x1a6ab66
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a49195, GOG 0x1a6ab71
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x767a94, GOG 0x7623b8
-    };
-    Unk0218View* m_pUnk0218;                     // +0x218  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0220View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x7679d3, GOG 0x7622f7
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x767aa2, GOG 0x7623c6
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x7679c0, GOG 0x7622e4
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x7679d6, GOG 0x7622fa
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x767aa6, GOG 0x7623ca
-    };
-    Unk0220View* m_pUnk0220;                     // +0x220  memory is reached through it, Steam 0x7679c0, GOG 0x7622e4
-    uint32 m_nUnk0228;                           // +0x228  used as an unsigned number, Steam 0x76791b, GOG 0x76223f
-    uint8 m_Unk022C;                             // +0x22C  kind not proven: compared with zero, Steam 0x767979, GOG 0x76229d
-    uint8 _pad_022D[0x3];
-    struct Unk0230View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5ee824, GOG 0x7a4f50
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5ee82e, GOG 0x7a4f5a
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x5ee839, GOG 0x7a4f65
-    };
-    Unk0230View* m_pUnk0230;                     // +0x230  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0238View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5ee7eb, GOG 0x5c6527
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5ee90e, GOG 0x5c656a
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x5ee7d8, GOG 0x5c6514
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x5ee7ee, GOG 0x5c652a
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x5ee912, GOG 0x5c656e
-    };
-    Unk0238View* m_pUnk0238;                     // +0x238  memory is reached through it, Steam 0x5ee7d8, GOG 0x5c6514
-    uint32 m_nUnk0240;                           // +0x240  used as an unsigned number, Steam 0x5ef71a, GOG 0x5c79c6
-    uint8 m_bUnk0244;                            // +0x244  set to 1, Steam 0x111095b, GOG 0x1141e91
-    uint8 _pad_0245[0x3];
-    struct Unk0248View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a493c4, GOG 0x1a6ada0
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a493ce, GOG 0x1a6adaa
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a493d9, GOG 0x1a6adb5
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x769740, GOG 0x764254
-    };
-    Unk0248View* m_pUnk0248;                     // +0x248  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0250View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a48647, GOG 0x1a6a023
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x76974e, GOG 0x764262
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x769744, GOG 0x764258
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1a4864a, GOG 0x1a6a026
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x769752, GOG 0x764266
-    };
-    Unk0250View* m_pUnk0250;                     // +0x250  memory is reached through it, Steam 0x76973d, GOG 0x764251
-    uint32 m_nUnk0258;                           // +0x258  used as an unsigned number, Steam 0x1a47ee3, GOG 0x1a698bf
-    uint8 m_Unk025C;                             // +0x25C  kind not proven: compared with zero, Steam 0x1a47f7d, GOG 0x1a69959
-    uint8 _pad_025D[0x3];
-    struct Unk0260View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x79f7e8, GOG 0x7998b0
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x79f7f2, GOG 0x7998ba
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x79f7fd, GOG 0x7998c5
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x69610c, GOG 0x553750
-    };
-    Unk0260View* m_pUnk0260;                     // +0x260  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0268View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x6960d7, GOG 0x553783
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x69611a, GOG 0x55375e
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x6960c4, GOG 0x553754
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x6960da, GOG 0x553786
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x69611e, GOG 0x553762
-    };
-    Unk0268View* m_pUnk0268;                     // +0x268  memory is reached through it, Steam 0x6960c4, GOG 0x55374d
-    uint32 m_nUnk0270;                           // +0x270  used as an unsigned number, Steam 0x695fc2, GOG 0x554416
-    uint8 m_Unk0274;                             // +0x274  kind not proven: compared with zero, Steam 0x696036, GOG 0x55448a
-    uint8 _pad_0275[0x3];
-    struct Unk0278View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a494ac, GOG 0x1a6ae88
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a494b6, GOG 0x1a6ae92
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a494c1, GOG 0x1a6ae9d
-    };
-    Unk0278View* m_pUnk0278;                     // +0x278  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0280View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x7868c3, GOG 0x77fe17
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x786992, GOG 0x77fee6
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x7868b0, GOG 0x77fe04
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x7868c6, GOG 0x77fe1a
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x786996, GOG 0x77feea
-    };
-    Unk0280View* m_pUnk0280;                     // +0x280  memory is reached through it, Steam 0x7868b0, GOG 0x77fe04
-    uint32 m_nUnk0288;                           // +0x288  used as an unsigned number, Steam 0x78680b, GOG 0x77fd5f
-    uint8 m_Unk028C;                             // +0x28C  kind not proven: compared with zero, Steam 0x786868, GOG 0x77fdbc
-    uint8 _pad_028D[0x3];
-    struct Unk0290View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x744e24, GOG 0x744180
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x744e2e, GOG 0x74418a
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x744e39, GOG 0x744195
-    };
-    Unk0290View* m_pUnk0290;                     // +0x290  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0298View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x744fa3, GOG 0x7442ff
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x745072, GOG 0x7443ce
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x744f90, GOG 0x7442ec
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x744fa6, GOG 0x744302
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x745076, GOG 0x7443d2
-    };
-    Unk0298View* m_pUnk0298;                     // +0x298  memory is reached through it, Steam 0x744f90, GOG 0x7442ec
-    uint32 m_nUnk02A0;                           // +0x2A0  used as an unsigned number, Steam 0x744ed6, GOG 0x744232
-    uint8 m_Unk02A4;                             // +0x2A4  kind not proven: compared with zero, Steam 0x744f22, GOG 0x74427e
-    uint8 _pad_02A5[0x3];
-    struct Unk02A8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a4910c, GOG 0x1a6aae8
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a49116, GOG 0x1a6aaf2
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a49121, GOG 0x1a6aafd
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x76eb24, GOG 0x768928
-    };
-    Unk02A8View* m_pUnk02A8;                     // +0x2A8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk02B0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x76ea63, GOG 0x768867
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x76eb32, GOG 0x768936
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x76ea50, GOG 0x768854
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x76ea66, GOG 0x76886a
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x76eb36, GOG 0x76893a
-    };
-    Unk02B0View* m_pUnk02B0;                     // +0x2B0  memory is reached through it, Steam 0x76ea50, GOG 0x768854
-    uint32 m_nUnk02B8;                           // +0x2B8  used as an unsigned number, Steam 0x76e9ab, GOG 0x7687af
-    uint8 m_Unk02BC;                             // +0x2BC  kind not proven: compared with zero, Steam 0x76ea09, GOG 0x76880d
-    uint8 _pad_02BD[0x3];
-    struct Unk02C0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a49438, GOG 0x1a6ae14
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a49442, GOG 0x1a6ae1e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a4944d, GOG 0x1a6ae29
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1a4981c, GOG 0x1a6b1f8
-    };
-    Unk02C0View* m_pUnk02C0;                     // +0x2C0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk02C8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a48687, GOG 0x1a6a063
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a4982a, GOG 0x1a6b206
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1a48674, GOG 0x1a6a050
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1a4868a, GOG 0x1a6a066
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1a4982e, GOG 0x1a6b20a
-    };
-    Unk02C8View* m_pUnk02C8;                     // +0x2C8  memory is reached through it, Steam 0x1a48674, GOG 0x1a6a050
-    uint32 m_nUnk02D0;                           // +0x2D0  used as an unsigned number, Steam 0x1a48007, GOG 0x1a699e3
-    uint8 m_Unk02D4;                             // +0x2D4  kind not proven: compared with zero, Steam 0x1a480a1, GOG 0x1a69a7d
-    uint8 _pad_02D5[0x3];
-    struct Unk02D8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a49520, GOG 0x1a6aefc
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a4952a, GOG 0x1a6af06
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a49535, GOG 0x1a6af11
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x696c2c, GOG 0x5d1600
-    };
-    Unk02D8View* m_pUnk02D8;                     // +0x2D8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk02E0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x696bbb, GOG 0x5d158f
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x696c3a, GOG 0x5d160e
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x696ba8, GOG 0x5d157c
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x696bbe, GOG 0x5d1592
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x696c3e, GOG 0x5d1612
-    };
-    Unk02E0View* m_pUnk02E0;                     // +0x2E0  memory is reached through it, Steam 0x696ba8, GOG 0x5d157c
-    uint32 m_nUnk02E8;                           // +0x2E8  used as an unsigned number, Steam 0x696aef, GOG 0x5d14c3
-    uint8 m_Unk02EC;                             // +0x2EC  kind not proven: compared with zero, Steam 0x696b4d, GOG 0x5d1521
-    uint8 _pad_02ED[0x3];
-    struct Unk02F0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x6974d0, GOG 0x5d1ea4
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x6974da, GOG 0x5d1eae
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x6974e5, GOG 0x5d1eb9
-    };
-    Unk02F0View* m_pUnk02F0;                     // +0x2F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk02F8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x697543, GOG 0x5d1f17
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x697612, GOG 0x5d1fe6
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x697530, GOG 0x5d1f04
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x697546, GOG 0x5d1f1a
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x697616, GOG 0x5d1fea
-    };
-    Unk02F8View* m_pUnk02F8;                     // +0x2F8  memory is reached through it, Steam 0x697530, GOG 0x5d1f04
-    uint32 m_nUnk0300;                           // +0x300  used as an unsigned number, Steam 0x6972be, GOG 0x5d1c92
-    uint8 m_Unk0304;                             // +0x304  kind not proven: compared with zero, Steam 0x69731e, GOG 0x5d1cf2
-    uint8 _pad_0305[0x3];
-    struct Unk0308View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19fe714, GOG 0x1a20510
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x19fe71e, GOG 0x1a2051a
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x19fe729, GOG 0x1a20525
-    };
-    Unk0308View* m_pUnk0308;                     // +0x308  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0310View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19fe167, GOG 0x1a1ff63
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x19fea4a, GOG 0x1a20846
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x19fe154, GOG 0x1a1ff50
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x19fe16a, GOG 0x1a1ff66
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x19fea4e, GOG 0x1a2084a
-    };
-    Unk0310View* m_pUnk0310;                     // +0x310  memory is reached through it, Steam 0x19fe154, GOG 0x1a1ff50
-    uint32 m_nUnk0318;                           // +0x318  used as an unsigned number, Steam 0x1a4786b, GOG 0x1a69247
-    uint8 m_Unk031C;                             // +0x31C  kind not proven: compared with zero, Steam 0x1a478f1, GOG 0x1a692cd
-    uint8 _pad_031D[0x3];
-    struct Unk0320View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18886e8, GOG 0x18ae928
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18886f2, GOG 0x18ae932
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x18886fd, GOG 0x18ae93d
-    };
-    Unk0320View* m_pUnk0320;                     // +0x320  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0328View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x6dd6e7, GOG 0x5a4113
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x6dd766, GOG 0x5a4192
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x6dd6d4, GOG 0x5a4100
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x6dd6ea, GOG 0x5a4116
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x6dd76a, GOG 0x5a4196
-    };
-    Unk0328View* m_pUnk0328;                     // +0x328  memory is reached through it, Steam 0x6dd6d4, GOG 0x5a4100
-    uint32 m_nUnk0330;                           // +0x330  used as an unsigned number, Steam 0x6dd62f, GOG 0x5a405b
-    uint8 m_Unk0334;                             // +0x334  kind not proven: compared with zero, Steam 0x6dd68c, GOG 0x5a40b8
-    uint8 _pad_0335[0x3];
-    struct Unk0338View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x697bf4, GOG 0x71a7b8
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x697bfe, GOG 0x71a7c2
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x697c09, GOG 0x71a7cd
-    };
-    Unk0338View* m_pUnk0338;                     // +0x338  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0340View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x697df3, GOG 0x71a9b7
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x697e36, GOG 0x71a9fa
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x697de0, GOG 0x71a9a4
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x697df6, GOG 0x71a9ba
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x697e3a, GOG 0x71a9fe
-    };
-    Unk0340View* m_pUnk0340;                     // +0x340  memory is reached through it, Steam 0x697de0, GOG 0x71a9a4
-    uint32 m_nUnk0348;                           // +0x348  used as an unsigned number, Steam 0x1a47df2, GOG 0x1a697ce
-    uint8 m_Unk034C;                             // +0x34C  kind not proven: compared with zero, Steam 0x1a47e62, GOG 0x1a6983e
-    uint8 _pad_034D[0x3];
-    struct Unk0350View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a49268, GOG 0x1a6ac44
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a49272, GOG 0x1a6ac4e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a4927d, GOG 0x1a6ac59
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x6744b8, GOG 0x6823d4
-    };
-    Unk0350View* m_pUnk0350;                     // +0x350  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0358View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a484d3, GOG 0x1a69eaf
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x6744c6, GOG 0x6823e2
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x6744bc, GOG 0x6823d8
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1a484d6, GOG 0x1a69eb2
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x6744ca, GOG 0x6823e6
-    };
-    Unk0358View* m_pUnk0358;                     // +0x358  memory is reached through it, Steam 0x6744b5, GOG 0x6823d1
-    uint32 m_nUnk0360;                           // +0x360  used as an unsigned number, Steam 0x1a47a9f, GOG 0x1a6947b
-    uint8 m_Unk0364;                             // +0x364  kind not proven: compared with zero, Steam 0x1a47b39, GOG 0x1a69515
-    uint8 _pad_0365[0x3];
-    struct Unk0368View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a491f4, GOG 0x1a6abd0
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a491fe, GOG 0x1a6abda
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a49209, GOG 0x1a6abe5
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1a497cc, GOG 0x1a6b1a8
-    };
-    Unk0368View* m_pUnk0368;                     // +0x368  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0370View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a48457, GOG 0x1a69e33
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a497da, GOG 0x1a6b1b6
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1a48444, GOG 0x1a69e20
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1a4845a, GOG 0x1a69e36
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1a497de, GOG 0x1a6b1ba
-    };
-    Unk0370View* m_pUnk0370;                     // +0x370  memory is reached through it, Steam 0x1a48444, GOG 0x1a69e20
-    uint32 m_nUnk0378;                           // +0x378  used as an unsigned number, Steam 0x1a4797b, GOG 0x1a69357
-    uint8 m_Unk037C;                             // +0x37C  kind not proven: compared with zero, Steam 0x1a47a15, GOG 0x1a693f1
-    uint8 _pad_037D[0x3];
-    struct Unk0380View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a492dc, GOG 0x1a6acb8
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a492e6, GOG 0x1a6acc2
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a492f1, GOG 0x1a6accd
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x78b750, GOG 0x7845b8
-    };
-    Unk0380View* m_pUnk0380;                     // +0x380  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0388View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x78b68f, GOG 0x7844f7
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x78b75e, GOG 0x7845c6
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x78b67c, GOG 0x7844e4
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x78b692, GOG 0x7844fa
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x78b762, GOG 0x7845ca
-    };
-    Unk0388View* m_pUnk0388;                     // +0x388  memory is reached through it, Steam 0x78b67c, GOG 0x7844e4
-    uint32 m_nUnk0390;                           // +0x390  used as an unsigned number, Steam 0x78b5d7, GOG 0x78443f
-    uint8 m_Unk0394;                             // +0x394  kind not proven: compared with zero, Steam 0x78b635, GOG 0x78449d
-    uint8 _pad_0395[0x3];
-    struct Unk0398View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a49350, GOG 0x1a6ad2c
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a4935a, GOG 0x1a6ad36
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a49365, GOG 0x1a6ad41
-    };
-    Unk0398View* m_pUnk0398;                     // +0x398  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk03A0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a485cb, GOG 0x1a69fa7
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a49802, GOG 0x1a6b1de
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1a485b8, GOG 0x1a69f94
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1a485ce, GOG 0x1a69faa
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1a49806, GOG 0x1a6b1e2
-    };
-    Unk03A0View* m_pUnk03A0;                     // +0x3A0  memory is reached through it, Steam 0x1a485b8, GOG 0x1a69f94
-    uint32 m_nUnk03A8;                           // +0x3A8  used as an unsigned number, Steam 0x1a47ce7, GOG 0x1a696c3
-    uint8 m_Unk03AC;                             // +0x3AC  kind not proven: compared with zero, Steam 0x1a47d6d, GOG 0x1a69749
-    uint8 _pad_03AD[0x3];
-    struct Unk03B0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a2a510, GOG 0x1a4c0ec
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a2a51a, GOG 0x1a4c0f6
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a2a525, GOG 0x1a4c101
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x7a40fc, GOG 0x79d41c
-    };
-    Unk03B0View* m_pUnk03B0;                     // +0x3B0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk03B8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a4854f, GOG 0x1a69f2b
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x7a410a, GOG 0x79d42a
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x7a4100, GOG 0x79d420
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1a48552, GOG 0x1a69f2e
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x7a410e, GOG 0x79d42e
-    };
-    Unk03B8View* m_pUnk03B8;                     // +0x3B8  memory is reached through it, Steam 0x7a40f9, GOG 0x79d419
-    uint32 m_nUnk03C0;                           // +0x3C0  used as an unsigned number, Steam 0x1a47bc3, GOG 0x1a6959f
-    uint8 m_Unk03C4;                             // +0x3C4  kind not proven: compared with zero, Steam 0x1a47c5d, GOG 0x1a69639
-    uint8 _pad_03C5[0x3];
+    DynArray<Reference<void>> m_aUnk0188;        // +0x188  a list that grows: what adds to one or frees it is handed this, Steam 0x1a480e0, GOG 0x1a69abc
+    DynArray<Reference<ResurrectionTowerUnk0158View>> m_aUnk01A0; // +0x1A0  a list that grows: what adds to one or frees it is handed this, Steam 0x1a48204, GOG 0x1a69be0
+    DynArray<Reference<void>> m_aUnk01B8;        // +0x1B8  a list that grows: what adds to one or frees it is handed this, Steam 0x74bf68, GOG 0x749830
+    DynArray<Reference<void>> m_aUnk01D0;        // +0x1D0  a list that grows: what adds to one or frees it is handed this, Steam 0x73713c, GOG 0x734a58
+    DynArray<Reference<void>> m_aUnk01E8;        // +0x1E8  a list that grows: what adds to one or frees it is handed this, Steam 0x703924, GOG 0x70b400
+    DynArray<Reference<void>> m_aUnk0200;        // +0x200  a list that grows: what adds to one or frees it is handed this, Steam 0x1a476fc, GOG 0x1a690d8
+    DynArray<Reference<void>> m_aUnk0218;        // +0x218  a list that grows: what adds to one or frees it is handed this, Steam 0x7678bc, GOG 0x7621e0
+    DynArray<Reference<AISpawnerAmbientSet>> m_aUnk0230; // +0x230  a list that grows: what adds to one or frees it is handed this, Steam 0x5ef6d4, GOG 0x5c7980
+    DynArray<Reference<Prop>> m_aUnk0248;        // +0x248  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47e98, GOG 0x1a69874
+    DynArray<Reference<void>> m_aUnk0260;        // +0x260  a list that grows: what adds to one or frees it is handed this, Steam 0x695f68, GOG 0x5543d0
+    DynArray<Reference<void>> m_aUnk0278;        // +0x278  a list that grows: what adds to one or frees it is handed this, Steam 0x7867ac, GOG 0x77fd00
+    DynArray<Reference<void>> m_aUnk0290;        // +0x290  a list that grows: what adds to one or frees it is handed this, Steam 0x744e7c, GOG 0x7441d8
+    DynArray<Reference<void>> m_aUnk02A8;        // +0x2A8  a list that grows: what adds to one or frees it is handed this, Steam 0x76e94c, GOG 0x768750
+    DynArray<Reference<void>> m_aUnk02C0;        // +0x2C0  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47fbc, GOG 0x1a69998
+    DynArray<Reference<CombatExplosionUnk0168View>> m_aUnk02D8; // +0x2D8  a list that grows: what adds to one or frees it is handed this, Steam 0x696a90, GOG 0x5d1464
+    DynArray<Reference<void>> m_aUnk02F0;        // +0x2F0  a list that grows: what adds to one or frees it is handed this, Steam 0x697264, GOG 0x5d1c38
+    DynArray<Reference<void>> m_aUnk0308;        // +0x308  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47820, GOG 0x1a691fc
+    DynArray<Reference<void>> m_aUnk0320;        // +0x320  a list that grows: what adds to one or frees it is handed this, Steam 0x6dd5d0, GOG 0x5a3ffc
+    DynArray<Reference<NavMarker>> m_aUnk0338;   // +0x338  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47dac, GOG 0x1a69788
+    DynArray<Reference<DynamicOffMeshLink>> m_aUnk0350; // +0x350  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47a54, GOG 0x1a69430
+    DynArray<Reference<void>> m_aUnk0368;        // +0x368  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47930, GOG 0x1a6930c
+    DynArray<Reference<void>> m_aUnk0380;        // +0x380  a list that grows: what adds to one or frees it is handed this, Steam 0x78b578, GOG 0x7843e0
+    DynArray<Reference<LightBase>> m_aUnk0398;   // +0x398  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47c9c, GOG 0x1a69678
+    DynArray<Reference<void>> m_aUnk03B0;        // +0x3B0  a list that grows: what adds to one or frees it is handed this, Steam 0x1a47b78, GOG 0x1a69554
 };
 static_assert(sizeof(DynamicObjectGroupState) == 0x3C8, "DynamicObjectGroupState size");
 static_assert(offsetof(DynamicObjectGroupState, m_pUnk0120) == 0x120, "DynamicObjectGroupState::m_pUnk0120");
 static_assert(offsetof(DynamicObjectGroupState, m_pUnk0128) == 0x128, "DynamicObjectGroupState::m_pUnk0128");
 static_assert(offsetof(DynamicObjectGroupState, m_refUnk0130) == 0x130, "DynamicObjectGroupState::m_refUnk0130");
 static_assert(offsetof(DynamicObjectGroupState, m_refUnk0158) == 0x158, "DynamicObjectGroupState::m_refUnk0158");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0188) == 0x188, "DynamicObjectGroupState::m_pUnk0188");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0190) == 0x190, "DynamicObjectGroupState::m_pUnk0190");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0198) == 0x198, "DynamicObjectGroupState::m_nUnk0198");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk019C) == 0x19C, "DynamicObjectGroupState::m_Unk019C");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk01A0) == 0x1A0, "DynamicObjectGroupState::m_pUnk01A0");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk01A8) == 0x1A8, "DynamicObjectGroupState::m_pUnk01A8");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk01B0) == 0x1B0, "DynamicObjectGroupState::m_nUnk01B0");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk01B4) == 0x1B4, "DynamicObjectGroupState::m_Unk01B4");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk01B8) == 0x1B8, "DynamicObjectGroupState::m_pUnk01B8");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk01C0) == 0x1C0, "DynamicObjectGroupState::m_pUnk01C0");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk01C8) == 0x1C8, "DynamicObjectGroupState::m_nUnk01C8");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk01CC) == 0x1CC, "DynamicObjectGroupState::m_Unk01CC");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk01D0) == 0x1D0, "DynamicObjectGroupState::m_pUnk01D0");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk01D8) == 0x1D8, "DynamicObjectGroupState::m_pUnk01D8");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk01E0) == 0x1E0, "DynamicObjectGroupState::m_nUnk01E0");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk01E4) == 0x1E4, "DynamicObjectGroupState::m_Unk01E4");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk01E8) == 0x1E8, "DynamicObjectGroupState::m_pUnk01E8");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk01F0) == 0x1F0, "DynamicObjectGroupState::m_pUnk01F0");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk01F8) == 0x1F8, "DynamicObjectGroupState::m_nUnk01F8");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk01FC) == 0x1FC, "DynamicObjectGroupState::m_Unk01FC");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0200) == 0x200, "DynamicObjectGroupState::m_pUnk0200");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0208) == 0x208, "DynamicObjectGroupState::m_pUnk0208");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0210) == 0x210, "DynamicObjectGroupState::m_nUnk0210");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk0214) == 0x214, "DynamicObjectGroupState::m_Unk0214");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0218) == 0x218, "DynamicObjectGroupState::m_pUnk0218");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0220) == 0x220, "DynamicObjectGroupState::m_pUnk0220");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0228) == 0x228, "DynamicObjectGroupState::m_nUnk0228");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk022C) == 0x22C, "DynamicObjectGroupState::m_Unk022C");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0230) == 0x230, "DynamicObjectGroupState::m_pUnk0230");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0238) == 0x238, "DynamicObjectGroupState::m_pUnk0238");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0240) == 0x240, "DynamicObjectGroupState::m_nUnk0240");
-static_assert(offsetof(DynamicObjectGroupState, m_bUnk0244) == 0x244, "DynamicObjectGroupState::m_bUnk0244");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0248) == 0x248, "DynamicObjectGroupState::m_pUnk0248");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0250) == 0x250, "DynamicObjectGroupState::m_pUnk0250");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0258) == 0x258, "DynamicObjectGroupState::m_nUnk0258");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk025C) == 0x25C, "DynamicObjectGroupState::m_Unk025C");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0260) == 0x260, "DynamicObjectGroupState::m_pUnk0260");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0268) == 0x268, "DynamicObjectGroupState::m_pUnk0268");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0270) == 0x270, "DynamicObjectGroupState::m_nUnk0270");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk0274) == 0x274, "DynamicObjectGroupState::m_Unk0274");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0278) == 0x278, "DynamicObjectGroupState::m_pUnk0278");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0280) == 0x280, "DynamicObjectGroupState::m_pUnk0280");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0288) == 0x288, "DynamicObjectGroupState::m_nUnk0288");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk028C) == 0x28C, "DynamicObjectGroupState::m_Unk028C");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0290) == 0x290, "DynamicObjectGroupState::m_pUnk0290");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0298) == 0x298, "DynamicObjectGroupState::m_pUnk0298");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk02A0) == 0x2A0, "DynamicObjectGroupState::m_nUnk02A0");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk02A4) == 0x2A4, "DynamicObjectGroupState::m_Unk02A4");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk02A8) == 0x2A8, "DynamicObjectGroupState::m_pUnk02A8");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk02B0) == 0x2B0, "DynamicObjectGroupState::m_pUnk02B0");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk02B8) == 0x2B8, "DynamicObjectGroupState::m_nUnk02B8");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk02BC) == 0x2BC, "DynamicObjectGroupState::m_Unk02BC");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk02C0) == 0x2C0, "DynamicObjectGroupState::m_pUnk02C0");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk02C8) == 0x2C8, "DynamicObjectGroupState::m_pUnk02C8");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk02D0) == 0x2D0, "DynamicObjectGroupState::m_nUnk02D0");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk02D4) == 0x2D4, "DynamicObjectGroupState::m_Unk02D4");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk02D8) == 0x2D8, "DynamicObjectGroupState::m_pUnk02D8");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk02E0) == 0x2E0, "DynamicObjectGroupState::m_pUnk02E0");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk02E8) == 0x2E8, "DynamicObjectGroupState::m_nUnk02E8");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk02EC) == 0x2EC, "DynamicObjectGroupState::m_Unk02EC");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk02F0) == 0x2F0, "DynamicObjectGroupState::m_pUnk02F0");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk02F8) == 0x2F8, "DynamicObjectGroupState::m_pUnk02F8");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0300) == 0x300, "DynamicObjectGroupState::m_nUnk0300");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk0304) == 0x304, "DynamicObjectGroupState::m_Unk0304");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0308) == 0x308, "DynamicObjectGroupState::m_pUnk0308");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0310) == 0x310, "DynamicObjectGroupState::m_pUnk0310");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0318) == 0x318, "DynamicObjectGroupState::m_nUnk0318");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk031C) == 0x31C, "DynamicObjectGroupState::m_Unk031C");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0320) == 0x320, "DynamicObjectGroupState::m_pUnk0320");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0328) == 0x328, "DynamicObjectGroupState::m_pUnk0328");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0330) == 0x330, "DynamicObjectGroupState::m_nUnk0330");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk0334) == 0x334, "DynamicObjectGroupState::m_Unk0334");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0338) == 0x338, "DynamicObjectGroupState::m_pUnk0338");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0340) == 0x340, "DynamicObjectGroupState::m_pUnk0340");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0348) == 0x348, "DynamicObjectGroupState::m_nUnk0348");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk034C) == 0x34C, "DynamicObjectGroupState::m_Unk034C");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0350) == 0x350, "DynamicObjectGroupState::m_pUnk0350");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0358) == 0x358, "DynamicObjectGroupState::m_pUnk0358");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0360) == 0x360, "DynamicObjectGroupState::m_nUnk0360");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk0364) == 0x364, "DynamicObjectGroupState::m_Unk0364");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0368) == 0x368, "DynamicObjectGroupState::m_pUnk0368");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0370) == 0x370, "DynamicObjectGroupState::m_pUnk0370");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0378) == 0x378, "DynamicObjectGroupState::m_nUnk0378");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk037C) == 0x37C, "DynamicObjectGroupState::m_Unk037C");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0380) == 0x380, "DynamicObjectGroupState::m_pUnk0380");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0388) == 0x388, "DynamicObjectGroupState::m_pUnk0388");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk0390) == 0x390, "DynamicObjectGroupState::m_nUnk0390");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk0394) == 0x394, "DynamicObjectGroupState::m_Unk0394");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0398) == 0x398, "DynamicObjectGroupState::m_pUnk0398");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk03A0) == 0x3A0, "DynamicObjectGroupState::m_pUnk03A0");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk03A8) == 0x3A8, "DynamicObjectGroupState::m_nUnk03A8");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk03AC) == 0x3AC, "DynamicObjectGroupState::m_Unk03AC");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk03B0) == 0x3B0, "DynamicObjectGroupState::m_pUnk03B0");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk03B8) == 0x3B8, "DynamicObjectGroupState::m_pUnk03B8");
-static_assert(offsetof(DynamicObjectGroupState, m_nUnk03C0) == 0x3C0, "DynamicObjectGroupState::m_nUnk03C0");
-static_assert(offsetof(DynamicObjectGroupState, m_Unk03C4) == 0x3C4, "DynamicObjectGroupState::m_Unk03C4");
-static_assert(offsetof(DynamicObjectGroupState::Unk0188View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0188View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0188View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0188View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0188View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0188View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0188View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk0188View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk0190View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0190View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0190View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0190View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk01A0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk01A0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk01A0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk01A0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk01A0View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk01A0View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk01A8View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk01A8View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk01A8View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk01A8View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk01B8View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk01B8View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk01B8View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk01B8View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk01B8View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk01B8View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk01B8View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk01B8View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk01C0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk01C0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk01C0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk01C0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk01D0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk01D0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk01D0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk01D0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk01D0View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk01D0View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk01D0View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk01D0View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk01D8View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk01D8View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk01D8View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk01D8View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk01E8View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk01E8View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk01E8View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk01E8View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk01E8View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk01E8View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk01E8View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk01E8View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk01F0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk01F0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk01F0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk01F0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0200View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0200View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0200View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0200View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0200View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0200View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0200View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk0200View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk0208View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0208View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0208View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0208View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0218View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0218View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0218View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0218View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0218View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0218View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0218View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk0218View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk0220View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0220View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0220View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0220View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0230View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0230View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0230View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0230View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0230View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0230View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0238View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0238View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0238View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0238View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0248View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0248View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0248View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0248View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0248View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0248View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0248View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk0248View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk0250View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0250View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0250View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0250View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0260View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0260View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0260View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0260View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0260View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0260View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0260View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk0260View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk0268View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0268View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0268View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0268View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0278View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0278View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0278View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0278View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0278View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0278View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0280View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0280View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0280View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0280View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0290View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0290View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0290View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0290View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0290View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0290View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0298View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0298View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0298View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0298View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk02A8View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk02A8View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk02A8View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk02A8View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk02A8View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk02A8View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk02A8View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk02A8View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk02B0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk02B0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk02B0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk02B0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk02C0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk02C0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk02C0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk02C0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk02C0View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk02C0View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk02C0View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk02C0View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk02C8View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk02C8View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk02C8View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk02C8View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk02D8View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk02D8View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk02D8View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk02D8View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk02D8View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk02D8View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk02D8View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk02D8View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk02E0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk02E0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk02E0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk02E0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk02F0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk02F0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk02F0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk02F0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk02F0View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk02F0View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk02F8View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk02F8View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk02F8View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk02F8View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0308View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0308View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0308View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0308View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0308View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0308View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0310View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0310View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0310View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0310View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0320View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0320View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0320View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0320View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0320View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0320View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0328View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0328View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0328View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0328View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0338View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0338View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0338View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0338View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0338View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0338View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0340View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0340View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0340View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0340View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0350View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0350View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0350View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0350View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0350View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0350View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0350View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk0350View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk0358View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0358View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0358View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0358View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0368View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0368View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0368View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0368View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0368View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0368View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0368View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk0368View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk0370View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0370View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0370View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0370View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0380View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0380View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0380View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0380View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0380View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0380View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk0380View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk0380View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk0388View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0388View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0388View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0388View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0398View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk0398View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk0398View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk0398View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk0398View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk0398View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk03A0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk03A0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk03A0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk03A0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk03B0View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk03B0View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk03B0View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk03B0View::m_pUnk0008");
-static_assert(offsetof(DynamicObjectGroupState::Unk03B0View, m_pUnk0010) == 0x10, "DynamicObjectGroupState::Unk03B0View::m_pUnk0010");
-static_assert(offsetof(DynamicObjectGroupState::Unk03B0View, m_pUnk0020) == 0x20, "DynamicObjectGroupState::Unk03B0View::m_pUnk0020");
-static_assert(offsetof(DynamicObjectGroupState::Unk03B8View, m_pUnk0000) == 0x0, "DynamicObjectGroupState::Unk03B8View::m_pUnk0000");
-static_assert(offsetof(DynamicObjectGroupState::Unk03B8View, m_pUnk0008) == 0x8, "DynamicObjectGroupState::Unk03B8View::m_pUnk0008");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0188) == 0x188, "DynamicObjectGroupState::m_aUnk0188");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk01A0) == 0x1A0, "DynamicObjectGroupState::m_aUnk01A0");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk01B8) == 0x1B8, "DynamicObjectGroupState::m_aUnk01B8");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk01D0) == 0x1D0, "DynamicObjectGroupState::m_aUnk01D0");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk01E8) == 0x1E8, "DynamicObjectGroupState::m_aUnk01E8");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0200) == 0x200, "DynamicObjectGroupState::m_aUnk0200");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0218) == 0x218, "DynamicObjectGroupState::m_aUnk0218");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0230) == 0x230, "DynamicObjectGroupState::m_aUnk0230");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0248) == 0x248, "DynamicObjectGroupState::m_aUnk0248");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0260) == 0x260, "DynamicObjectGroupState::m_aUnk0260");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0278) == 0x278, "DynamicObjectGroupState::m_aUnk0278");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0290) == 0x290, "DynamicObjectGroupState::m_aUnk0290");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk02A8) == 0x2A8, "DynamicObjectGroupState::m_aUnk02A8");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk02C0) == 0x2C0, "DynamicObjectGroupState::m_aUnk02C0");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk02D8) == 0x2D8, "DynamicObjectGroupState::m_aUnk02D8");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk02F0) == 0x2F0, "DynamicObjectGroupState::m_aUnk02F0");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0308) == 0x308, "DynamicObjectGroupState::m_aUnk0308");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0320) == 0x320, "DynamicObjectGroupState::m_aUnk0320");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0338) == 0x338, "DynamicObjectGroupState::m_aUnk0338");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0350) == 0x350, "DynamicObjectGroupState::m_aUnk0350");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0368) == 0x368, "DynamicObjectGroupState::m_aUnk0368");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0380) == 0x380, "DynamicObjectGroupState::m_aUnk0380");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk0398) == 0x398, "DynamicObjectGroupState::m_aUnk0398");
+static_assert(offsetof(DynamicObjectGroupState, m_aUnk03B0) == 0x3B0, "DynamicObjectGroupState::m_aUnk03B0");
 
 }  // namespace sow

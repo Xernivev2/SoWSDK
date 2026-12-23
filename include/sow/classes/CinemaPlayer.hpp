@@ -76,20 +76,12 @@ public:
     };
     Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x19cdad9, GOG 0x19f12a1
     void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x19cda86, GOG 0x19f124e
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    DynArray<void*> m_aUnk0140;                  // +0x140  a list that grows: what adds to one or frees it is handed this, Steam 0x19cd694, GOG 0x19f0e5c
     // +0x140 ptr/r:i64: Lua CinemaPlayer:GetCinematicModel
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x19cd6ce, GOG 0x19f0e96
     // +0x148 r:i64: Lua CinemaPlayer:GetCinematicModel
-    uint32 m_nUnk0150;                           // +0x150  used as an unsigned number, Steam 0x19cd6c1, GOG 0x19f0e89
-    uint8 m_bUnk0154;                            // +0x154  set to 1, Steam 0x19cd741, GOG 0x19f0f09
-    uint8 _pad_0155[0x3];
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    DynArray<void*> m_aUnk0158;                  // +0x158  a list that grows: what adds to one or frees it is handed this, Steam 0x19cd694, GOG 0x19f0e5c
     // +0x158 ptr/r:i64: Lua CinemaPlayer:GetCinematicModel
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x19cd6ce, GOG 0x19f0e96
     // +0x160 r:i64: Lua CinemaPlayer:GetCinematicModel
-    uint32 m_nUnk0168;                           // +0x168  used as an unsigned number, Steam 0x19cd6c1, GOG 0x19f0e89
-    uint8 m_bUnk016C;                            // +0x16C  set to 1, Steam 0x19cd741, GOG 0x19f0f09
-    uint8 _pad_016D[0x3];
     struct Unk0170View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4b5bff, GOG 0x1b16a3
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x179ffe, GOG 0x1b1660
@@ -127,14 +119,8 @@ static_assert(offsetof(CinemaPlayer, m_pTable0120) == 0x120, "CinemaPlayer::m_pT
 static_assert(offsetof(CinemaPlayer, m_pUnk0128) == 0x128, "CinemaPlayer::m_pUnk0128");
 static_assert(offsetof(CinemaPlayer, m_pUnk0130) == 0x130, "CinemaPlayer::m_pUnk0130");
 static_assert(offsetof(CinemaPlayer, m_pUnk0138) == 0x138, "CinemaPlayer::m_pUnk0138");
-static_assert(offsetof(CinemaPlayer, m_pUnk0140) == 0x140, "CinemaPlayer::m_pUnk0140");
-static_assert(offsetof(CinemaPlayer, m_pUnk0148) == 0x148, "CinemaPlayer::m_pUnk0148");
-static_assert(offsetof(CinemaPlayer, m_nUnk0150) == 0x150, "CinemaPlayer::m_nUnk0150");
-static_assert(offsetof(CinemaPlayer, m_bUnk0154) == 0x154, "CinemaPlayer::m_bUnk0154");
-static_assert(offsetof(CinemaPlayer, m_pUnk0158) == 0x158, "CinemaPlayer::m_pUnk0158");
-static_assert(offsetof(CinemaPlayer, m_pUnk0160) == 0x160, "CinemaPlayer::m_pUnk0160");
-static_assert(offsetof(CinemaPlayer, m_nUnk0168) == 0x168, "CinemaPlayer::m_nUnk0168");
-static_assert(offsetof(CinemaPlayer, m_bUnk016C) == 0x16C, "CinemaPlayer::m_bUnk016C");
+static_assert(offsetof(CinemaPlayer, m_aUnk0140) == 0x140, "CinemaPlayer::m_aUnk0140");
+static_assert(offsetof(CinemaPlayer, m_aUnk0158) == 0x158, "CinemaPlayer::m_aUnk0158");
 static_assert(offsetof(CinemaPlayer, m_pUnk0170) == 0x170, "CinemaPlayer::m_pUnk0170");
 static_assert(offsetof(CinemaPlayer, m_pUnk0178) == 0x178, "CinemaPlayer::m_pUnk0178");
 static_assert(offsetof(CinemaPlayer, m_pUnk0180) == 0x180, "CinemaPlayer::m_pUnk0180");

@@ -200,8 +200,8 @@ _all("record pointers", RT, "test_recordtypes", [
     ("a comment is retyped", "m.type == \"ptr\" and m.published:", "m.type == \"ptr\":", _TAKES),
     ("a number is retyped", "if m.offset == off and m.type == \"ptr\" and", "if m.offset == off and", _TAKES),
     ("a type of another name is not told apart", " if path.rpartition(\".\")[2] == name else f\"{path} ({name}) \"", "", "what_is_said_of_it"),
-    ("a record is declared for each member", "names = sorted({m.type.partition(\":\")[2] for m in members if m.type.startswith(\"record:\")})",
-     "names = [m.type.partition(\":\")[2] for m in members if m.type.startswith(\"record:\")]", _HEADER),
+    ("a record is declared for each member", "names = sorted({n for m in members for n in re.findall(r\"\\bdb::(\\w+)\", m.cpp_type)})",
+     "names = [n for m in members for n in re.findall(r\"\\bdb::(\\w+)\", m.cpp_type)]", _HEADER),
 ])
 _all("record pointers", FI, "test_recordtypes", [
     ("a getter takes its record anywhere", "            if i == 0 and f in records:", "            if f in records:", "handed_to_a_getter"),
@@ -215,6 +215,6 @@ _all("record pointers", FI, "test_recordtypes", [
 _all("record pointers", "sdkgen/facts.py", "test_recordtypes", [
     ("a record needs no type", "        if target is None:\n            raise ValueError(f\"a record of which type? {text!r}\")\n", "", _DECLARED)])
 _all("record pointers", "sdkgen/emit_cpp.py", "test_recordtypes", [
-    ("a view's header declares no record", "\"namespace sow {\", \"\", *recordtypes.structs(arrays.every_field([], {0: v}))]", "\"namespace sow {\", \"\"]", _HEADER)])
+    ("a view's header declares no record", "\"namespace sow {\", \"\", *recordtypes.structs(inside), ", "\"namespace sow {\", \"\", ", _HEADER)])
 _all("record pointers", "sdkgen/pointed.py", "test_recordtypes", [
     ("one pointer's view is typed", "            out[name] += named.get(cls, {})", "            out[name] = named.get(cls, {})", _BEHIND)])

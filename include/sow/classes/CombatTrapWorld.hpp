@@ -8,6 +8,8 @@
 
 namespace sow {
 
+class BaseClass;
+
 // CombatTrapWorld
 //   size 0x1A0 (416 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -28,7 +30,7 @@ public:
     uint32 m_Unk0128;                            // +0x128  kind not proven: compared, Steam 0x159e00, GOG 0x5f6428
     uint32 m_Unk012C;                            // +0x12C  kind not proven: compared, Steam 0x2fa395, GOG 0x13bde1
     Reference<CombatExplosionUnk0168View> m_refUnk0130; // +0x130  a reference: the table of one lies in it, its type's function Steam 0x7f5bc0, GOG 0x7f1940; what it leads to, at its +0x20: kind not proven: compared, Steam 0x696a52, GOG 0x5d1426
-    struct Unk0158View : ObjectView {
+    struct Unk0158Entry {
         // +0x0: 8 bytes moved at once, one field or several: read, Steam 0x1a4d6db, GOG 0x1a6f0bf
         uint8 _pad_0000[0x8];
         uint32 m_Unk0008;                        // +0x8  only moved: read, Steam 0x1a4d6e1, GOG 0x1a6f0c5
@@ -39,83 +41,25 @@ public:
         uint32 m_Unk001C;                        // +0x1C  only moved: read, Steam 0x1a4d702, GOG 0x1a6f0e6
         uint8 m_Unk0020;                         // +0x20  only moved: read, Steam 0x1a4d709, GOG 0x1a6f0ed
         uint8 m_Unk0021;                         // +0x21  only moved: read, Steam 0x1a4d710, GOG 0x1a6f0f4
+        uint8 _pad_0022[0x6];
     };
-    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0160View : ObjectView {
-        // +0x0: 8 bytes moved at once, one field or several: written, Steam 0x1a4d650, GOG 0x1a6f034
-        uint8 _pad_0000[0x8];
-        uint32 m_Unk0008;                        // +0x8  only moved: written, Steam 0x1a4d657, GOG 0x1a6f03b
-        uint32 m_Unk000C;                        // +0xC  only moved: written, Steam 0x1a4d65e, GOG 0x1a6f042
-        uint32 m_Unk0010;                        // +0x10  only moved: written, Steam 0x1a4d665, GOG 0x1a6f049
-        uint32 m_Unk0014;                        // +0x14  only moved: written, Steam 0x1a4d66c, GOG 0x1a6f050
-        uint32 m_Unk0018;                        // +0x18  only moved: written, Steam 0x1a4d673, GOG 0x1a6f057
-        uint32 m_Unk001C;                        // +0x1C  only moved: written, Steam 0x1a4d67a, GOG 0x1a6f05e
-        uint8 m_Unk0020;                         // +0x20  only moved: written, Steam 0x1a4d681, GOG 0x1a6f065
-        uint8 m_Unk0021;                         // +0x21  only moved: written, Steam 0x1a4d688, GOG 0x1a6f06c
-    };
-    Unk0160View* m_pUnk0160;                     // +0x160  memory is reached through it, Steam 0x1a4d650, GOG 0x1a6f034
-    uint32 m_nUnk0168;                           // +0x168  used as an unsigned number, Steam 0x1a4d643, GOG 0x1a6f027
-    uint8 m_bUnk016C;                            // +0x16C  set to 1, Steam 0x1a4d783, GOG 0x1a6f167
-    uint8 _pad_016D[0x3];
-    struct Unk0170View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x6969e3, GOG 0x5d13b7
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x6969ed, GOG 0x5d13c1
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x6969f8, GOG 0x5d13cc
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x696a30, GOG 0x5d1404
-        void* m_pUnk0028;                        // +0x28  an address is stored in it, Steam 0x69699b, GOG 0x5d136f
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x6969a6, GOG 0x5d137a
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x6969b1, GOG 0x5d1385
-        uint8 _pad_0040[0x8];
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
+    DynArray<Unk0158Entry> m_aUnk0158;           // +0x158  a list that grows: what adds to one or frees it is handed this, Steam 0x1a4d5fc, GOG 0x1a6efe0
+    struct Unk0170Entry {
+        Reference<void> m_refUnk0000;            // +0x0  a reference: the table of one lies in it, its type's function Steam 0x7dee70, GOG 0x7db1a0; what it leads to, at its +0x20: memory is reached through it, Steam 0x696a30, GOG 0x5d1404
+        Reference<BaseClass> m_refUnk0028;       // +0x28  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
         // +0x50: 8 bytes moved at once, one field or several: read, Steam 0x6968c6, GOG 0x5d129a
         // +0x58: 8 bytes moved at once, one field or several: read, Steam 0x6968d2, GOG 0x5d12a6
         // +0x60: 8 bytes moved at once, one field or several: read, Steam 0x6968da, GOG 0x5d12ae
         uint8 _pad_0050[0x18];
-        void* m_pUnk0068;                        // +0x68  an address is stored in it, Steam 0x696950, GOG 0x5d1324
-        void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x69695b, GOG 0x5d132f
-        void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x696966, GOG 0x5d133a
-        uint8 _pad_0080[0x8];
-        void* m_pUnk0088;                        // +0x88  memory is reached through it, Steam 0x696c2c, GOG 0x5d1600
+        Reference<CombatExplosionUnk0168View> m_refUnk0068; // +0x68  a reference: the table of one lies in it, its type's function Steam 0x7f5bc0, GOG 0x7f1940; what it leads to, at its +0x20: memory is reached through it, Steam 0x696c2c, GOG 0x5d1600
         uint32 m_Unk0090;                        // +0x90  only moved: read, Steam 0x6968e7, GOG 0x5d12bb
         uint32 m_Unk0094;                        // +0x94  only moved: read, Steam 0x6968f5, GOG 0x5d12c9
         uint32 m_Unk0098;                        // +0x98  only moved: read, Steam 0x696903, GOG 0x5d12d7
         uint8 m_Unk009C;                         // +0x9C  only moved: read, Steam 0x696911, GOG 0x5d12e5
         uint8 m_Unk009D;                         // +0x9D  only moved: read, Steam 0x69691f, GOG 0x5d12f3
+        uint8 _pad_009E[0x2];
     };
-    Unk0170View* m_pUnk0170;                     // +0x170  memory is reached through it, Steam 0x18d786, GOG 0x1f9e1a
-    struct Unk0178View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x696891, GOG 0x5d1265
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x696a3e, GOG 0x5d1412
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x69687b, GOG 0x5d124f
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x696894, GOG 0x5d1268
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x696a42, GOG 0x5d1416
-        uint8 _pad_0010[0x18];
-        void* m_pUnk0028;                        // +0x28  an address is stored in it, Steam 0x18d77f, GOG 0x1f9e13
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
-        // +0x38: 8 bytes moved at once, one field or several: written, Steam 0x18d76c, GOG 0x1f9e00
-        // +0x40: 8 bytes moved at once, one field or several: written, Steam 0x18d782, GOG 0x1f9e16
-        // +0x48: 8 bytes moved at once, one field or several: written, Steam 0x18d91a, GOG 0x1f9fae
-        // +0x50: 8 bytes moved at once, one field or several: written, Steam 0x6968ce, GOG 0x5d12a2
-        // +0x58: 8 bytes moved at once, one field or several: written, Steam 0x6968d6, GOG 0x5d12aa
-        // +0x60: 8 bytes moved at once, one field or several: written, Steam 0x6968de, GOG 0x5d12b2
-        uint8 _pad_0038[0x30];
-        void* m_pUnk0068;                        // +0x68  an address is stored in it, Steam 0x696bbb, GOG 0x5d158f
-        void* m_pUnk0070;                        // +0x70  memory is reached through it, Steam 0x696c3a, GOG 0x5d160e
-        // +0x78: 8 bytes moved at once, one field or several: written, Steam 0x696ba8, GOG 0x5d157c
-        // +0x80: 8 bytes moved at once, one field or several: written, Steam 0x696bbe, GOG 0x5d1592
-        // +0x88: 8 bytes moved at once, one field or several: written, Steam 0x696c3e, GOG 0x5d1612
-        uint8 _pad_0078[0x18];
-        uint32 m_Unk0090;                        // +0x90  only moved: written, Steam 0x6968ee, GOG 0x5d12c2
-        uint32 m_Unk0094;                        // +0x94  only moved: written, Steam 0x6968fc, GOG 0x5d12d0
-        uint32 m_Unk0098;                        // +0x98  only moved: written, Steam 0x69690a, GOG 0x5d12de
-        uint8 m_Unk009C;                         // +0x9C  only moved: written, Steam 0x696918, GOG 0x5d12ec
-        uint8 m_Unk009D;                         // +0x9D  only moved: written, Steam 0x696926, GOG 0x5d12fa
-    };
-    Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0x18d76c, GOG 0x1f9e00
-    uint32 m_nUnk0180;                           // +0x180  used as an unsigned number, Steam 0x69672e, GOG 0x5d1102
-    uint8 m_bUnk0184;                            // +0x184  set to 1, Steam 0x6967b3, GOG 0x5d1187
-    uint8 _pad_0185[0x3];
+    DynArray<Unk0170Entry> m_aUnk0170;           // +0x170  a list that grows: what adds to one or frees it is handed this, Steam 0x6966cc, GOG 0x5d10a0
     uint32 m_nUnk0188;                           // +0x188  used as an integer, Steam 0x1b50a0a, GOG 0x1b6f562
     uint32 m_nUnk018C;                           // +0x18C  used as an integer, Steam 0x1b50a0a, GOG 0x1b6f562
     struct AreaOverrideView : ObjectView {
@@ -137,64 +81,32 @@ static_assert(offsetof(CombatTrapWorld, m_pTable0120) == 0x120, "CombatTrapWorld
 static_assert(offsetof(CombatTrapWorld, m_Unk0128) == 0x128, "CombatTrapWorld::m_Unk0128");
 static_assert(offsetof(CombatTrapWorld, m_Unk012C) == 0x12C, "CombatTrapWorld::m_Unk012C");
 static_assert(offsetof(CombatTrapWorld, m_refUnk0130) == 0x130, "CombatTrapWorld::m_refUnk0130");
-static_assert(offsetof(CombatTrapWorld, m_pUnk0158) == 0x158, "CombatTrapWorld::m_pUnk0158");
-static_assert(offsetof(CombatTrapWorld, m_pUnk0160) == 0x160, "CombatTrapWorld::m_pUnk0160");
-static_assert(offsetof(CombatTrapWorld, m_nUnk0168) == 0x168, "CombatTrapWorld::m_nUnk0168");
-static_assert(offsetof(CombatTrapWorld, m_bUnk016C) == 0x16C, "CombatTrapWorld::m_bUnk016C");
-static_assert(offsetof(CombatTrapWorld, m_pUnk0170) == 0x170, "CombatTrapWorld::m_pUnk0170");
-static_assert(offsetof(CombatTrapWorld, m_pUnk0178) == 0x178, "CombatTrapWorld::m_pUnk0178");
-static_assert(offsetof(CombatTrapWorld, m_nUnk0180) == 0x180, "CombatTrapWorld::m_nUnk0180");
-static_assert(offsetof(CombatTrapWorld, m_bUnk0184) == 0x184, "CombatTrapWorld::m_bUnk0184");
+static_assert(offsetof(CombatTrapWorld, m_aUnk0158) == 0x158, "CombatTrapWorld::m_aUnk0158");
+static_assert(offsetof(CombatTrapWorld, m_aUnk0170) == 0x170, "CombatTrapWorld::m_aUnk0170");
 static_assert(offsetof(CombatTrapWorld, m_nUnk0188) == 0x188, "CombatTrapWorld::m_nUnk0188");
 static_assert(offsetof(CombatTrapWorld, m_nUnk018C) == 0x18C, "CombatTrapWorld::m_nUnk018C");
 static_assert(offsetof(CombatTrapWorld, m_pAreaOverride) == 0x190, "CombatTrapWorld::m_pAreaOverride");
 static_assert(offsetof(CombatTrapWorld, m_bUnk0198) == 0x198, "CombatTrapWorld::m_bUnk0198");
 static_assert(offsetof(CombatTrapWorld, m_Unk0199) == 0x199, "CombatTrapWorld::m_Unk0199");
 static_assert(offsetof(CombatTrapWorld, m_Unk019A) == 0x19A, "CombatTrapWorld::m_Unk019A");
-static_assert(offsetof(CombatTrapWorld::Unk0158View, m_Unk0008) == 0x8, "CombatTrapWorld::Unk0158View::m_Unk0008");
-static_assert(offsetof(CombatTrapWorld::Unk0158View, m_Unk000C) == 0xC, "CombatTrapWorld::Unk0158View::m_Unk000C");
-static_assert(offsetof(CombatTrapWorld::Unk0158View, m_Unk0010) == 0x10, "CombatTrapWorld::Unk0158View::m_Unk0010");
-static_assert(offsetof(CombatTrapWorld::Unk0158View, m_Unk0014) == 0x14, "CombatTrapWorld::Unk0158View::m_Unk0014");
-static_assert(offsetof(CombatTrapWorld::Unk0158View, m_Unk0018) == 0x18, "CombatTrapWorld::Unk0158View::m_Unk0018");
-static_assert(offsetof(CombatTrapWorld::Unk0158View, m_Unk001C) == 0x1C, "CombatTrapWorld::Unk0158View::m_Unk001C");
-static_assert(offsetof(CombatTrapWorld::Unk0158View, m_Unk0020) == 0x20, "CombatTrapWorld::Unk0158View::m_Unk0020");
-static_assert(offsetof(CombatTrapWorld::Unk0158View, m_Unk0021) == 0x21, "CombatTrapWorld::Unk0158View::m_Unk0021");
-static_assert(offsetof(CombatTrapWorld::Unk0160View, m_Unk0008) == 0x8, "CombatTrapWorld::Unk0160View::m_Unk0008");
-static_assert(offsetof(CombatTrapWorld::Unk0160View, m_Unk000C) == 0xC, "CombatTrapWorld::Unk0160View::m_Unk000C");
-static_assert(offsetof(CombatTrapWorld::Unk0160View, m_Unk0010) == 0x10, "CombatTrapWorld::Unk0160View::m_Unk0010");
-static_assert(offsetof(CombatTrapWorld::Unk0160View, m_Unk0014) == 0x14, "CombatTrapWorld::Unk0160View::m_Unk0014");
-static_assert(offsetof(CombatTrapWorld::Unk0160View, m_Unk0018) == 0x18, "CombatTrapWorld::Unk0160View::m_Unk0018");
-static_assert(offsetof(CombatTrapWorld::Unk0160View, m_Unk001C) == 0x1C, "CombatTrapWorld::Unk0160View::m_Unk001C");
-static_assert(offsetof(CombatTrapWorld::Unk0160View, m_Unk0020) == 0x20, "CombatTrapWorld::Unk0160View::m_Unk0020");
-static_assert(offsetof(CombatTrapWorld::Unk0160View, m_Unk0021) == 0x21, "CombatTrapWorld::Unk0160View::m_Unk0021");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0000) == 0x0, "CombatTrapWorld::Unk0170View::m_pUnk0000");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0008) == 0x8, "CombatTrapWorld::Unk0170View::m_pUnk0008");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0010) == 0x10, "CombatTrapWorld::Unk0170View::m_pUnk0010");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0020) == 0x20, "CombatTrapWorld::Unk0170View::m_pUnk0020");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0028) == 0x28, "CombatTrapWorld::Unk0170View::m_pUnk0028");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0030) == 0x30, "CombatTrapWorld::Unk0170View::m_pUnk0030");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0038) == 0x38, "CombatTrapWorld::Unk0170View::m_pUnk0038");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0048) == 0x48, "CombatTrapWorld::Unk0170View::m_pUnk0048");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0068) == 0x68, "CombatTrapWorld::Unk0170View::m_pUnk0068");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0070) == 0x70, "CombatTrapWorld::Unk0170View::m_pUnk0070");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0078) == 0x78, "CombatTrapWorld::Unk0170View::m_pUnk0078");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_pUnk0088) == 0x88, "CombatTrapWorld::Unk0170View::m_pUnk0088");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_Unk0090) == 0x90, "CombatTrapWorld::Unk0170View::m_Unk0090");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_Unk0094) == 0x94, "CombatTrapWorld::Unk0170View::m_Unk0094");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_Unk0098) == 0x98, "CombatTrapWorld::Unk0170View::m_Unk0098");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_Unk009C) == 0x9C, "CombatTrapWorld::Unk0170View::m_Unk009C");
-static_assert(offsetof(CombatTrapWorld::Unk0170View, m_Unk009D) == 0x9D, "CombatTrapWorld::Unk0170View::m_Unk009D");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_pUnk0000) == 0x0, "CombatTrapWorld::Unk0178View::m_pUnk0000");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_pUnk0008) == 0x8, "CombatTrapWorld::Unk0178View::m_pUnk0008");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_pUnk0028) == 0x28, "CombatTrapWorld::Unk0178View::m_pUnk0028");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_pUnk0030) == 0x30, "CombatTrapWorld::Unk0178View::m_pUnk0030");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_pUnk0068) == 0x68, "CombatTrapWorld::Unk0178View::m_pUnk0068");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_pUnk0070) == 0x70, "CombatTrapWorld::Unk0178View::m_pUnk0070");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_Unk0090) == 0x90, "CombatTrapWorld::Unk0178View::m_Unk0090");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_Unk0094) == 0x94, "CombatTrapWorld::Unk0178View::m_Unk0094");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_Unk0098) == 0x98, "CombatTrapWorld::Unk0178View::m_Unk0098");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_Unk009C) == 0x9C, "CombatTrapWorld::Unk0178View::m_Unk009C");
-static_assert(offsetof(CombatTrapWorld::Unk0178View, m_Unk009D) == 0x9D, "CombatTrapWorld::Unk0178View::m_Unk009D");
+static_assert(sizeof(CombatTrapWorld::Unk0158Entry) == 0x28, "CombatTrapWorld::Unk0158Entry size");
+static_assert(offsetof(CombatTrapWorld::Unk0158Entry, m_Unk0008) == 0x8, "CombatTrapWorld::Unk0158Entry::m_Unk0008");
+static_assert(offsetof(CombatTrapWorld::Unk0158Entry, m_Unk000C) == 0xC, "CombatTrapWorld::Unk0158Entry::m_Unk000C");
+static_assert(offsetof(CombatTrapWorld::Unk0158Entry, m_Unk0010) == 0x10, "CombatTrapWorld::Unk0158Entry::m_Unk0010");
+static_assert(offsetof(CombatTrapWorld::Unk0158Entry, m_Unk0014) == 0x14, "CombatTrapWorld::Unk0158Entry::m_Unk0014");
+static_assert(offsetof(CombatTrapWorld::Unk0158Entry, m_Unk0018) == 0x18, "CombatTrapWorld::Unk0158Entry::m_Unk0018");
+static_assert(offsetof(CombatTrapWorld::Unk0158Entry, m_Unk001C) == 0x1C, "CombatTrapWorld::Unk0158Entry::m_Unk001C");
+static_assert(offsetof(CombatTrapWorld::Unk0158Entry, m_Unk0020) == 0x20, "CombatTrapWorld::Unk0158Entry::m_Unk0020");
+static_assert(offsetof(CombatTrapWorld::Unk0158Entry, m_Unk0021) == 0x21, "CombatTrapWorld::Unk0158Entry::m_Unk0021");
+static_assert(sizeof(CombatTrapWorld::Unk0170Entry) == 0xA0, "CombatTrapWorld::Unk0170Entry size");
+static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_refUnk0000) == 0x0, "CombatTrapWorld::Unk0170Entry::m_refUnk0000");
+static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_refUnk0028) == 0x28, "CombatTrapWorld::Unk0170Entry::m_refUnk0028");
+static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_refUnk0068) == 0x68, "CombatTrapWorld::Unk0170Entry::m_refUnk0068");
+static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_Unk0090) == 0x90, "CombatTrapWorld::Unk0170Entry::m_Unk0090");
+static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_Unk0094) == 0x94, "CombatTrapWorld::Unk0170Entry::m_Unk0094");
+static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_Unk0098) == 0x98, "CombatTrapWorld::Unk0170Entry::m_Unk0098");
+static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_Unk009C) == 0x9C, "CombatTrapWorld::Unk0170Entry::m_Unk009C");
+static_assert(offsetof(CombatTrapWorld::Unk0170Entry, m_Unk009D) == 0x9D, "CombatTrapWorld::Unk0170Entry::m_Unk009D");
 static_assert(offsetof(CombatTrapWorld::AreaOverrideView, m_nUnk0001) == 0x1, "CombatTrapWorld::AreaOverrideView::m_nUnk0001");
 static_assert(offsetof(CombatTrapWorld::AreaOverrideView, m_pUnk0018) == 0x18, "CombatTrapWorld::AreaOverrideView::m_pUnk0018");
 static_assert(offsetof(CombatTrapWorld::AreaOverrideView, m_Unk0020) == 0x20, "CombatTrapWorld::AreaOverrideView::m_Unk0020");

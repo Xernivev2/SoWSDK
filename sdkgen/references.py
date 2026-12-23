@@ -144,9 +144,9 @@ def declare(members: Dict[str, List[Member]], views: Dict[str, Dict[int, Dict]],
             refs: Dict[At, Dict[str, Optional[str]]]) -> Tuple[List[str], List[str]]:
     """Put one member, a `Reference<T>`, in place of those a reference was read as. T is what its pointer was declared to lead to: a class, an
     object of the saves, a view (moved to the reference's own offset in `views`), or void; one whose pointer shows nothing, or is not
-    declared, leads where the others of its type do. A pointer with a name stays one, behind a `ReferenceLink`. `shared`: the views several
-    members share (pointed.views), which name them. ([a line of each], [those refused]): one whose place another member lies across, or that
-    holds another one with a name, is left as it was."""
+    declared, leads where the others of its type do, and so does one shown to lead to an object of a class where another's is of a class below
+    it. A pointer with a name stays one, behind a `ReferenceLink`. `shared`: the views several members share (pointed.views), which name them.
+    ([a line of each], [those refused]): one whose place another member lies across, or that holds another one with a name, is left as it was."""
     found = {(cls, off): _leads_to(members.get(cls, []), views.get(cls, {}), off) for cls, off in refs}
     of_type: Dict[Optional[Tuple], Set[str]] = collections.defaultdict(set)
     common, whose = {v["name"]: v for v in shared}, collections.defaultdict(set)
@@ -154,6 +154,8 @@ def declare(members: Dict[str, List[Member]], views: Dict[str, Dict[int, Dict]],
         v = views.get(cls, {}).get(off + TARGET)
         if v is None or v.get("shared"):                    # a view of one member's is declared in its class
             of_type[_type(refs[cls, off])].add(to)
+    for those in of_type.values():                          # an object of a class, and one of a class below it (a view of such): that one
+        those -= {common[to].get("base") for to in those if to in common}
     out, refused = [], []
     for (cls, off), types in sorted(refs.items()):
         have, mine, (target, to) = members.setdefault(cls, []), views.setdefault(cls, {}), found[cls, off]
@@ -166,8 +168,10 @@ def declare(members: Dict[str, List[Member]], views: Dict[str, Dict[int, Dict]],
         for d in range(0, TARGET, 8):
             mine.pop(off + d, None)
         others = of_type[_type(types)] - {"void"} if _type(types) else set()
-        if (target is None or target.cpp_type == "void*" or not target.cpp_type.endswith("*")) and off + TARGET not in mine and len(others) == 1:
-            to = next(iter(others))
+        one = next(iter(others)) if len(others) == 1 else None
+        if one is not None and off + TARGET not in mine and (target is None or target.cpp_type == "void*" or not target.cpp_type.endswith("*") or
+                                                             common.get(one, {}).get("base") == to):
+            to = one
             if to in common:
                 mine[off + TARGET] = {"name": to, "member": "", "shared": True, "fields": [], "touched": {}, "alias": None}
         said, view = _named(target), off + TARGET in mine

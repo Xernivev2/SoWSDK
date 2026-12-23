@@ -58,11 +58,7 @@ public:
     uint8 m_Unk018C;                             // +0x18C  kind not proven: compared, Steam 0x1a7986d, GOG 0x1a9b375
     uint8 _pad_018D[0x3];
     void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
-    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x10e1974, GOG 0x4fcbf5
-    void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x10e19b5, GOG 0x1155b61
-    uint8 _pad_01A8[0x4];
-    uint8 m_Unk01AC;                             // +0x1AC  kind not proven: compared with zero, Steam 0x435c84, GOG 0x68dfd8
-    uint8 _pad_01AD[0x3];
+    DynArray<void*> m_aUnk0198;                  // +0x198  a list that grows: what adds to one or frees it is handed this, Steam 0x435c70, GOG 0x68daa0
 };
 static_assert(sizeof(WorldUIMapPointOfInterest) == 0x1B0, "WorldUIMapPointOfInterest size");
 static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0150) == 0x150, "WorldUIMapPointOfInterest::m_pUnk0150");
@@ -74,9 +70,7 @@ static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0178) == 0x178, "WorldUI
 static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk0180) == 0x180, "WorldUIMapPointOfInterest::m_Unk0180");
 static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk018C) == 0x18C, "WorldUIMapPointOfInterest::m_Unk018C");
 static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0190) == 0x190, "WorldUIMapPointOfInterest::m_pUnk0190");
-static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk0198) == 0x198, "WorldUIMapPointOfInterest::m_pUnk0198");
-static_assert(offsetof(WorldUIMapPointOfInterest, m_pUnk01A0) == 0x1A0, "WorldUIMapPointOfInterest::m_pUnk01A0");
-static_assert(offsetof(WorldUIMapPointOfInterest, m_Unk01AC) == 0x1AC, "WorldUIMapPointOfInterest::m_Unk01AC");
+static_assert(offsetof(WorldUIMapPointOfInterest, m_aUnk0198) == 0x198, "WorldUIMapPointOfInterest::m_aUnk0198");
 static_assert(offsetof(WorldUIMapPointOfInterest::Unk0150View, m_pUnk0008) == 0x8, "WorldUIMapPointOfInterest::Unk0150View::m_pUnk0008");
 static_assert(offsetof(WorldUIMapPointOfInterest::Unk0178View, m_Unk0000) == 0x0, "WorldUIMapPointOfInterest::Unk0178View::m_Unk0000");
 static_assert(offsetof(WorldUIMapPointOfInterest::Unk0178View, m_fUnk0004) == 0x4, "WorldUIMapPointOfInterest::Unk0178View::m_fUnk0004");

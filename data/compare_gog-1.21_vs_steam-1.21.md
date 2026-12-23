@@ -40,7 +40,8 @@ Layouts come from the same source code, so every field below must agree. A disag
 | ... whose width one build alone proves | 0  |
 | Pointers that lead to another object, or one of another class (roadmap 3.14) | 0  |
 | References on one build alone, or of another type (roadmap 3.18) | 0  |
-| Fields of what they lead to, the builds against each other | 0 of 11140  |
+| Lists that grow, read otherwise on one build (roadmap 3.18) | 0  |
+| Fields of what they lead to, the builds against each other | 0 of 10860  |
 | Arrays in place on one build alone, or of another length or width (roadmap 3.18) | 0  |
 | Record types and enums of the database that the exes declare otherwise (roadmap 3.15) | 0 of 3537 (27701 settings, 3793 values)  |
 | Functions that return one setting (each build's own) | 10603 and 10603 |

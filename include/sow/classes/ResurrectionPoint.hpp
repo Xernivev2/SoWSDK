@@ -44,11 +44,7 @@ public:
     };
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x19ebb3c, GOG 0x1a0ee44
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x19ebb47, GOG 0x1a0ee4f
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x6f3912, GOG 0x6f94f2
-    uint32 m_nUnk0140;                           // +0x140  used as an unsigned number, Steam 0x6f3905, GOG 0x6f94e5
-    uint8 m_bUnk0144;                            // +0x144  set to 1, Steam 0x6f3986, GOG 0x6f9566
-    uint8 _pad_0145[0x3];
+    DynArray<uint64> m_aUnk0130;                 // +0x130  a list that grows: what adds to one or frees it is handed this, Steam 0x2ebc00, GOG 0x49a29c
     db::Record* m_pGlobalVarPredicate;           // +0x148  derived
     //     Property GlobalVarPredicate: its class's reader 0x19ec0e4 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GlobalVarPredicate"), default). Its type by its uses: memory is reached through it, Steam 0x1e12d7, GOG 0x10d756. It leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754.
     uint8 m_bEnabled;                            // +0x150  derived
@@ -60,10 +56,7 @@ public:
 static_assert(sizeof(ResurrectionPoint) == 0x158, "ResurrectionPoint size");
 static_assert(offsetof(ResurrectionPoint, m_pUnk0120) == 0x120, "ResurrectionPoint::m_pUnk0120");
 static_assert(offsetof(ResurrectionPoint, m_pUnk0128) == 0x128, "ResurrectionPoint::m_pUnk0128");
-static_assert(offsetof(ResurrectionPoint, m_pUnk0130) == 0x130, "ResurrectionPoint::m_pUnk0130");
-static_assert(offsetof(ResurrectionPoint, m_pUnk0138) == 0x138, "ResurrectionPoint::m_pUnk0138");
-static_assert(offsetof(ResurrectionPoint, m_nUnk0140) == 0x140, "ResurrectionPoint::m_nUnk0140");
-static_assert(offsetof(ResurrectionPoint, m_bUnk0144) == 0x144, "ResurrectionPoint::m_bUnk0144");
+static_assert(offsetof(ResurrectionPoint, m_aUnk0130) == 0x130, "ResurrectionPoint::m_aUnk0130");
 static_assert(offsetof(ResurrectionPoint, m_pGlobalVarPredicate) == 0x148, "ResurrectionPoint::m_pGlobalVarPredicate");
 static_assert(offsetof(ResurrectionPoint, m_bEnabled) == 0x150, "ResurrectionPoint::m_bEnabled");
 static_assert(offsetof(ResurrectionPoint, m_Unk0151) == 0x151, "ResurrectionPoint::m_Unk0151");

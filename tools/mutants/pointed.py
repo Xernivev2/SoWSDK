@@ -75,8 +75,8 @@ m("a member past the class's end is one", "for c, o in places if 0 <= o + d < si
 m("a member is the holder's, not its base's", "{(owner(c, o + d), o + d) for c, o in places", "{(c, o + d) for c, o in places", _O)
 m("a member is one with none", "            same[y] = x\n", "            pass\n", _O)
 m("another rule's members are apart", "    for those in more:\n        join(sorted(those))\n", "", _O)
-m("references of one type lead to objects of their own", "known.owner, known.size, references.one_type(refs))", "known.owner, known.size)", "references_of_one_type")
-m("the references are not told", 'return {"references": refs, "objects"', 'return {"references": [], "objects"', "references_of_one_type")
+m("references of one type lead to objects of their own", "references.one_type(refs) + growing.one_type(got[\"lists\"]))", "growing.one_type(got[\"lists\"]))", "references_of_one_type")
+m("the references are not told", 'return {"references": refs, "lists"', 'return {"references": [], "lists"', "references_of_one_type")
 
 # the class of an object
 _S = "object_is_shown_to_be"
@@ -108,8 +108,8 @@ m("what is done through a pointer is not done to the class", "                  
 m("it is done to the class the pointer names, not the part's", "also[known.owner(cls, off)].setdefault(off, {})", "also[cls].setdefault(off, {})", _W)
 m("a table's place leads to an object", "if at[1] and at not in tables:", "if at[1]:", _W)
 m("an object's own table is an object", "if at[1] and at not in tables:", "if at not in tables:", _W)
-m("what lies past the class's end is the class's", "if 0 <= off and off + max(w for _u, w in uses) <= known.size[cls]:", "if 0 <= off:", _W)
-m("what lies before the object is the class's", "if 0 <= off and off + max(w for _u, w in uses) <= known.size[cls]:", "if off + max(w for _u, w in uses) <= known.size[cls]:", _W)
+m("what lies past the class's end is the class's", "if 0 <= off and off + max(growing.widths(uses)) <= known.size[cls]:", "if 0 <= off:", _W)
+m("what lies before the object is the class's", "if 0 <= off and off + max(growing.widths(uses)) <= known.size[cls]:", "if off + max(growing.widths(uses)) <= known.size[cls]:", _W)
 m("a pointer nothing is known of is an object", "        if not places and cls is None and refused is None:\n            continue", "        if False:\n            continue", _W)
 m("the class's fields do not hear of the pointers", "        for off, uses in also.get(cls, {}).items():\n", "        for off, uses in ():\n", _W, FD)
 
@@ -125,7 +125,7 @@ m("objects with other pointers agree", '(x[n]["pointers"], x[n]["is"]) != (y[n][
 m("a class one build alone shows agrees", 'return o["is"] is not None or any(p in', "return any(p in", _E)
 m("a pointer led two ways agrees", 'return o["is"] is not None or any(p in q["pointers"] for q in other.values() for p in o["pointers"])', 'return o["is"] is not None', _E)
 m("an object one build alone has does not agree", 'return o["is"] is not None or any(p in q["pointers"] for q in other.values() for p in o["pointers"])', "return True", _E)
-_P = 'for k in ("differ", "objects", "references"))'
+_P = 'for k in ("differ", "objects", "references", "lists"))'
 m("the builds agree whatever the pointers lead to", _P, 'for k in ("differ", "references"))', "another_object", "sdkgen/catalog.py", test="tests/test_guard_compare.py")
 m("a field there decided two ways is agreement", _P, 'for k in ("objects", "references"))', "another_object", "sdkgen/catalog.py", test="tests/test_guard_compare.py")
 m("a reference on one build alone is agreement", _P, 'for k in ("differ", "objects"))', "another_object", "sdkgen/catalog.py", test="tests/test_guard_compare.py")
@@ -176,7 +176,7 @@ _Y = "shared_views_header"
 m("a shared view's class is not included", '''f'#include "sow/classes/{v["base"]}.hpp"' if v.get("base") else''', '''f'#include "sow/classes/{v["base"]}.hpp"' if False else''', _Y, EM)
 m("a shared view does not say whose it is", '                            + ["  " + ", ".join(ps[i:i + 4]) + ("," if i + 4 < len(ps) else "") for i in range(0, len(ps), 4)], indent="")', '                            , indent="")', _Y, EM)
 m("a shared view's offsets are not asserted", 'view_lines(v, "") + view_asserts("", v) +', 'view_lines(v, "") +', _Y, EM)
-m("a class does not include the views it shares", '''    lines += [f'#include "sow/views/{n}.hpp"' for n in sorted({v["name"] for v in views.values() if v.get("shared")})]\n''', "", _Y, EM)
+m("a class does not include the views it shares", '''    lines += [f'#include "sow/views/{n}.hpp"' for n in sorted({v["name"] for v in arrays.every_view(views) if v.get("shared")})]\n''', "", _Y, EM)
 m("the class that names a shared view has no short name for it", 'if v and v.get("alias") else [], decl', "if False else [], decl", _Y, EM)
 m("a shared view is declared again in the class", '    if v and not v.get("shared"):\n        return view_lines(', "    if v:\n        return view_lines(", _Y, EM)
 m("a nested view's class is not included", '''    lines += [f'#include "sow/classes/{n}.hpp"' for n in sorted({v.get("base") for v in views.values()} - line)]\n''', "", "derives_from_is_included", EM)

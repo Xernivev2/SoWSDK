@@ -77,28 +77,15 @@ public:
     Unk01A8View* m_pUnk01A8;                     // +0x1A8  memory is reached through it, Steam 0x169c4a, GOG 0x2c9ee2
     struct Unk01B0View : ObjectView {
         uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0010;                        // +0x10  kind not proven: used as an integer, Steam 0x65d365, GOG 0x653925
-        uint8 _pad_0018[0x4];
-        uint8 m_Unk001C;                         // +0x1C  kind not proven: compared with zero, Steam 0x65d36c, GOG 0x65392c
-        uint8 _pad_001D[0x13B];
-        void* m_pUnk0158;                        // +0x158  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0160;                        // +0x160  kind not proven: used as an integer, Steam 0x6825c9, GOG 0x680bd1
-        uint8 _pad_0168[0x4];
-        uint8 m_Unk016C;                         // +0x16C  kind not proven: compared with zero, Steam 0x6825d0, GOG 0x680bd8
+        DynArray<Bytes<0x10>> m_aUnk0008;        // +0x8  a list that grows: what adds to one or frees it is handed this, Steam 0x2e9f60, GOG 0x2ea7b8
+        uint8 _pad_0020[0x138];
+        DynArray<uint64> m_aUnk0158;             // +0x158  a list that grows: what adds to one or frees it is handed this, Steam 0x2ebc00, GOG 0x49a29c
     };
     Unk01B0View* m_pUnk01B0;                     // +0x1B0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint8 _pad_01B8[0x10];
-    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk01D0;                            // +0x1D0  kind not proven: used as an integer, Steam 0x169cf5, GOG 0x2c9f8d
-    uint8 _pad_01D8[0x4];
-    uint8 m_Unk01DC;                             // +0x1DC  kind not proven: compared with zero, Steam 0x169cfc, GOG 0x2c9f94
-    uint8 _pad_01DD[0x3];
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk01E8;                            // +0x1E8  kind not proven: used as an integer, Steam 0x169cf5, GOG 0x2c9f8d
-    uint8 _pad_01F0[0x4];
-    uint8 m_Unk01F4;                             // +0x1F4  kind not proven: compared with zero, Steam 0x169cfc, GOG 0x2c9f94
-    uint8 _pad_01F5[0x13];
+    DynArray<uint64> m_aUnk01C8;                 // +0x1C8  a list that grows: what adds to one or frees it is handed this, Steam 0x169ce8, GOG 0x2c9f80
+    DynArray<uint64> m_aUnk01E0;                 // +0x1E0  a list that grows: what adds to one or frees it is handed this, Steam 0x169ce8, GOG 0x2c9f80
+    uint8 _pad_01F8[0x10];
     struct Unk0208View : ObjectView {
         uint8 _pad_0000[0x8];
         uint8 m_nUnk0008;                        // +0x8  used as an integer, Steam 0xd0f8ab, GOG 0xcea8bb
@@ -141,12 +128,8 @@ static_assert(offsetof(PortraitLocation, m_Unk019C) == 0x19C, "PortraitLocation:
 static_assert(offsetof(PortraitLocation, m_pUnk01A0) == 0x1A0, "PortraitLocation::m_pUnk01A0");
 static_assert(offsetof(PortraitLocation, m_pUnk01A8) == 0x1A8, "PortraitLocation::m_pUnk01A8");
 static_assert(offsetof(PortraitLocation, m_pUnk01B0) == 0x1B0, "PortraitLocation::m_pUnk01B0");
-static_assert(offsetof(PortraitLocation, m_pUnk01C8) == 0x1C8, "PortraitLocation::m_pUnk01C8");
-static_assert(offsetof(PortraitLocation, m_Unk01D0) == 0x1D0, "PortraitLocation::m_Unk01D0");
-static_assert(offsetof(PortraitLocation, m_Unk01DC) == 0x1DC, "PortraitLocation::m_Unk01DC");
-static_assert(offsetof(PortraitLocation, m_pUnk01E0) == 0x1E0, "PortraitLocation::m_pUnk01E0");
-static_assert(offsetof(PortraitLocation, m_Unk01E8) == 0x1E8, "PortraitLocation::m_Unk01E8");
-static_assert(offsetof(PortraitLocation, m_Unk01F4) == 0x1F4, "PortraitLocation::m_Unk01F4");
+static_assert(offsetof(PortraitLocation, m_aUnk01C8) == 0x1C8, "PortraitLocation::m_aUnk01C8");
+static_assert(offsetof(PortraitLocation, m_aUnk01E0) == 0x1E0, "PortraitLocation::m_aUnk01E0");
 static_assert(offsetof(PortraitLocation, m_pUnk0208) == 0x208, "PortraitLocation::m_pUnk0208");
 static_assert(offsetof(PortraitLocation, m_pUnk0210) == 0x210, "PortraitLocation::m_pUnk0210");
 static_assert(offsetof(PortraitLocation, m_pUnk0220) == 0x220, "PortraitLocation::m_pUnk0220");
@@ -167,12 +150,8 @@ static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0028) == 0x28, "Port
 static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0030) == 0x30, "PortraitLocation::Unk0188View::m_pUnk0030");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0040) == 0x40, "PortraitLocation::Unk0188View::m_pUnk0040");
 static_assert(offsetof(PortraitLocation::Unk01A8View, m_Unk0004) == 0x4, "PortraitLocation::Unk01A8View::m_Unk0004");
-static_assert(offsetof(PortraitLocation::Unk01B0View, m_pUnk0008) == 0x8, "PortraitLocation::Unk01B0View::m_pUnk0008");
-static_assert(offsetof(PortraitLocation::Unk01B0View, m_Unk0010) == 0x10, "PortraitLocation::Unk01B0View::m_Unk0010");
-static_assert(offsetof(PortraitLocation::Unk01B0View, m_Unk001C) == 0x1C, "PortraitLocation::Unk01B0View::m_Unk001C");
-static_assert(offsetof(PortraitLocation::Unk01B0View, m_pUnk0158) == 0x158, "PortraitLocation::Unk01B0View::m_pUnk0158");
-static_assert(offsetof(PortraitLocation::Unk01B0View, m_Unk0160) == 0x160, "PortraitLocation::Unk01B0View::m_Unk0160");
-static_assert(offsetof(PortraitLocation::Unk01B0View, m_Unk016C) == 0x16C, "PortraitLocation::Unk01B0View::m_Unk016C");
+static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0008) == 0x8, "PortraitLocation::Unk01B0View::m_aUnk0008");
+static_assert(offsetof(PortraitLocation::Unk01B0View, m_aUnk0158) == 0x158, "PortraitLocation::Unk01B0View::m_aUnk0158");
 static_assert(offsetof(PortraitLocation::Unk0208View, m_nUnk0008) == 0x8, "PortraitLocation::Unk0208View::m_nUnk0008");
 static_assert(offsetof(PortraitLocation::Unk0208View, m_Unk0009) == 0x9, "PortraitLocation::Unk0208View::m_Unk0009");
 static_assert(offsetof(PortraitLocation::Unk0208View, m_Unk000A) == 0xA, "PortraitLocation::Unk0208View::m_Unk000A");

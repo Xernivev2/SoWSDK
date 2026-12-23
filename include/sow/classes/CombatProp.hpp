@@ -17,7 +17,6 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
@@ -164,16 +163,10 @@ public:
     uint8 _pad_01C0[0x4];
     uint8 m_Unk01C4;                             // +0x1C4  only moved: read, Steam 0x110bec, GOG 0x2f0738
     uint8 _pad_01C5[0x3];
-    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x4c708e, GOG 0x170c0e
-    void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x4dd5a0, GOG 0x2eca64
-    uint8 _pad_01D8[0x4];
-    uint8 m_Unk01DC;                             // +0x1DC  kind not proven: compared with zero, Steam 0x4dd688, GOG 0x2ecb4c
-    uint8 _pad_01DD[0x13];
-    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x4c708e, GOG 0x170c0e
-    void* m_pUnk01F8;                            // +0x1F8  an address is stored in it, Steam 0x4dd5af, GOG 0x2eca73
-    uint8 _pad_0200[0x4];
-    uint8 m_Unk0204;                             // +0x204  kind not proven: compared with zero, Steam 0x4dd688, GOG 0x2ecb4c
-    uint8 _pad_0205[0x13];
+    DynArray<uint32> m_aUnk01C8;                 // +0x1C8  a list that grows: what adds to one or frees it is handed this, Steam 0x4dd674, GOG 0x2ecb38
+    uint8 _pad_01E0[0x10];
+    DynArray<uint32> m_aUnk01F0;                 // +0x1F0  a list that grows: what adds to one or frees it is handed this, Steam 0x4dd674, GOG 0x2ecb38
+    uint8 _pad_0208[0x10];
     AnimatedCameraAnchorUnk01E8View* m_pUnk0218; // +0x218  memory is reached through it, Steam 0x110619, GOG 0x10d606
     AnimatedCameraAnchorUnk01F0View* m_pUnk0220; // +0x220  memory is reached through it, Steam 0x151aa3, GOG 0x279300
     AnimatedCameraAnchorUnk01F8View* m_pUnk0228; // +0x228  memory is reached through it, Steam 0x258790, GOG 0x1146d0
@@ -185,17 +178,9 @@ public:
     AnimatedCameraAnchorUnk0228View* m_aUnk0258[23]; // +0x258  23 of them: the code has them indexed or built, as at Steam 0x4dcc31, GOG 0x2ec819; each: memory is reached through it, Steam 0x111940, GOG 0x16ef15
     AnimatedCameraAnchorUnk02E0View* m_pUnk0310; // +0x310  memory is reached through it, Steam 0x110b31, GOG 0x10ce44
     AnimatedCameraAnchorUnk02E8View* m_pUnk0318; // +0x318  memory is reached through it, Steam 0x185fe2, GOG 0x10ea5c
-    void* m_pUnk0320;                            // +0x320  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x7a7e06, GOG 0x7a2822
-    uint8 _pad_0330[0x4];
-    uint8 m_Unk0334;                             // +0x334  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
-    uint8 _pad_0335[0x3];
+    DynArray<uint64> m_aUnk0320;                 // +0x320  a list that grows: what adds to one or frees it is handed this, Steam 0x115edf8, GOG 0x118ad9c
     Reference<CCharacterUnk05C8View> m_refUnk0338; // +0x338  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
-    AnimatedCameraAnchorUnk0330View* m_pUnk0360; // +0x360  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
-    uint64 m_Unk0368;                            // +0x368  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
-    uint8 _pad_0370[0x4];
-    uint8 m_Unk0374;                             // +0x374  kind not proven: compared with zero, Steam 0x115edd3, GOG 0x118ae0f
-    uint8 _pad_0375[0x3];
+    DynArray<Reference<CCharacterUnk05C8View>> m_aUnk0360; // +0x360  a list that grows: what adds to one or frees it is handed this, Steam 0x115eda0, GOG 0x118addc
     db::Model_MaterialSet* m_pMaterialSet;       // +0x378  the setting Combat.CompanionModel.MaterialSet fills it, a record of type Model.MaterialSet, Steam 0x4dc94f, GOG 0x42752f; an address is stored in it, Steam 0x4dc94f, GOG 0x42752f
     db::Model_MaterialSet* m_pUnk0380;           // +0x380  it leads to a Model.MaterialSet record: the setting Combat.CompanionModel.MaterialSet is stored in it, Steam 0x56d491, GOG 0x4a739d; an address is stored in it, Steam 0x56d439, GOG 0x4a7345
     void* m_pUnk0388;                            // +0x388  memory is reached through it, Steam 0x1bf70d, GOG 0x2ed6aa
@@ -431,12 +416,8 @@ static_assert(offsetof(CombatProp, m_Unk01A8) == 0x1A8, "CombatProp::m_Unk01A8")
 static_assert(offsetof(CombatProp, m_pUnk01B0) == 0x1B0, "CombatProp::m_pUnk01B0");
 static_assert(offsetof(CombatProp, m_pUnk01B8) == 0x1B8, "CombatProp::m_pUnk01B8");
 static_assert(offsetof(CombatProp, m_Unk01C4) == 0x1C4, "CombatProp::m_Unk01C4");
-static_assert(offsetof(CombatProp, m_pUnk01C8) == 0x1C8, "CombatProp::m_pUnk01C8");
-static_assert(offsetof(CombatProp, m_pUnk01D0) == 0x1D0, "CombatProp::m_pUnk01D0");
-static_assert(offsetof(CombatProp, m_Unk01DC) == 0x1DC, "CombatProp::m_Unk01DC");
-static_assert(offsetof(CombatProp, m_pUnk01F0) == 0x1F0, "CombatProp::m_pUnk01F0");
-static_assert(offsetof(CombatProp, m_pUnk01F8) == 0x1F8, "CombatProp::m_pUnk01F8");
-static_assert(offsetof(CombatProp, m_Unk0204) == 0x204, "CombatProp::m_Unk0204");
+static_assert(offsetof(CombatProp, m_aUnk01C8) == 0x1C8, "CombatProp::m_aUnk01C8");
+static_assert(offsetof(CombatProp, m_aUnk01F0) == 0x1F0, "CombatProp::m_aUnk01F0");
 static_assert(offsetof(CombatProp, m_pUnk0218) == 0x218, "CombatProp::m_pUnk0218");
 static_assert(offsetof(CombatProp, m_pUnk0220) == 0x220, "CombatProp::m_pUnk0220");
 static_assert(offsetof(CombatProp, m_pUnk0228) == 0x228, "CombatProp::m_pUnk0228");
@@ -448,13 +429,9 @@ static_assert(offsetof(CombatProp, m_pUnk0250) == 0x250, "CombatProp::m_pUnk0250
 static_assert(offsetof(CombatProp, m_aUnk0258) == 0x258, "CombatProp::m_aUnk0258");
 static_assert(offsetof(CombatProp, m_pUnk0310) == 0x310, "CombatProp::m_pUnk0310");
 static_assert(offsetof(CombatProp, m_pUnk0318) == 0x318, "CombatProp::m_pUnk0318");
-static_assert(offsetof(CombatProp, m_pUnk0320) == 0x320, "CombatProp::m_pUnk0320");
-static_assert(offsetof(CombatProp, m_pUnk0328) == 0x328, "CombatProp::m_pUnk0328");
-static_assert(offsetof(CombatProp, m_Unk0334) == 0x334, "CombatProp::m_Unk0334");
+static_assert(offsetof(CombatProp, m_aUnk0320) == 0x320, "CombatProp::m_aUnk0320");
 static_assert(offsetof(CombatProp, m_refUnk0338) == 0x338, "CombatProp::m_refUnk0338");
-static_assert(offsetof(CombatProp, m_pUnk0360) == 0x360, "CombatProp::m_pUnk0360");
-static_assert(offsetof(CombatProp, m_Unk0368) == 0x368, "CombatProp::m_Unk0368");
-static_assert(offsetof(CombatProp, m_Unk0374) == 0x374, "CombatProp::m_Unk0374");
+static_assert(offsetof(CombatProp, m_aUnk0360) == 0x360, "CombatProp::m_aUnk0360");
 static_assert(offsetof(CombatProp, m_pMaterialSet) == 0x378, "CombatProp::m_pMaterialSet");
 static_assert(offsetof(CombatProp, m_pUnk0380) == 0x380, "CombatProp::m_pUnk0380");
 static_assert(offsetof(CombatProp, m_pUnk0388) == 0x388, "CombatProp::m_pUnk0388");

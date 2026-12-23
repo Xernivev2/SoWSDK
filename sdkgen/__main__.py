@@ -23,8 +23,8 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, addresses, arrays, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, inheritance, \
-    pointed, pointees, propnames, recordtypes, references, savedptrs, savedwork, setnames, signatures, slotproof
+from . import __version__, addresses, arrays, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, growing, \
+    inheritance, lists, pointed, pointees, propnames, recordtypes, references, savedptrs, savedwork, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -503,12 +503,13 @@ def cmd_headers(args) -> int:
     objects = {n: o for n, o in objects.items() if n not in same}
     behind = setnames.mark({n: o["fields"] for n, o in objects.items()}, odocs, declared) if declared else {}
     searches = {b: c["arguments"]["properties"]["machinery"]["lookup"] for b, c in cats.items()} if declared else {}
+    grown, not_alike = growing.agreed({b: odocs[b]["lists"] for b in first} if odocs else {})
+    record_types = recordtypes.Types(declared[args.primary]["types"]) if declared else None
     records, rrefused, rboth = recordtypes.mark(
         {**found_fields, **{n: pointed.past(o, size) for n, o in objects.items()}},
         {b: {**fdocs[b]["classes"], **odocs[b]["classes"]} for b in cats}, {n: o["pointers"] for n, o in objects.items()},
         set(found) | set(leads) | {at for o in objects.values() if o["is"] for at in o["pointers"]}, setnames.declared(declared),
-        recordtypes.Types(declared[args.primary]["types"]),
-        searches) if declared and fdocs and odocs else ({}, [], 0)
+        record_types, searches, lists.pointers_in(grown, objects)) if declared and fdocs and odocs else ({}, [], 0)
     recordtypes.annotate(records, members)
     udoc = fields.members_doc(found_fields, lambda c, lo, hi: lo < layout.own_range(c)[0]
                               or any(x.offset < hi and lo < x.end for x in members.get(c, [])),
@@ -534,9 +535,12 @@ def cmd_headers(args) -> int:
     carried, crefused = pointed.carry_names(objects, members, named_views, layout.owner_of)
     refused += crefused
     in_classes = arrays.agreed({b: fdocs[b] for b in first}) if fdocs else {}
-    views, shared = pointed.views(objects, members, named_views, size, in_classes)
-    in_refs, not_refs = references.declare(members, views, shared, refs)
-    refused += not_refs
+    held_in = lists.elements(grown, objects)
+    of_lists = {e.object for e in held_in.values()}
+    views, shared = pointed.views({n: o for n, o in objects.items() if n not in of_lists}, members, named_views, size, in_classes)
+    in_refs, not_refs = lists.with_references(members, views, shared, refs, grown, held_in)
+    in_lists, not_lists = lists.declare(members, views, shared, grown, held_in, record_types)
+    refused += not_alike + not_refs + not_lists
     only_moved = fields.leads(fdocs) if fdocs else {}
     in_place, not_whole = arrays.declare_all(members, views, shared, in_classes, arrays.agreed({b: odocs[b] for b in first}), only_moved) if odocs else ([], [])
     refused += not_whole
@@ -603,7 +607,7 @@ def cmd_headers(args) -> int:
                             found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)
                             + setnames.report(by_setting, behind, named_twice)
                             + recordtypes.report(records, rrefused, rboth) + savedptrs.report(to_saved, keyed, same)
-                            + references.report(in_refs, refs) + arrays.report(in_place)))
+                            + references.report(in_refs, refs) + lists.report(in_lists) + arrays.report(in_place)))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

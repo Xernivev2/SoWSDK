@@ -45,11 +45,7 @@ public:
     Reference<AINodeUsableAbstractUnk0198View> m_refUnk0178; // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x35b6cd, GOG 0x416f63; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
     Reference<AINodeUsableAbstractUnk0198View> m_refUnk01A0; // +0x1A0  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e340, GOG 0x416f7c; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
     Reference<AINodeUsableAbstractUnk0198View> m_refUnk01C8; // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x11acdc, GOG 0x179fa4; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
-    void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk01F8;                            // +0x1F8  kind not proven: compared, Steam 0x690399; used as an integer, GOG 0x1aec43d
-    uint8 _pad_0200[0x4];
-    uint8 m_Unk0204;                             // +0x204  kind not proven: compared with zero, Steam 0x1accec4, GOG 0x1aec444
-    uint8 _pad_0205[0x3];
+    DynArray<uint64> m_aUnk01F0;                 // +0x1F0  a list that grows: what adds to one or frees it is handed this, Steam 0x1acce18, GOG 0x1aec398
     struct Unk0228View : ObjectView {
         uint8 _pad_0000[0x10];
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1aa15fc, GOG 0x1ac2548
@@ -82,9 +78,7 @@ static_assert(sizeof(AINodeUsableAbstract) == 0x240, "AINodeUsableAbstract size"
 static_assert(offsetof(AINodeUsableAbstract, m_refUnk0178) == 0x178, "AINodeUsableAbstract::m_refUnk0178");
 static_assert(offsetof(AINodeUsableAbstract, m_refUnk01A0) == 0x1A0, "AINodeUsableAbstract::m_refUnk01A0");
 static_assert(offsetof(AINodeUsableAbstract, m_refUnk01C8) == 0x1C8, "AINodeUsableAbstract::m_refUnk01C8");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk01F0) == 0x1F0, "AINodeUsableAbstract::m_pUnk01F0");
-static_assert(offsetof(AINodeUsableAbstract, m_Unk01F8) == 0x1F8, "AINodeUsableAbstract::m_Unk01F8");
-static_assert(offsetof(AINodeUsableAbstract, m_Unk0204) == 0x204, "AINodeUsableAbstract::m_Unk0204");
+static_assert(offsetof(AINodeUsableAbstract, m_aUnk01F0) == 0x1F0, "AINodeUsableAbstract::m_aUnk01F0");
 static_assert(offsetof(AINodeUsableAbstract, m_refUnk0208) == 0x208, "AINodeUsableAbstract::m_refUnk0208");
 static_assert(offsetof(AINodeUsableAbstract, m_Unk0230) == 0x230, "AINodeUsableAbstract::m_Unk0230");
 static_assert(offsetof(AINodeUsableAbstract, m_Unk0231) == 0x231, "AINodeUsableAbstract::m_Unk0231");

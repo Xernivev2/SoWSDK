@@ -8,6 +8,7 @@
 
 namespace sow {
 
+class BaseClass;
 class GameBase;
 
 // PhysicsImpulseDirectional
@@ -52,39 +53,11 @@ public:
         return reinterpret_cast<void (*)(PhysicsImpulseDirectional*, GameBase*)>(at)(this, pObject);
     }
 
-    struct Unk0120View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x179be48, GOG 0x17c6ad0
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x179be52, GOG 0x17c6ada
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x179be5d, GOG 0x17c6ae5
-        uint8 _pad_0018[0x8];
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared, Steam 0x1a5854f, GOG 0x1a79f33
-    };
-    Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    DynArray<Reference<BaseClass>> m_aUnk0120;   // +0x120  a list that grows: what adds to one or frees it is handed this, Steam 0x1a57ec8, GOG 0x1a798ac
     // +0x120 r:i64: Lua PhysicsImpulseDirectional:Activate
-    struct Unk0128View : ObjectView {
-        // code reads below this address too (it lies in an object, or past an array's last element): -0x28, -0x20, -0x18, -0x8
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19ed54f, GOG 0x1a0fc57
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x50423a, GOG 0x2331ca
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x504230, GOG 0x2331c0
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x19ed552, GOG 0x1a0fc5a
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x50423e, GOG 0x2331ce
-    };
-    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x4d6af5, GOG 0x2331b9
     // +0x128 r:i64: Lua PhysicsImpulseDirectional:Activate, PhysicsImpulseDirectional:RemoveObject
-    uint32 m_nUnk0130;                           // +0x130  used as an unsigned number, Steam 0x1a57f13, GOG 0x1a798f7
-    uint8 m_bUnk0134;                            // +0x134  set to 1, Steam 0x1a57fb2, GOG 0x1a79996
-    uint8 _pad_0135[0x3];
 };
 static_assert(sizeof(PhysicsImpulseDirectional) == 0x138, "PhysicsImpulseDirectional size");
-static_assert(offsetof(PhysicsImpulseDirectional, m_pUnk0120) == 0x120, "PhysicsImpulseDirectional::m_pUnk0120");
-static_assert(offsetof(PhysicsImpulseDirectional, m_pUnk0128) == 0x128, "PhysicsImpulseDirectional::m_pUnk0128");
-static_assert(offsetof(PhysicsImpulseDirectional, m_nUnk0130) == 0x130, "PhysicsImpulseDirectional::m_nUnk0130");
-static_assert(offsetof(PhysicsImpulseDirectional, m_bUnk0134) == 0x134, "PhysicsImpulseDirectional::m_bUnk0134");
-static_assert(offsetof(PhysicsImpulseDirectional::Unk0120View, m_pUnk0000) == 0x0, "PhysicsImpulseDirectional::Unk0120View::m_pUnk0000");
-static_assert(offsetof(PhysicsImpulseDirectional::Unk0120View, m_pUnk0008) == 0x8, "PhysicsImpulseDirectional::Unk0120View::m_pUnk0008");
-static_assert(offsetof(PhysicsImpulseDirectional::Unk0120View, m_pUnk0010) == 0x10, "PhysicsImpulseDirectional::Unk0120View::m_pUnk0010");
-static_assert(offsetof(PhysicsImpulseDirectional::Unk0120View, m_Unk0020) == 0x20, "PhysicsImpulseDirectional::Unk0120View::m_Unk0020");
-static_assert(offsetof(PhysicsImpulseDirectional::Unk0128View, m_pUnk0000) == 0x0, "PhysicsImpulseDirectional::Unk0128View::m_pUnk0000");
-static_assert(offsetof(PhysicsImpulseDirectional::Unk0128View, m_pUnk0008) == 0x8, "PhysicsImpulseDirectional::Unk0128View::m_pUnk0008");
+static_assert(offsetof(PhysicsImpulseDirectional, m_aUnk0120) == 0x120, "PhysicsImpulseDirectional::m_aUnk0120");
 
 }  // namespace sow

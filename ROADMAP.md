@@ -24,16 +24,17 @@ goal, its method, what it produces and the measurable checks that close it.
 | Classes outside the ClassDef line | 73 the exe's own texts name, with their size, table, slot count and constructor, and 4 singletons with the global that holds each (2 of them with a size), declared in `include/sow/named_classes.hpp`; 11 texts refused (item 3.12) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
 | Members named | 292 (143 by accessor rules: 88 the accessor's only effect on self, 32 of them through a leaf method; 20 the field their setter's method stores its argument in; 7 the one field their setter's method writes; 6 the field a virtual accessor's implementations return or store; 4 the field their method returns; 4 from what a setter's handler stores; 14 by two of these; an Is-predicate and its setter naming one subject; 145 by the property their class's reader fills them with, item 3.6, 4 of them quoted by the game's own messages, two of which take the source's name, item 3.12; 4 hand-named with re-checked proofs); 67 table pointers (item 3.1; 129 more are references'); 35 fields of what 8 members point to, in views, and 7 pointers they hang from that no one has named yet; 32 members their class's constructor fills through their address, the 30 no other rule declares declared `m_pUnk<offset>` pointers saying what it stores there (item 3.4) |
-| Fields declared by offset | 5,001 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 7,029 fields in 237 classes are proven so (3,446 pointers, 857 floats, 25 doubles, 410 integers, 147 flags, 2,144 of a proven width alone), and none of the 359 members already declared at one is contradicted (items 3.13, 3.14) |
-| What the pointers point to | 2,479 pointers lead to 1,479 kinds of object, 42 of them of a ClassDef class (131 pointers); 11,054 fields of them on both builds; 750 views declared, 47 shared by several members (item 3.14); 302 are the references' in 107 classes, of 80 types, 259 of which say what they lead to (item 3.18); 11 lead to objects the game saves, whose structs they have (item 3.16); 145 more were a record's, which has its type's struct now (item 3.15) |
-| Arrays in place | 47 in 32 classes and 42 in 22 kinds of object their pointers lead to, by the code that indexes or builds them, alike on both builds; 66 declared, 29 of them with a struct of their elements; the rest lie in objects the game saves (item 3.18) |
-| Fields named by the database | 118 members of classes and 124 fields of views, by the one setting that fills each on both builds; 460 places so filled in all, 2 of them named by another rule too, by the same words (item 3.15) |
+| Fields declared by offset | 4,231 with no name from any other rule, typed by what the classes' own functions do with them on both builds: 7,029 fields in 237 classes are proven so (3,446 pointers, 857 floats, 25 doubles, 410 integers, 147 flags, 2,144 of a proven width alone), and none of the 359 members already declared at one is contradicted (items 3.13, 3.14) |
+| What the pointers point to | 2,395 pointers lead to 1,348 kinds of object, 42 of them of a ClassDef class (131 pointers); 10,818 fields of them on both builds; 604 views declared, 44 shared by several members (item 3.14); 302 are the references' in 107 classes, of 80 types, 259 of which say what they lead to (item 3.18); 11 lead to objects the game saves, whose structs they have (item 3.16); 145 more were a record's, which has its type's struct now (item 3.15) |
+| Arrays in place | 47 in 32 classes and 42 in 22 kinds of object their pointers lead to, by the code that indexes or builds them, alike on both builds; 66 declared, 25 of them with a struct of their elements; the rest lie in objects the game saves (item 3.18) |
+| Lists that grow | 486, of 185 types, by the functions that add to one or free it, run on made-up lists; alike on both builds; 448 declared `DynArray<T>`, 224 of them in 76 classes; what an element holds is known of 158; the other 38 lie in objects the game saves (item 3.18) |
+| Fields named by the database | 113 members of classes and 131 fields of views and elements, by the one setting that fills each on both builds; 458 places so filled in all, 2 of them named by another rule too, by the same words (item 3.15) |
 | The game's database | 3,137 types of record with 25,061 settings (11,325 of them links to other records), each with its name, type and default, and 400 enums with 3,793 values (`include/sow/enums.hpp`), as the exe declares them; every setting's hash is its name's; 10,603 functions on each build that return one setting (item 3.15) |
-| The database's records as C++ | 3,137 structs with 41,029 functions, one to read and one to change each setting, and the count of each list; what they read of made-up records, 130,666 results, is right in every one, and so is what the game's own getters return of them, 21,994 calls on each build; 402 pointers lead to records, 382 of them of 169 types (item 3.15); BUILT, NOT RUN in the game |
+| The database's records as C++ | 3,137 structs with 41,029 functions, one to read and one to change each setting, and the count of each list; what they read of made-up records, 130,666 results, is right in every one, and so is what the game's own getters return of them, 21,994 calls on each build; 402 pointers lead to records, 381 of them of 168 types, and the elements of 37 lists (item 3.15); BUILT, NOT RUN in the game |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 228 / 228 named values, 16 / 16 places and 17 / 17 functions the game's reports name, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,029 / 7,029 fields' widths, kinds and signs, 1,479 / 1,479 kinds of object behind the pointers, 302 / 302 references, 89 / 89 arrays in place, 3,137 / 3,137 types of record and 400 / 400 enums, 415 / 415 pointers to records |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 228 / 228 named values, 17 / 17 places and 16 / 16 functions the game's reports name, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,029 / 7,029 fields' widths, kinds and signs, 1,348 / 1,348 kinds of object behind the pointers, 302 / 302 references, 89 / 89 arrays in place, 486 / 486 lists that grow, 3,137 / 3,137 types of record and 400 / 400 enums, 413 / 413 pointers to records |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 1,413 passing (135 read the Steam exe and 32 the GOG exe, so CI skips them); 2,641 / 2,641 mutants killed |
+| Tests | 1,468 passing (136 read the Steam exe and 33 the GOG exe, so CI skips them); 2,769 / 2,769 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -1016,7 +1017,7 @@ void returns, the builds agreeing on every position, type and return.
   objects (item 3.13) knows the class of what a function holds: the object it was handed, one under a
   class check, and since item 3.14 what a pointer of a class leads to. It records every call through
   such an object's own table, wherever the function that makes it is handed it: 1,213 calls on each
-  build (265 before, all of them among these with the same slot), on objects of 373 classes and on 200
+  build (265 before, all of them among these with the same slot), on objects of 373 classes and on 199
   that `pointers.json` lists with no class. Seven things follow:
   - What a call passes and leaves unset, as step 5 reads it, now says so of its slot at 1,213 places.
   - An implementation that hands its registers on to such a call no longer may read anything: it reads
@@ -1330,7 +1331,7 @@ Output: `told` and `answers` in `data/<build>/savedwork.json`, `include/sow/save
   and shows `m_szUnpackSlug` 0x20 bytes and a text of 0x22 at `FactionMember +0x476`. `SimEvent +0x98` the turn it ends, `+0x94` its number;
   `FactionMgr +0x218` the turn it is; a faction's overlord by `0x1E484C`, GOG `0x17FEA8`; `rank` `0x4F82F8`, `full_name` `0x471DD4`, `title` `0x471ED8`.
 
-### 3.18 References and arrays in place in the engine's classes (IN PROGRESS: steps 1 and 2 DONE 2026-12-22)
+### 3.18 References and arrays in place in the engine's classes (IN PROGRESS: steps 1 to 3 DONE 2026-12-23)
 
 1. **The references to objects that may go (DONE 2026-12-22, `sdkgen/references.py`).** The game refers to an object that may go through 0x28
    bytes: a table, a place in the list the object keeps of them, the reference's own address, and the object's, which the game clears when the
@@ -1356,8 +1357,21 @@ Output: `told` and `answers` in `data/<build>/savedwork.json`, `include/sow/save
      fold 151 fields of elements were read place by place, 27 of them not the first's; each is said the same after it.
    - Item 3.14's rule that several tables at one place are one line's held an array's elements to it, which show their constructor's table alone where
      the compiler wrote the destroying loop out: it asks this of places with several tables only (952, all in line).
-3. **The container (LEAD).** 0x18 bytes, `{first, end, uint32, bool}`, recur in `CombatListener`'s elements and in the lists of `FactionMgr`, `Inventory` and
-   `AmbushMgr`. Known by the functions that grow and free it, one struct would stand in place of its four fields wherever it lies.
+3. **The lists that grow (DONE 2026-12-23, `sdkgen/growing.py`, `lists.py`).** The engine has one container: 0x18 bytes, `{first, end, uint32 how many
+   fit, bool whether it owns them}`. A function works on one where, run on a made-up list, it adds an element to it (one more where there is room, more
+   room where there is none) or frees it (only what the list owns); both say how long an element is. The field walk notes whose address each is handed.
+   - 486 places on each build, the same: 224 in 76 classes, 262 in 68 objects behind their pointers. Lists that share a function are of one type, 185 in all;
+     of one type nothing shows how long an element is. What a loop does with any element, from the first on or from the end back, is the first's.
+   - The headers declare 448, `DynArray<T> m_aUnk0190` in place of the four fields one was read as; the other 38 lie in objects the game saves. What T is, is
+     said of a type: 99 hold references (63 say to what), 37 pointers to records (whose type is each list's own), 22 a struct; of the other 290 its size.
+   - A function that writes a whole element and puts in every place a constant or what lies at that place of another one copies it, so it says nothing of
+     what is stored there. Without that rule the two names `Quest::Unk0190Entry` has from the database would be lost; it changed four places.
+   - CONTROLS: what no proof asks of the 486 fits at every one (a pointer first, 8 bytes at +8, a uint32 or nothing at +0x10, a byte at +0x14), as at 103 of the
+     8,110 other pointers. The 11 lists of the saved objects reached from the classes lie where their own save code has them, and are as long.
+4. **The saved objects' own.** Their lists are a `Range<T>` still, by the loops that go over them: `DynArray<T>` where a function that adds or frees shows it;
+   and their references by the tables that the classes' own have shown (`saved::Inventory`'s 25 in place among them).
+5. **Lists freed in place (LEAD).** Some 30 more places have the four fields (`CPlayerObj` +0x3E38, `NavMarker` +0x4C0, `InventoryModel` +0x170), but the compiler wrote
+   the freeing out where it is done, so no function is handed them. A loop that frees what the byte at +0x14 says is owned would show them.
 
 ---
 

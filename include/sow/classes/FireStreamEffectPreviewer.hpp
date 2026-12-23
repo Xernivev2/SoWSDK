@@ -41,16 +41,8 @@ public:
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x668432, GOG 0x660202
         uint8 _pad_0050[0x8];
         uint64 m_Unk0058;                        // +0x58  kind not proven: compared with zero, Steam 0x197fa0, GOG 0x21b520
-        void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x198768, GOG 0x21bce8
-        void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x1d78f3b, GOG 0x1d922cb
-        uint32 m_nUnk0070;                       // +0x70  used as an unsigned number, Steam 0x1d78f2d, GOG 0x1d922bd
-        uint8 m_Unk0074;                         // +0x74  kind not proven: compared with zero, Steam 0x1d7902e, GOG 0x1d923be
-        uint8 _pad_0075[0x3];
-        void* m_pUnk0078;                        // +0x78  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0080;                        // +0x80  kind not proven: used as an integer, Steam 0x198d4a, GOG 0x21c2ca
-        uint32 m_nUnk0088;                       // +0x88  used as an unsigned number, Steam 0x198d63, GOG 0x21c2e3
-        uint8 m_Unk008C;                         // +0x8C  kind not proven: compared with zero, Steam 0x198e82, GOG 0x21c402
-        uint8 _pad_008D[0x3];
+        DynArray<Bytes<0x18>> m_aUnk0060;        // +0x60  a list that grows: what adds to one or frees it is handed this, Steam 0x1d79068, GOG 0x1d923f8
+        DynArray<Bytes<0xC>> m_aUnk0078;         // +0x78  a list that grows: what adds to one or frees it is handed this, Steam 0x198d28, GOG 0x21c2a8
         void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x198810, GOG 0x21bd90
         uint64 m_Unk0098;                        // +0x98  kind not proven: used as an integer, Steam 0x1987f2, GOG 0x21bd72
         uint8 _pad_00A0[0x4];
@@ -98,14 +90,8 @@ static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0038) == 0x
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0040) == 0x40, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0040");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0048) == 0x48, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0048");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_Unk0058) == 0x58, "FireStreamEffectPreviewer::Unk0128View::m_Unk0058");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0060) == 0x60, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0060");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0068) == 0x68, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0068");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_nUnk0070) == 0x70, "FireStreamEffectPreviewer::Unk0128View::m_nUnk0070");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_Unk0074) == 0x74, "FireStreamEffectPreviewer::Unk0128View::m_Unk0074");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0078) == 0x78, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0078");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_Unk0080) == 0x80, "FireStreamEffectPreviewer::Unk0128View::m_Unk0080");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_nUnk0088) == 0x88, "FireStreamEffectPreviewer::Unk0128View::m_nUnk0088");
-static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_Unk008C) == 0x8C, "FireStreamEffectPreviewer::Unk0128View::m_Unk008C");
+static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_aUnk0060) == 0x60, "FireStreamEffectPreviewer::Unk0128View::m_aUnk0060");
+static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_aUnk0078) == 0x78, "FireStreamEffectPreviewer::Unk0128View::m_aUnk0078");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_pUnk0090) == 0x90, "FireStreamEffectPreviewer::Unk0128View::m_pUnk0090");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_Unk0098) == 0x98, "FireStreamEffectPreviewer::Unk0128View::m_Unk0098");
 static_assert(offsetof(FireStreamEffectPreviewer::Unk0128View, m_Unk00A4) == 0xA4, "FireStreamEffectPreviewer::Unk0128View::m_Unk00A4");

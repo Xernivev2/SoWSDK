@@ -7,8 +7,8 @@
 
 namespace sow {
 
-// What 2 members point to (roadmap 3.14):
-//   CombatExplosion::m_refUnk0148, CombatTrapWorld::m_refUnk0130
+// What 4 members point to (roadmap 3.14):
+//   CombatExplosion::m_refUnk0148, CombatTrapWorld::m_aUnk0170[i].m_refUnk0068, CombatTrapWorld::m_refUnk0130, DynamicObjectGroupState::m_aUnk02D8[i]
 struct CombatExplosionUnk0168View : ObjectView {
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x696217, GOG 0x4b75b7
     uint8 _pad_0008[0x8];

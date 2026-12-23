@@ -346,7 +346,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   takes both builds' uses together and must be used on both: 7,029 in 237 classes, 0 differ.
 - Pointers (`sdkgen/pointed.py`, `pointers.json`, measured 2026-12-22): the field walk one step further, at what
   a field points to. A place's own table is, of those stored there, the one stored at the fewest places; places
-  with one own table hold one class, so their pointers at one offset have one type (2,479 pointers, 1,479 kinds
+  with one own table hold one class, so their pointers at one offset have one type (2,395 pointers, 1,348 kinds
   of object). Its class is shown by a METHOD called on it, by a function that USES the class's own part
   (elsewhere handed that object, reaching past the class's base) or by a class check (ASKED); BaseClass's only
   from +0x78 on: below it lies a C++ base other classes may share. Classes on no one line, or fields that
@@ -384,7 +384,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   there says `set <Path.Setting>` or `set` (anything else), a callee's own parameters by what each caller hands it. A field one
   setting's name fills on both builds, nothing else but constants over any of its bytes, has that name and type; never a rename,
   nor where the setting fills two fields of the object. A setting of 8 bytes proves a pointer, no other a width. PREMISE: code
-  the walk does not reach stores nothing else there. CONTROL: 2 of the 460 have another rule's name, the same words.
+  the walk does not reach stores nothing else there. CONTROL: 2 of the 458 have another rule's name, the same words.
 - The database in memory (`sdkgen/database.py`, `emit_db.py`, measured 2026-12-22): the manager's (Steam 0x2A68350, GOG 0x2A89670) +0x18
   is the database, whose categories (0x58 bytes: name, type's path, `RecordType*` at +0x20 once the binder has run, records) and their
   records (0x28 bytes: `{u8 count, u8 flags, hash, descriptors*, values*, category*, name*}`, the name only with flag 2) lie in the
@@ -397,7 +397,7 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
 - Pointers to records (`sdkgen/recordtypes.py`, measured 2026-12-22): one handed to getters of a type (`record Path/Name` in
   `fields.json`) or filled by a setting that leads to one, on both builds, is a pointer to the lowest type shown, or to the lowest
   that several derive from; what a setting shows counts only where nothing else is stored there (four pointers have no type for
-  it); one handed to the game's search for a setting (`lookup` in `arguments.json`) is a `db::Record*`. 411. CONTROLS: at 79 both
+  it); one handed to the game's search for a setting (`lookup` in `arguments.json`) is a `db::Record*`. 413. CONTROLS: at 80 both
   show a type and agree; no such object is used past 0x28 bytes.
 - The objects the game saves (`sdkgen/savefile.py`, `saved.py`, `emit_saved.py`, measured 2026-12-22): a save file is a tree of named
   entries. A writer `F(entry, name, value in r8 or xmm2)` makes the entry (Steam 0x1878CF0), a tag at +0x64 says the kind, the value lies
@@ -454,6 +454,14 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   decided), one array in an element of another included; one said two ways or lying across another is none. 47 in 32 classes, 42 in 22 objects, alike. In the headers a
   one-field element is a C++ array, any other a nested struct (`entry`), named by its place in the object, its fields by theirs in the element. Tables at one place are
   judged (inner.py) only where several are stored: an element shows its constructor's alone.
+- Lists that grow in the classes (`sdkgen/growing.py`, `lists.py`, measured 2026-12-23): 0x18 bytes, `{first, last, uint32 room, bool owned at +0x14}`. A
+  function works on one where, run on a made-up list, it adds an element or frees it, and says how long one is (`Growers`); the walk notes whose address it
+  is handed (`given`), and by how much a loop moves the pointer to the first or the end (the use `steps`, no width of a field). Lists that share a function
+  are of one type: 486 places, 185 types, alike. Any element is the first's (`growing.folding`). COPY: a function whose every store through rcx is a constant
+  or the same place of rdx's object (`Walk.copied`), and that writes a whole element (`whole`), copies one: its stores (`set copy 0x..`) say nothing there.
+  An element that leads to a record leads to one of any type (`listed` in recordtypes.py); each list's own readers say which. In the headers `DynArray<T>`
+  replaces the four fields: one field as long as the element is T, several a struct (`Entry`: nested in the one class that has such a list, else in
+  sow/views/). CONTROL: at all 486 the parts no proof asks for fit; at 103 of 8,110 other pointers do.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

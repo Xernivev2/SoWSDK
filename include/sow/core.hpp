@@ -102,6 +102,40 @@ struct ReferenceLink {
 };
 static_assert(sizeof(Link) == 0x10 && sizeof(Reference<void>) == 0x28 && sizeof(ReferenceLink) == 0x20, "Reference");
 
+// What is known of an element by its size alone.
+template <std::size_t N>
+struct Bytes {
+    uint8 m_Bytes[N];
+};
+
+// A list the game grows (roadmap 3.18): its elements lie one after another in memory of the game's. Read it, and change an element in
+// place; a mod must not add, remove or copy, for the memory is the game's allocator's.
+template <class T>
+struct DynArray {
+    T*     m_pFirst;        // null in one that never held any
+    T*     m_pLast;         // one past the last
+    uint32 m_nRoom;         // how many elements fit before the game moves them
+    bool   m_bOwned;        // whether the list frees that memory
+
+    T* begin() const noexcept { return m_pFirst; }
+    T* end() const noexcept { return m_pLast; }
+    std::size_t size() const noexcept { return static_cast<std::size_t>(m_pLast - m_pFirst); }
+    bool empty() const noexcept { return m_pFirst == m_pLast; }
+    T& operator[](std::size_t i) const noexcept { return m_pFirst[i]; }
+};
+
+// The same, where nothing shows how long an element is.
+template <>
+struct DynArray<void> {
+    void*  m_pFirst;
+    void*  m_pLast;
+    uint32 m_nRoom;
+    bool   m_bOwned;
+
+    bool empty() const noexcept { return m_pFirst == m_pLast; }
+};
+static_assert(sizeof(DynArray<void*>) == 0x18 && sizeof(DynArray<void>) == 0x18, "DynArray");
+
 // The engine's per-class descriptor (LithTech's ClassDef): one static record
 // per game-object class. data/<build>/classes.json lists every record.
 struct ClassDef {

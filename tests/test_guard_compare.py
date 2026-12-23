@@ -71,9 +71,10 @@ def test_compare_catches_a_field_decided_two_ways():
 def test_compare_catches_a_pointer_to_another_object():
     """Two builds whose pointers lead to objects of two classes disagree, and so do two that prove another width of a
     field there (roadmap 3.14)."""
-    def cat(name, cls=None, width=4, refs=()):
+    def cat(name, cls=None, width=4, refs=(), lists=()):
         use = ["load", width, "0x1", "0x2"]
-        return dict(_cat(name), pointers={"references": [{"at": at, "type": "0x9", "tables": []} for at in refs], "objects": {"A+0x8": {"pointers": ["A+0x8"], "is": cls, "by": []}}, "classes": {
+        return dict(_cat(name), pointers={"references": [{"at": at, "type": "0x9", "tables": []} for at in refs], "lists": [
+            {"at": at, "type": "0x9", "size": 8, "leads": {}, "references": {}, "read": {}} for at in lists], "objects": {"A+0x8": {"pointers": ["A+0x8"], "is": cls, "by": []}}, "classes": {
             "A+0x8": [{"offset": "0x10", "width": width, "kind": None, "signed": None, "uses": [use]}]}})
     assert compare(cat("x", "B"), cat("y", "B"))["agree"]
     r = compare(cat("x", "B"), cat("y"))
@@ -83,6 +84,9 @@ def test_compare_catches_a_pointer_to_another_object():
     r = compare(cat("x"), cat("y", refs=["A+0x20"]))
     assert not r["agree"] and "| References on one build alone, or of another type (roadmap 3.18) | 1 A+0x20 |" in compare_md(r)
     assert compare(cat("x", refs=["A+0x20"]), cat("y", refs=["A+0x20"]))["agree"]
+    r = compare(cat("x", lists=["A+0x20"]), cat("y"))
+    assert not r["agree"] and "| Lists that grow, read otherwise on one build (roadmap 3.18) | 1 A+0x20: a list on one build only |" in compare_md(r)
+    assert compare(cat("x", lists=["A+0x20"]), cat("y", lists=["A+0x20"]))["agree"]
 
 
 def test_compare_catches_destructors_and_overrides():

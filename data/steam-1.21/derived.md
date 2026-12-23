@@ -1779,111 +1779,111 @@ Texts refused (11):
 
 ## Fields the classes' own functions use (7029 in 237 classes)
 
-Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3446 pointers, 857 floats, 25 doubles, 147 flags, 410 integers, 2144 of a kind not proven. 5462 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
+Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3446 pointers, 857 floats, 25 doubles, 147 flags, 410 integers, 2144 of a kind not proven. 4914 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
 
 | Class | Fields | Declared by offset | Pointers | Floats | Flags | Integers | Width alone |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CCharacter | 616 | 467 | 237 | 84 | 13 | 33 | 249 |
-| CBehaviorVisualization | 458 | 409 | 280 | 34 | 3 | 49 | 92 |
-| CPlayerObj | 363 | 312 | 163 | 46 | 6 | 10 | 138 |
-| CWorldUICharacter | 237 | 184 | 119 | 35 | 3 | 9 | 71 |
-| InventoryItemUI | 222 | 182 | 101 | 19 | 2 | 8 | 92 |
-| WorldMap | 214 | 157 | 108 | 29 | 0 | 10 | 67 |
-| SpiderObject | 207 | 184 | 74 | 37 | 7 | 10 | 79 |
-| ResurrectionTower | 140 | 91 | 82 | 9 | 1 | 4 | 44 |
-| CGlyphItemModel | 133 | 102 | 79 | 9 | 0 | 2 | 43 |
-| AvianObject | 128 | 115 | 54 | 29 | 2 | 7 | 36 |
-| WorldUIMenuManager | 123 | 99 | 45 | 54 | 0 | 1 | 23 |
-| CombatProp | 119 | 90 | 80 | 8 | 1 | 3 | 27 |
-| NPC | 110 | 82 | 35 | 17 | 2 | 6 | 50 |
-| DynamicObjectGroupState | 106 | 100 | 58 | 0 | 1 | 24 | 23 |
-| Quest | 101 | 78 | 47 | 0 | 7 | 15 | 32 |
-| CombatProjectile | 94 | 65 | 47 | 24 | 1 | 4 | 18 |
-| CAnimatedExtra | 93 | 82 | 48 | 21 | 1 | 0 | 23 |
+| CCharacter | 616 | 438 | 237 | 84 | 13 | 33 | 249 |
+| CBehaviorVisualization | 458 | 393 | 280 | 34 | 3 | 49 | 92 |
+| CPlayerObj | 363 | 303 | 163 | 46 | 6 | 10 | 138 |
+| CWorldUICharacter | 237 | 171 | 119 | 35 | 3 | 9 | 71 |
+| InventoryItemUI | 222 | 174 | 101 | 19 | 2 | 8 | 92 |
+| WorldMap | 214 | 147 | 108 | 29 | 0 | 10 | 67 |
+| SpiderObject | 207 | 171 | 74 | 37 | 7 | 10 | 79 |
+| ResurrectionTower | 140 | 88 | 82 | 9 | 1 | 4 | 44 |
+| CGlyphItemModel | 133 | 94 | 79 | 9 | 0 | 2 | 43 |
+| AvianObject | 128 | 107 | 54 | 29 | 2 | 7 | 36 |
+| WorldUIMenuManager | 123 | 95 | 45 | 54 | 0 | 1 | 23 |
+| CombatProp | 119 | 82 | 80 | 8 | 1 | 3 | 27 |
+| NPC | 110 | 77 | 35 | 17 | 2 | 6 | 50 |
+| DynamicObjectGroupState | 106 | 28 | 58 | 0 | 1 | 24 | 23 |
+| Quest | 101 | 56 | 47 | 0 | 7 | 15 | 32 |
+| CombatProjectile | 94 | 60 | 47 | 24 | 1 | 4 | 18 |
+| CAnimatedExtra | 93 | 74 | 48 | 21 | 1 | 0 | 23 |
 | TravelPoint | 90 | 77 | 35 | 6 | 0 | 2 | 47 |
-| AINodeBattle | 86 | 67 | 34 | 7 | 2 | 17 | 26 |
-| AISpawnerAmbientSet | 86 | 64 | 27 | 6 | 7 | 14 | 32 |
-| CCharacterVisualization | 84 | 67 | 59 | 3 | 1 | 1 | 20 |
+| AINodeBattle | 86 | 59 | 34 | 7 | 2 | 17 | 26 |
+| AISpawnerAmbientSet | 86 | 43 | 27 | 6 | 7 | 14 | 32 |
+| CCharacterVisualization | 84 | 59 | 59 | 3 | 1 | 1 | 20 |
 | NavMarker | 81 | 67 | 29 | 6 | 1 | 4 | 41 |
-| WorldPerspectivePuzzle | 81 | 76 | 39 | 18 | 1 | 1 | 22 |
-| FactionMemberProp | 77 | 61 | 53 | 3 | 0 | 1 | 20 |
-| KeyFramer | 76 | 63 | 48 | 14 | 2 | 3 | 9 |
-| CClientKeyframer | 72 | 62 | 43 | 14 | 3 | 3 | 9 |
-| CWorldUICollectible | 68 | 63 | 44 | 6 | 0 | 0 | 18 |
-| Prop | 68 | 60 | 43 | 3 | 2 | 2 | 18 |
+| WorldPerspectivePuzzle | 81 | 68 | 39 | 18 | 1 | 1 | 22 |
+| FactionMemberProp | 77 | 53 | 53 | 3 | 0 | 1 | 20 |
+| KeyFramer | 76 | 60 | 48 | 14 | 2 | 3 | 9 |
+| CClientKeyframer | 72 | 59 | 43 | 14 | 3 | 3 | 9 |
+| CWorldUICollectible | 68 | 55 | 44 | 6 | 0 | 0 | 18 |
+| Prop | 68 | 50 | 43 | 3 | 2 | 2 | 18 |
 | WorldUIRegionPoint | 63 | 46 | 34 | 9 | 3 | 2 | 15 |
-| InventoryModelProjectile | 55 | 52 | 35 | 3 | 0 | 0 | 17 |
-| AnimatedCameraAnchor | 53 | 50 | 33 | 3 | 0 | 0 | 17 |
+| InventoryModelProjectile | 55 | 44 | 35 | 3 | 0 | 0 | 17 |
+| AnimatedCameraAnchor | 53 | 42 | 33 | 3 | 0 | 0 | 17 |
 | SpecialFXSeq | 53 | 33 | 27 | 3 | 1 | 3 | 19 |
-| CClientModelBase | 52 | 49 | 33 | 3 | 0 | 0 | 16 |
-| WorldFocusPuzzle | 51 | 40 | 20 | 16 | 4 | 4 | 7 |
-| WorldUIFactionHierarchy | 51 | 29 | 30 | 0 | 3 | 2 | 16 |
+| CClientModelBase | 52 | 41 | 33 | 3 | 0 | 0 | 16 |
+| WorldFocusPuzzle | 51 | 37 | 20 | 16 | 4 | 4 | 7 |
+| WorldUIFactionHierarchy | 51 | 21 | 30 | 0 | 3 | 2 | 16 |
 | Camera | 50 | 36 | 25 | 6 | 0 | 3 | 16 |
-| FireProp | 47 | 35 | 23 | 16 | 1 | 2 | 5 |
-| InventoryItem | 45 | 37 | 16 | 1 | 0 | 6 | 22 |
-| DynamicObjectGroup | 42 | 29 | 25 | 1 | 3 | 3 | 10 |
+| FireProp | 47 | 32 | 23 | 16 | 1 | 2 | 5 |
+| InventoryItem | 45 | 32 | 16 | 1 | 0 | 6 | 22 |
+| DynamicObjectGroup | 42 | 21 | 25 | 1 | 3 | 3 | 10 |
 | QuestTrigger | 41 | 25 | 29 | 0 | 1 | 0 | 11 |
-| AISpawnCloset | 40 | 27 | 20 | 6 | 3 | 4 | 7 |
-| PortraitLocation | 40 | 32 | 29 | 0 | 0 | 1 | 10 |
+| AISpawnCloset | 40 | 16 | 20 | 6 | 3 | 4 | 7 |
+| PortraitLocation | 40 | 28 | 29 | 0 | 0 | 1 | 10 |
 | SeeingStone | 40 | 30 | 19 | 7 | 0 | 3 | 11 |
 | BaseClass | 39 | 32 | 20 | 9 | 0 | 4 | 6 |
 | AINodeFixedArcher | 37 | 23 | 15 | 16 | 0 | 1 | 5 |
 | CClientCinematicEffectSeq | 37 | 25 | 20 | 3 | 1 | 1 | 12 |
-| SpiderHabitatMarker | 37 | 33 | 6 | 13 | 0 | 2 | 16 |
+| SpiderHabitatMarker | 37 | 25 | 6 | 13 | 0 | 2 | 16 |
 | AvianMarker | 35 | 19 | 7 | 11 | 1 | 0 | 16 |
-| CClientCinematicCamera | 35 | 34 | 5 | 6 | 3 | 2 | 19 |
+| CClientCinematicCamera | 35 | 25 | 5 | 6 | 3 | 2 | 19 |
 | PerspectivePuzzleMgr | 35 | 31 | 10 | 20 | 1 | 2 | 2 |
 | WorldUIZoneMap | 33 | 31 | 8 | 14 | 0 | 2 | 9 |
-| AINodeUsableAbstract | 31 | 12 | 21 | 1 | 0 | 0 | 9 |
-| AISpawnerAmbientBase | 31 | 22 | 10 | 0 | 1 | 5 | 15 |
+| AINodeUsableAbstract | 31 | 10 | 21 | 1 | 0 | 0 | 9 |
+| AISpawnerAmbientBase | 31 | 19 | 10 | 0 | 1 | 5 | 15 |
 | DynamicObjectGroupBrush | 29 | 14 | 21 | 3 | 0 | 1 | 4 |
 | LookAtTrigger | 29 | 14 | 14 | 3 | 1 | 4 | 7 |
 | CharacterSeverModel | 28 | 20 | 26 | 0 | 0 | 0 | 2 |
-| CClientCinematicModel | 27 | 23 | 15 | 7 | 1 | 2 | 2 |
+| CClientCinematicModel | 27 | 20 | 15 | 7 | 1 | 2 | 2 |
 | BaseLayerClass | 26 | 25 | 17 | 0 | 0 | 0 | 9 |
 | BrushBase | 26 | 25 | 17 | 0 | 0 | 0 | 9 |
-| PhysicsTestRay | 25 | 15 | 11 | 1 | 2 | 2 | 9 |
-| TriggerSpatialBase | 25 | 14 | 12 | 0 | 3 | 3 | 7 |
+| PhysicsTestRay | 25 | 9 | 11 | 1 | 2 | 2 | 9 |
+| TriggerSpatialBase | 25 | 8 | 12 | 0 | 3 | 3 | 7 |
 | StreamingStamp | 24 | 20 | 8 | 7 | 1 | 2 | 6 |
-| InventoryItemUISpawner | 23 | 18 | 9 | 2 | 0 | 5 | 7 |
-| WorldUIFortPiece | 23 | 20 | 10 | 0 | 0 | 0 | 13 |
+| InventoryItemUISpawner | 23 | 12 | 9 | 2 | 0 | 5 | 7 |
+| WorldUIFortPiece | 23 | 12 | 10 | 0 | 0 | 0 | 13 |
 | WorldUIInteractable | 23 | 15 | 10 | 7 | 0 | 1 | 5 |
-| AISpawnVolume | 22 | 20 | 2 | 9 | 0 | 0 | 11 |
-| CombatAura | 22 | 22 | 11 | 0 | 2 | 4 | 5 |
-| CombatTrapWorld | 22 | 16 | 10 | 0 | 3 | 4 | 5 |
+| AISpawnVolume | 22 | 18 | 2 | 9 | 0 | 0 | 11 |
+| CombatAura | 22 | 10 | 11 | 0 | 2 | 4 | 5 |
+| CombatTrapWorld | 22 | 10 | 10 | 0 | 3 | 4 | 5 |
 | WorldPuzzleDoor | 22 | 11 | 18 | 0 | 1 | 0 | 3 |
 | AINodeRangedAttack | 21 | 6 | 12 | 4 | 0 | 1 | 4 |
 | AINodeAnimatedAttack | 20 | 6 | 12 | 3 | 0 | 1 | 4 |
-| CinemaPlayer | 20 | 18 | 13 | 0 | 4 | 3 | 0 |
+| CinemaPlayer | 20 | 12 | 13 | 0 | 4 | 3 | 0 |
 | DynamicOffMeshLink | 20 | 9 | 12 | 0 | 0 | 1 | 7 |
 | FireVolume | 20 | 12 | 15 | 0 | 0 | 2 | 3 |
 | AINodeAbstract | 19 | 18 | 2 | 7 | 0 | 0 | 10 |
 | Sound | 19 | 13 | 2 | 1 | 0 | 1 | 15 |
-| AINodeAttract | 18 | 10 | 8 | 1 | 2 | 4 | 3 |
-| AINodeRoute | 18 | 16 | 8 | 1 | 3 | 4 | 2 |
+| AINodeAttract | 18 | 4 | 8 | 1 | 2 | 4 | 3 |
+| AINodeRoute | 18 | 7 | 8 | 1 | 3 | 4 | 2 |
 | CombatProjectileEmitter | 18 | 8 | 11 | 6 | 0 | 0 | 1 |
 | ConstraintLimitedHinge | 18 | 18 | 0 | 12 | 0 | 0 | 6 |
 | ConstraintPrismatic | 18 | 18 | 0 | 0 | 0 | 0 | 18 |
 | ConstraintRagdoll | 18 | 18 | 0 | 0 | 0 | 0 | 18 |
-| InventoryModel | 18 | 14 | 14 | 0 | 0 | 0 | 4 |
+| InventoryModel | 18 | 12 | 14 | 0 | 0 | 0 | 4 |
 | WorldUIStore | 18 | 5 | 16 | 0 | 0 | 0 | 2 |
-| CComplexAnimVisualization | 17 | 12 | 10 | 1 | 0 | 0 | 6 |
+| CComplexAnimVisualization | 17 | 10 | 10 | 1 | 0 | 0 | 6 |
 | SpecialFX | 17 | 10 | 8 | 0 | 1 | 0 | 8 |
 | WindDamper | 17 | 16 | 2 | 15 | 0 | 0 | 0 |
-| UISceneCamera | 16 | 16 | 5 | 0 | 1 | 1 | 9 |
-| WorldUIFort | 16 | 13 | 10 | 0 | 0 | 0 | 6 |
+| UISceneCamera | 16 | 11 | 5 | 0 | 1 | 1 | 9 |
+| WorldUIFort | 16 | 9 | 10 | 0 | 0 | 0 | 6 |
 | AtmosphereSpatialBlend | 15 | 7 | 15 | 0 | 0 | 0 | 0 |
 | CinematicMaterialController | 15 | 14 | 3 | 0 | 2 | 4 | 6 |
 | ConstraintWheel | 15 | 15 | 0 | 0 | 0 | 0 | 15 |
-| ScenarioOverrideVolume | 15 | 12 | 5 | 0 | 1 | 2 | 7 |
+| ScenarioOverrideVolume | 15 | 9 | 5 | 0 | 1 | 2 | 7 |
 | AINodeSmartObject | 14 | 5 | 12 | 1 | 0 | 0 | 1 |
 | CClientCinematicSound | 14 | 13 | 2 | 6 | 0 | 1 | 5 |
-| CWorldUIGarrison | 14 | 8 | 10 | 0 | 0 | 0 | 4 |
+| CWorldUIGarrison | 14 | 6 | 10 | 0 | 0 | 0 | 4 |
 | ConstraintBase | 14 | 6 | 12 | 0 | 1 | 0 | 1 |
 | SnowVolume | 14 | 13 | 2 | 3 | 0 | 0 | 9 |
 | AINodeDetour | 13 | 4 | 8 | 2 | 0 | 1 | 2 |
 | AINodeGather | 13 | 4 | 9 | 2 | 0 | 1 | 1 |
-| CWorldUIProductDisplay | 13 | 12 | 6 | 0 | 0 | 1 | 6 |
+| CWorldUIProductDisplay | 13 | 6 | 6 | 0 | 0 | 1 | 6 |
 | CharacterProp | 13 | 3 | 7 | 2 | 0 | 1 | 3 |
 | LightBase | 13 | 10 | 2 | 2 | 0 | 0 | 9 |
 | AtmosphereLinear | 12 | 4 | 12 | 0 | 0 | 0 | 0 |
@@ -1892,8 +1892,8 @@ Every place the functions of a class's table, its constructor, destructor and na
 | ScriptTimer | 12 | 9 | 2 | 0 | 0 | 7 | 3 |
 | SpiderRegionMarker | 12 | 12 | 0 | 8 | 0 | 0 | 4 |
 | SpiderSpawnMarker | 12 | 11 | 0 | 11 | 0 | 0 | 1 |
-| WorldUIMapPointOfInterest | 12 | 12 | 7 | 0 | 0 | 0 | 5 |
-| AINodeAttackFixedTarget | 11 | 6 | 6 | 1 | 1 | 2 | 1 |
+| WorldUIMapPointOfInterest | 12 | 10 | 7 | 0 | 0 | 0 | 5 |
+| AINodeAttackFixedTarget | 11 | 3 | 6 | 1 | 1 | 2 | 1 |
 | AINodeElevateTransientAlarm | 11 | 3 | 8 | 1 | 0 | 1 | 1 |
 | CombatExplosion | 11 | 2 | 11 | 0 | 0 | 0 | 0 |
 | GameBase | 11 | 5 | 5 | 0 | 1 | 0 | 5 |
@@ -1907,7 +1907,7 @@ Every place the functions of a class's table, its constructor, destructor and na
 | CWorldUIStash | 9 | 4 | 8 | 0 | 0 | 0 | 1 |
 | FrontEndWorldManager | 9 | 8 | 3 | 0 | 2 | 1 | 3 |
 | MapCanvas | 9 | 8 | 1 | 0 | 0 | 0 | 8 |
-| ResurrectionPoint | 9 | 7 | 5 | 0 | 1 | 1 | 2 |
+| ResurrectionPoint | 9 | 4 | 5 | 0 | 1 | 1 | 2 |
 | WorldUIMapZoneInfoNode | 9 | 9 | 4 | 0 | 0 | 1 | 4 |
 | AINodePatrol | 8 | 6 | 2 | 2 | 0 | 1 | 3 |
 | AISpawnerAmbientGangMember | 8 | 2 | 4 | 0 | 0 | 1 | 3 |
@@ -1918,31 +1918,31 @@ Every place the functions of a class's table, its constructor, destructor and na
 | AINodeFlee | 7 | 3 | 4 | 1 | 0 | 1 | 1 |
 | AINodeMenacePlace | 7 | 2 | 4 | 1 | 0 | 1 | 1 |
 | AISpawnerAmbientBodyGuard | 7 | 2 | 4 | 0 | 0 | 1 | 2 |
-| AISpawnerVignetteSet | 7 | 6 | 4 | 0 | 0 | 1 | 2 |
+| AISpawnerVignetteSet | 7 | 4 | 4 | 0 | 0 | 1 | 2 |
 | AnimatedCameraRig | 7 | 4 | 4 | 0 | 0 | 0 | 3 |
 | CShaderTreeEditGeometry | 7 | 10 | 6 | 0 | 0 | 1 | 0 |
 | CombatCompanionModelInstance | 7 | 3 | 7 | 0 | 0 | 0 | 0 |
 | CombatTrapPlacement | 7 | 2 | 6 | 0 | 0 | 0 | 1 |
 | ConstraintStiffSpring | 7 | 7 | 0 | 7 | 0 | 0 | 0 |
-| DOGTagOverrideVolume | 7 | 7 | 4 | 0 | 2 | 1 | 0 |
+| DOGTagOverrideVolume | 7 | 4 | 4 | 0 | 2 | 1 | 0 |
 | FactionSimEventGauntlet | 7 | 4 | 6 | 0 | 0 | 0 | 1 |
-| Group | 7 | 7 | 2 | 0 | 3 | 1 | 1 |
+| Group | 7 | 4 | 2 | 0 | 3 | 1 | 1 |
 | MapMarker | 7 | 3 | 7 | 0 | 0 | 0 | 0 |
-| MobController | 7 | 7 | 3 | 0 | 2 | 2 | 0 |
+| MobController | 7 | 4 | 3 | 0 | 2 | 2 | 0 |
 | PerspectivePuzzle | 7 | 4 | 6 | 0 | 0 | 0 | 1 |
 | VolumeController | 7 | 6 | 3 | 0 | 1 | 0 | 3 |
-| WeatherAtmosphereController | 7 | 6 | 5 | 0 | 1 | 1 | 0 |
-| AINodeSet | 6 | 5 | 1 | 0 | 0 | 0 | 5 |
-| AtmosphereVolume | 6 | 6 | 4 | 0 | 1 | 1 | 0 |
+| WeatherAtmosphereController | 7 | 3 | 5 | 0 | 1 | 1 | 0 |
+| AINodeSet | 6 | 3 | 1 | 0 | 0 | 0 | 5 |
+| AtmosphereVolume | 6 | 3 | 4 | 0 | 1 | 1 | 0 |
 | CGridVisualization | 6 | 6 | 1 | 1 | 0 | 0 | 4 |
 | ConstraintPoint | 6 | 6 | 0 | 0 | 0 | 0 | 6 |
 | SpiderNoSpawnMarker | 6 | 6 | 0 | 3 | 0 | 0 | 3 |
 | UIEffectPreviewer | 6 | 2 | 6 | 0 | 0 | 0 | 0 |
-| WorldModel | 6 | 4 | 4 | 0 | 1 | 1 | 0 |
+| WorldModel | 6 | 1 | 4 | 0 | 1 | 1 | 0 |
 | AIStimulusEmitterPersistent | 5 | 1 | 4 | 0 | 0 | 0 | 1 |
-| CinematicDemoUI | 5 | 5 | 2 | 0 | 0 | 2 | 1 |
-| CinematicFireStream | 5 | 5 | 2 | 0 | 2 | 1 | 0 |
-| CinematicVertexAnim | 5 | 4 | 3 | 0 | 0 | 1 | 1 |
+| CinematicDemoUI | 5 | 2 | 2 | 0 | 0 | 2 | 1 |
+| CinematicFireStream | 5 | 2 | 2 | 0 | 2 | 1 | 0 |
+| CinematicVertexAnim | 5 | 1 | 3 | 0 | 0 | 1 | 1 |
 | ClutterObject | 5 | 5 | 2 | 0 | 0 | 2 | 1 |
 | DisableAIDetectionVolume | 5 | 4 | 2 | 0 | 0 | 0 | 3 |
 | EventCounter | 5 | 1 | 0 | 0 | 0 | 1 | 4 |
@@ -1957,13 +1957,13 @@ Every place the functions of a class's table, its constructor, destructor and na
 | AISpawnerAmbientGangSimEvent | 4 | 2 | 1 | 0 | 0 | 1 | 2 |
 | AISpawnerAmbientNemesis | 4 | 3 | 1 | 0 | 0 | 2 | 1 |
 | AISpawnerAmbientQuestJob | 4 | 1 | 2 | 0 | 0 | 0 | 2 |
-| CClientCinematicCrowd | 4 | 4 | 2 | 0 | 0 | 1 | 1 |
+| CClientCinematicCrowd | 4 | 1 | 2 | 0 | 0 | 1 | 1 |
 | CharacterRangedHitBox | 4 | 1 | 4 | 0 | 0 | 0 | 0 |
 | CombatListener | 4 | 1 | 2 | 0 | 1 | 1 | 0 |
 | DynamicObjectGroupPlacement | 4 | 4 | 3 | 0 | 0 | 0 | 1 |
-| PhysicsImpulseDirectional | 4 | 4 | 2 | 0 | 1 | 1 | 0 |
+| PhysicsImpulseDirectional | 4 | 1 | 2 | 0 | 1 | 1 | 0 |
 | PhysicsTestCollect | 4 | 2 | 0 | 1 | 0 | 0 | 3 |
-| WeatherLightBaseController | 4 | 4 | 2 | 0 | 1 | 1 | 0 |
+| WeatherLightBaseController | 4 | 1 | 2 | 0 | 1 | 1 | 0 |
 | AINodeAnimate | 3 | 1 | 0 | 0 | 0 | 1 | 2 |
 | AlarmAreaListener | 3 | 2 | 3 | 0 | 0 | 0 | 0 |
 | AvianOrbitMarker | 3 | 3 | 0 | 0 | 0 | 0 | 3 |
@@ -2072,7 +2072,7 @@ Named members whose type their uses give (48):
 - WorldPuzzleDoor.m_nConfig +0x190: void* m_pConfig
 - WorldUIRegionPoint.m_nRegion +0x188: void* m_pRegion
 
-## What the pointers point to (10655 fields of 1305 kinds of object)
+## What the pointers point to (10419 fields of 1174 kinds of object)
 
 What the classes' functions, and all they call, do with what a pointer of a class leads to (roadmap 3.14, sdkgen/pointed.py), alike on every build. `pointers.json` lists it all, with every use.
 
@@ -2220,164 +2220,156 @@ Fields of a class named by accessors that reach them through such a pointer (5):
 - Quest.m_nPlayerDeathFailureReason +0x298: m_pPlayerDeathFailureReason, by lua:QuestRelay.SetPlayerDeathFailureReason
 - Quest.m_nClearSimEventOnCleanup +0x491: m_bClearSimEventOnCleanup, by lua:QuestRelay.SetClearSimEventOnCleanup
 
-Views several members share (47, in `include/sow/views/`):
+Views several members share (48, in `include/sow/views/`):
 
 | View | Fields | Members |
 | --- | --- | --- |
 | AINodeBattleUnk0268View | 2 | AINodeAnimatedAttack::m_refUnk02C8, AINodeAnimatedAttack::m_refUnk02F8, AINodeAnimatedAttack::m_refUnk0328, AINodeAttackFixedTarget::m_refUnk02C8, AINodeAttract::m_refUnk02C0, AINodeBattle::m_refUnk0248, AINodeBattle::m_refUnk0278, AINodeConfinement::m_refUnk0180, AINodeDetour::m_refUnk02C0, AINodeDetour::m_refUnk02F0, AINodeElevateTransientAlarm::m_refUnk02C0, AINodeElevateTransientAlarm::m_refUnk02F0, AINodeFixedArcher::m_refUnk02C0, AINodeFixedArcher::m_refUnk02F0, AINodeFixedArcher::m_refUnk0320, AINodeFlee::m_refUnk02C0, AINodeGather::m_refUnk0250, AINodeGather::m_refUnk0280, AINodeGoto::m_refUnk0248, AINodeMenacePlace::m_refUnk02C0, AINodeRangedAttack::m_refUnk02C8, AINodeRangedAttack::m_refUnk02F8, AINodeRangedAttack::m_refUnk0328 |
-| AINodeUsableAbstractUnk0198View | 2 | AINodeUsableAbstract::m_refUnk0178, AINodeUsableAbstract::m_refUnk01A0, AINodeUsableAbstract::m_refUnk01C8, SpiderObject::m_refUnk0910 |
+| AINodeUsableAbstractUnk0198View | 2 | AINodeUsableAbstract::m_refUnk0178, AINodeUsableAbstract::m_refUnk01A0, AINodeUsableAbstract::m_refUnk01C8, AISpawnCloset::m_aUnk0210[i], AISpawnerVignetteSet::m_aUnk0318[i], SpiderObject::m_refUnk0910 |
 | CCharacterUnk21B0View | 1 | AIStimulusEmitterPersistent::m_refUnk0120, CCharacter::m_refUnk2190, CCharacter::m_refUnk21B8, CCharacter::m_refUnk21E0, CCharacter::m_refUnk2208, CCharacter::m_refUnk2230, CPlayerObj::m_refUnk2F28, CPlayerObj::m_refUnk2F50 |
 | AnimatedCameraAnchorUnk0130View | 2 | AnimatedCameraAnchor::m_pUnk0130, AvianObject::m_pUnk0140, CAnimatedExtra::m_pUnk0180, CBehaviorVisualization::m_pUnkF540, CCharacterVisualization::m_pUnk0178, CClientModelBase::m_pUnk00F8, CGlyphItemModel::m_pUnk0348, CWorldUICharacter::m_pUnk07C0, CWorldUICollectible::m_pUnk0230, CombatProp::m_pUnk0160, FactionMemberProp::m_pUnk0138, InventoryItemUI::m_pUnk0148, InventoryModelProjectile::m_pUnk0130, Prop::m_pUnk0180, SpiderObject::m_pUnk0548, WorldPerspectivePuzzle::m_pUnk0168 |
 | AnimatedCameraAnchorUnk0148View | 2 | AnimatedCameraAnchor::m_pUnk0148, AvianObject::m_pUnk0158, CAnimatedExtra::m_pUnk0198, CBehaviorVisualization::m_pUnkF558, CCharacterVisualization::m_pUnk0190, CClientModelBase::m_pUnk0110, CGlyphItemModel::m_pUnk0360, CWorldUICharacter::m_pUnk07D8, CWorldUICollectible::m_pUnk0248, CombatProp::m_pUnk0178, FactionMemberProp::m_pUnk0150, InventoryItemUI::m_pUnk0160, InventoryModelProjectile::m_pUnk0148, Prop::m_pUnk0198, SpiderObject::m_pUnk0560, WorldPerspectivePuzzle::m_pUnk0180 |
 | AnimatedCameraAnchorUnk0150View | 4 | AnimatedCameraAnchor::m_pUnk0150, AvianObject::m_pUnk0160, CAnimatedExtra::m_pUnk01A0, CBehaviorVisualization::m_pUnkF560, CCharacterVisualization::m_pUnk0198, CClientModelBase::m_pUnk0118, CGlyphItemModel::m_pUnk0368, CWorldUICharacter::m_pUnk07E0, CWorldUICollectible::m_pUnk0250, CombatProp::m_pUnk0180, FactionMemberProp::m_pUnk0158, InventoryItemUI::m_pUnk0168, InventoryModelProjectile::m_pUnk0150, Prop::m_pUnk01A0, SpiderObject::m_pUnk0568, WorldPerspectivePuzzle::m_pUnk0188 |
-| AnimatedCameraAnchorUnk01E8View | 15 | AnimatedCameraAnchor::m_pUnk01E8, AvianObject::m_pUnk01F8, CAnimatedExtra::m_pUnk0238, CBehaviorVisualization::m_pUnkF5F8, CCharacterVisualization::m_pUnk0230, CClientModelBase::m_pUnk01B0, CGlyphItemModel::m_pUnk0400, CWorldUICharacter::m_pUnk0878, CWorldUICollectible::m_pUnk02E8, CombatProp::m_pUnk0218, FactionMemberProp::m_pUnk01F0, InventoryItemUI::m_pUnk0200, InventoryModelProjectile::m_pUnk01E8, Prop::m_pUnk0238, SpiderObject::m_pUnk0600, WorldPerspectivePuzzle::m_pUnk0220 |
-| AnimatedCameraAnchorUnk01F0View | 15 | AnimatedCameraAnchor::m_pUnk01F0, AvianObject::m_pUnk0200, CAnimatedExtra::m_pUnk0240, CBehaviorVisualization::m_pUnkF600, CCharacterVisualization::m_pUnk0238, CClientModelBase::m_pUnk01B8, CGlyphItemModel::m_pUnk0408, CWorldUICharacter::m_pUnk0880, CWorldUICollectible::m_pUnk02F0, CombatProp::m_pUnk0220, FactionMemberProp::m_pUnk01F8, InventoryItemUI::m_pUnk0208, InventoryModelProjectile::m_pUnk01F0, Prop::m_pUnk0240, SpiderObject::m_pUnk0608, WorldPerspectivePuzzle::m_pUnk0228 |
+| AnimatedCameraAnchorUnk01E8View | 12 | AnimatedCameraAnchor::m_pUnk01E8, AvianObject::m_pUnk01F8, CAnimatedExtra::m_pUnk0238, CBehaviorVisualization::m_pUnkF5F8, CCharacterVisualization::m_pUnk0230, CClientModelBase::m_pUnk01B0, CGlyphItemModel::m_pUnk0400, CWorldUICharacter::m_pUnk0878, CWorldUICollectible::m_pUnk02E8, CombatProp::m_pUnk0218, FactionMemberProp::m_pUnk01F0, InventoryItemUI::m_pUnk0200, InventoryModelProjectile::m_pUnk01E8, Prop::m_pUnk0238, SpiderObject::m_pUnk0600, WorldPerspectivePuzzle::m_pUnk0220 |
+| AnimatedCameraAnchorUnk01F0View | 12 | AnimatedCameraAnchor::m_pUnk01F0, AvianObject::m_pUnk0200, CAnimatedExtra::m_pUnk0240, CBehaviorVisualization::m_pUnkF600, CCharacterVisualization::m_pUnk0238, CClientModelBase::m_pUnk01B8, CGlyphItemModel::m_pUnk0408, CWorldUICharacter::m_pUnk0880, CWorldUICollectible::m_pUnk02F0, CombatProp::m_pUnk0220, FactionMemberProp::m_pUnk01F8, InventoryItemUI::m_pUnk0208, InventoryModelProjectile::m_pUnk01F0, Prop::m_pUnk0240, SpiderObject::m_pUnk0608, WorldPerspectivePuzzle::m_pUnk0228 |
 | AnimatedCameraAnchorUnk01F8View | 9 | AnimatedCameraAnchor::m_pUnk01F8, AvianObject::m_pUnk0208, CAnimatedExtra::m_pUnk0248, CBehaviorVisualization::m_pUnkF608, CCharacterVisualization::m_pUnk0240, CClientModelBase::m_pUnk01C0, CGlyphItemModel::m_pUnk0410, CWorldUICharacter::m_pUnk0888, CWorldUICollectible::m_pUnk02F8, CombatProp::m_pUnk0228, FactionMemberProp::m_pUnk0200, InventoryItemUI::m_pUnk0210, InventoryModelProjectile::m_pUnk01F8, Prop::m_pUnk0248, SpiderObject::m_pUnk0610, WorldPerspectivePuzzle::m_pUnk0230 |
-| AnimatedCameraAnchorUnk0200View | 9 | AnimatedCameraAnchor::m_pUnk0200, AvianObject::m_pUnk0210, CAnimatedExtra::m_pUnk0250, CBehaviorVisualization::m_pUnkF610, CCharacterVisualization::m_pUnk0248, CClientModelBase::m_pUnk01C8, CGlyphItemModel::m_pUnk0418, CWorldUICharacter::m_pUnk0890, CWorldUICollectible::m_pUnk0300, CombatProp::m_pUnk0230, FactionMemberProp::m_pUnk0208, InventoryItemUI::m_pUnk0218, InventoryModelProjectile::m_pUnk0200, Prop::m_pUnk0250, SpiderObject::m_pUnk0618, WorldPerspectivePuzzle::m_pUnk0238 |
+| AnimatedCameraAnchorUnk0200View | 6 | AnimatedCameraAnchor::m_pUnk0200, AvianObject::m_pUnk0210, CAnimatedExtra::m_pUnk0250, CBehaviorVisualization::m_pUnkF610, CCharacterVisualization::m_pUnk0248, CClientModelBase::m_pUnk01C8, CGlyphItemModel::m_pUnk0418, CWorldUICharacter::m_pUnk0890, CWorldUICollectible::m_pUnk0300, CombatProp::m_pUnk0230, FactionMemberProp::m_pUnk0208, InventoryItemUI::m_pUnk0218, InventoryModelProjectile::m_pUnk0200, Prop::m_pUnk0250, SpiderObject::m_pUnk0618, WorldPerspectivePuzzle::m_pUnk0238 |
 | AnimatedCameraAnchorUnk0208View | 3 | AnimatedCameraAnchor::m_pUnk0208, AvianObject::m_pUnk0218, CAnimatedExtra::m_pUnk0258, CBehaviorVisualization::m_pUnkF618, CCharacterVisualization::m_pUnk0250, CClientModelBase::m_pUnk01D0, CGlyphItemModel::m_pUnk0420, CWorldUICharacter::m_pUnk0898, CWorldUICollectible::m_pUnk0308, CombatProp::m_pUnk0238, FactionMemberProp::m_pUnk0210, InventoryItemUI::m_pUnk0220, InventoryModelProjectile::m_pUnk0208, Prop::m_pUnk0258, SpiderObject::m_pUnk0620, WorldPerspectivePuzzle::m_pUnk0240 |
 | AnimatedCameraAnchorUnk0220View | 15 | AnimatedCameraAnchor::m_pUnk0220, AvianObject::m_pUnk0230, CAnimatedExtra::m_pUnk0270, CBehaviorVisualization::m_pUnkF630, CCharacterVisualization::m_pUnk0268, CClientModelBase::m_pUnk01E8, CGlyphItemModel::m_pUnk0438, CWorldUICharacter::m_pUnk08B0, CWorldUICollectible::m_pUnk0320, CombatProp::m_pUnk0250, FactionMemberProp::m_pUnk0228, InventoryItemUI::m_pUnk0238, InventoryModelProjectile::m_pUnk0220, Prop::m_pUnk0270, SpiderObject::m_pUnk0638, WorldPerspectivePuzzle::m_pUnk0258 |
 | AnimatedCameraAnchorUnk0228View | 12 | AnimatedCameraAnchor::m_aUnk0228, AvianObject::m_aUnk0238, CAnimatedExtra::m_aUnk0278, CBehaviorVisualization::m_aUnkF638, CCharacterVisualization::m_aUnk0270, CClientModelBase::m_aUnk01F0, CGlyphItemModel::m_aUnk0440, CWorldUICharacter::m_aUnk08B8, CWorldUICollectible::m_aUnk0328, CombatProp::m_aUnk0258, FactionMemberProp::m_aUnk0230, InventoryItemUI::m_aUnk0240, InventoryModelProjectile::m_aUnk0228, Prop::m_aUnk0278, SpiderObject::m_aUnk0640, WorldPerspectivePuzzle::m_aUnk0260 |
-| AnimatedCameraAnchorUnk02E0View | 13 | AnimatedCameraAnchor::m_pUnk02E0, AvianObject::m_pUnk02F0, CAnimatedExtra::m_pUnk0330, CBehaviorVisualization::m_pUnkF6F0, CCharacterVisualization::m_pUnk0328, CClientModelBase::m_pUnk02A8, CGlyphItemModel::m_pUnk04F8, CWorldUICharacter::m_pUnk0970, CWorldUICollectible::m_pUnk03E0, CombatProp::m_pUnk0310, FactionMemberProp::m_pUnk02E8, InventoryItemUI::m_pUnk02F8, InventoryModelProjectile::m_pUnk02E0, Prop::m_pUnk0330, SpiderObject::m_pUnk06F8, WorldPerspectivePuzzle::m_pUnk0318 |
+| AnimatedCameraAnchorUnk02E0View | 10 | AnimatedCameraAnchor::m_pUnk02E0, AvianObject::m_pUnk02F0, CAnimatedExtra::m_pUnk0330, CBehaviorVisualization::m_pUnkF6F0, CCharacterVisualization::m_pUnk0328, CClientModelBase::m_pUnk02A8, CGlyphItemModel::m_pUnk04F8, CWorldUICharacter::m_pUnk0970, CWorldUICollectible::m_pUnk03E0, CombatProp::m_pUnk0310, FactionMemberProp::m_pUnk02E8, InventoryItemUI::m_pUnk02F8, InventoryModelProjectile::m_pUnk02E0, Prop::m_pUnk0330, SpiderObject::m_pUnk06F8, WorldPerspectivePuzzle::m_pUnk0318 |
 | AnimatedCameraAnchorUnk02E8View | 30 | AnimatedCameraAnchor::m_pUnk02E8, AvianObject::m_pUnk02F8, CAnimatedExtra::m_pUnk0338, CBehaviorVisualization::m_pUnkF6F8, CCharacterVisualization::m_pUnk0330, CClientModelBase::m_pUnk02B0, CGlyphItemModel::m_pUnk0500, CWorldUICharacter::m_pUnk0978, CWorldUICollectible::m_pUnk03E8, CombatProp::m_pUnk0318, FactionMemberProp::m_pUnk02F0, InventoryItemUI::m_pUnk0300, InventoryModelProjectile::m_pUnk02E8, Prop::m_pUnk0338, SpiderObject::m_pUnk0700, WorldPerspectivePuzzle::m_pUnk0320 |
-| AnimatedCameraAnchorUnk0330View | 3 | AnimatedCameraAnchor::m_pUnk0330, AvianObject::m_pUnk0340, CAnimatedExtra::m_pUnk0380, CBehaviorVisualization::m_pUnkF740, CCharacterVisualization::m_pUnk0378, CClientModelBase::m_pUnk02F8, CGlyphItemModel::m_pUnk0548, CWorldUICharacter::m_pUnk09C0, CWorldUICollectible::m_pUnk0430, CombatProp::m_pUnk0360, FactionMemberProp::m_pUnk0338, InventoryItemUI::m_pUnk0348, InventoryModelProjectile::m_pUnk0330, Prop::m_pUnk0380, SpiderObject::m_pUnk0748, WorldPerspectivePuzzle::m_pUnk0368 |
 | AnimatedCameraAnchorUnk0360View | 5 | AnimatedCameraAnchor::m_pUnk0360, AvianObject::m_pUnk0370, CAnimatedExtra::m_pUnk03B0, CBehaviorVisualization::m_pUnkF770, CCharacterVisualization::m_pUnk03A8, CClientModelBase::m_pUnk0328, CGlyphItemModel::m_pUnk0578, CWorldUICharacter::m_pUnk09F0, CWorldUICollectible::m_pUnk0460, CombatProp::m_pUnk0390, FactionMemberProp::m_pUnk0368, InventoryItemUI::m_pUnk0378, InventoryModelProjectile::m_pUnk0360, Prop::m_pUnk03B0, SpiderObject::m_pUnk0778, WorldPerspectivePuzzle::m_pUnk0398 |
 | AnimatedCameraAnchorUnk0368View | 3 | AnimatedCameraAnchor::m_pUnk0368, AvianObject::m_pUnk0378, CAnimatedExtra::m_pUnk03B8, CBehaviorVisualization::m_pUnkF778, CCharacterVisualization::m_pUnk03B0, CClientModelBase::m_pUnk0330, CGlyphItemModel::m_pUnk0580, CWorldUICharacter::m_pUnk09F8, CWorldUICollectible::m_pUnk0468, CombatProp::m_pUnk0398, FactionMemberProp::m_pUnk0370, InventoryItemUI::m_pUnk0380, InventoryModelProjectile::m_pUnk0368, Prop::m_pUnk03B8, SpiderObject::m_pUnk0780, WorldPerspectivePuzzle::m_pUnk03A0 |
 | AtmosphereLinearUnk0160View | 7 | AtmosphereLinear::m_refUnk0140, AtmosphereLinear::m_refUnk0168, AtmosphereSpatialBlend::m_refUnk0150, AtmosphereSpatialBlend::m_refUnk0178 |
 | AvianObjectUnk03C8View | 8 | AvianObject::m_pUnk03C8, CClientCinematicSound::m_pUnk0158, Sound::m_pUnk0150, SpiderObject::m_pUnk07C8 |
-| CCharacterCombatView | 307 | AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600, CCharacter::m_refUnk2958, CCharacterVisualization::m_refUnk03E8, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::m_refUnk04A8, CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::m_refUnk2E98, SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160 |
+| CCharacterCombatView | 261 | AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600, CCharacter::m_refUnk2958, CCharacterVisualization::m_refUnk03E8, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::m_refUnk04A8, CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::m_refUnk0128, CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, DynamicObjectGroupBrush::m_refUnk0150, FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::m_refUnk2E98, SeeingStone::m_refUnk01B8, SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160 |
 | CAnimatedExtraUnk0168View | 2 | CAnimatedExtra::m_refUnk0148, CCharacter::m_refUnk2358 |
 | CBehaviorVisualizationUnk0678View | 112 | CBehaviorVisualization::m_refUnk0658, CBehaviorVisualization::m_refUnk07D0 |
 | CCharacterUnk1EA0View | 8 | CBehaviorVisualization::Unk6FC0Entry::m_pUnk0110, CCharacter::m_pUnk1EA0, CCharacter::m_pUnk1F40, CPlayerObj::m_pUnk3368, CPlayerObj::m_pUnk3870, CPlayerObj::m_pUnk3938, CPlayerObj::m_pUnk3968, CinemaPlayer::m_pUnk0180, CinemaPlayer::m_pUnk0190, ScriptRelay::m_pUnk0140, WorldUIMenuManager::m_pUnk0240, WorldUIMenuManager::m_pUnk0270, WorldUIMenuManager::m_pUnk02A0 |
 | CCharacterUnk1970View | 29 | CBehaviorVisualization::m_refUnk0628, CCharacter::m_refUnk1950, CCharacter::m_refUnk22E8, CCharacter::m_refUnk2310 |
-| CCharacterUnk1AD8View | 10 | CCharacter::m_pUnk1AD8, WorldModel::m_pUnk0138 |
-| CCharacterUnk1AE0View | 3 | CCharacter::m_pUnk1AE0, WorldModel::m_pUnk0140 |
-| CCharacterUnk22E0View | 50 | CCharacter::m_refUnk22C0, CCharacterVisualization::m_refUnk03C0, CClientCinematicModel::m_refUnk02F8, CWorldUICharacter::m_refUnk0780, CharacterSeverModel::m_refUnk0170, CombatCompanionModelInstance::m_refUnk0130, CombatProp::m_refUnk0400, FactionMemberProp::m_refUnk03E8, Prop::m_refUnk0148 |
-| CCharacterUnk05C8View | 4 | AnimatedCameraAnchor::m_refUnk0308, AvianObject::m_refUnk0318, CAnimatedExtra::m_refUnk0358, CBehaviorVisualization::m_refUnkF718, CCharacter::m_refUnk05A8, CCharacterVisualization::m_refUnk0350, CClientModelBase::m_refUnk02D0, CGlyphItemModel::m_refUnk0520, CWorldUICharacter::m_refUnk0998, CWorldUICollectible::m_refUnk0408, CombatProp::m_refUnk0338, FactionMemberProp::m_refUnk0310, GameBase::m_refUnk00F0, InventoryItemUI::m_refUnk0320, InventoryModelProjectile::m_refUnk0308, Prop::m_refUnk0358, SpiderObject::m_refUnk0720, WorldPerspectivePuzzle::m_refUnk0340 |
+| CCharacterUnk22E0View | 47 | CCharacter::m_refUnk22C0, CCharacterVisualization::m_refUnk03C0, CClientCinematicModel::m_refUnk02F8, CWorldUICharacter::m_refUnk0780, CharacterSeverModel::m_refUnk0170, CombatCompanionModelInstance::m_refUnk0130, CombatProp::m_refUnk0400, FactionMemberProp::m_refUnk03E8, Prop::m_refUnk0148 |
+| CCharacterUnk05C8View | 4 | AnimatedCameraAnchor::m_refUnk0308, AvianObject::m_refUnk0318, CAnimatedExtra::m_refUnk0358, CBehaviorVisualization::m_refUnkF718, CCharacter::Unk22B0View::m_aUnk0210[i], CCharacter::m_refUnk05A8, CCharacterVisualization::m_refUnk0350, CClientModelBase::m_refUnk02D0, CGlyphItemModel::m_refUnk0520, CWorldUICharacter::m_refUnk0998, CWorldUICollectible::m_refUnk0408, CombatProp::m_refUnk0338, FactionMemberProp::m_refUnk0310, GameBase::m_refUnk00F0, InventoryItemUI::m_refUnk0320, InventoryModelProjectile::m_refUnk0308, Prop::m_refUnk0358, SpiderObject::m_refUnk0720, WorldPerspectivePuzzle::m_refUnk0340 |
 | CClientCinematicEffectSeqUnk0158View | 2 | CClientCinematicEffectSeq::m_pUnk0158, CGlyphItemModel::m_pUnk0138, CGlyphItemModel::m_pUnk0240, Camera::m_pUnk0188, InventoryItemUI::m_pUnk03A8, ResurrectionTower::m_pUnk0198, ResurrectionTower::m_pUnk02A0, ResurrectionTower::m_pUnk03A8, SpecialFXSeq::m_pUnk0150, WorldMap::m_pUnk0238, WorldMap::m_pUnk0340, WorldUIRegionPoint::m_pUnk01B0 |
 | CClientCinematicEffectSeqUnk0160View | 20 | CClientCinematicEffectSeq::m_pUnk0160, CGlyphItemModel::m_pUnk0140, CGlyphItemModel::m_pUnk0248, Camera::m_pUnk0190, InventoryItemUI::m_pUnk03B0, ResurrectionTower::m_pUnk01A0, ResurrectionTower::m_pUnk02A8, ResurrectionTower::m_pUnk03B0, SpecialFXSeq::m_pUnk0158, WorldMap::m_pUnk0240, WorldMap::m_pUnk0348, WorldUIRegionPoint::m_pUnk01B8 |
 | CClientCinematicEffectSeqUnk0168View | 20 | CClientCinematicEffectSeq::m_pUnk0168, CGlyphItemModel::m_pUnk0148, CGlyphItemModel::m_pUnk0250, Camera::m_pUnk0198, InventoryItemUI::m_pUnk03B8, ResurrectionTower::m_pUnk01A8, ResurrectionTower::m_pUnk02B0, ResurrectionTower::m_pUnk03B8, SpecialFXSeq::m_pUnk0160, WorldMap::m_pUnk0248, WorldMap::m_pUnk0350, WorldUIRegionPoint::m_pUnk01C0 |
 | CClientCinematicEffectSeqUnk0170View | 20 | CClientCinematicEffectSeq::m_pUnk0170, CGlyphItemModel::m_pUnk0150, CGlyphItemModel::m_pUnk0258, Camera::m_pUnk01A0, InventoryItemUI::m_pUnk03C0, ResurrectionTower::m_pUnk01B0, ResurrectionTower::m_pUnk02B8, ResurrectionTower::m_pUnk03C0, SpecialFXSeq::m_pUnk0168, WorldMap::m_pUnk0250, WorldMap::m_pUnk0358, WorldUIRegionPoint::m_pUnk01C8 |
 | CPlayerObjUnk3AA8View | 1 | CPlayerObj::m_pUnk3AA8, InventoryItemUI::m_pUnk04B0, NavMarker::m_pUnk0130, TravelPoint::m_pUnk0178 |
 | CPlayerObjUnk3AB0View | 1 | CPlayerObj::m_pUnk3AB0, InventoryItemUI::m_pUnk04B8, NavMarker::m_pUnk0138, TravelPoint::m_pUnk0180 |
-| NavMarkerUnk0180View | 22 | CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8 |
+| NavMarkerUnk0180View | 19 | CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8 |
 | CPlayerObjUnk3B60View | 1 | CPlayerObj::m_pUnk3B60, InventoryItemUI::m_pUnk0568, NavMarker::m_pUnk01E8, TravelPoint::m_pUnk0230 |
 | CPlayerObjUnk3B70View | 10 | CPlayerObj::m_pUnk3B70, InventoryItemUI::m_pUnk0578, NavMarker::m_pUnk01F8, TravelPoint::m_pUnk0240 |
 | CPlayerObjUnk3BB8View | 1 | CPlayerObj::m_pUnk3BB8, InventoryItemUI::m_pUnk05C0, NavMarker::m_pUnk0240, TravelPoint::m_pUnk0288 |
 | CPlayerObjUnk3E38View | 3 | CPlayerObj::m_pUnk3E38, InventoryItemUI::m_pUnk0840, NavMarker::m_pUnk04C0, TravelPoint::m_pUnk0508 |
-| CombatExplosionUnk0168View | 2 | CombatExplosion::m_refUnk0148, CombatTrapWorld::m_refUnk0130 |
+| CombatExplosionUnk0168View | 2 | CombatExplosion::m_refUnk0148, CombatTrapWorld::m_aUnk0170[i].m_refUnk0068, CombatTrapWorld::m_refUnk0130, DynamicObjectGroupState::m_aUnk02D8[i] |
 | CombatPropUnk04B0View | 12 | CPlayerObj::m_refUnk38B8, CPlayerObj::m_refUnk38E0, CombatProp::m_refUnk0490, CombatTrapPlacement::m_refUnk0130 |
-| DynamicObjectGroupUnk0188View | 47 | DynamicObjectGroup::m_refUnk0168, DynamicObjectGroupBrush::m_refUnk0128 |
-| ResurrectionTowerUnk0158View | 3 | AISpawnCloset::m_refUnk0148, ResurrectionTower::m_refUnk0138, ResurrectionTower::m_refUnk04B0 |
-| WorldMapUnk04F0View | 1 | WorldMap::m_refUnk04A8, WorldMap::m_refUnk04D0, WorldUIInteractionPoint::m_refUnk01D0 |
-| WorldMapUnk05F8View | 1 | WorldMap::m_refUnk05B0, WorldMap::m_refUnk05D8, WorldMap::m_refUnk0600 |
+| DynamicObjectGroupUnk0188View | 47 | DynamicObjectGroup::m_aUnk0190[i], DynamicObjectGroup::m_refUnk0168, DynamicObjectGroupBrush::m_refUnk0128 |
+| ResurrectionTowerUnk0158View | 3 | AISpawnCloset::m_refUnk0148, DynamicObjectGroupState::m_aUnk01A0[i], ResurrectionTower::m_refUnk0138, ResurrectionTower::m_refUnk04B0, WorldUIFortPiece::m_aUnk0158[i] |
+| WorldMapUnk04F0View | 1 | WorldMap::m_refUnk04A8, WorldMap::m_refUnk04D0, WorldUIInteractionPoint::m_refUnk01D0, WorldUIMenuManager::Unk03F0View::m_aUnk00C8[i] |
+| WorldMapUnk05F8View | 1 | WorldMap::m_aUnk0630[i], WorldMap::m_refUnk05B0, WorldMap::m_refUnk05D8, WorldMap::m_refUnk0600 |
 | WorldUIStoreUnk0200View | 1 | CWorldUIGarrison::m_refUnk0208, CWorldUIStash::m_refUnk01E8, WorldUIStore::m_refUnk01E0 |
+| QuestUnk01D8Entry | 1 | Quest::m_aUnk01D8, WorldUIMenuManager::Unk0340View::m_aUnk0E60, WorldUIMenuManager::Unk0340View::m_aUnk0E78, WorldUIMenuManager::Unk0340View::m_aUnk0E90, WorldUIMenuManager::Unk0340View::m_aUnk0EA8, WorldUIMenuManager::Unk0340View::m_aUnk0EC0 |
+| CCharacterUnk19D0Entry | 2 | CCharacter::m_aUnk19D0, WorldUIMenuManager::m_aUnk0120 |
+| CCharacterUnk1AD8Entry | 10 | CCharacter::m_aUnk1AD8, WorldModel::m_aUnk0138 |
+| CClientKeyframerUnk0238Entry | 10 | CClientKeyframer::m_aUnk0238, KeyFramer::m_aUnk0260 |
 
-Views of one member's object (718), nested in its class:
+Views of one member's object (584), nested in its class:
 
 | Class | Views | Fields |
 | --- | --- | --- |
-| CBehaviorVisualization | 138 | 753 |
-| DynamicObjectGroupState | 48 | 135 |
-| CPlayerObj | 45 | 2130 |
-| CCharacter | 40 | 455 |
-| KeyFramer | 23 | 67 |
-| CClientKeyframer | 21 | 64 |
-| NPC | 19 | 1020 |
-| CWorldUICharacter | 17 | 225 |
-| Quest | 14 | 80 |
-| WorldUIFactionHierarchy | 11 | 186 |
-| AINodeBattle | 10 | 79 |
-| CWorldUICollectible | 10 | 114 |
-| CombatProjectile | 10 | 241 |
-| WorldUIMenuManager | 10 | 216 |
-| CCharacterVisualization | 9 | 64 |
-| AISpawnerAmbientSet | 8 | 15 |
-| CClientCinematicModel | 8 | 101 |
-| DynamicObjectGroup | 8 | 21 |
-| AINodeRoute | 7 | 17 |
+| CBehaviorVisualization | 138 | 749 |
+| CPlayerObj | 42 | 1953 |
+| CCharacter | 39 | 428 |
+| KeyFramer | 21 | 49 |
+| CClientKeyframer | 19 | 46 |
+| CWorldUICharacter | 17 | 215 |
+| NPC | 17 | 973 |
+| CWorldUICollectible | 10 | 110 |
+| CCharacterVisualization | 9 | 52 |
+| Quest | 9 | 55 |
+| WorldUIMenuManager | 8 | 192 |
+| AINodeBattle | 7 | 69 |
 | BaseClass | 7 | 18 |
+| CombatProjectile | 7 | 201 |
 | CombatProp | 7 | 107 |
-| WorldUIFort | 7 | 188 |
-| WorldUIFortPiece | 7 | 25 |
-| AISpawnerAmbientBase | 6 | 14 |
+| AISpawnerAmbientSet | 6 | 9 |
+| CClientCinematicModel | 6 | 85 |
 | InventoryModel | 6 | 29 |
-| PortraitLocation | 6 | 18 |
-| ResurrectionTower | 6 | 50 |
+| PortraitLocation | 6 | 14 |
 | SpiderObject | 6 | 36 |
-| AISpawnCloset | 5 | 11 |
+| WorldUIFactionHierarchy | 6 | 140 |
 | AtmosphereSpatialBlend | 5 | 23 |
-| CombatTrapWorld | 5 | 47 |
-| FireProp | 5 | 30 |
 | FireVolume | 5 | 26 |
-| InventoryItemUI | 5 | 78 |
-| ScenarioOverrideVolume | 5 | 16 |
-| WorldMap | 5 | 44 |
-| AINodeAttract | 4 | 12 |
-| AtmosphereVolume | 4 | 8 |
+| InventoryItemUI | 5 | 66 |
+| WorldUIFort | 5 | 154 |
+| AISpawnerAmbientBase | 4 | 8 |
 | BaseLayerClass | 4 | 7 |
 | BrushBase | 4 | 7 |
-| CWorldUIGarrison | 4 | 103 |
-| CharacterSeverModel | 4 | 56 |
-| DOGTagOverrideVolume | 4 | 10 |
+| CharacterSeverModel | 4 | 48 |
+| FireProp | 4 | 24 |
 | GameModeChangeTrigger | 4 | 67 |
-| InventoryItemUISpawner | 4 | 84 |
 | QuestTrigger | 4 | 10 |
+| ResurrectionTower | 4 | 32 |
 | TravelPoint | 4 | 28 |
+| WorldUIFortPiece | 4 | 16 |
 | WorldUIZoneMap | 4 | 26 |
-| CComplexAnimVisualization | 3 | 29 |
-| CWorldUIStash | 3 | 100 |
+| CWorldUIGarrison | 3 | 90 |
+| CWorldUIStash | 3 | 90 |
 | CinemaPlayer | 3 | 12 |
+| CombatTrapWorld | 3 | 19 |
+| DynamicObjectGroup | 3 | 5 |
+| InventoryItemUISpawner | 3 | 78 |
 | Prop | 3 | 27 |
+| ScenarioOverrideVolume | 3 | 10 |
 | VolumeController | 3 | 13 |
 | WorldCameraController | 3 | 22 |
+| WorldMap | 3 | 24 |
 | WorldUIRegionPoint | 3 | 10 |
-| AINodeAttackFixedTarget | 2 | 6 |
+| AISpawnCloset | 2 | 3 |
 | AtmosphereLinear | 2 | 2 |
+| AtmosphereVolume | 2 | 2 |
 | CAnimatedExtra | 2 | 19 |
-| CClientCinematicCrowd | 2 | 12 |
+| CComplexAnimVisualization | 2 | 22 |
 | Camera | 2 | 3 |
-| CinematicDemoUI | 2 | 4 |
 | CombatAura | 2 | 3 |
+| DOGTagOverrideVolume | 2 | 4 |
 | DisableAIDetectionVolume | 2 | 2 |
 | DynamicObjectGroupBrush | 2 | 4 |
 | DynamicObjectGroupPlacement | 2 | 3 |
 | FactionMemberProp | 2 | 27 |
-| Group | 2 | 6 |
 | PerspectivePuzzleMgr | 2 | 10 |
-| PhysicsImpulseDirectional | 2 | 6 |
 | RemoteScript | 2 | 2 |
 | SeeingStone | 2 | 4 |
 | ShadowVolume | 2 | 2 |
 | StreamingStamp | 2 | 12 |
-| WeatherAtmosphereController | 2 | 6 |
 | WeatherCameraFXController | 2 | 20 |
 | WorldInitializer | 2 | 5 |
 | WorldPuzzleDoor | 2 | 2 |
 | WorldUIMapPointOfInterest | 2 | 14 |
-| WorldUIStore | 2 | 53 |
+| WorldUIStore | 2 | 45 |
 | AINodePatrol | 1 | 3 |
-| AINodeSet | 1 | 4 |
+| AINodeRoute | 1 | 1 |
 | AINodeSmartObject | 1 | 6 |
 | AINodeUsableAbstract | 1 | 7 |
 | AIRegion | 1 | 1 |
 | AISpawnerAmbientLocation | 1 | 2 |
-| AISpawnerVignetteSet | 1 | 4 |
 | AvianMarker | 1 | 5 |
 | AvianObject | 1 | 26 |
+| CClientCinematicCrowd | 1 | 10 |
 | CClientCinematicEffect | 1 | 11 |
 | CParameterVisualization | 1 | 3 |
 | CShaderTreeEditGeometry | 1 | 1 |
 | CShaderTreeEditGlobalOptions | 1 | 1 |
-| CWorldUIProductDisplay | 1 | 47 |
+| CWorldUIProductDisplay | 1 | 39 |
 | CharacterProp | 1 | 7 |
-| CombatCompanionModelInstance | 1 | 43 |
-| CombatListener | 1 | 4 |
+| CinematicDemoUI | 1 | 3 |
+| CombatCompanionModelInstance | 1 | 35 |
 | CombatTeleportPoint | 1 | 2 |
 | CombatTrapPlacement | 1 | 2 |
 | EffectPreviewer | 1 | 10 |
 | EventCounter | 1 | 3 |
 | FactionSimEventGauntlet | 1 | 1 |
-| FireStreamEffectPreviewer | 1 | 46 |
+| FireStreamEffectPreviewer | 1 | 40 |
 | HostEffectPreviewer | 1 | 18 |
 | InventoryItem | 1 | 5 |
 | InventoryModelProjectile | 1 | 2 |
@@ -2403,7 +2395,7 @@ Views of one member's object (718), nested in its class:
 | WorldUIInteractable | 1 | 21 |
 | WorldUIMapZoneInfoNode | 1 | 1 |
 
-## Fields a setting of the database fills (460)
+## Fields a setting of the database fills (458)
 
 Every place that the classes' functions, and all they call, store one setting in on every build, and nothing else but constants (roadmap 3.15, sdkgen/setnames.py). It names the field where no other rule does, it fills no other field of the object and no other member has the name.
 
@@ -2852,12 +2844,10 @@ Every place that the classes' functions, and all they call, store one setting in
 | NPC+0x2d20 | 0xA8 | AI.Talk.BeckonAudioPrompt | AudioHook.Key | m_pBeckonAudioPrompt |
 | NPC+0x2d30 | 0xED | AI.LeadPlayer.AllowRepathing | bool | m_bAllowRepathing |
 | Prop+0x138 | 0xA8 | Character.Models.SimpleModel | Model.SimpleModel | m_pSimpleModel |
+| Quest+0x190 | 0x0 | Quest.ObjectivePickerEntry.Objective | Quest.Objective | m_pObjective |
 | Quest+0x190 | 0x1C | Quest.Objective.InitialProgress | int | m_nInitialProgress |
 | Quest+0x190 | 0x1E | Quest.Objective.CompleteProgress | int | m_nCompleteProgress |
-| Quest+0x198 | 0x-40 | Quest.ObjectivePickerEntry.Objective | Quest.Objective | m_pObjective |
-| Quest+0x198 | 0x-24 | Quest.Objective.InitialProgress | int | m_nInitialProgress |
-| Quest+0x198 | 0x-22 | Quest.Objective.CompleteProgress | int | m_nCompleteProgress |
-| Quest+0x198 | 0x-1F | Quest.Objective.Required | bool | m_bRequired |
+| Quest+0x190 | 0x21 | Quest.Objective.Required | bool | m_bRequired |
 | Quest+0x1d0 | 0x430 | Combat.Tree.CharacterType | Combat.CharacterType | m_pCharacterType |
 | Quest+0x440 | 0x28 | Quest.Quest.XPReward | Combat.XPEventQuest | m_pXPReward |
 | ResurrectionTower+0x178 | 0x60 | Region.ResurrectionTowerSetup.TowerMaterialControllerSetup | Combat.MaterialOverrideSetup | m_pTowerMaterialControllerSetup |
@@ -2875,9 +2865,9 @@ CONTROL: members another rule names that a setting fills too (2, 2 of them by th
 - AISpawnVolume.m_nLayout: AI.SpawnVolume.Layout
 - CombatProp.m_pDefaultState: Combat.Prop.DefaultState
 
-## Pointers to records of the database (402: 382 to 169 types, 20 to a type not known)
+## Pointers to records of the database (402: 381 to 168 types, 21 to a type not known)
 
-Each is handed to getters of a record type on every build, or a setting that declares the type of record it leads to is stored there, or the game's own search for a setting is handed it (roadmap 3.15, sdkgen/recordtypes.py): it is declared as a pointer to that type's struct (`include/sow/db/`), or to a `db::Record`. CONTROL: at 79 a getter and a setting both show a type.
+Each is handed to getters of a record type on every build, or a setting that declares the type of record it leads to is stored there, or the game's own search for a setting is handed it (roadmap 3.15, sdkgen/recordtypes.py): it is declared as a pointer to that type's struct (`include/sow/db/`), or to a `db::Record`. CONTROL: at 80 a getter and a setting both show a type.
 
 | Class, or the pointer to the object | Offset | Type | Shown by |
 | --- | --- | --- | --- |
@@ -2891,6 +2881,7 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | AINodeFixedArcher | 0x388 | AI.FixedArcherSetup/FixedArcherSetup | a getter of its settings is handed it |
 | AINodeSmartObject | 0x248 | AI.SmartObjects/SmartObjects | a getter of its settings is handed it |
 | AINodeSmartObject | 0x250 | AI.SmartObjectPicker/SmartObjectPicker | a getter of its settings is handed it |
+| AISpawnCloset+0x1c8 | 0x0 | not known | getters of a record's settings are handed those of one list or more |
 | AISpawnVolume | 0x168 | AI.SpawnVolume/SpawnVolume | a getter of its settings is handed it |
 | AISpawnerAmbientBase | 0x160 | AI.SpawnAmbientAlarmArea/SpawnAmbientAlarmArea | a getter of its settings is handed it |
 | AISpawnerAmbientBase | 0x198 | Inventory.Transform/Transform | a getter of its settings is handed it |
@@ -3259,7 +3250,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | WorldMap | 0x680 | AudioHook.Key/Key | the setting AudioHook.List.WorldMapFreeCamRotateOut is stored in it |
 | WorldMap | 0x690 | AudioHook.Key/Key | the setting AudioHook.List.WorldMapHighlightRegionIn is stored in it |
 | WorldMap | 0x698 | AudioHook.Key/Key | the setting AudioHook.List.WorldMapHighlightRegionOut is stored in it |
-| WorldMap+0x1b8 | 0x0 | Region.CameraSequence/CameraSequence | a getter of its settings is handed it |
 | WorldMapNavMarker+0x120 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
 | WorldMapNavMarker+0x120 | 0xE0 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
 | WorldPerspectivePuzzle | 0x148 | WorldPuzzle.Rumble/Rumble | the setting WorldPuzzle.Perspective.Rumble is stored in it |
@@ -3618,14 +3608,467 @@ Each is one object in place, by its tables, and leads to what every reference of
 - WorldUIStore.m_refUnk0208 +0x208: Reference<void>
 - WorldUIStore.m_refUnk0230 +0x230: Reference<void>
 
+## Lists that grow (448)
+
+Each is handed to functions that, run on a made-up list, add an element to it or free it, on every build (roadmap 3.18, sdkgen/growing.py). Of 158 what they hold is known.
+
+- AINodeAttackFixedTarget.m_aUnk02F0 +0x2F0: DynArray<Reference<BaseClass>>
+- AINodeAttract.m_aUnk02F8 +0x2F8: DynArray<Reference<BaseClass>>
+- AINodeAttract.m_aUnk0310 +0x310: DynArray<Reference<BaseClass>>
+- AINodeBattle.m_aUnk02A8 +0x2A8: DynArray<Reference<AINodeBattle>>
+- AINodeBattle.m_aUnk02C0 +0x2C0: DynArray<uint32>
+- AINodeBattle.m_aUnk02D8 +0x2D8: DynArray<Reference<AINodeBattle>>
+- AINodeRoute.m_aUnk0188 +0x188: DynArray<Reference<void>>
+- AINodeRoute.m_aUnk01A0 +0x1A0: DynArray<Reference<void>>
+- AINodeRoute.m_aUnk01B8 +0x1B8: DynArray<Reference<void>>
+- AINodeSet.m_aUnk0120 +0x120: DynArray<Reference<void>>
+- AINodeUsableAbstract.m_aUnk01F0 +0x1F0: DynArray<uint64>
+- AISpawnCloset.m_aUnk0198 +0x198: DynArray<Reference<void>>
+- AISpawnCloset.m_aUnk01C8 +0x1C8: DynArray<db::Record*>
+- AISpawnCloset.m_aUnk01E0 +0x1E0: DynArray<db::Record*>
+- AISpawnCloset.m_aUnk0210 +0x210: DynArray<Reference<AINodeUsableAbstractUnk0198View>>
+- AISpawnVolume.m_aUnk0120 +0x120: DynArray<Bytes<0x10>>
+- AISpawnerAmbientBase.m_aUnk0140 +0x140: DynArray<Reference<void>>
+- AISpawnerAmbientSet.m_aUnk0130 +0x130: DynArray<void*>
+- AISpawnerAmbientSet.m_aUnk0198 +0x198: DynArray<uint64>
+- AISpawnerAmbientSet.m_aUnk01F8 +0x1F8: DynArray<Bytes<0xC>>
+- AISpawnerAmbientSet.m_aUnk0278 +0x278: DynArray<uint64>
+- AISpawnerAmbientSet.m_aUnk0290 +0x290: DynArray<uint64>
+- AISpawnerAmbientSet.m_aUnk02A8 +0x2A8: DynArray<db::Record*>
+- AISpawnerAmbientSet.m_aUnk02C0 +0x2C0: DynArray<db::Record*>
+- AISpawnerAmbientSet.m_aUnk02E0 +0x2E0: DynArray<Reference<AISpawnCloset>>
+- AISpawnerVignetteSet.m_aUnk0318 +0x318: DynArray<Reference<AINodeUsableAbstractUnk0198View>>
+- AnimatedCameraAnchor.m_aUnk0198 +0x198: DynArray<uint32>
+- AnimatedCameraAnchor.m_aUnk01C0 +0x1C0: DynArray<uint32>
+- AnimatedCameraAnchor.m_aUnk02F0 +0x2F0: DynArray<uint64>
+- AnimatedCameraAnchor.m_aUnk0330 +0x330: DynArray<Reference<CCharacterUnk05C8View>>
+- AnimatedCameraAnchorUnk01E8View.m_aUnk0120 +0x120: DynArray<uint64>
+- AnimatedCameraAnchorUnk01F0View.m_aUnk0050 +0x50: DynArray<Bytes<0x10>>
+- AnimatedCameraAnchorUnk0200View.m_aUnk0010 +0x10: DynArray<Bytes<0x70>>
+- AnimatedCameraAnchorUnk02E0View.m_aUnk0008 +0x8: DynArray<Bytes<0xA0>>
+- AtmosphereVolume.m_aUnk0140 +0x140: DynArray<Reference<void>>
+- AvianObject.m_aUnk01A8 +0x1A8: DynArray<uint32>
+- AvianObject.m_aUnk01D0 +0x1D0: DynArray<uint32>
+- AvianObject.m_aUnk0300 +0x300: DynArray<uint64>
+- AvianObject.m_aUnk0340 +0x340: DynArray<Reference<CCharacterUnk05C8View>>
+- CAnimatedExtra.m_aUnk01E8 +0x1E8: DynArray<uint32>
+- CAnimatedExtra.m_aUnk0210 +0x210: DynArray<uint32>
+- CAnimatedExtra.m_aUnk0340 +0x340: DynArray<uint64>
+- CAnimatedExtra.m_aUnk0380 +0x380: DynArray<Reference<CCharacterUnk05C8View>>
+- CBehaviorVisualization.m_aUnk06E0 +0x6E0: DynArray<void*>
+- CBehaviorVisualization.m_aUnk0760 +0x760: DynArray<db::Record*>
+- CBehaviorVisualization.m_aUnk0778 +0x778: DynArray<db::Record*>
+- CBehaviorVisualization.m_aUnkE508 +0xE508: DynArray<uint32>
+- CBehaviorVisualization.m_aUnkF5A8 +0xF5A8: DynArray<uint32>
+- CBehaviorVisualization.m_aUnkF5D0 +0xF5D0: DynArray<uint32>
+- CBehaviorVisualization.m_aUnkF700 +0xF700: DynArray<uint64>
+- CBehaviorVisualization.m_aUnkF740 +0xF740: DynArray<Reference<CCharacterUnk05C8View>>
+- CBehaviorVisualization::Unk0758View.m_aUnk0050 +0x50: DynArray<db::Record*>
+- CBehaviorVisualization::Unk0758View.m_aUnk0068 +0x68: DynArray<db::Record*>
+- CCharacter.m_aUnk05E0 +0x5E0: DynArray<Bytes<0x30>>
+- CCharacter.m_aUnk19B8 +0x19B8: DynArray<Unk19B8Entry>
+- CCharacter.m_aUnk19D0 +0x19D0: DynArray<CCharacterUnk19D0Entry>
+- CCharacter.m_aUnk19E8 +0x19E8: DynArray<Unk19E8Entry>
+- CCharacter.m_aUnk1AD8 +0x1AD8: DynArray<CCharacterUnk1AD8Entry>
+- CCharacter.m_aUnk2168 +0x2168: DynArray<void*>
+- CCharacter.m_aUnk2510 +0x2510: DynArray<Reference<void>>
+- CCharacter.m_aUnk27B0 +0x27B0: DynArray<void*>
+- CCharacter.m_aUnk27C8 +0x27C8: DynArray<void*>
+- CCharacter.m_aUnk27E0 +0x27E0: DynArray<Reference<CCharacter>>
+- CCharacter.m_aUnk2930 +0x2930: DynArray<Bytes<0x50>>
+- CCharacter.m_aUnk2C48 +0x2C48: DynArray<Bytes<0x50>>
+- CCharacter::Unk0578View.m_aUnk6708 +0x6708: DynArray<uint64>
+- CCharacter::Unk22B0View.m_aUnk0078 +0x78: DynArray<uint32>
+- CCharacter::Unk22B0View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- CCharacter::Unk22B0View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- CCharacter::Unk22B0View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
+- CCharacter::Unk23D0View.m_aUnk03A0 +0x3A0: DynArray<Bytes<0x20>>
+- CCharacter::Unk27F8View.m_aUnk0018 +0x18: DynArray<uint64>
+- CCharacterCombatView.m_aUnk0140 +0x140: DynArray<uint64>
+- CCharacterCombatView.m_aUnk0188 +0x188: DynArray<db::Record*>
+- CCharacterCombatView.m_aUnk01A0 +0x1A0: DynArray<uint64>
+- CCharacterCombatView.m_aUnk01B8 +0x1B8: DynArray<db::Record*>
+- CCharacterCombatView.m_aUnk01D0 +0x1D0: DynArray<db::Record*>
+- CCharacterCombatView.m_aUnk01E8 +0x1E8: DynArray<Bytes<0x10>>
+- CCharacterCombatView.m_aUnk02A0 +0x2A0: DynArray<uint64>
+- CCharacterCombatView.m_aUnk02B8 +0x2B8: DynArray<db::Record*>
+- CCharacterCombatView.m_aUnk03D8 +0x3D8: DynArray<uint64>
+- CCharacterCombatView.m_aUnk0400 +0x400: DynArray<Bytes<0x30>>
+- CCharacterCombatView.m_aUnk04C8 +0x4C8: DynArray<uint64>
+- CCharacterCombatView.m_aUnk05A8 +0x5A8: DynArray<uint64>
+- CCharacterCombatView.m_aUnk05C0 +0x5C0: DynArray<uint64>
+- CCharacterCombatView.m_aUnk05D8 +0x5D8: DynArray<void*>
+- CCharacterCombatView.m_aUnk0618 +0x618: DynArray<uint64>
+- CCharacterCombatView.m_aUnk0638 +0x638: DynArray<uint64>
+- CCharacterUnk22E0View.m_aUnk20F8 +0x20F8: DynArray<Bytes<0xC>>
+- CCharacterVisualization.m_aUnk01E0 +0x1E0: DynArray<uint32>
+- CCharacterVisualization.m_aUnk0208 +0x208: DynArray<uint32>
+- CCharacterVisualization.m_aUnk0338 +0x338: DynArray<uint64>
+- CCharacterVisualization.m_aUnk0378 +0x378: DynArray<Reference<CCharacterUnk05C8View>>
+- CCharacterVisualization::Unk0410View.m_aUnk0638 +0x638: DynArray<uint64>
+- CCharacterVisualization::Unk0410View.m_aUnk0690 +0x690: DynArray<uint64>
+- CCharacterVisualization::Unk0410View.m_aUnk06A8 +0x6A8: DynArray<uint64>
+- CCharacterVisualization::Unk0410View.m_aUnk0700 +0x700: DynArray<uint64>
+- CCharacterVisualization::Unk0410View.m_aUnk07F0 +0x7F0: DynArray<uint64>
+- CCharacterVisualization::Unk0410View.m_aUnk0970 +0x970: DynArray<uint64>
+- CClientCinematicCamera.m_aUnk01B0 +0x1B0: DynArray<uint64>
+- CClientCinematicCamera.m_aUnk01C8 +0x1C8: DynArray<uint64>
+- CClientCinematicCamera.m_aUnk01E0 +0x1E0: DynArray<db::Record*>
+- CClientCinematicCrowd.m_aUnk0140 +0x140: DynArray<Unk0140Entry>
+- CClientCinematicModel.m_aUnk0320 +0x320: DynArray<Reference<void>>
+- CClientCinematicModel::Unk02E0View.m_aUnk0078 +0x78: DynArray<uint32>
+- CClientCinematicModel::Unk02E0View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- CClientCinematicModel::Unk02E0View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- CClientCinematicModel::Unk02E0View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
+- CClientKeyframer.m_aUnk0238 +0x238: DynArray<CClientKeyframerUnk0238Entry>
+- CClientModelBase.m_aUnk0160 +0x160: DynArray<uint32>
+- CClientModelBase.m_aUnk0188 +0x188: DynArray<uint32>
+- CClientModelBase.m_aUnk02B8 +0x2B8: DynArray<uint64>
+- CClientModelBase.m_aUnk02F8 +0x2F8: DynArray<Reference<CCharacterUnk05C8View>>
+- CComplexAnimVisualization.m_aUnk0178 +0x178: DynArray<Reference<BaseClass>>
+- CComplexAnimVisualization::Unk0138View.m_aUnk0178 +0x178: DynArray<Bytes<0x28>>
+- CGlyphItemModel.m_aUnk03B0 +0x3B0: DynArray<uint32>
+- CGlyphItemModel.m_aUnk03D8 +0x3D8: DynArray<uint32>
+- CGlyphItemModel.m_aUnk0508 +0x508: DynArray<uint64>
+- CGlyphItemModel.m_aUnk0548 +0x548: DynArray<Reference<CCharacterUnk05C8View>>
+- CPlayerObj.m_aUnk3328 +0x3328: DynArray<db::Record*>
+- CPlayerObj.m_aUnk3F00 +0x3F00: DynArray<Reference<StreamingStamp>>
+- CPlayerObj.m_aUnk3F18 +0x3F18: DynArray<Reference<StreamingStamp>>
+- CPlayerObj.m_aUnk3F30 +0x3F30: DynArray<Reference<StreamingStamp>>
+- CPlayerObj::Unk2F90View.m_aUnk0110 +0x110: DynArray<uint64>
+- CPlayerObj::Unk2FA0View.m_aUnk0080 +0x80: DynArray<Bytes<0xC>>
+- CPlayerObj::Unk2FA0View.m_aUnk00D0 +0xD0: DynArray<uint32>
+- CPlayerObj::Unk2FA0View.m_aUnk00E8 +0xE8: DynArray<uint32>
+- CPlayerObj::Unk2FA0View.m_aUnk0100 +0x100: DynArray<uint32>
+- CPlayerObj::Unk2FA0View.m_aUnk0118 +0x118: DynArray<uint32>
+- CPlayerObj::Unk2FA0View.m_aUnk0130 +0x130: DynArray<uint32>
+- CPlayerObj::Unk2FA0View.m_aUnk0148 +0x148: DynArray<uint32>
+- CPlayerObj::Unk2FA0View.m_aUnk0160 +0x160: DynArray<uint32>
+- CPlayerObj::Unk2FA0View.m_aUnk0178 +0x178: DynArray<uint32>
+- CPlayerObj::Unk2FA0View.m_aUnk04B0 +0x4B0: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk04C8 +0x4C8: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk04E0 +0x4E0: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk04F8 +0x4F8: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0528 +0x528: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0540 +0x540: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0570 +0x570: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0588 +0x588: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk05D8 +0x5D8: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FA0View.m_aUnk05F0 +0x5F0: DynArray<Bytes<0x108>>
+- CPlayerObj::Unk2FA0View.m_aUnk0620 +0x620: DynArray<uint64>
+- CPlayerObj::Unk2FA0View.m_aUnk0638 +0x638: DynArray<uint64>
+- CPlayerObj::Unk2FA0View.m_aUnk0B10 +0xB10: DynArray<uint64>
+- CPlayerObj::Unk2FA0View.m_aUnk0B38 +0xB38: DynArray<uint64>
+- CPlayerObj::Unk2FA0View.m_aUnk0BB0 +0xBB0: DynArray<uint64>
+- CPlayerObj::Unk2FA0View.m_aUnk0C00 +0xC00: DynArray<uint64>
+- CPlayerObj::Unk2FA0View.m_aUnk0C18 +0xC18: DynArray<Bytes<0x218>>
+- CPlayerObj::Unk2FA0View.m_aUnk0C30 +0xC30: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0C98 +0xC98: DynArray<uint64>
+- CPlayerObj::Unk2FA0View.m_aUnk0CB0 +0xCB0: DynArray<Bytes<0x50>>
+- CPlayerObj::Unk2FA0View.m_aUnk0D80 +0xD80: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0D98 +0xD98: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0DB0 +0xDB0: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0DC8 +0xDC8: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0DE0 +0xDE0: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0DF8 +0xDF8: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0E10 +0xE10: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FA0View.m_aUnk0F18 +0xF18: DynArray<db::Record*>
+- CPlayerObj::Unk2FA8View.m_aUnk0010 +0x10: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk2FC0View.m_aUnk0198 +0x198: DynArray<db::Record*>
+- CPlayerObj::Unk2FC0View.m_aUnk03C0 +0x3C0: DynArray<uint64>
+- CPlayerObj::Unk2FC0View.m_aUnk0498 +0x498: DynArray<Bytes<0xA0>>
+- CPlayerObj::Unk2FC0View.m_aUnk04B0 +0x4B0: DynArray<Bytes<0xA0>>
+- CPlayerObj::Unk2FC0View.m_aUnk04C8 +0x4C8: DynArray<Bytes<0xA0>>
+- CPlayerObj::Unk2FC0View.m_aUnk04E0 +0x4E0: DynArray<Bytes<0xA0>>
+- CPlayerObj::Unk2FC0View.m_aUnk04F8 +0x4F8: DynArray<db::Record*>
+- CPlayerObj::Unk2FC0View.m_aUnk0528 +0x528: DynArray<Bytes<0x18>>
+- CPlayerObj::Unk2FC0View.m_aUnk0540 +0x540: DynArray<db::Record*>
+- CPlayerObj::Unk2FC0View.m_aUnk0558 +0x558: DynArray<Bytes<0x38>>
+- CPlayerObj::Unk2FC8View.m_aUnk0E20 +0xE20: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk11B8 +0x11B8: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk1550 +0x1550: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk18E8 +0x18E8: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk1C80 +0x1C80: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk2018 +0x2018: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk23B0 +0x23B0: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk2748 +0x2748: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk2AE0 +0x2AE0: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk2E78 +0x2E78: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk3110 +0x3110: DynArray<Bytes<0x168>>
+- CPlayerObj::Unk2FC8View.m_aUnk3A28 +0x3A28: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk3AE8 +0x3AE8: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk3BA8 +0x3BA8: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk3CB8 +0x3CB8: DynArray<Bytes<0x168>>
+- CPlayerObj::Unk2FC8View.m_aUnk45D0 +0x45D0: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk4690 +0x4690: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk4750 +0x4750: DynArray<Bytes<0x80>>
+- CPlayerObj::Unk2FC8View.m_aUnk48C0 +0x48C0: DynArray<Bytes<0x28>>
+- CPlayerObj::Unk3340View.m_aUnk0010 +0x10: DynArray<uint64>
+- CPlayerObj::Unk3340View.m_aUnk0040 +0x40: DynArray<db::Record*>
+- CWorldUICharacter.m_aUnk0248 +0x248: DynArray<Bytes<0x14>>
+- CWorldUICharacter.m_aUnk0828 +0x828: DynArray<uint32>
+- CWorldUICharacter.m_aUnk0850 +0x850: DynArray<uint32>
+- CWorldUICharacter.m_aUnk0980 +0x980: DynArray<uint64>
+- CWorldUICharacter.m_aUnk09C0 +0x9C0: DynArray<Reference<CCharacterUnk05C8View>>
+- CWorldUICharacter.m_aUnk0A18 +0xA18: DynArray<void*>
+- CWorldUICharacter::Unk0740View.m_aUnk04B8 +0x4B8: DynArray<uint64>
+- CWorldUICharacter::Unk0750View.m_aUnk0068 +0x68: DynArray<db::Record*>
+- CWorldUICharacter::Unk0770View.m_aUnk0088 +0x88: DynArray<Bytes<0x50>>
+- CWorldUICharacter::Unk0778View.m_aUnk0008 +0x8: DynArray<uint64>
+- CWorldUICollectible.m_aUnk0298 +0x298: DynArray<uint32>
+- CWorldUICollectible.m_aUnk02C0 +0x2C0: DynArray<uint32>
+- CWorldUICollectible.m_aUnk03F0 +0x3F0: DynArray<uint64>
+- CWorldUICollectible.m_aUnk0430 +0x430: DynArray<Reference<CCharacterUnk05C8View>>
+- CWorldUICollectible::Unk01F0View.m_aUnk0068 +0x68: DynArray<db::Record*>
+- CWorldUICollectible::Unk0200View.m_aUnk04B8 +0x4B8: DynArray<uint64>
+- CWorldUIGarrison.m_aUnk01E8 +0x1E8: DynArray<Reference<saved::FactionMember>>
+- CWorldUIGarrison::Unk01D0View.m_aUnk0078 +0x78: DynArray<uint32>
+- CWorldUIGarrison::Unk01D0View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- CWorldUIGarrison::Unk01D0View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- CWorldUIGarrison::Unk01D0View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
+- CWorldUIGarrison::Unk01D8View.m_aUnk04B8 +0x4B8: DynArray<uint64>
+- CWorldUIProductDisplay.m_aUnk01D0 +0x1D0: DynArray<void*>
+- CWorldUIProductDisplay.m_aUnk01F0 +0x1F0: DynArray<void*>
+- CWorldUIProductDisplay.m_aUnk0210 +0x210: DynArray<void*>
+- CWorldUIProductDisplay::Unk0228View.m_aUnk0078 +0x78: DynArray<uint32>
+- CWorldUIProductDisplay::Unk0228View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- CWorldUIProductDisplay::Unk0228View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- CWorldUIProductDisplay::Unk0228View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
+- CWorldUIStash::Unk01D0View.m_aUnk0078 +0x78: DynArray<uint32>
+- CWorldUIStash::Unk01D0View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- CWorldUIStash::Unk01D0View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- CWorldUIStash::Unk01D0View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
+- CWorldUIStash::Unk01D8View.m_aUnk04B8 +0x4B8: DynArray<uint64>
+- CharacterSeverModel::Unk0130View.m_aUnk0078 +0x78: DynArray<uint32>
+- CharacterSeverModel::Unk0130View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- CharacterSeverModel::Unk0130View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- CharacterSeverModel::Unk0130View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
+- CinemaPlayer.m_aUnk0140 +0x140: DynArray<void*>
+- CinemaPlayer.m_aUnk0158 +0x158: DynArray<void*>
+- CinematicDemoUI.m_aUnk0128 +0x128: DynArray<Unk0128Entry>
+- CinematicFireStream.m_aUnk0148 +0x148: DynArray<void*>
+- CinematicVertexAnim.m_aUnk0128 +0x128: DynArray<void*>
+- CombatAura.m_aUnk0148 +0x148: DynArray<db::Record*>
+- CombatAura.m_aUnk0160 +0x160: DynArray<db::Record*>
+- CombatAura.m_aUnk0178 +0x178: DynArray<db::Record*>
+- CombatAura.m_aUnk0190 +0x190: DynArray<db::Record*>
+- CombatCompanionModelInstance::Unk0120View.m_aUnk0078 +0x78: DynArray<uint32>
+- CombatCompanionModelInstance::Unk0120View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- CombatCompanionModelInstance::Unk0120View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- CombatCompanionModelInstance::Unk0120View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
+- CombatListener.m_aUnk0120 +0x120: DynArray<db::Record*>
+- CombatProjectile.m_aUnk01C0 +0x1C0: DynArray<Reference<BaseClass>>
+- CombatProjectile.m_aUnk01D8 +0x1D8: DynArray<Reference<BaseClass>>
+- CombatProjectile::Unk01B0View.m_aUnk0140 +0x140: DynArray<uint64>
+- CombatProjectile::Unk01B0View.m_aUnk0188 +0x188: DynArray<db::Record*>
+- CombatProjectile::Unk01B0View.m_aUnk01A0 +0x1A0: DynArray<uint64>
+- CombatProjectile::Unk01B0View.m_aUnk01B8 +0x1B8: DynArray<db::Record*>
+- CombatProjectile::Unk01B0View.m_aUnk01D0 +0x1D0: DynArray<db::Record*>
+- CombatProjectile::Unk01B0View.m_aUnk01E8 +0x1E8: DynArray<Bytes<0x10>>
+- CombatProjectile::Unk01B0View.m_aUnk02A0 +0x2A0: DynArray<uint64>
+- CombatProjectile::Unk01B0View.m_aUnk02B8 +0x2B8: DynArray<db::Record*>
+- CombatProjectile::Unk01B0View.m_aUnk03D8 +0x3D8: DynArray<uint64>
+- CombatProjectile::Unk01B0View.m_aUnk0400 +0x400: DynArray<Bytes<0x30>>
+- CombatProjectile::Unk01B0View.m_aUnk04C8 +0x4C8: DynArray<uint64>
+- CombatProjectile::Unk01B0View.m_aUnk05A8 +0x5A8: DynArray<uint64>
+- CombatProjectile::Unk01B0View.m_aUnk05C0 +0x5C0: DynArray<uint64>
+- CombatProjectile::Unk01B0View.m_aUnk05D8 +0x5D8: DynArray<void*>
+- CombatProjectile::Unk01B0View.m_aUnk0618 +0x618: DynArray<uint64>
+- CombatProjectile::Unk01B0View.m_aUnk0638 +0x638: DynArray<uint64>
+- CombatProp.m_aUnk01C8 +0x1C8: DynArray<uint32>
+- CombatProp.m_aUnk01F0 +0x1F0: DynArray<uint32>
+- CombatProp.m_aUnk0320 +0x320: DynArray<uint64>
+- CombatProp.m_aUnk0360 +0x360: DynArray<Reference<CCharacterUnk05C8View>>
+- CombatTrapWorld.m_aUnk0158 +0x158: DynArray<Unk0158Entry>
+- CombatTrapWorld.m_aUnk0170 +0x170: DynArray<Unk0170Entry>
+- DOGTagOverrideVolume.m_aUnk0130 +0x130: DynArray<Reference<DynamicObjectGroup>>
+- DynamicObjectGroup.m_aUnk0190 +0x190: DynArray<Reference<DynamicObjectGroupUnk0188View>>
+- DynamicObjectGroup.m_aUnk01F8 +0x1F8: DynArray<Reference<DynamicObjectGroup>>
+- DynamicObjectGroup.m_aUnk0210 +0x210: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0188 +0x188: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk01A0 +0x1A0: DynArray<Reference<ResurrectionTowerUnk0158View>>
+- DynamicObjectGroupState.m_aUnk01B8 +0x1B8: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk01D0 +0x1D0: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk01E8 +0x1E8: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0200 +0x200: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0218 +0x218: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0230 +0x230: DynArray<Reference<AISpawnerAmbientSet>>
+- DynamicObjectGroupState.m_aUnk0248 +0x248: DynArray<Reference<Prop>>
+- DynamicObjectGroupState.m_aUnk0260 +0x260: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0278 +0x278: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0290 +0x290: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk02A8 +0x2A8: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk02C0 +0x2C0: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk02D8 +0x2D8: DynArray<Reference<CombatExplosionUnk0168View>>
+- DynamicObjectGroupState.m_aUnk02F0 +0x2F0: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0308 +0x308: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0320 +0x320: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0338 +0x338: DynArray<Reference<NavMarker>>
+- DynamicObjectGroupState.m_aUnk0350 +0x350: DynArray<Reference<DynamicOffMeshLink>>
+- DynamicObjectGroupState.m_aUnk0368 +0x368: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0380 +0x380: DynArray<Reference<void>>
+- DynamicObjectGroupState.m_aUnk0398 +0x398: DynArray<Reference<LightBase>>
+- DynamicObjectGroupState.m_aUnk03B0 +0x3B0: DynArray<Reference<void>>
+- FactionMemberProp.m_aUnk01A0 +0x1A0: DynArray<uint32>
+- FactionMemberProp.m_aUnk01C8 +0x1C8: DynArray<uint32>
+- FactionMemberProp.m_aUnk02F8 +0x2F8: DynArray<uint64>
+- FactionMemberProp.m_aUnk0338 +0x338: DynArray<Reference<CCharacterUnk05C8View>>
+- FireProp.m_aUnk01D0 +0x1D0: DynArray<Unk01D0Entry>
+- FireStreamEffectPreviewer::Unk0128View.m_aUnk0060 +0x60: DynArray<Bytes<0x18>>
+- FireStreamEffectPreviewer::Unk0128View.m_aUnk0078 +0x78: DynArray<Bytes<0xC>>
+- Group.m_aUnk0120 +0x120: DynArray<Reference<BaseClass>>
+- InventoryItem.m_aUnk0148 +0x148: DynArray<void*>
+- InventoryItem.m_aUnk01B8 +0x1B8: DynArray<void*>
+- InventoryItemUI.m_aUnk01B0 +0x1B0: DynArray<uint32>
+- InventoryItemUI.m_aUnk01D8 +0x1D8: DynArray<uint32>
+- InventoryItemUI.m_aUnk0308 +0x308: DynArray<uint64>
+- InventoryItemUI.m_aUnk0348 +0x348: DynArray<Reference<CCharacterUnk05C8View>>
+- InventoryItemUI::Unk08D8View.m_aUnk0060 +0x60: DynArray<uint64>
+- InventoryItemUI::Unk08D8View.m_aUnk0078 +0x78: DynArray<uint64>
+- InventoryItemUI::Unk08D8View.m_aUnk0090 +0x90: DynArray<uint64>
+- InventoryItemUI::Unk0940View.m_aUnk0150 +0x150: DynArray<uint64>
+- InventoryItemUISpawner.m_aUnk0120 +0x120: DynArray<Unk0120Entry>
+- InventoryItemUISpawner.m_aUnk0138 +0x138: DynArray<void*>
+- InventoryModel.m_aUnk0158 +0x158: DynArray<void*>
+- InventoryModelProjectile.m_aUnk0198 +0x198: DynArray<uint32>
+- InventoryModelProjectile.m_aUnk01C0 +0x1C0: DynArray<uint32>
+- InventoryModelProjectile.m_aUnk02F0 +0x2F0: DynArray<uint64>
+- InventoryModelProjectile.m_aUnk0330 +0x330: DynArray<Reference<CCharacterUnk05C8View>>
+- KeyFramer.m_aUnk0260 +0x260: DynArray<CClientKeyframerUnk0238Entry>
+- MobController.m_aUnk0120 +0x120: DynArray<uint64>
+- NPC.m_aUnk2D40 +0x2D40: DynArray<uint64>
+- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<void>>
+- NPC.m_aUnk3168 +0x3168: DynArray<Unk3168Entry>
+- NPC::Unk2C70View.m_aUnk0010 +0x10: DynArray<Bytes<0x28>>
+- NPC::Unk2CE8View.m_aUnk03B8 +0x3B8: DynArray<uint64>
+- NPC::Unk2CE8View.m_aUnk03D0 +0x3D0: DynArray<uint64>
+- NPC::Unk2CE8View.m_aUnk0B00 +0xB00: DynArray<Bytes<0x28>>
+- NPC::Unk2CF0View.m_aUnk0080 +0x80: DynArray<Bytes<0x138>>
+- NPC::Unk2CF0View.m_aUnk0178 +0x178: DynArray<uint64>
+- NPC::Unk2CF0View.m_aUnk0190 +0x190: DynArray<uint64>
+- NPC::Unk2D00View.m_aUnk0008 +0x8: DynArray<Bytes<0x18>>
+- NPC::Unk2D00View.m_aUnk0020 +0x20: DynArray<Bytes<0x18>>
+- NPC::Unk2D10View.m_aUnk0010 +0x10: DynArray<uint64>
+- NPC::Unk2D28View.m_aUnk0020 +0x20: DynArray<Bytes<0x58>>
+- NPC::Unk2D28View.m_aUnk00B8 +0xB8: DynArray<Bytes<0x30>>
+- NPC::Unk2D30View.m_aUnk0048 +0x48: DynArray<Bytes<0x14>>
+- NPC::Unk2D30View.m_aUnk0060 +0x60: DynArray<Bytes<0x14>>
+- NPC::Unk2D38View.m_aUnk0018 +0x18: DynArray<Bytes<0x18>>
+- NPC::Unk2D38View.m_aUnk0030 +0x30: DynArray<Bytes<0x10>>
+- NavMarkerUnk0180View.m_aUnk0028 +0x28: DynArray<Bytes<0x10>>
+- PhysicsImpulseDirectional.m_aUnk0120 +0x120: DynArray<Reference<BaseClass>>
+- PhysicsTestRay.m_aUnk0168 +0x168: DynArray<uint32>
+- PhysicsTestRay.m_aUnk0180 +0x180: DynArray<uint32>
+- PortraitLocation.m_aUnk01C8 +0x1C8: DynArray<uint64>
+- PortraitLocation.m_aUnk01E0 +0x1E0: DynArray<uint64>
+- PortraitLocation::Unk01B0View.m_aUnk0008 +0x8: DynArray<Bytes<0x10>>
+- PortraitLocation::Unk01B0View.m_aUnk0158 +0x158: DynArray<uint64>
+- Prop.m_aUnk01E8 +0x1E8: DynArray<uint32>
+- Prop.m_aUnk0210 +0x210: DynArray<uint32>
+- Prop.m_aUnk0340 +0x340: DynArray<uint64>
+- Prop.m_aUnk0380 +0x380: DynArray<Reference<CCharacterUnk05C8View>>
+- Quest.m_aUnk0130 +0x130: DynArray<Reference<BaseClass>>
+- Quest.m_aUnk0148 +0x148: DynArray<Reference<void>>
+- Quest.m_aUnk0190 +0x190: DynArray<Unk0190Entry>
+- Quest.m_aUnk01D8 +0x1D8: DynArray<QuestUnk01D8Entry>
+- Quest.m_aUnk0220 +0x220: DynArray<db::Record*>
+- Quest.m_aUnk0238 +0x238: DynArray<db::Record*>
+- Quest.m_aUnk02E0 +0x2E0: DynArray<uint32>
+- Quest.m_aUnk02F8 +0x2F8: DynArray<uint32>
+- Quest::Unk01C8View.m_aUnk0018 +0x18: DynArray<Bytes<0x38>>
+- Quest::Unk01C8View.m_aUnk0030 +0x30: DynArray<db::Record*>
+- Quest::Unk01C8View.m_aUnk0048 +0x48: DynArray<db::Record*>
+- ResurrectionPoint.m_aUnk0130 +0x130: DynArray<uint64>
+- ResurrectionTower.m_aUnk0498 +0x498: DynArray<Reference<BaseClass>>
+- ResurrectionTower::Unk0178View.m_aUnk0068 +0x68: DynArray<uint64>
+- ResurrectionTower::Unk0178View.m_aUnk0098 +0x98: DynArray<Bytes<0x40>>
+- ResurrectionTower::Unk0178View.m_aUnk00B0 +0xB0: DynArray<Bytes<0x40>>
+- ResurrectionTower::Unk0178View.m_aUnk0100 +0x100: DynArray<uint64>
+- ScenarioOverrideVolume.m_aUnk0138 +0x138: DynArray<Reference<AISpawnerAmbientSet>>
+- SpiderHabitatMarker.m_aUnk0138 +0x138: DynArray<void*>
+- SpiderHabitatMarker.m_aUnk0150 +0x150: DynArray<uint64>
+- SpiderHabitatMarker.m_aUnk01F8 +0x1F8: DynArray<uint64>
+- SpiderObject.m_aUnk01A0 +0x1A0: DynArray<Bytes<0x14>>
+- SpiderObject.m_aUnk05B0 +0x5B0: DynArray<uint32>
+- SpiderObject.m_aUnk05D8 +0x5D8: DynArray<uint32>
+- SpiderObject.m_aUnk0708 +0x708: DynArray<uint64>
+- SpiderObject.m_aUnk0748 +0x748: DynArray<Reference<CCharacterUnk05C8View>>
+- SpiderObject.m_aUnk0950 +0x950: DynArray<Bytes<0x10>>
+- TriggerSpatialBase.m_aUnk0148 +0x148: DynArray<uint32>
+- TriggerSpatialBase.m_aUnk0160 +0x160: DynArray<uint32>
+- UISceneCamera.m_aUnk0130 +0x130: DynArray<uint64>
+- UISceneCamera.m_aUnk0160 +0x160: DynArray<db::Record*>
+- WeatherAtmosphereController.m_aUnk0120 +0x120: DynArray<Reference<AtmosphereController>>
+- WeatherLightBaseController.m_aUnk0120 +0x120: DynArray<void*>
+- WorldFocusPuzzle.m_aUnk01D0 +0x1D0: DynArray<void>
+- WorldMap.m_aUnk0128 +0x128: DynArray<db::Record*>
+- WorldMap.m_aUnk0180 +0x180: DynArray<void*>
+- WorldMap.m_aUnk01B8 +0x1B8: DynArray<db::Region_CameraSequence*>
+- WorldMap.m_aUnk01F8 +0x1F8: DynArray<Reference<void>>
+- WorldMap.m_aUnk0630 +0x630: DynArray<Reference<WorldMapUnk05F8View>>
+- WorldMap::Unk0210View.m_aUnk0018 +0x18: DynArray<Bytes<0x14>>
+- WorldMap::Unk0210View.m_aUnk0030 +0x30: DynArray<Bytes<0x14>>
+- WorldMap::Unk0218View.m_aUnk0018 +0x18: DynArray<Bytes<0x14>>
+- WorldMap::Unk0218View.m_aUnk0030 +0x30: DynArray<Bytes<0x14>>
+- WorldModel.m_aUnk0138 +0x138: DynArray<CCharacterUnk1AD8Entry>
+- WorldPerspectivePuzzle.m_aUnk01D0 +0x1D0: DynArray<uint32>
+- WorldPerspectivePuzzle.m_aUnk01F8 +0x1F8: DynArray<uint32>
+- WorldPerspectivePuzzle.m_aUnk0328 +0x328: DynArray<uint64>
+- WorldPerspectivePuzzle.m_aUnk0368 +0x368: DynArray<Reference<CCharacterUnk05C8View>>
+- WorldUIFactionHierarchy.m_aUnk0120 +0x120: DynArray<Reference<void>>
+- WorldUIFactionHierarchy.m_aUnk0280 +0x280: DynArray<Reference<void>>
+- WorldUIFactionHierarchy.m_aUnk0298 +0x298: DynArray<Reference<void>>
+- WorldUIFactionHierarchy::Unk01B8View.m_aUnk0078 +0x78: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01B8View.m_aUnk0090 +0x90: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01B8View.m_aUnk3580 +0x3580: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01B8View.m_aUnk3598 +0x3598: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01B8View.m_aUnk6A88 +0x6A88: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01B8View.m_aUnk6AA0 +0x6AA0: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01C0View.m_aUnk0018 +0x18: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01C0View.m_aUnk0030 +0x30: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01C0View.m_aUnk0048 +0x48: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01C0View.m_aUnk0060 +0x60: DynArray<uint64>
+- WorldUIFactionHierarchy::Unk01E8View.m_aUnk01F0 +0x1F0: DynArray<Reference<void>>
+- WorldUIFactionHierarchy::Unk01E8View.m_aUnk0208 +0x208: DynArray<Bytes<0x28>>
+- WorldUIFort.m_aUnk01F0 +0x1F0: DynArray<Reference<void>>
+- WorldUIFort.m_aUnk0208 +0x208: DynArray<Reference<void>>
+- WorldUIFort::Unk01E0View.m_aUnk0078 +0x78: DynArray<uint32>
+- WorldUIFort::Unk01E0View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- WorldUIFort::Unk01E0View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- WorldUIFort::Unk01E0View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
+- WorldUIFort::Unk0220View.m_aUnk0078 +0x78: DynArray<uint64>
+- WorldUIFort::Unk0220View.m_aUnk0090 +0x90: DynArray<uint64>
+- WorldUIFort::Unk0220View.m_aUnk3580 +0x3580: DynArray<uint64>
+- WorldUIFort::Unk0220View.m_aUnk3598 +0x3598: DynArray<uint64>
+- WorldUIFort::Unk0220View.m_aUnk6A88 +0x6A88: DynArray<uint64>
+- WorldUIFort::Unk0220View.m_aUnk6AA0 +0x6AA0: DynArray<uint64>
+- WorldUIFortPiece.m_aUnk0158 +0x158: DynArray<Reference<ResurrectionTowerUnk0158View>>
+- WorldUIFortPiece.m_aUnk0170 +0x170: DynArray<Reference<ResurrectionTowerUnk0158View>>
+- WorldUIFortPiece.m_aUnk0188 +0x188: DynArray<Reference<ResurrectionTowerUnk0158View>>
+- WorldUIFortPiece.m_aUnk01A0 +0x1A0: DynArray<void*>
+- WorldUIFortPiece::Unk0128View.m_aUnk0010 +0x10: DynArray<uint16>
+- WorldUIMapPointOfInterest.m_aUnk0198 +0x198: DynArray<void*>
+- WorldUIMenuManager.m_aUnk0120 +0x120: DynArray<CCharacterUnk19D0Entry>
+- WorldUIMenuManager.m_aUnk03D8 +0x3D8: DynArray<Reference<WorldMapUnk04F0View>>
+- WorldUIMenuManager::Unk0340View.m_aUnk0E60 +0xE60: DynArray<QuestUnk01D8Entry>
+- WorldUIMenuManager::Unk0340View.m_aUnk0E78 +0xE78: DynArray<QuestUnk01D8Entry>
+- WorldUIMenuManager::Unk0340View.m_aUnk0E90 +0xE90: DynArray<QuestUnk01D8Entry>
+- WorldUIMenuManager::Unk0340View.m_aUnk0EA8 +0xEA8: DynArray<QuestUnk01D8Entry>
+- WorldUIMenuManager::Unk0340View.m_aUnk0EC0 +0xEC0: DynArray<QuestUnk01D8Entry>
+- WorldUIMenuManager::Unk03F0View.m_aUnk00C8 +0xC8: DynArray<Reference<WorldMapUnk04F0View>>
+- WorldUIStore::Unk01D8View.m_aUnk0078 +0x78: DynArray<uint32>
+- WorldUIStore::Unk01D8View.m_aUnk00A0 +0xA0: DynArray<uint32>
+- WorldUIStore::Unk01D8View.m_aUnk01D0 +0x1D0: DynArray<uint64>
+- WorldUIStore::Unk01D8View.m_aUnk0210 +0x210: DynArray<Reference<CCharacterUnk05C8View>>
+
 ## Arrays in place (66)
 
 What the classes, and what their pointers lead to, hold a fixed number of (roadmap 3.18, sdkgen/arrays.py), alike on every build: the game indexes it through a function that stops past the last, or MSVC builds each through its constructor.
 
 - CCharacter::Unk22B0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
 - CCharacter::Unk26D8View.m_aUnk0000 +0x0: void*[4], 0x8 bytes each
-- CCharacterVisualization::Unk0410View.m_aUnk0700 +0x700: Unk0700Entry[10], 0x18 bytes each
-- CCharacterVisualization::Unk0410View.m_aUnk07F0 +0x7F0: Unk07F0Entry[15], 0x18 bytes each
+- CCharacterVisualization::Unk0410View.m_aUnk0700 +0x700: DynArray<uint64>[10], 0x18 bytes each
+- CCharacterVisualization::Unk0410View.m_aUnk07F0 +0x7F0: DynArray<uint64>[15], 0x18 bytes each
 - CCharacterVisualization::Unk0410View.m_aUnk0248 +0x248: Unk0248Entry[10], 0x28 bytes each
 - CCharacterVisualization::Unk0410View.m_aUnk03D8 +0x3D8: Unk03D8Entry[15], 0x28 bytes each
 - CClientCinematicModel::Unk02E0View.m_aUnk0108 +0x108: void*[23], 0x8 bytes each
@@ -3670,7 +4113,7 @@ What the classes, and what their pointers lead to, hold a fixed number of (roadm
 - CinematicMaterialController.m_aUnk0160 +0x160: uint32[6], 0x4 bytes each
 - CinematicMaterialController.m_aUnk0178 +0x178: uint32[6], 0x4 bytes each
 - CinematicMaterialController.m_aUnk0190 +0x190: uint32[6], 0x4 bytes each
-- CombatListener.m_aUnk0120 +0x120: Unk0120Entry[30], 0x18 bytes each
+- CombatListener.m_aUnk0120 +0x120: DynArray<db::Record*>[30], 0x18 bytes each
 - CombatProjectile.m_aUnk0368 +0x368: Unk0368Entry[3], 0xC bytes each
 - CombatProp.m_aUnk0258 +0x258: void*[23], 0x8 bytes each
 - EventCounter.m_aUnk0120 +0x120: Unk0120Entry[10], 0xC bytes each
@@ -3679,7 +4122,7 @@ What the classes, and what their pointers lead to, hold a fixed number of (roadm
 - InventoryItemUI.m_aUnk0240 +0x240: void*[23], 0x8 bytes each
 - InventoryModelProjectile.m_aUnk0228 +0x228: void*[23], 0x8 bytes each
 - LightController.m_aUnk0120 +0x120: Unk0120Entry[4], 0x38 bytes each
-- NPC.m_aUnk2F50 +0x2F50: Unk2F50Entry[22], 0x18 bytes each
+- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<void>>[22], 0x18 bytes each
 - Prop.m_aUnk0278 +0x278: void*[23], 0x8 bytes each
 - SpiderObject.m_aUnk0448 +0x448: Unk0448Entry[3], 0x1C bytes each
 - SpiderObject.m_aUnk013C +0x13C: Unk013CEntry[6], 0x10 bytes each

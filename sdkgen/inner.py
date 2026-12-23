@@ -47,16 +47,16 @@ class Inner:
         self._read: Dict[int, Dict] = {}
 
     def read(self, table: int) -> Dict:
-        """{"places", "handed", "images", "asked"} of an object of the table's class, by path, as its functions show them."""
+        """{"places", "handed", "given", "images", "asked"} of an object of the table's class, by path, as its functions show them."""
         if table not in self._read:
-            out = self._read[table] = {"places": {}, "handed": {}, "images": {}, "asked": {}}
+            out = self._read[table] = {"places": {}, "handed": {}, "given": {}, "images": {}, "asked": {}}
             for f in sorted(set(self.slots(table))):
                 got = self.reach.read(f, table, lambda _c: ANY)
                 for (_c, p), uses in got.places.items():
                     have = out["places"].setdefault(p, {})
                     for use, where in uses.items():
                         have[use] = min(where, have.get(use, where))
-                for name in ("handed", "images", "asked"):
+                for name in ("handed", "given", "images", "asked"):
                     for (_c, p), those in getattr(got, name).items():
                         out[name].setdefault(p, set()).update(those)
         return self._read[table]

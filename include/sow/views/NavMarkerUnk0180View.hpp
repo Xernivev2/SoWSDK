@@ -11,11 +11,7 @@ namespace sow {
 //   CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8
 struct NavMarkerUnk0180View : ObjectView {
     uint8 _pad_0000[0x28];
-    void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x4d6af5, GOG 0x282235
-    void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x6a9a95, GOG 0x282331
-    uint32 m_nUnk0038;                       // +0x38  used as an unsigned number, Steam 0x6a9a09, GOG 0x2822a5
-    uint8 m_bUnk003C;                        // +0x3C  set to 1, Steam 0x6a9a6e, GOG 0x28230a
-    uint8 _pad_003D[0x3];
+    DynArray<Bytes<0x10>> m_aUnk0028;        // +0x28  a list that grows: what adds to one or frees it is handed this, Steam 0x6a99c8, GOG 0x282264
     uint8 m_bUnk0040;                        // +0x40  set to 1, Steam 0x6a9957, GOG 0x2821f3
     uint8 _pad_0041[0x7];
     uint32 m_nUnk0048;                       // +0x48  masked, Steam 0x109b2e, GOG 0x19e792
@@ -51,10 +47,7 @@ struct NavMarkerUnk0180View : ObjectView {
     uint32 m_nUnk7B78;                       // +0x7B78  used as an integer, Steam 0x10815e, GOG 0x2833d6
     uint8 m_Unk7B7C;                         // +0x7B7C  kind not proven: set to 1, Steam 0x10816f, GOG 0x2833e7
 };
-static_assert(offsetof(NavMarkerUnk0180View, m_pUnk0028) == 0x28, "NavMarkerUnk0180View::m_pUnk0028");
-static_assert(offsetof(NavMarkerUnk0180View, m_pUnk0030) == 0x30, "NavMarkerUnk0180View::m_pUnk0030");
-static_assert(offsetof(NavMarkerUnk0180View, m_nUnk0038) == 0x38, "NavMarkerUnk0180View::m_nUnk0038");
-static_assert(offsetof(NavMarkerUnk0180View, m_bUnk003C) == 0x3C, "NavMarkerUnk0180View::m_bUnk003C");
+static_assert(offsetof(NavMarkerUnk0180View, m_aUnk0028) == 0x28, "NavMarkerUnk0180View::m_aUnk0028");
 static_assert(offsetof(NavMarkerUnk0180View, m_bUnk0040) == 0x40, "NavMarkerUnk0180View::m_bUnk0040");
 static_assert(offsetof(NavMarkerUnk0180View, m_nUnk0048) == 0x48, "NavMarkerUnk0180View::m_nUnk0048");
 static_assert(offsetof(NavMarkerUnk0180View, m_nUnk0058) == 0x58, "NavMarkerUnk0180View::m_nUnk0058");

@@ -147,44 +147,11 @@ public:
     Reference<AINodeBattleUnk0268View> m_refUnk0278; // +0x278  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at its +0x20: memory is reached through it, Steam 0x6beddd, GOG 0x4135d9
     uint32 m_nUnk02A0;                           // +0x2A0  used as an unsigned number, Steam 0x4481cc, GOG 0x32ff48
     uint8 _pad_02A4[0x4];
-    struct Unk02A8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x448c4c, GOG 0x330aec
-    };
-    Unk02A8View* m_pUnk02A8;                     // +0x2A8  memory is reached through it, Steam 0x1916b3, GOG 0x1fdd33
-    struct Unk02B0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x45c35b, GOG 0x41cb0f
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x443442, GOG 0x41fdfe
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x443438, GOG 0x41cafc
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x45c35e, GOG 0x41cb12
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x443446, GOG 0x41fe02
-    };
-    Unk02B0View* m_pUnk02B0;                     // +0x2B0  memory is reached through it, Steam 0x443431, GOG 0x41cafc
-    uint32 m_nUnk02B8;                           // +0x2B8  used as an unsigned number, Steam 0x4a6dd9, GOG 0x41b39d
-    uint8 m_bUnk02BC;                            // +0x2BC  set to 1, Steam 0x4a6e55, GOG 0x41b419
-    uint8 _pad_02BD[0x3];
-    void* m_pUnk02C0;                            // +0x2C0  memory is reached through it, Steam 0x120644, GOG 0x13a0f4
-    void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x74b9f2, GOG 0x74926a
-    uint32 m_nUnk02D0;                           // +0x2D0  used as an unsigned number, Steam 0x74b9e5, GOG 0x74925d
-    uint8 m_bUnk02D4;                            // +0x2D4  set to 1, Steam 0x74ba64, GOG 0x7492dc
-    uint8 _pad_02D5[0x3];
-    struct Unk02D8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1205fc, GOG 0x13a0ac
-    };
-    Unk02D8View* m_pUnk02D8;                     // +0x2D8  memory is reached through it, Steam 0x12072e, GOG 0x13a1de
+    DynArray<Reference<AINodeBattle>> m_aUnk02A8; // +0x2A8  a list that grows: what adds to one or frees it is handed this, Steam 0x4a6da0, GOG 0x41b364
+    DynArray<uint32> m_aUnk02C0;                 // +0x2C0  a list that grows: what adds to one or frees it is handed this, Steam 0x74b9b8, GOG 0x749230
+    DynArray<Reference<AINodeBattle>> m_aUnk02D8; // +0x2D8  a list that grows: what adds to one or frees it is handed this, Steam 0x4a6da0, GOG 0x41b364
     // +0x2D8 ptr/r:i64: Lua AINodeBattle:SetPaused
-    uint64 m_Unk02E0;                            // +0x2E0  kind not proven: compared, Steam 0x358d2e, GOG 0x611456
     // +0x2E0 r:i64: Lua AINodeBattle:SetPaused
-    uint8 _pad_02E8[0x4];
-    uint8 m_Unk02EC;                             // +0x2EC  kind not proven: compared with zero, Steam 0x1acd5a7, GOG 0x1aecb67
-    uint8 _pad_02ED[0x3];
     db::FortAssault_Side* m_pOffensiveSide;      // +0x2F0  the setting AI.BattleNodeSetup.OffensiveSide fills it, a record of type FortAssault.Side, Steam 0x35dea2, GOG 0x416ade; memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
     uint32 m_nUnk02F8;                           // +0x2F8  used as an integer, Steam 0x35dff0, GOG 0x416c2c
     uint8 _pad_02FC[0x4];
@@ -391,17 +358,9 @@ static_assert(offsetof(AINodeBattle, m_refUnk0248) == 0x248, "AINodeBattle::m_re
 static_assert(offsetof(AINodeBattle, m_fUnk0270) == 0x270, "AINodeBattle::m_fUnk0270");
 static_assert(offsetof(AINodeBattle, m_refUnk0278) == 0x278, "AINodeBattle::m_refUnk0278");
 static_assert(offsetof(AINodeBattle, m_nUnk02A0) == 0x2A0, "AINodeBattle::m_nUnk02A0");
-static_assert(offsetof(AINodeBattle, m_pUnk02A8) == 0x2A8, "AINodeBattle::m_pUnk02A8");
-static_assert(offsetof(AINodeBattle, m_pUnk02B0) == 0x2B0, "AINodeBattle::m_pUnk02B0");
-static_assert(offsetof(AINodeBattle, m_nUnk02B8) == 0x2B8, "AINodeBattle::m_nUnk02B8");
-static_assert(offsetof(AINodeBattle, m_bUnk02BC) == 0x2BC, "AINodeBattle::m_bUnk02BC");
-static_assert(offsetof(AINodeBattle, m_pUnk02C0) == 0x2C0, "AINodeBattle::m_pUnk02C0");
-static_assert(offsetof(AINodeBattle, m_pUnk02C8) == 0x2C8, "AINodeBattle::m_pUnk02C8");
-static_assert(offsetof(AINodeBattle, m_nUnk02D0) == 0x2D0, "AINodeBattle::m_nUnk02D0");
-static_assert(offsetof(AINodeBattle, m_bUnk02D4) == 0x2D4, "AINodeBattle::m_bUnk02D4");
-static_assert(offsetof(AINodeBattle, m_pUnk02D8) == 0x2D8, "AINodeBattle::m_pUnk02D8");
-static_assert(offsetof(AINodeBattle, m_Unk02E0) == 0x2E0, "AINodeBattle::m_Unk02E0");
-static_assert(offsetof(AINodeBattle, m_Unk02EC) == 0x2EC, "AINodeBattle::m_Unk02EC");
+static_assert(offsetof(AINodeBattle, m_aUnk02A8) == 0x2A8, "AINodeBattle::m_aUnk02A8");
+static_assert(offsetof(AINodeBattle, m_aUnk02C0) == 0x2C0, "AINodeBattle::m_aUnk02C0");
+static_assert(offsetof(AINodeBattle, m_aUnk02D8) == 0x2D8, "AINodeBattle::m_aUnk02D8");
 static_assert(offsetof(AINodeBattle, m_pOffensiveSide) == 0x2F0, "AINodeBattle::m_pOffensiveSide");
 static_assert(offsetof(AINodeBattle, m_nUnk02F8) == 0x2F8, "AINodeBattle::m_nUnk02F8");
 static_assert(offsetof(AINodeBattle, m_pUnk0300) == 0x300, "AINodeBattle::m_pUnk0300");
@@ -461,16 +420,6 @@ static_assert(offsetof(AINodeBattle, m_Unk05B9) == 0x5B9, "AINodeBattle::m_Unk05
 static_assert(offsetof(AINodeBattle, m_Unk05BA) == 0x5BA, "AINodeBattle::m_Unk05BA");
 static_assert(offsetof(AINodeBattle, m_Unk05BB) == 0x5BB, "AINodeBattle::m_Unk05BB");
 static_assert(offsetof(AINodeBattle, m_bCaptureAllowed) == 0x5BC, "AINodeBattle::m_bCaptureAllowed");
-static_assert(offsetof(AINodeBattle::Unk02A8View, m_pUnk0000) == 0x0, "AINodeBattle::Unk02A8View::m_pUnk0000");
-static_assert(offsetof(AINodeBattle::Unk02A8View, m_pUnk0008) == 0x8, "AINodeBattle::Unk02A8View::m_pUnk0008");
-static_assert(offsetof(AINodeBattle::Unk02A8View, m_pUnk0010) == 0x10, "AINodeBattle::Unk02A8View::m_pUnk0010");
-static_assert(offsetof(AINodeBattle::Unk02A8View, m_pUnk0020) == 0x20, "AINodeBattle::Unk02A8View::m_pUnk0020");
-static_assert(offsetof(AINodeBattle::Unk02B0View, m_pUnk0000) == 0x0, "AINodeBattle::Unk02B0View::m_pUnk0000");
-static_assert(offsetof(AINodeBattle::Unk02B0View, m_pUnk0008) == 0x8, "AINodeBattle::Unk02B0View::m_pUnk0008");
-static_assert(offsetof(AINodeBattle::Unk02D8View, m_pUnk0000) == 0x0, "AINodeBattle::Unk02D8View::m_pUnk0000");
-static_assert(offsetof(AINodeBattle::Unk02D8View, m_pUnk0008) == 0x8, "AINodeBattle::Unk02D8View::m_pUnk0008");
-static_assert(offsetof(AINodeBattle::Unk02D8View, m_pUnk0010) == 0x10, "AINodeBattle::Unk02D8View::m_pUnk0010");
-static_assert(offsetof(AINodeBattle::Unk02D8View, m_pUnk0020) == 0x20, "AINodeBattle::Unk02D8View::m_pUnk0020");
 static_assert(offsetof(AINodeBattle::Unk0300View, m_Unk0020) == 0x20, "AINodeBattle::Unk0300View::m_Unk0020");
 static_assert(offsetof(AINodeBattle::Unk0338View, m_Unk0020) == 0x20, "AINodeBattle::Unk0338View::m_Unk0020");
 static_assert(offsetof(AINodeBattle::Unk0360View, m_Unk0020) == 0x20, "AINodeBattle::Unk0360View::m_Unk0020");

@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/CClientKeyframerUnk0238Entry.hpp"
 
 namespace sow {
 
@@ -209,42 +210,9 @@ public:
     uint8 _pad_0218[0x10];
     uint64 m_Unk0228;                            // +0x228  kind not proven: compared with zero, Steam 0xedcb4, GOG 0x237035
     uint64 m_Unk0230;                            // +0x230  kind not proven: used as an unsigned number, Steam 0x2fe8a9, GOG 0x1ff9d9
-    struct Unk0238View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a5caa6, GOG 0x1a7e48a
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a5cab1, GOG 0x1a7e495
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a5cabc, GOG 0x1a7e4a0
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0xed9f8, GOG 0x10cc1c
-        float m_fUnk0028;                        // +0x28  a float instruction uses it, Steam 0x257a27, GOG 0x113967
-        float m_fUnk002C;                        // +0x2C  a float instruction uses it, Steam 0x257a2c, GOG 0x11396c
-        float m_fUnk0030;                        // +0x30  a float instruction uses it, Steam 0x257a32, GOG 0x113972
-        float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x257693, GOG 0x1135d3
-        float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x2576a8, GOG 0x1135e8
-        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x2576c3, GOG 0x113603
-        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x2576ae, GOG 0x1135ee
-        uint8 _pad_0044[0x8];
-        uint32 m_Unk004C;                        // +0x4C  only moved: read, Steam 0x1154a67, GOG 0x1185a1b
-    };
-    Unk0238View* m_pUnk0238;                     // +0x238  memory is reached through it, Steam 0xed95b, GOG 0x1135d3
+    DynArray<CClientKeyframerUnk0238Entry> m_aUnk0238; // +0x238  a list that grows: what adds to one or frees it is handed this, Steam 0x1a5c95c, GOG 0x1a7e340
     // +0x238 r:i64: Lua CClientKeyframer:SetEnabled
-    struct Unk0240View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18d77f, GOG 0x1f9e13
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18d916, GOG 0x1f9faa
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x18d76c, GOG 0x1f9e00
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x18d782, GOG 0x1f9e16
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x18d91a, GOG 0x1f9fae
-        uint8 _pad_0010[0x20];
-        uint32 m_Unk0030;                        // +0x30  only moved: written, Steam 0x7fd982, GOG 0x7f96c2
-        uint32 m_Unk0034;                        // +0x34  only moved: written, Steam 0x7fe6fc, GOG 0x7f9778
-        uint8 _pad_0038[0x14];
-        uint32 m_Unk004C;                        // +0x4C  only moved: written, Steam 0x7fd982, GOG 0x7f96c2
-        uint32 m_Unk0050;                        // +0x50  only moved: written, Steam 0x7fe6fc, GOG 0x7f9778
-    };
-    Unk0240View* m_pUnk0240;                     // +0x240  memory is reached through it, Steam 0x18d76c, GOG 0x1f9e00
     // +0x240 r:i64: Lua CClientKeyframer:SetEnabled
-    uint32 m_nUnk0248;                           // +0x248  used as an unsigned number, Steam 0x1a5c9a6, GOG 0x1a7e38a
-    uint8 m_bUnk024C;                            // +0x24C  set to 1, Steam 0x1a5ca70, GOG 0x1a7e454
-    uint8 _pad_024D[0x3];
     float m_fUnk0250;                            // +0x250  a float instruction uses it, Steam 0x2577b2, GOG 0x1136f2
     float m_fUnk0254;                            // +0x254  a float instruction uses it, Steam 0x2577b7, GOG 0x1136f7
     float m_fUnk0258;                            // +0x258  a float instruction uses it, Steam 0x2577bd, GOG 0x1136fd
@@ -352,10 +320,7 @@ static_assert(offsetof(CClientKeyframer, m_pUnk0208) == 0x208, "CClientKeyframer
 static_assert(offsetof(CClientKeyframer, m_pUnk0210) == 0x210, "CClientKeyframer::m_pUnk0210");
 static_assert(offsetof(CClientKeyframer, m_Unk0228) == 0x228, "CClientKeyframer::m_Unk0228");
 static_assert(offsetof(CClientKeyframer, m_Unk0230) == 0x230, "CClientKeyframer::m_Unk0230");
-static_assert(offsetof(CClientKeyframer, m_pUnk0238) == 0x238, "CClientKeyframer::m_pUnk0238");
-static_assert(offsetof(CClientKeyframer, m_pUnk0240) == 0x240, "CClientKeyframer::m_pUnk0240");
-static_assert(offsetof(CClientKeyframer, m_nUnk0248) == 0x248, "CClientKeyframer::m_nUnk0248");
-static_assert(offsetof(CClientKeyframer, m_bUnk024C) == 0x24C, "CClientKeyframer::m_bUnk024C");
+static_assert(offsetof(CClientKeyframer, m_aUnk0238) == 0x238, "CClientKeyframer::m_aUnk0238");
 static_assert(offsetof(CClientKeyframer, m_fUnk0250) == 0x250, "CClientKeyframer::m_fUnk0250");
 static_assert(offsetof(CClientKeyframer, m_fUnk0254) == 0x254, "CClientKeyframer::m_fUnk0254");
 static_assert(offsetof(CClientKeyframer, m_fUnk0258) == 0x258, "CClientKeyframer::m_fUnk0258");
@@ -408,24 +373,6 @@ static_assert(offsetof(CClientKeyframer::Unk0200View, m_pUnk0008) == 0x8, "CClie
 static_assert(offsetof(CClientKeyframer::Unk0210View, m_pUnk0050) == 0x50, "CClientKeyframer::Unk0210View::m_pUnk0050");
 static_assert(offsetof(CClientKeyframer::Unk0210View, m_pUnk0058) == 0x58, "CClientKeyframer::Unk0210View::m_pUnk0058");
 static_assert(offsetof(CClientKeyframer::Unk0210View, m_pUnk0088) == 0x88, "CClientKeyframer::Unk0210View::m_pUnk0088");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_pUnk0000) == 0x0, "CClientKeyframer::Unk0238View::m_pUnk0000");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_pUnk0008) == 0x8, "CClientKeyframer::Unk0238View::m_pUnk0008");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_pUnk0010) == 0x10, "CClientKeyframer::Unk0238View::m_pUnk0010");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_pUnk0020) == 0x20, "CClientKeyframer::Unk0238View::m_pUnk0020");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_fUnk0028) == 0x28, "CClientKeyframer::Unk0238View::m_fUnk0028");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_fUnk002C) == 0x2C, "CClientKeyframer::Unk0238View::m_fUnk002C");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_fUnk0030) == 0x30, "CClientKeyframer::Unk0238View::m_fUnk0030");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_fUnk0034) == 0x34, "CClientKeyframer::Unk0238View::m_fUnk0034");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_fUnk0038) == 0x38, "CClientKeyframer::Unk0238View::m_fUnk0038");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_fUnk003C) == 0x3C, "CClientKeyframer::Unk0238View::m_fUnk003C");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_fUnk0040) == 0x40, "CClientKeyframer::Unk0238View::m_fUnk0040");
-static_assert(offsetof(CClientKeyframer::Unk0238View, m_Unk004C) == 0x4C, "CClientKeyframer::Unk0238View::m_Unk004C");
-static_assert(offsetof(CClientKeyframer::Unk0240View, m_pUnk0000) == 0x0, "CClientKeyframer::Unk0240View::m_pUnk0000");
-static_assert(offsetof(CClientKeyframer::Unk0240View, m_pUnk0008) == 0x8, "CClientKeyframer::Unk0240View::m_pUnk0008");
-static_assert(offsetof(CClientKeyframer::Unk0240View, m_Unk0030) == 0x30, "CClientKeyframer::Unk0240View::m_Unk0030");
-static_assert(offsetof(CClientKeyframer::Unk0240View, m_Unk0034) == 0x34, "CClientKeyframer::Unk0240View::m_Unk0034");
-static_assert(offsetof(CClientKeyframer::Unk0240View, m_Unk004C) == 0x4C, "CClientKeyframer::Unk0240View::m_Unk004C");
-static_assert(offsetof(CClientKeyframer::Unk0240View, m_Unk0050) == 0x50, "CClientKeyframer::Unk0240View::m_Unk0050");
 static_assert(offsetof(CClientKeyframer::Unk02A0View, m_fUnk0004) == 0x4, "CClientKeyframer::Unk02A0View::m_fUnk0004");
 static_assert(offsetof(CClientKeyframer::Unk02A0View, m_fUnk0008) == 0x8, "CClientKeyframer::Unk02A0View::m_fUnk0008");
 static_assert(offsetof(CClientKeyframer::Unk02A0View, m_fUnk000C) == 0xC, "CClientKeyframer::Unk02A0View::m_fUnk000C");

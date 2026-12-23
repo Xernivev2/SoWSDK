@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 // CClientCinematicCamera
 //   size 0x1F8 (504 bytes), concrete, ClassDef flags 0x1
 //   parent: CClientCinematicMovementBase; 39 virtual slots
@@ -53,21 +57,9 @@ public:
     uint32 m_Unk01A4;                            // +0x1A4  only moved: written, Steam 0x2b12b1, GOG 0x491e71
     uint32 m_Unk01A8;                            // +0x1A8  only moved: written, Steam 0x2b12ba, GOG 0x491e7a
     uint32 m_Unk01AC;                            // +0x1AC  only moved: written, Steam 0x2b12c0, GOG 0x491e80
-    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x2b1404, GOG 0x491fc4
-    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x17778ea, GOG 0x17a2b1a
-    uint32 m_nUnk01C0;                           // +0x1C0  used as an unsigned number, Steam 0x17778dd, GOG 0x17a2b0d
-    uint8 m_bUnk01C4;                            // +0x1C4  set to 1, Steam 0x177795d, GOG 0x17a2b8d
-    uint8 _pad_01C5[0x3];
-    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x2b16a7, GOG 0x492267
-    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x180358e, GOG 0x182be9a
-    uint32 m_nUnk01D8;                           // +0x1D8  used as an unsigned number, Steam 0x1803581, GOG 0x182be8d
-    uint8 m_bUnk01DC;                            // +0x1DC  set to 1, Steam 0x1803601, GOG 0x182bf0d
-    uint8 _pad_01DD[0x3];
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x2b14bd, GOG 0x49207d
-    uint64 m_Unk01E8;                            // +0x1E8  kind not proven: used as an integer, Steam 0x320f15, GOG 0x443a8d
-    uint32 m_Unk01F0;                            // +0x1F0  only moved: read, Steam 0x6e358f, GOG 0x6e2b0b
-    uint8 m_Unk01F4;                             // +0x1F4  kind not proven: compared with zero, Steam 0x320f1c, GOG 0x443a94
-    uint8 _pad_01F5[0x3];
+    DynArray<uint64> m_aUnk01B0;                 // +0x1B0  a list that grows: what adds to one or frees it is handed this, Steam 0x17778b0, GOG 0x17a2ae0
+    DynArray<uint64> m_aUnk01C8;                 // +0x1C8  a list that grows: what adds to one or frees it is handed this, Steam 0x1803554, GOG 0x182be60
+    DynArray<db::Record*> m_aUnk01E0;            // +0x1E0  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
 };
 static_assert(sizeof(CClientCinematicCamera) == 0x1F8, "CClientCinematicCamera size");
 static_assert(offsetof(CClientCinematicCamera, m_fUnk0140) == 0x140, "CClientCinematicCamera::m_fUnk0140");
@@ -93,17 +85,8 @@ static_assert(offsetof(CClientCinematicCamera, m_bUnk01A0) == 0x1A0, "CClientCin
 static_assert(offsetof(CClientCinematicCamera, m_Unk01A4) == 0x1A4, "CClientCinematicCamera::m_Unk01A4");
 static_assert(offsetof(CClientCinematicCamera, m_Unk01A8) == 0x1A8, "CClientCinematicCamera::m_Unk01A8");
 static_assert(offsetof(CClientCinematicCamera, m_Unk01AC) == 0x1AC, "CClientCinematicCamera::m_Unk01AC");
-static_assert(offsetof(CClientCinematicCamera, m_pUnk01B0) == 0x1B0, "CClientCinematicCamera::m_pUnk01B0");
-static_assert(offsetof(CClientCinematicCamera, m_pUnk01B8) == 0x1B8, "CClientCinematicCamera::m_pUnk01B8");
-static_assert(offsetof(CClientCinematicCamera, m_nUnk01C0) == 0x1C0, "CClientCinematicCamera::m_nUnk01C0");
-static_assert(offsetof(CClientCinematicCamera, m_bUnk01C4) == 0x1C4, "CClientCinematicCamera::m_bUnk01C4");
-static_assert(offsetof(CClientCinematicCamera, m_pUnk01C8) == 0x1C8, "CClientCinematicCamera::m_pUnk01C8");
-static_assert(offsetof(CClientCinematicCamera, m_pUnk01D0) == 0x1D0, "CClientCinematicCamera::m_pUnk01D0");
-static_assert(offsetof(CClientCinematicCamera, m_nUnk01D8) == 0x1D8, "CClientCinematicCamera::m_nUnk01D8");
-static_assert(offsetof(CClientCinematicCamera, m_bUnk01DC) == 0x1DC, "CClientCinematicCamera::m_bUnk01DC");
-static_assert(offsetof(CClientCinematicCamera, m_pUnk01E0) == 0x1E0, "CClientCinematicCamera::m_pUnk01E0");
-static_assert(offsetof(CClientCinematicCamera, m_Unk01E8) == 0x1E8, "CClientCinematicCamera::m_Unk01E8");
-static_assert(offsetof(CClientCinematicCamera, m_Unk01F0) == 0x1F0, "CClientCinematicCamera::m_Unk01F0");
-static_assert(offsetof(CClientCinematicCamera, m_Unk01F4) == 0x1F4, "CClientCinematicCamera::m_Unk01F4");
+static_assert(offsetof(CClientCinematicCamera, m_aUnk01B0) == 0x1B0, "CClientCinematicCamera::m_aUnk01B0");
+static_assert(offsetof(CClientCinematicCamera, m_aUnk01C8) == 0x1C8, "CClientCinematicCamera::m_aUnk01C8");
+static_assert(offsetof(CClientCinematicCamera, m_aUnk01E0) == 0x1E0, "CClientCinematicCamera::m_aUnk01E0");
 
 }  // namespace sow

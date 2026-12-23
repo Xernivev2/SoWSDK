@@ -43,11 +43,7 @@ public:
     };
     Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x176305, GOG 0x1e2859
     Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk0160;                            // +0x160  kind not proven: used as an integer, Steam 0x114ad75, GOG 0x187f4a9
-    uint8 _pad_0168[0x4];
-    uint8 m_Unk016C;                             // +0x16C  kind not proven: compared with zero, Steam 0x114ad94, GOG 0x187f4c8
-    uint8 _pad_016D[0x3];
+    DynArray<void*> m_aUnk0158;                  // +0x158  a list that grows: what adds to one or frees it is handed this, Steam 0x114ad5c, GOG 0x187f490
     void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk0178;                            // +0x178  kind not proven: used as an integer, Steam 0xd52fb4, GOG 0xd33114
     uint8 _pad_0180[0x4];
@@ -107,9 +103,7 @@ static_assert(sizeof(InventoryModel) == 0x1F0, "InventoryModel size");
 static_assert(offsetof(InventoryModel, m_pUnk0120) == 0x120, "InventoryModel::m_pUnk0120");
 static_assert(offsetof(InventoryModel, m_pUnk0128) == 0x128, "InventoryModel::m_pUnk0128");
 static_assert(offsetof(InventoryModel, m_refUnk0130) == 0x130, "InventoryModel::m_refUnk0130");
-static_assert(offsetof(InventoryModel, m_pUnk0158) == 0x158, "InventoryModel::m_pUnk0158");
-static_assert(offsetof(InventoryModel, m_Unk0160) == 0x160, "InventoryModel::m_Unk0160");
-static_assert(offsetof(InventoryModel, m_Unk016C) == 0x16C, "InventoryModel::m_Unk016C");
+static_assert(offsetof(InventoryModel, m_aUnk0158) == 0x158, "InventoryModel::m_aUnk0158");
 static_assert(offsetof(InventoryModel, m_pUnk0170) == 0x170, "InventoryModel::m_pUnk0170");
 static_assert(offsetof(InventoryModel, m_Unk0178) == 0x178, "InventoryModel::m_Unk0178");
 static_assert(offsetof(InventoryModel, m_Unk0184) == 0x184, "InventoryModel::m_Unk0184");

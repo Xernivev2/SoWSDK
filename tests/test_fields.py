@@ -373,7 +373,7 @@ def test_the_fields_in_the_headers():
             text = f.read()
         n += len(rx.findall(text))
         moved += len(re.findall(r"^    // \+0x[0-9A-F]+  [48] bytes moved at once, one field or several: ", text, re.M))
-    assert (n, moved) == (5001, 119)
+    assert (n, moved) == (4231, 119)
 
 
 @pytest.mark.parametrize("build, table", [("steam-1.21", "steam_table"), ("gog-1.21", "gog_table")])
@@ -381,7 +381,7 @@ def test_the_fields_of_an_exe(build, table, request):
     """The committed fields, what the pointers among them lead to (pointers.json, roadmap 3.14) and the calls through the
     tables of the objects they reach (arguments.json's slot_calls and slot_params, 3.11) are what the generator reads from
     the exe."""
-    from sdkgen import getters, pointed
+    from sdkgen import getters, pointed, references
     from sdkgen.arguments import classdef_tables, read_slots
     from sdkgen.bindings import BindingReader
     from sdkgen.census import Census
@@ -389,14 +389,15 @@ def test_the_fields_of_an_exe(build, table, request):
     from sdkgen.luahelpers import HelperReader
     r = BindingReader(request.getfixturevalue(table))
     data = {}
-    for name in ("classes", "arguments", "pointers", "schemas"):
+    for name in ("classes", "arguments", "pointers", "schemas", "savedwork"):
         with open(os.path.join(ROOT, "data", build, name + ".json"), encoding="utf-8") as f:
             data[name] = json.load(f)
     classes, methods = data["classes"]["classes"], data["arguments"]["functions"]["functions"]
     got = fields.places_of(r, FlowGraph(r), HelperReader(r).stack.raises, classes, methods, tables_of(Census(r.pe, classdef_tables(classes))),
                            getters.returns(data["schemas"]["types"]), getters.record_types(data["schemas"]["types"]))
-    pointers, also = pointed.read(got, fields.functions_of(classes, methods))
-    assert {k: json.loads(json.dumps(pointers[k])) for k in ("objects", "classes")} == {k: data["pointers"][k] for k in ("objects", "classes")}
+    pointers, also = pointed.read(got, fields.functions_of(classes, methods), references.tables_in(data["savedwork"]["references"]))
+    names = ("references", "lists", "objects", "classes")
+    assert {k: json.loads(json.dumps(pointers[k])) for k in names} == {k: data["pointers"][k] for k in names}
     slots = json.loads(json.dumps(read_slots(r, classes, got["through"], pointed.leads_of(pointers, got["known"].owner))))
     assert slots["slot_calls"] == data["arguments"]["slot_calls"]
     assert slots["slot_params"] == data["arguments"]["slot_params"]

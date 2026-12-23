@@ -5,9 +5,14 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
 #include "sow/views/ResurrectionTowerUnk0158View.hpp"
 
 namespace sow {
+
+namespace db {
+struct Record;
+}  // namespace db
 
 class Prop;
 
@@ -54,37 +59,14 @@ public:
     uint8 _pad_0141[0x7];
     Reference<ResurrectionTowerUnk0158View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f5710, GOG 0x7f1490
     Reference<Prop> m_refUnk0170;                // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5b90, GOG 0x7f1910; what it leads to, at its +0x20: memory is reached through it, Steam 0x1139a8, GOG 0x1623ee; a Prop: its method is called on it, Steam 0x6d38ec, GOG 0x6d285c
-    struct Unk0198View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
-    };
-    Unk0198View* m_pUnk0198;                     // +0x198  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk01A0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1ab59b7, GOG 0x1ad68cf
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1ab6a8a, GOG 0x1ad79a2
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x1ab59a4, GOG 0x1ad68bc
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x1ab59ba, GOG 0x1ad68d2
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x1ab6a8e, GOG 0x1ad79a6
-    };
-    Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x1ab59a4, GOG 0x1ad68bc
-    uint32 m_nUnk01A8;                           // +0x1A8  used as an unsigned number, Steam 0x1ab588d, GOG 0x1ad67a5
-    uint8 m_bUnk01AC;                            // +0x1AC  set to 1, Steam 0x1ab5909, GOG 0x1ad6821
-    uint8 _pad_01AD[0xB];
+    DynArray<Reference<void>> m_aUnk0198;        // +0x198  a list that grows: what adds to one or frees it is handed this, Steam 0x1ab5868, GOG 0x1ad6780
+    uint8 _pad_01B0[0x8];
     uint64 m_nOpenAnimation;                     // +0x1B8  derived
     //     Property OpenAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("OpenAnimation"), default).
     uint64 m_nCloseAnimation;                    // +0x1C0  derived
     //     Property CloseAnimation: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("CloseAnimation"), default).
-    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
-    uint32 m_nUnk01D8;                           // +0x1D8  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
-    uint8 m_bUnk01DC;                            // +0x1DC  set to 1, Steam 0x59d732, GOG 0x57c11e
-    uint8 _pad_01DD[0x3];
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk01E8;                            // +0x1E8  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
-    uint32 m_nUnk01F0;                           // +0x1F0  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
-    uint8 m_bUnk01F4;                            // +0x1F4  set to 1, Steam 0x59d732, GOG 0x57c11e
-    uint8 _pad_01F5[0x3];
+    DynArray<db::Record*> m_aUnk01C8;            // +0x1C8  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
+    DynArray<db::Record*> m_aUnk01E0;            // +0x1E0  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     struct FortAssaultSideView : ObjectView {
         uint8 _pad_0000[0x1];
         uint8 m_nUnk0001;                        // +0x1  used as an unsigned number, Steam 0x189944, GOG 0x1f5e64
@@ -97,16 +79,8 @@ public:
     //     Property FortAssaultTag: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default).
     // +0x208  8 bytes moved at once, one field or several: written, Steam 0x1ab6cc4, GOG 0x1ad7bdc
     uint8 _pad_0208[0x8];
-    struct Unk0210View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x2f2c40, GOG 0x2f6fa8
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x2f2c4a, GOG 0x2f6fb2
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x2f2c55, GOG 0x2f6fbd
-    };
-    Unk0210View* m_pUnk0210;                     // +0x210  memory is reached through it, Steam 0x2f2c40, GOG 0x2f6fa8
-    uint64 m_Unk0218;                            // +0x218  kind not proven: used as an integer, Steam 0x2fa5e1, GOG 0x13c02d
-    uint8 _pad_0220[0x4];
-    uint8 m_Unk0224;                             // +0x224  kind not proven: compared with zero, Steam 0x1ab5e43, GOG 0x1ad6d5b
-    uint8 _pad_0225[0x7];
+    DynArray<Reference<AINodeUsableAbstractUnk0198View>> m_aUnk0210; // +0x210  a list that grows: what adds to one or frees it is handed this, Steam 0x1ab5bd4, GOG 0x1ad6aec
+    uint8 _pad_0228[0x4];
     uint32 m_nUnk022C;                           // +0x22C  used as an unsigned number, Steam 0x6819ca, GOG 0x6c1f7a
     float m_fTimeBetweenSpawns;                  // +0x230  derived
     //     Property TimeBetweenSpawns: its class's reader 0x1ab6a94 stores here the float its object's property record holds for it, Get(record, Hash("TimeBetweenSpawns"), default).
@@ -131,25 +105,14 @@ static_assert(offsetof(AISpawnCloset, m_pUnk0138) == 0x138, "AISpawnCloset::m_pU
 static_assert(offsetof(AISpawnCloset, m_Unk0140) == 0x140, "AISpawnCloset::m_Unk0140");
 static_assert(offsetof(AISpawnCloset, m_refUnk0148) == 0x148, "AISpawnCloset::m_refUnk0148");
 static_assert(offsetof(AISpawnCloset, m_refUnk0170) == 0x170, "AISpawnCloset::m_refUnk0170");
-static_assert(offsetof(AISpawnCloset, m_pUnk0198) == 0x198, "AISpawnCloset::m_pUnk0198");
-static_assert(offsetof(AISpawnCloset, m_pUnk01A0) == 0x1A0, "AISpawnCloset::m_pUnk01A0");
-static_assert(offsetof(AISpawnCloset, m_nUnk01A8) == 0x1A8, "AISpawnCloset::m_nUnk01A8");
-static_assert(offsetof(AISpawnCloset, m_bUnk01AC) == 0x1AC, "AISpawnCloset::m_bUnk01AC");
+static_assert(offsetof(AISpawnCloset, m_aUnk0198) == 0x198, "AISpawnCloset::m_aUnk0198");
 static_assert(offsetof(AISpawnCloset, m_nOpenAnimation) == 0x1B8, "AISpawnCloset::m_nOpenAnimation");
 static_assert(offsetof(AISpawnCloset, m_nCloseAnimation) == 0x1C0, "AISpawnCloset::m_nCloseAnimation");
-static_assert(offsetof(AISpawnCloset, m_pUnk01C8) == 0x1C8, "AISpawnCloset::m_pUnk01C8");
-static_assert(offsetof(AISpawnCloset, m_pUnk01D0) == 0x1D0, "AISpawnCloset::m_pUnk01D0");
-static_assert(offsetof(AISpawnCloset, m_nUnk01D8) == 0x1D8, "AISpawnCloset::m_nUnk01D8");
-static_assert(offsetof(AISpawnCloset, m_bUnk01DC) == 0x1DC, "AISpawnCloset::m_bUnk01DC");
-static_assert(offsetof(AISpawnCloset, m_pUnk01E0) == 0x1E0, "AISpawnCloset::m_pUnk01E0");
-static_assert(offsetof(AISpawnCloset, m_pUnk01E8) == 0x1E8, "AISpawnCloset::m_pUnk01E8");
-static_assert(offsetof(AISpawnCloset, m_nUnk01F0) == 0x1F0, "AISpawnCloset::m_nUnk01F0");
-static_assert(offsetof(AISpawnCloset, m_bUnk01F4) == 0x1F4, "AISpawnCloset::m_bUnk01F4");
+static_assert(offsetof(AISpawnCloset, m_aUnk01C8) == 0x1C8, "AISpawnCloset::m_aUnk01C8");
+static_assert(offsetof(AISpawnCloset, m_aUnk01E0) == 0x1E0, "AISpawnCloset::m_aUnk01E0");
 static_assert(offsetof(AISpawnCloset, m_pFortAssaultSide) == 0x1F8, "AISpawnCloset::m_pFortAssaultSide");
 static_assert(offsetof(AISpawnCloset, m_nFortAssaultTag) == 0x200, "AISpawnCloset::m_nFortAssaultTag");
-static_assert(offsetof(AISpawnCloset, m_pUnk0210) == 0x210, "AISpawnCloset::m_pUnk0210");
-static_assert(offsetof(AISpawnCloset, m_Unk0218) == 0x218, "AISpawnCloset::m_Unk0218");
-static_assert(offsetof(AISpawnCloset, m_Unk0224) == 0x224, "AISpawnCloset::m_Unk0224");
+static_assert(offsetof(AISpawnCloset, m_aUnk0210) == 0x210, "AISpawnCloset::m_aUnk0210");
 static_assert(offsetof(AISpawnCloset, m_nUnk022C) == 0x22C, "AISpawnCloset::m_nUnk022C");
 static_assert(offsetof(AISpawnCloset, m_fTimeBetweenSpawns) == 0x230, "AISpawnCloset::m_fTimeBetweenSpawns");
 static_assert(offsetof(AISpawnCloset, m_fDoorCloseTime) == 0x234, "AISpawnCloset::m_fDoorCloseTime");
@@ -160,15 +123,7 @@ static_assert(offsetof(AISpawnCloset, m_fUnk0244) == 0x244, "AISpawnCloset::m_fU
 static_assert(offsetof(AISpawnCloset, m_nMaxAIAtOnce) == 0x248, "AISpawnCloset::m_nMaxAIAtOnce");
 static_assert(offsetof(AISpawnCloset, m_bCanSpawnWithoutTemplate) == 0x24C, "AISpawnCloset::m_bCanSpawnWithoutTemplate");
 static_assert(offsetof(AISpawnCloset::Unk0130View, m_pUnk0008) == 0x8, "AISpawnCloset::Unk0130View::m_pUnk0008");
-static_assert(offsetof(AISpawnCloset::Unk0198View, m_pUnk0000) == 0x0, "AISpawnCloset::Unk0198View::m_pUnk0000");
-static_assert(offsetof(AISpawnCloset::Unk0198View, m_pUnk0008) == 0x8, "AISpawnCloset::Unk0198View::m_pUnk0008");
-static_assert(offsetof(AISpawnCloset::Unk0198View, m_pUnk0010) == 0x10, "AISpawnCloset::Unk0198View::m_pUnk0010");
-static_assert(offsetof(AISpawnCloset::Unk01A0View, m_pUnk0000) == 0x0, "AISpawnCloset::Unk01A0View::m_pUnk0000");
-static_assert(offsetof(AISpawnCloset::Unk01A0View, m_pUnk0008) == 0x8, "AISpawnCloset::Unk01A0View::m_pUnk0008");
 static_assert(offsetof(AISpawnCloset::FortAssaultSideView, m_nUnk0001) == 0x1, "AISpawnCloset::FortAssaultSideView::m_nUnk0001");
 static_assert(offsetof(AISpawnCloset::FortAssaultSideView, m_pUnk0018) == 0x18, "AISpawnCloset::FortAssaultSideView::m_pUnk0018");
-static_assert(offsetof(AISpawnCloset::Unk0210View, m_pUnk0000) == 0x0, "AISpawnCloset::Unk0210View::m_pUnk0000");
-static_assert(offsetof(AISpawnCloset::Unk0210View, m_pUnk0008) == 0x8, "AISpawnCloset::Unk0210View::m_pUnk0008");
-static_assert(offsetof(AISpawnCloset::Unk0210View, m_pUnk0010) == 0x10, "AISpawnCloset::Unk0210View::m_pUnk0010");
 
 }  // namespace sow

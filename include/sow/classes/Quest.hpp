@@ -5,6 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
+#include "sow/views/QuestUnk01D8Entry.hpp"
 #include "sow/enums.hpp"
 
 namespace sow {
@@ -743,75 +744,31 @@ public:
     // +0x128 r:i32: Lua Quest:Activate, Quest:DecrementObjective, Quest:EndChallenge, Quest:FailQuestSilent (+6 more)
     uint32 m_Unk012C;                            // +0x12C  kind not proven: compared, Steam 0x171a26, GOG 0x13bde1
     // +0x12C r:i32: Lua Quest:Activate, Quest:DecrementObjective, Quest:EndChallenge, Quest:FailQuestSilent (+6 more)
-    struct Unk0130View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x179be48, GOG 0x17c6ad0
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x179be52, GOG 0x17c6ada
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x179be5d, GOG 0x17c6ae5
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1115af9, GOG 0x116a559
-    };
-    Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk0138View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19ed54f, GOG 0x1a0fc57
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x50423a, GOG 0x2331ca
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x504230, GOG 0x2331c0
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x19ed552, GOG 0x1a0fc5a
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x50423e, GOG 0x2331ce
-    };
-    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x504229, GOG 0x2331b9
-    uint32 m_nUnk0140;                           // +0x140  used as an unsigned number, Steam 0x19ed32f, GOG 0x1a0fa37
-    uint8 m_bUnk0144;                            // +0x144  set to 1, Steam 0x19ed3ce, GOG 0x1a0fad6
-    uint8 _pad_0145[0x3];
-    struct Unk0148View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x19f045c, GOG 0x1a12430
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x19f0466, GOG 0x1a1243a
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x19f0471, GOG 0x1a12445
-    };
-    Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x4b0bb5, GOG 0x4fcbf5
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x4b0e78, GOG 0x4fcbf5
-    uint32 m_nUnk0158;                           // +0x158  used as an unsigned number, Steam 0x4b0dd3, GOG 0x5e3b67
-    uint8 m_bUnk015C;                            // +0x15C  set to 1, Steam 0x4b0e46, GOG 0x5e3bda
-    uint8 _pad_015D[0x3];
+    DynArray<Reference<BaseClass>> m_aUnk0130;   // +0x130  a list that grows: what adds to one or frees it is handed this, Steam 0x7db8c0, GOG 0x73e290
+    DynArray<Reference<void>> m_aUnk0148;        // +0x148  a list that grows: what adds to one or frees it is handed this, Steam 0x4b0d88, GOG 0x5e3b08
     Reference<QuestTrigger> m_refUnk0160;        // +0x160  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x10fe8d, GOG 0x10a4d8; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     // +0x180 r:i64: Lua Quest:ScriptLaunchQuest
     db::Record* m_pUnk0188;                      // +0x188  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
-    struct Unk0190View : ObjectView {
-        db::Quest_Objective* m_pUnk0000;         // +0x0  it leads to a Quest.Objective record: a getter of its settings is handed it, Steam 0x1715e4, GOG 0x237984; memory is reached through it, Steam 0x25180e, GOG 0x10d756
+    struct Unk0190Entry {
+        db::Quest_Objective* m_pObjective;       // +0x0  the setting Quest.ObjectivePickerEntry.Objective fills it, a record of type Quest.Objective, Steam 0x4aed11, GOG 0x5e5529; it leads to a Quest.Objective record: a getter of its settings is handed it, Steam 0x1715e4, GOG 0x237984; memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint64 m_Unk0008;                        // +0x8  kind not proven: compared with zero, Steam 0x19f45e6, GOG 0x1a1658a
         uint32 m_Unk0010;                        // +0x10  only moved: written, Steam 0x1049ed, GOG 0x454ab9
         uint32 m_Unk0014;                        // +0x14  only moved: written, Steam 0x1049f4, GOG 0x454ac0
-        uint8 _pad_0018[0x4];
+        uint32 m_Unk0018;                        // +0x18  only moved: written, Steam 0x624545, GOG 0x5e5d61
         uint8 m_nInitialProgress;                // +0x1C  the setting Quest.Objective.InitialProgress fills it, Steam 0x4aeb4f, GOG 0x5e5367; used as an unsigned number, Steam 0x1715cc, GOG 0x23796c
-        uint8 _pad_001D[0x1];
+        uint8 m_Unk001D;                         // +0x1D  only moved: written, Steam 0x4aed0d, GOG 0x5e5525
         uint8 m_nCompleteProgress;               // +0x1E  the setting Quest.Objective.CompleteProgress fills it, Steam 0x4aeb5a, GOG 0x5e5372; used as an unsigned number, Steam 0x1715cc, GOG 0x23796c
         uint8 m_Unk001F;                         // +0x1F  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
         uint8 m_Unk0020;                         // +0x20  kind not proven: compared, Steam 0x1715b3, GOG 0x237953
-        uint8 m_Unk0021;                         // +0x21  kind not proven: compared with zero, Steam 0x4fac33, GOG 0x2382cf
-    };
-    Unk0190View* m_pUnk0190;                     // +0x190  memory is reached through it, Steam 0x1049e9, GOG 0x1f2512
-    // +0x190 ptr/r:i64: Lua Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:EndChallenge, Quest:GetObjectivePicker, Quest:GetObjectivePickerCount (+2 more)
-    struct Unk0198View : ObjectView {
-        // code reads below this address too (it lies in an object, or past an array's last element): -0x40, -0x38, -0x24, -0x23, -0x22, -0x1F, -0x1C
-        // +0x0: 8 bytes moved at once, one field or several: written, Steam 0x62452b, GOG 0x5e5d47
-        // +0x8: 8 bytes moved at once, one field or several: written, Steam 0x624532, GOG 0x5e5d4e
-        uint8 _pad_0000[0x10];
-        uint32 m_Unk0010;                        // +0x10  only moved: written, Steam 0x624539, GOG 0x5e5d55
-        uint32 m_Unk0014;                        // +0x14  only moved: written, Steam 0x62453f, GOG 0x5e5d5b
-        uint32 m_Unk0018;                        // +0x18  only moved: written, Steam 0x624545, GOG 0x5e5d61
-        uint8 m_Unk001C;                         // +0x1C  only moved: written, Steam 0x62454b, GOG 0x5e5d67
-        uint8 m_Unk001D;                         // +0x1D  only moved: written, Steam 0x624551, GOG 0x5e5d6d
-        uint8 m_Unk001E;                         // +0x1E  only moved: written, Steam 0x624557, GOG 0x5e5d73
-        uint8 m_Unk001F;                         // +0x1F  only moved: written, Steam 0x62455d, GOG 0x5e5d79
-        uint8 m_Unk0020;                         // +0x20  only moved: written, Steam 0x624563, GOG 0x5e5d7f
-        uint8 m_Unk0021;                         // +0x21  only moved: written, Steam 0x624569, GOG 0x5e5d85
+        uint8 m_bRequired;                       // +0x21  the setting Quest.Objective.Required fills it, Steam 0x4aed3e, GOG 0x5e5556; kind not proven: compared with zero, Steam 0x4fac33, GOG 0x2382cf
         uint8 _pad_0022[0x2];
-        uint32 m_Unk0024;                        // +0x24  only moved: written, Steam 0x62456f, GOG 0x5e5d8b
+        uint32 m_Unk0024;                        // +0x24  only moved: written, Steam 0x4aed80, GOG 0x5e5598
+        uint8 _pad_0028[0x18];
     };
-    Unk0198View* m_pUnk0198;                     // +0x198  memory is reached through it, Steam 0x4aed0d, GOG 0x5e5525
+    DynArray<Unk0190Entry> m_aUnk0190;           // +0x190  a list that grows: what adds to one or frees it is handed this, Steam 0x7c1e60, GOG 0x5e5a90
+    // +0x190 ptr/r:i64: Lua Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:EndChallenge, Quest:GetObjectivePicker, Quest:GetObjectivePickerCount (+2 more)
     // +0x198 r:i64: Lua Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:EndChallenge, Quest:GetObjectivePicker, Quest:GetObjectivePickerCount (+2 more)
-    uint32 m_nUnk01A0;                           // +0x1A0  used as an unsigned number, Steam 0x7c1e6f, GOG 0x5e5a9f
-    uint8 m_Unk01A4;                             // +0x1A4  kind not proven: compared with zero, Steam 0x7c200d, GOG 0x7c4bb5
-    uint8 _pad_01A5[0xB];
+    uint8 _pad_01A8[0x8];
     uint32 m_nUnk01B0;                           // +0x1B0  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
     uint8 _pad_01B4[0xC];
     uint32 m_nUnk01C0;                           // +0x1C0  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
@@ -822,20 +779,9 @@ public:
         uint32 m_nUnk0010;                       // +0x10  used as an unsigned number, Steam 0x4fc75f, GOG 0x5ac30f
         uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x4fc828, GOG 0x5ac3d8
         uint8 _pad_0015[0x3];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x16e255, GOG 0x4fcbf5
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x4fc76c, GOG 0x5ac31c
-        uint32 m_nUnk0028;                       // +0x28  used as an unsigned number, Steam 0x4fc75f, GOG 0x5ac30f
-        uint8 m_Unk002C;                         // +0x2C  kind not proven: compared with zero, Steam 0x4fc828, GOG 0x5ac3d8
-        uint8 _pad_002D[0x3];
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0038;                        // +0x38  kind not proven: used as an integer, Steam 0x320f15, GOG 0x443a8d
-        uint8 _pad_0040[0x4];
-        uint8 m_Unk0044;                         // +0x44  kind not proven: compared with zero, Steam 0x320f1c, GOG 0x443a94
-        uint8 _pad_0045[0x3];
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0xfa2f87, GOG 0xfc77e7
-        uint32 m_nUnk0058;                       // +0x58  used as an unsigned number, Steam 0xfa2f7d, GOG 0xfc77dd
-        uint8 m_bUnk005C;                        // +0x5C  set to 1, Steam 0xfa307a, GOG 0xfc78da
+        DynArray<Bytes<0x38>> m_aUnk0018;        // +0x18  a list that grows: what adds to one or frees it is handed this, Steam 0x4fc704, GOG 0x5ac2b4
+        DynArray<db::Record*> m_aUnk0030;        // +0x30  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
+        DynArray<db::Record*> m_aUnk0048;        // +0x48  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     };
     Unk01C8View* m_pUnk01C8;                     // +0x1C8  memory is reached through it, Steam 0x16f2e9, GOG 0x35109c
     // +0x1C8 ptr/r:i64: Lua Quest:ApplyFactionEvent, Quest:CalcJobsAssignedFromGroup, Quest:DEBUG_SelectNextObjectiveFromPicker, Quest:GetFactionMemberCombatTree (+19 more)
@@ -854,32 +800,15 @@ public:
         // +0x438: 8 bytes moved at once, one field or several: written, Steam 0x6262a7, GOG 0x73f8f7
     };
     Unk01D0View* m_pUnk01D0;                     // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    struct Unk01E0View : ObjectView {
-        // +0x0: 8 bytes moved at once, one field or several: written, Steam 0x1bed0a6, GOG 0x1c0a95a
-        uint8 _pad_0000[0x8];
-        uint32 m_Unk0008;                        // +0x8  only moved: written, Steam 0x1bed0ad, GOG 0x1c0a961
-    };
-    Unk01E0View* m_pUnk01E0;                     // +0x1E0  memory is reached through it, Steam 0x1bed0a6, GOG 0x1c0a95a
-    uint32 m_nUnk01E8;                           // +0x1E8  used as an unsigned number, Steam 0x1bed099, GOG 0x1c0a94d
-    uint8 m_bUnk01EC;                            // +0x1EC  set to 1, Steam 0x1bed106, GOG 0x1c0a9ba
-    uint8 _pad_01ED[0x3];
+    DynArray<QuestUnk01D8Entry> m_aUnk01D8;      // +0x1D8  a list that grows: what adds to one or frees it is handed this, Steam 0x17da12c, GOG 0x1802b2c
     Reference<saved::SimEvent> m_refUnk01F0;     // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dc0c0, GOG 0x40faf0; what it leads to, at its +0x20: Lua Quest:GetSimEventRecord, Quest:GetSimEventUnlockSubjectTrait: a pointer they read and reach its fields through. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x34fb7c, GOG 0x273cb8.
     // +0x210 ptr/r:i64: Lua Quest:ApplyFactionEvent, Quest:GetIsSimEventRecordOnSimEventList, Quest:GetRewardForJob, Quest:GetSimEventRecord (+3 more)
     void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x61dad0, GOG 0x5aa9a8
     // +0x218 ptr/r:i64: Lua Quest:SetSimEventResultType, Quest:SimulateSimEvent
-    void* m_pUnk0220;                            // +0x220  memory is reached through it, Steam 0x19e057, GOG 0x4fcbf5
-    void* m_pUnk0228;                            // +0x228  memory is reached through it, Steam 0x19e051, GOG 0x57c0aa
+    DynArray<db::Record*> m_aUnk0220;            // +0x220  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     // +0x228 r:i64: Lua Quest:ReleaseCommandSet
-    uint32 m_nUnk0230;                           // +0x230  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
-    uint8 m_bUnk0234;                            // +0x234  set to 1, Steam 0x59d732, GOG 0x57c11e
-    uint8 _pad_0235[0x3];
-    void* m_pUnk0238;                            // +0x238  memory is reached through it, Steam 0x19e057, GOG 0x4fcbf5
-    void* m_pUnk0240;                            // +0x240  memory is reached through it, Steam 0x19e051, GOG 0x57c0aa
+    DynArray<db::Record*> m_aUnk0238;            // +0x238  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     // +0x240 r:i64: Lua Quest:RemoveQuestItem
-    uint32 m_nUnk0248;                           // +0x248  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
-    uint8 m_bUnk024C;                            // +0x24C  set to 1, Steam 0x59d732, GOG 0x57c11e
-    uint8 _pad_024D[0x3];
     struct Unk0250View : ObjectView {
         uint8 _pad_0000[0x20];
         uint64 m_Unk0020;                        // +0x20  kind not proven: compared with zero, Steam 0x18bdbf, GOG 0x1f82df
@@ -919,16 +848,8 @@ public:
     // +0x2D8 r:i32/w:i32: Lua Quest:EndChallenge, Quest:StartChallenge
     uint32 m_nUnk02DC;                           // +0x2DC  used as an unsigned number, Steam 0x19f1f46, GOG 0x1a13f16
     // +0x2DC r:i32/w:i32: Lua Quest:EndChallenge, Quest:StartChallenge
-    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x4b12b5, GOG 0x4fcbf5
-    uint64 m_Unk02E8;                            // +0x2E8  kind not proven: compared, Steam 0x7d3e18, GOG 0x5a7118
-    uint8 _pad_02F0[0x4];
-    uint8 m_Unk02F4;                             // +0x2F4  kind not proven: compared with zero, Steam 0x19ef10c, GOG 0x1a11814
-    uint8 _pad_02F5[0x3];
-    void* m_pUnk02F8;                            // +0x2F8  memory is reached through it, Steam 0x4b12b5, GOG 0x4fcbf5
-    uint64 m_Unk0300;                            // +0x300  kind not proven: compared, Steam 0x7d3da7, GOG 0x5a7013
-    uint8 _pad_0308[0x4];
-    uint8 m_Unk030C;                             // +0x30C  kind not proven: compared with zero, Steam 0x19ef10c, GOG 0x1a11814
-    uint8 _pad_030D[0x3];
+    DynArray<uint32> m_aUnk02E0;                 // +0x2E0  a list that grows: what adds to one or frees it is handed this, Steam 0x19ef0f8, GOG 0x1a11800
+    DynArray<uint32> m_aUnk02F8;                 // +0x2F8  a list that grows: what adds to one or frees it is handed this, Steam 0x19ef0f8, GOG 0x1a11800
     uint32 m_nUnk0310;                           // +0x310  used as an unsigned number, Steam 0x19f7a2c, GOG 0x1a199fc
     uint8 _pad_0314[0x4];
     struct Unk0318View : ObjectView {
@@ -1028,38 +949,20 @@ static_assert(sizeof(Quest) == 0x498, "Quest size");
 static_assert(offsetof(Quest, m_pTable0120) == 0x120, "Quest::m_pTable0120");
 static_assert(offsetof(Quest, m_Unk0128) == 0x128, "Quest::m_Unk0128");
 static_assert(offsetof(Quest, m_Unk012C) == 0x12C, "Quest::m_Unk012C");
-static_assert(offsetof(Quest, m_pUnk0130) == 0x130, "Quest::m_pUnk0130");
-static_assert(offsetof(Quest, m_pUnk0138) == 0x138, "Quest::m_pUnk0138");
-static_assert(offsetof(Quest, m_nUnk0140) == 0x140, "Quest::m_nUnk0140");
-static_assert(offsetof(Quest, m_bUnk0144) == 0x144, "Quest::m_bUnk0144");
-static_assert(offsetof(Quest, m_pUnk0148) == 0x148, "Quest::m_pUnk0148");
-static_assert(offsetof(Quest, m_pUnk0150) == 0x150, "Quest::m_pUnk0150");
-static_assert(offsetof(Quest, m_nUnk0158) == 0x158, "Quest::m_nUnk0158");
-static_assert(offsetof(Quest, m_bUnk015C) == 0x15C, "Quest::m_bUnk015C");
+static_assert(offsetof(Quest, m_aUnk0130) == 0x130, "Quest::m_aUnk0130");
+static_assert(offsetof(Quest, m_aUnk0148) == 0x148, "Quest::m_aUnk0148");
 static_assert(offsetof(Quest, m_refUnk0160) == 0x160, "Quest::m_refUnk0160");
 static_assert(offsetof(Quest, m_pUnk0188) == 0x188, "Quest::m_pUnk0188");
-static_assert(offsetof(Quest, m_pUnk0190) == 0x190, "Quest::m_pUnk0190");
-static_assert(offsetof(Quest, m_pUnk0198) == 0x198, "Quest::m_pUnk0198");
-static_assert(offsetof(Quest, m_nUnk01A0) == 0x1A0, "Quest::m_nUnk01A0");
-static_assert(offsetof(Quest, m_Unk01A4) == 0x1A4, "Quest::m_Unk01A4");
+static_assert(offsetof(Quest, m_aUnk0190) == 0x190, "Quest::m_aUnk0190");
 static_assert(offsetof(Quest, m_nUnk01B0) == 0x1B0, "Quest::m_nUnk01B0");
 static_assert(offsetof(Quest, m_nUnk01C0) == 0x1C0, "Quest::m_nUnk01C0");
 static_assert(offsetof(Quest, m_pUnk01C8) == 0x1C8, "Quest::m_pUnk01C8");
 static_assert(offsetof(Quest, m_pUnk01D0) == 0x1D0, "Quest::m_pUnk01D0");
-static_assert(offsetof(Quest, m_pUnk01D8) == 0x1D8, "Quest::m_pUnk01D8");
-static_assert(offsetof(Quest, m_pUnk01E0) == 0x1E0, "Quest::m_pUnk01E0");
-static_assert(offsetof(Quest, m_nUnk01E8) == 0x1E8, "Quest::m_nUnk01E8");
-static_assert(offsetof(Quest, m_bUnk01EC) == 0x1EC, "Quest::m_bUnk01EC");
+static_assert(offsetof(Quest, m_aUnk01D8) == 0x1D8, "Quest::m_aUnk01D8");
 static_assert(offsetof(Quest, m_refUnk01F0) == 0x1F0, "Quest::m_refUnk01F0");
 static_assert(offsetof(Quest, m_pUnk0218) == 0x218, "Quest::m_pUnk0218");
-static_assert(offsetof(Quest, m_pUnk0220) == 0x220, "Quest::m_pUnk0220");
-static_assert(offsetof(Quest, m_pUnk0228) == 0x228, "Quest::m_pUnk0228");
-static_assert(offsetof(Quest, m_nUnk0230) == 0x230, "Quest::m_nUnk0230");
-static_assert(offsetof(Quest, m_bUnk0234) == 0x234, "Quest::m_bUnk0234");
-static_assert(offsetof(Quest, m_pUnk0238) == 0x238, "Quest::m_pUnk0238");
-static_assert(offsetof(Quest, m_pUnk0240) == 0x240, "Quest::m_pUnk0240");
-static_assert(offsetof(Quest, m_nUnk0248) == 0x248, "Quest::m_nUnk0248");
-static_assert(offsetof(Quest, m_bUnk024C) == 0x24C, "Quest::m_bUnk024C");
+static_assert(offsetof(Quest, m_aUnk0220) == 0x220, "Quest::m_aUnk0220");
+static_assert(offsetof(Quest, m_aUnk0238) == 0x238, "Quest::m_aUnk0238");
 static_assert(offsetof(Quest, m_pUnk0250) == 0x250, "Quest::m_pUnk0250");
 static_assert(offsetof(Quest, m_pQuestRecord) == 0x258, "Quest::m_pQuestRecord");
 static_assert(offsetof(Quest, m_pQuestOverride) == 0x260, "Quest::m_pQuestOverride");
@@ -1076,12 +979,8 @@ static_assert(offsetof(Quest, m_nUnk02C8) == 0x2C8, "Quest::m_nUnk02C8");
 static_assert(offsetof(Quest, m_pUnk02D0) == 0x2D0, "Quest::m_pUnk02D0");
 static_assert(offsetof(Quest, m_nUnk02D8) == 0x2D8, "Quest::m_nUnk02D8");
 static_assert(offsetof(Quest, m_nUnk02DC) == 0x2DC, "Quest::m_nUnk02DC");
-static_assert(offsetof(Quest, m_pUnk02E0) == 0x2E0, "Quest::m_pUnk02E0");
-static_assert(offsetof(Quest, m_Unk02E8) == 0x2E8, "Quest::m_Unk02E8");
-static_assert(offsetof(Quest, m_Unk02F4) == 0x2F4, "Quest::m_Unk02F4");
-static_assert(offsetof(Quest, m_pUnk02F8) == 0x2F8, "Quest::m_pUnk02F8");
-static_assert(offsetof(Quest, m_Unk0300) == 0x300, "Quest::m_Unk0300");
-static_assert(offsetof(Quest, m_Unk030C) == 0x30C, "Quest::m_Unk030C");
+static_assert(offsetof(Quest, m_aUnk02E0) == 0x2E0, "Quest::m_aUnk02E0");
+static_assert(offsetof(Quest, m_aUnk02F8) == 0x2F8, "Quest::m_aUnk02F8");
 static_assert(offsetof(Quest, m_nUnk0310) == 0x310, "Quest::m_nUnk0310");
 static_assert(offsetof(Quest, m_pUnk0318) == 0x318, "Quest::m_pUnk0318");
 static_assert(offsetof(Quest, m_nUnk0320) == 0x320, "Quest::m_nUnk0320");
@@ -1115,55 +1014,31 @@ static_assert(offsetof(Quest, m_Unk0493) == 0x493, "Quest::m_Unk0493");
 static_assert(offsetof(Quest, m_Unk0495) == 0x495, "Quest::m_Unk0495");
 static_assert(offsetof(Quest, m_Unk0496) == 0x496, "Quest::m_Unk0496");
 static_assert(offsetof(Quest, m_Unk0497) == 0x497, "Quest::m_Unk0497");
-static_assert(offsetof(Quest::Unk0130View, m_pUnk0000) == 0x0, "Quest::Unk0130View::m_pUnk0000");
-static_assert(offsetof(Quest::Unk0130View, m_pUnk0008) == 0x8, "Quest::Unk0130View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk0130View, m_pUnk0010) == 0x10, "Quest::Unk0130View::m_pUnk0010");
-static_assert(offsetof(Quest::Unk0130View, m_pUnk0020) == 0x20, "Quest::Unk0130View::m_pUnk0020");
-static_assert(offsetof(Quest::Unk0138View, m_pUnk0000) == 0x0, "Quest::Unk0138View::m_pUnk0000");
-static_assert(offsetof(Quest::Unk0138View, m_pUnk0008) == 0x8, "Quest::Unk0138View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk0148View, m_pUnk0000) == 0x0, "Quest::Unk0148View::m_pUnk0000");
-static_assert(offsetof(Quest::Unk0148View, m_pUnk0008) == 0x8, "Quest::Unk0148View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk0148View, m_pUnk0010) == 0x10, "Quest::Unk0148View::m_pUnk0010");
-static_assert(offsetof(Quest::Unk0190View, m_pUnk0000) == 0x0, "Quest::Unk0190View::m_pUnk0000");
-static_assert(offsetof(Quest::Unk0190View, m_Unk0008) == 0x8, "Quest::Unk0190View::m_Unk0008");
-static_assert(offsetof(Quest::Unk0190View, m_Unk0010) == 0x10, "Quest::Unk0190View::m_Unk0010");
-static_assert(offsetof(Quest::Unk0190View, m_Unk0014) == 0x14, "Quest::Unk0190View::m_Unk0014");
-static_assert(offsetof(Quest::Unk0190View, m_nInitialProgress) == 0x1C, "Quest::Unk0190View::m_nInitialProgress");
-static_assert(offsetof(Quest::Unk0190View, m_nCompleteProgress) == 0x1E, "Quest::Unk0190View::m_nCompleteProgress");
-static_assert(offsetof(Quest::Unk0190View, m_Unk001F) == 0x1F, "Quest::Unk0190View::m_Unk001F");
-static_assert(offsetof(Quest::Unk0190View, m_Unk0020) == 0x20, "Quest::Unk0190View::m_Unk0020");
-static_assert(offsetof(Quest::Unk0190View, m_Unk0021) == 0x21, "Quest::Unk0190View::m_Unk0021");
-static_assert(offsetof(Quest::Unk0198View, m_Unk0010) == 0x10, "Quest::Unk0198View::m_Unk0010");
-static_assert(offsetof(Quest::Unk0198View, m_Unk0014) == 0x14, "Quest::Unk0198View::m_Unk0014");
-static_assert(offsetof(Quest::Unk0198View, m_Unk0018) == 0x18, "Quest::Unk0198View::m_Unk0018");
-static_assert(offsetof(Quest::Unk0198View, m_Unk001C) == 0x1C, "Quest::Unk0198View::m_Unk001C");
-static_assert(offsetof(Quest::Unk0198View, m_Unk001D) == 0x1D, "Quest::Unk0198View::m_Unk001D");
-static_assert(offsetof(Quest::Unk0198View, m_Unk001E) == 0x1E, "Quest::Unk0198View::m_Unk001E");
-static_assert(offsetof(Quest::Unk0198View, m_Unk001F) == 0x1F, "Quest::Unk0198View::m_Unk001F");
-static_assert(offsetof(Quest::Unk0198View, m_Unk0020) == 0x20, "Quest::Unk0198View::m_Unk0020");
-static_assert(offsetof(Quest::Unk0198View, m_Unk0021) == 0x21, "Quest::Unk0198View::m_Unk0021");
-static_assert(offsetof(Quest::Unk0198View, m_Unk0024) == 0x24, "Quest::Unk0198View::m_Unk0024");
+static_assert(sizeof(Quest::Unk0190Entry) == 0x40, "Quest::Unk0190Entry size");
+static_assert(offsetof(Quest::Unk0190Entry, m_pObjective) == 0x0, "Quest::Unk0190Entry::m_pObjective");
+static_assert(offsetof(Quest::Unk0190Entry, m_Unk0008) == 0x8, "Quest::Unk0190Entry::m_Unk0008");
+static_assert(offsetof(Quest::Unk0190Entry, m_Unk0010) == 0x10, "Quest::Unk0190Entry::m_Unk0010");
+static_assert(offsetof(Quest::Unk0190Entry, m_Unk0014) == 0x14, "Quest::Unk0190Entry::m_Unk0014");
+static_assert(offsetof(Quest::Unk0190Entry, m_Unk0018) == 0x18, "Quest::Unk0190Entry::m_Unk0018");
+static_assert(offsetof(Quest::Unk0190Entry, m_nInitialProgress) == 0x1C, "Quest::Unk0190Entry::m_nInitialProgress");
+static_assert(offsetof(Quest::Unk0190Entry, m_Unk001D) == 0x1D, "Quest::Unk0190Entry::m_Unk001D");
+static_assert(offsetof(Quest::Unk0190Entry, m_nCompleteProgress) == 0x1E, "Quest::Unk0190Entry::m_nCompleteProgress");
+static_assert(offsetof(Quest::Unk0190Entry, m_Unk001F) == 0x1F, "Quest::Unk0190Entry::m_Unk001F");
+static_assert(offsetof(Quest::Unk0190Entry, m_Unk0020) == 0x20, "Quest::Unk0190Entry::m_Unk0020");
+static_assert(offsetof(Quest::Unk0190Entry, m_bRequired) == 0x21, "Quest::Unk0190Entry::m_bRequired");
+static_assert(offsetof(Quest::Unk0190Entry, m_Unk0024) == 0x24, "Quest::Unk0190Entry::m_Unk0024");
 static_assert(offsetof(Quest::Unk01C8View, m_pUnk0000) == 0x0, "Quest::Unk01C8View::m_pUnk0000");
 static_assert(offsetof(Quest::Unk01C8View, m_pUnk0008) == 0x8, "Quest::Unk01C8View::m_pUnk0008");
 static_assert(offsetof(Quest::Unk01C8View, m_nUnk0010) == 0x10, "Quest::Unk01C8View::m_nUnk0010");
 static_assert(offsetof(Quest::Unk01C8View, m_Unk0014) == 0x14, "Quest::Unk01C8View::m_Unk0014");
-static_assert(offsetof(Quest::Unk01C8View, m_pUnk0018) == 0x18, "Quest::Unk01C8View::m_pUnk0018");
-static_assert(offsetof(Quest::Unk01C8View, m_pUnk0020) == 0x20, "Quest::Unk01C8View::m_pUnk0020");
-static_assert(offsetof(Quest::Unk01C8View, m_nUnk0028) == 0x28, "Quest::Unk01C8View::m_nUnk0028");
-static_assert(offsetof(Quest::Unk01C8View, m_Unk002C) == 0x2C, "Quest::Unk01C8View::m_Unk002C");
-static_assert(offsetof(Quest::Unk01C8View, m_pUnk0030) == 0x30, "Quest::Unk01C8View::m_pUnk0030");
-static_assert(offsetof(Quest::Unk01C8View, m_Unk0038) == 0x38, "Quest::Unk01C8View::m_Unk0038");
-static_assert(offsetof(Quest::Unk01C8View, m_Unk0044) == 0x44, "Quest::Unk01C8View::m_Unk0044");
-static_assert(offsetof(Quest::Unk01C8View, m_pUnk0048) == 0x48, "Quest::Unk01C8View::m_pUnk0048");
-static_assert(offsetof(Quest::Unk01C8View, m_pUnk0050) == 0x50, "Quest::Unk01C8View::m_pUnk0050");
-static_assert(offsetof(Quest::Unk01C8View, m_nUnk0058) == 0x58, "Quest::Unk01C8View::m_nUnk0058");
-static_assert(offsetof(Quest::Unk01C8View, m_bUnk005C) == 0x5C, "Quest::Unk01C8View::m_bUnk005C");
+static_assert(offsetof(Quest::Unk01C8View, m_aUnk0018) == 0x18, "Quest::Unk01C8View::m_aUnk0018");
+static_assert(offsetof(Quest::Unk01C8View, m_aUnk0030) == 0x30, "Quest::Unk01C8View::m_aUnk0030");
+static_assert(offsetof(Quest::Unk01C8View, m_aUnk0048) == 0x48, "Quest::Unk01C8View::m_aUnk0048");
 static_assert(offsetof(Quest::Unk01D0View, m_Unk0000) == 0x0, "Quest::Unk01D0View::m_Unk0000");
 static_assert(offsetof(Quest::Unk01D0View, m_nUnk0108) == 0x108, "Quest::Unk01D0View::m_nUnk0108");
 static_assert(offsetof(Quest::Unk01D0View, m_nUnk0210) == 0x210, "Quest::Unk01D0View::m_nUnk0210");
 static_assert(offsetof(Quest::Unk01D0View, m_nUnk0298) == 0x298, "Quest::Unk01D0View::m_nUnk0298");
 static_assert(offsetof(Quest::Unk01D0View, m_pCharacterType) == 0x430, "Quest::Unk01D0View::m_pCharacterType");
-static_assert(offsetof(Quest::Unk01E0View, m_Unk0008) == 0x8, "Quest::Unk01E0View::m_Unk0008");
 static_assert(offsetof(Quest::Unk0250View, m_Unk0020) == 0x20, "Quest::Unk0250View::m_Unk0020");
 static_assert(offsetof(Quest::Unk0318View, m_Unk0020) == 0x20, "Quest::Unk0318View::m_Unk0020");
 static_assert(offsetof(Quest::Unk0428View, m_pUnk0000) == 0x0, "Quest::Unk0428View::m_pUnk0000");

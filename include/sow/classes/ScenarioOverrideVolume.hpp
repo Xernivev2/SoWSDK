@@ -8,6 +8,8 @@
 
 namespace sow {
 
+class AISpawnerAmbientSet;
+
 // ScenarioOverrideVolume
 //   size 0x160 (352 bytes), concrete, ClassDef flags 0x20020
 //   parent: GameBase; 35 virtual slots
@@ -91,28 +93,10 @@ public:
         uint8 m_Unk0024;                         // +0x24  kind not proven: compared with zero, Steam 0x10c87d9, GOG 0x10cf925
     };
     Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x2f9df2, GOG 0x13b822
-    struct Unk0138View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5ee824, GOG 0x7a4f50
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5ee82e, GOG 0x7a4f5a
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x5ee839, GOG 0x7a4f65
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c
-    };
-    Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    DynArray<Reference<AISpawnerAmbientSet>> m_aUnk0138; // +0x138  a list that grows: what adds to one or frees it is handed this, Steam 0x5ef6d4, GOG 0x5c7980
     // +0x138 ptr/r:i64: Lua ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory
-    struct Unk0140View : ObjectView {
-        // code reads below this address too (it lies in an object, or past an array's last element): -0x28, -0x20, -0x18, -0x8
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x5ee7eb, GOG 0x5c6527
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x5ee90e, GOG 0x5c656a
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x5ee7d8, GOG 0x5c6514
-        // +0x18: 8 bytes moved at once, one field or several: written, Steam 0x5ee7ee, GOG 0x5c652a
-        // +0x20: 8 bytes moved at once, one field or several: written, Steam 0x5ee912, GOG 0x5c656e
-    };
-    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     // +0x140 r:i64: Lua ScenarioOverrideVolume:Activate, ScenarioOverrideVolume:GetSets, ScenarioOverrideVolume:GetSetsFromCategory, ScenarioOverrideVolume:SetEnabled
-    uint32 m_nUnk0148;                           // +0x148  used as an unsigned number, Steam 0x5ef71a, GOG 0x5c79c6
-    uint8 m_bUnk014C;                            // +0x14C  set to 1, Steam 0x111095b, GOG 0x1141e91
-    uint8 _pad_014D[0x7];
+    uint8 _pad_0150[0x4];
     int16 m_nRank;                               // +0x154  derived
     //     Property Rank: its class's reader 0x1ab54b4 stores here the int its object's property record holds for it, Get(record, Hash("Rank"), default).
     uint8 m_bEnabled;                            // +0x156  derived
@@ -133,10 +117,7 @@ static_assert(sizeof(ScenarioOverrideVolume) == 0x160, "ScenarioOverrideVolume s
 static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0120) == 0x120, "ScenarioOverrideVolume::m_pUnk0120");
 static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0128) == 0x128, "ScenarioOverrideVolume::m_pUnk0128");
 static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0130) == 0x130, "ScenarioOverrideVolume::m_pUnk0130");
-static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0138) == 0x138, "ScenarioOverrideVolume::m_pUnk0138");
-static_assert(offsetof(ScenarioOverrideVolume, m_pUnk0140) == 0x140, "ScenarioOverrideVolume::m_pUnk0140");
-static_assert(offsetof(ScenarioOverrideVolume, m_nUnk0148) == 0x148, "ScenarioOverrideVolume::m_nUnk0148");
-static_assert(offsetof(ScenarioOverrideVolume, m_bUnk014C) == 0x14C, "ScenarioOverrideVolume::m_bUnk014C");
+static_assert(offsetof(ScenarioOverrideVolume, m_aUnk0138) == 0x138, "ScenarioOverrideVolume::m_aUnk0138");
 static_assert(offsetof(ScenarioOverrideVolume, m_nRank) == 0x154, "ScenarioOverrideVolume::m_nRank");
 static_assert(offsetof(ScenarioOverrideVolume, m_bEnabled) == 0x156, "ScenarioOverrideVolume::m_bEnabled");
 static_assert(offsetof(ScenarioOverrideVolume, m_Unk0157) == 0x157, "ScenarioOverrideVolume::m_Unk0157");
@@ -155,11 +136,5 @@ static_assert(offsetof(ScenarioOverrideVolume::Unk0128View, m_pUnk96090) == 0x96
 static_assert(offsetof(ScenarioOverrideVolume::Unk0130View, m_Unk0000) == 0x0, "ScenarioOverrideVolume::Unk0130View::m_Unk0000");
 static_assert(offsetof(ScenarioOverrideVolume::Unk0130View, m_Unk0008) == 0x8, "ScenarioOverrideVolume::Unk0130View::m_Unk0008");
 static_assert(offsetof(ScenarioOverrideVolume::Unk0130View, m_Unk0024) == 0x24, "ScenarioOverrideVolume::Unk0130View::m_Unk0024");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0138View, m_pUnk0000) == 0x0, "ScenarioOverrideVolume::Unk0138View::m_pUnk0000");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0138View, m_pUnk0008) == 0x8, "ScenarioOverrideVolume::Unk0138View::m_pUnk0008");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0138View, m_pUnk0010) == 0x10, "ScenarioOverrideVolume::Unk0138View::m_pUnk0010");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0138View, m_pUnk0020) == 0x20, "ScenarioOverrideVolume::Unk0138View::m_pUnk0020");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0140View, m_pUnk0000) == 0x0, "ScenarioOverrideVolume::Unk0140View::m_pUnk0000");
-static_assert(offsetof(ScenarioOverrideVolume::Unk0140View, m_pUnk0008) == 0x8, "ScenarioOverrideVolume::Unk0140View::m_pUnk0008");
 
 }  // namespace sow

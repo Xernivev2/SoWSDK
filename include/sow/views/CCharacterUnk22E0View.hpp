@@ -51,11 +51,7 @@ struct CCharacterUnk22E0View : ObjectView {
     uint8 _pad_0104[0x17EC];
     uint32 m_nUnk18F0;                       // +0x18F0  used as an unsigned number, Steam 0x174090, GOG 0x4e78b0
     uint8 _pad_18F4[0x804];
-    void* m_pUnk20F8;                        // +0x20F8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk2100;                        // +0x2100  memory is reached through it, Steam 0x3f8146, GOG 0x4e742a
-    uint32 m_nUnk2108;                       // +0x2108  used as an unsigned number, Steam 0x3f813a, GOG 0x4e741e
-    uint8 m_Unk210C;                         // +0x210C  kind not proven: compared, Steam 0x3f7e55, GOG 0x2e0791
-    uint8 _pad_210D[0x3];
+    DynArray<Bytes<0xC>> m_aUnk20F8;         // +0x20F8  a list that grows: what adds to one or frees it is handed this, Steam 0x3f80f4, GOG 0x4e73d8
     uint32 m_Unk2110;                        // +0x2110  kind not proven: compared with zero, Steam 0x172c60, GOG 0x4e9308
     uint8 _pad_2114[0x304];
     uint32 m_Unk2418;                        // +0x2418  kind not proven: compared with zero, Steam 0x172c54, GOG 0x4e92fc
@@ -107,10 +103,7 @@ static_assert(offsetof(CCharacterUnk22E0View, m_nUnk00F8) == 0xF8, "CCharacterUn
 static_assert(offsetof(CCharacterUnk22E0View, m_nUnk00FC) == 0xFC, "CCharacterUnk22E0View::m_nUnk00FC");
 static_assert(offsetof(CCharacterUnk22E0View, m_Unk0100) == 0x100, "CCharacterUnk22E0View::m_Unk0100");
 static_assert(offsetof(CCharacterUnk22E0View, m_nUnk18F0) == 0x18F0, "CCharacterUnk22E0View::m_nUnk18F0");
-static_assert(offsetof(CCharacterUnk22E0View, m_pUnk20F8) == 0x20F8, "CCharacterUnk22E0View::m_pUnk20F8");
-static_assert(offsetof(CCharacterUnk22E0View, m_pUnk2100) == 0x2100, "CCharacterUnk22E0View::m_pUnk2100");
-static_assert(offsetof(CCharacterUnk22E0View, m_nUnk2108) == 0x2108, "CCharacterUnk22E0View::m_nUnk2108");
-static_assert(offsetof(CCharacterUnk22E0View, m_Unk210C) == 0x210C, "CCharacterUnk22E0View::m_Unk210C");
+static_assert(offsetof(CCharacterUnk22E0View, m_aUnk20F8) == 0x20F8, "CCharacterUnk22E0View::m_aUnk20F8");
 static_assert(offsetof(CCharacterUnk22E0View, m_Unk2110) == 0x2110, "CCharacterUnk22E0View::m_Unk2110");
 static_assert(offsetof(CCharacterUnk22E0View, m_Unk2418) == 0x2418, "CCharacterUnk22E0View::m_Unk2418");
 static_assert(offsetof(CCharacterUnk22E0View, m_fUnk24E4) == 0x24E4, "CCharacterUnk22E0View::m_fUnk24E4");

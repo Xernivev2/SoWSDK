@@ -7,6 +7,10 @@
 
 namespace sow {
 
+namespace db {
+struct Record;
+}  // namespace db
+
 // CombatAura
 //   size 0x1B0 (432 bytes), concrete, ClassDef flags 0x0
 //   parent: GameBase; 35 virtual slots
@@ -38,26 +42,10 @@ public:
     uint8 m_Unk0138;                             // +0x138  kind not proven: compared, Steam 0x1a3068e, GOG 0x1a5226a
     // +0x140  8 bytes moved at once, one field or several: written, Steam 0x1a30747, GOG 0x1a52323
     uint8 _pad_0139[0xF];
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
-    uint32 m_nUnk0158;                           // +0x158  used as an unsigned number, Steam 0x19c38e, GOG 0x461912
-    uint8 m_Unk015C;                             // +0x15C  kind not proven: compared with zero, Steam 0x19c3f9, GOG 0x443a94
-    uint8 _pad_015D[0x3];
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
-    uint32 m_nUnk0170;                           // +0x170  used as an unsigned number, Steam 0x19c38e, GOG 0x461912
-    uint8 m_Unk0174;                             // +0x174  kind not proven: compared with zero, Steam 0x19c3f9, GOG 0x443a94
-    uint8 _pad_0175[0x3];
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
-    uint32 m_nUnk0188;                           // +0x188  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
-    uint8 m_bUnk018C;                            // +0x18C  set to 1, Steam 0x59d732, GOG 0x57c11e
-    uint8 _pad_018D[0x3];
-    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x59d6be, GOG 0x57c0aa
-    uint32 m_nUnk01A0;                           // +0x1A0  used as an unsigned number, Steam 0x59d6b1, GOG 0x57c09d
-    uint8 m_bUnk01A4;                            // +0x1A4  set to 1, Steam 0x59d732, GOG 0x57c11e
-    uint8 _pad_01A5[0x3];
+    DynArray<db::Record*> m_aUnk0148;            // +0x148  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
+    DynArray<db::Record*> m_aUnk0160;            // +0x160  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
+    DynArray<db::Record*> m_aUnk0178;            // +0x178  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
+    DynArray<db::Record*> m_aUnk0190;            // +0x190  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     uint8 m_Unk01A8;                             // +0x1A8  kind not proven: compared, Steam 0x1a308da, GOG 0x1a524b6
     uint8 m_Unk01A9;                             // +0x1A9  kind not proven: compared, Steam 0x24e678, GOG 0x10a4d8
     uint8 _pad_01AA[0x6];
@@ -67,22 +55,10 @@ static_assert(offsetof(CombatAura, m_pUnk0120) == 0x120, "CombatAura::m_pUnk0120
 static_assert(offsetof(CombatAura, m_pUnk0128) == 0x128, "CombatAura::m_pUnk0128");
 static_assert(offsetof(CombatAura, m_pUnk0130) == 0x130, "CombatAura::m_pUnk0130");
 static_assert(offsetof(CombatAura, m_Unk0138) == 0x138, "CombatAura::m_Unk0138");
-static_assert(offsetof(CombatAura, m_pUnk0148) == 0x148, "CombatAura::m_pUnk0148");
-static_assert(offsetof(CombatAura, m_pUnk0150) == 0x150, "CombatAura::m_pUnk0150");
-static_assert(offsetof(CombatAura, m_nUnk0158) == 0x158, "CombatAura::m_nUnk0158");
-static_assert(offsetof(CombatAura, m_Unk015C) == 0x15C, "CombatAura::m_Unk015C");
-static_assert(offsetof(CombatAura, m_pUnk0160) == 0x160, "CombatAura::m_pUnk0160");
-static_assert(offsetof(CombatAura, m_pUnk0168) == 0x168, "CombatAura::m_pUnk0168");
-static_assert(offsetof(CombatAura, m_nUnk0170) == 0x170, "CombatAura::m_nUnk0170");
-static_assert(offsetof(CombatAura, m_Unk0174) == 0x174, "CombatAura::m_Unk0174");
-static_assert(offsetof(CombatAura, m_pUnk0178) == 0x178, "CombatAura::m_pUnk0178");
-static_assert(offsetof(CombatAura, m_pUnk0180) == 0x180, "CombatAura::m_pUnk0180");
-static_assert(offsetof(CombatAura, m_nUnk0188) == 0x188, "CombatAura::m_nUnk0188");
-static_assert(offsetof(CombatAura, m_bUnk018C) == 0x18C, "CombatAura::m_bUnk018C");
-static_assert(offsetof(CombatAura, m_pUnk0190) == 0x190, "CombatAura::m_pUnk0190");
-static_assert(offsetof(CombatAura, m_pUnk0198) == 0x198, "CombatAura::m_pUnk0198");
-static_assert(offsetof(CombatAura, m_nUnk01A0) == 0x1A0, "CombatAura::m_nUnk01A0");
-static_assert(offsetof(CombatAura, m_bUnk01A4) == 0x1A4, "CombatAura::m_bUnk01A4");
+static_assert(offsetof(CombatAura, m_aUnk0148) == 0x148, "CombatAura::m_aUnk0148");
+static_assert(offsetof(CombatAura, m_aUnk0160) == 0x160, "CombatAura::m_aUnk0160");
+static_assert(offsetof(CombatAura, m_aUnk0178) == 0x178, "CombatAura::m_aUnk0178");
+static_assert(offsetof(CombatAura, m_aUnk0190) == 0x190, "CombatAura::m_aUnk0190");
 static_assert(offsetof(CombatAura, m_Unk01A8) == 0x1A8, "CombatAura::m_Unk01A8");
 static_assert(offsetof(CombatAura, m_Unk01A9) == 0x1A9, "CombatAura::m_Unk01A9");
 static_assert(offsetof(CombatAura::Unk0120View, m_pUnk0008) == 0x8, "CombatAura::Unk0120View::m_pUnk0008");

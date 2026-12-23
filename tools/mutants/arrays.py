@@ -22,7 +22,7 @@ m("a length the object holds is one", "if wide and n and wide[0] == n[0] == NUM 
 m("a width the object holds is one", "if wide and n and wide[0] == n[0] == NUM and", "if wide and n and n[0] == NUM and", _W, OW)
 m("an element's width is how many there are", "arrays.use(n[2]), wide[2], at)", "arrays.use(wide[2]), n[2], at)", _W, OW)
 m("an element's constructor is not followed", "                rec.calls[k] = min(at, rec.calls.get(k, at))\n        return None\n", "        return None\n", _W, OW)
-m("a length beside a field compared is in doubt", "                        elif arrays.sized(use) is None:\n", "                        else:\n", _W, OW)
+m("a length beside a field compared is in doubt", "                        elif arrays.sized(use) is None and use != growing.STEPS:\n", "                        else:\n", _W, OW)
 # -- one object
 _S = "uses_say or array_in_another"
 m("the last element ends the array before it", "return self.at + self.count * self.stride", "return self.at + (self.count - 1) * self.stride", _S)
@@ -45,8 +45,8 @@ m("an array is the class's whose functions index it", "return lambda cls, p: _fo
 m("a place is folded by where the pointer to it lay", "out += (within(of.get((cls, out), ()), off),)", "out += (within(of.get((cls, p[:len(out)]), ()), off),)", _F)
 m("another element's uses replace the first's", "            have = out.setdefault(at(cls, p), {})\n", "            have = out[at(cls, p)] = {}\n", _F)
 m("a use keeps the last function that has it", "                have[u] = min(where, have.get(u, where))\n        got", "                have[u] = where\n        got", _F)
-m("what an element is handed to is lost", 'for name in ("asked", "handed", "through"):', 'for name in ("asked", "through"):', _F)
-m("what an element is asked is lost", 'for name in ("asked", "handed", "through"):', 'for name in ("handed", "through"):', _F)
+m("what an element is handed to is lost", 'for name in ("asked", "handed", "given", "images", "through"):', 'for name in ("asked", "given", "images", "through"):', _F)
+m("what an element is asked is lost", 'for name in ("asked", "handed", "given", "images", "through"):', 'for name in ("handed", "given", "images", "through"):', _F)
 m("the tables of an element replace the first's", "held.setdefault((cls, at(cls, (off,))[0]), set()).update(tables)", "held[cls, at(cls, (off,))[0]] = set(tables)", _F)
 m("a table's place in an element is its own", '{(cls, at(cls, (off,))[0]) for cls, off in got["tables"]}', 'got["tables"]', _F)
 m("an object's elements are read apart", "        have = out.setdefault(within(rows, off), {})\n", "        have = out.setdefault(off, {})\n", _F)

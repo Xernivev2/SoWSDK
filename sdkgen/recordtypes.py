@@ -27,6 +27,7 @@ record's 0x28 bytes, or otherwise than a record is laid out.
 from __future__ import annotations
 
 import collections
+import re
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from . import emit_db
@@ -85,12 +86,13 @@ def searched(rows: Iterable[Dict], search: str) -> bool:
 
 
 def mark(rows: Dict[str, Dict[int, Dict]], docs: Dict[str, Dict[str, List[Dict]]], objects: Dict[str, List[At]], barred: Set[At],
-         settings: Dict[str, Dict], types: Types, search: Dict[str, str]) -> Tuple[Dict[At, Dict], List[str], int]:
+         settings: Dict[str, Dict], types: Types, search: Dict[str, str], listed: Set[At] = frozenset()) -> Tuple[Dict[At, Dict], List[str], int]:
     """Put "record" into the rows of the pointers that lead to records: {"type": `path/name` or None, "struct", "how": what
     shows it, "at": {build: where}, "setting": the one setting that shows it, or None}.
     `rows`: fields.agreed's, of the classes and of the objects behind pointers; `docs`: each build's places of both, with their
     uses; `objects`: {an object: the pointers, of one type, that lead to it}; `barred`: those that lead to something else;
-    `settings`: setnames.declared's; `search`: {build: the game's search for a setting}.
+    `settings`: setnames.declared's; `search`: {build: the game's search for a setting}; `listed`: the pointers that are elements of
+    lists, those of all the lists of one type together: any two may hold records of two types (lists.py says which, list by list).
     Returns (the pointers so marked, what was refused and why, how many are both read and filled)."""
     group = {at: (name, tuple(ps)) for name, ps in objects.items() for at in ps}
     uses = {b: {(k, int(r["offset"], 16)): r["uses"] for k, rs in d.items() for r in rs} for b, d in docs.items()}
@@ -109,12 +111,15 @@ def mark(rows: Dict[str, Dict[int, Dict]], docs: Dict[str, Dict[str, List[Dict]]
             refused.append(f"{at[0]}+0x{at[1]:X}: it leads to an object")
             continue
         both += all(read and filled for read, filled in each.values())
-        out[at] = rows[at[0]][at[1]]["record"] = _shown_by(each, types) if typed else {
+        by = shown_by(each, types) if typed else {
             "type": None, "struct": ANY, "how": "the game's search for a setting is handed it", "at": dict(search), "setting": None}
+        if at in listed and by["type"]:
+            by = {**by, "type": None, "struct": ANY, "how": "getters of a record's settings are handed those of one list or more"}
+        out[at] = rows[at[0]][at[1]]["record"] = by
     return out, refused, both
 
 
-def _shown_by(each: Dict[str, Tuple[Dict, Dict]], types: Types) -> Dict:
+def shown_by(each: Dict[str, Tuple[Dict, Dict]], types: Types) -> Dict:
     """What `shown` says on each build, as one type and the reason."""
     every = {k for pair in each.values() for one in pair for k in one}
     low, setting = types.lowest(every), None
@@ -153,7 +158,7 @@ def annotate(marked: Dict[At, Dict], members: Dict[str, List]) -> int:
 
 def structs(members: Iterable) -> List[str]:
     """The declarations a header needs of the records its members lead to."""
-    names = sorted({m.type.partition(":")[2] for m in members if m.type.startswith("record:")})
+    names = sorted({n for m in members for n in re.findall(r"\bdb::(\w+)", m.cpp_type)})
     return ["namespace db {"] + [f"struct {n};" for n in names] + ["}  // namespace db", ""] if names else []
 
 

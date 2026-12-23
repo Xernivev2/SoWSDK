@@ -166,11 +166,12 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Pointers followed | 2480, to 1480 kinds of object |
+| Pointers followed | 2396, to 1349 kinds of object |
 | ... to an object of a ClassDef class | 131 |
 | References to objects that may go (roadmap 3.18) | 302, of 80 types |
-| Places used of what they lead to | 13071 |
-| ... whose width is proven | 11055 |
+| Lists that grow (roadmap 3.18) | 486, of 185 types |
+| Places used of what they lead to | 12649 |
+| ... whose width is proven | 10819 |
 | Proofs of a class that do not agree | 0 |
 
 ## The game database (schemas.json)

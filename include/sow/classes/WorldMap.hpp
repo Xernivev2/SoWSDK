@@ -21,6 +21,8 @@ struct Interface_Menu_MenuLayer_WorldMap;
 struct Interface_Menu_MenuLayer_WorldMap_CameraState;
 struct Interface_Movies;
 struct Inventory_Item;
+struct Record;
+struct Region_CameraSequence;
 struct Region_IdleCameraConfig;
 struct Region_Region;
 }  // namespace db
@@ -47,11 +49,7 @@ public:
 
     uint32 m_nUnk0120;                           // +0x120  used as an integer, Steam 0x437f85, GOG 0x68c57a
     uint8 _pad_0124[0x4];
-    void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk0130;                            // +0x130  kind not proven: used as an integer, Steam 0x320f15, GOG 0x443a8d
-    uint8 _pad_0138[0x4];
-    uint8 m_Unk013C;                             // +0x13C  kind not proven: compared with zero, Steam 0x320f1c, GOG 0x443a94
-    uint8 _pad_013D[0x3];
+    DynArray<db::Record*> m_aUnk0128;            // +0x128  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
     db::Region_Region* m_pUnk0140;               // +0x140  it leads to a Region.Region record: a getter of its settings is handed it, Steam 0x1e453c, GOG 0x180094; memory is reached through it, Steam 0x1e45f3, GOG 0x10d756
     uint8 m_Unk0148;                             // +0x148  only moved: read, Steam 0x18b9455, GOG 0x18df2dd
     uint8 m_Unk0149;                             // +0x149  kind not proven: compared with zero, Steam 0x1a1c897, GOG 0x1a3e5e3
@@ -66,11 +64,7 @@ public:
     float m_fUnk016C;                            // +0x16C  a float instruction uses it, Steam 0x1a1b86e, GOG 0x1a3d5ba
     void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x735cd1, GOG 0x7334c9
     void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x735cd1, GOG 0x7334c9
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x10e1bee, GOG 0x4fcbf5
-    uint64 m_Unk0188;                            // +0x188  kind not proven: compared, Steam 0x437059, GOG 0x68cca5
-    uint8 _pad_0190[0x4];
-    uint8 m_Unk0194;                             // +0x194  kind not proven: compared with zero, Steam 0x4370bc, GOG 0x68e310
-    uint8 _pad_0195[0x3];
+    DynArray<void*> m_aUnk0180;                  // +0x180  a list that grows: what adds to one or frees it is handed this, Steam 0x4370a8, GOG 0x68e2fc
     uint8 m_Unk0198;                             // +0x198  kind not proven: compared, Steam 0x1a1e61b, GOG 0x1a40367
     uint8 m_Unk0199;                             // +0x199  kind not proven: compared, Steam 0x1a1e6f5, GOG 0x1a40441
     uint8 _pad_019A[0x2];
@@ -85,11 +79,7 @@ public:
     uint8 m_Unk01AD;                             // +0x1AD  kind not proven: compared, Steam 0x1a1fe24, GOG 0x1a41b70
     uint8 _pad_01AE[0x6];
     uint32 m_nUnk01B4;                           // +0x1B4  used as an integer, Steam 0x1a1fe83, GOG 0x1a41bcf
-    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk01C0;                            // +0x1C0  kind not proven: used as an integer, Steam 0x320f15, GOG 0x443a8d
-    uint8 _pad_01C8[0x4];
-    uint8 m_Unk01CC;                             // +0x1CC  kind not proven: compared with zero, Steam 0x320f1c, GOG 0x443a94
-    uint8 _pad_01CD[0x3];
+    DynArray<db::Region_CameraSequence*> m_aUnk01B8; // +0x1B8  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80; of an element, it leads to a Region.CameraSequence record: a getter of its settings is handed it, Steam 0xeefbf0, GOG 0xf030f0
     uint8 m_bShowCursor;                         // +0x1D0  the setting Region.CameraSequence.ShowCursor fills it, Steam 0x1a1c7b7, GOG 0x1a3e503; kind not proven: compared with zero, Steam 0x1a1fd38, GOG 0x1a41a84
     uint8 m_Unk01D1;                             // +0x1D1  kind not proven: compared with zero, Steam 0x1a1c9c2, GOG 0x1a3e70e
     uint8 _pad_01D2[0x6];
@@ -97,34 +87,15 @@ public:
     db::Inventory_Item* m_pFinishItem;           // +0x1E0  the setting Region.CameraSequence.FinishItem fills it, a record of type Inventory.Item, Steam 0x1a1c80e, GOG 0x1a3e55a; it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1bfe54, GOG 0x1714f8; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     db::GameData_Variable* m_pFinishGameDataVar; // +0x1E8  the setting Region.CameraSequence.FinishGameDataVar fills it, a record of type GameData.Variable, Steam 0x1a1c82a, GOG 0x1a3e576; it leads to a GameData.Variable (GameDataVariable) record: a getter of its settings is handed it, Steam 0x1dfd58, GOG 0x409b54; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     const char* m_szFinishVideoBundle;           // +0x1F0  the setting Region.CameraSequence.FinishVideoBundle fills it, Steam 0x1a1c7f2, GOG 0x1a3e53e; an address is stored in it, Steam 0x1a1c7f2, GOG 0x1a3e53e
-    struct Unk01F8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18542a8, GOG 0x187c3cc
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x18542b2, GOG 0x187c3d6
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x18542bd, GOG 0x187c3e1
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x4362d7, GOG 0x68da0f
-    };
-    Unk01F8View* m_pUnk01F8;                     // +0x1F8  memory is reached through it, Steam 0x437ff8, GOG 0x4fcbf5
-    uint64 m_Unk0200;                            // +0x200  kind not proven: used as an integer, Steam 0x43823b, GOG 0x68c507
-    uint8 _pad_0208[0x4];
-    uint8 m_Unk020C;                             // +0x20C  kind not proven: compared with zero, Steam 0x438253, GOG 0x68c51f
-    uint8 _pad_020D[0x3];
+    DynArray<Reference<void>> m_aUnk01F8;        // +0x1F8  a list that grows: what adds to one or frees it is handed this, Steam 0x438218, GOG 0x68c4e4
     struct Unk0210View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x16cefa, GOG 0x49eed2
         // +0x8: 8 bytes moved at once, one field or several: read, Steam 0x1a7aa8f, GOG 0x1a9c597
         uint8 _pad_0008[0xC];
         uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x1a79752, GOG 0x1a9b25a
         uint8 _pad_0015[0x3];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1a7a5f3, GOG 0x1a9c0fb
-        uint32 m_nUnk0028;                       // +0x28  used as an unsigned number, Steam 0x1a7a4ae, GOG 0x1a9bfb6
-        uint8 m_Unk002C;                         // +0x2C  kind not proven: compared with zero, Steam 0x1a79bee, GOG 0x1a9b6f6
-        uint8 _pad_002D[0x3];
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x1a7a5f3, GOG 0x1a9c0fb
-        uint32 m_nUnk0040;                       // +0x40  used as an unsigned number, Steam 0x1a7a4ae, GOG 0x1a9bfb6
-        uint8 m_Unk0044;                         // +0x44  kind not proven: compared with zero, Steam 0x1a79bee, GOG 0x1a9b6f6
-        uint8 _pad_0045[0x3];
+        DynArray<Bytes<0x14>> m_aUnk0018;        // +0x18  a list that grows: what adds to one or frees it is handed this, Steam 0x1a7977c, GOG 0x1a9b284
+        DynArray<Bytes<0x14>> m_aUnk0030;        // +0x30  a list that grows: what adds to one or frees it is handed this, Steam 0x1a7977c, GOG 0x1a9b284
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x16db6a, GOG 0x4fcbf5
         uint32 m_nUnk0050;                       // +0x50  used as an integer, Steam 0x1a7a6e6, GOG 0x1a9c1ee
         // +0x58: 8 bytes moved at once, one field or several: written, Steam 0x1a79eab, GOG 0x1a9b9b3
@@ -144,16 +115,8 @@ public:
         uint8 _pad_0010[0x4];
         uint8 m_Unk0014;                         // +0x14  kind not proven: compared, Steam 0xf2404d, GOG 0xf396dd
         uint8 _pad_0015[0x3];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x1a7a5f3, GOG 0x1a9c0fb
-        uint32 m_nUnk0028;                       // +0x28  used as an unsigned number, Steam 0xf25b40, GOG 0xf3b1d0
-        uint8 m_Unk002C;                         // +0x2C  kind not proven: compared with zero, Steam 0x1a7a552, GOG 0x1a9c05a
-        uint8 _pad_002D[0x3];
-        void* m_pUnk0030;                        // +0x30  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x1a7a5f3, GOG 0x1a9c0fb
-        uint32 m_nUnk0040;                       // +0x40  used as an unsigned number, Steam 0xf25c0c, GOG 0xf3b29c
-        uint8 m_Unk0044;                         // +0x44  kind not proven: compared with zero, Steam 0x1a7a552, GOG 0x1a9c05a
-        uint8 _pad_0045[0x3];
+        DynArray<Bytes<0x14>> m_aUnk0018;        // +0x18  a list that grows: what adds to one or frees it is handed this, Steam 0x1a7977c, GOG 0x1a9b284
+        DynArray<Bytes<0x14>> m_aUnk0030;        // +0x30  a list that grows: what adds to one or frees it is handed this, Steam 0x1a7977c, GOG 0x1a9b284
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         uint32 m_nUnk0050;                       // +0x50  used as an integer, Steam 0xf258eb, GOG 0xf3af7b
         // +0x58: 8 bytes moved at once, one field or several: written, Steam 0xf255fa, GOG 0xf3ac8a
@@ -278,18 +241,7 @@ public:
     Reference<WorldMapUnk05F8View> m_refUnk0600; // +0x600  a reference: the table of one lies in it, its type's function Steam 0x7f5730, GOG 0x7f14b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1a17a75, GOG 0x1a397c1; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1a1b1b8, GOG 0x1a3cf04
     uint8 m_Unk0628;                             // +0x628  only moved: written, Steam 0x1a1c426, GOG 0x1a3e172
     uint8 _pad_0629[0x7];
-    struct Unk0630View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a1729c, GOG 0x1a38fe8
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a172a6, GOG 0x1a38ff2
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1a172b1, GOG 0x1a38ffd
-        uint8 _pad_0018[0x8];
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x182110, GOG 0x1ee640
-    };
-    Unk0630View* m_pUnk0630;                     // +0x630  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk0638;                            // +0x638  kind not proven: compared, Steam 0x1a19e15, GOG 0x1a3bb61
-    uint8 _pad_0640[0x4];
-    uint8 m_Unk0644;                             // +0x644  kind not proven: compared with zero, Steam 0x1a16ea1, GOG 0x1a38bed
-    uint8 _pad_0645[0x3];
+    DynArray<Reference<WorldMapUnk05F8View>> m_aUnk0630; // +0x630  a list that grows: what adds to one or frees it is handed this, Steam 0x1a16e50, GOG 0x1a38b9c
     db::AudioHook_Key* m_pWorldMapFreeCamMoveIn; // +0x648  the setting AudioHook.List.WorldMapFreeCamMoveIn fills it, a record of type AudioHook.Key, Steam 0x1c0167b, GOG 0x1c1ee63; an address is stored in it, Steam 0x1c0167b, GOG 0x1c1ee63
     db::AudioHook_Key* m_pWorldMapFreeCamMoveOut; // +0x650  the setting AudioHook.List.WorldMapFreeCamMoveOut fills it, a record of type AudioHook.Key, Steam 0x1c01683, GOG 0x1c1ee6b; an address is stored in it, Steam 0x1c01683, GOG 0x1c1ee6b
     uint8 m_Unk0658;                             // +0x658  kind not proven: compared, Steam 0x4380a3, GOG 0x68c863
@@ -322,9 +274,7 @@ public:
 };
 static_assert(sizeof(WorldMap) == 0x6D8, "WorldMap size");
 static_assert(offsetof(WorldMap, m_nUnk0120) == 0x120, "WorldMap::m_nUnk0120");
-static_assert(offsetof(WorldMap, m_pUnk0128) == 0x128, "WorldMap::m_pUnk0128");
-static_assert(offsetof(WorldMap, m_Unk0130) == 0x130, "WorldMap::m_Unk0130");
-static_assert(offsetof(WorldMap, m_Unk013C) == 0x13C, "WorldMap::m_Unk013C");
+static_assert(offsetof(WorldMap, m_aUnk0128) == 0x128, "WorldMap::m_aUnk0128");
 static_assert(offsetof(WorldMap, m_pUnk0140) == 0x140, "WorldMap::m_pUnk0140");
 static_assert(offsetof(WorldMap, m_Unk0148) == 0x148, "WorldMap::m_Unk0148");
 static_assert(offsetof(WorldMap, m_Unk0149) == 0x149, "WorldMap::m_Unk0149");
@@ -338,9 +288,7 @@ static_assert(offsetof(WorldMap, m_fUnk0168) == 0x168, "WorldMap::m_fUnk0168");
 static_assert(offsetof(WorldMap, m_fUnk016C) == 0x16C, "WorldMap::m_fUnk016C");
 static_assert(offsetof(WorldMap, m_pUnk0170) == 0x170, "WorldMap::m_pUnk0170");
 static_assert(offsetof(WorldMap, m_pUnk0178) == 0x178, "WorldMap::m_pUnk0178");
-static_assert(offsetof(WorldMap, m_pUnk0180) == 0x180, "WorldMap::m_pUnk0180");
-static_assert(offsetof(WorldMap, m_Unk0188) == 0x188, "WorldMap::m_Unk0188");
-static_assert(offsetof(WorldMap, m_Unk0194) == 0x194, "WorldMap::m_Unk0194");
+static_assert(offsetof(WorldMap, m_aUnk0180) == 0x180, "WorldMap::m_aUnk0180");
 static_assert(offsetof(WorldMap, m_Unk0198) == 0x198, "WorldMap::m_Unk0198");
 static_assert(offsetof(WorldMap, m_Unk0199) == 0x199, "WorldMap::m_Unk0199");
 static_assert(offsetof(WorldMap, m_fUnk019C) == 0x19C, "WorldMap::m_fUnk019C");
@@ -352,18 +300,14 @@ static_assert(offsetof(WorldMap, m_Unk01AB) == 0x1AB, "WorldMap::m_Unk01AB");
 static_assert(offsetof(WorldMap, m_Unk01AC) == 0x1AC, "WorldMap::m_Unk01AC");
 static_assert(offsetof(WorldMap, m_Unk01AD) == 0x1AD, "WorldMap::m_Unk01AD");
 static_assert(offsetof(WorldMap, m_nUnk01B4) == 0x1B4, "WorldMap::m_nUnk01B4");
-static_assert(offsetof(WorldMap, m_pUnk01B8) == 0x1B8, "WorldMap::m_pUnk01B8");
-static_assert(offsetof(WorldMap, m_Unk01C0) == 0x1C0, "WorldMap::m_Unk01C0");
-static_assert(offsetof(WorldMap, m_Unk01CC) == 0x1CC, "WorldMap::m_Unk01CC");
+static_assert(offsetof(WorldMap, m_aUnk01B8) == 0x1B8, "WorldMap::m_aUnk01B8");
 static_assert(offsetof(WorldMap, m_bShowCursor) == 0x1D0, "WorldMap::m_bShowCursor");
 static_assert(offsetof(WorldMap, m_Unk01D1) == 0x1D1, "WorldMap::m_Unk01D1");
 static_assert(offsetof(WorldMap, m_pFinishVideo) == 0x1D8, "WorldMap::m_pFinishVideo");
 static_assert(offsetof(WorldMap, m_pFinishItem) == 0x1E0, "WorldMap::m_pFinishItem");
 static_assert(offsetof(WorldMap, m_pFinishGameDataVar) == 0x1E8, "WorldMap::m_pFinishGameDataVar");
 static_assert(offsetof(WorldMap, m_szFinishVideoBundle) == 0x1F0, "WorldMap::m_szFinishVideoBundle");
-static_assert(offsetof(WorldMap, m_pUnk01F8) == 0x1F8, "WorldMap::m_pUnk01F8");
-static_assert(offsetof(WorldMap, m_Unk0200) == 0x200, "WorldMap::m_Unk0200");
-static_assert(offsetof(WorldMap, m_Unk020C) == 0x20C, "WorldMap::m_Unk020C");
+static_assert(offsetof(WorldMap, m_aUnk01F8) == 0x1F8, "WorldMap::m_aUnk01F8");
 static_assert(offsetof(WorldMap, m_pUnk0210) == 0x210, "WorldMap::m_pUnk0210");
 static_assert(offsetof(WorldMap, m_pUnk0218) == 0x218, "WorldMap::m_pUnk0218");
 static_assert(offsetof(WorldMap, m_pUnk0220) == 0x220, "WorldMap::m_pUnk0220");
@@ -451,9 +395,7 @@ static_assert(offsetof(WorldMap, m_refUnk05B0) == 0x5B0, "WorldMap::m_refUnk05B0
 static_assert(offsetof(WorldMap, m_refUnk05D8) == 0x5D8, "WorldMap::m_refUnk05D8");
 static_assert(offsetof(WorldMap, m_refUnk0600) == 0x600, "WorldMap::m_refUnk0600");
 static_assert(offsetof(WorldMap, m_Unk0628) == 0x628, "WorldMap::m_Unk0628");
-static_assert(offsetof(WorldMap, m_pUnk0630) == 0x630, "WorldMap::m_pUnk0630");
-static_assert(offsetof(WorldMap, m_Unk0638) == 0x638, "WorldMap::m_Unk0638");
-static_assert(offsetof(WorldMap, m_Unk0644) == 0x644, "WorldMap::m_Unk0644");
+static_assert(offsetof(WorldMap, m_aUnk0630) == 0x630, "WorldMap::m_aUnk0630");
 static_assert(offsetof(WorldMap, m_pWorldMapFreeCamMoveIn) == 0x648, "WorldMap::m_pWorldMapFreeCamMoveIn");
 static_assert(offsetof(WorldMap, m_pWorldMapFreeCamMoveOut) == 0x650, "WorldMap::m_pWorldMapFreeCamMoveOut");
 static_assert(offsetof(WorldMap, m_Unk0658) == 0x658, "WorldMap::m_Unk0658");
@@ -479,20 +421,10 @@ static_assert(offsetof(WorldMap, m_Unk06C8) == 0x6C8, "WorldMap::m_Unk06C8");
 static_assert(offsetof(WorldMap, m_Unk06CC) == 0x6CC, "WorldMap::m_Unk06CC");
 static_assert(offsetof(WorldMap, m_Unk06D0) == 0x6D0, "WorldMap::m_Unk06D0");
 static_assert(offsetof(WorldMap, m_Unk06D4) == 0x6D4, "WorldMap::m_Unk06D4");
-static_assert(offsetof(WorldMap::Unk01F8View, m_pUnk0000) == 0x0, "WorldMap::Unk01F8View::m_pUnk0000");
-static_assert(offsetof(WorldMap::Unk01F8View, m_pUnk0008) == 0x8, "WorldMap::Unk01F8View::m_pUnk0008");
-static_assert(offsetof(WorldMap::Unk01F8View, m_pUnk0010) == 0x10, "WorldMap::Unk01F8View::m_pUnk0010");
-static_assert(offsetof(WorldMap::Unk01F8View, m_pUnk0020) == 0x20, "WorldMap::Unk01F8View::m_pUnk0020");
 static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0000) == 0x0, "WorldMap::Unk0210View::m_pUnk0000");
 static_assert(offsetof(WorldMap::Unk0210View, m_Unk0014) == 0x14, "WorldMap::Unk0210View::m_Unk0014");
-static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0018) == 0x18, "WorldMap::Unk0210View::m_pUnk0018");
-static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0020) == 0x20, "WorldMap::Unk0210View::m_pUnk0020");
-static_assert(offsetof(WorldMap::Unk0210View, m_nUnk0028) == 0x28, "WorldMap::Unk0210View::m_nUnk0028");
-static_assert(offsetof(WorldMap::Unk0210View, m_Unk002C) == 0x2C, "WorldMap::Unk0210View::m_Unk002C");
-static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0030) == 0x30, "WorldMap::Unk0210View::m_pUnk0030");
-static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0038) == 0x38, "WorldMap::Unk0210View::m_pUnk0038");
-static_assert(offsetof(WorldMap::Unk0210View, m_nUnk0040) == 0x40, "WorldMap::Unk0210View::m_nUnk0040");
-static_assert(offsetof(WorldMap::Unk0210View, m_Unk0044) == 0x44, "WorldMap::Unk0210View::m_Unk0044");
+static_assert(offsetof(WorldMap::Unk0210View, m_aUnk0018) == 0x18, "WorldMap::Unk0210View::m_aUnk0018");
+static_assert(offsetof(WorldMap::Unk0210View, m_aUnk0030) == 0x30, "WorldMap::Unk0210View::m_aUnk0030");
 static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0048) == 0x48, "WorldMap::Unk0210View::m_pUnk0048");
 static_assert(offsetof(WorldMap::Unk0210View, m_nUnk0050) == 0x50, "WorldMap::Unk0210View::m_nUnk0050");
 static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0060) == 0x60, "WorldMap::Unk0210View::m_pUnk0060");
@@ -503,14 +435,8 @@ static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0080) == 0x80, "WorldMap::Un
 static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0000) == 0x0, "WorldMap::Unk0218View::m_pUnk0000");
 static_assert(offsetof(WorldMap::Unk0218View, m_Unk0008) == 0x8, "WorldMap::Unk0218View::m_Unk0008");
 static_assert(offsetof(WorldMap::Unk0218View, m_Unk0014) == 0x14, "WorldMap::Unk0218View::m_Unk0014");
-static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0018) == 0x18, "WorldMap::Unk0218View::m_pUnk0018");
-static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0020) == 0x20, "WorldMap::Unk0218View::m_pUnk0020");
-static_assert(offsetof(WorldMap::Unk0218View, m_nUnk0028) == 0x28, "WorldMap::Unk0218View::m_nUnk0028");
-static_assert(offsetof(WorldMap::Unk0218View, m_Unk002C) == 0x2C, "WorldMap::Unk0218View::m_Unk002C");
-static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0030) == 0x30, "WorldMap::Unk0218View::m_pUnk0030");
-static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0038) == 0x38, "WorldMap::Unk0218View::m_pUnk0038");
-static_assert(offsetof(WorldMap::Unk0218View, m_nUnk0040) == 0x40, "WorldMap::Unk0218View::m_nUnk0040");
-static_assert(offsetof(WorldMap::Unk0218View, m_Unk0044) == 0x44, "WorldMap::Unk0218View::m_Unk0044");
+static_assert(offsetof(WorldMap::Unk0218View, m_aUnk0018) == 0x18, "WorldMap::Unk0218View::m_aUnk0018");
+static_assert(offsetof(WorldMap::Unk0218View, m_aUnk0030) == 0x30, "WorldMap::Unk0218View::m_aUnk0030");
 static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0048) == 0x48, "WorldMap::Unk0218View::m_pUnk0048");
 static_assert(offsetof(WorldMap::Unk0218View, m_nUnk0050) == 0x50, "WorldMap::Unk0218View::m_nUnk0050");
 static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0060) == 0x60, "WorldMap::Unk0218View::m_pUnk0060");
@@ -519,9 +445,5 @@ static_assert(offsetof(WorldMap::Unk0218View, m_Unk0070) == 0x70, "WorldMap::Unk
 static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0078) == 0x78, "WorldMap::Unk0218View::m_pUnk0078");
 static_assert(offsetof(WorldMap::Unk0218View, m_pUnk0080) == 0x80, "WorldMap::Unk0218View::m_pUnk0080");
 static_assert(offsetof(WorldMap::Unk0588View, m_pUnk0018) == 0x18, "WorldMap::Unk0588View::m_pUnk0018");
-static_assert(offsetof(WorldMap::Unk0630View, m_pUnk0000) == 0x0, "WorldMap::Unk0630View::m_pUnk0000");
-static_assert(offsetof(WorldMap::Unk0630View, m_pUnk0008) == 0x8, "WorldMap::Unk0630View::m_pUnk0008");
-static_assert(offsetof(WorldMap::Unk0630View, m_pUnk0010) == 0x10, "WorldMap::Unk0630View::m_pUnk0010");
-static_assert(offsetof(WorldMap::Unk0630View, m_pUnk0020) == 0x20, "WorldMap::Unk0630View::m_pUnk0020");
 
 }  // namespace sow

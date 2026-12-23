@@ -76,7 +76,7 @@ import re
 from types import MappingProxyType
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-from . import arrays, setnames
+from . import arrays, growing, setnames
 from .inner import Inner
 from .inplace import Builders, Indexers
 from .objclass import ObjectClasses
@@ -99,7 +99,7 @@ def plain(use: str) -> str:
 def shown(use: str, width: int) -> Optional[str]:
     """The use that proves something: what a store puts there says no more than the store, but for a setting of 8 bytes,
     which is an address. What a pointer leads to says nothing of the place."""
-    if use.startswith(READ_AS + " ") or arrays.sized(use) is not None:
+    if use.startswith(READ_AS + " ") or use in growing.USES or arrays.sized(use) is not None:
         return None
     return plain(use) if not use.startswith(STORED) else "address" if use != STORED and width == 8 else None
 
@@ -238,6 +238,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
     past: Dict[int, Dict[str, List[int]]] = collections.defaultdict(dict)
     asked: Dict[Tuple[str, Tuple], Set[int]] = {}
     handed: Dict[Tuple[str, Tuple], Set] = {}
+    given: Dict[Tuple[str, Tuple], Set] = {}
     images: Dict[Tuple[str, Tuple], Set[int]] = {}
     needs: Dict[Tuple[int, int], Dict[str, int]] = {}
     tabled, lua = functions_of(classes, []), {}
@@ -255,7 +256,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
             got = reach.read(f, t, lambda c: known.size[c] if len(tops) == 1 else min(known.size[c], least))
             for (g, cls), offs in got.past.items():
                 past[g][cls] = sorted(set(offs) | set(past[g].get(cls, [])))
-            for into, those_ in ((asked, got.asked), (handed, got.handed)):
+            for into, those_ in ((asked, got.asked), (handed, got.handed), (given, got.given)):
                 for (cls, p), those in those_.items():
                     into.setdefault((known.owner(cls, p[0]), p), set()).update(those)
             for (g, i, cls), last in got.whole.items():
@@ -277,12 +278,12 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
             def at(p: Tuple, width: int = 1) -> Optional[Tuple]:
                 return (off + p[0],) + p[1:] if 0 <= off + p[0] <= known.size[cls] - width else None
             for p, uses in got["places"].items():
-                q = at(p, min(w for _u, w in uses) if len(p) == 1 else 8)
+                q = at(p, min(growing.widths(uses)) if len(p) == 1 else 8)
                 if q is None:
                     spilled.append((cls, off, p))
                 else:
                     add(cls, q, uses)
-            for into, name in ((asked, "asked"), (handed, "handed")):
+            for into, name in ((asked, "asked"), (handed, "handed"), (given, "given")):
                 for p, those in got[name].items():
                     if at(p):
                         into.setdefault((known.owner(cls, at(p)[0]), at(p)), set()).update(those)
@@ -290,9 +291,10 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
         for f, i in those:
             if i == 0 and f in records:
                 add(cls, p, {(f"{READ_AS} {records[f]}", 8): (f, f)})
-    got = {"places": places, "past": past, "asked": asked, "handed": handed, "needs": needs, "held": held, "tables": inner.tables,
+    got = {"places": places, "past": past, "asked": asked, "handed": handed, "given": given, "images": images, "needs": needs, "held": held, "tables": inner.tables,
            "lua": lua, "inner": inner, "spilled": spilled, "through": through, "known": known, "walks": walks.walks}
     arrays.fold(got, known.owner)
+    growing.read(got, growing.Growers(reader.pe), known.owner)
     return got
 
 
