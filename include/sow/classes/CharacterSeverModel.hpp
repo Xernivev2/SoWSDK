@@ -4,8 +4,6 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/CCharacterUnk0588View.hpp"
-#include "sow/views/CCharacterUnk22C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
 
 namespace sow {
@@ -120,18 +118,8 @@ public:
         void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x57ce8e, GOG 0x7acd02
     };
     Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
-    //     The methods of CharacterSeverModel store 0x1daaa20 (unnamed, 1 slot), 0x1db6bf0 (unnamed, 2 slots) here.
-    CCharacterUnk0588View* m_pUnk0150;           // +0x150  memory is reached through it, Steam 0x4c8fea, GOG 0x162e5a
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x4c8ff5, GOG 0x162e65
-    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x4ca4a2, GOG 0x18f0fe
-    CCharacter* m_pUnk0168;                      // +0x168  memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a CCharacter: its method is called on it, Steam 0x190f1c, GOG 0x1fd59c
-    void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
-    //     The methods of CharacterSeverModel store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here.
-    CCharacterUnk22C8View* m_pUnk0178;           // +0x178  memory is reached through it, Steam 0x3f5389, GOG 0x2e0999
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x3f5394, GOG 0x2e09a4
-    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x5bd512, GOG 0x4a859e
-    CCharacterUnk22E0View* m_pUnk0190;           // +0x190  memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    Reference<CCharacter> m_refUnk0148;          // +0x148  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020; what it leads to, at +0x168: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a CCharacter: its method is called on it, Steam 0x190f1c, GOG 0x1fd59c
+    Reference<CCharacterUnk22E0View> m_refUnk0170; // +0x170  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at +0x190: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
     void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
@@ -155,16 +143,8 @@ static_assert(offsetof(CharacterSeverModel, m_pUnk0128) == 0x128, "CharacterSeve
 static_assert(offsetof(CharacterSeverModel, m_pUnk0130) == 0x130, "CharacterSeverModel::m_pUnk0130");
 static_assert(offsetof(CharacterSeverModel, m_pUnk0138) == 0x138, "CharacterSeverModel::m_pUnk0138");
 static_assert(offsetof(CharacterSeverModel, m_pUnk0140) == 0x140, "CharacterSeverModel::m_pUnk0140");
-static_assert(offsetof(CharacterSeverModel, m_pTable0148) == 0x148, "CharacterSeverModel::m_pTable0148");
-static_assert(offsetof(CharacterSeverModel, m_pUnk0150) == 0x150, "CharacterSeverModel::m_pUnk0150");
-static_assert(offsetof(CharacterSeverModel, m_pUnk0158) == 0x158, "CharacterSeverModel::m_pUnk0158");
-static_assert(offsetof(CharacterSeverModel, m_pUnk0160) == 0x160, "CharacterSeverModel::m_pUnk0160");
-static_assert(offsetof(CharacterSeverModel, m_pUnk0168) == 0x168, "CharacterSeverModel::m_pUnk0168");
-static_assert(offsetof(CharacterSeverModel, m_pTable0170) == 0x170, "CharacterSeverModel::m_pTable0170");
-static_assert(offsetof(CharacterSeverModel, m_pUnk0178) == 0x178, "CharacterSeverModel::m_pUnk0178");
-static_assert(offsetof(CharacterSeverModel, m_pUnk0180) == 0x180, "CharacterSeverModel::m_pUnk0180");
-static_assert(offsetof(CharacterSeverModel, m_pUnk0188) == 0x188, "CharacterSeverModel::m_pUnk0188");
-static_assert(offsetof(CharacterSeverModel, m_pUnk0190) == 0x190, "CharacterSeverModel::m_pUnk0190");
+static_assert(offsetof(CharacterSeverModel, m_refUnk0148) == 0x148, "CharacterSeverModel::m_refUnk0148");
+static_assert(offsetof(CharacterSeverModel, m_refUnk0170) == 0x170, "CharacterSeverModel::m_refUnk0170");
 static_assert(offsetof(CharacterSeverModel, m_pUnk0198) == 0x198, "CharacterSeverModel::m_pUnk0198");
 static_assert(offsetof(CharacterSeverModel, m_pUnk01A0) == 0x1A0, "CharacterSeverModel::m_pUnk01A0");
 static_assert(offsetof(CharacterSeverModel, m_pUnk01A8) == 0x1A8, "CharacterSeverModel::m_pUnk01A8");

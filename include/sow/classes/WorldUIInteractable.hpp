@@ -4,8 +4,6 @@
 #pragma once
 
 #include "sow/classes/WorldMapNavMarker.hpp"
-#include "sow/views/PortraitLocationUnk0348View.hpp"
-#include "sow/views/WorldUIInteractableUnk0160View.hpp"
 
 namespace sow {
 
@@ -99,18 +97,8 @@ public:
         uint8 m_Unk00D9;                         // +0xD9  kind not proven: compared with zero, Steam 0x65671d, GOG 0x280269
     };
     Unk0150View* m_pUnk0150;                     // +0x150  memory is reached through it, Steam 0x159018, GOG 0x18e454
-    void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
-    //     The methods of CWorldUICharacter, CWorldUICollectible, CWorldUIFactionMember and 10 more store 0x1dc0488 (unnamed, 2 slots) here.
-    WorldUIInteractableUnk0160View* m_pUnk0160;  // +0x160  memory is reached through it, Steam 0x60d3a1, GOG 0x283415
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x60d3ac, GOG 0x283420
-    void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x60beb6, GOG 0x34eea2
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x6b066c, GOG 0x17d894
-    void* m_pTable0180;                          // +0x180  derived  the table of an object built in place here
-    //     The methods of CWorldUICharacter, CWorldUICollectible, CWorldUIFactionMember and 10 more store 0x1dc0478 (unnamed, 2 slots) here.
-    PortraitLocationUnk0348View* m_pUnk0188;     // +0x188  memory is reached through it, Steam 0x60d3f1, GOG 0x283465
-    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x60d3fc, GOG 0x283470
-    void* m_pUnk0198;                            // +0x198  an address is stored in it, Steam 0x60bed3, GOG 0x34eebf
-    uint64 m_Unk01A0;                            // +0x1A0  kind not proven: compared with zero, Steam 0x30f3d9, GOG 0x17cfbd
+    Reference<void> m_refUnk0158;                // +0x158  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at +0x178: memory is reached through it, Steam 0x6b066c, GOG 0x17d894
+    Reference<void> m_refUnk0180;                // +0x180  a reference: the table of one lies in it, its type's function Steam 0x7f31a0, GOG 0x7eef60; what it leads to, at +0x1A0: kind not proven: compared with zero, Steam 0x30f3d9, GOG 0x17cfbd
     float m_fUnk01A8;                            // +0x1A8  a float instruction uses it, Steam 0x183acc, GOG 0x1efffc
     float m_fUnk01AC;                            // +0x1AC  a float instruction uses it, Steam 0x183adb, GOG 0x1f000b
     float m_fUnk01B0;                            // +0x1B0  a float instruction uses it, Steam 0x183ae9, GOG 0x1f0019
@@ -127,16 +115,8 @@ public:
 };
 static_assert(sizeof(WorldUIInteractable) == 0x1D0, "WorldUIInteractable size");
 static_assert(offsetof(WorldUIInteractable, m_pUnk0150) == 0x150, "WorldUIInteractable::m_pUnk0150");
-static_assert(offsetof(WorldUIInteractable, m_pTable0158) == 0x158, "WorldUIInteractable::m_pTable0158");
-static_assert(offsetof(WorldUIInteractable, m_pUnk0160) == 0x160, "WorldUIInteractable::m_pUnk0160");
-static_assert(offsetof(WorldUIInteractable, m_pUnk0168) == 0x168, "WorldUIInteractable::m_pUnk0168");
-static_assert(offsetof(WorldUIInteractable, m_pUnk0170) == 0x170, "WorldUIInteractable::m_pUnk0170");
-static_assert(offsetof(WorldUIInteractable, m_pUnk0178) == 0x178, "WorldUIInteractable::m_pUnk0178");
-static_assert(offsetof(WorldUIInteractable, m_pTable0180) == 0x180, "WorldUIInteractable::m_pTable0180");
-static_assert(offsetof(WorldUIInteractable, m_pUnk0188) == 0x188, "WorldUIInteractable::m_pUnk0188");
-static_assert(offsetof(WorldUIInteractable, m_pUnk0190) == 0x190, "WorldUIInteractable::m_pUnk0190");
-static_assert(offsetof(WorldUIInteractable, m_pUnk0198) == 0x198, "WorldUIInteractable::m_pUnk0198");
-static_assert(offsetof(WorldUIInteractable, m_Unk01A0) == 0x1A0, "WorldUIInteractable::m_Unk01A0");
+static_assert(offsetof(WorldUIInteractable, m_refUnk0158) == 0x158, "WorldUIInteractable::m_refUnk0158");
+static_assert(offsetof(WorldUIInteractable, m_refUnk0180) == 0x180, "WorldUIInteractable::m_refUnk0180");
 static_assert(offsetof(WorldUIInteractable, m_fUnk01A8) == 0x1A8, "WorldUIInteractable::m_fUnk01A8");
 static_assert(offsetof(WorldUIInteractable, m_fUnk01AC) == 0x1AC, "WorldUIInteractable::m_fUnk01AC");
 static_assert(offsetof(WorldUIInteractable, m_fUnk01B0) == 0x1B0, "WorldUIInteractable::m_fUnk01B0");

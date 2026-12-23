@@ -4,8 +4,6 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/AISpawnerAmbientSimEventUnk01C8View.hpp"
-#include "sow/views/DynamicObjectGroupUnk01B0View.hpp"
 
 namespace sow {
 
@@ -42,19 +40,7 @@ public:
     void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x5bbcf7, GOG 0x5af707
     QuestTrigger* m_pUnk0138;                    // +0x138  memory is reached through it, Steam 0x3214d4, GOG 0x1b4341; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared with zero, Steam 0x1a06868, GOG 0x1a28610
-    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x460297, GOG 0x2de0af
-    AISpawnerAmbientSimEventUnk01C8View* m_pUnk0150; // +0x150  memory is reached through it, Steam 0x4602a1, GOG 0x2de0b9
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x4602ac, GOG 0x2de0c4
-    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x4602ee, GOG 0x2de106
-    Quest* m_pUnk0168;                           // +0x168  memory is reached through it, Steam 0x3214e0, GOG 0x193993; a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88
-    void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x1188718, GOG 0x11cf514
-    struct Unk0178View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1a07994, GOG 0x1a2973c
-    };
-    Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x1a063ba, GOG 0x1a28162
+    Reference<Quest> m_refUnk0148;               // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f20b0, GOG 0x7ede70; what it leads to, at +0x168: memory is reached through it, Steam 0x3214e0, GOG 0x193993; a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88
     struct Unk0190View : ObjectView {
         uint8 _pad_0000[0x178];
         void* m_pUnk0178;                        // +0x178  memory is reached through it, Steam 0x18d325, GOG 0x1f98d9
@@ -67,7 +53,7 @@ public:
         uint8 _pad_01B0[0x8];
         void* m_pUnk01B8;                        // +0x1B8  an address is stored in it, Steam 0x5bc21a, GOG 0x5afbe6
     };
-    Unk0190View* m_pUnk0190;                     // +0x190  memory is reached through it, Steam 0x11cda6, GOG 0x1f98c4
+    Reference<Unk0190View> m_refUnk0170;         // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5540, GOG 0x7f12c0; what it leads to, at +0x190: memory is reached through it, Steam 0x11cda6, GOG 0x1f98c4
     void* m_pUnk0198;                            // +0x198  memory is reached through it, Steam 0x108178, GOG 0x166067
     void* m_pUnk01A0;                            // +0x1A0  memory is reached through it, Steam 0x3dea94, GOG 0x1b422a
     struct Unk01A8View : ObjectView {
@@ -82,16 +68,8 @@ public:
     Unk01B0View* m_pUnk01B0;                     // +0x1B0  memory is reached through it, Steam 0x4b0233, GOG 0x588467
     db::Quest_CannotTriggerReason* m_pUnk01B8;   // +0x1B8  it leads to a Quest.CannotTriggerReason record: a getter of its settings is handed it, Steam 0xca40a0, GOG 0xc76c40; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint64 m_Unk01C0;                            // +0x1C0  kind not proven: compared with zero, Steam 0x4afcf3, GOG 0x587f27
-    void* m_pUnk01C8;                            // +0x1C8  an address is stored in it, Steam 0x4ee3ab, GOG 0x18e723
-    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x4ee3c9, GOG 0x18e741
-    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x4ee3d4, GOG 0x18e74c
-    void* m_pUnk01E0;                            // +0x1E0  an address is stored in it, Steam 0x4ee3a2, GOG 0x18e71a
-    void* m_pUnk01E8;                            // +0x1E8  memory is reached through it, Steam 0x56de95, GOG 0x4a7da1
-    void* m_pUnk01F0;                            // +0x1F0  an address is stored in it, Steam 0x5afd33, GOG 0x4aaec3
-    DynamicObjectGroupUnk01B0View* m_pUnk01F8;   // +0x1F8  memory is reached through it, Steam 0x5afceb, GOG 0x4aae7b
-    void* m_pUnk0200;                            // +0x200  memory is reached through it, Steam 0x5afcf6, GOG 0x4aae86
-    void* m_pUnk0208;                            // +0x208  an address is stored in it, Steam 0x5afd2a, GOG 0x4aaeba
-    DynamicObjectGroup* m_pUnk0210;              // +0x210  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a DynamicObjectGroup: its method is called on it, Steam 0x5adf0c, GOG 0x589370
+    Reference<void> m_refUnk01C8;                // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7e0ea0, GOG 0x7dd120; what it leads to, at +0x1E8: memory is reached through it, Steam 0x56de95, GOG 0x4a7da1
+    Reference<DynamicObjectGroup> m_refUnk01F0;  // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620; what it leads to, at +0x210: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a DynamicObjectGroup: its method is called on it, Steam 0x5adf0c, GOG 0x589370
     uint64 m_Unk0218;                            // +0x218  kind not proven: compared, Steam 0x5aeaf7, GOG 0x589f6f
     uint64 m_Unk0220;                            // +0x220  kind not proven: compared with zero, Steam 0x5bbe74, GOG 0x5af884
     uint64 m_Unk0228;                            // +0x228  kind not proven: compared, Steam 0x5aeaf7, GOG 0x589f6f
@@ -110,32 +88,16 @@ static_assert(offsetof(QuestTrigger, m_pUnk0128) == 0x128, "QuestTrigger::m_pUnk
 static_assert(offsetof(QuestTrigger, m_pUnk0130) == 0x130, "QuestTrigger::m_pUnk0130");
 static_assert(offsetof(QuestTrigger, m_pUnk0138) == 0x138, "QuestTrigger::m_pUnk0138");
 static_assert(offsetof(QuestTrigger, m_Unk0140) == 0x140, "QuestTrigger::m_Unk0140");
-static_assert(offsetof(QuestTrigger, m_pUnk0148) == 0x148, "QuestTrigger::m_pUnk0148");
-static_assert(offsetof(QuestTrigger, m_pUnk0150) == 0x150, "QuestTrigger::m_pUnk0150");
-static_assert(offsetof(QuestTrigger, m_pUnk0158) == 0x158, "QuestTrigger::m_pUnk0158");
-static_assert(offsetof(QuestTrigger, m_pUnk0160) == 0x160, "QuestTrigger::m_pUnk0160");
-static_assert(offsetof(QuestTrigger, m_pUnk0168) == 0x168, "QuestTrigger::m_pUnk0168");
-static_assert(offsetof(QuestTrigger, m_pUnk0170) == 0x170, "QuestTrigger::m_pUnk0170");
-static_assert(offsetof(QuestTrigger, m_pUnk0178) == 0x178, "QuestTrigger::m_pUnk0178");
-static_assert(offsetof(QuestTrigger, m_pUnk0180) == 0x180, "QuestTrigger::m_pUnk0180");
-static_assert(offsetof(QuestTrigger, m_pUnk0188) == 0x188, "QuestTrigger::m_pUnk0188");
-static_assert(offsetof(QuestTrigger, m_pUnk0190) == 0x190, "QuestTrigger::m_pUnk0190");
+static_assert(offsetof(QuestTrigger, m_refUnk0148) == 0x148, "QuestTrigger::m_refUnk0148");
+static_assert(offsetof(QuestTrigger, m_refUnk0170) == 0x170, "QuestTrigger::m_refUnk0170");
 static_assert(offsetof(QuestTrigger, m_pUnk0198) == 0x198, "QuestTrigger::m_pUnk0198");
 static_assert(offsetof(QuestTrigger, m_pUnk01A0) == 0x1A0, "QuestTrigger::m_pUnk01A0");
 static_assert(offsetof(QuestTrigger, m_pUnk01A8) == 0x1A8, "QuestTrigger::m_pUnk01A8");
 static_assert(offsetof(QuestTrigger, m_pUnk01B0) == 0x1B0, "QuestTrigger::m_pUnk01B0");
 static_assert(offsetof(QuestTrigger, m_pUnk01B8) == 0x1B8, "QuestTrigger::m_pUnk01B8");
 static_assert(offsetof(QuestTrigger, m_Unk01C0) == 0x1C0, "QuestTrigger::m_Unk01C0");
-static_assert(offsetof(QuestTrigger, m_pUnk01C8) == 0x1C8, "QuestTrigger::m_pUnk01C8");
-static_assert(offsetof(QuestTrigger, m_pUnk01D0) == 0x1D0, "QuestTrigger::m_pUnk01D0");
-static_assert(offsetof(QuestTrigger, m_pUnk01D8) == 0x1D8, "QuestTrigger::m_pUnk01D8");
-static_assert(offsetof(QuestTrigger, m_pUnk01E0) == 0x1E0, "QuestTrigger::m_pUnk01E0");
-static_assert(offsetof(QuestTrigger, m_pUnk01E8) == 0x1E8, "QuestTrigger::m_pUnk01E8");
-static_assert(offsetof(QuestTrigger, m_pUnk01F0) == 0x1F0, "QuestTrigger::m_pUnk01F0");
-static_assert(offsetof(QuestTrigger, m_pUnk01F8) == 0x1F8, "QuestTrigger::m_pUnk01F8");
-static_assert(offsetof(QuestTrigger, m_pUnk0200) == 0x200, "QuestTrigger::m_pUnk0200");
-static_assert(offsetof(QuestTrigger, m_pUnk0208) == 0x208, "QuestTrigger::m_pUnk0208");
-static_assert(offsetof(QuestTrigger, m_pUnk0210) == 0x210, "QuestTrigger::m_pUnk0210");
+static_assert(offsetof(QuestTrigger, m_refUnk01C8) == 0x1C8, "QuestTrigger::m_refUnk01C8");
+static_assert(offsetof(QuestTrigger, m_refUnk01F0) == 0x1F0, "QuestTrigger::m_refUnk01F0");
 static_assert(offsetof(QuestTrigger, m_Unk0218) == 0x218, "QuestTrigger::m_Unk0218");
 static_assert(offsetof(QuestTrigger, m_Unk0220) == 0x220, "QuestTrigger::m_Unk0220");
 static_assert(offsetof(QuestTrigger, m_Unk0228) == 0x228, "QuestTrigger::m_Unk0228");
@@ -147,7 +109,6 @@ static_assert(offsetof(QuestTrigger, m_Unk0234) == 0x234, "QuestTrigger::m_Unk02
 static_assert(offsetof(QuestTrigger, m_Unk0235) == 0x235, "QuestTrigger::m_Unk0235");
 static_assert(offsetof(QuestTrigger, m_bUnk0236) == 0x236, "QuestTrigger::m_bUnk0236");
 static_assert(offsetof(QuestTrigger::Unk0128View, m_pUnk0008) == 0x8, "QuestTrigger::Unk0128View::m_pUnk0008");
-static_assert(offsetof(QuestTrigger::Unk0178View, m_pUnk0008) == 0x8, "QuestTrigger::Unk0178View::m_pUnk0008");
 static_assert(offsetof(QuestTrigger::Unk0190View, m_pUnk0178) == 0x178, "QuestTrigger::Unk0190View::m_pUnk0178");
 static_assert(offsetof(QuestTrigger::Unk0190View, m_pUnk0180) == 0x180, "QuestTrigger::Unk0190View::m_pUnk0180");
 static_assert(offsetof(QuestTrigger::Unk0190View, m_pUnk0190) == 0x190, "QuestTrigger::Unk0190View::m_pUnk0190");

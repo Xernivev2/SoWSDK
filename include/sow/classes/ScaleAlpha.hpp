@@ -5,7 +5,6 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
@@ -47,12 +46,7 @@ public:
         return reinterpret_cast<void (*)(ScaleAlpha*, float, float)>(at)(this, fArg1, fArg2);
     }
 
-    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of ScaleAlpha store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    AnimatedCameraRigUnk0358View* m_pUnk0128;    // +0x128  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
-    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1a55c63, GOG 0x1a77647
-    BaseClass* m_pUnk0140;                       // +0x140  memory is reached through it, Steam 0x747c6f, GOG 0x744abb; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0120;           // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x140: memory is reached through it, Steam 0x747c6f, GOG 0x744abb; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     uint32 m_Unk0148;                            // +0x148  kind not proven: compared with zero, Steam 0x1a55bc9, GOG 0x1a775ad
     // +0x148 r:i32/w:i32: Lua ScaleAlpha:SetAlphaLinear, ScaleAlpha:SetAlphaSine
     float m_fUnk014C;                            // +0x14C  a float instruction uses it, Steam 0x1a55c0a, GOG 0x1a775ee
@@ -66,11 +60,7 @@ public:
     uint8 _pad_015C[0x4];
 };
 static_assert(sizeof(ScaleAlpha) == 0x160, "ScaleAlpha size");
-static_assert(offsetof(ScaleAlpha, m_pTable0120) == 0x120, "ScaleAlpha::m_pTable0120");
-static_assert(offsetof(ScaleAlpha, m_pUnk0128) == 0x128, "ScaleAlpha::m_pUnk0128");
-static_assert(offsetof(ScaleAlpha, m_pUnk0130) == 0x130, "ScaleAlpha::m_pUnk0130");
-static_assert(offsetof(ScaleAlpha, m_pUnk0138) == 0x138, "ScaleAlpha::m_pUnk0138");
-static_assert(offsetof(ScaleAlpha, m_pUnk0140) == 0x140, "ScaleAlpha::m_pUnk0140");
+static_assert(offsetof(ScaleAlpha, m_refUnk0120) == 0x120, "ScaleAlpha::m_refUnk0120");
 static_assert(offsetof(ScaleAlpha, m_Unk0148) == 0x148, "ScaleAlpha::m_Unk0148");
 static_assert(offsetof(ScaleAlpha, m_fUnk014C) == 0x14C, "ScaleAlpha::m_fUnk014C");
 static_assert(offsetof(ScaleAlpha, m_fUnk0150) == 0x150, "ScaleAlpha::m_fUnk0150");

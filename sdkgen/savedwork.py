@@ -37,7 +37,7 @@ import collections
 import json
 import re
 from types import MappingProxyType
-from typing import Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Set, Tuple
+from typing import Callable, Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 from capstone.x86 import X86_OP_MEM, X86_OP_REG
 
@@ -54,6 +54,7 @@ from .objclass import ObjectClasses
 from .objwalk import BESIDE, DEEP, FAR, IMAGE, NONE, NUM, OWN, PARAMS, SET, in_doubt, of_object, step
 from .picks import Picks
 from .recordtypes import READ_AS
+from .references import ITSELF, SIZE as REFERENCE, TARGET, typed
 from .savefile import ANSWER, FLOAT, INT, RECORD, SAVED, TEXT, TIMES, UINT, SaveWalk, SaveWalks, form, is_a, named_calls
 from .rooms import THERE, Rooms
 from .slotparams import SlotParams
@@ -67,7 +68,6 @@ LIST = 16                         # bytes of a list: its first pointer, and its 
 LEAF = 0x100                      # and of the longest function .pdata does not list
 MADE, APART, STEPS = 0x5_0000_0000, 0x10000, 2000       # where the made-up factions lie, how far apart, and the instructions a run may take
 FACTIONS, MEMBERS, NOBODY = 3, 4, 0xFFFFFFFF            # how many of each; the number no captain has
-ITSELF, TARGET, REFERENCE = 0x18, 0x20, 0x28   # a reference to an object that may go: where it has its own address and the object's, and its size
 Path = Tuple[int, ...]
 Where = Tuple[str, Path]          # a place: the object it lies in, the way to the list's element it lies in, and its offset there
 
@@ -1034,8 +1034,10 @@ def worked_on(reader, ends, blocks, doc: Dict, categories: Dict[str, str], enums
     return Work(walks, sites.sites, tail_jumps(pe), start, reader.sites)
 
 
-def document(work: Work, got: Dict, functions: Dict[int, Set[str]], records: Dict[int, str] = MappingProxyType({})) -> Dict:
-    """savedwork.json: {"functions": how many were read, "links", "sizes", "references", "heads", "lists", "arrays", "behind", "held",
+def document(work: Work, got: Dict, functions: Dict[int, Set[str]], records: Dict[int, str] = MappingProxyType({}),
+             slots: Callable[[int], List[int]] = lambda _t: []) -> Dict:
+    """savedwork.json (slots(t): the functions of the table at t): {"functions": how many were read, "links", "sizes", "references", each with
+    the tables stored in it and its type's function (references.py), "heads", "lists", "arrays", "behind", "held",
     "lookup", "keys", "rooms": the bytes of a text, "told" and "answers": what the game's reports tell of a place, and of an object by a function that answers for it,
     "getters": {a function: the object it returns},
     "workers": {a function: {its parameter: the object that is}}, "classes": {an object, or a list's elements: fields.to_json's rows}}."""
@@ -1052,7 +1054,9 @@ def document(work: Work, got: Dict, functions: Dict[int, Set[str]], records: Dic
     return {"functions": len(work.done),
             "links": [{"at": placed(*at), "to": name, "by": f"0x{work.why[at]:x}"} for at, name in sorted(work.shapes.links.items())],
             "sizes": [{"at": name, "size": n, "by": f"0x{fn:x}"} for name, (n, fn) in work.sizes().items()],
-            "references": [{"at": placed(*at), **({"to": to[at]} if at in to else {}), "by": f"0x{fn:x}"} for at, fn in sorted(refs.items())],
+            "references": [{"at": placed(*at), **({"to": to[at]} if at in to else {}), "by": f"0x{fn:x}",
+                            **({"tables": [f"0x{t:x}" for t in ts]} if (ts := sorted(t for t in tables.get(at, ()) if slots(t))) else {}),
+                            **({"type": f"0x{of:x}"} if (of := typed(tables.get(at, ()), slots)) is not None else {})} for at, fn in sorted(refs.items())],
             "heads": [{"at": placed(*at), "by": f"0x{fn:x}"} for at, fn in sorted(work.heads().items())],
             "lists": [{"at": placed(*at), **row, "by": f"0x{work.why[at]:x}"} for at, row in sorted(work.shapes.lists.items())],
             "arrays": [{"at": placed(*at), **row, "by": f"0x{work.why[at]:x}"} for at, row in sorted(work.shapes.arrays.items())],

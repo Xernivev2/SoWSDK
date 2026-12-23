@@ -5,8 +5,7 @@
 
 #include "sow/classes/CCharacter.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
-#include "sow/views/AvianObjectUnk04B8View.hpp"
+#include "sow/views/CCharacterCombatView.hpp"
 #include "sow/enums.hpp"
 
 namespace sow {
@@ -1144,11 +1143,7 @@ public:
     //     NPC's constructor stores in it a new 0x188-byte object (built by Steam 0x455448, Gog 0x2dda54); what is stored there after that is not read. Lua NPC:TeleportToNode reach it (r:i64).
     uint32 m_Unk2C80;                            // +0x2C80  kind not proven: compared, Steam 0x11af19, GOG 0x2e443d
     uint32 m_nUnk2C84;                           // +0x2C84  used as an integer, Steam 0x11afcd, GOG 0x2e44f1
-    void* m_pUnk2C88;                            // +0x2C88  an address is stored in it, Steam 0x10ce9c, GOG 0x1fdbf7
-    AnimatedCameraRigUnk0358View* m_pUnk2C90;    // +0x2C90  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
-    void* m_pUnk2C98;                            // +0x2C98  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
-    void* m_pUnk2CA0;                            // +0x2CA0  an address is stored in it, Steam 0x748753, GOG 0x50535f
-    BaseClass* m_pUnk2CA8;                       // +0x2CA8  memory is reached through it, Steam 0x15dff4, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk2C88;           // +0x2C88  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x2CA8: memory is reached through it, Steam 0x15dff4, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     uint32 m_Unk2CB0;                            // +0x2CB0  kind not proven: compared with zero, Steam 0x1ad296b, GOG 0x1af1f2b
     float m_fUnk2CB4;                            // +0x2CB4  a float instruction uses it, Steam 0x3ae158, GOG 0x3dd108
     float m_fUnk2CB8;                            // +0x2CB8  a float instruction uses it, Steam 0x3ae163, GOG 0x3dd113
@@ -2547,11 +2542,7 @@ public:
     uint8 m_Unk2E92;                             // +0x2E92  kind not proven: compared with zero, Steam 0x441741, GOG 0x18a835
     uint8 m_Unk2E93;                             // +0x2E93  kind not proven: compared with zero, Steam 0x2fbc13, GOG 0x13cfd7
     uint8 _pad_2E94[0x4];
-    void* m_pUnk2E98;                            // +0x2E98  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
-    AvianObjectUnk04B8View* m_pUnk2EA0;          // +0x2EA0  memory is reached through it, Steam 0x1913c1, GOG 0x1fda41
-    void* m_pUnk2EA8;                            // +0x2EA8  memory is reached through it, Steam 0x1913cc, GOG 0x1fda4c
-    void* m_pUnk2EB0;                            // +0x2EB0  an address is stored in it, Steam 0x2e2126, GOG 0x32d0ca
-    uint64 m_Unk2EB8;                            // +0x2EB8  kind not proven: compared, Steam 0x2fb978, GOG 0x13cfe0
+    Reference<CCharacterCombatView> m_refUnk2E98; // +0x2E98  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x2EB8: kind not proven: compared, Steam 0x2fb978, GOG 0x13cfe0
     void* m_pUnk2EC0;                            // +0x2EC0  an address is stored in it, Steam 0x18bf16, GOG 0x1f8436
     db::Character_Alignments* m_pDespawnOffscreenAlignment; // +0x2EC8  the setting AI.CharacterTypes.DespawnOffscreenAlignment fills it, a record of type Character.Alignments, Steam 0x1a8bbcb, GOG 0x1aad327; an address is stored in it, Steam 0x1a8bbcb, GOG 0x1aad327
     // +0x2EC8 w:i64: Lua NPC:DespawnOffscreen
@@ -2626,11 +2617,7 @@ static_assert(offsetof(NPC, m_pUnk2C70) == 0x2C70, "NPC::m_pUnk2C70");
 static_assert(offsetof(NPC, m_pUnk2C78) == 0x2C78, "NPC::m_pUnk2C78");
 static_assert(offsetof(NPC, m_Unk2C80) == 0x2C80, "NPC::m_Unk2C80");
 static_assert(offsetof(NPC, m_nUnk2C84) == 0x2C84, "NPC::m_nUnk2C84");
-static_assert(offsetof(NPC, m_pUnk2C88) == 0x2C88, "NPC::m_pUnk2C88");
-static_assert(offsetof(NPC, m_pUnk2C90) == 0x2C90, "NPC::m_pUnk2C90");
-static_assert(offsetof(NPC, m_pUnk2C98) == 0x2C98, "NPC::m_pUnk2C98");
-static_assert(offsetof(NPC, m_pUnk2CA0) == 0x2CA0, "NPC::m_pUnk2CA0");
-static_assert(offsetof(NPC, m_pUnk2CA8) == 0x2CA8, "NPC::m_pUnk2CA8");
+static_assert(offsetof(NPC, m_refUnk2C88) == 0x2C88, "NPC::m_refUnk2C88");
 static_assert(offsetof(NPC, m_Unk2CB0) == 0x2CB0, "NPC::m_Unk2CB0");
 static_assert(offsetof(NPC, m_fUnk2CB4) == 0x2CB4, "NPC::m_fUnk2CB4");
 static_assert(offsetof(NPC, m_fUnk2CB8) == 0x2CB8, "NPC::m_fUnk2CB8");
@@ -2704,11 +2691,7 @@ static_assert(offsetof(NPC, m_Unk2E82) == 0x2E82, "NPC::m_Unk2E82");
 static_assert(offsetof(NPC, m_Unk2E91) == 0x2E91, "NPC::m_Unk2E91");
 static_assert(offsetof(NPC, m_Unk2E92) == 0x2E92, "NPC::m_Unk2E92");
 static_assert(offsetof(NPC, m_Unk2E93) == 0x2E93, "NPC::m_Unk2E93");
-static_assert(offsetof(NPC, m_pUnk2E98) == 0x2E98, "NPC::m_pUnk2E98");
-static_assert(offsetof(NPC, m_pUnk2EA0) == 0x2EA0, "NPC::m_pUnk2EA0");
-static_assert(offsetof(NPC, m_pUnk2EA8) == 0x2EA8, "NPC::m_pUnk2EA8");
-static_assert(offsetof(NPC, m_pUnk2EB0) == 0x2EB0, "NPC::m_pUnk2EB0");
-static_assert(offsetof(NPC, m_Unk2EB8) == 0x2EB8, "NPC::m_Unk2EB8");
+static_assert(offsetof(NPC, m_refUnk2E98) == 0x2E98, "NPC::m_refUnk2E98");
 static_assert(offsetof(NPC, m_pUnk2EC0) == 0x2EC0, "NPC::m_pUnk2EC0");
 static_assert(offsetof(NPC, m_pDespawnOffscreenAlignment) == 0x2EC8, "NPC::m_pDespawnOffscreenAlignment");
 static_assert(offsetof(NPC, m_pBrandedAlignment) == 0x2EE8, "NPC::m_pBrandedAlignment");

@@ -25,7 +25,7 @@ MUTANTS = [(f"savedptrs: {label}", SP, old, new, [*_RULES, select], False, None)
     ("a key's places are the wrong way round", '"number", "p", "a captain\'s faction"', '"record", "p", "a captain\'s faction"', "key_s_two_places"),
     ("a key may lie across a field", "elif (m.offset, m.size) != (off, size) or part", "elif part", "over_something_else"),
     ("a quest's record is a faction's", 'part == "record" and m.type not in ("ptr", "record:Record", typ)', "False", "over_something_else"),
-    ("a header does not declare the object", 'if m.type.startswith("saved:")', "if False", "declared_as_one"),
+    ("a header does not declare the object", 'for m in members for n in re.findall(r"\\bsaved::(\\w+)", m.cpp_type)', "for m in members for n in ()", "declared_as_one"),
 ]] + [(f"headers: {label}", "sdkgen/__main__.py", old, new, [*_RULES, select], True, None) for label, old, new, select in [
     ("a view stays of what is saved", "views = {c: {off: v for off, v in vs.items() if (c, off) not in leads} for c, vs in views.items()}", "pass", "headers_say_so"),
     ("what the classes do with a saved object is lost", "savedwork.proven(savedptrs.pooled(sdocs, odocs, same), declared, searches)", "savedwork.proven(sdocs, declared, searches)", "headers_say_so"),

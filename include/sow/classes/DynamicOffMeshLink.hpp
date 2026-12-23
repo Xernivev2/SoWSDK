@@ -5,7 +5,6 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/DynamicOffMeshLinkUnk0128View.hpp"
 
 namespace sow {
 
@@ -49,16 +48,8 @@ public:
         return reinterpret_cast<void (*)(DynamicOffMeshLink*, bool)>(at)(this, bEnabled);
     }
 
-    void* m_pUnk0120;                            // +0x120  an address is stored in it, Steam 0x49c82b, GOG 0x423a0b
-    DynamicOffMeshLinkUnk0128View* m_pUnk0128;   // +0x128  memory is reached through it, Steam 0x49c835, GOG 0x423a15
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x49c840, GOG 0x423a20
-    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x49c9ca, GOG 0x423baa
-    DynamicOffMeshLink* m_pUnk0140;              // +0x140  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512; a DynamicOffMeshLink: a function it is handed to uses that class's own part, Steam 0x1ad1bf8, GOG 0x1af11b8
-    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x49c82b, GOG 0x423a0b
-    DynamicOffMeshLinkUnk0128View* m_pUnk0150;   // +0x150  memory is reached through it, Steam 0x49c835, GOG 0x423a15
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x49c840, GOG 0x423a20
-    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x49c9ca, GOG 0x423baa
-    DynamicOffMeshLink* m_pUnk0168;              // +0x168  memory is reached through it, Steam 0x1ad12cb, GOG 0x1af088b; a DynamicOffMeshLink: a function it is handed to uses that class's own part, Steam 0x1ad1bf8, GOG 0x1af11b8
+    Reference<DynamicOffMeshLink> m_refUnk0120;  // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7d5f90, GOG 0x7d2d70; what it leads to, at +0x140: memory is reached through it, Steam 0x185fe2, GOG 0x1f2512; a DynamicOffMeshLink: a function it is handed to uses that class's own part, Steam 0x1ad1bf8, GOG 0x1af11b8
+    Reference<DynamicOffMeshLink> m_refUnk0148;  // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7d5f90, GOG 0x7d2d70; what it leads to, at +0x168: memory is reached through it, Steam 0x1ad12cb, GOG 0x1af088b; a DynamicOffMeshLink: a function it is handed to uses that class's own part, Steam 0x1ad1bf8, GOG 0x1af11b8
     db::PathSystem_DynamicOffMeshLinkType* m_pMovementType; // +0x170  derived
     //     Property MovementType: its class's reader 0x6f0ef70 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("MovementType"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a PathSystem.DynamicOffMeshLinkType record: a getter of its settings is handed it, Steam 0x1ad1854, GOG 0x1af0e14.
     db::PathSystem_DynamicOffMeshLinkType* m_pUnk0178; // +0x178  it leads to a PathSystem.DynamicOffMeshLinkType record: a getter of its settings is handed it, Steam 0x1ad1854, GOG 0x1af0e14; memory is reached through it, Steam 0x25180e, GOG 0x10d756
@@ -77,16 +68,8 @@ public:
     uint8 _pad_0196[0x2];
 };
 static_assert(sizeof(DynamicOffMeshLink) == 0x198, "DynamicOffMeshLink size");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0120) == 0x120, "DynamicOffMeshLink::m_pUnk0120");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0128) == 0x128, "DynamicOffMeshLink::m_pUnk0128");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0130) == 0x130, "DynamicOffMeshLink::m_pUnk0130");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0138) == 0x138, "DynamicOffMeshLink::m_pUnk0138");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0140) == 0x140, "DynamicOffMeshLink::m_pUnk0140");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0148) == 0x148, "DynamicOffMeshLink::m_pUnk0148");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0150) == 0x150, "DynamicOffMeshLink::m_pUnk0150");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0158) == 0x158, "DynamicOffMeshLink::m_pUnk0158");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0160) == 0x160, "DynamicOffMeshLink::m_pUnk0160");
-static_assert(offsetof(DynamicOffMeshLink, m_pUnk0168) == 0x168, "DynamicOffMeshLink::m_pUnk0168");
+static_assert(offsetof(DynamicOffMeshLink, m_refUnk0120) == 0x120, "DynamicOffMeshLink::m_refUnk0120");
+static_assert(offsetof(DynamicOffMeshLink, m_refUnk0148) == 0x148, "DynamicOffMeshLink::m_refUnk0148");
 static_assert(offsetof(DynamicOffMeshLink, m_pMovementType) == 0x170, "DynamicOffMeshLink::m_pMovementType");
 static_assert(offsetof(DynamicOffMeshLink, m_pUnk0178) == 0x178, "DynamicOffMeshLink::m_pUnk0178");
 static_assert(offsetof(DynamicOffMeshLink, m_nUnk0180) == 0x180, "DynamicOffMeshLink::m_nUnk0180");

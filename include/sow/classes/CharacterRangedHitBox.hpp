@@ -4,9 +4,10 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/CCharacterUnk0588View.hpp"
 
 namespace sow {
+
+class CCharacter;
 
 // CharacterRangedHitBox
 //   size 0x158 (344 bytes), concrete, ClassDef flags 0x1
@@ -19,17 +20,10 @@ protected:
     ~CharacterRangedHitBox() override;
 
 public:
-    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of CharacterRangedHitBox store 0x1daaa20 (unnamed, 1 slot), 0x1db6be0 (unnamed, 2 slots), 0x1db6bf0 (unnamed, 2 slots) here.
-    CCharacterUnk0588View* m_pUnk0128;           // +0x128  memory is reached through it, Steam 0x4c8fea, GOG 0x162e5a
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x4c8ff5, GOG 0x162e65
-    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x72aa8c, GOG 0x2dd6f4
-    uint8 _pad_0140[0x18];
+    Reference<CCharacter> m_refUnk0120;          // +0x120  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020
+    uint8 _pad_0148[0x10];
 };
 static_assert(sizeof(CharacterRangedHitBox) == 0x158, "CharacterRangedHitBox size");
-static_assert(offsetof(CharacterRangedHitBox, m_pTable0120) == 0x120, "CharacterRangedHitBox::m_pTable0120");
-static_assert(offsetof(CharacterRangedHitBox, m_pUnk0128) == 0x128, "CharacterRangedHitBox::m_pUnk0128");
-static_assert(offsetof(CharacterRangedHitBox, m_pUnk0130) == 0x130, "CharacterRangedHitBox::m_pUnk0130");
-static_assert(offsetof(CharacterRangedHitBox, m_pUnk0138) == 0x138, "CharacterRangedHitBox::m_pUnk0138");
+static_assert(offsetof(CharacterRangedHitBox, m_refUnk0120) == 0x120, "CharacterRangedHitBox::m_refUnk0120");
 
 }  // namespace sow

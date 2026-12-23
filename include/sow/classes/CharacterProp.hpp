@@ -5,7 +5,6 @@
 
 #include "sow/classes/Prop.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
@@ -55,11 +54,7 @@ public:
         return reinterpret_cast<void (*)(CharacterProp*, void*, GameBase*, const char*)>(at)(this, pArg1, pArg2, pszArg3);
     }
 
-    void* m_pUnk03D8;                            // +0x3D8  an address is stored in it, Steam 0x10ce9c, GOG 0x1fdbf7
-    AnimatedCameraRigUnk0358View* m_pUnk03E0;    // +0x3E0  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
-    void* m_pUnk03E8;                            // +0x3E8  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
-    void* m_pUnk03F0;                            // +0x3F0  an address is stored in it, Steam 0x767d94, GOG 0x7626b4
-    BaseClass* m_pUnk03F8;                       // +0x3F8  memory is reached through it, Steam 0x190f3c, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk03D8;           // +0x3D8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x3F8: memory is reached through it, Steam 0x190f3c, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     struct Unk0400View : ObjectView {
         uint8 _pad_0000[0x20];
         void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x190f3c, GOG 0x10ee40
@@ -109,11 +104,7 @@ public:
     uint8 _pad_0504[0x4];
 };
 static_assert(sizeof(CharacterProp) == 0x508, "CharacterProp size");
-static_assert(offsetof(CharacterProp, m_pUnk03D8) == 0x3D8, "CharacterProp::m_pUnk03D8");
-static_assert(offsetof(CharacterProp, m_pUnk03E0) == 0x3E0, "CharacterProp::m_pUnk03E0");
-static_assert(offsetof(CharacterProp, m_pUnk03E8) == 0x3E8, "CharacterProp::m_pUnk03E8");
-static_assert(offsetof(CharacterProp, m_pUnk03F0) == 0x3F0, "CharacterProp::m_pUnk03F0");
-static_assert(offsetof(CharacterProp, m_pUnk03F8) == 0x3F8, "CharacterProp::m_pUnk03F8");
+static_assert(offsetof(CharacterProp, m_refUnk03D8) == 0x3D8, "CharacterProp::m_refUnk03D8");
 static_assert(offsetof(CharacterProp, m_pUnk0400) == 0x400, "CharacterProp::m_pUnk0400");
 static_assert(offsetof(CharacterProp, m_Unk0410) == 0x410, "CharacterProp::m_Unk0410");
 static_assert(offsetof(CharacterProp, m_Unk0414) == 0x414, "CharacterProp::m_Unk0414");

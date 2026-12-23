@@ -5,7 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/CPlayerObjUnk38C0View.hpp"
+#include "sow/views/CombatPropUnk04B0View.hpp"
 
 namespace sow {
 
@@ -48,22 +48,13 @@ public:
     };
     AlignmentView* m_pAlignment;                 // +0x128  derived
     //     Property Alignment: its class's reader 0x1a4e464 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("Alignment"), default). Its type by its uses: memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16.
-    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of CombatTrapPlacement store 0x1daaa20 (unnamed, 1 slot), 0x1dbd688 (unnamed, 2 slots), 0x1dbd698 (unnamed, 2 slots) here.
-    CPlayerObjUnk38C0View* m_pUnk0138;           // +0x138  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x1a4e34e, GOG 0x1a6fd32
-    uint64 m_Unk0150;                            // +0x150  kind not proven: compared with zero, Steam 0x1a4e2d6, GOG 0x1a6fcba
+    Reference<CombatPropUnk04B0View> m_refUnk0130; // +0x130  a reference: the table of one lies in it, its type's function Steam 0x7f51e0, GOG 0x7f0f60; what it leads to, at +0x150: kind not proven: compared with zero, Steam 0x1a4e2d6, GOG 0x1a6fcba
     // +0x150 r:i64: Lua CombatTrapPlacement:CreateTrapInstance
 };
 static_assert(sizeof(CombatTrapPlacement) == 0x158, "CombatTrapPlacement size");
 static_assert(offsetof(CombatTrapPlacement, m_pUnk0120) == 0x120, "CombatTrapPlacement::m_pUnk0120");
 static_assert(offsetof(CombatTrapPlacement, m_pAlignment) == 0x128, "CombatTrapPlacement::m_pAlignment");
-static_assert(offsetof(CombatTrapPlacement, m_pTable0130) == 0x130, "CombatTrapPlacement::m_pTable0130");
-static_assert(offsetof(CombatTrapPlacement, m_pUnk0138) == 0x138, "CombatTrapPlacement::m_pUnk0138");
-static_assert(offsetof(CombatTrapPlacement, m_pUnk0140) == 0x140, "CombatTrapPlacement::m_pUnk0140");
-static_assert(offsetof(CombatTrapPlacement, m_pUnk0148) == 0x148, "CombatTrapPlacement::m_pUnk0148");
-static_assert(offsetof(CombatTrapPlacement, m_Unk0150) == 0x150, "CombatTrapPlacement::m_Unk0150");
+static_assert(offsetof(CombatTrapPlacement, m_refUnk0130) == 0x130, "CombatTrapPlacement::m_refUnk0130");
 static_assert(offsetof(CombatTrapPlacement::AlignmentView, m_nUnk0001) == 0x1, "CombatTrapPlacement::AlignmentView::m_nUnk0001");
 static_assert(offsetof(CombatTrapPlacement::AlignmentView, m_pUnk0018) == 0x18, "CombatTrapPlacement::AlignmentView::m_pUnk0018");
 

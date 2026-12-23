@@ -7,8 +7,8 @@
 
 namespace sow {
 
-// What 2 members point to (roadmap 3.14):
-//   CCharacter::m_pUnk1970, CCharacter::m_pUnk2308
+// What 4 members point to (roadmap 3.14):
+//   CBehaviorVisualization::m_refUnk0628, CCharacter::m_refUnk1950, CCharacter::m_refUnk22E8, CCharacter::m_refUnk2310
 struct CCharacterUnk1970View : ObjectView {
     uint8 _pad_0000[0x18];
     void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x4571b2, GOG 0x4fe6da

@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, database, fields, getters, pointed, saved, savedwork, schemas, startup
+from . import __version__, database, fields, getters, pointed, references, saved, savedwork, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -159,12 +159,14 @@ def scan_build(build: str, exe: str) -> Dict:
     loads, takes, uses_of = getters.returns(record_types), getters.record_types(record_types), fields.functions_of(classes, methods)
     got = fields.places_of(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, methods,
                            tables_of(Census(pe, classdef_tables(classes))), loads, takes)
-    pointers, also = pointed.read(got, uses_of)      # roadmap 3.14: and what the pointers lead to
-    found = fields.read(got, classes, also)
-    arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
     # roadmap 3.16: the objects the game saves, and what the code that works on them says of their other places
     keeps = saved.read(reader, held["categories"], declared["enums"])
-    works = savedwork.document(savedwork.worked(reader, keeps, held["categories"], declared["enums"], loads, savedwork.free_of(classes)), got, uses_of, takes)
+    works = savedwork.document(savedwork.worked(reader, keeps, held["categories"], declared["enums"], loads, savedwork.free_of(classes)), got, uses_of, takes,
+                               got["inner"].slots)
+    # roadmap 3.14: and what the pointers lead to, those in references (roadmap 3.18) by the references' types
+    pointers, also = pointed.read(got, uses_of, references.tables_in(works["references"]))
+    found = fields.read(got, classes, also)
+    arguments.update(read_slots(reader, classes, got["through"], pointed.leads_of(pointers, got["known"].owner)))
     bstats = {
         "handlers": len(bindings),
         "classes": len({b["class"] for b in bindings}),
@@ -530,7 +532,7 @@ def compare(a: Dict, b: Dict) -> Dict:
         out["agree"] = out["agree"] and not out["fields"]["differ"]
     if "pointers" in a and "pointers" in b:
         out["pointers"] = pointed.compare(a["pointers"], b["pointers"])
-        out["agree"] = out["agree"] and not out["pointers"]["differ"] and not out["pointers"]["objects"]
+        out["agree"] = out["agree"] and not any(out["pointers"][k] for k in ("differ", "objects", "references"))
     if "schemas" in a and "schemas" in b:
         out["schemas"] = schemas.compare(a["schemas"], b["schemas"])
         out["agree"] = out["agree"] and not out["schemas"]["differ"]
@@ -613,6 +615,7 @@ def compare_md(r: Dict) -> str:
     if rp:
         lines += [f"| Pointers that lead to another object, or one of another class (roadmap 3.14) | "
                   f"{len(rp['objects'])} {', '.join(rp['objects'][:8])} |",
+                  f"| References on one build alone, or of another type (roadmap 3.18) | {len(rp['references'])} {', '.join(rp['references'][:8])} |",
                   f"| Fields of what they lead to, the builds against each other | {len(rp['differ'])} of "
                   f"{rp['alike'] + len(rp['fuller']) + len(rp['differ'])} {', '.join(rp['differ'][:8])} |"]
     if r.get("schemas"):

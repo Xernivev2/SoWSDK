@@ -92,22 +92,8 @@ public:
         uint8 m_Unk0024;                         // +0x24  kind not proven: compared, Steam 0x5d6abb, GOG 0x1be8ab
     };
     Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x47bfab, GOG 0x1be8ab
-    void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
-    //     The methods of FireVolume store 0x1dcb2b8 (unnamed, 2 slots) here.
-    struct Unk0158View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1a2aab2, GOG 0x1a4c68e
-    };
-    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x2b8d89, GOG 0x1bf8a9
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x2b8d94, GOG 0x1bf8b4
-    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x78f1e7, GOG 0x79c73f
-    uint64 m_Unk0170;                            // +0x170  kind not proven: compared with zero, Steam 0x5d60dc, GOG 0x1c008c
-    void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
-    //     The methods of FireVolume store 0x1dcb2a8 (unnamed, 2 slots) here.
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x2b8dd9, GOG 0x1bf8f9
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x2b8de4, GOG 0x1bf904
-    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x78f20b, GOG 0x79c763
-    uint8 _pad_0198[0x8];
+    Reference<void> m_refUnk0150;                // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f5860, GOG 0x7f15e0; what it leads to, at +0x170: kind not proven: compared with zero, Steam 0x5d60dc, GOG 0x1c008c
+    Reference<void> m_refUnk0178;                // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7aa3b0, GOG 0x7a4f10
     struct Unk01A0View : ObjectView {
         uint8 m_bUnk0000;                        // +0x0  set to 1, Steam 0x5d65c4, GOG 0x7ba65c
         uint8 _pad_0001[0x3];
@@ -136,15 +122,8 @@ static_assert(offsetof(FireVolume, m_pCost) == 0x130, "FireVolume::m_pCost");
 static_assert(offsetof(FireVolume, m_pIgnoredBy) == 0x138, "FireVolume::m_pIgnoredBy");
 static_assert(offsetof(FireVolume, m_pUnk0140) == 0x140, "FireVolume::m_pUnk0140");
 static_assert(offsetof(FireVolume, m_pUnk0148) == 0x148, "FireVolume::m_pUnk0148");
-static_assert(offsetof(FireVolume, m_pTable0150) == 0x150, "FireVolume::m_pTable0150");
-static_assert(offsetof(FireVolume, m_pUnk0158) == 0x158, "FireVolume::m_pUnk0158");
-static_assert(offsetof(FireVolume, m_pUnk0160) == 0x160, "FireVolume::m_pUnk0160");
-static_assert(offsetof(FireVolume, m_pUnk0168) == 0x168, "FireVolume::m_pUnk0168");
-static_assert(offsetof(FireVolume, m_Unk0170) == 0x170, "FireVolume::m_Unk0170");
-static_assert(offsetof(FireVolume, m_pTable0178) == 0x178, "FireVolume::m_pTable0178");
-static_assert(offsetof(FireVolume, m_pUnk0180) == 0x180, "FireVolume::m_pUnk0180");
-static_assert(offsetof(FireVolume, m_pUnk0188) == 0x188, "FireVolume::m_pUnk0188");
-static_assert(offsetof(FireVolume, m_pUnk0190) == 0x190, "FireVolume::m_pUnk0190");
+static_assert(offsetof(FireVolume, m_refUnk0150) == 0x150, "FireVolume::m_refUnk0150");
+static_assert(offsetof(FireVolume, m_refUnk0178) == 0x178, "FireVolume::m_refUnk0178");
 static_assert(offsetof(FireVolume, m_pUnk01A0) == 0x1A0, "FireVolume::m_pUnk01A0");
 static_assert(offsetof(FireVolume, m_nUnk01A8) == 0x1A8, "FireVolume::m_nUnk01A8");
 static_assert(offsetof(FireVolume, m_nUnk01B0) == 0x1B0, "FireVolume::m_nUnk01B0");
@@ -170,7 +149,6 @@ static_assert(offsetof(FireVolume::Unk0140View, m_pUnk96090) == 0x96090, "FireVo
 static_assert(offsetof(FireVolume::Unk0148View, m_Unk0000) == 0x0, "FireVolume::Unk0148View::m_Unk0000");
 static_assert(offsetof(FireVolume::Unk0148View, m_Unk0008) == 0x8, "FireVolume::Unk0148View::m_Unk0008");
 static_assert(offsetof(FireVolume::Unk0148View, m_Unk0024) == 0x24, "FireVolume::Unk0148View::m_Unk0024");
-static_assert(offsetof(FireVolume::Unk0158View, m_pUnk0008) == 0x8, "FireVolume::Unk0158View::m_pUnk0008");
 static_assert(offsetof(FireVolume::Unk01A0View, m_bUnk0000) == 0x0, "FireVolume::Unk01A0View::m_bUnk0000");
 static_assert(offsetof(FireVolume::Unk01A0View, m_Unk0004) == 0x4, "FireVolume::Unk01A0View::m_Unk0004");
 static_assert(offsetof(FireVolume::Unk01A0View, m_Unk000C) == 0xC, "FireVolume::Unk01A0View::m_Unk000C");

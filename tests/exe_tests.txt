@@ -169,3 +169,5 @@ steam-1.21    tests/test_savedwork.py::test_the_exe_s_own_lookup_finds_captains[
 gog-1.21      tests/test_savedwork.py::test_the_exe_s_own_lookup_finds_captains[gog-1.21]
 steam-1.21    tests/test_telemetry.py::test_the_functions_the_exe_reports_with[steam-1.21-2944024-5292344]
 gog-1.21      tests/test_telemetry.py::test_the_functions_the_exe_reports_with[gog-1.21-3512616-5608956]
+steam-1.21    tests/test_references.py::test_a_type_s_function_returns_0[steam-1.21]
+gog-1.21      tests/test_references.py::test_a_type_s_function_returns_0[gog-1.21]

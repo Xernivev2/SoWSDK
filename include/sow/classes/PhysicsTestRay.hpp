@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/CCharacterUnk24D0View.hpp"
 
 namespace sow {
 
@@ -40,12 +39,7 @@ public:
     virtual BaseClass* GetTriggeringCharacter();  // slot 0x28, Lua PhysicsTestRay:GetTriggeringCharacter
     SOW_UNNAMED_SLOT virtual void Unk_029();  // slot 0x29, 1 implementation; returns void: 1 of 1 implementations returns nothing, none a value
 
-    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of PhysicsTestRay store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
-    CCharacterUnk24D0View* m_pUnk0128;           // +0x128  memory is reached through it, Steam 0x5041b5, GOG 0x233145
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x5041c0, GOG 0x233150
-    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1a532c1, GOG 0x1a74ca5
-    BaseClass* m_pUnk0140;                       // +0x140  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0120;           // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x140: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     uint32 m_Unk0148;                            // +0x148  only moved: written, Steam 0x182112, GOG 0x1ee642
     uint32 m_Unk014C;                            // +0x14C  only moved: written, Steam 0x182117, GOG 0x1ee647
     uint32 m_Unk0150;                            // +0x150  only moved: written, Steam 0x182122, GOG 0x1ee652
@@ -81,11 +75,7 @@ public:
     uint8 _pad_01C4[0x4];
 };
 static_assert(sizeof(PhysicsTestRay) == 0x1C8, "PhysicsTestRay size");
-static_assert(offsetof(PhysicsTestRay, m_pTable0120) == 0x120, "PhysicsTestRay::m_pTable0120");
-static_assert(offsetof(PhysicsTestRay, m_pUnk0128) == 0x128, "PhysicsTestRay::m_pUnk0128");
-static_assert(offsetof(PhysicsTestRay, m_pUnk0130) == 0x130, "PhysicsTestRay::m_pUnk0130");
-static_assert(offsetof(PhysicsTestRay, m_pUnk0138) == 0x138, "PhysicsTestRay::m_pUnk0138");
-static_assert(offsetof(PhysicsTestRay, m_pUnk0140) == 0x140, "PhysicsTestRay::m_pUnk0140");
+static_assert(offsetof(PhysicsTestRay, m_refUnk0120) == 0x120, "PhysicsTestRay::m_refUnk0120");
 static_assert(offsetof(PhysicsTestRay, m_Unk0148) == 0x148, "PhysicsTestRay::m_Unk0148");
 static_assert(offsetof(PhysicsTestRay, m_Unk014C) == 0x14C, "PhysicsTestRay::m_Unk014C");
 static_assert(offsetof(PhysicsTestRay, m_Unk0150) == 0x150, "PhysicsTestRay::m_Unk0150");

@@ -5,9 +5,8 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
-#include "sow/views/CombatExplosionUnk0150View.hpp"
+#include "sow/views/CombatExplosionUnk0168View.hpp"
 
 namespace sow {
 
@@ -68,41 +67,16 @@ public:
         return reinterpret_cast<void (*)(CombatExplosion*, GameBase*)>(at)(this, pOwner);
     }
 
-    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of CombatExplosion store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    AvianObjectUnk04B8View* m_pUnk0128;          // +0x128  memory is reached through it, Steam 0x11cdbf, GOG 0x1f9f82
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x11cdca, GOG 0x3312b6
-    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x775fe6, GOG 0x553832
-    CCharacterCombatView* m_pUnk0140;            // +0x140  memory is reached through it, Steam 0x10ea64, GOG 0x13d190
+    Reference<CCharacterCombatView> m_refUnk0120; // +0x120  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x140: memory is reached through it, Steam 0x10ea64, GOG 0x13d190
     // +0x140 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
-    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
-    //     The methods of CombatExplosion store 0x1daa5f8 (unnamed, 2 slots), 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
-    CombatExplosionUnk0150View* m_pUnk0150;      // +0x150  memory is reached through it, Steam 0x696a63, GOG 0x554ad0
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x696a6e, GOG 0x554adb
-    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x776003, GOG 0x55384f
-    struct Unk0168View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x696217, GOG 0x4b75b7
-        uint8 _pad_0008[0x8];
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x696c34, GOG 0x5d1608
-    };
-    Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x69620a, GOG 0x4b75aa
+    Reference<CombatExplosionUnk0168View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f5bc0, GOG 0x7f1940; what it leads to, at +0x168: memory is reached through it, Steam 0x69620a, GOG 0x4b75aa
     // +0x168 r:i64: Lua CombatExplosion:Explode, CombatExplosion:ExplodeAt, CombatExplosion:ExplodeFrom
     db::Combat_AOE* m_pCombatSpecialAttack;      // +0x170  derived
     //     Property CombatSpecialAttack: its class's reader 0x3da438 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("CombatSpecialAttack"), default). Its type by its uses: memory is reached through it, Steam 0xfe2e7, GOG 0x10d756. It leads to a Combat.AOE record: a getter of its settings is handed it, Steam 0x15bb88, GOG 0x5f7a98.
 };
 static_assert(sizeof(CombatExplosion) == 0x178, "CombatExplosion size");
-static_assert(offsetof(CombatExplosion, m_pTable0120) == 0x120, "CombatExplosion::m_pTable0120");
-static_assert(offsetof(CombatExplosion, m_pUnk0128) == 0x128, "CombatExplosion::m_pUnk0128");
-static_assert(offsetof(CombatExplosion, m_pUnk0130) == 0x130, "CombatExplosion::m_pUnk0130");
-static_assert(offsetof(CombatExplosion, m_pUnk0138) == 0x138, "CombatExplosion::m_pUnk0138");
-static_assert(offsetof(CombatExplosion, m_pUnk0140) == 0x140, "CombatExplosion::m_pUnk0140");
-static_assert(offsetof(CombatExplosion, m_pTable0148) == 0x148, "CombatExplosion::m_pTable0148");
-static_assert(offsetof(CombatExplosion, m_pUnk0150) == 0x150, "CombatExplosion::m_pUnk0150");
-static_assert(offsetof(CombatExplosion, m_pUnk0158) == 0x158, "CombatExplosion::m_pUnk0158");
-static_assert(offsetof(CombatExplosion, m_pUnk0160) == 0x160, "CombatExplosion::m_pUnk0160");
-static_assert(offsetof(CombatExplosion, m_pUnk0168) == 0x168, "CombatExplosion::m_pUnk0168");
+static_assert(offsetof(CombatExplosion, m_refUnk0120) == 0x120, "CombatExplosion::m_refUnk0120");
+static_assert(offsetof(CombatExplosion, m_refUnk0148) == 0x148, "CombatExplosion::m_refUnk0148");
 static_assert(offsetof(CombatExplosion, m_pCombatSpecialAttack) == 0x170, "CombatExplosion::m_pCombatSpecialAttack");
-static_assert(offsetof(CombatExplosion::Unk0168View, m_pUnk0000) == 0x0, "CombatExplosion::Unk0168View::m_pUnk0000");
-static_assert(offsetof(CombatExplosion::Unk0168View, m_pUnk0010) == 0x10, "CombatExplosion::Unk0168View::m_pUnk0010");
 
 }  // namespace sow

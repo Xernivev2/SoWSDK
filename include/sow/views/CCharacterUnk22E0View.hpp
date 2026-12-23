@@ -8,9 +8,9 @@
 namespace sow {
 
 // What 9 members point to (roadmap 3.14):
-//   CCharacter::m_pUnk22E0, CCharacterVisualization::m_pUnk03E0, CClientCinematicModel::m_pUnk0318, CWorldUICharacter::m_pUnk07A0,
-//   CharacterSeverModel::m_pUnk0190, CombatCompanionModelInstance::m_pUnk0150, CombatProp::m_pUnk0420, FactionMemberProp::m_pUnk0408,
-//   Prop::m_pUnk0168
+//   CCharacter::m_refUnk22C0, CCharacterVisualization::m_refUnk03C0, CClientCinematicModel::m_refUnk02F8, CWorldUICharacter::m_refUnk0780,
+//   CharacterSeverModel::m_refUnk0170, CombatCompanionModelInstance::m_refUnk0130, CombatProp::m_refUnk0400, FactionMemberProp::m_refUnk03E8,
+//   Prop::m_refUnk0148
 struct CCharacterUnk22E0View : ObjectView {
     void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x3f7d1d, GOG 0x2e06d8
     void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1c7eb3, GOG 0x2e094f

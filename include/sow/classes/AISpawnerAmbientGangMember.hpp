@@ -5,7 +5,6 @@
 
 #include "sow/classes/AISpawnerAmbientBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AISpawnerAmbientBodyGuardUnk01C8View.hpp"
 
 namespace sow {
 
@@ -62,12 +61,7 @@ public:
         return reinterpret_cast<void (*)(AISpawnerAmbientGangMember*, AISpawnerAmbientBase*)>(at)(this, pReferenceSpawner);
     }
 
-    void* m_pTable01C0;                          // +0x1C0  derived  the table of an object built in place here
-    //     The methods of AISpawnerAmbientGangMember store 0x1daa840 (unnamed, 2 slots) here.
-    AISpawnerAmbientBodyGuardUnk01C8View* m_pUnk01C8; // +0x1C8  memory is reached through it, Steam 0x167657, GOG 0x19c933
-    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x167662, GOG 0x19c93e
-    void* m_pUnk01D8;                            // +0x1D8  an address is stored in it, Steam 0x1ac4fdf, GOG 0x1ae5f03
-    uint64 m_Unk01E0;                            // +0x1E0  kind not proven: compared, Steam 0x16763e, GOG 0x19c91a
+    Reference<void> m_refUnk01C0;                // +0x1C0  a reference: the table of one lies in it, its type's function Steam 0x7f54b0, GOG 0x7f1230; what it leads to, at +0x1E0: kind not proven: compared, Steam 0x16763e, GOG 0x19c91a
     // +0x1E0 ptr/r:i64: Lua AISpawnerAmbientGangMember:GetGangSize
     // +0x1E8 w:i64: Lua AISpawnerAmbientGangMember:SetGangLeader
     uint8 _pad_01E8[0x8];
@@ -83,11 +77,7 @@ public:
     uint8 _pad_0202[0x6];
 };
 static_assert(sizeof(AISpawnerAmbientGangMember) == 0x208, "AISpawnerAmbientGangMember size");
-static_assert(offsetof(AISpawnerAmbientGangMember, m_pTable01C0) == 0x1C0, "AISpawnerAmbientGangMember::m_pTable01C0");
-static_assert(offsetof(AISpawnerAmbientGangMember, m_pUnk01C8) == 0x1C8, "AISpawnerAmbientGangMember::m_pUnk01C8");
-static_assert(offsetof(AISpawnerAmbientGangMember, m_pUnk01D0) == 0x1D0, "AISpawnerAmbientGangMember::m_pUnk01D0");
-static_assert(offsetof(AISpawnerAmbientGangMember, m_pUnk01D8) == 0x1D8, "AISpawnerAmbientGangMember::m_pUnk01D8");
-static_assert(offsetof(AISpawnerAmbientGangMember, m_Unk01E0) == 0x1E0, "AISpawnerAmbientGangMember::m_Unk01E0");
+static_assert(offsetof(AISpawnerAmbientGangMember, m_refUnk01C0) == 0x1C0, "AISpawnerAmbientGangMember::m_refUnk01C0");
 static_assert(offsetof(AISpawnerAmbientGangMember, m_nUnk01F0) == 0x1F0, "AISpawnerAmbientGangMember::m_nUnk01F0");
 static_assert(offsetof(AISpawnerAmbientGangMember, m_nAIType) == 0x1F8, "AISpawnerAmbientGangMember::m_nAIType");
 static_assert(offsetof(AISpawnerAmbientGangMember, m_bCanSpawnWithoutTrait) == 0x200, "AISpawnerAmbientGangMember::m_bCanSpawnWithoutTrait");

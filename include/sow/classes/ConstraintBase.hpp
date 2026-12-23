@@ -5,7 +5,6 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
@@ -47,19 +46,9 @@ public:
     void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x3edc4d, GOG 0x372291
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x1ce411, GOG 0x3af8d9
     // +0x128 r:i64: Lua ConstraintBase:Reset
-    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    AnimatedCameraRigUnk0358View* m_pUnk0138;    // +0x138  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
-    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x1a60d9b, GOG 0x1a8277f
-    BaseClass* m_pUnk0150;                       // +0x150  memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x150: memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x150 ptr/r:i64: Lua ConstraintBase:Reset
-    void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
-    //     The methods of ConstraintBase, ConstraintHinge, ConstraintLimitedHinge and 5 more store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    AnimatedCameraRigUnk0358View* m_pUnk0160;    // +0x160  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
-    void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x1a60db0, GOG 0x1a82794
-    BaseClass* m_pUnk0178;                       // +0x178  memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0158;           // +0x158  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x178: memory is reached through it, Steam 0x274ce2, GOG 0x2af07e; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     // +0x178 ptr/r:i64: Lua ConstraintBase:Reset
     uint8 m_Unk0180;                             // +0x180  kind not proven: compared with zero, Steam 0x1a6155a, GOG 0x1a82e9d
     // +0x180 r:i8: Lua ConstraintBase:Reset
@@ -70,16 +59,8 @@ public:
 static_assert(sizeof(ConstraintBase) == 0x188, "ConstraintBase size");
 static_assert(offsetof(ConstraintBase, m_pUnk0120) == 0x120, "ConstraintBase::m_pUnk0120");
 static_assert(offsetof(ConstraintBase, m_pUnk0128) == 0x128, "ConstraintBase::m_pUnk0128");
-static_assert(offsetof(ConstraintBase, m_pTable0130) == 0x130, "ConstraintBase::m_pTable0130");
-static_assert(offsetof(ConstraintBase, m_pUnk0138) == 0x138, "ConstraintBase::m_pUnk0138");
-static_assert(offsetof(ConstraintBase, m_pUnk0140) == 0x140, "ConstraintBase::m_pUnk0140");
-static_assert(offsetof(ConstraintBase, m_pUnk0148) == 0x148, "ConstraintBase::m_pUnk0148");
-static_assert(offsetof(ConstraintBase, m_pUnk0150) == 0x150, "ConstraintBase::m_pUnk0150");
-static_assert(offsetof(ConstraintBase, m_pTable0158) == 0x158, "ConstraintBase::m_pTable0158");
-static_assert(offsetof(ConstraintBase, m_pUnk0160) == 0x160, "ConstraintBase::m_pUnk0160");
-static_assert(offsetof(ConstraintBase, m_pUnk0168) == 0x168, "ConstraintBase::m_pUnk0168");
-static_assert(offsetof(ConstraintBase, m_pUnk0170) == 0x170, "ConstraintBase::m_pUnk0170");
-static_assert(offsetof(ConstraintBase, m_pUnk0178) == 0x178, "ConstraintBase::m_pUnk0178");
+static_assert(offsetof(ConstraintBase, m_refUnk0130) == 0x130, "ConstraintBase::m_refUnk0130");
+static_assert(offsetof(ConstraintBase, m_refUnk0158) == 0x158, "ConstraintBase::m_refUnk0158");
 static_assert(offsetof(ConstraintBase, m_Unk0180) == 0x180, "ConstraintBase::m_Unk0180");
 static_assert(offsetof(ConstraintBase, m_bUnk0181) == 0x181, "ConstraintBase::m_bUnk0181");
 

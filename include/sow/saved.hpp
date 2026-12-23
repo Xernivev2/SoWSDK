@@ -66,26 +66,6 @@ class Quest;
 
 namespace sow::saved {
 
-// A place in a linked list: its head, or one that hangs in it. Both lead to the place itself where nothing else is in the list.
-struct Link {
-    Link* m_pNext;
-    Link* m_pPrev;
-};
-
-// How the game refers to an object that may go: the reference hangs in a list the object keeps of them.
-template <class T>
-struct Reference {
-    void*      m_pTable;    // its functions
-    Link       m_Link;
-    Reference* m_pThis;     // its own address
-    T*         m_pTarget;   // null where it refers to nothing
-
-    T* get() const noexcept { return m_pTarget; }
-    T* operator->() const noexcept { return m_pTarget; }
-    explicit operator bool() const noexcept { return m_pTarget != nullptr; }
-};
-static_assert(sizeof(Link) == 0x10 && sizeof(Reference<void*>) == 0x28, "Reference");
-
 // A list the game keeps as its first element's address and how many there are.
 template <class T>
 struct Array {

@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
@@ -43,11 +42,7 @@ public:
         uint32 m_nUnk0008;                       // +0x8  used as an unsigned number, Steam 0x176316, GOG 0x1e286a
     };
     Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x176305, GOG 0x1e2859
-    void* m_pUnk0130;                            // +0x130  an address is stored in it, Steam 0x10ce9c, GOG 0x1fd6a7
-    AnimatedCameraRigUnk0358View* m_pUnk0138;    // +0x138  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
-    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x19101e, GOG 0x1fd69e
-    BaseClass* m_pUnk0150;                       // +0x150  memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x150: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk0160;                            // +0x160  kind not proven: used as an integer, Steam 0x114ad75, GOG 0x187f4a9
     uint8 _pad_0168[0x4];
@@ -111,11 +106,7 @@ public:
 static_assert(sizeof(InventoryModel) == 0x1F0, "InventoryModel size");
 static_assert(offsetof(InventoryModel, m_pUnk0120) == 0x120, "InventoryModel::m_pUnk0120");
 static_assert(offsetof(InventoryModel, m_pUnk0128) == 0x128, "InventoryModel::m_pUnk0128");
-static_assert(offsetof(InventoryModel, m_pUnk0130) == 0x130, "InventoryModel::m_pUnk0130");
-static_assert(offsetof(InventoryModel, m_pUnk0138) == 0x138, "InventoryModel::m_pUnk0138");
-static_assert(offsetof(InventoryModel, m_pUnk0140) == 0x140, "InventoryModel::m_pUnk0140");
-static_assert(offsetof(InventoryModel, m_pUnk0148) == 0x148, "InventoryModel::m_pUnk0148");
-static_assert(offsetof(InventoryModel, m_pUnk0150) == 0x150, "InventoryModel::m_pUnk0150");
+static_assert(offsetof(InventoryModel, m_refUnk0130) == 0x130, "InventoryModel::m_refUnk0130");
 static_assert(offsetof(InventoryModel, m_pUnk0158) == 0x158, "InventoryModel::m_pUnk0158");
 static_assert(offsetof(InventoryModel, m_Unk0160) == 0x160, "InventoryModel::m_Unk0160");
 static_assert(offsetof(InventoryModel, m_Unk016C) == 0x16C, "InventoryModel::m_Unk016C");

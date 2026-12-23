@@ -16,17 +16,14 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
-#include "sow/views/CCharacterUnk24D0View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0158View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0160View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
-#include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
 
 namespace sow {
 
@@ -64,25 +61,13 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk0140; // +0x140  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk0148; // +0x148  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk0150; // +0x150  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
-    void* m_pUnk0158;                            // +0x158  an address is stored in it, Steam 0x10ce9c, GOG 0x18e11d
-    AnimatedCameraRigUnk0358View* m_pUnk0160;    // +0x160  memory is reached through it, Steam 0x10cea6, GOG 0x18e128
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x10ceb1, GOG 0x18e133
-    void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x4edfc8, GOG 0x18e1f8
-    BaseClass* m_pUnk0178;                       // +0x178  memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    void* m_pUnk0180;                            // +0x180  an address is stored in it, Steam 0x10ce9c, GOG 0x18e0d8
-    AnimatedCameraRigUnk0358View* m_pUnk0188;    // +0x188  memory is reached through it, Steam 0x10cea6, GOG 0x18e0e3
-    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x10ceb1, GOG 0x18e0ee
-    void* m_pUnk0198;                            // +0x198  an address is stored in it, Steam 0x4edfde, GOG 0x18e20e
-    BaseClass* m_pUnk01A0;                       // +0x1A0  memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0158;           // +0x158  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x178: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0180;           // +0x180  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x1A0: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     float m_fUnk01A8;                            // +0x1A8  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk01AC;                            // +0x1AC  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk01B0;                            // +0x1B0  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788
     uint8 _pad_01B4[0x14];
-    void* m_pUnk01C8;                            // +0x1C8  an address is stored in it, Steam 0x4ede21, GOG 0x18e08d
-    CClientCinematicEffectSeqUnk01F0View* m_pUnk01D0; // +0x1D0  memory is reached through it, Steam 0x4ede2f, GOG 0x18e09b
-    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x4ede3a, GOG 0x18e0a6
-    void* m_pUnk01E0;                            // +0x1E0  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
-    uint64 m_Unk01E8;                            // +0x1E8  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
+    Reference<void> m_refUnk01C8;                // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at +0x1E8: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
     db::Client_ClientFXSequence* m_pUnk01F0;     // +0x1F0  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk01F8;                            // +0x1F8  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0200;                            // +0x200  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
@@ -106,25 +91,13 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk0248; // +0x248  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk0250; // +0x250  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk0258; // +0x258  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
-    void* m_pUnk0260;                            // +0x260  an address is stored in it, Steam 0x10ce9c, GOG 0x18e11d
-    AnimatedCameraRigUnk0358View* m_pUnk0268;    // +0x268  memory is reached through it, Steam 0x10cea6, GOG 0x18e128
-    void* m_pUnk0270;                            // +0x270  memory is reached through it, Steam 0x10ceb1, GOG 0x18e133
-    void* m_pUnk0278;                            // +0x278  an address is stored in it, Steam 0x4edfc8, GOG 0x18e1f8
-    BaseClass* m_pUnk0280;                       // +0x280  memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    void* m_pUnk0288;                            // +0x288  an address is stored in it, Steam 0x10ce9c, GOG 0x18e0d8
-    AnimatedCameraRigUnk0358View* m_pUnk0290;    // +0x290  memory is reached through it, Steam 0x10cea6, GOG 0x18e0e3
-    void* m_pUnk0298;                            // +0x298  memory is reached through it, Steam 0x10ceb1, GOG 0x18e0ee
-    void* m_pUnk02A0;                            // +0x2A0  an address is stored in it, Steam 0x4edfde, GOG 0x18e20e
-    BaseClass* m_pUnk02A8;                       // +0x2A8  memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0260;           // +0x260  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x280: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0288;           // +0x288  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x2A8: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     float m_fUnk02B0;                            // +0x2B0  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk02B4;                            // +0x2B4  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk02B8;                            // +0x2B8  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788
     uint8 _pad_02BC[0x14];
-    void* m_pUnk02D0;                            // +0x2D0  an address is stored in it, Steam 0x4ede21, GOG 0x18e08d
-    CClientCinematicEffectSeqUnk01F0View* m_pUnk02D8; // +0x2D8  memory is reached through it, Steam 0x4ede2f, GOG 0x18e09b
-    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x4ede3a, GOG 0x18e0a6
-    void* m_pUnk02E8;                            // +0x2E8  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
-    uint64 m_Unk02F0;                            // +0x2F0  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
+    Reference<void> m_refUnk02D0;                // +0x2D0  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at +0x2F0: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
     db::Client_ClientFXSequence* m_pUnk02F8;     // +0x2F8  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0300;                            // +0x300  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0308;                            // +0x308  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
@@ -198,11 +171,7 @@ public:
     uint8 _pad_0518[0x4];
     uint8 m_Unk051C;                             // +0x51C  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_051D[0x3];
-    void* m_pUnk0520;                            // +0x520  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnk0528; // +0x528  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnk0530;                            // +0x530  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnk0538;                            // +0x538  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_0540[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnk0520; // +0x520  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnk0548; // +0x548  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0550;                            // +0x550  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0558[0x4];
@@ -213,12 +182,7 @@ public:
     AnimatedCameraAnchorUnk0360View* m_pUnk0578; // +0x578  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnk0580; // +0x580  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
     uint8 _pad_0588[0x8];
-    void* m_pTable0590;                          // +0x590  derived  the table of an object built in place here
-    //     The methods of CGlyphItemModel store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
-    CCharacterUnk24D0View* m_pUnk0598;           // +0x598  memory is reached through it, Steam 0x5041b5, GOG 0x233145
-    void* m_pUnk05A0;                            // +0x5A0  memory is reached through it, Steam 0x5041c0, GOG 0x233150
-    void* m_pUnk05A8;                            // +0x5A8  an address is stored in it, Steam 0x1d6e5bc, GOG 0x1d8813c
-    BaseClass* m_pUnk05B0;                       // +0x5B0  memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0590;           // +0x590  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x5B0: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     db::Model* m_pUnk05B8;                       // +0x5B8  it leads to a Model record: a getter of its settings is handed it, Steam 0x1cb584, GOG 0x3235d0; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint8 _pad_05C0[0xC];
     uint8 m_Unk05CC;                             // +0x5CC  kind not proven: set to 1, Steam 0x1d6e5da, GOG 0x1d8815a
@@ -232,24 +196,12 @@ static_assert(offsetof(CGlyphItemModel, m_pUnk0138) == 0x138, "CGlyphItemModel::
 static_assert(offsetof(CGlyphItemModel, m_pUnk0140) == 0x140, "CGlyphItemModel::m_pUnk0140");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0148) == 0x148, "CGlyphItemModel::m_pUnk0148");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0150) == 0x150, "CGlyphItemModel::m_pUnk0150");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0158) == 0x158, "CGlyphItemModel::m_pUnk0158");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0160) == 0x160, "CGlyphItemModel::m_pUnk0160");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0168) == 0x168, "CGlyphItemModel::m_pUnk0168");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0170) == 0x170, "CGlyphItemModel::m_pUnk0170");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0178) == 0x178, "CGlyphItemModel::m_pUnk0178");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0180) == 0x180, "CGlyphItemModel::m_pUnk0180");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0188) == 0x188, "CGlyphItemModel::m_pUnk0188");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0190) == 0x190, "CGlyphItemModel::m_pUnk0190");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0198) == 0x198, "CGlyphItemModel::m_pUnk0198");
-static_assert(offsetof(CGlyphItemModel, m_pUnk01A0) == 0x1A0, "CGlyphItemModel::m_pUnk01A0");
+static_assert(offsetof(CGlyphItemModel, m_refUnk0158) == 0x158, "CGlyphItemModel::m_refUnk0158");
+static_assert(offsetof(CGlyphItemModel, m_refUnk0180) == 0x180, "CGlyphItemModel::m_refUnk0180");
 static_assert(offsetof(CGlyphItemModel, m_fUnk01A8) == 0x1A8, "CGlyphItemModel::m_fUnk01A8");
 static_assert(offsetof(CGlyphItemModel, m_fUnk01AC) == 0x1AC, "CGlyphItemModel::m_fUnk01AC");
 static_assert(offsetof(CGlyphItemModel, m_fUnk01B0) == 0x1B0, "CGlyphItemModel::m_fUnk01B0");
-static_assert(offsetof(CGlyphItemModel, m_pUnk01C8) == 0x1C8, "CGlyphItemModel::m_pUnk01C8");
-static_assert(offsetof(CGlyphItemModel, m_pUnk01D0) == 0x1D0, "CGlyphItemModel::m_pUnk01D0");
-static_assert(offsetof(CGlyphItemModel, m_pUnk01D8) == 0x1D8, "CGlyphItemModel::m_pUnk01D8");
-static_assert(offsetof(CGlyphItemModel, m_pUnk01E0) == 0x1E0, "CGlyphItemModel::m_pUnk01E0");
-static_assert(offsetof(CGlyphItemModel, m_Unk01E8) == 0x1E8, "CGlyphItemModel::m_Unk01E8");
+static_assert(offsetof(CGlyphItemModel, m_refUnk01C8) == 0x1C8, "CGlyphItemModel::m_refUnk01C8");
 static_assert(offsetof(CGlyphItemModel, m_pUnk01F0) == 0x1F0, "CGlyphItemModel::m_pUnk01F0");
 static_assert(offsetof(CGlyphItemModel, m_Unk01F8) == 0x1F8, "CGlyphItemModel::m_Unk01F8");
 static_assert(offsetof(CGlyphItemModel, m_Unk0200) == 0x200, "CGlyphItemModel::m_Unk0200");
@@ -268,24 +220,12 @@ static_assert(offsetof(CGlyphItemModel, m_pUnk0240) == 0x240, "CGlyphItemModel::
 static_assert(offsetof(CGlyphItemModel, m_pUnk0248) == 0x248, "CGlyphItemModel::m_pUnk0248");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0250) == 0x250, "CGlyphItemModel::m_pUnk0250");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0258) == 0x258, "CGlyphItemModel::m_pUnk0258");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0260) == 0x260, "CGlyphItemModel::m_pUnk0260");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0268) == 0x268, "CGlyphItemModel::m_pUnk0268");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0270) == 0x270, "CGlyphItemModel::m_pUnk0270");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0278) == 0x278, "CGlyphItemModel::m_pUnk0278");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0280) == 0x280, "CGlyphItemModel::m_pUnk0280");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0288) == 0x288, "CGlyphItemModel::m_pUnk0288");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0290) == 0x290, "CGlyphItemModel::m_pUnk0290");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0298) == 0x298, "CGlyphItemModel::m_pUnk0298");
-static_assert(offsetof(CGlyphItemModel, m_pUnk02A0) == 0x2A0, "CGlyphItemModel::m_pUnk02A0");
-static_assert(offsetof(CGlyphItemModel, m_pUnk02A8) == 0x2A8, "CGlyphItemModel::m_pUnk02A8");
+static_assert(offsetof(CGlyphItemModel, m_refUnk0260) == 0x260, "CGlyphItemModel::m_refUnk0260");
+static_assert(offsetof(CGlyphItemModel, m_refUnk0288) == 0x288, "CGlyphItemModel::m_refUnk0288");
 static_assert(offsetof(CGlyphItemModel, m_fUnk02B0) == 0x2B0, "CGlyphItemModel::m_fUnk02B0");
 static_assert(offsetof(CGlyphItemModel, m_fUnk02B4) == 0x2B4, "CGlyphItemModel::m_fUnk02B4");
 static_assert(offsetof(CGlyphItemModel, m_fUnk02B8) == 0x2B8, "CGlyphItemModel::m_fUnk02B8");
-static_assert(offsetof(CGlyphItemModel, m_pUnk02D0) == 0x2D0, "CGlyphItemModel::m_pUnk02D0");
-static_assert(offsetof(CGlyphItemModel, m_pUnk02D8) == 0x2D8, "CGlyphItemModel::m_pUnk02D8");
-static_assert(offsetof(CGlyphItemModel, m_pUnk02E0) == 0x2E0, "CGlyphItemModel::m_pUnk02E0");
-static_assert(offsetof(CGlyphItemModel, m_pUnk02E8) == 0x2E8, "CGlyphItemModel::m_pUnk02E8");
-static_assert(offsetof(CGlyphItemModel, m_Unk02F0) == 0x2F0, "CGlyphItemModel::m_Unk02F0");
+static_assert(offsetof(CGlyphItemModel, m_refUnk02D0) == 0x2D0, "CGlyphItemModel::m_refUnk02D0");
 static_assert(offsetof(CGlyphItemModel, m_pUnk02F8) == 0x2F8, "CGlyphItemModel::m_pUnk02F8");
 static_assert(offsetof(CGlyphItemModel, m_Unk0300) == 0x300, "CGlyphItemModel::m_Unk0300");
 static_assert(offsetof(CGlyphItemModel, m_Unk0308) == 0x308, "CGlyphItemModel::m_Unk0308");
@@ -341,21 +281,14 @@ static_assert(offsetof(CGlyphItemModel, m_pUnk0500) == 0x500, "CGlyphItemModel::
 static_assert(offsetof(CGlyphItemModel, m_pUnk0508) == 0x508, "CGlyphItemModel::m_pUnk0508");
 static_assert(offsetof(CGlyphItemModel, m_Unk0510) == 0x510, "CGlyphItemModel::m_Unk0510");
 static_assert(offsetof(CGlyphItemModel, m_Unk051C) == 0x51C, "CGlyphItemModel::m_Unk051C");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0520) == 0x520, "CGlyphItemModel::m_pUnk0520");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0528) == 0x528, "CGlyphItemModel::m_pUnk0528");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0530) == 0x530, "CGlyphItemModel::m_pUnk0530");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0538) == 0x538, "CGlyphItemModel::m_pUnk0538");
+static_assert(offsetof(CGlyphItemModel, m_refUnk0520) == 0x520, "CGlyphItemModel::m_refUnk0520");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0548) == 0x548, "CGlyphItemModel::m_pUnk0548");
 static_assert(offsetof(CGlyphItemModel, m_Unk0550) == 0x550, "CGlyphItemModel::m_Unk0550");
 static_assert(offsetof(CGlyphItemModel, m_Unk055C) == 0x55C, "CGlyphItemModel::m_Unk055C");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0570) == 0x570, "CGlyphItemModel::m_pUnk0570");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0578) == 0x578, "CGlyphItemModel::m_pUnk0578");
 static_assert(offsetof(CGlyphItemModel, m_pUnk0580) == 0x580, "CGlyphItemModel::m_pUnk0580");
-static_assert(offsetof(CGlyphItemModel, m_pTable0590) == 0x590, "CGlyphItemModel::m_pTable0590");
-static_assert(offsetof(CGlyphItemModel, m_pUnk0598) == 0x598, "CGlyphItemModel::m_pUnk0598");
-static_assert(offsetof(CGlyphItemModel, m_pUnk05A0) == 0x5A0, "CGlyphItemModel::m_pUnk05A0");
-static_assert(offsetof(CGlyphItemModel, m_pUnk05A8) == 0x5A8, "CGlyphItemModel::m_pUnk05A8");
-static_assert(offsetof(CGlyphItemModel, m_pUnk05B0) == 0x5B0, "CGlyphItemModel::m_pUnk05B0");
+static_assert(offsetof(CGlyphItemModel, m_refUnk0590) == 0x590, "CGlyphItemModel::m_refUnk0590");
 static_assert(offsetof(CGlyphItemModel, m_pUnk05B8) == 0x5B8, "CGlyphItemModel::m_pUnk05B8");
 static_assert(offsetof(CGlyphItemModel, m_Unk05CC) == 0x5CC, "CGlyphItemModel::m_Unk05CC");
 

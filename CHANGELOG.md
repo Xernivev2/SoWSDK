@@ -349,6 +349,15 @@ virtual function is a breaking change.
   CHANGED: the views those pointers had are gone (`CCharacter::InventoryView`, `Quest::Unk0210View` and nine more); `Quest`'s two accessor names are the save
   code's in `saved::SimEvent`: `m_pSimEventRecord` is `m_pSimEvent`, `m_pSimEventUnlockSubjectTrait` is `m_pSubjectTrait`.
   22 new mutants: 2,490 in all.
+- Item 3.18, step 1: the references to objects that may go, in the engine's classes. 301 members in 106 classes are a `Reference<T>` (`sow/core.hpp`),
+  which a mod uses as the pointer it holds and which the game clears when the object goes: `CombatProp::m_refUnk04B8` leads to a `QuestTrigger`. All
+  that is known of one is known of every other of its type, so 119 lead to a class or a saved object and 139 to a view; 43 are a `Reference<void>`.
+  The 11 whose pointer has a name keep it, a pointer as before (`m_pCombat`), behind a `ReferenceLink`.
+  CHANGED: what a reference was read as is one member now: `Quest::m_pUnk0210` is `Quest::m_refUnk01F0`, `QuestRelay::m_pUnk0140` is
+  `QuestRelay::m_refUnk0120`, and 129 table pointers inside one (`m_pTable01F0`) are gone with it. Four names a script hands on as a number are
+  pointers: `CCharacter::m_nActiveQuest` is `m_pActiveQuest`, `m_nObjectAttachedTo` is `m_pObjectAttachedTo`, `CPlayerObj::m_nCheckpointRespawnObject` is
+  `m_pCheckpointRespawnObject`, `TeleportPoint::m_nRelativeObject` is `m_pRelativeObject`. Views several members share may be named after another of them.
+  69 new mutants: 2,559 in all.
 
 ## 0.2.0 (2026-12-18)
 

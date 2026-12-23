@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/AINodeSmartObject.hpp"
-#include "sow/views/AINodeAnimatedAttackUnk02D0View.hpp"
+#include "sow/views/AINodeBattleUnk0268View.hpp"
 
 namespace sow {
 
@@ -36,36 +36,18 @@ public:
     float m_fRadius;                             // +0x2B8  derived
     //     Property Radius: its class's reader 0x1acbe7c stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_02BC[0x4];
-    void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
-    //     The methods of AINodeDetour store 0x1daa9e0 (unnamed, 2 slots) here.
-    AINodeAnimatedAttackUnk02D0View* m_pUnk02C8; // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x1acb9e9, GOG 0x1aeaf69
-    uint64 m_Unk02E0;                            // +0x2E0  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2E0: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     float m_fUnk02E8;                            // +0x2E8  a float instruction uses it, Steam 0x1acb94d, GOG 0x1aeaecd
     uint8 _pad_02EC[0x4];
-    void* m_pTable02F0;                          // +0x2F0  derived  the table of an object built in place here
-    //     The methods of AINodeDetour store 0x1daa9e0 (unnamed, 2 slots) here.
-    AINodeAnimatedAttackUnk02D0View* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk0308;                            // +0x308  an address is stored in it, Steam 0x1acb9fe, GOG 0x1aeaf7e
-    uint64 m_Unk0310;                            // +0x310  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02F0; // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x310: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     // +0x318  8 bytes moved at once, one field or several: written, Steam 0x1acbf96, GOG 0x1aeb516
     uint8 _pad_0318[0x8];
 };
 static_assert(sizeof(AINodeDetour) == 0x320, "AINodeDetour size");
 static_assert(offsetof(AINodeDetour, m_nUnk02B0) == 0x2B0, "AINodeDetour::m_nUnk02B0");
 static_assert(offsetof(AINodeDetour, m_fRadius) == 0x2B8, "AINodeDetour::m_fRadius");
-static_assert(offsetof(AINodeDetour, m_pTable02C0) == 0x2C0, "AINodeDetour::m_pTable02C0");
-static_assert(offsetof(AINodeDetour, m_pUnk02C8) == 0x2C8, "AINodeDetour::m_pUnk02C8");
-static_assert(offsetof(AINodeDetour, m_pUnk02D0) == 0x2D0, "AINodeDetour::m_pUnk02D0");
-static_assert(offsetof(AINodeDetour, m_pUnk02D8) == 0x2D8, "AINodeDetour::m_pUnk02D8");
-static_assert(offsetof(AINodeDetour, m_Unk02E0) == 0x2E0, "AINodeDetour::m_Unk02E0");
+static_assert(offsetof(AINodeDetour, m_refUnk02C0) == 0x2C0, "AINodeDetour::m_refUnk02C0");
 static_assert(offsetof(AINodeDetour, m_fUnk02E8) == 0x2E8, "AINodeDetour::m_fUnk02E8");
-static_assert(offsetof(AINodeDetour, m_pTable02F0) == 0x2F0, "AINodeDetour::m_pTable02F0");
-static_assert(offsetof(AINodeDetour, m_pUnk02F8) == 0x2F8, "AINodeDetour::m_pUnk02F8");
-static_assert(offsetof(AINodeDetour, m_pUnk0300) == 0x300, "AINodeDetour::m_pUnk0300");
-static_assert(offsetof(AINodeDetour, m_pUnk0308) == 0x308, "AINodeDetour::m_pUnk0308");
-static_assert(offsetof(AINodeDetour, m_Unk0310) == 0x310, "AINodeDetour::m_Unk0310");
+static_assert(offsetof(AINodeDetour, m_refUnk02F0) == 0x2F0, "AINodeDetour::m_refUnk02F0");
 
 }  // namespace sow

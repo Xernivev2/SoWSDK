@@ -22,12 +22,13 @@ struct Combat_Tree;
 struct FXLookup_Key;
 }  // namespace db
 
-// What 19 members point to (roadmap 3.14):
-//   AvianObject::m_pUnk04D0, AvianObject::m_pUnk04F8, CCharacter::m_pCombat, CCharacter::m_pUnk2978,
-//   CWorldUICharacter::m_pUnk04C8, CWorldUICharacter::m_pUnk0618, CombatExplosion::m_pUnk0140, CombatProjectile::m_pUnk0148,
-//   CombatProjectile::m_pUnk0270, CombatProjectileEmitter::m_pUnk0148, CombatProp::m_pUnk03E8, DynamicObjectGroupBrush::m_pUnk0170,
-//   FactionMemberProp::m_pUnk03D0, InventoryItemUI::m_pUnk0918, SeeingStone::m_pUnk01D8, SpiderObject::m_pUnk0420,
-//   SpiderObject::m_pUnk08E0, WorldFocusPuzzle::m_pUnk0190, WorldPuzzleDoor::m_pUnk0180
+// What 24 members point to (roadmap 3.14):
+//   AvianObject::m_refUnk04B0, AvianObject::m_refUnk04D8, CCharacter::m_pCombat, CCharacter::m_refUnk2600,
+//   CCharacter::m_refUnk2958, CCharacterVisualization::m_refUnk03E8, CPlayerObj::m_refUnk2CE0, CWorldUICharacter::m_refUnk04A8,
+//   CWorldUICharacter::m_refUnk05F8, CWorldUICharacter::m_refUnk0620, CombatExplosion::m_refUnk0120, CombatProjectile::m_refUnk0128,
+//   CombatProjectile::m_refUnk0250, CombatProjectileEmitter::m_refUnk0128, CombatProp::m_refUnk03C8, DynamicObjectGroupBrush::m_refUnk0150,
+//   FactionMemberProp::m_refUnk03B0, InventoryItemUI::m_refUnk08F8, NPC::m_refUnk2E98, SeeingStone::m_refUnk01B8,
+//   SpiderObject::m_refUnk0400, SpiderObject::m_refUnk08C0, WorldFocusPuzzle::m_refUnk0170, WorldPuzzleDoor::m_refUnk0160
 struct CCharacterCombatView : ObjectView {
     void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x15c8ad, GOG 0x1900a6
     void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x15c8f1, GOG 0x31fec7

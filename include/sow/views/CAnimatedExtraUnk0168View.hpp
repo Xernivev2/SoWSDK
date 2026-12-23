@@ -8,7 +8,7 @@
 namespace sow {
 
 // What 2 members point to (roadmap 3.14):
-//   CAnimatedExtra::m_pUnk0168, CCharacter::m_pUnk2378
+//   CAnimatedExtra::m_refUnk0148, CCharacter::m_refUnk2358
 struct CAnimatedExtraUnk0168View : ObjectView {
     uint8 _pad_0000[0x18];
     void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0xd45698, GOG 0xd24bf8

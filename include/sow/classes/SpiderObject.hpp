@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/AINodeUsableAbstractUnk0180View.hpp"
 #include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
@@ -18,15 +17,12 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 #include "sow/views/AvianObjectUnk03C8View.hpp"
-#include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
-#include "sow/views/CCharacterUnk0588View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 
 namespace sow {
 
@@ -38,6 +34,7 @@ struct Record;
 }  // namespace db
 
 class BaseClass;
+class CCharacter;
 
 // SpiderObject
 //   size 0x970 (2416 bytes), concrete, ClassDef flags 0x1
@@ -123,11 +120,7 @@ public:
     float m_fUnk02D4;                            // +0x2D4  a float instruction uses it, Steam 0x2ffc81, GOG 0x200dd1
     float m_fUnk02D8;                            // +0x2D8  a float instruction uses it, Steam 0x2ffc8d, GOG 0x200ddd
     float m_fUnk02DC;                            // +0x2DC  a float instruction uses it, Steam 0x2ffcb2, GOG 0x200e02
-    void* m_pUnk02E0;                            // +0x2E0  an address is stored in it, Steam 0x3f51cb, GOG 0x162e50
-    CCharacterUnk0588View* m_pUnk02E8;           // +0x2E8  memory is reached through it, Steam 0x4c8fea, GOG 0x162e5a
-    void* m_pUnk02F0;                            // +0x2F0  memory is reached through it, Steam 0x4c8ff5, GOG 0x162e65
-    void* m_pUnk02F8;                            // +0x2F8  an address is stored in it, Steam 0x3f51c2, GOG 0x2dc2c2
-    uint8 _pad_0300[0x8];
+    Reference<CCharacter> m_refUnk02E0;          // +0x2E0  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020
     uint32 m_Unk0308;                            // +0x308  only moved: read, Steam 0x2ffbda, GOG 0x200d2a
     uint8 _pad_030C[0x80];
     uint8 m_Unk038C;                             // +0x38C  only moved: set to 0, Steam 0x3f4669, GOG 0x37e0e9
@@ -137,17 +130,10 @@ public:
     uint8 m_Unk03AD;                             // +0x3AD  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_03AE[0xE];
     uint32 m_Unk03BC;                            // +0x3BC  only moved: written, Steam 0x2ffb93, GOG 0x200ce3
-    void* m_pUnk03C0;                            // +0x3C0  an address is stored in it, Steam 0x10ce9c, GOG 0x174abf
-    AnimatedCameraRigUnk0358View* m_pUnk03C8;    // +0x3C8  memory is reached through it, Steam 0x10cea6, GOG 0x1fdc01
-    void* m_pUnk03D0;                            // +0x3D0  memory is reached through it, Steam 0x10ceb1, GOG 0x1fdc0c
-    void* m_pUnk03D8;                            // +0x3D8  an address is stored in it, Steam 0x1c3412, GOG 0x174ab6
+    Reference<BaseClass> m_refUnk03C0;           // +0x3C0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
     // +0x3F8  8 bytes moved at once, one field or several: written, Steam 0x2ffb85, GOG 0x200cd5
-    uint8 _pad_03E0[0x20];
-    void* m_pUnk0400;                            // +0x400  an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
-    AvianObjectUnk04B8View* m_pUnk0408;          // +0x408  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
-    void* m_pUnk0410;                            // +0x410  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
-    void* m_pUnk0418;                            // +0x418  an address is stored in it, Steam 0x2e2102, GOG 0x32d0a6
-    CCharacterCombatView* m_pUnk0420;            // +0x420  memory is reached through it, Steam 0x190e86, GOG 0x1fd506
+    uint8 _pad_03E8[0x18];
+    Reference<CCharacterCombatView> m_refUnk0400; // +0x400  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x420: memory is reached through it, Steam 0x190e86, GOG 0x1fd506
     uint8 _pad_0428[0x2];
     uint8 m_Unk042A;                             // +0x42A  kind not proven: set to 1, Steam 0x7f3860, GOG 0x7ef620
     uint8 m_Unk042B;                             // +0x42B  kind not proven: set to 1, Steam 0x7f3850, GOG 0x7ef610
@@ -226,11 +212,7 @@ public:
     uint8 _pad_0718[0x4];
     uint8 m_Unk071C;                             // +0x71C  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_071D[0x3];
-    void* m_pUnk0720;                            // +0x720  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnk0728; // +0x728  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnk0730;                            // +0x730  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnk0738;                            // +0x738  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_0740[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnk0720; // +0x720  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnk0748; // +0x748  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0750;                            // +0x750  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0758[0x4];
@@ -349,12 +331,7 @@ public:
     uint32 m_Unk08B4;                            // +0x8B4  only moved: read, Steam 0x1a3caee, GOG 0x1a5e6ca
     uint32 m_Unk08B8;                            // +0x8B8  only moved: read, Steam 0x1a3cafa, GOG 0x1a5e6d6
     uint32 m_Unk08BC;                            // +0x8BC  only moved: read, Steam 0x1a3cb06, GOG 0x1a5e6e2
-    void* m_pTable08C0;                          // +0x8C0  derived  the table of an object built in place here
-    //     The methods of SpiderObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    AvianObjectUnk04B8View* m_pUnk08C8;          // +0x8C8  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
-    void* m_pUnk08D0;                            // +0x8D0  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
-    void* m_pUnk08D8;                            // +0x8D8  an address is stored in it, Steam 0x1a37fe6, GOG 0x1a59bc2
-    CCharacterCombatView* m_pUnk08E0;            // +0x8E0  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk08C0; // +0x8C0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x8E0: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     uint8 _pad_08E8[0x8];
     struct Unk08F0View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1a38761, GOG 0x1a5a33d
@@ -369,12 +346,7 @@ public:
     uint8 m_Unk08FC;                             // +0x8FC  kind not proven: compared with zero, Steam 0x1a3ca9c, GOG 0x1a5e678
     uint8 m_Unk08FD;                             // +0x8FD  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_08FE[0x12];
-    void* m_pTable0910;                          // +0x910  derived  the table of an object built in place here
-    //     The methods of SpiderObject store 0x1daaa20 (unnamed, 1 slot), 0x1db1080 (unnamed, 2 slots), 0x1db1090 (unnamed, 2 slots) here.
-    AINodeUsableAbstractUnk0180View* m_pUnk0918; // +0x918  memory is reached through it, Steam 0x2f2c4a, GOG 0x2f6fb2
-    void* m_pUnk0920;                            // +0x920  memory is reached through it, Steam 0x2f2c55, GOG 0x2f6fbd
-    void* m_pUnk0928;                            // +0x928  an address is stored in it, Steam 0x1a3804e, GOG 0x1a59c2a
-    AINodeUsableAbstractUnk0198View* m_pUnk0930; // +0x930  memory is reached through it, Steam 0x1a38e22, GOG 0x1a5a9fe; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
+    Reference<AINodeUsableAbstractUnk0198View> m_refUnk0910; // +0x910  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at +0x930: memory is reached through it, Steam 0x1a38e22, GOG 0x1a5a9fe; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
     uint32 m_nUnk0938;                           // +0x938  used as an integer, Steam 0x1a3b871, GOG 0x1a5d44d
     uint8 _pad_093C[0x4];
     db::Combat_Node* m_pUnk0940;                 // +0x940  it leads to a Combat.Node record: a getter of its settings is handed it, Steam 0x278480, GOG 0x2b5a28; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
@@ -422,24 +394,14 @@ static_assert(offsetof(SpiderObject, m_Unk02AC) == 0x2AC, "SpiderObject::m_Unk02
 static_assert(offsetof(SpiderObject, m_fUnk02D4) == 0x2D4, "SpiderObject::m_fUnk02D4");
 static_assert(offsetof(SpiderObject, m_fUnk02D8) == 0x2D8, "SpiderObject::m_fUnk02D8");
 static_assert(offsetof(SpiderObject, m_fUnk02DC) == 0x2DC, "SpiderObject::m_fUnk02DC");
-static_assert(offsetof(SpiderObject, m_pUnk02E0) == 0x2E0, "SpiderObject::m_pUnk02E0");
-static_assert(offsetof(SpiderObject, m_pUnk02E8) == 0x2E8, "SpiderObject::m_pUnk02E8");
-static_assert(offsetof(SpiderObject, m_pUnk02F0) == 0x2F0, "SpiderObject::m_pUnk02F0");
-static_assert(offsetof(SpiderObject, m_pUnk02F8) == 0x2F8, "SpiderObject::m_pUnk02F8");
+static_assert(offsetof(SpiderObject, m_refUnk02E0) == 0x2E0, "SpiderObject::m_refUnk02E0");
 static_assert(offsetof(SpiderObject, m_Unk0308) == 0x308, "SpiderObject::m_Unk0308");
 static_assert(offsetof(SpiderObject, m_Unk038C) == 0x38C, "SpiderObject::m_Unk038C");
 static_assert(offsetof(SpiderObject, m_Unk03A1) == 0x3A1, "SpiderObject::m_Unk03A1");
 static_assert(offsetof(SpiderObject, m_Unk03AD) == 0x3AD, "SpiderObject::m_Unk03AD");
 static_assert(offsetof(SpiderObject, m_Unk03BC) == 0x3BC, "SpiderObject::m_Unk03BC");
-static_assert(offsetof(SpiderObject, m_pUnk03C0) == 0x3C0, "SpiderObject::m_pUnk03C0");
-static_assert(offsetof(SpiderObject, m_pUnk03C8) == 0x3C8, "SpiderObject::m_pUnk03C8");
-static_assert(offsetof(SpiderObject, m_pUnk03D0) == 0x3D0, "SpiderObject::m_pUnk03D0");
-static_assert(offsetof(SpiderObject, m_pUnk03D8) == 0x3D8, "SpiderObject::m_pUnk03D8");
-static_assert(offsetof(SpiderObject, m_pUnk0400) == 0x400, "SpiderObject::m_pUnk0400");
-static_assert(offsetof(SpiderObject, m_pUnk0408) == 0x408, "SpiderObject::m_pUnk0408");
-static_assert(offsetof(SpiderObject, m_pUnk0410) == 0x410, "SpiderObject::m_pUnk0410");
-static_assert(offsetof(SpiderObject, m_pUnk0418) == 0x418, "SpiderObject::m_pUnk0418");
-static_assert(offsetof(SpiderObject, m_pUnk0420) == 0x420, "SpiderObject::m_pUnk0420");
+static_assert(offsetof(SpiderObject, m_refUnk03C0) == 0x3C0, "SpiderObject::m_refUnk03C0");
+static_assert(offsetof(SpiderObject, m_refUnk0400) == 0x400, "SpiderObject::m_refUnk0400");
 static_assert(offsetof(SpiderObject, m_Unk042A) == 0x42A, "SpiderObject::m_Unk042A");
 static_assert(offsetof(SpiderObject, m_Unk042B) == 0x42B, "SpiderObject::m_Unk042B");
 static_assert(offsetof(SpiderObject, m_Unk042C) == 0x42C, "SpiderObject::m_Unk042C");
@@ -498,10 +460,7 @@ static_assert(offsetof(SpiderObject, m_pUnk0700) == 0x700, "SpiderObject::m_pUnk
 static_assert(offsetof(SpiderObject, m_pUnk0708) == 0x708, "SpiderObject::m_pUnk0708");
 static_assert(offsetof(SpiderObject, m_Unk0710) == 0x710, "SpiderObject::m_Unk0710");
 static_assert(offsetof(SpiderObject, m_Unk071C) == 0x71C, "SpiderObject::m_Unk071C");
-static_assert(offsetof(SpiderObject, m_pUnk0720) == 0x720, "SpiderObject::m_pUnk0720");
-static_assert(offsetof(SpiderObject, m_pUnk0728) == 0x728, "SpiderObject::m_pUnk0728");
-static_assert(offsetof(SpiderObject, m_pUnk0730) == 0x730, "SpiderObject::m_pUnk0730");
-static_assert(offsetof(SpiderObject, m_pUnk0738) == 0x738, "SpiderObject::m_pUnk0738");
+static_assert(offsetof(SpiderObject, m_refUnk0720) == 0x720, "SpiderObject::m_refUnk0720");
 static_assert(offsetof(SpiderObject, m_pUnk0748) == 0x748, "SpiderObject::m_pUnk0748");
 static_assert(offsetof(SpiderObject, m_Unk0750) == 0x750, "SpiderObject::m_Unk0750");
 static_assert(offsetof(SpiderObject, m_Unk075C) == 0x75C, "SpiderObject::m_Unk075C");
@@ -569,11 +528,7 @@ static_assert(offsetof(SpiderObject, m_Unk08B0) == 0x8B0, "SpiderObject::m_Unk08
 static_assert(offsetof(SpiderObject, m_Unk08B4) == 0x8B4, "SpiderObject::m_Unk08B4");
 static_assert(offsetof(SpiderObject, m_Unk08B8) == 0x8B8, "SpiderObject::m_Unk08B8");
 static_assert(offsetof(SpiderObject, m_Unk08BC) == 0x8BC, "SpiderObject::m_Unk08BC");
-static_assert(offsetof(SpiderObject, m_pTable08C0) == 0x8C0, "SpiderObject::m_pTable08C0");
-static_assert(offsetof(SpiderObject, m_pUnk08C8) == 0x8C8, "SpiderObject::m_pUnk08C8");
-static_assert(offsetof(SpiderObject, m_pUnk08D0) == 0x8D0, "SpiderObject::m_pUnk08D0");
-static_assert(offsetof(SpiderObject, m_pUnk08D8) == 0x8D8, "SpiderObject::m_pUnk08D8");
-static_assert(offsetof(SpiderObject, m_pUnk08E0) == 0x8E0, "SpiderObject::m_pUnk08E0");
+static_assert(offsetof(SpiderObject, m_refUnk08C0) == 0x8C0, "SpiderObject::m_refUnk08C0");
 static_assert(offsetof(SpiderObject, m_pUnk08F0) == 0x8F0, "SpiderObject::m_pUnk08F0");
 static_assert(offsetof(SpiderObject, m_bUnk08F8) == 0x8F8, "SpiderObject::m_bUnk08F8");
 static_assert(offsetof(SpiderObject, m_bUnk08F9) == 0x8F9, "SpiderObject::m_bUnk08F9");
@@ -581,11 +536,7 @@ static_assert(offsetof(SpiderObject, m_Unk08FA) == 0x8FA, "SpiderObject::m_Unk08
 static_assert(offsetof(SpiderObject, m_bUnk08FB) == 0x8FB, "SpiderObject::m_bUnk08FB");
 static_assert(offsetof(SpiderObject, m_Unk08FC) == 0x8FC, "SpiderObject::m_Unk08FC");
 static_assert(offsetof(SpiderObject, m_Unk08FD) == 0x8FD, "SpiderObject::m_Unk08FD");
-static_assert(offsetof(SpiderObject, m_pTable0910) == 0x910, "SpiderObject::m_pTable0910");
-static_assert(offsetof(SpiderObject, m_pUnk0918) == 0x918, "SpiderObject::m_pUnk0918");
-static_assert(offsetof(SpiderObject, m_pUnk0920) == 0x920, "SpiderObject::m_pUnk0920");
-static_assert(offsetof(SpiderObject, m_pUnk0928) == 0x928, "SpiderObject::m_pUnk0928");
-static_assert(offsetof(SpiderObject, m_pUnk0930) == 0x930, "SpiderObject::m_pUnk0930");
+static_assert(offsetof(SpiderObject, m_refUnk0910) == 0x910, "SpiderObject::m_refUnk0910");
 static_assert(offsetof(SpiderObject, m_nUnk0938) == 0x938, "SpiderObject::m_nUnk0938");
 static_assert(offsetof(SpiderObject, m_pUnk0940) == 0x940, "SpiderObject::m_pUnk0940");
 static_assert(offsetof(SpiderObject, m_pUnk0948) == 0x948, "SpiderObject::m_pUnk0948");

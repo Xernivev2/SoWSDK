@@ -8,6 +8,7 @@ Root (0x20, polymorphic) <- Mid (0x40) <- Leaf (0x60); Mid is abstract.
 
 import json
 import os
+import re
 
 from sdkgen import pointees
 from sdkgen.emit_cpp import class_header
@@ -294,10 +295,10 @@ def test_a_setters_method_adds_its_proof_to_a_member():
 
 
 def test_the_headers_declare_the_views():
-    """CCharacter's m_pCombat points to its view, whose health lands at +0x42C, and which 18 other members share
-    (roadmap 3.14); NPC declares the pointer at +0x2CE8 no one has named, and its view, saying the view's accessors
+    """CCharacter's m_pCombat points to its view, whose health lands at +0x42C, and which 23 other members share
+    (roadmap 3.14, 3.18); NPC declares the pointer at +0x2CE8 no one has named, and its view, saying the view's accessors
     reach it (NPC's constructor also fills it: fills.py would declare it, without that); QuestRelay's +0x140, which
-    only this rule declares, leads to a Quest."""
+    only this rule finds, leads to a Quest."""
     def read(name, folder="classes"):
         with open(os.path.join(ROOT, "include", "sow", folder, f"{name}.hpp"), encoding="utf-8") as f:
             return f.read()
@@ -305,10 +306,10 @@ def test_the_headers_declare_the_views():
     assert "    using CombatView = CCharacterCombatView;\n" in character and '#include "sow/views/CCharacterCombatView.hpp"\n' in character
     assert "    CCharacterCombatView* m_pCombat;             // +0x26A8  MEASURED" in character
     assert 'static_assert(offsetof(CCharacterCombatView, m_fHealth) == 0x42C, "CCharacterCombatView::m_fHealth");' in combat
-    assert "// What 19 members point to (roadmap 3.14):\n" in combat and "SpiderObject::m_pUnk08E0" in combat
+    assert "// What 24 members point to (roadmap 3.14):\n" in combat and "SpiderObject::m_refUnk08C0" in combat and "CCharacter::m_pCombat" in combat
     assert "    Unk2CE8View* m_pUnk2CE8;                     // +0x2CE8  derived" in npc
     assert ": a pointer they read and reach the fields of its view through." in \
         npc[npc.index("Unk2CE8View* m_pUnk2CE8;"):].split("\n", 2)[1]
-    assert "    Quest* m_pUnk0140;                           // +0x140  derived" in relay
+    assert re.search(r"^    Reference<Quest> m_refUnk0120; +// \+0x120  a reference: .*; what it leads to, at \+0x140: ", relay, re.M)
     assert 'static_assert(offsetof(NPC::Unk2CE8View, m_bPathfindingVIP) == 0xFF0, ' \
            '"NPC::Unk2CE8View::m_bPathfindingVIP");' in npc

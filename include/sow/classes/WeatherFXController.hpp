@@ -4,9 +4,10 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
+
+class BaseClass;
 
 // WeatherFXController
 //   size 0x168 (360 bytes), concrete, ClassDef flags 0x0
@@ -27,12 +28,7 @@ public:
 
     void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x159021, GOG 0x18e45d
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x159021, GOG 0x18e45d
-    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of WeatherFXController store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    AnimatedCameraRigUnk0358View* m_pUnk0138;    // +0x138  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
-    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x1c2a81a, GOG 0x1c4584a
-    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x18d91a, GOG 0x1f9fae
+    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x150: an address is stored in it, Steam 0x18d91a, GOG 0x1f9fae; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     uint64 m_Unk0158;                            // +0x158  kind not proven: compared with zero, Steam 0x1c2be76, GOG 0x1c46ea6
     // +0x160  8 bytes moved at once, one field or several: written, Steam 0x1c2be3e, GOG 0x1c46e6e
     uint8 _pad_0160[0x8];
@@ -40,11 +36,7 @@ public:
 static_assert(sizeof(WeatherFXController) == 0x168, "WeatherFXController size");
 static_assert(offsetof(WeatherFXController, m_pUnk0120) == 0x120, "WeatherFXController::m_pUnk0120");
 static_assert(offsetof(WeatherFXController, m_pUnk0128) == 0x128, "WeatherFXController::m_pUnk0128");
-static_assert(offsetof(WeatherFXController, m_pTable0130) == 0x130, "WeatherFXController::m_pTable0130");
-static_assert(offsetof(WeatherFXController, m_pUnk0138) == 0x138, "WeatherFXController::m_pUnk0138");
-static_assert(offsetof(WeatherFXController, m_pUnk0140) == 0x140, "WeatherFXController::m_pUnk0140");
-static_assert(offsetof(WeatherFXController, m_pUnk0148) == 0x148, "WeatherFXController::m_pUnk0148");
-static_assert(offsetof(WeatherFXController, m_pUnk0150) == 0x150, "WeatherFXController::m_pUnk0150");
+static_assert(offsetof(WeatherFXController, m_refUnk0130) == 0x130, "WeatherFXController::m_refUnk0130");
 static_assert(offsetof(WeatherFXController, m_Unk0158) == 0x158, "WeatherFXController::m_Unk0158");
 
 }  // namespace sow

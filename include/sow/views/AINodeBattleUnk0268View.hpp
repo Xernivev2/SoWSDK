@@ -7,9 +7,13 @@
 
 namespace sow {
 
-// What 7 members point to (roadmap 3.14):
-//   AINodeBattle::m_pUnk0268, AINodeBattle::m_pUnk0298, AINodeConfinement::m_pUnk01A0, AINodeFixedArcher::m_pUnk02E0,
-//   AINodeFixedArcher::m_pUnk0310, AINodeGather::m_pUnk0270, AINodeGoto::m_pUnk0268
+// What 23 members point to (roadmap 3.14):
+//   AINodeAnimatedAttack::m_refUnk02C8, AINodeAnimatedAttack::m_refUnk02F8, AINodeAnimatedAttack::m_refUnk0328, AINodeAttackFixedTarget::m_refUnk02C8,
+//   AINodeAttract::m_refUnk02C0, AINodeBattle::m_refUnk0248, AINodeBattle::m_refUnk0278, AINodeConfinement::m_refUnk0180,
+//   AINodeDetour::m_refUnk02C0, AINodeDetour::m_refUnk02F0, AINodeElevateTransientAlarm::m_refUnk02C0, AINodeElevateTransientAlarm::m_refUnk02F0,
+//   AINodeFixedArcher::m_refUnk02C0, AINodeFixedArcher::m_refUnk02F0, AINodeFixedArcher::m_refUnk0320, AINodeFlee::m_refUnk02C0,
+//   AINodeGather::m_refUnk0250, AINodeGather::m_refUnk0280, AINodeGoto::m_refUnk0248, AINodeMenacePlace::m_refUnk02C0,
+//   AINodeRangedAttack::m_refUnk02C8, AINodeRangedAttack::m_refUnk02F8, AINodeRangedAttack::m_refUnk0328
 struct AINodeBattleUnk0268View : ObjectView {
     uint8 _pad_0000[0x10];
     void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x35e988, GOG 0x4175c4

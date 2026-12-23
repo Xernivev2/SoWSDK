@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/EffectPreviewer.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
@@ -48,20 +47,11 @@ public:
         uint64 m_Unk0260;                        // +0x260  kind not proven: compared with zero, Steam 0x1a9d3b, GOG 0x28b1cf
     };
     Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
-    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of UIEffectPreviewer store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    AnimatedCameraRigUnk0358View* m_pUnk0138;    // +0x138  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
-    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x702907d, GOG 0x1c9c195
-    BaseClass* m_pUnk0150;                       // +0x150  memory is reached through it, Steam 0x145569, GOG 0x10cc1c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0130;           // +0x130  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x150: memory is reached through it, Steam 0x145569, GOG 0x10cc1c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
 };
 static_assert(sizeof(UIEffectPreviewer) == 0x158, "UIEffectPreviewer size");
 static_assert(offsetof(UIEffectPreviewer, m_pUnk0128) == 0x128, "UIEffectPreviewer::m_pUnk0128");
-static_assert(offsetof(UIEffectPreviewer, m_pTable0130) == 0x130, "UIEffectPreviewer::m_pTable0130");
-static_assert(offsetof(UIEffectPreviewer, m_pUnk0138) == 0x138, "UIEffectPreviewer::m_pUnk0138");
-static_assert(offsetof(UIEffectPreviewer, m_pUnk0140) == 0x140, "UIEffectPreviewer::m_pUnk0140");
-static_assert(offsetof(UIEffectPreviewer, m_pUnk0148) == 0x148, "UIEffectPreviewer::m_pUnk0148");
-static_assert(offsetof(UIEffectPreviewer, m_pUnk0150) == 0x150, "UIEffectPreviewer::m_pUnk0150");
+static_assert(offsetof(UIEffectPreviewer, m_refUnk0130) == 0x130, "UIEffectPreviewer::m_refUnk0130");
 static_assert(offsetof(UIEffectPreviewer::Unk0128View, m_pUnk0010) == 0x10, "UIEffectPreviewer::Unk0128View::m_pUnk0010");
 static_assert(offsetof(UIEffectPreviewer::Unk0128View, m_pUnk0018) == 0x18, "UIEffectPreviewer::Unk0128View::m_pUnk0018");
 static_assert(offsetof(UIEffectPreviewer::Unk0128View, m_Unk0020) == 0x20, "UIEffectPreviewer::Unk0128View::m_Unk0020");

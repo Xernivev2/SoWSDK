@@ -5,7 +5,6 @@
 
 #include "sow/classes/AINodeUsableAbstract.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AINodeAnimatedAttackUnk02D0View.hpp"
 #include "sow/views/AINodeBattleUnk0268View.hpp"
 
 namespace sow {
@@ -142,18 +141,10 @@ public:
     float m_fReachRadius;                        // +0x240  derived
     //     Property ReachRadius: its class's reader 0x4a62c4 stores here the float its object's property record holds for it, Get(record, Hash("ReachRadius"), default).
     uint8 _pad_0244[0x4];
-    void* m_pUnk0248;                            // +0x248  an address is stored in it, Steam 0x19151b, GOG 0x1fdb9b
-    AINodeAnimatedAttackUnk02D0View* m_pUnk0250; // +0x250  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk0258;                            // +0x258  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk0260;                            // +0x260  an address is stored in it, Steam 0x191512, GOG 0x1fdb92
-    AINodeBattleUnk0268View* m_pUnk0268;         // +0x268  memory is reached through it, Steam 0x25c913, GOG 0x118853
+    Reference<AINodeBattleUnk0268View> m_refUnk0248; // +0x248  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x268: memory is reached through it, Steam 0x25c913, GOG 0x118853
     float m_fUnk0270;                            // +0x270  a float instruction uses it, Steam 0x1914fc, GOG 0x1fdb7c
     uint8 _pad_0274[0x4];
-    void* m_pUnk0278;                            // +0x278  an address is stored in it, Steam 0x19151b, GOG 0x1fdb9b
-    AINodeAnimatedAttackUnk02D0View* m_pUnk0280; // +0x280  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk0288;                            // +0x288  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk0290;                            // +0x290  an address is stored in it, Steam 0x191512, GOG 0x1fdb92
-    AINodeBattleUnk0268View* m_pUnk0298;         // +0x298  memory is reached through it, Steam 0x6beddd, GOG 0x4135d9
+    Reference<AINodeBattleUnk0268View> m_refUnk0278; // +0x278  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x298: memory is reached through it, Steam 0x6beddd, GOG 0x4135d9
     uint32 m_nUnk02A0;                           // +0x2A0  used as an unsigned number, Steam 0x4481cc, GOG 0x32ff48
     uint8 _pad_02A4[0x4];
     struct Unk02A8View : ObjectView {
@@ -243,16 +234,12 @@ public:
     uint8 _pad_03AC[0x24];
     uint32 m_nUnk03D0;                           // +0x3D0  used as an integer, Steam 0xf3b651, GOG 0xf57341
     uint8 _pad_03D4[0x4];
-    void* m_pUnk03D8;                            // +0x3D8  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
-    void* m_pUnk03E0;                            // +0x3E0  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
-    void* m_pUnk03E8;                            // +0x3E8  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
-    uint8 _pad_03F0[0x88];
+    Reference<void> m_refUnk03D8;                // +0x3D8  a reference: the table of one lies in it, its type's function Steam 0x7f69c0, GOG 0x7f2740
+    uint8 _pad_0400[0x78];
     uint32 m_nUnk0478;                           // +0x478  used as an integer, Steam 0xf3b651, GOG 0xf57341
     uint8 _pad_047C[0x4];
-    void* m_pUnk0480;                            // +0x480  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
-    void* m_pUnk0488;                            // +0x488  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
-    void* m_pUnk0490;                            // +0x490  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
-    uint8 _pad_0498[0x88];
+    Reference<void> m_refUnk0480;                // +0x480  a reference: the table of one lies in it, its type's function Steam 0x7f69c0, GOG 0x7f2740
+    uint8 _pad_04A8[0x78];
     float m_fUnk0520;                            // +0x520  a float instruction uses it, Steam 0xf3c895, GOG 0xf58585
     uint32 m_Unk0524;                            // +0x524  kind not proven: compared with zero, Steam 0xf3c89f, GOG 0xf5858f
     uint32 m_nUnk0528;                           // +0x528  used as an unsigned number, Steam 0x77ae2a, GOG 0x60fb52
@@ -400,17 +387,9 @@ public:
 };
 static_assert(sizeof(AINodeBattle) == 0x5C0, "AINodeBattle size");
 static_assert(offsetof(AINodeBattle, m_fReachRadius) == 0x240, "AINodeBattle::m_fReachRadius");
-static_assert(offsetof(AINodeBattle, m_pUnk0248) == 0x248, "AINodeBattle::m_pUnk0248");
-static_assert(offsetof(AINodeBattle, m_pUnk0250) == 0x250, "AINodeBattle::m_pUnk0250");
-static_assert(offsetof(AINodeBattle, m_pUnk0258) == 0x258, "AINodeBattle::m_pUnk0258");
-static_assert(offsetof(AINodeBattle, m_pUnk0260) == 0x260, "AINodeBattle::m_pUnk0260");
-static_assert(offsetof(AINodeBattle, m_pUnk0268) == 0x268, "AINodeBattle::m_pUnk0268");
+static_assert(offsetof(AINodeBattle, m_refUnk0248) == 0x248, "AINodeBattle::m_refUnk0248");
 static_assert(offsetof(AINodeBattle, m_fUnk0270) == 0x270, "AINodeBattle::m_fUnk0270");
-static_assert(offsetof(AINodeBattle, m_pUnk0278) == 0x278, "AINodeBattle::m_pUnk0278");
-static_assert(offsetof(AINodeBattle, m_pUnk0280) == 0x280, "AINodeBattle::m_pUnk0280");
-static_assert(offsetof(AINodeBattle, m_pUnk0288) == 0x288, "AINodeBattle::m_pUnk0288");
-static_assert(offsetof(AINodeBattle, m_pUnk0290) == 0x290, "AINodeBattle::m_pUnk0290");
-static_assert(offsetof(AINodeBattle, m_pUnk0298) == 0x298, "AINodeBattle::m_pUnk0298");
+static_assert(offsetof(AINodeBattle, m_refUnk0278) == 0x278, "AINodeBattle::m_refUnk0278");
 static_assert(offsetof(AINodeBattle, m_nUnk02A0) == 0x2A0, "AINodeBattle::m_nUnk02A0");
 static_assert(offsetof(AINodeBattle, m_pUnk02A8) == 0x2A8, "AINodeBattle::m_pUnk02A8");
 static_assert(offsetof(AINodeBattle, m_pUnk02B0) == 0x2B0, "AINodeBattle::m_pUnk02B0");
@@ -438,13 +417,9 @@ static_assert(offsetof(AINodeBattle, m_pUnk0398) == 0x398, "AINodeBattle::m_pUnk
 static_assert(offsetof(AINodeBattle, m_pUnk03A0) == 0x3A0, "AINodeBattle::m_pUnk03A0");
 static_assert(offsetof(AINodeBattle, m_nUnk03A8) == 0x3A8, "AINodeBattle::m_nUnk03A8");
 static_assert(offsetof(AINodeBattle, m_nUnk03D0) == 0x3D0, "AINodeBattle::m_nUnk03D0");
-static_assert(offsetof(AINodeBattle, m_pUnk03D8) == 0x3D8, "AINodeBattle::m_pUnk03D8");
-static_assert(offsetof(AINodeBattle, m_pUnk03E0) == 0x3E0, "AINodeBattle::m_pUnk03E0");
-static_assert(offsetof(AINodeBattle, m_pUnk03E8) == 0x3E8, "AINodeBattle::m_pUnk03E8");
+static_assert(offsetof(AINodeBattle, m_refUnk03D8) == 0x3D8, "AINodeBattle::m_refUnk03D8");
 static_assert(offsetof(AINodeBattle, m_nUnk0478) == 0x478, "AINodeBattle::m_nUnk0478");
-static_assert(offsetof(AINodeBattle, m_pUnk0480) == 0x480, "AINodeBattle::m_pUnk0480");
-static_assert(offsetof(AINodeBattle, m_pUnk0488) == 0x488, "AINodeBattle::m_pUnk0488");
-static_assert(offsetof(AINodeBattle, m_pUnk0490) == 0x490, "AINodeBattle::m_pUnk0490");
+static_assert(offsetof(AINodeBattle, m_refUnk0480) == 0x480, "AINodeBattle::m_refUnk0480");
 static_assert(offsetof(AINodeBattle, m_fUnk0520) == 0x520, "AINodeBattle::m_fUnk0520");
 static_assert(offsetof(AINodeBattle, m_Unk0524) == 0x524, "AINodeBattle::m_Unk0524");
 static_assert(offsetof(AINodeBattle, m_nUnk0528) == 0x528, "AINodeBattle::m_nUnk0528");

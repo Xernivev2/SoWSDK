@@ -8,7 +8,7 @@
 namespace sow {
 
 // What 2 members point to (roadmap 3.14):
-//   DynamicObjectGroup::m_pUnk0188, DynamicObjectGroupBrush::m_pUnk0148
+//   DynamicObjectGroup::m_refUnk0168, DynamicObjectGroupBrush::m_refUnk0128
 struct DynamicObjectGroupUnk0188View : ObjectView {
     uint8 _pad_0000[0x40];
     uint64 m_Unk0040;                        // +0x40  kind not proven: compared with zero, Steam 0x1152388, GOG 0x1193e60

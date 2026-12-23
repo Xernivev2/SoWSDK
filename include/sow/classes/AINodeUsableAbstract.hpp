@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/AINodeAbstract.hpp"
-#include "sow/views/AINodeUsableAbstractUnk0180View.hpp"
 #include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
 
 namespace sow {
@@ -43,34 +42,14 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_052();  // slot 0x52, 5 implementations; parameters not known; returns float: an implementation returns a float in xmm0
     SOW_UNNAMED_SLOT virtual bool Unk_053();  // slot 0x53, 17 implementations; returns bool: every implementation (17) returns 0 or 1, in al
 
-    void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
-    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.
-    AINodeUsableAbstractUnk0180View* m_pUnk0180; // +0x180  memory is reached through it, Steam 0x2f2c4a, GOG 0x2f6fb2
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x2f2c55, GOG 0x2f6fbd
-    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x2bffc1, GOG 0x520fe5
-    AINodeUsableAbstractUnk0198View* m_pUnk0198; // +0x198  memory is reached through it, Steam 0x35b6cd, GOG 0x416f63; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
-    void* m_pTable01A0;                          // +0x1A0  derived  the table of an object built in place here
-    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.
-    AINodeUsableAbstractUnk0180View* m_pUnk01A8; // +0x1A8  memory is reached through it, Steam 0x2f2c4a, GOG 0x2f6fb2
-    void* m_pUnk01B0;                            // +0x1B0  memory is reached through it, Steam 0x2f2c55, GOG 0x2f6fbd
-    void* m_pUnk01B8;                            // +0x1B8  an address is stored in it, Steam 0x2bffd3, GOG 0x520ff7
-    AINodeUsableAbstractUnk0198View* m_pUnk01C0; // +0x1C0  memory is reached through it, Steam 0x35e340, GOG 0x416f7c; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
-    void* m_pTable01C8;                          // +0x1C8  derived  the table of an object built in place here
-    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db1080 (unnamed, 2 slots) here.
-    AINodeUsableAbstractUnk0180View* m_pUnk01D0; // +0x1D0  memory is reached through it, Steam 0x2f2c4a, GOG 0x2f6fb2
-    void* m_pUnk01D8;                            // +0x1D8  memory is reached through it, Steam 0x2f2c55, GOG 0x2f6fbd
-    void* m_pUnk01E0;                            // +0x1E0  an address is stored in it, Steam 0x2bfff0, GOG 0x521014
-    AINodeUsableAbstractUnk0198View* m_pUnk01E8; // +0x1E8  memory is reached through it, Steam 0x11acdc, GOG 0x179fa4; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
+    Reference<AINodeUsableAbstractUnk0198View> m_refUnk0178; // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at +0x198: memory is reached through it, Steam 0x35b6cd, GOG 0x416f63; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
+    Reference<AINodeUsableAbstractUnk0198View> m_refUnk01A0; // +0x1A0  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at +0x1C0: memory is reached through it, Steam 0x35e340, GOG 0x416f7c; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
+    Reference<AINodeUsableAbstractUnk0198View> m_refUnk01C8; // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at +0x1E8: memory is reached through it, Steam 0x11acdc, GOG 0x179fa4; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
     void* m_pUnk01F0;                            // +0x1F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk01F8;                            // +0x1F8  kind not proven: compared, Steam 0x690399; used as an integer, GOG 0x1aec43d
     uint8 _pad_0200[0x4];
     uint8 m_Unk0204;                             // +0x204  kind not proven: compared with zero, Steam 0x1accec4, GOG 0x1aec444
     uint8 _pad_0205[0x3];
-    void* m_pTable0208;                          // +0x208  derived  the table of an object built in place here
-    //     The methods of AINodeAnimate, AINodeAnimatedAttack, AINodeAttackFixedTarget and 17 more store 0x1db09d8 (unnamed, 2 slots) here.
-    void* m_pUnk0210;                            // +0x210  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
-    void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x1916ca, GOG 0x1fdd4a
-    void* m_pUnk0220;                            // +0x220  an address is stored in it, Steam 0x2c0030, GOG 0x521054
     struct Unk0228View : ObjectView {
         uint8 _pad_0000[0x10];
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1aa15fc, GOG 0x1ac2548
@@ -84,7 +63,7 @@ public:
         uint32 m_nUnk01DC;                       // +0x1DC  used as an unsigned number, Steam 0x1ac9581, GOG 0x1ae92ad
         uint32 m_nUnk01E0;                       // +0x1E0  used as an unsigned number, Steam 0x1ad8af7, GOG 0x1af80af
     };
-    Unk0228View* m_pUnk0228;                     // +0x228  memory is reached through it, Steam 0x35e3b2, GOG 0x416fee
+    Reference<Unk0228View> m_refUnk0208;         // +0x208  a reference: the table of one lies in it, its type's function Steam 0x7f63a0, GOG 0x7f2120; what it leads to, at +0x228: memory is reached through it, Steam 0x35e3b2, GOG 0x416fee
     uint8 m_Unk0230;                             // +0x230  kind not proven: compared, Steam 0x7795eb, GOG 0x1a2c9e
     uint8 m_Unk0231;                             // +0x231  kind not proven: compared with zero, Steam 0xf3b2b6, GOG 0xf55cf6
     uint8 m_Unk0232;                             // +0x232  kind not proven: compared with zero, Steam 0x1ab32b2, GOG 0x1ad41ae
@@ -100,29 +79,13 @@ public:
     uint8 _pad_023D[0x3];
 };
 static_assert(sizeof(AINodeUsableAbstract) == 0x240, "AINodeUsableAbstract size");
-static_assert(offsetof(AINodeUsableAbstract, m_pTable0178) == 0x178, "AINodeUsableAbstract::m_pTable0178");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk0180) == 0x180, "AINodeUsableAbstract::m_pUnk0180");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk0188) == 0x188, "AINodeUsableAbstract::m_pUnk0188");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk0190) == 0x190, "AINodeUsableAbstract::m_pUnk0190");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk0198) == 0x198, "AINodeUsableAbstract::m_pUnk0198");
-static_assert(offsetof(AINodeUsableAbstract, m_pTable01A0) == 0x1A0, "AINodeUsableAbstract::m_pTable01A0");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk01A8) == 0x1A8, "AINodeUsableAbstract::m_pUnk01A8");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk01B0) == 0x1B0, "AINodeUsableAbstract::m_pUnk01B0");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk01B8) == 0x1B8, "AINodeUsableAbstract::m_pUnk01B8");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk01C0) == 0x1C0, "AINodeUsableAbstract::m_pUnk01C0");
-static_assert(offsetof(AINodeUsableAbstract, m_pTable01C8) == 0x1C8, "AINodeUsableAbstract::m_pTable01C8");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk01D0) == 0x1D0, "AINodeUsableAbstract::m_pUnk01D0");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk01D8) == 0x1D8, "AINodeUsableAbstract::m_pUnk01D8");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk01E0) == 0x1E0, "AINodeUsableAbstract::m_pUnk01E0");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk01E8) == 0x1E8, "AINodeUsableAbstract::m_pUnk01E8");
+static_assert(offsetof(AINodeUsableAbstract, m_refUnk0178) == 0x178, "AINodeUsableAbstract::m_refUnk0178");
+static_assert(offsetof(AINodeUsableAbstract, m_refUnk01A0) == 0x1A0, "AINodeUsableAbstract::m_refUnk01A0");
+static_assert(offsetof(AINodeUsableAbstract, m_refUnk01C8) == 0x1C8, "AINodeUsableAbstract::m_refUnk01C8");
 static_assert(offsetof(AINodeUsableAbstract, m_pUnk01F0) == 0x1F0, "AINodeUsableAbstract::m_pUnk01F0");
 static_assert(offsetof(AINodeUsableAbstract, m_Unk01F8) == 0x1F8, "AINodeUsableAbstract::m_Unk01F8");
 static_assert(offsetof(AINodeUsableAbstract, m_Unk0204) == 0x204, "AINodeUsableAbstract::m_Unk0204");
-static_assert(offsetof(AINodeUsableAbstract, m_pTable0208) == 0x208, "AINodeUsableAbstract::m_pTable0208");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk0210) == 0x210, "AINodeUsableAbstract::m_pUnk0210");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk0218) == 0x218, "AINodeUsableAbstract::m_pUnk0218");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk0220) == 0x220, "AINodeUsableAbstract::m_pUnk0220");
-static_assert(offsetof(AINodeUsableAbstract, m_pUnk0228) == 0x228, "AINodeUsableAbstract::m_pUnk0228");
+static_assert(offsetof(AINodeUsableAbstract, m_refUnk0208) == 0x208, "AINodeUsableAbstract::m_refUnk0208");
 static_assert(offsetof(AINodeUsableAbstract, m_Unk0230) == 0x230, "AINodeUsableAbstract::m_Unk0230");
 static_assert(offsetof(AINodeUsableAbstract, m_Unk0231) == 0x231, "AINodeUsableAbstract::m_Unk0231");
 static_assert(offsetof(AINodeUsableAbstract, m_Unk0232) == 0x232, "AINodeUsableAbstract::m_Unk0232");

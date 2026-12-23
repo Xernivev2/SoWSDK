@@ -16,10 +16,10 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 
 namespace sow {
 
@@ -102,11 +102,7 @@ public:
     uint8 _pad_0300[0x4];
     uint8 m_Unk0304;                             // +0x304  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_0305[0x3];
-    void* m_pUnk0308;                            // +0x308  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnk0310; // +0x310  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnk0318;                            // +0x318  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnk0320;                            // +0x320  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_0328[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnk0308; // +0x308  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnk0330; // +0x330  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0338;                            // +0x338  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0340[0x4];
@@ -169,10 +165,7 @@ static_assert(offsetof(InventoryModelProjectile, m_pUnk02E8) == 0x2E8, "Inventor
 static_assert(offsetof(InventoryModelProjectile, m_pUnk02F0) == 0x2F0, "InventoryModelProjectile::m_pUnk02F0");
 static_assert(offsetof(InventoryModelProjectile, m_Unk02F8) == 0x2F8, "InventoryModelProjectile::m_Unk02F8");
 static_assert(offsetof(InventoryModelProjectile, m_Unk0304) == 0x304, "InventoryModelProjectile::m_Unk0304");
-static_assert(offsetof(InventoryModelProjectile, m_pUnk0308) == 0x308, "InventoryModelProjectile::m_pUnk0308");
-static_assert(offsetof(InventoryModelProjectile, m_pUnk0310) == 0x310, "InventoryModelProjectile::m_pUnk0310");
-static_assert(offsetof(InventoryModelProjectile, m_pUnk0318) == 0x318, "InventoryModelProjectile::m_pUnk0318");
-static_assert(offsetof(InventoryModelProjectile, m_pUnk0320) == 0x320, "InventoryModelProjectile::m_pUnk0320");
+static_assert(offsetof(InventoryModelProjectile, m_refUnk0308) == 0x308, "InventoryModelProjectile::m_refUnk0308");
 static_assert(offsetof(InventoryModelProjectile, m_pUnk0330) == 0x330, "InventoryModelProjectile::m_pUnk0330");
 static_assert(offsetof(InventoryModelProjectile, m_Unk0338) == 0x338, "InventoryModelProjectile::m_Unk0338");
 static_assert(offsetof(InventoryModelProjectile, m_Unk0344) == 0x344, "InventoryModelProjectile::m_Unk0344");

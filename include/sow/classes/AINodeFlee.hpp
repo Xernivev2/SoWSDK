@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/AINodeSmartObject.hpp"
-#include "sow/views/AINodeAnimatedAttackUnk02D0View.hpp"
+#include "sow/views/AINodeBattleUnk0268View.hpp"
 
 namespace sow {
 
@@ -37,20 +37,11 @@ public:
     uint8 _pad_02B4[0x4];
     float m_fUnk02B8;                            // +0x2B8  a float instruction uses it, Steam 0x6bef0d, GOG 0x772011
     uint8 _pad_02BC[0x4];
-    void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
-    //     The methods of AINodeFlee store 0x1daa9e0 (unnamed, 2 slots) here.
-    AINodeAnimatedAttackUnk02D0View* m_pUnk02C8; // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x6bdba7, GOG 0x7c5803
-    uint64 m_Unk02E0;                            // +0x2E0  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2E0: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
 };
 static_assert(sizeof(AINodeFlee) == 0x2E8, "AINodeFlee size");
 static_assert(offsetof(AINodeFlee, m_nUnk02B0) == 0x2B0, "AINodeFlee::m_nUnk02B0");
 static_assert(offsetof(AINodeFlee, m_fUnk02B8) == 0x2B8, "AINodeFlee::m_fUnk02B8");
-static_assert(offsetof(AINodeFlee, m_pTable02C0) == 0x2C0, "AINodeFlee::m_pTable02C0");
-static_assert(offsetof(AINodeFlee, m_pUnk02C8) == 0x2C8, "AINodeFlee::m_pUnk02C8");
-static_assert(offsetof(AINodeFlee, m_pUnk02D0) == 0x2D0, "AINodeFlee::m_pUnk02D0");
-static_assert(offsetof(AINodeFlee, m_pUnk02D8) == 0x2D8, "AINodeFlee::m_pUnk02D8");
-static_assert(offsetof(AINodeFlee, m_Unk02E0) == 0x2E0, "AINodeFlee::m_Unk02E0");
+static_assert(offsetof(AINodeFlee, m_refUnk02C0) == 0x2C0, "AINodeFlee::m_refUnk02C0");
 
 }  // namespace sow

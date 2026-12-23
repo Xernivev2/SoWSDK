@@ -5,10 +5,10 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
+class BaseClass;
 class GameBase;
 
 // TeleportPoint
@@ -38,19 +38,12 @@ public:
         return reinterpret_cast<void (*)(TeleportPoint*, GameBase*)>(at)(this, pRelativeObject);
     }
 
-    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of TeleportPoint store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    AnimatedCameraRigUnk0358View* m_pUnk0128;    // +0x128  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
-    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x76800d, GOG 0x762879
-    uint64 m_nRelativeObject;                    // +0x140  derived
+    ReferenceLink m_refUnk0120;                  // +0x120  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; its pointer is m_pRelativeObject, which the game clears when the object goes
+    BaseClass* m_pRelativeObject;                // +0x140  derived
     //     Lua TeleportPoint:SetRelativeObject: its method 0x1a43cd4 stores its argument in this field.
 };
 static_assert(sizeof(TeleportPoint) == 0x148, "TeleportPoint size");
-static_assert(offsetof(TeleportPoint, m_pTable0120) == 0x120, "TeleportPoint::m_pTable0120");
-static_assert(offsetof(TeleportPoint, m_pUnk0128) == 0x128, "TeleportPoint::m_pUnk0128");
-static_assert(offsetof(TeleportPoint, m_pUnk0130) == 0x130, "TeleportPoint::m_pUnk0130");
-static_assert(offsetof(TeleportPoint, m_pUnk0138) == 0x138, "TeleportPoint::m_pUnk0138");
-static_assert(offsetof(TeleportPoint, m_nRelativeObject) == 0x140, "TeleportPoint::m_nRelativeObject");
+static_assert(offsetof(TeleportPoint, m_refUnk0120) == 0x120, "TeleportPoint::m_refUnk0120");
+static_assert(offsetof(TeleportPoint, m_pRelativeObject) == 0x140, "TeleportPoint::m_pRelativeObject");
 
 }  // namespace sow

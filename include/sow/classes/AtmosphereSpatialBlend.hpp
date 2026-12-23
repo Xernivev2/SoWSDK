@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/AtmosphereController.hpp"
-#include "sow/views/AtmosphereLinearUnk0148View.hpp"
 #include "sow/views/AtmosphereLinearUnk0160View.hpp"
 
 namespace sow {
@@ -59,18 +58,8 @@ public:
         uint8 m_Unk0024;                         // +0x24  kind not proven: compared, Steam 0x1c2eb86, GOG 0x1c49bb6
     };
     Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x1163393, GOG 0x119463f
-    void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
-    //     The methods of AtmosphereSpatialBlend store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here.
-    AtmosphereLinearUnk0148View* m_pUnk0158;     // +0x158  memory is reached through it, Steam 0x7aca5f, GOG 0x7a743f
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x7aca6a, GOG 0x7a744a
-    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x1c2d6ab, GOG 0x1c486db
-    AtmosphereLinearUnk0160View* m_pUnk0170;     // +0x170  memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
-    void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
-    //     The methods of AtmosphereSpatialBlend store 0x1daaa20 (unnamed, 1 slot), 0x1f67378 (unnamed, 2 slots), 0x1f673b8 (unnamed, 2 slots) here.
-    AtmosphereLinearUnk0148View* m_pUnk0180;     // +0x180  memory is reached through it, Steam 0x7aca5f, GOG 0x7a743f
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x7aca6a, GOG 0x7a744a
-    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x1c2d6c0, GOG 0x1c486f0
-    AtmosphereLinearUnk0160View* m_pUnk0198;     // +0x198  memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
+    Reference<AtmosphereLinearUnk0160View> m_refUnk0150; // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at +0x170: memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
+    Reference<AtmosphereLinearUnk0160View> m_refUnk0178; // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at +0x198: memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
     struct Unk01A0View : ObjectView {
         float m_fUnk0000;                        // +0x0  a float instruction uses it, Steam 0x1c2ec3a, GOG 0x1c49c6a
         float m_fUnk0004;                        // +0x4  a float instruction uses it, Steam 0x1c2ec48, GOG 0x1c49c78
@@ -99,16 +88,8 @@ static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0130) == 0x130, "Atmosphere
 static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0138) == 0x138, "AtmosphereSpatialBlend::m_pUnk0138");
 static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0140) == 0x140, "AtmosphereSpatialBlend::m_pUnk0140");
 static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0148) == 0x148, "AtmosphereSpatialBlend::m_pUnk0148");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pTable0150) == 0x150, "AtmosphereSpatialBlend::m_pTable0150");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0158) == 0x158, "AtmosphereSpatialBlend::m_pUnk0158");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0160) == 0x160, "AtmosphereSpatialBlend::m_pUnk0160");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0168) == 0x168, "AtmosphereSpatialBlend::m_pUnk0168");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0170) == 0x170, "AtmosphereSpatialBlend::m_pUnk0170");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pTable0178) == 0x178, "AtmosphereSpatialBlend::m_pTable0178");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0180) == 0x180, "AtmosphereSpatialBlend::m_pUnk0180");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0188) == 0x188, "AtmosphereSpatialBlend::m_pUnk0188");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0190) == 0x190, "AtmosphereSpatialBlend::m_pUnk0190");
-static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk0198) == 0x198, "AtmosphereSpatialBlend::m_pUnk0198");
+static_assert(offsetof(AtmosphereSpatialBlend, m_refUnk0150) == 0x150, "AtmosphereSpatialBlend::m_refUnk0150");
+static_assert(offsetof(AtmosphereSpatialBlend, m_refUnk0178) == 0x178, "AtmosphereSpatialBlend::m_refUnk0178");
 static_assert(offsetof(AtmosphereSpatialBlend, m_pUnk01A0) == 0x1A0, "AtmosphereSpatialBlend::m_pUnk01A0");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk0130View, m_pUnk96090) == 0x96090, "AtmosphereSpatialBlend::Unk0130View::m_pUnk96090");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk0138View, m_pUnk0000) == 0x0, "AtmosphereSpatialBlend::Unk0138View::m_pUnk0000");

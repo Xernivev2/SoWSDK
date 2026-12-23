@@ -24,7 +24,7 @@ import sys
 from typing import Dict, List, Optional, Tuple
 
 from . import __version__, addresses, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, inheritance, \
-    pointed, pointees, propnames, recordtypes, savedptrs, savedwork, setnames, signatures, slotproof
+    pointed, pointees, propnames, recordtypes, references, savedptrs, savedwork, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -496,6 +496,9 @@ def cmd_headers(args) -> int:
     first = sorted(cats, key=lambda b: b != args.primary)
     sdocs = {b: cats[b]["savedwork"] for b in first} if declared and all("savedwork" in c for c in cats.values()) else {}
     leads = savedptrs.held(savedwork.agreed(sdocs)) if sdocs else {}
+    # roadmap 3.18: the references in the classes
+    refs = references.agreed({b: odocs[b]["references"] for b in first}) if odocs else {}
+    objects = references.led_to(objects, refs)
     same = savedptrs.behind(objects, leads)
     objects = {n: o for n, o in objects.items() if n not in same}
     behind = setnames.mark({n: o["fields"] for n, o in objects.items()}, odocs, declared) if declared else {}
@@ -531,6 +534,8 @@ def cmd_headers(args) -> int:
     carried, crefused = pointed.carry_names(objects, members, named_views, layout.owner_of)
     refused += crefused
     views, shared = pointed.views(objects, members, named_views, size)
+    in_refs, not_refs = references.declare(members, views, shared, refs)
+    refused += not_refs
     slot_names, conflicts = derive.slot_names(classes, plan, binds)
     slot_users = derive.slot_users(classes, plan, binds)
     field_ev = derive.field_evidence(classes, binds, poly)
@@ -593,7 +598,8 @@ def cmd_headers(args) -> int:
                             (cats[args.primary].get("arguments") or {}).get("properties"), unnamed, texts,
                             found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)
                             + setnames.report(by_setting, behind, named_twice)
-                            + recordtypes.report(records, rrefused, rboth) + savedptrs.report(to_saved, keyed, same)))
+                            + recordtypes.report(records, rrefused, rboth) + savedptrs.report(to_saved, keyed, same)
+                            + references.report(in_refs, refs)))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

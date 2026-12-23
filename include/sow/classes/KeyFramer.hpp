@@ -5,7 +5,6 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
 
@@ -311,11 +310,7 @@ public:
     float m_fUnk0290;                            // +0x290  a float instruction uses it, Steam 0x257699, GOG 0x1135d9
     LTVector m_vTargetOffset;                    // +0x294  derived
     //     Lua KeyFramer:SetTargetOffset: stores its three float arguments here, in order, and does nothing else.
-    void* m_pUnk02A0;                            // +0x2A0  an address is stored in it, Steam 0x10ce9c, GOG 0x28eaac
-    AnimatedCameraRigUnk0358View* m_pUnk02A8;    // +0x2A8  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
-    void* m_pUnk02B0;                            // +0x2B0  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
-    void* m_pUnk02B8;                            // +0x2B8  an address is stored in it, Steam 0x1c3ee17, GOG 0x1c59e7b
-    BaseClass* m_pUnk02C0;                       // +0x2C0  memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk02A0;           // +0x2A0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x2C0: memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     struct Unk02C8View : ObjectView {
         uint8 _pad_0000[0x4];
         float m_fUnk0004;                        // +0x4  a float instruction uses it, Steam 0xedab8, GOG 0x50cb98
@@ -431,11 +426,7 @@ static_assert(offsetof(KeyFramer, m_fUnk0288) == 0x288, "KeyFramer::m_fUnk0288")
 static_assert(offsetof(KeyFramer, m_fUnk028C) == 0x28C, "KeyFramer::m_fUnk028C");
 static_assert(offsetof(KeyFramer, m_fUnk0290) == 0x290, "KeyFramer::m_fUnk0290");
 static_assert(offsetof(KeyFramer, m_vTargetOffset) == 0x294, "KeyFramer::m_vTargetOffset");
-static_assert(offsetof(KeyFramer, m_pUnk02A0) == 0x2A0, "KeyFramer::m_pUnk02A0");
-static_assert(offsetof(KeyFramer, m_pUnk02A8) == 0x2A8, "KeyFramer::m_pUnk02A8");
-static_assert(offsetof(KeyFramer, m_pUnk02B0) == 0x2B0, "KeyFramer::m_pUnk02B0");
-static_assert(offsetof(KeyFramer, m_pUnk02B8) == 0x2B8, "KeyFramer::m_pUnk02B8");
-static_assert(offsetof(KeyFramer, m_pUnk02C0) == 0x2C0, "KeyFramer::m_pUnk02C0");
+static_assert(offsetof(KeyFramer, m_refUnk02A0) == 0x2A0, "KeyFramer::m_refUnk02A0");
 static_assert(offsetof(KeyFramer, m_pUnk02C8) == 0x2C8, "KeyFramer::m_pUnk02C8");
 static_assert(offsetof(KeyFramer, m_pUnk02D0) == 0x2D0, "KeyFramer::m_pUnk02D0");
 static_assert(offsetof(KeyFramer, m_pUnk02D8) == 0x2D8, "KeyFramer::m_pUnk02D8");

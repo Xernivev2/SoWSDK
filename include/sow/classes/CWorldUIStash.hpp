@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/WorldUIInteractable.hpp"
-#include "sow/views/CWorldUIGarrisonUnk0210View.hpp"
+#include "sow/views/WorldUIStoreUnk0200View.hpp"
 
 namespace sow {
 
@@ -187,23 +187,14 @@ public:
         void* m_pUnk0090;                        // +0x90  memory is reached through it, Steam 0x72a95c, GOG 0x72994c
     };
     Unk01E0View* m_pUnk01E0;                     // +0x1E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pTable01E8;                          // +0x1E8  derived  the table of an object built in place here
-    //     The methods of CWorldUIStash store 0x1daaa20 (unnamed, 1 slot), 0x1f79ee0 (unnamed, 2 slots) here.
-    CWorldUIGarrisonUnk0210View* m_pUnk01F0;     // +0x1F0  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk0200;                            // +0x200  an address is stored in it, Steam 0x187cfba, GOG 0x18a4352
-    uint64 m_Unk0208;                            // +0x208  kind not proven: compared, Steam 0x187d0e0, GOG 0x18a4478
+    Reference<WorldUIStoreUnk0200View> m_refUnk01E8; // +0x1E8  a reference: the table of one lies in it, its type's function Steam 0x7f4000, GOG 0x7efdc0; what it leads to, at +0x208: kind not proven: compared, Steam 0x187d0e0, GOG 0x18a4478
     db::WorldUI_Stash* m_pUnk0210;               // +0x210  it leads to a WorldUI.Stash (WorldUIStash) record: a getter of its settings is handed it, Steam 0x187d5dc, GOG 0x18a4974; memory is reached through it, Steam 0x25180e, GOG 0x10d756
 };
 static_assert(sizeof(CWorldUIStash) == 0x218, "CWorldUIStash size");
 static_assert(offsetof(CWorldUIStash, m_pUnk01D0) == 0x1D0, "CWorldUIStash::m_pUnk01D0");
 static_assert(offsetof(CWorldUIStash, m_pUnk01D8) == 0x1D8, "CWorldUIStash::m_pUnk01D8");
 static_assert(offsetof(CWorldUIStash, m_pUnk01E0) == 0x1E0, "CWorldUIStash::m_pUnk01E0");
-static_assert(offsetof(CWorldUIStash, m_pTable01E8) == 0x1E8, "CWorldUIStash::m_pTable01E8");
-static_assert(offsetof(CWorldUIStash, m_pUnk01F0) == 0x1F0, "CWorldUIStash::m_pUnk01F0");
-static_assert(offsetof(CWorldUIStash, m_pUnk01F8) == 0x1F8, "CWorldUIStash::m_pUnk01F8");
-static_assert(offsetof(CWorldUIStash, m_pUnk0200) == 0x200, "CWorldUIStash::m_pUnk0200");
-static_assert(offsetof(CWorldUIStash, m_Unk0208) == 0x208, "CWorldUIStash::m_Unk0208");
+static_assert(offsetof(CWorldUIStash, m_refUnk01E8) == 0x1E8, "CWorldUIStash::m_refUnk01E8");
 static_assert(offsetof(CWorldUIStash, m_pUnk0210) == 0x210, "CWorldUIStash::m_pUnk0210");
 static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk0000) == 0x0, "CWorldUIStash::Unk01D0View::m_pUnk0000");
 static_assert(offsetof(CWorldUIStash::Unk01D0View, m_pUnk0008) == 0x8, "CWorldUIStash::Unk01D0View::m_pUnk0008");

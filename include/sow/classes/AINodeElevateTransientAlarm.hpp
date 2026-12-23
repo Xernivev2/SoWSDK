@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/AINodeSmartObject.hpp"
-#include "sow/views/AINodeAnimatedAttackUnk02D0View.hpp"
+#include "sow/views/AINodeBattleUnk0268View.hpp"
 
 namespace sow {
 
@@ -33,31 +33,14 @@ public:
     float m_fRadius;                             // +0x2B8  derived
     //     Property Radius: its class's reader 0x1ab79d0 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_02BC[0x4];
-    void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
-    //     The methods of AINodeElevateTransientAlarm store 0x1daa9e0 (unnamed, 2 slots) here.
-    AINodeAnimatedAttackUnk02D0View* m_pUnk02C8; // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x1ab757d, GOG 0x1ad8495
-    uint64 m_Unk02E0;                            // +0x2E0  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2E0: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     uint8 _pad_02E8[0x8];
-    void* m_pTable02F0;                          // +0x2F0  derived  the table of an object built in place here
-    //     The methods of AINodeElevateTransientAlarm store 0x1daa9e0 (unnamed, 2 slots) here.
-    AINodeAnimatedAttackUnk02D0View* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk0308;                            // +0x308  an address is stored in it, Steam 0x1ab7592, GOG 0x1ad84aa
-    uint8 _pad_0310[0x8];
+    Reference<AINodeBattleUnk0268View> m_refUnk02F0; // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90
 };
 static_assert(sizeof(AINodeElevateTransientAlarm) == 0x318, "AINodeElevateTransientAlarm size");
 static_assert(offsetof(AINodeElevateTransientAlarm, m_nUnk02B0) == 0x2B0, "AINodeElevateTransientAlarm::m_nUnk02B0");
 static_assert(offsetof(AINodeElevateTransientAlarm, m_fRadius) == 0x2B8, "AINodeElevateTransientAlarm::m_fRadius");
-static_assert(offsetof(AINodeElevateTransientAlarm, m_pTable02C0) == 0x2C0, "AINodeElevateTransientAlarm::m_pTable02C0");
-static_assert(offsetof(AINodeElevateTransientAlarm, m_pUnk02C8) == 0x2C8, "AINodeElevateTransientAlarm::m_pUnk02C8");
-static_assert(offsetof(AINodeElevateTransientAlarm, m_pUnk02D0) == 0x2D0, "AINodeElevateTransientAlarm::m_pUnk02D0");
-static_assert(offsetof(AINodeElevateTransientAlarm, m_pUnk02D8) == 0x2D8, "AINodeElevateTransientAlarm::m_pUnk02D8");
-static_assert(offsetof(AINodeElevateTransientAlarm, m_Unk02E0) == 0x2E0, "AINodeElevateTransientAlarm::m_Unk02E0");
-static_assert(offsetof(AINodeElevateTransientAlarm, m_pTable02F0) == 0x2F0, "AINodeElevateTransientAlarm::m_pTable02F0");
-static_assert(offsetof(AINodeElevateTransientAlarm, m_pUnk02F8) == 0x2F8, "AINodeElevateTransientAlarm::m_pUnk02F8");
-static_assert(offsetof(AINodeElevateTransientAlarm, m_pUnk0300) == 0x300, "AINodeElevateTransientAlarm::m_pUnk0300");
-static_assert(offsetof(AINodeElevateTransientAlarm, m_pUnk0308) == 0x308, "AINodeElevateTransientAlarm::m_pUnk0308");
+static_assert(offsetof(AINodeElevateTransientAlarm, m_refUnk02C0) == 0x2C0, "AINodeElevateTransientAlarm::m_refUnk02C0");
+static_assert(offsetof(AINodeElevateTransientAlarm, m_refUnk02F0) == 0x2F0, "AINodeElevateTransientAlarm::m_refUnk02F0");
 
 }  // namespace sow

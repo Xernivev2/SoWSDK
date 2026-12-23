@@ -5,10 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
-#include "sow/views/CombatPropUnk04C0View.hpp"
-#include "sow/views/DynamicObjectGroupUnk0170View.hpp"
 #include "sow/views/DynamicObjectGroupUnk0188View.hpp"
 
 namespace sow {
@@ -19,6 +16,8 @@ struct Combat_WeaponTypeList;
 struct DOG_BrushSetup;
 struct Inventory_Item;
 }  // namespace db
+
+class QuestTrigger;
 
 // DynamicObjectGroupBrush
 //   size 0x1E8 (488 bytes), concrete, ClassDef flags 0x50
@@ -83,26 +82,10 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the class's second table (a second base's part)
     //     The methods of DynamicObjectGroupBrush store 0x1dbd418 (second, 43 slots) here.
-    void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc20 (unnamed, 2 slots), 0x1dbcc30 (unnamed, 2 slots) here.
-    DynamicObjectGroupUnk0170View* m_pUnk0130;   // +0x130  memory is reached through it, Steam 0x5b00ae, GOG 0x4ab23e
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x5b00b9, GOG 0x4ab249
-    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x5bd2eb, GOG 0x4a882b
-    DynamicObjectGroupUnk0188View* m_pUnk0148;   // +0x148  memory is reached through it, Steam 0x2c7d81, GOG 0x4cfdf9
-    void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupBrush store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    AvianObjectUnk04B8View* m_pUnk0158;          // +0x158  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
-    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x5bd308, GOG 0x4a8848
-    CCharacterCombatView* m_pUnk0170;            // +0x170  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<DynamicObjectGroupUnk0188View> m_refUnk0128; // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7cc460, GOG 0x7c88f0; what it leads to, at +0x148: memory is reached through it, Steam 0x2c7d81, GOG 0x4cfdf9
+    Reference<CCharacterCombatView> m_refUnk0150; // +0x150  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x170: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x170 ptr/r:i64: Lua DynamicObjectGroupBrush:ClearRenderIDSetup, DynamicObjectGroupBrush:SetRenderIDSetup
-    void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupBrush store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
-    CombatPropUnk04C0View* m_pUnk0180;           // +0x180  memory is reached through it, Steam 0x5bc3fe, GOG 0x5afe7a
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x5bc409, GOG 0x5afe85
-    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x5bd32c, GOG 0x4a886c
-    // +0x198  8 bytes moved at once, one field or several: read, Steam 0x7f5a10, GOG 0x7f1790
-    uint8 _pad_0198[0x8];
+    Reference<QuestTrigger> m_refUnk0178;        // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0
     struct Unk01A0View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x11054b5, GOG 0x113ff2b
         uint8 _pad_0008[0x58];
@@ -137,20 +120,9 @@ public:
 };
 static_assert(sizeof(DynamicObjectGroupBrush) == 0x1E8, "DynamicObjectGroupBrush size");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pTable0120) == 0x120, "DynamicObjectGroupBrush::m_pTable0120");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pTable0128) == 0x128, "DynamicObjectGroupBrush::m_pTable0128");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0130) == 0x130, "DynamicObjectGroupBrush::m_pUnk0130");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0138) == 0x138, "DynamicObjectGroupBrush::m_pUnk0138");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0140) == 0x140, "DynamicObjectGroupBrush::m_pUnk0140");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0148) == 0x148, "DynamicObjectGroupBrush::m_pUnk0148");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pTable0150) == 0x150, "DynamicObjectGroupBrush::m_pTable0150");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0158) == 0x158, "DynamicObjectGroupBrush::m_pUnk0158");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0160) == 0x160, "DynamicObjectGroupBrush::m_pUnk0160");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0168) == 0x168, "DynamicObjectGroupBrush::m_pUnk0168");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0170) == 0x170, "DynamicObjectGroupBrush::m_pUnk0170");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pTable0178) == 0x178, "DynamicObjectGroupBrush::m_pTable0178");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0180) == 0x180, "DynamicObjectGroupBrush::m_pUnk0180");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0188) == 0x188, "DynamicObjectGroupBrush::m_pUnk0188");
-static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk0190) == 0x190, "DynamicObjectGroupBrush::m_pUnk0190");
+static_assert(offsetof(DynamicObjectGroupBrush, m_refUnk0128) == 0x128, "DynamicObjectGroupBrush::m_refUnk0128");
+static_assert(offsetof(DynamicObjectGroupBrush, m_refUnk0150) == 0x150, "DynamicObjectGroupBrush::m_refUnk0150");
+static_assert(offsetof(DynamicObjectGroupBrush, m_refUnk0178) == 0x178, "DynamicObjectGroupBrush::m_refUnk0178");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk01A0) == 0x1A0, "DynamicObjectGroupBrush::m_pUnk01A0");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pUnk01A8) == 0x1A8, "DynamicObjectGroupBrush::m_pUnk01A8");
 static_assert(offsetof(DynamicObjectGroupBrush, m_pVisionModeJamming) == 0x1B0, "DynamicObjectGroupBrush::m_pVisionModeJamming");

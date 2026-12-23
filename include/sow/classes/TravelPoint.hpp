@@ -4,10 +4,8 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 #include "sow/views/CPlayerObjUnk3AA8View.hpp"
 #include "sow/views/CPlayerObjUnk3AB0View.hpp"
-#include "sow/views/CPlayerObjUnk3AE0View.hpp"
 #include "sow/views/CPlayerObjUnk3B60View.hpp"
 #include "sow/views/CPlayerObjUnk3B70View.hpp"
 #include "sow/views/CPlayerObjUnk3BB8View.hpp"
@@ -85,21 +83,9 @@ public:
     uint8 m_Unk0198;                             // +0x198  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
     uint8 _pad_0199[0x7];
     db::Interface_NavMarkerType* m_pUnk01A0;     // +0x1A0  it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
-    void* m_pUnk01A8;                            // +0x1A8  an address is stored in it, Steam 0x60d043, GOG 0x28305f
-    CPlayerObjUnk3AE0View* m_pUnk01B0;           // +0x1B0  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
-    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x108198, GOG 0x283075
-    void* m_pUnk01C0;                            // +0x1C0  an address is stored in it, Steam 0x60d1a6, GOG 0x2831c2
-    NavMarkerUnk0180View* m_pUnk01C8;            // +0x1C8  memory is reached through it, Steam 0x108154, GOG 0x19e746
-    void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x10ce9c, GOG 0x283013
-    AnimatedCameraRigUnk0358View* m_pUnk01D8;    // +0x1D8  memory is reached through it, Steam 0x10cea6, GOG 0x28301e
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x10ceb1, GOG 0x283029
-    void* m_pUnk01E8;                            // +0x1E8  an address is stored in it, Steam 0x60d1c0, GOG 0x2831dc
-    uint64 m_Unk01F0;                            // +0x1F0  kind not proven: compared with zero, Steam 0x30209b, GOG 0x2031eb
-    void* m_pUnk01F8;                            // +0x1F8  an address is stored in it, Steam 0x10ce9c, GOG 0x282fc8
-    AnimatedCameraRigUnk0358View* m_pUnk0200;    // +0x200  memory is reached through it, Steam 0x10cea6, GOG 0x1f9f37
-    void* m_pUnk0208;                            // +0x208  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9f42
-    void* m_pUnk0210;                            // +0x210  an address is stored in it, Steam 0x60d1dd, GOG 0x2831f9
-    BaseClass* m_pUnk0218;                       // +0x218  memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<NavMarkerUnk0180View> m_refUnk01A8; // +0x1A8  a reference: the table of one lies in it, its type's function Steam 0x7f34a0, GOG 0x7ef260; what it leads to, at +0x1C8: memory is reached through it, Steam 0x108154, GOG 0x19e746
+    Reference<BaseClass> m_refUnk01D0;           // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x1F0: kind not proven: compared with zero, Steam 0x30209b, GOG 0x2031eb
+    Reference<BaseClass> m_refUnk01F8;           // +0x1F8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x218: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     uint32 m_Unk0220;                            // +0x220  only moved: read, Steam 0x1cd2d7, GOG 0x203186
     uint32 m_Unk0224;                            // +0x224  only moved: read, Steam 0x3020a0, GOG 0x2031f0
     uint32 m_Unk0228;                            // +0x228  only moved: read, Steam 0x3020a8, GOG 0x2031f8
@@ -219,21 +205,9 @@ static_assert(offsetof(TravelPoint, m_Unk0190) == 0x190, "TravelPoint::m_Unk0190
 static_assert(offsetof(TravelPoint, m_Unk0194) == 0x194, "TravelPoint::m_Unk0194");
 static_assert(offsetof(TravelPoint, m_Unk0198) == 0x198, "TravelPoint::m_Unk0198");
 static_assert(offsetof(TravelPoint, m_pUnk01A0) == 0x1A0, "TravelPoint::m_pUnk01A0");
-static_assert(offsetof(TravelPoint, m_pUnk01A8) == 0x1A8, "TravelPoint::m_pUnk01A8");
-static_assert(offsetof(TravelPoint, m_pUnk01B0) == 0x1B0, "TravelPoint::m_pUnk01B0");
-static_assert(offsetof(TravelPoint, m_pUnk01B8) == 0x1B8, "TravelPoint::m_pUnk01B8");
-static_assert(offsetof(TravelPoint, m_pUnk01C0) == 0x1C0, "TravelPoint::m_pUnk01C0");
-static_assert(offsetof(TravelPoint, m_pUnk01C8) == 0x1C8, "TravelPoint::m_pUnk01C8");
-static_assert(offsetof(TravelPoint, m_pUnk01D0) == 0x1D0, "TravelPoint::m_pUnk01D0");
-static_assert(offsetof(TravelPoint, m_pUnk01D8) == 0x1D8, "TravelPoint::m_pUnk01D8");
-static_assert(offsetof(TravelPoint, m_pUnk01E0) == 0x1E0, "TravelPoint::m_pUnk01E0");
-static_assert(offsetof(TravelPoint, m_pUnk01E8) == 0x1E8, "TravelPoint::m_pUnk01E8");
-static_assert(offsetof(TravelPoint, m_Unk01F0) == 0x1F0, "TravelPoint::m_Unk01F0");
-static_assert(offsetof(TravelPoint, m_pUnk01F8) == 0x1F8, "TravelPoint::m_pUnk01F8");
-static_assert(offsetof(TravelPoint, m_pUnk0200) == 0x200, "TravelPoint::m_pUnk0200");
-static_assert(offsetof(TravelPoint, m_pUnk0208) == 0x208, "TravelPoint::m_pUnk0208");
-static_assert(offsetof(TravelPoint, m_pUnk0210) == 0x210, "TravelPoint::m_pUnk0210");
-static_assert(offsetof(TravelPoint, m_pUnk0218) == 0x218, "TravelPoint::m_pUnk0218");
+static_assert(offsetof(TravelPoint, m_refUnk01A8) == 0x1A8, "TravelPoint::m_refUnk01A8");
+static_assert(offsetof(TravelPoint, m_refUnk01D0) == 0x1D0, "TravelPoint::m_refUnk01D0");
+static_assert(offsetof(TravelPoint, m_refUnk01F8) == 0x1F8, "TravelPoint::m_refUnk01F8");
 static_assert(offsetof(TravelPoint, m_Unk0220) == 0x220, "TravelPoint::m_Unk0220");
 static_assert(offsetof(TravelPoint, m_Unk0224) == 0x224, "TravelPoint::m_Unk0224");
 static_assert(offsetof(TravelPoint, m_Unk0228) == 0x228, "TravelPoint::m_Unk0228");

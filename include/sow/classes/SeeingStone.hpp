@@ -5,7 +5,6 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
 
 namespace sow {
@@ -103,12 +102,7 @@ public:
     uint8 _pad_01AC[0x4];
     db::WorldPuzzle_SeeingStone* m_pUnk01B0;     // +0x1B0  it leads to a WorldPuzzle.SeeingStone record: a getter of its settings is handed it, Steam 0x1d5f264, GOG 0x1d78de4; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x1B0 r:i64: Lua SeeingStone:SetEnabled
-    void* m_pTable01B8;                          // +0x1B8  derived  the table of an object built in place here
-    //     The methods of SeeingStone store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    AvianObjectUnk04B8View* m_pUnk01C0;          // +0x1C0  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
-    void* m_pUnk01C8;                            // +0x1C8  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
-    void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x1d5df2a, GOG 0x1d77aaa
-    CCharacterCombatView* m_pUnk01D8;            // +0x1D8  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk01B8; // +0x1B8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x1D8: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x1D8 r:i64: Lua SeeingStone:SetEnabled
     void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     uint32 m_Unk01E8;                            // +0x1E8  kind not proven: compared with zero, Steam 0x1d60dea, GOG 0x1d7a96a
@@ -151,11 +145,7 @@ static_assert(offsetof(SeeingStone, m_Unk019C) == 0x19C, "SeeingStone::m_Unk019C
 static_assert(offsetof(SeeingStone, m_pUnk01A0) == 0x1A0, "SeeingStone::m_pUnk01A0");
 static_assert(offsetof(SeeingStone, m_nUnk01A8) == 0x1A8, "SeeingStone::m_nUnk01A8");
 static_assert(offsetof(SeeingStone, m_pUnk01B0) == 0x1B0, "SeeingStone::m_pUnk01B0");
-static_assert(offsetof(SeeingStone, m_pTable01B8) == 0x1B8, "SeeingStone::m_pTable01B8");
-static_assert(offsetof(SeeingStone, m_pUnk01C0) == 0x1C0, "SeeingStone::m_pUnk01C0");
-static_assert(offsetof(SeeingStone, m_pUnk01C8) == 0x1C8, "SeeingStone::m_pUnk01C8");
-static_assert(offsetof(SeeingStone, m_pUnk01D0) == 0x1D0, "SeeingStone::m_pUnk01D0");
-static_assert(offsetof(SeeingStone, m_pUnk01D8) == 0x1D8, "SeeingStone::m_pUnk01D8");
+static_assert(offsetof(SeeingStone, m_refUnk01B8) == 0x1B8, "SeeingStone::m_refUnk01B8");
 static_assert(offsetof(SeeingStone, m_pUnk01E0) == 0x1E0, "SeeingStone::m_pUnk01E0");
 static_assert(offsetof(SeeingStone, m_Unk01E8) == 0x1E8, "SeeingStone::m_Unk01E8");
 static_assert(offsetof(SeeingStone, m_Unk01EC) == 0x1EC, "SeeingStone::m_Unk01EC");

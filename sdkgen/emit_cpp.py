@@ -131,6 +131,36 @@ struct ObjectView {{
     ObjectView& operator=(const ObjectView&) = delete;
 }};
 
+// A place in a linked list: its head, or one that hangs in it. Both lead to the place itself where nothing else is in the list.
+struct Link {{
+    Link* m_pNext;
+    Link* m_pPrev;
+}};
+
+// How the game refers to an object that may go (roadmap 3.18): the reference hangs in a list the object keeps of them, and the game
+// clears it when the object goes. Use it as the pointer it holds, null where the object is gone, and ask it each time instead of keeping
+// what it leads to. A mod must not copy, make or write one: the object's list leads to the reference itself.
+template <class T>
+struct Reference {{
+    void*      m_pTable;    // its functions
+    Link       m_Link;
+    Reference* m_pThis;     // its own address
+    T*         m_pTarget;   // null where it refers to nothing
+
+    T* get() const noexcept {{ return m_pTarget; }}
+    T* operator->() const noexcept {{ return m_pTarget; }}
+    operator T*() const noexcept {{ return m_pTarget; }}
+}};
+
+// What a reference has before its pointer, where the pointer is a member with a name of its own (`pCharacter->m_pCombat`): the same holds
+// of that one, ask it each time and never write it.
+struct ReferenceLink {{
+    void* m_pTable;         // its functions
+    Link  m_Link;
+    void* m_pThis;          // its own address
+}};
+static_assert(sizeof(Link) == 0x10 && sizeof(Reference<void>) == 0x28 && sizeof(ReferenceLink) == 0x20, "Reference");
+
 // The engine's per-class descriptor (LithTech's ClassDef): one static record
 // per game-object class. data/<build>/classes.json lists every record.
 struct ClassDef {{
@@ -156,6 +186,11 @@ static_assert(offsetof(ClassDef, m_ClassObjectSize) == 0x2C, "ClassDef layout");
 def _member_decl(m: Member) -> str:
     arr = f"[{m.count}]" if m.count else ""
     return f"{m.cpp_type} {m.name}{arr};"
+
+
+def _has_view(m: Member) -> bool:
+    """Whether what a member leads to may have a view: a pointer's, or a reference's (references.py)."""
+    return m.type == "ptr" or m.type.startswith("ref:")
 
 
 def _comment_block(lines: Iterable[str], indent: str = "    ") -> List[str]:
@@ -518,6 +553,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     published = [m for m in members if m.published]
     notes = [m for m in members if not m.published]
     taken = [(m.offset, m.end) for m in published if m.source != "fields"]
+    whole = taken + [(m.offset, m.end) for m in published if m.type.startswith("ref:")]     # what else a reference holds is its own
 
     def leads(lo: int, hi: int) -> None:
         """What is known, without a member that says it, of the bytes from lo to hi."""
@@ -532,7 +568,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
             lines.extend(_comment_block([
                 f"+{_hx(off)} {kinds}: Lua {_users(sorted(e['bindings']))}"]))
         lines.extend(f"    // +{_hx(off)}  {moved[off]}" for off in sorted(moved)
-                     if lo <= off < hi and not any(a <= off < b for a, b in taken))
+                     if lo <= off < hi and not any(a <= off < b for a, b in whole))
 
     def pad_to(end: int) -> None:
         nonlocal cursor
@@ -543,12 +579,12 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
 
     for m in published:
         pad_to(m.offset)
-        v = views.get(m.offset) if m.type == "ptr" else None
+        v = views.get(m.offset) if _has_view(m) else None
         if v and not v.get("shared"):
             lines.extend(view_lines(v))
         elif v and v.get("alias"):
             lines.append(f"    using {v['alias']} = {v['name']};")
-        decl = f"{v['name']}* {m.name};" if v else _member_decl(m)
+        decl = f"{v['name']}* {m.name};" if v and m.type == "ptr" else _member_decl(m)
         if m.source == "fields":                        # one line: no one named it (roadmap 3.13)
             lines.append(f"    {decl:<44} // +{_hx(m.offset)}  {m.evidence}")
             leads(m.offset, m.end)
@@ -566,7 +602,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     for m in published:
         lines.append(f'static_assert(offsetof({name}, {m.name}) == {_hx(m.offset)}, "{name}::{m.name}");')
     for m in published:
-        v = views.get(m.offset) if m.type == "ptr" else None
+        v = views.get(m.offset) if _has_view(m) else None
         if v:
             lines += view_asserts(f"{name}::", v)
     lines += ["", "}  // namespace sow", ""]
@@ -712,7 +748,7 @@ def emit(include_dir: str, classes: Dict[str, Dict], topo: List[str],
     _w(os.path.join(sow_dir, "sow.hpp"), "\n".join(umbrella) + "\n")
     pub = [m for ms in members.values() for m in ms if m.published]
     lead = [v for n, vs in views.items() for off, v in vs.items()
-            if any(m.offset == off and m.published and m.type == "ptr" for m in members.get(n, []))]
+            if any(m.offset == off and m.published and _has_view(m) for m in members.get(n, []))]
     every = [v for v in lead if not v.get("shared")] + shared
     return {"classes": len(topo),
             "virtuals_declared": sum(len(r) for r in plan.values()),

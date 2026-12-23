@@ -5,7 +5,6 @@
 
 #include "sow/classes/CClientCinematicVisibleBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/CCharacterUnk22C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
 
 namespace sow {
@@ -274,12 +273,7 @@ public:
         uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x7c44fc, GOG 0x7bfc60
     };
     Unk02F0View* m_pUnk02F0;                     // +0x2F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pTable02F8;                          // +0x2F8  derived  the table of an object built in place here
-    //     The methods of CClientCinematicModel store 0x1daaa20 (unnamed, 1 slot), 0x1db4f00 (unnamed, 2 slots), 0x1db4f10 (unnamed, 2 slots) here.
-    CCharacterUnk22C8View* m_pUnk0300;           // +0x300  memory is reached through it, Steam 0x3f5389, GOG 0x2e0999
-    void* m_pUnk0308;                            // +0x308  memory is reached through it, Steam 0x3f5394, GOG 0x2e09a4
-    void* m_pUnk0310;                            // +0x310  an address is stored in it, Steam 0x1d623b2, GOG 0x1d7bf32
-    CCharacterUnk22E0View* m_pUnk0318;           // +0x318  memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    Reference<CCharacterUnk22E0View> m_refUnk02F8; // +0x2F8  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at +0x318: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
     struct Unk0320View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x76b1b8, GOG 0x765a2c
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x76b1c2, GOG 0x765a36
@@ -326,11 +320,7 @@ static_assert(offsetof(CClientCinematicModel, m_pUnk0228) == 0x228, "CClientCine
 static_assert(offsetof(CClientCinematicModel, m_pUnk02E0) == 0x2E0, "CClientCinematicModel::m_pUnk02E0");
 static_assert(offsetof(CClientCinematicModel, m_pUnk02E8) == 0x2E8, "CClientCinematicModel::m_pUnk02E8");
 static_assert(offsetof(CClientCinematicModel, m_pUnk02F0) == 0x2F0, "CClientCinematicModel::m_pUnk02F0");
-static_assert(offsetof(CClientCinematicModel, m_pTable02F8) == 0x2F8, "CClientCinematicModel::m_pTable02F8");
-static_assert(offsetof(CClientCinematicModel, m_pUnk0300) == 0x300, "CClientCinematicModel::m_pUnk0300");
-static_assert(offsetof(CClientCinematicModel, m_pUnk0308) == 0x308, "CClientCinematicModel::m_pUnk0308");
-static_assert(offsetof(CClientCinematicModel, m_pUnk0310) == 0x310, "CClientCinematicModel::m_pUnk0310");
-static_assert(offsetof(CClientCinematicModel, m_pUnk0318) == 0x318, "CClientCinematicModel::m_pUnk0318");
+static_assert(offsetof(CClientCinematicModel, m_refUnk02F8) == 0x2F8, "CClientCinematicModel::m_refUnk02F8");
 static_assert(offsetof(CClientCinematicModel, m_pUnk0320) == 0x320, "CClientCinematicModel::m_pUnk0320");
 static_assert(offsetof(CClientCinematicModel, m_pUnk0328) == 0x328, "CClientCinematicModel::m_pUnk0328");
 static_assert(offsetof(CClientCinematicModel, m_nUnk0330) == 0x330, "CClientCinematicModel::m_nUnk0330");

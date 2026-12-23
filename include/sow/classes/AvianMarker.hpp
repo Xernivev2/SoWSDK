@@ -99,11 +99,6 @@ public:
     uint8 _pad_01A9[0x3];
     float m_fFlyOffRange;                        // +0x1AC  derived
     //     Property FlyOffRange: its class's reader 0x1a41c34 stores here the float its object's property record holds for it, Get(record, Hash("FlyOffRange"), default).
-    void* m_pTable01B0;                          // +0x1B0  derived  the table of an object built in place here
-    //     The methods of AvianMarker store 0x1daaa20 (unnamed, 1 slot), 0x1fa4ba8 (unnamed, 2 slots), 0x1fa4de8 (unnamed, 2 slots) here.
-    void* m_pUnk01B8;                            // +0x1B8  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk01C8;                            // +0x1C8  an address is stored in it, Steam 0x1a40f9c, GOG 0x1a629b4
     struct Unk01D0View : ObjectView {
         uint8 _pad_0000[0x414];
         uint8 m_Unk0414;                         // +0x414  kind not proven: set to 1, Steam 0x1a5b249, GOG 0x1a7cc2d
@@ -117,7 +112,7 @@ public:
         // +0x500: 8 bytes moved at once, one field or several: written, Steam 0x1a5b229, GOG 0x1a7cc0d
         // +0x508: 8 bytes moved at once, one field or several: written, Steam 0x1a5b233, GOG 0x1a7cc17
     };
-    Unk01D0View* m_pUnk01D0;                     // +0x1D0  memory is reached through it, Steam 0x11cda6, GOG 0x1f9f71
+    Reference<Unk01D0View> m_refUnk01B0;         // +0x1B0  a reference: the table of one lies in it, its type's function Steam 0x7f5a50, GOG 0x7f17d0; what it leads to, at +0x1D0: memory is reached through it, Steam 0x11cda6, GOG 0x1f9f71
     // +0x1D0 r:i64: Lua AvianMarker:Script_StartAttack
     uint8 _pad_01D8[0x6];
     uint8 m_Unk01DE;                             // +0x1DE  only moved: set to 0, Steam 0x1a40fb9, GOG 0x1a629d1
@@ -154,11 +149,7 @@ static_assert(offsetof(AvianMarker, m_Unk01A0) == 0x1A0, "AvianMarker::m_Unk01A0
 static_assert(offsetof(AvianMarker, m_Unk01A4) == 0x1A4, "AvianMarker::m_Unk01A4");
 static_assert(offsetof(AvianMarker, m_bFlyOff) == 0x1A8, "AvianMarker::m_bFlyOff");
 static_assert(offsetof(AvianMarker, m_fFlyOffRange) == 0x1AC, "AvianMarker::m_fFlyOffRange");
-static_assert(offsetof(AvianMarker, m_pTable01B0) == 0x1B0, "AvianMarker::m_pTable01B0");
-static_assert(offsetof(AvianMarker, m_pUnk01B8) == 0x1B8, "AvianMarker::m_pUnk01B8");
-static_assert(offsetof(AvianMarker, m_pUnk01C0) == 0x1C0, "AvianMarker::m_pUnk01C0");
-static_assert(offsetof(AvianMarker, m_pUnk01C8) == 0x1C8, "AvianMarker::m_pUnk01C8");
-static_assert(offsetof(AvianMarker, m_pUnk01D0) == 0x1D0, "AvianMarker::m_pUnk01D0");
+static_assert(offsetof(AvianMarker, m_refUnk01B0) == 0x1B0, "AvianMarker::m_refUnk01B0");
 static_assert(offsetof(AvianMarker, m_Unk01DE) == 0x1DE, "AvianMarker::m_Unk01DE");
 static_assert(offsetof(AvianMarker::Unk01D0View, m_Unk0414) == 0x414, "AvianMarker::Unk01D0View::m_Unk0414");
 static_assert(offsetof(AvianMarker::Unk01D0View, m_pUnk04D0) == 0x4D0, "AvianMarker::Unk01D0View::m_pUnk04D0");

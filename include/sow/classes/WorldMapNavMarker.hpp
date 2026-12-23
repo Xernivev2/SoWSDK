@@ -113,19 +113,11 @@ public:
         uint8 m_Unk0418;                         // +0x418  kind not proven: compared with zero, Steam 0x109ed6, GOG 0x19edd6
     };
     Unk0120View* m_pUnk0120;                     // +0x120  memory is reached through it, Steam 0x108178, GOG 0x166067
-    void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
-    //     The methods of CWorldUICharacter, CWorldUICollectible, CWorldUIFactionMember and 14 more store 0x1daaa20 (unnamed, 1 slot), 0x1dc0468 (unnamed, 2 slots), 0x1dc05d0 (unnamed, 2 slots) here.
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x60cd33, GOG 0x282d4f
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x60cd3e, GOG 0x282d5a
-    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x60bfd0, GOG 0x34f038
-    uint8 _pad_0148[0x8];
+    Reference<void> m_refUnk0128;                // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7f2490, GOG 0x7ee250
 };
 static_assert(sizeof(WorldMapNavMarker) == 0x150, "WorldMapNavMarker size");
 static_assert(offsetof(WorldMapNavMarker, m_pUnk0120) == 0x120, "WorldMapNavMarker::m_pUnk0120");
-static_assert(offsetof(WorldMapNavMarker, m_pTable0128) == 0x128, "WorldMapNavMarker::m_pTable0128");
-static_assert(offsetof(WorldMapNavMarker, m_pUnk0130) == 0x130, "WorldMapNavMarker::m_pUnk0130");
-static_assert(offsetof(WorldMapNavMarker, m_pUnk0138) == 0x138, "WorldMapNavMarker::m_pUnk0138");
-static_assert(offsetof(WorldMapNavMarker, m_pUnk0140) == 0x140, "WorldMapNavMarker::m_pUnk0140");
+static_assert(offsetof(WorldMapNavMarker, m_refUnk0128) == 0x128, "WorldMapNavMarker::m_refUnk0128");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk0000) == 0x0, "WorldMapNavMarker::Unk0120View::m_pUnk0000");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk0018) == 0x18, "WorldMapNavMarker::Unk0120View::m_pUnk0018");
 static_assert(offsetof(WorldMapNavMarker::Unk0120View, m_pUnk0020) == 0x20, "WorldMapNavMarker::Unk0120View::m_pUnk0020");

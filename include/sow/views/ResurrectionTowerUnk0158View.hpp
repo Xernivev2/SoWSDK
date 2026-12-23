@@ -7,8 +7,8 @@
 
 namespace sow {
 
-// What 2 members point to (roadmap 3.14):
-//   ResurrectionTower::m_pUnk0158, ResurrectionTower::m_pUnk04D0
+// What 3 members point to (roadmap 3.14):
+//   AISpawnCloset::m_refUnk0148, ResurrectionTower::m_refUnk0138, ResurrectionTower::m_refUnk04B0
 struct ResurrectionTowerUnk0158View : ObjectView {
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1a159ae, GOG 0x1a376ee
     uint8 _pad_0008[0x8];

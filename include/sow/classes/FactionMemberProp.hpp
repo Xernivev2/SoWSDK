@@ -17,13 +17,11 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
-#include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
-#include "sow/views/CCharacterUnk22C8View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
 
 namespace sow {
@@ -132,11 +130,7 @@ public:
     uint8 _pad_0308[0x4];
     uint8 m_Unk030C;                             // +0x30C  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_030D[0x3];
-    void* m_pUnk0310;                            // +0x310  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnk0318; // +0x318  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnk0320;                            // +0x320  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnk0328;                            // +0x328  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_0330[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnk0310; // +0x310  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnk0338; // +0x338  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0340;                            // +0x340  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0348[0x4];
@@ -147,16 +141,7 @@ public:
     AnimatedCameraAnchorUnk0360View* m_pUnk0368; // +0x368  memory is reached through it, Steam 0x250f1c, GOG 0x10ce64
     AnimatedCameraAnchorUnk0368View* m_pUnk0370; // +0x370  memory is reached through it, Steam 0x1b1f5a, GOG 0x16c30a
     uint8 _pad_0378[0x8];
-    void* m_pTable0380;                          // +0x380  derived  the table of an object built in place here
-    //     The methods of FactionMemberProp store 0x1daaa20 (unnamed, 1 slot), 0x1dab1d0 (unnamed, 2 slots) here.
-    struct Unk0388View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x597f1e, GOG 0x5a0c3e
-    };
-    Unk0388View* m_pUnk0388;                     // +0x388  memory is reached through it, Steam 0x2dc2e3, GOG 0x32825b
-    void* m_pUnk0390;                            // +0x390  memory is reached through it, Steam 0x2dc2ee, GOG 0x328266
-    void* m_pUnk0398;                            // +0x398  an address is stored in it, Steam 0x1b3666, GOG 0x16d9e6
-    saved::FactionMember* m_pUnk03A0;            // +0x3A0  memory is reached through it, Steam 0x114e020, GOG 0x118291c. It leads to a FactionMember, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x114e020, GOG 0x118291c.
+    Reference<saved::FactionMember> m_refUnk0380; // +0x380  a reference: the table of one lies in it, its type's function Steam 0x7f2480, GOG 0x7ee240; what it leads to, at +0x3A0: memory is reached through it, Steam 0x114e020, GOG 0x118291c. It leads to a FactionMember, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x114e020, GOG 0x118291c.
     struct Unk03A8View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x10259d, GOG 0x551e25
         uint8 _pad_0008[0x8];
@@ -191,12 +176,7 @@ public:
     };
     Unk03A8View* m_pUnk03A8;                     // +0x3A8  memory is reached through it, Steam 0x102595, GOG 0x170f8f
     // +0x3A8 r:i64: Lua FactionMemberProp:SetRenderID
-    void* m_pTable03B0;                          // +0x3B0  derived  the table of an object built in place here
-    //     The methods of FactionMemberProp store 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    AvianObjectUnk04B8View* m_pUnk03B8;          // +0x3B8  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
-    void* m_pUnk03C0;                            // +0x3C0  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
-    void* m_pUnk03C8;                            // +0x3C8  an address is stored in it, Steam 0x2e2126, GOG 0x32d0ca
-    CCharacterCombatView* m_pUnk03D0;            // +0x3D0  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk03B0; // +0x3B0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x3D0: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     saved::Inventory* m_pUnk03D8;                // +0x3D8  memory is reached through it, Steam 0x10c1fe, GOG 0x109de4. It leads to a Inventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x10c290, GOG 0x109dd8.
     struct Unk03E0View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x2ceb08, GOG 0x359818
@@ -210,12 +190,7 @@ public:
         void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1a4b587, GOG 0x1a6cf6b
     };
     Unk03E0View* m_pUnk03E0;                     // +0x3E0  memory is reached through it, Steam 0x2ceaff, GOG 0x12c867
-    void* m_pTable03E8;                          // +0x3E8  derived  the table of an object built in place here
-    //     The methods of FactionMemberProp store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here.
-    CCharacterUnk22C8View* m_pUnk03F0;           // +0x3F0  memory is reached through it, Steam 0x3f5389, GOG 0x2e0999
-    void* m_pUnk03F8;                            // +0x3F8  memory is reached through it, Steam 0x3f5394, GOG 0x2e09a4
-    void* m_pUnk0400;                            // +0x400  an address is stored in it, Steam 0x5bd512, GOG 0x4a859e
-    CCharacterUnk22E0View* m_pUnk0408;           // +0x408  memory is reached through it, Steam 0x172c54, GOG 0x1314dc
+    Reference<CCharacterUnk22E0View> m_refUnk03E8; // +0x3E8  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at +0x408: memory is reached through it, Steam 0x172c54, GOG 0x1314dc
     uint64 m_Unk0410;                            // +0x410  kind not proven: compared with zero, Steam 0x1a4b5e2, GOG 0x1a6cfc6
     void* m_pUnk0418;                            // +0x418  memory is reached through it, Steam 0x1a4b620, GOG 0x1a6d004
     uint64 m_Unk0420;                            // +0x420  kind not proven: compared with zero, Steam 0x6d97a78, GOG 0x1a6eaed
@@ -268,34 +243,19 @@ static_assert(offsetof(FactionMemberProp, m_pUnk02F0) == 0x2F0, "FactionMemberPr
 static_assert(offsetof(FactionMemberProp, m_pUnk02F8) == 0x2F8, "FactionMemberProp::m_pUnk02F8");
 static_assert(offsetof(FactionMemberProp, m_Unk0300) == 0x300, "FactionMemberProp::m_Unk0300");
 static_assert(offsetof(FactionMemberProp, m_Unk030C) == 0x30C, "FactionMemberProp::m_Unk030C");
-static_assert(offsetof(FactionMemberProp, m_pUnk0310) == 0x310, "FactionMemberProp::m_pUnk0310");
-static_assert(offsetof(FactionMemberProp, m_pUnk0318) == 0x318, "FactionMemberProp::m_pUnk0318");
-static_assert(offsetof(FactionMemberProp, m_pUnk0320) == 0x320, "FactionMemberProp::m_pUnk0320");
-static_assert(offsetof(FactionMemberProp, m_pUnk0328) == 0x328, "FactionMemberProp::m_pUnk0328");
+static_assert(offsetof(FactionMemberProp, m_refUnk0310) == 0x310, "FactionMemberProp::m_refUnk0310");
 static_assert(offsetof(FactionMemberProp, m_pUnk0338) == 0x338, "FactionMemberProp::m_pUnk0338");
 static_assert(offsetof(FactionMemberProp, m_Unk0340) == 0x340, "FactionMemberProp::m_Unk0340");
 static_assert(offsetof(FactionMemberProp, m_Unk034C) == 0x34C, "FactionMemberProp::m_Unk034C");
 static_assert(offsetof(FactionMemberProp, m_pUnk0360) == 0x360, "FactionMemberProp::m_pUnk0360");
 static_assert(offsetof(FactionMemberProp, m_pUnk0368) == 0x368, "FactionMemberProp::m_pUnk0368");
 static_assert(offsetof(FactionMemberProp, m_pUnk0370) == 0x370, "FactionMemberProp::m_pUnk0370");
-static_assert(offsetof(FactionMemberProp, m_pTable0380) == 0x380, "FactionMemberProp::m_pTable0380");
-static_assert(offsetof(FactionMemberProp, m_pUnk0388) == 0x388, "FactionMemberProp::m_pUnk0388");
-static_assert(offsetof(FactionMemberProp, m_pUnk0390) == 0x390, "FactionMemberProp::m_pUnk0390");
-static_assert(offsetof(FactionMemberProp, m_pUnk0398) == 0x398, "FactionMemberProp::m_pUnk0398");
-static_assert(offsetof(FactionMemberProp, m_pUnk03A0) == 0x3A0, "FactionMemberProp::m_pUnk03A0");
+static_assert(offsetof(FactionMemberProp, m_refUnk0380) == 0x380, "FactionMemberProp::m_refUnk0380");
 static_assert(offsetof(FactionMemberProp, m_pUnk03A8) == 0x3A8, "FactionMemberProp::m_pUnk03A8");
-static_assert(offsetof(FactionMemberProp, m_pTable03B0) == 0x3B0, "FactionMemberProp::m_pTable03B0");
-static_assert(offsetof(FactionMemberProp, m_pUnk03B8) == 0x3B8, "FactionMemberProp::m_pUnk03B8");
-static_assert(offsetof(FactionMemberProp, m_pUnk03C0) == 0x3C0, "FactionMemberProp::m_pUnk03C0");
-static_assert(offsetof(FactionMemberProp, m_pUnk03C8) == 0x3C8, "FactionMemberProp::m_pUnk03C8");
-static_assert(offsetof(FactionMemberProp, m_pUnk03D0) == 0x3D0, "FactionMemberProp::m_pUnk03D0");
+static_assert(offsetof(FactionMemberProp, m_refUnk03B0) == 0x3B0, "FactionMemberProp::m_refUnk03B0");
 static_assert(offsetof(FactionMemberProp, m_pUnk03D8) == 0x3D8, "FactionMemberProp::m_pUnk03D8");
 static_assert(offsetof(FactionMemberProp, m_pUnk03E0) == 0x3E0, "FactionMemberProp::m_pUnk03E0");
-static_assert(offsetof(FactionMemberProp, m_pTable03E8) == 0x3E8, "FactionMemberProp::m_pTable03E8");
-static_assert(offsetof(FactionMemberProp, m_pUnk03F0) == 0x3F0, "FactionMemberProp::m_pUnk03F0");
-static_assert(offsetof(FactionMemberProp, m_pUnk03F8) == 0x3F8, "FactionMemberProp::m_pUnk03F8");
-static_assert(offsetof(FactionMemberProp, m_pUnk0400) == 0x400, "FactionMemberProp::m_pUnk0400");
-static_assert(offsetof(FactionMemberProp, m_pUnk0408) == 0x408, "FactionMemberProp::m_pUnk0408");
+static_assert(offsetof(FactionMemberProp, m_refUnk03E8) == 0x3E8, "FactionMemberProp::m_refUnk03E8");
 static_assert(offsetof(FactionMemberProp, m_Unk0410) == 0x410, "FactionMemberProp::m_Unk0410");
 static_assert(offsetof(FactionMemberProp, m_pUnk0418) == 0x418, "FactionMemberProp::m_pUnk0418");
 static_assert(offsetof(FactionMemberProp, m_Unk0420) == 0x420, "FactionMemberProp::m_Unk0420");
@@ -303,7 +263,6 @@ static_assert(offsetof(FactionMemberProp, m_Unk0428) == 0x428, "FactionMemberPro
 static_assert(offsetof(FactionMemberProp, m_Unk0429) == 0x429, "FactionMemberProp::m_Unk0429");
 static_assert(offsetof(FactionMemberProp, m_nUnk042A) == 0x42A, "FactionMemberProp::m_nUnk042A");
 static_assert(offsetof(FactionMemberProp, m_Unk042B) == 0x42B, "FactionMemberProp::m_Unk042B");
-static_assert(offsetof(FactionMemberProp::Unk0388View, m_pUnk0008) == 0x8, "FactionMemberProp::Unk0388View::m_pUnk0008");
 static_assert(offsetof(FactionMemberProp::Unk03A8View, m_pUnk0000) == 0x0, "FactionMemberProp::Unk03A8View::m_pUnk0000");
 static_assert(offsetof(FactionMemberProp::Unk03A8View, m_pUnk0010) == 0x10, "FactionMemberProp::Unk03A8View::m_pUnk0010");
 static_assert(offsetof(FactionMemberProp::Unk03A8View, m_pUnk0020) == 0x20, "FactionMemberProp::Unk03A8View::m_pUnk0020");

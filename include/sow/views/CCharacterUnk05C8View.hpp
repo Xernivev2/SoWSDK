@@ -7,8 +7,12 @@
 
 namespace sow {
 
-// What 2 members point to (roadmap 3.14):
-//   CCharacter::m_pUnk05C8, GameBase::m_pUnk0110
+// What 18 members point to (roadmap 3.14):
+//   AnimatedCameraAnchor::m_refUnk0308, AvianObject::m_refUnk0318, CAnimatedExtra::m_refUnk0358, CBehaviorVisualization::m_refUnkF718,
+//   CCharacter::m_refUnk05A8, CCharacterVisualization::m_refUnk0350, CClientModelBase::m_refUnk02D0, CGlyphItemModel::m_refUnk0520,
+//   CWorldUICharacter::m_refUnk0998, CWorldUICollectible::m_refUnk0408, CombatProp::m_refUnk0338, FactionMemberProp::m_refUnk0310,
+//   GameBase::m_refUnk00F0, InventoryItemUI::m_refUnk0320, InventoryModelProjectile::m_refUnk0308, Prop::m_refUnk0358,
+//   SpiderObject::m_refUnk0720, WorldPerspectivePuzzle::m_refUnk0340
 struct CCharacterUnk05C8View : ObjectView {
     uint8 _pad_0000[0x10];
     uint64 m_Unk0010;                        // +0x10  kind not proven: compared, Steam 0x3f0e6d, GOG 0x2e03d1

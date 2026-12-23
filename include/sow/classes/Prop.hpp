@@ -17,11 +17,10 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
-#include "sow/views/CCharacterUnk22C8View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 #include "sow/views/CCharacterUnk22E0View.hpp"
 
 namespace sow {
@@ -160,12 +159,7 @@ public:
         void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x1a5620b, GOG 0x1a77bef
     };
     Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x2ceaff, GOG 0x12c867
-    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
-    //     The methods of CharacterProp, Prop store 0x1daaa20 (unnamed, 1 slot), 0x1db4f10 (unnamed, 2 slots) here.
-    CCharacterUnk22C8View* m_pUnk0150;           // +0x150  memory is reached through it, Steam 0x3f5389, GOG 0x2e0999
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x3f5394, GOG 0x2e09a4
-    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x5bd512, GOG 0x4a859e
-    CCharacterUnk22E0View* m_pUnk0168;           // +0x168  memory is reached through it, Steam 0x172c54, GOG 0x1f2512
+    Reference<CCharacterUnk22E0View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at +0x168: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
     void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x4dcb19, GOG 0x2ec701
     void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x1cbf44, GOG 0x2ec70e
     AnimatedCameraAnchorUnk0130View* m_pUnk0180; // +0x180  memory is reached through it, Steam 0x176305, GOG 0x1e2859
@@ -223,11 +217,7 @@ public:
     uint8 _pad_0350[0x4];
     uint8 m_Unk0354;                             // +0x354  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_0355[0x3];
-    void* m_pUnk0358;                            // +0x358  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnk0360; // +0x360  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnk0368;                            // +0x368  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnk0370;                            // +0x370  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_0378[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnk0358; // +0x358  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnk0380; // +0x380  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0388;                            // +0x388  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0390[0x4];
@@ -255,11 +245,7 @@ static_assert(offsetof(Prop, m_Unk0130) == 0x130, "Prop::m_Unk0130");
 static_assert(offsetof(Prop, m_Unk0131) == 0x131, "Prop::m_Unk0131");
 static_assert(offsetof(Prop, m_pUnk0138) == 0x138, "Prop::m_pUnk0138");
 static_assert(offsetof(Prop, m_pUnk0140) == 0x140, "Prop::m_pUnk0140");
-static_assert(offsetof(Prop, m_pTable0148) == 0x148, "Prop::m_pTable0148");
-static_assert(offsetof(Prop, m_pUnk0150) == 0x150, "Prop::m_pUnk0150");
-static_assert(offsetof(Prop, m_pUnk0158) == 0x158, "Prop::m_pUnk0158");
-static_assert(offsetof(Prop, m_pUnk0160) == 0x160, "Prop::m_pUnk0160");
-static_assert(offsetof(Prop, m_pUnk0168) == 0x168, "Prop::m_pUnk0168");
+static_assert(offsetof(Prop, m_refUnk0148) == 0x148, "Prop::m_refUnk0148");
 static_assert(offsetof(Prop, m_pUnk0170) == 0x170, "Prop::m_pUnk0170");
 static_assert(offsetof(Prop, m_pUnk0178) == 0x178, "Prop::m_pUnk0178");
 static_assert(offsetof(Prop, m_pUnk0180) == 0x180, "Prop::m_pUnk0180");
@@ -305,10 +291,7 @@ static_assert(offsetof(Prop, m_pUnk0338) == 0x338, "Prop::m_pUnk0338");
 static_assert(offsetof(Prop, m_pUnk0340) == 0x340, "Prop::m_pUnk0340");
 static_assert(offsetof(Prop, m_Unk0348) == 0x348, "Prop::m_Unk0348");
 static_assert(offsetof(Prop, m_Unk0354) == 0x354, "Prop::m_Unk0354");
-static_assert(offsetof(Prop, m_pUnk0358) == 0x358, "Prop::m_pUnk0358");
-static_assert(offsetof(Prop, m_pUnk0360) == 0x360, "Prop::m_pUnk0360");
-static_assert(offsetof(Prop, m_pUnk0368) == 0x368, "Prop::m_pUnk0368");
-static_assert(offsetof(Prop, m_pUnk0370) == 0x370, "Prop::m_pUnk0370");
+static_assert(offsetof(Prop, m_refUnk0358) == 0x358, "Prop::m_refUnk0358");
 static_assert(offsetof(Prop, m_pUnk0380) == 0x380, "Prop::m_pUnk0380");
 static_assert(offsetof(Prop, m_Unk0388) == 0x388, "Prop::m_Unk0388");
 static_assert(offsetof(Prop, m_Unk0394) == 0x394, "Prop::m_Unk0394");

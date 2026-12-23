@@ -35,15 +35,6 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_023(void* pArg1);  // slot 0x23, 2 implementations
     SOW_UNNAMED_SLOT virtual bool Unk_024();  // slot 0x24, 2 implementations; returns bool: every implementation (2) returns 0 or 1, in al
 
-    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of InventoryItem store 0x1daaa20 (unnamed, 1 slot), 0x1dab850 (unnamed, 2 slots) here.
-    struct Unk0128View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x4f396a, GOG 0x51f392
-    };
-    Unk0128View* m_pUnk0128;                     // +0x128  memory is reached through it, Steam 0x1c1c63, GOG 0x173307
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x1c1c6e, GOG 0x173312
-    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x1c1b6a, GOG 0x17320e
     struct Unk0140View : ObjectView {
         uint8 _pad_0000[0x20];
         uint32 m_Unk0020;                        // +0x20  only moved: read, Steam 0xeec1ab, GOG 0xeff6ab
@@ -57,18 +48,13 @@ public:
         uint8 _pad_00AA[0x16];
         void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x3fd2ac, GOG 0x429d64
     };
-    Unk0140View* m_pUnk0140;                     // +0x140  memory is reached through it, Steam 0x120440, GOG 0x139ef8
+    Reference<Unk0140View> m_refUnk0120;         // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7956b0, GOG 0x78f9c0; what it leads to, at +0x140: memory is reached through it, Steam 0x120440, GOG 0x139ef8
     void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x10de1d, GOG 0x170eec
     void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x3ff5a1, GOG 0x42bb39
     uint32 m_nUnk0158;                           // +0x158  used as an unsigned number, Steam 0x3fdb7d, GOG 0x42a635
     uint8 m_Unk015C;                             // +0x15C  kind not proven: compared with zero, Steam 0x37bf14, GOG 0x42a69e
     uint8 _pad_015D[0x3];
-    void* m_pTable0160;                          // +0x160  derived  the table of an object built in place here
-    //     The methods of InventoryItem store 0x1daaa20 (unnamed, 1 slot), 0x1db1f58 (unnamed, 2 slots) here.
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x37bec1, GOG 0x5519a9
-    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x37becc, GOG 0x5519b4
-    void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x37c0d2, GOG 0x551bba
-    saved::Inventory* m_pUnk0180;                // +0x180  memory is reached through it, Steam 0x10c2a7, GOG 0x109de4. It leads to a Inventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x10c290, GOG 0x109dd8.
+    Reference<saved::Inventory> m_refUnk0160;    // +0x160  a reference: the table of one lies in it, its type's function Steam 0x4f3be0, GOG 0x51f610; what it leads to, at +0x180: memory is reached through it, Steam 0x10c2a7, GOG 0x109de4. It leads to a Inventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x10c290, GOG 0x109dd8.
     db::Combat_WeaponType* m_pWeaponType;        // +0x188  the setting Inventory.Item.WeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfa9, GOG 0x429a61; an address is stored in it, Steam 0x3fcfa9, GOG 0x429a61
     db::Combat_WeaponType* m_pSecondaryWeaponType; // +0x190  the setting Inventory.EquippedItemData.SecondaryWeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfbc, GOG 0x429a74; an address is stored in it, Steam 0x3fcfbc, GOG 0x429a74
     uint64 m_Unk0198;                            // +0x198  kind not proven: compared, Steam 0xfa85bd, GOG 0xfcce1d
@@ -107,20 +93,12 @@ public:
     uint8 m_Unk01F7;                             // +0x1F7  only moved: set to a constant, Steam 0x37c0aa, GOG 0x551b92
 };
 static_assert(sizeof(InventoryItem) == 0x1F8, "InventoryItem size");
-static_assert(offsetof(InventoryItem, m_pTable0120) == 0x120, "InventoryItem::m_pTable0120");
-static_assert(offsetof(InventoryItem, m_pUnk0128) == 0x128, "InventoryItem::m_pUnk0128");
-static_assert(offsetof(InventoryItem, m_pUnk0130) == 0x130, "InventoryItem::m_pUnk0130");
-static_assert(offsetof(InventoryItem, m_pUnk0138) == 0x138, "InventoryItem::m_pUnk0138");
-static_assert(offsetof(InventoryItem, m_pUnk0140) == 0x140, "InventoryItem::m_pUnk0140");
+static_assert(offsetof(InventoryItem, m_refUnk0120) == 0x120, "InventoryItem::m_refUnk0120");
 static_assert(offsetof(InventoryItem, m_pUnk0148) == 0x148, "InventoryItem::m_pUnk0148");
 static_assert(offsetof(InventoryItem, m_pUnk0150) == 0x150, "InventoryItem::m_pUnk0150");
 static_assert(offsetof(InventoryItem, m_nUnk0158) == 0x158, "InventoryItem::m_nUnk0158");
 static_assert(offsetof(InventoryItem, m_Unk015C) == 0x15C, "InventoryItem::m_Unk015C");
-static_assert(offsetof(InventoryItem, m_pTable0160) == 0x160, "InventoryItem::m_pTable0160");
-static_assert(offsetof(InventoryItem, m_pUnk0168) == 0x168, "InventoryItem::m_pUnk0168");
-static_assert(offsetof(InventoryItem, m_pUnk0170) == 0x170, "InventoryItem::m_pUnk0170");
-static_assert(offsetof(InventoryItem, m_pUnk0178) == 0x178, "InventoryItem::m_pUnk0178");
-static_assert(offsetof(InventoryItem, m_pUnk0180) == 0x180, "InventoryItem::m_pUnk0180");
+static_assert(offsetof(InventoryItem, m_refUnk0160) == 0x160, "InventoryItem::m_refUnk0160");
 static_assert(offsetof(InventoryItem, m_pWeaponType) == 0x188, "InventoryItem::m_pWeaponType");
 static_assert(offsetof(InventoryItem, m_pSecondaryWeaponType) == 0x190, "InventoryItem::m_pSecondaryWeaponType");
 static_assert(offsetof(InventoryItem, m_Unk0198) == 0x198, "InventoryItem::m_Unk0198");
@@ -152,7 +130,6 @@ static_assert(offsetof(InventoryItem, m_nUnk01F0) == 0x1F0, "InventoryItem::m_nU
 static_assert(offsetof(InventoryItem, m_Unk01F1) == 0x1F1, "InventoryItem::m_Unk01F1");
 static_assert(offsetof(InventoryItem, m_Unk01F2) == 0x1F2, "InventoryItem::m_Unk01F2");
 static_assert(offsetof(InventoryItem, m_Unk01F7) == 0x1F7, "InventoryItem::m_Unk01F7");
-static_assert(offsetof(InventoryItem::Unk0128View, m_pUnk0008) == 0x8, "InventoryItem::Unk0128View::m_pUnk0008");
 static_assert(offsetof(InventoryItem::Unk0140View, m_Unk0020) == 0x20, "InventoryItem::Unk0140View::m_Unk0020");
 static_assert(offsetof(InventoryItem::Unk0140View, m_pUnk0038) == 0x38, "InventoryItem::Unk0140View::m_pUnk0038");
 static_assert(offsetof(InventoryItem::Unk0140View, m_Unk0058) == 0x58, "InventoryItem::Unk0140View::m_Unk0058");

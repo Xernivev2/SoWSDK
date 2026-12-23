@@ -17,10 +17,10 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 
 namespace sow {
 
@@ -141,11 +141,7 @@ public:
     uint8 _pad_0338[0x4];
     uint8 m_Unk033C;                             // +0x33C  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_033D[0x3];
-    void* m_pUnk0340;                            // +0x340  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnk0348; // +0x348  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnk0350;                            // +0x350  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnk0358;                            // +0x358  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_0360[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnk0340; // +0x340  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnk0368; // +0x368  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0370;                            // +0x370  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0378[0x4];
@@ -237,10 +233,7 @@ static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0320) == 0x320, "WorldPersp
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0328) == 0x328, "WorldPerspectivePuzzle::m_pUnk0328");
 static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0330) == 0x330, "WorldPerspectivePuzzle::m_Unk0330");
 static_assert(offsetof(WorldPerspectivePuzzle, m_Unk033C) == 0x33C, "WorldPerspectivePuzzle::m_Unk033C");
-static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0340) == 0x340, "WorldPerspectivePuzzle::m_pUnk0340");
-static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0348) == 0x348, "WorldPerspectivePuzzle::m_pUnk0348");
-static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0350) == 0x350, "WorldPerspectivePuzzle::m_pUnk0350");
-static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0358) == 0x358, "WorldPerspectivePuzzle::m_pUnk0358");
+static_assert(offsetof(WorldPerspectivePuzzle, m_refUnk0340) == 0x340, "WorldPerspectivePuzzle::m_refUnk0340");
 static_assert(offsetof(WorldPerspectivePuzzle, m_pUnk0368) == 0x368, "WorldPerspectivePuzzle::m_pUnk0368");
 static_assert(offsetof(WorldPerspectivePuzzle, m_Unk0370) == 0x370, "WorldPerspectivePuzzle::m_Unk0370");
 static_assert(offsetof(WorldPerspectivePuzzle, m_Unk037C) == 0x37C, "WorldPerspectivePuzzle::m_Unk037C");

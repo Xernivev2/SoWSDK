@@ -171,8 +171,8 @@ def test_a_mod_reaches_them_from_the_classes(event, compiles):
     """CONTROL: the pointer is one to an event, and to nothing else."""
     ok, out = compile_check(os.path.join(ROOT, "include"), f"""#include "sow/sow.hpp"
 sow::db::Faction_SimEvent* Event(const sow::Quest* quest) {{
-    {event} event = quest->m_pUnk0210;
-    return event != nullptr ? quest->m_pUnk0210->m_pSimEvent : nullptr;
+    {event} event = quest->m_refUnk01F0;
+    return event != nullptr ? quest->m_refUnk01F0->m_pSimEvent : nullptr;
 }}
 const sow::saved::Inventory* Carried(const sow::NPC* npc) {{ return npc->m_pInventory; }}
 sow::saved::FactionMember* Captain(const sow::AISpawnerAmbientNemesis* spawner) {{
@@ -187,7 +187,7 @@ def test_the_headers_say_so():
     character, quest, saved = header("classes/CCharacter.hpp"), header("classes/Quest.hpp"), header("saved.hpp")
     assert re.search(r"^    saved::Inventory\* m_pInventory; +// \+0x2348  MEASURED", character, re.M) and "InventoryView" not in character
     assert re.search(r"^    db::Faction_Definition\* m_pFaction; +// \+0x2708", character, re.M) and "with +0x2708 the key" in character
-    assert re.search(r"^    saved::SimEvent\* m_pUnk0210; ", quest, re.M) and "Unk0210View" not in quest and "namespace saved {\nstruct SimEvent;\n}" in quest
+    assert re.search(r"^    Reference<saved::SimEvent> m_refUnk01F0; ", quest, re.M) and "Unk0210View" not in quest and "namespace saved {\nstruct SimEvent;\n}" in quest
     assert re.search(r"^    void\* m_pUnk0498;  // \+0x498; memory is reached through it", saved, re.M)
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         derived = f.read()

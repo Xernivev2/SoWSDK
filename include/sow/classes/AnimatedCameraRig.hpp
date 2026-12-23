@@ -4,9 +4,10 @@
 #pragma once
 
 #include "sow/classes/CClientModelBase.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 
 namespace sow {
+
+class BaseClass;
 
 // AnimatedCameraRig
 //   size 0x3B8 (952 bytes), concrete, ClassDef flags 0x1
@@ -25,22 +26,14 @@ public:
     SOW_UNKNOWN_SLOT void Unk_020() override;  // slot 0x20, declared on CClientModelBase
 
     uint8 _pad_0348[0x8];
-    void* m_pTable0350;                          // +0x350  derived  the table of an object built in place here
-    //     The methods of AnimatedCameraRig store 0x1daa9d0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa28 (unnamed, 2 slots) here.
-    AnimatedCameraRigUnk0358View* m_pUnk0358;    // +0x358  memory is reached through it, Steam 0x10cea6, GOG 0x28eab6
-    void* m_pUnk0360;                            // +0x360  memory is reached through it, Steam 0x10ceb1, GOG 0x28eac1
-    void* m_pUnk0368;                            // +0x368  an address is stored in it, Steam 0x6b2cb4d, GOG 0x1890d41
-    uint8 _pad_0370[0x8];
+    Reference<BaseClass> m_refUnk0350;           // +0x350  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20
     uint64 m_Unk0378;                            // +0x378  kind not proven: compared, Steam 0x17a420e, GOG 0x17cee5e
     uint8 m_Unk0380;                             // +0x380  only moved: set to 0, Steam 0x6b2cb61, GOG 0x1890d55
     uint8 _pad_0381[0x33];
     uint32 m_Unk03B4;                            // +0x3B4  kind not proven: compared, Steam 0x186966a, GOG 0x189118e
 };
 static_assert(sizeof(AnimatedCameraRig) == 0x3B8, "AnimatedCameraRig size");
-static_assert(offsetof(AnimatedCameraRig, m_pTable0350) == 0x350, "AnimatedCameraRig::m_pTable0350");
-static_assert(offsetof(AnimatedCameraRig, m_pUnk0358) == 0x358, "AnimatedCameraRig::m_pUnk0358");
-static_assert(offsetof(AnimatedCameraRig, m_pUnk0360) == 0x360, "AnimatedCameraRig::m_pUnk0360");
-static_assert(offsetof(AnimatedCameraRig, m_pUnk0368) == 0x368, "AnimatedCameraRig::m_pUnk0368");
+static_assert(offsetof(AnimatedCameraRig, m_refUnk0350) == 0x350, "AnimatedCameraRig::m_refUnk0350");
 static_assert(offsetof(AnimatedCameraRig, m_Unk0378) == 0x378, "AnimatedCameraRig::m_Unk0378");
 static_assert(offsetof(AnimatedCameraRig, m_Unk0380) == 0x380, "AnimatedCameraRig::m_Unk0380");
 static_assert(offsetof(AnimatedCameraRig, m_Unk03B4) == 0x3B4, "AnimatedCameraRig::m_Unk03B4");

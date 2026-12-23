@@ -8,7 +8,7 @@
 namespace sow {
 
 // What 4 members point to (roadmap 3.14):
-//   CPlayerObj::m_pUnk3AF8, InventoryItemUI::m_pUnk0500, NavMarker::m_pUnk0180, TravelPoint::m_pUnk01C8
+//   CPlayerObj::m_refUnk3AD8, InventoryItemUI::m_refUnk04E0, NavMarker::m_refUnk0160, TravelPoint::m_refUnk01A8
 struct NavMarkerUnk0180View : ObjectView {
     uint8 _pad_0000[0x28];
     void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x4d6af5, GOG 0x282235

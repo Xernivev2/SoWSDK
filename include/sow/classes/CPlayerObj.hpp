@@ -5,20 +5,16 @@
 
 #include "sow/classes/CCharacter.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AIStimulusEmitterPersistentUnk0128View.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
-#include "sow/views/AvianObjectUnk04B8View.hpp"
-#include "sow/views/CCharacterUnk0588View.hpp"
+#include "sow/views/CCharacterCombatView.hpp"
 #include "sow/views/CCharacterUnk1EA0View.hpp"
-#include "sow/views/CCharacterUnk24D0View.hpp"
-#include "sow/views/CPlayerObjUnk38C0View.hpp"
+#include "sow/views/CCharacterUnk21B0View.hpp"
 #include "sow/views/CPlayerObjUnk3AA8View.hpp"
 #include "sow/views/CPlayerObjUnk3AB0View.hpp"
-#include "sow/views/CPlayerObjUnk3AE0View.hpp"
 #include "sow/views/CPlayerObjUnk3B60View.hpp"
 #include "sow/views/CPlayerObjUnk3B70View.hpp"
 #include "sow/views/CPlayerObjUnk3BB8View.hpp"
 #include "sow/views/CPlayerObjUnk3E38View.hpp"
+#include "sow/views/CombatPropUnk04B0View.hpp"
 #include "sow/views/NavMarkerUnk0180View.hpp"
 #include "sow/enums.hpp"
 
@@ -271,11 +267,7 @@ public:
     };
     Unk2C80View* m_pUnk2C80;                     // +0x2C80  memory is reached through it, Steam 0x43b75d, GOG 0x193915
     void* m_pUnk2C88;                            // +0x2C88  an address is stored in it, Steam 0x19b957a, GOG 0x19dd36e
-    void* m_pUnk2C90;                            // +0x2C90  an address is stored in it, Steam 0x49d3ca, GOG 0x162e50
-    CCharacterUnk0588View* m_pUnk2C98;           // +0x2C98  memory is reached through it, Steam 0x18d82a, GOG 0x162e5a
-    void* m_pUnk2CA0;                            // +0x2CA0  memory is reached through it, Steam 0x3f52de, GOG 0x162e65
-    void* m_pUnk2CA8;                            // +0x2CA8  an address is stored in it, Steam 0x4e5f04, GOG 0x5052b0
-    void* m_pUnk2CB0;                            // +0x2CB0  memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc
+    Reference<CCharacter> m_refUnk2C90;          // +0x2C90  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020; what it leads to, at +0x2CB0: memory is reached through it, Steam 0x190f3c, GOG 0x1fd5bc; a CCharacter: its method is called on it, Steam 0x190f1c, GOG 0x1fd59c
     uint16 m_Unk2CB8;                            // +0x2CB8  only moved: written, Steam 0x4e5a18, GOG 0x503658
     uint8 _pad_2CBA[0x2];
     uint32 m_Unk2CBC;                            // +0x2CBC  only moved: read, Steam 0x4e5b57, GOG 0x503799
@@ -286,11 +278,7 @@ public:
     uint32 m_Unk2CD0;                            // +0x2CD0  only moved: written, Steam 0x4e5b84, GOG 0x5037c7
     uint32 m_Unk2CD4;                            // +0x2CD4  only moved: written, Steam 0x4e5dc5, GOG 0x503a70
     uint8 _pad_2CD8[0x8];
-    void* m_pUnk2CE0;                            // +0x2CE0  an address is stored in it, Steam 0x49d37a, GOG 0x4dc842
-    AvianObjectUnk04B8View* m_pUnk2CE8;          // +0x2CE8  memory is reached through it, Steam 0x11cdbf, GOG 0x1f9f82
-    void* m_pUnk2CF0;                            // +0x2CF0  memory is reached through it, Steam 0x11cdca, GOG 0x3312b6
-    void* m_pUnk2CF8;                            // +0x2CF8  an address is stored in it, Steam 0x4e5f46, GOG 0x5052f2
-    void* m_pUnk2D00;                            // +0x2D00  memory is reached through it, Steam 0x18c076, GOG 0x1f858c
+    Reference<CCharacterCombatView> m_refUnk2CE0; // +0x2CE0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x2D00: memory is reached through it, Steam 0x18c076, GOG 0x1f858c
     float m_fUnk2D08;                            // +0x2D08  a float instruction uses it, GOG 0x503a1c
     float m_fUnk2D0C;                            // +0x2D0C  a float instruction uses it, GOG 0x503a14
     // +0x2D10  8 bytes moved at once, one field or several: written, Steam 0x4e5dc8, GOG 0x503a73
@@ -311,17 +299,10 @@ public:
     uint8 m_Unk2D40;                             // +0x2D40  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk2D41;                             // +0x2D41  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_2D42[0x6];
-    void* m_pUnk2D48;                            // +0x2D48  an address is stored in it, Steam 0x10ce9c, GOG 0x1fd6a7
-    AnimatedCameraRigUnk0358View* m_pUnk2D50;    // +0x2D50  memory is reached through it, Steam 0x10cea6, GOG 0x1f982d
-    void* m_pUnk2D58;                            // +0x2D58  memory is reached through it, Steam 0x10ceb1, GOG 0x1f9838
-    void* m_pUnk2D60;                            // +0x2D60  an address is stored in it, Steam 0x19101e, GOG 0x1fd69e
-    uint64 m_Unk2D68;                            // +0x2D68  kind not proven: compared with zero, Steam 0x18d264, GOG 0x1f9818
+    Reference<BaseClass> m_refUnk2D48;           // +0x2D48  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x2D68: kind not proven: compared with zero, Steam 0x18d264, GOG 0x1f9818
     // +0x2D68 r:i64: Lua CPlayerObj:ForceRecalculateRespawnLocation
-    void* m_pUnk2D70;                            // +0x2D70  an address is stored in it, Steam 0x45fd43, GOG 0x18d293
-    CCharacterUnk24D0View* m_pUnk2D78;           // +0x2D78  memory is reached through it, Steam 0x45fd4d, GOG 0x18d29d
-    void* m_pUnk2D80;                            // +0x2D80  memory is reached through it, Steam 0x45fd58, GOG 0x18d2a8
-    void* m_pUnk2D88;                            // +0x2D88  an address is stored in it, Steam 0x45fd9a, GOG 0x18d2ea
-    uint64 m_nCheckpointRespawnObject;           // +0x2D90  derived
+    ReferenceLink m_refUnk2D70;                  // +0x2D70  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; its pointer is m_pCheckpointRespawnObject, which the game clears when the object goes
+    BaseClass* m_pCheckpointRespawnObject;       // +0x2D90  derived
     //     Lua CCharacter:SetCheckpointRespawnObject: calls slot 0x84 and does nothing else; its implementation 0x19bf79c stores its argument in this field.
     void* m_pUnk2D98;                            // +0x2D98  memory is reached through it, Steam 0x43b7a3, GOG 0x19395b
     struct Unk2DA0View : ObjectView {
@@ -484,16 +465,8 @@ public:
     uint8 m_Unk2F12;                             // +0x2F12  kind not proven: compared with zero, Steam 0x19bcd04, GOG 0x19e0a94
     uint8 m_Unk2F13;                             // +0x2F13  only moved: set to 0, Steam 0x44bbec, GOG 0x495f48
     uint8 _pad_2F14[0x14];
-    void* m_pUnk2F28;                            // +0x2F28  an address is stored in it, Steam 0x43fea3, GOG 0x18937b
-    AIStimulusEmitterPersistentUnk0128View* m_pUnk2F30; // +0x2F30  memory is reached through it, Steam 0x43fead, GOG 0x189385
-    void* m_pUnk2F38;                            // +0x2F38  memory is reached through it, Steam 0x43feb8, GOG 0x189390
-    void* m_pUnk2F40;                            // +0x2F40  an address is stored in it, Steam 0x441896, GOG 0x18a98a
-    uint64 m_Unk2F48;                            // +0x2F48  kind not proven: compared with zero, Steam 0x43e254, GOG 0x187714
-    void* m_pUnk2F50;                            // +0x2F50  an address is stored in it, Steam 0x43fea3, GOG 0x18937b
-    AIStimulusEmitterPersistentUnk0128View* m_pUnk2F58; // +0x2F58  memory is reached through it, Steam 0x43fead, GOG 0x189385
-    void* m_pUnk2F60;                            // +0x2F60  memory is reached through it, Steam 0x43feb8, GOG 0x189390
-    void* m_pUnk2F68;                            // +0x2F68  an address is stored in it, Steam 0x441896, GOG 0x18a98a
-    uint64 m_Unk2F70;                            // +0x2F70  kind not proven: compared with zero, Steam 0x43e254, GOG 0x187714
+    Reference<CCharacterUnk21B0View> m_refUnk2F28; // +0x2F28  a reference: the table of one lies in it, its type's function Steam 0x4401c0, GOG 0x1896a0; what it leads to, at +0x2F48: kind not proven: compared with zero, Steam 0x43e254, GOG 0x187714
+    Reference<CCharacterUnk21B0View> m_refUnk2F50; // +0x2F50  a reference: the table of one lies in it, its type's function Steam 0x4401c0, GOG 0x1896a0; what it leads to, at +0x2F70: kind not proven: compared with zero, Steam 0x43e254, GOG 0x187714
     uint8 m_Unk2F78;                             // +0x2F78  kind not proven: compared, Steam 0x44c488, GOG 0x4967e4
     uint8 _pad_2F79[0x3];
     uint32 m_nUnk2F7C;                           // +0x2F7C  used as an unsigned number, Steam 0x18e3a5, GOG 0x1faa39
@@ -3468,26 +3441,14 @@ public:
     uint8 _pad_3885[0x3];
     float m_fUnk3888;                            // +0x3888  a float instruction uses it, Steam 0x5231a6, GOG 0x18468e
     float m_fUnk388C;                            // +0x388C  a float instruction uses it, Steam 0x5231ae, GOG 0x184696
-    void* m_pUnk3890;                            // +0x3890  an address is stored in it, Steam 0x1188718, GOG 0x11cf514
-    void* m_pUnk3898;                            // +0x3898  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk38A0;                            // +0x38A0  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk38A8;                            // +0x38A8  an address is stored in it, Steam 0x19b8d62, GOG 0x19dcb56
     struct Unk38B0View : ObjectView {
         uint8 _pad_0000[0x40];
         void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x1a33fed, GOG 0x1a55bc9
         uint8 m_Unk0048;                         // +0x48  kind not proven: set to 1, Steam 0x1a33fe0, GOG 0x1a55bbc
     };
-    Unk38B0View* m_pUnk38B0;                     // +0x38B0  memory is reached through it, Steam 0x1a33fe0, GOG 0x1a55bbc
-    void* m_pUnk38B8;                            // +0x38B8  an address is stored in it, Steam 0x5bc523, GOG 0x4a85cb
-    CPlayerObjUnk38C0View* m_pUnk38C0;           // +0x38C0  memory is reached through it, Steam 0x5bc52d, GOG 0x5b0215
-    void* m_pUnk38C8;                            // +0x38C8  memory is reached through it, Steam 0x5bc538, GOG 0x5b0220
-    void* m_pUnk38D0;                            // +0x38D0  an address is stored in it, Steam 0x5bd4ee, GOG 0x4a85c2
-    uint8 _pad_38D8[0x8];
-    void* m_pUnk38E0;                            // +0x38E0  an address is stored in it, Steam 0x5bc523, GOG 0x4a85cb
-    CPlayerObjUnk38C0View* m_pUnk38E8;           // +0x38E8  memory is reached through it, Steam 0x5bc52d, GOG 0x5b0215
-    void* m_pUnk38F0;                            // +0x38F0  memory is reached through it, Steam 0x5bc538, GOG 0x5b0220
-    void* m_pUnk38F8;                            // +0x38F8  an address is stored in it, Steam 0x5bd4ee, GOG 0x4a85c2
-    uint8 _pad_3900[0x8];
+    Reference<Unk38B0View> m_refUnk3890;         // +0x3890  a reference: the table of one lies in it, its type's function Steam 0x7f51d0, GOG 0x7f0f50; what it leads to, at +0x38B0: memory is reached through it, Steam 0x1a33fe0, GOG 0x1a55bbc
+    Reference<CombatPropUnk04B0View> m_refUnk38B8; // +0x38B8  a reference: the table of one lies in it, its type's function Steam 0x7f51e0, GOG 0x7f0f60
+    Reference<CombatPropUnk04B0View> m_refUnk38E0; // +0x38E0  a reference: the table of one lies in it, its type's function Steam 0x7f51e0, GOG 0x7f0f60
     struct Unk3908View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x159029, GOG 0x18e465
         // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x15add9, GOG 0x5f7409
@@ -3547,11 +3508,7 @@ public:
     db::PathSystem_ObstacleExclusionSets* m_pObstacleExclusionSet; // +0x39C8  the setting PathSystem.QueryProfiles.ObstacleExclusionSet fills it, a record of type PathSystem.ObstacleExclusionSets, Steam 0x19bead5, GOG 0x19e2865; an address is stored in it, Steam 0x19bead5, GOG 0x19e2865
     float m_fUnk39D0;                            // +0x39D0  a float instruction uses it, Steam 0x19beaec, GOG 0x19e287c
     uint8 _pad_39D4[0x4];
-    void* m_pUnk39D8;                            // +0x39D8  an address is stored in it, Steam 0x4c8fe0, GOG 0x162e50
-    CCharacterUnk0588View* m_pUnk39E0;           // +0x39E0  memory is reached through it, Steam 0x4c8fea, GOG 0x162e5a
-    void* m_pUnk39E8;                            // +0x39E8  memory is reached through it, Steam 0x4c8ff5, GOG 0x162e65
-    void* m_pUnk39F0;                            // +0x39F0  an address is stored in it, Steam 0x1d5cbf4, GOG 0x1d76774
-    CCharacter* m_pUnk39F8;                      // +0x39F8  memory is reached through it, Steam 0x1d5d67d, GOG 0x1d771fd; a CCharacter: its method is called on it, Steam 0x190f1c, GOG 0x1fd59c
+    Reference<CCharacter> m_refUnk39D8;          // +0x39D8  a reference: the table of one lies in it, its type's function Steam 0x77e660, GOG 0x190020; what it leads to, at +0x39F8: memory is reached through it, Steam 0x1d5d67d, GOG 0x1d771fd; a CCharacter: its method is called on it, Steam 0x190f1c, GOG 0x1fd59c
     uint8 _pad_3A00[0x1C];
     float m_fUnk3A1C;                            // +0x3A1C  a float instruction uses it, Steam 0x1d5ccec, GOG 0x1d7686c
     float m_fUnk3A20;                            // +0x3A20  a float instruction uses it, Steam 0x1d5d778, GOG 0x1d772f8
@@ -3600,21 +3557,9 @@ public:
     uint8 m_Unk3AC8;                             // +0x3AC8  kind not proven: compared, Steam 0x1cd40f, GOG 0x325f43
     uint8 _pad_3AC9[0x7];
     db::Interface_NavMarkerType* m_pLastKnownPositionNavMarker; // +0x3AD0  the setting Interface.Shared.LastKnownPositionNavMarker fills it, a record of type Interface.NavMarkerType, Steam 0x3576ca, GOG 0x612dee; it leads to a Interface.NavMarkerType record: a getter of its settings is handed it, Steam 0x357f64, GOG 0x613688; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
-    void* m_pUnk3AD8;                            // +0x3AD8  an address is stored in it, Steam 0x60d043, GOG 0x28305f
-    CPlayerObjUnk3AE0View* m_pUnk3AE0;           // +0x3AE0  memory is reached through it, Steam 0x10818d, GOG 0x1f8c4a
-    void* m_pUnk3AE8;                            // +0x3AE8  memory is reached through it, Steam 0x108198, GOG 0x283075
-    void* m_pUnk3AF0;                            // +0x3AF0  an address is stored in it, Steam 0x60d1a6, GOG 0x2831c2
-    NavMarkerUnk0180View* m_pUnk3AF8;            // +0x3AF8  memory is reached through it, Steam 0x108154, GOG 0x19e746
-    void* m_pUnk3B00;                            // +0x3B00  an address is stored in it, Steam 0x10ce9c, GOG 0x283013
-    AnimatedCameraRigUnk0358View* m_pUnk3B08;    // +0x3B08  memory is reached through it, Steam 0x10cea6, GOG 0x28301e
-    void* m_pUnk3B10;                            // +0x3B10  memory is reached through it, Steam 0x10ceb1, GOG 0x283029
-    void* m_pUnk3B18;                            // +0x3B18  an address is stored in it, Steam 0x60d1c0, GOG 0x2831dc
-    uint64 m_Unk3B20;                            // +0x3B20  kind not proven: compared with zero, Steam 0x30209b, GOG 0x2031eb
-    void* m_pUnk3B28;                            // +0x3B28  an address is stored in it, Steam 0x10ce9c, GOG 0x282fc8
-    AnimatedCameraRigUnk0358View* m_pUnk3B30;    // +0x3B30  memory is reached through it, Steam 0x10cea6, GOG 0x282fd6
-    void* m_pUnk3B38;                            // +0x3B38  memory is reached through it, Steam 0x10ceb1, GOG 0x282fe1
-    void* m_pUnk3B40;                            // +0x3B40  an address is stored in it, Steam 0x60d1dd, GOG 0x2831f9
-    BaseClass* m_pUnk3B48;                       // +0x3B48  memory is reached through it, Steam 0xd1018d, GOG 0xceb19d; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<NavMarkerUnk0180View> m_refUnk3AD8; // +0x3AD8  a reference: the table of one lies in it, its type's function Steam 0x7f34a0, GOG 0x7ef260; what it leads to, at +0x3AF8: memory is reached through it, Steam 0x108154, GOG 0x19e746
+    Reference<BaseClass> m_refUnk3B00;           // +0x3B00  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x3B20: kind not proven: compared with zero, Steam 0x30209b, GOG 0x2031eb
+    Reference<BaseClass> m_refUnk3B28;           // +0x3B28  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x3B48: memory is reached through it, Steam 0xd1018d, GOG 0xceb19d; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     uint32 m_Unk3B50;                            // +0x3B50  only moved: read, Steam 0x1cd2d7, GOG 0x203186
     uint32 m_Unk3B54;                            // +0x3B54  only moved: read, Steam 0x3020a0, GOG 0x2031f0
     uint32 m_Unk3B58;                            // +0x3B58  only moved: read, Steam 0x3020a8, GOG 0x2031f8
@@ -3790,11 +3735,7 @@ static_assert(offsetof(CPlayerObj, m_pUnk2C70) == 0x2C70, "CPlayerObj::m_pUnk2C7
 static_assert(offsetof(CPlayerObj, m_pUnk2C78) == 0x2C78, "CPlayerObj::m_pUnk2C78");
 static_assert(offsetof(CPlayerObj, m_pUnk2C80) == 0x2C80, "CPlayerObj::m_pUnk2C80");
 static_assert(offsetof(CPlayerObj, m_pUnk2C88) == 0x2C88, "CPlayerObj::m_pUnk2C88");
-static_assert(offsetof(CPlayerObj, m_pUnk2C90) == 0x2C90, "CPlayerObj::m_pUnk2C90");
-static_assert(offsetof(CPlayerObj, m_pUnk2C98) == 0x2C98, "CPlayerObj::m_pUnk2C98");
-static_assert(offsetof(CPlayerObj, m_pUnk2CA0) == 0x2CA0, "CPlayerObj::m_pUnk2CA0");
-static_assert(offsetof(CPlayerObj, m_pUnk2CA8) == 0x2CA8, "CPlayerObj::m_pUnk2CA8");
-static_assert(offsetof(CPlayerObj, m_pUnk2CB0) == 0x2CB0, "CPlayerObj::m_pUnk2CB0");
+static_assert(offsetof(CPlayerObj, m_refUnk2C90) == 0x2C90, "CPlayerObj::m_refUnk2C90");
 static_assert(offsetof(CPlayerObj, m_Unk2CB8) == 0x2CB8, "CPlayerObj::m_Unk2CB8");
 static_assert(offsetof(CPlayerObj, m_Unk2CBC) == 0x2CBC, "CPlayerObj::m_Unk2CBC");
 static_assert(offsetof(CPlayerObj, m_fUnk2CC0) == 0x2CC0, "CPlayerObj::m_fUnk2CC0");
@@ -3803,11 +3744,7 @@ static_assert(offsetof(CPlayerObj, m_fUnk2CC8) == 0x2CC8, "CPlayerObj::m_fUnk2CC
 static_assert(offsetof(CPlayerObj, m_Unk2CCC) == 0x2CCC, "CPlayerObj::m_Unk2CCC");
 static_assert(offsetof(CPlayerObj, m_Unk2CD0) == 0x2CD0, "CPlayerObj::m_Unk2CD0");
 static_assert(offsetof(CPlayerObj, m_Unk2CD4) == 0x2CD4, "CPlayerObj::m_Unk2CD4");
-static_assert(offsetof(CPlayerObj, m_pUnk2CE0) == 0x2CE0, "CPlayerObj::m_pUnk2CE0");
-static_assert(offsetof(CPlayerObj, m_pUnk2CE8) == 0x2CE8, "CPlayerObj::m_pUnk2CE8");
-static_assert(offsetof(CPlayerObj, m_pUnk2CF0) == 0x2CF0, "CPlayerObj::m_pUnk2CF0");
-static_assert(offsetof(CPlayerObj, m_pUnk2CF8) == 0x2CF8, "CPlayerObj::m_pUnk2CF8");
-static_assert(offsetof(CPlayerObj, m_pUnk2D00) == 0x2D00, "CPlayerObj::m_pUnk2D00");
+static_assert(offsetof(CPlayerObj, m_refUnk2CE0) == 0x2CE0, "CPlayerObj::m_refUnk2CE0");
 static_assert(offsetof(CPlayerObj, m_fUnk2D08) == 0x2D08, "CPlayerObj::m_fUnk2D08");
 static_assert(offsetof(CPlayerObj, m_fUnk2D0C) == 0x2D0C, "CPlayerObj::m_fUnk2D0C");
 static_assert(offsetof(CPlayerObj, m_bUnk2D18) == 0x2D18, "CPlayerObj::m_bUnk2D18");
@@ -3824,16 +3761,9 @@ static_assert(offsetof(CPlayerObj, m_fUnk2D38) == 0x2D38, "CPlayerObj::m_fUnk2D3
 static_assert(offsetof(CPlayerObj, m_fUnk2D3C) == 0x2D3C, "CPlayerObj::m_fUnk2D3C");
 static_assert(offsetof(CPlayerObj, m_Unk2D40) == 0x2D40, "CPlayerObj::m_Unk2D40");
 static_assert(offsetof(CPlayerObj, m_Unk2D41) == 0x2D41, "CPlayerObj::m_Unk2D41");
-static_assert(offsetof(CPlayerObj, m_pUnk2D48) == 0x2D48, "CPlayerObj::m_pUnk2D48");
-static_assert(offsetof(CPlayerObj, m_pUnk2D50) == 0x2D50, "CPlayerObj::m_pUnk2D50");
-static_assert(offsetof(CPlayerObj, m_pUnk2D58) == 0x2D58, "CPlayerObj::m_pUnk2D58");
-static_assert(offsetof(CPlayerObj, m_pUnk2D60) == 0x2D60, "CPlayerObj::m_pUnk2D60");
-static_assert(offsetof(CPlayerObj, m_Unk2D68) == 0x2D68, "CPlayerObj::m_Unk2D68");
-static_assert(offsetof(CPlayerObj, m_pUnk2D70) == 0x2D70, "CPlayerObj::m_pUnk2D70");
-static_assert(offsetof(CPlayerObj, m_pUnk2D78) == 0x2D78, "CPlayerObj::m_pUnk2D78");
-static_assert(offsetof(CPlayerObj, m_pUnk2D80) == 0x2D80, "CPlayerObj::m_pUnk2D80");
-static_assert(offsetof(CPlayerObj, m_pUnk2D88) == 0x2D88, "CPlayerObj::m_pUnk2D88");
-static_assert(offsetof(CPlayerObj, m_nCheckpointRespawnObject) == 0x2D90, "CPlayerObj::m_nCheckpointRespawnObject");
+static_assert(offsetof(CPlayerObj, m_refUnk2D48) == 0x2D48, "CPlayerObj::m_refUnk2D48");
+static_assert(offsetof(CPlayerObj, m_refUnk2D70) == 0x2D70, "CPlayerObj::m_refUnk2D70");
+static_assert(offsetof(CPlayerObj, m_pCheckpointRespawnObject) == 0x2D90, "CPlayerObj::m_pCheckpointRespawnObject");
 static_assert(offsetof(CPlayerObj, m_pUnk2D98) == 0x2D98, "CPlayerObj::m_pUnk2D98");
 static_assert(offsetof(CPlayerObj, m_pUnk2DA0) == 0x2DA0, "CPlayerObj::m_pUnk2DA0");
 static_assert(offsetof(CPlayerObj, m_pUnk2DA8) == 0x2DA8, "CPlayerObj::m_pUnk2DA8");
@@ -3887,16 +3817,8 @@ static_assert(offsetof(CPlayerObj, m_Unk2F0C) == 0x2F0C, "CPlayerObj::m_Unk2F0C"
 static_assert(offsetof(CPlayerObj, m_Unk2F10) == 0x2F10, "CPlayerObj::m_Unk2F10");
 static_assert(offsetof(CPlayerObj, m_Unk2F12) == 0x2F12, "CPlayerObj::m_Unk2F12");
 static_assert(offsetof(CPlayerObj, m_Unk2F13) == 0x2F13, "CPlayerObj::m_Unk2F13");
-static_assert(offsetof(CPlayerObj, m_pUnk2F28) == 0x2F28, "CPlayerObj::m_pUnk2F28");
-static_assert(offsetof(CPlayerObj, m_pUnk2F30) == 0x2F30, "CPlayerObj::m_pUnk2F30");
-static_assert(offsetof(CPlayerObj, m_pUnk2F38) == 0x2F38, "CPlayerObj::m_pUnk2F38");
-static_assert(offsetof(CPlayerObj, m_pUnk2F40) == 0x2F40, "CPlayerObj::m_pUnk2F40");
-static_assert(offsetof(CPlayerObj, m_Unk2F48) == 0x2F48, "CPlayerObj::m_Unk2F48");
-static_assert(offsetof(CPlayerObj, m_pUnk2F50) == 0x2F50, "CPlayerObj::m_pUnk2F50");
-static_assert(offsetof(CPlayerObj, m_pUnk2F58) == 0x2F58, "CPlayerObj::m_pUnk2F58");
-static_assert(offsetof(CPlayerObj, m_pUnk2F60) == 0x2F60, "CPlayerObj::m_pUnk2F60");
-static_assert(offsetof(CPlayerObj, m_pUnk2F68) == 0x2F68, "CPlayerObj::m_pUnk2F68");
-static_assert(offsetof(CPlayerObj, m_Unk2F70) == 0x2F70, "CPlayerObj::m_Unk2F70");
+static_assert(offsetof(CPlayerObj, m_refUnk2F28) == 0x2F28, "CPlayerObj::m_refUnk2F28");
+static_assert(offsetof(CPlayerObj, m_refUnk2F50) == 0x2F50, "CPlayerObj::m_refUnk2F50");
 static_assert(offsetof(CPlayerObj, m_Unk2F78) == 0x2F78, "CPlayerObj::m_Unk2F78");
 static_assert(offsetof(CPlayerObj, m_nUnk2F7C) == 0x2F7C, "CPlayerObj::m_nUnk2F7C");
 static_assert(offsetof(CPlayerObj, m_Unk2F80) == 0x2F80, "CPlayerObj::m_Unk2F80");
@@ -3981,19 +3903,9 @@ static_assert(offsetof(CPlayerObj, m_bUnk3883) == 0x3883, "CPlayerObj::m_bUnk388
 static_assert(offsetof(CPlayerObj, m_bUnk3884) == 0x3884, "CPlayerObj::m_bUnk3884");
 static_assert(offsetof(CPlayerObj, m_fUnk3888) == 0x3888, "CPlayerObj::m_fUnk3888");
 static_assert(offsetof(CPlayerObj, m_fUnk388C) == 0x388C, "CPlayerObj::m_fUnk388C");
-static_assert(offsetof(CPlayerObj, m_pUnk3890) == 0x3890, "CPlayerObj::m_pUnk3890");
-static_assert(offsetof(CPlayerObj, m_pUnk3898) == 0x3898, "CPlayerObj::m_pUnk3898");
-static_assert(offsetof(CPlayerObj, m_pUnk38A0) == 0x38A0, "CPlayerObj::m_pUnk38A0");
-static_assert(offsetof(CPlayerObj, m_pUnk38A8) == 0x38A8, "CPlayerObj::m_pUnk38A8");
-static_assert(offsetof(CPlayerObj, m_pUnk38B0) == 0x38B0, "CPlayerObj::m_pUnk38B0");
-static_assert(offsetof(CPlayerObj, m_pUnk38B8) == 0x38B8, "CPlayerObj::m_pUnk38B8");
-static_assert(offsetof(CPlayerObj, m_pUnk38C0) == 0x38C0, "CPlayerObj::m_pUnk38C0");
-static_assert(offsetof(CPlayerObj, m_pUnk38C8) == 0x38C8, "CPlayerObj::m_pUnk38C8");
-static_assert(offsetof(CPlayerObj, m_pUnk38D0) == 0x38D0, "CPlayerObj::m_pUnk38D0");
-static_assert(offsetof(CPlayerObj, m_pUnk38E0) == 0x38E0, "CPlayerObj::m_pUnk38E0");
-static_assert(offsetof(CPlayerObj, m_pUnk38E8) == 0x38E8, "CPlayerObj::m_pUnk38E8");
-static_assert(offsetof(CPlayerObj, m_pUnk38F0) == 0x38F0, "CPlayerObj::m_pUnk38F0");
-static_assert(offsetof(CPlayerObj, m_pUnk38F8) == 0x38F8, "CPlayerObj::m_pUnk38F8");
+static_assert(offsetof(CPlayerObj, m_refUnk3890) == 0x3890, "CPlayerObj::m_refUnk3890");
+static_assert(offsetof(CPlayerObj, m_refUnk38B8) == 0x38B8, "CPlayerObj::m_refUnk38B8");
+static_assert(offsetof(CPlayerObj, m_refUnk38E0) == 0x38E0, "CPlayerObj::m_refUnk38E0");
 static_assert(offsetof(CPlayerObj, m_pUnk3908) == 0x3908, "CPlayerObj::m_pUnk3908");
 static_assert(offsetof(CPlayerObj, m_nPlayerBeingTargeted) == 0x3914, "CPlayerObj::m_nPlayerBeingTargeted");
 static_assert(offsetof(CPlayerObj, m_Unk3915) == 0x3915, "CPlayerObj::m_Unk3915");
@@ -4020,11 +3932,7 @@ static_assert(offsetof(CPlayerObj, m_pUnk39B8) == 0x39B8, "CPlayerObj::m_pUnk39B
 static_assert(offsetof(CPlayerObj, m_pUnk39C0) == 0x39C0, "CPlayerObj::m_pUnk39C0");
 static_assert(offsetof(CPlayerObj, m_pObstacleExclusionSet) == 0x39C8, "CPlayerObj::m_pObstacleExclusionSet");
 static_assert(offsetof(CPlayerObj, m_fUnk39D0) == 0x39D0, "CPlayerObj::m_fUnk39D0");
-static_assert(offsetof(CPlayerObj, m_pUnk39D8) == 0x39D8, "CPlayerObj::m_pUnk39D8");
-static_assert(offsetof(CPlayerObj, m_pUnk39E0) == 0x39E0, "CPlayerObj::m_pUnk39E0");
-static_assert(offsetof(CPlayerObj, m_pUnk39E8) == 0x39E8, "CPlayerObj::m_pUnk39E8");
-static_assert(offsetof(CPlayerObj, m_pUnk39F0) == 0x39F0, "CPlayerObj::m_pUnk39F0");
-static_assert(offsetof(CPlayerObj, m_pUnk39F8) == 0x39F8, "CPlayerObj::m_pUnk39F8");
+static_assert(offsetof(CPlayerObj, m_refUnk39D8) == 0x39D8, "CPlayerObj::m_refUnk39D8");
 static_assert(offsetof(CPlayerObj, m_fUnk3A1C) == 0x3A1C, "CPlayerObj::m_fUnk3A1C");
 static_assert(offsetof(CPlayerObj, m_fUnk3A20) == 0x3A20, "CPlayerObj::m_fUnk3A20");
 static_assert(offsetof(CPlayerObj, m_Unk3A24) == 0x3A24, "CPlayerObj::m_Unk3A24");
@@ -4056,21 +3964,9 @@ static_assert(offsetof(CPlayerObj, m_Unk3AC0) == 0x3AC0, "CPlayerObj::m_Unk3AC0"
 static_assert(offsetof(CPlayerObj, m_Unk3AC4) == 0x3AC4, "CPlayerObj::m_Unk3AC4");
 static_assert(offsetof(CPlayerObj, m_Unk3AC8) == 0x3AC8, "CPlayerObj::m_Unk3AC8");
 static_assert(offsetof(CPlayerObj, m_pLastKnownPositionNavMarker) == 0x3AD0, "CPlayerObj::m_pLastKnownPositionNavMarker");
-static_assert(offsetof(CPlayerObj, m_pUnk3AD8) == 0x3AD8, "CPlayerObj::m_pUnk3AD8");
-static_assert(offsetof(CPlayerObj, m_pUnk3AE0) == 0x3AE0, "CPlayerObj::m_pUnk3AE0");
-static_assert(offsetof(CPlayerObj, m_pUnk3AE8) == 0x3AE8, "CPlayerObj::m_pUnk3AE8");
-static_assert(offsetof(CPlayerObj, m_pUnk3AF0) == 0x3AF0, "CPlayerObj::m_pUnk3AF0");
-static_assert(offsetof(CPlayerObj, m_pUnk3AF8) == 0x3AF8, "CPlayerObj::m_pUnk3AF8");
-static_assert(offsetof(CPlayerObj, m_pUnk3B00) == 0x3B00, "CPlayerObj::m_pUnk3B00");
-static_assert(offsetof(CPlayerObj, m_pUnk3B08) == 0x3B08, "CPlayerObj::m_pUnk3B08");
-static_assert(offsetof(CPlayerObj, m_pUnk3B10) == 0x3B10, "CPlayerObj::m_pUnk3B10");
-static_assert(offsetof(CPlayerObj, m_pUnk3B18) == 0x3B18, "CPlayerObj::m_pUnk3B18");
-static_assert(offsetof(CPlayerObj, m_Unk3B20) == 0x3B20, "CPlayerObj::m_Unk3B20");
-static_assert(offsetof(CPlayerObj, m_pUnk3B28) == 0x3B28, "CPlayerObj::m_pUnk3B28");
-static_assert(offsetof(CPlayerObj, m_pUnk3B30) == 0x3B30, "CPlayerObj::m_pUnk3B30");
-static_assert(offsetof(CPlayerObj, m_pUnk3B38) == 0x3B38, "CPlayerObj::m_pUnk3B38");
-static_assert(offsetof(CPlayerObj, m_pUnk3B40) == 0x3B40, "CPlayerObj::m_pUnk3B40");
-static_assert(offsetof(CPlayerObj, m_pUnk3B48) == 0x3B48, "CPlayerObj::m_pUnk3B48");
+static_assert(offsetof(CPlayerObj, m_refUnk3AD8) == 0x3AD8, "CPlayerObj::m_refUnk3AD8");
+static_assert(offsetof(CPlayerObj, m_refUnk3B00) == 0x3B00, "CPlayerObj::m_refUnk3B00");
+static_assert(offsetof(CPlayerObj, m_refUnk3B28) == 0x3B28, "CPlayerObj::m_refUnk3B28");
 static_assert(offsetof(CPlayerObj, m_Unk3B50) == 0x3B50, "CPlayerObj::m_Unk3B50");
 static_assert(offsetof(CPlayerObj, m_Unk3B54) == 0x3B54, "CPlayerObj::m_Unk3B54");
 static_assert(offsetof(CPlayerObj, m_Unk3B58) == 0x3B58, "CPlayerObj::m_Unk3B58");

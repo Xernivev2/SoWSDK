@@ -5,7 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AISpawnClosetUnk0150View.hpp"
+#include "sow/views/ResurrectionTowerUnk0158View.hpp"
 
 namespace sow {
 
@@ -52,22 +52,8 @@ public:
     void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x1ab5c62, GOG 0x1ad6b7a
     uint8 m_Unk0140;                             // +0x140  only moved: set to 0, Steam 0x1ab5a5b, GOG 0x1ad6973
     uint8 _pad_0141[0x7];
-    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
-    //     The methods of AISpawnCloset store 0x1fa08b0 (unnamed, 2 slots) here.
-    AISpawnClosetUnk0150View* m_pUnk0150;        // +0x150  memory is reached through it, Steam 0x722a72, GOG 0x720d62
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x722a7d, GOG 0x720d6d
-    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1ab5a7b, GOG 0x1ad6993
-    uint8 _pad_0168[0x8];
-    void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
-    //     The methods of AISpawnCloset store 0x1dc9e98 (unnamed, 2 slots) here.
-    struct Unk0178View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x76974e, GOG 0x764262
-    };
-    Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0x76974e, GOG 0x764262
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x1ab5a9f, GOG 0x1ad69b7
-    Prop* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x1139a8, GOG 0x1623ee; a Prop: its method is called on it, Steam 0x6d38ec, GOG 0x6d285c
+    Reference<ResurrectionTowerUnk0158View> m_refUnk0148; // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f5710, GOG 0x7f1490
+    Reference<Prop> m_refUnk0170;                // +0x170  a reference: the table of one lies in it, its type's function Steam 0x7f5b90, GOG 0x7f1910; what it leads to, at +0x190: memory is reached through it, Steam 0x1139a8, GOG 0x1623ee; a Prop: its method is called on it, Steam 0x6d38ec, GOG 0x6d285c
     struct Unk0198View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1916b3, GOG 0x1fdd33
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1916be, GOG 0x1fdd3e
@@ -143,15 +129,8 @@ static_assert(offsetof(AISpawnCloset, m_Unk012C) == 0x12C, "AISpawnCloset::m_Unk
 static_assert(offsetof(AISpawnCloset, m_pUnk0130) == 0x130, "AISpawnCloset::m_pUnk0130");
 static_assert(offsetof(AISpawnCloset, m_pUnk0138) == 0x138, "AISpawnCloset::m_pUnk0138");
 static_assert(offsetof(AISpawnCloset, m_Unk0140) == 0x140, "AISpawnCloset::m_Unk0140");
-static_assert(offsetof(AISpawnCloset, m_pTable0148) == 0x148, "AISpawnCloset::m_pTable0148");
-static_assert(offsetof(AISpawnCloset, m_pUnk0150) == 0x150, "AISpawnCloset::m_pUnk0150");
-static_assert(offsetof(AISpawnCloset, m_pUnk0158) == 0x158, "AISpawnCloset::m_pUnk0158");
-static_assert(offsetof(AISpawnCloset, m_pUnk0160) == 0x160, "AISpawnCloset::m_pUnk0160");
-static_assert(offsetof(AISpawnCloset, m_pTable0170) == 0x170, "AISpawnCloset::m_pTable0170");
-static_assert(offsetof(AISpawnCloset, m_pUnk0178) == 0x178, "AISpawnCloset::m_pUnk0178");
-static_assert(offsetof(AISpawnCloset, m_pUnk0180) == 0x180, "AISpawnCloset::m_pUnk0180");
-static_assert(offsetof(AISpawnCloset, m_pUnk0188) == 0x188, "AISpawnCloset::m_pUnk0188");
-static_assert(offsetof(AISpawnCloset, m_pUnk0190) == 0x190, "AISpawnCloset::m_pUnk0190");
+static_assert(offsetof(AISpawnCloset, m_refUnk0148) == 0x148, "AISpawnCloset::m_refUnk0148");
+static_assert(offsetof(AISpawnCloset, m_refUnk0170) == 0x170, "AISpawnCloset::m_refUnk0170");
 static_assert(offsetof(AISpawnCloset, m_pUnk0198) == 0x198, "AISpawnCloset::m_pUnk0198");
 static_assert(offsetof(AISpawnCloset, m_pUnk01A0) == 0x1A0, "AISpawnCloset::m_pUnk01A0");
 static_assert(offsetof(AISpawnCloset, m_nUnk01A8) == 0x1A8, "AISpawnCloset::m_nUnk01A8");
@@ -181,7 +160,6 @@ static_assert(offsetof(AISpawnCloset, m_fUnk0244) == 0x244, "AISpawnCloset::m_fU
 static_assert(offsetof(AISpawnCloset, m_nMaxAIAtOnce) == 0x248, "AISpawnCloset::m_nMaxAIAtOnce");
 static_assert(offsetof(AISpawnCloset, m_bCanSpawnWithoutTemplate) == 0x24C, "AISpawnCloset::m_bCanSpawnWithoutTemplate");
 static_assert(offsetof(AISpawnCloset::Unk0130View, m_pUnk0008) == 0x8, "AISpawnCloset::Unk0130View::m_pUnk0008");
-static_assert(offsetof(AISpawnCloset::Unk0178View, m_pUnk0008) == 0x8, "AISpawnCloset::Unk0178View::m_pUnk0008");
 static_assert(offsetof(AISpawnCloset::Unk0198View, m_pUnk0000) == 0x0, "AISpawnCloset::Unk0198View::m_pUnk0000");
 static_assert(offsetof(AISpawnCloset::Unk0198View, m_pUnk0008) == 0x8, "AISpawnCloset::Unk0198View::m_pUnk0008");
 static_assert(offsetof(AISpawnCloset::Unk0198View, m_pUnk0010) == 0x10, "AISpawnCloset::Unk0198View::m_pUnk0010");

@@ -16,6 +16,7 @@ alone; with the pointer of another object it is not so. Quest's accessors name t
 
 from __future__ import annotations
 
+import re
 from typing import Dict, Iterable, List, Set, Tuple
 
 from .facts import Member, parse_type
@@ -110,7 +111,7 @@ def give_keys(members: Dict[str, List[Member]], keys: Iterable[Dict], lookup: Di
 
 def structs(members: Iterable[Member]) -> List[str]:
     """The declarations a header needs of the saved objects its members lead to."""
-    names = sorted({m.type.partition(":")[2] for m in members if m.type.startswith("saved:")})
+    names = sorted({n for m in members for n in re.findall(r"\bsaved::(\w+)", m.cpp_type)})
     return ["namespace saved {"] + [f"struct {n};" for n in names] + ["}  // namespace saved", ""] if names else []
 
 

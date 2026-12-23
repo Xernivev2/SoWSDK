@@ -16,10 +16,10 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 
 namespace sow {
 
@@ -106,11 +106,7 @@ public:
     uint8 _pad_02C8[0x4];
     uint8 m_Unk02CC;                             // +0x2CC  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_02CD[0x3];
-    void* m_pUnk02D0;                            // +0x2D0  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnk02D8; // +0x2D8  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnk02E8;                            // +0x2E8  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_02F0[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnk02D0; // +0x2D0  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0300;                            // +0x300  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0308[0x4];
@@ -166,10 +162,7 @@ static_assert(offsetof(CClientModelBase, m_pUnk02B0) == 0x2B0, "CClientModelBase
 static_assert(offsetof(CClientModelBase, m_pUnk02B8) == 0x2B8, "CClientModelBase::m_pUnk02B8");
 static_assert(offsetof(CClientModelBase, m_Unk02C0) == 0x2C0, "CClientModelBase::m_Unk02C0");
 static_assert(offsetof(CClientModelBase, m_Unk02CC) == 0x2CC, "CClientModelBase::m_Unk02CC");
-static_assert(offsetof(CClientModelBase, m_pUnk02D0) == 0x2D0, "CClientModelBase::m_pUnk02D0");
-static_assert(offsetof(CClientModelBase, m_pUnk02D8) == 0x2D8, "CClientModelBase::m_pUnk02D8");
-static_assert(offsetof(CClientModelBase, m_pUnk02E0) == 0x2E0, "CClientModelBase::m_pUnk02E0");
-static_assert(offsetof(CClientModelBase, m_pUnk02E8) == 0x2E8, "CClientModelBase::m_pUnk02E8");
+static_assert(offsetof(CClientModelBase, m_refUnk02D0) == 0x2D0, "CClientModelBase::m_refUnk02D0");
 static_assert(offsetof(CClientModelBase, m_pUnk02F8) == 0x2F8, "CClientModelBase::m_pUnk02F8");
 static_assert(offsetof(CClientModelBase, m_Unk0300) == 0x300, "CClientModelBase::m_Unk0300");
 static_assert(offsetof(CClientModelBase, m_Unk030C) == 0x30C, "CClientModelBase::m_Unk030C");

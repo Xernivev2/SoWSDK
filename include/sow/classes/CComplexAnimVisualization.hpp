@@ -44,11 +44,6 @@ public:
     };
     Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x43de51, GOG 0x187311
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared, Steam 0x1c843ff, GOG 0x1c9f097
-    void* m_pTable0148;                          // +0x148  derived  the table of an object built in place here
-    //     The methods of CComplexAnimVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb5f0 (unnamed, 2 slots), 0x1ffb600 (unnamed, 2 slots) here.
-    void* m_pUnk0150;                            // +0x150  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk0160;                            // +0x160  an address is stored in it, Steam 0x1c840fc, GOG 0x1c9ed94
     struct Unk0168View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1c847a5, GOG 0x1c9f43d
         uint8 _pad_0008[0xE0];
@@ -70,7 +65,7 @@ public:
         void* m_pUnk0140;                        // +0x140  memory is reached through it, Steam 0x1c543a3, GOG 0x1c6f387
         uint32 m_nUnk0148;                       // +0x148  used as an integer, Steam 0x1c543a6, GOG 0x1c6f38a
     };
-    Unk0168View* m_pUnk0168;                     // +0x168  memory is reached through it, Steam 0x1be88a4, GOG 0x1c06158
+    Reference<Unk0168View> m_refUnk0148;         // +0x148  a reference: the table of one lies in it, its type's function Steam 0x7f94c0, GOG 0x7f5240; what it leads to, at +0x168: memory is reached through it, Steam 0x1be88a4, GOG 0x1c06158
     float m_fUnk0170;                            // +0x170  a float instruction uses it, Steam 0x1c84c42, GOG 0x1c9f8da
     uint8 _pad_0174[0x4];
     struct Unk0178View : ObjectView {
@@ -98,11 +93,7 @@ static_assert(offsetof(CComplexAnimVisualization, m_pUnk0128) == 0x128, "CComple
 static_assert(offsetof(CComplexAnimVisualization, m_pUnk0130) == 0x130, "CComplexAnimVisualization::m_pUnk0130");
 static_assert(offsetof(CComplexAnimVisualization, m_pUnk0138) == 0x138, "CComplexAnimVisualization::m_pUnk0138");
 static_assert(offsetof(CComplexAnimVisualization, m_Unk0140) == 0x140, "CComplexAnimVisualization::m_Unk0140");
-static_assert(offsetof(CComplexAnimVisualization, m_pTable0148) == 0x148, "CComplexAnimVisualization::m_pTable0148");
-static_assert(offsetof(CComplexAnimVisualization, m_pUnk0150) == 0x150, "CComplexAnimVisualization::m_pUnk0150");
-static_assert(offsetof(CComplexAnimVisualization, m_pUnk0158) == 0x158, "CComplexAnimVisualization::m_pUnk0158");
-static_assert(offsetof(CComplexAnimVisualization, m_pUnk0160) == 0x160, "CComplexAnimVisualization::m_pUnk0160");
-static_assert(offsetof(CComplexAnimVisualization, m_pUnk0168) == 0x168, "CComplexAnimVisualization::m_pUnk0168");
+static_assert(offsetof(CComplexAnimVisualization, m_refUnk0148) == 0x148, "CComplexAnimVisualization::m_refUnk0148");
 static_assert(offsetof(CComplexAnimVisualization, m_fUnk0170) == 0x170, "CComplexAnimVisualization::m_fUnk0170");
 static_assert(offsetof(CComplexAnimVisualization, m_pUnk0178) == 0x178, "CComplexAnimVisualization::m_pUnk0178");
 static_assert(offsetof(CComplexAnimVisualization, m_Unk0180) == 0x180, "CComplexAnimVisualization::m_Unk0180");

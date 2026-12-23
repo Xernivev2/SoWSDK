@@ -168,6 +168,7 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 | --- | --- |
 | Pointers followed | 2470, to 1475 kinds of object |
 | ... to an object of a ClassDef class | 131 |
+| References to objects that may go (roadmap 3.18) | 301, of 79 types |
 | Places used of what they lead to | 12961 |
 | ... whose width is proven | 10970 |
 | Proofs of a class that do not agree | 0 |

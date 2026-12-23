@@ -516,6 +516,12 @@ def test_a_table_of_references():
     assert {p[0] for _n, p in refs} == {0xC0, 0xF0, 0x120}
     assert links(work) == {("World", (0xE0,)): "Lair", ("World", (0x140,)): "Captain"}
     assert {p[0]: to for (_n, p), to in work.targets(refs, tables, links(work)).items()} == {0xC0: "Lair", 0xF0: "Lair", 0x120: "Captain"}
+    (lairs,), (every,) = tables["World", (0xF0,)], tables["World", (0x120,)]
+    functions = {lairs: [2, 0x77], every: [1]}
+    rows = {r["at"]: r for r in savedwork.document(work, GOT, {}, slots=lambda t: functions.get(t, []))["references"]}
+    assert {at: (r["tables"], r.get("type")) for at, r in rows.items()} == {
+        "World+0xc0": ([f"0x{t:x}" for t in sorted((lairs, every))], "0x77"), "World+0xf0": ([f"0x{lairs:x}"], "0x77"), "World+0x120": ([f"0x{every:x}"], None)}
+    assert not any("tables" in r for r in savedwork.document(work, GOT, {})["references"]), "what has no function is no table"
     alone = {("World", (0xC0,)): "Lair", ("World", (0x120,)): "Captain"}
     assert work.targets(refs, {at: {1: 2} for at in refs}, {(n, (p[0] + 0x20,)): to for (n, p), to in alone.items()}) == alone
 

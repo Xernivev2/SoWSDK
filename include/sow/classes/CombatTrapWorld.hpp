@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/CombatExplosionUnk0150View.hpp"
+#include "sow/views/CombatExplosionUnk0168View.hpp"
 
 namespace sow {
 
@@ -27,12 +27,7 @@ public:
     //     The methods of CombatTrapWorld store 0x1db7508 (unnamed, 5 slots), 0x1dcc110 (second, 5 slots) here.
     uint32 m_Unk0128;                            // +0x128  kind not proven: compared, Steam 0x159e00, GOG 0x5f6428
     uint32 m_Unk012C;                            // +0x12C  kind not proven: compared, Steam 0x2fa395, GOG 0x13bde1
-    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of CombatTrapWorld store 0x1daa5f8 (unnamed, 2 slots), 0x1daa608 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
-    CombatExplosionUnk0150View* m_pUnk0138;      // +0x138  memory is reached through it, Steam 0x696a63, GOG 0x5d1437
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x696a6e, GOG 0x5d1442
-    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x7a485e, GOG 0x79e036
-    uint64 m_Unk0150;                            // +0x150  kind not proven: compared, Steam 0x696a52, GOG 0x5d1426
+    Reference<CombatExplosionUnk0168View> m_refUnk0130; // +0x130  a reference: the table of one lies in it, its type's function Steam 0x7f5bc0, GOG 0x7f1940; what it leads to, at +0x150: kind not proven: compared, Steam 0x696a52, GOG 0x5d1426
     struct Unk0158View : ObjectView {
         // +0x0: 8 bytes moved at once, one field or several: read, Steam 0x1a4d6db, GOG 0x1a6f0bf
         uint8 _pad_0000[0x8];
@@ -141,11 +136,7 @@ static_assert(sizeof(CombatTrapWorld) == 0x1A0, "CombatTrapWorld size");
 static_assert(offsetof(CombatTrapWorld, m_pTable0120) == 0x120, "CombatTrapWorld::m_pTable0120");
 static_assert(offsetof(CombatTrapWorld, m_Unk0128) == 0x128, "CombatTrapWorld::m_Unk0128");
 static_assert(offsetof(CombatTrapWorld, m_Unk012C) == 0x12C, "CombatTrapWorld::m_Unk012C");
-static_assert(offsetof(CombatTrapWorld, m_pTable0130) == 0x130, "CombatTrapWorld::m_pTable0130");
-static_assert(offsetof(CombatTrapWorld, m_pUnk0138) == 0x138, "CombatTrapWorld::m_pUnk0138");
-static_assert(offsetof(CombatTrapWorld, m_pUnk0140) == 0x140, "CombatTrapWorld::m_pUnk0140");
-static_assert(offsetof(CombatTrapWorld, m_pUnk0148) == 0x148, "CombatTrapWorld::m_pUnk0148");
-static_assert(offsetof(CombatTrapWorld, m_Unk0150) == 0x150, "CombatTrapWorld::m_Unk0150");
+static_assert(offsetof(CombatTrapWorld, m_refUnk0130) == 0x130, "CombatTrapWorld::m_refUnk0130");
 static_assert(offsetof(CombatTrapWorld, m_pUnk0158) == 0x158, "CombatTrapWorld::m_pUnk0158");
 static_assert(offsetof(CombatTrapWorld, m_pUnk0160) == 0x160, "CombatTrapWorld::m_pUnk0160");
 static_assert(offsetof(CombatTrapWorld, m_nUnk0168) == 0x168, "CombatTrapWorld::m_nUnk0168");

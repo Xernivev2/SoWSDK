@@ -72,7 +72,10 @@ m("a base's table is the object's", "min(ts, key=lambda t: (places[t], t))", "ma
 m("only what its own table's functions touch is one member", "for u in held[at]))):", "for u in [t]))):", _O)
 m("a member past the class's end is one", "for c, o in places if 0 <= o + d < size[c]})", "for c, o in places})", _O)
 m("a member is the holder's, not its base's", "{(owner(c, o + d), o + d) for c, o in places", "{(c, o + d) for c, o in places", _O)
-m("a member is one with none", "                same[y] = x\n", "                pass\n", _O)
+m("a member is one with none", "            same[y] = x\n", "            pass\n", _O)
+m("another rule's members are apart", "    for those in more:\n        join(sorted(those))\n", "", _O)
+m("references of one type lead to objects of their own", "known.owner, known.size, references.one_type(refs))", "known.owner, known.size)", "references_of_one_type")
+m("the references are not told", 'return {"references": refs, "objects"', 'return {"references": [], "objects"', "references_of_one_type")
 
 # the class of an object
 _S = "object_is_shown_to_be"
@@ -121,8 +124,11 @@ m("objects with other pointers agree", '(x[n]["pointers"], x[n]["is"]) != (y[n][
 m("a class one build alone shows agrees", 'return o["is"] is not None or any(p in', "return any(p in", _E)
 m("a pointer led two ways agrees", 'return o["is"] is not None or any(p in q["pointers"] for q in other.values() for p in o["pointers"])', 'return o["is"] is not None', _E)
 m("an object one build alone has does not agree", 'return o["is"] is not None or any(p in q["pointers"] for q in other.values() for p in o["pointers"])', "return True", _E)
-m("the builds agree whatever the pointers lead to", 'and not out["pointers"]["differ"] and not out["pointers"]["objects"]', "", "another_object", "sdkgen/catalog.py", test="tests/test_guard_compare.py")
-m("a field there decided two ways is agreement", 'and not out["pointers"]["differ"] and not', "and not", "another_object", "sdkgen/catalog.py", test="tests/test_guard_compare.py")
+_P = 'for k in ("differ", "objects", "references"))'
+m("the builds agree whatever the pointers lead to", _P, 'for k in ("differ", "references"))', "another_object", "sdkgen/catalog.py", test="tests/test_guard_compare.py")
+m("a field there decided two ways is agreement", _P, 'for k in ("objects", "references"))', "another_object", "sdkgen/catalog.py", test="tests/test_guard_compare.py")
+m("a reference on one build alone is agreement", _P, 'for k in ("differ", "objects"))', "another_object", "sdkgen/catalog.py", test="tests/test_guard_compare.py")
+m("the builds' references are not compared", 'references.differ({"a": a["references"], "b": b["references"]})', "[]", _E)
 
 # the members and the views
 _C = "pointer_to_a_class_is_declared"

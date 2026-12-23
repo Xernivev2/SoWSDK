@@ -5,7 +5,6 @@
 
 #include "sow/classes/AINodeSmartObject.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AINodeAnimatedAttackUnk02D0View.hpp"
 #include "sow/views/AINodeBattleUnk0268View.hpp"
 
 namespace sow {
@@ -65,29 +64,14 @@ public:
     uint8 _pad_02B4[0x4];
     float m_fUnk02B8;                            // +0x2B8  a float instruction uses it, Steam 0x25c400, GOG 0x118340
     uint8 _pad_02BC[0x4];
-    void* m_pTable02C0;                          // +0x2C0  derived  the table of an object built in place here
-    //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    AINodeAnimatedAttackUnk02D0View* m_pUnk02C8; // +0x2C8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk02D0;                            // +0x2D0  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x6be1fe, GOG 0x4136a6
-    AINodeBattleUnk0268View* m_pUnk02E0;         // +0x2E0  memory is reached through it, Steam 0x25c913, GOG 0x118853
+    Reference<AINodeBattleUnk0268View> m_refUnk02C0; // +0x2C0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x2E0: memory is reached through it, Steam 0x25c913, GOG 0x118853
     float m_fUnk02E8;                            // +0x2E8  a float instruction uses it, Steam 0x25c2b5, GOG 0x1181f5
     uint8 _pad_02EC[0x4];
-    void* m_pTable02F0;                          // +0x2F0  derived  the table of an object built in place here
-    //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    AINodeAnimatedAttackUnk02D0View* m_pUnk02F8; // +0x2F8  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk0300;                            // +0x300  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk0308;                            // +0x308  an address is stored in it, Steam 0x6be210, GOG 0x4136b8
-    AINodeBattleUnk0268View* m_pUnk0310;         // +0x310  memory is reached through it, Steam 0x25c913, GOG 0x118853
+    Reference<AINodeBattleUnk0268View> m_refUnk02F0; // +0x2F0  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x310: memory is reached through it, Steam 0x25c913, GOG 0x118853
     float m_fRadius;                             // +0x318  derived
     //     Property Radius: its class's reader 0x48b9ec0 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_031C[0x4];
-    void* m_pTable0320;                          // +0x320  derived  the table of an object built in place here
-    //     The methods of AINodeFixedArcher store 0x1daa9e0 (unnamed, 2 slots) here.
-    AINodeAnimatedAttackUnk02D0View* m_pUnk0328; // +0x328  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk0330;                            // +0x330  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk0338;                            // +0x338  an address is stored in it, Steam 0x6be234, GOG 0x4136dc
-    uint64 m_Unk0340;                            // +0x340  kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
+    Reference<AINodeBattleUnk0268View> m_refUnk0320; // +0x320  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x340: kind not proven: compared, Steam 0x35dd6e, GOG 0x4169aa
     float m_fUnk0348;                            // +0x348  a float instruction uses it, Steam 0x48b9f8d, GOG 0x413d35
     uint8 m_Unk034C;                             // +0x34C  kind not proven: compared with zero, Steam 0x1ab825c, GOG 0x1ad9174
     uint8 m_Unk034D;                             // +0x34D  kind not proven: compared with zero, Steam 0x1ab8265, GOG 0x1ad917d
@@ -115,23 +99,11 @@ public:
 static_assert(sizeof(AINodeFixedArcher) == 0x398, "AINodeFixedArcher size");
 static_assert(offsetof(AINodeFixedArcher, m_nUnk02B0) == 0x2B0, "AINodeFixedArcher::m_nUnk02B0");
 static_assert(offsetof(AINodeFixedArcher, m_fUnk02B8) == 0x2B8, "AINodeFixedArcher::m_fUnk02B8");
-static_assert(offsetof(AINodeFixedArcher, m_pTable02C0) == 0x2C0, "AINodeFixedArcher::m_pTable02C0");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk02C8) == 0x2C8, "AINodeFixedArcher::m_pUnk02C8");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk02D0) == 0x2D0, "AINodeFixedArcher::m_pUnk02D0");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk02D8) == 0x2D8, "AINodeFixedArcher::m_pUnk02D8");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk02E0) == 0x2E0, "AINodeFixedArcher::m_pUnk02E0");
+static_assert(offsetof(AINodeFixedArcher, m_refUnk02C0) == 0x2C0, "AINodeFixedArcher::m_refUnk02C0");
 static_assert(offsetof(AINodeFixedArcher, m_fUnk02E8) == 0x2E8, "AINodeFixedArcher::m_fUnk02E8");
-static_assert(offsetof(AINodeFixedArcher, m_pTable02F0) == 0x2F0, "AINodeFixedArcher::m_pTable02F0");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk02F8) == 0x2F8, "AINodeFixedArcher::m_pUnk02F8");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk0300) == 0x300, "AINodeFixedArcher::m_pUnk0300");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk0308) == 0x308, "AINodeFixedArcher::m_pUnk0308");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk0310) == 0x310, "AINodeFixedArcher::m_pUnk0310");
+static_assert(offsetof(AINodeFixedArcher, m_refUnk02F0) == 0x2F0, "AINodeFixedArcher::m_refUnk02F0");
 static_assert(offsetof(AINodeFixedArcher, m_fRadius) == 0x318, "AINodeFixedArcher::m_fRadius");
-static_assert(offsetof(AINodeFixedArcher, m_pTable0320) == 0x320, "AINodeFixedArcher::m_pTable0320");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk0328) == 0x328, "AINodeFixedArcher::m_pUnk0328");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk0330) == 0x330, "AINodeFixedArcher::m_pUnk0330");
-static_assert(offsetof(AINodeFixedArcher, m_pUnk0338) == 0x338, "AINodeFixedArcher::m_pUnk0338");
-static_assert(offsetof(AINodeFixedArcher, m_Unk0340) == 0x340, "AINodeFixedArcher::m_Unk0340");
+static_assert(offsetof(AINodeFixedArcher, m_refUnk0320) == 0x320, "AINodeFixedArcher::m_refUnk0320");
 static_assert(offsetof(AINodeFixedArcher, m_fUnk0348) == 0x348, "AINodeFixedArcher::m_fUnk0348");
 static_assert(offsetof(AINodeFixedArcher, m_Unk034C) == 0x34C, "AINodeFixedArcher::m_Unk034C");
 static_assert(offsetof(AINodeFixedArcher, m_Unk034D) == 0x34D, "AINodeFixedArcher::m_Unk034D");

@@ -72,6 +72,36 @@ struct ObjectView {
     ObjectView& operator=(const ObjectView&) = delete;
 };
 
+// A place in a linked list: its head, or one that hangs in it. Both lead to the place itself where nothing else is in the list.
+struct Link {
+    Link* m_pNext;
+    Link* m_pPrev;
+};
+
+// How the game refers to an object that may go (roadmap 3.18): the reference hangs in a list the object keeps of them, and the game
+// clears it when the object goes. Use it as the pointer it holds, null where the object is gone, and ask it each time instead of keeping
+// what it leads to. A mod must not copy, make or write one: the object's list leads to the reference itself.
+template <class T>
+struct Reference {
+    void*      m_pTable;    // its functions
+    Link       m_Link;
+    Reference* m_pThis;     // its own address
+    T*         m_pTarget;   // null where it refers to nothing
+
+    T* get() const noexcept { return m_pTarget; }
+    T* operator->() const noexcept { return m_pTarget; }
+    operator T*() const noexcept { return m_pTarget; }
+};
+
+// What a reference has before its pointer, where the pointer is a member with a name of its own (`pCharacter->m_pCombat`): the same holds
+// of that one, ask it each time and never write it.
+struct ReferenceLink {
+    void* m_pTable;         // its functions
+    Link  m_Link;
+    void* m_pThis;          // its own address
+};
+static_assert(sizeof(Link) == 0x10 && sizeof(Reference<void>) == 0x28 && sizeof(ReferenceLink) == 0x20, "Reference");
+
 // The engine's per-class descriptor (LithTech's ClassDef): one static record
 // per game-object class. data/<build>/classes.json lists every record.
 struct ClassDef {

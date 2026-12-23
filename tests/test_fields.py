@@ -251,7 +251,7 @@ def _committed(build):
 
 
 def test_the_fields_of_both_builds():
-    """Measured 2026-12-22: 6,980 fields in 237 classes, none decided two ways and none on one build alone: 6,977 alike on
+    """Measured 2026-12-22: 7,010 fields in 237 classes, none decided two ways and none on one build alone: 7,007 alike on
     each, and three of which one build shows more. The controls of the whole reading: of some 20,600 functions,
     24 calls deep, 6 reach outside their class's exact size (which the walk does not know), the same six on both builds: three
     of the allocator's, handed an object to free, read the block's header before it, and three ask a GameBase for its class in
@@ -351,13 +351,13 @@ def test_the_named_members_have_the_types_their_uses_prove():
                 same += 1
             else:
                 other.append(f"{cls}::{name}")
-        assert (same, other) == (491, []), build
+        assert (same, other) == (359, []), build
 
 
 def test_the_fields_in_the_headers():
     """A field no one named is one line of its class, its offset asserted, with what proves it on each build;
     the Lua methods that reach it keep their comment under it. A place only moved is a comment beside its padding
-    where no other rule declares it: 124 of the 144. The fields a setting names are test_setnames.py's."""
+    where no other rule declares it: 121 of the 144 (a reference has the places of its own: references.py). The fields a setting names are test_setnames.py's."""
     with open(os.path.join(ROOT, "include", "sow", "classes", "BaseClass.hpp"), encoding="utf-8") as f:
         text = f.read()
     at = text.index("    db::Record* m_pUnk0050;")
@@ -373,7 +373,7 @@ def test_the_fields_in_the_headers():
             text = f.read()
         n += len(rx.findall(text))
         moved += len(re.findall(r"^    // \+0x[0-9A-F]+  [48] bytes moved at once, one field or several: ", text, re.M))
-    assert (n, moved) == (6388, 124)
+    assert (n, moved) == (5076, 121)
 
 
 @pytest.mark.parametrize("build, table", [("steam-1.21", "steam_table"), ("gog-1.21", "gog_table")])

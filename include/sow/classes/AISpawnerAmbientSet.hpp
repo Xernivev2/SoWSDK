@@ -293,19 +293,11 @@ public:
     // +0x1C8 r:f32: Lua AISpawnerAmbientSet:SetEnabled
     float m_fUnk01CC;                            // +0x1CC  a float instruction uses it, Steam 0x5eb815, GOG 0x5c4a55
     // +0x1CC w:f32: Lua AISpawnerAmbientSet:SetInstanceCooldownTime
-    void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x1188718, GOG 0x11cf514
-    struct Unk01D8View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x1aac08e, GOG 0x1accfb2
-    };
-    Unk01D8View* m_pUnk01D8;                     // +0x1D8  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk01E8;                            // +0x1E8  an address is stored in it, Steam 0x1aa9e2a, GOG 0x1acad4e
     struct Unk01F0View : ObjectView {
         uint8 _pad_0000[0x154];
         uint16 m_nUnk0154;                       // +0x154  used as an unsigned number, Steam 0x1ac0d20, GOG 0x1ae1c38
     };
-    Unk01F0View* m_pUnk01F0;                     // +0x1F0  memory is reached through it, Steam 0x1ac0d19, GOG 0x1ae1c31
+    Reference<Unk01F0View> m_refUnk01D0;         // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x7f63e0, GOG 0x7f2160; what it leads to, at +0x1F0: memory is reached through it, Steam 0x1ac0d19, GOG 0x1ae1c31
     void* m_pUnk01F8;                            // +0x1F8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint64 m_Unk0200;                            // +0x200  kind not proven: used as an integer, Steam 0x198e6c, GOG 0x21c3ec
     uint8 _pad_0208[0x4];
@@ -449,11 +441,7 @@ static_assert(offsetof(AISpawnerAmbientSet, m_pScenarioSetup) == 0x1B8, "AISpawn
 static_assert(offsetof(AISpawnerAmbientSet, m_pScenarioCategory) == 0x1C0, "AISpawnerAmbientSet::m_pScenarioCategory");
 static_assert(offsetof(AISpawnerAmbientSet, m_fUnk01C8) == 0x1C8, "AISpawnerAmbientSet::m_fUnk01C8");
 static_assert(offsetof(AISpawnerAmbientSet, m_fUnk01CC) == 0x1CC, "AISpawnerAmbientSet::m_fUnk01CC");
-static_assert(offsetof(AISpawnerAmbientSet, m_pUnk01D0) == 0x1D0, "AISpawnerAmbientSet::m_pUnk01D0");
-static_assert(offsetof(AISpawnerAmbientSet, m_pUnk01D8) == 0x1D8, "AISpawnerAmbientSet::m_pUnk01D8");
-static_assert(offsetof(AISpawnerAmbientSet, m_pUnk01E0) == 0x1E0, "AISpawnerAmbientSet::m_pUnk01E0");
-static_assert(offsetof(AISpawnerAmbientSet, m_pUnk01E8) == 0x1E8, "AISpawnerAmbientSet::m_pUnk01E8");
-static_assert(offsetof(AISpawnerAmbientSet, m_pUnk01F0) == 0x1F0, "AISpawnerAmbientSet::m_pUnk01F0");
+static_assert(offsetof(AISpawnerAmbientSet, m_refUnk01D0) == 0x1D0, "AISpawnerAmbientSet::m_refUnk01D0");
 static_assert(offsetof(AISpawnerAmbientSet, m_pUnk01F8) == 0x1F8, "AISpawnerAmbientSet::m_pUnk01F8");
 static_assert(offsetof(AISpawnerAmbientSet, m_Unk0200) == 0x200, "AISpawnerAmbientSet::m_Unk0200");
 static_assert(offsetof(AISpawnerAmbientSet, m_Unk020C) == 0x20C, "AISpawnerAmbientSet::m_Unk020C");
@@ -521,7 +509,6 @@ static_assert(offsetof(AISpawnerAmbientSet::Unk0160View, m_Unk0008) == 0x8, "AIS
 static_assert(offsetof(AISpawnerAmbientSet::ScenarioCategoryView, m_nUnk0001) == 0x1, "AISpawnerAmbientSet::ScenarioCategoryView::m_nUnk0001");
 static_assert(offsetof(AISpawnerAmbientSet::ScenarioCategoryView, m_pUnk0018) == 0x18, "AISpawnerAmbientSet::ScenarioCategoryView::m_pUnk0018");
 static_assert(offsetof(AISpawnerAmbientSet::ScenarioCategoryView, m_Unk0020) == 0x20, "AISpawnerAmbientSet::ScenarioCategoryView::m_Unk0020");
-static_assert(offsetof(AISpawnerAmbientSet::Unk01D8View, m_pUnk0008) == 0x8, "AISpawnerAmbientSet::Unk01D8View::m_pUnk0008");
 static_assert(offsetof(AISpawnerAmbientSet::Unk01F0View, m_nUnk0154) == 0x154, "AISpawnerAmbientSet::Unk01F0View::m_nUnk0154");
 static_assert(offsetof(AISpawnerAmbientSet::HijackTypeView, m_Unk0020) == 0x20, "AISpawnerAmbientSet::HijackTypeView::m_Unk0020");
 static_assert(offsetof(AISpawnerAmbientSet::Unk02E0View, m_pUnk0000) == 0x0, "AISpawnerAmbientSet::Unk02E0View::m_pUnk0000");

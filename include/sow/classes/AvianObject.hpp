@@ -16,13 +16,12 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
 #include "sow/views/AvianObjectUnk03C8View.hpp"
-#include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 
 namespace sow {
 
@@ -113,11 +112,7 @@ public:
     uint8 _pad_0310[0x4];
     uint8 m_Unk0314;                             // +0x314  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_0315[0x3];
-    void* m_pUnk0318;                            // +0x318  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnk0320; // +0x320  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnk0330;                            // +0x330  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_0338[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnk0318; // +0x318  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnk0340; // +0x340  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0348;                            // +0x348  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0350[0x4];
@@ -239,18 +234,8 @@ public:
     float m_fUnk04A4;                            // +0x4A4  a float instruction uses it, Steam 0x181195, GOG 0x1ed6c5
     float m_fUnk04A8;                            // +0x4A8  a float instruction uses it, Steam 0x181189, GOG 0x1ed6b9
     float m_fUnk04AC;                            // +0x4AC  a float instruction uses it, Steam 0x18114b, GOG 0x1ed67b
-    void* m_pTable04B0;                          // +0x4B0  derived  the table of an object built in place here
-    //     The methods of AvianObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    AvianObjectUnk04B8View* m_pUnk04B8;          // +0x4B8  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
-    void* m_pUnk04C0;                            // +0x4C0  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
-    void* m_pUnk04C8;                            // +0x4C8  an address is stored in it, Steam 0x1a59dec, GOG 0x1a7b7d0
-    CCharacterCombatView* m_pUnk04D0;            // +0x4D0  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
-    void* m_pTable04D8;                          // +0x4D8  derived  the table of an object built in place here
-    //     The methods of AvianObject store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    AvianObjectUnk04B8View* m_pUnk04E0;          // +0x4E0  memory is reached through it, Steam 0x18d325, GOG 0x1f98d9
-    void* m_pUnk04E8;                            // +0x4E8  memory is reached through it, Steam 0x18d330, GOG 0x1f98e4
-    void* m_pUnk04F0;                            // +0x4F0  an address is stored in it, Steam 0x1a59e0c, GOG 0x1a7b7f0
-    CCharacterCombatView* m_pUnk04F8;            // +0x4F8  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk04B0; // +0x4B0  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x4D0: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk04D8; // +0x4D8  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x4F8: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     db::Combat_Attack* m_pUnk0500;               // +0x500  it leads to a Combat.Attack record: a getter of its settings is handed it, Steam 0x6b8328, GOG 0x6b801c; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     db::Combat_Node* m_pUnk0508;                 // +0x508  it leads to a Combat.Node record: a getter of its settings is handed it, Steam 0x278480, GOG 0x2b5a28; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756
     uint8 m_Unk0510;                             // +0x510  kind not proven: compared with zero, Steam 0x1a5ab0d, GOG 0x1a7c4f1
@@ -303,10 +288,7 @@ static_assert(offsetof(AvianObject, m_pUnk02F8) == 0x2F8, "AvianObject::m_pUnk02
 static_assert(offsetof(AvianObject, m_pUnk0300) == 0x300, "AvianObject::m_pUnk0300");
 static_assert(offsetof(AvianObject, m_Unk0308) == 0x308, "AvianObject::m_Unk0308");
 static_assert(offsetof(AvianObject, m_Unk0314) == 0x314, "AvianObject::m_Unk0314");
-static_assert(offsetof(AvianObject, m_pUnk0318) == 0x318, "AvianObject::m_pUnk0318");
-static_assert(offsetof(AvianObject, m_pUnk0320) == 0x320, "AvianObject::m_pUnk0320");
-static_assert(offsetof(AvianObject, m_pUnk0328) == 0x328, "AvianObject::m_pUnk0328");
-static_assert(offsetof(AvianObject, m_pUnk0330) == 0x330, "AvianObject::m_pUnk0330");
+static_assert(offsetof(AvianObject, m_refUnk0318) == 0x318, "AvianObject::m_refUnk0318");
 static_assert(offsetof(AvianObject, m_pUnk0340) == 0x340, "AvianObject::m_pUnk0340");
 static_assert(offsetof(AvianObject, m_Unk0348) == 0x348, "AvianObject::m_Unk0348");
 static_assert(offsetof(AvianObject, m_Unk0354) == 0x354, "AvianObject::m_Unk0354");
@@ -372,16 +354,8 @@ static_assert(offsetof(AvianObject, m_fUnk04A0) == 0x4A0, "AvianObject::m_fUnk04
 static_assert(offsetof(AvianObject, m_fUnk04A4) == 0x4A4, "AvianObject::m_fUnk04A4");
 static_assert(offsetof(AvianObject, m_fUnk04A8) == 0x4A8, "AvianObject::m_fUnk04A8");
 static_assert(offsetof(AvianObject, m_fUnk04AC) == 0x4AC, "AvianObject::m_fUnk04AC");
-static_assert(offsetof(AvianObject, m_pTable04B0) == 0x4B0, "AvianObject::m_pTable04B0");
-static_assert(offsetof(AvianObject, m_pUnk04B8) == 0x4B8, "AvianObject::m_pUnk04B8");
-static_assert(offsetof(AvianObject, m_pUnk04C0) == 0x4C0, "AvianObject::m_pUnk04C0");
-static_assert(offsetof(AvianObject, m_pUnk04C8) == 0x4C8, "AvianObject::m_pUnk04C8");
-static_assert(offsetof(AvianObject, m_pUnk04D0) == 0x4D0, "AvianObject::m_pUnk04D0");
-static_assert(offsetof(AvianObject, m_pTable04D8) == 0x4D8, "AvianObject::m_pTable04D8");
-static_assert(offsetof(AvianObject, m_pUnk04E0) == 0x4E0, "AvianObject::m_pUnk04E0");
-static_assert(offsetof(AvianObject, m_pUnk04E8) == 0x4E8, "AvianObject::m_pUnk04E8");
-static_assert(offsetof(AvianObject, m_pUnk04F0) == 0x4F0, "AvianObject::m_pUnk04F0");
-static_assert(offsetof(AvianObject, m_pUnk04F8) == 0x4F8, "AvianObject::m_pUnk04F8");
+static_assert(offsetof(AvianObject, m_refUnk04B0) == 0x4B0, "AvianObject::m_refUnk04B0");
+static_assert(offsetof(AvianObject, m_refUnk04D8) == 0x4D8, "AvianObject::m_refUnk04D8");
 static_assert(offsetof(AvianObject, m_pUnk0500) == 0x500, "AvianObject::m_pUnk0500");
 static_assert(offsetof(AvianObject, m_pUnk0508) == 0x508, "AvianObject::m_pUnk0508");
 static_assert(offsetof(AvianObject, m_Unk0510) == 0x510, "AvianObject::m_Unk0510");

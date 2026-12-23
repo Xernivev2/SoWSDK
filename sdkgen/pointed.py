@@ -8,6 +8,7 @@ field points to, which functions its value is handed to, and whether the object 
 - ONE MEMBER, ONE TYPE. Two objects in place with the same table are of one class, so the pointers at one offset of theirs
   have one type (a handle's: CCharacter's m_pCombat lies in one, and 13 other classes hold the same). A place's class
   is that of its own table: of those stored there, the one stored at the fewest places (its bases' are stored wherever it is).
+  References of one type have several tables, and are found to be of one by a function (references.py).
 - A CLASS (`is`) is proven by any of these, for one of the pointers of that type; two that do not lie on one class's line
   prove none, and nor does one whose own fields the pointers' uses speak against:
   - its METHOD is called on the pointer: a function only that class and those below it have (their tables and constructors),
@@ -40,9 +41,9 @@ from __future__ import annotations
 
 import collections
 import re
-from typing import Dict, Iterable, List, Optional, Set, Tuple
+from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
-from . import fields
+from . import fields, references
 from .facts import Member, parse_type
 from .objwalk import CLASS_INFO
 from .pointees import view_name
@@ -61,26 +62,30 @@ def table_of(held: Dict[At, Set[int]]) -> Dict[At, int]:
     return {at: min(ts, key=lambda t: (places[t], t)) for at, ts in held.items()}
 
 
-def alike(held: Dict[At, Set[int]], offsets, owner, size: Dict[str, int]) -> Dict[At, At]:
+def alike(held: Dict[At, Set[int]], offsets, owner, size: Dict[str, int], more: Iterable[Set[At]] = ()) -> Dict[At, At]:
     """{a member: the first of those that are one member of one class in place}; offsets(table): the members its class's
-    functions touch; owner(class, offset): the class whose own part holds it."""
+    functions touch; owner(class, offset): the class whose own part holds it; `more`: members of one type, by another rule."""
     same: Dict[At, At] = {}
 
     def first(a: At) -> At:
         while same.get(a, a) != a:
             a = same[a]
         return a
+
+    def join(those: List[At]):
+        for a in those[1:]:
+            x, y = sorted((first(those[0]), first(a)))
+            same[y] = x
+        for a in those:
+            same.setdefault(a, a)
     of: Dict[int, List[At]] = collections.defaultdict(list)
     for at, t in table_of(held).items():
         of[t].append(at)
     for t, places in sorted(of.items()):
         for d in sorted(set().union(*(offsets(u) for at in places for u in held[at]))):
-            those = sorted({(owner(c, o + d), o + d) for c, o in places if 0 <= o + d < size[c]})
-            for a in those[1:]:
-                x, y = sorted((first(those[0]), first(a)))
-                same[y] = x
-            for a in those:
-                same.setdefault(a, a)
+            join(sorted({(owner(c, o + d), o + d) for c, o in places if 0 <= o + d < size[c]}))
+    for those in more:
+        join(sorted(those))
     return {a: first(a) for a in same}
 
 
@@ -120,9 +125,10 @@ def against(rows: Dict[int, Dict], own: Dict[int, Dict]) -> List[int]:
     return sorted(out)
 
 
-def read(got: Dict, functions: Dict[int, Set[str]]) -> Tuple[Dict, Dict[str, Dict[int, Dict]]]:
+def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = frozenset()) -> Tuple[Dict, Dict[str, Dict[int, Dict]]]:
     """(pointers.json, {class: {offset: the uses of it through the pointers to its objects}}), from fields.places_of's
-    result. The document: {"objects": {name: {"pointers": the members of one type, "is": the class of what they lead to or
+    result; `of_refs`: the tables that lie in references (references.tables_in). The document: {"references": references.places',
+    "objects": {name: {"pointers": the members of one type, "is": the class of what they lead to or
     None, "by": [how, function, parameter] of each proof of that class, "alike": how many of the class's fields the
     pointers' uses show as its own functions do, "refused": why the proofs show none}}, "classes": {name: what lies
     there (fields.to_json)}}, each object named by its first pointer."""
@@ -134,7 +140,8 @@ def read(got: Dict, functions: Dict[int, Set[str]]) -> Tuple[Dict, Dict[str, Dic
                 lead[cls, p[0]][p[1]] = uses
     inner, tables = got["inner"], got["tables"]
 
-    first = alike(got["held"], lambda t: {p[0] for p in inner.read(t)["places"]}, known.owner, known.size)
+    refs = references.places(got["held"], of_refs, inner.slots, known.owner, known.size)
+    first = alike(got["held"], lambda t: {p[0] for p in inner.read(t)["places"]}, known.owner, known.size, references.one_type(refs))
     groups: Dict[At, Set[At]] = collections.defaultdict(set)
     for at in set(lead) | {(c, p[0]) for name in ("handed", "asked") for c, p in got[name] if len(p) == 1}:
         if at[1] and at not in tables:                  # a table's place leads to no object
@@ -176,7 +183,7 @@ def read(got: Dict, functions: Dict[int, Set[str]]) -> Tuple[Dict, Dict[str, Dic
                          "by": [[how, f"{f:#x}", i] for how, f, i in sorted(proofs[cls])] if cls else [],
                          **({"alike": alike_} if cls else {}), **({"refused": refused} if refused else {})}
         classes[name] = fields.to_json(places)
-    return {"objects": objects, "classes": classes}, also
+    return {"references": refs, "objects": objects, "classes": classes}, also
 
 
 def leads_of(doc: Dict, owner):
@@ -218,7 +225,7 @@ def compare(a: Dict, b: Dict) -> Dict:
 
     def alone(o: Dict, other: Dict[str, Dict]) -> bool:
         return o["is"] is not None or any(p in q["pointers"] for q in other.values() for p in o["pointers"])
-    return {**fields.compare(a, b), "objects": sorted(
+    return {**fields.compare(a, b), "references": references.differ({"a": a["references"], "b": b["references"]}), "objects": sorted(
         n for n in set(x) | set(y)
         if (alone(x[n], y) if n not in y else alone(y[n], x) if n not in x else
             (x[n]["pointers"], x[n]["is"]) != (y[n]["pointers"], y[n]["is"])))}
@@ -373,6 +380,7 @@ def report_lines(doc: Dict) -> List[str]:
     return ["", "## What the classes' pointers point to", "", "| What | Count |", "| --- | --- |",
             f"| Pointers followed | {sum(len(o['pointers']) for o in objs)}, to {len(objs)} kinds of object |",
             f"| ... to an object of a ClassDef class | {sum(len(o['pointers']) for o in objs if o['is'])} |",
+            f"| References to objects that may go (roadmap 3.18) | {len(doc['references'])}, of {len({r['type'] for r in doc['references']} - {None})} types |",
             f"| Places used of what they lead to | {len(rows)} |",
             f"| ... whose width is proven | {sum(1 for r in rows if 'why' not in r)} |",
             f"| Proofs of a class that do not agree | {len(refused)}{': ' if refused else ''}{'; '.join(refused)} |"]

@@ -41,17 +41,13 @@ public:
     Unk0138View* m_pUnk0138;                     // +0x138  memory is reached through it, Steam 0x185f64c, GOG 0x18872a8
     uint64 m_Unk0140;                            // +0x140  kind not proven: compared, Steam 0x185fc2f, GOG 0x188788b
     void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x185f534, GOG 0x1887190
-    void* m_pUnk0150;                            // +0x150  an address is stored in it, Steam 0x1188718, GOG 0x11cf514
-    void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x185f2f6, GOG 0x1886f52
     struct Unk0170View : ObjectView {
         uint8 _pad_0000[0x150];
         void* m_pUnk0150;                        // +0x150  memory is reached through it, Steam 0x186090, GOG 0x1f25c0
         void* m_pUnk0158;                        // +0x158  memory is reached through it, Steam 0x25180e, GOG 0x10d756
         uint8 m_bUnk0160;                        // +0x160  set to 1, Steam 0x18609c0, GOG 0x188861c
     };
-    Unk0170View* m_pUnk0170;                     // +0x170  memory is reached through it, Steam 0x18605c4, GOG 0x1888220
+    Reference<Unk0170View> m_refUnk0150;         // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f3d90, GOG 0x7efb50; what it leads to, at +0x170: memory is reached through it, Steam 0x18605c4, GOG 0x1888220
     uint32 m_nUnk0178;                           // +0x178  used as an integer, Steam 0x16db7d, GOG 0x68df61
     uint32 m_nUnk017C;                           // +0x17C  used as an unsigned number, Steam 0x16db9a, GOG 0x68df7e
     uint8 m_Unk0180;                             // +0x180  kind not proven: compared with zero, Steam 0x186097d, GOG 0x18885d9
@@ -86,11 +82,7 @@ static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0130) == 0x130, "PerspectiveP
 static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0138) == 0x138, "PerspectivePuzzleMgr::m_pUnk0138");
 static_assert(offsetof(PerspectivePuzzleMgr, m_Unk0140) == 0x140, "PerspectivePuzzleMgr::m_Unk0140");
 static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0148) == 0x148, "PerspectivePuzzleMgr::m_pUnk0148");
-static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0150) == 0x150, "PerspectivePuzzleMgr::m_pUnk0150");
-static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0158) == 0x158, "PerspectivePuzzleMgr::m_pUnk0158");
-static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0160) == 0x160, "PerspectivePuzzleMgr::m_pUnk0160");
-static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0168) == 0x168, "PerspectivePuzzleMgr::m_pUnk0168");
-static_assert(offsetof(PerspectivePuzzleMgr, m_pUnk0170) == 0x170, "PerspectivePuzzleMgr::m_pUnk0170");
+static_assert(offsetof(PerspectivePuzzleMgr, m_refUnk0150) == 0x150, "PerspectivePuzzleMgr::m_refUnk0150");
 static_assert(offsetof(PerspectivePuzzleMgr, m_nUnk0178) == 0x178, "PerspectivePuzzleMgr::m_nUnk0178");
 static_assert(offsetof(PerspectivePuzzleMgr, m_nUnk017C) == 0x17C, "PerspectivePuzzleMgr::m_nUnk017C");
 static_assert(offsetof(PerspectivePuzzleMgr, m_Unk0180) == 0x180, "PerspectivePuzzleMgr::m_Unk0180");

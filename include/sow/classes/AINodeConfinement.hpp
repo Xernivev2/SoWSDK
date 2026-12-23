@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/AINodeAbstract.hpp"
-#include "sow/views/AINodeAnimatedAttackUnk02D0View.hpp"
 #include "sow/views/AINodeBattleUnk0268View.hpp"
 
 namespace sow {
@@ -29,23 +28,14 @@ public:
     float m_fRadius;                             // +0x178  derived
     //     Property Radius: its class's reader 0x6bdf58 stores here the float its object's property record holds for it, Get(record, Hash("Radius"), default).
     uint8 _pad_017C[0x4];
-    void* m_pTable0180;                          // +0x180  derived  the table of an object built in place here
-    //     The methods of AINodeConfinement store 0x1daa9e0 (unnamed, 2 slots) here.
-    AINodeAnimatedAttackUnk02D0View* m_pUnk0188; // +0x188  memory is reached through it, Steam 0x19154d, GOG 0x1fdbcd
-    void* m_pUnk0190;                            // +0x190  memory is reached through it, Steam 0x191558, GOG 0x1fdbd8
-    void* m_pUnk0198;                            // +0x198  an address is stored in it, Steam 0x7b6fdf, GOG 0x7b1dbf
-    AINodeBattleUnk0268View* m_pUnk01A0;         // +0x1A0  memory is reached through it, Steam 0x35e980, GOG 0x4175bc
+    Reference<AINodeBattleUnk0268View> m_refUnk0180; // +0x180  a reference: the table of one lies in it, its type's function Steam 0x7f6010, GOG 0x7f1d90; what it leads to, at +0x1A0: memory is reached through it, Steam 0x35e980, GOG 0x4175bc
     uint8 m_bConfineCombat;                      // +0x1A8  derived
     //     Property ConfineCombat: its class's reader 0x5290e0 stores here the bool its object's property record holds for it, Get(record, Hash("ConfineCombat"), default).
     uint8 _pad_01A9[0x7];
 };
 static_assert(sizeof(AINodeConfinement) == 0x1B0, "AINodeConfinement size");
 static_assert(offsetof(AINodeConfinement, m_fRadius) == 0x178, "AINodeConfinement::m_fRadius");
-static_assert(offsetof(AINodeConfinement, m_pTable0180) == 0x180, "AINodeConfinement::m_pTable0180");
-static_assert(offsetof(AINodeConfinement, m_pUnk0188) == 0x188, "AINodeConfinement::m_pUnk0188");
-static_assert(offsetof(AINodeConfinement, m_pUnk0190) == 0x190, "AINodeConfinement::m_pUnk0190");
-static_assert(offsetof(AINodeConfinement, m_pUnk0198) == 0x198, "AINodeConfinement::m_pUnk0198");
-static_assert(offsetof(AINodeConfinement, m_pUnk01A0) == 0x1A0, "AINodeConfinement::m_pUnk01A0");
+static_assert(offsetof(AINodeConfinement, m_refUnk0180) == 0x180, "AINodeConfinement::m_refUnk0180");
 static_assert(offsetof(AINodeConfinement, m_bConfineCombat) == 0x1A8, "AINodeConfinement::m_bConfineCombat");
 
 }  // namespace sow

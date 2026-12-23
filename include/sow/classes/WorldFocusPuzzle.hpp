@@ -5,9 +5,7 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AvianObjectUnk04B8View.hpp"
 #include "sow/views/CCharacterCombatView.hpp"
-#include "sow/views/CombatPropUnk04C0View.hpp"
 
 namespace sow {
 
@@ -90,19 +88,9 @@ public:
     uint8 _pad_0160[0x8];
     db::WorldPuzzle_Focus* m_pUnk0168;           // +0x168  it leads to a WorldPuzzle.Focus record: a getter of its settings is handed it, Steam 0x1d7229c, GOG 0x1d8be1c; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     // +0x168 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    void* m_pTable0170;                          // +0x170  derived  the table of an object built in place here
-    //     The methods of WorldFocusPuzzle store 0x1daa9c0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot), 0x1daaa48 (unnamed, 2 slots) here.
-    AvianObjectUnk04B8View* m_pUnk0178;          // +0x178  memory is reached through it, Steam 0x11cdbf, GOG 0x1f98d9
-    void* m_pUnk0180;                            // +0x180  memory is reached through it, Steam 0x11cdca, GOG 0x1f98e4
-    void* m_pUnk0188;                            // +0x188  an address is stored in it, Steam 0x1d71385, GOG 0x1d8af05
-    CCharacterCombatView* m_pUnk0190;            // +0x190  memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
+    Reference<CCharacterCombatView> m_refUnk0170; // +0x170  a reference: the table of one lies in it, its type's function Steam 0x15c890, GOG 0x4cf760; what it leads to, at +0x190: memory is reached through it, Steam 0xf168c, GOG 0x10a4d8
     // +0x190 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
-    void* m_pTable0198;                          // +0x198  derived  the table of an object built in place here
-    //     The methods of WorldFocusPuzzle store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
-    CombatPropUnk04C0View* m_pUnk01A0;           // +0x1A0  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk01A8;                            // +0x1A8  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk01B0;                            // +0x1B0  an address is stored in it, Steam 0x1d713a9, GOG 0x1d8af29
-    QuestTrigger* m_pUnk01B8;                    // +0x1B8  memory is reached through it, Steam 0x1a07c96, GOG 0x1a29a3e; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
+    Reference<QuestTrigger> m_refUnk0198;        // +0x198  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at +0x1B8: memory is reached through it, Steam 0x1a07c96, GOG 0x1a29a3e; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     // +0x1B8 r:i64: Lua WorldFocusPuzzle:Reset, WorldFocusPuzzle:ScriptActivate, WorldFocusPuzzle:SetEnabled
     void* m_pUnk01C0;                            // +0x1C0  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
     uint32 m_Unk01C8;                            // +0x1C8  kind not proven: compared with zero, Steam 0x1d73606, GOG 0x1d8d186
@@ -159,16 +147,8 @@ static_assert(offsetof(WorldFocusPuzzle, m_Unk0148) == 0x148, "WorldFocusPuzzle:
 static_assert(offsetof(WorldFocusPuzzle, m_nUnk0150) == 0x150, "WorldFocusPuzzle::m_nUnk0150");
 static_assert(offsetof(WorldFocusPuzzle, m_pRumble) == 0x158, "WorldFocusPuzzle::m_pRumble");
 static_assert(offsetof(WorldFocusPuzzle, m_pUnk0168) == 0x168, "WorldFocusPuzzle::m_pUnk0168");
-static_assert(offsetof(WorldFocusPuzzle, m_pTable0170) == 0x170, "WorldFocusPuzzle::m_pTable0170");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk0178) == 0x178, "WorldFocusPuzzle::m_pUnk0178");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk0180) == 0x180, "WorldFocusPuzzle::m_pUnk0180");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk0188) == 0x188, "WorldFocusPuzzle::m_pUnk0188");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk0190) == 0x190, "WorldFocusPuzzle::m_pUnk0190");
-static_assert(offsetof(WorldFocusPuzzle, m_pTable0198) == 0x198, "WorldFocusPuzzle::m_pTable0198");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk01A0) == 0x1A0, "WorldFocusPuzzle::m_pUnk01A0");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk01A8) == 0x1A8, "WorldFocusPuzzle::m_pUnk01A8");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk01B0) == 0x1B0, "WorldFocusPuzzle::m_pUnk01B0");
-static_assert(offsetof(WorldFocusPuzzle, m_pUnk01B8) == 0x1B8, "WorldFocusPuzzle::m_pUnk01B8");
+static_assert(offsetof(WorldFocusPuzzle, m_refUnk0170) == 0x170, "WorldFocusPuzzle::m_refUnk0170");
+static_assert(offsetof(WorldFocusPuzzle, m_refUnk0198) == 0x198, "WorldFocusPuzzle::m_refUnk0198");
 static_assert(offsetof(WorldFocusPuzzle, m_pUnk01C0) == 0x1C0, "WorldFocusPuzzle::m_pUnk01C0");
 static_assert(offsetof(WorldFocusPuzzle, m_Unk01C8) == 0x1C8, "WorldFocusPuzzle::m_Unk01C8");
 static_assert(offsetof(WorldFocusPuzzle, m_pUnk01D0) == 0x1D0, "WorldFocusPuzzle::m_pUnk01D0");

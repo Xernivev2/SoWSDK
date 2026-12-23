@@ -445,6 +445,10 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
 - The saved objects from the classes (`sdkgen/savedptrs.py`, measured 2026-12-22): a class's pointer that is handed, alone, to a function working on
   saved objects of one kind (`held`) has that struct's type and no view; pointers.json's uses of the object behind it join savedwork.json's, build
   by build, before fields.decide. CONTROL: 282 places decided by either alone, none otherwise (another object's: 46 of 152). A pointer's type is no name: it keeps its offset's.
+- References in the classes (`sdkgen/references.py`, measured 2026-12-22): a place one of whose tables lies in a proven reference of a saved object is one
+  (301 in 106 classes); the second function of its own table is its type's (79, each `xor eax, eax; ret`), so those with one function lead to one
+  class, and what any pointer of a type shows is every one's. In the headers `Reference<T>` replaces the five members it was read as; a pointer with a name
+  stays one, behind a `ReferenceLink`. CONTROL: the 96 whose own pointers show a class show one a type; 1,000 random deals leave 5 to 17 that show two.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

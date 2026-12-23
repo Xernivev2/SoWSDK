@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/PortraitLocationUnk0348View.hpp"
 
 namespace sow {
 
@@ -121,18 +120,8 @@ public:
     uint8 m_Unk0313;                             // +0x313  only moved: set to 0, Steam 0x169c36, GOG 0x2c9ece
     uint8 m_Unk0314;                             // +0x314  only moved: set to 0, Steam 0x169b0b, GOG 0x2c9da3
     uint8 _pad_0315[0x3];
-    void* m_pTable0318;                          // +0x318  derived  the table of an object built in place here
-    //     The methods of PortraitLocation store 0x1daaa20 (unnamed, 1 slot), 0x1db4ef0 (unnamed, 2 slots) here.
-    void* m_pUnk0320;                            // +0x320  memory is reached through it, Steam 0x60e289, GOG 0x283de1
-    void* m_pUnk0328;                            // +0x328  memory is reached through it, Steam 0x60e294, GOG 0x283dec
-    void* m_pUnk0330;                            // +0x330  an address is stored in it, Steam 0x3f4a2a, GOG 0x2dc40a
-    CWorldUICharacter* m_pUnk0338;               // +0x338  memory is reached through it, Steam 0x18d310, GOG 0x17d8ea; a CWorldUICharacter: a function it is handed to uses that class's own part, Steam 0x62d628, GOG 0x5b72f8
-    void* m_pTable0340;                          // +0x340  derived  the table of an object built in place here
-    //     The methods of PortraitLocation store 0x1daaa20 (unnamed, 1 slot), 0x1dc0728 (unnamed, 2 slots) here.
-    PortraitLocationUnk0348View* m_pUnk0348;     // +0x348  memory is reached through it, Steam 0x6280ab, GOG 0x5b1e1b
-    void* m_pUnk0350;                            // +0x350  memory is reached through it, Steam 0x6280b6, GOG 0x5b1e26
-    void* m_pUnk0358;                            // +0x358  an address is stored in it, Steam 0x60c2fa, GOG 0x34ef16
-    uint64 m_Unk0360;                            // +0x360  kind not proven: compared, Steam 0x628092, GOG 0x5b1e02
+    Reference<CWorldUICharacter> m_refUnk0318;   // +0x318  a reference: the table of one lies in it, its type's function Steam 0x7d86f0, GOG 0x7d4c40; what it leads to, at +0x338: memory is reached through it, Steam 0x18d310, GOG 0x17d8ea; a CWorldUICharacter: a function it is handed to uses that class's own part, Steam 0x62d628, GOG 0x5b72f8
+    Reference<void> m_refUnk0340;                // +0x340  a reference: the table of one lies in it, its type's function Steam 0x7f31a0, GOG 0x7eef60; what it leads to, at +0x360: kind not proven: compared, Steam 0x628092, GOG 0x5b1e02
     // +0x368  8 bytes moved at once, one field or several: written, Steam 0x17e222b, GOG 0x180ac17
     uint8 _pad_0368[0x8];
 };
@@ -167,16 +156,8 @@ static_assert(offsetof(PortraitLocation, m_Unk026A) == 0x26A, "PortraitLocation:
 static_assert(offsetof(PortraitLocation, m_Unk0312) == 0x312, "PortraitLocation::m_Unk0312");
 static_assert(offsetof(PortraitLocation, m_Unk0313) == 0x313, "PortraitLocation::m_Unk0313");
 static_assert(offsetof(PortraitLocation, m_Unk0314) == 0x314, "PortraitLocation::m_Unk0314");
-static_assert(offsetof(PortraitLocation, m_pTable0318) == 0x318, "PortraitLocation::m_pTable0318");
-static_assert(offsetof(PortraitLocation, m_pUnk0320) == 0x320, "PortraitLocation::m_pUnk0320");
-static_assert(offsetof(PortraitLocation, m_pUnk0328) == 0x328, "PortraitLocation::m_pUnk0328");
-static_assert(offsetof(PortraitLocation, m_pUnk0330) == 0x330, "PortraitLocation::m_pUnk0330");
-static_assert(offsetof(PortraitLocation, m_pUnk0338) == 0x338, "PortraitLocation::m_pUnk0338");
-static_assert(offsetof(PortraitLocation, m_pTable0340) == 0x340, "PortraitLocation::m_pTable0340");
-static_assert(offsetof(PortraitLocation, m_pUnk0348) == 0x348, "PortraitLocation::m_pUnk0348");
-static_assert(offsetof(PortraitLocation, m_pUnk0350) == 0x350, "PortraitLocation::m_pUnk0350");
-static_assert(offsetof(PortraitLocation, m_pUnk0358) == 0x358, "PortraitLocation::m_pUnk0358");
-static_assert(offsetof(PortraitLocation, m_Unk0360) == 0x360, "PortraitLocation::m_Unk0360");
+static_assert(offsetof(PortraitLocation, m_refUnk0318) == 0x318, "PortraitLocation::m_refUnk0318");
+static_assert(offsetof(PortraitLocation, m_refUnk0340) == 0x340, "PortraitLocation::m_refUnk0340");
 static_assert(offsetof(PortraitLocation::Unk0130View, m_pUnk0010) == 0x10, "PortraitLocation::Unk0130View::m_pUnk0010");
 static_assert(offsetof(PortraitLocation::Unk0180View, m_pUnk0010) == 0x10, "PortraitLocation::Unk0180View::m_pUnk0010");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_Unk0008) == 0x8, "PortraitLocation::Unk0188View::m_Unk0008");

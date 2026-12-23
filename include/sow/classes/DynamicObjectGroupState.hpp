@@ -4,9 +4,10 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/DynamicObjectGroupUnk01B0View.hpp"
 
 namespace sow {
+
+class DynamicObjectGroup;
 
 // DynamicObjectGroupState
 //   size 0x3C8 (968 bytes), concrete, ClassDef flags 0x0
@@ -26,19 +27,10 @@ public:
 
     void* m_pUnk0120;                            // +0x120  memory is reached through it, Steam 0x75e703, GOG 0x75a233
     void* m_pUnk0128;                            // +0x128  memory is reached through it, Steam 0x75e70e, GOG 0x75a23e
-    void* m_pTable0130;                          // +0x130  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc00 (unnamed, 2 slots), 0x1dbcc10 (unnamed, 2 slots) here.
-    DynamicObjectGroupUnk01B0View* m_pUnk0138;   // +0x138  memory is reached through it, Steam 0x5afd5a, GOG 0x4aaeea
-    void* m_pUnk0140;                            // +0x140  memory is reached through it, Steam 0x5afd65, GOG 0x4aaef5
-    void* m_pUnk0148;                            // +0x148  an address is stored in it, Steam 0x5afa03, GOG 0x4aab93
-    uint8 _pad_0150[0x8];
-    void* m_pTable0158;                          // +0x158  derived  the table of an object built in place here
-    //     The methods of DynamicObjectGroupState store 0x1daaa20 (unnamed, 1 slot), 0x1dbcc00 (unnamed, 2 slots), 0x1dbcc10 (unnamed, 2 slots) here.
-    DynamicObjectGroupUnk01B0View* m_pUnk0160;   // +0x160  memory is reached through it, Steam 0x5afd5a, GOG 0x4aaeea
-    void* m_pUnk0168;                            // +0x168  memory is reached through it, Steam 0x5afd65, GOG 0x4aaef5
-    void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x5afa15, GOG 0x4aaba5
+    Reference<DynamicObjectGroup> m_refUnk0130;  // +0x130  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620
+    Reference<DynamicObjectGroup> m_refUnk0158;  // +0x158  a reference: the table of one lies in it, its type's function Steam 0x7dae60, GOG 0x7d7620
     // +0x180  8 bytes moved at once, one field or several: written, Steam 0x72685a, GOG 0x72677a
-    uint8 _pad_0178[0x10];
+    uint8 _pad_0180[0x8];
     struct Unk0188View : ObjectView {
         void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a49594, GOG 0x1a6af70
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1a4959e, GOG 0x1a6af7a
@@ -481,14 +473,8 @@ public:
 static_assert(sizeof(DynamicObjectGroupState) == 0x3C8, "DynamicObjectGroupState size");
 static_assert(offsetof(DynamicObjectGroupState, m_pUnk0120) == 0x120, "DynamicObjectGroupState::m_pUnk0120");
 static_assert(offsetof(DynamicObjectGroupState, m_pUnk0128) == 0x128, "DynamicObjectGroupState::m_pUnk0128");
-static_assert(offsetof(DynamicObjectGroupState, m_pTable0130) == 0x130, "DynamicObjectGroupState::m_pTable0130");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0138) == 0x138, "DynamicObjectGroupState::m_pUnk0138");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0140) == 0x140, "DynamicObjectGroupState::m_pUnk0140");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0148) == 0x148, "DynamicObjectGroupState::m_pUnk0148");
-static_assert(offsetof(DynamicObjectGroupState, m_pTable0158) == 0x158, "DynamicObjectGroupState::m_pTable0158");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0160) == 0x160, "DynamicObjectGroupState::m_pUnk0160");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0168) == 0x168, "DynamicObjectGroupState::m_pUnk0168");
-static_assert(offsetof(DynamicObjectGroupState, m_pUnk0170) == 0x170, "DynamicObjectGroupState::m_pUnk0170");
+static_assert(offsetof(DynamicObjectGroupState, m_refUnk0130) == 0x130, "DynamicObjectGroupState::m_refUnk0130");
+static_assert(offsetof(DynamicObjectGroupState, m_refUnk0158) == 0x158, "DynamicObjectGroupState::m_refUnk0158");
 static_assert(offsetof(DynamicObjectGroupState, m_pUnk0188) == 0x188, "DynamicObjectGroupState::m_pUnk0188");
 static_assert(offsetof(DynamicObjectGroupState, m_pUnk0190) == 0x190, "DynamicObjectGroupState::m_pUnk0190");
 static_assert(offsetof(DynamicObjectGroupState, m_nUnk0198) == 0x198, "DynamicObjectGroupState::m_nUnk0198");

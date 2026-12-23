@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/CCharacterUnk24D0View.hpp"
 
 namespace sow {
 
@@ -62,12 +61,7 @@ public:
     uint32 m_nUnk0170;                           // +0x170  used as an unsigned number, Steam 0x1a52ac5, GOG 0x1a744a9
     uint8 m_bUnk0174;                            // +0x174  set to 1, Steam 0x1a52b43, GOG 0x1a74527
     uint8 _pad_0175[0x3];
-    void* m_pTable0178;                          // +0x178  derived  the table of an object built in place here
-    //     The methods of TriggerSpatialBase store 0x1daaa20 (unnamed, 1 slot), 0x1db5850 (unnamed, 2 slots) here.
-    CCharacterUnk24D0View* m_pUnk0180;           // +0x180  memory is reached through it, Steam 0x655b06, GOG 0x4b7a8a
-    void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x655b11, GOG 0x4b7a95
-    void* m_pUnk0190;                            // +0x190  an address is stored in it, Steam 0x655aae, GOG 0x4b7a32
-    BaseClass* m_pUnk0198;                       // +0x198  memory is reached through it, Steam 0x274a5f, GOG 0x22066f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0178;           // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x198: memory is reached through it, Steam 0x274a5f, GOG 0x22066f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
     float m_fTriggeringObjectX;                  // +0x1A0  derived
     //     Lua TriggerSpatialBase:GetTriggeringObjectX: this field is the method's only effect on self.
     float m_fTriggeringObjectY;                  // +0x1A4  derived
@@ -103,11 +97,7 @@ static_assert(offsetof(TriggerSpatialBase, m_pUnk0160) == 0x160, "TriggerSpatial
 static_assert(offsetof(TriggerSpatialBase, m_pUnk0168) == 0x168, "TriggerSpatialBase::m_pUnk0168");
 static_assert(offsetof(TriggerSpatialBase, m_nUnk0170) == 0x170, "TriggerSpatialBase::m_nUnk0170");
 static_assert(offsetof(TriggerSpatialBase, m_bUnk0174) == 0x174, "TriggerSpatialBase::m_bUnk0174");
-static_assert(offsetof(TriggerSpatialBase, m_pTable0178) == 0x178, "TriggerSpatialBase::m_pTable0178");
-static_assert(offsetof(TriggerSpatialBase, m_pUnk0180) == 0x180, "TriggerSpatialBase::m_pUnk0180");
-static_assert(offsetof(TriggerSpatialBase, m_pUnk0188) == 0x188, "TriggerSpatialBase::m_pUnk0188");
-static_assert(offsetof(TriggerSpatialBase, m_pUnk0190) == 0x190, "TriggerSpatialBase::m_pUnk0190");
-static_assert(offsetof(TriggerSpatialBase, m_pUnk0198) == 0x198, "TriggerSpatialBase::m_pUnk0198");
+static_assert(offsetof(TriggerSpatialBase, m_refUnk0178) == 0x178, "TriggerSpatialBase::m_refUnk0178");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectX) == 0x1A0, "TriggerSpatialBase::m_fTriggeringObjectX");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectY) == 0x1A4, "TriggerSpatialBase::m_fTriggeringObjectY");
 static_assert(offsetof(TriggerSpatialBase, m_fTriggeringObjectZ) == 0x1A8, "TriggerSpatialBase::m_fTriggeringObjectZ");

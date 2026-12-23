@@ -16,10 +16,10 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
 
 namespace sow {
 
@@ -321,11 +321,7 @@ public:
     uint8 _pad_0400[0x4];
     uint8 m_Unk0404;                             // +0x404  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_0405[0x3];
-    void* m_pUnk0408;                            // +0x408  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnk0410; // +0x410  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnk0418;                            // +0x418  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnk0420;                            // +0x420  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_0428[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnk0408; // +0x408  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnk0430; // +0x430  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_Unk0438;                            // +0x438  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_0440[0x4];
@@ -399,10 +395,7 @@ static_assert(offsetof(CWorldUICollectible, m_pUnk03E8) == 0x3E8, "CWorldUIColle
 static_assert(offsetof(CWorldUICollectible, m_pUnk03F0) == 0x3F0, "CWorldUICollectible::m_pUnk03F0");
 static_assert(offsetof(CWorldUICollectible, m_Unk03F8) == 0x3F8, "CWorldUICollectible::m_Unk03F8");
 static_assert(offsetof(CWorldUICollectible, m_Unk0404) == 0x404, "CWorldUICollectible::m_Unk0404");
-static_assert(offsetof(CWorldUICollectible, m_pUnk0408) == 0x408, "CWorldUICollectible::m_pUnk0408");
-static_assert(offsetof(CWorldUICollectible, m_pUnk0410) == 0x410, "CWorldUICollectible::m_pUnk0410");
-static_assert(offsetof(CWorldUICollectible, m_pUnk0418) == 0x418, "CWorldUICollectible::m_pUnk0418");
-static_assert(offsetof(CWorldUICollectible, m_pUnk0420) == 0x420, "CWorldUICollectible::m_pUnk0420");
+static_assert(offsetof(CWorldUICollectible, m_refUnk0408) == 0x408, "CWorldUICollectible::m_refUnk0408");
 static_assert(offsetof(CWorldUICollectible, m_pUnk0430) == 0x430, "CWorldUICollectible::m_pUnk0430");
 static_assert(offsetof(CWorldUICollectible, m_Unk0438) == 0x438, "CWorldUICollectible::m_Unk0438");
 static_assert(offsetof(CWorldUICollectible, m_Unk0444) == 0x444, "CWorldUICollectible::m_Unk0444");

@@ -5,8 +5,6 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/CCharacterUnk24D0View.hpp"
-#include "sow/views/CombatPropUnk04C0View.hpp"
 #include "sow/enums.hpp"
 
 namespace sow {
@@ -774,12 +772,7 @@ public:
     uint32 m_nUnk0158;                           // +0x158  used as an unsigned number, Steam 0x4b0dd3, GOG 0x5e3b67
     uint8 m_bUnk015C;                            // +0x15C  set to 1, Steam 0x4b0e46, GOG 0x5e3bda
     uint8 _pad_015D[0x3];
-    void* m_pTable0160;                          // +0x160  derived  the table of an object built in place here
-    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1dbd2e0 (unnamed, 2 slots), 0x1dbd2f0 (unnamed, 2 slots) here.
-    CombatPropUnk04C0View* m_pUnk0168;           // +0x168  memory is reached through it, Steam 0x5bc216, GOG 0x5afbe2
-    void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x19ee3cb, GOG 0x1a10ad3
-    QuestTrigger* m_pUnk0180;                    // +0x180  memory is reached through it, Steam 0x10fe8d, GOG 0x10a4d8; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
+    Reference<QuestTrigger> m_refUnk0160;        // +0x160  a reference: the table of one lies in it, its type's function Steam 0x7f5440, GOG 0x7f11c0; what it leads to, at +0x180: memory is reached through it, Steam 0x10fe8d, GOG 0x10a4d8; a QuestTrigger: a function it is handed to uses that class's own part, Steam 0x3214d4, GOG 0x43c2f0
     // +0x180 r:i64: Lua Quest:ScriptLaunchQuest
     db::Record* m_pUnk0188;                      // +0x188  it leads to a record: the game's search for a setting is handed it, Steam 0x25180c, GOG 0x10d754; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
     struct Unk0190View : ObjectView {
@@ -871,17 +864,8 @@ public:
     uint32 m_nUnk01E8;                           // +0x1E8  used as an unsigned number, Steam 0x1bed099, GOG 0x1c0a94d
     uint8 m_bUnk01EC;                            // +0x1EC  set to 1, Steam 0x1bed106, GOG 0x1c0a9ba
     uint8 _pad_01ED[0x3];
-    void* m_pTable01F0;                          // +0x1F0  derived  the table of an object built in place here
-    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db4fe0 (unnamed, 2 slots), 0x1db4ff0 (unnamed, 2 slots) here.
-    struct Unk01F8View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x40e74a, GOG 0x40e706
-    };
-    Unk01F8View* m_pUnk01F8;                     // +0x1F8  memory is reached through it, Steam 0x40d971, GOG 0x40e6bb
-    void* m_pUnk0200;                            // +0x200  memory is reached through it, Steam 0x40d97c, GOG 0x40e6c6
-    void* m_pUnk0208;                            // +0x208  an address is stored in it, Steam 0x19ee458, GOG 0x1a10b60
-    saved::SimEvent* m_pUnk0210;                 // +0x210  derived
-    //     Lua Quest:GetSimEventRecord, Quest:GetSimEventUnlockSubjectTrait: a pointer they read and reach its fields through. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x34fb7c, GOG 0x273cb8.
+    Reference<saved::SimEvent> m_refUnk01F0;     // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dc0c0, GOG 0x40faf0; what it leads to, at +0x210: Lua Quest:GetSimEventRecord, Quest:GetSimEventUnlockSubjectTrait: a pointer they read and reach its fields through. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x34fb7c, GOG 0x273cb8.
+    // +0x210 ptr/r:i64: Lua Quest:ApplyFactionEvent, Quest:GetIsSimEventRecordOnSimEventList, Quest:GetRewardForJob, Quest:GetSimEventRecord (+3 more)
     void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x61dad0, GOG 0x5aa9a8
     // +0x218 ptr/r:i64: Lua Quest:SetSimEventResultType, Quest:SimulateSimEvent
     void* m_pUnk0220;                            // +0x220  memory is reached through it, Steam 0x19e057, GOG 0x4fcbf5
@@ -1002,11 +986,7 @@ public:
         uint32 m_Unk0034;                        // +0x34  only moved: read, Steam 0x1a232bd, GOG 0x1a44e69
     };
     Unk0440View* m_pUnk0440;                     // +0x440  memory is reached through it, Steam 0x2ca2c3, GOG 0x4d554b
-    void* m_pTable0448;                          // +0x448  derived  the table of an object built in place here
-    //     The methods of Quest store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
-    CCharacterUnk24D0View* m_pUnk0450;           // +0x450  memory is reached through it, Steam 0x5041ef, GOG 0x23317f
-    void* m_pUnk0458;                            // +0x458  memory is reached through it, Steam 0x5041fa, GOG 0x23318a
-    void* m_pUnk0460;                            // +0x460  an address is stored in it, Steam 0x19ee5a2, GOG 0x1a10caa
+    ReferenceLink m_refUnk0448;                  // +0x448  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; its pointer is m_pNavMarkerTarget, which the game clears when the object goes
     BaseClass* m_pNavMarkerTarget;               // +0x468  derived
     //     Lua Quest:SetNavMarkerTarget: its method 0x19fa030 stores its argument in this field. Its type by its uses: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c. It points to a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18.
     db::Quest_InventorySaveData* m_pInventorySaveData; // +0x470  the setting Quest.Quest.InventorySaveData fills it, a record of type Quest.InventorySaveData, Steam 0x19f6b9e, GOG 0x1a18b6e; an address is stored in it, Steam 0x19f6b9e, GOG 0x1a18b6e
@@ -1056,11 +1036,7 @@ static_assert(offsetof(Quest, m_pUnk0148) == 0x148, "Quest::m_pUnk0148");
 static_assert(offsetof(Quest, m_pUnk0150) == 0x150, "Quest::m_pUnk0150");
 static_assert(offsetof(Quest, m_nUnk0158) == 0x158, "Quest::m_nUnk0158");
 static_assert(offsetof(Quest, m_bUnk015C) == 0x15C, "Quest::m_bUnk015C");
-static_assert(offsetof(Quest, m_pTable0160) == 0x160, "Quest::m_pTable0160");
-static_assert(offsetof(Quest, m_pUnk0168) == 0x168, "Quest::m_pUnk0168");
-static_assert(offsetof(Quest, m_pUnk0170) == 0x170, "Quest::m_pUnk0170");
-static_assert(offsetof(Quest, m_pUnk0178) == 0x178, "Quest::m_pUnk0178");
-static_assert(offsetof(Quest, m_pUnk0180) == 0x180, "Quest::m_pUnk0180");
+static_assert(offsetof(Quest, m_refUnk0160) == 0x160, "Quest::m_refUnk0160");
 static_assert(offsetof(Quest, m_pUnk0188) == 0x188, "Quest::m_pUnk0188");
 static_assert(offsetof(Quest, m_pUnk0190) == 0x190, "Quest::m_pUnk0190");
 static_assert(offsetof(Quest, m_pUnk0198) == 0x198, "Quest::m_pUnk0198");
@@ -1074,11 +1050,7 @@ static_assert(offsetof(Quest, m_pUnk01D8) == 0x1D8, "Quest::m_pUnk01D8");
 static_assert(offsetof(Quest, m_pUnk01E0) == 0x1E0, "Quest::m_pUnk01E0");
 static_assert(offsetof(Quest, m_nUnk01E8) == 0x1E8, "Quest::m_nUnk01E8");
 static_assert(offsetof(Quest, m_bUnk01EC) == 0x1EC, "Quest::m_bUnk01EC");
-static_assert(offsetof(Quest, m_pTable01F0) == 0x1F0, "Quest::m_pTable01F0");
-static_assert(offsetof(Quest, m_pUnk01F8) == 0x1F8, "Quest::m_pUnk01F8");
-static_assert(offsetof(Quest, m_pUnk0200) == 0x200, "Quest::m_pUnk0200");
-static_assert(offsetof(Quest, m_pUnk0208) == 0x208, "Quest::m_pUnk0208");
-static_assert(offsetof(Quest, m_pUnk0210) == 0x210, "Quest::m_pUnk0210");
+static_assert(offsetof(Quest, m_refUnk01F0) == 0x1F0, "Quest::m_refUnk01F0");
 static_assert(offsetof(Quest, m_pUnk0218) == 0x218, "Quest::m_pUnk0218");
 static_assert(offsetof(Quest, m_pUnk0220) == 0x220, "Quest::m_pUnk0220");
 static_assert(offsetof(Quest, m_pUnk0228) == 0x228, "Quest::m_pUnk0228");
@@ -1118,10 +1090,7 @@ static_assert(offsetof(Quest, m_pUnk0428) == 0x428, "Quest::m_pUnk0428");
 static_assert(offsetof(Quest, m_pUnk0430) == 0x430, "Quest::m_pUnk0430");
 static_assert(offsetof(Quest, m_pUnk0438) == 0x438, "Quest::m_pUnk0438");
 static_assert(offsetof(Quest, m_pUnk0440) == 0x440, "Quest::m_pUnk0440");
-static_assert(offsetof(Quest, m_pTable0448) == 0x448, "Quest::m_pTable0448");
-static_assert(offsetof(Quest, m_pUnk0450) == 0x450, "Quest::m_pUnk0450");
-static_assert(offsetof(Quest, m_pUnk0458) == 0x458, "Quest::m_pUnk0458");
-static_assert(offsetof(Quest, m_pUnk0460) == 0x460, "Quest::m_pUnk0460");
+static_assert(offsetof(Quest, m_refUnk0448) == 0x448, "Quest::m_refUnk0448");
 static_assert(offsetof(Quest, m_pNavMarkerTarget) == 0x468, "Quest::m_pNavMarkerTarget");
 static_assert(offsetof(Quest, m_pInventorySaveData) == 0x470, "Quest::m_pInventorySaveData");
 static_assert(offsetof(Quest, m_eSlot) == 0x478, "Quest::m_eSlot");
@@ -1195,7 +1164,6 @@ static_assert(offsetof(Quest::Unk01D0View, m_nUnk0210) == 0x210, "Quest::Unk01D0
 static_assert(offsetof(Quest::Unk01D0View, m_nUnk0298) == 0x298, "Quest::Unk01D0View::m_nUnk0298");
 static_assert(offsetof(Quest::Unk01D0View, m_pCharacterType) == 0x430, "Quest::Unk01D0View::m_pCharacterType");
 static_assert(offsetof(Quest::Unk01E0View, m_Unk0008) == 0x8, "Quest::Unk01E0View::m_Unk0008");
-static_assert(offsetof(Quest::Unk01F8View, m_pUnk0008) == 0x8, "Quest::Unk01F8View::m_pUnk0008");
 static_assert(offsetof(Quest::Unk0250View, m_Unk0020) == 0x20, "Quest::Unk0250View::m_Unk0020");
 static_assert(offsetof(Quest::Unk0318View, m_Unk0020) == 0x20, "Quest::Unk0318View::m_Unk0020");
 static_assert(offsetof(Quest::Unk0428View, m_pUnk0000) == 0x0, "Quest::Unk0428View::m_pUnk0000");

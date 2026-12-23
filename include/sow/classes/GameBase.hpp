@@ -5,7 +5,6 @@
 
 #include "sow/classes/BaseClass.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/CCharacterUnk05C8View.hpp"
 
 namespace sow {
@@ -157,12 +156,7 @@ public:
     uint8 m_Unk00EC;                             // +0xEC  kind not proven: compared with zero, Steam 0x4dce72, GOG 0x18f902
     // +0xEC r:i8: Lua GameBase:HasScriptTag, GameBase:RemoveScriptTag
     uint8 _pad_00ED[0x3];
-    void* m_pTable00F0;                          // +0xF0  derived  the table of an object built in place here
-    //     The methods of AINavMeshDynamicNavMeshPiece, AINavMeshObstacle, AINodeAnimate and 299 more store 0x1daaa20 (unnamed, 1 slot), 0x1db7120 (unnamed, 2 slots), 0x1db7130 (unnamed, 2 slots) here.
-    AnimatedCameraAnchorUnk0310View* m_pUnk00F8; // +0xF8  memory is reached through it, Steam 0x4dc707, GOG 0x18f934
-    void* m_pUnk0100;                            // +0x100  memory is reached through it, Steam 0x4dc712, GOG 0x18f93f
-    void* m_pUnk0108;                            // +0x108  an address is stored in it, Steam 0x4dd254, GOG 0x213140
-    CCharacterUnk05C8View* m_pUnk0110;           // +0x110  memory is reached through it, Steam 0x1acbb8, GOG 0x1660fc
+    Reference<CCharacterUnk05C8View> m_refUnk00F0; // +0xF0  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0; what it leads to, at +0x110: memory is reached through it, Steam 0x1acbb8, GOG 0x1660fc
     // +0x110 r:i64: Lua GameBase:SetPinRigidBody
     uint32 m_Unk0118;                            // +0x118  only moved: written, Steam 0x5e841e, GOG 0x4fd10a
     uint8 _pad_011C[0x4];
@@ -173,11 +167,7 @@ static_assert(offsetof(GameBase, m_bVisible) == 0xE9, "GameBase::m_bVisible");
 static_assert(offsetof(GameBase, m_nSolid) == 0xEA, "GameBase::m_nSolid");
 static_assert(offsetof(GameBase, m_Unk00EB) == 0xEB, "GameBase::m_Unk00EB");
 static_assert(offsetof(GameBase, m_Unk00EC) == 0xEC, "GameBase::m_Unk00EC");
-static_assert(offsetof(GameBase, m_pTable00F0) == 0xF0, "GameBase::m_pTable00F0");
-static_assert(offsetof(GameBase, m_pUnk00F8) == 0xF8, "GameBase::m_pUnk00F8");
-static_assert(offsetof(GameBase, m_pUnk0100) == 0x100, "GameBase::m_pUnk0100");
-static_assert(offsetof(GameBase, m_pUnk0108) == 0x108, "GameBase::m_pUnk0108");
-static_assert(offsetof(GameBase, m_pUnk0110) == 0x110, "GameBase::m_pUnk0110");
+static_assert(offsetof(GameBase, m_refUnk00F0) == 0xF0, "GameBase::m_refUnk00F0");
 static_assert(offsetof(GameBase, m_Unk0118) == 0x118, "GameBase::m_Unk0118");
 
 }  // namespace sow

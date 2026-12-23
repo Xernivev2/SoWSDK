@@ -8,7 +8,7 @@
 namespace sow {
 
 // What 2 members point to (roadmap 3.14):
-//   CBehaviorVisualization::m_pUnk0678, CBehaviorVisualization::m_pUnk07F0
+//   CBehaviorVisualization::m_refUnk0658, CBehaviorVisualization::m_refUnk07D0
 struct CBehaviorVisualizationUnk0678View : ObjectView {
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x112165, GOG 0x10c1ed
     uint8 _pad_0008[0x8];

@@ -8,7 +8,7 @@
 namespace sow {
 
 // What 4 members point to (roadmap 3.14):
-//   AtmosphereLinear::m_pUnk0160, AtmosphereLinear::m_pUnk0188, AtmosphereSpatialBlend::m_pUnk0170, AtmosphereSpatialBlend::m_pUnk0198
+//   AtmosphereLinear::m_refUnk0140, AtmosphereLinear::m_refUnk0168, AtmosphereSpatialBlend::m_refUnk0150, AtmosphereSpatialBlend::m_refUnk0178
 struct AtmosphereLinearUnk0160View : ObjectView {
     void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1c2d91e, GOG 0x1c4894e
     uint8 _pad_0008[0x38];

@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/WorldUIInteractable.hpp"
-#include "sow/views/WorldMapUnk04B0View.hpp"
+#include "sow/views/WorldMapUnk04F0View.hpp"
 
 namespace sow {
 
@@ -22,12 +22,7 @@ public:
     // overrides: WorldUIInteractionPoint's table holds its own function in these slots
     SOW_UNKNOWN_SLOT void Unk_010() override;  // slot 0x10, declared on BaseClass
 
-    void* m_pTable01D0;                          // +0x1D0  derived  the table of an object built in place here
-    //     The methods of WorldUIInteractionPoint store 0x1daa9a0 (unnamed, 2 slots), 0x1daa9b0 (unnamed, 2 slots), 0x1daaa20 (unnamed, 1 slot) here.
-    WorldMapUnk04B0View* m_pUnk01D8;             // +0x1D8  memory is reached through it, Steam 0x18c6fe, GOG 0x1f8cb2
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x18c709, GOG 0x1f8cbd
-    void* m_pUnk01E8;                            // +0x1E8  an address is stored in it, Steam 0x1a21fe9, GOG 0x1a43d09
-    uint8 _pad_01F0[0x8];
+    Reference<WorldMapUnk04F0View> m_refUnk01D0; // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820
     uint64 m_nIncludedReplayType;                // +0x1F8  derived
     //     Property IncludedReplayType: its class's reader 0x1a221f8 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("IncludedReplayType"), default).
     uint64 m_nExcludedReplayType;                // +0x200  derived
@@ -36,10 +31,7 @@ public:
     uint8 _pad_0209[0x7];
 };
 static_assert(sizeof(WorldUIInteractionPoint) == 0x210, "WorldUIInteractionPoint size");
-static_assert(offsetof(WorldUIInteractionPoint, m_pTable01D0) == 0x1D0, "WorldUIInteractionPoint::m_pTable01D0");
-static_assert(offsetof(WorldUIInteractionPoint, m_pUnk01D8) == 0x1D8, "WorldUIInteractionPoint::m_pUnk01D8");
-static_assert(offsetof(WorldUIInteractionPoint, m_pUnk01E0) == 0x1E0, "WorldUIInteractionPoint::m_pUnk01E0");
-static_assert(offsetof(WorldUIInteractionPoint, m_pUnk01E8) == 0x1E8, "WorldUIInteractionPoint::m_pUnk01E8");
+static_assert(offsetof(WorldUIInteractionPoint, m_refUnk01D0) == 0x1D0, "WorldUIInteractionPoint::m_refUnk01D0");
 static_assert(offsetof(WorldUIInteractionPoint, m_nIncludedReplayType) == 0x1F8, "WorldUIInteractionPoint::m_nIncludedReplayType");
 static_assert(offsetof(WorldUIInteractionPoint, m_nExcludedReplayType) == 0x200, "WorldUIInteractionPoint::m_nExcludedReplayType");
 static_assert(offsetof(WorldUIInteractionPoint, m_Unk0208) == 0x208, "WorldUIInteractionPoint::m_Unk0208");

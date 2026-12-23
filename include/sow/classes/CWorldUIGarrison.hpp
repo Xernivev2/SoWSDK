@@ -4,7 +4,7 @@
 #pragma once
 
 #include "sow/classes/WorldUIInteractable.hpp"
-#include "sow/views/CWorldUIGarrisonUnk0210View.hpp"
+#include "sow/views/WorldUIStoreUnk0200View.hpp"
 
 namespace sow {
 
@@ -199,12 +199,7 @@ public:
     uint8 _pad_01FD[0x3];
     void* m_pUnk0200;                            // +0x200  derived
     //     CWorldUIGarrison's constructor stores in it a new 0x70-byte object with a table (built by Steam 0x1c12500, Gog 0x1c2fc10); what is stored there after that is not read.
-    void* m_pTable0208;                          // +0x208  derived  the table of an object built in place here
-    //     The methods of CWorldUIGarrison store 0x1daaa20 (unnamed, 1 slot), 0x1f79ee0 (unnamed, 2 slots) here.
-    CWorldUIGarrisonUnk0210View* m_pUnk0210;     // +0x210  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk0220;                            // +0x220  an address is stored in it, Steam 0x187cfba, GOG 0x18a4352
-    uint64 m_Unk0228;                            // +0x228  kind not proven: compared, Steam 0x187d0e0, GOG 0x18a4478
+    Reference<WorldUIStoreUnk0200View> m_refUnk0208; // +0x208  a reference: the table of one lies in it, its type's function Steam 0x7f4000, GOG 0x7efdc0; what it leads to, at +0x228: kind not proven: compared, Steam 0x187d0e0, GOG 0x18a4478
     db::WorldUI_Garrison* m_pUnk0230;            // +0x230  it leads to a WorldUI.Garrison (WorldUIGarrison) record: a getter of its settings is handed it, Steam 0x187e1f0, GOG 0x18a5588; memory is reached through it, Steam 0x25180e, GOG 0x10d756
     uint8 m_Unk0238;                             // +0x238  only moved: set to 0, Steam 0x187df21, GOG 0x18a52b9
     uint8 _pad_0239[0x7];
@@ -217,11 +212,7 @@ static_assert(offsetof(CWorldUIGarrison, m_pUnk01E8) == 0x1E8, "CWorldUIGarrison
 static_assert(offsetof(CWorldUIGarrison, m_Unk01F0) == 0x1F0, "CWorldUIGarrison::m_Unk01F0");
 static_assert(offsetof(CWorldUIGarrison, m_Unk01FC) == 0x1FC, "CWorldUIGarrison::m_Unk01FC");
 static_assert(offsetof(CWorldUIGarrison, m_pUnk0200) == 0x200, "CWorldUIGarrison::m_pUnk0200");
-static_assert(offsetof(CWorldUIGarrison, m_pTable0208) == 0x208, "CWorldUIGarrison::m_pTable0208");
-static_assert(offsetof(CWorldUIGarrison, m_pUnk0210) == 0x210, "CWorldUIGarrison::m_pUnk0210");
-static_assert(offsetof(CWorldUIGarrison, m_pUnk0218) == 0x218, "CWorldUIGarrison::m_pUnk0218");
-static_assert(offsetof(CWorldUIGarrison, m_pUnk0220) == 0x220, "CWorldUIGarrison::m_pUnk0220");
-static_assert(offsetof(CWorldUIGarrison, m_Unk0228) == 0x228, "CWorldUIGarrison::m_Unk0228");
+static_assert(offsetof(CWorldUIGarrison, m_refUnk0208) == 0x208, "CWorldUIGarrison::m_refUnk0208");
 static_assert(offsetof(CWorldUIGarrison, m_pUnk0230) == 0x230, "CWorldUIGarrison::m_pUnk0230");
 static_assert(offsetof(CWorldUIGarrison, m_Unk0238) == 0x238, "CWorldUIGarrison::m_Unk0238");
 static_assert(offsetof(CWorldUIGarrison::Unk01D0View, m_pUnk0000) == 0x0, "CWorldUIGarrison::Unk01D0View::m_pUnk0000");

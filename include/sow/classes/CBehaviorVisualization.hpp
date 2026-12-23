@@ -16,13 +16,12 @@
 #include "sow/views/AnimatedCameraAnchorUnk0228View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E0View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk02E8View.hpp"
-#include "sow/views/AnimatedCameraAnchorUnk0310View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0330View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
-#include "sow/views/CBehaviorVisualizationUnk0630View.hpp"
-#include "sow/views/CBehaviorVisualizationUnk0660View.hpp"
 #include "sow/views/CBehaviorVisualizationUnk0678View.hpp"
+#include "sow/views/CCharacterUnk05C8View.hpp"
+#include "sow/views/CCharacterUnk1970View.hpp"
 
 namespace sow {
 
@@ -74,12 +73,7 @@ public:
         uint32 m_nUnk0008;                       // +0x8  used as an unsigned number, Steam 0x176316, GOG 0x1e286a
     };
     Unk0568View* m_pUnk0568;                     // +0x568  memory is reached through it, Steam 0x176305, GOG 0x1e2859
-    void* m_pTable0570;                          // +0x570  derived  the table of an object built in place here
-    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1ffb4d8 (unnamed, 2 slots), 0x1ffb4e8 (unnamed, 2 slots) here.
-    void* m_pUnk0578;                            // +0x578  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnk0580;                            // +0x580  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnk0588;                            // +0x588  an address is stored in it, Steam 0x1c877fa, GOG 0x1ca2492
-    BaseClass* m_pUnk0590;                       // +0x590  memory is reached through it, Steam 0x145569, GOG 0x10cc1c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0570;           // +0x570  a reference: the table of one lies in it, its type's function Steam 0x7f9470, GOG 0x7f51f0; what it leads to, at +0x590: memory is reached through it, Steam 0x145569, GOG 0x10cc1c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     void* m_pTable0598;                          // +0x598  derived  the class's second table (a second base's part)
     //     The methods of CBehaviorVisualization store 0x1ffbd68 (second, 3 slots) here.
     void* m_pUnk05A0;                            // +0x5A0  memory is reached through it, Steam 0x1c87a43, GOG 0x1ca26db
@@ -127,18 +121,9 @@ public:
         uint8 m_Unk0008;                         // +0x8  kind not proven: compared with zero, Steam 0x691220, GOG 0x692f0c
     };
     Unk0620View* m_pUnk0620;                     // +0x620  memory is reached through it, Steam 0x17abe4, GOG 0x1e7124
-    void* m_pTable0628;                          // +0x628  derived  the table of an object built in place here
-    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db5880 (unnamed, 2 slots), 0x1db5890 (unnamed, 2 slots) here.
-    CBehaviorVisualizationUnk0630View* m_pUnk0630; // +0x630  memory is reached through it, Steam 0x45a4d3, GOG 0x192263
-    void* m_pUnk0638;                            // +0x638  memory is reached through it, Steam 0x45a4de, GOG 0x19226e
-    void* m_pUnk0640;                            // +0x640  an address is stored in it, Steam 0x1c878b0, GOG 0x1ca2548
-    uint64 m_Unk0648;                            // +0x648  kind not proven: compared, Steam 0x45a4c2, GOG 0x192252
+    Reference<CCharacterUnk1970View> m_refUnk0628; // +0x628  a reference: the table of one lies in it, its type's function Steam 0x45a480, GOG 0x192210; what it leads to, at +0x648: kind not proven: compared, Steam 0x45a4c2, GOG 0x192252
     void* m_pUnk0650;                            // +0x650  an address is stored in it, Steam 0x1be0401, GOG 0x1bfe40d
-    void* m_pUnk0658;                            // +0x658  an address is stored in it, Steam 0x1188718, GOG 0x11cf514
-    CBehaviorVisualizationUnk0660View* m_pUnk0660; // +0x660  memory is reached through it, Steam 0x41652b, GOG 0x44569b
-    void* m_pUnk0668;                            // +0x668  memory is reached through it, Steam 0x416536, GOG 0x4456a6
-    void* m_pUnk0670;                            // +0x670  an address is stored in it, Steam 0x1c2c7ed, GOG 0x1c4781d
-    CBehaviorVisualizationUnk0678View* m_pUnk0678; // +0x678  memory is reached through it, Steam 0x18001f, GOG 0x10af92
+    Reference<CBehaviorVisualizationUnk0678View> m_refUnk0658; // +0x658  a reference: the table of one lies in it, its type's function Steam 0x5e7960, GOG 0x4fdd70; what it leads to, at +0x678: memory is reached through it, Steam 0x18001f, GOG 0x10af92
     struct Unk0680View : ObjectView {
         uint8 _pad_0000[0x15D8];
         uint32 m_nUnk15D8;                       // +0x15D8  used as an integer, Steam 0x2ff5cc, GOG 0x20071c
@@ -351,11 +336,7 @@ public:
         uint64 m_Unk6798;                        // +0x6798  kind not proven: compared, Steam 0x193444, GOG 0x2b4be8
     };
     Unk07C8View* m_pUnk07C8;                     // +0x7C8  memory is reached through it, Steam 0x1933f6, GOG 0x215ba7
-    void* m_pUnk07D0;                            // +0x7D0  an address is stored in it, Steam 0x1188718, GOG 0x11cf514
-    CBehaviorVisualizationUnk0660View* m_pUnk07D8; // +0x7D8  memory is reached through it, Steam 0x41652b, GOG 0x44569b
-    void* m_pUnk07E0;                            // +0x7E0  memory is reached through it, Steam 0x416536, GOG 0x4456a6
-    void* m_pUnk07E8;                            // +0x7E8  an address is stored in it, Steam 0x1c6d20a, GOG 0x1c87fde
-    CBehaviorVisualizationUnk0678View* m_pUnk07F0; // +0x7F0  memory is reached through it, Steam 0x112162, GOG 0x1e19fc
+    Reference<CBehaviorVisualizationUnk0678View> m_refUnk07D0; // +0x7D0  a reference: the table of one lies in it, its type's function Steam 0x5e7960, GOG 0x4fdd70; what it leads to, at +0x7F0: memory is reached through it, Steam 0x112162, GOG 0x1e19fc
     db::Model* m_pModelRecord;                   // +0x7F8  the setting Character.Models.ModelRecord fills it, a record of type Model, Steam 0x4163b3, GOG 0x445523; an address is stored in it, Steam 0x4163b3, GOG 0x445523
     uint32 m_nUnk0800;                           // +0x800  used as an unsigned number, Steam 0x1123a5, GOG 0x2171d5
     uint32 m_Unk0804;                            // +0x804  only moved: read, Steam 0x1123aa, GOG 0x2171da
@@ -389,15 +370,7 @@ public:
     uint32 m_Unk086C;                            // +0x86C  only moved: read, Steam 0x24f146, GOG 0x10afa6
     uint8 _pad_0870[0x4];
     uint32 m_Unk0874;                            // +0x874  only moved: read, Steam 0x24f152, GOG 0x10afb2
-    void* m_pUnk0878;                            // +0x878  an address is stored in it, Steam 0x1188718, GOG 0x11cf514
-    struct Unk0880View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x375c2a, GOG 0x218b0a
-    };
-    Unk0880View* m_pUnk0880;                     // +0x880  memory is reached through it, Steam 0x375b91, GOG 0x218a71
-    void* m_pUnk0888;                            // +0x888  memory is reached through it, Steam 0x375b9c, GOG 0x218a7c
-    void* m_pUnk0890;                            // +0x890  an address is stored in it, Steam 0x1c6d280, GOG 0x1c88054
-    void* m_pUnk0898;                            // +0x898  memory is reached through it, Steam 0x112181, GOG 0x216fb1
+    Reference<void> m_refUnk0878;                // +0x878  a reference: the table of one lies in it; what it leads to, at +0x898: memory is reached through it, Steam 0x112181, GOG 0x216fb1
     void* m_pUnk08A0;                            // +0x8A0  an address is stored in it, Steam 0x1c6d29d, GOG 0x1c88071
     uint8 m_Unk08A8;                             // +0x8A8  kind not proven: compared with zero, Steam 0x116020a, GOG 0x1185c7e
     uint8 _pad_08A9[0x1];
@@ -663,15 +636,7 @@ public:
         uint8 m_Unk0084;                         // +0x84  kind not proven: compared, Steam 0x371e34, GOG 0x217c7c
     };
     Unk0C68View* m_pUnk0C68;                     // +0xC68  memory is reached through it, Steam 0x371b74, GOG 0x217804
-    void* m_pUnk0C70;                            // +0xC70  an address is stored in it, Steam 0x1188718, GOG 0x11cf514
-    struct Unk0C78View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x4166fe, GOG 0x44586e
-    };
-    Unk0C78View* m_pUnk0C78;                     // +0xC78  memory is reached through it, Steam 0x415f8d, GOG 0x445823
-    void* m_pUnk0C80;                            // +0xC80  memory is reached through it, Steam 0x415f98, GOG 0x44582e
-    void* m_pUnk0C88;                            // +0xC88  an address is stored in it, Steam 0x1be0166, GOG 0x1bfe172
-    uint64 m_Unk0C90;                            // +0xC90  kind not proven: compared with zero, Steam 0x415f78, GOG 0x74511c
+    Reference<void> m_refUnk0C70;                // +0xC70  a reference: the table of one lies in it, its type's function Steam 0x7f8650, GOG 0x7f43d0; what it leads to, at +0xC90: kind not proven: compared with zero, Steam 0x415f78, GOG 0x74511c
     uint8 m_Unk0C98;                             // +0xC98  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk0C99;                             // +0xC99  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     // +0xCA0  8 bytes moved at once, one field or several: written, Steam 0x192656, GOG 0x2b3dfa
@@ -2086,12 +2051,7 @@ public:
     UnkE908View* m_pUnkE908;                     // +0xE908  memory is reached through it, Steam 0x188c38, GOG 0x1f5158
     // +0xE910  8 bytes moved at once, one field or several: written, Steam 0x63d67b, GOG 0x6076d7
     uint8 _pad_E910[0x8];
-    void* m_pTableE918;                          // +0xE918  derived  the table of an object built in place here
-    //     The methods of CBehaviorVisualization store 0x1daaa20 (unnamed, 1 slot), 0x1db1ce0 (unnamed, 2 slots), 0x1db1d00 (unnamed, 2 slots) here.
-    void* m_pUnkE920;                            // +0xE920  memory is reached through it, Steam 0x1188723, GOG 0x11cf51f
-    void* m_pUnkE928;                            // +0xE928  memory is reached through it, Steam 0x118872f, GOG 0x11cf52b
-    void* m_pUnkE930;                            // +0xE930  an address is stored in it, Steam 0x1c878ec, GOG 0x1ca2584
-    void* m_pUnkE938;                            // +0xE938  memory is reached through it, Steam 0x1c88376, GOG 0x1ca300e
+    Reference<void> m_refUnkE918;                // +0xE918  a reference: the table of one lies in it, its type's function Steam 0x793840, GOG 0x78e470; what it leads to, at +0xE938: memory is reached through it, Steam 0x1c88376, GOG 0x1ca300e
     uint8 m_UnkE940;                             // +0xE940  only moved: set to 0, Steam 0x1154957, GOG 0x11858f3
     // +0xE960  8 bytes moved at once, one field or several: read, Steam 0x1c87ae1, GOG 0x1ca2779
     uint8 _pad_E941[0xBEF];
@@ -2150,11 +2110,7 @@ public:
     uint8 _pad_F710[0x4];
     uint8 m_UnkF714;                             // +0xF714  kind not proven: compared with zero, Steam 0x115ee0c, GOG 0x118adb0
     uint8 _pad_F715[0x3];
-    void* m_pUnkF718;                            // +0xF718  an address is stored in it, Steam 0x4dce63, GOG 0x1ba5d0
-    AnimatedCameraAnchorUnk0310View* m_pUnkF720; // +0xF720  memory is reached through it, Steam 0x4dd2a9, GOG 0x1ba5da
-    void* m_pUnkF728;                            // +0xF728  memory is reached through it, Steam 0x4dd2b4, GOG 0x1ba5e5
-    void* m_pUnkF730;                            // +0xF730  an address is stored in it, Steam 0x4dce5a, GOG 0x2eca42
-    uint8 _pad_F738[0x8];
+    Reference<CCharacterUnk05C8View> m_refUnkF718; // +0xF718  a reference: the table of one lies in it, its type's function Steam 0x4dc170, GOG 0x7684a0
     AnimatedCameraAnchorUnk0330View* m_pUnkF740; // +0xF740  memory is reached through it, Steam 0x4d6af5, GOG 0x1ba5d0
     uint64 m_UnkF748;                            // +0xF748  kind not proven: used as an integer, Steam 0x115edad, GOG 0x118ade9
     uint8 _pad_F750[0x4];
@@ -2186,11 +2142,7 @@ static_assert(offsetof(CBehaviorVisualization, m_Unk0350) == 0x350, "CBehaviorVi
 static_assert(offsetof(CBehaviorVisualization, m_Unk0454) == 0x454, "CBehaviorVisualization::m_Unk0454");
 static_assert(offsetof(CBehaviorVisualization, m_pTable0560) == 0x560, "CBehaviorVisualization::m_pTable0560");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk0568) == 0x568, "CBehaviorVisualization::m_pUnk0568");
-static_assert(offsetof(CBehaviorVisualization, m_pTable0570) == 0x570, "CBehaviorVisualization::m_pTable0570");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0578) == 0x578, "CBehaviorVisualization::m_pUnk0578");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0580) == 0x580, "CBehaviorVisualization::m_pUnk0580");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0588) == 0x588, "CBehaviorVisualization::m_pUnk0588");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0590) == 0x590, "CBehaviorVisualization::m_pUnk0590");
+static_assert(offsetof(CBehaviorVisualization, m_refUnk0570) == 0x570, "CBehaviorVisualization::m_refUnk0570");
 static_assert(offsetof(CBehaviorVisualization, m_pTable0598) == 0x598, "CBehaviorVisualization::m_pTable0598");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk05A0) == 0x5A0, "CBehaviorVisualization::m_pUnk05A0");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk05A8) == 0x5A8, "CBehaviorVisualization::m_pUnk05A8");
@@ -2208,17 +2160,9 @@ static_assert(offsetof(CBehaviorVisualization, m_pUnk0600) == 0x600, "CBehaviorV
 static_assert(offsetof(CBehaviorVisualization, m_pUnk0608) == 0x608, "CBehaviorVisualization::m_pUnk0608");
 static_assert(offsetof(CBehaviorVisualization, m_Unk0618) == 0x618, "CBehaviorVisualization::m_Unk0618");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk0620) == 0x620, "CBehaviorVisualization::m_pUnk0620");
-static_assert(offsetof(CBehaviorVisualization, m_pTable0628) == 0x628, "CBehaviorVisualization::m_pTable0628");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0630) == 0x630, "CBehaviorVisualization::m_pUnk0630");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0638) == 0x638, "CBehaviorVisualization::m_pUnk0638");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0640) == 0x640, "CBehaviorVisualization::m_pUnk0640");
-static_assert(offsetof(CBehaviorVisualization, m_Unk0648) == 0x648, "CBehaviorVisualization::m_Unk0648");
+static_assert(offsetof(CBehaviorVisualization, m_refUnk0628) == 0x628, "CBehaviorVisualization::m_refUnk0628");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk0650) == 0x650, "CBehaviorVisualization::m_pUnk0650");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0658) == 0x658, "CBehaviorVisualization::m_pUnk0658");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0660) == 0x660, "CBehaviorVisualization::m_pUnk0660");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0668) == 0x668, "CBehaviorVisualization::m_pUnk0668");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0670) == 0x670, "CBehaviorVisualization::m_pUnk0670");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0678) == 0x678, "CBehaviorVisualization::m_pUnk0678");
+static_assert(offsetof(CBehaviorVisualization, m_refUnk0658) == 0x658, "CBehaviorVisualization::m_refUnk0658");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk0680) == 0x680, "CBehaviorVisualization::m_pUnk0680");
 static_assert(offsetof(CBehaviorVisualization, m_Unk0688) == 0x688, "CBehaviorVisualization::m_Unk0688");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk0690) == 0x690, "CBehaviorVisualization::m_pUnk0690");
@@ -2253,11 +2197,7 @@ static_assert(offsetof(CBehaviorVisualization, m_pUnk07A0) == 0x7A0, "CBehaviorV
 static_assert(offsetof(CBehaviorVisualization, m_pUnk07A8) == 0x7A8, "CBehaviorVisualization::m_pUnk07A8");
 static_assert(offsetof(CBehaviorVisualization, m_nUnk07B0) == 0x7B0, "CBehaviorVisualization::m_nUnk07B0");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk07C8) == 0x7C8, "CBehaviorVisualization::m_pUnk07C8");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk07D0) == 0x7D0, "CBehaviorVisualization::m_pUnk07D0");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk07D8) == 0x7D8, "CBehaviorVisualization::m_pUnk07D8");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk07E0) == 0x7E0, "CBehaviorVisualization::m_pUnk07E0");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk07E8) == 0x7E8, "CBehaviorVisualization::m_pUnk07E8");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk07F0) == 0x7F0, "CBehaviorVisualization::m_pUnk07F0");
+static_assert(offsetof(CBehaviorVisualization, m_refUnk07D0) == 0x7D0, "CBehaviorVisualization::m_refUnk07D0");
 static_assert(offsetof(CBehaviorVisualization, m_pModelRecord) == 0x7F8, "CBehaviorVisualization::m_pModelRecord");
 static_assert(offsetof(CBehaviorVisualization, m_nUnk0800) == 0x800, "CBehaviorVisualization::m_nUnk0800");
 static_assert(offsetof(CBehaviorVisualization, m_Unk0804) == 0x804, "CBehaviorVisualization::m_Unk0804");
@@ -2287,11 +2227,7 @@ static_assert(offsetof(CBehaviorVisualization, m_fUnk0860) == 0x860, "CBehaviorV
 static_assert(offsetof(CBehaviorVisualization, m_fUnk0864) == 0x864, "CBehaviorVisualization::m_fUnk0864");
 static_assert(offsetof(CBehaviorVisualization, m_Unk086C) == 0x86C, "CBehaviorVisualization::m_Unk086C");
 static_assert(offsetof(CBehaviorVisualization, m_Unk0874) == 0x874, "CBehaviorVisualization::m_Unk0874");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0878) == 0x878, "CBehaviorVisualization::m_pUnk0878");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0880) == 0x880, "CBehaviorVisualization::m_pUnk0880");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0888) == 0x888, "CBehaviorVisualization::m_pUnk0888");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0890) == 0x890, "CBehaviorVisualization::m_pUnk0890");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0898) == 0x898, "CBehaviorVisualization::m_pUnk0898");
+static_assert(offsetof(CBehaviorVisualization, m_refUnk0878) == 0x878, "CBehaviorVisualization::m_refUnk0878");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk08A0) == 0x8A0, "CBehaviorVisualization::m_pUnk08A0");
 static_assert(offsetof(CBehaviorVisualization, m_Unk08A8) == 0x8A8, "CBehaviorVisualization::m_Unk08A8");
 static_assert(offsetof(CBehaviorVisualization, m_Unk08AA) == 0x8AA, "CBehaviorVisualization::m_Unk08AA");
@@ -2398,11 +2334,7 @@ static_assert(offsetof(CBehaviorVisualization, m_pUnk0C50) == 0xC50, "CBehaviorV
 static_assert(offsetof(CBehaviorVisualization, m_Unk0C58) == 0xC58, "CBehaviorVisualization::m_Unk0C58");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk0C60) == 0xC60, "CBehaviorVisualization::m_pUnk0C60");
 static_assert(offsetof(CBehaviorVisualization, m_pUnk0C68) == 0xC68, "CBehaviorVisualization::m_pUnk0C68");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0C70) == 0xC70, "CBehaviorVisualization::m_pUnk0C70");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0C78) == 0xC78, "CBehaviorVisualization::m_pUnk0C78");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0C80) == 0xC80, "CBehaviorVisualization::m_pUnk0C80");
-static_assert(offsetof(CBehaviorVisualization, m_pUnk0C88) == 0xC88, "CBehaviorVisualization::m_pUnk0C88");
-static_assert(offsetof(CBehaviorVisualization, m_Unk0C90) == 0xC90, "CBehaviorVisualization::m_Unk0C90");
+static_assert(offsetof(CBehaviorVisualization, m_refUnk0C70) == 0xC70, "CBehaviorVisualization::m_refUnk0C70");
 static_assert(offsetof(CBehaviorVisualization, m_Unk0C98) == 0xC98, "CBehaviorVisualization::m_Unk0C98");
 static_assert(offsetof(CBehaviorVisualization, m_Unk0C99) == 0xC99, "CBehaviorVisualization::m_Unk0C99");
 static_assert(offsetof(CBehaviorVisualization, m_Unk0CC1) == 0xCC1, "CBehaviorVisualization::m_Unk0CC1");
@@ -2556,11 +2488,7 @@ static_assert(offsetof(CBehaviorVisualization, m_pUnkE8F0) == 0xE8F0, "CBehavior
 static_assert(offsetof(CBehaviorVisualization, m_pUnkE8F8) == 0xE8F8, "CBehaviorVisualization::m_pUnkE8F8");
 static_assert(offsetof(CBehaviorVisualization, m_pUnkE900) == 0xE900, "CBehaviorVisualization::m_pUnkE900");
 static_assert(offsetof(CBehaviorVisualization, m_pUnkE908) == 0xE908, "CBehaviorVisualization::m_pUnkE908");
-static_assert(offsetof(CBehaviorVisualization, m_pTableE918) == 0xE918, "CBehaviorVisualization::m_pTableE918");
-static_assert(offsetof(CBehaviorVisualization, m_pUnkE920) == 0xE920, "CBehaviorVisualization::m_pUnkE920");
-static_assert(offsetof(CBehaviorVisualization, m_pUnkE928) == 0xE928, "CBehaviorVisualization::m_pUnkE928");
-static_assert(offsetof(CBehaviorVisualization, m_pUnkE930) == 0xE930, "CBehaviorVisualization::m_pUnkE930");
-static_assert(offsetof(CBehaviorVisualization, m_pUnkE938) == 0xE938, "CBehaviorVisualization::m_pUnkE938");
+static_assert(offsetof(CBehaviorVisualization, m_refUnkE918) == 0xE918, "CBehaviorVisualization::m_refUnkE918");
 static_assert(offsetof(CBehaviorVisualization, m_UnkE940) == 0xE940, "CBehaviorVisualization::m_UnkE940");
 static_assert(offsetof(CBehaviorVisualization, m_pUnkF530) == 0xF530, "CBehaviorVisualization::m_pUnkF530");
 static_assert(offsetof(CBehaviorVisualization, m_pUnkF538) == 0xF538, "CBehaviorVisualization::m_pUnkF538");
@@ -2603,10 +2531,7 @@ static_assert(offsetof(CBehaviorVisualization, m_pUnkF6F8) == 0xF6F8, "CBehavior
 static_assert(offsetof(CBehaviorVisualization, m_pUnkF700) == 0xF700, "CBehaviorVisualization::m_pUnkF700");
 static_assert(offsetof(CBehaviorVisualization, m_UnkF708) == 0xF708, "CBehaviorVisualization::m_UnkF708");
 static_assert(offsetof(CBehaviorVisualization, m_UnkF714) == 0xF714, "CBehaviorVisualization::m_UnkF714");
-static_assert(offsetof(CBehaviorVisualization, m_pUnkF718) == 0xF718, "CBehaviorVisualization::m_pUnkF718");
-static_assert(offsetof(CBehaviorVisualization, m_pUnkF720) == 0xF720, "CBehaviorVisualization::m_pUnkF720");
-static_assert(offsetof(CBehaviorVisualization, m_pUnkF728) == 0xF728, "CBehaviorVisualization::m_pUnkF728");
-static_assert(offsetof(CBehaviorVisualization, m_pUnkF730) == 0xF730, "CBehaviorVisualization::m_pUnkF730");
+static_assert(offsetof(CBehaviorVisualization, m_refUnkF718) == 0xF718, "CBehaviorVisualization::m_refUnkF718");
 static_assert(offsetof(CBehaviorVisualization, m_pUnkF740) == 0xF740, "CBehaviorVisualization::m_pUnkF740");
 static_assert(offsetof(CBehaviorVisualization, m_UnkF748) == 0xF748, "CBehaviorVisualization::m_UnkF748");
 static_assert(offsetof(CBehaviorVisualization, m_UnkF754) == 0xF754, "CBehaviorVisualization::m_UnkF754");
@@ -2725,7 +2650,6 @@ static_assert(offsetof(CBehaviorVisualization::Unk07C8View, m_Unk6750) == 0x6750
 static_assert(offsetof(CBehaviorVisualization::Unk07C8View, m_Unk6758) == 0x6758, "CBehaviorVisualization::Unk07C8View::m_Unk6758");
 static_assert(offsetof(CBehaviorVisualization::Unk07C8View, m_Unk6780) == 0x6780, "CBehaviorVisualization::Unk07C8View::m_Unk6780");
 static_assert(offsetof(CBehaviorVisualization::Unk07C8View, m_Unk6798) == 0x6798, "CBehaviorVisualization::Unk07C8View::m_Unk6798");
-static_assert(offsetof(CBehaviorVisualization::Unk0880View, m_pUnk0008) == 0x8, "CBehaviorVisualization::Unk0880View::m_pUnk0008");
 static_assert(offsetof(CBehaviorVisualization::Unk08B8View, m_pUnk0000) == 0x0, "CBehaviorVisualization::Unk08B8View::m_pUnk0000");
 static_assert(offsetof(CBehaviorVisualization::Unk08B8View, m_pUnk0008) == 0x8, "CBehaviorVisualization::Unk08B8View::m_pUnk0008");
 static_assert(offsetof(CBehaviorVisualization::Unk08B8View, m_pUnk0010) == 0x10, "CBehaviorVisualization::Unk08B8View::m_pUnk0010");
@@ -2794,7 +2718,6 @@ static_assert(offsetof(CBehaviorVisualization::Unk0C68View, m_Unk0081) == 0x81, 
 static_assert(offsetof(CBehaviorVisualization::Unk0C68View, m_Unk0082) == 0x82, "CBehaviorVisualization::Unk0C68View::m_Unk0082");
 static_assert(offsetof(CBehaviorVisualization::Unk0C68View, m_Unk0083) == 0x83, "CBehaviorVisualization::Unk0C68View::m_Unk0083");
 static_assert(offsetof(CBehaviorVisualization::Unk0C68View, m_Unk0084) == 0x84, "CBehaviorVisualization::Unk0C68View::m_Unk0084");
-static_assert(offsetof(CBehaviorVisualization::Unk0C78View, m_pUnk0008) == 0x8, "CBehaviorVisualization::Unk0C78View::m_pUnk0008");
 static_assert(offsetof(CBehaviorVisualization::Unk6CF8View, m_nUnk0028) == 0x28, "CBehaviorVisualization::Unk6CF8View::m_nUnk0028");
 static_assert(offsetof(CBehaviorVisualization::Unk6CF8View, m_nUnk0040) == 0x40, "CBehaviorVisualization::Unk6CF8View::m_nUnk0040");
 static_assert(offsetof(CBehaviorVisualization::Unk6CF8View, m_Unk0048) == 0x48, "CBehaviorVisualization::Unk6CF8View::m_Unk0048");

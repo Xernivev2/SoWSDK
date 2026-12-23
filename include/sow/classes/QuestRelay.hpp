@@ -5,7 +5,6 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AISpawnerAmbientSimEventUnk01C8View.hpp"
 
 namespace sow {
 
@@ -759,19 +758,10 @@ public:
         return reinterpret_cast<void (*)(QuestRelay*)>(at)(this);
     }
 
-    void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
-    //     The methods of QuestRelay store 0x1daaa20 (unnamed, 1 slot), 0x1db5860 (unnamed, 2 slots), 0x1db5870 (unnamed, 2 slots) here.
-    AISpawnerAmbientSimEventUnk01C8View* m_pUnk0128; // +0x128  memory is reached through it, Steam 0x4b11ff, GOG 0x5e39bf
-    void* m_pUnk0130;                            // +0x130  memory is reached through it, Steam 0x4b120a, GOG 0x5e39ca
-    void* m_pUnk0138;                            // +0x138  an address is stored in it, Steam 0x7db3c5, GOG 0x7d7bf5
-    Quest* m_pUnk0140;                           // +0x140  derived
-    //     Lua QuestRelay:GetAreaRecord, QuestRelay:GetQuestOverride, QuestRelay:GetQuestRecord, QuestRelay:SetAllowWarchiefReplay, QuestRelay:SetCanAwardItems, QuestRelay:SetCanAwardPower, QuestRelay:SetClearSimEventOnCleanup, QuestRelay:SetDistanceFailureReason, QuestRelay:SetFailureReason, QuestRelay:SetNavMarkerTarget, QuestRelay:SetPlayerDeathFailureReason: a pointer they read and reach the fields of its view through. It points to a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88.
+    Reference<Quest> m_refUnk0120;               // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7f20b0, GOG 0x7ede70; what it leads to, at +0x140: Lua QuestRelay:GetAreaRecord, QuestRelay:GetQuestOverride, QuestRelay:GetQuestRecord, QuestRelay:SetAllowWarchiefReplay, QuestRelay:SetCanAwardItems, QuestRelay:SetCanAwardPower, QuestRelay:SetClearSimEventOnCleanup, QuestRelay:SetDistanceFailureReason, QuestRelay:SetFailureReason, QuestRelay:SetNavMarkerTarget, QuestRelay:SetPlayerDeathFailureReason: a pointer they read and reach the fields of its view through. It points to a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88.
+    // +0x140 ptr/r:i64: Lua QuestRelay:Activate, QuestRelay:ActivateBypassTrigger, QuestRelay:AddQuestItem, QuestRelay:AddStateTag (+87 more)
 };
 static_assert(sizeof(QuestRelay) == 0x148, "QuestRelay size");
-static_assert(offsetof(QuestRelay, m_pTable0120) == 0x120, "QuestRelay::m_pTable0120");
-static_assert(offsetof(QuestRelay, m_pUnk0128) == 0x128, "QuestRelay::m_pUnk0128");
-static_assert(offsetof(QuestRelay, m_pUnk0130) == 0x130, "QuestRelay::m_pUnk0130");
-static_assert(offsetof(QuestRelay, m_pUnk0138) == 0x138, "QuestRelay::m_pUnk0138");
-static_assert(offsetof(QuestRelay, m_pUnk0140) == 0x140, "QuestRelay::m_pUnk0140");
+static_assert(offsetof(QuestRelay, m_refUnk0120) == 0x120, "QuestRelay::m_refUnk0120");
 
 }  // namespace sow

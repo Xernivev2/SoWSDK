@@ -54,7 +54,7 @@ MUTANTS = [
      "                pass",
      [PT, "-k", "data_names_through_members"], False, None),
     ("pointees: a member with a view stays void*", "sdkgen/emit_cpp.py",
-     '''        decl = f"{v['name']}* {m.name};" if v else _member_decl(m)''', "        decl = _member_decl(m)",
+     '''        decl = f"{v['name']}* {m.name};" if v and m.type == "ptr" else _member_decl(m)''', "        decl = _member_decl(m)",
      [PT, "-k", "declared_in_its_class"], False, None),
     ("pointees: a view's fields are not asserted", "sdkgen/emit_cpp.py",
      '''            lines += view_asserts(f"{name}::", v)''', "            pass",

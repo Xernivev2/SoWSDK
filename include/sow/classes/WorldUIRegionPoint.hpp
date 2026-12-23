@@ -4,13 +4,10 @@
 #pragma once
 
 #include "sow/classes/WorldMapNavMarker.hpp"
-#include "sow/views/AnimatedCameraRigUnk0358View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0158View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0160View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
-#include "sow/views/CClientCinematicEffectSeqUnk01F0View.hpp"
-#include "sow/views/WorldUIInteractableUnk0160View.hpp"
 
 namespace sow {
 
@@ -65,25 +62,13 @@ public:
     CClientCinematicEffectSeqUnk0160View* m_pUnk01B8; // +0x1B8  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0168View* m_pUnk01C0; // +0x1C0  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
     CClientCinematicEffectSeqUnk0170View* m_pUnk01C8; // +0x1C8  memory is reached through it, Steam 0x10dc16, GOG 0x10b0ec
-    void* m_pUnk01D0;                            // +0x1D0  an address is stored in it, Steam 0x10ce9c, GOG 0x18e11d
-    AnimatedCameraRigUnk0358View* m_pUnk01D8;    // +0x1D8  memory is reached through it, Steam 0x10cea6, GOG 0x18e128
-    void* m_pUnk01E0;                            // +0x1E0  memory is reached through it, Steam 0x10ceb1, GOG 0x18e133
-    void* m_pUnk01E8;                            // +0x1E8  an address is stored in it, Steam 0x4edfc8, GOG 0x18e1f8
-    BaseClass* m_pUnk01F0;                       // +0x1F0  memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
-    void* m_pUnk01F8;                            // +0x1F8  an address is stored in it, Steam 0x10ce9c, GOG 0x18e0d8
-    AnimatedCameraRigUnk0358View* m_pUnk0200;    // +0x200  memory is reached through it, Steam 0x10cea6, GOG 0x18e0e3
-    void* m_pUnk0208;                            // +0x208  memory is reached through it, Steam 0x10ceb1, GOG 0x18e0ee
-    void* m_pUnk0210;                            // +0x210  an address is stored in it, Steam 0x4edfde, GOG 0x18e20e
-    BaseClass* m_pUnk0218;                       // +0x218  memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk01D0;           // +0x1D0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x1F0: memory is reached through it, Steam 0x274a5f, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk01F8;           // +0x1F8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at +0x218: memory is reached through it, Steam 0x15a77d, GOG 0x13172f; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     float m_fUnk0220;                            // +0x220  a float instruction uses it, Steam 0x15a10f, GOG 0x5f673f
     float m_fUnk0224;                            // +0x224  a float instruction uses it, Steam 0x15a123, GOG 0x5f6753
     float m_fUnk0228;                            // +0x228  a float instruction uses it, Steam 0x15a158, GOG 0x5f6788
     uint8 _pad_022C[0x14];
-    void* m_pUnk0240;                            // +0x240  an address is stored in it, Steam 0x4ede21, GOG 0x18e08d
-    CClientCinematicEffectSeqUnk01F0View* m_pUnk0248; // +0x248  memory is reached through it, Steam 0x15ae33, GOG 0x18e09b
-    void* m_pUnk0250;                            // +0x250  memory is reached through it, Steam 0x15ae3e, GOG 0x18e0a6
-    void* m_pUnk0258;                            // +0x258  an address is stored in it, Steam 0x4ee00e, GOG 0x18e23e
-    uint64 m_Unk0260;                            // +0x260  kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
+    Reference<void> m_refUnk0240;                // +0x240  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950; what it leads to, at +0x260: kind not proven: compared with zero, Steam 0x10eae6, GOG 0x42dd96
     db::Client_ClientFXSequence* m_pUnk0268;     // +0x268  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a3f0, GOG 0x5f6a20; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
     uint64 m_Unk0270;                            // +0x270  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
     uint64 m_Unk0278;                            // +0x278  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
@@ -98,12 +83,7 @@ public:
     uint32 m_Unk0298;                            // +0x298  only moved: read, Steam 0x10eb38, GOG 0x42dde8
     uint8 m_Unk029C;                             // +0x29C  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_029D[0x3];
-    void* m_pTable02A0;                          // +0x2A0  derived  the table of an object built in place here
-    //     The methods of WorldUIRegionPoint store 0x1daaa20 (unnamed, 1 slot), 0x1dc0488 (unnamed, 2 slots), 0x1dc0718 (unnamed, 2 slots) here.
-    WorldUIInteractableUnk0160View* m_pUnk02A8;  // +0x2A8  memory is reached through it, Steam 0x657d32, GOG 0x790e57
-    void* m_pUnk02B0;                            // +0x2B0  memory is reached through it, Steam 0x658632, GOG 0x790e62
-    void* m_pUnk02B8;                            // +0x2B8  an address is stored in it, Steam 0x1a347a2, GOG 0x1a5637e
-    uint64 m_Unk02C0;                            // +0x2C0  kind not proven: compared with zero, Steam 0x1a352bf, GOG 0x1a56e9b
+    Reference<void> m_refUnk02A0;                // +0x2A0  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at +0x2C0: kind not proven: compared with zero, Steam 0x1a352bf, GOG 0x1a56e9b
     void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x4b5bff, GOG 0x1b16a3
     struct Unk02D0View : ObjectView {
         // code reads below this address too (it lies in an object, or past an array's last element): -0x38, -0x4
@@ -154,24 +134,12 @@ static_assert(offsetof(WorldUIRegionPoint, m_pUnk01B0) == 0x1B0, "WorldUIRegionP
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk01B8) == 0x1B8, "WorldUIRegionPoint::m_pUnk01B8");
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk01C0) == 0x1C0, "WorldUIRegionPoint::m_pUnk01C0");
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk01C8) == 0x1C8, "WorldUIRegionPoint::m_pUnk01C8");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk01D0) == 0x1D0, "WorldUIRegionPoint::m_pUnk01D0");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk01D8) == 0x1D8, "WorldUIRegionPoint::m_pUnk01D8");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk01E0) == 0x1E0, "WorldUIRegionPoint::m_pUnk01E0");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk01E8) == 0x1E8, "WorldUIRegionPoint::m_pUnk01E8");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk01F0) == 0x1F0, "WorldUIRegionPoint::m_pUnk01F0");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk01F8) == 0x1F8, "WorldUIRegionPoint::m_pUnk01F8");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk0200) == 0x200, "WorldUIRegionPoint::m_pUnk0200");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk0208) == 0x208, "WorldUIRegionPoint::m_pUnk0208");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk0210) == 0x210, "WorldUIRegionPoint::m_pUnk0210");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk0218) == 0x218, "WorldUIRegionPoint::m_pUnk0218");
+static_assert(offsetof(WorldUIRegionPoint, m_refUnk01D0) == 0x1D0, "WorldUIRegionPoint::m_refUnk01D0");
+static_assert(offsetof(WorldUIRegionPoint, m_refUnk01F8) == 0x1F8, "WorldUIRegionPoint::m_refUnk01F8");
 static_assert(offsetof(WorldUIRegionPoint, m_fUnk0220) == 0x220, "WorldUIRegionPoint::m_fUnk0220");
 static_assert(offsetof(WorldUIRegionPoint, m_fUnk0224) == 0x224, "WorldUIRegionPoint::m_fUnk0224");
 static_assert(offsetof(WorldUIRegionPoint, m_fUnk0228) == 0x228, "WorldUIRegionPoint::m_fUnk0228");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk0240) == 0x240, "WorldUIRegionPoint::m_pUnk0240");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk0248) == 0x248, "WorldUIRegionPoint::m_pUnk0248");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk0250) == 0x250, "WorldUIRegionPoint::m_pUnk0250");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk0258) == 0x258, "WorldUIRegionPoint::m_pUnk0258");
-static_assert(offsetof(WorldUIRegionPoint, m_Unk0260) == 0x260, "WorldUIRegionPoint::m_Unk0260");
+static_assert(offsetof(WorldUIRegionPoint, m_refUnk0240) == 0x240, "WorldUIRegionPoint::m_refUnk0240");
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk0268) == 0x268, "WorldUIRegionPoint::m_pUnk0268");
 static_assert(offsetof(WorldUIRegionPoint, m_Unk0270) == 0x270, "WorldUIRegionPoint::m_Unk0270");
 static_assert(offsetof(WorldUIRegionPoint, m_Unk0278) == 0x278, "WorldUIRegionPoint::m_Unk0278");
@@ -183,11 +151,7 @@ static_assert(offsetof(WorldUIRegionPoint, m_Unk0295) == 0x295, "WorldUIRegionPo
 static_assert(offsetof(WorldUIRegionPoint, m_nUnk0296) == 0x296, "WorldUIRegionPoint::m_nUnk0296");
 static_assert(offsetof(WorldUIRegionPoint, m_Unk0298) == 0x298, "WorldUIRegionPoint::m_Unk0298");
 static_assert(offsetof(WorldUIRegionPoint, m_Unk029C) == 0x29C, "WorldUIRegionPoint::m_Unk029C");
-static_assert(offsetof(WorldUIRegionPoint, m_pTable02A0) == 0x2A0, "WorldUIRegionPoint::m_pTable02A0");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk02A8) == 0x2A8, "WorldUIRegionPoint::m_pUnk02A8");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk02B0) == 0x2B0, "WorldUIRegionPoint::m_pUnk02B0");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk02B8) == 0x2B8, "WorldUIRegionPoint::m_pUnk02B8");
-static_assert(offsetof(WorldUIRegionPoint, m_Unk02C0) == 0x2C0, "WorldUIRegionPoint::m_Unk02C0");
+static_assert(offsetof(WorldUIRegionPoint, m_refUnk02A0) == 0x2A0, "WorldUIRegionPoint::m_refUnk02A0");
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk02C8) == 0x2C8, "WorldUIRegionPoint::m_pUnk02C8");
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk02D0) == 0x2D0, "WorldUIRegionPoint::m_pUnk02D0");
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk02D8) == 0x2D8, "WorldUIRegionPoint::m_pUnk02D8");

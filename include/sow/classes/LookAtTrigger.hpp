@@ -5,7 +5,6 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/CCharacterUnk24D0View.hpp"
 
 namespace sow {
 
@@ -59,22 +58,8 @@ public:
 
     void* m_pTable0120;                          // +0x120  derived  the table of an object built in place here
     //     The methods of LookAtTrigger store 0x1faeb08 (unnamed, 2 slots) here.
-    void* m_pTable0128;                          // +0x128  derived  the table of an object built in place here
-    //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1db5840 (unnamed, 2 slots), 0x1db5850 (unnamed, 2 slots) here.
-    CCharacterUnk24D0View* m_pUnk0130;           // +0x130  memory is reached through it, Steam 0x5041ef, GOG 0x23317f
-    void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x5041fa, GOG 0x23318a
-    void* m_pUnk0140;                            // +0x140  an address is stored in it, Steam 0x1a5bd17, GOG 0x1a7d6fb
-    BaseClass* m_pUnk0148;                       // +0x148  memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
-    void* m_pTable0150;                          // +0x150  derived  the table of an object built in place here
-    //     The methods of LookAtTrigger store 0x1daaa20 (unnamed, 1 slot), 0x1f66fb0 (unnamed, 2 slots), 0x1faeb18 (unnamed, 2 slots) here.
-    struct Unk0158View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  an address is stored in it, Steam 0x6d0bf2, GOG 0x7b4102
-    };
-    Unk0158View* m_pUnk0158;                     // +0x158  memory is reached through it, Steam 0x6d0b4f, GOG 0x412de3
-    void* m_pUnk0160;                            // +0x160  memory is reached through it, Steam 0x6d0b5a, GOG 0x412dee
-    void* m_pUnk0168;                            // +0x168  an address is stored in it, Steam 0x19cb1f2, GOG 0x19ee9e2
-    BaseClass* m_pUnk0170;                       // +0x170  memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x440478, GOG 0x370d50
+    Reference<BaseClass> m_refUnk0128;           // +0x128  a reference: the table of one lies in it, its type's function Steam 0x7f2420, GOG 0x7ee1e0; what it leads to, at +0x148: memory is reached through it, Steam 0x182110, GOG 0x1ee640; a BaseClass: a function it is handed to uses that class's own part, Steam 0x1454ec, GOG 0x10cc18
+    Reference<BaseClass> m_refUnk0150;           // +0x150  a reference: the table of one lies in it; what it leads to, at +0x170: memory is reached through it, Steam 0x18d908, GOG 0x1f9f9c; a BaseClass: a function it is handed to uses that class's own part, Steam 0x440478, GOG 0x370d50
     void* m_pUnk0178;                            // +0x178  an address is stored in it, Steam 0x1a5bda5, GOG 0x1a7d789
     uint8 _pad_0180[0x8];
     void* m_pUnk0188;                            // +0x188  memory is reached through it, Steam 0x248179, GOG 0x1043a9
@@ -107,16 +92,8 @@ public:
 };
 static_assert(sizeof(LookAtTrigger) == 0x1D8, "LookAtTrigger size");
 static_assert(offsetof(LookAtTrigger, m_pTable0120) == 0x120, "LookAtTrigger::m_pTable0120");
-static_assert(offsetof(LookAtTrigger, m_pTable0128) == 0x128, "LookAtTrigger::m_pTable0128");
-static_assert(offsetof(LookAtTrigger, m_pUnk0130) == 0x130, "LookAtTrigger::m_pUnk0130");
-static_assert(offsetof(LookAtTrigger, m_pUnk0138) == 0x138, "LookAtTrigger::m_pUnk0138");
-static_assert(offsetof(LookAtTrigger, m_pUnk0140) == 0x140, "LookAtTrigger::m_pUnk0140");
-static_assert(offsetof(LookAtTrigger, m_pUnk0148) == 0x148, "LookAtTrigger::m_pUnk0148");
-static_assert(offsetof(LookAtTrigger, m_pTable0150) == 0x150, "LookAtTrigger::m_pTable0150");
-static_assert(offsetof(LookAtTrigger, m_pUnk0158) == 0x158, "LookAtTrigger::m_pUnk0158");
-static_assert(offsetof(LookAtTrigger, m_pUnk0160) == 0x160, "LookAtTrigger::m_pUnk0160");
-static_assert(offsetof(LookAtTrigger, m_pUnk0168) == 0x168, "LookAtTrigger::m_pUnk0168");
-static_assert(offsetof(LookAtTrigger, m_pUnk0170) == 0x170, "LookAtTrigger::m_pUnk0170");
+static_assert(offsetof(LookAtTrigger, m_refUnk0128) == 0x128, "LookAtTrigger::m_refUnk0128");
+static_assert(offsetof(LookAtTrigger, m_refUnk0150) == 0x150, "LookAtTrigger::m_refUnk0150");
 static_assert(offsetof(LookAtTrigger, m_pUnk0178) == 0x178, "LookAtTrigger::m_pUnk0178");
 static_assert(offsetof(LookAtTrigger, m_pUnk0188) == 0x188, "LookAtTrigger::m_pUnk0188");
 static_assert(offsetof(LookAtTrigger, m_Unk0190) == 0x190, "LookAtTrigger::m_Unk0190");
@@ -135,6 +112,5 @@ static_assert(offsetof(LookAtTrigger, m_bLookAwayLocked) == 0x1CD, "LookAtTrigge
 static_assert(offsetof(LookAtTrigger, m_bEnabled) == 0x1CE, "LookAtTrigger::m_bEnabled");
 static_assert(offsetof(LookAtTrigger, m_bIgnoreWorldInVisionMode) == 0x1CF, "LookAtTrigger::m_bIgnoreWorldInVisionMode");
 static_assert(offsetof(LookAtTrigger, m_bUseMaxAngleOffset) == 0x1D0, "LookAtTrigger::m_bUseMaxAngleOffset");
-static_assert(offsetof(LookAtTrigger::Unk0158View, m_pUnk0008) == 0x8, "LookAtTrigger::Unk0158View::m_pUnk0008");
 
 }  // namespace sow

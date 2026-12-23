@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/AISpawnerAmbientBase.hpp"
-#include "sow/views/AISpawnerAmbientSimEventUnk01C8View.hpp"
 
 namespace sow {
 
@@ -33,12 +32,7 @@ public:
     SOW_UNNAMED_RESULT void Unk_02D() override;  // slot 0x2D, declared on AISpawnerAmbientBase
     SOW_UNNAMED_RESULT void Unk_030(void* pArg1, void* pArg2, uint64 nArg3, uint64 nArg4, uint64 nArg5, uint64 nArg6) override;  // slot 0x30, declared on AISpawnerAmbientBase
 
-    void* m_pTable01C0;                          // +0x1C0  derived  the table of an object built in place here
-    //     The methods of AISpawnerAmbientSimEvent store 0x1db5860 (unnamed, 2 slots) here.
-    AISpawnerAmbientSimEventUnk01C8View* m_pUnk01C8; // +0x1C8  memory is reached through it, Steam 0x4602a1, GOG 0x2de0b9
-    void* m_pUnk01D0;                            // +0x1D0  memory is reached through it, Steam 0x4602ac, GOG 0x2de0c4
-    void* m_pUnk01D8;                            // +0x1D8  an address is stored in it, Steam 0x1ac25fb, GOG 0x1ae3513
-    Quest* m_pUnk01E0;                           // +0x1E0  memory is reached through it, Steam 0x171a20, GOG 0x1f9fd4; a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88
+    Reference<Quest> m_refUnk01C0;               // +0x1C0  a reference: the table of one lies in it, its type's function Steam 0x7f20b0, GOG 0x7ede70; what it leads to, at +0x1E0: memory is reached through it, Steam 0x171a20, GOG 0x1f9fd4; a Quest: its method is called on it, Steam 0x171a20, GOG 0x498d88
     uint8 m_Unk01E8;                             // +0x1E8  kind not proven: compared with zero, Steam 0x1ac2796, GOG 0x1ae36ae
     uint8 m_Unk01E9;                             // +0x1E9  kind not proven: compared with zero, Steam 0x1ac27a6, GOG 0x1ae36be
     uint8 m_bSimEventHenchmen;                   // +0x1EA  derived
@@ -46,11 +40,7 @@ public:
     uint8 _pad_01EB[0x5];
 };
 static_assert(sizeof(AISpawnerAmbientSimEvent) == 0x1F0, "AISpawnerAmbientSimEvent size");
-static_assert(offsetof(AISpawnerAmbientSimEvent, m_pTable01C0) == 0x1C0, "AISpawnerAmbientSimEvent::m_pTable01C0");
-static_assert(offsetof(AISpawnerAmbientSimEvent, m_pUnk01C8) == 0x1C8, "AISpawnerAmbientSimEvent::m_pUnk01C8");
-static_assert(offsetof(AISpawnerAmbientSimEvent, m_pUnk01D0) == 0x1D0, "AISpawnerAmbientSimEvent::m_pUnk01D0");
-static_assert(offsetof(AISpawnerAmbientSimEvent, m_pUnk01D8) == 0x1D8, "AISpawnerAmbientSimEvent::m_pUnk01D8");
-static_assert(offsetof(AISpawnerAmbientSimEvent, m_pUnk01E0) == 0x1E0, "AISpawnerAmbientSimEvent::m_pUnk01E0");
+static_assert(offsetof(AISpawnerAmbientSimEvent, m_refUnk01C0) == 0x1C0, "AISpawnerAmbientSimEvent::m_refUnk01C0");
 static_assert(offsetof(AISpawnerAmbientSimEvent, m_Unk01E8) == 0x1E8, "AISpawnerAmbientSimEvent::m_Unk01E8");
 static_assert(offsetof(AISpawnerAmbientSimEvent, m_Unk01E9) == 0x1E9, "AISpawnerAmbientSimEvent::m_Unk01E9");
 static_assert(offsetof(AISpawnerAmbientSimEvent, m_bSimEventHenchmen) == 0x1EA, "AISpawnerAmbientSimEvent::m_bSimEventHenchmen");
