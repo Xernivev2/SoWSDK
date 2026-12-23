@@ -24,7 +24,7 @@ MUTANTS = [(f"savedwork: {label}", SW, old, new, [*_RULES, select], False, None)
     # the walk
     ("a getter returns nothing", "        return got if value is None else {\"rax\": value}", "        return got", "small_function_returns"),
     ("a jump returns nothing", "            rec.returns.append((value, guards))", "            pass", "small_function_returns"),
-    ("two things returned are the first", "if values and all(of_object(v) and v[3] == 8 and v[:3] == values[0][:3] for v in values):", "if values and all(of_object(v) and v[3] == 8 for v in values):", "small_function_returns"),
+    ("two things returned are the first", "if values and all(of_object(v) and v[:4] == values[0][:4] for v in values):", "if values and all(of_object(v) for v in values):", "small_function_returns"),
     ("null is a thing returned", "if v is None or v[:3] != (NUM, (), 0)]", "]", "small_function_returns"),
     ("a getter may be long", "if self.pe.is_exec(fn) and size <= GETTER and", "if self.pe.is_exec(fn) and", "small_function_returns"),
     ("a value unknown is passed over", "values = [v for v, _g in self.walk(fn).returns if v is None or v[:3] != (NUM, (), 0)]", "values = [v for v, _g in self.walk(fn).returns if v is not None and v[:3] != (NUM, (), 0)]", "may_return_something_else"),
@@ -46,7 +46,7 @@ MUTANTS = [(f"savedwork: {label}", SW, old, new, [*_RULES, select], False, None)
     ("any function shows an object", "        named = {f[\"at\"] for f in self.shapes.fields[at.object]} - {0}", "        named = range(1, 1 << 30)", "handed_to_an_object_s_function"),
     ("the start shows an object", "        named = {f[\"at\"] for f in self.shapes.fields[at.object]} - {0}\n        return at.object if any(root == j and path and path[0] in named", "        named = {0, 0x18}\n        return at.object if any(root == j and path and path[0] in named", "handed_to_an_object_s_function"),
     ("two objects handed are one", "        if len(given) != 1 or j in self.low(fn)", "        if not given or j in self.low(fn)", "handed_to_an_object_s_function"),
-    ("a link changes no getter", "            changed = {fn for fn, before in sorted(asked.items()) if self.walks.returned(fn) != before}", "            changed = set()", "known_to_be_one_object_s"),
+    ("a link changes no getter", "            changed = {fn for fn, before in asked.items() if self.walks.gets[fn] != before}", "            changed = set()", "known_to_be_one_object_s"),
     ("a link changes no walk", "                self.walks.walks.pop(fn, None)", "                pass", "known_to_be_one_object_s"),
     # lists, references, linked lists
     ("a list has two ends", "if len(e) == 1 and len(steps[k]) == 1 and not self._known(*k)}", "if len(steps[k]) == 1 and not self._known(*k)}", "list_all_find_alike"),

@@ -61,8 +61,8 @@ def test_values_by_kind_and_width():
         "    uint8 m_bDead;  // +0xC; saved, Steam 0x1, GOG 0x1", "    uint8 _pad_000D[0x3];", "    float m_fHealth;  // +0x10; saved, Steam 0x1, GOG 0x1",
         "    uint8 _pad_0014[0x4];", "    uint64 m_nSeed;  // +0x18; saved, Steam 0x1, GOG 0x1",
         "    db::Record* m_pTribe;  // +0x20; looked up in World/Tribes as it is loaded; saved, Steam 0x1, GOG 0x1",
-        "    const char* m_szTitle;  // +0x28; saved, Steam 0x1, GOG 0x1", "    char m_szName[0x20];  // +0x30; saved, Steam 0x1, GOG 0x1",
-        "    uint8 m_bNew;  // +0x50; loaded, Steam 0x1, GOG 0x1"]
+        "    const char* m_szTitle;  // +0x28; saved, Steam 0x1, GOG 0x1", "    char m_szName[0x1];  // +0x30; saved, Steam 0x1, GOG 0x1; how long it may be is not known",
+        "    uint8 _pad_0031[0x1F];", "    uint8 m_bNew;  // +0x50; loaded, Steam 0x1, GOG 0x1"]
 
 
 ROW = {"is": "struct", "fields": [value(0, "Kind", "record", 8, category=["A/B", "C"]), value(8, "Count", "uint", 4)]}
@@ -226,7 +226,7 @@ def used(uses, more=()):
     return rows
 
 
-def worked(*objects, name="Orc", rows=(), records=(), links=(), behind=(), keys=(), find=None, lists=(), references=(), heads=(), arrays=(), sizes=()):
+def worked(*objects, name="Orc", rows=(), records=(), links=(), behind=(), keys=(), find=None, lists=(), references=(), heads=(), arrays=(), sizes=(), answers=(), rooms=()):
     """(the header, the lines of one struct) where savedwork.proven gives these."""
     by = {"steam-1.21": "0x7", "gog-1.21": "0x8"}
     record = {"type": "Orc/Tribe", "struct": "Orc_Tribe", "how": "a getter of its settings is handed it", "at": by, "setting": None}
@@ -235,7 +235,10 @@ def worked(*objects, name="Orc", rows=(), records=(), links=(), behind=(), keys=
             "keys": [{"in": n, "is": is_, "at": at, "by": by} for n, is_, at in keys], "lookup": find,
             "lists": [{"at": at, "how": how, "end": end, "stride": stride, "by": other[0] if other else by} for at, how, end, stride, *other in lists],
             "arrays": [{"at": at, "count": n, "stride": stride, "by": by} for at, n, stride in arrays], "sizes": [{"at": n, "size": size, "by": by} for n, size in sizes],
-            "references": [{"at": at, "by": by, **({"to": to[0]} if to else {})} for at, *to in ([r] if isinstance(r, str) else r for r in references)], "heads": [{"at": at, "by": by} for at in heads]}
+            "rooms": [{"at": at, "size": size, "by": by} for at, size in rooms],
+            "references": [{"at": at, "by": by, **({"to": to[0]} if to else {})} for at, *to in ([r] if isinstance(r, str) else r for r in references)], "heads": [{"at": at, "by": by} for at in heads],
+            "answers": [{"in": n, "name": said, "kind": kind, "given": given, "reads": reads, "beside": beside, "function": by, "bit": bit[0] if bit else None}
+                        for n, said, kind, given, reads, beside, *bit in answers]}
     whole = emit_saved.saved_hpp({b: {"objects": copy.deepcopy(list(objects))} for b in by}, "// test\n", work)[0]
     return whole, re.search(rf"^struct {name} \{{\n(.*?)^\}};", whole, re.S | re.M)[1].split("\n")[:-1]
 
@@ -247,8 +250,22 @@ def test_the_gaps_are_filled():
     """By a place's width and kind; not over a named field's bytes, a text's room included, nor where one begins."""
     _whole, got = worked(one("Orc", value(8, "Level", "uint", 4), value(0x10, "Name", "text", 1), value(0x30, "Rank", "int", 2)), rows={"Orc": {
         0: POINTER, 8: NUMBER, 0xA: ("load", 2), 0xC: FLOAT, 0x20: SHOWN, 0x34: ("signed", 4)}})
+    assert [x.partition(";  //")[0].strip() for x in got] == ["void* m_pUnk0000", "uint32 m_nLevel", "float m_fUnk000C", "char m_szName[0x1]", "uint8 _pad_0011[0x1F];",
+                                                              "uint16 m_nRank", "uint8 _pad_0032[0x2];", "int32 m_nUnk0034"]
+
+
+def test_a_text_has_the_room_a_call_shows():
+    """What is read of its letters is no field, and what lies after it is one; in a list's element and an array's too."""
+    name, rank = value(0x10, "Name", "text", 1), value(0x40, "Rank", "int", 2)
+    _whole, got = worked(one("Orc", name, rank), rows={"Orc": {0x18: NUMBER, 0x24: NUMBER, 0x30: FLOAT}}, rooms=[("Orc+0x10", 0x14)])
     assert [x.partition(";  //")[0].strip() for x in got] == [
-        "void* m_pUnk0000", "uint32 m_nLevel", "float m_fUnk000C", "char m_szName[0x20]", "uint16 m_nRank", "uint8 _pad_0032[0x2];", "int32 m_nUnk0034"]
+        "uint8 _pad_0000[0x10];", "char m_szName[0x14]", "uint32 m_nUnk0024", "uint8 _pad_0028[0x8];", "float m_fUnk0030", "uint8 _pad_0034[0xC];", "uint16 m_nRank"]
+    entry = {"is": "struct", "fields": [value(0, "Id", "uint", 4), value(4, "Name", "text", 1)]}
+    for rows_, rooms in ((listed(0, "Item", entry, "array", 0x18), [("Orc[0x0]+0x4", 8)]), (row(0, "Item", entry, 2, 0x18), [("Orc+0x4", 8)])):
+        whole, _got = worked(one("Orc", copy.deepcopy(rows_)), rooms=rooms)
+        assert "char m_szName[0x8];" in whole and "uint8 _pad_000C[0xC];" in whole
+    with pytest.raises(ValueError, match="lies in the field before it"):
+        worked(one("Orc", name, rank), rooms=[("Orc+0x10", 0x34)])
 
 
 def test_a_link_types_a_pointer():
@@ -290,6 +307,51 @@ def test_what_an_object_held_in_place_shows_takes_its_room():
     _whole, got = worked(one("Orc", {"at": 0, "is": "object", "name": "Pit", "object": "Pit"}), one("Pit", value(0, "Depth", "uint", 4)),
                          rows={"Orc": {8: SHOWN, 0x10: NUMBER}, "Pit": {8: NUMBER}})
     assert [x.partition(";  //")[0].strip() for x in got] == ["Pit m_Pit", "uint8 _pad_000C[0x4];", "uint32 m_nUnk0010"]
+
+
+def test_what_the_game_s_reports_call_a_field():
+    """One nothing else names, where its uses fit; a text has the room a call shows, or is said to have one not known."""
+    by = {"steam-1.21": "0x9", "gog-1.21": "0xa"}
+
+    def told(called, kind, width):
+        return {"told": {"name": called, "said": f"npc_{called}", "kind": kind, "width": width, "by": by}}
+    rows = {"Orc": {0x10: NUMBER, 0x14: FLOAT, 0x18: ("load", 1), 0x1C: NUMBER, 0x28: NUMBER, 0x30: ("load", 1)}}
+    more = {("Orc", 0x10): told("state_id", "int64", 4), ("Orc", 0x14): told("rank", "number", 4), ("Orc", 0x18): told("guid", "text", 1),
+            ("Orc", 0x28): told("level", "number", 4), ("Orc", 0x30): told("slug", "text", 1)}
+    _whole, got = worked(one("Orc", value(0, "Level", "uint", 4)), rows=used(rows, more), rooms=[("Orc+0x18", 0xC)])
+    assert [x.partition(";  //")[0].strip() for x in got if "_pad_" not in x] == [
+        "uint32 m_nLevel", "uint32 m_nStateID", "float m_fUnk0014", "char m_szGUID[0xC]", "uint32 m_nUnk0028", "char m_szSlug[0x1]"]
+    assert got[2].partition("; ")[2].startswith(" // +0x10; the game's reports call it npc_state_id, Steam 0x9, GOG 0xa; ") and "; how long it may be is not known; the game's reports" in got[-1]
+
+
+def test_a_report_renames_nothing():
+    """What the setting that fills a field calls it stays, as does what the save code does."""
+    by = {"steam-1.21": "0x9", "gog-1.21": "0xa"}
+    told = {"name": "rank", "said": "rank", "kind": "number", "width": 4, "by": by}
+    filled = {"settings": ["Orc/Tribe.Level"], "type": "int32", "member": ("int32", "m_nTribeLevel"), "at": by}
+    _whole, got = worked(one("Orc", value(0, "Level", "uint", 4)), rows=used({"Orc": {0: NUMBER, 0x10: NUMBER}}, {("Orc", 0): {"told": told}, ("Orc", 0x10): {"told": told, "filled": filled}}))
+    assert [x.partition(";  //")[0].strip() for x in got if "_pad_" not in x] == ["uint32 m_nLevel", "int32 m_nTribeLevel"]
+
+
+def test_what_answers_for_an_object():
+    """What the function is given; it answers for what else it reads, where the reports hand it something not known."""
+    whole, _got = worked(ORC, rows={"Orc": {}}, answers=[
+        ("Orc", "is_spy", "bool", None, [], {}, [0x10, 3]), ("Orc", "score", "number", 2, ["r8", "rdx"], {"r8": 0}), ("Orc", "slots", "number", "Orc+0x20", ["rdx"], {}),
+        ("Orc", "rank", "number", None, ["rdx"], {}), ("Orc", "worth", "number", 1, ["r8", "r9", "rdx"], {"r8": 5}), ("Orc", "luck", "number", None, ["r8", "rdx"], {}),
+        ("Pit", "depth", "number", None, [], {})])
+    at = "from the function at Steam 0x7, GOG 0x8, given the object"
+    assert re.findall(r"^// The game's reports get (.*)", whole, re.M) == [
+        f"its is_spy (bool) {at}: bit 3 of +0x10", f"its score (number) {at}, 2 in rdx, 0 in r8", f"its slots (number) {at}, what Orc+0x20 holds in rdx",
+        f"the rank of what rdx names (number) {at} and that", f"the worth of what r9 names (number) {at}, 1 in rdx, 5 in r8 and that",
+        f"the luck of what r8 and rdx name (number) {at} and that"]
+
+
+def test_an_answer_with_a_member_s_name():
+    """It is said to be another value: a captain's state_id is answered one less than it is saved."""
+    by = {"steam-1.21": "0x9", "gog-1.21": "0xa"}
+    rows = used({"Orc": {0x10: NUMBER}}, {("Orc", 0x10): {"told": {"name": "state_id", "said": "state_id", "kind": "number", "width": 4, "by": by}}})
+    whole, _got = worked(one("Orc", value(0, "Level", "uint", 4)), rows=rows, answers=[("Orc", n, "number", None, [], {}) for n in ("state_id", "rank")])
+    assert re.findall(r"^// The game's reports get its (\w+) .*given the object(.*)", whole, re.M) == [("state_id", "; the member of that name may hold another value"), ("rank", "")]
 
 
 def walked(*lists, more=(), **shown):

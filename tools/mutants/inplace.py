@@ -34,7 +34,7 @@ MUTANTS = [(f"inplace: {label}", IP, old, new, [*_RUN, select], False, None) for
     ("an element asked for is not known", "        if first is not None:\n            return {\"rax\": first}\n", "", "test_an_array_in_place"),
     ("whatever is handed a size and a count builds", "self.pe.is_exec(each[2]) and self.builders(t):", "self.pe.is_exec(each[2]):", "compiler_s_function"),
     ("no function builds an array", "self.pe.is_exec(each[2]) and self.builders(t):", "False:", "compiler_s_function"),
-    ("what builds an element is handed none", "                rec.calls[k] = min(insn.address - self.base, rec.calls.get(k, insn.address))\n        value = ", "        value = ", "compiler_s_function"),
+    ("what builds an element is handed none", "                rec.calls[k] = min(insn.address - self.base, rec.calls.get(k, insn.address))\n", "", "compiler_s_function"),
     ("two lengths are one", "            if len(sizes) == 1 and (name, path) not in self.shapes.arrays", "            if (name, path) not in self.shapes.arrays", "no_array_of_an_object"),
     ("an array may lie over a name", " and not self._named(name, path, hi - lo) and", " and", "no_array_of_an_object"),
     ("a name before an array does not reach it", ' or f is not None and d < self.shapes.size(f)\n\n    def _one_for_all', "\n\n    def _one_for_all", "no_array_of_an_object"),

@@ -20,8 +20,9 @@ import copy
 import re
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
+from . import telemetry
 from .facts import parse_type
-from .fields import declare
+from .fields import declare, member_type
 from .recordtypes import said as leads_to
 from .saved import agreed
 from .savedwork import REFERENCE, TARGET
@@ -31,6 +32,7 @@ ID = "Saved"                            # the kind of the IDs of the globals tha
 KEY, KEY_FIELDS = (0, 8), ("m_pFactionRecord", "m_nFactionID")          # where a key has the faction's record and the captain's number
 WHOLE = {1: "uint8", 2: "uint16", 4: "uint32", 8: "uint64"}
 LISTS = "list", "row"
+UNTOLD = "how long it may be is not known"     # of a text that no call shows the room of
 LIST = 16                               # bytes a list takes: two pointers, or a pointer and a count with what aligns it
 HEAD = r"""
 #include <cstddef>
@@ -64,6 +66,8 @@ HEAD = r"""
 //
 // A pointer to a record has the record's type: include that type's header (sow/db/Faction.hpp
 // for a db::Faction_Tribe) to read it.
+//
+// The functions a comment names by their addresses may return null where they return a text or a pointer: an object need not have one.
 //
 // Read them on the game's own thread: it changes the lists while it runs. An object's size is not known unless its
 // comment gives it, so reach one by pointer and never copy or allocate it.
@@ -197,7 +201,7 @@ def by_element(work: Dict, named: Sequence[Dict] = ()) -> Dict:
             key, off = moved(key, int(off, 16))
             return f"{key}+0x{off:x}"
         arrays = [at if j == i else place(at) for j, at in enumerate(arrays)]
-        for kind in ("links", "behind", "lists", "references", "heads"):
+        for kind in ("links", "behind", "lists", "rooms", "references", "heads"):
             out[kind] = [{**x, "at": place(x["at"])} for x in out.get(kind, ())]
         held = [moved(k["in"], int(k["at"], 16)) if k["is"] == "object" else None for k in out["keys"]]
         out["keys"] = [{**k, "in": to[0], "at": f"0x{to[1]:x}"} if to is not None else k for k, to in zip(out["keys"], held)]
@@ -224,6 +228,7 @@ class Writer:
         self.lists = {r["at"]: r for r in self.work.get("lists", ())}
         self.arrays = {r["at"]: r for r in self.work.get("arrays", ())}
         self.freed = {r["at"]: r for r in self.work.get("sizes", ())}
+        self.rooms = {r["at"]: r["size"] for r in self.work.get("rooms", ())}
         self.refs, self.heads = ({r["at"]: r for r in self.work.get(kind, ())} for kind in ("references", "heads"))
         self.keys = [r for r in self.work["keys"] if r["is"] == "object"]
         self.called: Dict[Tuple[str, int], str] = {}    # {(a struct, an offset): the member there}
@@ -253,6 +258,8 @@ class Writer:
     def _with_used(self, rows: List[Dict], key: str) -> List[Dict]:
         """A struct's fields and those the code uses besides; `key`: what savedwork.json files its places under."""
         for f in rows:
+            if _in_place(f):
+                f["room"] = self.rooms.get(f"{key}+0x{f['at']:x}")
             of = f["of"] if f["is"] in LISTS else f
             inside = f"{key}{{0x{f['at']:x}}}" if f["is"] == "row" else f"{key}[0x{f['at']:x}]"
             for r in [f, of] if of is not f else [f]:
@@ -275,7 +282,10 @@ class Writer:
         for at in sorted(set(used) | set(keyed)):
             if not any(lo <= at < hi for lo, hi in taken):
                 more.append(self._used(key, at, used.get(at), names | {f["called"] for f in more}, rows, keyed.get(at)))
-        return sorted(rows + more, key=lambda f: f["at"])
+                if more[-1]["type"] == "char":          # what is read of its letters is no field
+                    taken.append((at, at + more[-1]["width"]))
+        every = sorted(rows + more, key=lambda f: f["at"])
+        return every
 
     def _taken(self, rows: List[Dict]) -> List[Tuple[int, int]]:
         return [(f["at"], f["at"] + self._covers(f, rows[i + 1]["at"] if i + 1 < len(rows) else None)) for i, f in enumerate(rows)]
@@ -342,8 +352,8 @@ class Writer:
         return rows[0] if whole else {"is": "struct", "fields": rows}
 
     def _covers(self, f: Dict, after: Optional[int]) -> int:
-        """The bytes from a field's start that are its own; a text's reach up to the next field that has a name."""
-        if f["is"] == "value" and f["kind"] == TEXT and f["width"] == 1:
+        """The bytes from a field's start that are its own; a text's, where its room is not known, may reach up to the next field with a name."""
+        if _in_place(f) and f.get("room") is None:
             return after - f["at"] if after is not None else 1
         return self.least(f["object"]) if f["is"] == "object" else f["stride"] * f["count"] if f["is"] == "row" else \
             LIST if f["is"] == "list" else self.wide(f)
@@ -370,6 +380,15 @@ class Writer:
             return {"at": at, "is": "used", "called": called, "type": f"{to}*", "count": None, "width": 8, "align": 8,
                     "why": f"it leads to {_a(to)}, as shown at {self._where(by)}"}
         typ, called, why = declare(at, row, names)
+        told = row.get("told")
+        got = telemetry.member(row, told, member_type(row)[0]) if told and called.endswith(f"Unk{at:04X}") else None
+        if got is not None and got[1] not in names:
+            typ, called = got[0] if typ == member_type(row)[0] else typ, got[1]
+            why = f"the game's reports call it {told['said']}, {self._where(told['by'])}; {why}"
+            if typ == "char":
+                n = self.rooms.get(place)
+                return {"at": at, "is": "used", "called": called, "type": typ, "count": f"0x{n or 1:X}", "width": n or 1, "align": 1,
+                        "why": why if n else f"{UNTOLD}; {why}"}
         cpp, count, size, align, _to = parse_type(typ, ())
         return {"at": at, "is": "used", "called": called, "type": cpp, "count": count, "width": size, "align": align, "why": why}
 
@@ -415,6 +434,10 @@ class Writer:
         self.lines += ["", f"// {name}, {bytes_}; in the save code of {at}"]
         self.lines += [f"// Its save code gets {a['name']} ({a['kind']}) from the function at "
                        f"{', '.join(f'{_label(b)} {t}' for b, t in a['function'].items())}, given the object" for a in o["asks"]]
+        told = {r["told"]["name"] for r in self.work.get("rows", {}).get(name, {}).values() if r.get("told")}
+        self.lines += [f"// The game's reports get {_asked(a)} ({a['kind']}) from the function at {self._where(a['function'])}, {_handed(a)}"
+                       + ("; the member of that name may hold another value" if a["name"] in told else "")
+                       for a in self.work.get("answers", ()) if a["in"] == name]
         self.lines += self.struct(name, name, o["fields"], size, "")
 
     def struct(self, name: str, path: str, fields: List[Dict], size: Optional[int], pad: str) -> List[str]:
@@ -472,9 +495,9 @@ class Writer:
                 body.append(f"{WHOLE[f['width']]} {called};{self.flags_note(f, at)}")
                 cursor = at + f["width"]
                 after += flag_functions(f, called) if f["enum"] else []
-            elif f["is"] == "value" and f["kind"] == TEXT and f["width"] == 1:
-                body.append(f"char {called}[0x{room:X}];{self.note(f, at)}")
-                cursor = at + room
+            elif _in_place(f):
+                body.append(f"char {called}[0x{self.wide(f):X}];{self.note(f, at)}{'' if f.get('room') else f'; {UNTOLD}'}")
+                cursor = at + self.wide(f)
             elif f["is"] == "row":
                 body.append(f"{typed(f['of'], at, f.get('name'), f['stride'])} {called}[{f['count']}];{self.note(f, at)}")
                 cursor = at + f["stride"] * f["count"]
@@ -508,7 +531,7 @@ class Writer:
     @staticmethod
     def wide(f: Dict) -> int:
         """The bytes of a value, a union's widest, or of a list's pointer."""
-        return f["width"] if f["is"] in ("value", "flags", "used") else max(x["width"] for x in f["of"]) if f["is"] == "union" else 8
+        return f.get("room") or f["width"] if f["is"] in ("value", "flags", "used") else max(x["width"] for x in f["of"]) if f["is"] == "union" else 8
 
     def aligned(self, name: str) -> int:
         """What an object's address is a multiple of: what the widest thing in it is."""
@@ -616,12 +639,35 @@ class Writer:
         return sorted(out | {r["to"] for r in self.refs.values() if "to" in r and r["to"] not in self.objects})
 
 
+def _in_place(f: Dict) -> bool:
+    """A text that lies in the object itself."""
+    return f["is"] == "value" and f["kind"] == TEXT and f["width"] == 1
+
+
 def _a(name: str) -> str:
     return f"{'an' if name[0] in 'AEIOU' else 'a'} {name}"
 
 
 def _called(f: Dict) -> Optional[str]:
     return flags_of(f) if f["is"] == "flags" else f.get("name")
+
+
+def _others(a: Dict) -> List[str]:
+    """The parameters that what a function answers rests on beside the object, where the reports hand it something not known."""
+    return [r for r in a["reads"] if r not in dict(a["beside"]) and (r != "rdx" or a["given"] is None)]
+
+
+def _asked(a: Dict) -> str:
+    """Whose value a function answers: the object's, or one of what else it is handed names."""
+    return f"the {a['name']} of what {' and '.join(_others(a))} {'name' if _others(a)[1:] else 'names'}" if _others(a) else f"its {a['name']}"
+
+
+def _handed(a: Dict) -> str:
+    """What a function that answers for an object is given: the object, what the reports hand it second, and the constants after that."""
+    given = a["given"]
+    more = ([] if given is None else [f"what {given} holds in rdx" if isinstance(given, str) else f"{given} in rdx"]) + [f"{n} in {r}" for r, n in sorted(dict(a["beside"]).items())]
+    what = "" if a["bit"] is None else f": bit {a['bit'][1]} of +0x{a['bit'][0]:X}"
+    return f"given the object{''.join(f', {x}' for x in more)}{' and that' if _others(a) else ''}{what}"
 
 
 def _label(build: str) -> str:

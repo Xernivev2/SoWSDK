@@ -433,6 +433,15 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   GOG). MSVC's array constructor and destructor iterators `(address, size, count, element's function)` are proven by running them too. What is done with
   any element is the first's (`Shapes.folded`); an array takes what was found of another element back. A size is what `operator delete(p, size)`,
   the one function all the classes' destructors call, is handed. CONTROL: the arrays the save code's own loops show have the same lengths.
+- Reports (`sdkgen/telemetry.py`, measured 2026-12-22): the functions called with `schemaName` and with `schemaVersion` share one callee that takes the
+  name: INSERT (Steam 0x2CEC18, GOG 0x359928). A WRITER hands INSERT its own name and a value (r8, xmm2) or a node; a MAKER makes a node of the value
+  r8 leads to. A reported name is a place's, or a function's that answers it of an object (`told`, `answers`); of several the one most
+  reports give, a longer one counting for the shorter it ends with (`guid`, reported as `npc_guid`: `said`); what a function answers of
+  something else it is handed (`given`) keeps its whole name. A text is UTF-16 where what its address is handed to reads its first letter two bytes
+  wide. A constant handed beside the object is part of the answer (`beside`). CONTROL: `is_spy` answers with the bit the exe's enum calls `Spy`.
+- Texts in an object (`sdkgen/rooms.py`, measured 2026-12-22): how many bytes one has is said only by a call that copies into it: `strncpy_s(to, room,
+  from, most)` of the C runtime, reached through the game's own short functions with a constant for the room (4 texts). The next field used is no more
+  than a bound, so any other text is declared `[0x1]`, its room not known.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

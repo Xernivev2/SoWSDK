@@ -17,7 +17,7 @@ from sdkgen.catalog import compare as compare_builds, compare_md
 from sdkgen.savedwork import Place, Shapes
 from test_savefile import GAME, OF, T, WORLD, loop
 from test_setnames import made
-from test_startup import RET
+from test_startup import CONST, RET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILDS = ["steam-1.21", "gog-1.21"]
@@ -66,10 +66,14 @@ def never(_t):
     return False
 
 
+STRNCPY = CONST + 0x400                                 # the import slot of strncpy_s, behind the texts
+
+
 def work_of(functions, shape=None, settings=None, leaves=()):
     """(the Work over the made-up game and these functions, {name: rva}). `shape(doc)` changes what saved.json says; `settings`:
     {a function's name: what getters.returns says of it}; `leaves`: functions .pdata does not list."""
-    reader, sym = made({**GAME, **functions}, const=T.raw.ljust(0x400, b"\0"))
+    copies = T(" strncpy_s") - 1                         # its name, a hint of two bytes in front
+    reader, sym = made({**GAME, **functions}, const=T.raw.ljust(0x400, b"\0") + struct.pack("<Q", copies))
     BindingReader._call_sites(reader)
     doc = json.loads(json.dumps(saved.document(*saved.modeled(reader, never, reader._block, OF))))
     if shape:
@@ -467,6 +471,18 @@ def test_the_size_an_object_is_freed_with():
     assert freed(0x80, way=[*LAIR, "4883C108"]) == {}, "a place in it"
 
 
+def test_the_room_of_a_text():
+    """What strncpy_s is handed with its address, here or in a function that is handed it; two are none."""
+    def of(*body, more=()):
+        work, sym = work_of({"main": fn(*CAPTAIN, *body), "copy": ["BA20000000", ("48FF25", STRNCPY)], **dict(more)})
+        assert all(f == sym["main"] for said in work.rooms().values() for f in said.values())
+        return {r["at"]: r["size"] for r in savedwork.document(work, GOT, {})["rooms"]}
+    text, there = "4883C160", ("E8", "copy")
+    assert of(text, "BA30000000", ("FF15", STRNCPY)) == {"Captain+0x60": 0x30} and of(text, there) == {"Captain+0x60": 0x20}
+    assert of(text, there, *CAPTAIN, text, "BA30000000", ("FF15", STRNCPY)) == {} == of(text, "BA30000000", ("E8", "taker"), more={"taker": [RET]})
+    assert savedwork.document(work_of({"main": [*CAPTAIN, text, ("E9", "copy")], "copy": ["BA20000000", ("48FF25", STRNCPY)]})[0], GOT, {})["rooms"][0]["size"] == 0x20
+
+
 def test_what_is_handed_a_size_that_is_not_freed():
     """By another function than the one that all the classes' destructors call."""
     assert work_of({"free": [RET], "other": [RET], "main": fn(*LAIR, "BA80000000", ("E8", "other"))})[0].sizes() == {}
@@ -620,8 +636,8 @@ def test_one_build_s_document():
 # -- both builds -----------------------------------------------------------------------------------------
 def shows(**more):
     """What one build shows: a link, a key and the lookup, and a place 4 bytes wide."""
-    return {"links": [{"at": "A+0x8", "to": "B", "by": "0x10"}], "lists": [], "arrays": [], "sizes": [], "references": [], "heads": [],
-            "behind": [], "held": [], "keys": [{"in": "A", "is": "object", "at": "0x20", "by": "0x18"}],
+    return {"links": [{"at": "A+0x8", "to": "B", "by": "0x10"}], "lists": [], "arrays": [], "sizes": [], "rooms": [], "references": [], "heads": [],
+            "behind": [], "held": [], "keys": [{"in": "A", "is": "object", "at": "0x20", "by": "0x18"}], "told": [], "answers": [],
             "lookup": {"function": "0x30", "of": "Mgr", "to": "A", "path": [0], "key": 1, "record": 0, "number": 8}, "functions": 3, "getters": {},
             "classes": {"A": fields.to_json({0x40: {("float", 4): (0x50, 0x51)}})}, **more}
 
@@ -631,14 +647,14 @@ def test_only_what_both_builds_show_counts():
     got = savedwork.agreed({"s": shows(), "g": other})
     assert got["links"] == [{"at": "A+0x8", "to": "B", "by": {"s": "0x10", "g": "0x11"}}] and got["lookup"]["function"] == {"s": "0x30", "g": "0x31"}
     assert got["differ"] == [] and savedwork.compare(shows(), other) == {
-        "alike": 1, "fuller": [], "differ": [], "one": [], "ways": 2, "lists": 0, "arrays": 0, "sizes": 0, "references": 0, "heads": 0}
+        "alike": 1, "fuller": [], "differ": [], "one": [], "ways": 2, "lists": 0, "arrays": 0, "sizes": 0, "rooms": 0, "references": 0, "heads": 0, "told": 0, "answers": 0}
     moved = shows(links=[{"at": "A+0x8", "to": "C", "by": "0x11"}], keys=[], lookup={**shows()["lookup"], "record": 8})
     got = savedwork.agreed({"s": shows(), "g": moved})
     assert (got["links"], got["keys"], got["lookup"]) == ([], [], None) and got["differ"] == ["links A+0x8 B", "links A+0x8 C", "keys A 0x20 object", "lookup"]
     assert savedwork.compare(shows(), shows(lookup=None))["differ"] == ["lookup"]
     row = {"at": "A+0x40", "count": 3, "stride": 8, "by": "0x1"}
-    one, other = (shows(arrays=[{**row, "count": n}], sizes=[{"at": "A", "size": 0x60 + n, "by": "0x2"}]) for n in (3, 4))
-    assert savedwork.compare(one, other)["differ"] == ["arrays A+0x40 3 8", "arrays A+0x40 4 8", "sizes A 100", "sizes A 99"]
+    one, other = (shows(arrays=[{**row, "count": n}], sizes=[{"at": "A", "size": 0x60 + n, "by": "0x2"}], rooms=[{"at": "A+0x50", "size": n, "by": "0x3"}]) for n in (3, 4))
+    assert savedwork.compare(one, other)["differ"] == ["arrays A+0x40 3 8", "arrays A+0x40 4 8", "sizes A 100", "sizes A 99", "rooms A+0x50 3", "rooms A+0x50 4"]
     got = savedwork.agreed({"s": one, "g": one})
     assert got["arrays"] == [{**row, "by": {"s": "0x1", "g": "0x1"}}] and got["sizes"] == [{"at": "A", "size": 0x63, "by": {"s": "0x2", "g": "0x2"}}]
 
@@ -666,6 +682,26 @@ def test_what_one_build_shows_and_the_other_only_does_not():
     assert both["references"] == both["heads"] == [{"at": "A+0x80", "by": {"s": "0x7", "g": "0x7"}}]
 
 
+def test_what_the_reports_of_both_builds_tell():
+    """A place by its name, a function by what it answers and is given; two of one build that answer the same are neither."""
+    place = {"at": "A+0x40", "name": "level", "said": "npc_level", "kind": "number", "width": 4}
+    asks = {"in": "A", "name": "score", "said": "score", "given": 1, "kind": "number", "reads": ["rdx"], "beside": {"r8": 0}, "bit": [0x10, 3]}
+    s = shows(told=[{**place, "by": "0x1"}], answers=[{**asks, "function": "0x5", "by": "0x1"}])
+    g = shows(told=[{**place, "by": "0x2"}], answers=[{**asks, "function": "0x6", "by": "0x2"}])
+    got = savedwork.agreed({"s": s, "g": g})
+    assert got["told"] == [{**place, "by": {"s": "0x1", "g": "0x2"}}] and got["differ"] == got["one"] == []
+    assert [{**r, "reads": list(r["reads"]), "beside": dict(r["beside"]), "bit": list(r["bit"])} for r in got["answers"]] == [{**asks, "function": {"s": "0x5", "g": "0x6"}, "by": {"s": "0x1", "g": "0x2"}}]
+    c = savedwork.compare(s, g)
+    assert (c["told"], c["answers"]) == (1, 1) and "1 places and 1 functions the reports name, 0 differ |" in savedwork.compare_line(c)
+    for more in ({"told": [{**place, "name": "rank", "by": "0x2"}]}, {"answers": [{**asks, "reads": [], "function": "0x6", "by": "0x2"}]},
+                 {"told": [{**place, "said": "level", "by": "0x2"}]}, {"answers": [{**asks, "beside": {}, "function": "0x6", "by": "0x2"}]},
+                 {"answers": g["answers"] + [{**asks, "function": "0x7", "by": "0x2"}]}):
+        got = savedwork.agreed({"s": s, "g": {**g, **more}})
+        assert (len(got["told"]), len(got["answers"])) == (("told" not in more), ("answers" not in more))
+    rows = savedwork.proven({"s": s, "g": g}, {b: {"types": [], "enums": []} for b in "sg"}, {})["rows"]
+    assert rows["A"][0x40]["told"]["name"] == "level"
+
+
 def test_where_references_lead_on_both_builds():
     """One build may show it alone; two classes are a disagreement."""
     refs = {to: [{"at": "A+0x80", **({"to": to} if to else {}), "by": "0x7"}] for to in ("B", "C", "")}
@@ -679,7 +715,8 @@ def test_a_disagreement_fails_the_comparison():
     cats = [{"build": {"name": b}, "classes": [], "savedwork": shows()} for b in BUILDS]
     r = compare_builds(*cats)
     line = "| What the code that works on the saved objects shows (roadmap 3.16) | 1 places alike, 0 on one build only, " \
-           "2 pointers and keys, 0 lists, 0 arrays in place, 0 sizes, 0 references and 0 heads of linked lists alike, 0 differ |"
+           "2 pointers and keys, 0 lists, 0 arrays in place, 0 sizes, 0 rooms of texts, 0 references and 0 heads of linked lists alike, " \
+           "0 places and 0 functions the reports name, 0 differ |"
     assert r["agree"] and line in compare_md(r).split("\n")
     cats[1]["savedwork"] = shows(keys=[])
     r = compare_builds(*cats)
@@ -698,6 +735,9 @@ def test_the_report():
                                                 arrays=[{"at": "A+0x58", "count": 2, "stride": 4, "by": "0x1"}])))
     assert "2 lists are walked that the save code does not name, 1 arrays in place indexed; 1 references to objects and 0 heads or nodes of linked lists." in said
     assert "- A+0x58: an array of 2, 0x4 bytes each\n- A: 0x60 bytes, freed so by 0x2" in said
+    said = savedwork.report_lines(shows(told=[{"at": "A+0x40", "name": "level", "kind": "number", "width": 4, "by": "0x1"}], answers=[
+        {"in": "A", "name": "score", "given": 1, "kind": "number", "reads": ["rdx"], "bit": None, "function": "0x5", "by": "0x1"}]))
+    assert said[-2:] == ["- A+0x40 is reported as level (number)", "- A: 0x5 answers score (number)"]
 
 
 SAVED = {"objects": [{"name": "A", "fields": [
@@ -805,6 +845,37 @@ def test_the_lists_and_references_the_exes_agree_on(together):
         "FactionMember[0x3b8]+0x0": "Quest", "GauntletMgr+0x0": None, "GauntletMgr[0x28]+0x0": None, "QuestData+0x0": "Quest"}
     assert [v for k, v in to.items() if k.startswith("QuestMgr")] == ["Quest"] * 21
     assert {"FactionPool+0x30", "FactionPool+0x48", "FactionPool+0x60"} <= {r["at"] for r in together["heads"]}
+
+
+def test_what_the_exes_reports_tell(together):
+    """The same of both. CONTROL: the bits of a captain's flags that two answers pick have those names in the exe's own enum too."""
+    told = {r["at"]: (r["name"], r["kind"]) for r in together["told"]}
+    assert len(told) == 17 and told["FactionMember+0x3d0"] == ("guid", "text") and told["FactionMember+0x460"] == ("created_at", "int64")
+    assert told["Faction+0x250"] == ("state_id", "int64") and {r["at"]: r["said"] for r in together["told"] if r["said"] != r["name"]} == {
+        "Faction+0x21e": "fort_guid", "FactionMember+0x3d0": "npc_guid"}
+    names = savedwork.named(committed(BUILDS[0], "saved"))
+    both = {at: (name, names[at.partition("+")[0]][int(at.partition("+")[2], 16)]["name"]) for at, (name, _kind) in told.items()
+            if int(at.partition("+")[2], 16) in names[at.partition("+")[0]]}
+    assert both == {
+        "FactionMember+0x178": ("faction", "FactionRecord"), "FactionMember+0x188": ("class", "CombatTree"), "FactionMember+0x190": ("preset_record", "PreSetRecord"),
+        "FactionMember+0x270": ("personality", "Personality"), "FactionMember+0x290": ("purpose", "Purpose"), "FactionMember+0x318": ("role", "Role"),
+        "FactionMember+0x328": ("tribe", "Tribe"), "FactionMember+0x330": ("location", "Location"),
+        "SimEvent+0x48": ("event_sim_name", "SimEvent"), "SimEvent+0x50": ("event_quest", "Quest")}
+    answers = {(r["in"], r["name"]): r for r in together["answers"]}
+    assert len(answers) == len(together["answers"]) == 16 and answers["FactionMember", "is_spy"]["function"] == {"steam-1.21": "0x1149e50", "gog-1.21": "0x11831c4"}
+    enum = next(e for e in committed(BUILDS[0], "schemas")["enums"] if e["name"] == "EFactionMemberFlags")
+    picked = {r["bit"][1]: r["name"] for r in answers.values() if r["bit"] and r["bit"][0] == 0x508}
+    assert picked == {28: "is_spy", 25: "was_ever_preset"} and {v: n for n, v in map(tuple, enum["values"]) if v in picked} == {28: "Spy", 25: "WasEverPresetFactionMember"}
+    pis = {r["name"]: (r["given"], dict(r["beside"])) for r in answers.values() if r["name"].startswith("pis_")}
+    assert pis == {"pis_total": (0, {"r8": 0}), "pis_follower": (1, {"r8": 0}), "pis_importance": (2, {"r8": 0})}
+    assert answers["FactionMember", "name"]["kind"] == "UTF-16 text" and answers["FactionMember", "state_id"]["said"] == "npc_state_id"
+    assert [(n, list(r["reads"])) for (of, n), r in sorted(answers.items()) if of == "FactionMgr"] == [("warchief_slots_occupied", ["rdx"]), ("warchief_slots_unlocked", ["rdx"])]
+
+
+def test_the_rooms_of_texts_the_exes_agree_on(together):
+    """What strncpy_s is told; the save code names two of the four, the reports the others."""
+    assert {r["at"]: r["size"] for r in together["rooms"]} == {
+        "Equipment+0xd8": 0x20, "Faction+0x21e": 0x30, "FactionMember+0x3d0": 0x30, "FactionMember+0x498": 0x20}
 
 
 def test_the_arrays_and_sizes_the_exes_agree_on(together):

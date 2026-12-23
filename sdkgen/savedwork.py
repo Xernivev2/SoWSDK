@@ -55,6 +55,9 @@ from .objwalk import BESIDE, DEEP, FAR, IMAGE, NONE, NUM, OWN, PARAMS, SET, in_d
 from .picks import Picks
 from .recordtypes import READ_AS
 from .savefile import ANSWER, FLOAT, INT, RECORD, SAVED, TEXT, TIMES, UINT, SaveWalk, SaveWalks, form, is_a, named_calls
+from .rooms import THERE, Rooms
+from .slotparams import SlotParams
+from .telemetry import Names, Tell, Telling, find, one_name
 from .vtables import mnemonic, own_blocks
 
 OBJECT = 1 << 40                  # the roots that are an object of saved.json however it was reached: OBJECT + its number
@@ -232,17 +235,20 @@ class Shapes:
 
 class WorkWalk(SaveWalk):
     """A walk that also says which addresses are stored: puts {(root, path): {(root, path, moved)}}, and which arrays in place are indexed or
-    built: indexed {(root, path, moved): {(how many elements, how wide)}}, and what is freed: freed {(root, path, moved): {how many bytes}}."""
-    __slots__ = ("puts", "indexed", "freed")
+    built: indexed {(root, path, moved): {(how many elements, how wide)}}, and what is freed: freed {(root, path, moved): {how many bytes}}; told:
+    {what a report tells (telemetry.Tell): address}; rooms {(root, path, moved): {how many bytes the text there has}}."""
+    __slots__ = ("puts", "indexed", "freed", "told", "rooms")
 
     def __init__(self):
         super().__init__()
         self.puts: Dict[Tuple, Set[Tuple]] = collections.defaultdict(set)
         self.indexed: Dict[Tuple, Set[Tuple[int, int]]] = collections.defaultdict(set)
         self.freed: Dict[Tuple, Set[int]] = collections.defaultdict(set)
+        self.told: Dict[Tell, int] = {}
+        self.rooms: Dict[Tuple, Set[int]] = collections.defaultdict(set)
 
 
-class WorkWalks(SaveWalks):
+class WorkWalks(Telling, SaveWalks):
     """The save code's walk with every value that leads to an object of `shapes` as that object's own root, and what small functions
     return followed into their callers."""
     record = WorkWalk
@@ -251,12 +257,13 @@ class WorkWalks(SaveWalks):
         super().__init__(reader, fg, ends, block, form, categories, True, picks)
         self.shapes = shapes
         self.settings = settings or self.settings
-        self.gets: Dict[int, Optional[Tuple]] = {}      # {a small function: the one value it returns}
+        self.gets: Dict[int, Optional[Tuple]] = {}      # {a small function: the one value it returns, of any width}
         self.askers: Dict[int, Set[int]] = collections.defaultdict(set)            # who asked for that
         self.met: Dict[Where, Set[int]] = collections.defaultdict(set)             # {a pointer that leads to nothing known: who reads past it}
         self.went: Dict[str, Set[int]] = collections.defaultdict(set)              # {an object: who follows a value through it}
-        self.indexers, self.builders = Indexers(self.pe), Builders(self.pe)
+        self.indexers, self.builders, self.rooms = Indexers(self.pe), Builders(self.pe), Rooms(self.pe)
         self.free: Optional[int] = None                 # the game's `operator delete(p, size)`
+        self.params = SlotParams(reader, fg, block)     # which parameters a function reads
         self.fn, self.nested, self.deepest = 0, 0, 0
 
     def _walk(self, fn: int):
@@ -266,8 +273,12 @@ class WorkWalks(SaveWalks):
         finally:
             self.fn = before
 
-    def returned(self, fn: int) -> Optional[Tuple]:
-        """The one value fn returns wherever it does not return 0, from its own parameters, a global or an object."""
+    def reads_second(self, fn: int) -> bool:
+        return "rdx" in self.params.record(fn)["definite"]
+
+    def returned(self, fn: int, narrow: bool = False) -> Optional[Tuple]:
+        """The one value fn returns wherever it does not return 0, from its own parameters, a global or an object. `narrow`: one of less than
+        8 bytes too, which leads nowhere."""
         self.askers[fn].add(self.fn)
         if fn not in self.gets:
             self.gets[fn] = None                        # one that calls itself returns nothing known
@@ -278,9 +289,10 @@ class WorkWalks(SaveWalks):
                 self.deepest = max(self.deepest, self.nested)
                 values = [v for v, _g in self.walk(fn).returns if v is None or v[:3] != (NUM, (), 0)]
                 self.nested -= 1
-                if values and all(of_object(v) and v[3] == 8 and v[:3] == values[0][:3] for v in values):
+                if values and all(of_object(v) and v[:4] == values[0][:4] for v in values):
                     self.gets[fn] = values[0][:4] + (NONE,)
-        return self.gets[fn]
+        got = self.gets[fn]
+        return got if got is None or narrow and got[1] or got[3] == 8 else None
 
     def typed(self, v: Optional[Tuple]) -> Optional[Tuple]:
         """A value as one from the last object its path leads through."""
@@ -304,9 +316,12 @@ class WorkWalks(SaveWalks):
 
     def composed(self, got: Tuple, vals: Dict) -> Optional[Tuple]:
         """A callee's value as its caller's."""
-        root, path, moved = got[:3]
+        root, path, moved, width = got[:4]
         if root >= len(PARAMS):
             return got
+        if width != 8:                                  # it lies where its place is, whose address is as wide as any
+            at = self.composed((root, path[:-1], path[-1], 8, NONE), vals)
+            return step(at, 0, width) if at is not None else None
         v = vals.get(PARAMS[root])
         if not of_object(v) or v[3] != 8:
             return None
@@ -316,7 +331,18 @@ class WorkWalks(SaveWalks):
             path, moved = v[1], v[2] + moved
         return self.typed((v[0], path, moved, 8, NONE)) if len(path) <= FAR + DEEP else None
 
+    def _roomy(self, insn, t: Optional[int], vals: Dict, rec: WorkWalk):
+        """The room of a text whose address a function is handed (rooms.py)."""
+        given = [vals.get(r) for r in PARAMS]
+        for i, v in enumerate(given):
+            if of_object(v) and v[3] == 8:
+                handed = tuple(THERE if j == i else x[2] if x is not None and x[0] == NUM else None for j, x in enumerate(given))
+                room = self.rooms(t, handed) if t is not None else self.rooms.copied(insn, insn.address - self.base, handed)
+                if room is not None:
+                    rec.rooms[v[:3]].add(room)
+
     def _left(self, insn, ops, t, vals, guards, rec):
+        self._roomy(insn, t, vals, rec)
         got = super()._left(insn, ops, t, vals, guards, rec)
         if t is None or got and not is_a(got.get("rax"), ANSWER) or t in self.form.writers or t in self.form.readers:
             return got
@@ -331,7 +357,8 @@ class WorkWalks(SaveWalks):
                 rec.indexed[this[:3]].add((count[2], wide[2]))
                 k = each[2], (this[:4] + (NONE,), None, None, None), NONE, ()      # what builds an element is handed the first
                 rec.calls[k] = min(insn.address - self.base, rec.calls.get(k, insn.address))
-        value = self.returned(t)
+        ask = got.get("rax") if self.telling else None  # a place picked is told as such (telemetry.py)
+        value = self.returned(t, is_a(ask, ANSWER) and self.picks(t, ask[0][3]) is None)
         value = self.composed(value, vals) if value is not None else None
         return got if value is None else {"rax": value}
 
@@ -354,6 +381,7 @@ class WorkWalks(SaveWalks):
             if of_object(into) and into[3] == 8 and of_object(what) and what[3] == 8:
                 rec.puts[step(into, ops[0].mem.disp, 8)[:2]].add(what[:3])
         if m == "jmp" and (t := self._target(insn)) is not None and not self.fg.local(t, self.fg.primary(self.fn)):
+            self._roomy(insn, t, vals, rec)
             value = self._indexed(t, vals, rec)         # a tail jump returns what it returns
             if value is None and (got := self.returned(t)) is not None:
                 value = self.composed(got, vals)
@@ -608,6 +636,46 @@ class Work:
                         said[at.object].update({n: fn for n in sizes})
         return {name: next(iter(by.items())) for name, by in sorted(said.items()) if len(by) == 1 and min(by) >= self.shapes.least(name)}
 
+    def rooms(self) -> Dict[Where, Dict[int, int]]:
+        """{a text's place: {how many bytes it has: a function that says so}}."""
+        out: Dict[Where, Dict[int, int]] = collections.defaultdict(dict)
+        for fn in sorted(self.done, reverse=True):
+            for v, sizes in self.walks.walk(fn).rooms.items():
+                for at, _doubt in self.resolve(fn, v + (8,)):
+                    if at.known:
+                        out[at.object, at.path + (at.moved,)].update({n: fn for n in sizes})
+        return out
+
+    def told(self) -> Tuple[Dict[Where, Dict], Dict[Tuple[str, int, Optional[int]], Dict]]:
+        """What the game's reports tell of the objects (telemetry.py): ({a place: a row}, {(an object, a function that answers for it, the number it
+        is handed): a row}), a row {"names": {a name: the functions that report it so}, "said": {(a name, as the report has it): one that does},
+        "kinds", "widths", "given": the places an answer's second parameter is read from, "beside": the constants handed on after it}."""
+        out: Tuple[Dict, Dict] = {}, {}
+        for fn in sorted(self.done, reverse=True):
+            for t in self.walks.walk(fn).told:
+                root, path = t.object
+                if t.place is not None:
+                    keys = [(at.object, at.path + (at.moved,)) for at, _doubt in self._places(fn, root, path + (t.place,))]
+                else:
+                    asked, second = t.asked
+                    keys = [(at.object, asked, second if "rdx" in self.reads(asked) else None)
+                            for at, _doubt in self.resolve(fn, (root, path, 0)) if at.known and not at.path and not at.moved]
+                for k in keys:
+                    row = out[t.place is None].setdefault(k, {"names": collections.defaultdict(set), "said": {}, "kinds": set(), "widths": set(),
+                                                              "given": set(), "beside": set()})
+                    row["names"][t.name].add(fn)
+                    row["said"][t.name, t.said] = fn
+                    row["beside"].add(t.beside)
+                    row["kinds"].add(t.kind)
+                    row["widths"].add(t.width)
+                    row["given"] |= {placed(at.object, at.path + (at.moved,)) for at, _doubt in self._places(fn, *t.given[:2])} \
+                        if t.given and t.given[1] and not t.given[2] else {None}
+        return out
+
+    def reads(self, fn: int) -> List[str]:
+        """The parameters fn reads on every way into the place that does, its first aside (slotparams.py)."""
+        return sorted(self.walks.params.record(fn)["definite"])
+
     def tables(self) -> Dict[Where, Dict[int, int]]:
         """{a place: {an address in the image that is stored there: a function that does}}, tables of functions among them."""
         out: Dict[Where, Dict[int, int]] = collections.defaultdict(dict)
@@ -676,7 +744,9 @@ class Work:
             asked = {fn: self.walks.gets.pop(fn) for fn in todo if fn in self.walks.gets}
             for fn in todo:
                 self.walks.walks.pop(fn, None)
-            changed = {fn for fn, before in sorted(asked.items()) if self.walks.returned(fn) != before}
+            for fn in sorted(asked):
+                self.walks.returned(fn)
+            changed = {fn for fn, before in asked.items() if self.walks.gets[fn] != before}
             todo = {a for fn in changed for a in self.walks.askers[fn]} - out
         self._called -= out
         return out & self.done
@@ -867,6 +937,23 @@ def placed(name: str, path: Path) -> str:
     return pointed.key((spelled(name, path[:-1]), path[-1]))
 
 
+def bit_of(pick) -> Optional[List[int]]:
+    """[a place, a bit of it] where that is what a function answers (picks.py)."""
+    return [pick.at, pick.bit] if pick is not None and pick.how == "bit" else None
+
+
+def said_so(said: Dict[Tuple[str, str], int], name: str) -> Dict[str, str]:
+    """{"said": how a report has the name, itself where one does, "by": a function that says so}. `said`: Work.told's."""
+    each = {as_: fn for (n, as_), fn in said.items() if n == name}
+    as_ = min(each, key=lambda s: (len(s), s))          # a role only makes it longer
+    return {"said": as_, "by": f"0x{each[as_]:x}"}
+
+
+def besides(reads: Iterable[str], handed: Set[Tuple]) -> Dict[str, int]:
+    """{a parameter after the second that a function reads: the constant every report hands it}."""
+    return {r: values.pop() for i, r in enumerate(("r8", "r9")) if r in reads and len(values := {b[i] for b in handed}) == 1 and None not in values}
+
+
 def tail_jumps(pe) -> PlacesByTarget:
     """Every `jmp rel32` of the code that may be one, by where it goes."""
     def pairs():
@@ -940,6 +1027,7 @@ def worked_on(reader, ends, blocks, doc: Dict, categories: Dict[str, str], enums
     walks = WorkWalks(reader, fg, ends, blocks, form(pe, decoder, named_calls(pe, decoder)),
                       {int(g, 16): path for path, g in categories.items()}, Picks(pe, enums), shapes, settings)
     walks.free = free
+    walks.report, walks.names = find(pe, decoder), Names(pe)
     sites = CallSites(reader, fg, blocks)
     start: Dict[int, Optional[str]] = {fg.primary(fn): None for fn in loads(pe, {g for g, _path in shapes.ways})}
     start.update({int(fn, 16): o["name"] for o in doc["objects"] for fn in o["functions"]})
@@ -948,7 +1036,8 @@ def worked_on(reader, ends, blocks, doc: Dict, categories: Dict[str, str], enums
 
 def document(work: Work, got: Dict, functions: Dict[int, Set[str]], records: Dict[int, str] = MappingProxyType({})) -> Dict:
     """savedwork.json: {"functions": how many were read, "links", "sizes", "references", "heads", "lists", "arrays", "behind", "held",
-    "lookup", "keys", "getters": {a function: the object it returns},
+    "lookup", "keys", "rooms": the bytes of a text, "told" and "answers": what the game's reports tell of a place, and of an object by a function that answers for it,
+    "getters": {a function: the object it returns},
     "workers": {a function: {its parameter: the object that is}}, "classes": {an object, or a list's elements: fields.to_json's rows}}."""
     places: Dict[str, Dict[int, Dict]] = collections.defaultdict(dict)
     for name, by in work.uses(records).items():
@@ -958,6 +1047,8 @@ def document(work: Work, got: Dict, functions: Dict[int, Set[str]], records: Dic
     find, classes, tables = lookup(work), behind(work, got, functions), work.tables()
     refs, ways = work.references(tables), {placed(*at): at for at in work.handed}
     to = work.targets(refs, tables, {**work.shapes.links, **{ways[r["at"]]: r["is"] for r in classes if r["at"] in ways}})
+    told, answers = ([(k, {"name": name, "kind": min(r["kinds"]), **said_so(r["said"], name)}, r) for k, r in sorted(rows.items(), key=str)
+                      if (name := one_name(r["names"])) and len(r["kinds"] - {None}) == len(r["kinds"]) == len(r["widths"]) == 1] for rows in work.told())
     return {"functions": len(work.done),
             "links": [{"at": placed(*at), "to": name, "by": f"0x{work.why[at]:x}"} for at, name in sorted(work.shapes.links.items())],
             "sizes": [{"at": name, "size": n, "by": f"0x{fn:x}"} for name, (n, fn) in work.sizes().items()],
@@ -967,6 +1058,11 @@ def document(work: Work, got: Dict, functions: Dict[int, Set[str]], records: Dic
             "arrays": [{"at": placed(*at), **row, "by": f"0x{work.why[at]:x}"} for at, row in sorted(work.shapes.arrays.items())],
             "behind": classes, "held": held(work, got), "lookup": find,
             "keys": keys(work, int(find["function"], 16), find["key"], got["known"], functions) if find else [],
+            "rooms": [{"at": placed(*at), "size": n, "by": f"0x{fn:x}"} for at, said in sorted(work.rooms().items()) if len(said) == 1 for n, fn in said.items()],
+            "told": [{"at": placed(*at), "width": min(r["widths"]), **row} for at, row, r in told],
+            "answers": [{"in": name, "function": f"0x{fn:x}", "given": given if given is not None or len(r["given"]) > 1 else min(r["given"]),
+                         "reads": work.reads(fn), "beside": besides(work.reads(fn), r["beside"]), "bit": bit_of(work.walks.picks(fn, given)), **row}
+                        for (name, fn, given), row, r in answers],
             "getters": {f"0x{fn:x}": name for fn, name in work.getters().items()},
             "workers": {f"0x{fn:x}": {str(j): name for j, name in by.items()} for fn, by in work.workers().items()},
             "classes": {name: fields.to_json(places[name]) for name in sorted(places)}}
@@ -995,6 +1091,10 @@ def proven(docs: Dict[str, Dict], schemas: Dict[str, Dict], search: Dict[str, st
     recordtypes.mark's."""
     out, rows = agreed(docs), fields.agreed(docs)
     setnames.mark(rows, docs, schemas)
+    for r in out["told"]:
+        name, _plus, at = r["at"].rpartition("+")
+        if int(at, 16) in rows.get(name, {}):
+            rows[name][int(at, 16)]["told"] = r
     leading = {name: {off: r for off, r in fs.items() if r["kind"] == "pointer"} for name, fs in rows.items()}
     objects = {(at["at"].partition("+")[0], int(at["at"].partition("+")[2], 16)) for at in out["links"] + out["behind"]}
     marked, _refused, _both = recordtypes.mark(leading, {b: d["classes"] for b, d in docs.items()}, {}, objects, setnames.declared(schemas),
@@ -1025,7 +1125,7 @@ def agreed(docs: Dict[str, Dict]) -> Dict:
     shows, by a method called on it, where the other shows none (its compiler wrote the method out in place), or a reference or a head.
     A list's elements are references where one build shows it: the list is as wide on both."""
     out: Dict = {"differ": [], "one": []}
-    for kind, names in (("links", ("to",)), ("lists", ("how", "end", "stride")), ("arrays", ("count", "stride")), ("sizes", ("size",)),
+    for kind, names in (("links", ("to",)), ("lists", ("how", "end", "stride")), ("arrays", ("count", "stride")), ("sizes", ("size",)), ("rooms", ("size",)),
                         ("behind", ("is",)), ("held", ("to",)), ("keys", ("is",))):
         rows = {b: {(r.get("in"), r["at"], *(r[n] for n in names)): r for r in d[kind]} for b, d in docs.items()}
         every = set().union(*rows.values()) if rows else set()
@@ -1049,25 +1149,41 @@ def agreed(docs: Dict[str, Dict]) -> Dict:
                 out["one"].append(f"{kind} {at}")
     finds = {b: d["lookup"] for b, d in docs.items()}
     alike = {json.dumps({k: v for k, v in (f or {}).items() if k != "function"}, sort_keys=True) for f in finds.values()}
+    out["told"], out["answers"] = _told_alike(docs)
     out["lookup"] = {**next(iter(finds.values())), "function": {b: f["function"] for b, f in finds.items()}} if len(alike) == 1 and all(finds.values()) else None
     if out["lookup"] is None and any(finds.values()):
         out["differ"].append("lookup")
     return out
 
 
+def _told_alike(docs: Dict[str, Dict]) -> Tuple[List[Dict], List[Dict]]:
+    """What the reports of every build tell: of a place the same name, and by one function each the same answer about an object."""
+    out = []
+    for kind, key, more in (("told", ("at", "name", "said", "kind", "width"), ()),
+                            ("answers", ("in", "name", "said", "given", "kind", "reads", "beside", "bit"), ("function",))):
+        rows = {b: collections.defaultdict(list) for b in docs}
+        for b, d in docs.items():
+            for r in d[kind]:
+                rows[b][tuple(tuple(sorted(v.items())) if isinstance(v := r[n], dict) else tuple(v) if isinstance(v, list) else v for n in key)].append(r)
+        both = sorted(set.intersection(*(set(r) for r in rows.values())) if rows else (), key=str)
+        out.append([{**dict(zip(key, k)), **{n: {b: r[k][0][n] for b, r in rows.items()} for n in (*more, "by")}} for k in both
+                    if all(len(r[k]) == 1 for r in rows.values())])
+    return out[0], out[1]
+
+
 def compare(a: Dict, b: Dict) -> Dict:
     """fields.compare's of the places, with what one build shows and the other does not of the rest among "differ"."""
     got, places = agreed({"a": a, "b": b}), fields.compare(a, b)
     return {**places, "ways": sum(len(got[k]) for k in ("links", "behind", "held", "keys")),
-            **{k: len(got[k]) for k in ("lists", "arrays", "sizes", "references", "heads")},
+            **{k: len(got[k]) for k in ("lists", "arrays", "sizes", "rooms", "references", "heads", "told", "answers")},
             "differ": got["differ"] + places["differ"], "one": got["one"] + places["one"]}
 
 
 def compare_line(c: Dict) -> str:
     n = c["alike"] + len(c["fuller"])
     return (f"| What the code that works on the saved objects shows (roadmap 3.16) | {n} places alike, {len(c['one'])} on one build only, {c['ways']} "
-            f"pointers and keys, {c['lists']} lists, {c['arrays']} arrays in place, {c['sizes']} sizes, {c['references']} references and "
-            f"{c['heads']} heads of linked lists alike, {len(c['differ'])} differ{': ' if c['differ'] else ''}{', '.join(c['differ'][:8])} |")
+            f"pointers and keys, {c['lists']} lists, {c['arrays']} arrays in place, {c['sizes']} sizes, {c['rooms']} rooms of texts, {c['references']} references and "
+            f"{c['heads']} heads of linked lists alike, {c['told']} places and {c['answers']} functions the reports name, {len(c['differ'])} differ{': ' if c['differ'] else ''}{', '.join(c['differ'][:8])} |")
 
 
 def report_lines(doc: Dict) -> List[str]:
@@ -1085,6 +1201,8 @@ def report_lines(doc: Dict) -> List[str]:
     lines += [f"- {r['at']}: an array of {r['count']}, 0x{r['stride']:x} bytes each" for r in doc["arrays"]]
     lines += [f"- {r['at']}: 0x{r['size']:x} bytes, freed so by {r['by']}" for r in doc["sizes"]]
     lines += [f"- {r['at']} leads to {r.get('to') or r['is']}" for kind in ("links", "behind", "held") for r in doc[kind]]
+    lines += [f"- {r['at']} is reported as {r['name']} ({r['kind']})" for r in doc["told"]]
+    lines += [f"- {r['in']}: {r['function']} answers {r['name']} ({r['kind']})" for r in doc["answers"]]
     return lines
 
 

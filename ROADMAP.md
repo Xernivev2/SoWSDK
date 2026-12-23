@@ -19,7 +19,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Virtual functions without a name | 327: 114 signatures proven whole by the game's code, 114 with proven parameters, 99 open; 41 more callable since the calls on every object of a known class are read (item 3.11, step 7) |
 | Non-virtual methods named | 744, each the one function a handler calls on self with every Lua argument it uses, or hands the list it pushes: 211 signatures proven whole, 526 with proven parameters and a result nothing uses, 7 unproven; listed in each class's header with both builds' addresses (item 1.7) |
 | Free functions named | 23 on each build, each the one engine function a static Lua function's handler calls with every Lua argument, its other calls only keeping the Lua stack: 7 signatures proven whole, 8 with proven parameters, 8 unproven; declared in `include/sow/script/<Class>.hpp` (item 3.10, step 1) |
-| The objects the game saves | 26, with 228 values by the names the game's own save code gives them: the Nemesis System's captains (25 flags of theirs too: dead, a spy, the player's), factions, events and gear, the quests' state, the player's inventory; 66 lists, 28 references and lists of them, 7 arrays, 16 linked lists' places and 10 objects' sizes that the code shows; 4 reached from a global (`sow::saved::GetFactionMgr()`), in `include/sow/saved.hpp` (item 3.16); BUILT, NOT RUN in the game |
+| The objects the game saves | 26, with 228 values by the names the game's own save code gives them: the Nemesis System's captains (25 flags of theirs too: dead, a spy, the player's), factions, events and gear, the quests' state, the player's inventory; 66 lists, 28 references and lists of them, 7 arrays, 16 linked lists' places and 10 objects' sizes that the code shows; 7 fields, and the functions behind 16 more names, by what the game reports (item 3.17); 4 reached from a global (`sow::saved::GetFactionMgr()`), in `include/sow/saved.hpp` (item 3.16); BUILT, NOT RUN in the game |
 | Address IDs | 2,673 on each build, every one paired by name and held to its exe: 443 ClassDef records, 433 constructors, 433 destructors, 436 tables, 744 methods, 23 free functions (items 2.1, 3.10), and 77 constructors, 75 tables and 4 singletons' pointers of the classes the exe's texts name (item 3.12), the pointer to the game's database (item 3.15), and the ways in to 4 saved objects (item 3.16) |
 | Classes outside the ClassDef line | 73 the exe's own texts name, with their size, table, slot count and constructor, and 4 singletons with the global that holds each (2 of them with a size), declared in `include/sow/named_classes.hpp`; 11 texts refused (item 3.12) |
 | Address library | `sow::Init(module)` knows the running build by its PE header and fills one table; `sow::Address(id)` is one memory read; 737 non-virtual methods callable as members and 15 free functions in `sow::script` (items 2.2 to 2.4, 3.10); BUILT, NOT RUN in the game |
@@ -30,9 +30,9 @@ goal, its method, what it produces and the measurable checks that close it.
 | The game's database | 3,137 types of record with 25,061 settings (11,325 of them links to other records), each with its name, type and default, and 400 enums with 3,793 values (`include/sow/enums.hpp`), as the exe declares them; every setting's hash is its name's; 10,603 functions on each build that return one setting (item 3.15) |
 | The database's records as C++ | 3,137 structs with 41,029 functions, one to read and one to change each setting, and the count of each list; what they read of made-up records, 130,666 results, is right in every one, and so is what the game's own getters return of them, 21,994 calls on each build; 411 pointers lead to records, 390 of them of 170 types (item 3.15); BUILT, NOT RUN in the game |
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
-| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 228 / 228 named values, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums, 415 / 415 pointers to records |
+| Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,573 / 1,573 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 56 / 56 signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 228 / 228 named values, 16 / 16 places and 17 / 17 functions the game's reports name, 2,673 / 2,673 address IDs, 73 / 73 classes and 4 / 4 singletons the texts name, 7,010 / 7,010 fields' widths, kinds and signs, 1,474 / 1,474 kinds of object behind the pointers, 3,137 / 3,137 types of record and 400 / 400 enums, 415 / 415 pointers to records |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 943 result counts off |
-| Tests | 1,236 passing (133 read the Steam exe and 30 the GOG exe, so CI skips them); 2,354 / 2,354 mutants killed |
+| Tests | 1,308 passing (134 read the Steam exe and 31 the GOG exe, so CI skips them); 2,468 / 2,468 mutants killed |
 | A full scan | about 7 minutes and 4 GB a build (27 minutes and 47 GB before item 0.4) |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -911,20 +911,7 @@ Is-predicates that test one bit (`test` / `bt` masks) as named bit flags.
 
 ### 3.7 Reconcile 435 vs 443 (DONE 2026-12-18)
 
-The engine's class-setup function fills a 435-entry list. Find it with the SDK's own reader (code
-that stores ClassDef record addresses into one contiguous array) and record which 8 records it
-leaves out and why.
-
-- **Done 2026-12-18** (`sdkgen/registration.py`, `registered` on each class in `classes.json`,
-  `class_list` in its stats): 435 code references to ClassDef records are each `lea r, [rip +
-  record]` then `mov qword ptr [rip + slot], r`, into 435 consecutive slots, `0x2A61A30` on
-  Steam and `0x2A82D60` on GOG, in the same order (BrushBase first, UIEffectPreviewer last); a
-  class's entry is its slot's position. The 8 records left out are referenced by nothing in
-  either exe, neither by an instruction (rip-relative lea or mov) nor by a pointer in any
-  section: StreamingRegion, StreamingBrush, CComplexAnimVisualization, CParameterVisualization,
-  CGridVisualization, CCharacterVisualization, CBehaviorVisualization and HostEffectPreviewer,
-  all concrete leaves. They are compiled in and never registered, so the class system cannot
-  make their objects; their headers say so. Steam and GOG agree on every class's entry.
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 435 classes are in the engine's list, in one order on both builds; nothing refers to the other 8.
 
 ### 3.8 Microsoft Store build (TODO)
 
@@ -1079,86 +1066,16 @@ void returns, the builds agreeing on every position, type and return.
 
 ### 3.12 Names the exe's own texts give (DONE 2026-12-21)
 
-From the reverse-engineering survey of 2026-12-20 (report C, measured on both builds): MSVC wrote
-`__FUNCTION__`, assert expressions and log lines into the exe as plain texts, so the source names
-some of its own classes and members. `sdkgen/diagnostics.py` reads them, `diagnostics` in
-`arguments.json`; what a text names is read from the code around its load, never from being near.
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 73 classes outside the ClassDef line, 4 members, 4 singletons.
 
-- **Classes outside the ClassDef line.** A constructor's text is `X::X`. The class X is named where
-  one function loads it (and no other constructor's), leaves one table at its own object's start
-  after any base's, and has one size: what the table's slot 0 frees and what every caller allocates
-  before calling it. 73 on both builds, alike in size, slot count and base: the HUD (`CUIHUDCombat`,
-  `CUIHUDCombo`), the menu layers (`CUIPauseMenuBaseLayer`, `CUIQuestCompleteLayer`), the online
-  layer's (`avWinHttpTransport`). 11 texts are refused, each with its reason in `derived.md`: 4 are
-  loaded in code no function's flow reaches, 3 with another constructor's text beside them, 2 by
-  several functions, 2 with no size to read.
-- **Members a message quotes.** `%s unable to spawn - m_bCanSpawnWithoutTrait == false && ...` is
-  printed only where that condition held: the one byte of `this` every path to the text finds zero
-  is the member. 4 bools, 2 of AISpawnerAmbientGangMember and 2 of AISpawnerAmbientGangSimEvent. In
-  each class one corrects the name the data's property had given (the data says
-  CanSpawnWithoutGangLeaderTrait, the source `m_bCanSpawnWithoutTrait`): the source's name wins, the
-  property stays as proof beside `text:Class.Member`; the other two agree.
-- **Singletons.** `Multiple CAvianMgrs constructed` is reported only where one global is set, and
-  the constructor doing it then stores its own `this` there; each getter reporting `CAvianMgr
-  Singleton not instantiated!` does so only where that global is null. 4: CAvianMgr, CSpiderMgr,
-  CClutterMgr, CNativeLifeMgr, 20 getters read and 3 whose code says nothing either way.
-- **In the SDK.** `include/sow/named_classes.hpp` declares each class as its table's pointer and its
-  bytes, with its IDs (`Ctor:`, `VTable:`, and `Global:` for a singleton's pointer: 156 more on each
-  build, 2,668 in all), its slot count, and its C++ base's constructor (26 share one with 32 slots,
-  14 HUD classes another with 40). No member of them is known yet, and the header says so.
-- **Controls, both builds:** 62 classes are allocated by a caller; each one whose two sizes are both
-  read (58 on Steam, 59 on GOG) is allocated at the size its destructor frees. 9 texts `X::Method`
-  belong to a function in a named class's table: all 9 in X's own (`CUIPauseMenuBaseLayer::OnActivate`
-  is its slot 27), none in another's.
-- **PREMISE:** the class a function builds is the one its text names, not a member's whose
-  constructor was inlined into one without a text of its own. The controls above would show it.
-- 81 new mutants (1,165 in all).
 - **Left:** the members of these classes (item 3.4's rules read a class's own methods, which these
   tables now give), names for the bases 40 of them share, and the 9 names `X::Method` gives slots of
   the named classes, emitted as comments today.
 
 ### 3.13 Every field the classes' own code uses (DONE 2026-12-22)
 
-A member had to have a name before the headers gave it a type, so nearly all of an object was padding. The
-functions of a class say more: each access to the object is a place of it, at a width, and what is done with the
-value says what kind it is. `data/<build>/fields.json` holds every place with every use and one instruction for
-each; the headers declare what both builds prove.
+Done; its record is in [docs/milestone-3.md](docs/milestone-3.md): 7,010 fields today, 0 of which differ between the builds.
 
-- **Which functions.** Those in the classes' tables, their constructors and destructors, the methods Lua
-  names, and every function these hand the object, an address inside it or a value read from it to, in any of the
-  four parameter registers, as deep as that goes (24 calls): about 19,000 on each build
-  (`sdkgen/objwalk.py`). A function several classes hold runs on an object of the class above them all.
-- **Whose field.** The class of that line whose own bytes hold the offset. Code that asks an object for its class
-  (a walk up its ClassDef chain, a helper that makes one, a virtual function's constant answer, a guess at its
-  table) goes on as that class's (`sdkgen/objclass.py`): what stands under a check no class meets is no one's.
-- **What a use proves** (`sdkgen/fields.py`). Memory reached through the value, a call of it, or an address stored
-  there: a pointer. A scalar float instruction: a float. A conversion, a sign extension or a signed branch: a signed
-  integer. A test's result, or 1 where it is also set to 0 or asked whether it is 0, in a byte that nothing uses
-  as a number and no other constant sets: a flag.
-  A move of up to 4 bytes proves a width; one of 8 bytes, a wider constant or a 16-byte copy may cover several
-  fields, so a place only moved so is a comment, no member. Eight bytes compared, masked or added to may be an address,
-  so they are an integer by a signed use alone. Two kinds, or two fields that share a byte, decide nothing.
-- **Unions.** What is used as a kind only where a field within 32 bytes of it was compared with a constant other than
-  0 (a variant's tag, the capacity that says whether a string's text lies in place) may be a union's part: such a
-  use proves nothing (51 places are undecided by it).
-- **The builds together.** They are one source compiled twice: one compiler may show a kind the other
-  does not, so a field takes the uses of both, and a place that one build does not use is left out.
-- **Measured, both builds:** 6,575 fields in 237 classes: 3,301 pointers, 715 floats, 25 doubles, 389 integers, 136
-  flags, and 2,009 whose kind is not proven, only their width (`m_Unk<offset>`). 6,075 have no name from
-  any other rule and are declared by offset, each with the instruction on each build that shows it.
-- **Members retyped by their uses (46).** 44 numbers of 8 bytes are pointers and are named `m_p...` (CCharacter's
-  `m_pFaction`, SpecialFX's `m_pTarget`); ScriptTimer's `m_nIntervalMax` and `m_nTickLength` are unsigned.
-- **Controls, both builds.** 0 of the 6,575 fields differ in width, kind or sign, and none is decided on one build
-  alone. No type of the 486 members already declared at such a place is contradicted. Of some 19,000 functions, 6
-  reach outside their class's exact size, which the walk does not use, the same six on both: three of the allocator's read
-  the block's header, three ask the object's class in a way not read; they are left out. No move of 4 bytes or fewer
-  is wider than its field where other uses prove one. None is cut for its length.
-- **Three independent audits** read the code behind the fields of three earlier states, none published. The first found 6
-  of 2,893 wrong (77 of 77 drawn at random right), the second 11 of 5,825 (94 of 95 right), the third 1 of 6,580 (129
-  of 130 right) and 34 right ones dropped: 8-byte copies of two 4-byte fields, NPC code read as the player's, flags that
-  take a 2, a byte's sign, and seven places that hold an address only while a tag or a capacity says so. Each cause
-  is a rule with its test now (`test_what_the_second_audit_found`, `test_what_the_third_audit_found`).
-- 235 new mutants (1,439 in all).
 - **Left:** a float vector copied as 8 and 4 bytes is not told from two fields; the members of strings and variants
   built in place are read as their owner's; the rule for unions costs some 44 fields that are no union's part, until
   those types are told by their shape (item 3.14, step 4); what the pointers lead to (item 3.14).
@@ -1324,7 +1241,7 @@ writes one hands each value over with its name (`"XPLevel"`), and each object wi
   - 26 objects, alike on both builds: `FactionMember` (48 names), `Faction`, `FactionPool`, `FactionMgr`, `SimEvent` and its
     `Participant`s, `Equipment`, the player's `Inventory`, `QuestMgr`, `GameDataVars`. A list is `{first, count}` or `{first, last}`.
     Ways in from a global (IDs `Saved:`): `GetFactionMgr()`, `GetQuestMgr()`, `GetGameDataVars()`, `GetInventory()`.
-  - CONTROLS: what is both saved and loaded is so at one place, all 101 values on each build; the way in to `Inventory` goes through
+  - CONTROLS: what is both saved and loaded is so at one place, all 103 values on each build; the way in to `Inventory` goes through
     the player's `+0x2348`, where `CCharacter` has its `m_pInventory`. A category's name is not its type's path (447 of 1,260 are).
   - AUDIT: no wrong place and no wrong name; five faults of other kinds, fixed before this was published.
 - **Step 2, done 2026-12-22: what is saved through a function** (`sdkgen/picks.py`). Running a small function on a made-up object says which
@@ -1370,12 +1287,39 @@ writes one hands each value over with its name (`"XPLevel"`), and each object wi
   Lists the save code hands on through a copy (`FactionMember`'s `Marker`, `Picker` and `RewardSetup`, `QuestMgr`'s `QuestRelatedItems`). The code
   that loads eight of the objects is written out in place, hash and all, and is not read.
 
-### 3.17 Names from the game's telemetry (LEAD, 2026-12-22)
+### 3.17 Names from the game's reports (step 1 DONE 2026-12-22)
 
-The game reports what happens to a server, and its code hands each value on with a name, as the save code does: `F(writer, "created_at", value)` (Steam
-`0x2CEB40` for a text, `0x2CC8D0`, `0x2CCA88` for numbers, `0x2CE2BC`). A captain's report (Steam `0x50C138`, GOG `0x5595FC`) names `state_id`,
-`created_at`, `bodyguard_of`, `current_bodyguards`, `is_follower`. The method is item 3.16's with these writers: first for the saved objects, then
-for whatever object of a class any other report reads. Nothing is sent and nothing of a report is kept: only the names of the places.
+The game reports what happens to its makers' server, and its code hands each value on with a name, as the save code does:
+`F(report, "created_at", value)`. Only the names and the places they are read from are taken; nothing is sent and nothing of a report is kept.
+Output: `told` and `answers` in `data/<build>/savedwork.json`, `include/sow/saved.hpp`.
+
+- **Step 1, done 2026-12-22: the objects the game saves** (`sdkgen/telemetry.py`, `rooms.py`).
+  - Every report says `schemaName` and `schemaVersion`: the functions called with both lead to the one that puts a value under a name (Steam
+    `0x2CEC18`, GOG `0x359928`). 8 functions write a value with a name, 17 make one of a value (how they read it says its kind), 73 report, the same
+    on both builds. CONTROL: two names the save code hands on, both to the same two functions, lead to no report.
+  - 17 places have a name, 10 of them one the save code gives already; 7 are new: `FactionMember::m_szGUID`, `m_szUnpackSlug`,
+    `m_nCreatedAt`, `m_nStateID`, `Faction::m_szGUID`, `m_nCreatedAt`, `m_nStateID`. A name most reports give wins; one that says the object's part in
+    the report (`npc_guid`) counts for the shorter; a tie names nothing; a report never renames.
+  - 16 more names have a function that answers them of an object (`is_spy`, `rarity`, `turns_remaining`, `warchief_slots_unlocked`): it stands as a
+    comment with both addresses, what else it is handed, and the bit of the object it answers with (5). Whether they become callable is item 2.4's
+    question.
+  - THE ROOM OF A TEXT: the next field used is only a bound, so a text's length is the one the game's own copying code is told (4: a captain's name
+    and GUID, a fort's GUID, an `Equipment`'s slug), else not known. A text of two bytes a letter is told from one of one byte by how it is read.
+  - CONTROLS: of the 10 places the save code names too, 6 have the same words (personality, role, tribe, purpose, location, preset record) and the
+    other 4 have other words for the same record (`faction`, `FactionRecord`; `event_quest`, `Quest`; `class`, `CombatTree`); `is_spy` and `was_ever_preset` answer with bits 28 and 25
+    of a captain's flags, which the exe's own enum calls `Spy` and `WasEverPresetFactionMember`.
+  - AUDIT, before this was published: every name was right. Two lengths of texts were wrong (the distance to the next field), three answers were
+    the manager's instead of a faction's, a text of two bytes a letter was not told from one of one byte, and some comments cited a function that
+    gives the place another name. All are fixed above.
+- **Step 2, next: the engine's classes.** The same reports read `CPlayerObj +0x870` (`player_guid`), `+0xA81` (`session_id`), `+0xD00`
+  (`world_info`), `+0xEB4` (`frames`), `+0xEB8` (`hit_counter`), `+0xA28` (`charged`), `+0xA2C` (`available`), `+0xA30` (`needed`), `+0xD08`
+  (`active_quest`), and objects of some globals (LEADs: the walk of the classes' fields does not note names yet).
+- **Left.** `FactionMember +0x510` is a second byte of flags: bit 0 its name is unlocked, 4 its strengths, 5 its weaknesses (by the functions that answer);
+  not declared so yet.
+  LEADs of the audit: THE PACKED READER. A second reader takes the whole Nemesis state from a stream of bits (manager Steam `0xF665F0`, captain
+  `0x1BC0F2C`, GOG `0x1BDF114`; its text reader `0x1797830`, GOG `0x17C24B8`, is handed each text's room): it would check every width a second time,
+  and shows `m_szUnpackSlug` 0x20 bytes and a text of 0x22 at `FactionMember +0x476`. `SimEvent +0x98` the turn it ends, `+0x94` its number;
+  `FactionMgr +0x218` the turn it is; a faction's overlord by `0x1E484C`, GOG `0x17FEA8`; `rank` `0x4F82F8`, `full_name` `0x471DD4`, `title` `0x471ED8`.
 
 ### 3.18 Arrays in place in the engine's classes (LEAD, 2026-12-22)
 

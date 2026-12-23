@@ -335,6 +335,13 @@ virtual function is a breaking change.
   CHANGED: `Faction::m_pFactionPool` is `m_refFactionPool` (the pool is its `m_pTarget`), `Faction::m_pFactionMember` is `m_refFactionMember`, and
   members that are part of a list, a reference or an array are no longer members of their own (`m_pUnk0018` of `Faction`, `GauntletMgr` and `QuestData`).
   110 new mutants: 2,354 in all.
+- Item 3.17, step 1: names from the game's reports. The game reports what happens to its makers' server with a name for each value, and the code that
+  does names 7 more fields in `sow/saved.hpp`: `FactionMember::m_szGUID`, `m_szUnpackSlug`, `m_nCreatedAt`, `m_nStateID`, `Faction::m_szGUID`,
+  `m_nCreatedAt`, `m_nStateID`. For 16 more names (`is_spy`, `rarity`, `turns_remaining`) the function that answers them of an object stands in a
+  comment with both builds' addresses, what it is handed and, for 5, the bit it answers with. Nothing is sent, and nothing of a report is kept but
+  the names. A text in an object has the length the game's own copying code is told (4 texts); where none is, the comment says so.
+  CHANGED: those seven had their offsets for names (`m_Unk03D0`, `m_Unk0400`, `m_Unk0460`, `m_Unk0468`; `Faction`'s `m_Unk021E`, `m_Unk0250`, `m_Unk0258`).
+  114 new mutants: 2,468 in all.
 
 ## 0.2.0 (2026-12-18)
 

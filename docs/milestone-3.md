@@ -96,6 +96,23 @@ store sequence in each child's constructor chain.
   every named slot compile to their table entries; a synthetic chain, owner rule and each
   inference case have their tests; 20 mutants, all killed.
 
+### 3.7 Reconcile 435 vs 443 (DONE 2026-12-18)
+
+The engine's class-setup function fills a 435-entry list. Find it with the SDK's own reader (code
+that stores ClassDef record addresses into one contiguous array) and record which 8 records it
+leaves out and why.
+
+- **Done 2026-12-18** (`sdkgen/registration.py`, `registered` on each class in `classes.json`,
+  `class_list` in its stats): 435 code references to ClassDef records are each `lea r, [rip +
+  record]` then `mov qword ptr [rip + slot], r`, into 435 consecutive slots, `0x2A61A30` on
+  Steam and `0x2A82D60` on GOG, in the same order (BrushBase first, UIEffectPreviewer last); a
+  class's entry is its slot's position. The 8 records left out are referenced by nothing in
+  either exe, neither by an instruction (rip-relative lea or mov) nor by a pointer in any
+  section: StreamingRegion, StreamingBrush, CComplexAnimVisualization, CParameterVisualization,
+  CGridVisualization, CCharacterVisualization, CBehaviorVisualization and HostEffectPreviewer,
+  all concrete leaves. They are compiled in and never registered, so the class system cannot
+  make their objects; their headers say so. Steam and GOG agree on every class's entry.
+
 ### 3.9 C++ bases that are not the ClassDef parent (DONE 2026-12-16, `6c174e6`)
 
 Found by item 3.3's chains (2026-12-16; Steam and GOG the same). A constructor stores its C++
@@ -139,3 +156,89 @@ so these miss their C++ bases' members and slot names, and count their overrides
   a declaration covers and what a Lua call reaches); each report lists the bases and the unowned
   tables under them; the build comparison holds both (0 of 443 differ); `derived.md` lists the
   bases. The Lua casts keep the ClassDef line, as the engine's checks walk it.
+
+### 3.12 Names the exe's own texts give (DONE 2026-12-21)
+
+From the reverse-engineering survey of 2026-12-20 (report C, measured on both builds): MSVC wrote
+`__FUNCTION__`, assert expressions and log lines into the exe as plain texts, so the source names
+some of its own classes and members. `sdkgen/diagnostics.py` reads them, `diagnostics` in
+`arguments.json`; what a text names is read from the code around its load, never from being near.
+
+- **Classes outside the ClassDef line.** A constructor's text is `X::X`. The class X is named where
+  one function loads it (and no other constructor's), leaves one table at its own object's start
+  after any base's, and has one size: what the table's slot 0 frees and what every caller allocates
+  before calling it. 73 on both builds, alike in size, slot count and base: the HUD (`CUIHUDCombat`,
+  `CUIHUDCombo`), the menu layers (`CUIPauseMenuBaseLayer`, `CUIQuestCompleteLayer`), the online
+  layer's (`avWinHttpTransport`). 11 texts are refused, each with its reason in `derived.md`: 4 are
+  loaded in code no function's flow reaches, 3 with another constructor's text beside them, 2 by
+  several functions, 2 with no size to read.
+- **Members a message quotes.** `%s unable to spawn - m_bCanSpawnWithoutTrait == false && ...` is
+  printed only where that condition held: the one byte of `this` every path to the text finds zero
+  is the member. 4 bools, 2 of AISpawnerAmbientGangMember and 2 of AISpawnerAmbientGangSimEvent. In
+  each class one corrects the name the data's property had given (the data says
+  CanSpawnWithoutGangLeaderTrait, the source `m_bCanSpawnWithoutTrait`): the source's name wins, the
+  property stays as proof beside `text:Class.Member`; the other two agree.
+- **Singletons.** `Multiple CAvianMgrs constructed` is reported only where one global is set, and
+  the constructor doing it then stores its own `this` there; each getter reporting `CAvianMgr
+  Singleton not instantiated!` does so only where that global is null. 4: CAvianMgr, CSpiderMgr,
+  CClutterMgr, CNativeLifeMgr, 20 getters read and 3 whose code says nothing either way.
+- **In the SDK.** `include/sow/named_classes.hpp` declares each class as its table's pointer and its
+  bytes, with its IDs (`Ctor:`, `VTable:`, and `Global:` for a singleton's pointer: 156 more on each
+  build, 2,668 in all), its slot count, and its C++ base's constructor (26 share one with 32 slots,
+  14 HUD classes another with 40). No member of them is known yet, and the header says so.
+- **Controls, both builds:** 62 classes are allocated by a caller; each one whose two sizes are both
+  read (58 on Steam, 59 on GOG) is allocated at the size its destructor frees. 9 texts `X::Method`
+  belong to a function in a named class's table: all 9 in X's own (`CUIPauseMenuBaseLayer::OnActivate`
+  is its slot 27), none in another's.
+- **PREMISE:** the class a function builds is the one its text names, not a member's whose
+  constructor was inlined into one without a text of its own. The controls above would show it.
+- 81 new mutants (1,165 in all).
+- **Left:** the members of these classes (item 3.4's rules read a class's own methods, which these
+  tables now give), names for the bases 40 of them share, and the 9 names `X::Method` gives slots of
+  the named classes, emitted as comments today.
+
+### 3.13 Every field the classes' own code uses (DONE 2026-12-22)
+
+A member had to have a name before the headers gave it a type, so nearly all of an object was padding. The
+functions of a class say more: each access to the object is a place of it, at a width, and what is done with the
+value says what kind it is. `data/<build>/fields.json` holds every place with every use and one instruction for
+each; the headers declare what both builds prove.
+
+- **Which functions.** Those in the classes' tables, their constructors and destructors, the methods Lua
+  names, and every function these hand the object, an address inside it or a value read from it to, in any of the
+  four parameter registers, as deep as that goes (24 calls): about 19,000 on each build
+  (`sdkgen/objwalk.py`). A function several classes hold runs on an object of the class above them all.
+- **Whose field.** The class of that line whose own bytes hold the offset. Code that asks an object for its class
+  (a walk up its ClassDef chain, a helper that makes one, a virtual function's constant answer, a guess at its
+  table) goes on as that class's (`sdkgen/objclass.py`): what stands under a check no class meets is no one's.
+- **What a use proves** (`sdkgen/fields.py`). Memory reached through the value, a call of it, or an address stored
+  there: a pointer. A scalar float instruction: a float. A conversion, a sign extension or a signed branch: a signed
+  integer. A test's result, or 1 where it is also set to 0 or asked whether it is 0, in a byte that nothing uses
+  as a number and no other constant sets: a flag.
+  A move of up to 4 bytes proves a width; one of 8 bytes, a wider constant or a 16-byte copy may cover several
+  fields, so a place only moved so is a comment, no member. Eight bytes compared, masked or added to may be an address,
+  so they are an integer by a signed use alone. Two kinds, or two fields that share a byte, decide nothing.
+- **Unions.** What is used as a kind only where a field within 32 bytes of it was compared with a constant other than
+  0 (a variant's tag, the capacity that says whether a string's text lies in place) may be a union's part: such a
+  use proves nothing (51 places are undecided by it).
+- **The builds together.** They are one source compiled twice: one compiler may show a kind the other
+  does not, so a field takes the uses of both, and a place that one build does not use is left out.
+- **Measured, both builds:** 6,575 fields in 237 classes: 3,301 pointers, 715 floats, 25 doubles, 389 integers, 136
+  flags, and 2,009 whose kind is not proven, only their width (`m_Unk<offset>`). 6,075 have no name from
+  any other rule and are declared by offset, each with the instruction on each build that shows it.
+- **Members retyped by their uses (46).** 44 numbers of 8 bytes are pointers and are named `m_p...` (CCharacter's
+  `m_pFaction`, SpecialFX's `m_pTarget`); ScriptTimer's `m_nIntervalMax` and `m_nTickLength` are unsigned.
+- **Controls, both builds.** 0 of the 6,575 fields differ in width, kind or sign, and none is decided on one build
+  alone. No type of the 486 members already declared at such a place is contradicted. Of some 19,000 functions, 6
+  reach outside their class's exact size, which the walk does not use, the same six on both: three of the allocator's read
+  the block's header, three ask the object's class in a way not read; they are left out. No move of 4 bytes or fewer
+  is wider than its field where other uses prove one. None is cut for its length.
+- **Three independent audits** read the code behind the fields of three earlier states, none published. The first found 6
+  of 2,893 wrong (77 of 77 drawn at random right), the second 11 of 5,825 (94 of 95 right), the third 1 of 6,580 (129
+  of 130 right) and 34 right ones dropped: 8-byte copies of two 4-byte fields, NPC code read as the player's, flags that
+  take a 2, a byte's sign, and seven places that hold an address only while a tag or a capacity says so. Each cause
+  is a rule with its test now (`test_what_the_second_audit_found`, `test_what_the_third_audit_found`).
+- 235 new mutants (1,439 in all).
+- **Left:** a float vector copied as 8 and 4 bytes is not told from two fields; the members of strings and variants
+  built in place are read as their owner's; the rule for unions costs some 44 fields that are no union's part, until
+  those types are told by their shape (item 3.14, step 4); what the pointers lead to (item 3.14).

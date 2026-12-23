@@ -35,6 +35,8 @@
 // A pointer to a record has the record's type: include that type's header (sow/db/Faction.hpp
 // for a db::Faction_Tribe) to read it.
 //
+// The functions a comment names by their addresses may return null where they return a text or a pointer: an object need not have one.
+//
 // Read them on the game's own thread: it changes the lists while it runs. An object's size is not known unless its
 // comment gives it, so reach one by pointer and never copy or allocate it.
 namespace sow::detail {
@@ -355,11 +357,11 @@ struct Faction {
     uint8 m_Unk021B;  // +0x21B; kind not proven: compared with zero, Steam 0x1c1b5d8, GOG 0x1c36498
     uint8 m_Unk021C;  // +0x21C; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_bUnk021D;  // +0x21D; set to 1, Steam 0x1c1e9c8, GOG 0x1c398e0
-    uint8 m_Unk021E;  // +0x21E; kind not proven: compared with zero, Steam 0x573c94, GOG 0x5bc2e0
-    uint8 _pad_021F[0x31];
-    uint32 m_Unk0250;  // +0x250; kind not proven: compared with zero, Steam 0x1b5c4d9, GOG 0x1b7a9fd
+    char m_szGUID[0x30];  // +0x21E; the game's reports call it fort_guid, Steam 0x1b2dcb0, GOG 0x1b4cb1c; kind not proven: compared with zero, Steam 0x573c94, GOG 0x5bc2e0
+    uint8 _pad_024E[0x2];
+    uint32 m_nStateID;  // +0x250; the game's reports call it state_id, Steam 0x4f4f0c, GOG 0x35354c; kind not proven: compared with zero, Steam 0x1b5c4d9, GOG 0x1b7a9fd
     uint8 _pad_0254[0x4];
-    uint64 m_Unk0258;  // +0x258; kind not proven: compared with zero, Steam 0x4f50ed, GOG 0x35372d
+    uint64 m_nCreatedAt;  // +0x258; the game's reports call it created_at, Steam 0x4f4f0c, GOG 0x35354c; kind not proven: compared with zero, Steam 0x4f50ed, GOG 0x35372d
     uint8 m_bOverlordIsPlayerFollower;  // +0x260; saved, Steam 0x1c27513, GOG 0x1c4254b
     uint8 _pad_0261[0x7];
     Range<uint64> m_aUnk0268;  // +0x268; a list the code uses, Steam 0x320f08, GOG 0x443a80; each: kind not proven: compared, Steam 0xfd6d59, GOG 0x1009059
@@ -397,6 +399,19 @@ struct FactionMemberInventory {
 // Its save code gets CanSave (bool) from the function at Steam 0x595890, GOG 0x4a133c, given the object
 // Its save code gets MaxRewardXPLevel (uint) from the function at Steam 0xf847a0, GOG 0xfa9320, given the object
 // Its save code gets RowNumber (int) from the function at Steam 0x1e4d90, GOG 0x17f630, given the object
+// The game's reports get its advanced_class (text) from the function at Steam 0x10660c, GOG 0x546d50, given the object
+// The game's reports get its is_spy (bool) from the function at Steam 0x1149e50, GOG 0x11831c4, given the object: bit 28 of +0x508
+// The game's reports get its name (UTF-16 text) from the function at Steam 0x115b9f0, GOG 0x1186c78, given the object
+// The game's reports get its name_unlocked (bool) from the function at Steam 0x1149e60, GOG 0x11831ac, given the object: bit 0 of +0x510
+// The game's reports get its pis_follower (number) from the function at Steam 0x595364, GOG 0x558744, given the object, 1 in rdx, 0 in r8
+// The game's reports get its pis_importance (number) from the function at Steam 0x595364, GOG 0x558744, given the object, 2 in rdx, 0 in r8
+// The game's reports get its pis_total (number) from the function at Steam 0x595364, GOG 0x558744, given the object, 0 in rdx, 0 in r8
+// The game's reports get its rarity (text) from the function at Steam 0x6e2be8, GOG 0x546a54, given the object
+// The game's reports get its state_id (number) from the function at Steam 0x716198, GOG 0x753318, given the object; the member of that name may hold another value
+// The game's reports get its strengths_unlocked (bool) from the function at Steam 0x11565f8, GOG 0x11909a8, given the object: bit 4 of +0x510
+// The game's reports get its title_unlocked (bool) from the function at Steam 0x16dfa4, GOG 0x4a0d18, given the object
+// The game's reports get its was_ever_preset (bool) from the function at Steam 0x17a7964, GOG 0x17d25b4, given the object: bit 25 of +0x508
+// The game's reports get its weaknesses_unlocked (bool) from the function at Steam 0x11565e8, GOG 0x11909b8, given the object: bit 5 of +0x510
 struct FactionMember {
     struct SimEventTagData {
         struct SimEventTagEntry {
@@ -528,12 +543,11 @@ struct FactionMember {
     uint32 m_nUnk03C8;  // +0x3C8; used as an unsigned number, Steam 0x76593a, GOG 0x5e2326
     uint8 m_bUnk03CC;  // +0x3CC; set to 1, Steam 0x76599c, GOG 0x5e2388
     uint8 _pad_03CD[0x3];
-    uint8 m_Unk03D0;  // +0x3D0; kind not proven: compared with zero, Steam 0xf6462c, GOG 0xf869dc
-    uint8 _pad_03D1[0x2F];
-    uint8 m_Unk0400;  // +0x400; kind not proven: compared, Steam 0x188c87, GOG 0x1f51a7
+    char m_szGUID[0x30];  // +0x3D0; the game's reports call it npc_guid, Steam 0x715f3c, GOG 0x455518; kind not proven: compared with zero, Steam 0xf6462c, GOG 0xf869dc
+    char m_szUnpackSlug[0x1];  // +0x400; how long it may be is not known; the game's reports call it unpack_slug, Steam 0x50c138, GOG 0x5595fc; kind not proven: compared, Steam 0x188c87, GOG 0x1f51a7
     uint8 _pad_0401[0x5F];
-    uint64 m_Unk0460;  // +0x460; kind not proven: compared, Steam 0x50c2e7, GOG 0x5597ab
-    uint32 m_Unk0468;  // +0x468; kind not proven: compared with zero, Steam 0x7161a0, GOG 0x753320
+    uint64 m_nCreatedAt;  // +0x460; the game's reports call it created_at, Steam 0x50c138, GOG 0x5595fc; kind not proven: compared, Steam 0x50c2e7, GOG 0x5597ab
+    uint32 m_nStateID;  // +0x468; the game's reports call it state_id, Steam 0x50c138, GOG 0x5595fc; kind not proven: compared with zero, Steam 0x7161a0, GOG 0x753320
     uint32 m_Unk046C;  // +0x46C; only moved: read, Steam 0x594883, GOG 0x557d17
     uint32 m_nUnk0470;  // +0x470; used as an integer, Steam 0xe6362, GOG 0x19c575
     uint8 m_Unk0474;  // +0x474; kind not proven: set to 1, Steam 0x35129f, GOG 0x26aeb1
@@ -617,6 +631,8 @@ struct FactionPool {
 };
 
 // FactionMgr, its size is not known; in the save code of Steam 0x1b5d254, 0x1b5ea0c; GOG 0x1b7b778, 0x1b7cf34
+// The game's reports get the warchief_slots_occupied of what rdx names (number) from the function at Steam 0x7dbd90, GOG 0x5e25f8, given the object and that
+// The game's reports get the warchief_slots_unlocked of what rdx names (number) from the function at Steam 0x7dbdb8, GOG 0x5e25d0, given the object and that
 struct FactionMgr {
     struct FactionPoolEntry {
         db::Faction_Pool* m_pPoolRecord;  // +0x0; looked up in Faction/Pool as it is loaded; it leads to a Faction.Pool record: a getter of its settings is handed it, Steam 0x1bd2c4c, GOG 0x1bf0c48; saved, Steam 0x1b5eae3, GOG 0x1b7d00b
@@ -1312,6 +1328,7 @@ struct SMCStorage {
 };
 
 // SimEvent, its size is not known; in the save code of Steam 0x1befd6c, 0x1bf05d8; GOG 0x1c0d620, 0x1c0de8c
+// The game's reports get its turns_remaining (number) from the function at Steam 0x4fa64c, GOG 0x556600, given the object
 struct SimEvent {
     void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x61dadb, GOG 0x5aa9b3
     Link m_Unk0008;  // +0x8; a place in a linked list, as shown at Steam 0x596e84, GOG 0x410ee0
@@ -1597,9 +1614,9 @@ static_assert(offsetof(Faction, m_Unk021A) == 0x21A, "Faction::m_Unk021A");
 static_assert(offsetof(Faction, m_Unk021B) == 0x21B, "Faction::m_Unk021B");
 static_assert(offsetof(Faction, m_Unk021C) == 0x21C, "Faction::m_Unk021C");
 static_assert(offsetof(Faction, m_bUnk021D) == 0x21D, "Faction::m_bUnk021D");
-static_assert(offsetof(Faction, m_Unk021E) == 0x21E, "Faction::m_Unk021E");
-static_assert(offsetof(Faction, m_Unk0250) == 0x250, "Faction::m_Unk0250");
-static_assert(offsetof(Faction, m_Unk0258) == 0x258, "Faction::m_Unk0258");
+static_assert(offsetof(Faction, m_szGUID) == 0x21E, "Faction::m_szGUID");
+static_assert(offsetof(Faction, m_nStateID) == 0x250, "Faction::m_nStateID");
+static_assert(offsetof(Faction, m_nCreatedAt) == 0x258, "Faction::m_nCreatedAt");
 static_assert(offsetof(Faction, m_bOverlordIsPlayerFollower) == 0x260, "Faction::m_bOverlordIsPlayerFollower");
 static_assert(offsetof(Faction, m_aUnk0268) == 0x268, "Faction::m_aUnk0268");
 static_assert(offsetof(Faction, m_Unk027C) == 0x27C, "Faction::m_Unk027C");
@@ -1723,10 +1740,10 @@ static_assert(offsetof(FactionMember, m_Unk03B0) == 0x3B0, "FactionMember::m_Unk
 static_assert(offsetof(FactionMember, m_aUnk03B8) == 0x3B8, "FactionMember::m_aUnk03B8");
 static_assert(offsetof(FactionMember, m_nUnk03C8) == 0x3C8, "FactionMember::m_nUnk03C8");
 static_assert(offsetof(FactionMember, m_bUnk03CC) == 0x3CC, "FactionMember::m_bUnk03CC");
-static_assert(offsetof(FactionMember, m_Unk03D0) == 0x3D0, "FactionMember::m_Unk03D0");
-static_assert(offsetof(FactionMember, m_Unk0400) == 0x400, "FactionMember::m_Unk0400");
-static_assert(offsetof(FactionMember, m_Unk0460) == 0x460, "FactionMember::m_Unk0460");
-static_assert(offsetof(FactionMember, m_Unk0468) == 0x468, "FactionMember::m_Unk0468");
+static_assert(offsetof(FactionMember, m_szGUID) == 0x3D0, "FactionMember::m_szGUID");
+static_assert(offsetof(FactionMember, m_szUnpackSlug) == 0x400, "FactionMember::m_szUnpackSlug");
+static_assert(offsetof(FactionMember, m_nCreatedAt) == 0x460, "FactionMember::m_nCreatedAt");
+static_assert(offsetof(FactionMember, m_nStateID) == 0x468, "FactionMember::m_nStateID");
 static_assert(offsetof(FactionMember, m_Unk046C) == 0x46C, "FactionMember::m_Unk046C");
 static_assert(offsetof(FactionMember, m_nUnk0470) == 0x470, "FactionMember::m_nUnk0470");
 static_assert(offsetof(FactionMember, m_Unk0474) == 0x474, "FactionMember::m_Unk0474");
