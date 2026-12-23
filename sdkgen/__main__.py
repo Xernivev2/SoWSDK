@@ -24,7 +24,7 @@ import sys
 from typing import Dict, List, Optional, Tuple
 
 from . import __version__, addresses, database, derive, diagnostics, emit_cast, emit_db, emit_enums, emit_ids, emit_named, emit_saved, fields, fills, inheritance, \
-    pointed, pointees, propnames, recordtypes, savedwork, setnames, signatures, slotproof
+    pointed, pointees, propnames, recordtypes, savedptrs, savedwork, setnames, signatures, slotproof
 from .abstract import has_table
 from .hierarchy import view
 from .builds import KNOWN, REPO_ROOT, identify, local_paths
@@ -492,12 +492,18 @@ def cmd_headers(args) -> int:
     odocs = {b: c["pointers"] for b, c in cats.items()} if all("pointers" in c for c in cats.values()) else {}
     objects = pointed.together(odocs) if odocs else {}
     size = {n: c["size"] for n, c in classes.items()}
+    # roadmap 3.16, step 5: what leads to an object the game saves has its struct (sow/saved.hpp), and no view
+    first = sorted(cats, key=lambda b: b != args.primary)
+    sdocs = {b: cats[b]["savedwork"] for b in first} if declared and all("savedwork" in c for c in cats.values()) else {}
+    leads = savedptrs.held(savedwork.agreed(sdocs)) if sdocs else {}
+    same = savedptrs.behind(objects, leads)
+    objects = {n: o for n, o in objects.items() if n not in same}
     behind = setnames.mark({n: o["fields"] for n, o in objects.items()}, odocs, declared) if declared else {}
     searches = {b: c["arguments"]["properties"]["machinery"]["lookup"] for b, c in cats.items()} if declared else {}
     records, rrefused, rboth = recordtypes.mark(
         {**found_fields, **{n: pointed.past(o, size) for n, o in objects.items()}},
         {b: {**fdocs[b]["classes"], **odocs[b]["classes"]} for b in cats}, {n: o["pointers"] for n, o in objects.items()},
-        set(found) | {at for o in objects.values() if o["is"] for at in o["pointers"]}, setnames.declared(declared),
+        set(found) | set(leads) | {at for o in objects.values() if o["is"] for at in o["pointers"]}, setnames.declared(declared),
         recordtypes.Types(declared[args.primary]["types"]),
         searches) if declared and fdocs and odocs else ({}, [], 0)
     recordtypes.annotate(records, members)
@@ -514,7 +520,12 @@ def cmd_headers(args) -> int:
     # roadmap 3.4 and 3.14: what the pointers lead to, a class or a view
     views, vrefused = pointees.views(found, members, pointees.touched(classes, binds, poly))
     refused += vrefused
+    views = {c: {off: v for off, v in vs.items() if (c, off) not in leads} for c, vs in views.items()}
     named_views = views
+    saved = {b: cats[b].get("saved", {"objects": []}) for b in first}
+    work = savedwork.proven(savedptrs.pooled(sdocs, odocs, same), declared, searches) if sdocs else None
+    to_saved = savedptrs.declare(members, leads)
+    keyed = savedptrs.give_keys(members, work["keys"], work["lookup"], emit_saved.faction_type(saved, work)) if work and work["lookup"] else []
     recordtypes.annotate(records, pointed.named_behind(objects, named_views))
     of_class = pointed.give_classes(objects, members, size)
     carried, crefused = pointed.carry_names(objects, members, named_views, layout.owner_of)
@@ -557,11 +568,7 @@ def cmd_headers(args) -> int:
     # roadmap 4.2: what class an object of the running game is
     _w(os.path.join(INCLUDE, "sow", "cast.hpp"), emit_cast.cast_hpp(classes, BANNER.format(ver=__version__)))
     # roadmap 3.16: the objects the game saves
-    first = sorted(cats, key=lambda b: b != args.primary)
-    objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(
-        {b: cats[b].get("saved", {"objects": []}) for b in first}, BANNER.format(ver=__version__), savedwork.proven(
-            {b: cats[b]["savedwork"] for b in first}, declared, searches) if declared and all(
-            "savedwork" in c for c in cats.values()) else None)
+    objects_hpp, stats["saved_objects"] = emit_saved.saved_hpp(saved, BANNER.format(ver=__version__), work)
     _w(os.path.join(INCLUDE, "sow", "saved.hpp"), objects_hpp)
     # roadmap 3.15: the enums the database's settings hold values of
     _w(os.path.join(INCLUDE, "sow", "enums.hpp"),
@@ -586,7 +593,7 @@ def cmd_headers(args) -> int:
                             (cats[args.primary].get("arguments") or {}).get("properties"), unnamed, texts,
                             found_fields, retyped, pointed.derived_lines(objects, of_class, carried, views, shared)
                             + setnames.report(by_setting, behind, named_twice)
-                            + recordtypes.report(records, rrefused, rboth)))
+                            + recordtypes.report(records, rrefused, rboth) + savedptrs.report(to_saved, keyed, same)))
     print(f"headers from {args.primary}: {stats} -> {os.path.join(INCLUDE, 'sow')}")
     print(f"derived: {len(slot_names)} slot names ({len(conflicts)} refused), "
           f"{stats['members_derived']} accessor members ({len(refused) + len(dropped)} refused) -> {path}")

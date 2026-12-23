@@ -65,6 +65,10 @@ struct Record;
 struct SlowMo;
 }  // namespace db
 
+namespace saved {
+struct SMCStorage;
+}  // namespace saved
+
 class BaseClass;
 class CCharacter;
 class GameBase;
@@ -457,22 +461,7 @@ public:
     };
     Unk2EC0View* m_pUnk2EC0;                     // +0x2EC0  memory is reached through it, Steam 0x10c1fe, GOG 0x19daea
     // +0x2EC0 r:i64: Lua CPlayerObj:Script_SetCharacterModelOverride
-    struct Unk2EC8View : ObjectView {
-        uint32 m_Unk0000;                        // +0x0  only moved: read, Steam 0x1b377a, GOG 0x16dafa
-        uint8 _pad_0004[0x4];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x65d2fd, GOG 0x6538bd
-        uint32 m_nUnk0018;                       // +0x18  used as an unsigned number, Steam 0x65d1d2, GOG 0x653792
-        uint8 m_Unk001C;                         // +0x1C  kind not proven: compared with zero, Steam 0x65d233, GOG 0x6537f3
-        // +0x20: 8 bytes moved at once, one field or several: read, Steam 0x2eba6f, GOG 0x49a10b
-        uint8 _pad_001D[0x13B];
-        void* m_pUnk0158;                        // +0x158  memory is reached through it, Steam 0x2ebbf0, GOG 0x49a28c
-        uint64 m_Unk0160;                        // +0x160  kind not proven: used as an integer, Steam 0x2ebb8d, GOG 0x49a229
-        uint32 m_nUnk0168;                       // +0x168  used as an unsigned number, Steam 0x2ebc1e, GOG 0x49a2ba
-        uint8 m_Unk016C;                         // +0x16C  kind not proven: compared with zero, Steam 0x2ebc89, GOG 0x49a325
-        // +0x170: 8 bytes moved at once, one field or several: read, Steam 0x2eba7d, GOG 0x49a119
-    };
-    Unk2EC8View* m_pUnk2EC8;                     // +0x2EC8  memory is reached through it, Steam 0x1b376b, GOG 0x16daeb
+    saved::SMCStorage* m_pUnk2EC8;               // +0x2EC8  memory is reached through it, Steam 0x1b376b, GOG 0x16daeb. It leads to a SMCStorage, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x1b375c, GOG 0x16dadc.
     // +0x2EC8 r:i64/w:i64: Lua CPlayerObj:ClearPlayAsFactionMemberNPC, CPlayerObj:Script_ClearCharacterModelOverride
     void* m_pUnk2ED0;                            // +0x2ED0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     db::Character_Models* m_pUnk2ED8;            // +0x2ED8  it leads to a Character.Models record: a getter of its settings is handed it, Steam 0x3fa6a8, GOG 0x5a18b0; memory is reached through it, Steam 0x25180e, GOG 0x10d756
@@ -4199,15 +4188,6 @@ static_assert(offsetof(CPlayerObj::Unk2EC0View, m_pUnk04A0) == 0x4A0, "CPlayerOb
 static_assert(offsetof(CPlayerObj::Unk2EC0View, m_pUnk0740) == 0x740, "CPlayerObj::Unk2EC0View::m_pUnk0740");
 static_assert(offsetof(CPlayerObj::Unk2EC0View, m_Unk0748) == 0x748, "CPlayerObj::Unk2EC0View::m_Unk0748");
 static_assert(offsetof(CPlayerObj::Unk2EC0View, m_nUnk0772) == 0x772, "CPlayerObj::Unk2EC0View::m_nUnk0772");
-static_assert(offsetof(CPlayerObj::Unk2EC8View, m_Unk0000) == 0x0, "CPlayerObj::Unk2EC8View::m_Unk0000");
-static_assert(offsetof(CPlayerObj::Unk2EC8View, m_pUnk0008) == 0x8, "CPlayerObj::Unk2EC8View::m_pUnk0008");
-static_assert(offsetof(CPlayerObj::Unk2EC8View, m_pUnk0010) == 0x10, "CPlayerObj::Unk2EC8View::m_pUnk0010");
-static_assert(offsetof(CPlayerObj::Unk2EC8View, m_nUnk0018) == 0x18, "CPlayerObj::Unk2EC8View::m_nUnk0018");
-static_assert(offsetof(CPlayerObj::Unk2EC8View, m_Unk001C) == 0x1C, "CPlayerObj::Unk2EC8View::m_Unk001C");
-static_assert(offsetof(CPlayerObj::Unk2EC8View, m_pUnk0158) == 0x158, "CPlayerObj::Unk2EC8View::m_pUnk0158");
-static_assert(offsetof(CPlayerObj::Unk2EC8View, m_Unk0160) == 0x160, "CPlayerObj::Unk2EC8View::m_Unk0160");
-static_assert(offsetof(CPlayerObj::Unk2EC8View, m_nUnk0168) == 0x168, "CPlayerObj::Unk2EC8View::m_nUnk0168");
-static_assert(offsetof(CPlayerObj::Unk2EC8View, m_Unk016C) == 0x16C, "CPlayerObj::Unk2EC8View::m_Unk016C");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_pUnk0000) == 0x0, "CPlayerObj::Unk2F88View::m_pUnk0000");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_pUnk0008) == 0x8, "CPlayerObj::Unk2F88View::m_pUnk0008");
 static_assert(offsetof(CPlayerObj::Unk2F88View, m_Unk0124) == 0x124, "CPlayerObj::Unk2F88View::m_Unk0124");

@@ -8,6 +8,11 @@
 
 namespace sow {
 
+namespace saved {
+struct FactionMemberInventory;
+struct SMCStorage;
+}  // namespace saved
+
 class CWorldUICharacter;
 
 // PortraitLocation
@@ -36,22 +41,7 @@ public:
     Unk0130View* m_pUnk0130;                     // +0x130  memory is reached through it, Steam 0x1c7ebe, GOG 0x31fed2
     void* m_pUnk0138;                            // +0x138  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     uint8 _pad_0140[0x8];
-    struct Unk0148View : ObjectView {
-        uint8 _pad_0000[0x8];
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0010;                        // +0x10  kind not proven: used as an integer, Steam 0x65d365, GOG 0x653925
-        uint8 _pad_0018[0x4];
-        uint8 m_Unk001C;                         // +0x1C  kind not proven: compared with zero, Steam 0x65d36c, GOG 0x65392c
-        // +0xE0: 8 bytes moved at once, one field or several: written, Steam 0xfc9613, GOG 0xfeeb33
-        uint8 _pad_001D[0x13B];
-        void* m_pUnk0158;                        // +0x158  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0160;                        // +0x160  kind not proven: used as an integer, Steam 0x2eaccf, GOG 0x228283
-        uint8 _pad_0168[0x4];
-        uint8 m_Unk016C;                         // +0x16C  kind not proven: compared with zero, Steam 0x6825d0, GOG 0x680bd8
-        uint8 _pad_016D[0xB];
-        uint32 m_Unk0178;                        // +0x178  only moved: written, Steam 0x115423c, GOG 0x1194014
-    };
-    Unk0148View* m_pUnk0148;                     // +0x148  memory is reached through it, Steam 0x2ea77b, GOG 0x227d07
+    saved::SMCStorage* m_pUnk0148;               // +0x148  memory is reached through it, Steam 0x2ea77b, GOG 0x227d07. It leads to a SMCStorage, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x1154214, GOG 0x118647c.
     uint8 _pad_0150[0x20];
     void* m_pUnk0170;                            // +0x170  an address is stored in it, Steam 0x16996a, GOG 0x2c9c02
     void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x1c7eb3, GOG 0x31fec7
@@ -80,26 +70,7 @@ public:
     uint32 m_nUnk0198;                           // +0x198  used as an unsigned number, Steam 0x2ed8c0, GOG 0x49bef8
     uint8 m_Unk019C;                             // +0x19C  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_019D[0x3];
-    struct Unk01A0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x1c7c96, GOG 0x31fcaa
-        uint8 _pad_0008[0x40];
-        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x1c7c96, GOG 0x31fcaa
-        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x1c7c96, GOG 0x31fcaa
-        uint8 _pad_0058[0x68];
-        void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x1c7c96, GOG 0x31fcaa
-        void* m_pUnk00C8;                        // +0xC8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk00D0;                        // +0xD0  kind not proven: used as an integer, Steam 0x19a6c9, GOG 0x4627ed
-        uint8 _pad_00D8[0x4];
-        uint8 m_Unk00DC;                         // +0xDC  kind not proven: compared with zero, Steam 0x19a6d8, GOG 0x4627fc
-        uint8 _pad_00DD[0x3];
-        void* m_pUnk00E0;                        // +0xE0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk00E8;                        // +0xE8  kind not proven: used as an integer, Steam 0x6825c9, GOG 0x680bd1
-        uint8 _pad_00F0[0x4];
-        uint8 m_Unk00F4;                         // +0xF4  kind not proven: compared with zero, Steam 0x6825d0, GOG 0x680bd8
-        uint8 _pad_00F5[0x3];
-        void* m_pUnk00F8;                        // +0xF8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    };
-    Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x19a6c2, GOG 0x31fb80
+    saved::FactionMemberInventory* m_pUnk01A0;   // +0x1A0  memory is reached through it, Steam 0x19a6c2, GOG 0x31fb80. It leads to a FactionMemberInventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x1c7bf4, GOG 0x31fc08.
     struct Unk01A8View : ObjectView {
         uint8 _pad_0000[0x4];
         uint8 m_Unk0004;                         // +0x4  only moved: set to 0, Steam 0x169c4c, GOG 0x2c9ee4
@@ -207,13 +178,6 @@ static_assert(offsetof(PortraitLocation, m_pUnk0350) == 0x350, "PortraitLocation
 static_assert(offsetof(PortraitLocation, m_pUnk0358) == 0x358, "PortraitLocation::m_pUnk0358");
 static_assert(offsetof(PortraitLocation, m_Unk0360) == 0x360, "PortraitLocation::m_Unk0360");
 static_assert(offsetof(PortraitLocation::Unk0130View, m_pUnk0010) == 0x10, "PortraitLocation::Unk0130View::m_pUnk0010");
-static_assert(offsetof(PortraitLocation::Unk0148View, m_pUnk0008) == 0x8, "PortraitLocation::Unk0148View::m_pUnk0008");
-static_assert(offsetof(PortraitLocation::Unk0148View, m_Unk0010) == 0x10, "PortraitLocation::Unk0148View::m_Unk0010");
-static_assert(offsetof(PortraitLocation::Unk0148View, m_Unk001C) == 0x1C, "PortraitLocation::Unk0148View::m_Unk001C");
-static_assert(offsetof(PortraitLocation::Unk0148View, m_pUnk0158) == 0x158, "PortraitLocation::Unk0148View::m_pUnk0158");
-static_assert(offsetof(PortraitLocation::Unk0148View, m_Unk0160) == 0x160, "PortraitLocation::Unk0148View::m_Unk0160");
-static_assert(offsetof(PortraitLocation::Unk0148View, m_Unk016C) == 0x16C, "PortraitLocation::Unk0148View::m_Unk016C");
-static_assert(offsetof(PortraitLocation::Unk0148View, m_Unk0178) == 0x178, "PortraitLocation::Unk0148View::m_Unk0178");
 static_assert(offsetof(PortraitLocation::Unk0180View, m_pUnk0010) == 0x10, "PortraitLocation::Unk0180View::m_pUnk0010");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_Unk0008) == 0x8, "PortraitLocation::Unk0188View::m_Unk0008");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_Unk0018) == 0x18, "PortraitLocation::Unk0188View::m_Unk0018");
@@ -221,17 +185,6 @@ static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0020) == 0x20, "Port
 static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0028) == 0x28, "PortraitLocation::Unk0188View::m_pUnk0028");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0030) == 0x30, "PortraitLocation::Unk0188View::m_pUnk0030");
 static_assert(offsetof(PortraitLocation::Unk0188View, m_pUnk0040) == 0x40, "PortraitLocation::Unk0188View::m_pUnk0040");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_pUnk0000) == 0x0, "PortraitLocation::Unk01A0View::m_pUnk0000");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_pUnk0048) == 0x48, "PortraitLocation::Unk01A0View::m_pUnk0048");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_pUnk0050) == 0x50, "PortraitLocation::Unk01A0View::m_pUnk0050");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_pUnk00C0) == 0xC0, "PortraitLocation::Unk01A0View::m_pUnk00C0");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_pUnk00C8) == 0xC8, "PortraitLocation::Unk01A0View::m_pUnk00C8");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_Unk00D0) == 0xD0, "PortraitLocation::Unk01A0View::m_Unk00D0");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_Unk00DC) == 0xDC, "PortraitLocation::Unk01A0View::m_Unk00DC");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_pUnk00E0) == 0xE0, "PortraitLocation::Unk01A0View::m_pUnk00E0");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_Unk00E8) == 0xE8, "PortraitLocation::Unk01A0View::m_Unk00E8");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_Unk00F4) == 0xF4, "PortraitLocation::Unk01A0View::m_Unk00F4");
-static_assert(offsetof(PortraitLocation::Unk01A0View, m_pUnk00F8) == 0xF8, "PortraitLocation::Unk01A0View::m_pUnk00F8");
 static_assert(offsetof(PortraitLocation::Unk01A8View, m_Unk0004) == 0x4, "PortraitLocation::Unk01A8View::m_Unk0004");
 static_assert(offsetof(PortraitLocation::Unk01B0View, m_pUnk0008) == 0x8, "PortraitLocation::Unk01B0View::m_pUnk0008");
 static_assert(offsetof(PortraitLocation::Unk01B0View, m_Unk0010) == 0x10, "PortraitLocation::Unk01B0View::m_Unk0010");

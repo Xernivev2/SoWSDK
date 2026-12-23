@@ -442,6 +442,9 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
 - Texts in an object (`sdkgen/rooms.py`, measured 2026-12-22): how many bytes one has is said only by a call that copies into it: `strncpy_s(to, room,
   from, most)` of the C runtime, reached through the game's own short functions with a constant for the room (4 texts). The next field used is no more
   than a bound, so any other text is declared `[0x1]`, its room not known.
+- The saved objects from the classes (`sdkgen/savedptrs.py`, measured 2026-12-22): a class's pointer that is handed, alone, to a function working on
+  saved objects of one kind (`held`) has that struct's type and no view; pointers.json's uses of the object behind it join savedwork.json's, build
+  by build, before fields.decide. CONTROL: 282 places decided by either alone, none otherwise (another object's: 46 of 152). A pointer's type is no name: it keeps its offset's.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

@@ -351,7 +351,7 @@ def test_the_named_members_have_the_types_their_uses_prove():
                 same += 1
             else:
                 other.append(f"{cls}::{name}")
-        assert (same, other) == (493, []), build
+        assert (same, other) == (491, []), build
 
 
 def test_the_fields_in_the_headers():
@@ -373,7 +373,7 @@ def test_the_fields_in_the_headers():
             text = f.read()
         n += len(rx.findall(text))
         moved += len(re.findall(r"^    // \+0x[0-9A-F]+  [48] bytes moved at once, one field or several: ", text, re.M))
-    assert (n, moved) == (6385, 124)
+    assert (n, moved) == (6388, 124)
 
 
 @pytest.mark.parametrize("build, table", [("steam-1.21", "steam_table"), ("gog-1.21", "gog_table")])

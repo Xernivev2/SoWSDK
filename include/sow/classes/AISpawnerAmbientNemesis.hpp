@@ -32,8 +32,8 @@ public:
     // slots 0x31..0x31: first declared on this class
     SOW_UNKNOWN_SLOT virtual void Unk_031();  // slot 0x31, 1 implementation; parameters not known
 
-    uint8 _pad_01C0[0x8];
-    uint32 m_nUnk01C8;                           // +0x1C8  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
+    db::Faction_Definition* m_pUnk01C0;          // +0x1C0  a captain's faction: with +0x1C8 the key the game finds the captain by, Steam 0x1ac42a0, GOG 0x1ae51b8
+    uint32 m_nUnk01C8;                           // +0x1C8  a captain's number in its faction's pool: with +0x1C0 the key the game finds the captain by, Steam 0x1ac42a0, GOG 0x1ae51b8; used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
     uint8 _pad_01CC[0x4];
     uint32 m_nUnk01D0;                           // +0x1D0  used as an unsigned number, Steam 0x309ea9, GOG 0x131a5d
     uint8 _pad_01D4[0x4];
@@ -44,6 +44,7 @@ public:
     uint8 _pad_01E1[0x7];
 };
 static_assert(sizeof(AISpawnerAmbientNemesis) == 0x1E8, "AISpawnerAmbientNemesis size");
+static_assert(offsetof(AISpawnerAmbientNemesis, m_pUnk01C0) == 0x1C0, "AISpawnerAmbientNemesis::m_pUnk01C0");
 static_assert(offsetof(AISpawnerAmbientNemesis, m_nUnk01C8) == 0x1C8, "AISpawnerAmbientNemesis::m_nUnk01C8");
 static_assert(offsetof(AISpawnerAmbientNemesis, m_nUnk01D0) == 0x1D0, "AISpawnerAmbientNemesis::m_nUnk01D0");
 static_assert(offsetof(AISpawnerAmbientNemesis, m_pFaction) == 0x1D8, "AISpawnerAmbientNemesis::m_pFaction");

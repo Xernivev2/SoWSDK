@@ -20,6 +20,10 @@ struct Faction_HierarchyTutorialState;
 struct Interface_CameraState;
 }  // namespace db
 
+namespace saved {
+struct SimEvent;
+}  // namespace saved
+
 class BaseClass;
 class CWorldUICollectible;
 
@@ -518,14 +522,7 @@ public:
     void* m_pUnk0410;                            // +0x410  memory is reached through it, Steam 0x5bd635, GOG 0x34eda5
     void* m_pUnk0418;                            // +0x418  memory is reached through it, Steam 0x5bd640, GOG 0x34edb0
     void* m_pUnk0420;                            // +0x420  an address is stored in it, Steam 0x5bd60e, GOG 0x34ed7e
-    struct Unk0428View : ObjectView {
-        uint8 _pad_0000[0x18];
-        uint64 m_Unk0018;                        // +0x18  kind not proven: used as an integer, Steam 0x61d264, GOG 0x5a95bc
-        uint64 m_Unk0020;                        // +0x20  kind not proven: used as an integer, Steam 0x61d264, GOG 0x5a95bc
-        uint8 _pad_0028[0x18];
-        void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x1898f6, GOG 0x17fe6c
-    };
-    Unk0428View* m_pUnk0428;                     // +0x428  memory is reached through it, Steam 0x16f4ee, GOG 0x498fba
+    saved::SimEvent* m_pUnk0428;                 // +0x428  memory is reached through it, Steam 0x16f4ee, GOG 0x498fba. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x61d260, GOG 0x5a95b8.
 };
 static_assert(sizeof(WorldUIMenuManager) == 0x430, "WorldUIMenuManager size");
 static_assert(offsetof(WorldUIMenuManager, m_pUnk0120) == 0x120, "WorldUIMenuManager::m_pUnk0120");
@@ -869,8 +866,5 @@ static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_bUnk0220) == 0x220, "W
 static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_Unk0221) == 0x221, "WorldUIMenuManager::Unk03F0View::m_Unk0221");
 static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_Unk0222) == 0x222, "WorldUIMenuManager::Unk03F0View::m_Unk0222");
 static_assert(offsetof(WorldUIMenuManager::Unk03F0View, m_Unk0223) == 0x223, "WorldUIMenuManager::Unk03F0View::m_Unk0223");
-static_assert(offsetof(WorldUIMenuManager::Unk0428View, m_Unk0018) == 0x18, "WorldUIMenuManager::Unk0428View::m_Unk0018");
-static_assert(offsetof(WorldUIMenuManager::Unk0428View, m_Unk0020) == 0x20, "WorldUIMenuManager::Unk0428View::m_Unk0020");
-static_assert(offsetof(WorldUIMenuManager::Unk0428View, m_pUnk0040) == 0x40, "WorldUIMenuManager::Unk0428View::m_pUnk0040");
 
 }  // namespace sow

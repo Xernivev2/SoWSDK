@@ -17,14 +17,16 @@ struct Combat_Buff;
 struct Combat_CharacterType;
 struct Combat_XPEventQuest;
 struct Difficulty_VariableFloat;
-struct Faction_Definition;
-struct Faction_SimEvent;
 struct Quest_Challenge;
 struct Quest_InventorySaveData;
 struct Quest_Objective;
 struct Quest_Quest;
 struct Record;
 }  // namespace db
+
+namespace saved {
+struct SimEvent;
+}  // namespace saved
 
 class BaseClass;
 class GameBase;
@@ -878,38 +880,8 @@ public:
     Unk01F8View* m_pUnk01F8;                     // +0x1F8  memory is reached through it, Steam 0x40d971, GOG 0x40e6bb
     void* m_pUnk0200;                            // +0x200  memory is reached through it, Steam 0x40d97c, GOG 0x40e6c6
     void* m_pUnk0208;                            // +0x208  an address is stored in it, Steam 0x19ee458, GOG 0x1a10b60
-    struct Unk0210View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x61de05, GOG 0x5aac99
-        // +0x8: 8 bytes moved at once, one field or several: written, Steam 0x596e8c, GOG 0x410ee8
-        // +0x10: 8 bytes moved at once, one field or several: written, Steam 0x596e88, GOG 0x410ee4
-        uint8 _pad_0008[0x10];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x18d940, GOG 0x1f9fd4
-        uint64 m_Unk0020;                        // +0x20  kind not proven: compared, Steam 0x61d993, GOG 0x5a9edb
-        uint8 _pad_0028[0x4];
-        uint8 m_Unk002C;                         // +0x2C  only moved: set to 0, Steam 0x596ea6, GOG 0x410f02
-        uint8 _pad_002D[0x13];
-        db::Faction_Definition* m_pUnk0040;      // +0x40  it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x2ca84c, GOG 0x4d5ad4; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
-        db::Faction_SimEvent* m_pSimEventRecord; // +0x48  derived
-        //     Lua Quest:GetSimEventRecord: the value its method 0x733754 returns is this field. It leads to a Faction.SimEvent record: a getter of its settings is handed it, Steam 0x4fa9d4, GOG 0x411c54.
-        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x1898f6, GOG 0x1f5e16
-        // +0x58: 8 bytes moved at once, one field or several: read, Steam 0x6208f3, GOG 0x5ad0bf
-        // +0x60: 8 bytes moved at once, one field or several: read, Steam 0x6208fb, GOG 0x5ad0c7
-        uint8 _pad_0058[0x10];
-        uint64 m_Unk0068;                        // +0x68  kind not proven: compared with zero, Steam 0x6225d6, GOG 0x5ae7ea
-        void* m_pSimEventUnlockSubjectTrait;     // +0x70  derived
-        //     Lua Quest:GetSimEventUnlockSubjectTrait: the value its method 0x19f5464 returns is this field.
-        // +0x78: 8 bytes moved at once, one field or several: read, Steam 0x620913, GOG 0x5ad0df
-        uint8 _pad_0078[0x8];
-        void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
-        void* m_pUnk0088;                        // +0x88  memory is reached through it, Steam 0x18bdb5, GOG 0x1f82d5
-        uint32 m_Unk0090;                        // +0x90  only moved: read, Steam 0x620937, GOG 0x5ad103
-        uint32 m_Unk0094;                        // +0x94  only moved: read, Steam 0x620943, GOG 0x5ad10f
-        uint32 m_nUnk0098;                       // +0x98  used as an unsigned number, Steam 0x4fa668, GOG 0x55661c
-        uint8 m_Unk009C;                         // +0x9C  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_bUnk009D;                        // +0x9D  set to 1, Steam 0x622ba6, GOG 0x5aed92
-    };
-    Unk0210View* m_pUnk0210;                     // +0x210  derived
-    //     Lua Quest:GetSimEventRecord, Quest:GetSimEventUnlockSubjectTrait: a pointer they read and reach the fields of its view through.
+    saved::SimEvent* m_pUnk0210;                 // +0x210  derived
+    //     Lua Quest:GetSimEventRecord, Quest:GetSimEventUnlockSubjectTrait: a pointer they read and reach its fields through. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x34fb7c, GOG 0x273cb8.
     void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x61dad0, GOG 0x5aa9a8
     // +0x218 ptr/r:i64: Lua Quest:SetSimEventResultType, Quest:SimulateSimEvent
     void* m_pUnk0220;                            // +0x220  memory is reached through it, Steam 0x19e057, GOG 0x4fcbf5
@@ -1224,22 +1196,6 @@ static_assert(offsetof(Quest::Unk01D0View, m_nUnk0298) == 0x298, "Quest::Unk01D0
 static_assert(offsetof(Quest::Unk01D0View, m_pCharacterType) == 0x430, "Quest::Unk01D0View::m_pCharacterType");
 static_assert(offsetof(Quest::Unk01E0View, m_Unk0008) == 0x8, "Quest::Unk01E0View::m_Unk0008");
 static_assert(offsetof(Quest::Unk01F8View, m_pUnk0008) == 0x8, "Quest::Unk01F8View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk0210View, m_pUnk0000) == 0x0, "Quest::Unk0210View::m_pUnk0000");
-static_assert(offsetof(Quest::Unk0210View, m_pUnk0018) == 0x18, "Quest::Unk0210View::m_pUnk0018");
-static_assert(offsetof(Quest::Unk0210View, m_Unk0020) == 0x20, "Quest::Unk0210View::m_Unk0020");
-static_assert(offsetof(Quest::Unk0210View, m_Unk002C) == 0x2C, "Quest::Unk0210View::m_Unk002C");
-static_assert(offsetof(Quest::Unk0210View, m_pUnk0040) == 0x40, "Quest::Unk0210View::m_pUnk0040");
-static_assert(offsetof(Quest::Unk0210View, m_pSimEventRecord) == 0x48, "Quest::Unk0210View::m_pSimEventRecord");
-static_assert(offsetof(Quest::Unk0210View, m_pUnk0050) == 0x50, "Quest::Unk0210View::m_pUnk0050");
-static_assert(offsetof(Quest::Unk0210View, m_Unk0068) == 0x68, "Quest::Unk0210View::m_Unk0068");
-static_assert(offsetof(Quest::Unk0210View, m_pSimEventUnlockSubjectTrait) == 0x70, "Quest::Unk0210View::m_pSimEventUnlockSubjectTrait");
-static_assert(offsetof(Quest::Unk0210View, m_pUnk0080) == 0x80, "Quest::Unk0210View::m_pUnk0080");
-static_assert(offsetof(Quest::Unk0210View, m_pUnk0088) == 0x88, "Quest::Unk0210View::m_pUnk0088");
-static_assert(offsetof(Quest::Unk0210View, m_Unk0090) == 0x90, "Quest::Unk0210View::m_Unk0090");
-static_assert(offsetof(Quest::Unk0210View, m_Unk0094) == 0x94, "Quest::Unk0210View::m_Unk0094");
-static_assert(offsetof(Quest::Unk0210View, m_nUnk0098) == 0x98, "Quest::Unk0210View::m_nUnk0098");
-static_assert(offsetof(Quest::Unk0210View, m_Unk009C) == 0x9C, "Quest::Unk0210View::m_Unk009C");
-static_assert(offsetof(Quest::Unk0210View, m_bUnk009D) == 0x9D, "Quest::Unk0210View::m_bUnk009D");
 static_assert(offsetof(Quest::Unk0250View, m_Unk0020) == 0x20, "Quest::Unk0250View::m_Unk0020");
 static_assert(offsetof(Quest::Unk0318View, m_Unk0020) == 0x20, "Quest::Unk0318View::m_Unk0020");
 static_assert(offsetof(Quest::Unk0428View, m_pUnk0000) == 0x0, "Quest::Unk0428View::m_pUnk0000");

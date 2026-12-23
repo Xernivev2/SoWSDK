@@ -342,6 +342,13 @@ virtual function is a breaking change.
   the names. A text in an object has the length the game's own copying code is told (4 texts); where none is, the comment says so.
   CHANGED: those seven had their offsets for names (`m_Unk03D0`, `m_Unk0400`, `m_Unk0460`, `m_Unk0468`; `Faction`'s `m_Unk021E`, `m_Unk0250`, `m_Unk0258`).
   114 new mutants: 2,468 in all.
+- Item 3.16, step 5: the saved objects from the engine's classes. 11 pointers of the classes have the struct of `sow/saved.hpp` they lead to:
+  `CCharacter::m_pInventory` (`saved::Inventory*`), `Quest::m_pUnk0210` (`saved::SimEvent*`), `FactionMemberProp::m_pUnk03A0` (`saved::FactionMember*`),
+  and those of `CPlayerObj`, `CWorldUICharacter`, `CombatProp`, `InventoryItem`, `PortraitLocation` and `WorldUIMenuManager`. What the classes do through
+  them joins what is known of the objects: 9 fields have a stronger type and 8 are new, 15 of them `Inventory`'s. The four keys that classes hold are typed.
+  CHANGED: the views those pointers had are gone (`CCharacter::InventoryView`, `Quest::Unk0210View` and nine more); `Quest`'s two accessor names are the save
+  code's in `saved::SimEvent`: `m_pSimEventRecord` is `m_pSimEvent`, `m_pSimEventUnlockSubjectTrait` is `m_pSubjectTrait`.
+  22 new mutants: 2,490 in all.
 
 ## 0.2.0 (2026-12-18)
 

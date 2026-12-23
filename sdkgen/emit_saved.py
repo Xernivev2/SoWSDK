@@ -396,12 +396,7 @@ class Writer:
         return ", ".join(f"{_label(b)} {by[b]}" for b in self.builds if b in by)
 
     def _faction_type(self) -> str:
-        """The struct of a faction's record: that of the records the lookup compares a key's with."""
-        find = self.work["lookup"]
-        factions = next(f for f in self.objects[find["of"]]["fields"] if f["at"] == find["path"][0])
-        at = next(f["at"] for f in factions["of"]["fields"] if f["is"] == "value" and f["kind"] == RECORD)
-        record = self.work["records"].get((f"{find['of']}[0x{factions['at']:x}]", at))
-        return record["struct"] if record is not None else "Record"
+        return _record_of(self.objects, self.work)
 
     # -- the structs -------------------------------------------------------------------------------------------------
     def _sizes(self, fields: List[Dict]) -> None:
@@ -684,6 +679,20 @@ def _bare(f):
     if isinstance(f, dict):
         return {k: v["struct"] if k == "record" else _bare(v) for k, v in f.items() if k not in ("where", "why", "found")}
     return [_bare(x) for x in f] if isinstance(f, list) else f
+
+
+def _record_of(objects: Dict[str, Dict], work: Dict) -> str:
+    """The struct of a faction's record: that of the records the lookup compares a key's with."""
+    find = work["lookup"]
+    factions = next(f for f in objects[find["of"]]["fields"] if f["at"] == find["path"][0])
+    at = next(f["at"] for f in factions["of"]["fields"] if f["is"] == "value" and f["kind"] == RECORD)
+    record = work["records"].get((f"{find['of']}[0x{factions['at']:x}]", at))
+    return record["struct"] if record is not None else "Record"
+
+
+def faction_type(docs: Dict[str, Dict], work: Dict) -> str:
+    """The struct of a faction's record, of saved_hpp's arguments."""
+    return _record_of({o["name"]: o for o in agreed(docs)[0]}, work)
 
 
 def saved_hpp(docs: Dict[str, Dict], banner: str, work: Optional[Dict] = None) -> Tuple[str, int]:

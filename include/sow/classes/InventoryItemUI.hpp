@@ -45,6 +45,7 @@ namespace db {
 struct Client_ClientFXSequence;
 struct Combat_Attack;
 struct Combat_Tree;
+struct Faction_Definition;
 struct GameData_Variable;
 struct Interface_MapDisplay_Targets;
 struct Interface_NavMarkerType;
@@ -415,8 +416,9 @@ public:
     uint8 m_bUnk08B6;                            // +0x8B6  set to 1, Steam 0x109b13, GOG 0x19ea13
     uint8 m_Unk08B7;                             // +0x8B7  kind not proven: compared with zero, Steam 0x109efe, GOG 0x19edfe
     uint8 m_Unk08B8;                             // +0x8B8  kind not proven: compared with zero, Steam 0x109ed6, GOG 0x19edd6
-    uint8 _pad_08B9[0xF];
-    uint32 m_nUnk08C8;                           // +0x8C8  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
+    uint8 _pad_08B9[0x7];
+    db::Faction_Definition* m_pUnk08C0;          // +0x8C0  a captain's faction: with +0x8C8 the key the game finds the captain by, Steam 0x59cacc, GOG 0x618eec
+    uint32 m_nUnk08C8;                           // +0x8C8  a captain's number in its faction's pool: with +0x8C0 the key the game finds the captain by, Steam 0x59cacc, GOG 0x618eec; used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
     uint8 _pad_08CC[0x4];
     uint8 m_Unk08D0;                             // +0x8D0  only moved: read, Steam 0x56f5cf, GOG 0x615113
     uint8 m_Unk08D1;                             // +0x8D1  only moved: read, Steam 0x56f5c9, GOG 0x61510d
@@ -732,6 +734,7 @@ static_assert(offsetof(InventoryItemUI, m_Unk08B5) == 0x8B5, "InventoryItemUI::m
 static_assert(offsetof(InventoryItemUI, m_bUnk08B6) == 0x8B6, "InventoryItemUI::m_bUnk08B6");
 static_assert(offsetof(InventoryItemUI, m_Unk08B7) == 0x8B7, "InventoryItemUI::m_Unk08B7");
 static_assert(offsetof(InventoryItemUI, m_Unk08B8) == 0x8B8, "InventoryItemUI::m_Unk08B8");
+static_assert(offsetof(InventoryItemUI, m_pUnk08C0) == 0x8C0, "InventoryItemUI::m_pUnk08C0");
 static_assert(offsetof(InventoryItemUI, m_nUnk08C8) == 0x8C8, "InventoryItemUI::m_nUnk08C8");
 static_assert(offsetof(InventoryItemUI, m_Unk08D0) == 0x8D0, "InventoryItemUI::m_Unk08D0");
 static_assert(offsetof(InventoryItemUI, m_Unk08D1) == 0x8D1, "InventoryItemUI::m_Unk08D1");

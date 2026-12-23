@@ -36,7 +36,7 @@ from __future__ import annotations
 import os
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from . import __version__, recordtypes
+from . import __version__, recordtypes, savedptrs
 from .facts import Member
 from .guard import checked_output
 from .inheritance import analyse
@@ -391,7 +391,7 @@ def class_header(c: Dict, parent: Optional[Dict], declared_slots: range,
     lines += [f'#include "sow/views/{n}.hpp"' for n in sorted({v["name"] for v in views.values() if v.get("shared")})]
     lines += _enums(members + [f for v in views.values() for f in v["fields"]])
     lines += ["", "namespace sow {", ""]
-    lines += recordtypes.structs(members + [f for v in views.values() for f in v["fields"]])
+    lines += recordtypes.structs(members + [f for v in views.values() for f in v["fields"]]) + savedptrs.structs(members)
 
     used = [sg for sg in sigs.values()] + [sg for *_x, sg in overridden if sg] + calls
     named_types = {t[:-1] for sg in used for t in [sg["ret"] or ""] + [p for p, _n in sg["params"]]

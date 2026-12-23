@@ -900,7 +900,7 @@ What the method each getter calls returns, read as loads from `this` (roadmap 3.
 | QuestRelay::GetSimEventRecord | +0x140 -> +0x210 -> +0x48 | i64 | 0x1a50f3c |
 | QuestRelay::GetSimEventUnlockSubjectTrait | +0x140 -> +0x210 -> +0x70 | i64 | 0x1a50f50 |
 
-## Fields of what members point to (35, in 8 views)
+## Fields of what members point to (33, in 7 views)
 
 The object a member points to, seen through the fields Lua methods reach in it (roadmap 3.4): each class declares a view of it nested in itself, with those fields and no size.
 
@@ -926,8 +926,6 @@ The object a member points to, seen through the fields Lua methods reach in it (
 | NPC | m_pUnk2CE8 (+0x2CE8) | Unk2CE8View | 0xFF0 | m_bPathfindingVIP | uint8 | lua:NPC.SetPathfindingVIP |
 | NPC | m_pUnk2CF0 (+0x2CF0) | Unk2CF0View | 0xA8 | m_pPerceptionOverride | ptr | lua:NPC.SetPerceptionOverride |
 | NavMarker | m_pUnk0180 (+0x180) | Unk0180View | 0x2C8 | m_pQuestRecord | ptr | lua:NavMarker.SetQuestRecord |
-| Quest | m_pUnk0210 (+0x210) | Unk0210View | 0x48 | m_pSimEventRecord | record:Faction_SimEvent | lua:Quest.GetSimEventRecord |
-| Quest | m_pUnk0210 (+0x210) | Unk0210View | 0x70 | m_pSimEventUnlockSubjectTrait | ptr | lua:Quest.GetSimEventUnlockSubjectTrait |
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x258 | m_pQuestRecord | ptr | lua:QuestRelay.GetQuestRecord |
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x260 | m_pQuestOverride | ptr | lua:QuestRelay.GetQuestOverride |
 | QuestRelay | m_pUnk0140 (+0x140) | Unk0140View | 0x268 | m_pAreaRecord | ptr | lua:QuestRelay.GetAreaRecord |
@@ -1108,7 +1106,7 @@ Each class's constructor and destructor store its C++ base's table; the header d
 | CCharacter | 0x26F0 | m_pSpawnArea | ptr | lua:CCharacter.GetSpawnArea, lua:CCharacter.SetSpawnArea |
 | CCharacter | 0x26F8 | m_pSpawnAlarmArea | record:AI_SpawnAmbientAlarmArea | lua:CCharacter.SetSpawnAlarmArea |
 | CCharacter | 0x2700 | m_bIsPlayer | uint8 | lua:CCharacter.IsPlayer |
-| CCharacter | 0x2708 | m_pFaction | record:Record | lua:CCharacter.GetFaction |
+| CCharacter | 0x2708 | m_pFaction | record:Faction_Definition | lua:CCharacter.GetFaction |
 | CCharacter | 0x2B08 | m_nObjectAttachedTo | uint64 | lua:CCharacter.GetObjectAttachedTo |
 | CCharacter | 0x2B20 | m_nCombatCharacterType | uint64 | lua:CCharacter.GetCombatCharacterType |
 | CCharacter | 0x2B28 | m_nPersonality | uint64 | lua:CCharacter.SetPersonality |
@@ -1910,7 +1908,7 @@ Texts refused (11):
 
 ## Fields the classes' own functions use (7010 in 237 classes)
 
-Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3423 pointers, 862 floats, 25 doubles, 147 flags, 409 integers, 2144 of a kind not proven. 6503 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
+Every place the functions of a class's table, its constructor, destructor and named methods, and all they hand the object, an address inside it or a value read from it to, use on every build, where the uses of all builds together prove its width (roadmap 3.13, sdkgen/fields.py): 3423 pointers, 862 floats, 25 doubles, 147 flags, 409 integers, 2144 of a kind not proven. 6506 have no name from any other rule and are declared by their offset (`m_pUnk`, `m_fUnk`, `m_bUnk`, `m_nUnk`; `m_Unk` where only the width is proven). `fields.json` lists them all, with every use.
 
 | Class | Fields | Declared by offset | Pointers | Floats | Flags | Integers | Width alone |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1918,7 +1916,7 @@ Every place the functions of a class's table, its constructor, destructor and na
 | CBehaviorVisualization | 443 | 435 | 266 | 34 | 3 | 49 | 91 |
 | CPlayerObj | 363 | 360 | 163 | 46 | 6 | 10 | 138 |
 | CWorldUICharacter | 237 | 233 | 119 | 35 | 3 | 9 | 71 |
-| InventoryItemUI | 222 | 214 | 101 | 19 | 2 | 8 | 92 |
+| InventoryItemUI | 222 | 215 | 101 | 19 | 2 | 8 | 92 |
 | WorldMap | 214 | 213 | 108 | 29 | 0 | 10 | 67 |
 | SpiderObject | 207 | 202 | 74 | 37 | 7 | 10 | 79 |
 | ResurrectionTower | 140 | 136 | 82 | 9 | 1 | 4 | 44 |
@@ -2085,8 +2083,8 @@ Every place the functions of a class's table, its constructor, destructor and na
 | WorldCameraController | 5 | 2 | 3 | 0 | 0 | 0 | 2 |
 | WorldMapNavMarker | 5 | 4 | 5 | 0 | 0 | 0 | 0 |
 | WorldUIInteractionPoint | 5 | 4 | 4 | 0 | 0 | 0 | 1 |
-| AISpawnerAmbientGangSimEvent | 4 | 1 | 1 | 0 | 0 | 1 | 2 |
-| AISpawnerAmbientNemesis | 4 | 2 | 1 | 0 | 0 | 2 | 1 |
+| AISpawnerAmbientGangSimEvent | 4 | 2 | 1 | 0 | 0 | 1 | 2 |
+| AISpawnerAmbientNemesis | 4 | 3 | 1 | 0 | 0 | 2 | 1 |
 | AISpawnerAmbientQuestJob | 4 | 1 | 2 | 0 | 0 | 0 | 2 |
 | CClientCinematicCrowd | 4 | 4 | 2 | 0 | 0 | 1 | 1 |
 | CharacterRangedHitBox | 4 | 3 | 4 | 0 | 0 | 0 | 0 |
@@ -2203,7 +2201,7 @@ Named members whose type their uses give (48):
 - WorldPuzzleDoor.m_nConfig +0x190: void* m_pConfig
 - WorldUIRegionPoint.m_nRegion +0x188: void* m_pRegion
 
-## What the pointers point to (10969 fields of 1474 kinds of object)
+## What the pointers point to (10658 fields of 1463 kinds of object)
 
 What the classes' functions, and all they call, do with what a pointer of a class leads to (roadmap 3.14, sdkgen/pointed.py), alike on every build. `pointers.json` lists it all, with every use.
 
@@ -2427,30 +2425,29 @@ Views several members share (74, in `include/sow/views/`):
 | WorldMapUnk05F8View | 1 | WorldMap::m_pUnk05F8, WorldMap::m_pUnk0620 |
 | WorldUIInteractableUnk0160View | 1 | WorldUIInteractable::m_pUnk0160, WorldUIRegionPoint::m_pUnk02A8 |
 
-Views of one member's object (744), nested in its class:
+Views of one member's object (733), nested in its class:
 
 | Class | Views | Fields |
 | --- | --- | --- |
 | CBehaviorVisualization | 138 | 740 |
 | DynamicObjectGroupState | 48 | 135 |
-| CPlayerObj | 45 | 2146 |
-| CCharacter | 42 | 532 |
+| CPlayerObj | 44 | 2137 |
+| CCharacter | 41 | 470 |
 | KeyFramer | 23 | 67 |
 | CClientKeyframer | 21 | 64 |
 | NPC | 18 | 1022 |
-| CWorldUICharacter | 16 | 269 |
-| Quest | 16 | 97 |
-| WorldUIMenuManager | 13 | 221 |
+| CWorldUICharacter | 15 | 223 |
+| Quest | 15 | 81 |
+| WorldUIMenuManager | 12 | 218 |
 | WorldUIFactionHierarchy | 11 | 184 |
 | AINodeBattle | 10 | 79 |
 | CWorldUICollectible | 10 | 114 |
 | CombatProjectile | 10 | 239 |
-| CombatProp | 10 | 170 |
 | AISpawnerAmbientSet | 9 | 16 |
+| CombatProp | 9 | 120 |
 | CCharacterVisualization | 8 | 64 |
 | CClientCinematicModel | 8 | 101 |
 | DynamicObjectGroup | 8 | 21 |
-| PortraitLocation | 8 | 36 |
 | AINodeRoute | 7 | 17 |
 | BaseClass | 7 | 18 |
 | FireProp | 7 | 32 |
@@ -2461,10 +2458,10 @@ Views of one member's object (744), nested in its class:
 | AISpawnerAmbientBase | 6 | 14 |
 | FireVolume | 6 | 27 |
 | InventoryModel | 6 | 29 |
+| PortraitLocation | 6 | 18 |
 | WorldMap | 6 | 45 |
 | AtmosphereSpatialBlend | 5 | 23 |
 | CombatTrapWorld | 5 | 47 |
-| FactionMemberProp | 5 | 92 |
 | InventoryItemUI | 5 | 78 |
 | QuestTrigger | 5 | 11 |
 | ScenarioOverrideVolume | 5 | 16 |
@@ -2483,7 +2480,7 @@ Views of one member's object (744), nested in its class:
 | CComplexAnimVisualization | 3 | 29 |
 | CWorldUIStash | 3 | 100 |
 | CinemaPlayer | 3 | 12 |
-| InventoryItem | 3 | 49 |
+| FactionMemberProp | 3 | 28 |
 | Prop | 3 | 27 |
 | StreamingStamp | 3 | 13 |
 | VolumeController | 3 | 13 |
@@ -2502,6 +2499,7 @@ Views of one member's object (744), nested in its class:
 | DynamicObjectGroupBrush | 2 | 4 |
 | DynamicObjectGroupPlacement | 2 | 3 |
 | Group | 2 | 6 |
+| InventoryItem | 2 | 6 |
 | PerspectivePuzzleMgr | 2 | 10 |
 | PhysicsImpulseDirectional | 2 | 6 |
 | RemoteScript | 2 | 2 |
@@ -3032,7 +3030,7 @@ CONTROL: members another rule names that a setting fills too (2, 2 of them by th
 - AISpawnVolume.m_nLayout: AI.SpawnVolume.Layout
 - CombatProp.m_pDefaultState: Combat.Prop.DefaultState
 
-## Pointers to records of the database (411: 390 to 170 types, 21 to a type not known)
+## Pointers to records of the database (402: 381 to 168 types, 21 to a type not known)
 
 Each is handed to getters of a record type on every build, or a setting that declares the type of record it leads to is stored there, or the game's own search for a setting is handed it (roadmap 3.15, sdkgen/recordtypes.py): it is declared as a pointer to that type's struct (`include/sow/db/`), or to a `db::Record`. CONTROL: at 78 a getter and a setting both show a type.
 
@@ -3119,8 +3117,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CCharacter | 0x2B98 | Faction.GruntTrait/GruntTrait | a getter of its settings is handed it |
 | CCharacter+0x2340 | 0xA0 | Character.Models/Models | a getter of its settings is handed it |
 | CCharacter+0x2340 | 0xA8 | Model.SimpleModel/SimpleModel | the setting Character.Models.SimpleModel is stored in it |
-| CCharacter+0x2348 | 0x730 | Character.Models/Models | a getter of its settings is handed it |
-| CCharacter+0x2348 | 0x738 | Inventory.SkillSetup/SkillSetup | a getter of its settings is handed it |
 | CCharacter+0x2380 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
 | CCharacter+0x2380 | 0xE0 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
 | CCharacter+0x23c0 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
@@ -3244,7 +3240,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CWorldUICharacter+0x740 | 0x528 | AudioHook.Key/Key | the setting Faction.HierarchyPreviewTypeStateData.SoundEvent is stored in it |
 | CWorldUICharacter+0x740 | 0x540 | Combat.MaterialState/MaterialState | a getter of its settings is handed it |
 | CWorldUICharacter+0x740 | 0x548 | WorldUI.InteractableFXSetup/InteractableFXSetup | the setting Faction.HierarchyPreviewTypeStateData.FXSetup is stored in it |
-| CWorldUICharacter+0x768 | 0x730 | Character.Models/Models | a getter of its settings is handed it |
 | CWorldUICollectible | 0x288 | Model/Model | a getter of its settings is handed it |
 | CWorldUICollectible | 0x480 | WorldUI.Collectible/Collectible | a getter of its settings is handed it |
 | CWorldUICollectible+0x200 | 0x540 | Combat.MaterialState/MaterialState | a getter of its settings is handed it |
@@ -3279,7 +3274,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | CombatProp | 0x510 | Model/Model | a getter of its settings is handed it |
 | CombatProp+0x3f0 | 0xA0 | Character.Models/Models | a getter of its settings is handed it |
 | CombatProp+0x3f0 | 0xA8 | Model.SimpleModel/SimpleModel | the setting Character.Models.SimpleModel is stored in it |
-| CombatProp+0x3f8 | 0x730 | Character.Models/Models | a getter of its settings is handed it |
 | CombatProp+0x4b0 | 0x4C0 | Combat.Trap/Trap | a getter of its settings is handed it |
 | CombatProp+0x4e0 | 0x38 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
 | CombatProp+0x4e0 | 0xE0 | Interface.MapDisplay.Targets/MapDisplayTargets | a getter of its settings is handed it |
@@ -3295,8 +3289,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | FactionMemberProp | 0x190 | Model/Model | a getter of its settings is handed it |
 | FactionMemberProp+0x3a8 | 0xA0 | Character.Models/Models | a getter of its settings is handed it |
 | FactionMemberProp+0x3a8 | 0xA8 | Model.SimpleModel/SimpleModel | the setting Character.Models.SimpleModel is stored in it |
-| FactionMemberProp+0x3d8 | 0x730 | Character.Models/Models | a getter of its settings is handed it |
-| FactionMemberProp+0x3d8 | 0x738 | Inventory.SkillSetup/SkillSetup | a getter of its settings is handed it |
 | FireProp | 0x130 | Fire.FireProp/FireProp | a getter of its settings is handed it |
 | FireStreamEffectPreviewer+0x128 | 0x110 | Fire.FireStreamFX/FireStreamFX | a getter of its settings is handed it |
 | FireVolume | 0x130 | PathSystem.ObstacleCosts/ObstacleCosts | a getter of its settings is handed it |
@@ -3309,7 +3301,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | InventoryItem | 0x190 | Combat.WeaponType/WeaponType | the setting Inventory.EquippedItemData.SecondaryWeaponType is stored in it |
 | InventoryItem | 0x1A0 | Combat.Buff/Buff | a getter of its settings is handed it |
 | InventoryItem+0x140 | 0x38 | Inventory.Item/Item | a getter of its settings is handed it |
-| InventoryItem+0x180 | 0x730 | Character.Models/Models | a getter of its settings is handed it |
 | InventoryItemUI | 0x1A0 | Model/Model | a getter of its settings is handed it |
 | InventoryItemUI | 0x460 | Client.ClientFXSequence/ClientFXSequence | a getter of its settings is handed it |
 | InventoryItemUI | 0x4D8 | Interface.NavMarkerType/NavMarkerType | a getter of its settings is handed it |
@@ -3371,8 +3362,6 @@ Each is handed to getters of a record type on every build, or a setting that dec
 | Quest | 0x470 | Quest.InventorySaveData/InventorySaveData | the setting Quest.Quest.InventorySaveData is stored in it |
 | Quest+0x190 | 0x0 | Quest.Objective/Objective | a getter of its settings is handed it |
 | Quest+0x1d0 | 0x430 | Combat.CharacterType/CharacterType | the setting Combat.Tree.CharacterType is stored in it |
-| Quest+0x210 | 0x40 | Faction.Definition/Definition | a getter of its settings is handed it |
-| Quest+0x210 | 0x48 | Faction.SimEvent/SimEvent | a getter of its settings is handed it |
 | Quest+0x438 | 0x28 | Quest.Quest/Quest | a getter of its settings is handed it |
 | Quest+0x438 | 0x30 | Quest.Objective/Objective | a getter of its settings is handed it |
 | Quest+0x440 | 0x28 | Combat.XPEventQuest/XPEventQuest | the setting Quest.Quest.XPReward is stored in it |
@@ -3456,6 +3445,26 @@ Not typed (4):
 - NPC+0x2EC0: a setting leads to a record, but not all that is stored there is known
 - NPC+0x2d18+0x6E8: a setting leads to a record, but not all that is stored there is known
 - Quest+0x318: a setting leads to a record, but not all that is stored there is known
+
+## The objects the game saves, from the classes (11 pointers, 4 keys)
+
+Each pointer leads to an object of `include/sow/saved.hpp`: a function that works on objects of that kind alone is handed what it points to, on every build (roadmap 3.16, sdkgen/savedptrs.py). What the classes do through it joins what the saved objects' own code does with FactionMember, FactionMemberInventory, Inventory, SMCStorage, SimEvent.
+
+- CCharacter.m_pInventory +0x2348: saved::Inventory*
+- CPlayerObj.m_pUnk2EC8 +0x2EC8: saved::SMCStorage*
+- CWorldUICharacter.m_pUnk0768 +0x768: saved::Inventory*
+- CombatProp.m_pUnk03F8 +0x3F8: saved::Inventory*
+- FactionMemberProp.m_pUnk03A0 +0x3A0: saved::FactionMember*
+- FactionMemberProp.m_pUnk03D8 +0x3D8: saved::Inventory*
+- InventoryItem.m_pUnk0180 +0x180: saved::Inventory*
+- PortraitLocation.m_pUnk0148 +0x148: saved::SMCStorage*
+- PortraitLocation.m_pUnk01A0 +0x1A0: saved::FactionMemberInventory*
+- Quest.m_pUnk0210 +0x210: saved::SimEvent*
+- WorldUIMenuManager.m_pUnk0428 +0x428: saved::SimEvent*
+- AISpawnerAmbientGangSimEvent +0x1C8: a captain's key
+- AISpawnerAmbientNemesis +0x1C0: a captain's key
+- CCharacter +0x2708: a captain's key
+- InventoryItemUI +0x8C0: a captain's key
 
 Refused (15):
 

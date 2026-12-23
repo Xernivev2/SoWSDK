@@ -392,7 +392,7 @@ struct FactionMemberInventory {
     uint32 m_nUnk00F0;  // +0xF0; used as an unsigned number, Steam 0x2ebc1e, GOG 0x49a2ba
     uint8 m_Unk00F4;  // +0xF4; kind not proven: compared with zero, Steam 0x2ebc89, GOG 0x49a325
     uint8 _pad_00F5[0x3];
-    uint64 m_Unk00F8;  // +0xF8; kind not proven: compared with zero, Steam 0x2eb71b, GOG 0x499db7
+    void* m_pUnk00F8;  // +0xF8; memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
 };
 
 // FactionMember, 0x528 bytes (freed at Steam 0xf67fe0, GOG 0xf8a390); in the save code of Steam 0x1bc159c, 0x1bc20b0, 0x1bc45a8; GOG 0x1bdf784, 0x1be0298, 0x1be2640
@@ -882,7 +882,8 @@ struct Inventory {
         uint8 m_bUnk0014;  // +0x14; set to 1, Steam 0x4f243b, GOG 0x51de53
         uint8 _pad_0015[0x3];
     };
-    uint8 _pad_0000[0x10];
+    void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x10e0154, GOG 0x51f3cf
+    uint8 _pad_0008[0x8];
     void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x4f3c78, GOG 0x51f6a8
     Unk0018Entry m_aUnk0018[10];  // +0x18; 10 of them: the code has them indexed or built, as at Steam 0x1c0840, GOG 0x171ee4
     Unk01A8Entry m_aUnk01A8[15];  // +0x1A8; 15 of them: the code has them indexed or built, as at Steam 0x3ffe2c, GOG 0x2206d4
@@ -891,10 +892,13 @@ struct Inventory {
     Range<uint64> m_aUnk0408;  // +0x408; a list the code uses, Steam 0x6f38d8, GOG 0x6f94b8; each: nothing shows its kind
     uint32 m_nUnk0418;  // +0x418; used as an unsigned number, Steam 0x6f3905, GOG 0x6f94e5
     uint8 m_bUnk041C;  // +0x41C; set to 1, Steam 0x6f3986, GOG 0x6f9566
-    uint8 _pad_041D[0x23];
+    uint8 _pad_041D[0xB];
+    void* m_pUnk0428;  // +0x428; memory is reached through it, Steam 0x11cdbf, GOG 0x1f9f82
+    void* m_pUnk0430;  // +0x430; memory is reached through it, Steam 0x11cdca, GOG 0x3312b6
+    uint8 _pad_0438[0x8];
     void* m_pUnk0440;  // +0x440; memory is reached through it, Steam 0x10c387, GOG 0x171f6e
-    uint64 m_Unk0448;  // +0x448; kind not proven: compared with zero, Steam 0x4f4747, GOG 0x1a2733
-    uint64 m_Unk0450;  // +0x450; kind not proven: compared with zero, Steam 0xf91356, GOG 0xfb5956
+    void* m_pUnk0448;  // +0x448; memory is reached through it, Steam 0x1093a6, GOG 0x1a00c6
+    void* m_pUnk0450;  // +0x450; memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     SocketMgr* m_pSocketMgr;  // +0x458
     Range<SequenceEntry*> m_aSequence;  // +0x460
     uint32 m_nUnk0470;  // +0x470; used as an unsigned number, Steam 0x1bc727d, GOG 0x1be5315
@@ -905,13 +909,13 @@ struct Inventory {
     uint8 m_Unk048C;  // +0x48C; kind not proven: compared with zero, Steam 0x1bc720e, GOG 0x1be52a6
     uint8 _pad_048D[0x3];
     void* m_pUnk0490;  // +0x490; memory is reached through it, Steam 0xcf6c1d, GOG 0xcd1c0d
-    uint64 m_Unk0498;  // +0x498; kind not proven: compared with zero, Steam 0x7cef87, GOG 0x7cb35f
-    uint64 m_Unk04A0;  // +0x4A0; kind not proven: compared with zero, Steam 0x7df453, GOG 0x7db6fb
+    void* m_pUnk0498;  // +0x498; memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk04A0;  // +0x4A0; memory is reached through it, Steam 0x10947b2, GOG 0x10d6740
     void* m_pUnk04A8;  // +0x4A8; memory is reached through it, Steam 0x4f48ff, GOG 0x61a4df
-    uint64 m_Unk04B0;  // +0x4B0; kind not proven: compared with zero, Steam 0x1bc88d7, GOG 0x1be696f
-    uint64 m_Unk04B8;  // +0x4B8; kind not proven: compared with zero, Steam 0x1bc8907, GOG 0x1be699f
-    uint64 m_Unk04C0;  // +0x4C0; kind not proven: compared with zero, Steam 0xcf233b, GOG 0xccd32b
-    uint64 m_Unk04C8;  // +0x4C8; kind not proven: compared with zero, Steam 0x1c1e94, GOG 0x173538
+    void* m_pUnk04B0;  // +0x4B0; memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk04B8;  // +0x4B8; memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk04C0;  // +0x4C0; memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
+    void* m_pUnk04C8;  // +0x4C8; memory is reached through it, Steam 0x42bcae, GOG 0x4fcbf5
     EquipmentEntry m_aEquipment04D0[10];  // +0x4D0
     EquipmentEntry m_aEquipment05C0[15];  // +0x5C0
     uint32 m_nUnk0728;  // +0x728; used as an unsigned number, Steam 0x11f2ac, GOG 0x329a3c
@@ -932,10 +936,16 @@ struct Inventory {
     uint8 m_Unk076F;  // +0x76F; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk0770;  // +0x770; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 m_Unk0771;  // +0x771; kind not proven: set to 1, Steam 0x1bccf74, GOG 0x1beb00c
-    uint8 _pad_0772[0x6];
+    uint8 m_nUnk0772;  // +0x772; masked, Steam 0x2afe9e, GOG 0x490a7a
+    uint8 _pad_0773[0x5];
     Range<db::Record*> m_aAppliedLoadout;  // +0x778
     uint32 m_nUnk0788;  // +0x788; used as an unsigned number, Steam 0x2ebc1e, GOG 0x49a2ba
     uint8 m_Unk078C;  // +0x78C; kind not proven: compared with zero, Steam 0x2ebc89, GOG 0x49a325
+    uint8 _pad_078D[0xB];
+    void* m_pUnk0798;  // +0x798; memory is reached through it, Steam 0x17bd3fc, GOG 0x17e8014
+    void* m_pUnk07A0;  // +0x7A0; memory is reached through it, Steam 0x1bc9625, GOG 0x1be76bd
+    uint8 _pad_07A8[0x8];
+    uint64 m_Unk07B0;  // +0x7B0; kind not proven: compared with zero, Steam 0x1bc9608, GOG 0x1be76a0
 };
 
 // Item, 0x30 bytes (freed at Steam 0x4f1c60, GOG 0x51d678); in the save code of Steam 0x1c687c8; GOG 0x1c83694
@@ -1348,7 +1358,7 @@ struct SimEvent {
     uint8 _pad_0078[0x8];
     db::Record* m_pSequenceGroup;  // +0x80; looked up in Faction/SimEvent/SequenceGroup as it is loaded; saved, Steam 0x1bf06b4, GOG 0x1c0df68
     db::Record* m_pSequenceItem;  // +0x88; looked up in Faction/SimEvent/SequenceItem as it is loaded; saved, Steam 0x1bf06ca, GOG 0x1c0df7e
-    uint8 _pad_0090[0x4];
+    uint32 m_Unk0090;  // +0x90; only moved: read, Steam 0x620937, GOG 0x5ad103
     uint32 m_nSimEventID;  // +0x94; saved, Steam 0x1bf0603, GOG 0x1c0deb7
     uint32 m_nLifeSpanTimeStamp;  // +0x98; saved, Steam 0x1bf0665, GOG 0x1c0df19
     uint8 m_Unk009C;  // +0x9C; kind not proven: compared with zero, Steam 0x1bb9bfc, GOG 0x1bd7e60
@@ -1633,7 +1643,7 @@ static_assert(offsetof(FactionMemberInventory, m_Unk00DC) == 0xDC, "FactionMembe
 static_assert(offsetof(FactionMemberInventory, m_aNonEquipmentItem) == 0xE0, "FactionMemberInventory::m_aNonEquipmentItem");
 static_assert(offsetof(FactionMemberInventory, m_nUnk00F0) == 0xF0, "FactionMemberInventory::m_nUnk00F0");
 static_assert(offsetof(FactionMemberInventory, m_Unk00F4) == 0xF4, "FactionMemberInventory::m_Unk00F4");
-static_assert(offsetof(FactionMemberInventory, m_Unk00F8) == 0xF8, "FactionMemberInventory::m_Unk00F8");
+static_assert(offsetof(FactionMemberInventory, m_pUnk00F8) == 0xF8, "FactionMemberInventory::m_pUnk00F8");
 static_assert(sizeof(FactionMemberInventory) == 0x100, "FactionMemberInventory");
 static_assert(offsetof(FactionMember, m_pUnk0000) == 0x0, "FactionMember::m_pUnk0000");
 static_assert(offsetof(FactionMember, m_Unk0008) == 0x8, "FactionMember::m_Unk0008");
@@ -1941,6 +1951,7 @@ static_assert(offsetof(HierarchyMenuOverrides, m_pInventory) == 0x8, "HierarchyM
 static_assert(offsetof(HierarchyMenuOverrides, m_pRole) == 0x10, "HierarchyMenuOverrides::m_pRole");
 static_assert(offsetof(HierarchyMenuOverrides, m_bPlayerFollower) == 0x18, "HierarchyMenuOverrides::m_bPlayerFollower");
 static_assert(sizeof(HierarchyMenuOverrides) == 0x20, "HierarchyMenuOverrides");
+static_assert(offsetof(Inventory, m_pUnk0000) == 0x0, "Inventory::m_pUnk0000");
 static_assert(offsetof(Inventory, m_pUnk0010) == 0x10, "Inventory::m_pUnk0010");
 static_assert(offsetof(Inventory::Unk0018Entry, m_Unk0008) == 0x8, "Inventory::Unk0018Entry::m_Unk0008");
 static_assert(offsetof(Inventory::Unk0018Entry, m_pUnk0020) == 0x20, "Inventory::Unk0018Entry::m_pUnk0020");
@@ -1954,9 +1965,11 @@ static_assert(offsetof(Inventory, m_Unk0400) == 0x400, "Inventory::m_Unk0400");
 static_assert(offsetof(Inventory, m_aUnk0408) == 0x408, "Inventory::m_aUnk0408");
 static_assert(offsetof(Inventory, m_nUnk0418) == 0x418, "Inventory::m_nUnk0418");
 static_assert(offsetof(Inventory, m_bUnk041C) == 0x41C, "Inventory::m_bUnk041C");
+static_assert(offsetof(Inventory, m_pUnk0428) == 0x428, "Inventory::m_pUnk0428");
+static_assert(offsetof(Inventory, m_pUnk0430) == 0x430, "Inventory::m_pUnk0430");
 static_assert(offsetof(Inventory, m_pUnk0440) == 0x440, "Inventory::m_pUnk0440");
-static_assert(offsetof(Inventory, m_Unk0448) == 0x448, "Inventory::m_Unk0448");
-static_assert(offsetof(Inventory, m_Unk0450) == 0x450, "Inventory::m_Unk0450");
+static_assert(offsetof(Inventory, m_pUnk0448) == 0x448, "Inventory::m_pUnk0448");
+static_assert(offsetof(Inventory, m_pUnk0450) == 0x450, "Inventory::m_pUnk0450");
 static_assert(offsetof(Inventory, m_pSocketMgr) == 0x458, "Inventory::m_pSocketMgr");
 static_assert(offsetof(Inventory::SequenceEntry, m_Unk0000) == 0x0, "Inventory::SequenceEntry::m_Unk0000");
 static_assert(offsetof(Inventory::SequenceEntry, m_pItemSequence) == 0x10, "Inventory::SequenceEntry::m_pItemSequence");
@@ -1969,13 +1982,13 @@ static_assert(offsetof(Inventory, m_aCombined) == 0x478, "Inventory::m_aCombined
 static_assert(offsetof(Inventory, m_nUnk0488) == 0x488, "Inventory::m_nUnk0488");
 static_assert(offsetof(Inventory, m_Unk048C) == 0x48C, "Inventory::m_Unk048C");
 static_assert(offsetof(Inventory, m_pUnk0490) == 0x490, "Inventory::m_pUnk0490");
-static_assert(offsetof(Inventory, m_Unk0498) == 0x498, "Inventory::m_Unk0498");
-static_assert(offsetof(Inventory, m_Unk04A0) == 0x4A0, "Inventory::m_Unk04A0");
+static_assert(offsetof(Inventory, m_pUnk0498) == 0x498, "Inventory::m_pUnk0498");
+static_assert(offsetof(Inventory, m_pUnk04A0) == 0x4A0, "Inventory::m_pUnk04A0");
 static_assert(offsetof(Inventory, m_pUnk04A8) == 0x4A8, "Inventory::m_pUnk04A8");
-static_assert(offsetof(Inventory, m_Unk04B0) == 0x4B0, "Inventory::m_Unk04B0");
-static_assert(offsetof(Inventory, m_Unk04B8) == 0x4B8, "Inventory::m_Unk04B8");
-static_assert(offsetof(Inventory, m_Unk04C0) == 0x4C0, "Inventory::m_Unk04C0");
-static_assert(offsetof(Inventory, m_Unk04C8) == 0x4C8, "Inventory::m_Unk04C8");
+static_assert(offsetof(Inventory, m_pUnk04B0) == 0x4B0, "Inventory::m_pUnk04B0");
+static_assert(offsetof(Inventory, m_pUnk04B8) == 0x4B8, "Inventory::m_pUnk04B8");
+static_assert(offsetof(Inventory, m_pUnk04C0) == 0x4C0, "Inventory::m_pUnk04C0");
+static_assert(offsetof(Inventory, m_pUnk04C8) == 0x4C8, "Inventory::m_pUnk04C8");
 static_assert(offsetof(Inventory::EquipmentEntry, m_aEquipment) == 0x0, "Inventory::EquipmentEntry::m_aEquipment");
 static_assert(offsetof(Inventory::EquipmentEntry, m_nUnk0010) == 0x10, "Inventory::EquipmentEntry::m_nUnk0010");
 static_assert(offsetof(Inventory::EquipmentEntry, m_bUnk0014) == 0x14, "Inventory::EquipmentEntry::m_bUnk0014");
@@ -1997,9 +2010,13 @@ static_assert(offsetof(Inventory, m_Unk076E) == 0x76E, "Inventory::m_Unk076E");
 static_assert(offsetof(Inventory, m_Unk076F) == 0x76F, "Inventory::m_Unk076F");
 static_assert(offsetof(Inventory, m_Unk0770) == 0x770, "Inventory::m_Unk0770");
 static_assert(offsetof(Inventory, m_Unk0771) == 0x771, "Inventory::m_Unk0771");
+static_assert(offsetof(Inventory, m_nUnk0772) == 0x772, "Inventory::m_nUnk0772");
 static_assert(offsetof(Inventory, m_aAppliedLoadout) == 0x778, "Inventory::m_aAppliedLoadout");
 static_assert(offsetof(Inventory, m_nUnk0788) == 0x788, "Inventory::m_nUnk0788");
 static_assert(offsetof(Inventory, m_Unk078C) == 0x78C, "Inventory::m_Unk078C");
+static_assert(offsetof(Inventory, m_pUnk0798) == 0x798, "Inventory::m_pUnk0798");
+static_assert(offsetof(Inventory, m_pUnk07A0) == 0x7A0, "Inventory::m_pUnk07A0");
+static_assert(offsetof(Inventory, m_Unk07B0) == 0x7B0, "Inventory::m_Unk07B0");
 static_assert(offsetof(Item, m_pItemRecord) == 0x0, "Item::m_pItemRecord");
 static_assert(offsetof(Item, m_aEquipmentIds) == 0x8, "Item::m_aEquipmentIds");
 static_assert(offsetof(Item, m_Unk001C) == 0x1C, "Item::m_Unk001C");
@@ -2281,6 +2298,7 @@ static_assert(offsetof(SimEvent, m_pSubjectTraitPicker) == 0x68, "SimEvent::m_pS
 static_assert(offsetof(SimEvent, m_pSubjectTrait) == 0x70, "SimEvent::m_pSubjectTrait");
 static_assert(offsetof(SimEvent, m_pSequenceGroup) == 0x80, "SimEvent::m_pSequenceGroup");
 static_assert(offsetof(SimEvent, m_pSequenceItem) == 0x88, "SimEvent::m_pSequenceItem");
+static_assert(offsetof(SimEvent, m_Unk0090) == 0x90, "SimEvent::m_Unk0090");
 static_assert(offsetof(SimEvent, m_nSimEventID) == 0x94, "SimEvent::m_nSimEventID");
 static_assert(offsetof(SimEvent, m_nLifeSpanTimeStamp) == 0x98, "SimEvent::m_nLifeSpanTimeStamp");
 static_assert(offsetof(SimEvent, m_Unk009C) == 0x9C, "SimEvent::m_Unk009C");

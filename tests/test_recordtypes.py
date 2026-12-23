@@ -324,12 +324,13 @@ def test_the_members_in_the_headers(found):
         used = set(re.findall(r"^ +db::(\w+)\* m_\w+;", s, re.M))
         head = re.search(r"^namespace db \{\n((?:struct \w+;\n)+)\}  // namespace db$", s, re.M)
         assert used == set(re.findall(r"struct (\w+);", head[1]) if head else ()), n
-    assert sum(len(re.findall(r"^ +db::\w+\* m_\w+;", s, re.M)) for s in text.values()) == 409
+    assert sum(len(re.findall(r"^ +db::\w+\* m_\w+;", s, re.M)) for s in text.values()) == 403
     assert re.search(r"^    db::Record\* m_pUnk0050; +// \+0x50  it leads to a record: the game's search for a setting is handed it, "
                      r"Steam 0x25180c, GOG 0x10d754;", text["BaseClass.hpp"], re.M)
     for (cls, off), r in found[4][0].items():
         if "+" not in cls:
-            assert re.search(rf"^    db::{r['struct']}\* m_\w+; +// \+0x{off:X}  ", text[f"{cls}.hpp"], re.M), (cls, off)
+            struct = "Faction_Definition" if (cls, off) == ("CCharacter", 0x2708) else r["struct"]      # half of a captain's key (savedptrs.py)
+            assert re.search(rf"^    db::{struct}\* m_\w+; +// \+0x{off:X}  ", text[f"{cls}.hpp"], re.M), (cls, off)
 
 
 NAMED = {                                           # by the game's Lua names and its editor's properties
@@ -338,7 +339,7 @@ NAMED = {                                           # by the game's Lua names an
     ("AISpawnerVignetteSet", "m_pGatherParams"): "AI_GatherParams", ("AlarmAreaListener", "m_pAlarmAreaRecord"): "AI_SpawnAmbientAlarmArea",
     ("CCharacter", "m_pSpawnAlarmArea"): "AI_SpawnAmbientAlarmArea", ("CombatProp", "m_pDefaultState"): "Combat_AppliedState",
     ("InventoryItemUISpawner", "m_pItem"): "Inventory_Item", ("NPC", "m_pDisptachConfig"): "AI_DispatchConfig", ("Quest", "m_pQuestRecord"): "Quest_Quest",
-    ("Quest", "m_pQuestOverride"): "Quest_Quest", ("Quest", "m_pSimEventRecord"): "Faction_SimEvent",
+    ("Quest", "m_pQuestOverride"): "Quest_Quest",
     ("WeatherAtmosphereController", "m_pForecast"): "Weather_Forecast", ("WorldUIRegionPoint", "m_pRegion"): "Region_Region"}
 
 
