@@ -80,7 +80,7 @@ n("a float parameter is not known", '((GIVEN, 4 + i), (), 0, 4, NONE) for i in r
 n("a callee is told nothing", "tell = tuple(told(vals.get(r)) for r in", "tell = tuple(None for r in", _CALL, OW)
 n("a function between forgets its caller's", "says = tuple((tell[v[1]] if tell else None) if", "says = tuple(None if", _CALL, OW)
 n("a parameter no caller explains is told by its number", 'if v is not None and fits(v[2], size) else SET', "if v is not None and fits(v[2], size) else use", _CALL, OW)
-n("one caller speaks for all", "under | tested(guards, b), says if any(says) else ())", "under | tested(guards, b), ())", _CALL, OW)
+n("one caller speaks for all", "under | tested(guards, b), says if any(says) else (), made if", "under | tested(guards, b), (), made if", _CALL, OW)
 
 # what fields.py makes of them
 n("a setting of any width is an address", 'return plain(use) if not use.startswith(STORED) else "address" if use != STORED and width == 8 else None',

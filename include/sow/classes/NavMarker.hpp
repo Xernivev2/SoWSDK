@@ -10,7 +10,7 @@
 #include "sow/views/CPlayerObjUnk3B60View.hpp"
 #include "sow/views/CPlayerObjUnk3B70View.hpp"
 #include "sow/views/CPlayerObjUnk3BB8View.hpp"
-#include "sow/views/CPlayerObjUnk3E38View.hpp"
+#include "sow/views/CPlayerObjUnk3E38Entry.hpp"
 #include "sow/views/NavMarkerUnk0180View.hpp"
 
 namespace sow {
@@ -164,28 +164,28 @@ public:
         uint64 m_Unk0080;                        // +0x80  kind not proven: used as an integer, Steam 0x1bb330, GOG 0x375a40
         uint8 _pad_0088[0x138];
         uint32 m_nUnk01C0;                       // +0x1C0  used as an integer, Steam 0x1bb346, GOG 0x375a56
-        // +0x18290: 8 bytes moved at once, one field or several: read, Steam 0x5db61b, GOG 0x186a87
-        uint8 _pad_01C4[0x180D4];
+        uint8 _pad_01C4[0x180CC];
+        void* m_pUnk18290;                       // +0x18290  an address is stored in it, Steam 0x5db628, GOG 0x186a94
         void* m_pUnk18298;                       // +0x18298  memory is reached through it, Steam 0x5db59e, GOG 0x186a0a
         void* m_pUnk182A0;                       // +0x182A0  memory is reached through it, Steam 0x18d905, GOG 0x186ac5
         uint32 m_nUnk182A8;                      // +0x182A8  used as an integer, Steam 0x5db667, GOG 0x186ad3
-        // +0x182B0: 8 bytes moved at once, one field or several: read, Steam 0x43076c, GOG 0x528bd8
-        uint8 _pad_182AC[0xC];
+        uint8 _pad_182AC[0x4];
+        void* m_pUnk182B0;                       // +0x182B0  an address is stored in it, Steam 0x430779, GOG 0x528be5
         void* m_pUnk182B8;                       // +0x182B8  memory is reached through it, Steam 0x430717, GOG 0x528b83
         void* m_pUnk182C0;                       // +0x182C0  memory is reached through it, Steam 0x18d905, GOG 0x165c74
         uint32 m_nUnk182C8;                      // +0x182C8  used as an integer, Steam 0x4307b8, GOG 0x528c24
-        // +0x182D0: 8 bytes moved at once, one field or several: read, Steam 0x1779238, GOG 0x17a447c
-        uint8 _pad_182CC[0xC];
+        uint8 _pad_182CC[0x4];
+        void* m_pUnk182D0;                       // +0x182D0  an address is stored in it, Steam 0x1779245, GOG 0x17a4489
         void* m_pUnk182D8;                       // +0x182D8  memory is reached through it, Steam 0x10e155a, GOG 0x112e290
         void* m_pUnk182E0;                       // +0x182E0  memory is reached through it, Steam 0x18d905, GOG 0x165c74
         uint32 m_nUnk182E8;                      // +0x182E8  used as an integer, Steam 0x1779284, GOG 0x17a44c8
-        // +0x182F0: 8 bytes moved at once, one field or several: read, Steam 0x66bab3, GOG 0x66122b
-        uint8 _pad_182EC[0xC];
+        uint8 _pad_182EC[0x4];
+        void* m_pUnk182F0;                       // +0x182F0  an address is stored in it, Steam 0x66bac0, GOG 0x661238
         void* m_pUnk182F8;                       // +0x182F8  memory is reached through it, Steam 0x66ba36, GOG 0x6611ae
         void* m_pUnk18300;                       // +0x18300  memory is reached through it, Steam 0x1aa4b3, GOG 0x28b7b3
         uint32 m_nUnk18308;                      // +0x18308  used as an integer, Steam 0x66baff, GOG 0x661277
-        // +0x18310: 8 bytes moved at once, one field or several: read, Steam 0x4123c2, GOG 0x528672
-        uint8 _pad_1830C[0xC];
+        uint8 _pad_1830C[0x4];
+        void* m_pUnk18310;                       // +0x18310  an address is stored in it, Steam 0x4123cf, GOG 0x52867f
         void* m_pUnk18318;                       // +0x18318  memory is reached through it, Steam 0x4122e8, GOG 0x528598
         void* m_pUnk18320;                       // +0x18320  memory is reached through it, Steam 0x412402, GOG 0x5286b2
         uint32 m_nUnk18328;                      // +0x18328  used as an integer, Steam 0x412414, GOG 0x5286c4
@@ -212,11 +212,7 @@ public:
     uint8 m_Unk0289;                             // +0x289  kind not proven: set to 1, Steam 0x2eb5e0, GOG 0x499c7c
     uint8 m_Unk028A;                             // +0x28A  only moved: read, Steam 0x10a8da, GOG 0x47ddde
     uint8 _pad_028B[0x235];
-    CPlayerObjUnk3E38View* m_pUnk04C0;           // +0x4C0  memory is reached through it, Steam 0x109d0e, GOG 0x19ec0e
-    uint64 m_Unk04C8;                            // +0x4C8  kind not proven: used as an integer, Steam 0x60cf2e, GOG 0x282f4a
-    uint8 _pad_04D0[0x4];
-    uint8 m_Unk04D4;                             // +0x4D4  kind not proven: compared with zero, Steam 0x60cf3a, GOG 0x282f56
-    uint8 _pad_04D5[0x3];
+    DynArray<CPlayerObjUnk3E38Entry> m_aUnk04C0; // +0x4C0  a list that grows: code frees it where it lies, Steam 0x60cf3a, GOG 0x282f56
     uint64 m_Unk04D8;                            // +0x4D8  kind not proven: compared, Steam 0x109ab2, GOG 0x19eeb2
     uint8 m_Unk04E0;                             // +0x4E0  kind not proven: compared, Steam 0x109abd, GOG 0x19eebd
     uint8 _pad_04E1[0x7];
@@ -291,9 +287,7 @@ static_assert(offsetof(NavMarker, m_nUnk027C) == 0x27C, "NavMarker::m_nUnk027C")
 static_assert(offsetof(NavMarker, m_nUnk0288) == 0x288, "NavMarker::m_nUnk0288");
 static_assert(offsetof(NavMarker, m_Unk0289) == 0x289, "NavMarker::m_Unk0289");
 static_assert(offsetof(NavMarker, m_Unk028A) == 0x28A, "NavMarker::m_Unk028A");
-static_assert(offsetof(NavMarker, m_pUnk04C0) == 0x4C0, "NavMarker::m_pUnk04C0");
-static_assert(offsetof(NavMarker, m_Unk04C8) == 0x4C8, "NavMarker::m_Unk04C8");
-static_assert(offsetof(NavMarker, m_Unk04D4) == 0x4D4, "NavMarker::m_Unk04D4");
+static_assert(offsetof(NavMarker, m_aUnk04C0) == 0x4C0, "NavMarker::m_aUnk04C0");
 static_assert(offsetof(NavMarker, m_Unk04D8) == 0x4D8, "NavMarker::m_Unk04D8");
 static_assert(offsetof(NavMarker, m_Unk04E0) == 0x4E0, "NavMarker::m_Unk04E0");
 static_assert(offsetof(NavMarker, m_Unk04E8) == 0x4E8, "NavMarker::m_Unk04E8");
@@ -317,18 +311,23 @@ static_assert(offsetof(NavMarker, m_Unk0548) == 0x548, "NavMarker::m_Unk0548");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk0078) == 0x78, "NavMarker::Unk0230View::m_pUnk0078");
 static_assert(offsetof(NavMarker::Unk0230View, m_Unk0080) == 0x80, "NavMarker::Unk0230View::m_Unk0080");
 static_assert(offsetof(NavMarker::Unk0230View, m_nUnk01C0) == 0x1C0, "NavMarker::Unk0230View::m_nUnk01C0");
+static_assert(offsetof(NavMarker::Unk0230View, m_pUnk18290) == 0x18290, "NavMarker::Unk0230View::m_pUnk18290");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk18298) == 0x18298, "NavMarker::Unk0230View::m_pUnk18298");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk182A0) == 0x182A0, "NavMarker::Unk0230View::m_pUnk182A0");
 static_assert(offsetof(NavMarker::Unk0230View, m_nUnk182A8) == 0x182A8, "NavMarker::Unk0230View::m_nUnk182A8");
+static_assert(offsetof(NavMarker::Unk0230View, m_pUnk182B0) == 0x182B0, "NavMarker::Unk0230View::m_pUnk182B0");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk182B8) == 0x182B8, "NavMarker::Unk0230View::m_pUnk182B8");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk182C0) == 0x182C0, "NavMarker::Unk0230View::m_pUnk182C0");
 static_assert(offsetof(NavMarker::Unk0230View, m_nUnk182C8) == 0x182C8, "NavMarker::Unk0230View::m_nUnk182C8");
+static_assert(offsetof(NavMarker::Unk0230View, m_pUnk182D0) == 0x182D0, "NavMarker::Unk0230View::m_pUnk182D0");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk182D8) == 0x182D8, "NavMarker::Unk0230View::m_pUnk182D8");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk182E0) == 0x182E0, "NavMarker::Unk0230View::m_pUnk182E0");
 static_assert(offsetof(NavMarker::Unk0230View, m_nUnk182E8) == 0x182E8, "NavMarker::Unk0230View::m_nUnk182E8");
+static_assert(offsetof(NavMarker::Unk0230View, m_pUnk182F0) == 0x182F0, "NavMarker::Unk0230View::m_pUnk182F0");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk182F8) == 0x182F8, "NavMarker::Unk0230View::m_pUnk182F8");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk18300) == 0x18300, "NavMarker::Unk0230View::m_pUnk18300");
 static_assert(offsetof(NavMarker::Unk0230View, m_nUnk18308) == 0x18308, "NavMarker::Unk0230View::m_nUnk18308");
+static_assert(offsetof(NavMarker::Unk0230View, m_pUnk18310) == 0x18310, "NavMarker::Unk0230View::m_pUnk18310");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk18318) == 0x18318, "NavMarker::Unk0230View::m_pUnk18318");
 static_assert(offsetof(NavMarker::Unk0230View, m_pUnk18320) == 0x18320, "NavMarker::Unk0230View::m_pUnk18320");
 static_assert(offsetof(NavMarker::Unk0230View, m_nUnk18328) == 0x18328, "NavMarker::Unk0230View::m_nUnk18328");

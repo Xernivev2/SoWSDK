@@ -61,15 +61,16 @@ public:
     Reference<BaseClass> m_refUnk03D8;           // +0x3D8  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x10ee40; a BaseClass: a function it is handed to uses that class's own part, Steam 0x14554c, GOG 0x10cc18
     struct Unk0400Entry {
         struct Unk0000View : ObjectView {
+            // 0xD0 bytes, as built by Steam 0x6c2130, GOG 0x6c2824
             Reference<BaseClass> m_refUnk0000;       // +0x0  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x190f3c, GOG 0x10ee40
-            void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-            uint32 m_nUnk0030;                       // +0x30  used as an unsigned number, Steam 0x4c7385, GOG 0x2df46d
+            void* m_pUnk0028;                        // +0x28  memory is reached through it, Steam 0x4c78e3, GOG 0x164c3e
+            uint32 m_nUnk0030;                       // +0x30  used as an unsigned number, Steam 0x4c7385, GOG 0x164c20
             float m_fUnk0034;                        // +0x34  a float instruction uses it, Steam 0x3406fa, GOG 0x1327be
             uint32 m_Unk0038;                        // +0x38  kind not proven: compared, Steam 0x34078f, GOG 0x132853
             float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x257a27, GOG 0x113967
             float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x257a2c, GOG 0x11396c
             float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x257a32, GOG 0x113972
-            uint8 m_Unk0048;                         // +0x48  kind not proven: compared, Steam 0x340990, GOG 0x132a54
+            uint8 m_bAimerIsObjectRelative;          // +0x48  the setting Character.Models.Skeletons.TrackerNodes.AimerIsObjectRelative fills it, Steam 0x4c77de, GOG 0x1654f6; kind not proven: compared, Steam 0x340990, GOG 0x132a54
             uint8 _pad_0049[0x3];
             float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x341089, GOG 0x13314d
             float m_fUnk0050;                        // +0x50  a float instruction uses it, Steam 0x341063, GOG 0x133127
@@ -120,6 +121,7 @@ static_assert(offsetof(CharacterProp::Unk0400Entry, m_Unk0014) == 0x14, "Charact
 static_assert(offsetof(CharacterProp::Unk0400Entry, m_Unk0015) == 0x15, "CharacterProp::Unk0400Entry::m_Unk0015");
 static_assert(offsetof(CharacterProp::Unk0400Entry, m_fUnk0018) == 0x18, "CharacterProp::Unk0400Entry::m_fUnk0018");
 static_assert(offsetof(CharacterProp::Unk0400Entry, m_fUnk001C) == 0x1C, "CharacterProp::Unk0400Entry::m_fUnk001C");
+static_assert(sizeof(CharacterProp::Unk0400Entry::Unk0000View) == 0xD0, "CharacterProp::Unk0400Entry::Unk0000View size");
 static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_refUnk0000) == 0x0, "CharacterProp::Unk0400Entry::Unk0000View::m_refUnk0000");
 static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_pUnk0028) == 0x28, "CharacterProp::Unk0400Entry::Unk0000View::m_pUnk0028");
 static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_nUnk0030) == 0x30, "CharacterProp::Unk0400Entry::Unk0000View::m_nUnk0030");
@@ -128,7 +130,7 @@ static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_Unk0038) == 0
 static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk003C) == 0x3C, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk003C");
 static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0040) == 0x40, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0040");
 static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0044) == 0x44, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0044");
-static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_Unk0048) == 0x48, "CharacterProp::Unk0400Entry::Unk0000View::m_Unk0048");
+static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_bAimerIsObjectRelative) == 0x48, "CharacterProp::Unk0400Entry::Unk0000View::m_bAimerIsObjectRelative");
 static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk004C) == 0x4C, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk004C");
 static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0050) == 0x50, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0050");
 static_assert(offsetof(CharacterProp::Unk0400Entry::Unk0000View, m_fUnk0054) == 0x54, "CharacterProp::Unk0400Entry::Unk0000View::m_fUnk0054");

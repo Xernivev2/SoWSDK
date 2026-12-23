@@ -153,6 +153,70 @@ def test_a_step_is_no_width():
     assert [u for u in fields.to_json({0x20: {("steps", 0x18): (1, 1)}})[0]["uses"]] == [["steps", 0x18, "0x1", "0x1"]]
 
 
+PUT = {"byte": "C6433400", "first": "4883632000", "last": "4883632800", "room": "83633000"}       # 0 in each part of the list at [rbx + 0x20]
+ASKS = ["807B3400", "740D", "488B4B20", ("E8", "other"), PUT["byte"]]                              # if (owned) { other(first); owned = false }
+CLEARS = [PUT[k] for k in ("first", "last", "room")]
+
+
+def said(name, *body, **more):
+    """{a place of C: the widths of the use `name` of it}."""
+    out = {}
+    for (_c, p), uses in walked(*body, **more)[0].places.items():
+        for u, w in uses:
+            if u == name:
+                out.setdefault(p, set()).add(w)
+    return out
+
+
+def test_a_list_freed_in_place():
+    """The function asks whether the list owns its elements, hands them on and puts 0 in all four parts, wherever the list lies; one that hands on
+    something else, asks nothing or leaves a part as it is does not."""
+    assert said("frees", *ASKS, *CLEARS) == {(0x20,): {0}}
+    assert said("frees", "488B5B40", *ASKS, *CLEARS) == {(0x40, 0x20): {0}}, "in what a pointer leads to"
+    for left in range(3):
+        assert said("frees", *ASKS, *CLEARS[:left], *CLEARS[left + 1:]) == {}
+    assert said("frees", *ASKS[:4], "90909090", *CLEARS) == said("frees", *ASKS[2:], *CLEARS) == {}, "the byte stays, or is not asked"
+    assert said("frees", *ASKS[:2], "488B4B28", *ASKS[3:], *CLEARS) == said("frees", *ASKS[:2], "488D4B20", *ASKS[3:], *CLEARS) == {}
+    read, _sym = walked(*ASKS, *CLEARS)
+    assert fields.shown("frees", 0) is None and growing.widths(read.places["C", (0x20,)]) == [8] * len(read.places["C", (0x20,)].keys() - {("frees", 0)})
+
+
+ENDS = ["488B4B20", "488B5328", "482BD1"]                               # rdx = [rbx + 0x28] - [rbx + 0x20]
+
+
+def by(n, shift):
+    """rax = the number whose product's high half, shifted right by so many bits, is the n-th part"""
+    return "48B8" + ((1 << 64 + shift) // n + 1).to_bytes(8, "little").hex()
+
+
+def test_how_many_elements_there_are():
+    """What code divides the distance from the first to the last by is an element's length: a shift, or a product's high half; of nothing else."""
+    assert said("counts", *ENDS, "48C1FA03") == said("counts", "488B5328", "482B5320", "48C1FA03") == {(0x20,): {8}}
+    assert said("counts", *ENDS, by(48, 3), "48F7EA", "48C1FA03") == {(0x20,): {48}}
+    assert said("counts", *ENDS, by(264, 4), "4892", "48F7EA", "48C1FA04") == {}, "an exchange is not followed"
+    assert said("counts", *ENDS, by(264, 4), "488BC8", "488BC2", "48F7E9", "48C1FA04") == {(0x20,): {264}}, "either is multiplied"
+    assert said("counts", *ENDS, by(184, 7), "488BCA", "48F7EA", "4803D1", "48C1FA07") == {(0x20,): {184}}, "a number whose top bit is set: imul took it for less"
+    assert said("counts", *ENDS, by(184, 7), "48F7EA", "48C1FA07") == said("counts", *ENDS, by(48, 3), "488BCA", "48F7EA", "4803D1", "48C1FA03") == {}
+    assert said("counts", *ENDS, by(48, 3), "48C1F803") == {}, "nothing was multiplied"
+    assert said("counts", *ENDS, by(3, 0), "488BCA", "48F7EA", "4803D1", "48C1FA02") == {(0x20,): {3}}, "x / 3 + x, a quarter of it"
+    assert said("counts", *ENDS, by(3, 0), "48F7EA", "4803D2", "48C1FA02") == {}, "x / 3 + x / 3"
+    assert said("counts", "488B7348", "482B7340", *ENDS, by(3, 0), "48F7EA", "4803D6", "48C1FA02") == {}, "another list's added"
+    assert said("counts", *ENDS[:2], "4883C208", *ENDS[2:], "48C1FA03") == {}, "one moved on"
+    for other in (["488B4B20", "488B5228"], ["488B4B20", "488B5330"], ["488B4B28", "488B5320"], ["488B4B20", "488B5640"], ["488D4B20", "488D5328"], ["488B4B20", "488B5B40", "488B5328"]):
+        assert said("counts", *other, "482BD1", "48C1FA03") == {}
+    assert said("counts", *ENDS, "C1FA03") == said("counts", *ENDS, "48C1EA03") == said("counts", *ENDS[:2], "2BD1", "48C1FA03") == {}
+
+
+def test_what_a_number_divides_by():
+    for shift in range(9):
+        assert growing.divisor(0, shift) == 1 << shift
+        for n in range(3, 0x400):
+            if n & n - 1:
+                times = (1 << 64 + shift) // n + 1
+                assert growing.divisor(times, shift) == n and growing.divisor(times + 1, shift) is growing.divisor(times - 1, shift) is None
+    assert growing.divisor(1, 3) is growing.divisor(-5, 3) is None
+
+
 def test_who_is_handed_a_place():
     """Its address, not its value nor the object, with the function and the parameter."""
     read, sym = walked("488D4B20", ("E8", "other"), "488B4B40", ("E8", "other"), "488BCB", ("E8", "other"), "488D5310", ("E8", "other"))
@@ -224,6 +288,27 @@ def test_a_loop_says_how_long_an_element_is():
     assert {f.size for f in growing.find(got(given, steps), WORK.get).values()} == {24}
     steps["Prop"][0x20,] = {("steps", 48): (1, 1)}
     assert {f.size for f in growing.find(got(given, steps), WORK.get).values()} == {0}, "two that differ"
+
+
+def test_what_code_that_counts_them_says():
+    given = {("Prop", (0x20,)): {(FREES, 0)}, ("Prop", (0x40,)): {(FREES, 0)}}
+    uses = {"Prop": {(0x40,): {("counts", 24): (1, 1)}}}
+    assert {f.size for f in growing.find(got(given, uses), WORK.get).values()} == {24}
+    uses["Prop"][0x20,] = {("steps", 48): (1, 1)}
+    assert {f.size for f in growing.find(got(given, uses), WORK.get).values()} == {0}
+
+
+def test_the_lists_freed_in_place():
+    """Each is of its own type, but for those one address frees, whose elements are as long as any of them says; one whose address a function that
+    works on a list is handed is of that function's type."""
+    uses = {"Prop": {(0x20,): {("frees", 0): (7, 9), ("counts", 24): (7, 8)}, (0x40, 0): {("frees", 0): (7, 9)}, (0x60,): {("frees", 0): (7, 0xB), ("load", 8): (7, 7)},
+                     (0x80,): {("frees", 0): (7, 9), ("counts", 8): (1, 1)}, (0xA0,): {("counts", 8): (1, 1)}}}
+    g = got({("Prop", (0x80,)): {(FREES, 0)}}, uses)
+    want = {("Prop", (0x20,)): Found(9, 24, 7, 9), ("Prop", (0x40, 0)): Found(9, 24, 7, 9), ("Prop", (0x60,)): Found(0xB, 0, 7, 0xB),
+            ("Prop", (0x80,)): Found(FREES, 8, FREES)}
+    assert growing.find(g, WORK.get) == want
+    growing.read(g, WORK.get, Known.owner)
+    assert g["lists"] == want and g["places"]["Prop"][0x60,] == {("frees", 0): (7, 0xB), ("load", 8): (7, 7), ("list", 0): (7, 7)}
 
 
 def test_any_element_is_the_first():
@@ -333,6 +418,27 @@ def test_the_records_of_a_list_are_its_own():
     g = got({}, {"Prop": {(0x20, 0): uses, (0x60, 0): uses}})
     of = rows(g, {("Prop", (0x20,)): Found(1, 8, 1), ("Prop", (0x40,)): Found(1, 8, 1), ("Prop", (0x60,)): Found(2, 16, 1)})
     assert [of[f"Prop+{x:#x}"]["read"] for x in (0x20, 0x40, 0x60)] == [{"A.B/B": "0x44", "Quest/Quests": "0x55"}, {}, {}]
+    of = rows(g, {("Prop", (0x20,)): Found(1, 8, 1), ("Prop", (0x40,)): Found(9, 8, 1, 9)})
+    assert "in_place" not in of["Prop+0x20"] and of["Prop+0x40"]["in_place"] == "0x9", "one is freed by code where it lies"
+
+
+def test_what_every_path_says_of_one_list():
+    """A place the class's own functions reach and a pointer to such an object does is one list: of a function's type where any path has one, and as
+    long as any says; so are all lists of the types that meet there. One no path has handed to a function is freed in place."""
+    here, there = Found(9, 0, 7, 9), Found(5, 16, 6)
+    assert growing.at_places({"a": [there, here], "b": [here], "c": [Found(5, 16, 8)], "d": [Found(3, 8, 3), Found(3, 8, 2)]}) == {
+        "a": there, "b": Found(5, 16, 7, 9), "c": Found(5, 16, 8), "d": Found(3, 8, 2)}
+    assert growing.at_places({"a": [here, there]}) == {"a": there}, "whichever is met first"
+    assert growing.at_places({"a": [there, Found(4, 24, 4)]}) == {"a": Found(4, 0, 4)}, "said two ways"
+    g = got({("Npc", (0x240, 0)): {(ADDS, 1)}}, images={("Prop", (0x20, 8)): {REF}}, makes={9: {0x10: {REF}}})
+    to = {("Prop", (0x68, 0x20)): ("Prop", 0x20), ("Prop", (0x20,)): ("Prop", 0x20), ("Prop", (0x40,)): ("Prop", 0x40)}
+    of = rows(g, {("Prop", (0x68, 0x20)): Found(5, 24, 5), ("Prop", (0x20,)): here, ("Prop", (0x40,)): here}, where=lambda c, p: to[c, p])
+    assert [(r["type"], r["size"], r.get("in_place"), sorted(r["references"])) for r in (of["Prop+0x20"], of["Prop+0x40"])] == [
+        ("0x5", 24, None, ["0x10", "0x8"]), ("0x5", 24, "0x9", ["0x10", "0x8"])]
+
+
+def test_what_is_one_with_what():
+    assert growing.one_of([[3, 2], [5], [2, 1], [9, 8]]) == {1: 1, 2: 1, 3: 1, 5: 5, 8: 8, 9: 8} and growing.one_of([]) == {}
 
 
 # -- both builds ---------------------------------------------------------------------------------------
@@ -342,14 +448,15 @@ def row(at, typ, size=8, leads=(), refs=(), read=()):
 
 def test_what_the_builds_say_together():
     """Lists are of one type where one build says so, their elements as long as one says; what an element's pointer leads to, and where
-    references lie, is so where both say it."""
+    references lie, is so where both say it. Each keeps the functions that show it, and the builds where code frees it in place."""
     steam = [row("A+0x10", "0x1", 0, {"0x0": "Quest", "0x8": "Npc"}, {"0x0": "0x5", "0x28": None}, {"X/Y": "0x9"}), row("B+0x20", "0x1", 0), row("C+0x30", "0x2", 0),
              row("A+0x10+0x8", "0x3", 4)]
-    gog = [row("A+0x10", "0x7", 16, {"0x0": "Quest", "0x8": "Prop"}, {"0x0": "0x6"}), row("B+0x20", "0x8", 0), row("C+0x30", "0x8", 0), row("A+0x10+0x8", "0x9", 4)]
+    gog = [row("A+0x10", "0x7", 16, {"0x0": "Quest", "0x8": "Prop"}, {"0x0": "0x6"}), row("B+0x20", "0x8", 0), {**row("C+0x30", "0x8", 0), "in_place": "0x4"}, row("A+0x10+0x8", "0x1", 4)]     # another function
     got_, differ = growing.agreed({"steam": steam, "gog": gog})
     one = List(("A", 0x10), 16, {0: "Quest"}, {0: {"steam": "0x5", "gog": "0x6"}}, {"steam": "0x1", "gog": "0x7"}, {"steam": {}, "gog": {}})
-    assert got_ == {("A", 0x10): one._replace(read={"steam": {"X/Y": "0x9"}, "gog": {}}), ("B", 0x20): one, ("C", 0x30): one,
-                    ("A+0x10", 8): List(("A+0x10", 8), 4, {}, {}, {"steam": "0x3", "gog": "0x9"}, {"steam": {}, "gog": {}})} and not differ
+    assert got_ == {("A", 0x10): one._replace(read={"steam": {"X/Y": "0x9"}, "gog": {}}), ("B", 0x20): one._replace(shown={"steam": "0x1", "gog": "0x8"}),
+                    ("C", 0x30): one._replace(shown={"steam": "0x2", "gog": "0x4"}, here=frozenset({"gog"})),
+                    ("A+0x10", 8): List(("A+0x10", 8), 4, {}, {}, {"steam": "0x3", "gog": "0x1"}, {"steam": {}, "gog": {}})} and not differ
 
 
 def test_what_the_builds_do_not_agree_on():
@@ -383,28 +490,48 @@ def lists(data):
 
 
 def test_the_lists_of_the_committed_builds(data, lists):
-    """Measured 2026-12-23: 486 places hold one, the same on both builds, 224 of them in 76 classes and the others behind their pointers. They
-    are of 185 types, one of elements of no known length; 60 types' elements hold references, 11 a pointer to an object of a class."""
-    assert growing.differ({b: d["lists"] for b, d in data["pointers"].items()}) == [] and [len(d["lists"]) for d in data["pointers"].values()] == [486, 486]
+    """Measured 2026-12-23: 502 places hold one, the same on both builds, 236 of them in 80 classes and the others behind their pointers; 32 are
+    shown by code that frees them where they lie. They are of 209 types, one of elements of no known length; 73 types' elements hold references,
+    11 a pointer to an object of a class."""
+    assert growing.differ({b: d["lists"] for b, d in data["pointers"].items()}) == [] and [len(d["lists"]) for d in data["pointers"].values()] == [502, 502]
     types, mine = {f.type: f for f in lists.values()}, [cls for cls, _off in lists if "+" not in cls]
-    assert (len(lists), len(mine), len(set(mine)), len(types)) == (486, 224, 76, 185)
-    assert [at for at, f in lists.items() if not f.size] == [("WorldFocusPuzzle", 0x1D0)]
-    assert (sum(bool(f.references) for f in types.values()), sum(bool(f.leads) for f in types.values())) == (71, 11)
+    assert (len(lists), len(mine), len(set(mine)), len(types)) == (502, 236, 80, 209)
+    assert [at for at, f in lists.items() if not f.size] == [("CPlayerObj", 0x2EF0)] and lists["WorldFocusPuzzle", 0x1D0].size == 0x18
+    assert collections.Counter(len(f.here) for f in lists.values()) == {0: 470, 2: 32}
+    assert (sum(bool(f.references) for f in types.values()), sum(bool(f.leads) for f in types.values())) == (73, 11)
 
 
 def test_control_the_other_two_parts_of_a_list(data, lists):
-    """The proof asks nothing of what the engine does with them: at each of the 486 the address of the first is used as a pointer, that past the
-    last is 8 bytes, how many there is room for 4 and no signed number, and who owns them one byte. Of the pointers that no proof says
-    begin a list fewer than one in 75 have such neighbors."""
+    """The proof by a function that is handed one asks nothing of what the engine does with its parts: at each of those 470 the address of the
+    first is used as a pointer, that past the last is 8 bytes, how many there is room for 4 and no signed number, and who owns them one byte. So
+    they are at 30 of the 32 that code frees where they lie, and the other two contradict none of it: nothing uses the end alone. Of the pointers
+    that no proof says begin a list fewer than one in 115 have such neighbors."""
     rows = {**fields.agreed(data["fields"]), **{n: o["fields"] for n, o in pointed.together(data["pointers"]).items()}}
 
-    def fits(fs, off):
-        last, room, owned = (fs.get(off + x, {"width": None, "kind": None}) for x in (growing.LAST, growing.ROOM, growing.OWNED))
-        return fs[off]["kind"] == "pointer" and last["width"] == 8 and owned["width"] == 1 and room["width"] in (None, 4) and \
+    def fits(fs, off, last=(8,)):
+        end, room, owned = (fs.get(off + x, {"width": None, "kind": None}) for x in (growing.LAST, growing.ROOM, growing.OWNED))
+        return fs[off]["kind"] == "pointer" and end["width"] in last and owned["width"] == 1 and room["width"] in (None, 4) and \
             room["kind"] in (None, "integer") and not room.get("signed")
-    assert all(fits(rows[cls], off) for cls, off in lists)
+    handed, here = ([at for at, f in lists.items() if bool(f.here) == x] for x in (False, True))
+    assert len(handed) == 470 and all(fits(rows[cls], off) for cls, off in handed)
+    assert (len(here), sum(fits(rows[cls], off) for cls, off in here)) == (32, 30) and all(fits(rows[cls], off, (8, None)) for cls, off in here)
     others = [fits(fs, off) for cls, fs in rows.items() for off, r in fs.items() if r["kind"] == "pointer" and (cls, off) not in lists]
-    assert (sum(others), len(others)) == (103, 8110)
+    assert (sum(others), len(others)) == (71, 8219)
+
+
+def test_control_code_counts_the_elements_by_their_length(data):
+    """At 499 of the 502 code divides how far the end is from the first, each time by how long the list's functions say that an element is (two sources
+    that differ would leave no length, and one list has none), and every loop over one, at 224 (223 on GOG), moves on by as much."""
+    for b, loops in zip(BUILDS, (224, 223)):
+        rows = {**data["fields"][b]["classes"], **data["pointers"][b]["classes"]}
+        said = collections.defaultdict(list)
+        for r in data["pointers"][b]["lists"]:
+            cls, _plus, off = r["at"].rpartition("+")
+            uses = next(x["uses"] for x in rows[cls] if int(x["offset"], 16) == int(off, 16))
+            for use in ("counts", "steps"):
+                if those := {w for u, w, *_at in uses if u == use}:
+                    said[use].append(those == {r["size"]})
+        assert {u: (len(x), all(x)) for u, x in said.items()} == {"counts": (499, True), "steps": (loops, True)}
 
 
 def test_control_the_lists_of_the_saved_objects(data, lists):
@@ -433,10 +560,11 @@ def test_the_lists_in_the_headers():
     assert "    DynArray<Reference<CCharacter>> m_aUnk27E0; " in character and "    DynArray<CCharacterUnk19D0Entry> m_aUnk19D0; " in character
     assert re.search(r"\n    struct Unk0190Entry \{\n        db::Quest_Objective\* m_pObjective; .*\n(?:        .*\n)*?        uint8 m_nInitialProgress; .*\n(?:        .*\n)*?"
                      r"    \};\n    DynArray<Unk0190Entry> m_aUnk0190; +// \+0x190  a list that grows: ", quest), "a copy of an element is no other value"
-    assert "    DynArray<void> m_aUnk01D0; " in header("WorldFocusPuzzle") and "nothing shows how long an element is" in header("WorldFocusPuzzle")
+    player = header("CPlayerObj")
+    assert re.search(r"\n    DynArray<void> m_aUnk2EF0; +// \+0x2EF0  a list that grows: code frees it where it lies, .*nothing shows how long an element is", player)
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         text = f.read()
-    assert "## Lists that grow (448)" in text and "Of 181 what they hold is known." in text and "\n- Quest.m_aUnk0190 +0x190: DynArray<Unk0190Entry>\n" in text
+    assert "## Lists that grow (464)" in text and "Of 194 what they hold is known." in text and "\n- Quest.m_aUnk0190 +0x190: DynArray<Unk0190Entry>\n" in text
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")
@@ -456,18 +584,19 @@ int main() {{ return 0; }}
 # -- the exes ------------------------------------------------------------------------------------------
 @pytest.mark.parametrize("build", BUILDS)
 def test_the_functions_of_an_exe(build):
-    """The function each type's lists share does to a made-up list what the engine's do, 160 of the 185 saying how long an element is; of
+    """The function each type's lists share does to a made-up list what the engine's do, 159 of the 186 saying how long an element is; of
     every 101st function of the exe, whose lists are not the classes' alone, one in 40 or fewer. What one makes in the element it adds, of 55
     types (53 on GOG), is a reference of the type the data has there."""
     exe, _why = find_exe(build)
     if exe is None:
         pytest.skip(f"no {build} exe")
     pe = PEImage(exe)
-    grown, shared = Growers(pe), {int(r["type"], 16): r["size"] for r in committed(build, "pointers")["lists"]}
+    lists = [r for r in committed(build, "pointers")["lists"] if "in_place" not in r]
+    grown, shared = Growers(pe), {int(r["type"], 16): r["size"] for r in lists}
     said = {fn: grown(fn) for fn in shared}
     assert None not in said.values() and all(size in (0, shared[fn]) for fn, size in said.items())
-    assert (len(said), sum(map(bool, said.values()))) == (185, 160)
-    types, held = {int(r["type"], 16): r["references"] for r in committed(build, "pointers")["lists"]}, 0
+    assert (len(said), sum(map(bool, said.values()))) == (186, 159)
+    types, held = {int(r["type"], 16): r["references"] for r in lists}, 0
     for fn, theirs in types.items():
         made = {f"{x:#x}": f"{pe.va_to_rva(pe.u64(t + 8)):#x}" for x, t in grown.makes(fn).items()}
         assert made.items() <= theirs.items(), f"{fn:#x}"

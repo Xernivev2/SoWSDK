@@ -90,11 +90,8 @@ public:
     const char* m_szFinishVideoBundle;           // +0x1F0  the setting Region.CameraSequence.FinishVideoBundle fills it, Steam 0x1a1c7f2, GOG 0x1a3e53e; an address is stored in it, Steam 0x1a1c7f2, GOG 0x1a3e53e
     DynArray<Reference<WorldUIFactionHierarchyUnk01E8View>> m_aUnk01F8; // +0x1F8  a list that grows: what adds to one or frees it is handed this, Steam 0x438218, GOG 0x68c4e4
     struct Unk0210View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x16cefa, GOG 0x49eed2
-        // +0x8: 8 bytes moved at once, one field or several: read, Steam 0x1a7aa8f, GOG 0x1a9c597
-        uint8 _pad_0008[0xC];
-        uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x1a79752, GOG 0x1a9b25a
-        uint8 _pad_0015[0x3];
+        // 0x88 bytes, as built by Steam 0x1a79388, GOG 0x1a9ae90
+        DynArray<Bytes<0x118>> m_aUnk0000;       // +0x0  a list that grows: code frees it where it lies, Steam 0x1a79752, GOG 0x1a9b25a
         DynArray<Bytes<0x14>> m_aUnk0018;        // +0x18  a list that grows: what adds to one or frees it is handed this, Steam 0x1a7977c, GOG 0x1a9b284
         DynArray<Bytes<0x14>> m_aUnk0030;        // +0x30  a list that grows: what adds to one or frees it is handed this, Steam 0x1a7977c, GOG 0x1a9b284
         void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x16db6a, GOG 0x4fcbf5
@@ -422,8 +419,8 @@ static_assert(offsetof(WorldMap, m_Unk06C8) == 0x6C8, "WorldMap::m_Unk06C8");
 static_assert(offsetof(WorldMap, m_Unk06CC) == 0x6CC, "WorldMap::m_Unk06CC");
 static_assert(offsetof(WorldMap, m_Unk06D0) == 0x6D0, "WorldMap::m_Unk06D0");
 static_assert(offsetof(WorldMap, m_Unk06D4) == 0x6D4, "WorldMap::m_Unk06D4");
-static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0000) == 0x0, "WorldMap::Unk0210View::m_pUnk0000");
-static_assert(offsetof(WorldMap::Unk0210View, m_Unk0014) == 0x14, "WorldMap::Unk0210View::m_Unk0014");
+static_assert(sizeof(WorldMap::Unk0210View) == 0x88, "WorldMap::Unk0210View size");
+static_assert(offsetof(WorldMap::Unk0210View, m_aUnk0000) == 0x0, "WorldMap::Unk0210View::m_aUnk0000");
 static_assert(offsetof(WorldMap::Unk0210View, m_aUnk0018) == 0x18, "WorldMap::Unk0210View::m_aUnk0018");
 static_assert(offsetof(WorldMap::Unk0210View, m_aUnk0030) == 0x30, "WorldMap::Unk0210View::m_aUnk0030");
 static_assert(offsetof(WorldMap::Unk0210View, m_pUnk0048) == 0x48, "WorldMap::Unk0210View::m_pUnk0048");

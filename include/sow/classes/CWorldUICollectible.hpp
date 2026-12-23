@@ -19,6 +19,7 @@
 #include "sow/views/AnimatedCameraAnchorUnk0360View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0368View.hpp"
 #include "sow/views/CCharacterUnk05C8View.hpp"
+#include "sow/views/CWorldUICollectibleUnk01D8View.hpp"
 
 namespace sow {
 
@@ -75,25 +76,9 @@ public:
         uint8 m_Unk0490;                         // +0x490  kind not proven: compared with zero, Steam 0x6103fe, GOG 0x27c21a
     };
     Unk01D0View* m_pUnk01D0;                     // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x27c21a
-    struct Unk01D8View : ObjectView {
-        uint8 _pad_0000[0x108];
-        void* m_pUnk0108;                        // +0x108  memory is reached through it, Steam 0x3dea94, GOG 0x1b4318
-        uint8 _pad_0110[0x8];
-        void* m_pUnk0118;                        // +0x118  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    };
-    Unk01D8View* m_pUnk01D8;                     // +0x1D8  derived
+    CWorldUICollectibleUnk01D8View* m_pUnk01D8;  // +0x1D8  derived
     //     CWorldUICollectible's constructor stores in it a new 0x150-byte object (built by Steam 0x184fc74, Gog 0x1877de0); what is stored there after that is not read.
-    struct Unk01E0View : ObjectView {
-        uint8 _pad_0000[0x108];
-        void* m_pUnk0108;                        // +0x108  memory is reached through it, Steam 0x3dea94, GOG 0x1b4318
-        // +0x110: 8 bytes moved at once, one field or several: read, Steam 0x185026d, GOG 0x1878401
-        uint8 _pad_0110[0x8];
-        void* m_pUnk0118;                        // +0x118  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint8 m_Unk0120;                         // +0x120  kind not proven: compared with zero, Steam 0x1850b0c, GOG 0x1878ca0
-        // +0x140: 8 bytes moved at once, one field or several: read, Steam 0x18502f5, GOG 0x1878489
-        // +0x148: 8 bytes moved at once, one field or several: read, Steam 0x1850303, GOG 0x1878497
-    };
-    Unk01E0View* m_pUnk01E0;                     // +0x1E0  derived
+    CWorldUICollectibleUnk01D8View* m_pUnk01E0;  // +0x1E0  derived
     //     CWorldUICollectible's constructor stores in it a new 0x150-byte object (built by Steam 0x184fc74, Gog 0x1877de0); what is stored there after that is not read.
     struct Unk01E8View : ObjectView {
         uint8 _pad_0000[0x8];
@@ -116,11 +101,7 @@ public:
     struct Unk01F0View : ObjectView {
         uint8 _pad_0000[0x68];
         DynArray<db::Record*> m_aUnk0068;        // +0x68  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
-        void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0088;                        // +0x88  kind not proven: used as an integer, Steam 0x6b9517, GOG 0x6b58b3
-        uint8 _pad_0090[0x4];
-        uint8 m_Unk0094;                         // +0x94  kind not proven: compared with zero, Steam 0x6b9530, GOG 0x6b58cc
-        uint8 _pad_0095[0x3];
+        DynArray<Bytes<0x38>> m_aUnk0080;        // +0x80  a list that grows: code frees it where it lies, Steam 0x6b9530, GOG 0x6b58cc
         Reference<WorldUIInteractable> m_refUnk0098; // +0x98  a reference: the table of one lies in it, its type's function Steam 0x7e0610, GOG 0x7dc820
     };
     Unk01F0View* m_pUnk01F0;                     // +0x1F0  memory is reached through it, Steam 0x320f0e, GOG 0x443a86
@@ -346,11 +327,6 @@ static_assert(offsetof(CWorldUICollectible::Unk01D0View, m_refUnk0000) == 0x0, "
 static_assert(offsetof(CWorldUICollectible::Unk01D0View, m_pUnk0028) == 0x28, "CWorldUICollectible::Unk01D0View::m_pUnk0028");
 static_assert(offsetof(CWorldUICollectible::Unk01D0View, m_Unk0088) == 0x88, "CWorldUICollectible::Unk01D0View::m_Unk0088");
 static_assert(offsetof(CWorldUICollectible::Unk01D0View, m_Unk0490) == 0x490, "CWorldUICollectible::Unk01D0View::m_Unk0490");
-static_assert(offsetof(CWorldUICollectible::Unk01D8View, m_pUnk0108) == 0x108, "CWorldUICollectible::Unk01D8View::m_pUnk0108");
-static_assert(offsetof(CWorldUICollectible::Unk01D8View, m_pUnk0118) == 0x118, "CWorldUICollectible::Unk01D8View::m_pUnk0118");
-static_assert(offsetof(CWorldUICollectible::Unk01E0View, m_pUnk0108) == 0x108, "CWorldUICollectible::Unk01E0View::m_pUnk0108");
-static_assert(offsetof(CWorldUICollectible::Unk01E0View, m_pUnk0118) == 0x118, "CWorldUICollectible::Unk01E0View::m_pUnk0118");
-static_assert(offsetof(CWorldUICollectible::Unk01E0View, m_Unk0120) == 0x120, "CWorldUICollectible::Unk01E0View::m_Unk0120");
 static_assert(offsetof(CWorldUICollectible::Unk01E8View, m_pUnk0008) == 0x8, "CWorldUICollectible::Unk01E8View::m_pUnk0008");
 static_assert(offsetof(CWorldUICollectible::Unk01E8View, m_pUnk0020) == 0x20, "CWorldUICollectible::Unk01E8View::m_pUnk0020");
 static_assert(offsetof(CWorldUICollectible::Unk01E8View, m_pUnk0028) == 0x28, "CWorldUICollectible::Unk01E8View::m_pUnk0028");
@@ -362,9 +338,7 @@ static_assert(offsetof(CWorldUICollectible::Unk01E8View, m_refUnk00B0) == 0xB0, 
 static_assert(offsetof(CWorldUICollectible::Unk01E8View, m_Unk00F8) == 0xF8, "CWorldUICollectible::Unk01E8View::m_Unk00F8");
 static_assert(offsetof(CWorldUICollectible::Unk01E8View, m_refUnk0118) == 0x118, "CWorldUICollectible::Unk01E8View::m_refUnk0118");
 static_assert(offsetof(CWorldUICollectible::Unk01F0View, m_aUnk0068) == 0x68, "CWorldUICollectible::Unk01F0View::m_aUnk0068");
-static_assert(offsetof(CWorldUICollectible::Unk01F0View, m_pUnk0080) == 0x80, "CWorldUICollectible::Unk01F0View::m_pUnk0080");
-static_assert(offsetof(CWorldUICollectible::Unk01F0View, m_Unk0088) == 0x88, "CWorldUICollectible::Unk01F0View::m_Unk0088");
-static_assert(offsetof(CWorldUICollectible::Unk01F0View, m_Unk0094) == 0x94, "CWorldUICollectible::Unk01F0View::m_Unk0094");
+static_assert(offsetof(CWorldUICollectible::Unk01F0View, m_aUnk0080) == 0x80, "CWorldUICollectible::Unk01F0View::m_aUnk0080");
 static_assert(offsetof(CWorldUICollectible::Unk01F0View, m_refUnk0098) == 0x98, "CWorldUICollectible::Unk01F0View::m_refUnk0098");
 static_assert(offsetof(CWorldUICollectible::Unk01F8View, m_pUnk0000) == 0x0, "CWorldUICollectible::Unk01F8View::m_pUnk0000");
 static_assert(offsetof(CWorldUICollectible::Unk01F8View, m_refUnk0008) == 0x8, "CWorldUICollectible::Unk01F8View::m_refUnk0008");

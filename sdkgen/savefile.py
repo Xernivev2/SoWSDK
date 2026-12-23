@@ -23,7 +23,8 @@ from typing import Dict, List, NamedTuple, Optional, Set, Tuple
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from .database import RECORD as RECORD_AT
-from .objwalk import IMAGE, NONE, NUM, PARAMS, SET, SETTING, ObjWalks, Walk, num, of_object, step
+from .growing import LAST, divisor
+from .objwalk import IMAGE, NONE, NUM, PARAMS, SET, SETTING, ObjWalks, Walk, num, of_object, spans, step
 from .picks import Picks
 from .vtables import _norm, mnemonic
 
@@ -36,7 +37,7 @@ WIDTH = {RECORD: 8, WORD: 8, INT: 4, UINT: 4, BOOL: 1, FLOAT: 4, TEXT: 8, ENUM: 
 PRINTED = {"%ld": INT, "%lu": UINT}     # how the file's own printer writes four bytes
 # mov r8d, [r + d]; lea rdx, [a text]
 _PRINTS = re.compile(rb"\x44\x8b[\x40-\x43\x45-\x47](.)\x48\x8d\x15(....)", re.S)
-ENTRY, TIMES, END, SPAN, GLOBAL, MADE = "entry", "times", "end", "span", "global", "made"
+ENTRY, TIMES, END, GLOBAL, MADE = "entry", "times", "end", "global", "made"
 RECORD_NAME = RECORD_AT["name"], RECORD_AT["flags"], 2      # where a record of the database has its name; the byte and bit that say it has
 ANSWER, BITS, BIT = "answer", "bits", "bit"      # what a call returns; a place's value moved down by n bits; its bit n
 ELSEWHERE = "?"                         # the entry a name is looked up in, where the walk does not know it
@@ -333,9 +334,9 @@ class SaveWalks(ObjWalks):
             a, b = (vals.get((v[0], v[2])) if v is not None and v[0] == "frame" else None for v in (vals.get("rcx"), vals.get("rdx")))
             self._compared(a, b, rec)
         if m in ("sar", "shr") and len(ops) == 2 and ops[1].type == X86_OP_IMM and ops[0].type == X86_OP_REG:
-            v = vals.get(self._reg(insn, ops[0].reg))
-            if is_a(v, SPAN):
-                rec.ranges.setdefault(v[0][1], set()).add((v[0][2][1], 1 << ops[1].imm))
+            place, by = spans(vals.get(self._reg(insn, ops[0].reg)))
+            if place is not None and (wide := divisor(by, ops[1].imm)):
+                rec.ranges.setdefault(place, set()).add((place[1][:-1] + (place[1][-1] + LAST,), wide))
 
     def _again_at(self, first, back, _guards, _at, rec):
         """A pointer a loop moves on steps by an element; one moved before the loop only begins elsewhere in the first."""
@@ -403,7 +404,7 @@ class SaveWalks(ObjWalks):
         return None
 
     def _times(self, insn, m, ops, vals):
-        """A count times an element's size, the end of an array, or the bytes between two pointers of one object."""
+        """A count times an element's size, or the end of an array."""
         def times(v, k):
             if unknown(v) or v[:3] == (NUM, (), 0):
                 return tagged(TIMES, None, k)           # an index times it: an element's distance from the first
@@ -429,11 +430,6 @@ class SaveWalks(ObjWalks):
             for n, p in ((a, other), (other, a)):
                 if is_a(n, TIMES) and of_object(p) and p[1] and not p[2] and p[3] == 8:
                     return p if n[0][1] is None else tagged(END, p[:2], n[0][1], n[0][2])
-        if m == "sub" and len(ops) == 2 and b.type != X86_OP_IMM:
-            other = self._held(insn, b, vals)
-            if of_object(a) and of_object(other) and a[0] == other[0] and a[1] and a[1] == other[1][:-1] + (other[1][-1] + 8,) \
-                    and not a[2] and not other[2]:
-                return tagged(SPAN, other[:2], a[:2])
         return None
 
 

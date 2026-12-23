@@ -13,7 +13,7 @@ import json
 import os
 from typing import Dict, List, Optional, Tuple
 
-from . import __version__, arrays, database, fields, getters, pointed, references, saved, savedwork, schemas, startup
+from . import __version__, arrays, births, database, fields, getters, pointed, references, saved, savedwork, schemas, startup
 from .bindings import BindingReader
 from .builds import KNOWN, sha256_of
 from .classdefs import ClassTable
@@ -158,7 +158,8 @@ def scan_build(build: str, exe: str) -> Dict:
     methods = arguments["functions"]["functions"]
     loads, takes, uses_of = getters.returns(record_types), getters.record_types(record_types), fields.functions_of(classes, methods)
     got = fields.places_of(reader, FlowGraph(reader), HelperReader(reader).stack.raises, classes, methods,
-                           tables_of(Census(pe, classdef_tables(classes))), loads, takes)
+                           tables_of(Census(pe, classdef_tables(classes))), loads, takes,
+                           births.allocators(arguments["members"]["filled"], pe, reader._block))
     # roadmap 3.16: the objects the game saves, and what the code that works on them says of their other places
     keeps = saved.read(reader, held["categories"], declared["enums"])
     works = savedwork.document(savedwork.worked(reader, keeps, held["categories"], declared["enums"], loads, savedwork.free_of(classes)), got, uses_of, takes,

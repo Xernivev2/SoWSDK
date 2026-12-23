@@ -62,7 +62,7 @@ public:
 
     void* m_pUnk0008;                            // +0x8  memory is reached through it, Steam 0x1c7eb3, GOG 0x18fbf5
     struct Unk0010View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18d824, GOG 0x1bad84
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x18d5c0, GOG 0x1bad84
         uint8 _pad_0008[0x8];
         void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x18d264, GOG 0x18fbcd
     };
@@ -99,7 +99,14 @@ public:
     void* m_pUnk0070;                            // +0x70  an address is stored in it, Steam 0x4dd39d, GOG 0x213289
     void* m_pClassInfo;                          // +0x78  MEASURED  first qword: the object's ClassDef
     //     All 133 Lua Cast methods read it. The type test behind CCharacter's cast (0x274A58) takes [[obj+0x78]] as the object's ClassDef and walks m_ParentClass up to CCharacter's record.
-    void* m_pUnk0080;                            // +0x80  memory is reached through it, Steam 0x4dd16e, GOG 0x18fb7a
+    struct Unk0080View : ObjectView {
+        // 0x20 bytes, as built by Steam 0x3332a8, GOG 0x6bd87c
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4dd176, GOG 0x18fb82
+        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x1c7eb3, GOG 0x31fec7
+        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x1c7ebe, GOG 0x31fed2
+        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x341604, GOG 0x1337e8
+    };
+    Unk0080View* m_pUnk0080;                     // +0x80  memory is reached through it, Steam 0x4dd16e, GOG 0x18fb7a
     struct Unk0088View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x17630f, GOG 0x1e2863
         uint32 m_nUnk0008;                       // +0x8  used as an unsigned number, Steam 0x176316, GOG 0x1e286a
@@ -197,6 +204,11 @@ static_assert(offsetof(BaseClass::Unk0048View, m_pUnk0010) == 0x10, "BaseClass::
 static_assert(offsetof(BaseClass::Unk0058View, m_pUnk0000) == 0x0, "BaseClass::Unk0058View::m_pUnk0000");
 static_assert(offsetof(BaseClass::Unk0058View, m_pUnk0010) == 0x10, "BaseClass::Unk0058View::m_pUnk0010");
 static_assert(offsetof(BaseClass::Unk0060View, m_pUnk0008) == 0x8, "BaseClass::Unk0060View::m_pUnk0008");
+static_assert(sizeof(BaseClass::Unk0080View) == 0x20, "BaseClass::Unk0080View size");
+static_assert(offsetof(BaseClass::Unk0080View, m_pUnk0000) == 0x0, "BaseClass::Unk0080View::m_pUnk0000");
+static_assert(offsetof(BaseClass::Unk0080View, m_pUnk0008) == 0x8, "BaseClass::Unk0080View::m_pUnk0008");
+static_assert(offsetof(BaseClass::Unk0080View, m_pUnk0010) == 0x10, "BaseClass::Unk0080View::m_pUnk0010");
+static_assert(offsetof(BaseClass::Unk0080View, m_pUnk0018) == 0x18, "BaseClass::Unk0080View::m_pUnk0018");
 static_assert(offsetof(BaseClass::Unk0088View, m_pUnk0000) == 0x0, "BaseClass::Unk0088View::m_pUnk0000");
 static_assert(offsetof(BaseClass::Unk0088View, m_nUnk0008) == 0x8, "BaseClass::Unk0088View::m_nUnk0008");
 static_assert(offsetof(BaseClass::Unk0098View, m_pUnk0000) == 0x0, "BaseClass::Unk0098View::m_pUnk0000");

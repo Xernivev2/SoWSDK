@@ -179,7 +179,7 @@ _A = "address_stored_in_a_field"
 m("a stored address is a value", '            if written and op.size == 8 and held[0] in (IMAGE, FRAME):\n                return "address"\n', "", _A)
 m("a frame address stored is a value", "held[0] in (IMAGE, FRAME)", "held[0] == IMAGE", _A)
 m("an object's own address stored is a value", "if written and op.size == 8 and of_object(held) and not held[1]:", "if False:", _A)
-m("whatever a parameter was given is an address", 'use = "address" if v is not None and not v[0] else "store"', 'use = "address"', _A)
+m("whatever a parameter was given is an address", 'or b[r] is not None and not b[r][0] else "store"', 'or True else "store"', _A)
 m("four bytes of an address are one", "if written and op.size == 8 and of_object(held) and not held[1]:", "if written and of_object(held) and not held[1]:", _A)
 _R = "calls_itself"
 m("a row's next element is a place", "given = tuple(g if g is None or g[1] or not g[2] else None for g in given)", "pass", _R)
@@ -227,3 +227,14 @@ m("a function of two roots is read to the larger's end", "least = min(known.size
 m("a place is the common class's", "have = places[known.owner(cls, p[0])].setdefault(p, {})", "have = places[cls].setdefault(p, {})", _W, FD)
 m("a named method has no object", '            out[int(f["function"], 16)].add(cls)', "            pass", _W, FD)
 m("a constructor has no object", '[c.get("ctor_rva"), c.get("dtor_rva")]', '[c.get("dtor_rva")]', _W, FD)
+# -- a part of an inlined memcmp
+_M = "part_of_a_memcmp"
+m("a part of a memcmp in memory is a number", 'return "block" if _alike(insn, m, after) else "integer"', 'return "integer"', _M)
+m("a part of a memcmp once loaded is a number", '        if _alike(insn, m, after):\n            return "block"\n', "", _M)
+m("fewer bytes asked for 0 are several fields'", "or a.type != X86_OP_REG or a.size != 8 or", "or a.type != X86_OP_REG or", _M)
+m("less a constant is several fields' difference", " or a.size != 8 or insn.operands[1].type == X86_OP_IMM:", " or a.size != 8:", _M)
+m("an order asks whether two are alike", 'mnemonic(after[0]) in ("jne", "je"):\n        return True', 'mnemonic(after[0]) in ("jne", "je", "jb"):\n        return True', _M)
+m("only a branch at once asks whether two are alike", 'return reads is not None and mnemonic(reads) == "test" and', "return False and", _M)
+m("a test with another register asks for 0", 'all(op.type == X86_OP_REG and op.reg == a.reg for op in reads.operands)', 'any(op.type == X86_OP_REG and op.reg == a.reg for op in reads.operands)', _M)
+m("what reads a part of it first does not count", "if name in {_norm(x.reg_name(r)) for r in x.regs_access()[0]}), None)", 'if mnemonic(x) == "test"), None)', _M)
+m("only the whole register is read", "if name in {_norm(x.reg_name(r)) for r in x.regs_access()[0]}), None)", "if a.reg in x.regs_access()[0]), None)", _M)

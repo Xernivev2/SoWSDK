@@ -22,7 +22,7 @@ m("a length the object holds is one", "if wide and n and wide[0] == n[0] == NUM 
 m("a width the object holds is one", "if wide and n and wide[0] == n[0] == NUM and", "if wide and n and n[0] == NUM and", _W, OW)
 m("an element's width is how many there are", "arrays.use(n[2]), wide[2], at)", "arrays.use(wide[2]), n[2], at)", _W, OW)
 m("an element's constructor is not followed", "                rec.calls[k] = min(at, rec.calls.get(k, at))\n        return None\n", "        return None\n", _W, OW)
-m("a length beside a field compared is in doubt", "                        elif arrays.sized(use) is None and use != growing.STEPS:\n", "                        else:\n", _W, OW)
+m("a length beside a field compared is in doubt", "                        elif arrays.sized(use) is None and use not in growing.USES:\n", "                        else:\n", _W, OW)
 # -- one object
 _S = "uses_say or array_in_another"
 m("the last element ends the array before it", "return self.at + self.count * self.stride", "return self.at + (self.count - 1) * self.stride", _S)
@@ -95,9 +95,9 @@ m("what a class's elements only move is not told", "views.setdefault(cls, {}), r
 m("a class with no member has no arrays", "for cls, rows in sorted(classes.items()):", "for cls, rows in sorted((c, r) for c, r in classes.items() if members.get(c)):", _L)
 m("a view is named after a member in an element", "any(r.at <= x[0][1] < r.end for r in in_place.get(x[0][0], ()))", "False", _L, PD)
 _E = "header_declares"
-m("an element's struct has no size", '    if v.get("entry", 0) > cursor:\n', "    if False:\n", _E, EM)
+m("an element's struct has no size", '    if (end := _length(v)) is not None and end > cursor:\n', "    if False:\n", _E, EM)
 m("an element is a view", '("" if "entry" in v else f" : ', '("" if False else f" : ', _E, EM)
-m("an element's size is not checked", 'if "entry" in v else []\n', "if False else []\n", _E, EM)
+m("an element's size is not checked", 'if (end := _length(v)) is not None else []\n', "if False else []\n", _E, EM)
 m("what an element's pointers lead to is not checked", """for line in view_asserts(f"{n}::", v["views"][f.offset])]""", "for line in ()]", _E, EM)
 m("an element's view is not declared", 'before, decl = _beside(f, v.get("views", {}), inner)', "before, decl = _beside(f, {}, inner)", _E, EM)
 m("what is only moved in an array is the class's", ' or m.count and m.source == "fields"]', "]", _E, EM)

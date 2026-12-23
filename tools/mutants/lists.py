@@ -23,6 +23,8 @@ m("a pointer in an element leads nowhere", "            if m.type == \"ptr\" and
 m("a number leads to an object", "            if m.type == \"ptr\" and (c := found.leads", "            if (c := found.leads", _E)
 m("what an element moves whole past its end is said", "{x: s for x, s in o[\"moved\"].items() if 0 <= x < found.size})", "dict(o[\"moved\"]))", _E)
 m("references in elements are not known", "    here.update({(_scope(t), x): by for t in made for x, by in lists[t].references.items()})\n", "", _E)
+m("a list freed where it lies is handed on", "(\"code frees it where it lies\", found.here)", "(\"code frees it where it lies\", set())", _E)
+m("one build's code frees it on every build", "set(found.shown) - found.here)", "set(found.shown))", _E)
 _VW = "references_in_views"
 m("references behind pointers are not known", "        if mine:\n", "        if False:\n", _VW)
 m("one behind a pointer is a class's", 'here = {at: by for at, by in refs.items() if "+" not in at[0]}', "here = dict(refs)", _VW)
@@ -73,7 +75,7 @@ m("a view of any object is of the class", "        those -= {common[to].get(\"ba
 m("the one of the class stays so", "target.cpp_type.endswith(\"*\") or\n                                                             common.get(one, {}).get(\"base\") == to):",
   "target.cpp_type.endswith(\"*\")):", "a_class_below_it", RF, "tests/test_references.py")
 _P = "what_the_lists_hold"
-m("lists of one type lead to several objects", "                  list(references.by_type(refs).values()) + growing.one_type(got[\"lists\"]))", "                  list(references.by_type(refs).values()))", _P, PD, "tests/test_pointed.py")
+m("lists of one type lead to several objects", " + growing.one_type(got[\"lists\"]) + ", " + ", _P, PD, "tests/test_pointed.py")
 m("a list in an object of a class is the pointer's", " if of is not None and p[1] < known.size[of] else (name, p[1])", " if False else (name, p[1])", _P, PD, "tests/test_pointed.py")
 m("a list past a class's end is the class's", " if of is not None and p[1] < known.size[of] else (name, p[1])", " if of is not None else (name, p[1])", _P, PD, "tests/test_pointed.py")
 m("a list behind any pointer is told", "        return None if name is None else (known.owner(of, p[1]), p[1])", "        return (cls, p[1]) if name is None else (known.owner(of, p[1]), p[1])", _P, PD, "tests/test_pointed.py")

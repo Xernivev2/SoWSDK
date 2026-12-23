@@ -8,7 +8,8 @@ field points to, which functions its value is handed to, and whether the object 
 - ONE MEMBER, ONE TYPE. Two objects in place with the same table are of one class, so the pointers at one offset of theirs
   have one type (a handle's: CCharacter's m_pCombat lies in one, and 13 other classes hold the same). A place's class
   is that of its own table: of those stored there, the one stored at the fewest places (its bases' are stored wherever it is).
-  References of one type have several tables, and are found to be of one by a function (references.py).
+  References of one type have several tables, and are found to be of one by a function (references.py); the pointers that objects of one constructor
+  are stored in lead to one class (births.py).
 - A CLASS (`is`) is proven by any of these, for one of the pointers of that type; two that do not lie on one class's line
   prove none, and nor does one whose own fields the pointers' uses speak against:
   - its METHOD is called on the pointer: a function only that class and those below it have (their tables and constructors),
@@ -44,7 +45,7 @@ import re
 from types import MappingProxyType
 from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
-from . import arrays, fields, growing, references
+from . import arrays, births, fields, growing, references
 from .facts import Member, parse_type
 from .objwalk import CLASS_INFO
 from .pointees import view_name
@@ -131,7 +132,7 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
     """(pointers.json, {class: {offset: the uses of it through the pointers to its objects}}), from fields.places_of's
     result; `of_refs`: the tables that lie in references (references.tables_in). The document: {"references": references.places',
     "lists": growing.rows', "objects": {name: {"pointers": the members of one type, "is": the class of what they lead to or
-    None, "by": [how, function, parameter] of each proof of that class, "alike": how many of the class's fields the
+    None, "size": how long they are, "built": the constructor, or the function that makes them (births.py), "by": [how, function, parameter] of each proof of that class, "alike": how many of the class's fields the
     pointers' uses show as its own functions do, "refused": why the proofs show none}}, "classes": {name: what lies
     there (fields.to_json)}}, each object named by its first pointer."""
     known = got["known"]
@@ -140,7 +141,8 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
         for p, uses in places.items():
             if len(p) == 2:
                 lead[cls, p[0]][p[1]] = uses
-    inner, tables, of_refs = got["inner"], got["tables"], of_refs | growing.tables_in(got)
+    inner, tables = got["inner"], got["tables"]
+    of_refs = references.with_kin(of_refs | growing.tables_in(got), [*got["held"].values(), *got["images"].values()], inner.slots)
 
     refs, deep = references.places(got["held"], of_refs, inner.slots, known.owner, known.size), references.deeper(got, of_refs, inner.slots)
     of_type = {at: fn for fn, ats in references.by_type(refs).items() for at in ats}
@@ -149,7 +151,7 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
         for c, how in shown((cls, at, off + references.TARGET), got, functions).items() if fn is not None else ():
             behind[fn][c] |= how
     first = alike(got["held"], lambda t: {p[0] for p in inner.read(t)["places"]}, known.owner, known.size,
-                  list(references.by_type(refs).values()) + growing.one_type(got["lists"]))
+                  list(references.by_type(refs).values()) + growing.one_type(got["lists"]) + got["one_type"])
     groups: Dict[At, Set[At]] = collections.defaultdict(set)
     for at in set(lead) | {(c, p[0]) for name in ("handed", "asked") for c, p in got[name] if len(p) == 1}:
         if at[1] and at not in tables:                  # a table's place leads to no object
@@ -189,7 +191,9 @@ def read(got: Dict, functions: Dict[int, Set[str]], of_refs: FrozenSet[int] = fr
                             have[use] = min(where, have.get(use, where))
         if not places and cls is None and refused is None:
             continue                                    # handed on, and nothing is known of it
+        new = births.one_kind(got["made"][at] for at in sorted(those) if at in got["made"])
         objects[name] = {"pointers": [key(a) for a in sorted(those)], "is": cls,
+                         **({"size": f"{new.size:#x}", "built": f"{new.by or new.where[0][0]:#x}"} if new is not None and new.size else {}),
                          "by": [[how, f"{f:#x}", i] for how, f, i in sorted(proofs[cls])] if cls else [],
                          **({"alike": alike_} if cls else {}), **({"refused": refused} if refused else {})}
         classes[name] = fields.to_json(places)
@@ -222,7 +226,7 @@ RANK = {METHOD: 0, USES: 1, ASKED: 2}
 
 
 def together(docs: Dict[str, Dict]) -> Dict[str, Dict]:
-    """object -> {"pointers": [(class, offset)], "is": its class or None, "by": (how, {build: the function that shows
+    """object -> {"pointers": [(class, offset)], "is": its class or None, "whole": (its length, {build: what builds it}) or None, "by": (how, {build: the function that shows
     it}), "fields": {offset: what every build's uses prove together (fields.agreed)}, "moved": {offset: the comment on a
     place only moved}}, of the objects every build has with the same pointers; a class only where every build proves it."""
     first, *others = sorted(docs, key=lambda b: (b.split("-")[0] != "steam", b))
@@ -237,7 +241,9 @@ def together(docs: Dict[str, Dict]) -> Dict[str, Dict]:
             how = min({p[0] for x in each.values() for p in x["by"]}, key=RANK.get)
             by = how, {b: next((f for h, f, _i in x["by"] if h == how), None) for b, x in each.items()}
         at = [(c, int(off, 16)) for c, _plus, off in (p.partition("+") for p in o["pointers"])]
-        out[name] = {"pointers": at, "is": cls, "by": by, "fields": rows.get(name, {}), "moved": moved.get(name, {})}
+        sizes = {x.get("size") for x in each.values()}
+        whole = (int(sizes.pop(), 16), {b: x["built"] for b, x in each.items()}) if len(sizes) == 1 and None not in sizes else None
+        out[name] = {"pointers": at, "whole": whole, "is": cls, "by": by, "fields": rows.get(name, {}), "moved": moved.get(name, {})}
     return out
 
 
@@ -253,7 +259,7 @@ def compare(a: Dict, b: Dict) -> Dict:
             "lists": growing.differ({"a": a["lists"], "b": b["lists"]}), "objects": sorted(
         n for n in set(x) | set(y)
         if (alone(x[n], y) if n not in y else alone(y[n], x) if n not in x else
-            (x[n]["pointers"], x[n]["is"]) != (y[n]["pointers"], y[n]["is"])))}
+            (x[n]["pointers"], x[n]["is"]) != (y[n]["pointers"], y[n]["is"]) or len({o["size"] for o in (x[n], y[n]) if "size" in o}) > 1))}
 
 
 # -- the headers --------------------------------------------------------------------------------------
@@ -386,7 +392,7 @@ def views(objects: Dict[str, Dict], members: Dict[str, List[Member]], named: Dic
                 touched[k] |= set(users) if k >= end else set()
         view = {"name": name, "object": obj, "member": m.name, "touched": {k: sorted(u) for k, u in touched.items() if u}, "base": o["is"],
                 "from": end, "fields": _view_fields(name if not once else f"{cls}::{mine}", fs, rows),
-                "moved": {k: t for k, t in o["moved"].items() if k >= end},
+                "moved": {k: t for k, t in o["moved"].items() if k >= end}, "whole": o["whole"],
                 "below": sorted(k for k in {**o["fields"], **o["moved"]} if k < 0)}
         if once:
             out.setdefault(cls, {})[off] = view

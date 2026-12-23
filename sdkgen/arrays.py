@@ -172,7 +172,8 @@ UNNAMED = re.compile(r"(m_[A-Za-z]*Unk|m_pTable)([0-9A-F]{4,})$")
 STRUCT = re.compile(r"(Unk)([0-9A-F]{4,})(View|Entry)$")        # what is declared beside a member no one named
 
 
-def _where(by: Dict[str, str]) -> str:
+def where(by: Dict[str, str]) -> str:
+    """Each build and its address: `Steam 0x12, GOG 0x34`."""
     return ", ".join(f"{'GOG' if b.startswith('gog') else b.split('-')[0].capitalize()} {at}" for b, at in sorted(by.items(), reverse=True))
 
 
@@ -231,7 +232,7 @@ def declare(scope: str, have: List[Member], views: Dict[int, Dict], rows: Dict[R
             continue
         for off in [off for off in views if r.at + r.stride <= off < r.end]:
             del views[off]
-        why = f"{r.count} of them: the code has them indexed or built, as at {_where(rows[r])}"
+        why = f"{r.count} of them: the code has them indexed or built, as at {where(rows[r])}"
         name, whole = f"m_aUnk{r.at:04X}", next((m for m in mine if m.size == r.stride and m.count is None), None)
         if whole is not None:
             one = Member(**{**vars(whole), "name": name, "count": r.count, "size": r.count * r.stride, "evidence": f"{why}; each: {whole.evidence}"})

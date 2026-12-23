@@ -449,27 +449,37 @@ python tools/mutation_check.py  # every rule's test must fail on its mutant
   (305 in 107 classes); the second function of its own table is its type's (80, each `xor eax, eax; ret`), so those with one function lead to one
   class, and what any pointer of a type shows is every one's. In the headers `Reference<T>` replaces the five members it was read as; a pointer with a name
   stays one, behind a `ReferenceLink`. CONTROL: the 96 whose own pointers show a class show one a type; 1,000 random deals leave 5 to 17 that show two.
-  BEHIND POINTERS (2026-12-23) the same tables show 288 more in 76 objects (`references.deeper`, `behind`; 593 of 111 types): what code does with the object
+  BEHIND POINTERS (2026-12-23) the same tables show 325 more in 82 objects (`references.deeper`, `behind`; 630 of 110 types): what code does with the object
   of one is proof for every reference of its type, the classes' own too (`leads` in pointers.json). An object that such a one leads to as well has a shared view.
 - Arrays in the classes (`sdkgen/arrays.py`, measured 2026-12-22): the field walk notes a call of inplace.py's indexers and iterators as the use `array 30` of the
   place it is handed (the element's size its width), and follows the first element. What is done to any element is the first's (`arrays.fold`, before anything is
-  decided), one array in an element of another included; one said two ways or lying across another is none. 47 in 32 classes, 42 in 22 objects, alike. In the headers a
+  decided), one array in an element of another included; one said two ways or lying across another is none. 47 in 32 classes, 50 in 22 objects, alike. In the headers a
   one-field element is a C++ array, any other a nested struct (`entry`), named by its place in the object, its fields by theirs in the element. Tables at one place are
   judged (inner.py) only where several are stored: an element shows its constructor's alone.
 - Lists that grow in the classes (`sdkgen/growing.py`, `lists.py`, measured 2026-12-23): 0x18 bytes, `{first, last, uint32 room, bool owned at +0x14}`. A
   function works on one where, run on a made-up list, it adds an element or frees it, and says how long one is (`Growers`); the walk notes whose address it
   is handed (`given`), and by how much a loop moves the pointer to the first or the end (the use `steps`, no width of a field). Lists that share a function
-  are of one type: 486 places, 185 types, alike. Any element is the first's (`growing.folding`). COPY: a function whose every store through rcx is a constant
+  are of one type: 470 places, 186 types, alike. Any element is the first's (`growing.folding`). COPY: a function whose every store through rcx is a constant
   or the same place of rdx's object (`Walk.copied`), and that writes a whole element (`whole`), copies one: its stores (`set copy 0x..`) say nothing there.
   An element that leads to a record leads to one of any type (`listed` in recordtypes.py); each list's own readers say which. In the headers `DynArray<T>`
   replaces the four fields: one field as long as the element is T, several a struct (`Entry`: nested in the one class that has such a list, else in
-  sow/views/). CONTROL: at all 486 the parts no proof asks for fit; at 103 of 8,110 other pointers do.
+  sow/views/). CONTROL: at all 470 the parts no proof asks for fit; at 71 of 8,219 other pointers do.
   WHAT IS ADDED (2026-12-23): the function writes the element whole, so on the made-up list a reference in it shows (`Growers.makes`: a table, two links to
   themselves, its own address): 55 types on Steam, 53 on GOG, none known otherwise, 10 (9) known by this alone. The tables so made are references' everywhere.
-- The saved objects' lists that grow (`Work.grown` in `sdkgen/savedwork.py`, measured 2026-12-23): 70 places are handed to such a function, on Steam all of them, on
-  GOG 63 (7 of QuestMgr's were compiled in place): one build is enough where both have the list. A loop's step that divides the element's length goes over an array in
-  the element. A reference nothing says the target of leads where the classes' of its type do (`lead`, `references.classes_of`). CONTROL: at all 70 a byte is used
-  at +0x14, at 65 four bytes at +0x10, which no proof asks for.
+- Lists freed in place, and how long an element is (`growing.freed`, `counts`, `divisor`, measured 2026-12-23): code that asks the byte at +0x14, hands the first's address on and
+  puts 0 in all four parts frees a list where it lies: 32 more places, 502 of 209 types. Each is of its own type, but for those one address frees (`in_place` in
+  pointers.json). What counts the elements divides how far the end is from the first (`sar`, or a product with the length's inverse: the use `counts`): at 499 places,
+  always by the length the list's functions say. What several paths say of one place is one list's (`at_places`: a function's type before an address, the lengths pooled).
+- New objects (`sdkgen/births.py`, measured 2026-12-23): what `operator new` returns (`Walk.news`, roots 4 and on) is followed as a parameter is, through a constructor
+  (which returns its `this`: `itself`), a function that makes one and returns it (`makers`) and a setter (`born`). One kind of new object stored in a member: its length is the
+  length asked for (`whole`: 38 kinds, 46 members), and what its constructor and its table's functions do is done to what the member leads to. A new object's address stored is a pointer
+  (the use `address`). ONE TYPE: members whose objects one constructor builds to within the last 8 bytes, with the same tables at the start (`one_type`). A jump
+  through an import slot (`_ours`) builds nothing: `memset` clears the memory first. CONTROLS: no use lies past an end; each length is the constant before the call in the bytes.
+- An inlined `memcmp` (`objwalk._alike`, measured 2026-12-23): an 8-byte `sub` whose result is only asked whether it is 0 compares 8 bytes of anything (`block`), no number.
+- The saved objects' lists that grow (`Work.grown` in `sdkgen/savedwork.py`, measured 2026-12-23): 74 places are handed to such a function or freed in place, on Steam all of them, on
+  GOG 66 (7 of QuestMgr's were compiled in place, one of FactionMgr's is freed another way): one build is enough where both have the list. A loop's step that divides the element's length goes over an array in
+  the element. A reference nothing says the target of leads where the classes' of its type do (`lead`, `references.classes_of`). CONTROL: at all 74 a byte is used
+  at +0x14, at 67 four bytes at +0x10, which no proof asks for.
 - Each cast's type test walks the object's ClassDef chain (`[[obj+0x78]]`, then `m_ParentClass`)
   against one record: that record is `self`'s class. `sow::Cast` (`sdkgen/emit_cast.py`) walks it too, but follows the C++ base
   where it is not the record's parent (7 classes), so that what it returns is what the headers declare.

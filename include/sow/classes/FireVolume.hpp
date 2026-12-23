@@ -100,10 +100,7 @@ public:
         uint32 m_Unk0004;                        // +0x4  kind not proven: compared, Steam 0x47e5ab, GOG 0x1c05f3
         uint8 _pad_0008[0x4];
         uint32 m_Unk000C;                        // +0xC  kind not proven: compared with zero, Steam 0x47d61c, GOG 0x1c1b5c
-        void* m_pUnk0010;                        // +0x10  memory is reached through it, Steam 0x47d56e, GOG 0x1c1ab2
-        uint64 m_Unk0018;                        // +0x18  kind not proven: used as an integer, Steam 0x47e5f0, GOG 0x1c0638
-        uint8 _pad_0020[0x4];
-        uint8 m_Unk0024;                         // +0x24  kind not proven: compared with zero, Steam 0x47e609, GOG 0x1c0651
+        DynArray<Bytes<0x1C>> m_aUnk0010;        // +0x10  a list that grows: code frees it where it lies, Steam 0x47e609, GOG 0x1c0651
     };
     Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x47d616, GOG 0x1c05eb
     uint32 m_nUnk01A8;                           // +0x1A8  used as an unsigned number, Steam 0x47bfc9, GOG 0x1c0715
@@ -152,8 +149,6 @@ static_assert(offsetof(FireVolume::Unk0148View, m_Unk0024) == 0x24, "FireVolume:
 static_assert(offsetof(FireVolume::Unk01A0View, m_bUnk0000) == 0x0, "FireVolume::Unk01A0View::m_bUnk0000");
 static_assert(offsetof(FireVolume::Unk01A0View, m_Unk0004) == 0x4, "FireVolume::Unk01A0View::m_Unk0004");
 static_assert(offsetof(FireVolume::Unk01A0View, m_Unk000C) == 0xC, "FireVolume::Unk01A0View::m_Unk000C");
-static_assert(offsetof(FireVolume::Unk01A0View, m_pUnk0010) == 0x10, "FireVolume::Unk01A0View::m_pUnk0010");
-static_assert(offsetof(FireVolume::Unk01A0View, m_Unk0018) == 0x18, "FireVolume::Unk01A0View::m_Unk0018");
-static_assert(offsetof(FireVolume::Unk01A0View, m_Unk0024) == 0x24, "FireVolume::Unk01A0View::m_Unk0024");
+static_assert(offsetof(FireVolume::Unk01A0View, m_aUnk0010) == 0x10, "FireVolume::Unk01A0View::m_aUnk0010");
 
 }  // namespace sow

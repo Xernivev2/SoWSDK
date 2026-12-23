@@ -148,13 +148,13 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 20723 |
+| Functions read (tables, constructors, destructors, named methods, all they hand the object to) | 21290 |
 | CONTROL: functions reaching outside their class's exact size, left out | 6: 0x4d6ac0 (433 classes, at -0x10, -0x8); 0x7f3f50 (1 class, at 0x12b); 0x81a06c (433 classes, at -0x10, -0x8); 0x81a514 (433 classes, at -0x10, -0x8); 0x1877600 (1 class, at 0x12a, 0x138); 0x187792c (1 class, at 0x128, 0x129) |
 | Functions cut (longer than the walk reads) | 0 |
 | Places touched | 8149 in 238 classes |
-| ... whose width is proven | 7029: 3446 pointers, 855 floats, 25 doubles, 148 flags, 410 integers, 2145 of a kind not proven |
-| ... undecided: only set to constants, or copied with what lies beside it | 912 |
-| ... undecided: 8 bytes moved at once: one field or several | 140 |
+| ... whose width is proven | 7036: 3454 pointers, 855 floats, 25 doubles, 148 flags, 408 integers, 2146 of a kind not proven |
+| ... undecided: only set to constants, or copied with what lies beside it | 911 |
+| ... undecided: 8 bytes moved at once: one field or several | 134 |
 | ... undecided: used only where a field beside it was compared with a constant: a union's part may be so | 51 |
 | ... undecided: an array begins there | 7 |
 | ... undecided: only one byte masked: a field of its own or a part of a wider one | 4 |
@@ -166,12 +166,12 @@ Where every Lua argument of every binding goes: the walk, its rules and statuses
 
 | What | Count |
 | --- | --- |
-| Pointers followed | 2396, to 1349 kinds of object |
-| ... to an object of a ClassDef class | 131 |
-| References to objects that may go (roadmap 3.18) | 593, of 111 types |
-| Lists that grow (roadmap 3.18) | 486, of 185 types |
-| Places used of what they lead to | 12649 |
-| ... whose width is proven | 10819 |
+| Pointers followed | 2403, to 1348 kinds of object |
+| ... to an object of a ClassDef class | 133 |
+| References to objects that may go (roadmap 3.18) | 630, of 110 types |
+| Lists that grow (roadmap 3.18) | 502, of 209 types |
+| Places used of what they lead to | 13085 |
+| ... whose width is proven | 11132 |
 | Proofs of a class that do not agree | 0 |
 
 ## The game database (schemas.json)
@@ -226,7 +226,7 @@ The game's database lies at `[0x2a68368]` once loaded. 6 modules list the record
 
 ## The code that works on the saved objects (roadmap 3.16)
 
-5912 functions work on one, 107 of them return one. 1106 places touched, 1008 with a proven width. 71 lists are walked that the save code does not name, 7 arrays in place indexed; 31 references to objects and 41 heads or nodes of linked lists.
+5912 functions work on one, 107 of them return one. 1109 places touched, 1009 with a proven width. 72 lists are walked that the save code does not name, 7 arrays in place indexed; 31 references to objects and 41 heads or nodes of linked lists.
 
 - a FactionMember is looked up by its key by 0x18d93c: a FactionMgr in, a record at +0x0 of the key and a number at +0x8
 - key: AISpawnerAmbientGangSimEvent+0x1c8

@@ -17,11 +17,25 @@ BASE = 0x140000000
  DEEPER, FATAL, DIES, LOOPS, JOINS, HANDS, TAKES, LEADS, ROW, PUSHES, HOME, ASKS, ISKIND, ASKIND, DEFKIND,
  USESIS, SAID, SWITCH, GUESS, SEVEN, FIVE, ZERO, BLOCKS, GIVES, NODES, WHOSE, KEEPS, KEPT, THIN, PASS, TAGGED,
  NEXT, ROOM, AFTER, ABOVE, MINUS, LESS, UNLESS, YES, NO, NEGBYTE, ASKSBYTE, SHIFTS, EITHER, COUNTS, ENDS, TABLE,
- FREES, LAST, SECOND, UNMADE, STARTS, HEADER) = range(0x1000, 0x1000 + 67 * 0x100, 0x100)
+ FREES, LAST, SECOND, UNMADE, STARTS, HEADER, CHUNKS) = range(0x1000, 0x1000 + 68 * 0x100, 0x100)
 RECORDS = 0x9000                                # a ClassDef record the functions compare with
 
 # each function's instructions, assembled by ml64: (bytes, text); TABLE is a jump table's
 CODE = {
+    CHUNKS: [("488b4108", "mov rax, qword ptr [rcx + 8]"), ("482b4208", "sub rax, qword ptr [rdx + 8]"),
+        ("750a", "jne 0x5314"), ("8b4110", "mov eax, dword ptr [rcx + 0x10]"),
+        ("448b4210", "mov r8d, dword ptr [rdx + 0x10]"), ("492bc0", "sub rax, r8"), ("4533c9", "xor r9d, r9d"),
+        ("4885c0", "test rax, rax"), ("488b4118", "mov rax, qword ptr [rcx + 0x18]"),
+        ("482b4220", "sub rax, qword ptr [rdx + 0x20]"), ("48c1f803", "sar rax, 3"),
+        ("8b4128", "mov eax, dword ptr [rcx + 0x28]"), ("2b4228", "sub eax, dword ptr [rdx + 0x28]"),
+        ("7400", "je 0x532e"), ("488b4130", "mov rax, qword ptr [rcx + 0x30]"),
+        ("482b4238", "sub rax, qword ptr [rdx + 0x38]"), ("89442408", "mov dword ptr [rsp + 8], eax"),
+        ("4885c0", "test rax, rax"), ("488b4140", "mov rax, qword ptr [rcx + 0x40]"), ("4883e805", "sub rax, 5"),
+        ("7400", "je 0x5347"), ("488b4148", "mov rax, qword ptr [rcx + 0x48]"),
+        ("482b4248", "sub rax, qword ptr [rdx + 0x48]"), ("4885c2", "test rdx, rax"),
+        ("488b4150", "mov rax, qword ptr [rcx + 0x50]"), ("482b4250", "sub rax, qword ptr [rdx + 0x50]"),
+        ("4883f805", "cmp rax, 5"), ("488b4158", "mov rax, qword ptr [rcx + 0x58]"),
+        ("482b4258", "sub rax, qword ptr [rdx + 0x58]"), ("7200", "jb 0x5368"), ("c3", "ret")],
     MEMORY: [("488b4108", "mov rax, qword ptr [rcx + 8]"), ("8b00", "mov eax, dword ptr [rax]"),
         ("f30f104110", "movss xmm0, dword ptr [rcx + 0x10]"), ("f20f584918", "addsd xmm1, qword ptr [rcx + 0x18]"),
         ("f20f104120", "movsd xmm0, qword ptr [rcx + 0x20]"), ("660f2f4128", "comisd xmm0, xmmword ptr [rcx + 0x28]"),
@@ -421,6 +435,18 @@ def test_a_compare_says_its_branch(walks):
         "14": {"load 4", "zero 4"}, "18": {"zero 4"}, "1c": {"signed 4"}, "20": {"equal 1"}, "24": {"load 4", "unsigned 4"},
         "28": {"integer 4"}, "2c": {"unsigned 4"}, "30": {"load 2", "unsigned 2"}, "32": {"load 2", "equal 2"}}
     assert _uses(walks.walk(JOINS))["c"] == {"signed 4"}, "the branch is another path's landing place"
+
+
+def test_a_part_of_a_memcmp_is_no_field(walks):
+    """A difference of 8 bytes that is only asked whether it is 0 compares what several fields may hold, whether loaded or in memory; one that something
+    else reads first, that is ordered, of fewer bytes, or less a constant, is a number's."""
+    got = _uses(walks.walk(CHUNKS))
+    assert {k: got[k] for k in ("8", "rdx:8", "10", "rdx:10")} == {
+        "8": {"load 8", "block 8"}, "rdx:8": {"block 8"}, "10": {"load 4", "block 4"}, "rdx:10": {"load 4", "block 4"}}
+    assert {k: v for k, v in got.items() if k in ("18", "28", "30", "40", "48", "50", "58")} == {
+        k: {f"load {w}", f"integer {w}"} for k, w in (("18", 8), ("28", 4), ("30", 8), ("40", 8), ("48", 8), ("50", 8), ("58", 8))}
+    assert {k: v for k, v in got.items() if k[:4] == "rdx:" and len(k) > 5 and k != "rdx:10"} == {
+        f"rdx:{x:x}": {f"integer {4 if x == 0x28 else 8}"} for x in (0x20, 0x28, 0x38, 0x48, 0x50, 0x58)}
 
 
 def test_a_loaded_value_is_followed(walks):

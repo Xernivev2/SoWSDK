@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/CinemaPlayerUnk0170View.hpp"
 
 namespace sow {
 
@@ -58,18 +59,7 @@ public:
     uint8 _pad_02BC[0xC];
     float m_fUnk02C8;                            // +0x2C8  a float instruction uses it, Steam 0x1801b25, GOG 0x182a431
     uint8 _pad_02CC[0x4];
-    struct Unk02D0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4b5bff, GOG 0x1b16a3
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x179ffe, GOG 0x1b1660
-        uint8 _pad_0010[0x8];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0020;                        // +0x20  kind not proven: used as an integer, Steam 0x4b5b80, GOG 0x1b1624
-        uint8 _pad_0028[0x4];
-        uint8 m_Unk002C;                         // +0x2C  kind not proven: compared with zero, Steam 0x4b5b94, GOG 0x1b1638
-        uint8 _pad_002D[0x213];
-        void* m_pUnk0240;                        // +0x240  memory is reached through it, Steam 0x115d9b8, GOG 0x11839b4
-    };
-    Unk02D0View* m_pUnk02D0;                     // +0x2D0  derived
+    CinemaPlayerUnk0170View* m_pUnk02D0;         // +0x2D0  derived
     //     WorldUIZoneMap's constructor stores in it a new 0x258-byte object (built by Steam 0x1d297ec, Gog 0x1d43338); what is stored there after that is not read.
     uint8 _pad_02D8[0x8];
     void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -156,12 +146,6 @@ static_assert(offsetof(WorldUIZoneMap::Unk0120View, m_pUnk0008) == 0x8, "WorldUI
 static_assert(sizeof(WorldUIZoneMap::Unk0270Entry) == 0x8, "WorldUIZoneMap::Unk0270Entry size");
 static_assert(offsetof(WorldUIZoneMap::Unk0270Entry, m_fUnk0000) == 0x0, "WorldUIZoneMap::Unk0270Entry::m_fUnk0000");
 static_assert(offsetof(WorldUIZoneMap::Unk0270Entry, m_fUnk0004) == 0x4, "WorldUIZoneMap::Unk0270Entry::m_fUnk0004");
-static_assert(offsetof(WorldUIZoneMap::Unk02D0View, m_pUnk0000) == 0x0, "WorldUIZoneMap::Unk02D0View::m_pUnk0000");
-static_assert(offsetof(WorldUIZoneMap::Unk02D0View, m_pUnk0008) == 0x8, "WorldUIZoneMap::Unk02D0View::m_pUnk0008");
-static_assert(offsetof(WorldUIZoneMap::Unk02D0View, m_pUnk0018) == 0x18, "WorldUIZoneMap::Unk02D0View::m_pUnk0018");
-static_assert(offsetof(WorldUIZoneMap::Unk02D0View, m_Unk0020) == 0x20, "WorldUIZoneMap::Unk02D0View::m_Unk0020");
-static_assert(offsetof(WorldUIZoneMap::Unk02D0View, m_Unk002C) == 0x2C, "WorldUIZoneMap::Unk02D0View::m_Unk002C");
-static_assert(offsetof(WorldUIZoneMap::Unk02D0View, m_pUnk0240) == 0x240, "WorldUIZoneMap::Unk02D0View::m_pUnk0240");
 static_assert(offsetof(WorldUIZoneMap::Unk02F0View, m_Unk0000) == 0x0, "WorldUIZoneMap::Unk02F0View::m_Unk0000");
 static_assert(offsetof(WorldUIZoneMap::Unk02F0View, m_Unk0008) == 0x8, "WorldUIZoneMap::Unk02F0View::m_Unk0008");
 static_assert(offsetof(WorldUIZoneMap::Unk02F0View, m_pUnk0010) == 0x10, "WorldUIZoneMap::Unk02F0View::m_pUnk0010");

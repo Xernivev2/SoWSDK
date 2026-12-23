@@ -4,10 +4,11 @@
 #pragma once
 
 #include "sow/classes/AINodeAbstract.hpp"
-#include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
 #include "sow/views/AINodeUsableAbstractUnk0228View.hpp"
 
 namespace sow {
+
+class NPC;
 
 // AINodeUsableAbstract
 //   size 0x240 (576 bytes), abstract (no constructor), ClassDef flags 0x1
@@ -43,9 +44,9 @@ public:
     SOW_UNKNOWN_SLOT virtual void Unk_052();  // slot 0x52, 5 implementations; parameters not known; returns float: an implementation returns a float in xmm0
     SOW_UNNAMED_SLOT virtual bool Unk_053();  // slot 0x53, 17 implementations; returns bool: every implementation (17) returns 0 or 1, in al
 
-    Reference<AINodeUsableAbstractUnk0198View> m_refUnk0178; // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x35b6cd, GOG 0x416f63; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
-    Reference<AINodeUsableAbstractUnk0198View> m_refUnk01A0; // +0x1A0  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e340, GOG 0x416f7c; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
-    Reference<AINodeUsableAbstractUnk0198View> m_refUnk01C8; // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x11acdc, GOG 0x179fa4; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
+    Reference<NPC> m_refUnk0178;                 // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x35b6cd, GOG 0x416f63; a NPC: its method is called on it, Steam 0x201d70, GOG 0x1e1108
+    Reference<NPC> m_refUnk01A0;                 // +0x1A0  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e340, GOG 0x416f7c; a NPC: its method is called on it, Steam 0x201d70, GOG 0x1e1108
+    Reference<NPC> m_refUnk01C8;                 // +0x1C8  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x11acdc, GOG 0x179fa4; a NPC: its method is called on it, Steam 0x201d70, GOG 0x1e1108
     DynArray<uint64> m_aUnk01F0;                 // +0x1F0  a list that grows: what adds to one or frees it is handed this, Steam 0x1acce18, GOG 0x1aec398
     Reference<AINodeUsableAbstractUnk0228View> m_refUnk0208; // +0x208  a reference: the table of one lies in it, its type's function Steam 0x7f63a0, GOG 0x7f2120; what it leads to, at its +0x20: memory is reached through it, Steam 0x35e3b2, GOG 0x416fee
     uint8 m_Unk0230;                             // +0x230  kind not proven: compared, Steam 0x7795eb, GOG 0x1a2c9e

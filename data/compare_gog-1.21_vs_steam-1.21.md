@@ -35,19 +35,19 @@ Layouts come from the same source code, so every field below must agree. A disag
 | Classes whose overrides or undecided slots, or abstract floors, differ | 0 of 255  |
 | Named slots whose signature differs (return type, parameters, status) | 0 of 64  |
 | Unnamed slots of which the code proves something else (parameters, return type, proof) | 0 of 327  |
-| Fields the classes' own functions use, the builds against each other (width, kind, sign: roadmap 3.13) | 0 of 7029  |
+| Fields the classes' own functions use, the builds against each other (width, kind, sign: roadmap 3.13) | 0 of 7036  |
 | ... one build showing more of the kind than the other | 3 AINodePatrol+0x2d8, CPlayerObj+0x2d08, CPlayerObj+0x2d0c |
 | ... whose width one build alone proves | 0  |
 | Pointers that lead to another object, or one of another class (roadmap 3.14) | 0  |
 | References on one build alone, or of another type (roadmap 3.18) | 0  |
 | Lists that grow, read otherwise on one build (roadmap 3.18) | 0  |
-| Fields of what they lead to, the builds against each other | 0 of 10860  |
+| Fields of what they lead to, the builds against each other | 0 of 11168  |
 | Arrays in place on one build alone, or of another length or width (roadmap 3.18) | 0  |
 | Record types and enums of the database that the exes declare otherwise (roadmap 3.15) | 0 of 3537 (27701 settings, 3793 values)  |
 | Functions that return one setting (each build's own) | 10603 and 10603 |
 | The database's modules, the types they list and its kept categories (roadmap 3.15) | alike: 6 modules, 3151 types, 1260 categories |
 | Objects the game saves, by the names its save code gives them (roadmap 3.16) | 26 alike, 228 named values, 0 differ |
-| What the code that works on the saved objects shows (roadmap 3.16) | 997 places alike, 34 on one build only, 31 pointers and keys, 71 lists, 70 that grow, 7 arrays in place, 10 sizes, 4 rooms of texts, 31 references and 41 heads of linked lists alike, 17 places and 16 functions the reports name, 0 differ |
+| What the code that works on the saved objects shows (roadmap 3.16) | 998 places alike, 35 on one build only, 31 pointers and keys, 72 lists, 74 that grow, 7 arrays in place, 10 sizes, 4 rooms of texts, 31 references and 41 heads of linked lists alike, 17 places and 16 functions the reports name, 0 differ |
 | Address IDs both builds derive alike (roadmap 2.1) | 2673: ClassDef 443, Ctor 510, Dtor 433, Global 5, Saved 4, VTable 511, methods 744, free functions 23 |
 | IDs only gog-1.21 derives | 0  |
 | IDs only steam-1.21 derives | 0  |

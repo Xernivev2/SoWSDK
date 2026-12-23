@@ -305,14 +305,21 @@ def script_header(cls: str, statics: List[Dict]) -> str:
     return "\n".join(lines)
 
 
+def _length(v: Dict) -> Optional[int]:
+    """How long a view's object is, where that is known: an array's element, or an object the game builds (births.py)."""
+    return v["entry"] if "entry" in v else v["whole"][0] if v.get("whole") else None
+
+
 def view_lines(v: Dict, indent: str = "    ") -> List[str]:
     """The view of an object no declared class is (roadmap 3.4 and 3.14, sdkgen/pointees.py and pointed.py): a struct
     with what is known of it at its offsets, padding between them, and a comment for every other offset known to
-    be reached; no size, and no way to make or copy one. The struct of an array's element (arrays.py) has its size."""
+    be reached; its size only where the game was seen to build one, and no way to make or copy one. The struct of an array's element (arrays.py) has its size."""
     if "entry" in v and not v["fields"] and not v["moved"]:
         return [f"{indent}struct {v['name']} {{", f"{indent}    uint8 _pad_0000[{_hx(v['entry'])}];{'':<17}// nothing shows what lies in it", f"{indent}}};"]
     out = [f"{indent}struct {v['name']}" + ("" if "entry" in v else f" : {v.get('base') or 'ObjectView'}") + " {"]
     inner = indent + "    "
+    if v.get("whole"):
+        out.append(f"{inner}// {_hx(v['whole'][0])} bytes, as built by {arrays.where(v['whole'][1])}")
     if v.get("base"):
         out.append(f"{inner}// of a class below {v['base']} that nothing names, or of several: what lies past its end")
     if v.get("below"):
@@ -343,15 +350,15 @@ def view_lines(v: Dict, indent: str = "    ") -> List[str]:
             out.extend(_comment_block([f"    {f.evidence}"], inner))
         cursor = f.end
     note(cursor, None)
-    if v.get("entry", 0) > cursor:
-        out.append(f"{inner}uint8 _pad_{cursor:04X}[{_hx(v['entry'] - cursor)}];")
+    if (end := _length(v)) is not None and end > cursor:
+        out.append(f"{inner}uint8 _pad_{cursor:04X}[{_hx(end - cursor)}];")
     return out + [f"{indent}}};"]
 
 
 def view_asserts(scope: str, v: Dict) -> List[str]:
     """The compiler's check of each field's offset in a view, named from `scope` (`NPC::` for one nested in NPC), and of an element's size."""
     n = f"{scope}{v['name']}"
-    out = [f'static_assert(sizeof({n}) == {_hx(v["entry"])}, "{n} size");'] if "entry" in v else []
+    out = [f'static_assert(sizeof({n}) == {_hx(end)}, "{n} size");'] if (end := _length(v)) is not None else []
     out += [f'static_assert(offsetof({n}, {f.name}) == {_hx(f.offset)}, "{n}::{f.name}");' for f in v["fields"]]
     return out + [line for f in v["fields"] if _has_view(f) and f.offset in v.get("views", {}) and not v["views"][f.offset].get("shared")
                   for line in view_asserts(f"{n}::", v["views"][f.offset])]

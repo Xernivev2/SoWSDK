@@ -4,6 +4,7 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/CPlayerObjUnk3E38Entry.hpp"
 #include "sow/views/NavMarkerUnk0180View.hpp"
 
 namespace sow {
@@ -108,11 +109,7 @@ public:
         uint8 m_Unk01C9;                         // +0x1C9  only moved: read, Steam 0x10a8d4, GOG 0x47ddd8
         uint8 m_Unk01CA;                         // +0x1CA  only moved: read, Steam 0x10a8da, GOG 0x47ddde
         uint8 _pad_01CB[0x235];
-        void* m_pUnk0400;                        // +0x400  memory is reached through it, Steam 0x109d0e, GOG 0x19ec0e
-        uint64 m_Unk0408;                        // +0x408  kind not proven: used as an integer, Steam 0x60cf2e, GOG 0x282f4a
-        uint8 _pad_0410[0x4];
-        uint8 m_Unk0414;                         // +0x414  kind not proven: compared with zero, Steam 0x60cf3a, GOG 0x282f56
-        uint8 _pad_0415[0x3];
+        DynArray<CPlayerObjUnk3E38Entry> m_aUnk0400; // +0x400  a list that grows: code frees it where it lies, Steam 0x60cf3a, GOG 0x282f56
         uint64 m_Unk0418;                        // +0x418  kind not proven: compared, Steam 0x109ab2, GOG 0x19eeb2
         uint8 m_Unk0420;                         // +0x420  kind not proven: compared, Steam 0x109abd, GOG 0x19eebd
         uint8 _pad_0421[0x7];
@@ -217,9 +214,7 @@ static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk01BC) == 0x1BC,
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_nUnk01C8) == 0x1C8, "InventoryItemUISpawner::Unk0188View::m_nUnk01C8");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk01C9) == 0x1C9, "InventoryItemUISpawner::Unk0188View::m_Unk01C9");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk01CA) == 0x1CA, "InventoryItemUISpawner::Unk0188View::m_Unk01CA");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_pUnk0400) == 0x400, "InventoryItemUISpawner::Unk0188View::m_pUnk0400");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk0408) == 0x408, "InventoryItemUISpawner::Unk0188View::m_Unk0408");
-static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk0414) == 0x414, "InventoryItemUISpawner::Unk0188View::m_Unk0414");
+static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_aUnk0400) == 0x400, "InventoryItemUISpawner::Unk0188View::m_aUnk0400");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk0418) == 0x418, "InventoryItemUISpawner::Unk0188View::m_Unk0418");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk0420) == 0x420, "InventoryItemUISpawner::Unk0188View::m_Unk0420");
 static_assert(offsetof(InventoryItemUISpawner::Unk0188View, m_Unk0428) == 0x428, "InventoryItemUISpawner::Unk0188View::m_Unk0428");

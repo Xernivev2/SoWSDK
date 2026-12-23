@@ -414,7 +414,7 @@ def test_two_pointers_of_one_object_are_no_list():
 
 
 def test_a_list_s_end_worked_out_other_ways():
-    """`first + count * size` by a multiplication, and a list's length as its bytes shifted."""
+    """`first + count * size` by a multiplication, and a list's length as its bytes shifted, or divided by a multiplication (growing.divisor)."""
     row = [*node("Tribe"), *put("record", "Tribe", ["4C8B06"], "488BC8"), "4883C608"]
     array = {"at": 0x10, "is": "list", "name": "Tribe", "how": "array", "end": 8, "stride": 8}
     got = world("488B7310", "8B6B18", "48C1E503", "4803EE", *loop(row))
@@ -423,6 +423,8 @@ def test_a_list_s_end_worked_out_other_ways():
     assert [{k: v for k, v in f.items() if k != "of"} for f in got] == [array]
     span = ["488B4328", "482B4320", "48C1F803", "488B7320", *node("Tribe"), *put("record", "Tribe", ["4C8B06"], "488BC8")]
     assert [{k: v for k, v in f.items() if k != "of"} for f in world(*span)] == [{**array, "at": 0x20, "how": "range"}]
+    span[:3] = ["488B5328", "482B5320", "48B8" + ((1 << 67) // 48 + 1).to_bytes(8, "little").hex(), "48F7EA", "48C1FA03"]
+    assert [{k: v for k, v in f.items() if k != "of"} for f in world(*span)] == [{**array, "at": 0x20, "how": "range", "stride": 48}]
 
 
 def test_a_list_walked_by_an_iterator():

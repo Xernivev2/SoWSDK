@@ -36,13 +36,14 @@ from __future__ import annotations
 
 import re
 import types
-from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
+from typing import Dict, FrozenSet, Iterable, List, Mapping, Optional, Set, Tuple
 
 from capstone import CS_AC_READ, CS_AC_WRITE
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 from . import arrays, growing
 from .argvalues import compare_use, flags_read
+from .imports import slot_of
 from .registers import VOLATILE, clobbers
 from .vtables import _norm, mnemonic
 
@@ -74,9 +75,11 @@ STORES = frozenset({"pextrd", "pextrq", "pextrw", "pextrb", "extractps"})      #
 # roots that are no parameter: a frame address, a constant, an address in the image, the number a virtual
 # function of an object returned (SLOT, object, its slot's offset), a yes or no (TRUTH, the guards a helper's yes
 # stands under), a field's number with a constant added (TAG, the field's object, its offset), a number of the image's
-# own read-only data, a setting's value (SETTING, its name), and what the function was handed in xmm<i> (GIVEN, 4 + i)
+# own read-only data, a setting's value (SETTING, its name), what the function was handed in xmm<i> (GIVEN, 4 + i), and how far the end of a row of
+# elements is from its start, two addresses side by side (SPAN, the first's place, 0), the high half of that times a number (SPAN, the place, the number),
+# or such a number itself (SPAN, None, it): on the way to how many elements there are (`_span`)
 FRAME, NUM, IMAGE, SLOT, TRUTH, TAG = "frame", "num", "image", "slot", "truth", "tag"
-CONST, SETTING, GIVEN = "const", "setting", "given"
+CONST, SETTING, GIVEN, SPAN = "const", "setting", "given", "span"
 SET = "set"                       # the use of storing what is no constant; "set X": the setting X; within a walk "set <i>": the
                                   # function's own parameter i (0 to 3 in the integer registers, 4 to 7 in xmm0 to xmm3)
 OWN = "own "                      # the use of storing a parameter's own value, by its number: an address where it was given one
@@ -103,8 +106,11 @@ class Walk:
     objects whose class it asks, {(root, path, moved): the ClassDef records it asks for}; images: {(root, path, guards): the addresses in the image
     stored there}, a class's table among them; through: {(root, a table's path, guards): the calls through that table on
     its object, (slot, address, size, whether a tail jump)}; returns: [(rax, guards)] at each ret; copied: {(offset, width) of each
-    store into what rcx leads to: whether it puts a constant there or the same place of what rdx leads to}; `cut`: longer than BUDGET."""
-    __slots__ = ("uses", "calls", "checks", "images", "through", "returns", "copied", "cut")
+    store into what rcx leads to: whether it puts a constant there or the same place of what rdx leads to}; news: [(how many bytes, or None, address, None
+    or (the function called here that makes and returns it, the address there))] of each object made here, whose root is 4 and its place on; built: {such a root: {(function, address)}}, the calls handed it as `this`, but
+    another module's; born: {(root, path, guards):
+    the roots of the objects, new or a parameter's, whose address is stored there}; `cut`: longer than BUDGET."""
+    __slots__ = ("uses", "calls", "checks", "images", "through", "returns", "copied", "news", "built", "born", "cut")
 
     def __init__(self):
         self.uses: Dict[Tuple, Dict[Tuple[str, int], int]] = {}
@@ -114,6 +120,9 @@ class Walk:
         self.through: Dict[Tuple, Set[Tuple[int, int, int, bool]]] = {}
         self.returns: List[Tuple] = []
         self.copied: Dict[Tuple[int, int], bool] = {}
+        self.news: List[Tuple[Optional[int], int, Optional[Tuple[int, int]]]] = []
+        self.built: Dict[int, Set[Tuple[int, int]]] = {}
+        self.born: Dict[Tuple, Set[int]] = {}
         self.cut = False
 
     def use(self, v: Tuple, guards: FrozenSet, kind: str, width: int, at: int):
@@ -145,13 +154,31 @@ def told(v: Optional[Tuple]) -> Optional[Tuple]:
     if v is None or v[1] or v[2]:
         return None
     if isinstance(v[0], int):
-        return GIVEN, v[0]
+        return (GIVEN, v[0]) if v[0] < len(PARAMS) else None
     return v[0] + (v[3],) if isinstance(v[0], tuple) and v[0][0] == SETTING else v[0] if isinstance(v[0], tuple) and v[0][0] == GIVEN else None
 
 
 def fits(width: int, size: int) -> bool:
     """Whether a store of `size` bytes stores a setting's value, `width` bytes wide: whole, or a number's lowest bytes."""
     return size == width or size < width == 4
+
+
+def spans(v: Optional[Tuple]) -> Tuple:
+    """(the place, the number) of a SPAN, (None, None) of any other value."""
+    return v[0][1:] if v is not None and isinstance(v[0], tuple) and v[0][0] == SPAN else (None, None)
+
+
+def _alike(insn, m: str, after) -> bool:
+    """A difference of 8 bytes that is only asked whether it is 0: a part of an inlined memcmp, which compares several fields at once (`a == b` of one
+    is a cmp)."""
+    a = insn.operands[0]
+    if m != "sub" or a.type != X86_OP_REG or a.size != 8 or insn.operands[1].type == X86_OP_IMM:
+        return False
+    if after and mnemonic(after[0]) in ("jne", "je"):
+        return True
+    name = _norm(insn.reg_name(a.reg))
+    reads = next((x for x in after or () if name in {_norm(x.reg_name(r)) for r in x.regs_access()[0]}), None)
+    return reads is not None and mnemonic(reads) == "test" and all(op.type == X86_OP_REG and op.reg == a.reg for op in reads.operands)
 
 
 def step(v: Tuple, disp: int, width: int) -> Tuple:
@@ -218,8 +245,10 @@ class ObjWalks:
     record = Walk                                       # what a walk is written into
 
     def __init__(self, reader, fg, ends=lambda _t: False, block=None, records=frozenset(), settings=types.MappingProxyType({}),
-                 indexed=lambda _t: None, built=lambda _t: False):
-        self.indexed, self.built = indexed, built
+                 indexed=lambda _t: None, built=lambda _t: False, news: FrozenSet[int] = frozenset(),
+                 makers: Mapping[int, Tuple[Optional[int], int]] = types.MappingProxyType({})):
+        self.indexed, self.built, self.news, self.makers = indexed, built, news, makers
+        self._doing: Set[int] = set()
         self.pe, self.fg, self.ends, self.records = reader.pe, fg, ends, records
         self.base = reader.pe.image_base
         self._block = block or reader._block
@@ -231,8 +260,32 @@ class ObjWalks:
 
     def walk(self, fn: int) -> Walk:
         if fn not in self.walks:
-            self.walks[fn] = self._walk(fn)
+            self._doing.add(fn)
+            self.walks[fn] = w = self._walk(fn)
+            for at, asked in growing.freed(w.uses, w.calls).items():
+                w.uses.setdefault(at, {})[growing.FREES, 0] = asked
+            self._doing.discard(fn)
         return self.walks[fn]
+
+    def itself(self, fn: int) -> bool:
+        """A call of fn returns its first parameter as it came: a constructor does. PREMISE: none calls itself, through others or not."""
+        if fn in self._doing or not self.pe.is_exec(fn):
+            return False
+        rets = self.walk(fn).returns
+        return bool(rets) and all(v is not None and v[:4] == (0, (), 0, 8) for v, _g in rets)
+
+    def _ours(self, fn: int) -> bool:
+        """It is no jump through an import slot, to another module's function: memset clears the memory of some objects before they are built."""
+        first = (self._block(fn) or [None])[0]
+        return first is None or mnemonic(first) != "jmp" or slot_of(first, fn) is None
+
+    def makes(self, fn: int) -> Optional[Tuple[Optional[int], int]]:
+        """(the length, the address) of the one new object every call of fn that returns any returns."""
+        those = {v[:4] if v is not None else None for v, _g in self.walk(fn).returns} - {num(0)[:4]}
+        one = those.pop() if len(those) == 1 else None
+        if one is None or not of_object(one) or one[0] < len(PARAMS) or one[1:] != ((), 0, 8):
+            return None
+        return self.walk(fn).news[one[0] - len(PARAMS)][:2]
 
     def helper(self, fn: int) -> Optional[Tuple]:
         """What a class check's helper returns: a value of its own parameters' that is nonzero under guards only
@@ -384,6 +437,8 @@ class ObjWalks:
                     out.returns.append((vals.get("rax"), guards))
                 elif not m.startswith("j"):
                     flags, counts = self._flags(insn, m, ops, vals, out), self._counts(insn, m, ops, vals)
+                    if m == "sar":
+                        self._divided(insn, ops, at, vals, guards, out)
                     self._step(insn, m, ops, vals)
                     if counts:
                         vals["counted"] = num(1)
@@ -451,6 +506,18 @@ class ObjWalks:
         got = self._answer(insn, ops, t, vals, rec)
         if got is not None:
             return {"rax": got}
+        if t in self.news or t in self.makers:
+            n, at = vals.get("rcx"), insn.address - self.base
+            size, where = self.makers.get(t) or (n[2] if n is not None and n[0] == NUM and n[2] > 0 else None, None)
+            made = size, at, None if where is None else (t, where)
+            if made not in rec.news:
+                rec.news.append(made)
+            return {"rax": (len(PARAMS) + rec.news.index(made), (), 0, 8, NONE)}
+        this = vals.get("rcx")
+        if of_object(this) and this[0] >= len(PARAMS) and this[1:4] == ((), 0, 8) and t is not None and self._ours(t):
+            rec.built.setdefault(this[0], set()).add((t, insn.address - self.base))
+            if self.itself(t):
+                return {"rax": this}
         if t in self.settings:
             name, where, width = self.settings[t]
             return {where: ((SETTING, name), (), 0, width, NONE)}
@@ -613,6 +680,9 @@ class ObjWalks:
                         same = what == SET and src is not None and src.type == X86_OP_REG and \
                             (vals.get(self._reg(insn, src.reg)) or ())[:4] == (1, place[1], 0, op.size)
                         rec.copied[k] = rec.copied.get(k, True) and (what is None or same)
+                what = vals.get(self._reg(insn, ops[1].reg)) if op.size == 8 and m == "mov" and len(ops) == 2 and ops[1].type == X86_OP_REG and i == 0 else None
+                if of_object(what) and what[1:4] == ((), 0, 8):
+                    rec.born.setdefault((v[0], place[1], about(guards | v[4], v[0], v[1])), set()).add(what[0])
                 if use == "address" and (what := vals[self._reg(insn, ops[1].reg)])[0] == IMAGE:
                     rec.images.setdefault((v[0], place[1], about(guards | v[4], v[0], v[1])), set()).add(what[2])
         held: Dict[Tuple, Tuple[Set[str], int]] = {}
@@ -690,7 +760,7 @@ class ObjWalks:
         if m == "neg":
             return "integer"
         if m in INTEGER:
-            return "integer"
+            return "block" if _alike(insn, m, after) else "integer"
         written = op.access & CS_AC_WRITE and not op.access & CS_AC_READ or m in STORES
         if written and imm is not None and m not in STORES:
             return constant(imm, op.size)
@@ -735,6 +805,8 @@ class ObjWalks:
             return None
         if m in BITS:
             return _masked(m, width, imm)
+        if _alike(insn, m, after):
+            return "block"
         return "integer" if m not in SIGNED | UNSIGNED else "unsigned" if wider or m in UNSIGNED else "signed"
 
     # -- what the registers and the frame hold ---------------------------------------------------------
@@ -788,6 +860,7 @@ class ObjWalks:
                     self._put(vals, slot, vals.get(self._reg(insn, ops[1].reg)) if whole and not row else None,
                               op.size if not row else -slot[1] if slot[1] < 0 else 1 << 32)     # a local's row ends with the locals
         new = self._value(insn, m, ops, vals) if dst is not None and ops else None
+        span = self._span(insn, m, ops, vals)
         try:
             _read, written = insn.regs_access()
         except Exception:  # noqa: BLE001
@@ -799,6 +872,39 @@ class ObjWalks:
                 vals.pop("counted", None)
         if new is not None:
             vals[dst] = new
+        vals.update(span)
+
+    def _span(self, insn, m, ops, vals: Dict) -> Dict[str, Tuple]:
+        """{a register: a SPAN} after an instruction on the way from the two ends of a row of elements to how many there are."""
+        if not ops or ops[0].type != X86_OP_REG or ops[0].size != 8:
+            return {}
+        dst, src = self._reg(insn, ops[0].reg), ops[1] if len(ops) == 2 else None
+        a, b = vals.get(dst), None
+        if src is None:
+            if m == "imul":                             # rdx = the high half of rax's product with it
+                for v, times in ((a, vals.get("rax")), (vals.get("rax"), a)):
+                    if spans(v)[1] == 0 and spans(times)[0] is None and spans(times)[1]:
+                        return {"rdx": ((SPAN, spans(v)[0], spans(times)[1]),) + v[1:]}
+            return {}
+        if src.type == X86_OP_IMM:
+            return {dst: ((SPAN, None, (src.imm + (1 << 63)) % (1 << 64) - (1 << 63)), (), 0, 8, NONE)} if m == "movabs" else {}
+        if src.type == X86_OP_REG:
+            b = vals.get(self._reg(insn, src.reg))
+        elif src.type == X86_OP_MEM and src.mem.base and not src.mem.index and of_object(v := vals.get(self._reg(insn, src.mem.base))) and v[3] == 8:
+            b = step(v, src.mem.disp, 8)
+        if m == "sub" and of_object(a) and of_object(b) and a[1] and b[1] and a[0] == b[0] and a[1] == b[1][:-1] + (b[1][-1] + growing.LAST,) \
+                and a[2:4] == b[2:4] == (0, 8):
+            return {dst: ((SPAN, b[:2], 0), (), 0, 8, b[4])}
+        if m == "add" and spans(a)[0] is not None and spans(a)[0] == spans(b)[0] and spans(b)[1] == 0:
+            return {dst: ((SPAN, spans(a)[0], spans(a)[1] + (1 << 64)),) + a[1:]}      # n * x + x, where imul took n's first bit for a sign
+        return {}
+
+    def _divided(self, insn, ops, at: int, vals: Dict, guards: FrozenSet, rec: Walk):
+        """`sar r, k` on a SPAN: what it divides by is how long an element is."""
+        v = vals.get(self._reg(insn, ops[0].reg)) if len(ops) == 2 and ops[0].type == X86_OP_REG and ops[0].size == 8 and ops[1].type == X86_OP_IMM else None
+        place, by = spans(v)
+        if place is not None and (n := growing.divisor(by, ops[1].imm)):
+            rec.use(place + (0, 8, v[4]), guards, growing.COUNTS, n, at)
 
     def _setting(self, insn, op, size: int, vals: Dict) -> Optional[Tuple]:
         """The setting, or the float parameter as it came, a register or a frame slot holds, moved whole by `size` bytes."""
@@ -948,7 +1054,7 @@ class Reached:
     {(class, path): the addresses in the image stored there}; through {(class, a table's path): the calls
     through it, (function, slot, address, size, whether a tail jump)}; whole {(function, parameter, class): the last
     offset of it the function itself uses}, for each parameter given the object itself."""
-    __slots__ = ("places", "past", "asked", "handed", "given", "images", "through", "whole")
+    __slots__ = ("places", "past", "asked", "handed", "given", "images", "through", "whole", "born")
 
     def __init__(self):
         self.places: Dict[Tuple, Dict] = {}
@@ -959,6 +1065,7 @@ class Reached:
         self.images: Dict[Tuple, Set[int]] = {}
         self.through: Dict[Tuple, Set[Tuple[int, int, int, int, bool]]] = {}
         self.whole: Dict[Tuple, int] = {}
+        self.born: Dict[Tuple, Set[Tuple[int, int]]] = {}
 
 
 class Reach:
@@ -994,21 +1101,23 @@ class Reach:
         v = tell[int(own)] if tell else None
         return f"{SET} {v[1]}" if v is not None and fits(v[2], size) else SET
 
-    def read(self, fn: int, cls, size) -> Reached:
-        """What fn does with an object of the class cls it runs on (size(class): its exact size)."""
+    def read(self, fn: int, cls, size, given: Tuple = (((), 0, 8), None, None, None)) -> Reached:
+        """What fn does with an object of the class cls it runs on (size(class): its exact size). `given`: what its parameters are, and the objects it makes."""
         out = Reached()
-        first = (fn, (((), 0, 8), None, None, None), cls, NONE, ())
+        first = (fn, given, cls, NONE, (), ())
         seen, layer = {first}, [first]
         for n in range(self.depth):
             self.deepest = max(self.deepest, n if layer else 0)
             nxt = []
-            for f, b, top, under, tell in layer:
+            for f, b, top, under, tell, new in layer:
                 if not self.walks.pe.is_exec(f):
                     continue
                 w = self.walks.walk(f)
+                b += (None,) * (len(PARAMS) + len(w.news) - len(b))
                 low = {root: place[0] for root, place, _g in w.uses if place and place[0] < 0 and b[root] is not None}
                 below = {(top, off) for root, off in low.items() if not b[root][0]}
                 there = tuple(None if i in low and v[0] else v for i, v in enumerate(b))    # a block's header, not the object's
+                fresh = (new or (None,) * len(PARAMS)) + tuple((f, n[1]) for n in w.news)       # the new object at each root
                 rows, whole = [], {}
                 for (root, place, guards), uses in w.uses.items():
                     p = placed(root, place, there if place else b)
@@ -1042,13 +1151,13 @@ class Reach:
                         continue
                     for (use, n), at in uses.items():
                         if use.startswith(OWN):
-                            v = b[int(use[len(OWN):])]
-                            use = "address" if v is not None and not v[0] else "store"
+                            r = int(use[len(OWN):])
+                            use = "address" if fresh[r] is not None or b[r] is not None and not b[r][0] else "store"
                         if width is not None and n != width:
                             continue                    # read wider or narrower than what was handed on
                         if use.startswith(SET):
                             use = self._told(use, n, tell) if not copies or use != SET else f"{growing.COPY}{f:#x}"
-                        elif arrays.sized(use) is None and use != growing.STEPS:
+                        elif arrays.sized(use) is None and use not in growing.USES:
                             use += doubt
                         have = out.places.setdefault((mine, p), {})
                         have[(use, n)] = min((f, at), have.get((use, n), (f, at)))
@@ -1057,6 +1166,11 @@ class Reach:
                     runs, mine = self._class_under(top, guards, b) if p else (False, None)
                     if runs and (mine, p[0]) not in over:
                         out.images.setdefault((mine, p), set()).update(addresses)
+                for (root, place, guards), made in w.born.items():
+                    p, those = placed(root, place, there), {fresh[r] for r in made} - {None}
+                    runs, mine = self._class_under(top, guards, b) if p and those else (False, None)
+                    if runs and (mine, p[0]) not in over:
+                        out.born.setdefault((mine, p), set()).update(those)
                 for (root, place, guards), calls in w.through.items():
                     p = placed(root, place, there)
                     runs, mine = self._class_under(top, guards, b) if p else (False, None)
@@ -1069,7 +1183,8 @@ class Reach:
                     if t == f:                          # an address it moved is the next one of a row
                         given = tuple(g if g is None or g[1] or not g[2] else None for g in given)
                     says = tuple((tell[v[1]] if tell else None) if v is not None and v[0] == GIVEN else v for v in says)
-                    k = (t, tuple(bound(g, there) for g in given), mine, under | tested(guards, b), says if any(says) else ())
+                    made = tuple(fresh[g[0]] if g is not None and g[1:4] == ((), 0, 8) else None for g in given)
+                    k = (t, tuple(bound(g, there) for g in given), mine, under | tested(guards, b), says if any(says) else (), made if any(made) else ())
                     for i, v in enumerate(k[1]):
                         if v is not None and v[0] and not v[1] and v[2] == 8:
                             out.handed.setdefault((mine, v[0]), set()).add((t, i))

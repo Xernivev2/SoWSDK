@@ -1756,11 +1756,8 @@ public:
         uint32 m_Unk0010;                        // +0x10  kind not proven: compared, Steam 0x1be768b, GOG 0x1c04f3f
         uint8 _pad_0014[0x4];
         double m_dUnk0018;                       // +0x18  a double instruction uses it, Steam 0x1be6c3e, GOG 0x1c044f2
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0028;                        // +0x28  kind not proven: compared, Steam 0x1be887b, GOG 0x1c0612f
-        uint8 _pad_0030[0x4];
-        uint8 m_Unk0034;                         // +0x34  kind not proven: compared with zero, Steam 0x1be1fed, GOG 0x1bffff5
-        uint8 _pad_0035[0xB];
+        DynArray<Bytes<0x48>> m_aUnk0020;        // +0x20  a list that grows: code frees it where it lies, Steam 0x1be1fed, GOG 0x1bffff5
+        uint8 _pad_0038[0x8];
         float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x1be76d1, GOG 0x1c04f85
         uint8 m_Unk0044;                         // +0x44  only moved: written, Steam 0x1be514f, GOG 0x1c03173
         uint8 _pad_0045[0x3];
@@ -3128,9 +3125,7 @@ static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_pUnk0000) == 0x0, 
 static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_pUnk0008) == 0x8, "CBehaviorVisualization::UnkE848View::m_pUnk0008");
 static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_Unk0010) == 0x10, "CBehaviorVisualization::UnkE848View::m_Unk0010");
 static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_dUnk0018) == 0x18, "CBehaviorVisualization::UnkE848View::m_dUnk0018");
-static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_pUnk0020) == 0x20, "CBehaviorVisualization::UnkE848View::m_pUnk0020");
-static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_Unk0028) == 0x28, "CBehaviorVisualization::UnkE848View::m_Unk0028");
-static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_Unk0034) == 0x34, "CBehaviorVisualization::UnkE848View::m_Unk0034");
+static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_aUnk0020) == 0x20, "CBehaviorVisualization::UnkE848View::m_aUnk0020");
 static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_fUnk0040) == 0x40, "CBehaviorVisualization::UnkE848View::m_fUnk0040");
 static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_Unk0044) == 0x44, "CBehaviorVisualization::UnkE848View::m_Unk0044");
 static_assert(offsetof(CBehaviorVisualization::UnkE848View, m_Unk0048) == 0x48, "CBehaviorVisualization::UnkE848View::m_Unk0048");

@@ -67,6 +67,8 @@ def test_a_list_takes_the_place_of_its_parts():
     assert says(have) == [(0x18, "void*", "m_pUnk0018", 8), (0x20, "DynArray<uint32>", "m_aUnk0020", 0x18), (0x38, "uint32", "m_nUnk0038", 4),
                           (0x40, "DynArray<Bytes<0xC>>", "m_aUnk0040", 0x18), (0x60, "DynArray<void>", "m_aUnk0060", 0x18), (0x80, "DynArray<Bytes<0x3>>", "m_aUnk0080", 0x18)]
     assert have[1].evidence == "a list that grows: what adds to one or frees it is handed this, Steam 0x1, GOG 0x2"
+    assert lists._shown(grown(("Prop", 0), 4)._replace(here=frozenset({"gog-1.21"}))) == "what adds to one or frees it is handed this, Steam 0x1; code frees it where it lies, GOG 0x2"
+    assert lists._shown(grown(("Prop", 0), 4)._replace(here=frozenset(BY))) == "code frees it where it lies, Steam 0x1, GOG 0x2"
     assert have[4].evidence.endswith("GOG 0x2; nothing shows how long an element is") and set(views["Prop"]) == {0x18, 0x38} and refused == []
     assert (have[1].type, have[1].align, have[1].status, have[1].source) == ("list", 8, "MEASURED", "fields")
     assert out == ["Prop.m_aUnk0020 +0x20: DynArray<uint32>", "Prop.m_aUnk0040 +0x40: DynArray<Bytes<0xC>>", "Prop.m_aUnk0060 +0x60: DynArray<void>",

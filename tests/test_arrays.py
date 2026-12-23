@@ -280,7 +280,7 @@ def test_what_the_pointers_lead_to_has_arrays_too():
 
 def test_a_view_shared_is_named_after_a_member_of_its_own():
     """Not after one in an array's element, where another leads there too."""
-    objects = {"Ant+0x28": {"pointers": [("Ant", 0x28), ("Bee", 0x40)], "is": None, "fields": {}, "moved": {}}}
+    objects = {"Ant+0x28": {"pointers": [("Ant", 0x28), ("Bee", 0x40)], "is": None, "fields": {}, "moved": {}, "whole": None}}
     ptr = {c: [Member(**{**vars(member(off, f"m_pUnk{off:04X}", "ptr", 8, "void*")), "cls": c})] for c, off in (("Ant", 0x28), ("Bee", 0x40))}
     named = {"Ant": {0x28: {"name": "Unk0028View", "member": "m_pUnk0028", "fields": [member(8, "m_nGold", source="")], "touched": {}}},
              "Bee": {0x40: {"name": "Unk0040View", "member": "m_pUnk0040", "fields": [member(8, "m_nGold", source="")], "touched": {}}}}
@@ -322,7 +322,7 @@ def test_the_arrays_of_both_builds(data):
     """All alike."""
     got = {n: arrays.agreed(docs) for n, docs in data.items()}
     assert {n: arrays.differ(docs) for n, docs in data.items()} == {"fields": [], "pointers": []}
-    assert {n: (sum(map(len, rows.values())), len(rows)) for n, rows in got.items()} == {"fields": (47, 32), "pointers": (42, 22)}
+    assert {n: (sum(map(len, rows.values())), len(rows)) for n, rows in got.items()} == {"fields": (47, 32), "pointers": (50, 22)}
     assert {Row(0x120, 30, 0x18)} == set(got["fields"]["CombatListener"]) and {Row(0x2F50, 22, 0x18)} == set(got["fields"]["NPC"])
 
 
@@ -362,7 +362,7 @@ def test_the_headers_declare_them():
     assert "        Reference<LightBase> m_refUnk0000; " in light and "    Unk0120Entry m_aUnk0120[4]; " in light
     with open(os.path.join(ROOT, "data", BUILDS[0], "derived.md"), encoding="utf-8") as f:
         text = f.read()
-    assert "## Arrays in place (66)" in text and "- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<AINodeSmartObjectUnk0278View>>[22], 0x18 bytes each\n" in text and "elements of 0x" not in text
+    assert "## Arrays in place (74)" in text and "- NPC.m_aUnk2F50 +0x2F50: DynArray<Reference<AINodeSmartObjectUnk0278View>>[22], 0x18 bytes each\n" in text and "elements of 0x" not in text
 
 
 @pytest.mark.skipif(find_vcvars() is None, reason="no MSVC install")

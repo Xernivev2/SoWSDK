@@ -385,6 +385,22 @@ virtual function is a breaking change.
   to, 9 more a struct that has some, and 2 of the saved objects' do (`FactionMember::m_aUnk0210`, to a `CCharacter`; `FactionMgr::m_aUnk0258`, to a `StreamingStamp`).
   CHANGED: the members that are a list's room and whether it owns its elements are parts of it (`Faction::m_nUnk00A0`, `m_bUnk00A4`), none with a name of its own.
   54 new mutants: 2,866 in all.
+- Item 3.18, step 6: what builds the objects that the classes' pointers lead to. 38 kinds of object, behind 46 members, have their exact length in
+  their view (`static_assert(sizeof(...))`), with what builds them on each build, and all that their constructors and the functions of their tables do:
+  11,132 fields behind the pointers where 10,818 were, and 325 references where 288 were. A member that a new object's address is stored in is a
+  pointer: `UISceneCamera::m_pUnk0180` to `m_pUnk01B0`, seven that were a comment.
+  CHANGED: members whose objects one constructor builds share a view, so `CinemaPlayer::Unk0170View`, `CWorldUICollectible::Unk01D8View`,
+  `CWorldUIGarrison::Unk01D0View`, `InventoryItem::Unk0140View` and `WorldUIFactionHierarchy::Unk01B8View` are `CinemaPlayerUnk0170View` and so on, in
+  `sow/views/`, and the views they had in other classes are gone. `AINodeUsableAbstractUnk0198View` is an `NPC` and `CCharacter::Unk2288View` an
+  `InventoryItem`. 15 places of views, none with a name of its own, have another kind (`NPC::Unk2CD8View::m_Unk0128` is `m_fUnk0128`), and
+  `CharacterProp`'s aimer flag has the database's name, `m_bAimerIsObjectRelative`.
+- Item 3.18, step 7: the lists that code frees where they lie. 32 more members are a `DynArray<T>` (`CPlayerObj::m_aUnk3E38`, `NavMarker::m_aUnk04C0`,
+  `InventoryModel::m_aUnk0170`), 464 in all, and code that counts a list's elements says how long one is: that of `WorldFocusPuzzle::m_aUnk01D0` is known
+  now. 4 more lists of `sow/saved.hpp` are one (`Faction::m_aUnk00C0`, `FactionMgr::m_aUnk0198`), and `FactionMember::m_aUnk0210` holds references to an `NPC`.
+  CHANGED: the members that were such a list's parts are in it, and the views of its first element are its element's (`CCharacter::Unk1F60View` is
+  `Unk1F60Entry`). Three places of `CCharacter` that only an inlined `memcmp` read as numbers say so no more: `m_nUnk1E34` is `m_Unk1E34`, `m_nUnk1F58`
+  is `m_Unk1F58`, and `m_Unk1F50` is a comment.
+  116 new mutants: 2,982 in all.
 
 ## 0.2.0 (2026-12-18)
 

@@ -4,12 +4,16 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/AtmosphereLinearUnk0160View.hpp"
 
 namespace sow {
 
 namespace db {
+struct Client_ClientFXSequence;
 struct Record;
 }  // namespace db
+
+class BaseClass;
 
 // UISceneCamera
 //   size 0x1E8 (488 bytes), concrete, ClassDef flags 0x0
@@ -28,21 +32,268 @@ public:
     uint8 m_Unk0120;                             // +0x120  only moved: set to 0, Steam 0x17e263e, GOG 0x180b02a
     uint8 _pad_0121[0xF];
     DynArray<uint64> m_aUnk0130;                 // +0x130  a list that grows: what adds to one or frees it is handed this, Steam 0x17778b0, GOG 0x17a2ae0
-    void* m_pUnk0148;                            // +0x148  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    uint64 m_Unk0150;                            // +0x150  kind not proven: used as an integer, Steam 0x180349b, GOG 0x182bda7
-    uint8 _pad_0158[0x4];
-    uint8 m_Unk015C;                             // +0x15C  kind not proven: compared with zero, Steam 0x18034a2, GOG 0x182bdae
-    uint8 _pad_015D[0x3];
+    DynArray<uint64> m_aUnk0148;                 // +0x148  a list that grows: code frees it where it lies, Steam 0x18034a2, GOG 0x182bdae
     DynArray<db::Record*> m_aUnk0160;            // +0x160  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
-    void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x3d70d8, GOG 0x5cf3b4
-    // +0x180  8 bytes moved at once, one field or several: written, Steam 0x1a229de, GOG 0x1a4470a
-    // +0x188  8 bytes moved at once, one field or several: written, Steam 0x1a229ed, GOG 0x1a44719
-    // +0x190  8 bytes moved at once, one field or several: written, Steam 0x1a229fc, GOG 0x1a44728
-    // +0x198  8 bytes moved at once, one field or several: written, Steam 0x1a22a0b, GOG 0x1a44737
-    // +0x1A0  8 bytes moved at once, one field or several: written, Steam 0x1a22a1a, GOG 0x1a44746
-    // +0x1A8  8 bytes moved at once, one field or several: written, Steam 0x1a22a29, GOG 0x1a44755
-    // +0x1B0  8 bytes moved at once, one field or several: written, Steam 0x1a22a3b, GOG 0x1a44767
-    uint8 _pad_0180[0x38];
+    struct Unk0178View : ObjectView {
+        // 0xD8 bytes, as built by Steam 0x1777a3c, GOG 0x17a2c6c
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x3d70e1, GOG 0x5cf3bd
+        Reference<AtmosphereLinearUnk0160View> m_refUnk0008; // +0x8  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: kind not proven: compared, Steam 0x3d769b, GOG 0x5cf937
+        uint8 _pad_0030[0x8];
+        uint8 m_bUnk0038;                        // +0x38  set to 1, Steam 0x2b2dd1, GOG 0x493991
+        uint8 _pad_0039[0x3];
+        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x2b307e, GOG 0x493c3e
+        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x2b30c2, GOG 0x493c82
+        uint8 m_bUnk0044;                        // +0x44  set to 1, Steam 0x2b318a, GOG 0x493d4a
+        uint8 _pad_0045[0x3];
+        float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x2b31f0, GOG 0x493db0
+        float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x2b322c, GOG 0x493dec
+        float m_fUnk0050;                        // +0x50  a float instruction uses it, Steam 0x2b3261, GOG 0x493e21
+        float m_fUnk0054;                        // +0x54  a float instruction uses it, Steam 0x2b35b5, GOG 0x494175
+        float m_fUnk0058;                        // +0x58  a float instruction uses it, Steam 0x2b35fe, GOG 0x4941be
+        float m_fUnk005C;                        // +0x5C  a float instruction uses it, Steam 0x2b3706, GOG 0x4942c6
+        float m_fUnk0060;                        // +0x60  a float instruction uses it, Steam 0x2b361a, GOG 0x4941da
+        float m_fUnk0064;                        // +0x64  a float instruction uses it, Steam 0x2b3630, GOG 0x4941f0
+        float m_fUnk0068;                        // +0x68  a float instruction uses it, Steam 0x2b3648, GOG 0x494208
+        float m_fUnk006C;                        // +0x6C  a float instruction uses it, Steam 0x2b2f63, GOG 0x493b23
+        float m_fUnk0070;                        // +0x70  a float instruction uses it, Steam 0x2b2fa6, GOG 0x493b66
+        float m_fUnk0074;                        // +0x74  a float instruction uses it, Steam 0x2b2fc2, GOG 0x493b82
+        float m_fUnk0078;                        // +0x78  a float instruction uses it, Steam 0x2b3664, GOG 0x494224
+        float m_fUnk007C;                        // +0x7C  a float instruction uses it, Steam 0x2b3682, GOG 0x494242
+        float m_fUnk0080;                        // +0x80  a float instruction uses it, Steam 0x2b375e, GOG 0x49431e
+        float m_fUnk0084;                        // +0x84  a float instruction uses it, Steam 0x2b369e, GOG 0x49425e
+        float m_fUnk0088;                        // +0x88  a float instruction uses it, Steam 0x2b36cb, GOG 0x49428b
+        float m_fUnk008C;                        // +0x8C  a float instruction uses it, Steam 0x2b36f5, GOG 0x4942b5
+        float m_fUnk0090;                        // +0x90  a float instruction uses it, Steam 0x2b2fd5, GOG 0x493b95
+        float m_fUnk0094;                        // +0x94  a float instruction uses it, Steam 0x2b2ffa, GOG 0x493bba
+        float m_fUnk0098;                        // +0x98  a float instruction uses it, Steam 0x2b3028, GOG 0x493be8
+        float m_fUnk009C;                        // +0x9C  a float instruction uses it, Steam 0x2b30f3, GOG 0x493cb3
+        float m_fUnk00A0;                        // +0xA0  a float instruction uses it, Steam 0x2b3131, GOG 0x493cf1
+        uint8 m_bUnk00A4;                        // +0xA4  set to 1, Steam 0x10c41b8, GOG 0x1123ac4
+        uint8 m_Unk00A5;                         // +0xA5  only moved: written, Steam 0x2b39e4, GOG 0x4945a4
+        uint8 m_Unk00A6;                         // +0xA6  kind not proven: set to 1, Steam 0x1f226b, GOG 0x20d273
+        uint8 _pad_00A7[0x1];
+        float m_fUnk00A8;                        // +0xA8  a float instruction uses it, Steam 0x2b3857, GOG 0x494417
+        float m_fUnk00AC;                        // +0xAC  a float instruction uses it, Steam 0x2b384f, GOG 0x49440f
+        float m_fUnk00B0;                        // +0xB0  a float instruction uses it, Steam 0x2b3847, GOG 0x494407
+        float m_fUnk00B4;                        // +0xB4  a float instruction uses it, Steam 0x2b38cf, GOG 0x49448f
+        float m_fUnk00B8;                        // +0xB8  a float instruction uses it, Steam 0x2b390d, GOG 0x4944cd
+        float m_fUnk00BC;                        // +0xBC  a float instruction uses it, Steam 0x2b394f, GOG 0x49450f
+        float m_fUnk00C0;                        // +0xC0  a float instruction uses it, Steam 0x2b3994, GOG 0x494554
+        uint32 m_Unk00C4;                        // +0xC4  only moved: written, Steam 0x2b3a0e, GOG 0x4945ce
+        uint32 m_Unk00C8;                        // +0xC8  only moved: written, Steam 0x2b3a38, GOG 0x4945f8
+        float m_fUnk00CC;                        // +0xCC  a float instruction uses it, Steam 0x2b3a60, GOG 0x494620
+        float m_fUnk00D0;                        // +0xD0  a float instruction uses it, Steam 0x2b3a9d, GOG 0x49465d
+        float m_fUnk00D4;                        // +0xD4  a float instruction uses it, Steam 0x2b3ada, GOG 0x49469a
+    };
+    Unk0178View* m_pUnk0178;                     // +0x178  memory is reached through it, Steam 0x3d70d8, GOG 0x5cf3b4
+    struct Unk0180View : ObjectView {
+        // 0x140 bytes, as built by Steam 0x17779b0, GOG 0x17a2be0
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x3d76fb, GOG 0x5cf997
+        Reference<AtmosphereLinearUnk0160View> m_refUnk0008; // +0x8  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: kind not proven: compared, Steam 0x3d769b, GOG 0x5cf937
+        uint8 _pad_0030[0x8];
+        float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x30461c, GOG 0x12e9b8
+        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x304636, GOG 0x12e9b0
+        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x30462b, GOG 0x12e9c7
+        float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x304652, GOG 0x12e9bf
+        float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x5220a8, GOG 0x183d7c
+        float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x5220b3, GOG 0x183d87
+        float m_fUnk0050;                        // +0x50  a float instruction uses it, Steam 0x5220a8, GOG 0x183d7c
+        float m_fUnk0054;                        // +0x54  a float instruction uses it, Steam 0x5220b3, GOG 0x183d87
+        void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x179469, GOG 0x1e59a9
+        uint32 m_Unk0060;                        // +0x60  kind not proven: compared, Steam 0x1b5fce, GOG 0x33c386
+        float m_fUnk0064;                        // +0x64  a float instruction uses it, Steam 0x2b4ddc, GOG 0x49599c
+        float m_fUnk0068;                        // +0x68  a float instruction uses it, Steam 0x2b4dfa, GOG 0x4959ba
+        uint8 _pad_006C[0x4];
+        float m_fUnk0070;                        // +0x70  a float instruction uses it, Steam 0x2b4d66, GOG 0x183d7c
+        float m_fUnk0074;                        // +0x74  a float instruction uses it, Steam 0x2b4d6b, GOG 0x183d87
+        float m_fUnk0078;                        // +0x78  a float instruction uses it, Steam 0x2b4d71, GOG 0x183d7c
+        float m_fUnk007C;                        // +0x7C  a float instruction uses it, Steam 0x2b4d77, GOG 0x183d87
+        void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x179469, GOG 0x1e59a9
+        uint32 m_Unk0088;                        // +0x88  kind not proven: compared, Steam 0x522073, GOG 0x183d47
+        float m_fUnk008C;                        // +0x8C  a float instruction uses it, Steam 0x2b4cc1, GOG 0x183d5b
+        float m_fUnk0090;                        // +0x90  a float instruction uses it, Steam 0x2b4cd2, GOG 0x183d6a
+        uint8 _pad_0094[0x4];
+        uint32 m_Unk0098;                        // +0x98  kind not proven: compared with zero, Steam 0xcf03a6, GOG 0xccb396
+        uint8 _pad_009C[0x4];
+        uint8 m_bUnk00A0;                        // +0xA0  set to 1, Steam 0x2b4789, GOG 0x495349
+        uint8 _pad_00A1[0x3];
+        float m_fUnk00A4;                        // +0xA4  a float instruction uses it, Steam 0x2b47a1, GOG 0x495361
+        float m_fUnk00A8;                        // +0xA8  a float instruction uses it, Steam 0x2b47d6, GOG 0x495396
+        float m_fUnk00AC;                        // +0xAC  a float instruction uses it, Steam 0x2b47fb, GOG 0x4953bb
+        float m_fUnk00B0;                        // +0xB0  a float instruction uses it, Steam 0x2b4820, GOG 0x4953e0
+        float m_fUnk00B4;                        // +0xB4  a float instruction uses it, Steam 0x2b4845, GOG 0x495405
+        float m_fUnk00B8;                        // +0xB8  a float instruction uses it, Steam 0x2b486a, GOG 0x49542a
+        float m_fUnk00BC;                        // +0xBC  a float instruction uses it, Steam 0x2b488f, GOG 0x49544f
+        float m_fUnk00C0;                        // +0xC0  a float instruction uses it, Steam 0x2b48b4, GOG 0x495474
+        float m_fUnk00C4;                        // +0xC4  a float instruction uses it, Steam 0x2b48d9, GOG 0x495499
+        float m_fUnk00C8;                        // +0xC8  a float instruction uses it, Steam 0x2b48fe, GOG 0x4954be
+        float m_fUnk00CC;                        // +0xCC  a float instruction uses it, Steam 0x2b4923, GOG 0x4954e3
+        float m_fUnk00D0;                        // +0xD0  a float instruction uses it, Steam 0x2b4948, GOG 0x495508
+        float m_fUnk00D4;                        // +0xD4  a float instruction uses it, Steam 0x2b496d, GOG 0x49552d
+        uint8 m_Unk00D8;                         // +0xD8  only moved: read, Steam 0x2b4997, GOG 0x495557
+        uint8 m_Unk00D9;                         // +0xD9  only moved: read, Steam 0x2b49a9, GOG 0x495569
+        uint8 m_Unk00DA;                         // +0xDA  only moved: read, Steam 0x2b49bb, GOG 0x49557b
+        uint8 m_Unk00DB;                         // +0xDB  only moved: read, Steam 0x2b49fa, GOG 0x4955ba
+        uint8 m_Unk00DC;                         // +0xDC  only moved: read, Steam 0x2b4a0c, GOG 0x4955cc
+        uint8 m_Unk00DD;                         // +0xDD  only moved: read, Steam 0x2b4a1e, GOG 0x4955de
+        uint8 _pad_00DE[0x2];
+        float m_fUnk00E0;                        // +0xE0  a float instruction uses it, Steam 0x2b4abf, GOG 0x49567f
+        float m_fUnk00E4;                        // +0xE4  a float instruction uses it, Steam 0x2b4a9a, GOG 0x49565a
+        float m_fUnk00E8;                        // +0xE8  a float instruction uses it, Steam 0x2b4aa2, GOG 0x495662
+        float m_fUnk00EC;                        // +0xEC  a float instruction uses it, Steam 0x2b4aaa, GOG 0x49566a
+        float m_fUnk00F0;                        // +0xF0  a float instruction uses it, Steam 0x114b824, GOG 0x11851b8
+        float m_fUnk00F4;                        // +0xF4  a float instruction uses it, Steam 0x114b834, GOG 0x11851c8
+        float m_fUnk00F8;                        // +0xF8  a float instruction uses it, Steam 0x114b839, GOG 0x11851cd
+        uint8 _pad_00FC[0x24];
+        void* m_pUnk0120;                        // +0x120  memory is reached through it, Steam 0x179469, GOG 0x1e59a9
+        void* m_pUnk0128;                        // +0x128  memory is reached through it, Steam 0x179469, GOG 0x1e59a9
+        float m_fUnk0130;                        // +0x130  a float instruction uses it, Steam 0x2b4cca, GOG 0x49588a
+        float m_fUnk0134;                        // +0x134  a float instruction uses it, Steam 0x2b4dea, GOG 0x4959aa
+        float m_fUnk0138;                        // +0x138  a float instruction uses it, Steam 0x2b4e08, GOG 0x4959c8
+        uint8 _pad_013C[0x4];
+    };
+    Unk0180View* m_pUnk0180;                     // +0x180  an address is stored in it, Steam 0x1a229de, GOG 0x1a4470a
+    struct Unk0188View : ObjectView {
+        // 0xB8 bytes, as built by Steam 0x17d38f8, GOG 0x17fc274
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x3d76fb, GOG 0x5cf997
+        Reference<AtmosphereLinearUnk0160View> m_refUnk0008; // +0x8  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: kind not proven: compared, Steam 0x3d769b, GOG 0x5cf937
+        uint8 _pad_0030[0x8];
+        uint8 m_bUnk0038;                        // +0x38  set to 1, Steam 0x2b4f02, GOG 0x495ac2
+        uint8 _pad_0039[0x3];
+        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x30461c, GOG 0x20581c
+        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x304636, GOG 0x205836
+        float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x30462b, GOG 0x20582b
+        float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x304652, GOG 0x205852
+        uint8 m_Unk004C;                         // +0x4C  kind not proven: compared, Steam 0x2b4f1c, GOG 0x495adc
+        uint8 _pad_004D[0x3];
+        float m_fUnk0050;                        // +0x50  a float instruction uses it, Steam 0x2b4f72, GOG 0x495b32
+        float m_fUnk0054;                        // +0x54  a float instruction uses it, Steam 0x2b4fab, GOG 0x495b6b
+        uint32 m_Unk0058;                        // +0x58  only moved: read, Steam 0x2b5013, GOG 0x495bd3
+        uint8 _pad_005C[0x4];
+        float m_fUnk0060;                        // +0x60  a float instruction uses it, Steam 0x2b50bd, GOG 0x495c7d
+        float m_fUnk0064;                        // +0x64  a float instruction uses it, Steam 0x2b5117, GOG 0x495cd7
+        float m_fUnk0068;                        // +0x68  a float instruction uses it, Steam 0x2b5112, GOG 0x495cd2
+        float m_fUnk006C;                        // +0x6C  a float instruction uses it, Steam 0x2b510d, GOG 0x495ccd
+        float m_fUnk0070;                        // +0x70  a float instruction uses it, Steam 0x2b5148, GOG 0x495d08
+        float m_fUnk0074;                        // +0x74  a float instruction uses it, Steam 0x2b5156, GOG 0x495d16
+        float m_fUnk0078;                        // +0x78  a float instruction uses it, Steam 0x2b514d, GOG 0x495d0d
+        uint8 _pad_007C[0x4];
+        void* m_pUnk0080;                        // +0x80  memory is reached through it, Steam 0x179469, GOG 0x1e59a9
+        uint32 m_Unk0088;                        // +0x88  kind not proven: compared, Steam 0x2b518c, GOG 0x495d4c
+        uint8 _pad_008C[0x4];
+        Reference<BaseClass> m_refUnk0090;       // +0x90  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x18d264, GOG 0x1f9818
+    };
+    Unk0188View* m_pUnk0188;                     // +0x188  an address is stored in it, Steam 0x1a229ed, GOG 0x1a44719
+    struct Unk0190View : ObjectView {
+        // 0x80 bytes, as built by Steam 0x17d39bc, GOG 0x17fc338
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x17d39ce, GOG 0x17fc34a
+        Reference<AtmosphereLinearUnk0160View> m_refUnk0008; // +0x8  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0
+        uint8 _pad_0030[0x8];
+        float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x114b824, GOG 0x11851b8
+        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x114b834, GOG 0x11851c8
+        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x114b839, GOG 0x11851cd
+        float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x2b6085, GOG 0x5ce935
+        float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x2b60a1, GOG 0x5ce951
+        float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x2b60bd, GOG 0x5ce96d
+        uint32 m_Unk0050;                        // +0x50  only moved: written, Steam 0x2b5fca, GOG 0x5ce87a
+        uint32 m_Unk0054;                        // +0x54  only moved: written, Steam 0x2b60dc, GOG 0x5ce98c
+        uint8 m_Unk0058;                         // +0x58  only moved: written, Steam 0x2b60e7, GOG 0x5ce997
+        uint8 m_Unk0059;                         // +0x59  only moved: written, Steam 0x2b5fd5, GOG 0x5ce885
+        uint8 m_Unk005A;                         // +0x5A  only moved: written, Steam 0x2b5ff7, GOG 0x5ce8a7
+        uint8 _pad_005B[0x1];
+        float m_fUnk005C;                        // +0x5C  a float instruction uses it, Steam 0x2b600d, GOG 0x5ce8bd
+        float m_fUnk0060;                        // +0x60  a float instruction uses it, Steam 0x2b601a, GOG 0x5ce8ca
+        float m_fUnk0064;                        // +0x64  a float instruction uses it, Steam 0x2b601f, GOG 0x5ce8cf
+        float m_fUnk0068;                        // +0x68  a float instruction uses it, Steam 0x2b6024, GOG 0x5ce8d4
+        float m_fUnk006C;                        // +0x6C  a float instruction uses it, Steam 0x2b6029, GOG 0x5ce8d9
+        float m_fUnk0070;                        // +0x70  a float instruction uses it, Steam 0x2b602e, GOG 0x5ce8de
+        float m_fUnk0074;                        // +0x74  a float instruction uses it, Steam 0x2b6038, GOG 0x5ce8e8
+        void* m_pUnk0078;                        // +0x78  memory is reached through it, GOG 0x11049d
+    };
+    Unk0190View* m_pUnk0190;                     // +0x190  an address is stored in it, Steam 0x1a229fc, GOG 0x1a44728
+    struct Unk0198View : ObjectView {
+        // 0x68 bytes, as built by Steam 0x17d388c, GOG 0x17fc208
+        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x3d76fb, GOG 0x5cf997
+        Reference<AtmosphereLinearUnk0160View> m_refUnk0008; // +0x8  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: kind not proven: compared, Steam 0x3d769b, GOG 0x5cf937
+        uint8 _pad_0030[0x8];
+        uint8 m_bUnk0038;                        // +0x38  set to 1, Steam 0x3d814d, GOG 0x5d03e9
+        uint8 _pad_0039[0x3];
+        uint32 m_Unk003C;                        // +0x3C  kind not proven: compared, Steam 0x1b5fce, GOG 0x33c386
+        uint32 m_Unk0040;                        // +0x40  kind not proven: compared, Steam 0x1bb94a, GOG 0x3757e2
+        uint8 _pad_0044[0x4];
+        void* m_pUnk0048;                        // +0x48  memory is reached through it, Steam 0x179469, GOG 0x1e59a9
+        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x179469, GOG 0x1e59a9
+        uint32 m_Unk0058;                        // +0x58  only moved: written, Steam 0x3d822a, GOG 0x5d04c6
+        float m_fUnk005C;                        // +0x5C  a float instruction uses it, Steam 0x3d8235, GOG 0x5d04d1
+        float m_fUnk0060;                        // +0x60  a float instruction uses it, Steam 0x3d821f, GOG 0x5d04bb
+        uint8 _pad_0064[0x4];
+    };
+    Unk0198View* m_pUnk0198;                     // +0x198  an address is stored in it, Steam 0x1a22a0b, GOG 0x1a44737
+    struct Unk01A0View : ObjectView {
+        // 0x140 bytes, as built by Steam 0x1777ce8, GOG 0x17a2f18
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1777d1e, GOG 0x17a2f4e
+        Reference<AtmosphereLinearUnk0160View> m_refUnk0008; // +0x8  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0
+        uint8 _pad_0030[0x8];
+        void* m_pUnk0038;                        // +0x38  memory is reached through it, Steam 0x10dbcb5, GOG 0x1143eb5
+        uint32 m_Unk0040;                        // +0x40  only moved: written, Steam 0x4edf99, GOG 0x18e1c9
+        uint32 m_Unk0044;                        // +0x44  only moved: written, Steam 0x4edf9c, GOG 0x18e1cc
+        uint8 _pad_0048[0x8];
+        void* m_pUnk0050;                        // +0x50  memory is reached through it, Steam 0x176305, GOG 0x1e2859
+        void* m_pUnk0058;                        // +0x58  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+        void* m_pUnk0060;                        // +0x60  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+        void* m_pUnk0068;                        // +0x68  memory is reached through it, Steam 0x15a040, GOG 0x28b1b0
+        Reference<BaseClass> m_refUnk0070;       // +0x70  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f
+        Reference<BaseClass> m_refUnk0098;       // +0x98  a reference: the table of one lies in it, its type's function Steam 0x4dd420, GOG 0x18fc20; what it leads to, at its +0x20: memory is reached through it, Steam 0x274a5f, GOG 0x13172f
+        uint32 m_Unk00C0;                        // +0xC0  only moved: written, Steam 0x182112, GOG 0x1ee642
+        uint32 m_Unk00C4;                        // +0xC4  only moved: written, Steam 0x182117, GOG 0x1ee647
+        uint32 m_Unk00C8;                        // +0xC8  only moved: written, Steam 0x182122, GOG 0x1ee652
+        uint8 _pad_00CC[0x14];
+        Reference<void> m_refUnk00E0;            // +0xE0  a reference: the table of one lies in it, its type's function Steam 0x7f2b90, GOG 0x7ee950
+        db::Client_ClientFXSequence* m_pUnk0108; // +0x108  it leads to a Client.ClientFXSequence record: a getter of its settings is handed it, Steam 0x15a47c, GOG 0x5f6aac; memory is reached through it, Steam 0x1cb3bf, GOG 0x10d756
+        uint64 m_Unk0110;                        // +0x110  kind not proven: compared with zero, Steam 0x15a346, GOG 0x5f6976
+        uint64 m_Unk0118;                        // +0x118  kind not proven: compared with zero, Steam 0x15a57a, GOG 0x5f6baa
+        uint8 _pad_0120[0x8];
+        uint32 m_Unk0128;                        // +0x128  kind not proven: compared with zero, Steam 0x4eddf8, GOG 0x18e064
+        uint8 _pad_012C[0xA];
+        uint8 m_nUnk0136;                        // +0x136  masked, Steam 0x2afe9e, GOG 0x490a7a
+        uint8 _pad_0137[0x5];
+        uint8 m_Unk013C;                         // +0x13C  only moved: set to 0, Steam 0x4ee050, GOG 0x18e280
+        uint8 _pad_013D[0x3];
+    };
+    Unk01A0View* m_pUnk01A0;                     // +0x1A0  an address is stored in it, Steam 0x1a22a1a, GOG 0x1a44746
+    struct Unk01A8View : ObjectView {
+        // 0x70 bytes, as built by Steam 0x17d3a68, GOG 0x17fc3e4
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x17d3a93, GOG 0x17fc40f
+        Reference<AtmosphereLinearUnk0160View> m_refUnk0008; // +0x8  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x735e8f, GOG 0x73367f
+        uint8 _pad_0030[0x8];
+        float m_fUnk0038;                        // +0x38  a float instruction uses it, Steam 0x30461c, GOG 0x20581c
+        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x304636, GOG 0x205836
+        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x30462b, GOG 0x20582b
+        float m_fUnk0044;                        // +0x44  a float instruction uses it, Steam 0x304652, GOG 0x205852
+        float m_fUnk0048;                        // +0x48  a float instruction uses it, Steam 0x67be2b, GOG 0x5cdd93
+        float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x67bda8, GOG 0x5cdd10
+        float m_fUnk0050;                        // +0x50  a float instruction uses it, Steam 0x67bdad, GOG 0x5cdd15
+        float m_fUnk0054;                        // +0x54  a float instruction uses it, Steam 0x67bdbb, GOG 0x5cdd23
+        float m_fUnk0058;                        // +0x58  a float instruction uses it, Steam 0x67bdec, GOG 0x5cdd54
+        float m_fUnk005C;                        // +0x5C  a float instruction uses it, Steam 0x67be61, GOG 0x5cddc9
+        float m_fUnk0060;                        // +0x60  a float instruction uses it, Steam 0x111d0b8, GOG 0x1143576
+        float m_fUnk0064;                        // +0x64  a float instruction uses it, Steam 0x111d0dd, GOG 0x114359b
+        float m_fUnk0068;                        // +0x68  a float instruction uses it, Steam 0x67be19, GOG 0x5cdd81
+        float m_fUnk006C;                        // +0x6C  a float instruction uses it, Steam 0x67be1e, GOG 0x5cdd86
+    };
+    Unk01A8View* m_pUnk01A8;                     // +0x1A8  an address is stored in it, Steam 0x1a22a29, GOG 0x1a44755
+    struct Unk01B0View : ObjectView {
+        // 0x48 bytes, as built by Steam 0x17d3a20, GOG 0x17fc39c
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x17d3a4b, GOG 0x17fc3c7
+        Reference<AtmosphereLinearUnk0160View> m_refUnk0008; // +0x8  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0
+        uint8 _pad_0030[0x8];
+        uint8 m_bUnk0038;                        // +0x38  set to 1, Steam 0x3d7f44, GOG 0x5d01e0
+        uint8 _pad_0039[0x3];
+        float m_fUnk003C;                        // +0x3C  a float instruction uses it, Steam 0x3d7f6e, GOG 0x5d020a
+        float m_fUnk0040;                        // +0x40  a float instruction uses it, Steam 0x3d7fa7, GOG 0x5d0243
+        uint8 _pad_0044[0x4];
+    };
+    Unk01B0View* m_pUnk01B0;                     // +0x1B0  an address is stored in it, Steam 0x1a22a3b, GOG 0x1a44767
     uint32 m_Unk01B8;                            // +0x1B8  only moved: written, Steam 0x300c0e, GOG 0x201d5e
     uint32 m_Unk01BC;                            // +0x1BC  only moved: written, Steam 0x300c19, GOG 0x201d69
     uint32 m_Unk01C0;                            // +0x1C0  only moved: written, Steam 0x300c22, GOG 0x201d72
@@ -54,14 +305,220 @@ public:
 static_assert(sizeof(UISceneCamera) == 0x1E8, "UISceneCamera size");
 static_assert(offsetof(UISceneCamera, m_Unk0120) == 0x120, "UISceneCamera::m_Unk0120");
 static_assert(offsetof(UISceneCamera, m_aUnk0130) == 0x130, "UISceneCamera::m_aUnk0130");
-static_assert(offsetof(UISceneCamera, m_pUnk0148) == 0x148, "UISceneCamera::m_pUnk0148");
-static_assert(offsetof(UISceneCamera, m_Unk0150) == 0x150, "UISceneCamera::m_Unk0150");
-static_assert(offsetof(UISceneCamera, m_Unk015C) == 0x15C, "UISceneCamera::m_Unk015C");
+static_assert(offsetof(UISceneCamera, m_aUnk0148) == 0x148, "UISceneCamera::m_aUnk0148");
 static_assert(offsetof(UISceneCamera, m_aUnk0160) == 0x160, "UISceneCamera::m_aUnk0160");
 static_assert(offsetof(UISceneCamera, m_pUnk0178) == 0x178, "UISceneCamera::m_pUnk0178");
+static_assert(offsetof(UISceneCamera, m_pUnk0180) == 0x180, "UISceneCamera::m_pUnk0180");
+static_assert(offsetof(UISceneCamera, m_pUnk0188) == 0x188, "UISceneCamera::m_pUnk0188");
+static_assert(offsetof(UISceneCamera, m_pUnk0190) == 0x190, "UISceneCamera::m_pUnk0190");
+static_assert(offsetof(UISceneCamera, m_pUnk0198) == 0x198, "UISceneCamera::m_pUnk0198");
+static_assert(offsetof(UISceneCamera, m_pUnk01A0) == 0x1A0, "UISceneCamera::m_pUnk01A0");
+static_assert(offsetof(UISceneCamera, m_pUnk01A8) == 0x1A8, "UISceneCamera::m_pUnk01A8");
+static_assert(offsetof(UISceneCamera, m_pUnk01B0) == 0x1B0, "UISceneCamera::m_pUnk01B0");
 static_assert(offsetof(UISceneCamera, m_Unk01B8) == 0x1B8, "UISceneCamera::m_Unk01B8");
 static_assert(offsetof(UISceneCamera, m_Unk01BC) == 0x1BC, "UISceneCamera::m_Unk01BC");
 static_assert(offsetof(UISceneCamera, m_Unk01C0) == 0x1C0, "UISceneCamera::m_Unk01C0");
 static_assert(offsetof(UISceneCamera, m_Unk01C4) == 0x1C4, "UISceneCamera::m_Unk01C4");
+static_assert(sizeof(UISceneCamera::Unk0178View) == 0xD8, "UISceneCamera::Unk0178View size");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_pUnk0000) == 0x0, "UISceneCamera::Unk0178View::m_pUnk0000");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_refUnk0008) == 0x8, "UISceneCamera::Unk0178View::m_refUnk0008");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_bUnk0038) == 0x38, "UISceneCamera::Unk0178View::m_bUnk0038");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk003C) == 0x3C, "UISceneCamera::Unk0178View::m_fUnk003C");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0040) == 0x40, "UISceneCamera::Unk0178View::m_fUnk0040");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_bUnk0044) == 0x44, "UISceneCamera::Unk0178View::m_bUnk0044");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0048) == 0x48, "UISceneCamera::Unk0178View::m_fUnk0048");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk004C) == 0x4C, "UISceneCamera::Unk0178View::m_fUnk004C");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0050) == 0x50, "UISceneCamera::Unk0178View::m_fUnk0050");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0054) == 0x54, "UISceneCamera::Unk0178View::m_fUnk0054");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0058) == 0x58, "UISceneCamera::Unk0178View::m_fUnk0058");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk005C) == 0x5C, "UISceneCamera::Unk0178View::m_fUnk005C");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0060) == 0x60, "UISceneCamera::Unk0178View::m_fUnk0060");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0064) == 0x64, "UISceneCamera::Unk0178View::m_fUnk0064");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0068) == 0x68, "UISceneCamera::Unk0178View::m_fUnk0068");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk006C) == 0x6C, "UISceneCamera::Unk0178View::m_fUnk006C");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0070) == 0x70, "UISceneCamera::Unk0178View::m_fUnk0070");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0074) == 0x74, "UISceneCamera::Unk0178View::m_fUnk0074");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0078) == 0x78, "UISceneCamera::Unk0178View::m_fUnk0078");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk007C) == 0x7C, "UISceneCamera::Unk0178View::m_fUnk007C");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0080) == 0x80, "UISceneCamera::Unk0178View::m_fUnk0080");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0084) == 0x84, "UISceneCamera::Unk0178View::m_fUnk0084");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0088) == 0x88, "UISceneCamera::Unk0178View::m_fUnk0088");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk008C) == 0x8C, "UISceneCamera::Unk0178View::m_fUnk008C");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0090) == 0x90, "UISceneCamera::Unk0178View::m_fUnk0090");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0094) == 0x94, "UISceneCamera::Unk0178View::m_fUnk0094");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk0098) == 0x98, "UISceneCamera::Unk0178View::m_fUnk0098");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk009C) == 0x9C, "UISceneCamera::Unk0178View::m_fUnk009C");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00A0) == 0xA0, "UISceneCamera::Unk0178View::m_fUnk00A0");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_bUnk00A4) == 0xA4, "UISceneCamera::Unk0178View::m_bUnk00A4");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_Unk00A5) == 0xA5, "UISceneCamera::Unk0178View::m_Unk00A5");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_Unk00A6) == 0xA6, "UISceneCamera::Unk0178View::m_Unk00A6");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00A8) == 0xA8, "UISceneCamera::Unk0178View::m_fUnk00A8");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00AC) == 0xAC, "UISceneCamera::Unk0178View::m_fUnk00AC");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00B0) == 0xB0, "UISceneCamera::Unk0178View::m_fUnk00B0");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00B4) == 0xB4, "UISceneCamera::Unk0178View::m_fUnk00B4");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00B8) == 0xB8, "UISceneCamera::Unk0178View::m_fUnk00B8");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00BC) == 0xBC, "UISceneCamera::Unk0178View::m_fUnk00BC");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00C0) == 0xC0, "UISceneCamera::Unk0178View::m_fUnk00C0");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_Unk00C4) == 0xC4, "UISceneCamera::Unk0178View::m_Unk00C4");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_Unk00C8) == 0xC8, "UISceneCamera::Unk0178View::m_Unk00C8");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00CC) == 0xCC, "UISceneCamera::Unk0178View::m_fUnk00CC");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00D0) == 0xD0, "UISceneCamera::Unk0178View::m_fUnk00D0");
+static_assert(offsetof(UISceneCamera::Unk0178View, m_fUnk00D4) == 0xD4, "UISceneCamera::Unk0178View::m_fUnk00D4");
+static_assert(sizeof(UISceneCamera::Unk0180View) == 0x140, "UISceneCamera::Unk0180View size");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_pUnk0000) == 0x0, "UISceneCamera::Unk0180View::m_pUnk0000");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_refUnk0008) == 0x8, "UISceneCamera::Unk0180View::m_refUnk0008");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0038) == 0x38, "UISceneCamera::Unk0180View::m_fUnk0038");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk003C) == 0x3C, "UISceneCamera::Unk0180View::m_fUnk003C");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0040) == 0x40, "UISceneCamera::Unk0180View::m_fUnk0040");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0044) == 0x44, "UISceneCamera::Unk0180View::m_fUnk0044");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0048) == 0x48, "UISceneCamera::Unk0180View::m_fUnk0048");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk004C) == 0x4C, "UISceneCamera::Unk0180View::m_fUnk004C");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0050) == 0x50, "UISceneCamera::Unk0180View::m_fUnk0050");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0054) == 0x54, "UISceneCamera::Unk0180View::m_fUnk0054");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_pUnk0058) == 0x58, "UISceneCamera::Unk0180View::m_pUnk0058");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_Unk0060) == 0x60, "UISceneCamera::Unk0180View::m_Unk0060");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0064) == 0x64, "UISceneCamera::Unk0180View::m_fUnk0064");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0068) == 0x68, "UISceneCamera::Unk0180View::m_fUnk0068");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0070) == 0x70, "UISceneCamera::Unk0180View::m_fUnk0070");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0074) == 0x74, "UISceneCamera::Unk0180View::m_fUnk0074");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0078) == 0x78, "UISceneCamera::Unk0180View::m_fUnk0078");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk007C) == 0x7C, "UISceneCamera::Unk0180View::m_fUnk007C");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_pUnk0080) == 0x80, "UISceneCamera::Unk0180View::m_pUnk0080");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_Unk0088) == 0x88, "UISceneCamera::Unk0180View::m_Unk0088");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk008C) == 0x8C, "UISceneCamera::Unk0180View::m_fUnk008C");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0090) == 0x90, "UISceneCamera::Unk0180View::m_fUnk0090");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_Unk0098) == 0x98, "UISceneCamera::Unk0180View::m_Unk0098");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_bUnk00A0) == 0xA0, "UISceneCamera::Unk0180View::m_bUnk00A0");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00A4) == 0xA4, "UISceneCamera::Unk0180View::m_fUnk00A4");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00A8) == 0xA8, "UISceneCamera::Unk0180View::m_fUnk00A8");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00AC) == 0xAC, "UISceneCamera::Unk0180View::m_fUnk00AC");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00B0) == 0xB0, "UISceneCamera::Unk0180View::m_fUnk00B0");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00B4) == 0xB4, "UISceneCamera::Unk0180View::m_fUnk00B4");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00B8) == 0xB8, "UISceneCamera::Unk0180View::m_fUnk00B8");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00BC) == 0xBC, "UISceneCamera::Unk0180View::m_fUnk00BC");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00C0) == 0xC0, "UISceneCamera::Unk0180View::m_fUnk00C0");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00C4) == 0xC4, "UISceneCamera::Unk0180View::m_fUnk00C4");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00C8) == 0xC8, "UISceneCamera::Unk0180View::m_fUnk00C8");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00CC) == 0xCC, "UISceneCamera::Unk0180View::m_fUnk00CC");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00D0) == 0xD0, "UISceneCamera::Unk0180View::m_fUnk00D0");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00D4) == 0xD4, "UISceneCamera::Unk0180View::m_fUnk00D4");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_Unk00D8) == 0xD8, "UISceneCamera::Unk0180View::m_Unk00D8");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_Unk00D9) == 0xD9, "UISceneCamera::Unk0180View::m_Unk00D9");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_Unk00DA) == 0xDA, "UISceneCamera::Unk0180View::m_Unk00DA");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_Unk00DB) == 0xDB, "UISceneCamera::Unk0180View::m_Unk00DB");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_Unk00DC) == 0xDC, "UISceneCamera::Unk0180View::m_Unk00DC");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_Unk00DD) == 0xDD, "UISceneCamera::Unk0180View::m_Unk00DD");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00E0) == 0xE0, "UISceneCamera::Unk0180View::m_fUnk00E0");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00E4) == 0xE4, "UISceneCamera::Unk0180View::m_fUnk00E4");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00E8) == 0xE8, "UISceneCamera::Unk0180View::m_fUnk00E8");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00EC) == 0xEC, "UISceneCamera::Unk0180View::m_fUnk00EC");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00F0) == 0xF0, "UISceneCamera::Unk0180View::m_fUnk00F0");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00F4) == 0xF4, "UISceneCamera::Unk0180View::m_fUnk00F4");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk00F8) == 0xF8, "UISceneCamera::Unk0180View::m_fUnk00F8");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_pUnk0120) == 0x120, "UISceneCamera::Unk0180View::m_pUnk0120");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_pUnk0128) == 0x128, "UISceneCamera::Unk0180View::m_pUnk0128");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0130) == 0x130, "UISceneCamera::Unk0180View::m_fUnk0130");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0134) == 0x134, "UISceneCamera::Unk0180View::m_fUnk0134");
+static_assert(offsetof(UISceneCamera::Unk0180View, m_fUnk0138) == 0x138, "UISceneCamera::Unk0180View::m_fUnk0138");
+static_assert(sizeof(UISceneCamera::Unk0188View) == 0xB8, "UISceneCamera::Unk0188View size");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_pUnk0000) == 0x0, "UISceneCamera::Unk0188View::m_pUnk0000");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_refUnk0008) == 0x8, "UISceneCamera::Unk0188View::m_refUnk0008");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_bUnk0038) == 0x38, "UISceneCamera::Unk0188View::m_bUnk0038");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk003C) == 0x3C, "UISceneCamera::Unk0188View::m_fUnk003C");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0040) == 0x40, "UISceneCamera::Unk0188View::m_fUnk0040");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0044) == 0x44, "UISceneCamera::Unk0188View::m_fUnk0044");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0048) == 0x48, "UISceneCamera::Unk0188View::m_fUnk0048");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_Unk004C) == 0x4C, "UISceneCamera::Unk0188View::m_Unk004C");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0050) == 0x50, "UISceneCamera::Unk0188View::m_fUnk0050");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0054) == 0x54, "UISceneCamera::Unk0188View::m_fUnk0054");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_Unk0058) == 0x58, "UISceneCamera::Unk0188View::m_Unk0058");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0060) == 0x60, "UISceneCamera::Unk0188View::m_fUnk0060");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0064) == 0x64, "UISceneCamera::Unk0188View::m_fUnk0064");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0068) == 0x68, "UISceneCamera::Unk0188View::m_fUnk0068");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk006C) == 0x6C, "UISceneCamera::Unk0188View::m_fUnk006C");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0070) == 0x70, "UISceneCamera::Unk0188View::m_fUnk0070");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0074) == 0x74, "UISceneCamera::Unk0188View::m_fUnk0074");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_fUnk0078) == 0x78, "UISceneCamera::Unk0188View::m_fUnk0078");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_pUnk0080) == 0x80, "UISceneCamera::Unk0188View::m_pUnk0080");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_Unk0088) == 0x88, "UISceneCamera::Unk0188View::m_Unk0088");
+static_assert(offsetof(UISceneCamera::Unk0188View, m_refUnk0090) == 0x90, "UISceneCamera::Unk0188View::m_refUnk0090");
+static_assert(sizeof(UISceneCamera::Unk0190View) == 0x80, "UISceneCamera::Unk0190View size");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_pUnk0000) == 0x0, "UISceneCamera::Unk0190View::m_pUnk0000");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_refUnk0008) == 0x8, "UISceneCamera::Unk0190View::m_refUnk0008");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk0038) == 0x38, "UISceneCamera::Unk0190View::m_fUnk0038");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk003C) == 0x3C, "UISceneCamera::Unk0190View::m_fUnk003C");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk0040) == 0x40, "UISceneCamera::Unk0190View::m_fUnk0040");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk0044) == 0x44, "UISceneCamera::Unk0190View::m_fUnk0044");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk0048) == 0x48, "UISceneCamera::Unk0190View::m_fUnk0048");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk004C) == 0x4C, "UISceneCamera::Unk0190View::m_fUnk004C");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_Unk0050) == 0x50, "UISceneCamera::Unk0190View::m_Unk0050");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_Unk0054) == 0x54, "UISceneCamera::Unk0190View::m_Unk0054");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_Unk0058) == 0x58, "UISceneCamera::Unk0190View::m_Unk0058");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_Unk0059) == 0x59, "UISceneCamera::Unk0190View::m_Unk0059");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_Unk005A) == 0x5A, "UISceneCamera::Unk0190View::m_Unk005A");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk005C) == 0x5C, "UISceneCamera::Unk0190View::m_fUnk005C");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk0060) == 0x60, "UISceneCamera::Unk0190View::m_fUnk0060");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk0064) == 0x64, "UISceneCamera::Unk0190View::m_fUnk0064");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk0068) == 0x68, "UISceneCamera::Unk0190View::m_fUnk0068");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk006C) == 0x6C, "UISceneCamera::Unk0190View::m_fUnk006C");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk0070) == 0x70, "UISceneCamera::Unk0190View::m_fUnk0070");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_fUnk0074) == 0x74, "UISceneCamera::Unk0190View::m_fUnk0074");
+static_assert(offsetof(UISceneCamera::Unk0190View, m_pUnk0078) == 0x78, "UISceneCamera::Unk0190View::m_pUnk0078");
+static_assert(sizeof(UISceneCamera::Unk0198View) == 0x68, "UISceneCamera::Unk0198View size");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_pUnk0000) == 0x0, "UISceneCamera::Unk0198View::m_pUnk0000");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_refUnk0008) == 0x8, "UISceneCamera::Unk0198View::m_refUnk0008");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_bUnk0038) == 0x38, "UISceneCamera::Unk0198View::m_bUnk0038");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_Unk003C) == 0x3C, "UISceneCamera::Unk0198View::m_Unk003C");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_Unk0040) == 0x40, "UISceneCamera::Unk0198View::m_Unk0040");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_pUnk0048) == 0x48, "UISceneCamera::Unk0198View::m_pUnk0048");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_pUnk0050) == 0x50, "UISceneCamera::Unk0198View::m_pUnk0050");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_Unk0058) == 0x58, "UISceneCamera::Unk0198View::m_Unk0058");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_fUnk005C) == 0x5C, "UISceneCamera::Unk0198View::m_fUnk005C");
+static_assert(offsetof(UISceneCamera::Unk0198View, m_fUnk0060) == 0x60, "UISceneCamera::Unk0198View::m_fUnk0060");
+static_assert(sizeof(UISceneCamera::Unk01A0View) == 0x140, "UISceneCamera::Unk01A0View size");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_pUnk0000) == 0x0, "UISceneCamera::Unk01A0View::m_pUnk0000");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_refUnk0008) == 0x8, "UISceneCamera::Unk01A0View::m_refUnk0008");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_pUnk0038) == 0x38, "UISceneCamera::Unk01A0View::m_pUnk0038");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_Unk0040) == 0x40, "UISceneCamera::Unk01A0View::m_Unk0040");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_Unk0044) == 0x44, "UISceneCamera::Unk01A0View::m_Unk0044");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_pUnk0050) == 0x50, "UISceneCamera::Unk01A0View::m_pUnk0050");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_pUnk0058) == 0x58, "UISceneCamera::Unk01A0View::m_pUnk0058");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_pUnk0060) == 0x60, "UISceneCamera::Unk01A0View::m_pUnk0060");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_pUnk0068) == 0x68, "UISceneCamera::Unk01A0View::m_pUnk0068");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_refUnk0070) == 0x70, "UISceneCamera::Unk01A0View::m_refUnk0070");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_refUnk0098) == 0x98, "UISceneCamera::Unk01A0View::m_refUnk0098");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_Unk00C0) == 0xC0, "UISceneCamera::Unk01A0View::m_Unk00C0");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_Unk00C4) == 0xC4, "UISceneCamera::Unk01A0View::m_Unk00C4");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_Unk00C8) == 0xC8, "UISceneCamera::Unk01A0View::m_Unk00C8");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_refUnk00E0) == 0xE0, "UISceneCamera::Unk01A0View::m_refUnk00E0");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_pUnk0108) == 0x108, "UISceneCamera::Unk01A0View::m_pUnk0108");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_Unk0110) == 0x110, "UISceneCamera::Unk01A0View::m_Unk0110");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_Unk0118) == 0x118, "UISceneCamera::Unk01A0View::m_Unk0118");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_Unk0128) == 0x128, "UISceneCamera::Unk01A0View::m_Unk0128");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_nUnk0136) == 0x136, "UISceneCamera::Unk01A0View::m_nUnk0136");
+static_assert(offsetof(UISceneCamera::Unk01A0View, m_Unk013C) == 0x13C, "UISceneCamera::Unk01A0View::m_Unk013C");
+static_assert(sizeof(UISceneCamera::Unk01A8View) == 0x70, "UISceneCamera::Unk01A8View size");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_pUnk0000) == 0x0, "UISceneCamera::Unk01A8View::m_pUnk0000");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_refUnk0008) == 0x8, "UISceneCamera::Unk01A8View::m_refUnk0008");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0038) == 0x38, "UISceneCamera::Unk01A8View::m_fUnk0038");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk003C) == 0x3C, "UISceneCamera::Unk01A8View::m_fUnk003C");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0040) == 0x40, "UISceneCamera::Unk01A8View::m_fUnk0040");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0044) == 0x44, "UISceneCamera::Unk01A8View::m_fUnk0044");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0048) == 0x48, "UISceneCamera::Unk01A8View::m_fUnk0048");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk004C) == 0x4C, "UISceneCamera::Unk01A8View::m_fUnk004C");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0050) == 0x50, "UISceneCamera::Unk01A8View::m_fUnk0050");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0054) == 0x54, "UISceneCamera::Unk01A8View::m_fUnk0054");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0058) == 0x58, "UISceneCamera::Unk01A8View::m_fUnk0058");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk005C) == 0x5C, "UISceneCamera::Unk01A8View::m_fUnk005C");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0060) == 0x60, "UISceneCamera::Unk01A8View::m_fUnk0060");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0064) == 0x64, "UISceneCamera::Unk01A8View::m_fUnk0064");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk0068) == 0x68, "UISceneCamera::Unk01A8View::m_fUnk0068");
+static_assert(offsetof(UISceneCamera::Unk01A8View, m_fUnk006C) == 0x6C, "UISceneCamera::Unk01A8View::m_fUnk006C");
+static_assert(sizeof(UISceneCamera::Unk01B0View) == 0x48, "UISceneCamera::Unk01B0View size");
+static_assert(offsetof(UISceneCamera::Unk01B0View, m_pUnk0000) == 0x0, "UISceneCamera::Unk01B0View::m_pUnk0000");
+static_assert(offsetof(UISceneCamera::Unk01B0View, m_refUnk0008) == 0x8, "UISceneCamera::Unk01B0View::m_refUnk0008");
+static_assert(offsetof(UISceneCamera::Unk01B0View, m_bUnk0038) == 0x38, "UISceneCamera::Unk01B0View::m_bUnk0038");
+static_assert(offsetof(UISceneCamera::Unk01B0View, m_fUnk003C) == 0x3C, "UISceneCamera::Unk01B0View::m_fUnk003C");
+static_assert(offsetof(UISceneCamera::Unk01B0View, m_fUnk0040) == 0x40, "UISceneCamera::Unk01B0View::m_fUnk0040");
 
 }  // namespace sow

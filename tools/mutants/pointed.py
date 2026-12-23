@@ -75,8 +75,10 @@ m("a member past the class's end is one", "for c, o in places if 0 <= o + d < si
 m("a member is the holder's, not its base's", "{(owner(c, o + d), o + d) for c, o in places", "{(c, o + d) for c, o in places", _O)
 m("a member is one with none", "            same[y] = x\n", "            pass\n", _O)
 m("another rule's members are apart", "    for those in more:\n        join(sorted(those))\n", "", _O)
-m("references of one type lead to objects of their own", "list(references.by_type(refs).values()) + growing.one_type(got[\"lists\"]))", "growing.one_type(got[\"lists\"]))", "references_of_one_type")
+m("references of one type lead to objects of their own", "list(references.by_type(refs).values()) + growing.one_type(got[\"lists\"])", "growing.one_type(got[\"lists\"])", "references_of_one_type")
 _R = "references_in_what_the_pointers"
+m("only what the pointers lead to shows a type's tables", "[*got[\"held\"].values(), *got[\"images\"].values()], inner.slots)", "[*got[\"images\"].values()], inner.slots)", "references_of_one_type")
+m("only the classes' own places show a type's tables", "[*got[\"held\"].values(), *got[\"images\"].values()], inner.slots)", "[*got[\"held\"].values()], inner.slots)", _R)
 m("what one behind a pointer leads to is not looked at", " + [behind[fn] for fn in sorted({of_type[at] for at in those if at in of_type})]:", ":", _R)
 m("one behind a pointer of no known type proves a class", ".items() if fn is not None else ():\n            behind", ".items():\n            behind", _R)
 m("one behind a pointer leads where its own address does", "shown((cls, at, off + references.TARGET), got, functions)", "shown((cls, at, off + references.ITSELF), got, functions)", _R)

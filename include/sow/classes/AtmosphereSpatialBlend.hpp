@@ -61,6 +61,7 @@ public:
     Reference<AtmosphereLinearUnk0160View> m_refUnk0150; // +0x150  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
     Reference<AtmosphereLinearUnk0160View> m_refUnk0178; // +0x178  a reference: the table of one lies in it, its type's function Steam 0x7f1e00, GOG 0x7edbc0; what it leads to, at its +0x20: memory is reached through it, Steam 0x2ff088, GOG 0x2001d8
     struct Unk01A0View : ObjectView {
+        // 0x50 bytes, as built by Steam 0x1c2d6d8, GOG 0x1c48708
         float m_fUnk0000;                        // +0x0  a float instruction uses it, Steam 0x1c2ec3a, GOG 0x1c49c6a
         float m_fUnk0004;                        // +0x4  a float instruction uses it, Steam 0x1c2ec48, GOG 0x1c49c78
         float m_fUnk0008;                        // +0x8  a float instruction uses it, Steam 0x1c2ec51, GOG 0x1c49c81
@@ -78,6 +79,7 @@ public:
         uint8 _pad_003C[0x4];
         void* m_pUnk0040;                        // +0x40  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         uint32 m_Unk0048;                        // +0x48  kind not proven: compared, Steam 0x1c2e74e, GOG 0x1c4977e
+        uint8 _pad_004C[0x4];
     };
     Unk01A0View* m_pUnk01A0;                     // +0x1A0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     // +0x1A8  8 bytes moved at once, one field or several: read, Steam 0x7f8a60, GOG 0x7f47e0
@@ -99,6 +101,7 @@ static_assert(offsetof(AtmosphereSpatialBlend::Unk0140View, m_pUnk96090) == 0x96
 static_assert(offsetof(AtmosphereSpatialBlend::Unk0148View, m_pUnk0000) == 0x0, "AtmosphereSpatialBlend::Unk0148View::m_pUnk0000");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk0148View, m_pUnk0018) == 0x18, "AtmosphereSpatialBlend::Unk0148View::m_pUnk0018");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk0148View, m_Unk0024) == 0x24, "AtmosphereSpatialBlend::Unk0148View::m_Unk0024");
+static_assert(sizeof(AtmosphereSpatialBlend::Unk01A0View) == 0x50, "AtmosphereSpatialBlend::Unk01A0View size");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk01A0View, m_fUnk0000) == 0x0, "AtmosphereSpatialBlend::Unk01A0View::m_fUnk0000");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk01A0View, m_fUnk0004) == 0x4, "AtmosphereSpatialBlend::Unk01A0View::m_fUnk0004");
 static_assert(offsetof(AtmosphereSpatialBlend::Unk01A0View, m_fUnk0008) == 0x8, "AtmosphereSpatialBlend::Unk01A0View::m_fUnk0008");

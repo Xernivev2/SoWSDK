@@ -4,13 +4,13 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
+#include "sow/views/InventoryItemUnk0140View.hpp"
 
 namespace sow {
 
 namespace db {
 struct Combat_Buff;
 struct Combat_WeaponType;
-struct Inventory_Item;
 }  // namespace db
 
 namespace saved {
@@ -35,20 +35,7 @@ public:
     SOW_UNNAMED_RESULT virtual void Unk_023(void* pArg1);  // slot 0x23, 2 implementations
     SOW_UNNAMED_SLOT virtual bool Unk_024();  // slot 0x24, 2 implementations; returns bool: every implementation (2) returns 0 or 1, in al
 
-    struct Unk0140View : ObjectView {
-        uint8 _pad_0000[0x20];
-        uint32 m_Unk0020;                        // +0x20  only moved: read, Steam 0xeec1ab, GOG 0xeff6ab
-        uint8 _pad_0024[0x14];
-        db::Inventory_Item* m_pUnk0038;          // +0x38  it leads to a Inventory.Item record: a getter of its settings is handed it, Steam 0x1c007c, GOG 0x171720; memory is reached through it, Steam 0x1898f6, GOG 0x10d756
-        // +0x40: 8 bytes moved at once, one field or several: read, Steam 0x3fd2bd, GOG 0x429d75
-        uint8 _pad_0040[0x18];
-        uint64 m_Unk0058;                        // +0x58  kind not proven: compared with zero, Steam 0x3fd2b8, GOG 0x429d70
-        uint8 _pad_0060[0x49];
-        uint8 m_Unk00A9;                         // +0xA9  kind not proven: compared, Steam 0x3fd24b, GOG 0x429d03
-        uint8 _pad_00AA[0x16];
-        void* m_pUnk00C0;                        // +0xC0  memory is reached through it, Steam 0x3fd2ac, GOG 0x429d64
-    };
-    Reference<Unk0140View> m_refUnk0120;         // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7956b0, GOG 0x78f9c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x120440, GOG 0x139ef8
+    Reference<InventoryItemUnk0140View> m_refUnk0120; // +0x120  a reference: the table of one lies in it, its type's function Steam 0x7956b0, GOG 0x78f9c0; what it leads to, at its +0x20: memory is reached through it, Steam 0x120440, GOG 0x139ef8
     DynArray<void*> m_aUnk0148;                  // +0x148  a list that grows: what adds to one or frees it is handed this, Steam 0x3fdb60, GOG 0x42a618
     Reference<saved::Inventory> m_refUnk0160;    // +0x160  a reference: the table of one lies in it, its type's function Steam 0x4f3be0, GOG 0x51f610; what it leads to, at its +0x20: memory is reached through it, Steam 0x10c2a7, GOG 0x109de4. It leads to a Inventory, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x10c290, GOG 0x109dd8.
     db::Combat_WeaponType* m_pWeaponType;        // +0x188  the setting Inventory.Item.WeaponType fills it, a record of type Combat.WeaponType, Steam 0x3fcfa9, GOG 0x429a61; an address is stored in it, Steam 0x3fcfa9, GOG 0x429a61
@@ -117,10 +104,5 @@ static_assert(offsetof(InventoryItem, m_nUnk01F0) == 0x1F0, "InventoryItem::m_nU
 static_assert(offsetof(InventoryItem, m_Unk01F1) == 0x1F1, "InventoryItem::m_Unk01F1");
 static_assert(offsetof(InventoryItem, m_Unk01F2) == 0x1F2, "InventoryItem::m_Unk01F2");
 static_assert(offsetof(InventoryItem, m_Unk01F7) == 0x1F7, "InventoryItem::m_Unk01F7");
-static_assert(offsetof(InventoryItem::Unk0140View, m_Unk0020) == 0x20, "InventoryItem::Unk0140View::m_Unk0020");
-static_assert(offsetof(InventoryItem::Unk0140View, m_pUnk0038) == 0x38, "InventoryItem::Unk0140View::m_pUnk0038");
-static_assert(offsetof(InventoryItem::Unk0140View, m_Unk0058) == 0x58, "InventoryItem::Unk0140View::m_Unk0058");
-static_assert(offsetof(InventoryItem::Unk0140View, m_Unk00A9) == 0xA9, "InventoryItem::Unk0140View::m_Unk00A9");
-static_assert(offsetof(InventoryItem::Unk0140View, m_pUnk00C0) == 0xC0, "InventoryItem::Unk0140View::m_pUnk00C0");
 
 }  // namespace sow

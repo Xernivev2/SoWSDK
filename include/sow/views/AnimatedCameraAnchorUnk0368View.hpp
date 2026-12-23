@@ -13,13 +13,8 @@ namespace sow {
 //   CWorldUICollectible::m_pUnk0468, CombatProp::m_pUnk0398, FactionMemberProp::m_pUnk0370, InventoryItemUI::m_pUnk0380,
 //   InventoryModelProjectile::m_pUnk0368, Prop::m_pUnk03B8, SpiderObject::m_pUnk0780, WorldPerspectivePuzzle::m_pUnk03A0
 struct AnimatedCameraAnchorUnk0368View : ObjectView {
-    void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x2520c9, GOG 0x10e011
-    uint64 m_Unk0008;                        // +0x8  kind not proven: compared, Steam 0x1b2188, GOG 0x10dfa3
-    uint8 _pad_0010[0x4];
-    uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x1b1f7f, GOG 0x16c32f
+    DynArray<Bytes<0x30>> m_aUnk0000;        // +0x0  a list that grows: code frees it where it lies, Steam 0x1b1f7f, GOG 0x16c32f
 };
-static_assert(offsetof(AnimatedCameraAnchorUnk0368View, m_pUnk0000) == 0x0, "AnimatedCameraAnchorUnk0368View::m_pUnk0000");
-static_assert(offsetof(AnimatedCameraAnchorUnk0368View, m_Unk0008) == 0x8, "AnimatedCameraAnchorUnk0368View::m_Unk0008");
-static_assert(offsetof(AnimatedCameraAnchorUnk0368View, m_Unk0014) == 0x14, "AnimatedCameraAnchorUnk0368View::m_Unk0014");
+static_assert(offsetof(AnimatedCameraAnchorUnk0368View, m_aUnk0000) == 0x0, "AnimatedCameraAnchorUnk0368View::m_aUnk0000");
 
 }  // namespace sow

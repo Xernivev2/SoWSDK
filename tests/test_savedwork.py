@@ -420,6 +420,25 @@ def test_a_list_the_game_grows():
     assert savedwork.document(work, GOT, {})["grown"] == [{"at": "World+0xa0", "size": 8, "by": f"0x{sym['frees']:x}"}]
 
 
+def test_a_list_freed_where_it_lies():
+    """One that code of a function's own frees (growing.freed) is one the game grows, and a list where something else shows how wide an element is,
+    counting them included; one whose elements are only counted is a list, but none the game is seen to grow."""
+    asks = ["80BBB400000000", "7413", ld("rcx", "rbx", 0xA0), ("E8", "free"), "C683B400000000"]             # if (owned) { free(first); owned = false }
+    clears = ["4883A3A000000000", "4883A3A800000000", "83A3B000000000"]
+    counts = [ld("rdx", "rbx", 0xA8), ld("rdx", "rbx", 0xA0, "482B"), "48C1FA04"]                             # rdx = (last - first) / 16
+
+    def of(*body, **more):
+        work, sym = work_of({"free": ["0F0B"], "main": ["53", "4883EC20", *WORLD_IN, "488BD8", *body, "4883C420", "5B", RET], **more})
+        return lists(work), {k: {n: s for n, a in sym.items() for f, s in fns.items() if f == a} for k, fns in work.grown().items()}
+    at = "World", (0xA0,)
+    listed = {at: {"how": "range", "end": 8, "stride": 16}}
+    assert of(*counts, *asks, *clears) == (listed, {at: {"main": 0}}) and of(*asks, *clears) == ({}, {at: {"main": 0}}) and of(*counts) == (listed, {})
+    assert of(*counts, *counts[:2], "48C1FA03", *asks, *clears) == ({}, {at: {"main": 0}}) and of(*counts, *counts[:2], "48C1FA03") == ({}, {}), "counted two ways"
+    assert of(*asks, *clears, more=handed(0xA0), **ADDS) == ({at: {**listed[at], "stride": 8}}, {at: {"main": 0, "adds": 8}}), "and another function adds"
+    more = {"frees": [*ENTER, *OWNS, *LEAVE], **MORE, "second": handed(0xA0, "frees")}
+    assert of(*counts, *asks, *clears, **more)[1] == {at: {"main": 0, "frees": 0}}
+
+
 def test_a_step_in_an_element():
     """What adds one says how long an element is: a step it is a multiple of goes over an array in it, any other contradicts it."""
     def after(step, **more):
@@ -859,9 +878,10 @@ def together(docs):
 def test_the_builds_show_the_same(docs):
     c = savedwork.compare(*docs.values())
     assert (c["alike"], len(c["fuller"]), c["differ"], c["one"], c["ways"]) == (
-        987, 10, [], ["behind QuestMgr[0x3d8]+0x20 Quest", "heads FactionMember[0x3b8]+0x8", "heads GauntletMgr[0x28]+0x8", *c["one"][3:]], 31)
-    assert [x for x in c["one"] if x.startswith("grown")] == [f"grown QuestMgr{at}" for at in ("+0x1a8", "+0x3d8", "+0x428", "+0x478", "+0x4c8", "+0x530", "[0x518]+0x8")]
-    assert len(c["one"]) == 34 and [c[k] for k in ("lists", "grown", "arrays", "sizes", "references", "heads")] == [71, 70, 7, 10, 31, 41]
+        988, 10, [], ["behind QuestMgr[0x3d8]+0x20 Quest", "heads FactionMember[0x3b8]+0x8", "heads GauntletMgr[0x28]+0x8", *c["one"][3:]], 31)
+    assert [x for x in c["one"] if x.startswith("grown")] == ["grown FactionMgr[0xc8]+0x8", *(f"grown QuestMgr{at}" for at in (
+        "+0x1a8", "+0x3d8", "+0x428", "+0x478", "+0x4c8", "+0x530", "[0x518]+0x8"))]
+    assert len(c["one"]) == 35 and [c[k] for k in ("lists", "grown", "arrays", "sizes", "references", "heads")] == [72, 74, 7, 10, 31, 41]
     assert all(d["functions"] > 5800 and len(d["getters"]) > 100 for d in docs.values())
 
 
@@ -924,17 +944,19 @@ def test_the_lists_and_references_the_exes_agree_on(together):
 
 
 def test_control_the_lists_that_grow(together):
-    """70, 22 of them lists the save code names. The proof asks nothing of what the engine does with the other two parts of one: at all 70 the code
-    uses a byte 0x14 on, and where it uses what lies before that, at 65, a number of 4 bytes. No list whose loops find it otherwise is one."""
+    """74, 21 of them lists the save code names. The proof by a function that is handed one asks nothing of what the engine does with the other two
+    parts: at all 74 the code uses a byte 0x14 on, and where it uses what lies before that, at 67, a number of 4 bytes. No list whose loops find it
+    otherwise is one."""
     found, grown = {r["at"]: r for r in together["lists"]}, {r["at"] for r in together["grown"]}
     named = {f"{o['name']}+0x{f['at']:x}" for o in committed(BUILDS[0], "saved")["objects"] for f in o["fields"] if f["is"] == "list"}
-    assert len(grown) == 70 and len(grown - set(found)) == 22 and grown - set(found) - named == {"FactionMember[0x158]+0x0"}, "in what a named list holds"
+    assert len(grown) == 74 and len(grown - set(found)) == 23
+    assert grown - set(found) - named == {"FactionMember[0x158]+0x0", "FactionMgr[0xc8]+0x8"}, "in what a named list holds; one that Steam's code alone frees"
     assert all((found[at]["how"], found[at]["end"]) == ("range", 8) for at in grown & set(found))
     parts = []
     for at in grown:
         name, _plus, off = at.rpartition("+")
         parts.append([together["rows"][name].get(int(off, 16) + x) for x in (0x10, 0x14)])
-    assert all(owns["width"] == 1 for _room, owns in parts) and [r["width"] for r, _o in parts if r is not None] == [4] * 65
+    assert all(owns["width"] == 1 for _room, owns in parts) and [r["width"] for r, _o in parts if r is not None] == [4] * 67
     assert {r["kind"] for r, _o in parts if r is not None} <= {None, "integer"}
 
 

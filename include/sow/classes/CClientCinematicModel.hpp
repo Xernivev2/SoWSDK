@@ -249,10 +249,7 @@ public:
     };
     Unk02E8View* m_pUnk02E8;                     // +0x2E8  memory is reached through it, Steam 0x185fe2, GOG 0x1f2512
     struct Unk02F0View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        uint64 m_Unk0008;                        // +0x8  kind not proven: used as an integer, Steam 0x7c44ed, GOG 0x7bfc51
-        uint8 _pad_0010[0x4];
-        uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x7c44fc, GOG 0x7bfc60
+        DynArray<uint64> m_aUnk0000;             // +0x0  a list that grows: code frees it where it lies, Steam 0x7c44fc, GOG 0x7bfc60
     };
     Unk02F0View* m_pUnk02F0;                     // +0x2F0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
     Reference<CCharacterUnk22E0View> m_refUnk02F8; // +0x2F8  a reference: the table of one lies in it, its type's function Steam 0x3f5370, GOG 0x2e0980; what it leads to, at its +0x20: memory is reached through it, Steam 0x172c54, GOG 0x1f2512
@@ -369,8 +366,6 @@ static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00B4) == 0xB4, "
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00B8) == 0xB8, "CClientCinematicModel::Unk02E8View::m_Unk00B8");
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_pUnk00C8) == 0xC8, "CClientCinematicModel::Unk02E8View::m_pUnk00C8");
 static_assert(offsetof(CClientCinematicModel::Unk02E8View, m_Unk00D0) == 0xD0, "CClientCinematicModel::Unk02E8View::m_Unk00D0");
-static_assert(offsetof(CClientCinematicModel::Unk02F0View, m_pUnk0000) == 0x0, "CClientCinematicModel::Unk02F0View::m_pUnk0000");
-static_assert(offsetof(CClientCinematicModel::Unk02F0View, m_Unk0008) == 0x8, "CClientCinematicModel::Unk02F0View::m_Unk0008");
-static_assert(offsetof(CClientCinematicModel::Unk02F0View, m_Unk0014) == 0x14, "CClientCinematicModel::Unk02F0View::m_Unk0014");
+static_assert(offsetof(CClientCinematicModel::Unk02F0View, m_aUnk0000) == 0x0, "CClientCinematicModel::Unk02F0View::m_aUnk0000");
 
 }  // namespace sow

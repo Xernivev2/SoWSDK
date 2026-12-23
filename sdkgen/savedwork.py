@@ -24,7 +24,7 @@ on until no function is handed anything new.
 - AN ARRAY IN PLACE is one whose address is handed to a function that indexes it, or builds it element by element (inplace.py): how long
   it is and how wide an element. What the code does with any element is filed under the first.
 - A LIST THAT GROWS (roadmap 3.18, step 5) is one whose address is handed to a function that adds an element to such a list or frees it (growing.py): the
-  function says how wide an element is, and which references it makes in each. One build shows it for both, whose lists lie alike: the
+  function says how wide an element is, and which references it makes in each; or one that code frees in place. One build shows it for both, whose lists lie alike: the
   other's compiler may have written the function out in place. A step that the element's length is a multiple of goes over an array in it.
 - A REFERENCE leads where its target is shown to; where nothing shows that, where the classes' references of its type do (`lead`).
 - An object's SIZE is what the game's free is handed with its address (`operator delete(p, size)`, which the classes' destructors call).
@@ -45,7 +45,7 @@ from typing import Callable, Dict, FrozenSet, Iterable, List, NamedTuple, Option
 
 from capstone.x86 import X86_OP_MEM, X86_OP_REG
 
-from . import fields, pointed, recordtypes, setnames
+from . import fields, growing, pointed, recordtypes, setnames
 from .callsites import CallSites
 from .database import CATEGORY, RECORD as RECORD_AT
 from .emulate import EmuError, Program
@@ -565,12 +565,16 @@ class Work:
 
     def grown(self) -> Dict[Where, Dict[int, int]]:
         """{the place of a list the game grows: {a function that adds to it or frees it: how wide it finds an element, 0 where it does not say}}: one
-        whose address such a function is handed (growing.py)."""
+        whose address such a function is handed, or that code of a function's own frees where it lies (growing.freed)."""
         out: Dict[Where, Dict[int, int]] = collections.defaultdict(dict)
         for (fn, j), given in self.given.items():
             if not j and given and (wide := self.walks.growers(fn)) is not None:
                 for at, _doubt in given:
                     out[at.object, at.path + (at.moved,)][fn] = wide
+        for fn in self.done:
+            for (root, path, _guards), uses in self.walks.walk(fn).uses.items():
+                for at, _doubt in self._places(fn, root, path) if (growing.FREES, 0) in uses else ():
+                    out[at.object, at.path + (at.moved,)].setdefault(fn, 0)
         return out
 
     def makes(self) -> List[Tuple[Where, int, int]]:

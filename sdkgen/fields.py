@@ -74,9 +74,9 @@ import collections
 import json
 import re
 from types import MappingProxyType
-from typing import Dict, Iterable, List, Optional, Set, Tuple
+from typing import Dict, FrozenSet, Iterable, List, Optional, Set, Tuple
 
-from . import arrays, growing, setnames
+from . import arrays, births, growing, setnames
 from .inner import Inner
 from .inplace import Builders, Indexers
 from .objclass import ObjectClasses
@@ -218,7 +218,7 @@ def functions_of(classes: List[Dict], methods: List[Dict]) -> Dict[int, Set[str]
 
 
 def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots, settings: Dict[int, Tuple] = MappingProxyType({}),
-              records: Dict[int, str] = MappingProxyType({})) -> Dict:
+              records: Dict[int, str] = MappingProxyType({}), news: FrozenSet[int] = frozenset()) -> Dict:
     """What the classes' own functions do with their objects, by (class, path): {"places": {class: {path: {(use, width):
     (function, address)}}}, "past": {function: {class: offsets}}, "asked": the pointers whose object is asked for its
     class, "handed": {(class, path): {(function, parameter)}}, the functions a field's value is handed to as it came,
@@ -228,11 +228,16 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
     destructor gives a class, only the Lua method it is named by: the classes whose own part it, and what it calls, uses of
     its object}, "through": {(class, a table's path): the calls through it (objwalk.Reached)}, the class the one the function
     runs on, "walks": the walks}. `settings`: the getters of the database's settings (getters.returns), `records`: the type
-    whose records each of them, and of those that pick one of several values, reads (getters.record_types)."""
+    whose records each of them, and of those that pick one of several values, reads (getters.record_types); `news`: `operator new`
+    (births.allocators), "made": what a member leads to where one kind of new object is stored there, "beyond": where one is used past its end, "one_type": the members one constructor's objects are stored in (births.read)."""
     from .arguments import base_of_classes
     blocks = own_blocks(reader)
     known = ObjectClasses(classes, base_of_classes({c["name"]: c for c in classes}), blocks)
-    walks = ObjWalks(reader, fg, ends, blocks, frozenset(known.records), settings, Indexers(reader.pe), Builders(reader.pe))
+
+    def fresh(makers=MappingProxyType({})) -> ObjWalks:
+        return ObjWalks(reader, fg, ends, blocks, frozenset(known.records), settings, Indexers(reader.pe), Builders(reader.pe), news, makers)
+    _ = fg.entries                                      # the reader's call sites
+    walks = fresh(births.makers(news, lambda t: {fg.primary(s) for s in reader.sites.get(t, ())} - {None}, fresh))
     reach = Reach(walks, known.narrow)
     places: Dict[str, Dict[Tuple, Dict]] = collections.defaultdict(dict)
     past: Dict[int, Dict[str, List[int]]] = collections.defaultdict(dict)
@@ -240,6 +245,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
     handed: Dict[Tuple[str, Tuple], Set] = {}
     given: Dict[Tuple[str, Tuple], Set] = {}
     images: Dict[Tuple[str, Tuple], Set[int]] = {}
+    born: Dict[Tuple[str, Tuple], Set] = {}
     needs: Dict[Tuple[int, int], Dict[str, int]] = {}
     tabled, lua = functions_of(classes, []), {}
     through: Dict[Tuple[str, Tuple], Set] = {}
@@ -256,7 +262,7 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
             got = reach.read(f, t, lambda c: known.size[c] if len(tops) == 1 else min(known.size[c], least))
             for (g, cls), offs in got.past.items():
                 past[g][cls] = sorted(set(offs) | set(past[g].get(cls, [])))
-            for into, those_ in ((asked, got.asked), (handed, got.handed), (given, got.given)):
+            for into, those_ in ((asked, got.asked), (handed, got.handed), (given, got.given), (born, got.born)):
                 for (cls, p), those in those_.items():
                     into.setdefault((known.owner(cls, p[0]), p), set()).update(those)
             for (g, i, cls), last in got.whole.items():
@@ -283,16 +289,17 @@ def places_of(reader, fg, ends, classes: List[Dict], methods: List[Dict], slots,
                     spilled.append((cls, off, p))
                 else:
                     add(cls, q, uses)
-            for into, name in ((asked, "asked"), (handed, "handed"), (given, "given")):
+            for into, name in ((asked, "asked"), (handed, "handed"), (given, "given"), (born, "born")):
                 for p, those in got[name].items():
                     if at(p):
                         into.setdefault((known.owner(cls, at(p)[0]), at(p)), set()).update(those)
+    made, beyond, one_type = births.read(inner, born, {"handed": handed, "given": given, "images": images, "asked": asked}, add, known.owner)
     for (cls, p), those in handed.items():
         for f, i in those:
             if i == 0 and f in records:
                 add(cls, p, {(f"{READ_AS} {records[f]}", 8): (f, f)})
     got = {"places": places, "past": past, "asked": asked, "handed": handed, "given": given, "images": images, "needs": needs, "held": held, "tables": inner.tables,
-           "lua": lua, "inner": inner, "spilled": spilled, "through": through, "known": known, "walks": walks.walks}
+           "lua": lua, "inner": inner, "spilled": spilled, "through": through, "known": known, "walks": walks.walks, "born": born, "made": made, "beyond": beyond, "one_type": one_type}
     arrays.fold(got, known.owner)
     growing.read(got, (growers := growing.Growers(reader.pe)), known.owner, growers.makes)
     return got

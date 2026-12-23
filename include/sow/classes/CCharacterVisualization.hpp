@@ -171,8 +171,8 @@ public:
         void* m_pUnk0678;                        // +0x678  memory is reached through it, Steam 0x1093a6, GOG 0x1a00c6
         void* m_pUnk0680;                        // +0x680  memory is reached through it, Steam 0xffa8f6, GOG 0x102d466
         void* m_pUnk0688;                        // +0x688  memory is reached through it, Steam 0x1c6815b, GOG 0x1c83027
-        DynArray<uint64> m_aUnk0690;             // +0x690  a list that grows: what adds to one or frees it is handed this, Steam 0x1bc724c, GOG 0x1be52e4
-        DynArray<uint64> m_aUnk06A8;             // +0x6A8  a list that grows: what adds to one or frees it is handed this, Steam 0x1bc7160, GOG 0x1be51f8
+        DynArray<uint64> m_aUnk0690;             // +0x690  a list that grows: what adds to one or frees it is handed this, Steam 0x115f4e0, GOG 0x1197178
+        DynArray<uint64> m_aUnk06A8;             // +0x6A8  a list that grows: what adds to one or frees it is handed this, Steam 0x115f548, GOG 0x11971e0
         void* m_pUnk06C0;                        // +0x6C0  memory is reached through it, Steam 0x1a9e17, GOG 0x10a9e3
         void* m_pUnk06C8;                        // +0x6C8  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
         void* m_pUnk06D0;                        // +0x6D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5

@@ -60,8 +60,31 @@ public:
     uint32 m_Unk0154;                            // +0x154  only moved: written, Steam 0x1a551b7, GOG 0x1a76b9b
     void* m_pUnk0158;                            // +0x158  memory is reached through it, Steam 0x1b2595, GOG 0x16c919
     // +0x158 ptr/r:i64: Lua SnowVolume:SetEnabled
-    // +0x160  8 bytes moved at once, one field or several: read, Steam 0x1a5489a, GOG 0x1a7627e
-    uint8 _pad_0160[0x8];
+    struct Unk0160View : ObjectView {
+        // 0x70 bytes, as built by Steam 0x1a540ac, GOG 0x1a75a90
+        void* m_pUnk0000;                        // +0x0  an address is stored in it, Steam 0x1a540bc, GOG 0x1a75aa0
+        float m_fUnk0008;                        // +0x8  a float instruction uses it, Steam 0x1a55397, GOG 0x1a76d7b
+        float m_fUnk000C;                        // +0xC  a float instruction uses it, Steam 0x1a5538f, GOG 0x1a76d73
+        float m_fUnk0010;                        // +0x10  a float instruction uses it, Steam 0x1a553b3, GOG 0x1a76d97
+        uint32 m_Unk0014;                        // +0x14  only moved: written, Steam 0x7fe6fc, GOG 0x7f9778
+        uint8 _pad_0018[0x14];
+        uint32 m_Unk002C;                        // +0x2C  only moved: read, Steam 0x1a55441, GOG 0x1a76e25
+        uint8 _pad_0030[0x8];
+        uint32 m_Unk0038;                        // +0x38  only moved: written, Steam 0x1a54149, GOG 0x1a75b2d
+        uint8 _pad_003C[0x8];
+        uint32 m_Unk0044;                        // +0x44  only moved: written, Steam 0x1a5415d, GOG 0x1a75b41
+        uint32 m_Unk0048;                        // +0x48  only moved: written, Steam 0x1a54165, GOG 0x1a75b49
+        float m_fUnk004C;                        // +0x4C  a float instruction uses it, Steam 0x1a555c0, GOG 0x1a76fa4
+        float m_fUnk0050;                        // +0x50  a float instruction uses it, Steam 0x1a553d1, GOG 0x1a76db5
+        uint32 m_Unk0054;                        // +0x54  only moved: written, Steam 0x1a5417d, GOG 0x1a75b61
+        float m_fUnk0058;                        // +0x58  a float instruction uses it, Steam 0x1a55387, GOG 0x1a76d6b
+        uint32 m_Unk005C;                        // +0x5C  only moved: written, Steam 0x1a5418d, GOG 0x1a75b71
+        int32 m_nUnk0060;                        // +0x60  used as a signed number, Steam 0x1a5552d, GOG 0x1a76f11
+        int32 m_nUnk0064;                        // +0x64  used as a signed number, Steam 0x1a554e4, GOG 0x1a76ec8
+        int32 m_nUnk0068;                        // +0x68  used as a signed number, Steam 0x1a55507, GOG 0x1a76eeb
+        uint32 m_nUnk006C;                       // +0x6C  used as an integer, Steam 0x1a554d3, GOG 0x1a76eb7
+    };
+    Unk0160View* m_pUnk0160;                     // +0x160  an address is stored in it, Steam 0x1a547d9, GOG 0x1a761bd
     uint32 m_Unk0168;                            // +0x168  only moved: read, Steam 0x1a5490a, GOG 0x1a762ee
     uint8 _pad_016C[0x4];
     void* m_pUnk0170;                            // +0x170  memory is reached through it, Steam 0x1bf70d, GOG 0x33e321
@@ -79,7 +102,27 @@ static_assert(offsetof(SnowVolume, m_Unk014C) == 0x14C, "SnowVolume::m_Unk014C")
 static_assert(offsetof(SnowVolume, m_Unk0150) == 0x150, "SnowVolume::m_Unk0150");
 static_assert(offsetof(SnowVolume, m_Unk0154) == 0x154, "SnowVolume::m_Unk0154");
 static_assert(offsetof(SnowVolume, m_pUnk0158) == 0x158, "SnowVolume::m_pUnk0158");
+static_assert(offsetof(SnowVolume, m_pUnk0160) == 0x160, "SnowVolume::m_pUnk0160");
 static_assert(offsetof(SnowVolume, m_Unk0168) == 0x168, "SnowVolume::m_Unk0168");
 static_assert(offsetof(SnowVolume, m_pUnk0170) == 0x170, "SnowVolume::m_pUnk0170");
+static_assert(sizeof(SnowVolume::Unk0160View) == 0x70, "SnowVolume::Unk0160View size");
+static_assert(offsetof(SnowVolume::Unk0160View, m_pUnk0000) == 0x0, "SnowVolume::Unk0160View::m_pUnk0000");
+static_assert(offsetof(SnowVolume::Unk0160View, m_fUnk0008) == 0x8, "SnowVolume::Unk0160View::m_fUnk0008");
+static_assert(offsetof(SnowVolume::Unk0160View, m_fUnk000C) == 0xC, "SnowVolume::Unk0160View::m_fUnk000C");
+static_assert(offsetof(SnowVolume::Unk0160View, m_fUnk0010) == 0x10, "SnowVolume::Unk0160View::m_fUnk0010");
+static_assert(offsetof(SnowVolume::Unk0160View, m_Unk0014) == 0x14, "SnowVolume::Unk0160View::m_Unk0014");
+static_assert(offsetof(SnowVolume::Unk0160View, m_Unk002C) == 0x2C, "SnowVolume::Unk0160View::m_Unk002C");
+static_assert(offsetof(SnowVolume::Unk0160View, m_Unk0038) == 0x38, "SnowVolume::Unk0160View::m_Unk0038");
+static_assert(offsetof(SnowVolume::Unk0160View, m_Unk0044) == 0x44, "SnowVolume::Unk0160View::m_Unk0044");
+static_assert(offsetof(SnowVolume::Unk0160View, m_Unk0048) == 0x48, "SnowVolume::Unk0160View::m_Unk0048");
+static_assert(offsetof(SnowVolume::Unk0160View, m_fUnk004C) == 0x4C, "SnowVolume::Unk0160View::m_fUnk004C");
+static_assert(offsetof(SnowVolume::Unk0160View, m_fUnk0050) == 0x50, "SnowVolume::Unk0160View::m_fUnk0050");
+static_assert(offsetof(SnowVolume::Unk0160View, m_Unk0054) == 0x54, "SnowVolume::Unk0160View::m_Unk0054");
+static_assert(offsetof(SnowVolume::Unk0160View, m_fUnk0058) == 0x58, "SnowVolume::Unk0160View::m_fUnk0058");
+static_assert(offsetof(SnowVolume::Unk0160View, m_Unk005C) == 0x5C, "SnowVolume::Unk0160View::m_Unk005C");
+static_assert(offsetof(SnowVolume::Unk0160View, m_nUnk0060) == 0x60, "SnowVolume::Unk0160View::m_nUnk0060");
+static_assert(offsetof(SnowVolume::Unk0160View, m_nUnk0064) == 0x64, "SnowVolume::Unk0160View::m_nUnk0064");
+static_assert(offsetof(SnowVolume::Unk0160View, m_nUnk0068) == 0x68, "SnowVolume::Unk0160View::m_nUnk0068");
+static_assert(offsetof(SnowVolume::Unk0160View, m_nUnk006C) == 0x6C, "SnowVolume::Unk0160View::m_nUnk006C");
 
 }  // namespace sow

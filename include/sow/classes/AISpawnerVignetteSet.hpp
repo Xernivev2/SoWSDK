@@ -5,13 +5,14 @@
 
 #include "sow/classes/AISpawnerAmbientSet.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
 
 namespace sow {
 
 namespace db {
 struct AI_GatherParams;
 }  // namespace db
+
+class NPC;
 
 // AISpawnerVignetteSet
 //   size 0x338 (824 bytes), concrete, ClassDef flags 0x20
@@ -46,7 +47,7 @@ public:
     void* m_pUnk0308;                            // +0x308  memory is reached through it, Steam 0x1ab84ee, GOG 0x1ad9406
     db::AI_GatherParams* m_pGatherParams;        // +0x310  derived
     //     Lua AISpawnerVignetteSet:SetGatherParams: this field is the method's only effect on self. Property GatherParams: its class's reader 0x1ab8a4c stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("GatherParams"), default). Its type by its uses: memory is reached through it, Steam 0x25180e, GOG 0x10d756. It leads to a AI.GatherParams record: a getter of its settings is handed it, Steam 0x1ab88dc, GOG 0x1ad97f4.
-    DynArray<Reference<AINodeUsableAbstractUnk0198View>> m_aUnk0318; // +0x318  a list that grows: what adds to one or frees it is handed this, Steam 0x2f2bb0, GOG 0x2f6f18
+    DynArray<Reference<NPC>> m_aUnk0318;         // +0x318  a list that grows: what adds to one or frees it is handed this, Steam 0x2f2bb0, GOG 0x2f6f18
     uint32 m_nUnk0330;                           // +0x330  used as an integer, Steam 0x1ab885e, GOG 0x1ad9776
     // +0x330 r:i32/w:i32: Lua AISpawnerVignetteSet:GatherAI
     uint8 _pad_0334[0x4];

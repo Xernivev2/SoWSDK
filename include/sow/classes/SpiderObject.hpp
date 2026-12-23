@@ -4,7 +4,6 @@
 #pragma once
 
 #include "sow/classes/GameBase.hpp"
-#include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0130View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0148View.hpp"
 #include "sow/views/AnimatedCameraAnchorUnk0150View.hpp"
@@ -34,6 +33,7 @@ struct Record;
 
 class BaseClass;
 class CCharacter;
+class NPC;
 
 // SpiderObject
 //   size 0x970 (2416 bytes), concrete, ClassDef flags 0x1
@@ -338,7 +338,7 @@ public:
     uint8 m_Unk08FC;                             // +0x8FC  kind not proven: compared with zero, Steam 0x1a3ca9c, GOG 0x1a5e678
     uint8 m_Unk08FD;                             // +0x8FD  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_08FE[0x12];
-    Reference<AINodeUsableAbstractUnk0198View> m_refUnk0910; // +0x910  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1a38e22, GOG 0x1a5a9fe; a CCharacter: a function it is handed to uses that class's own part, Steam 0x11acdc, GOG 0x179fa4
+    Reference<NPC> m_refUnk0910;                 // +0x910  a reference: the table of one lies in it, its type's function Steam 0x7b33f0, GOG 0x7ae1b0; what it leads to, at its +0x20: memory is reached through it, Steam 0x1a38e22, GOG 0x1a5a9fe; a NPC: its method is called on it, Steam 0x201d70, GOG 0x1e1108
     uint32 m_nUnk0938;                           // +0x938  used as an integer, Steam 0x1a3b871, GOG 0x1a5d44d
     uint8 _pad_093C[0x4];
     db::Combat_Node* m_pUnk0940;                 // +0x940  it leads to a Combat.Node record: a getter of its settings is handed it, Steam 0x278480, GOG 0x2b5a28; memory is reached through it, Steam 0x18bdb5, GOG 0x10d756

@@ -96,7 +96,7 @@ public:
     uint32 m_Unk01C8;                            // +0x1C8  kind not proven: compared with zero, Steam 0x1d73606, GOG 0x1d8d186
     // +0x1C8 r:i32/w:i32: Lua WorldFocusPuzzle:Reset
     uint8 _pad_01CC[0x4];
-    DynArray<void> m_aUnk01D0;                   // +0x1D0  a list that grows: what adds to one or frees it is handed this, Steam 0x1d73648, GOG 0x1d8d1c8; nothing shows how long an element is
+    DynArray<Bytes<0x18>> m_aUnk01D0;            // +0x1D0  a list that grows: what adds to one or frees it is handed this, Steam 0x1d73648, GOG 0x1d8d1c8
     uint8 m_Unk01E8;                             // +0x1E8  kind not proven: compared with zero, Steam 0x1d71c71, GOG 0x1d8b7f1
     uint8 m_bUnk01E9;                            // +0x1E9  set to 1, Steam 0x1d73f14, GOG 0x1d8da94
     uint8 m_bUnk01EA;                            // +0x1EA  set to 1, Steam 0x1d73eff, GOG 0x1d8da7f

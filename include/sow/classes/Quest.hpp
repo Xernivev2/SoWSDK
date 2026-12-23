@@ -776,11 +776,7 @@ public:
     uint32 m_nUnk01C0;                           // +0x1C0  used as an unsigned number, Steam 0x18ddf0, GOG 0x1fa484
     uint8 _pad_01C4[0x4];
     struct Unk01C8View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x16e255, GOG 0x4fcbf5
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x4fc76c, GOG 0x5ac31c
-        uint32 m_nUnk0010;                       // +0x10  used as an unsigned number, Steam 0x4fc75f, GOG 0x5ac30f
-        uint8 m_Unk0014;                         // +0x14  kind not proven: compared with zero, Steam 0x4fc828, GOG 0x5ac3d8
-        uint8 _pad_0015[0x3];
+        DynArray<Bytes<0x38>> m_aUnk0000;        // +0x0  a list that grows: code frees it where it lies, Steam 0x11659e7, GOG 0x119a47f
         DynArray<Bytes<0x38>> m_aUnk0018;        // +0x18  a list that grows: what adds to one or frees it is handed this, Steam 0x4fc704, GOG 0x5ac2b4
         DynArray<db::Record*> m_aUnk0030;        // +0x30  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
         DynArray<db::Record*> m_aUnk0048;        // +0x48  a list that grows: what adds to one or frees it is handed this, Steam 0x19c370, GOG 0x443a80
@@ -802,7 +798,7 @@ public:
         // +0x438: 8 bytes moved at once, one field or several: written, Steam 0x6262a7, GOG 0x73f8f7
     };
     Unk01D0View* m_pUnk01D0;                     // +0x1D0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    DynArray<QuestUnk01D8Entry> m_aUnk01D8;      // +0x1D8  a list that grows: what adds to one or frees it is handed this, Steam 0x17da12c, GOG 0x1802b2c
+    DynArray<QuestUnk01D8Entry> m_aUnk01D8;      // +0x1D8  a list that grows: what adds to one or frees it is handed this, Steam 0x17d9cec, GOG 0x18026ec
     Reference<saved::SimEvent> m_refUnk01F0;     // +0x1F0  a reference: the table of one lies in it, its type's function Steam 0x7dc0c0, GOG 0x40faf0; what it leads to, at its +0x20: Lua Quest:GetSimEventRecord, Quest:GetSimEventUnlockSubjectTrait: a pointer they read and reach its fields through. It leads to a SimEvent, which the game saves (sow/saved.hpp): it is handed to a function of those, Steam 0x34fb7c, GOG 0x273cb8.
     // +0x210 ptr/r:i64: Lua Quest:ApplyFactionEvent, Quest:GetIsSimEventRecordOnSimEventList, Quest:GetRewardForJob, Quest:GetSimEventRecord (+3 more)
     void* m_pUnk0218;                            // +0x218  memory is reached through it, Steam 0x61dad0, GOG 0x5aa9a8
@@ -1019,10 +1015,7 @@ static_assert(offsetof(Quest::Unk0190Entry, m_Unk001F) == 0x1F, "Quest::Unk0190E
 static_assert(offsetof(Quest::Unk0190Entry, m_Unk0020) == 0x20, "Quest::Unk0190Entry::m_Unk0020");
 static_assert(offsetof(Quest::Unk0190Entry, m_bRequired) == 0x21, "Quest::Unk0190Entry::m_bRequired");
 static_assert(offsetof(Quest::Unk0190Entry, m_Unk0024) == 0x24, "Quest::Unk0190Entry::m_Unk0024");
-static_assert(offsetof(Quest::Unk01C8View, m_pUnk0000) == 0x0, "Quest::Unk01C8View::m_pUnk0000");
-static_assert(offsetof(Quest::Unk01C8View, m_pUnk0008) == 0x8, "Quest::Unk01C8View::m_pUnk0008");
-static_assert(offsetof(Quest::Unk01C8View, m_nUnk0010) == 0x10, "Quest::Unk01C8View::m_nUnk0010");
-static_assert(offsetof(Quest::Unk01C8View, m_Unk0014) == 0x14, "Quest::Unk01C8View::m_Unk0014");
+static_assert(offsetof(Quest::Unk01C8View, m_aUnk0000) == 0x0, "Quest::Unk01C8View::m_aUnk0000");
 static_assert(offsetof(Quest::Unk01C8View, m_aUnk0018) == 0x18, "Quest::Unk01C8View::m_aUnk0018");
 static_assert(offsetof(Quest::Unk01C8View, m_aUnk0030) == 0x30, "Quest::Unk01C8View::m_aUnk0030");
 static_assert(offsetof(Quest::Unk01C8View, m_aUnk0048) == 0x48, "Quest::Unk01C8View::m_aUnk0048");

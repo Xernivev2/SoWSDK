@@ -8,6 +8,7 @@
 #include "sow/views/CClientCinematicEffectSeqUnk0160View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0168View.hpp"
 #include "sow/views/CClientCinematicEffectSeqUnk0170View.hpp"
+#include "sow/views/WorldUIRegionPointUnk02E0Entry.hpp"
 
 namespace sow {
 
@@ -17,6 +18,7 @@ struct Region_Region;
 }  // namespace db
 
 class BaseClass;
+class WorldUIFactionHierarchy;
 
 // WorldUIRegionPoint
 //   size 0x528 (1320 bytes), concrete, ClassDef flags 0x20020
@@ -83,7 +85,7 @@ public:
     uint32 m_Unk0298;                            // +0x298  only moved: read, Steam 0x10eb38, GOG 0x42dde8
     uint8 m_Unk029C;                             // +0x29C  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_029D[0x3];
-    Reference<void> m_refUnk02A0;                // +0x2A0  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x1a352bf, GOG 0x1a56e9b
+    Reference<WorldUIFactionHierarchy> m_refUnk02A0; // +0x2A0  a reference: the table of one lies in it, its type's function Steam 0x7f3a10, GOG 0x7ef7d0; what it leads to, at its +0x20: kind not proven: compared with zero, Steam 0x1a352bf, GOG 0x1a56e9b
     void* m_pUnk02C8;                            // +0x2C8  memory is reached through it, Steam 0x4b5bff, GOG 0x1b16a3
     struct Unk02D0View : ObjectView {
         // code reads below this address too (it lies in an object, or past an array's last element): -0x38, -0x4
@@ -97,11 +99,8 @@ public:
     };
     Unk02D0View* m_pUnk02D0;                     // +0x2D0  memory is reached through it, Steam 0x179ec7, GOG 0x1b1660
     void* m_pUnk02D8;                            // +0x2D8  an address is stored in it, Steam 0x1d29800, GOG 0x1d4334c
-    void* m_pUnk02E0;                            // +0x2E0  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-    void* m_pUnk02E8;                            // +0x2E8  memory is reached through it, Steam 0x75a42a, GOG 0x59789e
-    uint32 m_nUnk02F0;                           // +0x2F0  used as an unsigned number, Steam 0x75a410, GOG 0x597884
-    uint8 m_bUnk02F4;                            // +0x2F4  set to 1, Steam 0x75a5bf, GOG 0x597a33
-    uint8 _pad_02F5[0x213];
+    DynArray<WorldUIRegionPointUnk02E0Entry> m_aUnk02E0; // +0x2E0  a list that grows: code frees it where it lies, Steam 0x4b5b94, GOG 0x1b1638
+    uint8 _pad_02F8[0x210];
     struct Unk0508View : ObjectView {
         void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x115d9d3, GOG 0x11839cf
         void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x115d9ea, GOG 0x11839e6
@@ -155,10 +154,7 @@ static_assert(offsetof(WorldUIRegionPoint, m_refUnk02A0) == 0x2A0, "WorldUIRegio
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk02C8) == 0x2C8, "WorldUIRegionPoint::m_pUnk02C8");
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk02D0) == 0x2D0, "WorldUIRegionPoint::m_pUnk02D0");
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk02D8) == 0x2D8, "WorldUIRegionPoint::m_pUnk02D8");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk02E0) == 0x2E0, "WorldUIRegionPoint::m_pUnk02E0");
-static_assert(offsetof(WorldUIRegionPoint, m_pUnk02E8) == 0x2E8, "WorldUIRegionPoint::m_pUnk02E8");
-static_assert(offsetof(WorldUIRegionPoint, m_nUnk02F0) == 0x2F0, "WorldUIRegionPoint::m_nUnk02F0");
-static_assert(offsetof(WorldUIRegionPoint, m_bUnk02F4) == 0x2F4, "WorldUIRegionPoint::m_bUnk02F4");
+static_assert(offsetof(WorldUIRegionPoint, m_aUnk02E0) == 0x2E0, "WorldUIRegionPoint::m_aUnk02E0");
 static_assert(offsetof(WorldUIRegionPoint, m_pUnk0508) == 0x508, "WorldUIRegionPoint::m_pUnk0508");
 static_assert(offsetof(WorldUIRegionPoint, m_Unk0519) == 0x519, "WorldUIRegionPoint::m_Unk0519");
 static_assert(offsetof(WorldUIRegionPoint, m_Unk051A) == 0x51A, "WorldUIRegionPoint::m_Unk051A");

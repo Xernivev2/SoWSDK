@@ -97,6 +97,15 @@ def with_references(members: Dict[str, List[Member]], views: Dict[str, Dict[int,
     return [x for x in told if x[0] != "["], refused
 
 
+def _shown(found: Grown) -> str:
+    """What shows that a list is one, on each build."""
+    told = []
+    for how, builds in (("what adds to one or frees it is handed this", set(found.shown) - found.here), ("code frees it where it lies", found.here)):
+        if builds:
+            told.append(", ".join([how, *(f"{'GOG' if b.startswith('gog') else b.split('-')[0].capitalize()} {found.shown[b]}" for b in sorted(builds, reverse=True))]))
+    return "; ".join(told)
+
+
 class Lists:
     """Declares every list, each type's element once."""
 
@@ -154,10 +163,9 @@ class Lists:
             if holds == f"db::{recordtypes.ANY}*" and found.read and all(found.read.values()):
                 r = recordtypes.shown_by({b: (read, {}) for b, read in found.read.items()}, self.types)
                 holds, why = f"db::{r['struct']}*", f"; of an element, {recordtypes.said(r)}"
-            by = ", ".join(f"{'GOG' if b.startswith('gog') else b.split('-')[0].capitalize()} {f}" for b, f in sorted(found.shown.items(), reverse=True))
             m = Member(cls=scope, offset=off, name=f"m_aUnk{off:04X}", type="list", cpp_type=f"DynArray<{holds}>", count=None, size=SIZE, align=8,
-                       status="MEASURED", evidence=f"a list that grows: what adds to one or frees it is handed this, {by}" +
-                       why, derived=True, points_to=points_to, source="fields")
+                       status="MEASURED", evidence=f"a list that grows: {_shown(found)}{why}",
+                       derived=True, points_to=points_to, source="fields")
             have[:] = sorted([x for x in have if x not in within] + [m], key=lambda x: x.offset)
             self.told.append(f"{scope}.{m.name} +0x{off:X}: {m.cpp_type}")
             one = self.made[found.type].members
@@ -187,5 +195,6 @@ def report(declared: List[str]) -> List[str]:
         return []
     known = [x for x in declared if not re.search(r"DynArray<(void|void\*|uint\d+|Bytes<\w+>)>$", x)]
     return ["", f"## Lists that grow ({len(declared)})", "",
-            "Each is handed to functions that, run on a made-up list, add an element to it or free it, on every build (roadmap 3.18, sdkgen/growing.py). "
+            "Each is handed to functions that, run on a made-up list, add an element to it or free it, or is freed by code where it lies, on every build "
+            "(roadmap 3.18, sdkgen/growing.py). "
             f"Of {len(known)} what they hold is known.", ""] + [f"- {x}" for x in declared]

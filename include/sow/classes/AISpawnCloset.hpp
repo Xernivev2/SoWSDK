@@ -5,7 +5,6 @@
 
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
-#include "sow/views/AINodeUsableAbstractUnk0198View.hpp"
 #include "sow/views/ResurrectionTowerUnk0158View.hpp"
 
 namespace sow {
@@ -14,6 +13,7 @@ namespace db {
 struct Record;
 }  // namespace db
 
+class NPC;
 class Prop;
 
 // AISpawnCloset
@@ -79,7 +79,7 @@ public:
     //     Property FortAssaultTag: its class's reader 0x1ab6c24 stores here what a lookup by name returns for the string its object's property record holds for it, Get(record, Hash("FortAssaultTag"), default).
     // +0x208  8 bytes moved at once, one field or several: written, Steam 0x1ab6cc4, GOG 0x1ad7bdc
     uint8 _pad_0208[0x8];
-    DynArray<Reference<AINodeUsableAbstractUnk0198View>> m_aUnk0210; // +0x210  a list that grows: what adds to one or frees it is handed this, Steam 0x1ab5bd4, GOG 0x1ad6aec
+    DynArray<Reference<NPC>> m_aUnk0210;         // +0x210  a list that grows: what adds to one or frees it is handed this, Steam 0x1ab5bd4, GOG 0x1ad6aec
     uint8 _pad_0228[0x4];
     uint32 m_nUnk022C;                           // +0x22C  used as an unsigned number, Steam 0x6819ca, GOG 0x6c1f7a
     float m_fTimeBetweenSpawns;                  // +0x230  derived

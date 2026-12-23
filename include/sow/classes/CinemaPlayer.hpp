@@ -6,6 +6,7 @@
 #include "sow/classes/GameBase.hpp"
 #include "sow/address.hpp"
 #include "sow/views/CCharacterUnk1EA0View.hpp"
+#include "sow/views/CinemaPlayerUnk0170View.hpp"
 
 namespace sow {
 
@@ -82,21 +83,7 @@ public:
     DynArray<void*> m_aUnk0158;                  // +0x158  a list that grows: what adds to one or frees it is handed this, Steam 0x19cd694, GOG 0x19f0e5c
     // +0x158 ptr/r:i64: Lua CinemaPlayer:GetCinematicModel
     // +0x160 r:i64: Lua CinemaPlayer:GetCinematicModel
-    struct Unk0170View : ObjectView {
-        void* m_pUnk0000;                        // +0x0  memory is reached through it, Steam 0x4b5bff, GOG 0x1b16a3
-        void* m_pUnk0008;                        // +0x8  memory is reached through it, Steam 0x179ffe, GOG 0x1b1660
-        uint8 _pad_0010[0x8];
-        void* m_pUnk0018;                        // +0x18  memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
-        void* m_pUnk0020;                        // +0x20  memory is reached through it, Steam 0x75a42a, GOG 0x59789e
-        uint32 m_nUnk0028;                       // +0x28  used as an unsigned number, Steam 0x75a410, GOG 0x597884
-        uint8 m_bUnk002C;                        // +0x2C  set to 1, Steam 0x75a5bf, GOG 0x597a33
-        uint8 _pad_002D[0x213];
-        void* m_pUnk0240;                        // +0x240  memory is reached through it, Steam 0x115d9b8, GOG 0x11839b4
-        uint8 _pad_0248[0x9];
-        uint8 m_Unk0251;                         // +0x251  kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
-        uint8 m_Unk0252;                         // +0x252  kind not proven: set to 1, Steam 0x19cf5f0, GOG 0x19f2db8
-    };
-    Unk0170View* m_pUnk0170;                     // +0x170  derived
+    CinemaPlayerUnk0170View* m_pUnk0170;         // +0x170  derived
     //     CinemaPlayer's constructor stores in it a new 0x258-byte object (built by Steam 0x1d297ec, Gog 0x1d43338); what is stored there after that is not read. Lua CinemaPlayer:Play, CinemaPlayer:Stop reach it (ptr/r:i64).
     void* m_pUnk0178;                            // +0x178  memory is reached through it, Steam 0x177acfa, GOG 0x17a5f62
     CCharacterUnk1EA0View* m_pUnk0180;           // +0x180  memory is reached through it, Steam 0x176305, GOG 0x1e2859
@@ -133,14 +120,5 @@ static_assert(offsetof(CinemaPlayer, m_bUnk01AA) == 0x1AA, "CinemaPlayer::m_bUnk
 static_assert(offsetof(CinemaPlayer::Unk0128View, m_pUnk0008) == 0x8, "CinemaPlayer::Unk0128View::m_pUnk0008");
 static_assert(offsetof(CinemaPlayer::Unk0130View, m_pUnk0000) == 0x0, "CinemaPlayer::Unk0130View::m_pUnk0000");
 static_assert(offsetof(CinemaPlayer::Unk0130View, m_pUnk0008) == 0x8, "CinemaPlayer::Unk0130View::m_pUnk0008");
-static_assert(offsetof(CinemaPlayer::Unk0170View, m_pUnk0000) == 0x0, "CinemaPlayer::Unk0170View::m_pUnk0000");
-static_assert(offsetof(CinemaPlayer::Unk0170View, m_pUnk0008) == 0x8, "CinemaPlayer::Unk0170View::m_pUnk0008");
-static_assert(offsetof(CinemaPlayer::Unk0170View, m_pUnk0018) == 0x18, "CinemaPlayer::Unk0170View::m_pUnk0018");
-static_assert(offsetof(CinemaPlayer::Unk0170View, m_pUnk0020) == 0x20, "CinemaPlayer::Unk0170View::m_pUnk0020");
-static_assert(offsetof(CinemaPlayer::Unk0170View, m_nUnk0028) == 0x28, "CinemaPlayer::Unk0170View::m_nUnk0028");
-static_assert(offsetof(CinemaPlayer::Unk0170View, m_bUnk002C) == 0x2C, "CinemaPlayer::Unk0170View::m_bUnk002C");
-static_assert(offsetof(CinemaPlayer::Unk0170View, m_pUnk0240) == 0x240, "CinemaPlayer::Unk0170View::m_pUnk0240");
-static_assert(offsetof(CinemaPlayer::Unk0170View, m_Unk0251) == 0x251, "CinemaPlayer::Unk0170View::m_Unk0251");
-static_assert(offsetof(CinemaPlayer::Unk0170View, m_Unk0252) == 0x252, "CinemaPlayer::Unk0170View::m_Unk0252");
 
 }  // namespace sow

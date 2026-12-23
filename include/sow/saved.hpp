@@ -60,6 +60,7 @@ class AISpawnerAmbientNemesis;
 class CCharacter;
 class InventoryItem;
 class InventoryItemUI;
+class NPC;
 class Quest;
 class StreamingStamp;
 
@@ -239,14 +240,11 @@ struct Faction {
     DynArray<SimEvent*> m_aSimEvent;  // +0x90
     Array<Unk00A8Entry> m_aUnk00A8;  // +0xA8; a list the code uses, Steam 0x596270, GOG 0x411898
     uint64 m_Unk00B8;  // +0xB8; kind not proven: compared with zero, Steam 0x592751, GOG 0x411c0b
-    Range<void*> m_aUnk00C0;  // +0xC0; a list the code uses, Steam 0xfd3e80, GOG 0x1006180; each: memory is reached through it, Steam 0x596892, GOG 0x40fd3e
-    uint32 m_nUnk00D0;  // +0xD0; used as an unsigned number, Steam 0xfdc0b0, GOG 0x100e3b0
-    uint8 m_bUnk00D4;  // +0xD4; set to 1, Steam 0xfdc1eb, GOG 0x100e4eb
-    uint8 _pad_00D5[0x3];
+    DynArray<void*> m_aUnk00C0;  // +0xC0; a list the code uses, Steam 0xfd3e80, GOG 0x1006180; each: memory is reached through it, Steam 0x596892, GOG 0x40fd3e
     db::Faction_Definition* m_pUnk00D8;  // +0xD8; it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x1e5088, GOG 0x17f3c0; memory is reached through it, Steam 0x1e5088, GOG 0x17f3c0
     DynArray<Unk00E0Entry> m_aUnk00E0;  // +0xE0; a list the code uses, Steam 0x1c16554, GOG 0x1c31574
     DynArray<Unk00F8Entry> m_aUnk00F8;  // +0xF8; a list the code uses, Steam 0x1c167a0, GOG 0x1c317c0
-    DynArray<Unk0110Entry> m_aUnk0110;  // +0x110; a list the code uses, Steam 0x1c26c64, GOG 0x1c41c9c
+    DynArray<Unk0110Entry> m_aUnk0110;  // +0x110; a list the code uses, Steam 0x2af9f4, GOG 0x4905d0
     DynArray<Unk0128Entry> m_aUnk0128;  // +0x128; a list the code uses, Steam 0x1c1646c, GOG 0x1c3148c
     Link m_Unk0140;  // +0x140; a place in a linked list, as shown at Steam 0xfcebb0, GOG 0xffd380
     void* m_pUnk0150;  // +0x150; an address is stored in it, Steam 0xfcebba, GOG 0xffd38a
@@ -389,7 +387,7 @@ struct FactionMember {
     DynArray<db::Faction_Reward*> m_aPendingRewardOnSpawn;  // +0x1C8; it leads to a Faction.Reward record: a getter of its settings is handed it, Steam 0x34fdb0, GOG 0x26ff48
     DynArray<Unk01E0Entry> m_aUnk01E0;  // +0x1E0; a list the code uses, Steam 0x7cd0cc, GOG 0x76e848
     DynArray<uint64> m_aUnk01F8;  // +0x1F8; a list the code uses, Steam 0x320f08, GOG 0x443a80; each: kind not proven: compared with zero, Steam 0x351465, GOG 0x2737ad
-    DynArray<Reference<CCharacter>> m_aUnk0210;  // +0x210; a list the code uses, Steam 0x2f2bb0, GOG 0x2f6f18; each: a reference to a CCharacter, as those of its type in the classes are; as shown at Steam 0x2f2bb0, GOG 0x2f6f18
+    DynArray<Reference<NPC>> m_aUnk0210;  // +0x210; a list the code uses, Steam 0x2f2bb0, GOG 0x2f6f18; each: a reference to a NPC, as those of its type in the classes are; as shown at Steam 0x2f2bb0, GOG 0x2f6f18
     DynArray<db::Combat_SeverFX*> m_aUnk0228;  // +0x228; a list the code uses, Steam 0x6825bc, GOG 0x680bc4; each: it leads to a Combat.SeverFX record: a getter of its settings is handed it, Steam 0x6de488, GOG 0x5a4b7c; memory is reached through it, Steam 0x6de488, GOG 0x5a4b7c
     DynArray<Relationship*> m_aRelationship;  // +0x240
     uint64 m_Unk0258;  // +0x258; kind not proven: compared with zero, Steam 0x1bb6c7b, GOG 0x1bd4f93
@@ -554,12 +552,12 @@ struct FactionMgr {
         uint8 _pad_000A[0x6];
     };
     struct Unk00F8Entry {
+        struct Unk0008Entry {
+            uint8 _pad_0000[0x8];
+            uint32 m_nUnk0008;  // +0x8; used as an integer, Steam 0x352fdc, GOG 0x272d70
+        };
         uint8 _pad_0000[0x8];
-        void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x352fbe, GOG 0x272d52
-        uint64 m_Unk0010;  // +0x10; kind not proven: used as an integer, Steam 0x352fa0, GOG 0x272d34
-        uint8 _pad_0018[0x4];
-        uint8 m_Unk001C;  // +0x1C; kind not proven: compared with zero, Steam 0xf68870, GOG 0xf8ac20
-        uint8 _pad_001D[0x3];
+        DynArray<Unk0008Entry> m_aUnk0008;  // +0x8; a list the code uses, Steam 0x352f8c, GOG 0x272d20
     };
     struct Unk0110Entry {
         db::Faction_Definition* m_pUnk0000;  // +0x0; a captain's faction: with +0x8 a key the game finds one by, Steam 0x170794, GOG 0x17c0d4
@@ -632,10 +630,7 @@ struct FactionMgr {
     uint8 _pad_0164[0x4];
     DynArray<uint64> m_aUnk0168;  // +0x168; a list the code uses, Steam 0x1b587a4, GOG 0x1b76c74; each: nothing shows its kind
     DynArray<uint64> m_aUnk0180;  // +0x180; a list the code uses, Steam 0x73b9dc, GOG 0x738590; each: nothing shows its kind
-    Range<uint64> m_aUnk0198;  // +0x198; a list the code uses, Steam 0xf63c90, GOG 0xf86040; each: kind not proven: compared, Steam 0xf63cb8, GOG 0xf86068
-    uint32 m_nUnk01A8;  // +0x1A8; used as an unsigned number, Steam 0xf63ce2, GOG 0xf86092
-    uint8 m_Unk01AC;  // +0x1AC; kind not proven: compared with zero, Steam 0x6e359d, GOG 0x6e2b19
-    uint8 _pad_01AD[0x3];
+    DynArray<uint64> m_aUnk0198;  // +0x198; a list the code uses, Steam 0xf63c90, GOG 0xf86040; each: kind not proven: compared, Steam 0xf63cb8, GOG 0xf86068
     db::Region_Region* m_pUnk01B0;  // +0x1B0; it leads to a Region.Region record: a getter of its settings is handed it, Steam 0x1e453c, GOG 0x180094; memory is reached through it, Steam 0x1e453c, GOG 0x180094
     db::Faction_Definition* m_pUnk01B8;  // +0x1B8; it leads to a Faction.Definition record: a getter of its settings is handed it, Steam 0x16e1d0, GOG 0x17f3c0; memory is reached through it, Steam 0x16e1d0, GOG 0x17f3c0
     uint8 _pad_01C0[0x30];
@@ -732,15 +727,15 @@ struct HierarchyMenuOverrides {
 // Inventory, its size is not known; in the save code of Steam 0xf939b0, 0x1bcd7e4; GOG 0xfb7fb0, 0x1beb8ac
 struct Inventory {
     struct Unk0018Entry {
-        uint8 _pad_0000[0x8];
+        void* m_pUnk0000;  // +0x0; an address is stored in it, Steam 0x4f385a, GOG 0x51f282
         Link m_Unk0008;  // +0x8; a place in a linked list, as shown at Steam 0x6d2120, GOG 0x6d0994
-        uint8 _pad_0018[0x8];
+        void* m_pUnk0018;  // +0x18; an address is stored in it, Steam 0x4f3860, GOG 0x51f288
         InventoryItem* m_pUnk0020;  // +0x20; it leads to an InventoryItem, as shown at Steam 0x120434, GOG 0x139eec
     };
     struct Unk01A8Entry {
-        uint8 _pad_0000[0x8];
+        void* m_pUnk0000;  // +0x0; an address is stored in it, Steam 0x1c1b8e, GOG 0x173232
         Link m_Unk0008;  // +0x8; a place in a linked list, as shown at Steam 0x1c1c40, GOG 0x1732e4
-        uint8 _pad_0018[0x8];
+        void* m_pUnk0018;  // +0x18; an address is stored in it, Steam 0x1c1b94, GOG 0x173238
         Equipment* m_pEquipment;  // +0x20; it leads to an Equipment, as shown at Steam 0x4f394c, GOG 0x51f374
     };
     struct SequenceEntry {
@@ -755,17 +750,17 @@ struct Inventory {
         DynArray<Equipment*> m_aEquipment;  // +0x0
     };
     void* m_pUnk0000;  // +0x0; memory is reached through it, Steam 0x10e0154, GOG 0x51f3cf
-    uint8 _pad_0008[0x8];
+    void* m_pUnk0008;  // +0x8; memory is reached through it, Steam 0x1c7eb3, GOG 0x31fec7
     void* m_pUnk0010;  // +0x10; memory is reached through it, Steam 0x4f3c78, GOG 0x51f6a8
     Unk0018Entry m_aUnk0018[10];  // +0x18; 10 of them: the code has them indexed or built, as at Steam 0x1c0840, GOG 0x171ee4
     Unk01A8Entry m_aUnk01A8[15];  // +0x1A8; 15 of them: the code has them indexed or built, as at Steam 0x3ffe2c, GOG 0x2206d4
     uint8 m_Unk0400;  // +0x400; only moved: read, Steam 0x4002b3, GOG 0x220b4b
     uint8 _pad_0401[0x7];
     DynArray<uint64> m_aUnk0408;  // +0x408; a list the code uses, Steam 0x6f38d8, GOG 0x6f94b8; each: nothing shows its kind
-    uint8 _pad_0420[0x8];
+    void* m_pUnk0420;  // +0x420; an address is stored in it, Steam 0x1913b7, GOG 0x1fda37
     void* m_pUnk0428;  // +0x428; memory is reached through it, Steam 0x11cdbf, GOG 0x1f9f82
-    void* m_pUnk0430;  // +0x430; memory is reached through it, Steam 0x11cdca, GOG 0x3312b6
-    uint8 _pad_0438[0x8];
+    void* m_pUnk0430;  // +0x430; memory is reached through it, Steam 0x11cdca, GOG 0x1fda4c
+    void* m_pUnk0438;  // +0x438; an address is stored in it, Steam 0x2e2102, GOG 0x32d0a6
     void* m_pUnk0440;  // +0x440; memory is reached through it, Steam 0x10c387, GOG 0x171f6e
     void* m_pUnk0448;  // +0x448; memory is reached through it, Steam 0x1093a6, GOG 0x1a00c6
     void* m_pUnk0450;  // +0x450; memory is reached through it, Steam 0x4d6af5, GOG 0x4fcbf5
@@ -800,9 +795,9 @@ struct Inventory {
     uint8 m_nUnk0772;  // +0x772; masked, Steam 0x2afe9e, GOG 0x490a7a
     uint8 _pad_0773[0x5];
     DynArray<db::Record*> m_aAppliedLoadout;  // +0x778
-    uint8 _pad_0790[0x8];
-    void* m_pUnk0798;  // +0x798; memory is reached through it, Steam 0x17bd3fc, GOG 0x17e8014
-    void* m_pUnk07A0;  // +0x7A0; memory is reached through it, Steam 0x1bc9625, GOG 0x1be76bd
+    void* m_pUnk0790;  // +0x790; an address is stored in it, Steam 0x4f1cec, GOG 0x51d704
+    void* m_pUnk0798;  // +0x798; memory is reached through it, Steam 0x4f3d49, GOG 0x51f779
+    void* m_pUnk07A0;  // +0x7A0; memory is reached through it, Steam 0x4f3d55, GOG 0x51f785
     uint8 _pad_07A8[0x8];
     uint64 m_Unk07B0;  // +0x7B0; kind not proven: compared with zero, Steam 0x1bc9608, GOG 0x1be76a0
 };
@@ -955,7 +950,7 @@ struct QuestMgr {
         uint8 _pad_000C[0x4];
     };
     struct Unk01A8Entry {
-        DynArray<Reference<Quest>> m_aUnk0000;  // +0x0; a list the code uses, Steam 0x4b1080, GOG 0x5991d8; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0xda1500
+        DynArray<Reference<Quest>> m_aUnk0000;  // +0x0; a list the code uses, Steam 0x4b1080, GOG 0x5990b8; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0xda1500
         Range<Reference<Quest>> m_aUnk0018;  // +0x18; a list the code uses, Steam 0x1755a4, GOG 0xda1500; each: a reference to a Quest, as shown at Steam 0x7d7a68, GOG 0xda1500
         uint8 _pad_0028[0x8];
         DynArray<Reference<Quest>> m_aUnk0030;  // +0x30; a list the code uses, Steam 0x4b1080, GOG 0x5e3840; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0x5e3840
@@ -1011,26 +1006,26 @@ struct QuestMgr {
     DynArray<Unk0188Entry> m_aUnk0188;  // +0x188; a list the code uses, Steam 0x1b52ee8, GOG 0x1b715bc
     uint8 m_Unk01A0;  // +0x1A0; kind not proven: compared, Steam 0x185fe2, GOG 0x1f2512
     uint8 _pad_01A1[0x7];
-    Unk01A8Entry m_aUnk01A8[7];  // +0x1A8; 7 of them: the code has them indexed or built, as at Steam 0x4b1080, GOG 0x5991d8
+    Unk01A8Entry m_aUnk01A8[7];  // +0x1A8; 7 of them: the code has them indexed or built, as at Steam 0x4b1080, GOG 0x5990b8
     DynArray<Reference<Quest>> m_aUnk03D8;  // +0x3D8; a list the code uses, Steam 0x4b1080, GOG 0x4905d0; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0xe6cb20
     Range<Reference<Quest>> m_aUnk03F0;  // +0x3F0; a list the code uses, Steam 0x171ad4, GOG 0xe6cb20; each: a reference to a Quest, as shown at Steam 0x7d7a68, GOG 0xe6cb20
     uint8 _pad_0400[0x8];
     DynArray<Reference<Quest>> m_aUnk0408;  // +0x408; a list the code uses, Steam 0x4b1080, GOG 0x5e3840; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0x5e3840
     uint32 m_nUnk0420;  // +0x420; used as an unsigned number, Steam 0x176316, GOG 0xe6cce3
     uint8 _pad_0424[0x4];
-    DynArray<Reference<Quest>> m_aUnk0428;  // +0x428; a list the code uses, Steam 0x4b1080, GOG 0x5991d8; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0xe943b0
+    DynArray<Reference<Quest>> m_aUnk0428;  // +0x428; a list the code uses, Steam 0x4b1080, GOG 0x5990b8; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0xe943b0
     Range<Reference<Quest>> m_aUnk0440;  // +0x440; a list the code uses, Steam 0x1755a4, GOG 0xe943b0; each: a reference to a Quest, as shown at Steam 0x7d7a68, GOG 0xe943b0
     uint8 _pad_0450[0x8];
     DynArray<Reference<Quest>> m_aUnk0458;  // +0x458; a list the code uses, Steam 0x4b1080, GOG 0x5e3840; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0x5e3840
     uint32 m_nUnk0470;  // +0x470; used as an unsigned number, Steam 0x176316, GOG 0xe9440c
     uint8 _pad_0474[0x4];
-    DynArray<Reference<Quest>> m_aUnk0478;  // +0x478; a list the code uses, Steam 0x4b1080, GOG 0x5991d8; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0xd38aa0
+    DynArray<Reference<Quest>> m_aUnk0478;  // +0x478; a list the code uses, Steam 0x4b1080, GOG 0x5990b8; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0xd38aa0
     Range<Reference<Quest>> m_aUnk0490;  // +0x490; a list the code uses, Steam 0x1755a4, GOG 0xd38aa0; each: a reference to a Quest, as shown at Steam 0x7d7a68, GOG 0xd38aa0
     uint8 _pad_04A0[0x8];
     DynArray<Reference<Quest>> m_aUnk04A8;  // +0x4A8; a list the code uses, Steam 0x4b1080, GOG 0x5e3840; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0x5e3840
     uint32 m_nUnk04C0;  // +0x4C0; used as an unsigned number, Steam 0x176316, GOG 0xd38b6b
     uint8 _pad_04C4[0x4];
-    DynArray<Reference<Quest>> m_aUnk04C8;  // +0x4C8; a list the code uses, Steam 0x4b1080, GOG 0x5991d8; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0xea1d60
+    DynArray<Reference<Quest>> m_aUnk04C8;  // +0x4C8; a list the code uses, Steam 0x4b1080, GOG 0x5990b8; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0xea1d60
     Range<Reference<Quest>> m_aUnk04E0;  // +0x4E0; a list the code uses, Steam 0x1755a4, GOG 0xea1d60; each: a reference to a Quest, as shown at Steam 0x7d7a68, GOG 0xea1d60
     uint8 _pad_04F0[0x8];
     DynArray<Reference<Quest>> m_aUnk04F8;  // +0x4F8; a list the code uses, Steam 0x4b1080, GOG 0x5e3840; each: a reference to a Quest, as shown at Steam 0x4b119c, GOG 0x5e3840
@@ -1324,8 +1319,6 @@ static_assert(sizeof(Faction::Unk00A8Entry) == 0x18, "Faction::Unk00A8Entry");
 static_assert(offsetof(Faction, m_aUnk00A8) == 0xA8, "Faction::m_aUnk00A8");
 static_assert(offsetof(Faction, m_Unk00B8) == 0xB8, "Faction::m_Unk00B8");
 static_assert(offsetof(Faction, m_aUnk00C0) == 0xC0, "Faction::m_aUnk00C0");
-static_assert(offsetof(Faction, m_nUnk00D0) == 0xD0, "Faction::m_nUnk00D0");
-static_assert(offsetof(Faction, m_bUnk00D4) == 0xD4, "Faction::m_bUnk00D4");
 static_assert(offsetof(Faction, m_pUnk00D8) == 0xD8, "Faction::m_pUnk00D8");
 static_assert(offsetof(Faction::Unk00E0Entry, m_Unk0008) == 0x8, "Faction::Unk00E0Entry::m_Unk0008");
 static_assert(offsetof(Faction::Unk00E0Entry, m_Unk0010) == 0x10, "Faction::Unk00E0Entry::m_Unk0010");
@@ -1580,9 +1573,9 @@ static_assert(offsetof(FactionMgr::Unk00E0Entry, m_Unk0008) == 0x8, "FactionMgr:
 static_assert(sizeof(FactionMgr::Unk00E0Entry) == 0x10, "FactionMgr::Unk00E0Entry");
 static_assert(offsetof(FactionMgr, m_aUnk00E0) == 0xE0, "FactionMgr::m_aUnk00E0");
 static_assert(offsetof(FactionMgr, m_Unk00F0) == 0xF0, "FactionMgr::m_Unk00F0");
-static_assert(offsetof(FactionMgr::Unk00F8Entry, m_pUnk0008) == 0x8, "FactionMgr::Unk00F8Entry::m_pUnk0008");
-static_assert(offsetof(FactionMgr::Unk00F8Entry, m_Unk0010) == 0x10, "FactionMgr::Unk00F8Entry::m_Unk0010");
-static_assert(offsetof(FactionMgr::Unk00F8Entry, m_Unk001C) == 0x1C, "FactionMgr::Unk00F8Entry::m_Unk001C");
+static_assert(offsetof(FactionMgr::Unk00F8Entry::Unk0008Entry, m_nUnk0008) == 0x8, "FactionMgr::Unk00F8Entry::Unk0008Entry::m_nUnk0008");
+static_assert(sizeof(FactionMgr::Unk00F8Entry::Unk0008Entry) == 0xC, "FactionMgr::Unk00F8Entry::Unk0008Entry");
+static_assert(offsetof(FactionMgr::Unk00F8Entry, m_aUnk0008) == 0x8, "FactionMgr::Unk00F8Entry::m_aUnk0008");
 static_assert(sizeof(FactionMgr::Unk00F8Entry) == 0x20, "FactionMgr::Unk00F8Entry");
 static_assert(offsetof(FactionMgr, m_aUnk00F8) == 0xF8, "FactionMgr::m_aUnk00F8");
 static_assert(offsetof(FactionMgr, m_Unk0108) == 0x108, "FactionMgr::m_Unk0108");
@@ -1605,8 +1598,6 @@ static_assert(offsetof(FactionMgr, m_Unk0160) == 0x160, "FactionMgr::m_Unk0160")
 static_assert(offsetof(FactionMgr, m_aUnk0168) == 0x168, "FactionMgr::m_aUnk0168");
 static_assert(offsetof(FactionMgr, m_aUnk0180) == 0x180, "FactionMgr::m_aUnk0180");
 static_assert(offsetof(FactionMgr, m_aUnk0198) == 0x198, "FactionMgr::m_aUnk0198");
-static_assert(offsetof(FactionMgr, m_nUnk01A8) == 0x1A8, "FactionMgr::m_nUnk01A8");
-static_assert(offsetof(FactionMgr, m_Unk01AC) == 0x1AC, "FactionMgr::m_Unk01AC");
 static_assert(offsetof(FactionMgr, m_pUnk01B0) == 0x1B0, "FactionMgr::m_pUnk01B0");
 static_assert(offsetof(FactionMgr, m_pUnk01B8) == 0x1B8, "FactionMgr::m_pUnk01B8");
 static_assert(offsetof(FactionMgr::Unk01F0Entry, m_Unk0008) == 0x8, "FactionMgr::Unk01F0Entry::m_Unk0008");
@@ -1672,19 +1663,26 @@ static_assert(offsetof(HierarchyMenuOverrides, m_pRole) == 0x10, "HierarchyMenuO
 static_assert(offsetof(HierarchyMenuOverrides, m_bPlayerFollower) == 0x18, "HierarchyMenuOverrides::m_bPlayerFollower");
 static_assert(sizeof(HierarchyMenuOverrides) == 0x20, "HierarchyMenuOverrides");
 static_assert(offsetof(Inventory, m_pUnk0000) == 0x0, "Inventory::m_pUnk0000");
+static_assert(offsetof(Inventory, m_pUnk0008) == 0x8, "Inventory::m_pUnk0008");
 static_assert(offsetof(Inventory, m_pUnk0010) == 0x10, "Inventory::m_pUnk0010");
+static_assert(offsetof(Inventory::Unk0018Entry, m_pUnk0000) == 0x0, "Inventory::Unk0018Entry::m_pUnk0000");
 static_assert(offsetof(Inventory::Unk0018Entry, m_Unk0008) == 0x8, "Inventory::Unk0018Entry::m_Unk0008");
+static_assert(offsetof(Inventory::Unk0018Entry, m_pUnk0018) == 0x18, "Inventory::Unk0018Entry::m_pUnk0018");
 static_assert(offsetof(Inventory::Unk0018Entry, m_pUnk0020) == 0x20, "Inventory::Unk0018Entry::m_pUnk0020");
 static_assert(sizeof(Inventory::Unk0018Entry) == 0x28, "Inventory::Unk0018Entry");
 static_assert(offsetof(Inventory, m_aUnk0018) == 0x18, "Inventory::m_aUnk0018");
+static_assert(offsetof(Inventory::Unk01A8Entry, m_pUnk0000) == 0x0, "Inventory::Unk01A8Entry::m_pUnk0000");
 static_assert(offsetof(Inventory::Unk01A8Entry, m_Unk0008) == 0x8, "Inventory::Unk01A8Entry::m_Unk0008");
+static_assert(offsetof(Inventory::Unk01A8Entry, m_pUnk0018) == 0x18, "Inventory::Unk01A8Entry::m_pUnk0018");
 static_assert(offsetof(Inventory::Unk01A8Entry, m_pEquipment) == 0x20, "Inventory::Unk01A8Entry::m_pEquipment");
 static_assert(sizeof(Inventory::Unk01A8Entry) == 0x28, "Inventory::Unk01A8Entry");
 static_assert(offsetof(Inventory, m_aUnk01A8) == 0x1A8, "Inventory::m_aUnk01A8");
 static_assert(offsetof(Inventory, m_Unk0400) == 0x400, "Inventory::m_Unk0400");
 static_assert(offsetof(Inventory, m_aUnk0408) == 0x408, "Inventory::m_aUnk0408");
+static_assert(offsetof(Inventory, m_pUnk0420) == 0x420, "Inventory::m_pUnk0420");
 static_assert(offsetof(Inventory, m_pUnk0428) == 0x428, "Inventory::m_pUnk0428");
 static_assert(offsetof(Inventory, m_pUnk0430) == 0x430, "Inventory::m_pUnk0430");
+static_assert(offsetof(Inventory, m_pUnk0438) == 0x438, "Inventory::m_pUnk0438");
 static_assert(offsetof(Inventory, m_pUnk0440) == 0x440, "Inventory::m_pUnk0440");
 static_assert(offsetof(Inventory, m_pUnk0448) == 0x448, "Inventory::m_pUnk0448");
 static_assert(offsetof(Inventory, m_pUnk0450) == 0x450, "Inventory::m_pUnk0450");
@@ -1722,6 +1720,7 @@ static_assert(offsetof(Inventory, m_Unk0770) == 0x770, "Inventory::m_Unk0770");
 static_assert(offsetof(Inventory, m_Unk0771) == 0x771, "Inventory::m_Unk0771");
 static_assert(offsetof(Inventory, m_nUnk0772) == 0x772, "Inventory::m_nUnk0772");
 static_assert(offsetof(Inventory, m_aAppliedLoadout) == 0x778, "Inventory::m_aAppliedLoadout");
+static_assert(offsetof(Inventory, m_pUnk0790) == 0x790, "Inventory::m_pUnk0790");
 static_assert(offsetof(Inventory, m_pUnk0798) == 0x798, "Inventory::m_pUnk0798");
 static_assert(offsetof(Inventory, m_pUnk07A0) == 0x7A0, "Inventory::m_pUnk07A0");
 static_assert(offsetof(Inventory, m_Unk07B0) == 0x7B0, "Inventory::m_Unk07B0");

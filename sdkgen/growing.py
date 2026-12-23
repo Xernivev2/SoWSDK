@@ -20,7 +20,11 @@ WHAT IS ADDED. In the same run the function makes the new element. Where it make
 a table, the two links that lead to themselves, its own address (`Growers.makes`). So the table says which type of reference, whatever else the
 code does with the list.
 
-A loop that goes over a list moves its pointer by an element each time (objwalk's use `steps`): it says how long one is where no function does.
+IN PLACE. Where the compiler wrote the freeing out in a function's own code (`freed`), that asks the byte that says whether the list owns its elements,
+hands their address on, and puts 0 in all four parts. No other type of list can be told from it: each is of its own, but for the lists one address frees.
+
+HOW LONG AN ELEMENT IS where no function says it: a loop that goes over a list moves its pointer by an element each time (objwalk's use `steps`), and what
+asks how many there are divides how far its end is from its start by an element (`counts`; `divisor`).
 
 CONTROLS (tests): where two sources say how long an element is they agree; the fields the code uses at a list's +0x10 and +0x14, which the
 proof does not look at, are a 4-byte number and a byte; the lists of the saved objects that the save code's own loops show (savedwork.py)
@@ -34,7 +38,7 @@ another (`whole`). Such a store is no other source of what a setting fills (setn
 from __future__ import annotations
 
 import collections
-from typing import Callable, Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Set, Tuple
+from typing import Callable, Dict, FrozenSet, Hashable, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 from . import arrays, references
 from .emulate import _STACK, EmuError, Program
@@ -44,7 +48,8 @@ Path = Tuple[int, ...]
 At = Tuple[str, Path]           # (a class, a path in its object): where a list lies
 READ = "record "                # the use `record Combat.Hit/Hit` (recordtypes.READ_AS)
 LIST, STEPS = "list", "steps"   # uses of a place: a function that adds to a list or frees it is handed its address (their width: an element's,
-USES = frozenset({LIST, STEPS})             # 0 where nothing shows it), and a loop moves the pointer there on by their width each time
+FREES, COUNTS = "frees", "counts"           # 0 where nothing shows it), a loop moves the pointer there on by their width each time, code frees one there
+USES = frozenset({LIST, STEPS, FREES, COUNTS})      # (`freed`), and code divides how far its end is from its start by their width
 COPY = "set copy "              # objwalk's use `set` by a function that stores nothing but constants and the same places of another object
 FIRST, LAST, ROOM, OWNED, SIZE = 0, 8, 0x10, 0x14, 0x18     # where a list has its parts, and its size
 MADE = 0x5_4000_0000            # where the made-up list lies,
@@ -136,34 +141,67 @@ class Growers:
         return None
 
 
+def divisor(by: int, shift: int) -> Optional[int]:
+    """What it divides a number by to shift it right, or, where `by` is not 0, the high half of its product with `by`: MSVC divides by n so, with the
+    least number above 2 ** (64 + shift) / n."""
+    if not by:
+        return 1 << shift
+    n = (1 << 64 + shift) // (by - 1) if by > 1 else 0
+    return n if n and (1 << 64 + shift) // n + 1 == by else None
+
+
+def freed(uses: Dict[Tuple, Dict[Tuple[str, int], int]], calls: Iterable[Tuple]) -> Dict[Tuple, int]:
+    """The lists a function frees by code of its own, of its walk (objwalk.Walk.uses, calls): {(root, the path to one, guards): the address where it
+    asks whether the list owns its elements}. It asks the byte that says so, hands their address on, and puts 0 in all four parts, that byte's too."""
+    out = {}
+    for (root, path, guards), those in uses.items():
+        if path and ("zero", 1) in those and ("clear", 1) in those:
+            at = path[-1] - OWNED
+            if all(("clear", w) in uses.get((root, path[:-1] + (at + off,), guards), ()) for off, w in ((FIRST, 8), (LAST, 8), (ROOM, 4))) \
+                    and any(v is not None and v[:4] == (root, path[:-1] + (at,), 0, 8) for _t, given, _g, _says in calls for v in given):
+                out[root, path[:-1] + (at,), guards] = those["zero", 1]
+    return out
+
+
 # -- one build ---------------------------------------------------------------------------------------------------------
 class Found(NamedTuple):
-    type: int                   # the first of the functions that lists of its type share
+    type: int                   # the first of the functions that lists of its type share, or the address where code frees this one in place
     size: int                   # an element's, 0 where nothing shows it
-    by: int                     # one that is handed this list
+    by: int                     # one that is handed this list, or frees it in place
+    here: Optional[int] = None  # the address where code frees it in place, which no function is handed
+
+
+def one_of(same: Iterable[Iterable]) -> Dict:
+    """{each: the least of those that are one with it}, of sets of things that are one."""
+    first: Dict = {}
+
+    def of(x):
+        while first.setdefault(x, x) != x:
+            x = first[x]
+        return x
+    for those in same:
+        those = list(those)
+        for x in those:
+            a, b = sorted((of(those[0]), of(x)))
+            first[b] = a
+    return {x: of(x) for x in list(first)}
 
 
 def find(got: Dict, growers: Callable[[int], Optional[int]]) -> Dict[At, Found]:
-    """The lists among fields.places_of's places: each whose address a function that works on one is handed."""
+    """The lists among fields.places_of's places: each whose address a function that works on one is handed, or that code frees in place."""
     fns: Dict[At, Set[int]] = {}
     for at, those in got["given"].items():
         if mine := {f for f, i in those if i == 0 and growers(f) is not None}:
             fns[at] = mine
-    first: Dict[int, int] = {}
-
-    def of(f: int) -> int:
-        while first.setdefault(f, f) != f:
-            f = first[f]
-        return f
-    for mine in fns.values():
-        for f in mine:
-            a, b = sorted((of(min(mine)), of(f)))
-            first[b] = a
+    first = one_of(fns.values())
+    types = {at: (first[min(mine)], min(mine), None) for at, mine in fns.items()}
+    types.update({(cls, p): (at, f, at) for cls, ps in got["places"].items() for p, uses in ps.items() if (cls, p) not in fns
+                  for (u, _w), (f, at) in uses.items() if u == FREES})
     sizes: Dict[int, Set[int]] = collections.defaultdict(set)
-    for (cls, p), mine in fns.items():
-        sizes[of(min(mine))] |= {n for f in mine if (n := growers(f))}
-        sizes[of(min(mine))] |= {n for u, n in got["places"].get(cls, {}).get(p, ()) if u == STEPS}
-    return {at: Found(t := of(min(mine)), next(iter(sizes[t])) if len(sizes[t]) == 1 else 0, min(mine)) for at, mine in fns.items()}
+    for (cls, p), (t, _by, _here) in types.items():
+        sizes[t] |= {n for f in fns.get((cls, p), ()) if (n := growers(f))}
+        sizes[t] |= {n for u, n in got["places"].get(cls, {}).get(p, ()) if u in (STEPS, COUNTS)}
+    return {at: Found(t, next(iter(sizes[t])) if len(sizes[t]) == 1 else 0, by, here) for at, (t, by, here) in types.items()}
 
 
 def folding(lists: Dict[At, Found], owner: Callable[[str, int], str]) -> Callable[[str, Path], Path]:
@@ -203,7 +241,7 @@ def read(got: Dict, growers: Callable[[int], Optional[int]], owner: Callable[[st
     got["makes"] = {}
     for (cls, p), found in got["lists"].items():
         got["places"][cls].setdefault(p, {})[LIST, found.size] = (found.by, found.by)
-        for x, t in [made for f, i in got["given"][cls, p] if not i for made in makes(f).items()]:
+        for x, t in [made for f, i in got["given"].get((cls, p), ()) if not i for made in makes(f).items()]:
             got["makes"].setdefault(found.type, {}).setdefault(x, set()).add(t)
     for cls, ps in got["places"].items():
         for p, uses in ps.items():
@@ -228,16 +266,36 @@ def one_type(lists: Dict[At, Found]) -> List[Set[Tuple[str, int]]]:
     return [out[t] for t in sorted(out)]
 
 
+def at_places(found: Dict[Hashable, List[Found]]) -> Dict[Hashable, Found]:
+    """The list at each place, of what every path that leads there says (its class's own functions, a pointer to such an object): one, so what they are of
+    is one type, a function's where any is, as long as the type is said to be; it is freed in place where no path has it handed to a function."""
+    first = one_of(((f.here is not None, f.type) for f in those) for those in found.values())
+    sizes: Dict[Tuple, Set[int]] = collections.defaultdict(set)
+    for those in found.values():
+        for f in those:
+            sizes[first[f.here is not None, f.type]] |= {f.size} - {0}
+    out = {}
+    for at, those in found.items():
+        best = min(those, key=lambda f: (f.here is not None, f))
+        t = first[best.here is not None, best.type]
+        out[at] = best._replace(type=t[1], size=next(iter(sizes[t])) if len(sizes[t]) == 1 else 0)
+    return out
+
+
 def rows(got: Dict, where: Callable[[str, Path], Optional[Tuple[str, int]]], shown: Callable[[Tuple], Dict[str, Set]],
          nearest: Callable[[Iterable[str]], Optional[str]], of_refs: FrozenSet[int], slots: Callable[[int], List[int]]) -> List[Dict]:
     """[{"at": a class or an object behind pointers and a place of it that a list lies at (`where`: of a path, None of one too far), "type": one of
-    the functions its type's lists share, "size": an element's or 0, "leads": {a place of an element whose pointer leads to an object of a
+    the functions its type's lists share, "in_place": the address where code frees it, of one no function is handed, "size": an element's or 0, "leads": {a place of an element whose pointer leads to an object of a
     class: that class}, "references": {a place of an element that holds a reference: its type's function or None}}], of got["lists"]. What
     lies in an element is said of a type by its lists in classes, all together; "read": {a type of record: an instruction} by this list's own
     elements alone, those a pointer each: the engine has one type for a pointer to a record, whatever the record's (recordtypes.py)."""
     owner, size = got["known"].owner, got["known"].size
-    at = {k: to for k in got["lists"] if (to := where(*k)) is not None}
-    found = {at[k]: f for k, f in got["lists"].items() if k in at}
+    each: Dict[Tuple[str, int], List[Found]] = collections.defaultdict(list)
+    for k, f in got["lists"].items():
+        if (to := where(*k)) is not None:
+            each[to].append(f)
+    found = at_places(each)
+    types = {f.type: found[to].type for to, those in each.items() for f in those}       # each path's type, as that of all
 
     def within(f: Found, x: int) -> int:
         """The same place of the first element (found by where a pointer leads, read's fold did not know the class's list)."""
@@ -253,12 +311,12 @@ def rows(got: Dict, where: Callable[[str, Path], Optional[Tuple[str, int]]], sho
             tables[f.type][within(f, p[1])] |= ts
     for t, by in got.get("makes", {}).items():
         for x, ts in by.items():
-            tables[t][x] |= ts
+            tables[types.get(t, t)][x] |= ts
     out = []
     for (name, off), f in sorted(found.items()):
         own = got["places"].get(name, {}).get((off, 0), {}) if f.size == 8 else {}
         held = {x: ts for x, ts in sorted(tables[f.type].items()) if of_refs & ts}
-        out.append({"at": f"{name}+{off:#x}", "type": f"{f.type:#x}", "size": f.size,
+        out.append({"at": f"{name}+{off:#x}", "type": f"{f.type:#x}", **({"in_place": f"{f.here:#x}"} if f.here is not None else {}), "size": f.size,
                     "leads": {f"{x:#x}": c for x, by in sorted(leads[f.type].items()) if (c := nearest(by)) is not None},
                     "references": {f"{x:#x}": f"{fn:#x}" if (fn := references.typed(ts, slots)) is not None else None for x, ts in held.items()},
                     "read": {u[len(READ):]: f"{ea:#x}" for (u, _w), (_f, ea) in sorted(own.items()) if u.startswith(READ)}})
@@ -271,8 +329,9 @@ class List(NamedTuple):
     size: int                                   # an element's, 0 where not known
     leads: Dict[int, str]                       # {a place of an element whose pointer leads to an object of a class: that class}
     references: Dict[int, Dict[str, Optional[str]]]     # {a place of an element that holds a reference: {build: its type's function}}
-    shown: Dict[str, str]                       # {build: the function that lists of its type share}
+    shown: Dict[str, str]                       # {build: the function that lists of its type share there, or where code frees this one in place}
     read: Dict[str, Dict[str, str]]             # {build: {a type of record this list's own elements are read as: an instruction}}
+    here: FrozenSet[str] = frozenset()          # the builds where it is code that frees it in place
 
 
 def _place(text: str) -> Tuple[str, int]:
@@ -287,20 +346,14 @@ def agreed(docs: Dict[str, List[Dict]]) -> Tuple[Dict[Tuple[str, int], List], Li
     each = {b: {_place(r["at"]): r for r in rows} for b, rows in docs.items()}
     every = set.intersection(*(set(e) for e in each.values())) if each else set()
     differ = [f"{n}+{off:#x}: a list on one build only" for n, off in set().union(*each.values()) - every]
-    first: Dict[Tuple[str, int], Tuple[str, int]] = {}
-
-    def of(at: Tuple[str, int]) -> Tuple[str, int]:
-        while first.setdefault(at, at) != at:
-            at = first[at]
-        return at
-    for e in each.values():
-        one: Dict[str, Tuple[str, int]] = {}
-        for at in sorted(every):
-            a, b = sorted((of(one.setdefault(e[at]["type"], at)), of(at)))
-            first[b] = a
+    alike: Dict[Tuple[str, str], List[Tuple[str, int]]] = collections.defaultdict(list)
+    for b, e in each.items():
+        for at in every:
+            alike[b, e[at]["type"]].append(at)
+    first = one_of(alike.values())
     kinds: Dict[Tuple[str, int], List[Tuple[str, int]]] = collections.defaultdict(list)
     for at in sorted(every):
-        kinds[of(at)].append(at)
+        kinds[first[at]].append(at)
     out = {}
     for t, ats in kinds.items():
         sizes = {e[at]["size"] for e in each.values() for at in ats} - {0}
@@ -314,9 +367,9 @@ def agreed(docs: Dict[str, List[Dict]]) -> Tuple[Dict[Tuple[str, int], List], Li
                 for x, fn in e[at]["references"].items():
                     refs.setdefault(int(x, 16), {})[b] = fn
         said = {x: c for x, c in leads[0].items() if all(o.get(x) == c for o in leads)}
-        found = List(t, sizes.pop() if sizes else 0, said, {x: by for x, by in sorted(refs.items()) if len(by) == len(each)},
-                     {b: e[ats[0]]["type"] for b, e in each.items()}, {})
-        out.update({at: found._replace(read={b: e[at]["read"] for b, e in each.items()}) for at in ats})
+        found = List(t, sizes.pop() if sizes else 0, said, {x: by for x, by in sorted(refs.items()) if len(by) == len(each)}, {}, {})
+        out.update({at: found._replace(shown={b: e[at].get("in_place", e[at]["type"]) for b, e in each.items()}, read={b: e[at]["read"] for b, e in each.items()},
+                                       here=frozenset(b for b, e in each.items() if "in_place" in e[at])) for at in ats})
     return out, sorted(differ)
 
 

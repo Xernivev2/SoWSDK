@@ -7,7 +7,8 @@ it, its own address, and the object's (+0x20), which the game clears when the ob
 game saves, by the code that stores a reference's own address in it, and which tables lie there. This module finds the others:
 
 - A PLACE of a class that an object in place lies at (inner.py: the tables its functions store there) and one of whose tables lies in a proven
-  reference is a reference. Every kind has the tables of what it derives from beside its own, so the common one is always among them.
+  reference is a reference. Every kind has the tables of what it derives from beside its own, so the common one is among them wherever the code that
+  destroys one is seen; where only its constructor is, its own table says it by its type's function (`with_kin`).
 - ITS TYPE is a function. What it refers to is a template's parameter, and MSVC makes the template's functions once for each: the second
   entry of every table of a kind but the common one, which has a destructor alone, is its type's own (it returns 0, and the linker folds no
   functions: 79 of them lie at 79 addresses). References with one function lead to objects of one class, whatever tables they have.
@@ -55,6 +56,14 @@ def typed(tables: Iterable[int], slots: Callable[[int], List[int]]) -> Optional[
 def tables_in(rows: Iterable[Dict]) -> FrozenSet[int]:
     """The tables stored where the saved objects' references lie (savedwork.json's rows)."""
     return frozenset(int(t, 16) for r in rows for t in r.get("tables", ()))
+
+
+def with_kin(of_refs: FrozenSet[int], stored: Iterable[Set[int]], slots: Callable[[int], List[int]]) -> FrozenSet[int]:
+    """The tables that lie in references, of those stored together at each place: `of_refs`, and every one with a type's function that a table stored
+    beside one of these has: the engine makes that function for the references of one type alone."""
+    stored = list(stored)
+    fns = {fn for ts in stored if ts & of_refs and (fn := typed(ts, slots)) is not None}
+    return of_refs | {t for ts in stored for t in ts if typed((t,), slots) in fns}
 
 
 def places(held: Dict[At, Set[int]], of_refs: FrozenSet[int], slots: Callable[[int], List[int]], owner, size: Dict[str, int]) -> List[Dict]:
