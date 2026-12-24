@@ -37,7 +37,7 @@ goal, its method, what it produces and the measurable checks that close it.
 | Class census and method ownership | 5,513 class tables the code stores on Steam, 5,271 on GOG (all 436 ClassDef tables on both); 36,379 functions owned on Steam, 35,605 on GOG; 625 objects built in place inside ClassDef classes' objects and 62 second tables (MEASURED); 53 member pointers and 163 inner objects of ClassDef classes with one candidate class, and 9 objects along globals' paths handlers call methods on, LEADs; alike on both builds (item 3.4) |
 | Steam / GOG agreement | 443 / 443 classes and C++ bases, 436 / 436 slot counts, 1,574 / 1,574 methods, 436 / 436 tables' destructors and entries, 255 / 255 classes' overrides, undecided slots and floors, 64 / 64 named and 327 / 327 unnamed slots' signatures, 744 / 744 non-virtual methods, 23 / 23 free functions, 26 / 26 saved objects with 228 / 228 named values, 17 / 17 places and 16 / 16 functions the game's reports name, 2,753 / 2,753 address IDs, 48 / 48 objects of the engine's and their 1,383 / 1,383 functions, 161 / 161 functions the texts name, 73 / 73 classes and 4 / 4 singletons the texts name, 7,092 / 7,092 fields' widths, kinds and signs, 1,309 / 1,309 kinds of object behind the pointers with 11,729 fields alike, 118 / 118 objects' exact lengths, 664 / 664 references, 106 / 106 arrays in place, 498 / 498 lists that grow, 3,137 / 3,137 types of record and 400 / 400 enums, 525 / 525 pointers to records, 148 / 148 parameters read as a record and 455 / 455 looked up in a category |
 | Decoder controls (Steam) | 0 / 1,915 fields outside class, 0 / 107 slots outside table, 0 / 944 result counts off |
-| Tests | 1,746 passing (174 of them read an exe, so CI skips them); 3,755 / 3,755 mutants killed |
+| Tests | 1,746 passing (174 of them read an exe, so CI skips them); 3,756 / 3,756 mutants killed |
 | A full scan | 5.2 GB of memory at most a build (47 GB before item 0.4); 7 minutes on 2026-12-21, longer with what items 3.11 to 3.22 read since: 68 to 72 minutes on 2026-12-24, beside other heavy work on the same PC |
 | Continuous integration | Green on `main`: Windows with MSVC, Python 3.14 (item 0.1) |
 
@@ -97,7 +97,7 @@ Done. Its record is in [docs/milestone-0.md](docs/milestone-0.md):
 
 | Item | Done |
 | --- | --- |
-| 0.1 Continuous integration | 2026-12-14, `15029b7`; the mutants in four parts since 2026-12-22 |
+| 0.1 Continuous integration | 2026-12-14, `15029b7`; the mutants in parts since 2026-12-22, eight since 2026-12-24 |
 | 0.2 Releases | 2026-12-15, tag `v0.1.0` on `b9ee980`; 0.2.0 on 2026-12-18 |
 | 0.3 Contribution intake | 2026-12-14, `382888f` |
 | 0.4 A scan that fits any PC | 2026-12-21 |

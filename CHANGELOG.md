@@ -457,6 +457,8 @@ virtual function is a breaking change.
 - CHANGED: `examples/first_mod` works on the game's own thread, and a number in `first_mod.txt` throws the player that many meters up. It set a speed before, which no code of the game was found to read again.
   167 new mutants: 3,755 in all.
 - The counts in the state tables of README.md and ROADMAP.md are held to `data/` by a test (`tests/test_status.py`); those that had gone stale are right again, and the roadmap's items say where each stands today.
+- Item 0.1: the CI shares the mutants out between eight jobs: one of four ran into its 30-minute limit on GitHub. A test holds each
+  part to the 600 mutants a job has time for. 1 new mutant: 3,756 in all.
 
 ## 0.2.0 (2026-12-18)
 

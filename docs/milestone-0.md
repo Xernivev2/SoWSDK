@@ -18,7 +18,7 @@ measured. The counts are those of the day each was closed: the roadmap's status 
      longer writes (still committed). Deleting first turns the stale header into a deletion.
   3. `python -m sdkgen check` (MSVC, every static_assert).
   4. `python tools/check_skips.py`: the whole suite, then the skips held to `tests/exe_tests.txt`.
-  5. `python tools/mutation_check.py --jobs 4`, in four parts since 2026-12-22 (below).
+  5. `python tools/mutation_check.py --jobs 4`, in parts since 2026-12-22 (below).
 - **Skips, measured** on a replay of these steps (a copy of the tree without `local.json`, fresh
   virtual environments holding only `requirements.txt`, Python 3.10.22 and 3.14.8): 78 passed,
   16 skipped, all with "steam-1.21 exe not available". The 16 are exactly the list in
@@ -62,6 +62,10 @@ measured. The counts are those of the day each was closed: the roadmap's status 
   LEAD: a text copied without its end was caught only where the heap held no zero behind it (with zeros there that mutant
   survives: seen). The test's `malloc` is filled now. A mutant that fails is an annotation, which anyone may read, and a copy
   that cannot be made is that mutant's error, no end of the check. 6 new mutants.
+- **In eight parts (2026-12-24).** With 3,755 mutants part 4 of 4 reached the 30 minutes on `5fca9bd` and GitHub cancelled it,
+  the other three done after 23 to 27 with no mutant surviving
+  (https://github.com/Xernivev2/SoWSDK/actions/runs/51594697484). The workflow has eight parts now, and a test asks for
+  more once a part would hold over 600 (`MOST_A_PART`). 1 new mutant.
 
 ### 0.2 Releases (DONE 2026-12-15, tag `v0.1.0` on `b9ee980`)
 

@@ -59,6 +59,9 @@ from mutants import MUTANTS  # noqa: E402
 # seconds one mutant's tests may run: those reading both exes through test_steam_and_gog_agree took
 # 26 minutes and some 40 GB before insns.py (2026-12-19), and run far under this since
 TIMEOUT = 3600
+# the most mutants one CI job may be given: parts of 938 and 939 took 23 to more than 30 minutes, the job's limit, on
+# 2026-12-24, so 600 take 20 on such a day. tests/test_ci_tools.py holds the workflow's parts to it
+MOST_A_PART = 600
 
 
 def classify(rc: Optional[int], counts: Dict[str, int]) -> str:

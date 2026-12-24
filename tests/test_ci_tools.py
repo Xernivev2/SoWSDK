@@ -196,12 +196,14 @@ def test_mutation_what_fails_is_an_annotation_on_github(monkeypatch, capsys):
 
 
 def test_mutation_the_ci_runs_every_part():
-    """The workflow's jobs take the parts 1 to N of N: a part left out would leave its mutants unrun unseen."""
+    """The workflow's jobs take the parts 1 to N of N: a part left out would leave its mutants unrun unseen. No part has
+    more mutants than a job has time for."""
     with open(os.path.join(ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as f:
         text = f.read()
     (parts,), (of,) = (re.findall(p, text, re.M) for p in (
         r"^ +part: \[([\d, ]+)\]$", r"tools/mutation_check\.py --jobs 4 --part \$\{\{ matrix\.part \}\}/(\d+)$"))
     assert [int(x) for x in parts.split(",")] == list(range(1, int(of) + 1)) and text.count("mutation_check.py") == 1
+    assert len(mutation.part_of(mutation.MUTANTS, f"1/{of}")) <= mutation.MOST_A_PART          # else: more parts
 
 
 def test_mutation_runs_side_by_side_in_order_and_exe_mutants_alone():
